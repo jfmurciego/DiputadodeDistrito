@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.656
+Versión: 1.0.658
 Fecha: 2026-11-28
-Alcance: T-473 — Página de opciones de licencia del código
+Alcance: T-557 — Licencia del código: PolyForm Strict 1.0.0 (D-218)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-27_t473-licencia-opciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.655_registro_20261128.md
+Cambios/motivo: entrada docs/registro/2026-11-28_t557-licencia-polyform.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.657_registro_20261128.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.655_registro_20261128.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.658 · [2026-11-28 — T-557 — Licencia del código: PolyForm Strict 1.0.0 (D-218)](registro/2026-11-28_t557-licencia-polyform.md)
+- 1.0.657 · [2026-11-28 — T-560 — Plan 1.0.81](registro/2026-11-28_planificador-plan-1-0-81.md)
 - 1.0.656 · [2026-11-27 — T-473 — Página de opciones de licencia del código](registro/2026-11-27_t473-licencia-opciones.md)
 - 1.0.655 · [2026-11-28 — T-510 — P40: la subida a R2 de la web, en un job con el entorno `publicacion` (solución B)](registro/2026-11-28_t510-p40-r2-job-publicacion.md)
 - 1.0.654 · [2026-11-28 — T-511 — Presupuesto de la ventana de 5 horas (D-217)](registro/2026-11-28_implementador-t511-presupuesto-ventana.md)
