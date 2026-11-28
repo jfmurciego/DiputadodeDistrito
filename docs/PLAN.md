@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.80
+Versión: 1.0.81
 Fecha: 2026-11-28
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-217 («sí a todo» tras la investigación profunda T-509: siete bloques, T-511 a T-554; tope de 6 sesiones por ventana de 5 horas); T-506 a T-555; cierres del 26 al 28-11
-Anterior: legacy/docs/PLAN_v1.0.79_20261126.md
+Cambios/motivo: D-218 (licencia PolyForm Strict 1.0.0), D-219 (resultado de T-519: Tarragona y Castellón no se republican el 29-11), D-220 (tabla de modelos); T-556 a T-560; cierres del 28-11
+Anterior: legacy/docs/PLAN_v1.0.80_20261128.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -356,6 +356,9 @@ Fase 4 — producto (en el privado):
 - D-215 (26-11, propietario). Aprueba T-503 tras el diagnóstico de T-502 (#1029): el exacto de Deslinde se aplica por tamaño (átomos×K ≤ 2.000) y no por K_MAX; las cotas abiertas de CP-SAT salen de huella_resultado, que debe ser reproducible. Es cambio de motor: cambian huellas, se recoge en la regeneración del 29-11 (P30 de las afectadas y republicación, con frases). El banco completo, después.
 - D-216 (26-11, propietario; análisis de dirección, sesión «Análisis de dirección del proyecto»). Sí a dos propuestas. (2) El propietario aprueba **criterios de aceptación, no detalles**: cada tarea le llega con qué pasa hoy, por qué, qué recibe, qué pasa si no, y un criterio de aceptación verificable (test o comprobación con resultado esperado). Aprobado eso, el implementador no vuelve a pedir el detalle; sustituye a «diseño al detalle antes que implementación» (16-11) salvo para cambios de motor, de CI o de publicación, que siguen con diseño aprobado. Las reglas de fusión y de lanzamiento no cambian. (7) **Una línea de objeción por tarea**: el implementador puede escribir una línea «esto lo haría de otro modo porque…» al empezar o en su cierre; no detiene la tarea salvo que el Planificador o el propietario lo decidan. Matiza D-18 (sigue sin propuestas de contenido por iniciativa propia). La propuesta 1 (dos o tres frentes) se rechaza: siguen todos los frentes abiertos. Las 3 a 6 siguen como propuesta.
 - D-217 (28-11, propietario, «sí a todo»). Tras la investigación profunda T-509 (rama `investigacion/2026-11-28`, commit c0853ba5c, `docs/AUDITORIAS/INVESTIGACION_2026-11-28/INFORME.md`; ocho ámbitos, 84 hallazgos: 16 confirmados, 64 corregidos por un escéptico independiente, 0 refutados y 4 sin verificar; la seguridad se entregó en privado): (1) aprobados los siete bloques del informe (T-511 a T-554; el criterio de aceptación de cada tarea está en su apartado 4 y el orden por ventanas en el 5). Lo que exige revisar una decisión vigente (apartado 6 del informe: D-92, D-127, D-143, D-146, D-160, D-188, D-49, la copia en `legacy/` y «sin vigilantes») NO queda aprobado con este sí: necesita el sí expreso del propietario, decisión por decisión; los cambios de motor, CI y publicación siguen exigiendo diseño aprobado (D-216). (2) Medir el 28-11 si se repiten los mapas que el exacto gana bajo tope de tiempo, antes de la regeneración del 29-11 (T-519). (3) Terminar y verificar el laboratorio de mejora local exacta (rama `investigacion/2026-11-28-L1-mejora-local`). (4) Archivar las 26 sesiones de investigación paradas el 27-11. (5) Relevo del Planificador: la sucesora la abre el propietario (linaje 7 de 8); traspaso en `docs/TRASPASO_PLANIFICADOR_2026-11-28.md`. Regla de presupuesto mientras T-511 y T-512 no la fijen con guion: como mucho 6 sesiones por ventana de 5 horas, cada una con modelo, esfuerzo y tope de llamadas explícitos; el tope real es la ventana de 5 horas, no el semanal (dos flotas la agotaron el 27 y el 28-11).
+- D-218 (28-11, propietario, en el chat del Coordinador). Licencia del proyecto: «Licencia B», PolyForm Strict 1.0.0 (opción recomendada en `docs/LICENCIA_OPCIONES.md`, T-473). Se aplica con T-557; quedan dos puntos por confirmar con el propietario (si las reglas y contratos pasan de CC BY a PolyForm, y la fecha de efecto) y, fuera de alcance, Zenodo y los datos bajo CC BY.
+- D-219 (28-11, propietario, «sí a la 1»). Resultado de T-519 (rama `t519-repeticion-exacto`, `docs/ESTUDIOS/T519_REPETICION_EXACTO/`; 20 ejecuciones, confirmado por un verificador independiente): La Coruña, Guipúzcoa y Sevilla repiten mapa y huella; Castellón repite el mapa y da dos huellas; Tarragona da dos mapas. La causa no es la velocidad de la máquina; la hipótesis, sin medir, son los 4 hilos del resolutor en una etapa que no cierra, así que ningún territorio del exacto con etapa abierta está garantizado. Decisión para la regeneración del 29-11: se regeneran los 17 territorios previstos y NO se republican Tarragona (nac43) ni Castellón (nac12), que conservan el mapa publicado hoy; los otros 7 con ganador nuevo se publican. El arreglo (un solo hilo en el exacto) es un cambio de motor: antes se mide en local (T-558) y vuelve al propietario con su diseño.
+- D-220 (28-11, propietario: «ajusta los modelos para optimizar recursos y tareas»). Tabla de modelos de toda sesión nueva: `haiku` a esfuerzo medio para lo mecánico; `sonnet` a esfuerzo `high` para documentación, datos, tests, web y herramientas (valor por defecto); `opus` a esfuerzo `high` solo para motor, diseño de CI o de publicación y su revisión; ninguna sesión nueva con el modelo mayor y nunca esfuerzo `xhigh` ni `max`. Cada sesión, con tope de llamadas escrito (40 a 70) y sin subagentes. Medido el 28-11: T-511 y T-512 costaron 1,68 USD entre las dos con `sonnet`; las sesiones de `opus` comparables, de 2 a 5 USD cada una. El tope de 6 sesiones por ventana de D-217 pasa a ser orientativo: manda el porcentaje de la ventana que enseña el propietario.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -526,9 +529,9 @@ Fase 4 — producto (en el privado):
 | T-463 | Textos públicos veraces y DOI de la serie (D-214; #1020) | HECHA |
 | T-464 | Actualización del plan 1.0.78 | HECHA (#1018) |
 | T-465 | Banco de comparación: piloto, diseño y ejecución (T-466) (D-214; #1025) | HECHA (4 territorios; Madrid al banco completo, tras T-503 y la regeneración del 29-11) |
-| T-473 | Página de opciones de licencia, solo la licencia; marcas y voces quedan fuera (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
-| T-476 | Datos abiertos 2: votos por partido y distrito (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
-| T-478 | Indicadores por elección y sistema, 2011-2023: desproporcionalidad, número efectivo de partidos, prima al ganador, votos sin representación y desigualdad; sistema real, mayoría simple y doble vuelta por regla (D-214; no es la ficha por mapa, T-470) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
+| T-473 | Página de opciones de licencia, solo la licencia; marcas y voces quedan fuera (D-214) | REVISIÓN (#1043; espera la orden del propietario; D-218) |
+| T-476 | Datos abiertos 2: votos por partido y distrito (D-214) | EN CURSO (#1045, borrador) |
+| T-478 | Indicadores por elección y sistema, 2011-2023: desproporcionalidad, número efectivo de partidos, prima al ganador, votos sin representación y desigualdad; sistema real, mayoría simple y doble vuelta por regla (D-214; no es la ficha por mapa, T-470) | EN CURSO (#1044, borrador) |
 | T-482 | Diseño de «busca tu distrito» por calle (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
 | T-491 | A la primera: medir y reducir los fallos repetidos (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
 | T-499 | Diseño de la V5 con bolitas (D-212; #1016) | HECHA |
@@ -539,19 +542,19 @@ Fase 4 — producto (en el privado):
 | T-504 | Actualización del plan 1.0.79 | HECHA (#1031) |
 | T-505 | auto-merge sin «Co-authored-by»: squash con commit_message vacío, test y guarda (D-211) | HECHA (#1032) |
 | T-506 | Fotos de provincia de vuelta en el panel de Explorar, sin créditos (#1034) | HECHA (P40 45900288067) |
-| T-507 | El exacto con K ≥ 5: medición en local; TAMANO_MAX = 2.000 se mantiene (#1037) | REVISIÓN (no-automerge; espera la orden del propietario) |
-| T-508 | Imágenes de distritos: P10 con progreso, plazos y reanudación (#1036) | REVISIÓN (no-automerge; espera la orden del propietario; después, relanzar con su frase) |
+| T-507 | El exacto con K ≥ 5: medición en local; TAMANO_MAX = 2.000 se mantiene (#1037) | HECHA (#1037) |
+| T-508 | Imágenes de distritos: P10 con progreso, plazos y reanudación (#1036) | HECHA (#1036; relanzar la P10 necesita la frase del propietario al Operador) |
 | T-509 | Investigación profunda, pasada 1: ocho ámbitos y 84 hallazgos verificados (rama `investigacion/2026-11-28`, commit c0853ba5c; seguridad entregada en privado) | HECHA (pasada 2 pendiente: ciencia y método, análisis electoral, calidad numérica de los mapas, producto y legal) |
-| T-510 | P40: la subida a R2 en un job propio con el entorno `publicacion` | EN ESPERA (sesión abierta el 27-11 y parada por el límite) |
-| T-511 | Presupuesto de ventana (D-217, bloque 1; criterio: informe de T-509, apartado 4) | EN CURSO (ventana 1, 28-11) |
-| T-512 | Libro de costes (D-217, bloque 1; criterio: informe de T-509, apartado 4) | EN CURSO (ventana 1, 28-11) |
+| T-510 | P40: la subida a R2 en un job propio con el entorno `publicacion` | HECHA (#1042) |
+| T-511 | Presupuesto de ventana (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1040) |
+| T-512 | Libro de costes (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1041) |
 | T-513 | Coordinación efímera (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
 | T-514 | Plan en fichas y tablero generado (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 8) |
 | T-515 | Skills coherentes y reglas con límite (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 8) |
 | T-516 | Guion de lanzar (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-517 | Evaluaciones por rol (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-518 | Límites de rol por entorno (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-519 | Repetición y diagnóstico del exacto (D-217, bloque 2; criterio: informe de T-509, apartado 4) | EN CURSO (ventana 1, 28-11) |
+| T-519 | Repetición y diagnóstico del exacto (D-217, bloque 2; criterio: informe de T-509, apartado 4) | HECHA (rama `t519-repeticion-exacto`, sin PR; D-219). Falta el diagnóstico de los cinco territorios sin solución (nac06, nac17, nac18, nac31 y nac45) |
 | T-520 | Una sola regla entera y etapas completas (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
 | T-521 | Motor repetible sin condiciones (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
 | T-522 | Laboratorio de búsqueda (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
@@ -587,7 +590,12 @@ Fase 4 — producto (en el privado):
 | T-552 | Seguridad 3: custodia de llaves (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
 | T-553 | Seguridad 4: permisos y análisis de workflows (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
 | T-554 | Seguridad 5: revisión y operaciones irreversibles (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 3) |
-| T-555 | Actualización del plan 1.0.80 | REVISIÓN (esta PR) |
+| T-555 | Actualización del plan 1.0.80 | HECHA (#1039) |
+| T-556 | P90: los jobs `publicar_web`, `pruebas_web` y `limpiar_pruebas` leen las claves de R2 sin declarar entorno (el mismo fallo que arregló T-510 en la P40) | PENDIENTE (CI de publicación: tras la regeneración del 29-11, con diseño) |
+| T-557 | Aplicar la licencia B (D-218): `LICENSE` con el texto oficial comprobado byte a byte, README y web | REVISIÓN (#1046, no-automerge; espera dos confirmaciones del propietario) |
+| T-558 | Medir en local el exacto con un solo hilo: ¿se repite y no empeora la clave? (D-219). Criterio: `repetir.sh` da un solo valor por territorio de ganador, composición, huella y cota, y la clave D8 no empeora frente a T-507 en ninguno de sus 25 territorios | EN CURSO (28-11, workflow local del Planificador; sin tocar `main`) |
+| T-559 | Diseño de la mejora local exacta dentro de la competición (laboratorio L1, rama `investigacion/2026-11-28-L1-mejora-local`: mejora la clave en 6 de 6; Zaragoza confirmada por el verificador). Debe resolver Asturias (el desvío máximo sube del 37 % al 64 %) y el tope de tiempo (3 de 6 agotan 15 minutos) | PENDIENTE (diseño para aprobación del propietario; motor) |
+| T-560 | Actualización del plan 1.0.81 | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | REVISIÓN (3c completa en #956, borrador; no se fusiona antes del 29-11) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
