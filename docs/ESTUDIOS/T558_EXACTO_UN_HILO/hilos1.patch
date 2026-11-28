@@ -1,0 +1,13 @@
+diff --git a/paquetes/deslinde/src/deslinde/exacto.py b/paquetes/deslinde/src/deslinde/exacto.py
+index f5ca093d7..372962503 100644
+--- a/paquetes/deslinde/src/deslinde/exacto.py
++++ b/paquetes/deslinde/src/deslinde/exacto.py
+@@ -54,7 +54,7 @@ MODELO = "1.0.0"  # versión del modelo CP-SAT (entra en la huella); sube solo s
+ TAMANO_MAX = 2000  # átomos × K (T-503; T-502: Sevilla 1.776, Burgos 1.116, Valladolid 904). Se recalibra con T-468
+ TOPE_D8 = Fraction(2, 25)  # 8 %, como naturalidad_clave.TOPES["D8"]
+ TIEMPO_DETERMINISTA = 60.0  # por etapa, unidades deterministas de CP-SAT
+-HILOS = 4  # fijo (no el nº de CPU): con interleave_search, mismo número de hilos ⇒ misma búsqueda
++HILOS = 1  # fijo (no el nº de CPU): con interleave_search, mismo número de hilos ⇒ misma búsqueda
+ ETAPAS = ("fuera", "exceso_8", "partidas", "frontera_mm", "desvio")
+ 
+ 
