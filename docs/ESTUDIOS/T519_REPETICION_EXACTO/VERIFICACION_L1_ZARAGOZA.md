@@ -18,7 +18,7 @@ Fecha: 2026-11-28. Rama verificada: `investigacion/2026-11-28-L1-mejora-local`, 
   y `nac50_plan.csv` idéntico byte a byte al publicado. `RESUMEN.csv` cuadra; solo cambian los tiempos.
 - **Juicio propio del plan publicado**, con un guion mío y las funciones del motor de `main`: clave oficial
   0 · 3,428 % · 3 · 630,998 km · 11,428 %, válido y sin violaciones, tanto sobre el plan como reescrito a un fichero
-  de composición M06 y leído como lee el motor a un candidato. La población por distrito, recontada a mano, cuadra.
+  de composición M06 y leído como lee el motor a un candidato. La población por distrito, recontada aparte, cuadra.
 
 ## Salvedad: se repite, pero no está garantizado
 - Mis dos repeticiones tardaron 786 y 789 s (las publicadas, 639 y 629 s). El guion corta por reloj: 60 s por
