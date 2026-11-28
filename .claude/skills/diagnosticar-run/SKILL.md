@@ -11,7 +11,7 @@ Salida: cinco líneas — territorio y run · paso que falla · mensaje · causa
 2. Error sin descargar logs: `gh api repos/jfmurciego/DiputadodeDistrito/check-runs/<job_id>/annotations`.
    Si hace falta el log: `get_job_logs` guardado en fichero y filtrado (`::error|Traceback|Error`).
 3. Los artefactos dan 403 desde la nube y caducan a los 14 días: para el motor usa los volcados de `diagnostico/*`
-   (M01 + grafo M03) y reproduce en local (`.claude/rules/diagnostico-local.md`). Si faltan, pídelos al Mac del propietario.
+   (M01 + grafo M03) y reproduce en local (`.claude/rules/diagnostico-local.md`). Si faltan, pídelos al Coordinador (regenera con el contrato temporal).
 4. Mira `CHECKPOINT_RUN_ID` en el paso M04: «Reutilizar» puede haber restaurado un checkpoint anterior a los arreglos.
 
 Delega en el subagente `forense` (`.claude/agents/forense.md`, Sonnet, solo lectura) pasándole el run id o el

@@ -32,7 +32,7 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
 6. Tras un fallo: no relanzar «para ver qué pasa». Causa con la skill `diagnosticar-run` y al Coordinador.
 7. Sin esperas activas: no vigilar runs en el chat. La cadena 00 territorial → Activación → 00 electoral va en GitHub:
    lanza la 00 con `publication_mode=territorial_only` y `cadena_electoral=true` (T-52); el eslabón electoral sale sin
-   publicar y no se duplica si el territorio ya tiene un run en curso. Los scripts de `lanzadores-mac` quedan de respaldo.
+   publicar y no se duplica si el territorio ya tiene un run en curso. Ya no hace falta el Mac.
 
 Fusión de PR: no se fusiona a mano. El workflow «Fusión automática» (`auto-merge.yml`, T-366) se dispara al terminar «P90 Automático» y
 fusiona (squash) una PR no borrador hacia `main` solo si el check-run `pruebas` de su HEAD exacto está en success.

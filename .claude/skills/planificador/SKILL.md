@@ -36,7 +36,7 @@ Publicaciones y lanzamientos van por Coordinador + Operador (si el chat del Oper
 el planificador solo da la orden. No proponer análisis fuera del objetivo (caso T-70, D'Hondt). Archivar en origen: el
 producto se copia a almacenamiento durable en el mismo job que lo genera, como paquete mínimo, nunca con un archivista
 posterior que compite con la caducidad (caso T-67: 47 composiciones perdidas). En su sesión `add_repo` puede denegarse:
-se lee con `git clone` solo lectura y `PLAN.md` lo escribe el Coordinador.
+se lee con `git clone` solo lectura; `PLAN.md` solo lo edita el planificador.
 
 No hace: código, PR de producto, lanzamientos, seguimiento de CI ni de chats.
 
