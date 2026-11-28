@@ -1,10 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.7.0
- * FECHA: 2026-11-26
+ * VERSIÓN: 1.8.0
+ * FECHA: 2026-11-28
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js
- * CAMBIOS: 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.7.0_20261126.js
+ * CAMBIOS: 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
  *   ordenado por partido (placa en Madrid, Barcelona, Vizcaya y Tenerife; línea guía en Barcelona), provincia con el relleno de «Partido más votado» (el mismo que la capa proporcional, sin aclarar; sustituye las 4 clases de intensidad del diseño por orden del propietario, 26-11),
  *   recuadros de Canarias, Ceuta y Melilla, leyenda en el panel derecho con % sobre votos a candidaturas y ventana con la tabla de la provincia. Datos de mapa/puntos_v5_2023.json
  *   (herramientas/datos_puntos_v5.py, BOE-A-2023-18907) y disposición en mapa/puntos.js. Sin datos, vuelve a la doble vuelta.
@@ -120,12 +120,12 @@
   const D={puntos:null,v5:null,prov:null,communities:null,index:null,sectionsIndex:null,territorial:null,products:null,provenance:null,calendar:{},
     districtCache:new Map(),sectionCache:new Map(),regionCache:new Map(),allDistricts:new Map(),allSections:new Map()};
   let districtBulkPromise=null, renderRevision=0;
-  D.districtFailures=new Map();
+  D.districtFailures=new Map();D.districtRetry=new Map();  // sin publicar (permanente) / fallo de red o servidor (se reintenta)
   let map=null,bootstrap=false,loading=false;
   const empty=()=>({type:"FeatureCollection",features:[]});
   // ---- Doble vuelta (T-423, D-172): solo lee los CSV publicados y verificados; nunca decide ganadores.
   const REGLAS=window.DV?DV.REGLAS:[];
-  const DVD={indice:null,error:"",datos:new Map(),fallos:new Map(),pend:new Map()};
+  const DVD={indice:null,error:"",datos:new Map(),fallos:new Map(),red:new Map(),pend:new Map(),errorRed:false};
   const BLOQUE0={izq:"#d32b2b",nac:"#0f7a52",pat:"#1d6fb8",sin:"#5b6470"}; // fijos en los dos temas (T-459, diseño T-458 §1)
   function dvActiva(){return S.layer==="doblevuelta";}
   // ---- Situación actual · puntos (T-500): solo pinta lo que dice mapa/puntos_v5_2023.json (BOE-A-2023-18907); la disposición es de puntos.js.
@@ -196,15 +196,28 @@
   }
   /* T-430: origen de los datos (mapa/datos.json). ACT = {base, fich: {ruta de hoy en el sitio: sha256}} o null (rutas relativas). */
   let ACT=null;
+  /* T-537: toda petición lleva límite de 20 s (también al leer el cuerpo). Un fallo de red, de tiempo o de servidor (5xx, 408, 429) lleva e.red=true. */
+  const T_RED=20000;
+  async function pedir(url,opt,modo,etq){
+    const c=typeof AbortController==="function"?new AbortController():null,t=c&&typeof setTimeout==="function"?setTimeout(()=>c.abort(),T_RED):null;
+    try{
+      const r=await fetch(url,c?{...opt,signal:c.signal}:opt);
+      if(!r.ok){const e=Error(etq+": HTTP "+r.status);e.red=r.status>=500||r.status===408||r.status===429;throw e;}
+      return await (modo==="json"?r.json():r.arrayBuffer());
+    }catch(e){
+      if(e&&e.name==="AbortError"){const x=Error(etq+": sin respuesta en 20 s");x.red=true;throw x;}
+      if(e&&e.red===undefined&&!(e instanceof SyntaxError))e.red=true;
+      throw e;
+    }finally{if(t)clearTimeout(t);}
+  }
   function claveSitio(p){return p.startsWith("../")?p.slice(3):"mapa/"+p;}
   async function cargarActual(){
     let cfg=null;
-    try{const r=await fetch("datos.json",{cache:"no-cache"});if(r&&r.ok)cfg=await r.json();}catch(e){cfg=null;}
+    try{cfg=await pedir("datos.json",{cache:"no-cache"},"json","datos.json");}catch(e){cfg=null;}
     const url=cfg&&typeof cfg.actual==="string"?cfg.actual.trim():"";
     if(!url){ACT=null;return;}
     if(!/^https:\/\/[a-z0-9.-]+\/[^?#]*actual\.json$/.test(url))throw Error("la dirección del índice de datos no es válida");
-    const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("índice de datos: HTTP "+r.status);
-    const idx=await r.json(),fich={};
+    const idx=await pedir(url,{cache:"no-cache"},"json","índice de datos"),fich={};
     if(!idx||idx.version_formato!==1)throw Error("formato del índice de datos desconocido");
     for(const g of [idx.comunes||{},...Object.values(idx.mapas||{})])Object.assign(fich,g.ficheros||{});
     ACT={base:url.replace(/actual\.json$/,""),fich};
@@ -213,15 +226,14 @@
     const k=claveSitio(p);
     for(let intento=0;intento<2;intento++){
       const h=ACT.fich[k];if(!h)throw Error(k+": no está en el índice de datos");
-      const r=await fetch(ACT.base+k,{cache:intento?"no-cache":"default"});if(!r.ok)throw Error(k+": HTTP "+r.status);
-      const b=await r.arrayBuffer();if(await dvHuella(b)===h)return b;
+      const b=await pedir(ACT.base+k,{cache:intento?"no-cache":"default"},"bytes",k);if(await dvHuella(b)===h)return b;
       if(!intento)await cargarActual();  // ventana de «solo la vigente» (D-188): índice nuevo, una vez
     }
     throw Error("la huella de "+k+" no coincide con el índice de datos");
   }
   async function dvBytes(ruta){
     if(ACT)return datoBytes(BASE.dv+ruta);
-    const r=await fetch(BASE.dv+ruta,{cache:"no-cache"});if(!r.ok)throw Error(ruta+": HTTP "+r.status);return r.arrayBuffer();}
+    return pedir(BASE.dv+ruta,{cache:"no-cache"},"bytes",ruta);}
   async function dvHuella(b){
     const c=globalThis.crypto;if(!(c&&c.subtle))throw Error("sin verificación de huella");
     return Array.from(new Uint8Array(await c.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");
@@ -229,17 +241,17 @@
   async function dvVerificado(f){const b=await dvBytes(f.ruta);if(await dvHuella(b)!==f.sha256)throw Error("la huella de "+f.ruta+" no coincide");return new TextDecoder("utf-8").decode(b);}
   async function loadDVIndex(){
     try{DVD.indice=DV.leerIndice(new TextDecoder("utf-8").decode(await dvBytes("INDEX.json")));}
-    catch(e){DVD.indice=null;DVD.error="Aún no hay datos de doble vuelta publicados en este sitio.";}
+    catch(e){DVD.indice=null;DVD.errorRed=!!(e&&e.red);DVD.error=DVD.errorRed?"No se pudo cargar la doble vuelta (red o servidor): "+e.message+".":"Aún no hay datos de doble vuelta publicados en este sitio.";}
   }
   function loadDV(key){
     if(!DVD.indice||!key)return Promise.resolve(null);
     if(DVD.datos.has(key))return Promise.resolve(DVD.datos.get(key));
-    if(DVD.fallos.has(key))return Promise.resolve(null);
+    if(DVD.fallos.has(key)||DVD.red.has(key))return Promise.resolve(null);
     const t=DV.entrada(DVD.indice,key);
     if(!t){DVD.fallos.set(key,DV.motivoSin(DVD.indice,key)||"sin doble vuelta publicada");return Promise.resolve(null);}
     if(!DVD.pend.has(key))DVD.pend.set(key,(async()=>{
       try{const [r,d]=await Promise.all([dvVerificado(t.resultados),dvVerificado(t.detalle)]);const x=DV.cargar(r,d);DVD.datos.set(key,x);return x;}
-      catch(e){DVD.fallos.set(key,String(e.message||e));return null;}
+      catch(e){(e&&e.red?DVD.red:DVD.fallos).set(key,String(e.message||e));return null;}
       finally{DVD.pend.delete(key);}
     })());
     return DVD.pend.get(key);
@@ -321,13 +333,22 @@
     if(S.election!=="202307")S.election="202307";
     if(S.level==="provincia"||S.level==="comunidad"){S.level=S.province?"distrito":"provincia";$("level").value=S.level;}
   }
-  async function getLocal(path){const r=await fetch(path,{cache:"default"});if(!r.ok)throw Error(path+": HTTP "+r.status);return r.json();}
+  function getLocal(path){return pedir(path,{cache:"default"},"json",path);}
   async function getJson(path){
     if(!ACT)return getLocal(path);
     return JSON.parse(new TextDecoder("utf-8").decode(await datoBytes(path)));}
   function dur(n){return typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches?0:n;}
   function announce(t){const e=$("sr-status");if(e)e.textContent=t||"";}
-  function note(t){$("map-notice").textContent=t||"";}
+  function note(t,reintentar){
+    const n=$("map-notice");n.replaceChildren();n.textContent=t?(reintentar?t+" ":t):"";
+    if(t&&reintentar){const b=document.createElement("button");b.type="button";b.textContent="Reintentar";b.onclick=reintentar;n.appendChild(b);}
+  }
+  /* T-537: «Reintentar» olvida los fallos de red (no los de «sin publicar») y vuelve a pintar. */
+  async function reintentarRed(){
+    D.districtRetry.clear();DVD.red.clear();
+    if(DVD.errorRed&&window.DV){DVD.error="";DVD.errorRed=false;await loadDVIndex();}
+    note("");prepareArea();
+  }
   function legend(t){$("legend").innerHTML=t;}
   function helpText(t){$("election-note").textContent=t;}
   function bbox(geometry){let box=[180,90,-180,-90];function walk(coords){if(typeof coords[0]==="number"){box[0]=Math.min(box[0],coords[0]);box[1]=Math.min(box[1],coords[1]);box[2]=Math.max(box[2],coords[0]);box[3]=Math.max(box[3],coords[1]);}else coords.forEach(walk);}walk(geometry.coordinates||[]);return [[box[0],box[1]],[box[2],box[3]]];}
@@ -523,13 +544,13 @@
     if(!districtBulkPromise){
       districtBulkPromise=(async()=>{
         const pending=provinceFeatures().filter(p=>
-          !D.allDistricts.has(p.properties.cod)&&!D.districtFailures.has(p.properties.cod));
+          !D.allDistricts.has(p.properties.cod)&&!D.districtFailures.has(p.properties.cod)&&!D.districtRetry.has(p.properties.cod));
         let next=0,done=0;
         async function worker(){
           while(next<pending.length){
             const p=pending[next++];
             try{D.allDistricts.set(p.properties.cod,await loadDistricts(p));}
-            catch(e){D.districtFailures.set(p.properties.cod,String(e.message||e));}
+            catch(e){(e&&e.red?D.districtRetry:D.districtFailures).set(p.properties.cod,String(e.message||e));}
             done++;
             if(S.scope==="nacional"&&S.system==="mayoritario"&&!S.province&&pending.length)
               $("map-caption").textContent="Cargando distritos DDD: "+done+"/"+pending.length+" provincias";
@@ -598,13 +619,16 @@
     }else if(scope==="nacional"&&system==="mayoritario"&&!province){
       try{districts=await loadNationalDistricts();}
       catch(e){faults.push("No se ha podido cargar el mapa nacional: "+e.message);}
-      if(D.districtFailures.size)faults.push("Provincias sin distrito certificado: "+
-        [...D.districtFailures.keys()].map(code=>provinceByCode(code)?.properties.nombre||code).join(", "));
+      if(D.districtFailures.size)faults.push("Provincias sin distrito certificado: "+nombresProv(D.districtFailures)+".");
+      if(D.districtRetry.size)faults.push("No se han podido cargar (red o servidor, no es que falten): "+nombresProv(D.districtRetry)+" ("+[...new Set([...D.districtRetry.values()].map(v=>v.replace(/^[^:]*: /,"")))].join("; ")+").");
     }else if(scope==="nacional"&&province&&
         (level==="distrito"||level==="seccion"||level==="municipio"||system==="mayoritario")){
       const f=provinceByCode(province);
       try{districts=await loadDistricts(f);}
-      catch(e){faults.push("Sin distritos acreditados para esta provincia: "+e.message);}
+      catch(e){
+        if(e&&e.red){D.districtRetry.set(province,String(e.message||e));faults.push("No se han podido cargar los distritos de esta provincia (red o servidor): "+e.message+".");}
+        else faults.push("Sin distritos acreditados para esta provincia: "+e.message);
+      }
     }
     if(scope==="nacional"&&province&&(level==="seccion"||level==="municipio")){
       try{sections=await loadSections(provinceByCode(province));}
@@ -628,8 +652,11 @@
       " · "+(product.certification_status||"sin certificación")+
       " · ejecución "+product.run_id;
     paint();renderDetail();
-    if(faults.length)note([D.puntosError,...faults].filter(Boolean).join(" "));
+    if(DVD.red.size)faults.push("No se han podido cargar los datos de doble vuelta (red o servidor): "+[...DVD.red.keys()].join(", ")+".");
+    if(DVD.errorRed)faults.push(DVD.error);
+    if(faults.length)note([D.puntosError,...faults].filter(Boolean).join(" "),(D.districtRetry.size||DVD.red.size||DVD.errorRed)?reintentarRed:null);
   }
+  function nombresProv(m){return [...m.keys()].map(code=>provinceByCode(code)?.properties.nombre||code).join(", ");}
 
   function paint(){
     if(!bootstrap)return;
