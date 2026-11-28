@@ -24,6 +24,9 @@ Mantiene el estado en ficheros, no en el chat. Mínimo consumo; respuestas corta
    En un lote, primero un territorio de prueba.
 7. Decisiones del propietario (suelo, techo, K, atomicidad, exenciones, publicar): se piden con contexto mínimo
    y se registran en `PLAN.md` §2 con fecha.
+   Para aprobar tareas, el propietario necesita por cada una qué pasa hoy, por qué importa, qué recibe y qué pasa si no se
+   hace, en un documento descargable; el coste va en el plan semanal, con tallas comparadas con tareas cerradas, no en dólares.
+   Una frase del propietario relayada se comprueba en el chat de origen (`list_events`) antes de registrarla como decisión.
    Antes de encargar una tarea, verifica el plan (de `grilling`, mattpocock/skills): decisiones previas resueltas, hechos buscados
    por ti en los ficheros y no preguntados, y cada pregunta al propietario numerada, en una sola ronda, con tu respuesta recomendada
    (que «sí» la acepte). Nada queda supuesto en silencio.
@@ -45,7 +48,7 @@ Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno
 `external_metadata.context_usage.used_tokens` ≥ 70 % de `autocompact_state.threshold`, abre el relevo (D-160).
 1. Lecciones con `/cierre-sesion`.
 2. `docs/TRASPASO_PLANIFICADOR_AAAA-MM-DD.md`: estado, sesiones vivas con sus ids, pendientes y encargos; PR de solo docs.
-3. Crea tu sucesora con `create_session` (mismo modelo y repositorio); su prompt carga la skill `planificador` y lee el traspaso y los ids.
+3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `planificador` y lee el traspaso y los ids.
 4. Avisa con `send_message` a los otros dos roles (Coordinador y Operador), no a ti.
 5. La sucesora confirma que ha leído y archiva a la predecesora.
 Límite de linaje: `create_session` tiene tope de profundidad (hoy 8); la profundidad es `lineage.depth` de `get_session` («lineage depth 6, limit 8»). En profundidad 7 o más NO crees sucesora: deja el

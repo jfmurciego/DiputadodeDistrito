@@ -1,6 +1,6 @@
 # Estado operativo (mantiene el Coordinador)
 
-Fecha: 2026-11-23 (tarde) · Actualizar en cada PR de lecciones o de estado. Verde = cumple el criterio del propietario; amarillo = en marcha o a medias; rojo = bloqueado o fallando. Notación D-47: fases P00-P60 y archivo ARC; en lo que se cuenta al propietario, sin códigos antiguos, sin ids de tarea ni de PR.
+Fecha: 2026-11-28 (madrugada) · Actualizar en cada PR de lecciones o de estado. Verde = cumple el criterio del propietario; amarillo = en marcha o a medias; rojo = bloqueado o fallando. Notación D-47: fases P00-P60 y archivo ARC; en lo que se cuenta al propietario, sin códigos antiguos, sin ids de tarea ni de PR.
 
 ## Tablero por tema (prioridad 1: el motor)
 | Tema | Estado | Situación | Siguiente |
@@ -87,3 +87,26 @@ r4 terminada (70/71; falta aut12 Galicia). Fusionadas desde el relevo: #818, #82
 - Decisión del propietario (23-11): una copia de la Wayback solo se mide; no se sube a R2.
 - Libro de costes (chats cerrados, USD): Coordinador 21-23/11 75,77 · T-448 19,45 · T-430 (relevo) 15,95 · T-443 (relevo) 10,83 · T-281 3,64. Suma: 125,64.
 - Pendientes del propietario: frase al Operador para relanzar el espejo de Castilla-La Mancha; #995; buckets y llaves de la web en R2 (REDISENO_R2 §7).
+
+## 24-11
+- Fusionadas con orden del propietario: #995 (registro de la propiedad intelectual de Deslinde, sin binarios), #1005 (Castilla-La Mancha 2023 desde la copia archivada, D-203), #1006 (P75 imprime cifras), #1007 (pin de las 16 autonomías), #1008 (P40 1.7.0: artefacto con nombre por intento). `main` en verde.
+- Runs: espejo de Castilla-La Mancha a `fuentes-archivadas/` CONFIRMADO; P75 de las autonomías CONFIRMADA (16/19 OK, 0 % sin casar); P40 CONFIRMADA a la primera con 68 territorios (52 nacionales y 16 autonómicas, Castilla-La Mancha incluida).
+- Chats vivos: Planificador y Operador. Sin implementadores.
+- Libro de costes (chats cerrados, USD): T-449 38,68 · T-454 2,57 · T-453 1,62. Suma: 42,87.
+- Pendientes del propietario: buckets y llaves de la web en R2 (REDISENO_R2 §7); borradores de P00 Campaña (#913, #938, #956) y #842 desde el 29-11.
+
+## 26-11 (relevo del Coordinador, 17:08 UTC)
+- Fusionadas con orden del propietario: #1015 («Derecha nacional»), #1017 (mapa V5: un punto por diputado sobre los colores del mapa actual, ampliación máxima y sin giro), #1020 (textos y DOI de la serie), #1021 y #1022 (nombres de distrito por capital de partido judicial; 5 comunidades sin ley en el BOE, con nombre provisional), #1023 (imágenes de distritos, P10), #1024 (pin de los informes de doble vuelta), #1025 (piloto del banco). Por auto-merge: #1018 (plan 1.0.78), #1019 (traspaso), #1026 (test del visor estable). `main` en verde.
+- Runs: P75 nacional CONFIRMADA (52/52) y autonómica CONFIRMADA (16/19; Extremadura por D-183, Ceuta y Melilla no eligen parlamento). P40 45873075949 RECHAZADA en parte (pin viejo); P40 45889763424 CONFIRMADA con #1024 y la V5: 68 territorios, doble vuelta promovida.
+- Chats vivos: Planificador, Operador (linaje 7 de 8: al 70 % deja traspaso y avisa al propietario). Sin implementadores.
+- Pendientes de abrir tras un run: T-461 parte 2 (leyes de capitalidad de Aragón, Baleares, Canarias, Cataluña y Galicia, tras P10 descubrir), T-462 parte 2 (revisar la hoja de contactos y subir a R2), T-501b (flush de test_visor_v4_puntos.js: rama t-501b-flush-puntos@e6e462c, faltan 200 ejecuciones, registro y PR).
+- Libro de costes (chats cerrados, USD): Coordinador 23-26/11 74,32 · T-500 13,36 · T-460 5,65 · T-461 3,64 · T-462 3,02 · T-463 0,87. Suma: 100,86.
+- Pendientes del propietario: frase para P10 «Imágenes de distritos (hoja de contactos)», congreso; frase para P10 descubrir de `capitalidad-partidos-judiciales`; buckets y llaves de R2 (REDISENO_R2 §7); borradores #842, #913, #938, #956 desde el 29-11.
+- Noche: fusionadas #1027 (auditoría y plan de mejora) y #1029 (diagnóstico de Sevilla: el exacto no aplica con K>4; propuesta de arreglo pendiente de decisión del Planificador, cambia huellas). Por auto-merge #1028 (lecciones).
+- Libro de costes (chats cerrados, USD): auditoría 76,74 · T-465/466/502 10,61. Suma: 87,35.
+
+## 27/28-11 (relevo del Coordinador)
+- Fusionadas con orden del propietario: #1030 a #1035 (lecciones, plan 1.0.79, fusión sin coautores, CLAUDE.md D-216, fotos de provincia, Deslinde 1.2). `main` en verde.
+- Runs: P40 45900288067 CONFIRMADA en Pages (fotos de provincia), pero R2 sin subir (entorno github-pages; T-510). P10 imágenes 45894568650 RECHAZADA por tiempo (arreglo en #1036).
+- Chats vivos e ids: `docs/TRASPASO_COORDINADOR_2026-11-28.md` §4.
+- Libro de costes (chats cerrados, USD): T-505 1,13 · T-506 1,09. Suma: 2,22.

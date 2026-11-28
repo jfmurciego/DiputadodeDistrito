@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.618
-Fecha: 2026-11-24
-Alcance: T-449 — Autonómicas de Castilla-La Mancha 2023: copia archivada como fuente no oficial y doble vuelta por municipio
+Versión: 1.0.656
+Fecha: 2026-11-28
+Alcance: T-473 — Página de opciones de licencia del código
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-24_t449d-aut08-copia-archivada.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.617_registro_20261124.md
+Cambios/motivo: entrada docs/registro/2026-11-27_t473-licencia-opciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.655_registro_20261128.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,44 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.617_registro_20261124.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.656 · [2026-11-27 — T-473 — Página de opciones de licencia del código](registro/2026-11-27_t473-licencia-opciones.md)
+- 1.0.655 · [2026-11-28 — T-510 — P40: la subida a R2 de la web, en un job con el entorno `publicacion` (solución B)](registro/2026-11-28_t510-p40-r2-job-publicacion.md)
+- 1.0.654 · [2026-11-28 — T-511 — Presupuesto de la ventana de 5 horas (D-217)](registro/2026-11-28_implementador-t511-presupuesto-ventana.md)
+- 1.0.653 · [2026-11-28 — T-512 — Libro de costes por guion (`libro_costes.py` y `libro.jsonl`)](registro/2026-11-28_implementador-t-512-libro-costes.md)
+- 1.0.652 · [2026-11-28 — T-555 — Plan 1.0.80 y traspaso del Planificador](registro/2026-11-28_planificador-plan-1-0-80.md)
+- 1.0.651 · [2026-11-26 — T-508 — Imágenes de distritos: progreso, reanudación y plazo (arreglo de T-462)](registro/2026-11-26_t508-imagenes-reanudable.md)
+- 1.0.650 · [2026-11-26 — T-507 — El exacto con K ≥ 5: medición en local](registro/2026-11-26_claude-t507-medir-exacto-k5.md)
+- 1.0.649 · [2026-11-28 — Coordinador — Traspaso (D-160) y lecciones del 26-27/11](registro/2026-11-28_coordinador-traspaso.md)
+- 1.0.648 · [2026-11-26 — T-503 — Deslinde 1.2: exacto por tamaño y huella sin cotas abiertas](registro/2026-11-26_claude-t503-exacto-tamano.md)
+- 1.0.647 · [2026-11-26 — T-505 — Squash sin «Co-authored-by» y guarda en el guardián](registro/2026-11-26_t505-squash-sin-coautor.md)
+- 1.0.646 · [2026-11-26 — T-506 — Fotos de provincia de vuelta en el panel de Explorar, sin créditos](registro/2026-11-26_t506-fotos-provincia.md)
+- 1.0.645 · [2026-11-26 — Coordinador — CLAUDE.md refleja D-216](registro/2026-11-26_coordinador-claude-md-d216.md)
+- 1.0.644 · [2026-11-26 — T-504 — Plan 1.0.79](registro/2026-11-26_planificador-plan-1-0-79.md)
+- 1.0.643 · [2026-11-26 — Coordinador — Lecciones y costes (auditoría, T-465/466/502)](registro/2026-11-26_coordinador-lecciones-26b.md)
+- 1.0.642 · [2026-11-26 — T-502 — Diagnóstico de Deslinde en Sevilla](registro/2026-11-26_claude-t502-sevilla-diagnostico.md)
+- 1.0.641 · [2026-11-24 — Auditoría — Auditoría integral del proyecto: veredicto, benchmark, web y dirección](registro/2026-11-24_claude-dreamy-maxwell-mezgob.md)
+- 1.0.640 · [2026-11-26 — Coordinador — Lecciones y costes (T-460 a T-463, T-500, T-501)](registro/2026-11-26_coordinador-lecciones-26.md)
+- 1.0.639 · [2026-11-26 — T-501 — Test inestable del Explorar: `flush` espera a la condición](registro/2026-11-26_t-501-test-estable.md)
+- 1.0.638 · [2026-11-25 — T-500 — Visor V5: situación actual del Congreso 2023, un punto por diputado](registro/2026-11-25_t-500-mapa-v5.md)
+- 1.0.637 · [2026-11-26 — T-465/T-466 — Piloto del banco: Deslinde frente a GerryChain puro y el óptimo exacto](registro/2026-11-26_claude-t465-banco-piloto.md)
+- 1.0.636 · [2026-11-26 — T-460 — Pin de los dos informes de la doble vuelta tras renombrar «Derecha nacional»](registro/2026-11-26_t460-pin-informes.md)
+- 1.0.635 · [2026-11-26 — T-462 — Imagen de cada distrito: herramienta, hoja de contactos y paso de P10](registro/2026-11-26_t462-imagenes-distritos.md)
+- 1.0.634 · [2026-11-25 — T-460 — El bloque «Patriotas» pasa a «Derecha nacional» (en origen)](registro/2026-11-25_t460-derecha-nacional.md)
+- 1.0.633 · [2026-11-26 — T-461 — Nombres de distrito por capital de partido judicial](registro/2026-11-26_t461-nombres-distrito.md)
+- 1.0.632 · [2026-11-26 — T-461b — Descubrir las leyes de capitalidad de Aragón, Baleares, Canarias, Cataluña y Galicia](registro/2026-11-26_t461b-espejos-capitalidad.md)
+- 1.0.631 · [2026-11-26 — T-463 — Textos públicos veraces y DOI de la serie](registro/2026-11-26_t463-textos-veraces.md)
+- 1.0.630 · [2026-11-26 — T-464 — Plan 1.0.78](registro/2026-11-26_planificador-plan-1-0-78.md)
+- 1.0.629 · [2026-11-26 — Coordinador — Lecciones del 24 al 26-11 y traspaso (D-160)](registro/2026-11-26_coordinador-traspaso.md)
+- 1.0.628 · [2026-11-25 — T-499 — Diseño al detalle de la V5: situación actual con un punto por diputado](registro/2026-11-25_t499-diseno-v5.md)
+- 1.0.627 · [2026-11-25 — T-459 — Visor Explorar: panel con los datos arriba, colores fijos por bloque y ventana del distrito](registro/2026-11-25_t459-visor-mapa-v4.md)
+- 1.0.626 · [2026-11-24 — T-458 — Diseño al detalle del mapa de la V4 (solo documentación)](registro/2026-11-24_t458-diseno-mapa-v4.md)
+- 1.0.625 · [2026-11-24 — T-457 — Sin nombres de IA ni de modelo en commits ni en los textos de los robots](registro/2026-11-24_t457-sin-nombres-ia.md)
+- 1.0.624 · [2026-11-24 — T-456 — Visor V4: doble vuelta autonómica por los dos ids y fuera cuatro carteles](registro/2026-11-24_t456-visor-dv-carteles.md)
+- 1.0.623 · [2026-11-24 — T-455 — Plan 1.0.77](registro/2026-11-24_planificador-plan-1-0-77.md)
+- 1.0.622 · [2026-11-24 — Coordinador — Lecciones y costes (T-449, T-453, T-454)](registro/2026-11-24_coordinador-lecciones.md)
+- 1.0.621 · [2026-11-24 — T-454 — P40: esperar al artefacto github-pages antes de deploy-pages](registro/2026-11-24_t454-p40-esperar-artefacto-pages.md)
+- 1.0.620 · [2026-11-24 — T-453 — Fijar el P75 de los aut con aut08 (16 aut)](registro/2026-11-24_t453-fijar-aut-16.md)
+- 1.0.619 · [2026-11-24 — T-453 — P75 imprime `votos_total` y los % de cobertura por territorio](registro/2026-11-24_t453-p75-cifras-en-log.md)
 - 1.0.618 · [2026-11-24 — T-449 — Autonómicas de Castilla-La Mancha 2023: copia archivada como fuente no oficial y doble vuelta por municipio](registro/2026-11-24_t449d-aut08-copia-archivada.md)
 - 1.0.617 · [2026-11-23 — Coordinador — Lecciones y costes de la tarde (T-281, T-443, T-448, T-449)](registro/2026-11-23_coordinador-lecciones-tarde.md)
 - 1.0.616 · [2026-11-23 — T-281 — Paquete para el Registro de la Propiedad Intelectual de Deslinde 1.0](registro/2026-11-23_t281-registro-pi-deslinde.md)

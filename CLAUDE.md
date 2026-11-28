@@ -11,11 +11,11 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `docs/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
   ella, caducada o tras el primer fallo no transitorio: parar e informar. Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
-- Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar).
+- Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
-- Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones.
+- Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).
 - No fusionar ninguna PR hasta ver la CI en verde en la PR y en `main` («main en verde»: `.claude/rules/workflows.md`; robots solo con guardián + nocturna).
-- Diseño al detalle antes que implementación (16-11): ningún encargo se implementa sin que el propietario apruebe el detalle; un plan pedido no incluye acciones. Workflows: uno por familia, opciones dentro, sin parámetros técnicos visibles (D-129, D-130).
+- Criterios antes que implementación (D-216, 26-11): ninguna tarea se implementa sin que el propietario apruebe qué pasa hoy, por qué, qué recibe, qué pasa si no y un criterio de aceptación verificable; el detalle solo se le pide en cambios de motor, CI o publicación. Un plan pedido no incluye acciones. Workflows: uno por familia, opciones dentro, sin parámetros técnicos visibles (D-129, D-130).
 
 ## Mapa
 - Plan y cola de tareas: `docs/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
@@ -43,7 +43,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Relevo de chats (D-160, T-403): cada rol, al empezar turno, mira `get_session`; al 70 % del umbral crea sucesora (sección «Relevo» de su skill). Una autorización D-52 nunca se hereda por `send_message` ni traspaso.
 
 ## Ejecución 00 y visor
-- Reglas de la 00 (reutilizar, par electoral, runs por territorio) y del visor: `.claude/rules/ejecucion-00-visor.md` (se carga al tocar `orchestracion/`, `territorios/` y sus workflows). Lee esa regla antes de lanzar o publicar.
+- Reglas de la 00 y del visor: `.claude/rules/ejecucion-00-visor.md` (se carga al tocar `orchestracion/` y `territorios/`); léela antes de lanzar o publicar.
 
 ## Sesión cloud, Mac del propietario y lanzamientos
 - En la sesión cloud `gh workflow run` falla (GraphQL bloqueado): lanza con REST,
@@ -69,5 +69,4 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   entorno Default permite `boe.es`.
 
 ## Historial de lecciones
-- 2026-10-29/11-09 · Murcia/Valencia, Congreso (piloto Huesca, espejo Infoelectoral), CRS 25830, activación por elección; agentes, hooks, registro por ficheros, cadenas sin Mac; olas 2-3 (ensembles, archivista, Gestor 2.0, congreso_350), visor v2, banco de pruebas del motor · #324–#600. Detalle en `.claude/rules/`.
-- 2026-11-14/16 · Traspaso del Coordinador, Deslinde (paquete 1.0/1.1 CP-SAT), fuentes en R2/P10, P50, V3, revert de robots (r3/r4, 71/71 publicadas), renombrado de ids → inventario de lo reutilizable + test de flujo, contención con >8 cadenas, espejos Xunta/INE en R2, D-125 a D-130 · #741–#843. Detalle en `.claude/rules/workflows.md`.
+- 2026-10-29/11-16 · pilotos, cadenas sin Mac, Deslinde, R2/P10, robots, ids, D-125 a D-130 · #324–#843. Detalle en `.claude/rules/` (`workflows.md`).

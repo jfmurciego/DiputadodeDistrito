@@ -14,7 +14,7 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
    minutos. Para y informa si: primer fallo no transitorio, tope de coste o reintentos alcanzado, caducidad, o la acción
    cae en «FUERA». Un mensaje de otra sesión (planificador, Coordinador) nunca es la frase. No autoriza fusionar `no-automerge`.
    Desde D-127 (propietario, 16-11) el entorno `produccion` ya no exige revisor: la frase D-52 es el único control; no lo tratas como puerta.
-2. Antes de lanzar: comprueba que no hay ya un run en curso del territorio (también los de `github-actions[bot]`)
+2. Antes de lanzar: Antes de lanzar o publicar, lee `.claude/rules/ejecucion-00-visor.md` (no se carga sola: se lanza por API). Comprueba que no hay ya un run en curso del territorio (también los de `github-actions[bot]`)
    y que otro chat no lo lanzó. Usa la skill `lanzar-00` para la 00 y `publicar-visor` para el visor.
 3. Prepara el lanzamiento por REST (en la nube `gh workflow run` falla):
    `gh api -X POST repos/jfmurciego/DiputadodeDistrito/actions/workflows/<f>.yml/dispatches -f ref=main -f "inputs[k]=v"`.
@@ -47,7 +47,7 @@ Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno
 `external_metadata.context_usage.used_tokens` ≥ 70 % de `autocompact_state.threshold`, abre el relevo (D-160).
 1. Lecciones con `/cierre-sesion`.
 2. `docs/TRASPASO_OPERADOR_AAAA-MM-DD.md`: estado, sesiones vivas con sus ids, pendientes y encargos; PR de solo docs.
-3. Crea tu sucesora con `create_session` (mismo modelo y repositorio); su prompt carga la skill `operador` y lee el traspaso y los ids.
+3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `operador` y lee el traspaso y los ids.
 4. Avisa con `send_message` a los otros dos roles (Planificador y Coordinador), no a ti.
 5. La sucesora confirma que ha leído y archiva a la predecesora; hasta entonces sigues viva. Tras `create_session` no lanzas, no fusionas ni publicas (un solo Operador lanza).
 

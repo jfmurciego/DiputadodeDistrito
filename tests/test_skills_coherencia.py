@@ -25,6 +25,7 @@ VETADAS = (
     ("disenar-agente", "ni prompts maestros residentes (coste"),
     ("operador", "lanzadores-mac"),
     ("diagnosticar-run", "Mac del propietario"),
+    ("diagnosticar-run", "regenera con el contrato temporal"),
 )
 OBLIGADAS = (
     ("publicar-visor", "Una línea al Coordinador"),
@@ -32,6 +33,11 @@ OBLIGADAS = (
     ("cierre-sesion", "no abras rama ni PR"),
     ("disenar-agente", "ESPERA_APROBACIÓN"),
     ("operador", "Ya no hace falta el Mac"),
+    ("operador", "ejecucion-00-visor.md"),
+    ("lanzar-00", "ejecucion-00-visor.md"),
+    ("publicar-visor", "ejecucion-00-visor.md"),
+    ("presupuesto", "solo con la frase del propietario"),
+    ("diagnosticar-run", "con frase del propietario"),
 )
 
 

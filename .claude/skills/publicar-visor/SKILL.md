@@ -5,6 +5,8 @@ description: Procedimiento para publicar territorios o escenarios en el visor p�
 
 # Publicar en el visor
 
+Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador lanza por API).
+
 1. Permiso explícito del propietario en este chat, con la lista de territorios o escenarios; o autorización de campaña
    vigente (D-52, `docs/autorizaciones/`) cuya ficha diga «publica: sí» y nombre esos territorios. Sin ese «sí», no se publica.
 2. Comprueba que cada territorio tiene una 00 completa (M06 + 04 en success) y anota su `production_run_id`.
