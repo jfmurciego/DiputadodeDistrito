@@ -10,7 +10,7 @@
 - **Pruebas:** `tests/test_t557_licencia_polyform.py` (sha256 y tamaño literales; menciones; sin otra licencia para el código);
   adaptados `test_t325_licencia_terceros` y `test_t127_metadatos_zenodo`, que fijaban el texto de la licencia anterior.
 - **Riesgos / pendiente:** no toca motor, huellas ni checkpoints (no hace falta 00). Pendiente de comprobar fuera de la nube:
-  licencia y contenido de los depósitos de Zenodo; datos CC BY. Pendiente de decidir (objeción D-216): el pie de la web
+  licencia y contenido de los depósitos de Zenodo; datos CC BY. Confirmado por el propietario (28-11): reglas, contratos, visor y web quedan bajo PolyForm por ser código, y PolyForm se aplica desde el 28-11-2026 (del 14 al 28-11 rigió la licencia propia 1.1.0; antes, Apache-2.0). Pendiente de decidir: el pie de la web
   («Todos los derechos reservados»), `LEEME_KIT.md` (aún recomienda Apache-2.0) y `docs/PUBLICACION_ZENODO.md` no se han tocado;
   «reglas y contratos en CC BY 4.0» y «visor y web: derechos reservados» del antiguo apartado 3 se retiran porque son código y quedan
   bajo PolyForm Strict.

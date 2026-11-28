@@ -30,6 +30,13 @@ class LicenciaPolyform(unittest.TestCase):
         py = (R / "paquetes/deslinde/pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('license = {text = "PolyForm-Strict-1.0.0"}', py)
 
+    def test_fechas_de_cada_licencia_en_avisos(self):
+        a = re.sub(r"\s+", " ", (R / "AVISOS_LICENCIA.md").read_text(encoding="utf-8"))
+        for frag in ("Hasta el 14 de noviembre de 2026", "Del 14 al 28 de noviembre de 2026", "Desde el 28 de noviembre de 2026"):
+            self.assertIn(frag, a)
+        self.assertNotIn("a partir del 14 de noviembre de 2026", a)
+        self.assertIn("desde el 28-11-2026", (R / "README.md").read_text(encoding="utf-8"))
+
     def test_ningun_fichero_declara_otra_licencia_para_el_codigo(self):
         prohibidos = re.compile(r"licencia propietaria|sin licencia de uso|\*\*Código\*\*: Apache|license:\s*Apache|"
                                 r"Recomendaci[óo]n:\s*\*\*Apache")

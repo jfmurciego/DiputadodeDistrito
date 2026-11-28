@@ -234,7 +234,7 @@ El visor solo muestra lo registrado en `orchestracion/publicaciones_visor.json`.
 
 Las fuentes oficiales conservan sus propias condiciones de reutilización.
 
-- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 14-11-2026: se puede leer y ejecutar sin fines comerciales (investigación, comprobación); no se puede distribuir ni modificar. Lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Material de terceros y demás avisos: `AVISOS_LICENCIA.md`.
+- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026: se puede leer y ejecutar sin fines comerciales (investigación, comprobación); no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió la licencia propia 1.1.0 (`legacy/licencias/`); lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Material de terceros y demás avisos: `AVISOS_LICENCIA.md`.
 - **Datos** (`datos_abiertos/`): CC BY 4.0, citando «Diputado de Distrito» y el run de procedencia.
 
 ## Cómo citar
