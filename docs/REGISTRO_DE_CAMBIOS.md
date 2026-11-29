@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.665
+Versión: 1.0.667
 Fecha: 2026-11-29
-Alcance: T-530 — Catálogo de procedencia veraz y licencia de cada fuente (E-7, E-8)
+Alcance: T-536 — Enlace por distrito en el visor (D-217, bloque 4)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_t530-catalogo-veraz-licencias.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.664_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-29_t536-enlace-distrito.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.666_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.664_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.667 · [2026-11-29 — T-536 — Enlace por distrito en el visor (D-217, bloque 4)](registro/2026-11-29_t536-enlace-distrito.md)
+- 1.0.666 · [2026-11-29 — T-563 — Plan 1.0.82](registro/2026-11-29_planificador-plan-1-0-82.md)
 - 1.0.665 · [2026-11-29 — T-530 — Catálogo de procedencia veraz y licencia de cada fuente (E-7, E-8)](registro/2026-11-29_t530-catalogo-veraz-licencias.md)
 - 1.0.664 · [2026-11-29 — T-529 — Mapa de almacenamiento con test (E-6 de T-509)](registro/2026-11-29_t529-mapa-almacenamiento.md)
 - 1.0.663 · [2026-11-28 — T-544 — Higiene inmediata del árbol: `.ignore` y guardia de tamaño](registro/2026-11-28_implementador-t544-higiene-arbol.md)
