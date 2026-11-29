@@ -7,7 +7,7 @@ description: Rol de implementador de DDD. Úsala cuando el chat tenga asignada u
 
 1. Lee `CLAUDE.md`, la tarea en `docs/PLAN.md` y las reglas de `.claude/rules/` que cubren los ficheros a tocar.
 2. Rama desde `origin/main`. Si vas a tocar ficheros compartidos (workflows, política, catálogo, `herramientas/`,
-   `modulos/`, `ddd_core/`), avisa al planificador y espera turno.
+   `modulos/`, `ddd_core/`), avisa al Coordinador (que pide el turno al planificador) y espera.
 3. Gobernanza: cada fichero versionado sube VERSIÓN y deja copia en `legacy/` con ANTERIOR. No renombres
    `modulos/0X_*`. No cambies suelo, techo, K ni atomicidad sin decisión del propietario.
 4. Cambios en M04/M05/política/fuente invalidan checkpoints y huellas (`.claude/rules/huellas.md`): dilo en la PR y

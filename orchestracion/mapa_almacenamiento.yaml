@@ -1,0 +1,186 @@
+# Mapa de almacenamiento: dónde vive cada clase de dato (T-529, D-217; hallazgo E-6 de T-509).
+#
+# PROYECTO: Diputado de Distrito
+# VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
+# ANTERIOR: ninguna (fichero nuevo)
+# CAMBIOS: 1.0.0: fichero nuevo; 21 clases con sitio, copias, repetibilidad y regeneración.
+# MOTIVO: las copias únicas se descubrían tarde (T-145, T-302, T-416, T-432, T-435). Lo lee
+#   tests/test_t529_mapa_almacenamiento.py: falla si un `upload-artifact`, un prefijo de R2 escrito por el código o una
+#   clave de los índices y contratos no cae en ninguna clase. Lista (sin fallar) las irrepetibles con menos de dos copias.
+#   El test no lee el bucket: declara lo que el repositorio escribe, no lo que hay dentro.
+#
+# Campos de cada clase:
+#   id            identificador único.
+#   descripcion   qué guarda.
+#   donde         sitios (git, r2:<bucket>, actions, release, zenodo, ordenador-propietario).
+#   copias        número de copias independientes hoy, o null si no consta. Medido el 2026-11-28 (T-509, E).
+#   repetible     si | parcial | no | desconocido. «parcial»: se regenera pero no bit a bit (el motor ha cambiado).
+#   regeneracion  cómo se vuelve a obtener; «ninguna» si no se puede.
+#   artefactos    prefijos del nombre de `upload-artifact` (parte literal antes de `${{`).
+#   prefijos_r2   prefijos de clave de R2 (sin `r2://<bucket>/`).
+#   patrones_r2   expresiones regulares de clave de R2 (claves sin prefijo fijo: `<territorio>/<run>/…`).
+#   transitoria_de  la clase cuyo contenido es una copia pasajera; se cuenta en aquella, no aquí.
+schema: 1
+buckets_r2:
+  ddd-research-archive: privado; fuentes, paquetes P10, estados y auditorías archivadas
+  ddd-web-datos: público; datos que lee la web (solo la vigente)
+  ddd-web-sitio: público; la web sin los datos
+  ddd-web-pruebas: una carpeta por rama, desechable
+  videos: sin nombre en el repositorio (D-175, D-178); ver clase video_presentacion
+clases:
+  # ---- git ----
+  - id: git_arbol_main
+    descripcion: "código, contratos, política, índices, datos/, datos_abiertos/ (sin GeoJSON), composición por run, evidencia"
+    donde: [git]
+    copias: 2
+    repetible: "no"
+    regeneracion: "ninguna; es autoría. Copias: GitHub y clones."
+  - id: git_blobs_registro_visor
+    descripcion: "productos M06 y M08 del registro del visor, subidos por P40 como blobs sin árbol ni referencia (E-1)"
+    donde: [git]
+    copias: 1
+    repetible: "parcial"
+    regeneracion: "relanzar el motor; no sale bit a bit. T-527 los ancla."
+  # ---- R2 archivo privado ----
+  - id: fuentes_oficiales
+    descripcion: "fuentes oficiales preparadas (INE, Interior, Xunta, Castilla-La Mancha) con sha256 en fuentes_r2.json"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "no"
+    regeneracion: "ninguna para lo que ya salió del portal (Castilla-La Mancha 2023, D-203); el ZIP de Interior tiene espejo en Release (clase espejo_interior)."
+    prefijos_r2: ["arc-e/fuentes/", "fuentes/ine/"]
+  - id: fuentes_observatorio
+    descripcion: "625 ficheros del Observatorio (fuente secundaria que contrasta el histórico)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "no"
+    regeneracion: "volver a bajar de origen_url (fuentes_r2.json) si el origen sigue; no comprobado."
+    prefijos_r2: ["arc-e/fuentes/nazioenbehatokia/", "fuentes/nazioenbehatokia/", "fuentes/observatorio_autonomicas/"]
+  - id: paquetes_p10
+    descripcion: "paquetes P10, instantánea del seccionado del INE de ese día; su sha256 está en cada contrato (package_sha256)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "no"
+    regeneracion: "ninguna; sin el paquete el mapa publicado no se repite."
+    prefijos_r2: ["arc-e/paquetes-p10/", "arc-e/entradas-minimas"]
+  - id: archivo_artefactos
+    descripcion: "artefactos de Actions archivados por P71 (<territorio>/<run>/…) y estados nacionales y autonómicos (interno/estados/)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "parcial"
+    regeneracion: "relanzar la 00 del territorio; el motor ha cambiado desde algunos (Deslinde 1.0 a 1.2) y el mapa ya no sale igual."
+    prefijos_r2: ["interno/estados"]
+    patrones_r2: ['^[a-z0-9_]+/\d+/']
+  - id: almacen_m06
+    descripcion: "almacén M06 de T-302 (manifiestos y paquetes de auditoría)"
+    donde: [r2:ddd-research-archive, release]
+    copias: 2
+    repetible: "parcial"
+    regeneracion: "relanzar el run origen; hay copia en las Release almacen-m06-* (9 de 13 en borrador)."
+    prefijos_r2: ["arc-p/m06/", "interno/almacen-m06/"]
+  - id: doble_vuelta
+    descripcion: "informes de la doble vuelta y datos históricos publicados; clave fija sin versión (E-3)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "parcial"
+    regeneracion: "relanzar P75; un P75 posterior pisa la clave (INFORME_SHA256_DISTINTO)."
+    prefijos_r2: ["interno/doble-vuelta/"]
+  - id: competicion
+    descripcion: "resultados de la competición del motor (interno/competicion/)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "si"
+    regeneracion: "relanzar la competición con el motor vigente."
+    prefijos_r2: ["interno/competicion/"]
+  - id: imagenes_distritos
+    descripcion: "WebP de cada distrito (P18 de Wikidata, licencia comprobada en Commons)"
+    donde: [r2:ddd-research-archive, actions]
+    copias: 1
+    repetible: "si"
+    regeneracion: "T-462 (herramienta de imágenes), con red a Wikidata y Commons."
+    artefactos: ["imagenes-distritos-"]
+    prefijos_r2: ["interno/imagenes-distritos"]
+  # ---- web ----
+  - id: web_publicada
+    descripcion: "la web y sus datos (web/actual/, publicado/)"
+    donde: [r2:ddd-web-datos, r2:ddd-web-sitio, git]
+    copias: 2
+    repetible: "si"
+    regeneracion: "P40 desde git y los blobs del registro; solo se sirve la vigente (D-188)."
+    prefijos_r2: ["web/actual/", "publicado/"]
+    artefactos: ["visor-publico-verificado-", "ddd-publication-"]
+  - id: video_presentacion
+    descripcion: "vídeo de presentación (D-175, D-178); bucket sin nombre ni variable en el repositorio"
+    donde: [r2:videos]
+    copias: null
+    repetible: "desconocido"
+    regeneracion: "sin evaluar (E-9)."
+  # ---- Release y Zenodo ----
+  - id: mapas_release_zenodo
+    descripcion: "serie de mapas 1.0.0 (73 ficheros), con SHA256SUMS y LINAJE.json"
+    donde: [release, zenodo]
+    copias: 2
+    repetible: "parcial"
+    regeneracion: "motor vigente; no sale bit a bit."
+  - id: espejo_interior
+    descripcion: "ZIP nacional por mesa de Infoelectoral (release fuente-infoelectoral-02202307); Interior rechaza runners y la sesión cloud"
+    donde: [release]
+    copias: 2
+    repetible: "no"
+    regeneracion: "desde el portal de Interior con el ordenador del propietario."
+    artefactos: ["espejo-fuente-"]
+  - id: fuentes_solo_ordenador
+    descripcion: "diez piezas de fuentes aún solo en el ordenador del propietario o sin bajar (T-356)"
+    donde: [ordenador-propietario]
+    copias: 1
+    repetible: "no"
+    regeneracion: "ninguna hasta subirlas a R2."
+  # ---- Artefactos de Actions (plazo de 1 a 90 días; P71 archiva en R2) ----
+  - id: actions_paquetes_fuente
+    descripcion: "paquetes de fuentes y snapshots oficiales que pasan por Actions antes de llegar a R2"
+    donde: [actions]
+    copias: 1
+    repetible: "no"
+    regeneracion: "la copia que cuenta es paquetes_p10 o fuentes_oficiales."
+    transitoria_de: paquetes_p10
+    artefactos: ["ddd-source-package-", "p70-paquete-p10-", "ddd-fuentes-", "ddd-electoral-package-", "ddd-electoral-official-snapshot-", "ddd-official-inputs-"]
+  - id: actions_estados_etapa
+    descripcion: "estados por etapa de la 00, checkpoints y unidades internas"
+    donde: [actions]
+    copias: 1
+    repetible: "parcial"
+    regeneracion: "relanzar la etapa; la copia duradera es archivo_artefactos (P71)."
+    artefactos: ["ddd-state-", "ddd-pre-m04-persistence-", "ddd-checkpoint-selection-", "ddd-electoral-official-checkpoint-",
+      "ddd-internal-units-", "ddd-historico-", "ddd-decision-", "ddd-cadena-", "ddd-estado-operativo-", "ddd-puerta-",
+      "Aplicar decisión electoral"]
+  - id: actions_auditorias
+    descripcion: "auditorías, diagnósticos e informes de aplicación de cada run"
+    donde: [actions]
+    copias: 1
+    repetible: "si"
+    regeneracion: "relanzar el run; copia archivada en archivo_artefactos."
+    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-",
+      "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-gerrychain50-diagnostic-",
+      "ddd-electoral-application-report-", "ddd-source-diagnostics-", "validaciones-contratos-"]
+  - id: actions_planes_manifiestos
+    descripcion: "planes y manifiestos de campaña y de ejecución completa"
+    donde: [actions]
+    copias: 1
+    repetible: "si"
+    regeneracion: "se calculan de nuevo con la herramienta de plan."
+    artefactos: ["ddd-full-run-plan-", "ddd-full-run-manifest-", "ddd-campaign-manifest-", "ddd-campaign-summary-",
+      "ddd-campaign-territory-", "ddd-current-legislature-plan-", "p50-plan", "p50-lote-prueba"]
+  - id: actions_inventarios
+    descripcion: "inventarios y informes de P74, de poda y de P75"
+    donde: [actions]
+    copias: 1
+    repetible: "si"
+    regeneracion: "volver a ejecutar el inventario (solo lectura)."
+    artefactos: ["p74-inventario-", "p74-duplicados-", "poda-r2-informe-", "p75-informe-"]
+  - id: actions_ci_y_pruebas
+    descripcion: "resultados de CI, baterías del motor, documentación y evidencia N08"
+    donde: [actions]
+    copias: 1
+    repetible: "si"
+    regeneracion: "relanzar la CI o la batería."
+    artefactos: ["ci-unittest-", "bateria-motor-", "bateria-motor2-", "ddd-documentacion-", "n08-cinco-provincias-cusec-original"]

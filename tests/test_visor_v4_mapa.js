@@ -60,3 +60,7 @@ assert.strictEqual(DV.claseBloque("Derecha nacional"), "pat"); assert.strictEqua
 assert.strictEqual(DV.claseBloque("Izquierdas"), "izq"); assert.strictEqual(DV.claseBloque("Nacionalistas"), "nac");
 assert.strictEqual(DV.nombreBloque("Patriotas"), "Derecha nacional"); assert.strictEqual(DV.nombreBloque("Derecha nacional"), "Derecha nacional");
 console.log("OK visor v4 mapa");
+// T-536: enlace por distrito (literales escritos a mano).
+assert.deepStrictEqual(DV.leerDistrito("?t=nac28&d=7&regla=dos"), { t: "nac28", d: 7 });
+assert.strictEqual(DV.leerDistrito("?t=nac28"), null); assert.strictEqual(DV.leerDistrito("?t=nac99x&d=7"), null);
+assert.strictEqual(DV.leerDistrito("?t=nac28&d=0"), null); assert.strictEqual(DV.leerDistrito("?t=nac28&d=%E0%A4%A"), null); assert.strictEqual(DV.leerDistrito(""), null);

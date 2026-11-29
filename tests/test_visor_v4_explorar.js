@@ -1,7 +1,7 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de interacción del Explorar de la V4 (T-423)
- * VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_explorar_v1.1.0_20261124.js
- * CAMBIOS: 1.2.0 (T-501): `flush` espera a que no haya fetch ni sha256 pendientes (10 vueltas seguidas, tope 15 s) en vez de 60 vueltas fijas, que a veces no bastaban. 1.1.0 (T-456): sin aviso ni leyenda «sin valor oficial». 1.0.0: el Explorar de la V4 (visor/v4/mapa/explorar.js, copia de la V3 + capa «Doble vuelta») con un navegador simulado,
+ * VERSIÓN: 1.3.0 · FECHA: 2026-11-29 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_explorar_v1.2.0_20261126.js
+ * CAMBIOS: 1.3.0 (T-536): enlace por distrito: con `DDD_ENLACE` (cadena de búsqueda) el arranque se prueba con esa dirección; al final se lanzan tres arranques: `?t=nac28&d=7&regla=dos` abre ese distrito, y un territorio o un distrito inexistente abren la vista general. 1.2.0 (T-501): `flush` espera a que no haya fetch ni sha256 pendientes (10 vueltas seguidas, tope 15 s) en vez de 60 vueltas fijas, que a veces no bastaban. 1.1.0 (T-456): sin aviso ni leyenda «sin valor oficial». 1.0.0: el Explorar de la V4 (visor/v4/mapa/explorar.js, copia de la V3 + capa «Doble vuelta») con un navegador simulado,
  *   la cartografía real de provincias y comunidades, el índice real de los 52 nac (datos_abiertos/INDEX.json) y CSV de doble vuelta
  *   sintéticos con su sha256. Esperados: literales (bloques y reglas escritos a mano), no recalculados con el código del visor. */
 "use strict";
@@ -92,7 +92,7 @@ const ab = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
 // (T-501: antes eran 60 vueltas fijas y a veces no bastaban con la carga de la verificación de huellas).
 let pendiente = 0;
 const contar = p => { pendiente++; return Promise.resolve(p).finally(() => { pendiente--; }); };
-const sandbox = { document: doc, maplibregl: libre, console, location: { search: "" }, history: { replaceState() {} }, TextDecoder, crypto: { subtle: { digest: (a, b) => contar(crypto.webcrypto.subtle.digest(a, b)) } },
+const sandbox = { document: doc, maplibregl: libre, console, location: { search: process.env.DDD_ENLACE || "" }, history: { replaceState() {} }, TextDecoder, crypto: { subtle: { digest: (a, b) => contar(crypto.webcrypto.subtle.digest(a, b)) } },
   getComputedStyle: () => ({ getPropertyValue: () => "" }),
   fetch: key => contar((async () => {
     if (Object.hasOwn(bin, key)) return { ok: true, status: 200, arrayBuffer: async () => ab(bin[key]) };
@@ -110,6 +110,17 @@ const flush = async () => { const t0 = Date.now(); for (let quietas = 0; quietas
   await flush();
   const t = sandbox.__T__;
   assert.equal(doc.body.dataset.ready, "1", "el mapa debe arrancar");
+  if (process.env.DDD_ENLACE) { // arranque con enlace (T-536): solo se comprueba lo abierto
+    const abre = process.env.DDD_ENLACE.includes("nac28&d=7");
+    if (abre) {
+      eq([t.S.province, t.S.unit.kind, t.S.unit.properties.distrito, t.S.regla, t.S.level, t.S.selected], ["28", "distrito", 7, "dos", "distrito", 7]);
+      assert.equal(popups.length, 1, "abre la ventana del distrito"); assert.match(popups[0].html, /Madrid|Distrito 7|7/);
+      eq(map.layers.get("dist-sel").filter.slice(0, 2), ["all", ["==", ["get", "distrito"], 7]]);
+    } else {
+      eq([t.S.province, t.S.unit.kind, popups.length], [null, "pais", 0]); // vista general, sin error
+    }
+    return;
+  }
   // 1. Por defecto: capa «Doble vuelta», regla «Tres bloques», Congreso, mayoritario, electoral, 2023.
   eq([t.S.layer, t.S.regla, t.S.scope, t.S.system, t.S.view, t.S.election], ["doblevuelta", "tres", "nacional", "mayoritario", "electoral", "202307"]);
   assert.equal(element("regla-ayuda").textContent, "Izquierdas, Nacionalistas y Derecha nacional se presentan cada uno como una sola candidatura.");
@@ -180,5 +191,10 @@ const flush = async () => { const t0 = Date.now(); for (let quietas = 0; quietas
   element("layer").value = "doblevuelta"; element("layer").onchange({ target: element("layer") }); await flush();
   assert.match(t.DVD.fallos.get(clave28), /no coincide/);
   assert.ok(map.getSource("distritos").data.features.every(f => f.properties.dv_tres === "nodato"));
-  console.log("OK visor v4 explorar (52 nac, cuatro reglas, ficha, ventana del distrito y fallo cerrado)");
+  // 9. Enlace por distrito (T-536): tres arranques nuevos con su dirección; los inexistentes no dan error y dejan la vista general.
+  for (const [dir, salida] of [["?t=nac28&d=7&regla=dos", 0], ["?t=nac99&d=7&regla=dos", 0], ["?t=nac28&d=999", 0]]) {
+    const r = require("node:child_process").spawnSync(process.execPath, [__filename], { env: { ...process.env, DDD_ENLACE: dir }, encoding: "utf8" });
+    assert.equal(r.status, salida, dir + ": " + r.stderr);
+  }
+  console.log("OK visor v4 explorar (52 nac, cuatro reglas, ficha, ventana del distrito, enlace por distrito y fallo cerrado)");
 })().catch(e => { console.error(e); process.exitCode = 1; });
