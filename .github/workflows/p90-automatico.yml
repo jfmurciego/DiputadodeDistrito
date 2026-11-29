@@ -1,10 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.5.4
+# VERSIÓN: 1.5.5
 # NOMBRE DE VERSIÓN: P90 Automático — CI, IA de cierre de campaña, métricas y medición de la web en un solo workflow
-# FECHA: 2026-11-26
+# FECHA: 2026-11-29
 # ESTADO: candidato
-# ANTERIOR: legacy/workflows/p90-automatico_v1.5.3_20261126.yml
+# ANTERIOR: legacy/workflows/p90-automatico_v1.5.4_20261126.yml
+# CAMBIOS 1.5.5: T-556 (como T-510 en P40 1.8.0): los jobs `publicar_web`, `pruebas_web` y `limpiar_pruebas` declaran `environment: publicacion`,
+#   donde el propietario puso R2_SITIO_*, R2_WEB_* y sus buckets; sin entorno no los recibían. El resto, idéntico.
+# ANTERIOR (1.5.4): legacy/workflows/p90-automatico_v1.5.3_20261126.yml
 # CAMBIOS 1.5.4: T-505 (D-211): el job `guardian` de las PR añade el paso «sin Co-authored-by ni Claude-Session» (`comprobar_guardian_main.py coautores`, base..head). El resto, idéntico.
 # ANTERIOR (1.5.3): legacy/workflows/p90-automatico_v1.5.2_20261124.yml
 # CAMBIOS 1.5.3: T-457 (orden del propietario, 24-11): el pie del comentario del forense deja de nombrar el modelo: «_Forense automático (solo lectura; …)» (antes «(Sonnet, solo lectura; …)»). El resto, idéntico.
@@ -994,6 +997,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    environment: publicacion  # T-556: aquí viven R2_SITIO_*/R2_WEB_* (como P40 `subir_r2`, T-510)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -1037,6 +1041,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    environment: publicacion  # T-556: aquí viven R2_SITIO_*/R2_WEB_* (como P40 `subir_r2`, T-510)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -1073,6 +1078,7 @@ jobs:
       queue: max
     permissions:
       contents: read
+    environment: publicacion  # T-556: aquí viven R2_SITIO_*/R2_WEB_* (como P40 `subir_r2`, T-510)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
