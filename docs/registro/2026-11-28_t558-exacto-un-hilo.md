@@ -9,3 +9,7 @@
 - **Cambio:** solo el estudio (parches, guion, comparación y resultados). El motor de `main` no cambia; recomendación y
   criterio de aceptación en el informe, no implementados.
 - **Pruebas:** `bash docs/ESTUDIOS/T558_EXACTO_UN_HILO/repetir.sh` (unos 46 min). Nada lanzado ni publicado.
+- **Segunda parte** (los 12 de T-507 que faltaban, en reposo y con carga, más una referencia con 4 hilos): todo se
+  repite (24 de 24; 50 de 50 en los 20). El mapa frente a T-507 cambia en nac18 (Granada: gana el exacto, 1 partida
+  menos y −64,3 km); nac06, nac17, nac31 y nac45 siguen sin solución en la primera etapa. Máximo 241 s. `repetir.sh`
+  1.2.0 (tope de 10 min) y `comparar.py` 1.1.0 (columna `mapa_T507`).

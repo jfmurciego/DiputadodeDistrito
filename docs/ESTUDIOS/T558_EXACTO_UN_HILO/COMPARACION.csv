@@ -1,19 +1,43 @@
-territorio,variante,ejecuciones,composiciones,huellas_resultado,etapas_con_cota,ganador,clave_d8,exacto,etapa_abierta,reloj_medio_s,frente_T507,composicion
-nac12,hilos4_T519,4,1,2,2,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO/OPTIMO,desvio FEASIBLE / todas cierran,157,iguala,ed1d920c3e48
-nac15,hilos4_T519,4,1,1,4,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,149,iguala,c39a0bbc8ec9
-nac20,hilos4_T519,4,1,1,2,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,desvio UNKNOWN,174,iguala,6f9aa9fff709
-nac41,hilos4_T519,4,1,1,4,exacto,0 · 0.0550 · 6 · 785.968 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,182,iguala,0bba8f52830d
-nac43,hilos4_T519,4,2,2,4,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410 | 0 · 0.0610 · 6 · 467.184 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE / frontera_mm UNKNOWN,239,mejora / iguala,61c7a48fa08f/847f87edf182
-nac09,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,110,—,f73e5f603973
-nac26,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,50,—,d8277edecbd2
-nac47,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,66,—,54a3fcfb1cf6
-nac09,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,200,—,f73e5f603973
-nac12,hilos1,4,1,1,1,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO,desvio FEASIBLE,182,iguala,ed1d920c3e48
-nac15,hilos1,4,1,1,1,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,185,iguala,c39a0bbc8ec9
-nac20,hilos1,4,1,1,1,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,frontera_mm FEASIBLE,128,iguala,6f9aa9fff709
-nac26,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,37,—,d8277edecbd2
-nac41,hilos1,4,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,270,empeora,0ce585a3d014
-nac43,hilos1,4,1,1,1,exacto,0 · 0.0610 · 6 · 452.892 · 0.1410,MEJOR_VALIDO,partidas FEASIBLE,183,mejora,9d20d1f3b3cd
-nac47,hilos1,2,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,84,—,54a3fcfb1cf6
-nac41,hilos1_t120,2,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,432,empeora,0ce585a3d014
-nac43,hilos1_t120,2,1,1,1,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE,583,mejora,847f87edf182
+territorio,variante,ejecuciones,composiciones,huellas_resultado,etapas_con_cota,ganador,clave_d8,exacto,etapa_abierta,reloj_medio_s,frente_T507,mapa_T507,composicion
+nac12,hilos4_T519,4,1,2,2,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO/OPTIMO,desvio FEASIBLE / todas cierran,157,iguala,mismo,ed1d920c3e48
+nac15,hilos4_T519,4,1,1,4,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,149,iguala,mismo,c39a0bbc8ec9
+nac20,hilos4_T519,4,1,1,2,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,desvio UNKNOWN,174,iguala,mismo,6f9aa9fff709
+nac41,hilos4_T519,4,1,1,4,exacto,0 · 0.0550 · 6 · 785.968 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,182,iguala,mismo,0bba8f52830d
+nac43,hilos4_T519,4,2,2,4,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410 | 0 · 0.0610 · 6 · 467.184 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE / frontera_mm UNKNOWN,239,mejora / iguala,mismo/otro,61c7a48fa08f/847f87edf182
+nac09,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,110,—,—,f73e5f603973
+nac26,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,50,—,—,d8277edecbd2
+nac47,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,66,—,—,54a3fcfb1cf6
+nac09,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,200,—,—,f73e5f603973
+nac12,hilos1,4,1,1,1,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO,desvio FEASIBLE,182,iguala,mismo,ed1d920c3e48
+nac15,hilos1,4,1,1,1,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,185,iguala,mismo,c39a0bbc8ec9
+nac20,hilos1,4,1,1,1,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,frontera_mm FEASIBLE,128,iguala,mismo,6f9aa9fff709
+nac26,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,37,—,—,d8277edecbd2
+nac41,hilos1,4,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,270,empeora,otro,0ce585a3d014
+nac43,hilos1,4,1,1,1,exacto,0 · 0.0610 · 6 · 452.892 · 0.1410,MEJOR_VALIDO,partidas FEASIBLE,183,mejora,otro,9d20d1f3b3cd
+nac47,hilos1,2,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,84,—,—,54a3fcfb1cf6
+nac41,hilos1_t120,2,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,432,empeora,otro,0ce585a3d014
+nac43,hilos1_t120,2,1,1,1,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE,583,mejora,otro,847f87edf182
+aut18,hilos1_parte2,2,1,1,1,canonico,12 · 0.0359 · 1 · 36.833 · 0.2953,OPTIMO,todas cierran,238,iguala,mismo,14b86d4cc27f
+aut19,hilos1_parte2,2,1,1,1,ponderado-s524912015,6 · 0.4200 · 1 · 38.519 · 0.7499,OPTIMO,todas cierran,61,iguala,mismo,f30f6e2b6a47
+nac04,hilos1_parte2,2,1,1,1,exacto,0 · 0.0000 · 4 · 363.858 · 0.0731,OPTIMO,todas cierran,116,iguala,mismo,946f5ff273ca
+nac06,hilos1_parte2,2,1,1,1,ponderado-s1701933260,0 · 0.0000 · 6 · 635.808 · 0.0790,SIN_SOLUCION,fuera UNKNOWN,110,iguala,mismo,d3a663bf4957
+nac14,hilos1_parte2,2,1,1,1,exacto,0 · 0.0000 · 5 · 621.221 · 0.0714,OPTIMO,todas cierran,62,iguala,mismo,a5ff15187be4
+nac17,hilos1_parte2,2,1,1,1,vigente,0 · 0.0000 · 7 · 434.135 · 0.0665,SIN_SOLUCION,fuera UNKNOWN,109,iguala,mismo,b2e9821f5406
+nac18,hilos1_parte2,2,1,1,1,exacto,0 · 0.0000 · 5 · 400.045 · 0.0735,MEJOR_VALIDO,frontera_mm FEASIBLE,240,mejora,otro,4459fabdf539
+nac23,hilos1_parte2,2,1,1,1,exacto,0 · 0.0000 · 5 · 524.227 · 0.0751,OPTIMO,todas cierran,118,iguala,mismo,aa9211552549
+nac31,hilos1_parte2,2,1,1,1,vigente,0 · 0.0000 · 5 · 290.222 · 0.0793,SIN_SOLUCION,fuera UNKNOWN,148,iguala,mismo,feaa0f02abe9
+nac33,hilos1_parte2,2,1,1,1,exacto,0 · 0.0549 · 5 · 385.381 · 0.1349,OPTIMO,todas cierran,45,iguala,mismo,ccd96e483de4
+nac39,hilos1_parte2,2,1,1,1,exacto,0 · 0.0000 · 4 · 139.503 · 0.0786,OPTIMO,todas cierran,141,iguala,mismo,cb3f782af3d7
+nac45,hilos1_parte2,2,1,1,1,vigente,0 · 0.0000 · 7 · 584.432 · 0.0658,SIN_SOLUCION,fuera UNKNOWN,110,iguala,mismo,dfb35a3b9490
+aut18,hilos4_parte2,1,1,1,1,canonico,12 · 0.0359 · 1 · 36.833 · 0.2953,OPTIMO,todas cierran,235,iguala,mismo,14b86d4cc27f
+aut19,hilos4_parte2,1,1,1,1,ponderado-s524912015,6 · 0.4200 · 1 · 38.519 · 0.7499,OPTIMO,todas cierran,60,iguala,mismo,f30f6e2b6a47
+nac04,hilos4_parte2,1,1,1,1,exacto,0 · 0.0000 · 4 · 363.858 · 0.0731,OPTIMO,todas cierran,71,iguala,mismo,946f5ff273ca
+nac06,hilos4_parte2,1,1,1,1,ponderado-s1701933260,0 · 0.0000 · 6 · 635.808 · 0.0790,MEJOR_VALIDO,exceso_8 UNKNOWN,94,iguala,mismo,d3a663bf4957
+nac14,hilos4_parte2,1,1,1,1,exacto,0 · 0.0000 · 5 · 621.221 · 0.0714,OPTIMO,todas cierran,50,iguala,mismo,a5ff15187be4
+nac17,hilos4_parte2,1,1,1,1,vigente,0 · 0.0000 · 7 · 434.135 · 0.0665,SIN_SOLUCION,fuera UNKNOWN,70,iguala,mismo,b2e9821f5406
+nac18,hilos4_parte2,1,1,1,1,ponderado-s401416052,0 · 0.0000 · 6 · 464.298 · 0.0517,SIN_SOLUCION,fuera UNKNOWN,63,iguala,mismo,f78c2704ddaf
+nac23,hilos4_parte2,1,1,1,1,exacto,0 · 0.0000 · 5 · 524.227 · 0.0751,OPTIMO,todas cierran,71,iguala,mismo,aa9211552549
+nac31,hilos4_parte2,1,1,1,1,vigente,0 · 0.0000 · 5 · 290.222 · 0.0793,SIN_SOLUCION,fuera UNKNOWN,100,iguala,mismo,feaa0f02abe9
+nac33,hilos4_parte2,1,1,1,1,exacto,0 · 0.0549 · 5 · 385.381 · 0.1349,OPTIMO,todas cierran,50,iguala,mismo,ccd96e483de4
+nac39,hilos4_parte2,1,1,1,1,vigente,0 · 0.0000 · 4 · 147.337 · 0.0670,SIN_SOLUCION,fuera UNKNOWN,45,empeora,otro,8f46e30cc960
+nac45,hilos4_parte2,1,1,1,1,vigente,0 · 0.0000 · 7 · 584.432 · 0.0658,SIN_SOLUCION,fuera UNKNOWN,68,iguala,mismo,dfb35a3b9490
