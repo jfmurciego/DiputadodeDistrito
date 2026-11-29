@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.669
+Versión: 1.0.672
 Fecha: 2026-11-29
-Alcance: T-476 — Datos abiertos 2: votos por partido y distrito, doble vuelta y composición (sin publicar)
+Alcance: T-561 — Diseño: el exacto de Deslinde con un solo hilo
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-28_t476-datos-abiertos-2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.668_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-29_t561-diseno-hilos1.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.671_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.668_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.672 · [2026-11-29 — T-561 — Diseño: el exacto de Deslinde con un solo hilo](registro/2026-11-29_t561-diseno-hilos1.md)
+- 1.0.671 · [2026-11-29 — T-527 — Espejo anclado de los productos del registro del visor](registro/2026-11-29_t527-espejo-registro.md)
+- 1.0.670 · [2026-11-29 — T-528 — Diseño: segunda copia, bloqueo de borrado y simulacro de restauración](registro/2026-11-29_docs-t528-segunda-copia-r2.md)
 - 1.0.669 · [2026-11-28 — T-476 — Datos abiertos 2: votos por partido y distrito, doble vuelta y composición (sin publicar)](registro/2026-11-28_t476-datos-abiertos-2.md)
 - 1.0.668 · [2026-11-28 — T-478 — Indicadores por elección y sistema, 2011-2023](registro/2026-11-28_t478-indicadores.md)
 - 1.0.667 · [2026-11-29 — T-536 — Enlace por distrito en el visor (D-217, bloque 4)](registro/2026-11-29_t536-enlace-distrito.md)
