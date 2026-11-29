@@ -5,7 +5,7 @@ description: Procedimiento para lanzar la 00, «P00 Campaña» desde el corte 5.
 
 # Lanzar una 00
 
-Requisitos previos (si falta uno, no se lanza):
+Requisitos previos (si falta uno, no se lanza). Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador lanza por API).
 - Permiso explícito del propietario en este chat para este territorio o lote, o una autorización de campaña vigente (D-52,
   `docs/autorizaciones/`) que incluya este territorio, modo y `publish_result`, con topes sin agotar. Anota el lanzamiento en su fichero.
 - Ningún run de ese territorio en curso (incluidos los encadenados de `github-actions[bot]`).

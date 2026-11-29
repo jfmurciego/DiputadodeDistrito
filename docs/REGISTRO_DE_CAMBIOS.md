@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.648
-Fecha: 2026-11-26
-Alcance: T-503 — Deslinde 1.2: exacto por tamaño y huella sin cotas abiertas
+Versión: 1.0.667
+Fecha: 2026-11-29
+Alcance: T-536 — Enlace por distrito en el visor (D-217, bloque 4)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-26_claude-t503-exacto-tamano.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.647_registro_20261126.md
+Cambios/motivo: entrada docs/registro/2026-11-29_t536-enlace-distrito.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.666_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,25 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.647_registro_20261126.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.667 · [2026-11-29 — T-536 — Enlace por distrito en el visor (D-217, bloque 4)](registro/2026-11-29_t536-enlace-distrito.md)
+- 1.0.666 · [2026-11-29 — T-563 — Plan 1.0.82](registro/2026-11-29_planificador-plan-1-0-82.md)
+- 1.0.665 · [2026-11-29 — T-530 — Catálogo de procedencia veraz y licencia de cada fuente (E-7, E-8)](registro/2026-11-29_t530-catalogo-veraz-licencias.md)
+- 1.0.664 · [2026-11-29 — T-529 — Mapa de almacenamiento con test (E-6 de T-509)](registro/2026-11-29_t529-mapa-almacenamiento.md)
+- 1.0.663 · [2026-11-28 — T-544 — Higiene inmediata del árbol: `.ignore` y guardia de tamaño](registro/2026-11-28_implementador-t544-higiene-arbol.md)
+- 1.0.662 · [2026-11-28 — T-537 — Mapa: un corte de red ya no dice «sin distrito certificado» y el peso tiene techo en la CI](registro/2026-11-28_implementador-t537-errores-pasajeros-peso.md)
+- 1.0.661 · [2026-11-28 — T-515 — Una sola regla por asunto entre skills y CLAUDE.md](registro/2026-11-28_claude-t-515-coherencia.md)
+- 1.0.660 · [2026-11-28 — T-559 — Diseño de la mejora local exacta dentro de la competición](registro/2026-11-28_t559-diseno-mejora-local.md)
+- 1.0.659 · [2026-11-28 — T-501b — `flush` de la prueba de puntos espera a los fetch pendientes](registro/2026-11-28_t-501b-flush-puntos.md)
+- 1.0.658 · [2026-11-28 — T-557 — Licencia del código: PolyForm Strict 1.0.0 (D-218)](registro/2026-11-28_t557-licencia-polyform.md)
+- 1.0.657 · [2026-11-28 — T-560 — Plan 1.0.81](registro/2026-11-28_planificador-plan-1-0-81.md)
+- 1.0.656 · [2026-11-27 — T-473 — Página de opciones de licencia del código](registro/2026-11-27_t473-licencia-opciones.md)
+- 1.0.655 · [2026-11-28 — T-510 — P40: la subida a R2 de la web, en un job con el entorno `publicacion` (solución B)](registro/2026-11-28_t510-p40-r2-job-publicacion.md)
+- 1.0.654 · [2026-11-28 — T-511 — Presupuesto de la ventana de 5 horas (D-217)](registro/2026-11-28_implementador-t511-presupuesto-ventana.md)
+- 1.0.653 · [2026-11-28 — T-512 — Libro de costes por guion (`libro_costes.py` y `libro.jsonl`)](registro/2026-11-28_implementador-t-512-libro-costes.md)
+- 1.0.652 · [2026-11-28 — T-555 — Plan 1.0.80 y traspaso del Planificador](registro/2026-11-28_planificador-plan-1-0-80.md)
+- 1.0.651 · [2026-11-26 — T-508 — Imágenes de distritos: progreso, reanudación y plazo (arreglo de T-462)](registro/2026-11-26_t508-imagenes-reanudable.md)
+- 1.0.650 · [2026-11-26 — T-507 — El exacto con K ≥ 5: medición en local](registro/2026-11-26_claude-t507-medir-exacto-k5.md)
+- 1.0.649 · [2026-11-28 — Coordinador — Traspaso (D-160) y lecciones del 26-27/11](registro/2026-11-28_coordinador-traspaso.md)
 - 1.0.648 · [2026-11-26 — T-503 — Deslinde 1.2: exacto por tamaño y huella sin cotas abiertas](registro/2026-11-26_claude-t503-exacto-tamano.md)
 - 1.0.647 · [2026-11-26 — T-505 — Squash sin «Co-authored-by» y guarda en el guardián](registro/2026-11-26_t505-squash-sin-coautor.md)
 - 1.0.646 · [2026-11-26 — T-506 — Fotos de provincia de vuelta en el panel de Explorar, sin créditos](registro/2026-11-26_t506-fotos-provincia.md)

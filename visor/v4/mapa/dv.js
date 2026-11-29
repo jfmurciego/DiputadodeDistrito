@@ -113,6 +113,12 @@
     return { territorio: p.territorio || "", regla: ok ? p.regla : "tres" };
   }
 
+  /* T-536: enlace a un distrito, ?t=nac28&d=7(&regla=dos). Devuelve {t, d} o null si falta alguno o no tiene la forma de un territorio nacional y un número de distrito. */
+  function leerDistrito(search) {
+    var p = {}; String(search).replace(/^\?/, "").split("&").forEach(function (kv) { if (kv) { var a = kv.split("="); try { p[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ""); } catch (e) { /* codificación rota: se ignora */ } } });
+    return /^nac\d{2}$/.test(p.t || "") && /^[1-9]\d{0,3}$/.test(p.d || "") ? { t: p.t, d: +p.d } : null;
+  }
+
   /* Índice publicado (datos/INDEX.json, T-409 #927). Devuelve {territorios:[{id,nombre,distritos,resultados,detalle,geometria}], aviso}
      y rechaza esquemas desconocidos, rutas con «..», absolutas o externas y huellas que no sean sha256 hexadecimal. */
   function leerIndice(json) {
@@ -158,6 +164,6 @@
   /* Color por bloque: clase CSS de cada candidatura ganadora. */
   function claseBloque(b) { return { Izquierdas: "izq", Nacionalistas: "nac", "Derecha nacional": "pat", Patriotas: "pat" }[b] || "sin"; }
 
-  var API = { entrada: entrada, motivoSin: motivoSin, leerIndice: leerIndice, comparacion: comparacion, REGLAS: REGLAS, parseCSV: parseCSV, cargar: cargar, ficha: ficha, leerEnlace: leerEnlace, claseBloque: claseBloque, nombreBloque: nombreBloque, transferencias: transferencias, candidaturas: candidaturas };
+  var API = { entrada: entrada, motivoSin: motivoSin, leerIndice: leerIndice, comparacion: comparacion, REGLAS: REGLAS, parseCSV: parseCSV, cargar: cargar, ficha: ficha, leerEnlace: leerEnlace, leerDistrito: leerDistrito, claseBloque: claseBloque, nombreBloque: nombreBloque, transferencias: transferencias, candidaturas: candidaturas };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.DV = API;
 })(typeof window !== "undefined" ? window : this);

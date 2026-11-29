@@ -13,6 +13,6 @@
   "orchestracion/fuente_nazioenbehatokia.json": "b22ff749d3ba9570b9c1000e1d146ee963ab990f0c624388c41ddca803cbc5b3",
   "configuracion/contratos_infoelectoral.yaml": "c1086cc9431ad54c67ff9bc2960fa3d1732c63a1756014ea125c3267deee312b",
   "paquetes/deslinde/pyproject.toml": "d9cc9a789c8373ae8d3da0e5c09f4f5febd2d3efe88b4a8b0d63543fff9307e0",
-  "orchestracion/catalogo_procedencia.json": "5323102807a4d79da75c7b4555abcfa502ada9b045e6a25987107666551d70cf"
+  "orchestracion/catalogo_procedencia.json": "c73deeb49b7620fd9abd7f0d7c2def8b38ced497228c8cd61391c54f8de1605b"
  }
 }

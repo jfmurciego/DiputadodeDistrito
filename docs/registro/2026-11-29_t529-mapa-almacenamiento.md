@@ -1,0 +1,6 @@
+## 2026-11-29 — T-529 — Mapa de almacenamiento con test (E-6 de T-509)
+
+- Causa: nadie había declarado dónde vive cada clase de dato; las copias únicas se descubrían tarde (T-145, T-302, T-416, T-432, T-435).
+- Cambio: `orchestracion/mapa_almacenamiento.yaml` (21 clases: sitio, copias, repetible, regeneración, prefijos de `upload-artifact` y de R2) y `tests/test_t529_mapa_almacenamiento.py`. El test falla si un `upload-artifact`, un prefijo de R2 escrito por el código (`herramientas/`, `ddd_core/`, workflows) o una clave de los índices (`archivo_r2`, `fuentes_r2`, `almacen_m06_r2`) y de los contratos no tiene clase. Lista, sin fallar, las irrepetibles con menos de dos copias (hoy: fuentes oficiales, Observatorio, paquetes P10, vídeo y fuentes solo en el ordenador). No lee el bucket.
+- Pendiente: el fallo duro y la poda condicionada entran cuando cierre T-528. Primer hallazgo del propio detector: `ddd-electoral-package-` (P10) no estaba en la lista que se iba a declarar.
+- Pruebas: `tests.test_t529_mapa_almacenamiento` (6, en verde), `comprobar_guardian_main.py todo`, `GovernanceHeaders` y `test_t220_renombrado`. Sin cambios de motor, workflows ni huellas; no se lanza ni publica nada.
