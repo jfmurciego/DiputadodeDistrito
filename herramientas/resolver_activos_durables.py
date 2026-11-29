@@ -1,11 +1,17 @@
 """Resolver de activos durables M06/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
-NOMBRE DE VERSIÓN: Recibos M06/M08/electoral con id canónico exacto
-FECHA: 2026-11-15
+VERSIÓN: 1.4.0
+NOMBRE DE VERSIÓN: recibo electoral de otra elección = no reutilizable
+FECHA: 2026-11-29
 ESTADO: candidato
 QUÉ HACE: valida activos territoriales/electorales y sus manifiestos de productor.
+CAMBIOS 1.4.0: T-568 (D-225 opción A): un recibo electoral cuyo election_id es otro que el del registro (2023 con el registro en
+  2026-11-29) se descarta (rejected_electoral_source, reason ELECCION_DISTINTA, reusable=false), y con él el M08, en vez de bloquear
+  con DURABLE_ASSET_IDENTITY_INVALID (que la 00 convertía en SOURCE_GAP); la 00 prepara de nuevo la fuente electoral. Un election_id
+  vacío sigue bloqueando.
+MOTIVO 1.4.0: con la vigente del Congreso en 2026, la 00 de las 52 provincias daba SOURCE_GAP en vez de preparar la elección nueva.
+ANTERIOR (1.4.0): legacy/herramientas/resolver_activos_durables_v1.3.0_20261129.py
 CAMBIOS 1.3.0: T-349 (D-102): el recibo de M06, M08 y fuente electoral exige territory_id igual al canónico; con id viejo el M08 y el recibo electoral se descartan (rejected_electoral_product/rejected_electoral_source) y se preparan de nuevo; el M06 bloquea con DURABLE_ASSET_ID_NO_CANONICO.
 CAMBIOS 1.2.0: T-166, si la fase 04 del manifiesto no enlaza el M08 del catálogo (04 en failure, digest vacío) o no es
   una fase productora válida, el M08 se rechaza (rejected_electoral_product, reusable=false) y la 00 lo reincorpora, solo si la 04 estaba en
@@ -535,8 +541,15 @@ def validate_durable_assets(
             rejected_electoral_source = {"reason": str(exc), "reusable": False}
         if electoral_source is not None:
             election_id = str(electoral_source.get("election_id") or "")
-            if not election_id or (expected_election_id and election_id != expected_election_id):
+            if not election_id:
                 _block("DURABLE_ASSET_IDENTITY_INVALID", "electoral_source: election_id no coincide con el registro vigente")
+            if expected_election_id and election_id != expected_election_id:
+                # T-568: recibo de otra elección (p. ej. 2023 con el registro en 2026): se prepara de nuevo, y con él el M08.
+                rejected_electoral_source = {
+                    "reason": f"ELECCION_DISTINTA: {election_id} != {expected_election_id}",
+                    "reusable": False,
+                }
+                electoral_source = None
 
     electoral_product = None
     rejected_electoral_product = None

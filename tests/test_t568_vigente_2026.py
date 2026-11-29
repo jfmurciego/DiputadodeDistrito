@@ -1,0 +1,151 @@
+"""T-568 (D-225 opción A): la vigente del Congreso pasa a 2026-11-29 sin abortar ni dar SOURCE_GAP.
+
+VERSIÓN: 1.0.0 · FECHA: 2026-11-29
+ANTERIOR: ninguna (fichero nuevo)
+Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
+Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "herramientas"))
+import vigente_congreso_2026 as v  # noqa: E402
+
+COPIAS = {"registro_electoral.yaml", "preparacion_legislatura_vigente.yaml", "legislatura_vigente.yaml",
+          "contratos_infoelectoral.yaml"}
+
+
+def raiz_temporal(td: Path) -> Path:
+    r = td / "r"
+    (r / "configuracion").mkdir(parents=True)
+    (r / "legacy").mkdir()
+    for p in ROOT.iterdir():
+        if p.name not in {"configuracion", "legacy", ".git"}:
+            os.symlink(p, r / p.name)
+    for p in (ROOT / "configuracion").iterdir():
+        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "configuracion" / p.name)
+    return r
+
+
+def a_2026(r: Path) -> None:
+    """Solo las 104 filas (sin contratos): el estado que el preflight y la 00 ven con la vigente en 2026."""
+    f = v.universo(r)
+    for rel, fn in ((v.REGISTRO, v.transformar_registro), (v.PREPARACION, v.transformar_preparacion)):
+        (r / rel).write_text(fn((r / rel).read_text(encoding="utf-8"), f)[0], encoding="utf-8")
+
+
+def preflight(r: Path, tid: str) -> tuple[int, dict]:
+    p = subprocess.run([sys.executable, str(ROOT / "herramientas/preflight_preparacion_fuente.py"), "--root-dir", str(r),
+                        "--kind", "electoral", "--territory", tid, "--edition", "2025"],
+                       capture_output=True, text=True, cwd=ROOT)
+    return p.returncode, json.loads(p.stdout)
+
+
+def plan(r: Path, tid: str) -> dict:
+    p = subprocess.run([sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", tid,
+                        "--edition", "2025", "--execution-mode", "reuse", "--root-dir", str(r),
+                        "--catalog", str(r / "configuracion/catalogo_preparacion.yaml")],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert p.returncode == 0, p.stderr[-400:]
+    return json.loads(p.stdout)
+
+
+def valores(o, clave: str) -> list:
+    if isinstance(o, dict):
+        return [x for k, val in o.items() for x in ([val] if k == clave else []) + valores(val, clave)]
+    if isinstance(o, list):
+        return [x for e in o for x in valores(e, clave)]
+    return []
+
+
+class Generador(unittest.TestCase):
+    def test_104_filas_y_nada_mas(self):
+        f = v.universo(ROOT)
+        reg_txt = (ROOT / v.REGISTRO).read_text(encoding="utf-8")
+        reg, n_reg = v.transformar_registro(reg_txt, f)
+        prep, n_prep = v.transformar_preparacion((ROOT / v.PREPARACION).read_text(encoding="utf-8"), f)
+        self.assertEqual((n_reg, n_prep), (52, 52))
+        antes = yaml.safe_load(reg_txt)["territories"]
+        despues = yaml.safe_load(reg)["territories"]
+        self.assertEqual(despues["nac22"]["election_id"], "congreso_huesca_2026-11-29")
+        self.assertEqual(despues["nac22"]["election_date"], "2026-11-29")
+        self.assertEqual(despues["nac28"]["title"], "Congreso de los Diputados 2026 — Madrid")
+        for tid in antes:
+            if not tid.startswith("nac"):  # gemelos congreso350 (K 2023) y autonómicas, intactos
+                self.assertEqual(antes[tid], despues[tid], tid)
+        filas = {t["territory_id"]: t for t in yaml.safe_load(prep)["territories"]}
+        self.assertEqual(filas["nac11"]["election_id"], "congreso_cadiz_2026-11-29")
+        self.assertIn("29-11-2026", filas["nac11"]["electoral"]["source"])
+        self.assertEqual(filas["nac11"]["territorial"]["population_selected_year"], 2023)  # M06 vigente
+        self.assertEqual(filas["congreso350_alava"]["election_id"], "congreso350_alava_2023-07-23")
+
+    def test_escribir_exige_contratos_2026_y_regenera_la_vigente(self):
+        with tempfile.TemporaryDirectory() as td:
+            r = raiz_temporal(Path(td))
+            ajenos = [r / "orchestracion/publicaciones_visor.json", r / "datos_abiertos/INDEX.json"]
+            huellas = [hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos]
+            reg0 = (r / v.REGISTRO).read_bytes()
+            self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 3)  # sin contratos 2026: nada cambia
+            self.assertEqual((r / v.REGISTRO).read_bytes(), reg0)
+            with (r / v.CONTRATOS).open("a", encoding="utf-8") as fh:  # T-564 --escribir dejaría estos bloques
+                fh.writelines(f"  {x['election_id']}:\n    territory_id: {t}\n" for t, x in v.universo(r).items())
+            self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 0)
+            cfg = yaml.safe_load((r / v.VIGENTE).read_text(encoding="utf-8"))
+            self.assertEqual(cfg["nacional"]["fechas"], ["2026-11-29"])
+            nac22 = next(t for t in cfg["territorios"] if t["territory_id"] == "nac22")
+            self.assertEqual((nac22["election_id"], nac22["fecha"]), ("congreso_huesca_2026-11-29", "2026-11-29"))
+            cabecera = (r / v.PREPARACION).read_text(encoding="utf-8").splitlines()[:25]
+            self.assertTrue(cabecera[0].startswith("# VERSIÓN: 1.2.0"))
+            anterior = next(x for x in cabecera if x.startswith("# ANTERIOR: ")).removeprefix("# ANTERIOR: ")
+            self.assertTrue((r / anterior).is_file())
+            self.assertEqual([hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos], huellas)
+            self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 0)  # idempotente: 0 filas
+
+
+class PreflightYPlan(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.td = tempfile.TemporaryDirectory()
+        cls.r = raiz_temporal(Path(cls.td.name))
+        a_2026(cls.r)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.td.cleanup()
+
+    def test_preflight_evidencia_2023_con_registro_2026_no_reutilizable(self):
+        for tid, prov in (("nac22", "huesca"), ("nac01", "alava")):
+            rc, out = preflight(self.r, tid)
+            self.assertEqual(rc, 0, out)  # antes: rc=2 «registro electoral obsoleto»
+            self.assertFalse(out["registered"])
+            self.assertEqual(out["rejected_reason"], "ELECCION_DISTINTA")
+            self.assertEqual(out["rejected_election_id"], f"congreso_{prov}_2023-07-23")
+            self.assertEqual(out["expected_election_id"], f"congreso_{prov}_2026-11-29")
+
+    def test_preflight_con_registro_2023_sigue_reutilizable(self):
+        rc, out = preflight(ROOT, "nac01")
+        self.assertEqual(rc, 0)
+        self.assertTrue(out["registered"])
+
+    def test_plan_00_prepara_electoral_sin_source_gap(self):
+        d = plan(self.r, "nac01")
+        self.assertEqual(valores(d, "run_prepare_electoral")[:1], [True])
+        self.assertEqual(valores(d, "run_generate")[:1], [False])  # reutiliza el M06 vigente
+        self.assertNotIn("SOURCE_GAP", json.dumps(d))
+        self.assertEqual(valores(plan(ROOT, "nac01"), "run_prepare_electoral")[:1], [False])  # control 2023
+
+
+if __name__ == "__main__":
+    unittest.main()
