@@ -1,19 +1,20 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: estudio T-558 (exacto de Deslinde con un solo hilo) — guion de la repetición
-# VERSIÓN: 1.1.0
+# VERSIÓN: 1.2.0
 # NOMBRE DE VERSIÓN: Repetición con un hilo
 # FECHA: 2026-11-28
 # ESTADO: estudio (no cambia el motor en main ni lanza nada)
-# CAMBIOS: 1.1.0 — T558_PARCHE=ninguno (referencia con 4 hilos). 1.0.0 — fichero nuevo (adapta el de T-519).
+# CAMBIOS: 1.2.0 — T558_TOPE: corta cada competición a los N s (por defecto 600; rc=124). 1.1.0 — T558_PARCHE=ninguno (referencia con 4 hilos). 1.0.0 — fichero nuevo (adapta el de T-519).
 # MOTIVO: D-219 (T-558): medir si HILOS = 1 en exacto.py hace que el exacto se repita, y qué cuesta.
-# ANTERIOR: 1.0.0
+# ANTERIOR: 1.1.0
 # USO (desde la raíz del repositorio):  bash docs/ESTUDIOS/T558_EXACTO_UN_HILO/repetir.sh [territorios…]
 #   Sin argumentos: nac20 nac12 nac15 nac43 nac41 (las 20 ejecuciones de T-519).
 #   T558_PARCHE: parche del motor que se prueba (por defecto hilos1.patch); se aplica a las dos copias del
 #     repositorio al empezar y se deshace al acabar (exacto.py queda como estaba).
 #     Con T558_PARCHE=ninguno mide el motor tal cual (4 hilos), para comparar.
 #   T558_CONDS: condiciones (por defecto "a1 a2 c b"; para la ampliación, "a1 c").
+#   T558_TOPE: segundos máximos por competición (por defecto 600, 10 min); 0 = sin tope.
 #   T558_DIR: carpeta de trabajo (por defecto /tmp/t558). Reutiliza el entorno y las entradas de T-519 ($T519_DIR).
 # Condiciones como en T-519: a1 y a2 a la vez (cada una en su copia), c con tres copias de carga.py, b con taskset -c 0.
 set -uo pipefail
@@ -25,6 +26,7 @@ W="${T558_DIR:-/tmp/t558}"
 PARCHE="${T558_PARCHE:-$AQUI/hilos1.patch}"
 CONDS="${T558_CONDS:-a1 a2 c b}"
 PY="$V/venv/bin/python"
+TOPE="${T558_TOPE:-600}"
 TS=("$@"); [ ${#TS[@]} -gt 0 ] || TS=(nac20 nac12 nac15 nac43 nac41)
 mkdir -p "$W/logs" "$W/runs"
 cd "$RAIZ"
@@ -45,7 +47,7 @@ una() {  # una <árbol> <territorio> <condición> [prefijo de orden…]
   local d="$W/runs/${t}_$cond" ini fin rc
   rm -rf "$d"; mkdir -p "$d"; ln -s "$V/bateria/entradas" "$d/entradas"
   ini=$(date +%s)
-  (cd "$arbol" && env PYTHONHASHSEED=0 "$@" "$PY" -m ddd_motor2.competir --out "$d" "$t") > "$W/logs/${t}_$cond.log" 2>&1
+  (cd "$arbol" && timeout "$TOPE" env PYTHONHASHSEED=0 "$@" "$PY" -m ddd_motor2.competir --out "$d" "$t") > "$W/logs/${t}_$cond.log" 2>&1
   rc=$?; fin=$(date +%s)
   echo "{\"reloj_s\": $((fin - ini)), \"rc\": $rc, \"nucleos\": \"$(nproc)\"}" > "$d/reloj.json"
   echo "$(date +%H:%M:%S) $t $cond rc=$rc $((fin - ini)) s"
