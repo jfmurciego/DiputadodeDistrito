@@ -29,7 +29,7 @@ Frente a T-507: clave del ganador de `docs/ESTUDIOS/T507_EXACTO_K5/RESULTADOS.js
   y nac41 (peor: 787,3 km frente a 786,0 km; mismas partidas y exceso). La huella cambia también en nac20 (la etapa
   que no cierra pasa a ser la de frontera) y en nac12 queda la de dos de las cuatro ejecuciones de T-519.
 - **Tiempo.** Con un hilo la ejecución tarda lo mismo en reposo, con un núcleo y con carga. Frente a 4 hilos en reposo,
-  de −13 s (La Rioja) a +117 s (Sevilla); máximo 272 s, lejos de los 10 min.
+  de −15 s (Tarragona) a +117 s (Sevilla); máximo 272 s, lejos de los 10 min.
 - **Valladolid, La Rioja y Burgos** (el aviso del fichero) demuestran el óptimo con un hilo y con 4: mismo ganador, mapa
   y huella. El aviso de `exacto.py` («con 1 hilo, Valladolid no cerraba la etapa 2») ya no se cumple con el modelo 1.0.0.
 - **`HILOS` no entra en la huella.** nac15 da la misma `huella_resultado` con 1 y con 4 hilos aunque la cota cambie, y
@@ -48,7 +48,7 @@ Se repite, pero no arregla nac41 y lleva nac43 a casi 10 min. No compensa.
 ## Conclusión
 1. Con `HILOS = 1` el exacto se repite: 26 de 26 ejecuciones, ocho territorios, todo a 1 (con 4 hilos, no).
 2. Clave: iguala en seis, mejora en nac43 (−14,3 km de frontera) y empeora en nac41 (+1,3 km, 0,17 %). No cambia el
-   ganador en ninguno. Tiempo: de −13 s a +117 s por territorio; máximo 272 s.
+   ganador en ninguno. Tiempo: de −15 s a +117 s por territorio; máximo 272 s.
 3. Mapa publicado: cambiaría en 2 de los 8 medidos (nac41 y nac43); la huella, en 3 (nac20, nac41 y nac43) y quizá en
    nac12. Quedan sin medir 12 de los 17 territorios donde aplica el exacto en T-507.
 4. Recomendación: `HILOS = 1` con el tiempo actual (60) y `MODELO` 1.1.0, aceptando expresamente los +1,3 km de nac41
