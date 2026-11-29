@@ -139,6 +139,30 @@ class PreflightYPlan(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertTrue(out["registered"])
 
+    def test_negativo_election_id_vacio_sigue_bloqueando(self):
+        """El recibo sin election_id no se descarta como «otra elección»: preflight rc=2 y la 00 sigue en SOURCE_GAP."""
+        with tempfile.TemporaryDirectory() as td:
+            r = raiz_temporal(Path(td))
+            a_2026(r)
+            cat_rel = "configuracion/catalogo_preparacion.yaml"
+            (r / cat_rel).unlink()
+            cat = yaml.safe_load((ROOT / cat_rel).read_text(encoding="utf-8"))
+            ed = next(t for t in cat["territories"] if t["territory_id"] == "nac01")["editions"]["2025"]
+            recibo = json.loads((ROOT / ed["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
+            recibo["election_id"] = ""
+            (r / "neg").mkdir()
+            (r / "neg/receipt.json").write_text(json.dumps(recibo), encoding="utf-8")
+            ed["evidence"]["electoral_source"] = "neg/receipt.json"
+            (r / cat_rel).write_text(yaml.safe_dump(cat, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            rc, out = preflight(r, "nac01")
+            self.assertEqual(rc, 2, out)
+            self.assertIn("registro electoral obsoleto", out["error"])
+            d = plan(r, "nac01")  # como antes de T-568: bloqueo de identidad → SOURCE_GAP, sin preparar
+            self.assertEqual(valores(d, "run_prepare_electoral")[:1], [False])
+            gap = json.dumps(valores(d, "electoral_source_gap"))
+            self.assertIn("SOURCE_GAP", gap)
+            self.assertIn("DURABLE_ASSET_IDENTITY_INVALID", gap)
+
     def test_plan_00_prepara_electoral_sin_source_gap(self):
         d = plan(self.r, "nac01")
         self.assertEqual(valores(d, "run_prepare_electoral")[:1], [True])
