@@ -3,21 +3,25 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Deslinde — candidato «exacto»: óptimo D8 con un resolutor exacto abierto (OR-Tools CP-SAT)
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Exacto D8 · aplicabilidad por tamaño
-FECHA: 2026-11-26
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Exacto D8 · un hilo
+FECHA: 2026-11-29
 ESTADO: candidato (Deslinde 1.2)
-CAMBIOS: 1.1.0 — (T-503) amplía la aplicabilidad por tamaño: aplica si 2 ≤ K ≤ K_MAX (4), como antes, O si K ≥ 2 y
+CAMBIOS: 1.2.0 — (T-561, D-223) HILOS = 4 → 1 y MODELO 1.0.0 → 1.1.0 (entra en la huella; HILOS no). TIEMPO_DETERMINISTA
+  sigue en 60. Con 4 hilos el exacto no se repetía cuando una etapa no cerraba (T-558: Tarragona, Castellón, Badajoz,
+  Cantabria); con 1 hilo, 50 de 50 ejecuciones iguales en los 20 territorios medidos.
+  1.1.0 — (T-503) amplía la aplicabilidad por tamaño: aplica si 2 ≤ K ≤ K_MAX (4), como antes, O si K ≥ 2 y
   átomos × K ≤ TAMANO_MAX (2.000). Lo que ya no aplicaba conserva su motivo literal (p. ej. «K=1 fuera de 2..4»; con
   K ≥ 5 y tamaño mayor, «K=… fuera de 2..4»), así que solo cambia la huella donde el exacto pasa a aplicar; con
   TAMANO_MAX = 0, exactamente la 1.0.0. info lleva "tamano" (si aplica) y "tamano_max"; "version" es la del MODELO CP-SAT (1.0.0, sin cambios: misma
   instancia aplicable, mismo plan y mismas etapas), y "version_fichero" la de este fichero (no entra en la huella).
   1.0.0 — fichero nuevo.
-MOTIVO: 1.1.0 — T-502 (#1029): en Sevilla (K=16, 111 átomos, tamaño 1.776) el exacto no se aplicaba y Deslinde
+MOTIVO: 1.2.0 — T-561 (diseño docs/ESTUDIOS/T561_DISENO_HILOS1/DISENO.md; estudio T-558): un motor repetible.
+  1.1.0 — T-502 (#1029): en Sevilla (K=16, 111 átomos, tamaño 1.776) el exacto no se aplicaba y Deslinde
   quedaba en 8 demarcaciones partidas frente al óptimo demostrado de 6.
   1.0.0 — T-297 (H1, D-73): el estudio T-296 demostró el óptimo D8 en 8 provincias con K ≤ 4 en segundos y halló planes
   mejores que el ganador en Burgos y Valladolid. El resolutor entra como un competidor más; la aceptación no cambia.
-ANTERIOR: legacy/ddd_motor2/exacto_v1.0.0_20261114.py
+ANTERIOR: legacy/ddd_motor2/exacto_v1.1.0_20261126.py
 QUÉ HACE:
   resolver(problema, reglas, natural, pista) -> (plan | None, info). Se aplica solo con D8, 2 ≤ K ≤ K_MAX (4) o K ≥ 2 y átomos × K ≤ TAMANO_MAX (2.000), una
   circunscripción y sin exenciones de suelo ni techo (si no, info["aplicable"] = False con el motivo y no hay plan).
@@ -28,9 +32,9 @@ QUÉ HACE:
   Objetivo: la clave D8 de naturalidad_clave por etapas (fuera de tolerancia → exceso sobre el 8 % → partidos y
   comarcas partidos → frontera cortada en mm → desvío máximo); cada óptimo se fija antes de la siguiente. Si una etapa
   no prueba el óptimo dentro de su tope, se para y se devuelve la mejor solución hallada.
-  DETERMINISTA: 4 hilos fijos con interleave_search, random_seed 0 y tope en tiempo DETERMINISTA de CP-SAT (no de
-  reloj): misma entrada, mismo plan, con cualquier carga (con 1 hilo, Valladolid no cerraba la etapa 2 y La Rioja
-  tardaba 379 s; así, 69 s y 37 s).
+  DETERMINISTA: 1 hilo fijo con interleave_search, random_seed 0 y tope en tiempo DETERMINISTA de CP-SAT (no de
+  reloj): misma entrada, mismo plan, con cualquier carga y número de núcleos (T-558; con 4 hilos no se repetía cuando
+  una etapa no cerraba). Cambiar HILOS o TIEMPO_DETERMINISTA exige subir MODELO (tests/test_t561_exacto_modelo.py).
   El plan devuelto se vuelve a comprobar con el núcleo (reglas.evaluar.valido); si no es válido, no hay plan. Quien llama
   lo juzga además con la clave oficial, como a cualquier candidato.
   info: aplicable, motivo, estado (OPTIMO | MEJOR_VALIDO | SIN_SOLUCION | NO_APLICA), etapas [(nombre, estado, valor,
@@ -50,11 +54,11 @@ from .reglas.evaluar import valido
 
 VERSION = "1.1.0"
 K_MAX = 4  # siempre aplica con 2 ≤ K ≤ K_MAX (1.0.0); por encima, solo por tamaño
-MODELO = "1.0.0"  # versión del modelo CP-SAT (entra en la huella); sube solo si cambia el plan de una instancia aplicable
+MODELO = "1.1.0"  # versión del modelo CP-SAT (entra en la huella); sube solo si cambia el plan de una instancia aplicable
 TAMANO_MAX = 2000  # átomos × K (T-503; T-502: Sevilla 1.776, Burgos 1.116, Valladolid 904). Se recalibra con T-468
 TOPE_D8 = Fraction(2, 25)  # 8 %, como naturalidad_clave.TOPES["D8"]
 TIEMPO_DETERMINISTA = 60.0  # por etapa, unidades deterministas de CP-SAT
-HILOS = 4  # fijo (no el nº de CPU): con interleave_search, mismo número de hilos ⇒ misma búsqueda
+HILOS = 1  # fijo (no el nº de CPU): con 1 hilo la búsqueda se repite (T-558); con 4, no si una etapa no cierra
 ETAPAS = ("fuera", "exceso_8", "partidas", "frontera_mm", "desvio")
 
 
