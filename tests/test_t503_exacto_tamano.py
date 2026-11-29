@@ -4,10 +4,12 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-503 (Deslinde 1.2): el exacto se aplica por tamaño (átomos × K ≤ 2.000) y huella_resultado
   no lleva las cotas de las etapas de CP-SAT que no cierran
-VERSIÓN: 1.1.0
-FECHA: 2026-11-26
-ANTERIOR: ninguna (fichero nuevo; 1.0.0 en #1035)
-CAMBIOS: 1.1.0 — (T-507, revisión de #1035) con TAMANO_MAX = 0, `aplicable` e `info` iguales a los de la 1.0.0 archivada
+VERSIÓN: 1.2.0
+FECHA: 2026-11-29
+ANTERIOR: legacy/tests/test_t503_exacto_tamano_v1.1.0_20261126.py
+CAMBIOS: 1.2.0 — (T-561) MODELO del exacto 1.0.0 → 1.1.0 (HILOS = 1): `version` se espera 1.1.0 y la comparación con la
+  1.0.0 archivada ya no incluye `version`.
+  1.1.0 — (T-507, revisión de #1035) con TAMANO_MAX = 0, `aplicable` e `info` iguales a los de la 1.0.0 archivada
   (legacy/ddd_motor2/exacto_v1.0.0_20261114.py) en varios casos; se salta si la copia no está (la imagen de CI excluye legacy/).
 MOTIVO: T-502 (#1029): con K=16 (Sevilla) el exacto no se aplicaba por K_MAX=4; y la cota de una etapa abierta cambia
   entre ejecuciones, así que la huella no se repetía. Sintéticos.
@@ -40,7 +42,7 @@ class AplicaPorTamano(unittest.TestCase):
         plan, info = resolver(p, r, nat, None)
         self.assertEqual(info["estado"], "OPTIMO", info)
         self.assertEqual((info["atomos"], info["tamano"], info["tamano_max"]), (12, 72, 2000))
-        self.assertEqual(info["version"], "1.0.0")  # el modelo CP-SAT no cambia: misma huella donde ya aplicaba
+        self.assertEqual(info["version"], "1.1.0")  # MODELO de T-561 (HILOS = 1); T-503 no lo cambió
         self.assertTrue(evaluar(p, r, plan).valido)
         self.assertEqual(len(set(plan.values())), 6)
 
@@ -85,7 +87,7 @@ def _exacto_100():
 @unittest.skipUnless(LEGACY_100.is_file(), "sin legacy/ (imagen de CI)")
 class TopeCeroEsLa100(unittest.TestCase):
     """Con TAMANO_MAX = 0 la 1.1.0 decide y devuelve lo mismo que la 1.0.0 (salvo las claves nuevas de info)."""
-    NUEVAS = {"version_fichero", "tamano_max", "tamano", "k_max"}
+    NUEVAS = {"version_fichero", "tamano_max", "tamano", "k_max", "version"}  # version: MODELO 1.1.0 desde T-561
 
     def casos(self):
         p = linea(12)
