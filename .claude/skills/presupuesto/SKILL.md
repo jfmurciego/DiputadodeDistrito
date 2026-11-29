@@ -13,7 +13,7 @@ Antes de gastar:
 - ¿Es un lote? Primero un territorio de prueba.
 - ¿Es un reintento? Como mucho dos ciclos de reparación por causa; nunca relanzar «para ver qué pasa».
 - ¿Hace falta un agente? Si no hay juicio, no.
-- Modelo y esfuerzo: los de la tabla de `configuracion/presupuesto_ventana.json` (Sonnet por defecto; Opus en el motor y en el
+- Modelo y esfuerzo: los de la tabla de `configuracion/presupuesto_ventana.json` (modelo según el rol; Opus en el motor y en el
   Planificador). Al crear una sesión, `model` y `effort` van siempre explícitos; Fable o más esfuerzo que la tabla, solo con la frase del propietario.
 - Sin esperas activas ni vigilancia de runs; sin avisos intermedios.
 
