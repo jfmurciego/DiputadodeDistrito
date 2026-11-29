@@ -1,0 +1,19 @@
+territorio,variante,ejecuciones,composiciones,huellas_resultado,etapas_con_cota,ganador,clave_d8,exacto,etapa_abierta,reloj_medio_s,frente_T507,composicion
+nac12,hilos4_T519,4,1,2,2,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO/OPTIMO,desvio FEASIBLE / todas cierran,157,iguala,ed1d920c3e48
+nac15,hilos4_T519,4,1,1,4,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,149,iguala,c39a0bbc8ec9
+nac20,hilos4_T519,4,1,1,2,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,desvio UNKNOWN,174,iguala,6f9aa9fff709
+nac41,hilos4_T519,4,1,1,4,exacto,0 · 0.0550 · 6 · 785.968 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,182,iguala,0bba8f52830d
+nac43,hilos4_T519,4,2,2,4,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410 | 0 · 0.0610 · 6 · 467.184 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE / frontera_mm UNKNOWN,239,mejora / iguala,61c7a48fa08f/847f87edf182
+nac09,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,110,—,f73e5f603973
+nac26,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,50,—,d8277edecbd2
+nac47,hilos4_ampliacion,1,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,66,—,54a3fcfb1cf6
+nac09,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 315.804 · 0.0784,OPTIMO,todas cierran,200,—,f73e5f603973
+nac12,hilos1,4,1,1,1,exacto,0 · 0.0000 · 3 · 196.258 · 0.0331,MEJOR_VALIDO,desvio FEASIBLE,182,iguala,ed1d920c3e48
+nac15,hilos1,4,1,1,1,exacto,0 · 0.0000 · 6 · 483.923 · 0.0725,MEJOR_VALIDO,frontera_mm FEASIBLE,185,iguala,c39a0bbc8ec9
+nac20,hilos1,4,1,1,1,vigente,0 · 0.0000 · 3 · 190.306 · 0.0757,MEJOR_VALIDO,frontera_mm FEASIBLE,128,iguala,6f9aa9fff709
+nac26,hilos1,2,1,1,1,vigente,0 · 0.0000 · 2 · 88.925 · 0.0736,OPTIMO,todas cierran,37,—,d8277edecbd2
+nac41,hilos1,4,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,270,empeora,0ce585a3d014
+nac43,hilos1,4,1,1,1,exacto,0 · 0.0610 · 6 · 452.892 · 0.1410,MEJOR_VALIDO,partidas FEASIBLE,183,mejora,9d20d1f3b3cd
+nac47,hilos1,2,1,1,1,vigente,0 · 0.0600 · 2 · 270.488 · 0.1400,OPTIMO,todas cierran,84,—,54a3fcfb1cf6
+nac41,hilos1_t120,2,1,1,1,exacto,0 · 0.0550 · 6 · 787.275 · 0.1350,MEJOR_VALIDO,frontera_mm FEASIBLE,432,empeora,0ce585a3d014
+nac43,hilos1_t120,2,1,1,1,exacto,0 · 0.0610 · 6 · 386.804 · 0.1410,MEJOR_VALIDO,frontera_mm FEASIBLE,583,mejora,847f87edf182
