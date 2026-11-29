@@ -1,10 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.8.0
- * FECHA: 2026-11-28
+ * VERSIÓN: 1.9.0
+ * FECHA: 2026-11-29
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.7.0_20261126.js
- * CAMBIOS: 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.8.0_20261128.js
+ * CAMBIOS: 1.9.0 (T-536): enlace por distrito, ?t=nac28&d=7&regla=dos: abre el visor en ese distrito y regla; la dirección se actualiza al elegir distrito (un código inexistente abre la vista general). 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
  *   ordenado por partido (placa en Madrid, Barcelona, Vizcaya y Tenerife; línea guía en Barcelona), provincia con el relleno de «Partido más votado» (el mismo que la capa proporcional, sin aclarar; sustituye las 4 clases de intensidad del diseño por orden del propietario, 26-11),
  *   recuadros de Canarias, Ceuta y Melilla, leyenda en el panel derecho con % sobre votos a candidaturas y ventana con la tabla de la provincia. Datos de mapa/puntos_v5_2023.json
  *   (herramientas/datos_puntos_v5.py, BOE-A-2023-18907) y disposición en mapa/puntos.js. Sin datos, vuelve a la doble vuelta.
@@ -321,7 +321,7 @@
   function setRegla(id){
     if(!REGLAS.some(r=>r.id===id))return;
     S.regla=id;updateSegments("regla",id);$("regla-ayuda").textContent=regla().ayuda;
-    try{history.replaceState(null,"","?regla="+id);}catch(e){/* sin historial: sigue funcionando */}
+    fijarEnlace(popup&&S.unit?.kind==="distrito"?S.unit.properties:null);
     if(!dvActiva()){S.layer="doblevuelta";$("layer").value="doblevuelta";}
     toDV();refresh();
   }
@@ -353,13 +353,28 @@
   function helpText(t){$("election-note").textContent=t;}
   function bbox(geometry){let box=[180,90,-180,-90];function walk(coords){if(typeof coords[0]==="number"){box[0]=Math.min(box[0],coords[0]);box[1]=Math.min(box[1],coords[1]);box[2]=Math.max(box[2],coords[0]);box[3]=Math.max(box[3],coords[1]);}else coords.forEach(walk);}walk(geometry.coordinates||[]);return [[box[0],box[1]],[box[2],box[3]]];}
   let popup=null;
-  function clearSel(){if(map?.getLayer("dist-sel"))map.setFilter("dist-sel",["==",["get","distrito"],-1]);if(map?.getLayer("prov-sel"))map.setFilter("prov-sel",["==",["get","cod"],""]);}
+  function clearSel(){fijarEnlace(null);if(map?.getLayer("dist-sel"))map.setFilter("dist-sel",["==",["get","distrito"],-1]);if(map?.getLayer("prov-sel"))map.setFilter("prov-sel",["==",["get","cod"],""]);}
   function closePopup(){if(popup){popup.remove();popup=null;}clearSel();}
+  // T-536: la dirección refleja el distrito y la regla elegidos, para poder compartirla (sin distrito, solo la regla).
+  function fijarEnlace(p){try{history.replaceState(null,"","?"+(p?.identity&&p.distrito?"t="+p.identity+"&d="+p.distrito+"&":"")+"regla="+S.regla);}catch(e){/* sin historial: sigue funcionando */}}
+  // T-536: abre el distrito del enlace; si el territorio o el distrito no existen, se queda en la vista general.
+  async function abrirEnlace(){
+    const q=window.DV&&DV.leerDistrito(location.search);if(!q)return;
+    const f=provinceFeatures().find(x=>getProvinceEntry(x)?.key===q.t);if(!f)return;
+    try{await loadDistricts(f);}catch(e){return;}
+    const g=D.districtCache.get(f.properties.cod).features.find(x=>x.properties.distrito===q.d);if(!g)return;
+    const b=bbox(g.geometry);
+    if(!dvActiva()){S.layer="doblevuelta";$("layer").value="doblevuelta";}
+    toDV();openProvince(f.properties.cod,true);
+    S.unit={kind:"distrito",properties:g.properties};S.selected=q.d;S.level="distrito";$("level").value="distrito";
+    selectDistrict(g,{lng:(b[0][0]+b[1][0])/2,lat:(b[0][1]+b[1][1])/2});renderDetail();
+  }
   // Clic en un distrito (T-459): resalta y abre la ventana; el mapa no se acerca ni cambia de nivel.
   function selectDistrict(f,lngLat){
     const p=f.properties;
     if(map.getLayer("dist-sel"))map.setFilter("dist-sel",["all",["==",["get","distrito"],p.distrito],["==",["coalesce",["get","identity"],""],p.identity??""]]);
     if(popup){popup.remove();popup=null;}
+    fijarEnlace(p);
     if(typeof maplibregl.Popup!=="function"||!lngLat)return;
     popup=new maplibregl.Popup({closeButton:true,maxWidth:"280px"}).setLngLat(lngLat).setHTML(distritoPopup(p)).addTo(map);
     popup.on?.("close",()=>{popup=null;clearSel();}); // cierre con la X: también quita el resaltado
@@ -461,7 +476,7 @@
     });
     if(typeof document.addEventListener==="function")document.addEventListener("keydown",e=>{if(e.key==="Escape")closePopup();});
     document.body.dataset.ready="1";
-    refresh();
+    refresh();abrirEnlace();
     if(D.puntosError)note(D.puntosError);
   }
   // Capas de la situación actual: puntos (racimo nacional y, al acercar, el de cerca), placas, líneas guía, marco de Canarias y rótulos.
