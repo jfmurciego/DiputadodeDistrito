@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del catálogo de procedencia (T-74)
-VERSIÓN: 1.4.0 · FECHA: 2026-11-14 · ESTADO: candidato
-CAMBIOS: 1.4.0 (T-326): en PR (DDD_EN_PR=1) el catálogo versionado se compara con generar() sobre una raíz congelada
+VERSIÓN: 1.4.1 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.4.1 (T-530): el índice sintético de R2 usa la clave nueva `interno/…` con `ddd-minimo-<run>-M06` (ya no `ddd-state-`); fixture regenerado.
+  1.4.0 (T-326): en PR (DDD_EN_PR=1) el catálogo versionado se compara con generar() sobre una raíz congelada
   (tests/fixtures/catalogo_procedencia, sha256 en MANIFEST.json); la comparación con el fichero vivo sigue en main, la nocturna y el job «Estado vivo».
   Pérdida asumida: en PR no se detecta que el catálogo vivo difiera de generar(ROOT) (edición a mano o cambio de publicaciones.yaml/
   catalogo_preparacion.yaml/contratos_infoelectoral.yaml sin regenerar): solo lo ve el push a main. Un cambio de generar() sí falla en PR.
@@ -13,7 +14,7 @@ CAMBIOS: 1.4.0 (T-326): en PR (DDD_EN_PR=1) el catálogo versionado se compara c
   1.2.1 (T-203): en el repositorio, 0 fuentes vacías con ids nuevos y «eleccion» en todos los productos.
   1.2.0 (T-203): «eleccion» por producto y fuente hallada por id nuevo (aut/nac).
   1.1.0 (T-203): aviso ORIGEN_M06_NO_PUBLICADO por (territorio, elección).
-ANTERIOR: legacy/tests/test_catalogo_procedencia_v1.3.0_20261114.py
+ANTERIOR: legacy/tests/test_catalogo_procedencia_v1.4.0_20261114.py
 FUNCIÓN: registros sintéticos: producto completo, M08 publicado sin sha256 (ERROR), composición de un M06 no
   publicado (AVISO), determinismo; y en el repositorio, catálogo versionado igual al regenerado y sin errores.
 """
@@ -47,8 +48,9 @@ def repo_sintetico(raiz: Path, sha_m08=H) -> None:
         dict(prod, id="m06-t1-10", kind="canonical_m06", run_id="10", blob_sha="b6", sha256=H),
         dict(prod, id="m08-t1-10", kind="canonical_m08", run_id="10", blob_sha="b8", sha256=sha_m08),
     ], "ensembles": []})
-    escribir(raiz, "orchestracion/archivo_r2.json", {"artefactos": {"t1/10/ddd-state-10-M06.zip": {
-        "territorio": "t1", "run_id": "10", "url": "r2://x/t1/10/ddd-state-10-M06.zip", "sha256": "c" * 64}}})
+    escribir(raiz, "orchestracion/archivo_r2.json", {"artefactos": {"interno/estados/x/t1/publicado/minimo-m06.zip": {
+        "territorio": "t1", "run_id": "10", "artefacto": "ddd-minimo-10-M06", "artefacto_origen": "ddd-state-10-M06",
+        "url": "r2://x/interno/estados/x/t1/publicado/minimo-m06.zip", "sha256": "c" * 64}}})
     escribir(raiz, "datos/composicion/MANIFEST.json", {"territorios": {"t1": {
         "run_id": "9", "sha256_m06": "f" * 64, "sha256_csv": "d" * 64}}})
     escribir(raiz, "configuracion/catalogo_preparacion.yaml", (
@@ -67,7 +69,7 @@ class CatalogoSintetico(unittest.TestCase):
             self.assertEqual(t["fuente_territorial"]["package_sha256"], "e" * 64)
             self.assertEqual(t["fuente_electoral"]["identity_sha256"], H)
             m06 = next(p for p in t["productos"] if p["producto"] == "M06")
-            self.assertEqual(m06["copias_r2"][0]["url"], "r2://x/t1/10/ddd-state-10-M06.zip")
+            self.assertEqual(m06["copias_r2"][0]["url"], "r2://x/interno/estados/x/t1/publicado/minimo-m06.zip")
             self.assertEqual(m06["copia_git"]["blob_sha"], "b6")
             self.assertEqual(cat["resumen"]["errores"], 0)
             codigos = {(i["codigo"], i["producto"]) for i in cat["incoherencias"]}
