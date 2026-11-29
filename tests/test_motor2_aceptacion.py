@@ -48,9 +48,9 @@ TERRITORIOS = {"soria": (4, 2), "alava": (6, 3), "aut19": (8, 2)}  # nombre: (un
 ID_TABLA = {"soria": "nac42", "alava": "nac01", "aut19": "aut19"}  # T-265: id de la tabla maestra (semilla)
 CERRADAS = {"soria": ("U0", "U1")}  # núcleo cerrado de referencia (R-NUCLEO) en el plan canónico
 HUELLAS_FIJAS = {  # T-562: bloque «pulido» (NO_APLICA: el exacto demuestra el óptimo; los planes no cambian). T-561: MODELO 1.1.0 del exacto. T-297 (Deslinde 1.1): regeneradas con el candidato exacto (D8, K ≤ 4: los tres aplican); antes, T-265 (D-90) con la semilla del código oficial. huella_resultado de la competición: reglas, semillas, planes y composiciones de todos los candidatos
-    "soria": "464c0d7996727a30465372583fd4d94d930e37281aff3f97fc651a58f81a0aa8",
-    "alava": "016a759cbc5bc8001f1530bd1a704840ceead5247ae0e6bc62f5a383d9c89495",
-    "aut19": "bd77873ceb98569373554873e07244c7784ce02f94235ee98b45d5d8a07662ee",
+    "soria": "e0570ff978aeb1ebf98eb6b854b6d6cdc96fc7ef2e42b9ac218b68536139131c",
+    "alava": "c2bec49d8e9053421e9a560062691d773f8bf72747971c4b2b1a2a41e969ba1a",
+    "aut19": "edf30e37fe27575f3dbf8ba5692cef2857e8bf7126969b638cef82ae1153236e",
 }
 HUELLAS_FIJAS_A = {  # las de la función A (antes de T-205; regeneradas en T-265 por la semilla): la competición con --funcion A no cambia
     "soria": "115e61c5c35fd619121a9217087703e242c413859ac29dbab340b91758535cb6",

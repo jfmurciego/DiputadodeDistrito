@@ -9,8 +9,10 @@ ESTADO: candidato (motor 2; producción no lo importa)
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — (T-562, diseño T-559 aprobado en D-221) el submodelo del laboratorio L1 (T-509,
   docs/ESTUDIOS/T509_LAB_MEJORA_LOCAL/mejora_local.py) dentro del motor, sin reloj: un hilo, random_seed 0, tope
-  determinista por etapa, presupuesto de subproblemas (30·K) y de unidades deterministas acumuladas, y freno de desvío
-  máximo (ningún distrito por encima del desvío máximo de la semilla).
+  determinista por etapa (60 unidades, D-227), presupuesto de subproblemas (30·K) y de unidades deterministas
+  acumuladas (1.200), y freno de desvío máximo (ningún distrito por encima del desvío máximo de la semilla).
+  Calibrado en Zaragoza (nac50, 1 hilo): con 12 o 30 unidades por etapa, 8 demarcaciones partidas; con 60, las 3 de L1
+  (546 unidades acumuladas).
 MOTIVO: tras el exacto no había mejora local; L1 mejoró la clave D8 en 6 de 6 territorios (Zaragoza de 8 a 3
   demarcaciones partidas), pero con reloj y 4 hilos no se repetía (T-559, §2).
 QUÉ HACE: pulir(problema, reglas, natural, plan, funcion=, info_exacto=) parte de un plan válido y reoptimiza de forma
@@ -39,9 +41,9 @@ from .reglas.evaluar import valido
 
 VERSION = "1.0.0"  # entra en la huella: sube si cambia el plan de una instancia aplicable
 HILOS = 1  # fijo: con 1 hilo la búsqueda se repite (T-558, T-559 §2)
-TIEMPO_DETERMINISTA = 12.0  # por etapa de cada subproblema (5 etapas), unidades deterministas de CP-SAT (--tdet de L1)
+TIEMPO_DETERMINISTA = 60.0  # por etapa (5 etapas), unidades deterministas de CP-SAT (D-227: con 12, Zaragoza no llega a L1)
 SUBPROBLEMAS_POR_DISTRITO = 30  # presupuesto de subproblemas resueltos: 30·K (T-559 §4)
-DETERMINISTA_TOTAL = 300.0  # tope de unidades deterministas acumuladas por territorio (calibración T-562)
+DETERMINISTA_TOTAL = 1200.0  # tope de unidades deterministas acumuladas por territorio (calibración T-562)
 
 
 def presupuesto(k: int) -> list:
