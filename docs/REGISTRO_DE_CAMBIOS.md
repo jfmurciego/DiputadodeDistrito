@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.659
-Fecha: 2026-11-28
-Alcance: T-501b — `flush` de la prueba de puntos espera a los fetch pendientes
+Versión: 1.0.660
+Fecha: 2026-11-29
+Alcance: T-559 — Diseño de la mejora local exacta dentro de la competición
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-28_t-501b-flush-puntos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.658_registro_20261128.md
+Cambios/motivo: entrada docs/registro/2026-11-28_t559-diseno-mejora-local.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.659_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.658_registro_20261128.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.660 · [2026-11-28 — T-559 — Diseño de la mejora local exacta dentro de la competición](registro/2026-11-28_t559-diseno-mejora-local.md)
 - 1.0.659 · [2026-11-28 — T-501b — `flush` de la prueba de puntos espera a los fetch pendientes](registro/2026-11-28_t-501b-flush-puntos.md)
 - 1.0.658 · [2026-11-28 — T-557 — Licencia del código: PolyForm Strict 1.0.0 (D-218)](registro/2026-11-28_t557-licencia-polyform.md)
 - 1.0.657 · [2026-11-28 — T-560 — Plan 1.0.81](registro/2026-11-28_planificador-plan-1-0-81.md)
