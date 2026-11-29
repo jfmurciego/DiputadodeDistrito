@@ -26,6 +26,29 @@ aut01,2026-05,JUFUDI,JUFUDI,,sin bloque (propietario 19-11: resto de menores sin
 aut01,2026-05,IPAL,IPAL,,sin bloque (propietario 19-11: resto de menores sin bloque),354,f0b93bd741061c54e1653155dbf624d187443fcf26eaa7f41d5c1d0c28113b59
 aut01,2026-05,CONECTA,CONECTA,,sin bloque (propietario 19-11: resto de menores sin bloque),325,f0b93bd741061c54e1653155dbf624d187443fcf26eaa7f41d5c1d0c28113b59
 aut01,2026-05,SOCIEDAD UNIDA,SOCIEDAD UNIDA,,sin bloque (propietario 19-11: resto de menores sin bloque),235,f0b93bd741061c54e1653155dbf624d187443fcf26eaa7f41d5c1d0c28113b59
+aut03,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),193568,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PP,PP,Patriotas,misma sigla «PP» en la tabla aprobada (D-168/D-170),173000,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,VOX,VOX,Patriotas,misma sigla «VOX» en la tabla aprobada (D-168/D-170),53388,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,IU-MÁS PAÍS-IAS,IU-MÁS PAÍS-IAS,Izquierdas,"coalición con Podemos/IU/Sumar → Izquierdas (criterio Podemos–Sumar e IU, D-168)",40435,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PODEMOS ASTURIES,PODEMOS ASTURIES,Izquierdas,"variante regional de Podemos (Podemos–Sumar) → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)",20655,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,FORO ASTURIAS,FORO ASTURIAS,,sin bloque (propietario 19-11: resto de menores sin bloque),19492,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,C's,C's,,sin bloque (propietario 19-11: resto de menores sin bloque),4837,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,SOS ASTURIAS,SOS ASTURIAS,,sin bloque (propietario 19-11: resto de menores sin bloque),3214,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PACMA,PACMA,,sin bloque (D-168: PACMA),3094,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,SOS OCCIDENTE,SOS OCCIDENTE,,sin bloque (propietario 19-11: resto de menores sin bloque),2554,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,EQUO,V-Q,Izquierdas,"Verdes-Equo = EQUO → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)",1598,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PCTE,PCTE,Izquierdas,misma sigla «PCTE» en la tabla aprobada (D-168/D-170),1339,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,ANDECHA,ANDECHA,Nacionalistas,misma sigla «ANDECHA» en la tabla aprobada (D-168/D-170),1217,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,SMP,SMP,,sin bloque (propietario 19-11: resto de menores sin bloque),1118,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PUM+J,PUM+J,,sin bloque en la tabla aprobada («PUM+J»),723,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut03,2023-05,PUEDE,PUEDE,,sin bloque en la tabla aprobada («PUEDE»),234,45bb6565f24969697dc96fdf1735efcf372ce2208c2c3a9555bba145d24c0eec
+aut14,2023-05,PP,PP,Patriotas,misma sigla «PP» en la tabla aprobada (D-168/D-170),292393,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),174624,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,VOX,VOX,Patriotas,misma sigla «VOX» en la tabla aprobada (D-168/D-170),120964,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,PODEMOS-IU-VERDES-AV,PODEMOS-IU-VERDES-AV,Izquierdas,"coalición con Podemos/IU/Sumar → Izquierdas (criterio Podemos–Sumar e IU, D-168)",31894,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,MC REG,MC REG,,sin bloque (propietario 19-11: resto de menores sin bloque),20183,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,Cs,Cs,,sin bloque (D-168: Cs),10411,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
+aut14,2023-05,MR-VE,MR-VE,Izquierdas,"Más Región (rama de Más País) con Verdes Equo → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)",8812,3dcafe444d26b65d1505031a406dece2baf5d420088b6907b43e2fc7ee019890
 aut02,2026-02,PP,PP,Patriotas,misma sigla «PP» en la tabla aprobada (D-168/D-170),227112,38c570a398aa3de1ff703220c002724b188d2db26ddd24bc015a727ab9ce1204
 aut02,2026-02,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),161212,38c570a398aa3de1ff703220c002724b188d2db26ddd24bc015a727ab9ce1204
 aut02,2026-02,VOX,VOX,Patriotas,misma sigla «VOX» en la tabla aprobada (D-168/D-170),118635,38c570a398aa3de1ff703220c002724b188d2db26ddd24bc015a727ab9ce1204
@@ -218,3 +241,17 @@ aut17,2023-05,Cs,Cs,,sin bloque (D-168: Cs),1450,88a4857404a5820ec654d0b7d7dcc56
 aut17,2023-05,PACMA,PACMA,,sin bloque (D-168: PACMA),1027,88a4857404a5820ec654d0b7d7dcc56f2da84406a20e8f671107e56cd67cac5f
 aut17,2023-05,VINEA,VINEA,,sin bloque (propietario 19-11: resto de menores sin bloque),941,88a4857404a5820ec654d0b7d7dcc56f2da84406a20e8f671107e56cd67cac5f
 aut17,2023-05,ESCAÑOS EN BLANCO,ESCAÑOS EN BLANCO,,sin bloque en la tabla aprobada («ESCAÑOS EN BLANCO»),608,88a4857404a5820ec654d0b7d7dcc56f2da84406a20e8f671107e56cd67cac5f
+aut08,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),489302,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,PP,PP,Patriotas,misma sigla «PP» en la tabla aprobada (D-168/D-170),365705,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,VOX,VOX,Patriotas,misma sigla «VOX» en la tabla aprobada (D-168/D-170),139278,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,UNIDAS PODEMOS CLM,UNIDAS PODEMOS CLM,Izquierdas,"coalición con Podemos/IU/Sumar → Izquierdas (criterio Podemos–Sumar e IU, D-168)",44914,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,CS,CS,,sin bloque (propietario 19-11: resto de menores sin bloque),10814,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,PACMA,PACMA,,sin bloque (D-168: PACMA),10645,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,PAIS CON GESTORES,PAIS CON GESTORES,,sin bloque (propietario 19-11: resto de menores sin bloque),2134,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,+CU-EV,+CU-EV,,sin bloque (propietario 19-11: resto de menores sin bloque),1963,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,ESPAÑA VACIADA,ESPAÑA VACIADA,,sin bloque en la tabla aprobada («ESPAÑA VACIADA»),1656,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,PCAS-TC-RC,PCAS-TC-RC,,sin bloque (propietario 19-11: resto de menores sin bloque),1335,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,PCPE,P.C.P.E.,Izquierdas,misma sigla «PCPE» en la tabla aprobada (D-168/D-170),979,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,AQUI AHORA,AQUI AHORA,,sin bloque (propietario 19-11: resto de menores sin bloque),719,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,TÚPATRIA,TÚPATRIA,,sin bloque (propietario 19-11: resto de menores sin bloque),585,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,FE de las JONS,FE DE LAS JONS,Patriotas,grafía de FE de las JONS → Patriotas (D-168),296,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923

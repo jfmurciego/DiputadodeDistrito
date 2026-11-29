@@ -1,12 +1,13 @@
 /* Doble vuelta en el visor V4 (T-413): lectura y presentación de lo que genera herramientas/doble_vuelta.py.
+   T-427: el índice 1.1 añade los aut (autonómica vigente; `clave_visor`, sin geometría) y `sin_doble_vuelta` con su motivo; el 1.0 sigue valiendo.
    El visor NO decide ganadores: solo lee resultados_doble_vuelta.csv y detalle.csv. Sin dependencias; funciona en navegador y en Node. */
 (function (root) {
   "use strict";
   var REGLAS = [
-    { id: "tres", esc: "dv_A", texto: "Tres bloques", ayuda: "Izquierdas, Nacionalistas y Patriotas se presentan cada uno como una sola candidatura." },
-    { id: "dos", esc: "dv_B", texto: "Dos bloques", ayuda: "Solo Izquierdas y Patriotas se presentan juntos; los nacionalistas, partido a partido." },
+    { id: "tres", esc: "dv_A", texto: "Tres bloques", ayuda: "Izquierdas, Nacionalistas y Derecha nacional se presentan cada uno como una sola candidatura." },
+    { id: "dos", esc: "dv_B", texto: "Dos bloques", ayuda: "Solo Izquierdas y Derecha nacional se presentan juntos; los nacionalistas, partido a partido." },
     { id: "base", esc: "dv_base", texto: "Sin coaliciones", ayuda: "Cada partido se presenta por separado." },
-    { id: "primero", esc: "primero", texto: "Más votado", ayuda: "Gana el partido con más votos, sin segunda vuelta (regla de hoy)." }
+    { id: "primero", esc: "primero", texto: "Mayoría simple en el distrito", ayuda: "Gana el partido con más votos en el distrito, sin segunda vuelta. No es el sistema actual: hoy los escaños se reparten de forma proporcional por listas provinciales." }
   ];
   var COLUMNAS = ["district_id", "escenario", "vuelta_decisiva", "candidatura_ganadora", "bloque_ganador", "votos_1v", "cuota_1v",
     "finalista_a", "finalista_b", "votos_a_2v", "votos_b_2v", "cuota_ganador_2v", "votos_abstencion", "empate"];
@@ -50,7 +51,9 @@
     return out;
   }
 
-  function nombreCandidatura(k) { return k.indexOf("bloque:") === 0 ? k.slice(7) + " (bloque)" : k; }
+  /* T-460: «Patriotas» pasa a «Derecha nacional»; mientras convivan datos viejos y nuevos, el visor muestra siempre el nombre nuevo. */
+  function nombreBloque(b) { return b === "Patriotas" ? "Derecha nacional" : b; }
+  function nombreCandidatura(k) { return k.indexOf("bloque:") === 0 ? nombreBloque(k.slice(7)) + " (bloque)" : k; }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function pct(x) { return (Math.round(x * 1000) / 10).toFixed(1).replace(".", ",") + " %"; }
 
@@ -110,20 +113,44 @@
     return { territorio: p.territorio || "", regla: ok ? p.regla : "tres" };
   }
 
+  /* T-536: enlace a un distrito, ?t=nac28&d=7(&regla=dos). Devuelve {t, d} o null si falta alguno o no tiene la forma de un territorio nacional y un número de distrito. */
+  function leerDistrito(search) {
+    var p = {}; String(search).replace(/^\?/, "").split("&").forEach(function (kv) { if (kv) { var a = kv.split("="); try { p[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ""); } catch (e) { /* codificación rota: se ignora */ } } });
+    return /^nac\d{2}$/.test(p.t || "") && /^[1-9]\d{0,3}$/.test(p.d || "") ? { t: p.t, d: +p.d } : null;
+  }
+
   /* Índice publicado (datos/INDEX.json, T-409 #927). Devuelve {territorios:[{id,nombre,distritos,resultados,detalle,geometria}], aviso}
      y rechaza esquemas desconocidos, rutas con «..», absolutas o externas y huellas que no sean sha256 hexadecimal. */
   function leerIndice(json) {
     var idx = typeof json === "string" ? JSON.parse(json) : json, hex = /^[0-9a-f]{64}$/;
-    if (!idx || idx.schema !== "ddd.v4-doble-vuelta/1.0" || !Array.isArray(idx.territorios)) throw new Error("índice: esquema desconocido");
+    if (!idx || (idx.schema !== "ddd.v4-doble-vuelta/1.0" && idx.schema !== "ddd.v4-doble-vuelta/1.1") || !Array.isArray(idx.territorios)) throw new Error("índice: esquema desconocido");
+    var v11 = idx.schema === "ddd.v4-doble-vuelta/1.1";
     idx.territorios.forEach(function (t) {
-      if (!/^nac\d{2}$/.test(t.id)) throw new Error("índice: id de territorio no válido: " + t.id);
-      ["resultados", "detalle", "geometria"].forEach(function (k) {
+      var aut = v11 && /^aut\d{2}$/.test(t.id);
+      if (!aut && !/^nac\d{2}$/.test(t.id)) throw new Error("índice: id de territorio no válido: " + t.id);
+      if (aut && (t.ambito !== "AUT" || !/^[a-z_]+$/.test(t.clave_visor || "") || !/^\d{4}-\d{2}$/.test(t.eleccion || ""))) throw new Error("índice: aut incompleto: " + t.id);
+      (aut ? ["resultados", "detalle"] : ["resultados", "detalle", "geometria"]).forEach(function (k) {
         var f = t[k];
         if (!f || typeof f.ruta !== "string" || /(^|\/)\.\.(\/|$)|^\/|^[a-z]+:/i.test(f.ruta)) throw new Error("índice: ruta no válida en " + t.id + "/" + k);
         if (!hex.test(f.sha256 || "")) throw new Error("índice: sha256 no válido en " + t.id + "/" + k);
       });
     });
+    idx.sin_doble_vuelta = v11 ? (idx.sin_doble_vuelta || []) : [];
+    idx.sin_doble_vuelta.forEach(function (t) {
+      if (!/^aut\d{2}$/.test(t.id) || typeof t.motivo !== "string" || !t.motivo) throw new Error("índice: territorio sin doble vuelta sin motivo: " + t.id);
+    });
     return idx;
+  }
+
+  /* Entrada del índice por id (nacNN/autNN) o por la clave del visor (`clave_visor`); null si no hay. */
+  function entrada(idx, clave) {
+    return (idx && idx.territorios.filter(function (t) { return t.id === clave || t.clave_visor === clave; })[0]) || null;
+  }
+
+  /* Motivo declarado de un territorio sin doble vuelta (T-427), o "". */
+  function motivoSin(idx, clave) {
+    var t = idx && (idx.sin_doble_vuelta || []).filter(function (x) { return x.id === clave || x.clave_visor === clave; })[0];
+    return t ? t.motivo : "";
   }
 
   /* Comparación entre reglas de un distrito (T-413 §3.7): [{id, texto, ganador, bloque}] con lo que dice el CSV. */
@@ -135,8 +162,8 @@
   }
 
   /* Color por bloque: clase CSS de cada candidatura ganadora. */
-  function claseBloque(b) { return { Izquierdas: "izq", Nacionalistas: "nac", Patriotas: "pat" }[b] || "sin"; }
+  function claseBloque(b) { return { Izquierdas: "izq", Nacionalistas: "nac", "Derecha nacional": "pat", Patriotas: "pat" }[b] || "sin"; }
 
-  var API = { leerIndice: leerIndice, comparacion: comparacion, REGLAS: REGLAS, parseCSV: parseCSV, cargar: cargar, ficha: ficha, leerEnlace: leerEnlace, claseBloque: claseBloque, transferencias: transferencias, candidaturas: candidaturas };
+  var API = { entrada: entrada, motivoSin: motivoSin, leerIndice: leerIndice, comparacion: comparacion, REGLAS: REGLAS, parseCSV: parseCSV, cargar: cargar, ficha: ficha, leerEnlace: leerEnlace, leerDistrito: leerDistrito, claseBloque: claseBloque, nombreBloque: nombreBloque, transferencias: transferencias, candidaturas: candidaturas };
   if (typeof module !== "undefined" && module.exports) module.exports = API; else root.DV = API;
 })(typeof window !== "undefined" ? window : this);

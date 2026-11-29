@@ -2,9 +2,9 @@
 """T-365 (D-125): contrato por elección del histórico por época, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.1 · FECHA: 2026-11-17 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t365_historico_epoca_v1.4.0_20261117.py
-CAMBIOS: 1.4.1: T-405: clase TopologiaAdministrativa. 1.4.0: T-399: estado APARTADA_VOTOS admitido (D-158). 1.3.0: T-402: `materializar` normaliza la geometría (parche del seccionado en los tests con zip falso; clase NormalizacionGeometria con zip real). 1.2.0: T-396 (D-153): estado APARTADA admitido; contratos 1.2.0 con anterior 1.1.0. 1.1.0: T-389 (T-365b): contratos con la tabla de T-364b (1.2.0): provincias apartadas = BLOQUEADA_SIN_DATO sin filas, fallo cerrado con la tabla vieja.
+VERSIÓN: 1.4.8 · FECHA: 2026-11-23 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t365_historico_epoca_v1.4.7_20261123.py
+CAMBIOS: 1.4.8: T-448 (D-202): EspejoTotalMunicipal contra el espejo en R2 (fuentes/ine/2011/1mun00.csv), sin Release. 1.4.7: T-448 (D-200): contrato 2011-11 en 1.6.0 (anterior 1.5.0). 1.4.6: T-448 (D-197): contrato 2011-11 en 1.5.0 (anterior 1.4.0); clase EspejoTotalMunicipal (release de 1mun00 declarada). 1.4.5: T-400 (D-185): exención de suelo declarada de 38-G01 (clase RepartoParticiones). 1.4.4: T-400 (D-185): contrato 2011-11 en 1.4.0 y total municipal del Censo (huella, lectura). 1.4.3: T-400 (D-180): clase RepartoParticiones. 1.4.2: T-400: clase PuentesDeEpoca. 1.4.1: T-405: clase TopologiaAdministrativa. 1.4.0: T-399: estado APARTADA_VOTOS admitido (D-158). 1.3.0: T-402: `materializar` normaliza la geometría (parche del seccionado en los tests con zip falso; clase NormalizacionGeometria con zip real). 1.2.0: T-396 (D-153): estado APARTADA admitido; contratos 1.2.0 con anterior 1.1.0. 1.1.0: T-389 (T-365b): contratos con la tabla de T-364b (1.2.0): provincias apartadas = BLOQUEADA_SIN_DATO sin filas, fallo cerrado con la tabla vieja.
 MOTIVO: T-365. Sin red ni fuentes pesadas: el flujo M07/M08 usa un M06 sintético y los módulos reales.
 """
 from __future__ import annotations
@@ -13,6 +13,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -343,6 +344,112 @@ class MaterializarZipReal(unittest.TestCase):
             self.assertEqual(geo["huella_geometrias_sha256"], che._huella_geometrias(leido))
 
 
+class PuentesDeEpoca(unittest.TestCase):
+    """T-400: La Graciosa (3502401010) no existe en el seccionado 2012; está dentro de 3502401005 (contenida al 100 % en el donante 2019): el puente se omite."""
+    BASE = {"modulos": {"modulo_02_construir_adyacencias": {"topology_bridges": [
+        {"u": "3502401010", "v": "3502401001", "admin_scope": "province:35", "edge_type": "maritime_group"}]}}}
+    GEO = {"3502401001", "3502401005"}
+
+    def _c(self):
+        return json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+
+    def test_extremo_ausente_declarado_omite_el_puente(self):
+        out = che._puentes_de_epoca(ROOT, self._c(), "2011-11", "35", self.BASE, self.GEO, None)
+        self.assertEqual(out, [])  # la 3502401005 ya contiene La Graciosa: M02 rechaza un puente sin desconexión
+        self.assertEqual(self.BASE["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"][0]["u"], "3502401010")
+
+    def test_sin_declaracion_o_con_otra_huella_falla_cerrado(self):
+        with self.assertRaises(che.ErrorContrato):
+            che._puentes_de_epoca(ROOT, self._c(), "2011-11", "35", self.BASE, {"3502401001"}, None)  # destino ausente
+        with self.assertRaises(che.ErrorContrato):
+            che._puentes_de_epoca(ROOT, self._c(), "2011-11", "14", self.BASE, self.GEO, None)  # sin declaración en esa provincia
+        c = self._c()
+        c["seccionado"]["sha256"] = "0" * 64
+        with self.assertRaises(che.ErrorContrato):
+            che._puentes_de_epoca(ROOT, c, "2011-11", "35", self.BASE, self.GEO, None)
+
+    def test_puente_con_extremos_presentes_pasa_tal_cual(self):
+        geo = self.GEO | {"3502401010"}
+        out = che._puentes_de_epoca(ROOT, self._c(), "2011-11", "35", self.BASE, geo, None)
+        self.assertEqual(out[0]["u"], "3502401010")
+
+
+class RepartoParticiones(unittest.TestCase):
+    """T-400 (D-180): K por partición insular con la población de la época. Poblaciones medidas con poblacion_seccion_2011-11.csv
+    (sha256 45aa3552…) y el lookup de particiones; cuotas esperadas escritas a mano (Hamilton por componentes, ≥ 1 por partición)."""
+
+    def _pob(self, territorio, por_particion):
+        d = json.loads((ROOT / "configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"][territorio]
+        pob = {}
+        for comp, n in por_particion.items():
+            mun = next(m for m, c in d["municipality_to_partition"].items() if c == comp)
+            pob[mun + "01001"] = {"poblacion": n, "origen": "dato"}
+        return pob
+
+    def _base(self, territorio):
+        import yaml
+        return yaml.safe_load((ROOT / f"territorios/{territorio}/config/{territorio}_2025.yaml").read_text(encoding="utf-8"))
+
+    def test_las_palmas_2011_seis_uno_uno_y_fuerteventura_exenta(self):
+        pob = self._pob("nac35", {"35-C01": 846485, "35-C02": 102810, "35-G01": 137980})
+        r = che._reparto_particiones(ROOT, self._base("nac35"), "nac35", 8, pob)
+        self.assertEqual(r["cuota"], {"35-C01": 6, "35-C02": 1, "35-G01": 1})
+        self.assertEqual(r["exentas"], ["35-C02"])  # 102.810 < 0,85 · 1.087.275 / 8 = 115.523
+        self.assertTrue(r["auditoria"]["35-C02"]["floor_exception_governed"])
+
+    def test_cuota_de_contrato_provincial_para_un_territorio_sin_particiones(self):
+        base = {"validation": {}, "territory_contract": {}}
+        self.assertIsNone(che._reparto_particiones(ROOT, base, "nac22", 3, {}))
+
+    def test_santa_cruz_2011_sin_declaracion_falla_cerrado(self):
+        pob = self._pob("nac38", {"38-C01": 877740, "38-G01": 115718})  # 38-G01 < suelo 120.634 y la política de nac38 no gobierna la excepción
+        with self.assertRaises(ValueError):
+            che._reparto_particiones(ROOT, self._base("nac38"), "nac38", 7, pob)  # sin elección: no hay declaración que valga
+
+    def _c2011(self):
+        return json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+
+    def test_santa_cruz_2011_con_la_exencion_declarada(self):
+        pob = self._pob("nac38", {"38-C01": 877740, "38-G01": 115718})
+        r = che._reparto_particiones(ROOT, self._base("nac38"), "nac38", 7, pob, "2011-11", "38", self._c2011())
+        self.assertEqual((r["cuota"], r["exentas"]), ({"38-C01": 6, "38-G01": 1}, ["38-G01"]))  # 0,85 · 993.458 / 7 = 120.634 > 115.718
+        self.assertEqual(r["politica_excepcion"], "one_contiguous_district_floor_exception")
+        self.assertEqual([d["particion"] for d in r["exenciones_declaradas"]], ["38-G01"])
+        self.assertTrue(r["auditoria"]["38-G01"]["floor_exception_governed"])
+
+    def test_la_declaracion_debe_coincidir_con_lo_calculado_y_con_el_seccionado(self):
+        grande = self._pob("nac38", {"38-C01": 877740, "38-G01": 140000})  # 38-G01 ya no queda bajo el suelo
+        with self.assertRaises(che.ErrorContrato):
+            che._reparto_particiones(ROOT, self._base("nac38"), "nac38", 7, grande, "2011-11", "38", self._c2011())
+        c = self._c2011()
+        c["seccionado"]["sha256"] = "0" * 64
+        with self.assertRaises(che.ErrorContrato):
+            che._reparto_particiones(ROOT, self._base("nac38"), "nac38", 7, self._pob("nac38", {"38-C01": 877740, "38-G01": 115718}),
+                                     "2011-11", "38", c)
+
+
+class TotalMunicipalCenso(unittest.TestCase):
+    """D-185: total municipal del Censo 2011 (INE 1mun00): huella acreditada y lectura."""
+
+    def test_otra_huella_falla_cerrado(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "1mun00.csv"
+            f.write_text("Municipios;Sexo;Edad (año a año);Total\n08047 X;Ambos sexos;Total;5.057\n", encoding="utf-8")
+            with self.assertRaises(che.ErrorContrato):
+                che.leer_total_municipal(f, ROOT)
+
+    def test_declaracion_atada_al_contrato(self):
+        decl = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        c = json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(decl["fuente"]["sha256"]), 64)
+        self.assertEqual(c["poblacion"]["total_municipal_oficial"]["sha256"], decl["fuente"]["sha256"])
+        self.assertEqual(c["poblacion"]["total_municipal_oficial"]["referencia"], "1-nov-2011")
+        # municipios de las dos provincias del caso, medidos a mano con el CSV del INE (sha256 ad95479c…)
+        cuadre = {x["municipio"]: x for x in c["provincias"]["36"]["poblacion"]["sin_poblacion_resuelto"]["cuadre_municipal"]}
+        self.assertEqual(cuadre["36059"]["total_municipal_censo"], 6073)
+
+
 class TopologiaAdministrativa(unittest.TestCase):
     """T-405: municipio no conexo del seccionado de la época (Fuente Palmera, 14030, 2011-11) acreditado para M04."""
     FP = ["1403001001", "1403001002", "1403001003", "1403001004", "1403001005", "1403002002", "1403002001"]
@@ -574,6 +681,8 @@ class TablaT364b(unittest.TestCase):
 
     @staticmethod
     def _anterior_valido(ruta: str, eleccion: str) -> bool:
+        if eleccion == "2011-11":  # D-200: 1.6.0 desde la 1.5.0 del 23-11
+            return ruta == "legacy/contrato_historico_epoca_2011_11_v1.5.0_20261123.json"
         return ruta == f"legacy/contrato_historico_epoca_{eleccion.replace('-', '_')}_v1.2.0_20261117.json"
 
     def test_anterior_se_valida_por_forma(self):  # control negativo: ruta mal formada o de otra elección falla
@@ -590,7 +699,7 @@ class TablaT364b(unittest.TestCase):
                 self.assertEqual(c["poblacion"]["sha256"], self.NUEVAS[e])
                 self.assertNotEqual(c["poblacion"]["sha256"], self.VIEJAS.get(e))
                 self.assertIn("1.2.0", c["poblacion"]["origen"])
-                self.assertEqual(c["version"], "1.3.0")  # T-399
+                self.assertEqual(c["version"], "1.6.0" if e == "2011-11" else "1.3.0")  # T-399; 2011-11: D-185, D-197, D-200
                 self.assertTrue(self._anterior_valido(c["anterior"], e), c["anterior"])  # forma; la imagen de CI no trae legacy/
                 if (ROOT / ".git").exists() and (ROOT / "legacy").is_dir():  # existencia solo con árbol completo
                     self.assertTrue((ROOT / c["anterior"]).is_file())
@@ -660,6 +769,38 @@ class TablaT364b(unittest.TestCase):
             with self.assertRaises(SystemExit) as cm:
                 self._materializar(d, tabla, _sha(tabla), estado="BLOQUEADA_SIN_DATO")
             self.assertIn("PROVINCIA_NO_LISTA", str(cm.exception))
+
+
+class EspejoTotalMunicipal(unittest.TestCase):
+    """T-448 (D-202): espejo de 1mun00.csv en R2 (fuentes/ine/2011/), con la misma huella que la fuente del INE (D-185)."""
+    SHA = "ad95479c07ce4ae37ed03732025d7039b1338f43ead181bb2c450fcac64f8267"  # medido el 20-11 y el 23-11 (www.ine.es, 200)
+
+    def test_declaracion_indice_y_script_coinciden(self):
+        d = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        esp, f = d["espejo"], d["fuente"]
+        self.assertEqual((f["sha256"], f["bytes"]), (self.SHA, 105319154))
+        self.assertEqual((esp["tipo"], esp["sha256"], esp["bytes"], esp["clave"]), ("r2", f["sha256"], f["bytes"], "fuentes/ine/2011/1mun00.csv"))
+        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
+        self.assertEqual((idx["sha256"], idx["bytes"], idx["origen_url"], idx["clave"]), (f["sha256"], f["bytes"], f["url"], esp["clave"]))
+        self.assertNotIn("respaldo", idx)  # D-202: sin Release
+        sh = (ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh").read_text(encoding="utf-8")
+        self.assertNotIn("releases", sh)
+        self.assertIn('herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
+        self.assertIn("d['fuente']['sha256']", sh)
+
+    def test_script_cae_al_ine_sin_r2(self):
+        # sin credenciales de R2, fuente_r2 sale 3 (el script entonces baja del INE con la misma huella)
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            env = {k: v for k, v in os.environ.items() if not k.startswith("R2_")}
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "herramientas/fuente_r2.py"), "bajar", "1mun00.csv", str(Path(d) / "x")],
+                               env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 3, r.stderr)
+
+    def test_script_sintaxis(self):
+        import subprocess
+        r = subprocess.run(["bash", "-n", str(ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")], capture_output=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 if __name__ == "__main__":

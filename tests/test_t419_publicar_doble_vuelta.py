@@ -33,15 +33,15 @@ def resultados(ids=(0, 1), extra=""):
     f = ""
     for i in ids:
         f += (f"{i},dv_base,2,Podemos–Sumar,Izquierdas,30,0.300000,PP,Podemos–Sumar,45,50,0.526316,5,false\n"
-              f"{i},dv_A,2,bloque:Izquierdas,Izquierdas,50,0.500000,bloque:Izquierdas,bloque:Patriotas,50,45,0.526316,5,false\n"
-              f"{i},dv_B,2,bloque:Izquierdas,Izquierdas,50,0.500000,bloque:Izquierdas,bloque:Patriotas,50,45,0.526316,5,false\n")
+              f"{i},dv_A,2,bloque:Izquierdas,Izquierdas,50,0.500000,bloque:Izquierdas,bloque:Derecha nacional,50,45,0.526316,5,false\n"
+              f"{i},dv_B,2,bloque:Izquierdas,Izquierdas,50,0.500000,bloque:Izquierdas,bloque:Derecha nacional,50,45,0.526316,5,false\n")
     return ENC + f + extra
 
 
 def detalle(ids=(0, 1)):
     f = ""
     for i in ids:
-        for p, b, v in (("PP", "Patriotas", 30), ("Podemos–Sumar", "Izquierdas", 28), ("PSOE", "Izquierdas", 22), ("VOX", "Patriotas", 15), ("XX", "", 5)):
+        for p, b, v in (("PP", "Derecha nacional", 30), ("Podemos–Sumar", "Izquierdas", 28), ("PSOE", "Izquierdas", 22), ("VOX", "Derecha nacional", 15), ("XX", "", 5)):
             f += f"{i},dv_base,{p},{p},{b},{v},{v}\n"
     return ENC_D + f
 
@@ -145,7 +145,7 @@ class Publicar(unittest.TestCase):
         self.assertEqual(sorted({r["district_id"] for r in res}), ["1", "2"])  # interno 0..1 → público 1..2
         self.assertEqual([r["escenario"] for r in res[:4]], ["dv_base", "dv_A", "dv_B", "primero"])
         p = res[3]  # primero del distrito 1: PP 30 de 100
-        self.assertEqual((p["candidatura_ganadora"], p["bloque_ganador"], p["vuelta_decisiva"], p["cuota_1v"], p["empate"]), ("PP", "Patriotas", "1", "0.300000", "false"))
+        self.assertEqual((p["candidatura_ganadora"], p["bloque_ganador"], p["vuelta_decisiva"], p["cuota_1v"], p["empate"]), ("PP", "Derecha nacional", "1", "0.300000", "false"))
         det = list(csv.DictReader(io.StringIO(s["nac01/detalle.csv"].decode())))
         self.assertEqual(len([d for d in det if d["escenario"] == "primero"]), 10)  # 5 partidos × 2 distritos
         self.assertEqual(e["resultados"]["sha256"], sha(s["nac01/resultados_doble_vuelta.csv"]))
@@ -274,6 +274,55 @@ class Publicar(unittest.TestCase):
         self.assertIn("ZIP_SHA256_DISTINTO", err)
         self.assertEqual(s, {})
 
+    def test_t422_ids_como_real_o_con_espacios_se_normalizan(self):
+        """T-422: M07 puede escribir «0.0» o « 1 »; el público sigue siendo 1..K y 52/52 intacto."""
+        res = resultados(("0.0", " 1 "))
+        det = detalle(("0.0", " 1 "))
+        z = zip_de(res, det)
+        _, err, s = self.correr(zips={"1001": z, "1002": z})
+        self.assertNotIn("ID_FUERA_DE_RANGO", err)
+        csv_pub = s["nac01/resultados_doble_vuelta.csv"].decode("utf-8")
+        self.assertEqual({l.split(",")[0] for l in csv_pub.splitlines()[1:]}, {"1", "2"})
+
+    def test_t422_id_no_numerico_da_diagnostico_por_territorio(self):
+        malo = zip_de(resultados(("0", "nan")), detalle(("0", "nan")))
+        _, err, s = self.correr(zips={"1001": malo, "1002": malo})
+        self.assertIn("nac01/doble_vuelta.csv", err)
+        self.assertIn("nac02/doble_vuelta.csv", err)  # informa de todos, no solo del primero
+        self.assertIn("'nan'", err)
+        self.assertEqual(s, {})
+
+    def test_t422_filas_sin_distrito_vacio_nan_con_linea_y_valor(self):
+        for malo in ("", "nan", "NaN", "None"):
+            r = resultados((0, 1), extra=f"{malo},dv_base,2,PP,Derecha nacional,1,0.1,PP,PSOE,1,1,0.5,0,false\n")
+            z = zip_de(r, detalle((0, 1)))
+            _, err, s = self.correr(zips={"1001": z, "1002": z})
+            self.assertIn("ID_FUERA_DE_RANGO", err, malo)
+            self.assertIn("nac01/doble_vuelta.csv", err)
+            self.assertIn("línea 8", err)  # cabecera + 6 filas buenas + la mala
+            self.assertIn(repr(malo), err)
+            self.assertEqual(s, {})
+        d = detalle((0, 1)) + ",dv_base,PP,PP,Derecha nacional,3,3\n"  # el detalle, con id vacío
+        z = zip_de(resultados((0, 1)), d)
+        _, err, _ = self.correr(zips={"1001": z, "1002": z})
+        self.assertIn("nac01/detalle.csv", err)
+
+    def test_t422_barrido_52_ids_reales_de_datos_resultados(self):
+        """Los 52 nac de `datos/resultados/` (ganador por distrito, fuente del M08 publicado) pasan por el publicador como 0..K-1, también escritos «N.0»."""
+        for i in range(1, 53):
+            t = f"nac{i:02d}"
+            with open(ROOT / "datos" / "resultados" / f"{t}.csv", encoding="utf-8", newline="") as f:
+                ids = [r["distrito"] for r in csv.DictReader(f)]
+            for forma in (lambda x: x, lambda x: f"{x}.0"):
+                filas = [{"district_id": forma(d)} for d in ids]
+                norm = pdv._normalizar_ids(t, filas, "doble_vuelta.csv")
+                self.assertEqual(sorted(int(r["district_id"]) for r in norm), list(range(len(ids))), t)
+        # nac02 (Albacete, 3 distritos): caso real del fallo del run 44615106125
+        z = zip_de(resultados(("0.0", "1.0", "2.0")), detalle(("0.0", "1.0", "2.0")))
+        res, _, k = pdv.procesar_territorio({"territorio": "nac02"}, z)
+        self.assertEqual(k, 3)
+        self.assertEqual({l.split(",")[0] for l in res.decode("utf-8").splitlines()[1:]}, {"1", "2", "3"})
+
     def test_id_de_distrito_fuera_de_rango(self):
         for ids in ((1, 2), (0, 2)):  # empieza en 1 o con hueco
             z = zip_de(resultados(ids), detalle(ids))
@@ -296,8 +345,8 @@ class Publicar(unittest.TestCase):
         self.assertIn("PRIMERO_INCOHERENTE", err)
 
     def test_empate_en_primero(self):
-        det = ENC_D + "".join(f"0,dv_base,{p},{p},{b},30,30\n" for p, b in (("AAA", "Patriotas"), ("BBB", "Izquierdas")))
-        res = ENC + "0,dv_base,2,AAA,Patriotas,30,0.500000,AAA,BBB,30,30,0.5,0,true\n0,dv_A,2,x,,1,1,,,,,,0,false\n0,dv_B,2,x,,1,1,,,,,,0,false\n"
+        det = ENC_D + "".join(f"0,dv_base,{p},{p},{b},30,30\n" for p, b in (("AAA", "Derecha nacional"), ("BBB", "Izquierdas")))
+        res = ENC + "0,dv_base,2,AAA,Derecha nacional,30,0.500000,AAA,BBB,30,30,0.5,0,true\n0,dv_A,2,x,,1,1,,,,,,0,false\n0,dv_B,2,x,,1,1,,,,,,0,false\n"
         _, err, s = self.correr(zips={"1001": zip_de(res, det), "1002": zip_de(res, det)}, geo=lambda t: geojson_sitio(ids=(1,)))
         self.assertEqual(err, "")
         p = [r for r in csv.DictReader(io.StringIO(s["nac01/resultados_doble_vuelta.csv"].decode())) if r["escenario"] == "primero"][0]
@@ -333,7 +382,7 @@ class WorkflowP40(unittest.TestCase):
 
     def test_solo_escribe_en_el_sitio_candidato(self):
         run = self.paso["run"]
-        self.assertIn("--sitio /tmp/site-candidate --destino /tmp/site-candidate/v4/mapa/datos", run)
+        self.assertIn("--sitio /tmp/site-candidate --destino /tmp/site-candidate/mapa/datos", run)  # T-428: la V4 (y su Explorar) se sirve en la raíz
         for prohibido in ("git push", "git add", "registrar_en_main", "gh api", "inputs."):
             self.assertNotIn(prohibido, run)
 
@@ -360,7 +409,7 @@ class WorkflowP40(unittest.TestCase):
             excluidas = [l for l in (ROOT / "visor/v4/NO_PUBLICAR.txt").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
             for e in excluidas:  # lo listado no llega al sitio
                 self.assertFalse((Path(site) / "v4" / e).exists(), e)
-            for f in ("index.html", "comprender.html", "styles.css", "tokens-bloques.css", "mapa/index.html", "mapa/dv.js", "mapa/geo.js", "mapa/mapa.js", "mapa/mapa.css"):
+            for f in ("index.html", "comprender.html", "styles.css", "tokens-bloques.css", "mapa/index.html", "mapa/dv.js", "mapa/explorar.js", "mapa/explorar.css", "mapa/calendario.json"):
                 self.assertTrue((Path(site) / "v4" / f).is_file(), f)  # lo demás sí
             publicados = {str(p.relative_to(Path(site) / "v4")) for p in (Path(site) / "v4").rglob("*") if p.is_file()}
             self.assertFalse({"NOTICE.md", "assets-manifest.json", "auditoria-registro.html", "NO_PUBLICAR.txt"} & publicados)
@@ -396,18 +445,19 @@ class Fijado(unittest.TestCase):
 
     def test_formato(self):
         import re
-        self.assertEqual(sorted(self.pin), ["eleccion", "informe_clave", "informe_sha256", "run_p75", "schema"])
+        # T-427: `autonomicas` (P75 de los aut) es opcional; su formato lo fija tests/test_t427_publicar_aut.py
+        self.assertEqual(sorted(k for k in self.pin if k != "autonomicas"), ["eleccion", "informe_clave", "informe_sha256", "run_p75", "schema"])
         self.assertEqual(self.pin["schema"], "ddd.doble-vuelta-publicada/1.0")
         self.assertRegex(self.pin["eleccion"], r"^\d{4}-\d{2}$")
         self.assertRegex(self.pin["run_p75"], r"^\d+-\d+$")  # GITHUB_RUN_ID-GITHUB_RUN_ATTEMPT
         self.assertRegex(self.pin["informe_sha256"], r"^[0-9a-f]{64}$")
 
     def test_la_clave_es_la_del_run_fijado(self):
-        self.assertEqual(self.pin["informe_clave"], f"doble_vuelta/{self.pin['eleccion']}/{self.pin['run_p75']}/INFORME.json")
+        self.assertEqual(self.pin["informe_clave"], "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json")  # árbol nuevo (T-443)
 
-    def test_valores_fijados(self):  # literales de la huella verificada en el log del job de P75 (run 44575597009, intento 1, 52/52 OK)
-        self.assertEqual((self.pin["eleccion"], self.pin["run_p75"]), ("2023-07", "44575597009-1"))
-        self.assertEqual(self.pin["informe_sha256"], "c127f66b074a37319b864a090c7585c6db4ccc923482e11342b147e69194711c")
+    def test_valores_fijados(self):  # literales de la entrega de la P75 nacional (run 45871996553, intento 1, 52/52 OK; T-460, tablas «Derecha nacional»)
+        self.assertEqual((self.pin["eleccion"], self.pin["run_p75"]), ("2023-07", "45871996553-1"))
+        self.assertEqual(self.pin["informe_sha256"], "650ba13c978a54437a1870baec424b06b865ac4b15c03624e9b70563edad60cc")
 
     def test_el_publicador_lo_acepta_como_fijado_valido(self):
         # control: con un informe cuyo sha256 NO es el fijado, el publicador falla cerrado (no publica con otra huella)

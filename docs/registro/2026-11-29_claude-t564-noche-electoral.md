@@ -1,0 +1,7 @@
+## 2026-11-29 — T-564 — Preparación de la noche electoral del 29-11 (contratos 2026, siglas, hoja)
+
+- Causa: T-90 pasos 3-4. No había contratos Infoelectoral 2026, `generar_provincias_congreso.py` lleva fecha, prefijo y huella de 2023 fijos (no admite 2026), y las reglas de siglas 2026 no se habían probado sobre un ZIP.
+- Cambio: `herramientas/generar_contratos_infoelectoral_2026.py` 1.0.0 (nuevo): calcula del ZIP los totales de las 52 circunscripciones, fabrica sus contratos (solo faltan la URL oficial y el release), los valida con `fuente_infoelectoral_mesas.resolve/convert` y, con `--escribir`, los añade al YAML con VERSIÓN y legacy. Subcomando `siglas`: `exigir_siglas_zip` por provincia, con orientación sobre las candidaturas BOE. `docs/NOCHE_29-11_HOJA_OPERADOR.md`: la hoja de pasos. No toca motor, workflows, `paquetes/` ni `ddd_motor2/`; `contratos_infoelectoral.yaml` sin cambios (no hay ZIP 2026).
+- Pruebas: `tests.test_t564_contratos_2026` (9; 3 con `DDD_ZIP_INFOELECTORAL_2023`: el ZIP 2023, sha `e78fc231…`, disfrazado de 02202611 da 52 contratos válidos con los totales de los contratos 2023, y la 03 + M07/M08 de Huesca con la tabla 2026→2023 terminan sin error, partida 2221301002 incluida).
+- Huellas: ninguna. Riesgos: el diseño de columnas del ZIP 2026 se supone igual al de 2023 (D-118): si no encaja, el generador falla cerrado.
+- Hallazgos: ningún botón de la 03 lee contratos 2026 reales (decisión del propietario, hoja §D); `resultados_partidos.generar` da 0 territorios (composición con ids viejos).
