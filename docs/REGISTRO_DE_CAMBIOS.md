@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.676
+Versión: 1.0.677
 Fecha: 2026-11-29
-Alcance: T-561 — Exacto de Deslinde con un solo hilo
+Alcance: T-569 — Plan 1.0.84
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_t561-exacto-un-hilo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.675_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-29_planificador-plan-1-0-84.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.676_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.675_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.677 · [2026-11-29 — T-569 — Plan 1.0.84](registro/2026-11-29_planificador-plan-1-0-84.md)
 - 1.0.676 · [2026-11-29 — T-561 — Exacto de Deslinde con un solo hilo](registro/2026-11-29_t561-exacto-un-hilo.md)
 - 1.0.675 · [2026-11-29 — T-566 — Qué elección lee la 03 la noche del 29-11 (estudio A/B)](registro/2026-11-29_claude-t566-eleccion-2026.md)
 - 1.0.674 · [2026-11-29 — T-564 — Preparación de la noche electoral del 29-11 (contratos 2026, siglas, hoja)](registro/2026-11-29_claude-t564-noche-electoral.md)
