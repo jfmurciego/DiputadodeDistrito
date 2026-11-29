@@ -1,6 +1,6 @@
 ---
 name: revisar-pr
-description: Revisión independiente de una PR de DDD antes de que la fusione el propietario. Úsala cuando pidan revisar una PR o un diff. Quien construye no certifica: revisa con el diff y la especificación, en solo lectura.
+description: Revisión independiente de una PR de DDD antes de fusionar (sin `no-automerge` fusiona el auto-merge con `pruebas` en verde; con `no-automerge`, el propietario o el Operador con su orden). Úsala cuando pidan revisar una PR o un diff. Quien construye no certifica: revisa con el diff y la especificación, en solo lectura.
 ---
 
 # Revisar una PR

@@ -87,9 +87,12 @@ class Huellas(Base):
         for n, (v, _) in HUELLAS.items():
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
-                ahora = cargar((WF / f"{n}.yml").read_text(encoding="utf-8"))
+                texto = (WF / f"{n}.yml").read_text(encoding="utf-8")
+                if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
+                    texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
+                ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(ahora))  # y T-450 §4 (1.5.2)
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(ahora)))  # T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
@@ -97,7 +100,11 @@ class Huellas(Base):
                     ahora = _t443.deshacer(ahora)
                 if n == "p40-publicacion":  # T-443 (P40 1.6.0), posterior a la 2a: se deshace solo el paso de promover
                     from tests import _t443
-                    ahora = _t443.deshacer_p40(ahora)
+                    from tests import _t454
+                    from tests import _t510  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar
+                    ahora = _t443.deshacer_p40(_t454.deshacer_p40(_t510.deshacer_p40(ahora)))
+                from tests import _t505
+                ahora = _t505.deshacer(n, ahora)  # T-505 (auto-merge 1.3.4, P90 1.5.4), posterior a la 2a
                 self.assertEqual(deshacer(n, ahora), antes)
 
     def test_control_negativo_equivalencia(self):
@@ -217,9 +224,12 @@ class SinPartir(Base):
 
     def test_p40_y_p70_sin_jobs_nuevos(self):
         antes = {n: yaml.safe_load((FIX / f"{n}_{HUELLAS[n][0]}.yml").read_text(encoding="utf-8")) for n in ("p40-publicacion", "p70-archivo")}
+        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": set()}  # T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push
         for n, d in antes.items():
-            self.assertEqual(set(self.docs[f"{n}.yml"]["jobs"]), set(d["jobs"]), n)
+            self.assertEqual(set(self.docs[f"{n}.yml"]["jobs"]), set(d["jobs"]) | nuevos[n], n)
         j = self.docs["p40-publicacion.yml"]["jobs"]
+        self.assertNotIn(APP, yaml.safe_dump(j["subir_r2"]))  # no registra: el despliegue y el registro siguen juntos en `publicar`
+        self.assertNotIn("git push", yaml.safe_dump(j["subir_r2"]))
         self.assertEqual(j["publicar"]["concurrency"]["group"], "ddd-pages-prod")
         self.assertIn("git push origin HEAD:main", yaml.safe_dump(j["publicar"]))
         self.assertEqual(self.docs["p70-archivo.yml"]["jobs"]["podar"]["concurrency"]["group"], "archivar-artefactos-r2")
