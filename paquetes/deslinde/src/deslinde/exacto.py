@@ -52,7 +52,7 @@ from typing import Mapping
 from .reglas import Problema, Reglas
 from .reglas.evaluar import valido
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 K_MAX = 4  # siempre aplica con 2 ≤ K ≤ K_MAX (1.0.0); por encima, solo por tamaño
 MODELO = "1.1.0"  # versión del modelo CP-SAT (entra en la huella); sube solo si cambia el plan de una instancia aplicable
 TAMANO_MAX = 2000  # átomos × K (T-503; T-502: Sevilla 1.776, Burgos 1.116, Valladolid 904). Se recalibra con T-468
