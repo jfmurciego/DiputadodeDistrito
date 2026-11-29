@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.677
+Versión: 1.0.678
 Fecha: 2026-11-29
-Alcance: T-569 — Plan 1.0.84
+Alcance: T-567 — `resultados_partidos.generar` vuelve a escribir los 52 `*_partidos.csv` y deja de borrarlos
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_planificador-plan-1-0-84.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.676_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-29_claude-t567-resultados-partidos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.677_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.676_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.678 · [2026-11-29 — T-567 — `resultados_partidos.generar` vuelve a escribir los 52 `*_partidos.csv` y deja de borrarlos](registro/2026-11-29_claude-t567-resultados-partidos.md)
 - 1.0.677 · [2026-11-29 — T-569 — Plan 1.0.84](registro/2026-11-29_planificador-plan-1-0-84.md)
 - 1.0.676 · [2026-11-29 — T-561 — Exacto de Deslinde con un solo hilo](registro/2026-11-29_t561-exacto-un-hilo.md)
 - 1.0.675 · [2026-11-29 — T-566 — Qué elección lee la 03 la noche del 29-11 (estudio A/B)](registro/2026-11-29_claude-t566-eleccion-2026.md)
