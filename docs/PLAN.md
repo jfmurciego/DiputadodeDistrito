@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.82
+Versión: 1.0.83
 Fecha: 2026-11-29
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-221 (diseño de la mejora local aprobado), D-222 (resultado de T-558: con un hilo el exacto se repite en los 20 territorios; el cambio de motor espera la decisión del propietario); T-561 a T-563; cierres del 28-11 y del 29-11
-Anterior: legacy/docs/PLAN_v1.0.81_20261128.md
+Cambios/motivo: D-223 (una sola regeneración, con el exacto a un hilo; el 29-11 no se regenera), D-224 (triage de las 178 tareas abiertas, anexo `docs/PLAN_TRIAGE_2026-11-29.md`); T-564 (noche electoral) y T-565; cierres del 29-11
+Anterior: legacy/docs/PLAN_v1.0.82_20261129.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -361,6 +361,8 @@ Fase 4 — producto (en el privado):
 - D-220 (28-11, propietario: «ajusta los modelos para optimizar recursos y tareas»). Tabla de modelos de toda sesión nueva: `haiku` a esfuerzo medio para lo mecánico; `sonnet` a esfuerzo `high` para documentación, datos, tests, web y herramientas (valor por defecto); `opus` a esfuerzo `high` solo para motor, diseño de CI o de publicación y su revisión; ninguna sesión nueva con el modelo mayor y nunca esfuerzo `xhigh` ni `max`. Cada sesión, con tope de llamadas escrito (40 a 70) y sin subagentes. Medido el 28-11: T-511 y T-512 costaron 1,68 USD entre las dos con `sonnet`; las sesiones de `opus` comparables, de 2 a 5 USD cada una. El tope de 6 sesiones por ventana de D-217 pasa a ser orientativo: manda el porcentaje de la ventana que enseña el propietario.
 - D-221 (28-11, propietario, en el chat del Coordinador: «Apruebo el diseño de la 1049»). Aprobado el diseño de la mejora local exacta (T-559, `docs/` de la #1049): un candidato más, «pulido», después del exacto, con un hilo, tope determinista por etapa y freno de desvío máximo. La implementación (T-562) no se abre hasta que se decida T-561 y pase la regeneración del 29-11. Objeción del implementador, anotada: el freno de Asturias tapa un problema del orden de la clave D8.
 - D-222 (29-11, Planificador; resultado, no decisión). T-558 (rama `t558-exacto-un-hilo`, `docs/ESTUDIOS/T558_EXACTO_UN_HILO/`; primera parte verificada por un verificador independiente): con `HILOS = 1` el exacto se repite en 50 de 50 ejecuciones en 20 territorios, en reposo y con carga; ninguna competición pasa de 272 s. Frente a T-507 la clave empeora solo en Sevilla (+1,3 km de frontera, 0,17 %), mejora en Tarragona (−14,3 km) y en Granada (gana el exacto: 1 demarcación partida menos y 64,3 km menos) e iguala en el resto; Badajoz, Gerona, Navarra y Toledo siguen sin solución del exacto. Cambiaría el mapa publicado de Sevilla, Tarragona y Granada. `HILOS` no entra en la huella: adoptarlo exige `MODELO` 1.1.0 y regenerar los territorios del exacto. Doblar el tiempo del resolutor no compensa. Con 4 hilos el resultado no es fijo ni entre días (Badajoz y Cantabria acabaron el 29-11 distinto que en T-507). Recomendación: adoptar un hilo con el tiempo actual. Decide el propietario (T-561); nada cambia en la regeneración del 29-11 (D-219).
+- D-223 (29-11, propietario: «1»). Una sola regeneración, con el motor repetible: el 29-11 no se regenera; se aprueba el diseño de T-561 (#1059), se implementa el exacto a un hilo (`HILOS = 1`, `MODELO` 1.1.0) y después se regenera, empezando por la prueba de Tarragona y por olas (diseño, apartado 4). Motivo: los 52 mapas publicados salen de un motor anterior a Deslinde 1.2 y regenerar con 4 hilos obligaría a repetir los territorios del exacto. Deja sin efecto la fecha de D-219. Cada lanzamiento sigue exigiendo la frase del propietario al Operador.
+- D-224 (29-11, Planificador, a petición del propietario: «quiero avance claro»). Triage de las 178 tareas que no figuraban como hechas: 79 hechas sin anotar, 63 vivas, 16 obsoletas, 12 a la espera del propietario y 8 dudosas. Anexo: `docs/PLAN_TRIAGE_2026-11-29.md`; donde discrepe de una fila antigua, vale el anexo. Prioridad del día: la noche electoral (T-564, luego T-90 y T-92).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -564,8 +566,8 @@ Fase 4 — producto (en el privado):
 | T-524 | Exacto por circunscripción (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-525 | Certificados guardados y menos lecturas (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-526 | Estudios de método (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-527 | Anclar los productos publicados (D-217, bloque 3; criterio: informe de T-509, apartado 4) | REVISIÓN (#1053, no-automerge; el empuje de la referencia es del Operador con la frase del propietario) |
-| T-528 | Segunda copia, bloqueo y simulacro (D-217, bloque 3; criterio: informe de T-509, apartado 4) | REVISIÓN (#1054, solo diseño; espera la aprobación del propietario) |
+| T-527 | Anclar los productos publicados (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA en ensayo (#1053); el empuje de la referencia es del Operador con la frase del propietario |
+| T-528 | Segunda copia, bloqueo y simulacro (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA el diseño (#1054); la implementación espera la aprobación del propietario |
 | T-529 | Mapa de almacenamiento y borrado condicionado (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la tabla y el test (#1055); el fallo duro y el borrado condicionado, cuando cierre T-528 |
 | T-530 | Catálogo, índice e inventario veraces (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la parte sin lanzamiento (#1056); el inventario fresco de los almacenes necesita la frase del propietario |
 | T-531 | Datos abiertos reutilizables (D-217, bloque 3; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
@@ -573,7 +575,7 @@ Fase 4 — producto (en el privado):
 | T-533 | Web en R2 de verdad (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 2) |
 | T-534 | Lista de corte a Cloudflare (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
 | T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
-| T-536 | Enlace por distrito (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 8) |
+| T-536 | Enlace por distrito (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1058; sin publicar) |
 | T-537 | Errores pasajeros y techo de peso (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1052) |
 | T-538 | Medida viva de la tubería (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
 | T-539 | Imagen construida una vez (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
@@ -598,9 +600,11 @@ Fase 4 — producto (en el privado):
 | T-558 | Medir en local el exacto con un solo hilo: ¿se repite y no empeora la clave? (D-219). Criterio: `repetir.sh` da un solo valor por territorio de ganador, composición, huella y cota, y la clave D8 no empeora frente a T-507 en ninguno de sus 25 territorios | HECHA (29-11; rama `t558-exacto-un-hilo`, sin PR; resultado en D-222) |
 | T-559 | Diseño de la mejora local exacta dentro de la competición (laboratorio L1, rama `investigacion/2026-11-28-L1-mejora-local`: mejora la clave en 6 de 6; Zaragoza confirmada por el verificador). Debe resolver Asturias (el desvío máximo sube del 37 % al 64 %) y el tope de tiempo (3 de 6 agotan 15 minutos) | HECHA (#1049; diseño aprobado, D-221) |
 | T-560 | Actualización del plan 1.0.81 | HECHA (#1047) |
-| T-561 | Exacto con un solo hilo: `HILOS = 1` y `MODELO` 1.1.0, y regenerar los territorios del exacto (D-222). Criterio: dos ejecuciones por territorio dan el mismo ganador, composición, huella y cota en los 20 medidos; ninguna competición pasa de 10 minutos | PENDIENTE (decisión del propietario; motor: con diseño y después de la regeneración del 29-11) |
+| T-561 | Exacto con un solo hilo: `HILOS = 1` y `MODELO` 1.1.0, y regenerar los territorios del exacto (D-222). Criterio: dos ejecuciones por territorio dan el mismo ganador, composición, huella y cota en los 20 medidos; ninguna competición pasa de 10 minutos | EN CURSO (diseño #1059 aprobado, D-223; implementación en una PR `no-automerge`; la regeneración, con la frase del propietario) |
 | T-562 | Implementar la mejora local exacta según el diseño aprobado (D-221, #1049) | PENDIENTE (tras T-561; motor) |
-| T-563 | Actualización del plan 1.0.82 | REVISIÓN (esta PR) |
+| T-563 | Actualización del plan 1.0.82 | HECHA (#1057) |
+| T-564 | Preparación de la noche electoral, sin lanzar (T-90, pasos 3-4): generador de los 52 contratos Infoelectoral 2026 probado con el ZIP de 2023 disfrazado, reglas de siglas 2026 y hoja de pasos para el Operador y el propietario. Criterio: 52 contratos válidos para 2026-11-29 en local y la 03 con M07/M08 de una provincia sin error | EN CURSO (29-11, prioridad del día) |
+| T-565 | Actualización del plan 1.0.83 y triage (D-224) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | REVISIÓN (3c completa en #956, borrador; no se fusiona antes del 29-11) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
