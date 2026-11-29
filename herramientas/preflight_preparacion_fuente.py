@@ -4,7 +4,7 @@
 # FECHA: 2026-11-29
 # CAMBIOS 1.1.0 (T-568, D-225 opción A): si la evidencia electoral es de otra elección que la del registro (p. ej. 2023 con el
 #   registro en 2026-11-29), registered=false y rejected_reason=ELECCION_DISTINTA (se prepara de nuevo) en vez de abortar con rc=2.
-#   Un election_id vacío en el registro o en la evidencia sigue abortando.
+#   Un election_id vacío sigue abortando; la procedencia histórica (ddd-election-source-provenance) no cambia.
 # MOTIVO: con la vigente del Congreso en 2026, P10 abortaba con «registro electoral obsoleto» para las 52 provincias.
 # ANTERIOR (1.1.0): legacy/herramientas/preflight_preparacion_fuente_v1.0.1_20261129.py
 # CAMBIOS 1.0.1 (T-349, D-102): el paquete registrado se acepta solo con el id canónico EXACTO (nombre y territory_id); con alias, registered=false y rejected_reason=ID_NO_CANONICO.
@@ -190,13 +190,11 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
                 if isinstance(registered_election, dict):
                     expected_election_id = str(registered_election.get("election_id") or "")
                     observed_election_id = str(data.get("election_id") or "")
-                    if not expected_election_id or not observed_election_id:
+                    if not expected_election_id or observed_election_id != expected_election_id:
                         raise ValueError(
                             f"{tid}/{edition}: procedencia electoral histórica obsoleta: "
                             f"{observed_election_id!r} != {expected_election_id!r}"
                         )
-                    if observed_election_id != expected_election_id:
-                        return _otra_eleccion(common, observed_election_id, expected_election_id, str(evidence_rel))
             common.update(
                 evidence_path=str(evidence_rel),
                 election_id=data.get("election_id"),

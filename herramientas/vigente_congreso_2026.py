@@ -10,7 +10,7 @@ QUÉ HACE: reescribe las 52 filas nacNN de `configuracion/registro_electoral.yam
   `configuracion/legislatura_vigente.yaml`. Nada de memoria.
   - `comprobar` (por defecto): dice cuántas filas cambiarían y si faltan contratos 2026; no escribe.
   - `--escribir`: aplica, sube la cabecera de la preparación (copia en legacy/) y regenera la legislatura vigente.
-    Exige los 52 contratos `congreso_<prov>_2026-11-29` en `configuracion/contratos_infoelectoral.yaml` (T-564, con el
+    Exige los 52 contratos 2026 (election_id de `elecciones_generales_2026.yaml`) en `configuracion/contratos_infoelectoral.yaml` (T-564, con el
     ZIP real); sin ellos sale con código 3 y no toca nada.
 NO HACE: tocar los gemelos `congreso350_*` (K de 2023), las autonómicas, lo territorial (M06 vigentes) ni el visor.
 """
