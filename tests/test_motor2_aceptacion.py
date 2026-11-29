@@ -2,13 +2,15 @@
 # -*- coding: utf-8 -*-
 """T-194 · criterio escrito y automatizado de «el motor nuevo puede relevar» (docs/ARQUITECTURA/ACEPTACION_MOTOR2.md).
 
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
+CAMBIOS 1.3.0 (T-562): HUELLAS_FIJAS (D8) regeneradas: el bloque «pulido» entra en la huella (en los tres, NO_APLICA
+  porque el exacto demuestra el óptimo); los planes no cambian. Con A no cambian.
 CAMBIOS 1.2.0 (T-561): HUELLAS_FIJAS (D8) regeneradas: MODELO del exacto 1.0.0 → 1.1.0 (HILOS = 1) entra en la
   huella; los planes no cambian. Con A no cambian.
 CAMBIOS 1.1.0 (T-297): HUELLAS_FIJAS (D8) regeneradas: el candidato exacto (CP-SAT) compite en los tres (K ≤ 4); necesita ortools
   (imagen de CI, Dockerfile 1.3.0); con A no cambian.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_motor2_aceptacion_v1.1.0_20261126.py
+ANTERIOR: legacy/tests/test_motor2_aceptacion_v1.2.0_20261129.py
 (a) huella bit a bit fija en Soria, Álava y Melilla (semilla pública D-50, N fijo); (b) todo ganador pasa el
 certificador (núcleo único, R-NUCLEO y atomicidad M04); (c) nunca peor que el canónico en los 71, leído del informe de
 la batería ya generado (no recalcula); (d) casos adversos: el certificador rechaza; (e) mismo mapa con id viejo y nuevo
@@ -45,10 +47,10 @@ FUNCION = "D8"         # función de calidad de la competición (T-205: D8 por d
 TERRITORIOS = {"soria": (4, 2), "alava": (6, 3), "aut19": (8, 2)}  # nombre: (unidades, K); 100 habitantes cada una
 ID_TABLA = {"soria": "nac42", "alava": "nac01", "aut19": "aut19"}  # T-265: id de la tabla maestra (semilla)
 CERRADAS = {"soria": ("U0", "U1")}  # núcleo cerrado de referencia (R-NUCLEO) en el plan canónico
-HUELLAS_FIJAS = {  # T-561: MODELO 1.1.0 del exacto. T-297 (Deslinde 1.1): regeneradas con el candidato exacto (D8, K ≤ 4: los tres aplican); antes, T-265 (D-90) con la semilla del código oficial. huella_resultado de la competición: reglas, semillas, planes y composiciones de todos los candidatos
-    "soria": "800318f33fd570fe27f6b413c8c1167f07b65eab485e8935837ce6e157cd0e1c",
-    "alava": "c3cf12e93c1244d4ddadf07a92afbf697d0ac58c417f289a227c2fce430fe6d3",
-    "aut19": "ddbd348a8866ed241003dcee651d7361d6247a2bdc1f9f262e0488ee9f25b97a",
+HUELLAS_FIJAS = {  # T-562: bloque «pulido» (NO_APLICA: el exacto demuestra el óptimo; los planes no cambian). T-561: MODELO 1.1.0 del exacto. T-297 (Deslinde 1.1): regeneradas con el candidato exacto (D8, K ≤ 4: los tres aplican); antes, T-265 (D-90) con la semilla del código oficial. huella_resultado de la competición: reglas, semillas, planes y composiciones de todos los candidatos
+    "soria": "464c0d7996727a30465372583fd4d94d930e37281aff3f97fc651a58f81a0aa8",
+    "alava": "016a759cbc5bc8001f1530bd1a704840ceead5247ae0e6bc62f5a383d9c89495",
+    "aut19": "bd77873ceb98569373554873e07244c7784ce02f94235ee98b45d5d8a07662ee",
 }
 HUELLAS_FIJAS_A = {  # las de la función A (antes de T-205; regeneradas en T-265 por la semilla): la competición con --funcion A no cambia
     "soria": "115e61c5c35fd619121a9217087703e242c413859ac29dbab340b91758535cb6",
