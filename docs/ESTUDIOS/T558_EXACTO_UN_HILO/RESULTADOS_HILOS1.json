@@ -1,0 +1,982 @@
+[
+ {
+  "territorio": "nac12",
+  "condicion": "a1",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   196.258,
+   0.03313435504216287
+  ],
+  "ganador_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    1208172,
+    1208172
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "OPTIMAL",
+    196258144,
+    196258144
+   ],
+   [
+    "desvio",
+    "FEASIBLE",
+    20016,
+    32
+   ]
+  ],
+  "exacto_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "huella_resultado": "855d9ddaf6cd009e9a97df534abe848e935686a587e7a4347e746a73f373825a",
+  "composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 178.21,
+  "reloj_s": 178,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac12",
+  "condicion": "a2",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   196.258,
+   0.03313435504216287
+  ],
+  "ganador_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    1208172,
+    1208172
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "OPTIMAL",
+    196258144,
+    196258144
+   ],
+   [
+    "desvio",
+    "FEASIBLE",
+    20016,
+    32
+   ]
+  ],
+  "exacto_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "huella_resultado": "855d9ddaf6cd009e9a97df534abe848e935686a587e7a4347e746a73f373825a",
+  "composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 180.63,
+  "reloj_s": 180,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac12",
+  "condicion": "b",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   196.258,
+   0.03313435504216287
+  ],
+  "ganador_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    1208172,
+    1208172
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "OPTIMAL",
+    196258144,
+    196258144
+   ],
+   [
+    "desvio",
+    "FEASIBLE",
+    20016,
+    32
+   ]
+  ],
+  "exacto_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "huella_resultado": "855d9ddaf6cd009e9a97df534abe848e935686a587e7a4347e746a73f373825a",
+  "composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 185.959,
+  "reloj_s": 186,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac12",
+  "condicion": "c",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   196.258,
+   0.03313435504216287
+  ],
+  "ganador_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    1208172,
+    1208172
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "OPTIMAL",
+    196258144,
+    196258144
+   ],
+   [
+    "desvio",
+    "FEASIBLE",
+    20016,
+    32
+   ]
+  ],
+  "exacto_huella_plan": "bc05b3919a4f195a69942d1ecda6e195d8c5b25d489e5346570c7d6c08a006b5",
+  "exacto_composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "huella_resultado": "855d9ddaf6cd009e9a97df534abe848e935686a587e7a4347e746a73f373825a",
+  "composicion_sha256": "ed1d920c3e48c80d6c48c8b15b0c2b36c0e2c684c2a2b6325fe8635c10bdc01d",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 181.493,
+  "reloj_s": 182,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac15",
+  "condicion": "a1",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   6,
+   483.923,
+   0.07251993978026201
+  ],
+  "ganador_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    249752,
+    249752
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    483922670,
+    144656929
+   ]
+  ],
+  "exacto_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "huella_resultado": "5422228aaf3a7042357d1e0a00ed205e9cda110ecadd566d956755c918238d6e",
+  "composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 185.088,
+  "reloj_s": 185,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac15",
+  "condicion": "a2",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   6,
+   483.923,
+   0.07251993978026201
+  ],
+  "ganador_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    249752,
+    249752
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    483922670,
+    144656929
+   ]
+  ],
+  "exacto_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "huella_resultado": "5422228aaf3a7042357d1e0a00ed205e9cda110ecadd566d956755c918238d6e",
+  "composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 185.304,
+  "reloj_s": 185,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac15",
+  "condicion": "b",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   6,
+   483.923,
+   0.07251993978026201
+  ],
+  "ganador_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    249752,
+    249752
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    483922670,
+    144656929
+   ]
+  ],
+  "exacto_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "huella_resultado": "5422228aaf3a7042357d1e0a00ed205e9cda110ecadd566d956755c918238d6e",
+  "composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 183.317,
+  "reloj_s": 184,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac15",
+  "condicion": "c",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.0,
+   6,
+   483.923,
+   0.07251993978026201
+  ],
+  "ganador_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    249752,
+    249752
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    483922670,
+    144656929
+   ]
+  ],
+  "exacto_huella_plan": "5ce078e23e0807cfed374e5fddd76d23fbac5f2d314a4f1f723d4d98063ca1a9",
+  "exacto_composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "huella_resultado": "5422228aaf3a7042357d1e0a00ed205e9cda110ecadd566d956755c918238d6e",
+  "composicion_sha256": "c39a0bbc8ec96bbba5b5f0d11ceae48dc43ad1d2d794dba6d1c8b5f3799e98b9",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 184.671,
+  "reloj_s": 185,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac20",
+  "condicion": "a1",
+  "ganador": "vigente",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   190.306,
+   0.07570536883937516
+  ],
+  "ganador_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    726712,
+    726712
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    190305993,
+    128172125
+   ]
+  ],
+  "exacto_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_composicion_sha256": "47fa732a7c614280ba5653f734801a07a12c07b68273fc4618cbce74e85b7f68",
+  "huella_resultado": "ba8c0acc0bc6421aaeaae09144a9c70a313901afdcf5c1a8ff36f96af1daf9a8",
+  "composicion_sha256": "6f9aa9fff70991874b39e5beed51805fdf7a49d52d31e414579380102dcb4ae5",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 135.535,
+  "reloj_s": 136,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac20",
+  "condicion": "a2",
+  "ganador": "vigente",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   190.306,
+   0.07570536883937516
+  ],
+  "ganador_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    726712,
+    726712
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    190305993,
+    128172125
+   ]
+  ],
+  "exacto_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_composicion_sha256": "47fa732a7c614280ba5653f734801a07a12c07b68273fc4618cbce74e85b7f68",
+  "huella_resultado": "ba8c0acc0bc6421aaeaae09144a9c70a313901afdcf5c1a8ff36f96af1daf9a8",
+  "composicion_sha256": "6f9aa9fff70991874b39e5beed51805fdf7a49d52d31e414579380102dcb4ae5",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 134.498,
+  "reloj_s": 135,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac20",
+  "condicion": "b",
+  "ganador": "vigente",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   190.306,
+   0.07570536883937516
+  ],
+  "ganador_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    726712,
+    726712
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    190305993,
+    128172125
+   ]
+  ],
+  "exacto_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_composicion_sha256": "47fa732a7c614280ba5653f734801a07a12c07b68273fc4618cbce74e85b7f68",
+  "huella_resultado": "ba8c0acc0bc6421aaeaae09144a9c70a313901afdcf5c1a8ff36f96af1daf9a8",
+  "composicion_sha256": "6f9aa9fff70991874b39e5beed51805fdf7a49d52d31e414579380102dcb4ae5",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 119.079,
+  "reloj_s": 120,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac20",
+  "condicion": "c",
+  "ganador": "vigente",
+  "clave_d8": [
+   0,
+   0.0,
+   3,
+   190.306,
+   0.07570536883937516
+  ],
+  "ganador_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    726712,
+    726712
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    3,
+    3
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    190305993,
+    128172125
+   ]
+  ],
+  "exacto_huella_plan": "3676f65c975be15d9245a21bd95631cce177feb583d7a7a098911b3915694f28",
+  "exacto_composicion_sha256": "47fa732a7c614280ba5653f734801a07a12c07b68273fc4618cbce74e85b7f68",
+  "huella_resultado": "ba8c0acc0bc6421aaeaae09144a9c70a313901afdcf5c1a8ff36f96af1daf9a8",
+  "composicion_sha256": "6f9aa9fff70991874b39e5beed51805fdf7a49d52d31e414579380102dcb4ae5",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 121.664,
+  "reloj_s": 122,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac41",
+  "condicion": "a1",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.05497132276612053,
+   6,
+   787.275,
+   0.13497132276612053
+  ],
+  "ganador_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    3305775,
+    3305775
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    787275090,
+    284906329
+   ]
+  ],
+  "exacto_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "huella_resultado": "ccd0fe8b3692d087b6e8eaf838714ee504f3c35d810bc146c725a327e7df3e69",
+  "composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 269.092,
+  "reloj_s": 270,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac41",
+  "condicion": "a2",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.05497132276612053,
+   6,
+   787.275,
+   0.13497132276612053
+  ],
+  "ganador_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    3305775,
+    3305775
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    787275090,
+    284906329
+   ]
+  ],
+  "exacto_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "huella_resultado": "ccd0fe8b3692d087b6e8eaf838714ee504f3c35d810bc146c725a327e7df3e69",
+  "composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 270.873,
+  "reloj_s": 272,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac41",
+  "condicion": "b",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.05497132276612053,
+   6,
+   787.275,
+   0.13497132276612053
+  ],
+  "ganador_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    3305775,
+    3305775
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    787275090,
+    284906329
+   ]
+  ],
+  "exacto_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "huella_resultado": "ccd0fe8b3692d087b6e8eaf838714ee504f3c35d810bc146c725a327e7df3e69",
+  "composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 268.266,
+  "reloj_s": 269,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac41",
+  "condicion": "c",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.05497132276612053,
+   6,
+   787.275,
+   0.13497132276612053
+  ],
+  "ganador_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    3305775,
+    3305775
+   ],
+   [
+    "partidas",
+    "OPTIMAL",
+    6,
+    6
+   ],
+   [
+    "frontera_mm",
+    "FEASIBLE",
+    787275090,
+    284906329
+   ]
+  ],
+  "exacto_huella_plan": "4054eb20886e8a4c8002f6c07363cd66c59b7cec790d5e833deff004b692d539",
+  "exacto_composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "huella_resultado": "ccd0fe8b3692d087b6e8eaf838714ee504f3c35d810bc146c725a327e7df3e69",
+  "composicion_sha256": "0ce585a3d014658242ac3585a9998f0572ad3b30d3febb4930bc73dff6aa81dd",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 270.666,
+  "reloj_s": 270,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac43",
+  "condicion": "a1",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.06104540226634235,
+   6,
+   452.892,
+   0.14104540226634235
+  ],
+  "ganador_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    2992250,
+    2992250
+   ],
+   [
+    "partidas",
+    "FEASIBLE",
+    6,
+    5
+   ]
+  ],
+  "exacto_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "huella_resultado": "06d555bfb1369779a91d732dea5e4a28a966886d46e90418b6831f81cbfcec74",
+  "composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 183.789,
+  "reloj_s": 184,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac43",
+  "condicion": "a2",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.06104540226634235,
+   6,
+   452.892,
+   0.14104540226634235
+  ],
+  "ganador_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    2992250,
+    2992250
+   ],
+   [
+    "partidas",
+    "FEASIBLE",
+    6,
+    5
+   ]
+  ],
+  "exacto_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "huella_resultado": "06d555bfb1369779a91d732dea5e4a28a966886d46e90418b6831f81cbfcec74",
+  "composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 186.028,
+  "reloj_s": 186,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac43",
+  "condicion": "b",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.06104540226634235,
+   6,
+   452.892,
+   0.14104540226634235
+  ],
+  "ganador_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    2992250,
+    2992250
+   ],
+   [
+    "partidas",
+    "FEASIBLE",
+    6,
+    5
+   ]
+  ],
+  "exacto_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "huella_resultado": "06d555bfb1369779a91d732dea5e4a28a966886d46e90418b6831f81cbfcec74",
+  "composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 179.494,
+  "reloj_s": 179,
+  "rc": 0,
+  "nucleos": "4"
+ },
+ {
+  "territorio": "nac43",
+  "condicion": "c",
+  "ganador": "exacto",
+  "clave_d8": [
+   0,
+   0.06104540226634235,
+   6,
+   452.892,
+   0.14104540226634235
+  ],
+  "ganador_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_estado": "MEJOR_VALIDO",
+  "exacto_etapas": [
+   [
+    "fuera",
+    "OPTIMAL",
+    0,
+    0
+   ],
+   [
+    "exceso_8",
+    "OPTIMAL",
+    2992250,
+    2992250
+   ],
+   [
+    "partidas",
+    "FEASIBLE",
+    6,
+    5
+   ]
+  ],
+  "exacto_huella_plan": "7f059cf9a1484d88e0c14c90d573736e16848b54a7353b01aaa8dd06b7fb61b0",
+  "exacto_composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "huella_resultado": "06d555bfb1369779a91d732dea5e4a28a966886d46e90418b6831f81cbfcec74",
+  "composicion_sha256": "9d20d1f3b3cd5d87695be253428ca305a32c95053abf79d8d3bb8269b75d2387",
+  "ortools": "9.14.6206",
+  "tiempo_total_s": 182.134,
+  "reloj_s": 183,
+  "rc": 0,
+  "nucleos": "4"
+ }
+]
