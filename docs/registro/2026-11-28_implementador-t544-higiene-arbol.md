@@ -9,5 +9,6 @@ estado de hoy) y `tests/test_t544_tamano_ficheros.py`: falla si un fichero versi
 si una excepción crece, o si su línea sobrevive al fichero (la lista solo encoge).
 Pruebas: `rg -c production_run_id` suma 41 (antes 1.069); con `--no-ignore` y con `git grep` sigue dando el total; un fichero
 de 2 MB añadido al índice deja el test en rojo; `GovernanceHeaders`, `test_t220_renombrado` y el guardián en verde.
+Imagen de CI: sin `.git` ni los ficheros que `.dockerignore` excluye, el test mide solo los presentes y no da por borrada una excepción ausente (esa comprobación exige el índice de git).
 Riesgos: la búsqueda de los agentes ya no ve legacy ni fixtures (usar `rg --no-ignore` o `git grep`). No toca motor,
 workflows, huellas M05 ni `legacy/`. Siguiente: T-545 (lista de legacy con carga), T-546 (retirar binarios y vaciar la lista).
