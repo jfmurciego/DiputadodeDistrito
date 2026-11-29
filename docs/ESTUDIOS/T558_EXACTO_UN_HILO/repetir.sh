@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: estudio T-558 (exacto de Deslinde con un solo hilo) — guion de la repetición
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.1.0
 # NOMBRE DE VERSIÓN: Repetición con un hilo
 # FECHA: 2026-11-28
 # ESTADO: estudio (no cambia el motor en main ni lanza nada)
-# CAMBIOS: fichero nuevo (adapta T519_REPETICION_EXACTO/repetir.sh).
+# CAMBIOS: 1.1.0 — T558_PARCHE=ninguno (referencia con 4 hilos). 1.0.0 — fichero nuevo (adapta el de T-519).
 # MOTIVO: D-219 (T-558): medir si HILOS = 1 en exacto.py hace que el exacto se repita, y qué cuesta.
-# ANTERIOR: ninguna (fichero nuevo)
+# ANTERIOR: 1.0.0
 # USO (desde la raíz del repositorio):  bash docs/ESTUDIOS/T558_EXACTO_UN_HILO/repetir.sh [territorios…]
 #   Sin argumentos: nac20 nac12 nac15 nac43 nac41 (las 20 ejecuciones de T-519).
 #   T558_PARCHE: parche del motor que se prueba (por defecto hilos1.patch); se aplica a las dos copias del
 #     repositorio al empezar y se deshace al acabar (exacto.py queda como estaba).
+#     Con T558_PARCHE=ninguno mide el motor tal cual (4 hilos), para comparar.
 #   T558_CONDS: condiciones (por defecto "a1 a2 c b"; para la ampliación, "a1 c").
 #   T558_DIR: carpeta de trabajo (por defecto /tmp/t558). Reutiliza el entorno y las entradas de T-519 ($T519_DIR).
 # Condiciones como en T-519: a1 y a2 a la vez (cada una en su copia), c con tres copias de carga.py, b con taskset -c 0.
@@ -37,7 +38,7 @@ done
 deshacer() { for a in "$RAIZ" "$W/wt2"; do git -C "$a" checkout -q -- paquetes/deslinde/src/deslinde/exacto.py; done; }
 trap deshacer EXIT
 deshacer
-for a in "$RAIZ" "$W/wt2"; do git -C "$a" apply "$PARCHE" || { echo "no aplica $PARCHE en $a"; exit 1; }; done
+[ "$PARCHE" = ninguno ] || for a in "$RAIZ" "$W/wt2"; do git -C "$a" apply "$PARCHE" || { echo "no aplica $PARCHE en $a"; exit 1; }; done
 
 una() {  # una <árbol> <territorio> <condición> [prefijo de orden…]
   local arbol="$1" t="$2" cond="$3"; shift 3
