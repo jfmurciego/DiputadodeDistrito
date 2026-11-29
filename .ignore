@@ -45,12 +45,10 @@ legacy/modulo06/*
 legacy/workflows/*
 !legacy/workflows/retirados_20261031/
 
-# Registro y auditorías cerradas, estudios, salidas de chat, lotes sin cita y fixtures congelados.
+# Registro histórico, auditorías cerradas, salidas de chat, lotes sin cita y fixtures congelados.
 docs/REGISTRO_DE_CAMBIOS.md
-docs/registro/
 docs/AUDITORIAS/
 docs/auditorias/
-docs/ESTUDIOS/
 docs/SALIDAS_CHATGPT/
 resultados/lotes_autonomos/
 tests/fixtures/
