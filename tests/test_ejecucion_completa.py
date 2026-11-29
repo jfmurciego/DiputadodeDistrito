@@ -664,6 +664,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             # T-568 (D-225): la fuente de otra elección ya no es SOURCE_GAP: no se reutiliza y se prepara de nuevo.
             self.assertIsNone(plan["electoral_source_gap"])
             self.assertTrue(plan["run_prepare_electoral"])
+            self.assertTrue(plan["run_incorporate"])  # con la fuente nueva, M07/M08 se reincorporan
 
     def test_reuse_reschedules_phase_when_catalog_flag_lacks_durable_provenance(self):
         with tempfile.TemporaryDirectory() as td:

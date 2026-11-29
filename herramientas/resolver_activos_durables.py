@@ -11,7 +11,7 @@ CAMBIOS 1.4.0: T-568 (D-225 opción A): un recibo electoral cuyo election_id es 
   con DURABLE_ASSET_IDENTITY_INVALID (que la 00 convertía en SOURCE_GAP); la 00 prepara de nuevo la fuente electoral. Un election_id
   vacío sigue bloqueando.
 MOTIVO 1.4.0: con la vigente del Congreso en 2026, la 00 de las 52 provincias daba SOURCE_GAP en vez de preparar la elección nueva.
-ANTERIOR (1.4.0): legacy/herramientas/resolver_activos_durables_v1.3.0_20261129.py
+ANTERIOR (1.3.0): legacy/herramientas/resolver_activos_durables_v1.3.0_20261129.py
 CAMBIOS 1.3.0: T-349 (D-102): el recibo de M06, M08 y fuente electoral exige territory_id igual al canónico; con id viejo el M08 y el recibo electoral se descartan (rejected_electoral_product/rejected_electoral_source) y se preparan de nuevo; el M06 bloquea con DURABLE_ASSET_ID_NO_CANONICO.
 CAMBIOS 1.2.0: T-166, si la fase 04 del manifiesto no enlaza el M08 del catálogo (04 en failure, digest vacío) o no es
   una fase productora válida, el M08 se rechaza (rejected_electoral_product, reusable=false) y la 00 lo reincorpora, solo si la 04 estaba en

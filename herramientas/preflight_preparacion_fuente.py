@@ -6,7 +6,7 @@
 #   registro en 2026-11-29), registered=false y rejected_reason=ELECCION_DISTINTA (se prepara de nuevo) en vez de abortar con rc=2.
 #   Un election_id vacío sigue abortando; la procedencia histórica (ddd-election-source-provenance) no cambia.
 # MOTIVO: con la vigente del Congreso en 2026, P10 abortaba con «registro electoral obsoleto» para las 52 provincias.
-# ANTERIOR (1.1.0): legacy/herramientas/preflight_preparacion_fuente_v1.0.1_20261129.py
+# ANTERIOR (1.0.1): legacy/herramientas/preflight_preparacion_fuente_v1.0.1_20261129.py
 # CAMBIOS 1.0.1 (T-349, D-102): el paquete registrado se acepta solo con el id canónico EXACTO (nombre y territory_id); con alias, registered=false y rejected_reason=ID_NO_CANONICO.
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
 # ANTERIOR: legacy/herramientas/preflight_preparacion_fuente_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
