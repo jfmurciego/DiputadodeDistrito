@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.667
+Versión: 1.0.668
 Fecha: 2026-11-29
-Alcance: T-536 — Enlace por distrito en el visor (D-217, bloque 4)
+Alcance: T-478 — Indicadores por elección y sistema, 2011-2023
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_t536-enlace-distrito.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.666_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-28_t478-indicadores.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.667_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.666_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.668 · [2026-11-28 — T-478 — Indicadores por elección y sistema, 2011-2023](registro/2026-11-28_t478-indicadores.md)
 - 1.0.667 · [2026-11-29 — T-536 — Enlace por distrito en el visor (D-217, bloque 4)](registro/2026-11-29_t536-enlace-distrito.md)
 - 1.0.666 · [2026-11-29 — T-563 — Plan 1.0.82](registro/2026-11-29_planificador-plan-1-0-82.md)
 - 1.0.665 · [2026-11-29 — T-530 — Catálogo de procedencia veraz y licencia de cada fuente (E-7, E-8)](registro/2026-11-29_t530-catalogo-veraz-licencias.md)
