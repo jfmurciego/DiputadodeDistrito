@@ -18,9 +18,9 @@ Frente a T-507: clave del ganador de `docs/ESTUDIOS/T507_EXACTO_K5/RESULTADOS.js
 | nac20 (Guipúzcoa) | 4 | todo 1 | vigente | 0 · 0 % · 3 · 190,3 km · 7,57 % | igual | iguala, mismo mapa (huella nueva) | frontera (con plan) | 136 / 143 |
 | nac41 (Sevilla) | 4 | todo 1 | exacto | 0 · 5,50 % · 6 · **787,3 km** · 13,50 % | 786,0 km | **empeora 1,3 km**, otro mapa | frontera (con plan) | 271 / 154 |
 | nac43 (Tarragona) | 4 | todo 1 | exacto | 0 · 6,10 % · 6 · **452,9 km** · 14,10 % | 467,2 o 386,8 km | **mejora 14,3 km**, otro mapa | partidas (con plan) | 185 / 200 |
-| nac47 (Valladolid) | 2 | todo 1 | vigente | 0 · 6,00 % · 2 · 270,5 km · 14,00 % | igual (1 ejecución) | no está en T-507 | todas cierran (óptimo) | 84 / 66 |
+| nac47 (Valladolid) | 2 | todo 1 | vigente | 0 · 6,00 % · 2 · 270,5 km · 14,00 % | igual (1 ejecución) | no está en T-507 | todas cierran (óptimo) | 80 / 66 |
 | nac26 (La Rioja, K = 4) | 2 | todo 1 | vigente | 0 · 0 % · 2 · 88,9 km · 7,36 % | igual (1 ejecución) | no está en T-507 | todas cierran (óptimo) | 37 / 50 |
-| nac09 (Burgos, K = 4) | 2 | todo 1 | vigente | 0 · 0 % · 2 · 315,8 km · 7,84 % | igual (1 ejecución) | no está en T-507 | todas cierran (óptimo) | 200 / 110 |
+| nac09 (Burgos, K = 4) | 2 | todo 1 | vigente | 0 · 0 % · 2 · 315,8 km · 7,84 % | igual (1 ejecución) | no está en T-507 | todas cierran (óptimo) | 203 / 110 |
 
 - **Con un hilo se repite todo.** En las 26 ejecuciones (20 de T-519 y 6 de la ampliación), cada territorio da un
   solo valor de ganador, composición, `huella_resultado`, estado del exacto y cota de cada etapa, también con un núcleo
@@ -28,7 +28,7 @@ Frente a T-507: clave del ganador de `docs/ESTUDIOS/T507_EXACTO_K5/RESULTADOS.js
 - **El ganador no cambia en ninguno.** El mapa cambia en dos: nac43 (mejor: 452,9 km frente a los 467,2 km de T-507)
   y nac41 (peor: 787,3 km frente a 786,0 km; mismas partidas y exceso). La huella cambia también en nac20 (la etapa
   que no cierra pasa a ser la de frontera) y en nac12 queda la de dos de las cuatro ejecuciones de T-519.
-- **Tiempo.** Con un hilo la ejecución tarda lo mismo en reposo, con un núcleo y con carga. Frente a 4 hilos en reposo,
+- **Tiempo.** Con un hilo la ejecución tarda casi lo mismo en reposo, con un núcleo y con carga (≤ 16 s de diferencia). Frente a 4 hilos en reposo,
   de −15 s (Tarragona) a +117 s (Sevilla); máximo 272 s, lejos de los 10 min.
 - **Valladolid, La Rioja y Burgos** (el aviso del fichero) demuestran el óptimo con un hilo y con 4: mismo ganador, mapa
   y huella. El aviso de `exacto.py` («con 1 hilo, Valladolid no cerraba la etapa 2») ya no se cumple con el modelo 1.0.0.
