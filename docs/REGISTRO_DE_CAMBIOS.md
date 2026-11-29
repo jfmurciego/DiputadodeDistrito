@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.663
+Versión: 1.0.664
 Fecha: 2026-11-29
-Alcance: T-544 — Higiene inmediata del árbol: `.ignore` y guardia de tamaño
+Alcance: T-529 — Mapa de almacenamiento con test (E-6 de T-509)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-28_implementador-t544-higiene-arbol.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.662_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-29_t529-mapa-almacenamiento.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.663_registro_20261129.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.662_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.664 · [2026-11-29 — T-529 — Mapa de almacenamiento con test (E-6 de T-509)](registro/2026-11-29_t529-mapa-almacenamiento.md)
 - 1.0.663 · [2026-11-28 — T-544 — Higiene inmediata del árbol: `.ignore` y guardia de tamaño](registro/2026-11-28_implementador-t544-higiene-arbol.md)
 - 1.0.662 · [2026-11-28 — T-537 — Mapa: un corte de red ya no dice «sin distrito certificado» y el peso tiene techo en la CI](registro/2026-11-28_implementador-t537-errores-pasajeros-peso.md)
 - 1.0.661 · [2026-11-28 — T-515 — Una sola regla por asunto entre skills y CLAUDE.md](registro/2026-11-28_claude-t-515-coherencia.md)
