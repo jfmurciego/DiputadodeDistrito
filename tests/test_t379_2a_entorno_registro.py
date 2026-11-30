@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from tests._t379_2a import APP, P40_PREPARAR, REGISTRO_PR, deshacer, es_registro
+from tests._t379_3b import deshacer as sin_3b, sin_p00_en_p40
 from tests import _t430d
 from tests._t379_2b import sin_t449
 from tests._uses_sin_version import cargar
@@ -44,6 +45,7 @@ INVENTARIO = {
     *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar")),
     *(("p90-automatico.yml", j) for j in ("catalogo", "resultados", "numeracion", "metricas")),
     ("preparacion-legislatura-vigente.yml", "registrar_par"),
+    ("p00-campana.yml", "cierre_main"),  # T-379 3b: el cierre escribe en main con la app (un solo commit)
 }
 # Entornos con los secretos que no son `registro` (D-162). Cada uno: (fichero, job) -> entorno exacto.
 OTROS_ENTORNOS = {
@@ -63,7 +65,12 @@ def usos_app(docs):
 def sin_entorno(docs):
     return sorted((f, j) for f, j in usos_app(docs)
                   if not es_registro(docs[f]["jobs"][j].get("environment"))
-                  and ((f, j) not in OTROS_ENTORNOS or docs[f]["jobs"][j].get("environment") != OTROS_ENTORNOS[(f, j)]))
+                  and ((f, j) not in OTROS_ENTORNOS or _sin_3b(docs[f]["jobs"][j].get("environment")) != OTROS_ENTORNOS[(f, j)]))
+
+
+def _sin_3b(env):
+    """T-379 3b (G4): la puerta de P40 `preparar` también pide `produccion` desde P00 Campaña nueva."""
+    return sin_p00_en_p40(env) if isinstance(env, str) else env
 
 
 def on(d):
@@ -103,6 +110,7 @@ class Huellas(Base):
                     from tests import _t454
                     from tests import _t510  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar
                     ahora = _t443.deshacer_p40(_t454.deshacer_p40(_t510.deshacer_p40(ahora)))
+                ahora = sin_3b(n, ahora)  # T-379 3b (registro en ensayo con campaña; G4 en P40), posterior a la 2a
                 from tests import _t505
                 ahora = _t505.deshacer(n, ahora)  # T-505 (auto-merge 1.3.4, P90 1.5.4), posterior a la 2a
                 self.assertEqual(deshacer(n, ahora), antes)
@@ -136,7 +144,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 25)
+        self.assertEqual(len(INVENTARIO), 26)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
@@ -236,7 +244,7 @@ class SinPartir(Base):
 
     def test_puerta_humana_de_preparar_intacta(self):
         antes = yaml.safe_load((FIX / f"p40-publicacion_{HUELLAS['p40-publicacion'][0]}.yml").read_text(encoding="utf-8"))["jobs"]["preparar"]["environment"]
-        self.assertEqual(self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["environment"], antes.replace("|| ''", "|| 'registro'"))
+        self.assertEqual(_sin_3b(self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["environment"]), antes.replace("|| ''", "|| 'registro'"))
 
 
 if __name__ == "__main__":

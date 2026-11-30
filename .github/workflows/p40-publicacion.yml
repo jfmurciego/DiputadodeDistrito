@@ -1,6 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.8.0
+# VERSIÓN: 1.8.1
+# CAMBIOS 1.8.1: T-379 PR 3b (G4, Planificador 19-11): `preparar` pide también `produccion` cuando lo llama P00 Campaña nueva (en vez de `registro`)
+#   (`github.workflow_ref` con `p00-campana.yml`; llamado, `github.workflow` es «P00 Campaña» y la condición de la 1.8.0 no la pedía).
+#   La 00 vieja, que también se llama «P00 Campaña», no cambia. Una frase de campaña D-52 no aprueba `produccion`. El resto, idéntico.
+# ANTERIOR (1.8.0): legacy/workflows/p40-publicacion_v1.8.0_20261129.yml
 # CAMBIOS 1.8.0: T-510 («solución B»): las dos subidas a R2 de la web («Datos de la web en R2 (T-430)» y «Web en R2 (T-430)») salen del job de Pages
 #   (`publicar`, entorno github-pages) a un job propio, `subir_r2`, con `environment: publicacion`, donde están R2_WEB_*, R2_SITIO_*, R2_WEB_BUCKET y
 #   R2_SITIO_BUCKET (en github-pages no llegaban: run 45900288067, «sin R2_WEB_BUCKET: no se sube nada», 0 objetos). `subir_r2` recibe el artefacto
@@ -156,7 +160,7 @@ jobs:
     name: Preparar promoción web
     needs: resolver
     if: ${{ needs.resolver.outputs.publicar == 'true' }}
-    environment: ${{ (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && github.actor != 'ddd-registro[bot]' && github.workflow == 'P40 Publicación') && 'produccion' || 'registro' }}  # T-379 PR 2a (D-162): robots con `registro`; T-41: clic del propietario solo en disparo manual humano
+    environment: ${{ (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && github.actor != 'ddd-registro[bot]' && (github.workflow == 'P40 Publicación' || contains(github.workflow_ref, '/.github/workflows/p00-campana.yml@'))) && 'produccion' || 'registro' }}  # T-379 PR 2a (D-162): robots con `registro`; T-41: clic del propietario solo en disparo manual humano
     runs-on: ubuntu-24.04
     concurrency:
       group: ddd-shared-operational-state
