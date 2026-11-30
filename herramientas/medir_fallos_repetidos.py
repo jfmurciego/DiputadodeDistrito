@@ -55,6 +55,10 @@ CAUSAS = [
     ("poblacion_bajo_limite", re.compile(r"distritos bajo l[ií]mite poblacional", re.I)),
     ("zip_secciones_no_coinciden", re.compile(r"secciones del ZIP sin distrito", re.I)),
     ("artefacto_no_disponible", re.compile(r"Artefacto requerido no disponible", re.I)),
+    ("espejo_es_html", re.compile(r"ESPEJO_ES_HTML", re.I)),
+    ("producto_territorial_ausente", re.compile(r"No existe un producto territorial certificado", re.I)),
+    ("informe_sha256_distinto", re.compile(r"INFORME_SHA256_DISTINTO", re.I)),
+    ("id_fuera_de_rango", re.compile(r"ID_FUERA_DE_RANGO", re.I)),
     ("pages_despliegue", re.compile(r"deploy-pages|github-pages", re.I)),
     ("par_incompatible", re.compile(r"TERRITORIAL_READY_PAIR_INCOMPATIBLE", re.I)),
     ("replan_receipt_antiguo", re.compile(r"TERRITORIAL_REPLAN_BLOCK", re.I)),
@@ -65,7 +69,8 @@ CAUSAS = [
     ("marcas_conflicto_registro", re.compile(r"<<<<<<<|marcas de conflicto", re.I)),
     ("fam_puerta_certificacion_02", re.compile(r"02 Generar.*Aplicar puerta de certificaci", re.I)),
     ("fam_registro_manifiesto", re.compile(r"Registrar manifiesto de ejecuci|Conservar manifiesto durable", re.I)),
-    ("fam_estado_operativo", re.compile(r"Actualizar estado operativo|Regenerar README y dashboard", re.I)),
+    # Log de 12 runs: «No se pudo persistir el estado operativo compartido tras N regeneraciones» (push rechazado a main).
+    ("estado_operativo_push_rechazado", re.compile(r"Actualizar estado operativo|Regenerar README y dashboard", re.I)),
     ("fam_planificar", re.compile(r"Planificar ejecuci.*Resolver fases", re.I)),
     ("fam_persistencia_registro", re.compile(r"Exigir registro cuando la persistencia|Registrar (?:fuentes|preparaci)", re.I)),
     ("fam_encadenado", re.compile(r"Encadenar par de fuentes|Clasificar resultado de la rama", re.I)),
@@ -197,7 +202,7 @@ def resumir(runs: list[dict]) -> dict:
     total = sum(minutos(r) for r in runs)
     fallidos = sum(minutos(r) for r in runs if r["concl"] == "failure")
     causas = collections.defaultdict(lambda: {"runs": 0, "minutos": 0.0, "territorios": set(), "ejemplo": None,
-                                              "derivados": 0})
+                                              "derivados": 0, "ultimo": ""})
     for r in runs:
         if r["concl"] != "failure":
             continue
@@ -208,6 +213,7 @@ def resumir(runs: list[dict]) -> dict:
         if r.get("territorio"):
             e["territorios"].add(r["territorio"])
         e["ejemplo"] = e["ejemplo"] or r["id"]
+        e["ultimo"] = max(e["ultimo"], r["creado"][:10])
     return {
         "runs": len(runs), "fallidos": sum(r["concl"] == "failure" for r in runs),
         "minutos_totales": round(total), "minutos_fallidos": round(fallidos),
@@ -216,7 +222,8 @@ def resumir(runs: list[dict]) -> dict:
         "pct_a_la_primera": round(100 * a_la_primera / con_exito, 1) if con_exito else 0.0,
         "runs_00_sin_territorio": sum(1 for r in runs if r["workflow"] in WORKFLOWS_00 and not r.get("territorio")),
         "causas": sorted(({"causa": c, "runs": e["runs"], "minutos": round(e["minutos"]),
-                           "territorios": len(e["territorios"]), "derivados": e["derivados"], "ejemplo": e["ejemplo"]}
+                           "territorios": len(e["territorios"]), "derivados": e["derivados"], "ultimo": e["ultimo"],
+                           "ejemplo": e["ejemplo"]}
                           for c, e in causas.items()), key=lambda x: -x["minutos"]),
         "repetidos": sorted(repetidos, key=lambda x: (-x["veces"], x["territorio"])),
     }
@@ -233,8 +240,8 @@ def informe(res: dict, desde: str) -> str:
          "## Causa primaria por minutos", "",
          "Un run cuenta una sola vez, por el primer job que falla; «Derivados» son los jobs que caen después en el "
          "mismo run.", "",
-         "| Causa | Runs | Minutos | Territorios | Derivados | Run de ejemplo |", "|---|---|---|---|---|---|"]
-    L += [f"| `{c['causa']}` | {c['runs']} | {c['minutos']} | {c['territorios']} | {c['derivados']} | {c['ejemplo']} |"
+         "| Causa | Runs | Minutos | Territorios | Derivados | Último | Run de ejemplo |", "|---|---|---|---|---|---|---|"]
+    L += [f"| `{c['causa']}` | {c['runs']} | {c['minutos']} | {c['territorios']} | {c['derivados']} | {c['ultimo']} | {c['ejemplo']} |"
           for c in res["causas"]]
     L += ["", "## Misma causa primaria repetida en un territorio", "",
           "«Mismo HEAD»: relanzados sin que `main` cambiase entre un fallo y el siguiente.", "",
