@@ -99,7 +99,8 @@ class Huellas(Base):
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(ahora)))  # T-450 §4 (1.5.2), T-457 (1.5.3)
+                    from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(ahora))))  # T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso

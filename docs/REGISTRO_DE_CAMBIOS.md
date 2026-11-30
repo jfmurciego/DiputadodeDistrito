@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.709
+Versión: 1.0.713
 Fecha: 2026-11-30
-Alcance: T-580 — Plan 1.0.86 y verificación de la cola contra el código
+Alcance: T-584 — Plan 1.0.87
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-86.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.708_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-87.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.712_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.708_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.713 · [2026-11-30 — T-584 — Plan 1.0.87](registro/2026-11-30_planificador-plan-1-0-87.md)
+- 1.0.712 · [2026-11-30 — T-573 — Copia durable en R2 del producto territorial completo (herramientas)](registro/2026-11-30_t573-pr1-conservar-estado.md)
+- 1.0.711 · [2026-11-29 — T-556 — P90: los jobs de R2 de la web declaran el entorno `publicacion`](registro/2026-11-29_t556-p90-entorno-publicacion.md)
+- 1.0.710 · [2026-11-30 — T-556 — `limpiar_pruebas` de la P90: `aws s3 ls` sin `--only-show-errors`](registro/2026-11-30_t556-limpiar-pruebas-ls.md)
 - 1.0.709 · [2026-11-30 — T-580 — Plan 1.0.86 y verificación de la cola contra el código](registro/2026-11-30_planificador-plan-1-0-86.md)
 - 1.0.708 · [2026-11-30 — T-579 — «Busca tu distrito» por calle (indicador apagado)](registro/2026-11-30_claude-t-579-busca-tu-distrito.md)
 - 1.0.707 · [2026-11-20 — T-379 — 3c: manifiesto por territorio en el cierre de P00 Campaña y P40 desde la campaña](registro/2026-11-20_t379-3c-publicar.md)

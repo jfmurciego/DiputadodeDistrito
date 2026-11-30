@@ -2,13 +2,17 @@
 """Localiza un artefacto acreditado en GitHub Actions o, si caducó, en su release draft.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Localización durable de artefactos acreditados (R2 primero)
-FECHA: 2026-11-22
+FECHA: 2026-11-30
 ESTADO: candidato
 QUÉ HACE: dado run, nombre y SHA-256 acreditados, devuelve el artefacto vivo de Actions o su
 copia en la release draft `almacen-m06-<territorio>-<run>` (asset `<nombre>-<id>.zip`), y
 opcionalmente lo descarga y lo extrae. Solo acepta bytes cuyo SHA-256 coincide.
+CAMBIOS: 1.3.0 (T-573, PR-1): con SHA-256 acreditado y R2 configurado, si el artefacto de Actions no está vivo se prueba la clave
+determinista `arc-p/m06/<nombre>_<sha12>.zip` (la que deja `almacen_m06_r2.py conservar`) antes de la release; sin índice. Con el
+artefacto vivo, Actions como antes. `--estado-sha256` ata la auditoría al manifiesto del estado en R2: manifiesto que no casa,
+incompleto o ilegible = 45; error de R2 distinto de «no existe» = 44; sin R2 configurado = error.
 CAMBIOS: 1.2.0 (T-443, D-188): una entrada del índice con `clave_anterior` (ruta vieja, transición al árbol nuevo de R2) añade esa clave
 como primer respaldo (fuente `r2`) antes de Actions y la release; mismas comprobaciones de SHA-256. Sin `clave_anterior`, como 1.1.0.
 CAMBIOS: 1.1.0 (T-302): lee PRIMERO de R2 (arc-p/m06/, índice orchestracion/almacen_m06_r2.json, sha256 verificado)
@@ -17,7 +21,7 @@ antes («R2 primero» vale dentro de esta herramienta; la puerta solo la invoca 
 caducado o ausente). Un objeto de R2 alterado nunca se acepta. 1.0.0: herramienta nueva.
 MOTIVO: los artefactos de Actions caducan a los 14–30 días y los M06 certificados dejaban de
 ser reutilizables aunque sus bytes estuvieran conservados en releases.
-ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.1.0_20261122.py
+ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.2.0_20261130.py
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Callable
@@ -36,6 +41,7 @@ SCHEMA = "ddd.durable-artifact-location/1.0"
 RELEASE_PREFIX = "almacen-m06-"
 EXIT_NOT_FOUND = 44
 EXIT_DIGEST = 45
+PREFIJO_M06 = "arc-p/m06/"
 
 INDICE_R2 = Path(__file__).resolve().parents[1] / "orchestracion" / "almacen_m06_r2.json"
 
@@ -48,6 +54,67 @@ class LocationError(RuntimeError):
     def __init__(self, code: int, message: str):
         super().__init__(message)
         self.code = code
+
+
+class R2NoExiste(OSError):
+    """La clave no existe en R2 (404/NoSuchKey). Cualquier otro error de R2 se propaga como tal."""
+
+
+class DigestContradicho(LocationError):
+    """El artefacto vivo de Actions contradice la acreditación: bloquea, sin buscar copias."""
+
+
+def clave_determinista(name: str, sha256: str) -> str:
+    """Clave R2 del ZIP de un artefacto conservado (T-573): se deduce de (nombre, sha256), sin índice."""
+    return f"{PREFIJO_M06}{name}_{sha256[:12]}.zip"
+
+
+def clave_manifiesto(estado_name: str, estado_sha256: str) -> str:
+    """Clave R2 del manifiesto que ata el estado M06 con su auditoría (T-573)."""
+    return f"{PREFIJO_M06}{estado_name}_{estado_sha256[:12]}.json"
+
+
+def nombre_estado_de_auditoria(audit_name: str, run_id: int) -> str:
+    """``ddd-audit-<run>[-ns]`` → ``ddd-state-<run>-M06[-ns]`` (mismo sufijo, como los sube P20)."""
+    base = f"ddd-audit-{run_id}"
+    if not audit_name.startswith(base):
+        raise LocationError(EXIT_NOT_FOUND, f"Nombre de auditoría inesperado: {audit_name}")
+    return f"ddd-state-{run_id}-M06{audit_name[len(base):]}"
+
+
+def sha_auditoria_en_manifiesto(estado_name: str, estado_sha256: str, audit_name: str, r2: "R2Download",
+                                tmp: Path) -> str | None:
+    """SHA-256 de la auditoría según el manifiesto del estado en R2. None solo si R2 dice que el manifiesto no existe
+    (copias anteriores a T-573: se adopta el digest observado, como antes). Otro error de R2: 44. Manifiesto ilegible,
+    incompleto, que no casa con el estado o sin un sha256 válido de la auditoría: 45."""
+    estado_sha256 = _sha(estado_sha256)
+    if estado_sha256 is None:
+        raise LocationError(EXIT_DIGEST, "--estado-sha256 vacío")
+    clave = clave_manifiesto(estado_name, estado_sha256)
+    destino = tmp / "manifiesto_estado.json"
+    try:
+        destino.unlink(missing_ok=True)
+        r2(clave, destino)
+    except R2NoExiste:
+        return None
+    except (subprocess.CalledProcessError, OSError) as exc:
+        raise LocationError(EXIT_NOT_FOUND, f"R2 no disponible al leer el manifiesto {clave}: {exc}") from exc
+    try:
+        m = json.loads(destino.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise LocationError(EXIT_DIGEST, f"Manifiesto del estado ilegible: {exc}") from exc
+    estado = m.get("estado") if isinstance(m, dict) else None
+    audit = m.get("auditoria") if isinstance(m, dict) else None
+    if not isinstance(estado, dict) or not isinstance(audit, dict):
+        raise LocationError(EXIT_DIGEST, f"Manifiesto del estado incompleto: {clave}")
+    if estado.get("artifact_name") != estado_name or str(estado.get("sha256")).lower() != estado_sha256:
+        raise LocationError(EXIT_DIGEST, f"El manifiesto no corresponde al estado acreditado: {estado_name}")
+    if audit.get("artifact_name") != audit_name:
+        raise LocationError(EXIT_DIGEST, f"El manifiesto del estado no registra la auditoría {audit_name}")
+    sha = str(audit.get("sha256") or "").lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise LocationError(EXIT_DIGEST, f"El manifiesto no trae un SHA-256 válido de la auditoría {audit_name}")
+    return sha
 
 
 def _sha(value: str | None) -> str | None:
@@ -76,8 +143,12 @@ def r2_configurado() -> bool:
 
 def r2_download(clave: str, target: Path) -> None:
     ep = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    subprocess.run(["aws", "s3", "cp", f"s3://{os.environ['R2_BUCKET']}/{clave}", str(target),
-                    "--endpoint-url", ep, "--only-show-errors"], check=True)
+    p = subprocess.run(["aws", "s3", "cp", f"s3://{os.environ['R2_BUCKET']}/{clave}", str(target),
+                        "--endpoint-url", ep, "--only-show-errors"], capture_output=True, text=True)
+    if p.returncode != 0:
+        if re.search(r"\(404\)|Not Found|NoSuchKey|does not exist", p.stderr or ""):
+            raise R2NoExiste(f"NoSuchKey {clave}")
+        raise subprocess.CalledProcessError(p.returncode, "aws s3 cp", stderr=p.stderr)
 
 
 def cargar_indice(path: Path = INDICE_R2) -> dict:
@@ -96,7 +167,7 @@ def file_sha256(path: Path) -> str:
 
 
 def locate(repo: str, run_id: int, name: str, sha256: str | None, *, api: Api = gh_api,
-           r2_index: dict | None = None) -> dict:
+           r2_index: dict | None = None, r2_head: Callable[[str], str | None] | None = None) -> dict:
     """Como ``_locate`` pero, si ``r2_index`` trae una entrada del artefacto con el SHA-256 acreditado, la devuelve
     primero (source ``r2``) con el resto de fuentes como ``fallback``. Sin índice o sin entrada: Actions y release."""
     expected = _sha(sha256)
@@ -116,7 +187,26 @@ def locate(repo: str, run_id: int, name: str, sha256: str | None, *, api: Api = 
         if anterior and anterior != clave:  # T-443: la ruta vieja, antes de Actions y la release
             fallback = dict(base, r2_key=anterior, download_path=anterior, fallback=fallback)
         return dict(base, r2_key=clave, download_path=clave, fallback=fallback)
-    return _locate(repo, run_id, name, sha256, api=api)
+    if r2_head is None or expected is None:
+        return _locate(repo, run_id, name, sha256, api=api)
+    # T-573: copia conservada por la 00 con clave determinista. El artefacto vivo manda; si no lo hay, R2 antes que la release.
+    error = None
+    try:
+        loc = _locate(repo, run_id, name, expected, api=api)
+    except DigestContradicho:
+        raise
+    except LocationError as exc:
+        loc, error = None, exc
+    if loc and loc["source"] == "actions":
+        return loc
+    k = clave_determinista(name, expected)
+    if r2_head(k) is None:
+        if error:
+            raise error
+        return loc
+    return {"schema": SCHEMA, "source": "r2", "run_id": run_id, "artifact_name": name,
+            "artifact_id": (loc or {}).get("artifact_id"), "artifact_sha256": expected,
+            "r2_key": k, "download_path": k, "fallback": loc}
 
 
 def _locate(repo: str, run_id: int, name: str, sha256: str | None, *, api: Api = gh_api) -> dict:
@@ -136,7 +226,7 @@ def _locate(repo: str, run_id: int, name: str, sha256: str | None, *, api: Api =
         if expected is None and re.fullmatch(r"[0-9a-f]{64}", observed):
             expected = observed
         if observed != expected:
-            raise LocationError(EXIT_DIGEST, f"Digest de Actions contradice la acreditación: {name}")
+            raise DigestContradicho(EXIT_DIGEST, f"Digest de Actions contradice la acreditación: {name}")
         return {"schema": SCHEMA, "source": "actions", "run_id": run_id, "artifact_name": name,
                 "artifact_id": live[0]["id"], "artifact_sha256": expected,
                 "download_path": f"repos/{repo}/actions/artifacts/{live[0]['id']}/zip"}
@@ -229,12 +319,31 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sha256", default="", help="SHA-256 acreditado; vacío = digest registrado")
     ap.add_argument("--out-dir", type=Path, help="descargar aquí; sin él solo se localiza")
     ap.add_argument("--extract", action="store_true", help="extraer el zip como gh run download")
+    ap.add_argument("--estado-sha256", default="",
+                    help="auditoría: SHA-256 acreditado del estado M06; su manifiesto en R2 fija el de la auditoría")
+    ap.add_argument("--estado-nombre", default="", help="nombre del estado (por defecto, deducido de --name)")
     ns = ap.parse_args(argv)
     try:
-        result = locate(ns.repo, ns.run_id, ns.name, ns.sha256,
-                        r2_index=cargar_indice() if r2_configurado() else None)
+        r2_head = None
+        expected = ns.sha256
+        if ns.estado_sha256 and not r2_configurado():
+            raise LocationError(EXIT_NOT_FOUND, "--estado-sha256 exige R2 configurado (R2_BUCKET y R2_ACCOUNT_ID)")
+        if r2_configurado():
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ejecución directa
+            from herramientas.archivar_artefactos_r2 import r2_cliente
+            r2_head = r2_cliente(os.environ["R2_BUCKET"], os.environ["R2_ACCOUNT_ID"])[0]
+            if ns.estado_sha256:
+                estado = ns.estado_nombre or nombre_estado_de_auditoria(ns.name, ns.run_id)
+                with tempfile.TemporaryDirectory() as tmp:
+                    del_manifiesto = sha_auditoria_en_manifiesto(estado, ns.estado_sha256, ns.name, r2_download, Path(tmp))
+                if del_manifiesto:
+                    if _sha(expected) not in (None, del_manifiesto):
+                        raise LocationError(EXIT_DIGEST, f"--sha256 contradice el manifiesto del estado: {ns.name}")
+                    expected = del_manifiesto
+        result = locate(ns.repo, ns.run_id, ns.name, expected,
+                        api=gh_api, r2_index=cargar_indice() if r2_configurado() else None, r2_head=r2_head)
         if ns.out_dir:
-            result = fetch(result, ns.out_dir, extract=ns.extract)
+            result = fetch(result, ns.out_dir, extract=ns.extract, download=gh_download, r2=r2_download)
     except LocationError as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return exc.code
