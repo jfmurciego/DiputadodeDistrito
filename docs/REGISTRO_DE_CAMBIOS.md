@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.713
+Versión: 1.0.715
 Fecha: 2026-11-30
-Alcance: T-584 — Plan 1.0.87
+Alcance: T-592 — Plan 1.0.88
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-87.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.712_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-88.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.714_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.712_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.715 · [2026-11-30 — T-592 — Plan 1.0.88](registro/2026-11-30_planificador-plan-1-0-88.md)
+- 1.0.714 · [2026-11-30 — T-585 — Diseño de la limpieza de los workflows (solo documento)](registro/2026-11-30_docs-t585-limpieza-workflows.md)
 - 1.0.713 · [2026-11-30 — T-584 — Plan 1.0.87](registro/2026-11-30_planificador-plan-1-0-87.md)
 - 1.0.712 · [2026-11-30 — T-573 — Copia durable en R2 del producto territorial completo (herramientas)](registro/2026-11-30_t573-pr1-conservar-estado.md)
 - 1.0.711 · [2026-11-29 — T-556 — P90: los jobs de R2 de la web declaran el entorno `publicacion`](registro/2026-11-29_t556-p90-entorno-publicacion.md)
