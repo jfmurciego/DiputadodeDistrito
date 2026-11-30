@@ -15,6 +15,8 @@ Cada tarea que no figuraba como hecha en `docs/PLAN.md` 1.0.82, contrastada con 
 Hecho en solo lectura por una sesión con Sonnet. Límite: la evidencia sale sobre todo del tablero y del registro, no de cada diff; lo dudoso queda como DUDOSA.
 Donde este anexo y una fila antigua del plan discrepen, vale este anexo (D-224).
 
+Correcciones del 30-11: T-343 y T-206 figuraban como VIVA y ya estaban hechas en `main` (#813/#816 y #753). Toda tarea VIVA de este anexo se comprueba en `main` antes de abrirla.
+
 Recuento: ESPERA_PROPIETARIO 12, VIVA 63, DUDOSA 8, OBSOLETA 16, HECHA_SIN_ANOTAR 79 (total 178).
 
 ## ESPERA_PROPIETARIO (12)
