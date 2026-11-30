@@ -1,11 +1,11 @@
 # Autorización de campaña 2026-11-29_noche-generales
 
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 FECHA: 2026-11-30
-ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
-CAMBIOS: 1.1.0: la ruta pasa a ser la del diseño T-566 (la 00 por territorio en «Reutilizar progreso existente»), porque P10 por botón no encadena M07/M08 ni la puerta 04; piloto nac42 (Soria) en lugar de nac22; condiciones previas D2 (las 104 filas) y E (M06 localizable); nac22 fuera mientras siga bloqueada; topes y FUERA ajustados; se añade el plan en seco. 1.0.0: ficha nueva (T-564).
+ESTADO: SIN OBJETO (D-236; no se lanzará ni autoriza nada)
+CAMBIOS: 1.2.0: queda sin objeto porque D-236 (plan 1.0.88) carga los resultados del 29-11-2026 con la regeneración, no antes. Se conserva el texto como historia.
 MOTIVO: órdenes del Planificador del 30-11 (piloto, ruta, nac22 y T-570, M06 localizable, Gestor y T-572) tras el plan en seco del Operador sobre `main` a38778fb.
-ANTERIOR: legacy/docs/autorizaciones/2026-11-29_noche-generales_v1.0.0_20261130.md
+ANTERIOR: legacy/docs/autorizaciones/2026-11-29_noche-generales_v1.1.0_20261130.md
 
 - Decisión: D-52 (autorización por campaña). Chat del Operador: el vigente cuando se dé la frase (hoy session_01KQDtFtZAFmbMHyrYt5nvU2).
 - Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo 2026-11-29_noche-generales tal como figura en la ficha (gasto semanal N %).»
