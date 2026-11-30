@@ -1,0 +1,6 @@
+## 2026-11-30 — T-576 — El manifiesto de la 00 lleva la elección y el plan del Gestor la filtra
+
+- Causa: los manifiestos de la 00 no llevaban elección; `territory_state` (rama COMPLETO_SIN_PUBLICAR) no filtraba por ella: un manifiesto de 2023 con menos de 12 días daría «publicar» con la vigente 2026 (menor del revisor de #1076/T-572).
+- Cambio: `herramientas/escribir_manifest_ejecucion_completa.py` escribe `election_id` y `election_date` del registro electoral del checkout de la ejecución (`--root-dir`, por defecto `.`; null si el territorio no figura); el workflow no cambia. `herramientas/legislatura_vigente.py` 1.5.2 (legacy 1.5.1): `territory_state(..., eleccion_00)` solo da COMPLETO_* con manifiestos de esa elección (`fecha` de la fila en `build_plan`); un manifiesto sin `election_date` (anterior) no se filtra.
+- Pruebas: `tests/test_t576_manifiesto_eleccion.py` 1.0.0 (manifiesto 2023 con registro 2026 no da «completo»; el de 2026 sí; sin elección, sin filtrar; el escritor lleva los campos del registro).
+- Riesgos: sin efecto en huellas, motor ni publicación. Parte de la rama de #1076 (T-572, 1.5.1): fusionar después de ella. El manifiesto ya conserva el campo desde la próxima 00; no requiere lanzar nada.

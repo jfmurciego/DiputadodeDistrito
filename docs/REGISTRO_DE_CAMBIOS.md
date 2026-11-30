@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.690
+Versión: 1.0.707
 Fecha: 2026-11-30
-Alcance: T-578 — Plan 1.0.85
+Alcance: T-379 — 3c: manifiesto por territorio en el cierre de P00 Campaña y P40 desde la campaña
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-85.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.689_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-20_t379-3c-publicar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.706_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,23 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.689_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.707 · [2026-11-20 — T-379 — 3c: manifiesto por territorio en el cierre de P00 Campaña y P40 desde la campaña](registro/2026-11-20_t379-3c-publicar.md)
+- 1.0.706 · [2026-11-19 — T-379 — P00 Campaña (PR 3b): registro en ensayo de P10-P30, un solo commit al cierre y P40 con `produccion`](registro/2026-11-19_t379-3b-cierre.md)
+- 1.0.705 · [2026-11-30 — T-576 — El manifiesto de la 00 lleva la elección y el plan del Gestor la filtra](registro/2026-11-30_t576-manifiesto-eleccion.md)
+- 1.0.704 · [2026-11-30 — Operador — Fichas de campaña 1.1.0: noche de las generales y regeneración](registro/2026-11-30_claude-wonderful-maxwell-6ci3lw.md)
+- 1.0.703 · [2026-11-30 — T-553 — main en rojo: P00 Campaña en PENDIENTES del test](registro/2026-11-30_fix-main-rojo-p00-pendientes.md)
+- 1.0.702 · [2026-11-30 — T-553 — Seguridad 4: permisos explícitos por job y test de gobernanza](registro/2026-11-30_t553-permisos-workflows.md)
+- 1.0.701 · [2026-11-30 — T-577 — Cadena local de nac42 y nac43 con el exacto a un hilo y el pulido (informe)](registro/2026-11-30_t577-cadena-local.md)
+- 1.0.700 · [2026-11-19 — T-379 — P00 Campaña (PR 3): botón, cadena de un territorio, cierres y resultado](registro/2026-11-19_t379-p00-campana.md)
+- 1.0.699 · [2026-11-30 — T-572 — El plan del Gestor mira la fecha vigente de cada territorio](registro/2026-11-30_t572-plan-fecha-vigente.md)
+- 1.0.698 · [2026-11-29 — T-562 — Candidato «pulido» de Deslinde (mejora local exacta, D8)](registro/2026-11-29_t562-mejora-local.md)
+- 1.0.697 · [2026-11-30 — T-516 — Guion de lanzar (D-217, bloque 1)](registro/2026-11-30_claude-t516-guion-lanzar.md)
+- 1.0.696 · [2026-11-30 — T-253/T-322 — Tests de estado vivo a fixture congelado (primer grupo del inventario de #1089)](registro/2026-11-30_t253-t322-fixtures-estado-vivo.md)
+- 1.0.695 · [2026-11-30 — T-194b — Datos reales mínimos de Soria en la CI](registro/2026-11-30_t194b-datos-reales-ci.md)
+- 1.0.694 · [2026-11-30 — T-231 — Estado operativo con muchas ejecuciones a la vez](registro/2026-11-30_claude-t231-estado-operativo-carrera.md)
+- 1.0.693 · [2026-11-30 — T-238 — El informe de la 00 lee `publicacion_visor_<run>.json` del lote](registro/2026-11-30_t238-informe-publicacion-lote.md)
+- 1.0.692 · [2026-11-30 — T-533 — La web que sube a R2 lleva `mapa/datos.json` con la dirección de los datos](registro/2026-11-30_t533-web-r2-datos-json.md)
+- 1.0.691 · [2026-11-30 — T-316 — Diseño del fondo de mapa propio servido desde Cloudflare (solo informe)](registro/2026-11-30_t316-fondo-mapa-propio-diseno.md)
 - 1.0.690 · [2026-11-30 — T-578 — Plan 1.0.85](registro/2026-11-30_planificador-plan-1-0-85.md)
 - 1.0.689 · [2026-11-30 — T-548 — Inventario de tests clasificados y código sin cita (solo informe)](registro/2026-11-30_t548-inventario-tests-codigo.md)
 - 1.0.688 · [2026-11-30 — T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)](registro/2026-11-30_t531-datos-abiertos-reutilizables.md)

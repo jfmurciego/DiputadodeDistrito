@@ -88,7 +88,8 @@ class Montaje(unittest.TestCase):
         self.assertEqual(sorted(r2.borrados), ["v4/viejo.html", "viejo.html"])
         self.assertEqual(r2.escritos[-1], "_sitio/actual.json")
         self.assertEqual(set(r2.escritos[:-1]), {"index.html", "nueva.html", "v4/index.html", "v4/comprender.html", "v4/nueva.html",
-                                                 "v4/mapa/index.html"})
+                                                 "v4/mapa/index.html",
+                                                 "mapa/datos.json"})  # T-533: la web en R2 lleva mapa/datos.json con la dirección de los datos (el montaje no lo trae)
 
     def test_sin_indice_no_monta_nada(self):
         self.assertEqual(w.montar(self.dest, R2Falso({}), self.raiz), 0)
