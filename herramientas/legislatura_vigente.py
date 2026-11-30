@@ -2,7 +2,10 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.2 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.5.3 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.5.3: T-586, un manifiesto de la 00 sin `election_date` cuenta siempre como de la elección por defecto (2023-07-23), no como de la fila: con
+  una vigente en otra fecha (nacional 2026, autonómica con fecha propia) ya no da COMPLETO_SIN_PUBLICAR ni «publicar» (caso Huesca, run 43783149315).
+ANTERIOR (1.5.2): legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
 CAMBIOS 1.5.2: T-576, `territory_state` filtra los manifiestos de la 00 (COMPLETO_SIN_PUBLICAR/CADUCADO) por la elección (`election_date` del manifiesto = `fecha` de la fila);
   sin `election_date` (manifiestos anteriores) no se filtra. Un manifiesto 2023 ya no da «publicar» con la vigente 2026.
 ANTERIOR (1.5.1): legacy/herramientas/legislatura_vigente_v1.5.1_20261130.py
@@ -197,7 +200,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
                     eleccion_00: str | None = None) -> dict:
     """Estado según el repo: M08 publicado, 00 completa sin publicar, producto territorial o nada.
     `eleccion_00` (T-576): elección que deben llevar los manifiestos de la 00 (`election_date`); por defecto, `eleccion`.
-    Un manifiesto sin `election_date` (anterior a T-576) no se filtra."""
+    T-586: un manifiesto sin `election_date` (anterior a T-576) es de la elección por defecto (2023-07-23), nunca de otra."""
     m08 = [p for p in viewer.get("products") or [] if mismo_territorio(str(p.get("territory_id") or ""), str(tid)) and p.get("kind") == "canonical_m08"
            and rl.eleccion_de(p) == eleccion]
     if m08:
@@ -211,7 +214,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
     manifests.sort(key=lambda m: int(m.get("workflow_run_id") or 0))
     e00 = eleccion_00 or eleccion
     complete = [m for m in manifests if m.get("status") == "SUCCESS" and m.get("electoral_status") == "COMPLETE"
-                and str(m.get("election_date") or e00) == e00]  # T-576: una 00 de otra elección no está «completa» para esta
+                and str(m.get("election_date") or rl.ELECCION_POR_DEFECTO) == e00]  # T-576: una 00 de otra elección no está «completa» para esta
     if complete:
         last = complete[-1]
         try:

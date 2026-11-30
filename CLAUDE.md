@@ -54,7 +54,9 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   (#448; sin duplicados, estado en `chain` del manifiesto, el eslabón electoral no publica). Ya no hace falta el Mac.
 - Errores de un run sin descargar logs: `gh api repos/<r>/check-runs/<job_id>/annotations`. Si hace falta el log,
   pide `gh run view <id> --log-failed | grep -E "::error|Traceback|Error"` (con `tail` solo sale la limpieza).
-  Los logs de jobs se leen con la herramienta MCP `get_job_logs`; los grandes se guardan en fichero y se filtran.
+  El MCP de GitHub está retirado (30-11): todo con `gh api` REST. El log de un job solo existe cuando termina; los grandes se guardan en fichero y se filtran.
+- Secretos y variables (30-11): la nube no puede listarlos (403 del proxy). Uno de entorno tapa al de repositorio del mismo nombre y un job sin
+  entorno solo ve los de repositorio. Qué lee cada job: `git grep -o -E "(secrets|vars)\.[A-Z0-9_]+" -- .github/workflows`.
 - Mac (zsh): nunca uses `path` como variable (es `PATH`); los scripts van a un fichero (`pbpaste > f.sh`), no
   pegados (`!` da «event not found»); `gh` está en `~/.local/bin`; sin rutas con `<…>` ni globs sin coincidencia.
 - Interior (Infoelectoral) rechaza runners y sesión cloud: el ZIP nacional por mesa está en el release
@@ -70,3 +72,4 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 
 ## Historial de lecciones
 - 2026-10-29/11-16 · pilotos, cadenas sin Mac, Deslinde, R2/P10, robots, ids, D-125 a D-130 · #324–#843. Detalle en `.claude/rules/` (`workflows.md`).
+- 2026-11-30 · el mapa reutilizable caduca a los 14 días (noche electoral), secretos de R2 como variables, MCP de GitHub retirado · #1075, run 46423835988.
