@@ -92,6 +92,17 @@ class CerrojoCargaDeResultados(unittest.TestCase):
             with self.assertRaises(fim.DatosOficialesPendientes):
                 fim.resolve(election_id="congreso_madrid_2026-11-29", territory_id="nac28", election_date="2026-11-29", root_dir=r)
 
+    def test_sin_registro_legible_falla_cerrado(self):
+        with tempfile.TemporaryDirectory() as td:
+            r = Path(td)
+            (r / "configuracion").mkdir()
+            shutil.copyfile(ROOT / "configuracion/contratos_infoelectoral.yaml", r / "configuracion/contratos_infoelectoral.yaml")
+            with self.assertRaisesRegex(fim.DatosOficialesPendientes, "registro electoral ilegible"):
+                fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=r)
+            (r / "configuracion/registro_electoral.yaml").write_text("territories: [\n", encoding="utf-8")
+            with self.assertRaisesRegex(fim.DatosOficialesPendientes, "registro electoral ilegible"):
+                fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=r)
+
     def test_una_eleccion_con_datos_sigue_resolviendo_su_contrato(self):
         c = fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=ROOT)
         self.assertEqual(c["territory_id"], "nac22")
@@ -113,6 +124,15 @@ class CerrojoPublicacion(unittest.TestCase):
         out = self.evaluar(ROOT / "configuracion/registro_electoral.yaml")
         self.assertEqual(out["status"], "BLOCK")
         self.assertIn("ELECCION_CON_DATOS_OFICIALES_PENDIENTES", out["reasons"])
+
+    def test_sin_registro_legible_falla_cerrado(self):
+        with tempfile.TemporaryDirectory() as td:
+            roto = Path(td) / "registro.yaml"
+            roto.write_text("territories: [\n", encoding="utf-8")
+            for registro in (Path(td) / "no_existe.yaml", roto):
+                out = self.evaluar(registro)
+                self.assertEqual(out["status"], "BLOCK")
+                self.assertIn("REGISTRO_ELECTORAL_ILEGIBLE", out["reasons"])
 
     def test_con_el_registro_de_2023_la_misma_ejecucion_se_acredita(self):
         out = self.evaluar(ROOT / "tests/fixtures/t568_2023/registro_electoral.yaml")

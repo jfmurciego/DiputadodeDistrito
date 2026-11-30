@@ -130,6 +130,9 @@ class ElectoralSinContratos(unittest.TestCase):
             r = Path(td)
             (r / "configuracion").mkdir()
             (r / "configuracion/contratos_infoelectoral.yaml").write_bytes((ROOT / "configuracion/contratos_infoelectoral.yaml").read_bytes())
+            (r / "configuracion/registro_electoral.yaml").write_text(
+                (ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
+                encoding="utf-8")
             with self.assertRaises(fim.ContratoAusente) as cm:
                 fim.resolve(election_id="congreso_soria_2026-11-29", territory_id="nac42",
                             election_date="2026-11-29", root_dir=r)

@@ -60,18 +60,24 @@ REGISTRO = Path("configuracion/registro_electoral.yaml")
 
 
 def eleccion_pendiente(root_dir: Path, election_id: str) -> bool:
-    """True si alguna fila del registro electoral común con ese election_id lleva `datos_oficiales: PENDIENTES`."""
+    """True si alguna fila del registro electoral común con ese election_id lleva `datos_oficiales: PENDIENTES`.
+    Falla cerrado: sin registro legible no se puede saber, y la carga se para (DatosOficialesPendientes)."""
     path = root_dir / REGISTRO
-    if not path.is_file():
-        return False
-    filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
+    try:
+        filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories")
+    except (OSError, yaml.YAMLError) as exc:
+        raise DatosOficialesPendientes(f"DATOS_OFICIALES_PENDIENTES: registro electoral ilegible ({path}): {exc}") from exc
+    if not isinstance(filas, dict) or not filas:
+        raise DatosOficialesPendientes(f"DATOS_OFICIALES_PENDIENTES: registro electoral sin territorios ({path})")
     return any(str((r or {}).get("election_id") or "") == election_id
                and str((r or {}).get("datos_oficiales") or "").upper() == "PENDIENTES" for r in filas.values())
 
 
 def resolve(*, election_id: str, territory_id: str, election_date: str,
-            root_dir: Path = Path("."), contract_path: Path = DEFAULT_PATH) -> dict:
-    if eleccion_pendiente(root_dir, election_id):
+            root_dir: Path = Path("."), contract_path: Path = DEFAULT_PATH, comprobar_registro: bool = True) -> dict:
+    # comprobar_registro=False solo para verificar un fichero de contratos sintético antes de registrarlo (generador
+    # de contratos 2026): no es una carga de resultados.
+    if comprobar_registro and eleccion_pendiente(root_dir, election_id):
         raise DatosOficialesPendientes(
             f"DATOS_OFICIALES_PENDIENTES: {election_id} está registrada con los datos oficiales pendientes; la carga de "
             "resultados no se prepara hasta que lleguen (se quita la marca y se añade el contrato en la misma PR)")

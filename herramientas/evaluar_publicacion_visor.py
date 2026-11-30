@@ -22,13 +22,17 @@ RUN_RE = re.compile(r"^production-(\d+)-(\d+)$")
 REGISTRO_ELECTORAL = Path(__file__).resolve().parents[1] / "configuracion" / "registro_electoral.yaml"
 
 
-def territorios_pendientes(registry_path: Path | None = None) -> list[str]:
-    """T-594: territorios del registro electoral común con los datos oficiales de su elección pendientes."""
+def territorios_pendientes(registry_path: Path | None = None) -> list[str] | None:
+    """T-594: territorios del registro electoral común con los datos oficiales de su elección pendientes.
+    None si el registro falta o no se lee: quien llama falla cerrado."""
     import yaml
     path = registry_path or REGISTRO_ELECTORAL
-    if not path.is_file():
-        return []
-    filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
+    try:
+        filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories")
+    except (OSError, yaml.YAMLError):
+        return None
+    if not isinstance(filas, dict) or not filas:
+        return None
     return sorted(str(t) for t, r in filas.items()
                   if str((r or {}).get("datos_oficiales") or "").strip().upper() == "PENDIENTES")
 
@@ -128,6 +132,9 @@ def evaluate_publication(
 
     candidatos = {t for t in [solo, generated_territory, *territories] if t}
     pendientes = territorios_pendientes(election_registry)
+    if pendientes is None:
+        reasons.append("REGISTRO_ELECTORAL_ILEGIBLE")  # T-594: falla cerrado
+        pendientes = []
     if any(_mismo(c, p) for c in candidatos for p in pendientes):
         reasons.append("ELECCION_CON_DATOS_OFICIALES_PENDIENTES")  # T-594: cerrojo de la publicación
 

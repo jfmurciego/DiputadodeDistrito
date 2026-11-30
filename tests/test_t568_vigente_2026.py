@@ -3,7 +3,8 @@
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30
 CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas`); las pruebas de la transición parten
   del estado de 2023 congelado en tests/fixtures/t568_2023 (copias de main antes de T-586).
-  T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023).
+  T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023); se restituye
+  la aserción `run_generate=False` (reutiliza el M06 vigente) sobre ese catálogo.
 ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
 Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
@@ -186,6 +187,7 @@ class PreflightYPlan(unittest.TestCase):
         d = plan(self.r, "nac01")
         self.assertEqual(valores(d, "run_prepare_electoral")[:1], [True])
         self.assertNotIn("SOURCE_GAP", json.dumps(d))
+        self.assertEqual(valores(d, "run_generate")[:1], [False])  # reutiliza el M06 vigente (catálogo de 2023 congelado)
         self.assertEqual(valores(plan(self.r0, "nac01"), "run_prepare_electoral")[:1], [False])  # control 2023
 
 
