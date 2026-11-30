@@ -4,7 +4,7 @@
 # CAMBIOS 1.12.0: T-573 PR-2: job nuevo `conservar_producto_territorial` («Conservar copia durable del producto territorial»),
 #   tras `generar` y `puerta_02` con decisión VALIDADO, en el entorno `publicacion`: `almacen_m06_r2.py conservar` guarda en R2
 #   (arc-p/m06/, clave determinista) el producto territorial completo y la auditoría de esta ejecución con sha256 = digest de
-#   Actions, más su manifiesto. Sin claves de R2 falla con un mensaje claro. No cambia ningún otro job ni la publicación.
+#   Actions, más su manifiesto. Sin claves de R2 o sin la CLI aws falla con un mensaje claro. No cambia ningún otro job ni la publicación.
 # ANTERIOR (1.11.6): legacy/workflows/ejecucion-completa-proyecto_v1.11.6_20261130.yml
 # CAMBIOS 1.11.6: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.11.5): legacy/workflows/ejecucion-completa-proyecto_v1.11.5_20261123.yml
@@ -1203,10 +1203,17 @@ jobs:
       R2_BUCKET: ${{ vars.R2_BUCKET }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # `conservar` solo usa la biblioteca estándar y el repositorio; R2 va por la CLI `aws` del runner (como P71).
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
       - name: Validar configuración de R2
         shell: bash
         run: |
           set -euo pipefail
+          command -v aws >/dev/null || { echo "::error::CONSERVAR_SIN_AWS_CLI: el runner no trae la CLI aws; el producto territorial no se ha guardado."; exit 1; }
           for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ACCOUNT_ID R2_BUCKET; do
             [[ -n "${!name:-}" ]] || { echo "::error::CONSERVAR_SIN_CLAVES_R2: ${name} está vacío en el entorno publicacion; el producto territorial no se ha guardado."; exit 1; }
           done

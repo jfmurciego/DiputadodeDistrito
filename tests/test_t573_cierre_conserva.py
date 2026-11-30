@@ -11,6 +11,10 @@ si no comprueba las claves antes de subir o si la llamada a `almacen_m06_r2 cons
 """
 from __future__ import annotations
 
+import os
+import stat
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -47,7 +51,7 @@ class CierreConservaTests(unittest.TestCase):
 
     def test_comprueba_las_claves_y_luego_conserva_estado_y_auditoria(self):
         pasos = [p for p in self._job()["steps"] if "run" in p]
-        self.assertEqual(2, len(pasos))
+        self.assertEqual(2, len(pasos))  # validar y conservar
         claves, conservar = pasos
         self.assertIn("CONSERVAR_SIN_CLAVES_R2", claves["run"])
         self.assertIn("exit 1", claves["run"])
@@ -58,6 +62,47 @@ class CierreConservaTests(unittest.TestCase):
         self.assertEqual("ddd-audit-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}", env["AUDITORIA"])
         for arg in ('--estado "$ESTADO"', '--auditoria "$AUDITORIA"'):
             self.assertIn(arg, conservar["run"])
+
+    def test_checkout_sin_credenciales_persistidas(self):
+        checkout = [p for p in self._job()["steps"] if str(p.get("uses", "")).startswith("actions/checkout@")]
+        self.assertEqual(1, len(checkout))
+        self.assertIs(False, checkout[0]["with"]["persist-credentials"])
+
+    def _ejecutar(self, env_extra: dict) -> tuple[subprocess.CompletedProcess, Path]:
+        """Ejecuta de verdad los dos bloques `run:` con `bash -eo pipefail`, con `aws` y `python` falsos en el PATH."""
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(tmp))
+        log = tmp / "python.args"
+        for nombre, cuerpo in (("aws", "exit 0"), ("python", f'printf "%s\\n" "$@" > "{log}"')):
+            f = tmp / nombre
+            f.write_text(f"#!/bin/bash\n{cuerpo}\n")
+            f.chmod(f.stat().st_mode | stat.S_IEXEC)
+        pasos = [p for p in self._job()["steps"] if "run" in p]
+        env = {"PATH": f"{tmp}:/usr/bin:/bin", "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "123", "GITHUB_SHA": "abc",
+               "AWS_ACCESS_KEY_ID": "k", "AWS_SECRET_ACCESS_KEY": "s", "R2_ACCOUNT_ID": "a", "R2_BUCKET": "b",
+               "ESTADO": "ddd-state-123-M06", "AUDITORIA": "ddd-audit-123", "TERRITORIO": "nac51", "EDICION": "2025"}
+        env.update(env_extra)
+        res = None
+        for paso in pasos:
+            res = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], env=env, capture_output=True, text=True)
+            if res.returncode:
+                break
+        return res, log
+
+    def test_los_bloques_run_pasan_con_las_variables(self):
+        res, log = self._ejecutar({})
+        self.assertEqual(0, res.returncode, res.stdout + res.stderr)
+        self.assertEqual(["-m", "herramientas.almacen_m06_r2", "conservar", "--repo", "o/r", "--run-id", "123",
+                          "--estado", "ddd-state-123-M06", "--auditoria", "ddd-audit-123", "--territorio", "nac51",
+                          "--edicion", "2025", "--commit", "abc"], log.read_text().splitlines())
+
+    def test_una_clave_vacia_falla_con_conservar_sin_claves_r2(self):
+        for var in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET"):
+            with self.subTest(var=var):
+                res, log = self._ejecutar({var: ""})
+                self.assertNotEqual(0, res.returncode)
+                self.assertIn("CONSERVAR_SIN_CLAVES_R2", res.stdout)
+                self.assertFalse(log.exists(), "no debe llegar a conservar")
 
     def test_los_nombres_coinciden_con_los_que_certifica_la_puerta(self):
         puerta = self.jobs["puerta_02"]["with"]
