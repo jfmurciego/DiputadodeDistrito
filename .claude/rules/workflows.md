@@ -46,7 +46,8 @@ paths:
   UTC). Un push de código posterior cancela la comprobación superada del anterior: un push de código cancelado cuenta como NO verde hasta
   que una batería completa sobre `main` termine en success; un push de robot nunca cancela nada salvo el job «Estado vivo» (T-252) del push de robot anterior (ese run cancelado no cuenta: su guardián en success basta). Si cae la nocturna, el job
   `aviso_nocturna` abre (o comenta) el issue «Batería nocturna de main en rojo» y `main` no está en verde hasta arreglarla.
-  Cambios de código, en PR o en main, siempre con la batería completa.
+  Cambios de código, en PR o en main, siempre con la batería completa. Documentación (T-583, D-232, opción M; lista `RUTAS_DOC` de P90 1.6.0):
+  la PR pasa el nivel 1 (job `documentacion`, los tests que leen docs/, CLAUDE.md o .claude/) y su push a `main`, solo el guardián, como un robot.
 - Una espera de fusión que dispara sola puede adelantarse a la orden (#455 antes que #457): páralas (TaskStop) si cambia el orden.
 
 ## Lecciones 08-11 (Coordinador)
