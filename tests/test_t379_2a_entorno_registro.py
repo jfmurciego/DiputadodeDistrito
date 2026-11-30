@@ -105,6 +105,8 @@ class Huellas(Base):
                     ahora = _t443.deshacer_p40(_t454.deshacer_p40(_t510.deshacer_p40(ahora)))
                 from tests import _t505
                 ahora = _t505.deshacer(n, ahora)  # T-505 (auto-merge 1.3.4, P90 1.5.4), posterior a la 2a
+                from tests import _t553
+                ahora = _t553.deshacer(n, ahora)  # T-553 (auto-merge 1.3.5, P90 1.5.5): permisos por job
                 self.assertEqual(deshacer(n, ahora), antes)
 
     def test_control_negativo_equivalencia(self):
