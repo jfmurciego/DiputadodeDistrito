@@ -8,11 +8,12 @@ FECHA: 2026-11-30
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: con `tests/tiempos_ci.json` viejo (07-11) la mitad de los ficheros pesaba la mediana y los 5 grupos de `suite` iban
-  desequilibrados (max/min 2,8). Falla si más del 5 % de los ficheros de test no tiene tiempo o si hay nombres inexistentes:
-  entonces se regenera con `python herramientas/tiempos_ci.py --run <id de la última nocturna en verde>`.
+  desequilibrados (max/min 2,8). Falla si hay nombres inexistentes (solo la PR que borra o renombra un test); si más del 5 %
+  de los ficheros de test no tiene tiempo, solo avisa (warning y «::warning::» en el log, sin poner en rojo PR ajenas). Se regenera con `python herramientas/tiempos_ci.py --run <id de la última nocturna en verde>`.
 """
 import json
 import sys
+import warnings
 import unittest
 from pathlib import Path
 
@@ -41,6 +42,13 @@ def cobertura(modulos, ficheros):
     return sin_tiempo, inexistentes
 
 
+def aviso_sin_tiempo(sin_tiempo, total):
+    if len(sin_tiempo) > TOPE_SIN_TIEMPO * total:
+        return (f"{len(sin_tiempo)} de {total} ficheros de test sin tiempo en tests/tiempos_ci.json (> 5 %): "
+                "regenera con python herramientas/tiempos_ci.py --run <última nocturna en verde>")
+    return None
+
+
 class Lector(unittest.TestCase):
     def test_tiempos_por_modulo_del_log(self):
         # test_uno: 0,0 (pegado a «Grupo») + 1,5 (skipped); test_dos: 5,0 (docstring); test_tres: 3,2; lo de después de «Ran», fuera
@@ -60,12 +68,18 @@ class Cobertura(unittest.TestCase):
         ficheros = [p.stem for p in (ROOT / "tests").glob("test_*.py")]
         sin_tiempo, inexistentes = cobertura(d["modulos"], ficheros)
         self.assertEqual(inexistentes, [], "nombres de tests/tiempos_ci.json sin fichero: regenera con herramientas/tiempos_ci.py")
-        self.assertLessEqual(len(sin_tiempo), TOPE_SIN_TIEMPO * len(ficheros),
-                             f"{len(sin_tiempo)} de {len(ficheros)} ficheros sin tiempo: regenera con herramientas/tiempos_ci.py --run <nocturna>")
+        aviso = aviso_sin_tiempo(sin_tiempo, len(ficheros))
+        if aviso:  # aviso, no fallo: un test nuevo sin tiempo no es culpa de la PR que lo encuentra
+            warnings.warn(aviso)
+            print(f"::warning::{aviso}", flush=True)
         self.assertTrue(all(isinstance(v, (int, float)) and v >= 0 for v in d["modulos"].values()))
 
     def test_control_negativo(self):
         self.assertEqual(cobertura({"test_a": 1, "test_viejo": 2}, ["test_a", "test_b"]), (["test_b"], ["test_viejo"]))
+        self.assertIsNone(aviso_sin_tiempo(["t"] * 5, 100))  # 5 %: sin aviso
+        self.assertIn("6 de 100", aviso_sin_tiempo(["t"] * 6, 100))  # más del 5 %: aviso
+        with self.assertRaises(AssertionError):  # un nombre inexistente sí pone en rojo
+            self.assertEqual(cobertura({"test_borrado": 1}, ["test_a"])[1], [])
 
 
 if __name__ == "__main__":
