@@ -1,0 +1,82 @@
+"""T-572: `build_plan` del Gestor mira la fecha vigente de cada territorio, no la 2023-07-23 por defecto.
+
+VERSIÓN: 1.0.0 · FECHA: 2026-11-30
+ANTERIOR: ninguna (fichero nuevo)
+Raíz temporal de T-568 (`raiz_temporal` + `a_2026`: registro y preparación en 2026-11-29, M08/M06 publicados de 2023).
+Los valores esperados son literales: 52 provincias del Congreso, vigente 2026-11-29 (BOE-A-2026-20742) y 2023-07-23.
+"""
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT))
+import legislatura_vigente as lv  # noqa: E402
+from tests.test_t568_vigente_2026 import a_2026, raiz_temporal  # noqa: E402
+
+HOY = date(2026, 11, 30)
+
+
+def plan(root: Path, inicio: str = "auto") -> dict:
+    return lv.build_plan(lv.build_config(root), "nacional", [], False, {}, root=root, today=HOY, inicio=inicio)
+
+
+class PlanConRegistro2026(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.td = tempfile.TemporaryDirectory()
+        cls.r = raiz_temporal(Path(cls.td.name))
+        a_2026(cls.r)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.td.cleanup()
+
+    def test_reutilizar_incorpora_la_electoral_y_no_da_nada(self):
+        p = plan(self.r)
+        self.assertEqual(p["count"], 52)
+        self.assertEqual({t["fecha"] for t in p["territorios"]}, {"2026-11-29"})
+        self.assertEqual(p["acciones"].get("nada", 0), 0)
+        self.assertNotIn("PUBLICADO", {t["estado"] for t in p["territorios"]})
+        nac22 = next(t for t in p["territorios"] if t["territory_id"] == "nac22")  # Huesca: M06 de 2023 localizable
+        self.assertEqual(nac22["accion"], "reutilizar")  # con la 00 caducada o solo el M06: se incorpora la electoral
+        self.assertEqual(p["acciones"], {"reutilizar": 52})
+
+    def test_aprovechar_fuentes_sigue_generando_desde_fuente(self):
+        p = plan(self.r, "aprovechar_fuentes")
+        self.assertEqual(p["acciones"], {"aprovechar_fuentes": 52})
+        self.assertEqual(lv.MODES["aprovechar_fuentes"], "Generar desde fuente territorial acreditada")
+
+
+class EstadoDelTerritorio(unittest.TestCase):
+    def estado(self, productos: list[dict], eleccion: str) -> str:
+        with tempfile.TemporaryDirectory() as td:  # sin manifiestos de 00: solo cuenta el registro del visor
+            return lv.territory_state(Path(td), "nac22", {"products": productos}, HOY, eleccion)["estado"]
+
+    def test_m08_de_2023_no_publica_la_vigente_2026(self):
+        m08 = {"territory_id": "nac22", "kind": "canonical_m08", "run_id": "7"}
+        self.assertEqual(self.estado([m08], "2023-07-23"), "PUBLICADO")
+        self.assertEqual(self.estado([m08], "2026-11-29"), "SIN_PRODUCTO")
+        self.assertEqual(self.estado([dict(m08, election_date="2026-11-29")], "2026-11-29"), "PUBLICADO")
+
+    def test_m06_territorial_de_2023_vale_para_2026_y_otra_eleccion_no(self):
+        m06 = {"territory_id": "nac22", "kind": "canonical_m06", "run_id": "7"}
+        self.assertEqual(self.estado([m06], "2026-11-29"), "TERRITORIAL_CERTIFICADO")
+        self.assertEqual(self.estado([dict(m06, election_date="2024-05-12")], "2026-11-29"), "SIN_PRODUCTO")
+
+
+class PlanConRegistro2023(unittest.TestCase):
+    def test_sin_cambio_respecto_a_main(self):
+        p = lv.build_plan(lv.load_config(ROOT), "nacional", [], False, {}, root=ROOT, today=HOY)
+        self.assertEqual(p["acciones"], {"nada": 52})
+        self.assertEqual(Counter(t["estado"] for t in p["territorios"]), {"PUBLICADO": 52})
+
+
+if __name__ == "__main__":
+    unittest.main()

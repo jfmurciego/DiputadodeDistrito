@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.713
+Versión: 1.0.725
 Fecha: 2026-11-30
-Alcance: T-584 — Plan 1.0.87
+Alcance: T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-87.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.712_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t573-pr3-lectura-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.724_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,18 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.712_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.725 · [2026-11-30 — T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial](registro/2026-11-30_t573-pr3-lectura-r2.md)
+- 1.0.724 · [2026-11-30 — T-586 — El Gestor no da por completo un producto sin fecha de elección para otra elección](registro/2026-11-30_t586-gestor-sin-fecha.md)
+- 1.0.723 · [2026-11-30 — T-573 — La ejecución completa guarda en R2 la copia durable del producto territorial](registro/2026-11-30_t573-pr2-cierre-conserva.md)
+- 1.0.722 · [2026-11-30 — T-534 — Lista de corte a Cloudflare](registro/2026-11-30_t534-lista-corte-cloudflare.md)
+- 1.0.721 · [2026-11-30 — T-547 — Diseño de la CI por niveles y del reparto de la suite](registro/2026-11-30_docs-t547-ci-por-niveles.md)
+- 1.0.720 · [2026-11-30 — T-573 — Estado M06 completo y durable en R2 (diseño)](registro/2026-11-30_t573-estado-m06-durable.md)
+- 1.0.719 · [2026-11-30 — T-585 — Inventario exacto de la ola 1 de borrado de ejecuciones de Actions](registro/2026-11-30_docs-t585-inventario-ola1.md)
+- 1.0.718 · [2026-11-30 — T-581 — Diseño: año de población y seccionado de los distritos del Congreso de 2026](registro/2026-11-30_t581-poblacion-seccionado-2026.md)
+- 1.0.717 · [2026-11-30 — Operador — Traspaso del Operador (tarde) y lecciones de la sesión](registro/2026-11-30_claude-wonderful-maxwell-6ci3lw-traspaso.md)
+- 1.0.716 · [2026-11-30 — T-585 — Test de gobernanza con la lista aprobada de workflows (limpieza, PR 1 de 4)](registro/2026-11-30_limpieza-workflows-pr1-test-lista.md)
+- 1.0.715 · [2026-11-30 — T-592 — Plan 1.0.88](registro/2026-11-30_planificador-plan-1-0-88.md)
+- 1.0.714 · [2026-11-30 — T-585 — Diseño de la limpieza de los workflows (solo documento)](registro/2026-11-30_docs-t585-limpieza-workflows.md)
 - 1.0.713 · [2026-11-30 — T-584 — Plan 1.0.87](registro/2026-11-30_planificador-plan-1-0-87.md)
 - 1.0.712 · [2026-11-30 — T-573 — Copia durable en R2 del producto territorial completo (herramientas)](registro/2026-11-30_t573-pr1-conservar-estado.md)
 - 1.0.711 · [2026-11-29 — T-556 — P90: los jobs de R2 de la web declaran el entorno `publicacion`](registro/2026-11-29_t556-p90-entorno-publicacion.md)
