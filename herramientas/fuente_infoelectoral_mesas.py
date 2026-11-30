@@ -2,7 +2,10 @@
 """Fuente oficial Infoelectoral por mesa (Ministerio del Interior) para la 03.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-10-30 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-586): sin contrato para la elección, la 03 se para con ContratoAusente (subclase de KeyError) y un
+  mensaje claro, antes de descargar o escribir nada.
+ANTERIOR: legacy/herramientas/fuente_infoelectoral_mesas_v1.0.0_20261130.py
 QUÉ HACE: resuelve el contrato gobernado de ``configuracion/contratos_infoelectoral.yaml`` y convierte
   el ZIP oficial ``{tipo}{AAAA}{MM}_MESA.zip`` (ficheros 09 de mesa, 10 de votos por candidatura y 03 de
   candidaturas, ancho fijo ISO-8859-1) en el CSV largo por mesa que consume el adaptador común
@@ -40,6 +43,10 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+class ContratoAusente(KeyError):
+    """La elección no tiene contrato Infoelectoral: la parte electoral no puede prepararse (T-586)."""
+
+
 def resolve(*, election_id: str, territory_id: str, election_date: str,
             root_dir: Path = Path("."), contract_path: Path = DEFAULT_PATH) -> dict:
     raw = yaml.safe_load((root_dir / contract_path).read_text(encoding="utf-8")) or {}
@@ -47,7 +54,10 @@ def resolve(*, election_id: str, territory_id: str, election_date: str,
         raise ValueError(f"Schema de contratos Infoelectoral inválido: {raw.get('schema')!r}")
     row = (raw.get("contracts") or {}).get(election_id)
     if row is None:
-        raise KeyError(election_id)
+        raise ContratoAusente(
+            f"CONTRATO_INFOELECTORAL_AUSENTE: {election_id} no tiene contrato en {contract_path}; la parte electoral "
+            "no puede prepararse hasta generarlo con el ZIP real de Interior (herramientas/generar_contratos_infoelectoral_2026.py)"
+        )
     required = {"territory_id", "election_date", "publisher", "source_url", "source_sha256",
                 "election_prefix", "files", "province", "expected"}
     missing = sorted(required - set(row))

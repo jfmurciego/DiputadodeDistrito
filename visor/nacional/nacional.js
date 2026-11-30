@@ -15,7 +15,7 @@ const ELECCIONES=[
  {id:"2016",label:"2016",ok:false,motivo:"pendiente de T-83/T-85"},
  {id:"2019",label:"2019",ok:false,motivo:"pendiente de T-83/T-85"},
  {id:"2023",label:"2023",ok:true}];
-const NOTAS_ELECCION={"2026":"Los distritos de las generales de 2026 están trazados con el padrón y el seccionado de 2023; se actualizarán con el padrón de 2025."};
+const NOTAS_ELECCION={"2026":"Los distritos de las generales de 2026 están trazados con la población por sección del INE a 1 de enero de 2025 y el seccionado de 2025, el año de las cifras oficiales con que se repartieron los escaños."};
 const CAPAS=[
  {id:"ganador-distrito",label:"Ganador por distrito",ok:true},
  {id:"ganador-seccion",label:"Ganador por sección",ok:false,motivo:"sin datos por sección publicados"},

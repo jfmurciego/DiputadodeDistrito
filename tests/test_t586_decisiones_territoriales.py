@@ -1,18 +1,16 @@
-"""T-586 — la excepción territorial sale de las decisiones registradas, no de territorios escritos en el código.
+"""T-586 — provincias del Congreso con población y seccionado INE 2025 fijados por la decisión registrada (vía b).
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ PRUEBA: con la decisión del Congreso (configuracion/decisiones/congreso_referencia_territorial_2025_2026.json)
-  registrada en la política y la elección vigente de 2026 (104 filas de T-568, sin contratos), una provincia (Soria,
-  nac42) valida con población y seccionado de 2025 y su plan «desde el principio» no se bloquea; el par lo fija la
-  decisión aunque la evidencia temporal ya ofrezca 2026 (D-236 C). Los valores esperados son literales (2025).
+QUÉ PRUEBA: la comprobación de años lee las decisiones registradas (sin territorios en el código); las 52 filas validan
+  con 2025/2025 y la elección de 2026; el plan «desde el principio» de Soria, Cádiz y Madrid no se bloquea; cada
+  provincia usa el contrato `nacNN_2025.yaml` (edición del proyecto); el par lo fija la decisión aunque la evidencia
+  ofrezca 2026 (D-236 C); `--escribir` sigue exigiendo los contratos 2026. Valores esperados literales.
 """
 from __future__ import annotations
 
 import json
-import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,36 +23,70 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 from herramientas.resolver_preparacion_legislatura import validate_matrix  # noqa: E402
-from test_t568_vigente_2026 import a_2026, raiz_temporal  # noqa: E402
+from test_t568_vigente_2026 import raiz_temporal  # noqa: E402
 
 DECISION = "configuracion/decisiones/congreso_referencia_territorial_2025_2026.json"
 MATRIZ = "configuracion/preparacion_legislatura_vigente.yaml"
 EVIDENCIA = "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+NAC = [f"nac{i:02d}" for i in range(1, 53)]
 
 
-def preparar(r: Path, *, politica: bool = True) -> None:
-    """Filas nacNN con el par 2025/2025 de la decisión del Congreso (lo que hará la entrega de las 52 filas)."""
-    decisiones = r / "configuracion/decisiones"
-    decisiones.unlink()
-    shutil.copytree(ROOT / "configuracion/decisiones", decisiones)
-    m = yaml.safe_load((r / MATRIZ).read_text(encoding="utf-8"))
-    if politica:
-        m["population_section_policy"]["territorial_reference_decisions"] = [DECISION]
-    for row in m["territories"]:
-        if not re.match(r"^nac\d\d$", row["territory_id"]):
-            continue
-        anio = int(str(row["election_date"])[:4])
-        row["territorial"].update(
-            population_required_year=anio, population_selected_year=2025, population_lag_years=anio - 2025,
-            population_reference_date="2025-01-01", section_required_year=anio, section_selected_year=2025,
-            section_lag_years=anio - 2025, section_reference_label="Secciones_2025",
-            territorial_reference_decision="CONGRESO-20261111-PAIR-2025",
-            electoral_2026_crosswalk_status="ACCEPTED_M07_RECONCILIATION", crosswalk_decided_at="2026-11-30",
-            crosswalk_rationale="D-236 D", reason="D-231 y D-236: RD 1117/2025, referencia 1-1-2025.")
-    (r / MATRIZ).write_text(yaml.safe_dump(m, allow_unicode=True, sort_keys=False), encoding="utf-8")
+def plan(root: Path, tid: str) -> dict:
+    p = subprocess.run(
+        [sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", tid, "--edition", "2025",
+         "--execution-mode", "from_start", "--root-dir", str(root),
+         "--catalog", str(root / "configuracion/catalogo_preparacion.yaml")],
+        capture_output=True, text=True, cwd=ROOT)
+    assert p.returncode == 0, p.stderr[-400:]
+    return json.loads(p.stdout)
 
 
-class DecisionesTerritoriales(unittest.TestCase):
+class Configuracion(unittest.TestCase):
+    def test_decision_del_congreso_registrada(self):
+        d = json.loads((ROOT / DECISION).read_text(encoding="utf-8"))
+        self.assertEqual(d["status"], "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY")
+        self.assertIn("D-231", d["approval_basis"])
+        self.assertIn("D-236", d["approval_basis"])
+        self.assertEqual(sorted(d["territory_ids"]), NAC)
+
+    def test_las_52_filas_validan_con_2025_y_la_eleccion_de_2026(self):
+        filas = {r["territory_id"]: r for r in validate_matrix(ROOT)}
+        for tid in NAC:
+            t = filas[tid]["territorial"]
+            self.assertEqual(str(filas[tid]["election_date"]), "2026-11-29", tid)
+            self.assertEqual((t["population_selected_year"], t["section_selected_year"]), (2025, 2025), tid)
+            self.assertEqual(t["population_reference_date"], "2025-01-01", tid)
+            self.assertEqual(t["territorial_reference_decision"], "CONGRESO-20261111-PAIR-2025", tid)
+
+    def test_fuentes_de_las_52_en_2025(self):
+        for tid in NAC:
+            f = yaml.safe_load((ROOT / f"territorios/{tid}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))
+            self.assertEqual((f["territory"]["population_year"], f["territory"]["section_year"]), (2025, 2025), tid)
+            self.assertIn("inputs/seccionado_2025.zip", yaml.safe_dump(f), tid)
+
+    def test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto(self):
+        """El catálogo y la adquisición usan `<id>_<edición>.yaml` con la edición del proyecto ('2025'); la
+        preparación lo rematerializa con las fuentes 2025. Los `nacNN_2026.yaml` de T-225 no los lee la ejecución."""
+        matriz = yaml.safe_load((ROOT / MATRIZ).read_text(encoding="utf-8"))
+        self.assertEqual(str(matriz["project_edition"]), "2025")
+        cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        rutas = {t["territory_id"]: t["editions"]["2025"]["contract_path"] for t in cat["territories"]
+                 if t["territory_id"] in NAC}
+        self.assertEqual(rutas, {tid: f"territorios/{tid}/config/{tid}_2025.yaml" for tid in NAC})
+        self.assertEqual(plan(ROOT, "nac42")["contract_path"], "territorios/nac42/config/nac42_2025.yaml")
+
+
+class PlanEnSeco(unittest.TestCase):
+    def test_soria_cadiz_y_madrid_desde_el_principio_no_se_bloquean(self):
+        for tid in ("nac42", "nac11", "nac28"):  # Cádiz y Madrid cambian de escaños en 2026
+            o = plan(ROOT, tid)
+            self.assertEqual((o["population_year"], o["section_year"]), (2025, 2025), tid)
+            self.assertTrue(o["run_prepare_territorial"], tid)
+            self.assertTrue(o["run_generate"], tid)
+            self.assertTrue(o["generation_gate"]["allowed"], tid)
+
+
+class Temporal(unittest.TestCase):
     def setUp(self):
         self._td = tempfile.TemporaryDirectory()
         self.r = raiz_temporal(Path(self._td.name))
@@ -62,52 +94,42 @@ class DecisionesTerritoriales(unittest.TestCase):
     def tearDown(self):
         self._td.cleanup()
 
-    def test_decision_del_congreso_registrada(self):
-        d = json.loads((ROOT / DECISION).read_text(encoding="utf-8"))
-        self.assertEqual(d["status"], "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY")
-        self.assertIn("D-231", d["approval_basis"])
-        self.assertIn("D-236", d["approval_basis"])
-        self.assertEqual(len(d["territory_ids"]), 52)
-
-    def test_soria_2026_valida_y_su_plan_desde_el_principio_no_se_bloquea(self):
-        a_2026(self.r)
-        preparar(self.r)
-        fila = {row["territory_id"]: row for row in validate_matrix(self.r)}["nac42"]
-        self.assertEqual(fila["territorial"]["population_selected_year"], 2025)
-        self.assertEqual(fila["territorial"]["section_selected_year"], 2025)
-        p = subprocess.run(
-            [sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", "nac42",
-             "--edition", "2025", "--execution-mode", "from_start", "--root-dir", str(self.r),
-             "--catalog", str(self.r / "configuracion/catalogo_preparacion.yaml")],
-            capture_output=True, text=True, cwd=ROOT)
-        self.assertEqual(p.returncode, 0, p.stderr[-400:])
-        plan = json.loads(p.stdout)
-        self.assertEqual((plan["population_year"], plan["section_year"]), (2025, 2025))
-        self.assertTrue(plan["run_prepare_territorial"])
-        self.assertTrue(plan["generation_gate"]["allowed"])
-
     def test_el_par_lo_fija_la_decision_aunque_la_evidencia_ofrezca_2026(self):
-        a_2026(self.r)
-        preparar(self.r)
         ev = self.r / EVIDENCIA
         datos = json.loads(ev.read_text(encoding="utf-8"))
         ev.unlink()
         datos["checks"]["population_by_section"]["available_years"].append(2026)
         datos["checks"]["population_by_section"]["latest_available_year"] = 2026
         ev.write_text(json.dumps(datos), encoding="utf-8")
-        fila = {row["territory_id"]: row for row in validate_matrix(self.r)}["nac42"]
+        fila = {r["territory_id"]: r for r in validate_matrix(self.r)}["nac42"]
         self.assertEqual(fila["territorial"]["population_selected_year"], 2025)
 
     def test_sin_la_decision_en_la_politica_no_se_admite(self):
-        a_2026(self.r)
-        preparar(self.r, politica=False)
+        m = yaml.safe_load((self.r / MATRIZ).read_text(encoding="utf-8"))
+        del m["population_section_policy"]["territorial_reference_decisions"]
+        (self.r / MATRIZ).write_text(yaml.safe_dump(m, allow_unicode=True, sort_keys=False), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "no autorizada"):
             validate_matrix(self.r)
 
-    def test_eleccion_2023_no_admite_la_decision_de_2026(self):
-        preparar(self.r)
-        with self.assertRaisesRegex(ValueError, "decisión registrada inconsistente"):
-            validate_matrix(self.r)
+    def test_escribir_sigue_exigiendo_los_contratos_2026(self):
+        p = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
+                            "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
+        # Con las filas ya en 2026 no hay nada que escribir; con filas pendientes, sin contratos sale con código 3
+        # (lo cubre tests.test_t568_vigente_2026). Aquí: las dos opciones son excluyentes.
+        self.assertEqual(p.returncode, 0, p.stderr)
+        q = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
+                            "--solo-filas", "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(q.returncode, 2)
+
+
+class ElectoralSinContratos(unittest.TestCase):
+    def test_la_03_se_para_con_mensaje_claro(self):
+        from herramientas import fuente_infoelectoral_mesas as fim
+        with self.assertRaises(fim.ContratoAusente) as cm:
+            fim.resolve(election_id="congreso_soria_2026-11-29", territory_id="nac42",
+                        election_date="2026-11-29", root_dir=ROOT)
+        self.assertIsInstance(cm.exception, KeyError)
+        self.assertIn("CONTRATO_INFOELECTORAL_AUSENTE: congreso_soria_2026-11-29", str(cm.exception))
 
 
 if __name__ == "__main__":

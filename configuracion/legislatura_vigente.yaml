@@ -6,14 +6,14 @@
 schema: ddd-legislatura-vigente/1.0
 generado_por: herramientas/legislatura_vigente.py generar
 fuentes:
-  configuracion/registro_electoral.yaml: bc48c0a6f6daaed33e00ae6795f89a1f210ca21ba2f5a64fa09edbef43166094
-  configuracion/preparacion_legislatura_vigente.yaml: d67837d5af719275a1e30d220105f1c7f9a2b5efc79a3941b0b50992e1071a8e
+  configuracion/registro_electoral.yaml: 0a11219d0cf097d592a516acfcd18de95df60344fddb0030e57078fd9d59b473
+  configuracion/preparacion_legislatura_vigente.yaml: 7502d43245c17a6781d2ba200a617f38d7224b5a0ab1f9699a464b24a797a195
   configuracion/resultados_oficiales_congreso_2023.json: f273a250d75f95bc53c3441045cd624f93304d024170f7771c3dcd9e7292bec5
 nacional:
   fechas:
-  - '2023-07-23'
+  - '2026-11-29'
   claves:
-  - ES-NAC-20230723
+  - ES-NAC-20261129
   escanos_oficiales:
     boe: BOE-A-2023-18907
     fichero: configuracion/resultados_oficiales_congreso_2023.csv
@@ -29,469 +29,469 @@ territorios:
   codigo: '01'
   nombre: Congreso Álava
   selector_00: Congreso Álava
-  election_id: congreso_alava_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-01-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_alava_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-01-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac02
   ambito: nacional
   codigo: '02'
   nombre: Congreso Albacete
   selector_00: Congreso Albacete
-  election_id: congreso_albacete_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-02-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_albacete_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-02-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac03
   ambito: nacional
   codigo: '03'
   nombre: Congreso Alicante
   selector_00: Congreso Alicante
-  election_id: congreso_alicante_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-03-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_alicante_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-03-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac04
   ambito: nacional
   codigo: '04'
   nombre: Congreso Almería
   selector_00: Congreso Almería
-  election_id: congreso_almeria_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-04-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_almeria_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-04-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac05
   ambito: nacional
   codigo: '05'
   nombre: Congreso Ávila
   selector_00: Congreso Ávila
-  election_id: congreso_avila_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-05-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_avila_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-05-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac06
   ambito: nacional
   codigo: '06'
   nombre: Congreso Badajoz
   selector_00: Congreso Badajoz
-  election_id: congreso_badajoz_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-06-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_badajoz_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-06-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac07
   ambito: nacional
   codigo: '07'
   nombre: Congreso Baleares
   selector_00: Congreso Baleares
-  election_id: congreso_baleares_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-07-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_baleares_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-07-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac08
   ambito: nacional
   codigo: 08
   nombre: Congreso Barcelona
   selector_00: Congreso Barcelona
-  election_id: congreso_barcelona_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-08-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_barcelona_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-08-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac09
   ambito: nacional
   codigo: 09
   nombre: Congreso Burgos
   selector_00: Congreso Burgos
-  election_id: congreso_burgos_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-09-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_burgos_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-09-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac10
   ambito: nacional
   codigo: '10'
   nombre: Congreso Cáceres
   selector_00: Congreso Cáceres
-  election_id: congreso_caceres_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-10-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_caceres_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-10-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac11
   ambito: nacional
   codigo: '11'
   nombre: Congreso Cádiz
   selector_00: Congreso Cádiz
-  election_id: congreso_cadiz_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-11-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_cadiz_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-11-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac12
   ambito: nacional
   codigo: '12'
   nombre: Congreso Castellón
   selector_00: Congreso Castellón
-  election_id: congreso_castellon_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-12-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_castellon_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-12-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac13
   ambito: nacional
   codigo: '13'
   nombre: Congreso Ciudad Real
   selector_00: Congreso Ciudad Real
-  election_id: congreso_ciudad_real_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-13-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_ciudad_real_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-13-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac14
   ambito: nacional
   codigo: '14'
   nombre: Congreso Córdoba
   selector_00: Congreso Córdoba
-  election_id: congreso_cordoba_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-14-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_cordoba_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-14-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac15
   ambito: nacional
   codigo: '15'
   nombre: Congreso La Coruña
   selector_00: Congreso La Coruña
-  election_id: congreso_la_coruna_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-15-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_la_coruna_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-15-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac16
   ambito: nacional
   codigo: '16'
   nombre: Congreso Cuenca
   selector_00: Congreso Cuenca
-  election_id: congreso_cuenca_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-16-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_cuenca_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-16-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac17
   ambito: nacional
   codigo: '17'
   nombre: Congreso Gerona
   selector_00: Congreso Gerona
-  election_id: congreso_gerona_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-17-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_gerona_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-17-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac18
   ambito: nacional
   codigo: '18'
   nombre: Congreso Granada
   selector_00: Congreso Granada
-  election_id: congreso_granada_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-18-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_granada_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-18-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac19
   ambito: nacional
   codigo: '19'
   nombre: Congreso Guadalajara
   selector_00: Congreso Guadalajara
-  election_id: congreso_guadalajara_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-19-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_guadalajara_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-19-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac20
   ambito: nacional
   codigo: '20'
   nombre: Congreso Guipúzcoa
   selector_00: Congreso Guipúzcoa
-  election_id: congreso_guipuzcoa_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-20-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_guipuzcoa_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-20-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac21
   ambito: nacional
   codigo: '21'
   nombre: Congreso Huelva
   selector_00: Congreso Huelva
-  election_id: congreso_huelva_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-21-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_huelva_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-21-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac22
   ambito: nacional
   codigo: '22'
   nombre: Congreso Huesca
   selector_00: Congreso Huesca
-  election_id: congreso_huesca_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-22-20230723
-  fuente_resultados: Ministerio del Interior — resultados por mesa, Congreso 2023 (pendiente de declaración)
+  election_id: congreso_huesca_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-22-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac23
   ambito: nacional
   codigo: '23'
   nombre: Congreso Jaén
   selector_00: Congreso Jaén
-  election_id: congreso_jaen_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-23-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_jaen_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-23-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac24
   ambito: nacional
   codigo: '24'
   nombre: Congreso León
   selector_00: Congreso León
-  election_id: congreso_leon_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-24-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_leon_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-24-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac25
   ambito: nacional
   codigo: '25'
   nombre: Congreso Lérida
   selector_00: Congreso Lérida
-  election_id: congreso_lerida_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-25-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_lerida_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-25-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac26
   ambito: nacional
   codigo: '26'
   nombre: Congreso La Rioja
   selector_00: Congreso La Rioja
-  election_id: congreso_la_rioja_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-26-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_la_rioja_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-26-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac27
   ambito: nacional
   codigo: '27'
   nombre: Congreso Lugo
   selector_00: Congreso Lugo
-  election_id: congreso_lugo_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-27-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_lugo_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-27-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac28
   ambito: nacional
   codigo: '28'
   nombre: Congreso Madrid
   selector_00: Congreso Madrid
-  election_id: congreso_madrid_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-28-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_madrid_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-28-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac29
   ambito: nacional
   codigo: '29'
   nombre: Congreso Málaga
   selector_00: Congreso Málaga
-  election_id: congreso_malaga_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-29-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_malaga_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-29-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac30
   ambito: nacional
   codigo: '30'
   nombre: Congreso Murcia
   selector_00: Congreso Murcia
-  election_id: congreso_murcia_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-30-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_murcia_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-30-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac31
   ambito: nacional
   codigo: '31'
   nombre: Congreso Navarra
   selector_00: Congreso Navarra
-  election_id: congreso_navarra_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-31-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_navarra_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-31-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac32
   ambito: nacional
   codigo: '32'
   nombre: Congreso Orense
   selector_00: Congreso Orense
-  election_id: congreso_orense_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-32-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_orense_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-32-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac33
   ambito: nacional
   codigo: '33'
   nombre: Congreso Asturias
   selector_00: Congreso Asturias
-  election_id: congreso_asturias_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-33-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_asturias_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-33-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac34
   ambito: nacional
   codigo: '34'
   nombre: Congreso Palencia
   selector_00: Congreso Palencia
-  election_id: congreso_palencia_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-34-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_palencia_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-34-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac35
   ambito: nacional
   codigo: '35'
   nombre: Congreso Las Palmas
   selector_00: Congreso Las Palmas
-  election_id: congreso_las_palmas_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-35-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_las_palmas_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-35-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac36
   ambito: nacional
   codigo: '36'
   nombre: Congreso Pontevedra
   selector_00: Congreso Pontevedra
-  election_id: congreso_pontevedra_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-36-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_pontevedra_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-36-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac37
   ambito: nacional
   codigo: '37'
   nombre: Congreso Salamanca
   selector_00: Congreso Salamanca
-  election_id: congreso_salamanca_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-37-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_salamanca_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-37-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac38
   ambito: nacional
   codigo: '38'
   nombre: Congreso Santa Cruz de Tenerife
   selector_00: Congreso Santa Cruz de Tenerife
-  election_id: congreso_santa_cruz_de_tenerife_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-38-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_santa_cruz_de_tenerife_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-38-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac39
   ambito: nacional
   codigo: '39'
   nombre: Congreso Cantabria
   selector_00: Congreso Cantabria
-  election_id: congreso_cantabria_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-39-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_cantabria_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-39-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac40
   ambito: nacional
   codigo: '40'
   nombre: Congreso Segovia
   selector_00: Congreso Segovia
-  election_id: congreso_segovia_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-40-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_segovia_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-40-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac41
   ambito: nacional
   codigo: '41'
   nombre: Congreso Sevilla
   selector_00: Congreso Sevilla
-  election_id: congreso_sevilla_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-41-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_sevilla_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-41-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac42
   ambito: nacional
   codigo: '42'
   nombre: Congreso Soria
   selector_00: Congreso Soria
-  election_id: congreso_soria_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-42-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_soria_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-42-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac43
   ambito: nacional
   codigo: '43'
   nombre: Congreso Tarragona
   selector_00: Congreso Tarragona
-  election_id: congreso_tarragona_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-43-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_tarragona_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-43-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac44
   ambito: nacional
   codigo: '44'
   nombre: Congreso Teruel
   selector_00: Congreso Teruel
-  election_id: congreso_teruel_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-44-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_teruel_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-44-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac45
   ambito: nacional
   codigo: '45'
   nombre: Congreso Toledo
   selector_00: Congreso Toledo
-  election_id: congreso_toledo_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-45-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_toledo_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-45-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac46
   ambito: nacional
   codigo: '46'
   nombre: Congreso Valencia
   selector_00: Congreso Valencia
-  election_id: congreso_valencia_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-46-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_valencia_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-46-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac47
   ambito: nacional
   codigo: '47'
   nombre: Congreso Valladolid
   selector_00: Congreso Valladolid
-  election_id: congreso_valladolid_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-47-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_valladolid_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-47-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac48
   ambito: nacional
   codigo: '48'
   nombre: Congreso Vizcaya
   selector_00: Congreso Vizcaya
-  election_id: congreso_vizcaya_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-48-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_vizcaya_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-48-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac49
   ambito: nacional
   codigo: '49'
   nombre: Congreso Zamora
   selector_00: Congreso Zamora
-  election_id: congreso_zamora_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-49-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_zamora_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-49-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac50
   ambito: nacional
   codigo: '50'
   nombre: Congreso Zaragoza
   selector_00: Congreso Zaragoza
-  election_id: congreso_zaragoza_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-50-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_zaragoza_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-50-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac51
   ambito: nacional
   codigo: '51'
   nombre: Congreso Ceuta
   selector_00: Congreso Ceuta
-  election_id: congreso_ceuta_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-51-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_ceuta_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-51-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: nac52
   ambito: nacional
   codigo: '52'
   nombre: Congreso Melilla
   selector_00: Congreso Melilla
-  election_id: congreso_melilla_2023-07-23
-  fecha: '2023-07-23'
-  clave: ES-NAC-52-20230723
-  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023
+  election_id: congreso_melilla_2026-11-29
+  fecha: '2026-11-29'
+  clave: ES-NAC-52-20261129
+  fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
 - territory_id: congreso350_alava
   ambito: congreso_350
   codigo: R01
