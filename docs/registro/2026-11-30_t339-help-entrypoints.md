@@ -10,5 +10,5 @@
   Comprueba además que el árbol git no cambia.
 - **Hallazgo:** `ddd_core/m04_seed_engine_v7412.py --help` sale con rc=2 (`add_help=False`, `--params` obligatorio): no es
   fallo de carga; se declara en `HELP_RC_DISTINTO_DE_0` con su motivo. Es motor M04: no se toca. Ningún otro script falla.
-- **Pruebas:** 6 tests en ~11 s (con y sin geopandas/pyproj/shapely instalados; sin ellos, 20 SKIP y verde).
+- **Pruebas:** 6 tests en ~11 s (con y sin geopandas/pyproj/shapely instalados; sin ellos, los scripts afectados salen como SKIP y el test pasa).
 - **Efectos:** solo test; sin motor, workflows ni huellas.
