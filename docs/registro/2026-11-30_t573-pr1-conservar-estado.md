@@ -10,11 +10,13 @@
   - `herramientas/localizar_artefacto_durable.py` 1.3.0: con SHA-256 acreditado y R2 configurado, si el artefacto de Actions
     no está vivo prueba esa clave determinista antes de la release (sin índice); bytes distintos salen con 45. Con el
     artefacto vivo, Actions como hoy; si contradice la acreditación, bloquea sin buscar copias. `--estado-sha256` toma el
-    SHA-256 de la auditoría del manifiesto del producto (manifiesto que no casa: 45; sin manifiesto: como hoy).
+    SHA-256 de la auditoría del manifiesto del producto: manifiesto que no casa, incompleto o ilegible = 45; error de R2
+    distinto de «no existe» = 44; sin manifiesto (404) = como hoy; sin R2 configurado = error.
   - Ficha `docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md` 1.3.0: condición previa 5, PR-1 y PR-2 de T-573 en `main`.
-- **Pruebas.** `tests/test_t573_estado_m06_r2.py` (12, R2 simulado en directorio, Actions simulado, sin red ni claves): con el
+- **Pruebas.** `tests/test_t573_estado_m06_r2.py` (20, R2 simulado en directorio, Actions simulado, sin red ni claves): con el
   artefacto borrado el localizador sirve la copia de R2 verificada; un byte alterado da 45; sin copia, 44 como hoy;
-  `conservar` falla si los bytes no casan con el digest y no resube. En verde también `test_localizar_artefacto_durable`,
+  `conservar` falla si los bytes no casan con el digest y no resube; objeto sin metadato sha256 (ni se sirve ni se pisa);
+  manifiesto incompleto; error de R2 distinto de 404; y la línea de órdenes con `--estado-sha256`, con y sin R2. En verde también `test_localizar_artefacto_durable`,
   `test_t302_permisos_almacen` y `test_t529_mapa_almacenamiento`.
 - **Riesgos.** Nada lo llama aún (PR-2: paso de la 00; PR-3: carga de resultados y puerta). El manifiesto no lleva firma:
   quien tenga la llave de escritura de R2 podría alterarlo (aceptado en el diseño). No invalida checkpoints ni huellas.

@@ -13,15 +13,20 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 import zipfile
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
+import herramientas.localizar_artefacto_durable as localizador
 from herramientas.almacen_m06_r2 import conservar
 from herramientas.localizar_artefacto_durable import (
+    R2NoExiste,
     EXIT_DIGEST,
     EXIT_NOT_FOUND,
     LocationError,
@@ -79,7 +84,7 @@ class R2Dir:
 
     def download(self, k: str, target: Path) -> None:
         if not self._p(k).is_file():
-            raise OSError(f"NoSuchKey {k}")
+            raise R2NoExiste(f"NoSuchKey {k}")
         shutil.copyfile(self._p(k), target)
 
 
@@ -215,6 +220,101 @@ class LocalizarConActionsBorradoTests(Base):
     def test_sin_manifiesto_se_adopta_el_digest_como_antes(self):
         (self.r2.root / CLAVE_MANIFIESTO).unlink()
         self.assertIsNone(sha_auditoria_en_manifiesto(ESTADO, SHA_ESTADO, AUDIT, self.r2.download, self.tmp))
+
+    def _manifiesto_con(self, m) -> int:
+        (self.r2.root / CLAVE_MANIFIESTO).write_text(json.dumps(m))
+        with self.assertRaises(LocationError) as ctx:
+            sha_auditoria_en_manifiesto(ESTADO, SHA_ESTADO, AUDIT, self.r2.download, self.tmp)
+        return ctx.exception.code
+
+    def test_manifiesto_incompleto_sale_con_45(self):
+        bueno = json.loads((self.r2.root / CLAVE_MANIFIESTO).read_text())
+        for sha in (None, "", "xyz", "A" * 63):
+            m = json.loads(json.dumps(bueno))
+            if sha is None:
+                del m["auditoria"]["sha256"]
+            else:
+                m["auditoria"]["sha256"] = sha
+            self.assertEqual(EXIT_DIGEST, self._manifiesto_con(m), sha)
+        for m in ([], "texto", {"estado": "x", "auditoria": bueno["auditoria"]}, {"estado": bueno["estado"], "auditoria": [1]},
+                  {"estado": bueno["estado"]}):
+            self.assertEqual(EXIT_DIGEST, self._manifiesto_con(m), m)
+        (self.r2.root / CLAVE_MANIFIESTO).write_text("{no json")
+        with self.assertRaises(LocationError) as ctx:
+            sha_auditoria_en_manifiesto(ESTADO, SHA_ESTADO, AUDIT, self.r2.download, self.tmp)
+        self.assertEqual(EXIT_DIGEST, ctx.exception.code)
+
+    def test_error_de_r2_distinto_de_404_falla_cerrado(self):
+        def caido(k, target):
+            raise subprocess.CalledProcessError(255, "aws s3 cp", stderr="InvalidAccessKeyId")
+        with self.assertRaises(LocationError) as ctx:
+            sha_auditoria_en_manifiesto(ESTADO, SHA_ESTADO, AUDIT, caido, self.tmp)
+        self.assertEqual(EXIT_NOT_FOUND, ctx.exception.code)
+        def red(k, target):
+            raise TimeoutError("timeout")
+        with self.assertRaises(LocationError):
+            sha_auditoria_en_manifiesto(ESTADO, SHA_ESTADO, AUDIT, red, self.tmp)
+
+    def test_objeto_de_r2_sin_metadato_sha256_no_se_sirve(self):
+        (self.r2.root / (CLAVE_ESTADO + ".sha256")).unlink()
+        with self.assertRaises(LocationError) as ctx:
+            locate(REPO, RUN, ESTADO, SHA_ESTADO, api=self.api, r2_head=self.r2.sha)
+        self.assertEqual(EXIT_NOT_FOUND, ctx.exception.code)
+
+    def test_conservar_no_pisa_un_objeto_sin_metadato(self):
+        (self.r2.root / (CLAVE_ESTADO + ".sha256")).unlink()
+        self.r2.subidas.clear()
+        (manifiesto, fallos), out = self._conservar()
+        self.assertIsNone(manifiesto)
+        self.assertIn("R2_ESCRITURA_CONCURRENTE", out)
+        self.assertNotIn(CLAVE_ESTADO, self.r2.subidas)
+
+
+class MainTests(Base):
+    """Por la línea de órdenes, como la llamará la puerta: Actions borrado, R2 simulado."""
+
+    def setUp(self):
+        super().setUp()
+        self._conservar()
+        api, download = _actions(vivos=False)
+        env = mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"})
+        for p in (env, mock.patch.object(localizador, "gh_api", api), mock.patch.object(localizador, "gh_download", download),
+                  mock.patch.object(localizador, "r2_download", self.r2.download),
+                  mock.patch("herramientas.archivar_artefactos_r2.r2_cliente", lambda b, a: (self.r2.sha, self.r2.subir)),
+                  mock.patch.object(localizador, "cargar_indice", lambda: {})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def _main(self, *extra):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = localizador.main(["--repo", REPO, "--run-id", str(RUN), "--name", AUDIT, *extra])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_auditoria_con_estado_sha256_se_sirve_desde_r2(self):
+        code, out, _ = self._main("--estado-sha256", SHA_ESTADO, "--out-dir", str(self.tmp / "dl"), "--extract")
+        self.assertEqual(0, code)
+        res = json.loads(out)
+        self.assertEqual(("r2", SHA_AUDIT, CLAVE_AUDIT), (res["source"], res["artifact_sha256"], res["r2_key"]))
+        self.assertTrue((self.tmp / "dl/production_status.json").is_file())
+
+    def test_manifiesto_incompleto_por_main_sale_con_45(self):
+        m = json.loads((self.r2.root / CLAVE_MANIFIESTO).read_text())
+        m["auditoria"]["sha256"] = ""
+        (self.r2.root / CLAVE_MANIFIESTO).write_text(json.dumps(m))
+        code, _, err = self._main("--estado-sha256", SHA_ESTADO)
+        self.assertEqual(EXIT_DIGEST, code)
+        self.assertIn("SHA-256 válido", err)
+
+    def test_sha256_que_contradice_el_manifiesto_sale_con_45(self):
+        code, _, _ = self._main("--estado-sha256", SHA_ESTADO, "--sha256", "5" * 64)
+        self.assertEqual(EXIT_DIGEST, code)
+
+    def test_estado_sha256_sin_r2_configurado_falla_con_mensaje(self):
+        with mock.patch.dict(os.environ, {"R2_BUCKET": "", "R2_ACCOUNT_ID": ""}):
+            code, _, err = self._main("--estado-sha256", SHA_ESTADO)
+        self.assertEqual(EXIT_NOT_FOUND, code)
+        self.assertIn("exige R2 configurado", err)
 
 
 class ArtefactoVivoTests(Base):
