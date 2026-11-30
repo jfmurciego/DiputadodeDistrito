@@ -11,7 +11,9 @@
 - **Pruebas.** `tests/test_t573_cierre_conserva.py` (4): falla si desaparece el job, si cambia de qué depende o su
   condición, si pierde el entorno, los permisos o la comprobación de claves, o si la llamada cambia de artefactos o deja de
   coincidir con los nombres que certifica la puerta. En verde también `test_t553_permisos_workflows`, `test_t573_estado_m06_r2`,
-  `test_t529_mapa_almacenamiento` y los tests que leen este workflow.
+  `test_t529_mapa_almacenamiento` y los 50 módulos de tests que leen este workflow. Los 5 que no pasan en local son
+  imports de geopandas, pyproj, shapely u ortools, que faltan en el entorno. `test_ejecucion_completa` 1.0.7 incluye el job
+  nuevo en la lista, y `test_t379_2a_entorno_registro` lo quita con `tests/_t573.py` antes de comparar con la copia congelada.
 - **Riesgos.** Cada ejecución completa que genera tarda más (≈ 100 MB de bajada y subida; sin medir). Necesita las claves de
   R2 en el entorno `publicacion`: si no están, la ejecución sale en rojo después de la puerta, aunque la cadena siga. Se
   fusiona entre olas, no a mitad de campaña.

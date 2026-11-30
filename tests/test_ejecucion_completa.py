@@ -1,7 +1,8 @@
-"""Version: 1.0.6; name: full execution planning tests; date: 2026-11-14.
+"""Version: 1.0.7; name: full execution planning tests; date: 2026-11-30.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
-Status: candidate. Change/reason: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.5.py.
+Status: candidate. Change/reason: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
+  1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.6.py.
 """
 from __future__ import annotations
 
@@ -179,6 +180,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                 "acreditar_generacion",
                 "generar",
                 "puerta_02",
+                "conservar_producto_territorial",
                 "preparar_electoral",
                 "clasificar_electoral",
                 "puerta_03",
