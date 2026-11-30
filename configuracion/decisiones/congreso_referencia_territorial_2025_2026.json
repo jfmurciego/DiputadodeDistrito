@@ -78,6 +78,6 @@
     "Preparar la correspondencia 2026→2025 con el ZIP real de Interior",
     "No habilitar generación con esta decisión"
   ],
-  "status_note": "T-586 (30-11-2026): pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY con D-231 y D-236 del plan 1.0.88. Las filas de la matriz la citarán cuando la elección vigente pase a 2026.",
+  "status_note": "T-586 (30-11-2026): pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY con D-231 y D-236 del plan 1.0.88. Esta decisión solo fija la referencia territorial y no acredita la equivalencia electoral 2026→2025: por eso su campo electoral_crosswalk sigue sin acreditar. Las filas de la matriz dicen ACCEPTED_M07_RECONCILIATION por D-236 D: sin equivalencia acreditada, los votos de 2026 en secciones sin correspondencia con 2025 cuentan como pérdida acotada en la conciliación de resultados, igual que Andalucía, Aragón y Castilla y León.",
   "previous_version": "legacy/configuracion/decisiones/congreso_referencia_territorial_2025_2026_v1.0.0.json"
 }

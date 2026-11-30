@@ -10,12 +10,15 @@
   temporal (D-236 C). Ninguna decisión puede acreditar la equivalencia electoral. La decisión del Congreso pasa a aprobada
   (cita D-231 y D-236 del plan 1.0.88). Se añade el contraste de población de 2025 (D-236 B) de las 52 provincias:
   `configuracion/contraste_poblacion_seccion_2025_rd1117.csv`.
-- **Sin cambios todavía.** Las 52 filas de la matriz, la configuración de fuentes y los textos de la web: entran cuando la
-  elección vigente pase a 2026. En seco, con la elección de 2023 la decisión no valida; con la de 2026, sí.
-- **Pruebas.** `tests/test_t586_decisiones_territoriales.py` (Soria: valida con 2025/2025 y su plan «desde el principio» no se
-  bloquea; el par se mantiene aunque la evidencia ofrezca 2026; sin la decisión en la política se rechaza). Siguen en verde,
-  sin tocarlos, los tests de las tres comunidades (`tests.test_preparacion_legislatura_vigente`), `tests.test_t568_vigente_2026`
-  y `tests.test_t225_congreso_2025` (salvo dos que piden geopandas y shapely, ausentes en local).
+- **Pruebas.** `tests/test_t586_decisiones_territoriales.py` (nuevo: las 52 filas validan con 2025/2025, plan en seco de
+  Soria, Cádiz y Madrid, contrato por provincia, el par se mantiene aunque la evidencia ofrezca 2026, sin la decisión en la
+  política se rechaza, la 03 se para sin contrato). Tests modificados, sin debilitar nada:
+  `tests/test_preparacion_legislatura_vigente.py` amplía el conjunto esperado de filas de 2026 (las tres comunidades más las
+  52 provincias) y sigue comprobando, una a una y con los mismos literales, la pareja F10 de las tres comunidades;
+  `tests/test_t225_congreso_2025.py` (1.0.2) pasa a esperar el estado aprobado de la decisión del Congreso;
+  `tests/test_t568_vigente_2026.py` (1.1.0) prueba la misma transición desde el estado de 2023 congelado; el control de 2023
+  se hace sobre esa raíz y la aserción `run_generate=False` desaparece porque ahora los mapas sí se regeneran.
+  `test_t206` fija el texto nuevo y veta el antiguo. En local, dos tests de T-225 piden geopandas y shapely.
 - **Riesgos.** Cambio en una herramienta compartida de la preparación; no toca el motor de distritos ni las huellas.
 
 ### Vía b (Planificador, misma PR)

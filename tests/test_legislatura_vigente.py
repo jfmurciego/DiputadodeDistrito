@@ -1,11 +1,13 @@
 """T-86: legislatura vigente (71 territorios con fuente) y plan/lanzamiento del Gestor de Campañas.
 
-VERSIÓN: 1.2.2 · FECHA: 2026-11-12
+VERSIÓN: 1.2.3 · FECHA: 2026-11-30
+CAMBIOS 1.2.3: T-586, la vigente del Congreso es la elección del 29-11-2026; el plan del Gestor se prueba sobre la vigente
+  de 2023 congelada (tests/fixtures/t568_2023), cuyos estados y runs son conocidos.
+ANTERIOR: legacy/tests/test_legislatura_vigente_v1.2.2_20261130.py
 CAMBIOS 1.2.1: T-215, títulos simulados de la 05 y la 06 con los nombres v5; un run en curso con el título viejo de la 00 cuenta.
 CAMBIOS 1.2.0: T-105, relevo con «@auto» para los iniciados, ensemble tras publicar y formulario 2.0 (D-22).
 CAMBIOS 1.1.0: T-102, los 49 gemelos Congreso 350 van aparte (ámbito congreso_350); siguen 71 de la legislatura.
 CAMBIOS 1.2.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_legislatura_vigente_v1.2.1_20261112.py
 """
 import json
 import sys
@@ -52,7 +54,7 @@ class Configuracion(unittest.TestCase):
             self.assertTrue(r["clave"].endswith(r["fecha"].replace("-", "")))
             self.assertNotEqual(r["fuente_resultados"], "sin fuente", r["territory_id"])
         nac = [r for r in self.cfg["territorios"] if r["ambito"] == "nacional"]
-        self.assertEqual({r["fecha"] for r in nac}, {"2023-07-23"})
+        self.assertEqual({r["fecha"] for r in nac}, {"2026-11-29"})  # T-586 (vía b)
         self.assertEqual(self.cfg["nacional"]["escanos_oficiales"]["boe"], "BOE-A-2023-18907")
 
     def test_selector_existe_en_el_00(self):
@@ -63,7 +65,8 @@ class Configuracion(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def setUp(self):
-        self.cfg = lv.load_config(ROOT)
+        # Vigente de 2023 congelada: los runs y publicaciones del repositorio son de esa elección.
+        self.cfg = yaml.safe_load((ROOT / "tests/fixtures/t568_2023/legislatura_vigente.yaml").read_text(encoding="utf-8"))
 
     def plan(self, ambito="legislatura completa", tokens=(), forzar=False, running=None):
         return lv.build_plan(self.cfg, ambito, list(tokens), forzar, running or {}, ROOT, date(2026, 11, 7))

@@ -7,7 +7,7 @@ schema: ddd-legislatura-vigente/1.0
 generado_por: herramientas/legislatura_vigente.py generar
 fuentes:
   configuracion/registro_electoral.yaml: 0a11219d0cf097d592a516acfcd18de95df60344fddb0030e57078fd9d59b473
-  configuracion/preparacion_legislatura_vigente.yaml: 7502d43245c17a6781d2ba200a617f38d7224b5a0ab1f9699a464b24a797a195
+  configuracion/preparacion_legislatura_vigente.yaml: a349ae65edcd1e8fe040cd475e68ba51aba75a489c705e9e899c3c4fba4488d4
   configuracion/resultados_oficiales_congreso_2023.json: f273a250d75f95bc53c3441045cd624f93304d024170f7771c3dcd9e7292bec5
 nacional:
   fechas:
