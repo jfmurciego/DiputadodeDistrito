@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: orquestador principal
-# VERSIÓN: 1.11.6
+# VERSIÓN: 1.12.0
+# CAMBIOS 1.12.0: T-573 PR-2: job nuevo `conservar_producto_territorial` («Conservar copia durable del producto territorial»),
+#   tras `generar` y `puerta_02` con decisión VALIDADO, en el entorno `publicacion`: `almacen_m06_r2.py conservar` guarda en R2
+#   (arc-p/m06/, clave determinista) el producto territorial completo y la auditoría de esta ejecución con sha256 = digest de
+#   Actions, más su manifiesto. Sin claves de R2 falla con un mensaje claro. No cambia ningún otro job ni la publicación.
+# ANTERIOR (1.11.6): legacy/workflows/ejecucion-completa-proyecto_v1.11.6_20261130.yml
 # CAMBIOS 1.11.6: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.11.5): legacy/workflows/ejecucion-completa-proyecto_v1.11.5_20261123.yml
 # CAMBIOS 1.11.5: T-377 (D-139, P20): cambian solo las líneas `uses:` de los jobs `acreditar_generacion` y `generar` (las dos a `p20-distritos.yml`, «P20 Distritos»)
@@ -1177,6 +1182,45 @@ jobs:
       artifact_namespace: ${{ inputs.artifact_namespace }}
       expected_digest: ${{ needs.generar.result != 'success' && needs.planificar.outputs.existing_territorial_product_digest || '' }}
       source_ref: ${{ needs.acreditar_generacion.result == 'success' && needs.acreditar_generacion.outputs.enabled_source_ref || (needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha) }}
+
+  conservar_producto_territorial:
+    # T-573: copia durable del producto territorial recién generado y certificado (los artefactos de Actions caducan a los 14 días).
+    name: Conservar copia durable del producto territorial
+    needs: [planificar, generar, puerta_02]
+    if: ${{ github.event_name != 'pull_request' && always() && needs.planificar.result == 'success' && needs.generar.result == 'success' && needs.puerta_02.result == 'success' && needs.puerta_02.outputs.decision == 'VALIDADO' }}
+    environment: publicacion
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ vars.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validar configuración de R2
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ACCOUNT_ID R2_BUCKET; do
+            [[ -n "${!name:-}" ]] || { echo "::error::CONSERVAR_SIN_CLAVES_R2: ${name} está vacío en el entorno publicacion; el producto territorial no se ha guardado."; exit 1; }
+          done
+      - name: Conservar producto territorial y auditoría en R2
+        shell: bash
+        env:
+          ESTADO: ddd-state-${{ github.run_id }}-M06${{ needs.planificar.outputs.artifact_suffix }}
+          AUDITORIA: ddd-audit-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}
+          TERRITORIO: ${{ needs.planificar.outputs.territory_id }}
+          EDICION: ${{ needs.planificar.outputs.edition }}
+        run: |
+          set -euo pipefail
+          python -m herramientas.almacen_m06_r2 conservar --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" \
+            --estado "$ESTADO" --auditoria "$AUDITORIA" --territorio "$TERRITORIO" --edicion "$EDICION" --commit "$GITHUB_SHA"
 
   preparar_electoral:
     name: 03 Preparar resultados electorales
