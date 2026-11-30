@@ -11,7 +11,7 @@
     los permisos y la cadena no cambian. Antes → después: 5 opciones → 5 opciones (nombres y valores nuevos; Elección pasa de 2 valores a 1).
   - `p50-publicacion-academica.yml` 1.3.0: sale la casilla `concepto_nuevo`; el paso real recibe `CONCEPTO_NUEVO: 'false'` (su valor
     por defecto). 4 opciones → 3. Si Zenodo no admite seguir la serie de DOI, el depósito falla y deja el borrador.
-  - `p80-verificacion-motor.yml` 1.1.0: la opción «motor base M05» pasa a «motor anterior» y la ayuda deja de llevar códigos de módulo
+  - `p80-verificacion-motor.yml` 1.1.0: la opción el motor antiguo, nombrado por código de módulo, pasa a «motor anterior» y la ayuda deja de llevar códigos de módulo
     y versión. 2 opciones → 2 (un valor renombrado); `if` del job actualizado.
   - Copia de la versión anterior en `legacy/workflows/` de cada uno; se borra la anterior a ella (regla de poda, T-588): 224 ficheros.
 - **Pruebas** (sin debilitar): `test_t379_3_p00_yaml` fija descripciones, valores por defecto y opciones literales del diseño y la
@@ -20,5 +20,4 @@
   `test_bateria_motor` fijan el valor nuevo; `test_t553_permisos_workflows`, `test_t585_lista_workflows` y
   `test_t585_poda_legacy_workflows` en verde. No hay bloques `run:` nuevos (solo expresiones).
 - **Riesgos**: una ficha o un script que lance la campaña con los valores viejos (`inputs[modo]=comprobar y lanzar`, `inputs[inicio]=Reutilizar progreso existente`)
-  será rechazado por GitHub; el ejemplo de la skill `lanzar-campana` se actualiza en esta PR a los valores nuevos (`Solo comprobar`, `Comprobar y lanzar`). El mensaje de `zenodo_deposito.py` aún habla de
-  «marcar concepto_nuevo en el botón» (texto de herramienta, fuera de esta tarea). Sin efecto en huellas ni checkpoints.
+  será rechazado por GitHub; el ejemplo de la skill `lanzar-campana` se actualiza en esta PR a los valores nuevos (`Solo comprobar`, `Comprobar y lanzar`). `zenodo_deposito.py` 1.2.1 corrige el texto del error de serie de DOI (ya no manda marcar la casilla; lógica idéntica). Sin efecto en huellas ni checkpoints.
