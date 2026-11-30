@@ -1,7 +1,7 @@
 """T-576: el manifiesto de la 00 lleva la elección y `territory_state` filtra la 00 completa por ella.
 
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30
+ANTERIOR: legacy/tests/test_t576_manifiesto_eleccion_v1.0.0_20261130.py
 Valores literales: la 00 de 2023 (fecha reciente) no es «completa» para la vigente 2026-11-29 (BOE-A-2026-20742).
 """
 from __future__ import annotations
@@ -46,8 +46,9 @@ class EstadoPorEleccion(unittest.TestCase):
         m = {"election_id": "x", "election_date": "2026-11-29"}
         self.assertEqual(estado(m, "2026-11-29"), "COMPLETO_SIN_PUBLICAR")
 
-    def test_manifiesto_sin_eleccion_no_se_filtra(self):
-        self.assertEqual(estado({}, "2026-11-29"), "COMPLETO_SIN_PUBLICAR")
+    def test_manifiesto_sin_eleccion_es_de_la_2023_por_defecto(self):  # T-586: antes no se filtraba
+        self.assertEqual(estado({}, "2023-07-23"), "COMPLETO_SIN_PUBLICAR")
+        self.assertNotIn(estado({}, "2026-11-29"), ("COMPLETO_SIN_PUBLICAR", "COMPLETO_CADUCADO"))
 
 
 class EscritorDelManifiesto(unittest.TestCase):

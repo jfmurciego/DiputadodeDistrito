@@ -2,7 +2,11 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.2 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.5.3 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.5.3: T-586, un manifiesto de la 00 sin `election_date` cuenta como de la elección por defecto (2023-07-23), no como de la vigente: con
+  una vigente nacional en 2026 ya no da COMPLETO_SIN_PUBLICAR ni «publicar» (caso Huesca, run 43783149315). Las autonómicas y los gemelos no cambian:
+  su manifiesto sin fecha sigue valiendo para su fecha de fila (`sin_fecha`), porque el manifiesto antiguo no dice a qué elección pertenece.
+ANTERIOR (1.5.2): legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
 CAMBIOS 1.5.2: T-576, `territory_state` filtra los manifiestos de la 00 (COMPLETO_SIN_PUBLICAR/CADUCADO) por la elección (`election_date` del manifiesto = `fecha` de la fila);
   sin `election_date` (manifiestos anteriores) no se filtra. Un manifiesto 2023 ya no da «publicar» con la vigente 2026.
 ANTERIOR (1.5.1): legacy/herramientas/legislatura_vigente_v1.5.1_20261130.py
@@ -194,10 +198,10 @@ def select(cfg: dict, ambito: str, tokens: list[str]) -> list[dict]:
 
 
 def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = rl.ELECCION_POR_DEFECTO,
-                    eleccion_00: str | None = None) -> dict:
+                    eleccion_00: str | None = None, sin_fecha: str = rl.ELECCION_POR_DEFECTO) -> dict:
     """Estado según el repo: M08 publicado, 00 completa sin publicar, producto territorial o nada.
     `eleccion_00` (T-576): elección que deben llevar los manifiestos de la 00 (`election_date`); por defecto, `eleccion`.
-    Un manifiesto sin `election_date` (anterior a T-576) no se filtra."""
+    T-586: un manifiesto sin `election_date` (anterior a T-576) es de la elección `sin_fecha` (por defecto 2023-07-23), nunca de otra."""
     m08 = [p for p in viewer.get("products") or [] if mismo_territorio(str(p.get("territory_id") or ""), str(tid)) and p.get("kind") == "canonical_m08"
            and rl.eleccion_de(p) == eleccion]
     if m08:
@@ -211,7 +215,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
     manifests.sort(key=lambda m: int(m.get("workflow_run_id") or 0))
     e00 = eleccion_00 or eleccion
     complete = [m for m in manifests if m.get("status") == "SUCCESS" and m.get("electoral_status") == "COMPLETE"
-                and str(m.get("election_date") or e00) == e00]  # T-576: una 00 de otra elección no está «completa» para esta
+                and str(m.get("election_date") or sin_fecha) == e00]  # T-576: una 00 de otra elección no está «completa» para esta
     if complete:
         last = complete[-1]
         try:
@@ -237,7 +241,8 @@ def build_plan(cfg: dict, ambito: str, tokens: list[str], forzar: bool, running:
     for r in select(cfg, ambito, tokens):
         vigente = r["fecha"] if r["ambito"] == "nacional" else rl.ELECCION_POR_DEFECTO  # T-572
         st = territory_state(root, r["territory_id"], viewer, today or datetime.now(timezone.utc).date(), vigente,
-                             eleccion_00=r["fecha"])
+                             eleccion_00=r["fecha"],
+                             sin_fecha=rl.ELECCION_POR_DEFECTO if r["ambito"] == "nacional" else r["fecha"])  # T-586
         modo = inicio.get(r["territory_id"], "auto") if isinstance(inicio, dict) else inicio
         if forzar:
             modo = "desde_el_principio"
