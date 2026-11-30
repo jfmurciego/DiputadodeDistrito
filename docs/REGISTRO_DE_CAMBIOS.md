@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.721
+Versión: 1.0.722
 Fecha: 2026-11-30
-Alcance: T-547 — Diseño de la CI por niveles y del reparto de la suite
+Alcance: T-534 — Lista de corte a Cloudflare
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_docs-t547-ci-por-niveles.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.720_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t534-lista-corte-cloudflare.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.721_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.720_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.722 · [2026-11-30 — T-534 — Lista de corte a Cloudflare](registro/2026-11-30_t534-lista-corte-cloudflare.md)
 - 1.0.721 · [2026-11-30 — T-547 — Diseño de la CI por niveles y del reparto de la suite](registro/2026-11-30_docs-t547-ci-por-niveles.md)
 - 1.0.720 · [2026-11-30 — T-573 — Estado M06 completo y durable en R2 (diseño)](registro/2026-11-30_t573-estado-m06-durable.md)
 - 1.0.719 · [2026-11-30 — T-585 — Inventario exacto de la ola 1 de borrado de ejecuciones de Actions](registro/2026-11-30_docs-t585-inventario-ola1.md)
