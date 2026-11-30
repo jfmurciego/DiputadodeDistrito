@@ -206,7 +206,7 @@ jobs:
   cadena:
     name: Cadena
     needs: comprobar
-    if: ${{ needs.comprobar.outputs.lanzar == 'true' }}
+    if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' }}  # D-162: el humo de la PR no llama a reutilizables con la app
     permissions:
       contents: read
       actions: read
@@ -320,7 +320,7 @@ jobs:
   publicar:
     name: Publicación
     needs: [comprobar, cierre_main]
-    if: ${{ !cancelled() && needs.comprobar.outputs.publicar == 'true' && needs.cierre_main.result == 'success' && needs.cierre_main.outputs.commit == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.publicar == 'true' && needs.cierre_main.result == 'success' && needs.cierre_main.outputs.commit == 'true' }}
     permissions:
       contents: write
       actions: read
