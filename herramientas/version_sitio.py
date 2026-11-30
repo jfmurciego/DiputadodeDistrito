@@ -309,9 +309,12 @@ def recuperar_r2(r2: R2, version: str, destino: Path) -> dict:
     if not VERSION_R2.match(version):
         raise ErrorSitio(f"VERSION_INVALIDA: {version!r}")
     f = _ficha(r2, version)
+    clave = f"{PREFIJO}{version}/sitio.tar"  # fija: la ficha no elige qué se baja
+    if f.get("clave") != clave:
+        raise ErrorSitio(f"FICHA_CLAVE_DISTINTA: la ficha de {version} dice {f.get('clave')!r}, se esperaba {clave}")
     with tempfile.TemporaryDirectory() as td:
         tar = Path(td) / "sitio.tar"
-        r2.bajar(f["clave"], tar)
+        r2.bajar(clave, tar)
         if _sha(tar) != f["tar_sha256"]:
             raise ErrorSitio(f"R2_HUELLA_DISTINTA: {f['clave']} no tiene el sha256 de su ficha ({f['tar_sha256']})")
         v = recuperar(tar, destino, esperado_run=str(f["run"]))

@@ -323,6 +323,16 @@ class VersionesR2(unittest.TestCase):
         with self.assertRaisesRegex(vs.ErrorSitio, "R2_HUELLA_DISTINTA"):
             vs.recuperar_r2(self.r2, "100.1", self.t / "web")
 
+    def test_ficha_con_otra_clave_no_se_sigue(self):
+        self.guardar(100, VueltaAtras.A)
+        self.guardar(200, VueltaAtras.B)
+        ficha = json.loads(self.aws.obj["versiones-web/100.1/version.json"])
+        self.aws.obj["versiones-web/100.1/version.json"] = json.dumps({**ficha, "clave": "versiones-web/200.1/sitio.tar"}).encode()
+        n = len(self.aws.llamadas)
+        with self.assertRaisesRegex(vs.ErrorSitio, "FICHA_CLAVE_DISTINTA"):
+            vs.recuperar_r2(self.r2, "100.1", self.t / "web")
+        self.assertFalse(any("sitio.tar" in " ".join(a) for a in self.aws.llamadas[n:]))
+
     def test_sin_anterior_o_sin_version_publica(self):
         self.guardar(100, VueltaAtras.A)
         with self.assertRaisesRegex(vs.ErrorSitio, "SIN_VERSION_ANTERIOR"):
@@ -408,8 +418,16 @@ class Workflow(unittest.TestCase):
     def test_r2_en_volver_sube_el_sitio_restaurado(self):
         s = self.d["jobs"]["subir_r2"]
         self.assertIn("needs.resolver.outputs.modo == 'volver' && needs.publicar.outputs.desplegado == 'success'", s["if"])
-        web = next(p for p in s["steps"] if p.get("id") == "web_r2")
-        self.assertEqual(web["env"]["P40_RUN_SITIO"], "${{ needs.resolver.outputs.run_anterior || github.run_id }}")
+        for id_ in ("web_r2", "datos_web"):
+            p = next(p for p in s["steps"] if p.get("id") == id_)
+            self.assertEqual(p["env"]["P40_RUN_SITIO"], "${{ needs.resolver.outputs.run_anterior || github.run_id }}", id_)
+            self.assertIn('--p40-run "$P40_RUN_SITIO"', p["run"], id_)
+
+    def test_en_volver_no_hay_credencial_de_registro(self):
+        for job in ("preparar", "publicar"):
+            for p in self.d["jobs"][job]["steps"]:
+                if p.get("name") == "Credencial de registro":
+                    self.assertIn(VOLVER, str(p.get("if", "")), job)
 
 
 STUB_PY = """#!/usr/bin/env bash
@@ -428,7 +446,8 @@ class BloquesBash(unittest.TestCase):
 
     BLOQUES = [("resolver", "Resolver la versión anterior (T-535)"), ("publicar", "Comprobar la promoción antes de desplegar (T-535)"),
                ("publicar", "Huella del sitio (T-535)"), ("publicar", "Recuperar el sitio anterior (T-535)"),
-               ("publicar", "Guardar la versión en R2 (T-535)"), ("publicar", "Comprobar lo público (T-535)"), ("subir_r2", "Web en R2 (T-430)")]
+               ("publicar", "Guardar la versión en R2 (T-535)"), ("publicar", "Comprobar lo público (T-535)"), ("subir_r2", "Web en R2 (T-430)"),
+               ("subir_r2", "Datos de la web en R2 (T-430)")]
 
     def setUp(self):
         self.td = tempfile.TemporaryDirectory()
@@ -471,7 +490,10 @@ class BloquesBash(unittest.TestCase):
 
     def test_web_r2_pasa_el_run_del_sitio(self):
         self.correr("subir_r2", "Web en R2 (T-430)")
-        self.assertIn("--p40-run 250", (self.t / "log").read_text(encoding="utf-8"))
+        self.correr("subir_r2", "Datos de la web en R2 (T-430)")
+        log = (self.t / "log").read_text(encoding="utf-8")
+        self.assertIn("publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run 250", log)
+        self.assertIn("publicar_datos_web.py --sitio /tmp/site-candidate --p40-run 250", log)
 
 
 if __name__ == "__main__":

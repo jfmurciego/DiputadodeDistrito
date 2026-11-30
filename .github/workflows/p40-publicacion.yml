@@ -317,6 +317,7 @@ jobs:
           token: ${{ github.token }}
 
       - name: Credencial de registro
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se registra nada
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -1059,10 +1060,11 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_WEB_BUCKET: ${{ vars.R2_WEB_BUCKET }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}  # solo para rechazar que el bucket web sea el de trabajo
+          P40_RUN_SITIO: ${{ needs.resolver.outputs.run_anterior || github.run_id }}  # T-535: en «Volver a la anterior», el run del sitio restaurado
         run: |
           set -euo pipefail
           # Fase 1 (D-186): en paralelo a Pages, después de desplegarla. Sin la variable R2_WEB_BUCKET no hace nada; un fallo avisa y no para P40.
-          python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate
+          python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
 
       - name: Web en R2 (T-430)
         id: web_r2

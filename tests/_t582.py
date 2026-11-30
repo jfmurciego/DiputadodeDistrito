@@ -12,8 +12,10 @@ IF_ANTES = {
     "Promover la doble vuelta a mapas/ (T-443)": "${{ github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && inputs.simular != true }}",
 }
 R2_IF = "${{ !cancelled() && github.ref == 'refs/heads/main' && needs.publicar.outputs.registro_persistido == 'success' }}"
-WEB_RUN_NUEVO = 'python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"'
-WEB_RUN_ANTES = "python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate"
+RUNS_R2 = {  # nuevo → antes
+    'python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate",
+    'python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate",
+}
 
 
 def _pasos(steps):
@@ -31,7 +33,8 @@ def _pasos(steps):
             p["with"] = {k: v for k, v in p["with"].items() if k != "retention-days"}
         if isinstance(p.get("env"), dict) and "P40_RUN_SITIO" in p["env"]:
             p["env"] = {k: v for k, v in p["env"].items() if k != "P40_RUN_SITIO"}
-            p["run"] = p["run"].replace(WEB_RUN_NUEVO, WEB_RUN_ANTES)
+            for nuevo, antes in RUNS_R2.items():
+                p["run"] = p["run"].replace(nuevo, antes)
         out.append(p)
     return out
 
