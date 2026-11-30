@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.724
+Versión: 1.0.725
 Fecha: 2026-11-30
-Alcance: T-586 — El Gestor no da por completo un producto sin fecha de elección para otra elección
+Alcance: T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t586-gestor-sin-fecha.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.723_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t573-pr3-lectura-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.724_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.723_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.725 · [2026-11-30 — T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial](registro/2026-11-30_t573-pr3-lectura-r2.md)
 - 1.0.724 · [2026-11-30 — T-586 — El Gestor no da por completo un producto sin fecha de elección para otra elección](registro/2026-11-30_t586-gestor-sin-fecha.md)
 - 1.0.723 · [2026-11-30 — T-573 — La ejecución completa guarda en R2 la copia durable del producto territorial](registro/2026-11-30_t573-pr2-cierre-conserva.md)
 - 1.0.722 · [2026-11-30 — T-534 — Lista de corte a Cloudflare](registro/2026-11-30_t534-lista-corte-cloudflare.md)
