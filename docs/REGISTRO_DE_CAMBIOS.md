@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.721
+Versión: 1.0.729
 Fecha: 2026-11-30
-Alcance: T-547 — Diseño de la CI por niveles y del reparto de la suite
+Alcance: T-595 — Plan 1.0.89 y traspaso del Planificador
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_docs-t547-ci-por-niveles.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.720_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-89.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.728_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,14 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.720_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.729 · [2026-11-30 — T-595 — Plan 1.0.89 y traspaso del Planificador](registro/2026-11-30_planificador-plan-1-0-89.md)
+- 1.0.728 · [2026-11-30 — T-583 — CI por niveles: nivel de documentación en las PR y push de documentación con solo guardián](registro/2026-11-30_ci-t583-niveles.md)
+- 1.0.727 · [2026-11-30 — T-585 — Ficha del borrado de ejecuciones, ola 1 (D-235)](registro/2026-11-30_claude-operador-ficha-borrado.md)
+- 1.0.726 · [2026-11-30 — T-585 — Poda de legacy/workflows/ (PR 2 de 4)](registro/2026-11-30_limpieza-legacy-workflows.md)
+- 1.0.725 · [2026-11-30 — T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial](registro/2026-11-30_t573-pr3-lectura-r2.md)
+- 1.0.724 · [2026-11-30 — T-586 — El Gestor no da por completo un producto sin fecha de elección para otra elección](registro/2026-11-30_t586-gestor-sin-fecha.md)
+- 1.0.723 · [2026-11-30 — T-573 — La ejecución completa guarda en R2 la copia durable del producto territorial](registro/2026-11-30_t573-pr2-cierre-conserva.md)
+- 1.0.722 · [2026-11-30 — T-534 — Lista de corte a Cloudflare](registro/2026-11-30_t534-lista-corte-cloudflare.md)
 - 1.0.721 · [2026-11-30 — T-547 — Diseño de la CI por niveles y del reparto de la suite](registro/2026-11-30_docs-t547-ci-por-niveles.md)
 - 1.0.720 · [2026-11-30 — T-573 — Estado M06 completo y durable en R2 (diseño)](registro/2026-11-30_t573-estado-m06-durable.md)
 - 1.0.719 · [2026-11-30 — T-585 — Inventario exacto de la ola 1 de borrado de ejecuciones de Actions](registro/2026-11-30_docs-t585-inventario-ola1.md)

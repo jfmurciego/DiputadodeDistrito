@@ -61,8 +61,8 @@ class EstructuraAhorro(unittest.TestCase):
     def test_suite_solo_se_salta_con_robot_y_pruebas_lo_exige_si_no(self):
         d = cargar()
         self.assertEqual(d["jobs"]["suite"]["needs"], "cambios")
-        self.assertEqual(d["jobs"]["suite"]["if"], "${{ needs.cambios.outputs.robot != 'true' && needs.cambios.outputs.web != 'true' }}")  # T-430 3b
-        self.assertEqual(d["jobs"]["pruebas"]["needs"], ["guardian", "suite", "cambios", "contratos", "docs", "productos", "web"])
+        self.assertEqual(d["jobs"]["suite"]["if"], "${{ needs.cambios.outputs.robot != 'true' && needs.cambios.outputs.web != 'true' && needs.cambios.outputs.documentacion != 'true' }}")  # T-430 3b, T-583
+        self.assertEqual(d["jobs"]["pruebas"]["needs"], ["guardian", "suite", "cambios", "contratos", "docs", "productos", "web", "documentacion"])  # T-583: nivel 1
         run = next(s for s in d["jobs"]["pruebas"]["steps"] if s["name"].startswith("Agregar"))["run"]
         self.assertIn('"$SUITE" == "skipped" && "$ROBOT" == "true"', run)
         subprocess.run(["bash", "-n"], input=run, text=True, check=True)

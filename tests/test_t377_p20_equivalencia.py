@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t379_3c, _t428, _t430, _t430b, _t443, _t454, _t510
+from tests import _t379_3c, _t428, _t430, _t430b, _t443, _t454, _t510, _t582
 from tests._t379_2b import deshacer as sin_2b
 from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
 
@@ -485,7 +485,7 @@ class Retirada(Congelado):
 
     def test_p40_publicar_igual_salvo_lo_del_ensemble(self):
         a = copy.deepcopy(self.p40v["jobs"]["publicar"])
-        b = _t510.deshacer_p40(carga(WF / "p40-publicacion.yml"))["jobs"]["publicar"]  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar
+        b = _t510.deshacer_p40(_t582.deshacer_p40(carga(WF / "p40-publicacion.yml")))["jobs"]["publicar"]  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar; T-582 (P40 1.9.0): se deshace primero (salidas, pasos y condiciones de la vuelta atrás)
         b["steps"] = _t428.deshacer(_t430.deshacer(_t430b.deshacer(_t443.deshacer_p40_pasos(_t454.deshacer_p40_pasos(_t379_3c.deshacer(b["steps"]))))))  # T-428 (P40 1.3.0) y T-430 (1.4.0): y T-379 3c-ii: se deshace solo eso
         # T-409 (P40 1.2.0): el paso de la doble vuelta y las 2 líneas que copian visor/v4/ son lo único nuevo; se ignoran SOLO esos (nombre del paso y líneas exactas)
         v4 = {"mkdir -p /tmp/site-candidate/v4 && cp -R visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)",
