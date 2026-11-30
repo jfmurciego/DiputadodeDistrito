@@ -2,7 +2,7 @@
 
 Uso (desde la raíz, con .git): python docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/PODA_LEGACY_GUION.py [--borrar]
 Sin --borrar solo cuenta. Se conserva una copia si cumple UNA de estas condiciones:
-  (a) la cita la línea «ANTERIOR:» de la cabecera de un workflow vigente (.github/workflows);
+  (a) la cita una línea «ANTERIOR:» o «ANTERIOR (x.y.z):» de la cabecera de un workflow vigente (.github/workflows);
   (b) la cita por nombre de fichero cualquier fichero versionado fuera de legacy/ y de .github/
       (tests, fixtures, herramientas, skills, reglas, docs/, .dockerignore...), con barrido por texto;
   (c) es la última versión de un workflow retirado (grupo «<nombre>_v<versión>…» de la raíz de legacy/workflows/)
@@ -24,7 +24,7 @@ tok = re.compile(r"[A-Za-z0-9_.\-]+")
 
 citados = set()  # (b)
 for t in tracked:
-    if t.startswith((PREFIJO, "legacy/", ".github/")):
+    if t.startswith(PREFIJO):
         continue
     try:
         if os.path.getsize(t) > 3_000_000:
@@ -43,7 +43,7 @@ vigentes = set()
 for w in os.listdir(".github/workflows"):
     vigentes.add(w.rsplit(".", 1)[0])
     texto = open(".github/workflows/" + w, encoding="utf-8").read()
-    for m in re.finditer(r"^#\s*ANTERIOR:\s*(.*)$", texto, re.M):
+    for m in re.finditer(r"^#\s*ANTERIOR\b[^:\n]*:\s*(.*)$", texto, re.M):
         for r in re.findall(r"legacy/workflows/[^\s,;`)'\"]+", m.group(1)):
             anterior.add(r.rstrip("."))
 
@@ -74,4 +74,4 @@ borrar = sorted(set(legacy) - conservar)
 print(f"antes={len(legacy)} conservar={len(conservar)} borrar={len(borrar)} "
       f"(a={len(anterior)} b={len(citados)} c={len(ultimas)} d={len(dockerignore)})")
 if "--borrar" in sys.argv:
-    subprocess.check_call(["git", "rm", "-q", "--"] + borrar)
+    subprocess.check_call(["git", "rm", "-qf", "--"] + borrar)

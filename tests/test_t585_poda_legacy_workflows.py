@@ -2,10 +2,10 @@
 
 Regla (docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/DISENO.md, §B5): se conserva la copia a la que apunta ANTERIOR en cada
 workflow vigente, la citada por tests, fixtures, herramientas, skills, reglas o docs, y la última versión de cada
-workflow retirado. El resto se borra (sigue en la historia de git). Tras la poda quedan 201 ficheros; el límite deja
-nueve de margen para las subidas de versión en curso.
-La imagen de CI excluye `legacy/` salvo lo declarado en `.dockerignore`: allí solo se ven las copias declaradas, así que
-la comprobación del recuento solo es concluyente en el árbol completo (local y job guardián).
+workflow retirado. El resto se borra (sigue en la historia de git). Tras la poda quedan 218 ficheros; el límite deja
+siete de margen para las subidas de versión en curso.
+Lee el árbol de ficheros (sin git). La imagen de CI incluye los .yml de la raíz de `legacy/workflows/` (`.dockerignore`
+1.4.6): allí el recuento no ve las carpetas por fecha, pero sí todo lo que puede crecer y los ANTERIOR de los vigentes.
 """
 import re
 import tempfile
@@ -14,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY = ROOT / "legacy" / "workflows"
-LIMITE = 210  # literal de la regla aprobada; no se recalcula del repositorio
-COMPLETO = (ROOT / ".git").exists()
+REGEX_ANTERIOR = r"(?m)^#\s*ANTERIOR\b[^:\n]*:\s*(.*)$"
+LIMITE = 225  # literal de la regla aprobada; no se recalcula del repositorio
 
 
 def contar(carpeta: Path) -> int:
@@ -23,18 +23,21 @@ def contar(carpeta: Path) -> int:
 
 
 class PodaLegacyWorkflows(unittest.TestCase):
-    @unittest.skipUnless(COMPLETO and LEGACY.is_dir(), "árbol incompleto (imagen de CI)")
     def test_no_supera_el_limite(self):
+        self.assertTrue(LEGACY.is_dir(), "falta legacy/workflows/")
         n = contar(LEGACY)
         self.assertLessEqual(n, LIMITE, f"legacy/workflows/ tiene {n} ficheros; límite {LIMITE}: "
                              "borra las copias no citadas (ver la regla en .claude/rules/workflows.md)")
 
-    @unittest.skipUnless(COMPLETO and LEGACY.is_dir(), "árbol incompleto (imagen de CI)")
     def test_anterior_de_vigentes_existe(self):
         for w in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
-            for linea in re.findall(r"(?m)^#\s*ANTERIOR:\s*(.*)$", w.read_text(encoding="utf-8")):
+            for linea in re.findall(REGEX_ANTERIOR, w.read_text(encoding="utf-8")):
                 for ruta in re.findall(r"legacy/workflows/[^\s,;`)'\"]+", linea):
                     self.assertTrue((ROOT / ruta.rstrip(".")).is_file(), f"{w.name}: falta {ruta}")
+
+    def test_control_negativo_regex_acepta_las_dos_formas(self):
+        for linea in ("# ANTERIOR: legacy/workflows/a_v1.0.0.yml", "# ANTERIOR (1.3.4): legacy/workflows/a_v1.3.4.yml"):
+            self.assertTrue(re.findall(REGEX_ANTERIOR, linea), linea)
 
     def test_control_negativo_el_contador_detecta_el_exceso(self):
         with tempfile.TemporaryDirectory() as t:

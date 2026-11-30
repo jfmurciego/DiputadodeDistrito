@@ -9,7 +9,7 @@ paths:
 
 - Los workflows son compartidos: avisa a la otra sesión antes de tocarlos. Cabecera VERSIÓN y copia en
   `legacy/workflows/<nombre>_v<anterior>.yml`.
-- Poda de `legacy/workflows/` (T-585, D-235; `tests/test_t585_poda_legacy_workflows.py`, límite 210): al subir versión, deja la
+- Poda de `legacy/workflows/` (T-585, D-235; `tests/test_t585_poda_legacy_workflows.py`, límite 225): al subir versión, deja la
   copia de la versión anterior (a la que apunta ANTERIOR) y borra la previa a ella, salvo que un test, fixture, herramienta,
   skill, regla o doc la cite por su nombre o sea la última de un workflow retirado. Guion: `docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/PODA_LEGACY_GUION.py`.
 - Los nombres visibles y la lista de workflows con `workflow_dispatch` están fijados en
