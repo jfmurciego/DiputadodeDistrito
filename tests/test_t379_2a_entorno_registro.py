@@ -110,6 +110,9 @@ class Huellas(Base):
                     from tests import _t454
                     from tests import _t510  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar
                     ahora = _t443.deshacer_p40(_t454.deshacer_p40(_t510.deshacer_p40(ahora)))
+                if n == "p40-publicacion":  # T-379 3c-ii (P40 1.8.2): campaña de P00 en P40
+                    from tests import _t379_3c
+                    ahora = _t379_3c.deshacer_p40(ahora)
                 ahora = sin_3b(n, ahora)  # T-379 3b (registro en ensayo con campaña; G4 en P40), posterior a la 2a
                 from tests import _t505
                 ahora = _t505.deshacer(n, ahora)  # T-505 (auto-merge 1.3.4, P90 1.5.4), posterior a la 2a
