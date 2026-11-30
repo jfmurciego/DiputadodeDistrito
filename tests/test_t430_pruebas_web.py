@@ -84,6 +84,23 @@ class PruebasWeb(unittest.TestCase):
         with self.assertRaises(p.PruebasError):
             p.limpiar("pruebas", [], lambda a, **_: Hecho("  PRE Rara_X/\n"))
 
+    def test_ls_sin_only_show_errors_y_el_resto_si(self):  # T-556: `aws s3 ls` falla con «Unknown options: --only-show-errors»
+        llamadas = []
+
+        def ej(a, **_):
+            llamadas.append(a)
+            return Hecho("")
+        p.carpetas("pruebas", ej)
+        p.limpiar("pruebas", [], ej)
+        self.assertTrue(llamadas and all(a[2] == "ls" for a in llamadas))
+        for a in llamadas:
+            self.assertNotIn("--only-show-errors", a)
+        llamadas.clear()
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "index.html").write_text("<head>")
+            p.subir(Path(d), "pruebas", "T556/x", ej)
+        self.assertIn("--only-show-errors", llamadas[0])
+
     def test_bucket_ajeno_rechazado(self):
         from unittest import mock
         with mock.patch.dict(os.environ, {"R2_SITIO_BUCKET": "sitio"}):
