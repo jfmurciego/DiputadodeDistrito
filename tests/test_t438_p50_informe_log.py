@@ -60,7 +60,10 @@ class Log(unittest.TestCase):
 
     def test_resto_del_workflow_no_cambia(self):
         a, w = carga(ANT), carga(WF)
-        self.assertEqual(a["on"] if "on" in a else a[True], w["on"] if "on" in w else w[True])
+        ea, ew = a["on"] if "on" in a else a[True], w["on"] if "on" in w else w[True]
+        # T-590 (D-235): la casilla `concepto_nuevo` sale del formulario; su valor por defecto (false) queda fijo en el paso real
+        self.assertIs(ea["workflow_dispatch"]["inputs"].pop("concepto_nuevo")["default"], False)
+        self.assertEqual(ea, ew)
         self.assertEqual(set(a["jobs"]), set(w["jobs"]))
         for n in a["jobs"]:
             if n != "zenodo":
@@ -71,7 +74,11 @@ class Log(unittest.TestCase):
         self.assertEqual(["Depositar en Zenodo (prueba)", "Depositar en Zenodo (real)"], cambiados)
         for x, y in zip(sa, sw):
             if x != y:
-                self.assertEqual({k: v for k, v in x.items() if k != "run"}, {k: v for k, v in y.items() if k != "run"})
+                ex, ey = {k: v for k, v in x.items() if k != "run"}, {k: v for k, v in y.items() if k != "run"}
+                if x["name"] == "Depositar en Zenodo (real)":
+                    self.assertEqual(ey["env"].pop("CONCEPTO_NUEVO"), "false")
+                    self.assertEqual(ex["env"].pop("CONCEPTO_NUEVO"), "${{ inputs.concepto_nuevo }}")
+                self.assertEqual(ex, ey)
                 self.assertEqual(x["run"].replace("> informe_zenodo.json", "| tee informe_zenodo.json"), y["run"])
 
 

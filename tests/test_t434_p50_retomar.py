@@ -457,7 +457,12 @@ class EquivalenciaResto(Congelado):
     def test_entradas_previas_mismo_tipo_defecto_y_opciones(self):
         vi, ni = on(self.v)["workflow_dispatch"]["inputs"], on(self.n)["workflow_dispatch"]["inputs"]
         self.assertEqual(set(ni) - set(vi), {"accion"})
-        for k, e in vi.items():
+        self.assertEqual(set(vi) - set(ni), {"concepto_nuevo"})  # T-590 (D-235): la casilla de la serie de DOI sale del formulario
+        self.assertIs(vi["concepto_nuevo"]["default"], False)  # su valor por defecto es el que queda fijo en el paso
+        for k, e in ni.items():
+            if k == "accion":
+                continue
+            e = vi[k]
             for c in ("type", "default", "options", "required"):
                 self.assertEqual(e.get(c), ni[k].get(c), (k, c))
 
@@ -482,6 +487,11 @@ class EquivalenciaResto(Congelado):
                 if jn == "zenodo" and str(sv.get("name", "")).startswith("Depositar en Zenodo"):
                     # T-438 (P50 1.2.1): el informe pasa por `| tee` en vez de `>`; lo fija tests/test_t438_p50_informe_log.py
                     sn = dict(sn, run=sn["run"].replace("| tee informe_zenodo.json", "> informe_zenodo.json"))
+                if jn == "zenodo" and sv.get("name") == "Depositar en Zenodo (real)":
+                    # T-590: `concepto_nuevo` sale del formulario; el paso lo recibe fijo con el valor por defecto de antes (false)
+                    self.assertEqual(sn["env"]["CONCEPTO_NUEVO"], "false")
+                    self.assertEqual(sv["env"]["CONCEPTO_NUEVO"], "${{ inputs.concepto_nuevo }}")
+                    sn = dict(sn, env=dict(sn["env"], CONCEPTO_NUEVO=sv["env"]["CONCEPTO_NUEVO"]))
                 self.assertEqual(sv, sn, (jn, sv.get("name")))
 
     def test_pasos_cambiados_conservan_lo_esencial(self):

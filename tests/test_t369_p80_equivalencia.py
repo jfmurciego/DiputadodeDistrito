@@ -83,7 +83,7 @@ class Disparadores(Congelado):
     def test_boton_solo_alcance_y_territorios(self):
         ent = on(self.p)["workflow_dispatch"]["inputs"]
         self.assertEqual(set(ent), {"alcance", "territorios"})
-        self.assertEqual(ent["alcance"]["options"], ["motor vigente", "motor base M05"])
+        self.assertEqual(ent["alcance"]["options"], ["motor vigente", "motor anterior"])
         self.assertEqual(ent["alcance"]["default"], "motor vigente")
         self.assertEqual(ent["territorios"]["default"], "")
         for o in ent["alcance"]["options"]:
@@ -111,7 +111,7 @@ class Equivalencia(Congelado):
 
     def test_alcance_selecciona_los_jobs_y_la_aceptacion_sigue_con_always(self):
         j = self.p["jobs"]
-        self.assertEqual(j["bateria"]["if"], "${{ inputs.alcance == 'motor base M05' }}")
+        self.assertEqual(j["bateria"]["if"], "${{ inputs.alcance == 'motor anterior' }}")
         self.assertEqual(j["plan"]["if"], "${{ inputs.alcance == 'motor vigente' }}")
         self.assertNotIn("if", j["competicion"])  # cuelga de `plan` (se salta con él)
         self.assertEqual(j["competicion"]["needs"], "plan")

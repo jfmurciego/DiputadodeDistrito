@@ -7,6 +7,7 @@ Los bloques de shell de «empezar» y «cerrar» de la cadena se ejecutan bajo `
 import copy
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -200,8 +201,44 @@ class Campana(unittest.TestCase):
     def test_boton_sin_parametros_tecnicos(self):
         entradas = self.doc[True]["workflow_dispatch"]["inputs"]
         self.assertEqual(list(entradas), ["territorios", "eleccion", "inicio", "modo", "publicar"])
-        self.assertEqual(entradas["modo"]["default"], "solo comprobar")
-        self.assertEqual(entradas["publicar"]["default"], "no")
+        # T-590 (D-235, T-585 §E3): cinco opciones, nombre visible en castellano llano y valor por defecto (literales del diseño).
+        self.assertEqual([e["description"] for e in entradas.values()],
+                         ["Territorios: todos, congreso, autonómicas o códigos separados por comas (aut01, nac28)",
+                          "Elección", "Cómo empezar", "Qué hacer", "Publicar al terminar"])
+        self.assertTrue(entradas["territorios"]["required"])
+        self.assertNotIn("default", entradas["territorios"])  # obligatorio, sin valor
+        self.assertEqual((entradas["eleccion"]["default"], entradas["eleccion"]["options"]),
+                         ("legislatura vigente", ["legislatura vigente"]))
+        self.assertEqual((entradas["inicio"]["default"], entradas["inicio"]["options"]),
+                         ("Regenerar desde la fuente acreditada",
+                          ["Regenerar desde la fuente acreditada", "Reutilizar lo ya hecho", "Desde el principio"]))
+        self.assertEqual((entradas["modo"]["default"], entradas["modo"]["options"]),
+                         ("Solo comprobar", ["Solo comprobar", "Comprobar y lanzar"]))
+        self.assertEqual((entradas["publicar"]["default"], entradas["publicar"]["options"]), ("no", ["no", "sí"]))
+        self.assertNotIn("2026-11", json.dumps(entradas, ensure_ascii=False))  # el ensayo ya no se ofrece
+
+    def test_valores_nuevos_se_traducen_a_los_de_siempre(self):
+        """Lo que desaparece o cambia de nombre llega al resto del workflow con el valor de antes (T-590)."""
+        env = next(s for s in self.jobs["comprobar"]["steps"] if s.get("id") == "semaforo")["env"]
+        self.assertTrue(env["ELECCION"].startswith("${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}"))
+        self.assertIn("inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar'", env["MODO"])
+        inicio = self.jobs["cadena"]["with"]["inicio"]
+        for visible, antiguo in (("Reutilizar lo ya hecho", "Reutilizar progreso existente"),
+                                 ("Desde el principio", "Ejecutar desde el principio"),
+                                 ("Regenerar desde la fuente acreditada", "Generar desde fuente territorial acreditada")):
+            self.assertEqual(self._evalua(inicio, visible), antiguo, visible)
+
+    @staticmethod
+    def _evalua(expr, valor):
+        """Evalúa `a == 'x' && 'p' || b == 'y' && 'q' || 'r'` (subconjunto que usa el workflow) con inputs.inicio = valor."""
+        e = expr.strip()[3:-2].strip()
+        for parte in e.split(" || "):
+            m = re.fullmatch(r"inputs\.inicio == '([^']+)' && '([^']+)'", parte)
+            if m is None:
+                return parte.strip("'")  # último término: el valor por defecto
+            if valor == m.group(1):
+                return m.group(2)
+        raise AssertionError(expr)
 
     def test_sin_concurrencia_de_workflow(self):
         self.assertNotIn("concurrency", self.doc)  # §3: la segunda campaña se rechaza, no se encola
