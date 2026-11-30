@@ -1,4 +1,34 @@
-## 2026-11-30 — T-586 — La comprobación de años lee las decisiones registradas del propietario
+## 2026-11-30 — T-594 — Elección de 2026 con «datos oficiales pendientes» y las 52 provincias del Congreso con población y seccionado de 2025
+
+Recoge el trabajo de T-586 (misma rama y PR) e implementa el diseño aprobado de T-593 (D-237, opción A) sobre D-236.
+Decisión del propietario: los mapas de 2026 no se publican solos; la web sigue con 2023 hasta tener los resultados oficiales.
+
+- **Causa.** Con la elección del 29-11-2026 registrada sin datos oficiales fallaban cuatro comprobaciones de la CI
+  (ruta técnica a la carga de resultados, validación del catálogo, proyección viva y plan del Gestor), que trataban esa
+  elección como si tuviera datos: el Gestor ofrecía «reutilizar» los mapas de 2023 e incorporar y publicar bajo la clave de 2026.
+- **Cambio.**
+  - Registro electoral: las 52 filas del Congreso llevan `datos_oficiales: PENDIENTES` (`vigente_congreso_2026.py --solo-filas`
+    la pone; `--escribir`, con los contratos, la quita en el mismo cambio).
+  - Regla de la ruta a la carga de resultados (`resolver_eleccion_vigente.errores_ruta_03`): toda elección con datos tiene ruta;
+    sin ruta solo pasa marcada; marca y contrato a la vez fallan (un contrato de ensayo no cuenta como ruta).
+  - Tres cerrojos: el Gestor (`legislatura_vigente.py` 1.6.0) da a las 52 el estado PENDIENTE_DATOS_OFICIALES y una sola acción,
+    `solo_mapas` («desde el principio», solo territorial, sin cadena electoral y sin publicar, aunque se pida publicar o forzar);
+    la carga de resultados (`fuente_infoelectoral_mesas.py`) se para con DATOS_OFICIALES_PENDIENTES (código 4) sin leer contratos,
+    descargar ni escribir; la publicación (`evaluar_publicacion_visor.py`) rechaza el producto de un territorio pendiente.
+  - Catálogo de preparación regenerado: sale la evidencia electoral de 2023 de las 52 (fuente, par y producto electoral);
+    la versión anterior queda en `legacy/configuracion/catalogo_preparacion_pre_t594_20261130.yaml`.
+  - Legislatura vigente regenerada con `herramientas/legislatura_vigente.py generar` tras la última edición.
+- **Pruebas.** `tests/test_t594_datos_oficiales_pendientes.py` (nuevo): un test por cerrojo, plan en seco de «solo los mapas» en
+  Soria, Cádiz y Madrid (2025/2025, sin parte electoral) y la tolerancia aprobada del contraste (suma por secciones = total
+  provincial del INE 2025 exacto; diferencia con el decreto ≤ 1,5 % por provincia y ≤ 0,1 % en España).
+  `tests/test_registro_electoral_comun.py`: la ruta a la carga de resultados con la regla nueva y dos casos de fallo.
+  `tests/test_t572_plan_vigente.py` (1.1.0): el registro de 2023 congelado sigue dando 52 «nada» y 19 «nada»; el vivo, 52 pendientes.
+  Ningún caso borrado.
+- **Riesgos.** Herramientas compartidas (Gestor, carga de resultados, publicación). El ensayo de la noche electoral de Huesca
+  (contrato de ensayo) también se para mientras la elección esté pendiente (D-236 dejó la ficha de la noche sin objeto).
+  Cambiar la fuente territorial invalida puntos de control y huellas de las 52: «solo los mapas» va desde el principio.
+
+### Antecedente T-586 (misma PR)
 
 - **Causa.** La comprobación de años de la preparación (`validate_matrix` en `herramientas/resolver_preparacion_legislatura.py`)
   solo admitía una excepción al par población/seccionado, con tres comunidades escritas en el código (Andalucía, Aragón y
@@ -21,7 +51,7 @@
   `test_t206` fija el texto nuevo y veta el antiguo. En local, dos tests de T-225 piden geopandas y shapely.
 - **Riesgos.** Cambio en una herramienta compartida de la preparación; no toca el motor de distritos ni las huellas.
 
-### Vía b (Planificador, misma PR)
+#### Vía b (Planificador, misma PR)
 - **Elección de 2026 sin contratos.** `herramientas/vigente_congreso_2026.py --solo-filas` (1.1.0) escribe las 104 filas y la
   legislatura vigente sin contratos 2026. `--escribir` sigue saliendo con código 3 si faltan.
 - **Las 52 filas territoriales** con población y seccionado INE 2025 (referencia 1-1-2025), con la decisión del Congreso en

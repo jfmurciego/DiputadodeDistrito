@@ -3,6 +3,7 @@
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30
 CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas`); las pruebas de la transición parten
   del estado de 2023 congelado en tests/fixtures/t568_2023 (copias de main antes de T-586).
+  T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023).
 ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
 Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
@@ -164,7 +165,7 @@ class PreflightYPlan(unittest.TestCase):
             a_2026(r)
             cat_rel = "configuracion/catalogo_preparacion.yaml"
             (r / cat_rel).unlink()
-            cat = yaml.safe_load((ROOT / cat_rel).read_text(encoding="utf-8"))
+            cat = yaml.safe_load((FIX_2023 / "catalogo_preparacion.yaml").read_text(encoding="utf-8"))  # T-594: catálogo de 2023
             ed = next(t for t in cat["territories"] if t["territory_id"] == "nac01")["editions"]["2025"]
             recibo = json.loads((ROOT / ed["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
             recibo["election_id"] = ""

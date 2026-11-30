@@ -5,6 +5,10 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
 CAMBIOS 1.1.0 (T-586): sin contrato para la elección, la 03 se para con ContratoAusente (subclase de KeyError) y un
   mensaje claro, antes de descargar o escribir nada.
+  T-594: una elección marcada en el registro electoral con `datos_oficiales: PENDIENTES` se para antes, con
+  DatosOficialesPendientes (código de salida 4, que la 03 no confunde con «sin contrato»), sin leer contratos, descargar
+  ni escribir nada; la marca y un contrato a la vez son un error. Con ENSAYO=true (paso de la 03) sale con 3 («no es este
+  adaptador») para que el ensayo siga con su contrato de ensayo, que nunca se publica.
 ANTERIOR: legacy/herramientas/fuente_infoelectoral_mesas_v1.0.0_20261130.py
 QUÉ HACE: resuelve el contrato gobernado de ``configuracion/contratos_infoelectoral.yaml`` y convierte
   el ZIP oficial ``{tipo}{AAAA}{MM}_MESA.zip`` (ficheros 09 de mesa, 10 de votos por candidatura y 03 de
@@ -20,6 +24,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -47,8 +52,29 @@ class ContratoAusente(KeyError):
     """La elección no tiene contrato Infoelectoral: la parte electoral no puede prepararse (T-586)."""
 
 
+class DatosOficialesPendientes(RuntimeError):
+    """La elección está registrada con los datos oficiales pendientes (T-594): no hay nada que cargar todavía."""
+
+
+REGISTRO = Path("configuracion/registro_electoral.yaml")
+
+
+def eleccion_pendiente(root_dir: Path, election_id: str) -> bool:
+    """True si alguna fila del registro electoral común con ese election_id lleva `datos_oficiales: PENDIENTES`."""
+    path = root_dir / REGISTRO
+    if not path.is_file():
+        return False
+    filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
+    return any(str((r or {}).get("election_id") or "") == election_id
+               and str((r or {}).get("datos_oficiales") or "").upper() == "PENDIENTES" for r in filas.values())
+
+
 def resolve(*, election_id: str, territory_id: str, election_date: str,
             root_dir: Path = Path("."), contract_path: Path = DEFAULT_PATH) -> dict:
+    if eleccion_pendiente(root_dir, election_id):
+        raise DatosOficialesPendientes(
+            f"DATOS_OFICIALES_PENDIENTES: {election_id} está registrada con los datos oficiales pendientes; la carga de "
+            "resultados no se prepara hasta que lleguen (se quita la marca y se añade el contrato en la misma PR)")
     raw = yaml.safe_load((root_dir / contract_path).read_text(encoding="utf-8")) or {}
     if raw.get("schema") != SCHEMA:
         raise ValueError(f"Schema de contratos Infoelectoral inválido: {raw.get('schema')!r}")
@@ -206,6 +232,11 @@ def main() -> None:
     try:
         contract = resolve(election_id=ns.election_id, territory_id=ns.territory_id,
                            election_date=ns.election_date, root_dir=ns.root_dir)
+    except DatosOficialesPendientes as exc:
+        if os.environ.get("ENSAYO") == "true":
+            raise SystemExit(3)
+        print(f"::error::{exc}")
+        raise SystemExit(4)
     except KeyError:
         raise SystemExit(3)
     payload = contract if ns.cmd == "resolve" else convert(ns.zip, contract, ns.csv)

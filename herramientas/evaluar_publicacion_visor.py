@@ -6,6 +6,8 @@ No usa logs ni catálogo histórico como prueba de una ejecución concreta. La i
 sale de production_status.json y del registro estructurado viewer-results.json.
 T-379 3c-ii: `--territory-id` (opcional) limita la identidad a un territorio: en una campaña de P00 todos los territorios
 comparten run y el registro tiene varios territorios con el mismo run. Sin él, igual que antes.
+T-594: la publicación rechaza (ELECCION_CON_DATOS_OFICIALES_PENDIENTES) cualquier producto de un territorio cuya elección
+vigente esté registrada con `datos_oficiales: PENDIENTES` en el registro electoral común, aunque se pida a mano.
 """
 from __future__ import annotations
 
@@ -17,6 +19,18 @@ from typing import Any
 
 PRODUCTION_KINDS = {"canonical_m06", "canonical_m08"}
 RUN_RE = re.compile(r"^production-(\d+)-(\d+)$")
+REGISTRO_ELECTORAL = Path(__file__).resolve().parents[1] / "configuracion" / "registro_electoral.yaml"
+
+
+def territorios_pendientes(registry_path: Path | None = None) -> list[str]:
+    """T-594: territorios del registro electoral común con los datos oficiales de su elección pendientes."""
+    import yaml
+    path = registry_path or REGISTRO_ELECTORAL
+    if not path.is_file():
+        return []
+    filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
+    return sorted(str(t) for t, r in filas.items()
+                  if str((r or {}).get("datos_oficiales") or "").strip().upper() == "PENDIENTES")
 
 
 def _read_json(path: Path | None) -> dict:
@@ -72,6 +86,7 @@ def evaluate_publication(
     deployment_outcome: str | None = None,
     phase: str = "prepared",
     territory_id: str | None = None,
+    election_registry: Path | None = None,
 ) -> dict:
     requested = str(requested_run_id or "").strip() or None
     solo = str(territory_id or "").strip() or None
@@ -110,6 +125,11 @@ def evaluate_publication(
         reasons.append("VARIOS_TERRITORIOS_CARGADOS_PARA_LA_MISMA_EJECUCION")
     if requested and generated_territory and territories and generated_territory not in territories:
         reasons.append("TERRITORIO_PUBLICADO_NO_COINCIDE_CON_GENERADO")
+
+    candidatos = {t for t in [solo, generated_territory, *territories] if t}
+    pendientes = territorios_pendientes(election_registry)
+    if any(_mismo(c, p) for c in candidatos for p in pendientes):
+        reasons.append("ELECCION_CON_DATOS_OFICIALES_PENDIENTES")  # T-594: cerrojo de la publicación
 
     new_maps = sorted({str(row.get("viewer_path")) for row in matching if row.get("viewer_path")})
     same_execution = bool(

@@ -6,7 +6,7 @@
 schema: ddd-legislatura-vigente/1.0
 generado_por: herramientas/legislatura_vigente.py generar
 fuentes:
-  configuracion/registro_electoral.yaml: 0a11219d0cf097d592a516acfcd18de95df60344fddb0030e57078fd9d59b473
+  configuracion/registro_electoral.yaml: 3eed03cfb64d8205a50d9a3e3ae0fe823dcd1ffcfad91e43c5b9ad290e9bda87
   configuracion/preparacion_legislatura_vigente.yaml: a349ae65edcd1e8fe040cd475e68ba51aba75a489c705e9e899c3c4fba4488d4
   configuracion/resultados_oficiales_congreso_2023.json: f273a250d75f95bc53c3441045cd624f93304d024170f7771c3dcd9e7292bec5
 nacional:
@@ -33,6 +33,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-01-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac02
   ambito: nacional
   codigo: '02'
@@ -42,6 +43,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-02-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac03
   ambito: nacional
   codigo: '03'
@@ -51,6 +53,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-03-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac04
   ambito: nacional
   codigo: '04'
@@ -60,6 +63,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-04-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac05
   ambito: nacional
   codigo: '05'
@@ -69,6 +73,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-05-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac06
   ambito: nacional
   codigo: '06'
@@ -78,6 +83,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-06-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac07
   ambito: nacional
   codigo: '07'
@@ -87,6 +93,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-07-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac08
   ambito: nacional
   codigo: 08
@@ -96,6 +103,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-08-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac09
   ambito: nacional
   codigo: 09
@@ -105,6 +113,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-09-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac10
   ambito: nacional
   codigo: '10'
@@ -114,6 +123,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-10-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac11
   ambito: nacional
   codigo: '11'
@@ -123,6 +133,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-11-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac12
   ambito: nacional
   codigo: '12'
@@ -132,6 +143,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-12-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac13
   ambito: nacional
   codigo: '13'
@@ -141,6 +153,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-13-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac14
   ambito: nacional
   codigo: '14'
@@ -150,6 +163,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-14-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac15
   ambito: nacional
   codigo: '15'
@@ -159,6 +173,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-15-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac16
   ambito: nacional
   codigo: '16'
@@ -168,6 +183,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-16-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac17
   ambito: nacional
   codigo: '17'
@@ -177,6 +193,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-17-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac18
   ambito: nacional
   codigo: '18'
@@ -186,6 +203,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-18-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac19
   ambito: nacional
   codigo: '19'
@@ -195,6 +213,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-19-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac20
   ambito: nacional
   codigo: '20'
@@ -204,6 +223,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-20-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac21
   ambito: nacional
   codigo: '21'
@@ -213,6 +233,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-21-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac22
   ambito: nacional
   codigo: '22'
@@ -222,6 +243,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-22-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac23
   ambito: nacional
   codigo: '23'
@@ -231,6 +253,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-23-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac24
   ambito: nacional
   codigo: '24'
@@ -240,6 +263,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-24-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac25
   ambito: nacional
   codigo: '25'
@@ -249,6 +273,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-25-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac26
   ambito: nacional
   codigo: '26'
@@ -258,6 +283,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-26-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac27
   ambito: nacional
   codigo: '27'
@@ -267,6 +293,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-27-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac28
   ambito: nacional
   codigo: '28'
@@ -276,6 +303,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-28-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac29
   ambito: nacional
   codigo: '29'
@@ -285,6 +313,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-29-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac30
   ambito: nacional
   codigo: '30'
@@ -294,6 +323,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-30-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac31
   ambito: nacional
   codigo: '31'
@@ -303,6 +333,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-31-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac32
   ambito: nacional
   codigo: '32'
@@ -312,6 +343,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-32-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac33
   ambito: nacional
   codigo: '33'
@@ -321,6 +353,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-33-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac34
   ambito: nacional
   codigo: '34'
@@ -330,6 +363,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-34-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac35
   ambito: nacional
   codigo: '35'
@@ -339,6 +373,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-35-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac36
   ambito: nacional
   codigo: '36'
@@ -348,6 +383,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-36-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac37
   ambito: nacional
   codigo: '37'
@@ -357,6 +393,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-37-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac38
   ambito: nacional
   codigo: '38'
@@ -366,6 +403,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-38-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac39
   ambito: nacional
   codigo: '39'
@@ -375,6 +413,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-39-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac40
   ambito: nacional
   codigo: '40'
@@ -384,6 +423,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-40-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac41
   ambito: nacional
   codigo: '41'
@@ -393,6 +433,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-41-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac42
   ambito: nacional
   codigo: '42'
@@ -402,6 +443,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-42-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac43
   ambito: nacional
   codigo: '43'
@@ -411,6 +453,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-43-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac44
   ambito: nacional
   codigo: '44'
@@ -420,6 +463,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-44-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac45
   ambito: nacional
   codigo: '45'
@@ -429,6 +473,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-45-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac46
   ambito: nacional
   codigo: '46'
@@ -438,6 +483,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-46-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac47
   ambito: nacional
   codigo: '47'
@@ -447,6 +493,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-47-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac48
   ambito: nacional
   codigo: '48'
@@ -456,6 +503,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-48-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac49
   ambito: nacional
   codigo: '49'
@@ -465,6 +513,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-49-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac50
   ambito: nacional
   codigo: '50'
@@ -474,6 +523,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-50-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac51
   ambito: nacional
   codigo: '51'
@@ -483,6 +533,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-51-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: nac52
   ambito: nacional
   codigo: '52'
@@ -492,6 +543,7 @@ territorios:
   fecha: '2026-11-29'
   clave: ES-NAC-52-20261129
   fuente_resultados: Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026
+  datos_oficiales: PENDIENTES
 - territory_id: congreso350_alava
   ambito: congreso_350
   codigo: R01

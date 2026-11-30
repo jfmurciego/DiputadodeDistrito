@@ -114,9 +114,10 @@ class Temporal(unittest.TestCase):
     def test_escribir_sigue_exigiendo_los_contratos_2026(self):
         p = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
                             "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
-        # Con las filas ya en 2026 no hay nada que escribir; con filas pendientes, sin contratos sale con código 3
-        # (lo cubre tests.test_t568_vigente_2026). Aquí: las dos opciones son excluyentes.
-        self.assertEqual(p.returncode, 0, p.stderr)
+        # T-594: con las filas en 2026 marcadas como pendientes, `--escribir` quitaría la marca y exige los contratos 2026:
+        # sin ellos sale con código 3. Además, las dos opciones son excluyentes.
+        self.assertEqual(p.returncode, 3, p.stderr)
+        self.assertIn("faltan 52 contratos 2026", p.stderr + p.stdout)
         q = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
                             "--solo-filas", "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(q.returncode, 2)
@@ -125,9 +126,13 @@ class Temporal(unittest.TestCase):
 class ElectoralSinContratos(unittest.TestCase):
     def test_la_03_se_para_con_mensaje_claro(self):
         from herramientas import fuente_infoelectoral_mesas as fim
-        with self.assertRaises(fim.ContratoAusente) as cm:
-            fim.resolve(election_id="congreso_soria_2026-11-29", territory_id="nac42",
-                        election_date="2026-11-29", root_dir=ROOT)
+        with tempfile.TemporaryDirectory() as td:  # sin la marca de pendiente (T-594) y sin contrato
+            r = Path(td)
+            (r / "configuracion").mkdir()
+            (r / "configuracion/contratos_infoelectoral.yaml").write_bytes((ROOT / "configuracion/contratos_infoelectoral.yaml").read_bytes())
+            with self.assertRaises(fim.ContratoAusente) as cm:
+                fim.resolve(election_id="congreso_soria_2026-11-29", territory_id="nac42",
+                            election_date="2026-11-29", root_dir=r)
         self.assertIsInstance(cm.exception, KeyError)
         self.assertIn("CONTRATO_INFOELECTORAL_AUSENTE: congreso_soria_2026-11-29", str(cm.exception))
 

@@ -5,6 +5,8 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
 CAMBIOS 1.1.0 (T-586, vía b): opción `--solo-filas`: escribe las 104 filas y la legislatura vigente sin exigir los
   contratos 2026 (la parte electoral sigue sin poder prepararse hasta que existan); `--escribir` sigue fallando sin ellos.
+  T-594: `--solo-filas` marca las 52 filas del registro con `datos_oficiales: PENDIENTES`; `--escribir` (con contratos) la quita
+  en el mismo cambio (marca y contrato a la vez son un error).
 ANTERIOR: legacy/herramientas/vigente_congreso_2026_v1.0.0_20261130.py
 QUÉ HACE: reescribe las 52 filas nacNN de `configuracion/registro_electoral.yaml` y las 52 de
   `configuracion/preparacion_legislatura_vigente.yaml` (104 filas: election_id, election_date, título y fuente electoral)
@@ -50,8 +52,9 @@ def universo(root: Path = ROOT) -> dict[str, dict]:
     return filas
 
 
-def transformar_registro(texto: str, filas: dict[str, dict]) -> tuple[str, int]:
-    """Filas `  nacNN: {…}` del registro: election_id, election_date y año del título."""
+def transformar_registro(texto: str, filas: dict[str, dict], pendiente: bool | None = None) -> tuple[str, int]:
+    """Filas `  nacNN: {…}` del registro: election_id, election_date y año del título.
+    `pendiente` (T-594): True añade `datos_oficiales: PENDIENTES`, False la quita, None no la toca."""
     out, n = [], 0
     for linea in texto.splitlines(keepends=True):
         m = re.match(r"^  (nac\d{2}): \{", linea)
@@ -60,6 +63,10 @@ def transformar_registro(texto: str, filas: dict[str, dict]) -> tuple[str, int]:
             nueva = re.sub(r"election_id: [^,}]+", f"election_id: {f['election_id']}", linea, count=1)
             nueva = re.sub(r"election_date: '[^']*'", f"election_date: '{f['election_date']}'", nueva, count=1)
             nueva = re.sub(r"(title: Congreso de los Diputados )\d{4}", r"\g<1>" + f["election_date"][:4], nueva, count=1)
+            if pendiente is not None:
+                nueva = nueva.replace(", datos_oficiales: PENDIENTES}", "}")
+                if pendiente:
+                    nueva = re.sub(r"\}(\s*)$", r", datos_oficiales: PENDIENTES}\1", nueva, count=1)
             n += nueva != linea
             linea = nueva
         out.append(linea)
@@ -118,7 +125,7 @@ def _cabecera_preparacion(texto: str, legacy_rel: str, solo_filas: bool = False)
 
 def aplicar(root: Path = ROOT, *, escribir: bool = False, solo_filas: bool = False) -> dict:
     filas = universo(root)
-    reg, n_reg = transformar_registro((root / REGISTRO).read_text(encoding="utf-8"), filas)
+    reg, n_reg = transformar_registro((root / REGISTRO).read_text(encoding="utf-8"), filas, pendiente=not escribir)
     prep_txt = (root / PREPARACION).read_text(encoding="utf-8")
     prep, n_prep = transformar_preparacion(prep_txt, filas)
     faltan = contratos_ausentes(root, filas)
