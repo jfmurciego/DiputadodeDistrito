@@ -200,7 +200,8 @@ class WorkflowP40(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import yaml
-        cls.wf = yaml.safe_load((ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8"))
+        from tests import _t582  # T-582 (P40 1.9.0): se deshace lo posterior
+        cls.wf = _t582.deshacer_p40(yaml.safe_load((ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")))
         cls.pasos = cls.wf["jobs"]["publicar"]["steps"]
         cls.paso = next(s for s in cls.pasos if s.get("name") == "Promover la doble vuelta a mapas/ (T-443)")
 

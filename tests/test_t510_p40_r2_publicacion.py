@@ -60,7 +60,8 @@ def paso(job, nombre):
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.d = carga(WF.read_text(encoding="utf-8"))
+        from tests import _t582  # T-582 (P40 1.9.0): se deshace primero lo posterior a T-510
+        cls.d = _t582.deshacer_p40(carga(WF.read_text(encoding="utf-8")))
         cls.j = cls.d["jobs"]["subir_r2"]
 
 
