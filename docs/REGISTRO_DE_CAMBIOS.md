@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.727
+Versión: 1.0.728
 Fecha: 2026-11-30
-Alcance: T-585 — Ficha del borrado de ejecuciones, ola 1 (D-235)
+Alcance: T-583 — CI por niveles: nivel de documentación en las PR y push de documentación con solo guardián
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_claude-operador-ficha-borrado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.726_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_ci-t583-niveles.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.727_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.726_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.728 · [2026-11-30 — T-583 — CI por niveles: nivel de documentación en las PR y push de documentación con solo guardián](registro/2026-11-30_ci-t583-niveles.md)
 - 1.0.727 · [2026-11-30 — T-585 — Ficha del borrado de ejecuciones, ola 1 (D-235)](registro/2026-11-30_claude-operador-ficha-borrado.md)
 - 1.0.726 · [2026-11-30 — T-585 — Poda de legacy/workflows/ (PR 2 de 4)](registro/2026-11-30_limpieza-legacy-workflows.md)
 - 1.0.725 · [2026-11-30 — T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial](registro/2026-11-30_t573-pr3-lectura-r2.md)
