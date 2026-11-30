@@ -140,7 +140,6 @@ def analizar(texto: str) -> tuple[set[str], dict[str, set[str]]]:
     if any("el resto" in ln.lower() for ln in eleccion.splitlines() if re.match(r"\s+\d+\.", ln)):
         universo |= {f"nac{n:02d}" for n in range(1, 53)}
     fuera: set[str] = set()
-    fuera_fase: dict[str, set[str]] = {}
     for frase in re.split(r"(?<=\.)\s+", eleccion):
         if "FUERA" in frase:
             fuera |= _ids(frase)
@@ -156,7 +155,7 @@ def analizar(texto: str) -> tuple[set[str], dict[str, set[str]]]:
         clave = re.sub(r"\s*\(.*?\)", "", k).strip()
         if not ids and "ola" in clave:  # «el resto de los publicados»
             ids = resto - set().union(*(v for kk, v in fases.items() if kk != k))
-        resueltas[clave] = ids - fuera - fuera_fase.get(clave, set())
+        resueltas[clave] = ids - fuera
     return universo - fuera, resueltas
 
 

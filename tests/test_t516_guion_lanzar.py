@@ -216,9 +216,11 @@ class Revision1097(unittest.TestCase):
 
     def test_1_ahora_con_enviar_sale_64_y_no_envia(self):
         f = con_frase(NOCHE, self.dir / NOCHE.name, "«Autorizo 2026-11-29_noche-generales (gasto semanal 20 %).»")
-        r = cli(f, "--workflow", "00", "--territorio", "nac42", "--enviar")  # cli() ya añade --ahora
-        self.assertEqual(r.returncode, 64, r.stderr)
-        self.assertEqual(r.stdout, "")
+        llamadas: list = []
+        with self.assertRaises(SystemExit) as cm:  # en proceso y con envío simulado: ningún test llega a `gh`
+            guion_lanzar.main([str(f), "--workflow", "00", "--territorio", "nac42", "--enviar", "--ahora", ANTES],
+                              enviar_fn=llamadas.append)
+        self.assertEqual((cm.exception.code, llamadas), (64, []))
 
     def test_2_la_frase_debe_nombrar_la_fase(self):
         f = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo.»")
