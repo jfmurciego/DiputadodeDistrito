@@ -232,7 +232,7 @@ class PublicarEnCampana(unittest.TestCase):
         env = yaml.safe_load((WF / "p40-publicacion.yml").read_text(encoding="utf-8"))["jobs"]["preparar"]["environment"]
         self.assertIn("contains(github.workflow_ref, '/.github/workflows/p00-campana.yml@')", env)
         self.assertIn("github.workflow == 'P40 Publicación'", env)
-        self.assertTrue(env.endswith("&& 'produccion' || '' }}"))
+        self.assertTrue(env.endswith("&& 'produccion' || 'registro' }}"))  # robots: `registro` (2a, D-162)
 
     def test_por_defecto_no_se_publica(self):
         p00 = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))

@@ -227,7 +227,8 @@ jobs:
   cierre_main:
     name: Cierre en main
     needs: [comprobar, cadena]
-    if: ${{ !cancelled() && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' }}
+    environment: registro  # D-162 (2a): los secretos de la app de registro solo llegan en este entorno, limitado a main
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

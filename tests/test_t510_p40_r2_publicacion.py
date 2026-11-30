@@ -99,7 +99,8 @@ class PagesIgual(Base):
         cls.antes = carga(FIX.read_text(encoding="utf-8"))
 
     def test_deshacer_t510_da_la_1_7_0(self):
-        self.assertEqual(_t510.deshacer_p40(self.d), self.antes)
+        from tests._t379_3b import deshacer as sin_3b  # T-379 3b (G4): primero la puerta de P00 Campaña nueva
+        self.assertEqual(_t510.deshacer_p40(sin_3b("p40-publicacion", self.d)), self.antes)
 
     def test_job_de_pages_intacto(self):
         a, b = self.antes["jobs"]["publicar"], self.d["jobs"]["publicar"]
