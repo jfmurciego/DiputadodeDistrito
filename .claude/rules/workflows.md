@@ -7,8 +7,7 @@ paths:
 
 # Workflows y CI
 
-- Los workflows son compartidos: avisa a la otra sesión antes de tocarlos. Cabecera VERSIÓN y copia en
-  `legacy/workflows/<nombre>_v<anterior>.yml`.
+- Cabecera VERSIÓN y copia en `legacy/workflows/<nombre>_v<anterior>.yml`; poda y límite: `test_t585_poda_legacy_workflows`.
 - Los nombres visibles y la lista de workflows con `workflow_dispatch` están fijados en
   `tests/test_design_a_catalogo.py` y `tests/test_design_a_matriz_sintetica.py` (diseño A); `p90-automatico.yml`
   (P90 Automático, T-366: pruebas, IA de cierre de campaña (T-379 PR 4: solo si falla el job `resultado` de «P00 Campaña»; sin ese job no dispara) y métricas; `revisor-pr.yml` y `auto-merge.yml` siguen aparte) no puede tener botón manual (`tests/test_workflow_safety.py`). Todo bloque `run:` pasa `bash -n`.
