@@ -4,8 +4,7 @@
 # CAMBIOS 1.5.0: T-573 PR-3: en la rama durable de la puerta del producto territorial, con R2 configurado, la auditoría se localiza
 #   con `--estado-sha256` (su sha256 sale del manifiesto que dejó la ejecución completa junto al producto; si no casa, se bloquea).
 #   El producto ya se leía de R2 por su clave determinista (localizador 1.3.0). Con el artefacto vivo, nada cambia.
-#   Como los secretos de R2 solo viven en entornos, el job de la puerta del producto territorial usa `registro` (el de P30
-#   «incorporar» y P71) salvo en las PR; las demás fases, sin entorno como antes.
+#   Las claves de R2 son del repositorio (secretos R2_ACCESS_KEY_ID/R2_SECRET_ACCESS_KEY, variables R2_BUCKET/R2_ACCOUNT_ID): sin entorno.
 # ANTERIOR (1.4.0): legacy/workflows/_reutilizable-puerta-validacion_v1.4.0_20261130.yml
 # CAMBIOS 1.4.0: T-302, la localización durable lee PRIMERO de R2 (arc-p/m06/, índice orchestracion/almacen_m06_r2.json, sha256 verificado) y
 #   cae a Actions/release si no hay entrada, R2 no responde o el objeto está alterado. Secretos R2 opcionales (workflow_call.secrets) y solo en el
@@ -67,8 +66,6 @@ permissions:
 jobs:
   validar:
     name: Puerta de validación
-    # T-573: R2 (copia durable del producto territorial) solo llega con un entorno; en las PR, sin entorno (una ref de PR no pasa la regla de ramas).
-    environment: ${{ github.event_name != 'pull_request' && inputs.phase == 'territorial_product' && 'registro' || '' }}
     runs-on: ubuntu-24.04
     outputs:
       decision: ${{ steps.gate.outputs.decision }}

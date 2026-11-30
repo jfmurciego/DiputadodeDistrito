@@ -200,10 +200,12 @@ class PuertaTests(Base):
         self.assertEqual(41, res.returncode)
         self.assertEqual("BLOQUEADO", self._salidas()["decision"])
 
-    def test_entorno_con_r2_solo_en_la_puerta_territorial_y_nunca_en_pr(self):
+    def test_la_puerta_sigue_sin_entorno_y_lee_r2_del_repositorio(self):
         job = yaml.safe_load((WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))["jobs"]["validar"]
-        self.assertEqual("${{ github.event_name != 'pull_request' && inputs.phase == 'territorial_product' && 'registro' || '' }}",
-                         job["environment"])
+        self.assertNotIn("environment", job)  # claves de R2 a nivel de repositorio: sin aprobaciones ni reglas de rama
+        env = next(s for s in job["steps"] if s.get("id") == "gate")["env"]
+        self.assertEqual("${{ secrets.R2_ACCESS_KEY_ID }}", env["AWS_ACCESS_KEY_ID"])
+        self.assertIn("vars.R2_BUCKET", env["R2_BUCKET"])
 
 
 class CadenaTests(unittest.TestCase):
