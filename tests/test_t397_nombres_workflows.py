@@ -29,7 +29,6 @@ class NombresWorkflows(unittest.TestCase):
         "p00-campana.yml": "P00 Campaña",  # T-379 PR 3 (diseño T-378 §9: mismo nombre que la 00 mientras convivan)
     }
     SIN_BOTON = {
-        "activacion-por-eleccion.yml": "_P00 Campaña — Elección",
         "revisor-pr.yml": "_P90 Automático — Revisor de PR",
         "auto-merge.yml": "_P90 Automático — Fusión automática",
         "p00-cadena.yml": "_P00 Campaña — cadena de un territorio",  # T-379 PR 3: solo workflow_call
@@ -66,7 +65,7 @@ class NombresWorkflows(unittest.TestCase):
     def test_control_negativo(self):
         """El patrón rechaza un nombre sin botón sin «_» y uno con botón con «_»."""
         self.assertIsNone(re.match(r"^_P\d0 ", "P90 Automático — Revisor de PR"))
-        self.assertIsNone(re.match(r"^P\d0 ", "_P00 Campaña — Elección"))
+        self.assertIsNone(re.match(r"^P\d0 ", "_P90 Automático — Revisor de PR"))
 
     def test_nombres_unicos(self):
         # Única excepción: P00 nueva repite «P00 Campaña» de la 00 mientras convivan (T-379 PR 3, diseño T-378 §9).

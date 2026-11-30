@@ -153,7 +153,6 @@ class CodautoPreparationContractTests(unittest.TestCase):
         self.assertEqual(
             manual,
             [
-                "activacion-por-eleccion.yml",
                 "ejecucion-completa-proyecto.yml",
                 "gestor-campanas.yml",
                 "p00-campana.yml",  # T-379 PR 3: P00 Campaña nueva (convive con la 00 hasta la PR de retirada)
