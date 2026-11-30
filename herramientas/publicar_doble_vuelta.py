@@ -3,9 +3,12 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.2.0_20261123.py
-CAMBIOS: 1.3.0 (T-443, D-198: `mapas/` solo lo escribe la publicación): (a) subcomando `promover` (P40, tras el despliegue): del fijado (nac y
+VERSIÓN: 1.4.0 · FECHA: 2026-11-30 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.3.0_20261123.py
+CAMBIOS: 1.4.0 (T-582, diseño T-535): `promover --comprobar` hace toda la validación de `promover` (informe fijado y su sha256, run, ZIP OK
+  con su sha256) sin escribir nada en R2; P40 lo corre ANTES de desplegar, para que un `INFORME_SHA256_DISTINTO` (caso del 26-11) pare
+  antes de tocar lo público. Sin `--comprobar`, idéntico a la 1.3.0.
+  1.3.0 (T-443, D-198: `mapas/` solo lo escribe la publicación): (a) subcomando `promover` (P40, tras el despliegue): del fijado (nac y
   `autonomicas`) copia cada ZIP OK a `mapas/…/<territorio>/doble-vuelta.zip` (rutas_r2.ruta_mapa) y el informe a `mapas/…/informe-doble-vuelta.json`
   (rutas_r2.ruta_informe_doble_vuelta) TAL CUAL (mismos bytes y sha256, metadatos `sha256` y `run`), solo si en `mapas/` falta o tiene otro sha256;
   tras subir vuelve a bajar el objeto y exige el sha256; rehace el `manifiesto.json` de cada carpeta tocada (conserva las entradas de otros ficheros).
@@ -34,6 +37,7 @@ QUÉ HACE: lee `configuracion/doble_vuelta_publicada.json` (el run de P75 FIJADO
   5 decimales; sin topología compartida: entre distritos vecinos puede quedar un hueco o solape de hasta la tolerancia, invisible a la escala del mapa), deja solo `district_id` (entero
   público 1..K) y exige que los distritos de la geometría sean EXACTAMENTE los del CSV (ni uno sin geometría ni uno sin dato). En INDEX.json: `geometria` (ruta, sha256, sha256_origen).
 USO: python herramientas/publicar_doble_vuelta.py promover [--fijado F]   (P40, después del despliegue)
+     python herramientas/publicar_doble_vuelta.py promover --comprobar      (P40, antes del despliegue: valida sin escribir)
      python herramientas/publicar_doble_vuelta.py --sitio /tmp/site-candidate --destino /tmp/site-candidate/v4/mapa/datos [--fecha AAAA-MM-DD] [--fijado configuracion/doble_vuelta_publicada.json]
 """
 from __future__ import annotations
@@ -495,7 +499,7 @@ def _manifiesto(cp, bucket: str, carpeta: str) -> dict:
             raise DobleVueltaError(f"MANIFIESTO_INVALIDO: {carpeta}/manifiesto.json ({exc})") from exc
 
 
-def _promover_ambito(pin: dict, ambito: str, cp, cab, subir, bucket: str, fecha: str, carpetas: dict) -> dict:
+def _promover_ambito(pin: dict, ambito: str, cp, cab, subir, bucket: str, fecha: str, carpetas: dict, comprobar: bool = False) -> dict:
     """Copia a `mapas/` los ZIP OK y el informe del P75 fijado de un ámbito; devuelve el resumen. Todo se valida antes de escribir."""
     aut = ambito == "aut"
     eleccion = None if aut else pin["eleccion"]
@@ -527,6 +531,9 @@ def _promover_ambito(pin: dict, ambito: str, cp, cab, subir, bucket: str, fecha:
     if not copias:
         raise DobleVueltaError(f"INFORME_INCOMPLETO: ningún territorio OK en el informe fijado ({ambito})")
     res = {"ambito": ambito, "run_p75": pin["run_p75"], "copiados": [], "ya_promovidos": []}
+    if comprobar:  # T-582: todo validado; no se escribe nada
+        res["por_copiar"] = [d for d, datos, _ in copias if datos is not None]
+        return res
     for destino, datos, x in copias:
         if datos is None:
             res["ya_promovidos"].append(destino)
@@ -547,7 +554,7 @@ def _promover_ambito(pin: dict, ambito: str, cp, cab, subir, bucket: str, fecha:
     return res
 
 
-def promover(root: Path, cp, cab, subir, bucket: str, fecha: str = "", fijado: Path | None = None) -> dict | None:
+def promover(root: Path, cp, cab, subir, bucket: str, fecha: str = "", fijado: Path | None = None, comprobar: bool = False) -> dict | None:
     """D-198: P40, tras desplegar, copia a `mapas/` lo fijado (nac y autonómicas) tal cual y rehace los manifiestos. No toca el fijado."""
     f = root / (fijado or FIJADO)
     if not f.is_file():
@@ -558,9 +565,12 @@ def promover(root: Path, cp, cab, subir, bucket: str, fecha: str = "", fijado: P
         raise DobleVueltaError(f"FIJADO_INVALIDO: falta eleccion en {FIJADO}")
     fecha = fecha or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     carpetas: dict[str, dict] = {}
-    res = [_promover_ambito(pin, "nac", cp, cab, subir, bucket, fecha, carpetas)]
+    res = [_promover_ambito(pin, "nac", cp, cab, subir, bucket, fecha, carpetas, comprobar)]
     if pin.get("autonomicas"):
-        res.append(_promover_ambito(pin["autonomicas"], "aut", cp, cab, subir, bucket, fecha, carpetas))
+        res.append(_promover_ambito(pin["autonomicas"], "aut", cp, cab, subir, bucket, fecha, carpetas, comprobar))
+    if comprobar:
+        print(json.dumps({"comprobado": True, "por_copiar": sum(len(r["por_copiar"]) for r in res)}, ensure_ascii=False))
+        return {"ambitos": res, "manifiestos": []}
     manifiestos = []
     for carpeta, ficheros in sorted(carpetas.items()):
         previo = _manifiesto(cp, bucket, carpeta)
@@ -582,6 +592,7 @@ def main_promover(argv) -> int:
     ap = argparse.ArgumentParser(description="P40: promueve a mapas/ la doble vuelta fijada (T-443, D-198)")
     ap.add_argument("--fijado", default="")
     ap.add_argument("--fecha", default="")
+    ap.add_argument("--comprobar", action="store_true", help="T-582: valida todo sin escribir nada (P40, antes de desplegar)")
     a = ap.parse_args(argv)
     bucket, cuenta = os.environ.get("R2_BUCKET", ""), os.environ.get("R2_ACCOUNT_ID", "")
     if (ROOT / (a.fijado or FIJADO)).is_file() and (not bucket or not cuenta):
@@ -592,8 +603,13 @@ def main_promover(argv) -> int:
             print("[doble_vuelta] sin doble vuelta fijada: nada que promover")
             return 0
         from archivar_artefactos_r2 import r2_cabecera, r2_cliente
-        _, subir = r2_cliente(bucket, cuenta)
-        promover(ROOT, fuente_r2._cp, r2_cabecera(bucket, cuenta), subir, bucket, fecha=a.fecha, fijado=Path(a.fijado) if a.fijado else None)
+        if a.comprobar:
+            def subir(*_a, **_k):
+                raise DobleVueltaError("COMPROBAR_NO_ESCRIBE: --comprobar no sube nada")
+        else:
+            _, subir = r2_cliente(bucket, cuenta)
+        promover(ROOT, fuente_r2._cp, r2_cabecera(bucket, cuenta), subir, bucket, fecha=a.fecha, fijado=Path(a.fijado) if a.fijado else None,
+                 comprobar=a.comprobar)
     except DobleVueltaError as exc:
         print(f"::error title=DOBLE_VUELTA_PROMOCION::{exc}")
         return 1

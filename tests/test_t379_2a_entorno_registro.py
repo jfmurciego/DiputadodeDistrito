@@ -106,6 +106,9 @@ class Huellas(Base):
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
                     from tests import _t443
                     ahora = _t443.deshacer(ahora)
+                if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
+                    from tests import _t582
+                    ahora = _t582.deshacer_p40(ahora)
                 if n == "p40-publicacion":  # T-443 (P40 1.6.0), posterior a la 2a: se deshace solo el paso de promover
                     from tests import _t443
                     from tests import _t454
