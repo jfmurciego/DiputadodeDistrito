@@ -10,4 +10,4 @@
   camino de migración con las fichas de regeneración 1.3.0 y noche 1.1.0.
 - **Pruebas:** recuentos de la API REST del 30-11 sobre `main` f049fded; `comprobar_guardian_main.py registro`.
 - **Efectos:** ninguno en workflows, motor ni datos; nada lanzado, borrado, publicado ni fusionado. Antes → después
-  propuesto: 17 → 13 workflows, 12.573 → ≤ 10.000 líneas, 12 → 8 botones.
+  propuesto: 17 → 13 workflows, 12.573 → ≤ 10.000 líneas, 12 → 6 botones (D-235).
