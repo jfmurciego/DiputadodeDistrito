@@ -26,8 +26,16 @@ SIN_ARGS_NO_EJECUTADOS = {}
 # Entrypoints con args pero que no responden a --help con código 0 (motivo obligatorio).
 HELP_RC_DISTINTO_DE_0 = {
     "ddd_core/territorio_ids.py": "CLI mínima con sys.argv: --help imprime el uso y sale con 64 (sin efectos)",
+    "ddd_core/m04_seed_engine_v7412.py": "envoltorio con add_help=False y --params obligatorio: sale con 2 sin Traceback "
+                                         "(motor M04: no se toca; cambiarlo invalida huellas)",
 }
 TIMEOUT_S = 180
+# Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (herramientas/, módulos, núcleo): con
+# argparse se prueba su --help; sin él, solo se carga sin ejecutar el main (runpy con run_name distinto de __main__).
+DIRS_EXTRA = ("herramientas", "ddd_core", "ddd_ensemble", "ddd_motor2", "modulos", "orchestracion", "infraestructura", "scripts")
+GUARDA_MAIN = re.compile(r"if\s+__name__\s*==\s*['\"]__main__['\"]")
+ARGPARSE = re.compile(r"argparse|parse_args")
+CARGA_SIN_MAIN = "import runpy,sys; runpy.run_path(sys.argv[1], run_name='ddd_smoke_t339')"
 
 
 def _es_del_repo(modulo):
@@ -52,6 +60,20 @@ def entrypoints():
             if not (ROOT / fichero).is_file():
                 continue
             res.setdefault(fichero, (args, set()))[1].add(fuente)
+    return res
+
+
+def extras():
+    """{ruta relativa: 'help' | 'carga'} de scripts con guarda __main__ no cubiertos por entrypoints()."""
+    cubiertos, res = set(entrypoints()), {}
+    for d in DIRS_EXTRA:
+        for p in sorted((ROOT / d).rglob("*.py")):
+            rel = p.relative_to(ROOT).as_posix()
+            if rel in cubiertos or "__pycache__" in rel or "/legacy/" in rel:
+                continue
+            texto = p.read_text(encoding="utf-8", errors="replace")
+            if GUARDA_MAIN.search(texto):
+                res[rel] = "help" if ARGPARSE.search(texto) else "carga"
     return res
 
 
@@ -86,6 +108,34 @@ def _probar(item):
     return fichero, "OK", ""
 
 
+def _probar_extra(item):
+    fichero, modo = item
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONSTARTUP"}
+    env["PYTHONPATH"] = str(ROOT)
+    # Dentro de un paquete (con __init__.py) los imports relativos exigen -m / import_module.
+    paquete = (ROOT / fichero).with_name("__init__.py").is_file()
+    modulo = fichero[:-3].replace("/", ".")
+    if modo == "help":
+        cmd = [sys.executable, "-m", modulo, "--help"] if paquete else [sys.executable, fichero, "--help"]
+    elif paquete:
+        cmd = [sys.executable, "-c", "import importlib,sys; importlib.import_module(sys.argv[1])", modulo]
+    else:
+        cmd = [sys.executable, "-c", CARGA_SIN_MAIN, fichero]
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=TIMEOUT_S, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return fichero, "TIMEOUT", f"más de {TIMEOUT_S} s"
+    ultima = (r.stderr.strip().splitlines() or [""])[-1][:200]
+    ausente = MODULO_AUSENTE.search(r.stderr)
+    if ausente and not _es_del_repo(ausente.group(1)):
+        return fichero, "SKIP", f"dependencia de terceros ausente: {ausente.group(1)}"
+    if "Traceback" in r.stderr and ERRORES_CARGA.search(r.stderr):
+        return fichero, "FALLO", ultima
+    if r.returncode != 0 and fichero not in HELP_RC_DISTINTO_DE_0:
+        return fichero, "FALLO", f"rc={r.returncode}: {ultima}"
+    return fichero, "OK", ""
+
+
 class SmokeEntrypoints(unittest.TestCase):
     def test_hay_entrypoints(self):
         self.assertGreater(len(entrypoints()), 50)
@@ -105,6 +155,19 @@ class SmokeEntrypoints(unittest.TestCase):
             print("\nSKIP (dependencias de terceros ausentes):\n  " + "\n  ".join(saltados), file=sys.stderr)
         self.assertEqual(malos, [], "entrypoints que no cargan:\n" + "\n".join(malos))
         self.assertEqual(_git_estado(), antes, "el smoke --help no debe dejar ficheros nuevos ni modificados en el repo")
+
+    def test_resto_de_scripts_con_main_arrancan(self):
+        items = sorted(extras().items())
+        self.assertGreater(len(items), 100)
+        antes = _git_estado()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            resultados = list(pool.map(_probar_extra, items))
+        malos = [f"{f} [{t}]: {d}" for f, t, d in resultados if t in ("FALLO", "TIMEOUT")]
+        saltados = [f"{f}: {d}" for f, t, d in resultados if t == "SKIP"]
+        if saltados:
+            print("\nSKIP extras (dependencias de terceros ausentes):\n  " + "\n  ".join(saltados), file=sys.stderr)
+        self.assertEqual(malos, [], "scripts con __main__ que no arrancan:\n" + "\n".join(malos))
+        self.assertEqual(_git_estado(), antes, "el smoke no debe dejar ficheros nuevos ni modificados en el repo")
 
     def test_validar_fuentes_reanudacion_aut11_llega_a_la_puerta(self):
         # Como procedimiento.sh:85 con params reales y un paquete sin manifiesto: llega al cargador de ids y falla

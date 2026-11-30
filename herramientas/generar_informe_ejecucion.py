@@ -18,7 +18,7 @@ BUSINESS_STEPS = [
     ("Equilibrado de distritos", ("_m05_",)),
     ("Control geográfico", ("contiguedad_geometrica", "production_status.json")),
     ("Incorporación electoral", ("decision_fuente_electoral.json", "_m07_")),
-    ("Publicación y visor", ("publicacion_visor.json", "_m08_")),
+    ("Publicación y visor", ("publicacion_visor.json", "publicacion_visor_", "_m08_")),
 ]
 
 
@@ -146,6 +146,16 @@ def publication_is_complete(publication: dict, requested_run_id: str | None) -> 
     )
 
 
+def lote_publicacion(rows) -> list[dict]:
+    """Estado de publicación de cada run del lote (`publicacion_visor_<run>.json`, lo escribe la P40)."""
+    lote = []
+    for path, doc in rows:
+        if not (path.name.startswith("publicacion_visor_") and path.suffix == ".json" and isinstance(doc, dict)):
+            continue
+        lote.append({"run": path.stem[len("publicacion_visor_"):], "estado": doc.get("status"), "despliegue": doc.get("deployment_outcome"), "misma_ejecucion": doc.get("same_execution", False), "url_visor": doc.get("viewer_url"), "new_map_count": doc.get("new_map_count") or 0, "evidencia": path.name})
+    return sorted(lote, key=lambda r: r["run"])
+
+
 def build_inventory(evidence_root: Path, context: dict) -> dict:
     rows = all_json(evidence_root)
     inv_doc = first_by_name(rows, "inventario_fuentes.json")
@@ -235,7 +245,7 @@ def build_inventory(evidence_root: Path, context: dict) -> dict:
         "creacion_y_equilibrado_de_distritos": {"distritos_creados": created_districts, "distritos_equilibrados": balanced_districts, "distritos_esperados": expected_districts, "cumplimiento_poblacional": {"decision": pop_decision, "resultado": pop_outcome, "detalle_reparacion": pop_repair if isinstance(pop_repair, dict) else None}, "evidencia_creacion": rel(m04[0], evidence_root) if m04 else None, "evidencia_equilibrado": rel(m05[0], evidence_root) if m05 else None},
         "control_geografico": {"decision": geom_decision, "distritos_bloqueados": blocked_districts, "excepciones_justificadas": governed_exceptions, "evidencia": rel(geom[0], evidence_root) if geom else (rel(prod_status_doc[0], evidence_root) if prod_status_doc else None)},
         "incorporacion_electoral": {"decision_fuente": electoral_decision, "fuente_seleccionada": {"identificador": selected.get("id"), "url": selected.get("url"), "checksum_sha256": selected.get("sha256"), "bytes": selected.get("bytes"), "resolucion": selected.get("declared_resolution")} if isinstance(selected, dict) else None, "reconciliacion": m07v if isinstance(m07v, dict) else None, "votos_no_asignados": unassigned_votes, "evidencia_fuente": rel(electoral_doc[0], evidence_root) if electoral_doc else None, "evidencia_reconciliacion": rel(m07_recon[0], evidence_root) if m07_recon else None},
-        "publicacion_y_visor": {"estado": publication_status, "deployment_status": deployment_status, "territorial_certification_status": territorial_certification_status, "ejecucion_solicitada": get_any(publication, "requested_run_id"), "ejecucion_generada": get_any(publication, "generated_run_id"), "ejecucion_publicada": get_any(publication, "loaded_run_id"), "misma_ejecucion": get_any(publication, "same_execution", default=False), "despliegue": get_any(publication, "deployment_outcome"), "url_visor": get_any(publication, "viewer_url"), "new_maps": get_any(publication, "new_maps", default=[]), "new_map_count": get_any(publication, "new_map_count", default=0), "productos_m08": m08_products, "evidencia": rel(publication_doc[0], evidence_root) if publication_doc else None},
+        "publicacion_y_visor": {"estado": publication_status, "deployment_status": deployment_status, "territorial_certification_status": territorial_certification_status, "ejecucion_solicitada": get_any(publication, "requested_run_id"), "ejecucion_generada": get_any(publication, "generated_run_id"), "ejecucion_publicada": get_any(publication, "loaded_run_id"), "misma_ejecucion": get_any(publication, "same_execution", default=False), "despliegue": get_any(publication, "deployment_outcome"), "url_visor": get_any(publication, "viewer_url"), "new_maps": get_any(publication, "new_maps", default=[]), "new_map_count": get_any(publication, "new_map_count", default=0), "productos_m08": m08_products, "lote": lote_publicacion(rows), "evidencia": rel(publication_doc[0], evidence_root) if publication_doc else None},
         "decision_final": {"decision": final_decision, "causas_de_bloqueo": list(dict.fromkeys(blockers)), "hasta_donde_llego": reached_until},
     }
 
@@ -254,6 +264,10 @@ def render_markdown(inv: dict) -> str:
     lines += ["", "## Base territorial y población", f"- Unidades territoriales: {show(base.get('unidades_territoriales'))}.", f"- Población total: {show(base.get('poblacion_total'))}.", f"- Controles de integridad: {show(base.get('controles_integridad'))}.", "", "## Creación y equilibrado de distritos", f"- Distritos creados: {show(distr.get('distritos_creados'))}.", f"- Distritos equilibrados: {show(distr.get('distritos_equilibrados'))}.", f"- Distritos esperados: {show(distr.get('distritos_esperados'))}.", f"- Cumplimiento poblacional: {show((distr.get('cumplimiento_poblacional') or {}).get('decision'))}.", "", "## Control geográfico", f"- Conectividad: {show(geo.get('decision'))}.", f"- Distritos bloqueados: {show(geo.get('distritos_bloqueados'))}.", f"- Excepciones justificadas: {show(geo.get('excepciones_justificadas'))}.", "", "## Incorporación electoral", f"- Fuente electoral: {show(elec.get('decision_fuente'))}.", f"- Votos no asignados: {show(elec.get('votos_no_asignados'))}.", f"- Reconciliación: {'disponible' if elec.get('reconciliacion') else 'no disponible en las evidencias'}.", "", "## Publicación y visor", f"- Estado: {show(pub.get('estado'))}.", f"- Ejecución solicitada: {show(pub.get('ejecucion_solicitada'))}.", f"- Ejecución generada: {show(pub.get('ejecucion_generada'))}.", f"- Ejecución publicada: {show(pub.get('ejecucion_publicada'))}.", f"- Despliegue: {show(pub.get('despliegue'))}.", f"- Visor: {show(pub.get('url_visor'))}.", f"- Mapas nuevos: {show(pub.get('new_map_count'), '0')}."]
     for path in pub.get("new_maps") or []:
         lines.append(f"  - {path}")
+    if pub.get("lote"):
+        lines += ["", "### Publicación del lote", "", "| Ejecución | Estado | Despliegue | Misma ejecución | Mapas nuevos |", "|---|---|---|---|---|"]
+        for r in pub["lote"]:
+            lines.append(f"| {show(r.get('run'))} | {show(r.get('estado'))} | {show(r.get('despliegue'))} | {'sí' if r.get('misma_ejecucion') is True else 'no'} | {show(r.get('new_map_count'), '0')} |")
     lines += ["", "## Cierre"]
     if final["causas_de_bloqueo"]:
         if pub.get("estado") == "SUCCESS" and pub.get("misma_ejecucion") is True and pub.get("despliegue") == "success":

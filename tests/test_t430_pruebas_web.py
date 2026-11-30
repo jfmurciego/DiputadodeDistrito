@@ -51,6 +51,12 @@ class PruebasWeb(unittest.TestCase):
             with self.assertRaises(p.PruebasError):
                 p.montar(dst, datos_actual="http://otra/actual.json")
 
+    def test_arbol_real_del_visor_sube_datos_json_con_direccion(self):  # T-533; vive aquí porque lee visor/v4 y este test corre en el job web
+        from herramientas import publicar_sitio_r2 as s
+        with tempfile.TemporaryDirectory() as d:
+            plan = s.plan(RAIZ / "visor" / "v4", "", Path(d))
+            self.assertTrue(json.loads(plan["mapa/datos.json"][1].read_text())["actual"].startswith("https://"))
+
     def test_subir_solo_en_su_carpeta(self):
         llamadas = []
         with tempfile.TemporaryDirectory() as d:
@@ -77,6 +83,23 @@ class PruebasWeb(unittest.TestCase):
         self.assertFalse(any(a[2] == "rm" for a in llamadas))
         with self.assertRaises(p.PruebasError):
             p.limpiar("pruebas", [], lambda a, **_: Hecho("  PRE Rara_X/\n"))
+
+    def test_ls_sin_only_show_errors_y_el_resto_si(self):  # T-556: `aws s3 ls` falla con «Unknown options: --only-show-errors»
+        llamadas = []
+
+        def ej(a, **_):
+            llamadas.append(a)
+            return Hecho("")
+        p.carpetas("pruebas", ej)
+        p.limpiar("pruebas", [], ej)
+        self.assertTrue(llamadas and all(a[2] == "ls" for a in llamadas))
+        for a in llamadas:
+            self.assertNotIn("--only-show-errors", a)
+        llamadas.clear()
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "index.html").write_text("<head>")
+            p.subir(Path(d), "pruebas", "T556/x", ej)
+        self.assertIn("--only-show-errors", llamadas[0])
 
     def test_bucket_ajeno_rechazado(self):
         from unittest import mock

@@ -1,9 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.9.0
- * FECHA: 2026-11-29
+ * VERSIÓN: 1.10.0
+ * FECHA: 2026-11-30
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.8.0_20261128.js
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.9.0_20261129.js
+ * CAMBIOS: 1.10.0 (T-579): gancho de «Busca tu distrito» detrás de BUSCA_TU_DISTRITO (false: no crea nada ni pide nada); encendido, un desplegable que carga mapa/buscar.js al abrirse y deja ?t=…&d=… con abrirEnlace() (T-536).
  * CAMBIOS: 1.9.0 (T-536): enlace por distrito, ?t=nac28&d=7&regla=dos: abre el visor en ese distrito y regla; la dirección se actualiza al elegir distrito (un código inexistente abre la vista general). 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
  *   ordenado por partido (placa en Madrid, Barcelona, Vizcaya y Tenerife; línea guía en Barcelona), provincia con el relleno de «Partido más votado» (el mismo que la capa proporcional, sin aclarar; sustituye las 4 clases de intensidad del diseño por orden del propietario, 26-11),
  *   recuadros de Canarias, Ceuta y Melilla, leyenda en el panel derecho con % sobre votos a candidaturas y ventana con la tabla de la provincia. Datos de mapa/puntos_v5_2023.json
@@ -87,6 +88,7 @@
     "cataluna":135,"comunidad_valenciana":99,"extremadura":65,"galicia":75,
     "madrid":135,"region_de_murcia":45,"comunidad_foral_de_navarra":50,
     "pais_vasco":75,"la_rioja":33,"ceuta":25,"melilla":25};
+  const BUSCA_TU_DISTRITO=false; // T-579: indicador de «Busca tu distrito» (apagado hasta que el propietario lo encienda)
   const $=id=>document.getElementById(id);
   const normal=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
     .replace(/[^a-z0-9]/g,"");
@@ -964,6 +966,14 @@
       if(community)focus(community.geometry);
     };
     $("search").addEventListener("keydown",e=>{if(e.key==="Enter")search(e.target.value);});
+    // T-579: «Busca tu distrito», apagado por defecto: con la bandera en false no se crea nada ni se pide nada. Lo enciende el propietario.
+    if(BUSCA_TU_DISTRITO){const d=document.createElement("details");d.id="busca-tu-distrito";d.className="control";const s=document.createElement("summary");s.textContent="Busca tu distrito";d.appendChild(s);
+      $("search").closest("label").after(d);
+      d.addEventListener("toggle",()=>{if(!d.open||d.dataset.listo)return;d.dataset.listo="1";const sc=document.createElement("script");sc.src="buscar.js";
+        sc.onload=()=>window.DDDBusca.montar({contenedor:d,base:"../datos/calles/",pedir:u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();}),
+          nombre:k=>getProvinceEntry(provinceFeatures().find(x=>getProvinceEntry(x)?.key===k))?.data.provincia||k,
+          abrir:(k,n)=>{try{history.replaceState(null,"","?t="+k+"&d="+n+"&regla="+S.regla);}catch(e){}abrirEnlace();}});
+        document.head.appendChild(sc);});}
     ["boundaries","labels"].forEach(id=>$(id).onchange=()=>paint());
     document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
       S.panel=b.dataset.panel;document.querySelectorAll("[data-panel]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderDetail();
