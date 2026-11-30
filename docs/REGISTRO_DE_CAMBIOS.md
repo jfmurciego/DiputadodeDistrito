@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.688
+Versión: 1.0.689
 Fecha: 2026-11-30
-Alcance: T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)
+Alcance: T-548 — Inventario de tests clasificados y código sin cita (solo informe)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t531-datos-abiertos-reutilizables.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.687_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t548-inventario-tests-codigo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.688_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.687_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.689 · [2026-11-30 — T-548 — Inventario de tests clasificados y código sin cita (solo informe)](registro/2026-11-30_t548-inventario-tests-codigo.md)
 - 1.0.688 · [2026-11-30 — T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)](registro/2026-11-30_t531-datos-abiertos-reutilizables.md)
 - 1.0.687 · [2026-11-30 — T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11](registro/2026-11-30_claude-t538-medida-viva.md)
 - 1.0.686 · [2026-11-30 — T-339 — `--help` de todos los entrypoints en subproceso limpio](registro/2026-11-30_t339-help-entrypoints.md)
