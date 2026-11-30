@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.684
+Versión: 1.0.718
 Fecha: 2026-11-30
-Alcance: T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior
+Alcance: T-581 — Diseño: año de población y seccionado de los distritos del Congreso de 2026
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_claude-t570-linaje-nac22.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.683_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t581-poblacion-seccionado-2026.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.717_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,40 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.683_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.718 · [2026-11-30 — T-581 — Diseño: año de población y seccionado de los distritos del Congreso de 2026](registro/2026-11-30_t581-poblacion-seccionado-2026.md)
+- 1.0.717 · [2026-11-30 — Operador — Traspaso del Operador (tarde) y lecciones de la sesión](registro/2026-11-30_claude-wonderful-maxwell-6ci3lw-traspaso.md)
+- 1.0.716 · [2026-11-30 — T-585 — Test de gobernanza con la lista aprobada de workflows (limpieza, PR 1 de 4)](registro/2026-11-30_limpieza-workflows-pr1-test-lista.md)
+- 1.0.715 · [2026-11-30 — T-592 — Plan 1.0.88](registro/2026-11-30_planificador-plan-1-0-88.md)
+- 1.0.714 · [2026-11-30 — T-585 — Diseño de la limpieza de los workflows (solo documento)](registro/2026-11-30_docs-t585-limpieza-workflows.md)
+- 1.0.713 · [2026-11-30 — T-584 — Plan 1.0.87](registro/2026-11-30_planificador-plan-1-0-87.md)
+- 1.0.712 · [2026-11-30 — T-573 — Copia durable en R2 del producto territorial completo (herramientas)](registro/2026-11-30_t573-pr1-conservar-estado.md)
+- 1.0.711 · [2026-11-29 — T-556 — P90: los jobs de R2 de la web declaran el entorno `publicacion`](registro/2026-11-29_t556-p90-entorno-publicacion.md)
+- 1.0.710 · [2026-11-30 — T-556 — `limpiar_pruebas` de la P90: `aws s3 ls` sin `--only-show-errors`](registro/2026-11-30_t556-limpiar-pruebas-ls.md)
+- 1.0.709 · [2026-11-30 — T-580 — Plan 1.0.86 y verificación de la cola contra el código](registro/2026-11-30_planificador-plan-1-0-86.md)
+- 1.0.708 · [2026-11-30 — T-579 — «Busca tu distrito» por calle (indicador apagado)](registro/2026-11-30_claude-t-579-busca-tu-distrito.md)
+- 1.0.707 · [2026-11-20 — T-379 — 3c: manifiesto por territorio en el cierre de P00 Campaña y P40 desde la campaña](registro/2026-11-20_t379-3c-publicar.md)
+- 1.0.706 · [2026-11-19 — T-379 — P00 Campaña (PR 3b): registro en ensayo de P10-P30, un solo commit al cierre y P40 con `produccion`](registro/2026-11-19_t379-3b-cierre.md)
+- 1.0.705 · [2026-11-30 — T-576 — El manifiesto de la 00 lleva la elección y el plan del Gestor la filtra](registro/2026-11-30_t576-manifiesto-eleccion.md)
+- 1.0.704 · [2026-11-30 — Operador — Fichas de campaña 1.1.0: noche de las generales y regeneración](registro/2026-11-30_claude-wonderful-maxwell-6ci3lw.md)
+- 1.0.703 · [2026-11-30 — T-553 — main en rojo: P00 Campaña en PENDIENTES del test](registro/2026-11-30_fix-main-rojo-p00-pendientes.md)
+- 1.0.702 · [2026-11-30 — T-553 — Seguridad 4: permisos explícitos por job y test de gobernanza](registro/2026-11-30_t553-permisos-workflows.md)
+- 1.0.701 · [2026-11-30 — T-577 — Cadena local de nac42 y nac43 con el exacto a un hilo y el pulido (informe)](registro/2026-11-30_t577-cadena-local.md)
+- 1.0.700 · [2026-11-19 — T-379 — P00 Campaña (PR 3): botón, cadena de un territorio, cierres y resultado](registro/2026-11-19_t379-p00-campana.md)
+- 1.0.699 · [2026-11-30 — T-572 — El plan del Gestor mira la fecha vigente de cada territorio](registro/2026-11-30_t572-plan-fecha-vigente.md)
+- 1.0.698 · [2026-11-29 — T-562 — Candidato «pulido» de Deslinde (mejora local exacta, D8)](registro/2026-11-29_t562-mejora-local.md)
+- 1.0.697 · [2026-11-30 — T-516 — Guion de lanzar (D-217, bloque 1)](registro/2026-11-30_claude-t516-guion-lanzar.md)
+- 1.0.696 · [2026-11-30 — T-253/T-322 — Tests de estado vivo a fixture congelado (primer grupo del inventario de #1089)](registro/2026-11-30_t253-t322-fixtures-estado-vivo.md)
+- 1.0.695 · [2026-11-30 — T-194b — Datos reales mínimos de Soria en la CI](registro/2026-11-30_t194b-datos-reales-ci.md)
+- 1.0.694 · [2026-11-30 — T-231 — Estado operativo con muchas ejecuciones a la vez](registro/2026-11-30_claude-t231-estado-operativo-carrera.md)
+- 1.0.693 · [2026-11-30 — T-238 — El informe de la 00 lee `publicacion_visor_<run>.json` del lote](registro/2026-11-30_t238-informe-publicacion-lote.md)
+- 1.0.692 · [2026-11-30 — T-533 — La web que sube a R2 lleva `mapa/datos.json` con la dirección de los datos](registro/2026-11-30_t533-web-r2-datos-json.md)
+- 1.0.691 · [2026-11-30 — T-316 — Diseño del fondo de mapa propio servido desde Cloudflare (solo informe)](registro/2026-11-30_t316-fondo-mapa-propio-diseno.md)
+- 1.0.690 · [2026-11-30 — T-578 — Plan 1.0.85](registro/2026-11-30_planificador-plan-1-0-85.md)
+- 1.0.689 · [2026-11-30 — T-548 — Inventario de tests clasificados y código sin cita (solo informe)](registro/2026-11-30_t548-inventario-tests-codigo.md)
+- 1.0.688 · [2026-11-30 — T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)](registro/2026-11-30_t531-datos-abiertos-reutilizables.md)
+- 1.0.687 · [2026-11-30 — T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11](registro/2026-11-30_claude-t538-medida-viva.md)
+- 1.0.686 · [2026-11-30 — T-339 — `--help` de todos los entrypoints en subproceso limpio](registro/2026-11-30_t339-help-entrypoints.md)
+- 1.0.685 · [2026-11-30 — T-491 — A la primera: medición de fallos repetidos](registro/2026-11-30_t491-a-la-primera.md)
 - 1.0.684 · [2026-11-29 — T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior](registro/2026-11-29_claude-t570-linaje-nac22.md)
 - 1.0.683 · [2026-11-29 — T-482 — Diseño de «Busca tu distrito» por calle](registro/2026-11-29_claude-t-482-busca-distrito.md)
 - 1.0.682 · [2026-11-29 — Operador — Borrador de la ficha de campaña de la noche de las generales](registro/2026-11-29_operador-ficha-noche-generales.md)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+import time
 import unittest
 import unittest.mock
 from datetime import datetime, timezone
@@ -259,3 +260,68 @@ class NombreV5(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def paso(nombre, ini, fin):
+    return {"name": nombre, "started_at": ini, "completed_at": fin}
+
+
+class MotorPorTerritorio(unittest.TestCase):
+    """T-538: porcentaje de motor por territorio, con valores literales."""
+
+    JOBS_P20 = [{"id": 5, "name": "P24 Formación inicial de distritos", "started_at": "2026-11-29T10:00:00Z",
+                 "completed_at": "2026-11-29T10:50:00Z",
+                 "steps": [paso("Preparar entorno reproducible con caché compartida", "2026-11-29T10:00:00Z", "2026-11-29T10:30:00Z"),
+                           paso("Ejecutar módulo", "2026-11-29T10:30:00Z", "2026-11-29T10:31:00Z"),
+                           paso("Publicar final del log de la etapa", "2026-11-29T10:31:00Z", "2026-11-29T10:50:00Z")]}]
+
+    def test_desglose_de_pasos(self):
+        self.assertEqual(mp.desglose_de_jobs(self.JOBS_P20), [50.0, 1.0, 30.0])
+
+    def test_pct_motor_por_territorio_identificado_por_nombre_no_por_orden(self):
+        runs = [run(21, "2026-11-29T10:00:00Z", "2026-11-29T10:50:00Z", "success", titulo="x", path=".github/workflows/p20-distritos.yml"),
+                run(20, "2026-11-29T09:00:00Z", "2026-11-29T09:50:00Z", "success", titulo="y", path=".github/workflows/p20-distritos.yml")]
+        terr = {"21": "congreso_huesca", "20": "congreso_teruel"}  # el orden de los ids no es el de los territorios
+        r = mp.calcular_motor(runs, terr, {"21": [50.0, 1.0, 30.0], "20": [40.0, 4.0, 10.0]})
+        por = {f["territorio"]: f for f in r["por_territorio"]}
+        self.assertEqual((por["congreso_huesca"]["pct_motor"], por["congreso_huesca"]["pct_entorno"]), (2.0, 60.0))
+        self.assertEqual(por["congreso_teruel"]["pct_motor"], 10.0)
+        self.assertEqual(r["pct_motor_mediano"], 6.0)
+
+    def test_run_sin_territorio_o_sin_desglose_se_cuenta_no_se_inventa(self):
+        runs = [run(1, "2026-11-29T10:00:00Z", "2026-11-29T10:50:00Z", "success"),
+                run(2, "2026-11-29T10:00:00Z", "2026-11-29T10:50:00Z", "success")]
+        r = mp.calcular_motor(runs, {"2": "a"}, {})
+        self.assertEqual((r["runs_sin_territorio"], r["runs_sin_desglose"], r["por_territorio"]), (1, 1, []))
+
+    def api(self, runs):
+        return ApiFalsa(runs, [], {"21": self.JOBS_P20})
+
+    def test_generar_incluye_motor_y_cachea_el_desglose(self):
+        runs = [run(21, "2026-11-29T10:00:00Z", "2026-11-29T10:50:00Z", "success", titulo="P00 Campaña · congreso_huesca · Reutilizar",
+                    path=".github/workflows/p20-distritos.yml", event="workflow_dispatch")]
+        ahora = datetime(2026, 11, 30, tzinfo=timezone.utc)
+        r = mp.generar(self.api(runs), ROOT / "tests", 5, 0, 10, ahora=ahora)
+        self.assertEqual(r["motor_por_territorio"]["por_territorio"][0]["pct_motor"], 2.0)
+        self.assertTrue(r["completo"])
+        self.assertEqual(r["cache"]["desglose_por_run"], {"21": [50.0, 1.0, 30.0]})
+
+    def test_presupuesto_agotado_guarda_lo_hecho_y_marca_incompleto(self):
+        runs = [run(21, "2026-11-29T10:00:00Z", "2026-11-29T10:50:00Z", "success", titulo="P00 Campaña · congreso_huesca · Reutilizar",
+                    path=".github/workflows/p20-distritos.yml", event="workflow_dispatch")]
+        api = self.api(runs)
+        r = mp.generar(api, ROOT / "tests", 5, 0, 10, ahora=datetime(2026, 11, 30, tzinfo=timezone.utc), limite=time.monotonic() - 1)
+        self.assertFalse(r["completo"])
+        self.assertEqual(r["runs_tuberia_sin_desglose"], 1)
+        self.assertFalse([x for x in api.llamadas if x.endswith("/jobs")])
+        # la siguiente pasada, con la caché y presupuesto, termina
+        r2 = mp.generar(self.api(runs), ROOT / "tests", 5, 0, 10, ahora=datetime(2026, 11, 30, tzinfo=timezone.utc), previo=r)
+        self.assertTrue(r2["completo"])
+
+    def test_runs_omitidos_no_consultan_jobs(self):
+        runs = [run(i, "2026-11-29T10:00:00Z", "2026-11-29T10:00:01Z", "skipped", titulo="x", path=".github/workflows/auto-merge.yml")
+                for i in range(1, 6)]
+        api = ApiFalsa(runs)
+        r = mp.generar(api, ROOT / "tests", 5, 0, 100, ahora=datetime(2026, 11, 30, tzinfo=timezone.utc))
+        self.assertFalse([x for x in api.llamadas if x.endswith("/jobs")])
+        self.assertEqual(r["minutos_actions"]["total"], 0.0)

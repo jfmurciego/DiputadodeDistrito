@@ -1,8 +1,12 @@
 """Sube la web (sin los datos) al bucket público del sitio en R2 y reescribe su índice (T-430, D-193/D-194, paso 2 de REDISENO_R2 §9).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-22 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.0.0_20261130.py
+CAMBIOS 1.1.0 (T-533, F-2 de T-509): `mapa/datos.json` de lo que sube a R2 ya no va vacío. El del repo sigue en `{"actual": ""}` (Pages sirve los datos
+  por ruta relativa); al bucket va `{"actual": <índice de datos>}`, por defecto `https://datos.diputadodedistrito.es/web/actual/actual.json`
+  (la que escribe `publicar_datos_web.py`), o la de `DATOS_WEB_ACTUAL` / `--datos-actual`. Una dirección que el visor no aceptaría
+  (misma regla que `explorar.js`) aborta antes de subir nada. El índice `_sitio/actual.json` lleva el sha256 de lo subido.
 MOTIVO: D-193: la web se sirve desde R2 (bucket `ddd-web-sitio`), no desde GitHub Pages; los datos ya van a `ddd-web-datos` (#957).
   Mientras dure el ensayo, P40 sube a los dos sitios (Pages y R2) a la vez.
 QUÉ HACE: del sitio candidato que ya monta P40 toma TODO salvo los árboles de datos (`datos/`, `data/`, `mapa/datos/`, `v2/datos/`, que
@@ -23,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -32,6 +37,8 @@ from herramientas.publicar_datos_web import ARBOLES_COMUNES, R2, DatosWebError, 
 
 INDICE = "_sitio/actual.json"
 CACHE = "public, max-age=60"
+DATOS_ACTUAL = "https://datos.diputadodedistrito.es/web/actual/actual.json"
+FICHERO_DATOS_ACTUAL = "mapa/datos.json"
 TOPE_BORRAR_FICHEROS = 50
 TOPE_BORRAR_PCT = 10
 TOPE_BORRAR_MINIMO = 5
@@ -52,7 +59,15 @@ def clave_valida(ruta: str) -> bool:
             and not es_dato(ruta) and not ruta.startswith("_sitio/"))
 
 
-def plan(sitio: Path) -> dict[str, tuple[str, Path]]:
+def valida_datos_actual(url: str) -> str:
+    """Misma regla que `mapa/explorar.js` (leerDatosActual): https, host, ruta sin «?» ni «#», acabada en actual.json."""
+    if not re.fullmatch(r"https://[a-z0-9.-]+/[^?#\s]*actual\.json", url or ""):
+        raise DatosWebError(f"DATOS_ACTUAL_NO_VALIDA: {url!r}; el visor en R2 no encontraría sus datos")
+    return url
+
+
+def plan(sitio: Path, datos_actual: str = "", tmp: Path | None = None) -> dict[str, tuple[str, Path]]:
+    """Ruta -> (sha256, origen). `mapa/datos.json` se sustituye por el de R2 (T-533) en un fichero de `tmp`; el del sitio no se toca."""
     if not (sitio / "index.html").is_file():
         raise DatosWebError("SITIO_SIN_PORTADA: el sitio candidato no tiene index.html en la raíz; no se publica ni se borra nada")
     out = {}
@@ -63,6 +78,10 @@ def plan(sitio: Path) -> dict[str, tuple[str, Path]]:
                 if not clave_valida(ruta):
                     raise DatosWebError(f"RUTA_NO_VALIDA: {ruta!r}")
                 out[ruta] = (sha256(p.read_bytes()), p)
+    if tmp is not None:
+        f = tmp / "datos.json"
+        f.write_bytes((json.dumps({"actual": valida_datos_actual(datos_actual or DATOS_ACTUAL)}) + "\n").encode("utf-8"))
+        out[FICHERO_DATOS_ACTUAL] = (sha256(f.read_bytes()), f)
     return out
 
 
@@ -87,8 +106,14 @@ class R2Sitio(R2):
             raise DatosWebError(f"R2_ESCRITURA: {clave}: {r.stderr.strip()[:300]}")
 
 
-def publicar(sitio: Path, r2, p40_run: str = "", simular: bool = False, ahora: str = "", permitir_borrado: bool = False) -> dict:
-    locales = plan(sitio)
+def publicar(sitio: Path, r2, p40_run: str = "", simular: bool = False, ahora: str = "", permitir_borrado: bool = False,
+             datos_actual: str = "") -> dict:
+    with tempfile.TemporaryDirectory() as tmp:
+        return _publicar(sitio, r2, p40_run, simular, ahora, permitir_borrado, datos_actual, Path(tmp))
+
+
+def _publicar(sitio, r2, p40_run, simular, ahora, permitir_borrado, datos_actual, tmp) -> dict:
+    locales = plan(sitio, datos_actual, tmp)
     nuevo = {"version_formato": 1, "publicado": ahora or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "p40_run": p40_run,
              "ficheros": {r: h for r, (h, _) in locales.items()}}
     previo_b = r2.leer(INDICE)
@@ -125,6 +150,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sitio", type=Path, required=True)
     ap.add_argument("--bucket", default=os.environ.get("R2_SITIO_BUCKET", ""))
     ap.add_argument("--p40-run", default=os.environ.get("GITHUB_RUN_ID", ""))
+    ap.add_argument("--datos-actual", default=os.environ.get("DATOS_WEB_ACTUAL", ""), help="dirección del índice de datos para mapa/datos.json")
     ap.add_argument("--simular", action="store_true")
     ap.add_argument("--permitir-borrado", action="store_true", help="anula el tope de borrado (solo a mano, con permiso)")
     a = ap.parse_args(argv)
@@ -136,7 +162,7 @@ def main(argv=None) -> int:
         print(f"::error::BUCKET_AJENO: R2_SITIO_BUCKET ({a.bucket}) es el bucket de trabajo o el de datos; no se toca")
         return 1
     try:
-        publicar(a.sitio, R2Sitio(a.bucket), a.p40_run, a.simular, permitir_borrado=a.permitir_borrado)
+        publicar(a.sitio, R2Sitio(a.bucket), a.p40_run, a.simular, permitir_borrado=a.permitir_borrado, datos_actual=a.datos_actual)
     except DatosWebError as exc:
         print(f"::error::{exc}")
         return 1

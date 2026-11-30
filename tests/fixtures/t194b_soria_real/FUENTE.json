@@ -1,0 +1,28 @@
+{
+  "schema": "ddd.fixture-datos-reales/1.0",
+  "tarea": "T-194b",
+  "territorio": "congreso350_soria (Soria, Congreso, K=2)",
+  "descripcion": "Entrada mínima real de M04 (sin geometrías): secciones con población y grafo de adyacencias M03, más un plan real de K=2.",
+  "fuentes_oficiales": {
+    "seccionado_2023.zip": {
+      "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2023.zip",
+      "sha256": "7a15e700a4592d793230441cfcb4b72e40979998aef019ca644389271886bf1f",
+      "licencia": "CC BY 4.0 (orchestracion/fuentes_r2.json)"
+    },
+    "65034.csv.zip": {
+      "origen_url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",
+      "sha256": "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3",
+      "nota": "Población por sección, año 2023 (POP_2023); fuente con licencia sin acreditar en el inventario"
+    }
+  },
+  "como_se_generó": "python herramientas/bateria_motor.py entradas --desde-fuente congreso350_soria (M01-M03 con territorios/congreso350_soria/config/congreso350_soria_2025.yaml); de M01 se conservan CUSEC, CUMUN, CPRO, NMUN y POP_2023; de M03 nodos y aristas ordenados (u<v). Sin geometrías.",
+  "plan": {
+    "fichero": "plan_k2_run_42601453125.csv",
+    "origen": "datos/composicion/runs/congreso350_soria_42601453125.csv (composición M06 del run de Actions 42601453125, copia exacta)"
+  },
+  "sha256_ficheros": {
+    "secciones.csv": "e9e12dffd722090e88e3d8641a9ad21f88cd9ee3452a103e47eac74460690a5c",
+    "grafo.json": "f043ec6ceaa61cf040e222e0563a59347af13344c51d74cd13aa0b31ca462e99",
+    "plan_k2_run_42601453125.csv": "63ec5c906bd9e8fa3241d367c570124392ac1db04d88ab306452e724918f1a4d"
+  }
+}

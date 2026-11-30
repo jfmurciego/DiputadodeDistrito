@@ -1,8 +1,10 @@
 """Entorno de pruebas de la web: una carpeta por rama en el bucket de pruebas de R2 y su limpieza (T-430, D-193/D-194, paso 3a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/pruebas_web_r2_v1.0.0_20261130.py
+CAMBIOS: T-556: `aws s3 ls` no admite `--only-show-errors` (falla con «Unknown options», exit 1 y rompía `limpiar_pruebas` de la P90);
+  `_aws` solo se lo añade a `sync`, `cp`, `rm`, `mv`.
 MOTIVO: D-193/D-194: ver cada cambio de la web antes de publicarlo, en `https://pruebas.diputadodedistrito.es/<rama>/`.
 QUÉ HACE:
   montar  — copia `visor/v4/` (sin lo de `NO_PUBLICAR.txt`) como raíz y `visor/v2/vendor/` y `visor/v2/galeria/` (que Explorar usa con
@@ -80,8 +82,12 @@ def _endpoint() -> str:
     return f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
 
 
+SIN_SOLO_ERRORES = {"ls"}  # `aws s3 ls` no admite --only-show-errors (T-556)
+
+
 def _aws(args: list[str], ejecutar=subprocess.run):
-    r = ejecutar(["aws", "s3", *args, "--endpoint-url", _endpoint(), "--only-show-errors"], capture_output=True, text=True)
+    extra = [] if args[0] in SIN_SOLO_ERRORES else ["--only-show-errors"]
+    r = ejecutar(["aws", "s3", *args, "--endpoint-url", _endpoint(), *extra], capture_output=True, text=True)
     if r.returncode != 0:
         raise PruebasError(f"R2: {' '.join(args[:2])}: {r.stderr.strip()[:300]}")
     return r.stdout

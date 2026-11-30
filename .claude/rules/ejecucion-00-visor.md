@@ -17,6 +17,9 @@ paths:
   2. `preparacion-legislatura-vigente.yml` `prepare_one` del territorio;
   3. 00 en «Reutilizar progreso existente» (hace 03/04).
 - Los artefactos de Actions caducan; un producto viejo puede ser válido en el catálogo y no descargable.
+  Reutilizar un mapa exige su artefacto vivo (14 días) o la copia durable que lee `localizar_artefacto_durable`, y la incorporación de
+  resultados lo baja de Actions con el run de origen. Antes de planear nada sobre mapas existentes, mira `caducidad_original` en
+  `orchestracion/archivo_r2.json` (el 29/30-11 caducaron los de las 52 provincias la noche electoral).
 - «Reutilizar» no ejecuta 02/04 ni archivo R2 y re-registra receipts de runs fallidos: para 04+R2 usa «Generar desde fuente»; verifica 04 y R2 antes de publicar. Restaura el último checkpoint REGISTRADO: si el run bueno no llegó a registrar (fallo de push), toma uno
   anterior (Murcia volvió al M03 en 3035, `CHECKPOINT_RUN_ID` en el log del paso M04). Mira ese valor antes de concluir.
 - La 00 encadena sola par (`prepare_one`) y otra 00 como github-actions[bot] si la 04 se salta por falta de par;
