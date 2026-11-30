@@ -6,8 +6,10 @@
 - Cambio (P90 1.5.5, copia de la 1.5.4 en `legacy/workflows/p90-automatico_v1.5.4_20261126.yml`): `environment: publicacion` en esos tres
   jobs, nada más (sin mover pasos ni cambiar condiciones, permisos, concurrencia o secretos).
 - Pruebas: `tests/test_t556_p90_entorno_publicacion.py` (todo job de P90 que nombra R2_SITIO_*/R2_WEB_* declara `publicacion` y son esos
-  tres; deshecho T-556 con `tests/_t556.py`, P90 es igual a la 1.5.4 con sha256; controles negativos). `test_t379_2a` encadena `_t556.deshacer`
+  tres; deshecho T-556 con `tests/_t556.py`, P90 es igual a la 1.5.4 congelada en `tests/fixtures/t556_workflows/` con sha256; controles negativos). `test_t379_2a` encadena `_t556.deshacer`
   para comparar con la 1.4.0 congelada. Tests de workflows de P90 en verde en local.
-- Riesgos: `pruebas_web` corre en las PR. Si el entorno `publicacion` se limita a `main` o pide revisores (lo que piden D-146 y
-  `docs/PUBLICACION_ZENODO.md`), ese job fallará o esperará en cada PR de una rama del repositorio (no entra en `pruebas`). Cada ejecución de
-  los tres jobs deja un despliegue en el entorno.
+- Riesgos: `pruebas_web` corre en las PR y `publicacion` ya está limitado: en la PR #1072 el job falla con «Branch "refs/pull/1072/merge" is
+  not allowed to deploy to publicacion due to environment protection rules». Con este cambio, `pruebas_web` sale en rojo en cada PR de una rama
+  del repositorio que toque `visor/v4/` o no (no entra en `pruebas`, no bloquea la fusión). Decisión pendiente del propietario: quitar el
+  entorno de `pruebas_web` (sus claves son R2_PRUEBAS_*; los buckets de web/sitio solo sirven para rechazar choques) o abrir el entorno a las
+  PR (debilita la protección de R2_SITIO_*). Cada ejecución de los tres jobs deja un despliegue en el entorno.

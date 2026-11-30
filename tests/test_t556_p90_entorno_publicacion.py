@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO
 
 (1) Todo job de P90 cuyo YAML nombra R2_SITIO_* o R2_WEB_* declara `environment: publicacion` (los secretos de un entorno solo llegan a los
     jobs que lo declaran, T-510), y son exactamente `publicar_web`, `pruebas_web` y `limpiar_pruebas`. (2) Ningún otro cambio: deshecho T-556
-    (`tests/_t556.py`), P90 es IGUAL a la 1.5.4 de `legacy/workflows/` (sha256 abajo). Cada comprobación lleva su control negativo.
+    (`tests/_t556.py`), P90 es IGUAL a la 1.5.4 congelada en `tests/fixtures/t556_workflows/` (sha256 abajo). Cada comprobación lleva su control negativo.
 """
 import hashlib
 import re
@@ -18,7 +18,7 @@ from tests._uses_sin_version import cargar
 
 ROOT = Path(__file__).resolve().parents[1]
 P90 = ROOT / ".github" / "workflows" / "p90-automatico.yml"
-ANTERIOR = ROOT / "legacy" / "workflows" / "p90-automatico_v1.5.4_20261126.yml"
+ANTERIOR = ROOT / "tests" / "fixtures" / "t556_workflows" / "p90-automatico_1.5.4.yml"  # copia de legacy/: la imagen de la CI no lo lleva
 SHA_ANTERIOR = "88a597d4f76c72380f21ef706acb6f60a1acc009fa5e91cfb0284146e43d9212"
 CLAVES_WEB = re.compile(r"\bR2_(SITIO|WEB)_")
 
