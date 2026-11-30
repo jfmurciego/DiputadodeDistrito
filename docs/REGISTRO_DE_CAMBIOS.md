@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.686
+Versión: 1.0.687
 Fecha: 2026-11-30
-Alcance: T-339 — `--help` de todos los entrypoints en subproceso limpio
+Alcance: T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t339-help-entrypoints.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.685_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_claude-t538-medida-viva.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.686_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.685_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.687 · [2026-11-30 — T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11](registro/2026-11-30_claude-t538-medida-viva.md)
 - 1.0.686 · [2026-11-30 — T-339 — `--help` de todos los entrypoints en subproceso limpio](registro/2026-11-30_t339-help-entrypoints.md)
 - 1.0.685 · [2026-11-30 — T-491 — A la primera: medición de fallos repetidos](registro/2026-11-30_t491-a-la-primera.md)
 - 1.0.684 · [2026-11-29 — T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior](registro/2026-11-29_claude-t570-linaje-nac22.md)
