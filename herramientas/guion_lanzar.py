@@ -8,7 +8,7 @@ NOMBRE DE VERSIÓN: Guion de lanzar
 FECHA: 2026-11-30
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+CAMBIOS: 1.0.0: fichero nuevo (la revisión de la #1097 se corrige antes de fusionar: `--ahora` vetado con `--enviar`; la frase de una ficha con fases debe nombrar la fase y acota el alcance; lista blanca de estados vigentes; booleanos y `required` validados, `cadena_electoral` y `lanzado_por_eleccion` en false salvo petición explícita).
 MOTIVO: las comprobaciones previas de `lanzar-00` y `lanzar-campana` (ficha vigente, territorio dentro de la ficha, frase del
   propietario) las hace una máquina y no la prosa (informe T-509, apartado 4, fila T-516).
 QUÉ HACE: lee `docs/autorizaciones/AAAA-MM-DD_<campaña>.md`, comprueba y compone el `gh api -X POST …/dispatches`.
@@ -41,7 +41,7 @@ REPO = "jfmurciego/DiputadodeDistrito"
 TZ = ZoneInfo("Europe/Madrid")
 WORKFLOWS = {"00": "ejecucion-completa-proyecto.yml", "gestor": "gestor-campanas.yml"}
 CATALOGO = "configuracion/catalogo_territorios_espana_2025.yaml"
-ESTADOS_CERRADOS = ("CADUCADA", "PARADA", "COMPLETADA")
+ESTADOS_VIGENTES = ("BORRADOR", "EN_CURSO")
 OPCIONES_MODO_00 = ("Reutilizar progreso existente", "Generar desde fuente territorial acreditada", "Ejecutar desde el principio")
 
 CADUCADA_O_FUERA = 2
@@ -103,9 +103,11 @@ def _campo(texto: str, etiqueta: str) -> str | None:
 
 
 def comprobar_vigencia(texto: str, ahora: dt.datetime) -> None:
-    cierre = re.search(r"^Estado:\s*`([A-Z_]+)`", texto, re.M)
-    if cierre and cierre.group(1) in ESTADOS_CERRADOS:
-        raise Salida(CADUCADA_O_FUERA, f"ficha cerrada: Estado `{cierre.group(1)}`")
+    estados = re.findall(r"^Estado:\s*`([A-Z_]+)`", texto, re.M)
+    if not estados:
+        raise Salida(CADUCADA_O_FUERA, "la ficha no declara «Estado: `…`» (no se sabe si está vigente)")
+    if estados[-1] not in ESTADOS_VIGENTES:
+        raise Salida(CADUCADA_O_FUERA, f"ficha no vigente: Estado `{estados[-1]}` (vigentes: {', '.join(ESTADOS_VIGENTES)})")
     cad = _campo(texto, "Caducidad")
     if cad is None:
         raise Salida(CADUCADA_O_FUERA, "la ficha no tiene línea «Caducidad»")
@@ -122,8 +124,8 @@ def comprobar_vigencia(texto: str, ahora: dt.datetime) -> None:
         raise Salida(CADUCADA_O_FUERA, f"ficha caducada el {limite:%Y-%m-%d %H:%M} (Europe/Madrid)")
 
 
-def alcance(texto: str) -> set[str]:
-    """Territorios que la ficha permite lanzar."""
+def analizar(texto: str) -> tuple[set[str], dict[str, set[str]]]:
+    """(territorios que la ficha permite lanzar, territorios de cada fase con la clave normalizada «prueba», «ola 1»…)."""
     lim_ini = texto.find("## Límites")
     if lim_ini < 0:
         raise Salida(CADUCADA_O_FUERA, "la ficha no tiene sección «Límites»")
@@ -138,6 +140,7 @@ def alcance(texto: str) -> set[str]:
     if any("el resto" in ln.lower() for ln in eleccion.splitlines() if re.match(r"\s+\d+\.", ln)):
         universo |= {f"nac{n:02d}" for n in range(1, 53)}
     fuera: set[str] = set()
+    fuera_fase: dict[str, set[str]] = {}
     for frase in re.split(r"(?<=\.)\s+", eleccion):
         if "FUERA" in frase:
             fuera |= _ids(frase)
@@ -147,7 +150,34 @@ def alcance(texto: str) -> set[str]:
         if m:
             ids &= fases.get(next((k for k in fases if k.startswith(f"ola {m.group(1)}")), ""), set())
         fuera |= ids
-    return universo - fuera
+    resto = {f"nac{n:02d}" for n in range(1, 53)}
+    resueltas: dict[str, set[str]] = {}
+    for k, ids in fases.items():
+        clave = re.sub(r"\s*\(.*?\)", "", k).strip()
+        if not ids and "ola" in clave:  # «el resto de los publicados»
+            ids = resto - set().union(*(v for kk, v in fases.items() if kk != k))
+        resueltas[clave] = ids - fuera - fuera_fase.get(clave, set())
+    return universo - fuera, resueltas
+
+
+def alcance(texto: str) -> set[str]:
+    """Territorios que la ficha permite lanzar."""
+    return analizar(texto)[0]
+
+
+def alcance_de_la_frase(texto: str, territorios: list[str]) -> None:
+    """Si la ficha exige que la frase nombre la fase, la frase acota el alcance a esa fase; si no se deduce, falla cerrado."""
+    _, fases = analizar(texto)
+    if not any(k == "prueba" or k.startswith("ola ") for k in fases):
+        return  # la ficha no divide la campaña en fases que la frase deba nombrar
+    frase = (_campo(texto, "Frase literal del propietario") or "").lower()
+    nombradas = [k for k in fases if re.search(rf"(?<!\w){re.escape(k).replace(r'\ ', r'\s*')}(?!\d|\w)", frase)]
+    if not nombradas:
+        raise Salida(SIN_FRASE, "la frase del propietario no nombra la fase (prueba, ola 1, ola 2, ola 3)")
+    permitidos = set().union(*(fases[k] for k in nombradas))
+    fuera = sorted(t for t in territorios if t not in permitidos)
+    if fuera:
+        raise Salida(CADUCADA_O_FUERA, f"fuera de la fase que nombra la frase ({', '.join(nombradas)}): {', '.join(fuera)}")
 
 
 def comprobar_frase(texto: str, campana: str) -> None:
@@ -161,10 +191,9 @@ def comprobar_frase(texto: str, campana: str) -> None:
 
 # ---------------------------------------------------------------- composición
 
-def _opciones(workflow: str) -> dict[str, list[str]]:
+def _esquema(workflow: str) -> dict[str, dict]:
     d = yaml.safe_load((RAIZ / ".github" / "workflows" / workflow).read_text(encoding="utf-8"))
-    ins = (d.get(True) or d.get("on"))["workflow_dispatch"]["inputs"]
-    return {k: v["options"] for k, v in ins.items() if v.get("options")} | {"_todos": list(ins)}
+    return (d.get(True) or d.get("on"))["workflow_dispatch"]["inputs"]
 
 
 def _catalogo() -> dict[str, dict]:
@@ -215,6 +244,8 @@ def inputs_00(texto: str, territorio: str, filas: dict[str, dict]) -> dict[str, 
     if kv.get("publish_result", "false") != "false":
         raise Salida(CADUCADA_O_FUERA, "la ficha pide publish_result distinto de false")
     kv["publish_result"] = "false"
+    for k in ("cadena_electoral", "lanzado_por_eleccion"):
+        kv.setdefault(k, "false")
     kv["territory_id"] = filas[territorio]["name"]
     return kv
 
@@ -234,13 +265,24 @@ def inputs_gestor(texto: str, territorios: list[str], filas: dict[str, dict], pl
     return kv
 
 
-def validar_inputs(workflow: str, kv: dict[str, str]) -> None:
-    op = _opciones(workflow)
+def validar_inputs(workflow: str, kv: dict[str, str], explicitos: frozenset[str] = frozenset()) -> None:
+    """Inputs que existen, opciones y booleanos válidos, `required` sin valor por defecto presentes, y las cadenas en false
+    salvo que la ficha pida otra cosa de forma explícita (`explicitos`)."""
+    esq = _esquema(workflow)
     for k, v in kv.items():
-        if k not in op["_todos"]:
+        if k not in esq:
             raise Salida(CADUCADA_O_FUERA, f"`{k}` no es un input de {workflow}")
-        if k in op and v not in op[k]:
+        spec = esq[k]
+        if spec.get("options") and v not in spec["options"]:
             raise Salida(CADUCADA_O_FUERA, f"`{k}={v}` no es una opción de {workflow}")
+        if spec.get("type") == "boolean" and v not in ("true", "false"):
+            raise Salida(CADUCADA_O_FUERA, f"`{k}={v}` no es un booleano (true/false)")
+    for k, spec in esq.items():
+        if spec.get("required") and spec.get("default") is None and k not in kv:
+            raise Salida(CADUCADA_O_FUERA, f"falta el input obligatorio `{k}` de {workflow}")
+    for k in ("cadena_electoral", "lanzado_por_eleccion"):
+        if k in esq and kv.get(k) != "false" and k not in explicitos:
+            raise Salida(CADUCADA_O_FUERA, f"`{k}` debe ir en false salvo que la ficha lo pida de forma explícita")
 
 
 def comando(workflow: str, kv: dict[str, str]) -> list[str]:
@@ -284,9 +326,12 @@ def componer(ficha: Path, wf: str, territorios: list[str], ahora: dt.datetime, p
         kv = inputs_00(texto, territorios[0], filas)
     else:
         kv = inputs_gestor(texto, territorios, filas, plan_seco)
-    validar_inputs(WORKFLOWS[wf], kv)
+    explicitos = frozenset(k for k, v in kv.items() if k in ("cadena_electoral", "lanzado_por_eleccion") and v == "true"
+                           and re.search(rf"`{k}=true`", texto))
+    validar_inputs(WORKFLOWS[wf], kv, explicitos)
     if not (wf == "gestor" and plan_seco):
         comprobar_frase(texto, campana)
+        alcance_de_la_frase(texto, territorios)
     return comando(WORKFLOWS[wf], kv)
 
 
@@ -301,6 +346,8 @@ def main(argv: list[str] | None = None, enviar_fn=None, ahora: dt.datetime | Non
     a = p.parse_args(argv)
     if a.plan_seco and a.workflow != "gestor":
         p.error("--plan-seco solo vale con --workflow gestor")
+    if a.enviar and a.ahora:
+        p.error("--ahora solo vale para pruebas: no se combina con --enviar")
     if ahora is None:
         ahora = dt.datetime.fromisoformat(a.ahora).replace(tzinfo=TZ) if a.ahora else dt.datetime.now(TZ)
     try:

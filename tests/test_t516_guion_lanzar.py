@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -200,6 +201,91 @@ class Comando(unittest.TestCase):
         f = Path(self.d.name) / "2026-11-29_noche-generales.md"
         f.write_text(t, encoding="utf-8")
         self.assertEqual(cli(f, "--workflow", "00", "--territorio", "nac42").returncode, 2)
+
+
+class Revision1097(unittest.TestCase):
+    """Fallos que halló el revisor en la #1097."""
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.addCleanup(self.d.cleanup)
+        self.dir = Path(self.d.name)
+
+    def regen(self, frase: str) -> Path:
+        return con_frase(REGEN, self.dir / REGEN.name, frase)
+
+    def test_1_ahora_con_enviar_sale_64_y_no_envia(self):
+        f = con_frase(NOCHE, self.dir / NOCHE.name, "«Autorizo 2026-11-29_noche-generales (gasto semanal 20 %).»")
+        r = cli(f, "--workflow", "00", "--territorio", "nac42", "--enviar")  # cli() ya añade --ahora
+        self.assertEqual(r.returncode, 64, r.stderr)
+        self.assertEqual(r.stdout, "")
+
+    def test_2_la_frase_debe_nombrar_la_fase(self):
+        f = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo.»")
+        r = cli(f, "--workflow", "00", "--territorio", "nac43")
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertEqual(r.stdout, "")
+
+    def test_2_la_frase_acota_el_alcance_a_su_fase(self):
+        prueba = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, prueba.»")
+        self.assertEqual(cli(prueba, "--workflow", "00", "--territorio", "nac43").returncode, 0)
+        self.assertEqual(cli(prueba, "--workflow", "00", "--territorio", "nac26").returncode, 2)  # ola 1
+        self.assertEqual(cli(prueba, "--workflow", "00", "--territorio", "nac22").returncode, 2)  # ola 2
+        ola2 = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, ola 2.»")
+        self.assertEqual(cli(ola2, "--workflow", "00", "--territorio", "nac22").returncode, 0)
+        self.assertEqual(cli(ola2, "--workflow", "00", "--territorio", "nac43").returncode, 2)
+        ola3 = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, ola 3.»")
+        self.assertEqual(cli(ola3, "--workflow", "00", "--territorio", "nac05").returncode, 0)  # del resto
+        self.assertEqual(cli(ola3, "--workflow", "00", "--territorio", "nac26").returncode, 2)
+        self.assertEqual(cli(ola3, "--workflow", "00", "--territorio", "nac48").returncode, 2)  # FUERA
+
+    def test_2_ola_1_no_se_confunde_con_ola_10_ni_acepta_nac12(self):
+        ola1 = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, ola 1.»")
+        self.assertEqual(cli(ola1, "--workflow", "00", "--territorio", "nac26").returncode, 0)
+        self.assertEqual(cli(ola1, "--workflow", "00", "--territorio", "nac12").returncode, 2)  # FUERA en la ola 1
+
+    def test_3_solo_los_estados_vigentes_valen(self):
+        for estado in ("COMPLETADA", "PARADA", "CADUCADA", "ARCHIVADA"):
+            f = self.dir / NOCHE.name
+            f.write_text(NOCHE.read_text(encoding="utf-8").replace("Estado: `BORRADOR`", f"Estado: `{estado}`"), encoding="utf-8")
+            self.assertEqual(cli(f, "--workflow", "00", "--territorio", "nac42").returncode, 2, estado)
+        f = self.dir / NOCHE.name
+        f.write_text(NOCHE.read_text(encoding="utf-8").replace("Estado: `BORRADOR`", "Estado: borrador"), encoding="utf-8")
+        self.assertEqual(cli(f, "--workflow", "00", "--territorio", "nac42").returncode, 2)  # sin «Estado: `…`»
+        f.write_text(NOCHE.read_text(encoding="utf-8").replace("Estado: `BORRADOR`", "Estado: `EN_CURSO`"), encoding="utf-8")
+        self.assertEqual(cli(f, "--workflow", "00", "--territorio", "nac42").returncode, 3)  # vigente, sin frase
+
+    def test_4_las_cadenas_van_en_false_salvo_peticion_explicita(self):
+        f = con_frase(NOCHE, self.dir / NOCHE.name, "«Autorizo 2026-11-29_noche-generales (gasto semanal 20 %).»")
+        r = cli(f, "--workflow", "00", "--territorio", "nac42")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("inputs[cadena_electoral]=false", r.stdout)
+        # la regeneración no los menciona: salen en false igualmente
+        g = self.regen("«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, prueba.»")
+        out = cli(g, "--workflow", "00", "--territorio", "nac43").stdout
+        self.assertIn("inputs[cadena_electoral]=false", out)
+        self.assertIn("inputs[lanzado_por_eleccion]=false", out)
+
+    def test_4_validar_inputs_rechaza_booleano_malo_cadena_en_true_y_required_ausente(self):
+        v = guion_lanzar.validar_inputs
+        base = {"territory_id": "Congreso Soria", "publish_result": "false", "cadena_electoral": "false",
+                "lanzado_por_eleccion": "false"}
+        v("ejecucion-completa-proyecto.yml", base)
+        with self.assertRaises(guion_lanzar.Salida):
+            v("ejecucion-completa-proyecto.yml", base | {"publish_result": "no"})
+        with self.assertRaises(guion_lanzar.Salida):
+            v("ejecucion-completa-proyecto.yml", base | {"cadena_electoral": "true"})
+        with self.assertRaises(guion_lanzar.Salida):
+            v("ejecucion-completa-proyecto.yml", base | {"lanzado_por_eleccion": "true"})
+        v("ejecucion-completa-proyecto.yml", base | {"cadena_electoral": "true"}, frozenset({"cadena_electoral"}))
+        sin_territorio = {k: x for k, x in base.items() if k != "territory_id"}
+        v("ejecucion-completa-proyecto.yml", sin_territorio)  # tiene valor por defecto: vale
+        # un input obligatorio sin valor por defecto debe venir (formulario simulado: ninguno de los reales lo carece)
+        falso = {"territory_id": {"required": True, "type": "string"}, "publish_result": {"type": "boolean", "default": False}}
+        with mock.patch.object(guion_lanzar, "_esquema", return_value=falso):
+            with self.assertRaises(guion_lanzar.Salida):
+                v("x.yml", {"publish_result": "false"})
+            v("x.yml", {"publish_result": "false", "territory_id": "Congreso Soria"})
 
 
 if __name__ == "__main__":
