@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.87
+Versión: 1.0.88
 Fecha: 2026-11-30
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-231 (año de población = el de los datos oficiales), D-232 (opción A en las pruebas de la web; aprobados la lista de corte, la vuelta atrás, la CI por niveles y los límites por rol), D-233 (lo que se guarda va a R2); T-581 a T-584
-Anterior: legacy/docs/PLAN_v1.0.86_20261130.md
+Cambios/motivo: D-234 (un solo «P00 Campaña» visible), D-235 (limpieza de los workflows aprobada: seis botones, sin el mapa de 350), D-236 (población y seccionado de 2025 para los distritos de 2026); T-585 a T-592
+Anterior: legacy/docs/PLAN_v1.0.87_20261130.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -372,6 +372,9 @@ Fase 4 — producto (en el privado):
 - D-231 (30-11, propietario: «el año de población debe ser el mismo de los datos oficiales»). Los distritos del Congreso de 2026 se dibujan con la población del mismo año que las cifras oficiales del decreto de convocatoria. T-581 acredita con su fuente cuál es y qué cambia; entra en la misma regeneración.
 - D-232 (30-11, propietario: «A; sí a 3, 4, 5 y 6»). Pruebas de la web sin el entorno protegido, solo con las claves de pruebas (#1072). Aprobados: la lista de corte a Cloudflare con la web antigua encendida el día del corte (#1079; cambia D-194 en ese punto); el diseño de publicar con comprobación y vuelta atrás (#1071; la vuelta atrás no toca el registro; 14 días de retención); la CI por niveles con la opción que relaja D-49 y objetivos de menos de 8 minutos y un 25 % menos (#1080); y los límites por rol (#1096, con orden de fusión aparte en el chat del Coordinador).
 - D-233 (30-11, propietario: «la idea es mover lo máximo a R2»). Lo que haya que guardar va a R2 y no al almacenamiento de GitHub (0,5 de 0,5 GB incluidos, al límite): la versión anterior de la web para la vuelta atrás se guarda en R2. El cómputo de Actions (unos 860 USD brutos en noviembre) es gratis solo porque el repositorio es público: dato para D-96. Las claves de R2 ya están a nivel de repositorio; el Operador espera dos confirmaciones del propietario.
+- D-234 (30-11, propietario: «solo puede quedar uno con los parámetros necesarios y acordados»). De la familia «P00 Campaña» queda un solo workflow visible, con las opciones dentro; los pasos internos que hagan falta no aparecen como botones ni con nombres que se confundan.
+- D-235 (30-11, propietario: «sí a la limpieza con seis botones y sin el mapa de 350»). Aprobado el diseño de la limpieza de los workflows (T-585, #1110): de 17 ficheros a 13; seis botones («P00 Campaña», «P10 Fuentes», «P40 Publicación», «P50 Publicación académica», «P70 Archivo», «P80 Verificación del motor»); «P20 Distritos» y «P30 Resultados electorales» quedan sin botón; el mapa de 350 no entra en el botón. El único «P00 Campaña» tiene cinco opciones: Territorios, Elección, Cómo empezar, Qué hacer y Publicar al terminar. Pasos internos renombrados «_Paso interno · …». Poda de `legacy/workflows/` con la regla del diseño. Sin la casilla de la serie de DOI en la publicación académica. Antes de la regeneración solo se hace lo que no toca su camino (test de gobernanza, poda, retirar el proceso «Elección», formularios de la campaña nueva, la publicación académica y la verificación del motor). La retirada de la ejecución completa antigua, el Gestor y la Legislatura va después de la regeneración publicada y de caducar sus fichas. El borrado de ejecuciones antiguas (ola 1, del orden de 12.500, con el número exacto del inventario; ola 2, después) no es una campaña: sigue «FUERA siempre» de las fichas y se hace solo con una frase propia del propietario al Operador.
+- D-236 (30-11, propietario: «población: lo recomendado»; concreta D-231). Aprobado el diseño de T-581 (#1106). Los distritos del Congreso de 2026 se dibujan con la población por sección del INE a 1 de enero de 2025 y el seccionado de 2025: es el año de las cifras oficiales del reparto de escaños (RD 1117/2025, acreditado en el diseño). La suma por secciones se contrasta con el total provincial del INE de 2025 y la diferencia frente al decreto queda registrada, sin reescalar; la tolerancia la aprueba el propietario con las 52 diferencias medidas. 2025 queda fijado como decisión registrada, no por la evidencia temporal. Los votos de 2026 sin correspondencia con secciones de 2025 cuentan como pérdida acotada en la conciliación. Los resultados del 29-11-2026 se cargan con la regeneración, no antes: la ficha de la noche queda sin objeto. El modo de la ejecución completa para la regeneración no lo fija esta decisión: lo fija la ficha con la salida del plan en seco de T-586 (la fuente territorial cambia de año, así que «Reutilizar» no sirve).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -629,10 +632,18 @@ Fase 4 — producto (en el privado):
 | T-578 | Actualización del plan 1.0.85 | HECHA (#1091) |
 | T-579 | «Busca tu distrito» por calle, construido y apagado por defecto (diseño #1074) | HECHA (#1095); encenderlo es publicar: frase del propietario |
 | T-580 | Actualización del plan 1.0.86 y anexo de verificación (D-229) | HECHA (#1102) |
-| T-581 | Diseño: año de población y seccionado de los distritos de 2026, acreditado con el decreto de convocatoria (D-231) | EN CURSO (solo diseño) |
+| T-581 | Diseño: año de población y seccionado de los distritos de 2026, acreditado con el decreto de convocatoria (D-231) | HECHA (#1106; aprobado, D-236) |
 | T-582 | Implementar publicar con comprobación y vuelta atrás; la versión anterior de la web, en R2 (D-232, D-233) | EN CURSO |
 | T-583 | Implementar la CI por niveles (D-232). Criterio: ninguna prueba deja de ejecutarse antes de fusionar; medida antes y después | EN CURSO |
-| T-584 | Actualización del plan 1.0.87 | REVISIÓN (esta PR) |
+| T-584 | Actualización del plan 1.0.87 | HECHA (#1109) |
+| T-585 | Diseño de la limpieza de los workflows (D-234) | HECHA (#1110; aprobado, D-235) |
+| T-586 | Implementar D-236: configuración territorial de las 52 provincias con 2025, decisión registrada, equivalencia de secciones 2026→2025 y textos de la web. Criterio: los cuatro del diseño de T-581 | EN CURSO |
+| T-587 | Limpieza 1: test de gobernanza con la lista aprobada de workflows (D-235) | EN CURSO |
+| T-588 | Limpieza 2: poda de `legacy/workflows/` con la regla aprobada (D-235) | EN CURSO |
+| T-589 | Limpieza 3: retirar el proceso «Elección», que nadie llama (D-235) | PENDIENTE (tras T-587) |
+| T-590 | Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor (D-235) | PENDIENTE (tras T-587) |
+| T-591 | Limpieza, segunda parte: paridad y validación del único «P00 Campaña», retirada de la ejecución completa antigua, el Gestor y la Legislatura, y formularios de fuentes y archivo (D-235) | PENDIENTE (después de la regeneración publicada) |
+| T-592 | Actualización del plan 1.0.88 | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |

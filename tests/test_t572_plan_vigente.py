@@ -1,7 +1,7 @@
 """T-572: `build_plan` del Gestor mira la fecha vigente de cada territorio, no la 2023-07-23 por defecto.
 
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30
+ANTERIOR: legacy/tests/test_t572_plan_vigente_v1.0.0_20261130.py
 Raíz temporal de T-568 (`raiz_temporal` + `a_2026`: registro y preparación en 2026-11-29, M08/M06 publicados de 2023).
 Los valores esperados son literales: 52 provincias del Congreso, vigente 2026-11-29 (BOE-A-2026-20742) y 2023-07-23.
 """
@@ -76,6 +76,14 @@ class PlanConRegistro2023(unittest.TestCase):
         p = lv.build_plan(lv.load_config(ROOT), "nacional", [], False, {}, root=ROOT, today=HOY)
         self.assertEqual(p["acciones"], {"nada": 52})
         self.assertEqual(Counter(t["estado"] for t in p["territorios"]), {"PUBLICADO": 52})
+
+    def test_52_nacionales_y_autonomicas_sin_cambio_respecto_a_main(self):  # T-586
+        cfg = lv.load_config(ROOT)
+        nac = lv.build_plan(cfg, "nacional", [], False, {}, root=ROOT, today=HOY)
+        aut = lv.build_plan(cfg, "autonómicas", [], False, {}, root=ROOT, today=HOY)
+        self.assertEqual((nac["count"], nac["acciones"]), (52, {"nada": 52}))
+        self.assertEqual((aut["count"], aut["acciones"]), (19, {"nada": 19}))
+        self.assertEqual({t["estado"] for t in nac["territorios"] + aut["territorios"]}, {"PUBLICADO"})
 
 
 if __name__ == "__main__":
