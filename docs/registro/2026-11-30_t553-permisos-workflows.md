@@ -16,9 +16,11 @@ o con una acción por etiqueta.
   `p20-distritos`, `p30-resultados-electorales`, `p40-publicacion`, `p70-archivo` y `_reutilizable-puerta-validacion`.
 - `tests/test_t366_p90_equivalencia.py`: el control negativo de permisos cambia el del job además del de arriba (con
   bloque propio, el de arriba ya no le llega).
+- `tests/_t553.py` (nuevo) y `tests/test_t379_2a_entorno_registro.py`: para comparar con las copias congeladas de la 2a
+  se quitan los bloques por job de T-553, como ya se hacía con T-505.
 
 **Pruebas.** `test_t553_permisos_workflows`, `test_t366_p90_equivalencia`, `test_t369_p80_equivalencia`,
-`test_ahorro_ci_pruebas`, `test_pruebas_escritores_main`, `test_t220_renombrado`, `GovernanceHeaders` en verde; los
+`test_t379_2a_entorno_registro`, `test_ahorro_ci_pruebas`, `test_pruebas_escritores_main`, `test_t220_renombrado`, `GovernanceHeaders` en verde; los
 demás tests que leen estos workflows, iguales que en `origin/main`.
 
 **Riesgos.** Ninguno en la P00 ni en la P40 (no se tocan). Sin efecto en huellas ni checkpoints.
