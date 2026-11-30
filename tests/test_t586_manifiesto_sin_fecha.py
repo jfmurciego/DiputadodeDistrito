@@ -26,7 +26,7 @@ MANIFIESTO_2023 = {"status": "SUCCESS", "electoral_status": "COMPLETE", "workflo
 
 
 def escribir(root: Path, tid: str, manifiesto: dict) -> None:
-    d = root / "territorios" / lv.carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas"
+    d = root / "territorios" / lv.carpeta_de(ROOT, tid) / "evidencia" / "ejecuciones_completas"
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{manifiesto['workflow_run_id']}.json").write_text(json.dumps(manifiesto), encoding="utf-8")
 
@@ -37,6 +37,9 @@ class HuescaConManifiestoSinFecha(unittest.TestCase):
         cls.td = tempfile.TemporaryDirectory()
         cls.r = raiz_temporal(Path(cls.td.name))
         a_2026(cls.r)
+        # Hermético: `raiz_temporal` enlaza `territorios/` al repositorio real; se sustituye por un directorio propio.
+        (cls.r / "territorios").unlink()
+        (cls.r / "territorios").mkdir()
         escribir(cls.r, "nac22", MANIFIESTO_2023)
 
     @classmethod
@@ -56,6 +59,24 @@ class HuescaConManifiestoSinFecha(unittest.TestCase):
             return lv.territory_state(self.r, "nac22", {"products": []}, HOY, eleccion, eleccion_00=eleccion)["estado"]
         self.assertEqual(estado("2023-07-23"), "COMPLETO_SIN_PUBLICAR")
         self.assertNotIn(estado("2026-11-29"), ("COMPLETO_SIN_PUBLICAR", "COMPLETO_CADUCADO"))
+
+    def test_el_repositorio_real_no_se_toca(self):
+        real = ROOT / "territorios" / "nac22" / "evidencia" / "ejecuciones_completas" / "43783149315.json"
+        self.assertGreater(len(real.read_text(encoding="utf-8").splitlines()), 1)  # evidencia certificada, no el stub
+
+
+class AutonomicaConManifiestoSinFecha(unittest.TestCase):
+    """Fila con fecha propia (2026-05-17) y un manifiesto sin fecha: es de 2023-07-23, no cuenta."""
+
+    def test_no_completo_con_otra_fecha_de_fila(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            escribir(root, "aut01", dict(MANIFIESTO_2023, workflow_run_id=7))
+            def estado(fecha):
+                return lv.territory_state(root, "aut01", {"products": []}, HOY, fecha, eleccion_00=fecha)["estado"]
+            self.assertEqual(estado("2023-07-23"), "COMPLETO_SIN_PUBLICAR")
+            self.assertNotIn(estado("2026-05-17"), ("COMPLETO_SIN_PUBLICAR", "COMPLETO_CADUCADO"))
+            self.assertNotIn(estado("2023-05-28"), ("COMPLETO_SIN_PUBLICAR", "COMPLETO_CADUCADO"))
 
 
 if __name__ == "__main__":
