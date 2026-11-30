@@ -4,6 +4,30 @@ VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: diseño para aprobar (D-216), si
 Origen: hallazgos F-3 y F-4 de T-509 (`docs/AUDITORIAS/INVESTIGACION_2026-11-28/F_publicacion.md` en la rama `investigacion/2026-11-28`),
 orden D-217, fila T-535 del informe (`INFORME.md:255`). Nada de esto se ha lanzado, publicado ni cambiado en código.
 
+## Preguntas al propietario (responder antes de implementar)
+
+**(a) ¿Aprobar el diseño?** (D-216: cambia publicación y CI.)
+- Recomendación: **sí**. Es una sola tarea, en una PR, sin lanzar ni publicar nada hasta que el propietario dé su frase.
+- **Sí:** se abre la implementación (P40 1.8.0 → 1.9.0, `publicar_doble_vuelta.py` y `version_sitio.py`), con los criterios de
+  la §5 como prueba; el caso del 26-11 se para antes de tocar lo público y cada P40 dice qué versión sirve la web.
+- **No:** queda como estudio; un error visible sigue costando 40 min o más y el caso del 26-11 se vuelve a detectar solo
+  tras desplegar. **Solo comprobar (sin «Volver a la anterior»):** se implementan §2 y se quita §3; menos piezas, sin freno
+  de emergencia.
+
+**(b) ¿Retención de 14 días de los artefactos de Pages?** (hoy 1 día: sin esto, «Volver a la anterior» solo sirve el mismo día.)
+- Recomendación: **14 días**, si Settings → Billing muestra que el plan cubre unos 5,3 GB; si no, **7 días** (unos 2,7 GB).
+- **14:** se puede volver a cualquier P40 de las dos últimas semanas; unos 5,3 GB vivos, por encima de la cuota de los planes
+  Free/Pro/Team (0,5–2 GB), así que habría exceso facturado salvo en Enterprise Cloud (50 GB).
+- **7:** cubre errores vistos en la semana; mitad de almacén.
+- **1 (hoy):** coste nulo, pero la vuelta atrás solo vale si se pide el mismo día.
+
+**(c) ¿Que «Volver a la anterior» no restaure el registro?** (`orchestracion/publicaciones_visor.json` sigue en B.)
+- Recomendación: **sí, que no lo restaure**: es un freno de emergencia y el arreglo sigue siendo una PR.
+- **Sí (no restaura):** la web vuelve a A en minutos; el registro queda en B y la siguiente P40 vuelve a B salvo que se revierta
+  en `main` el commit de registro de B (el resumen lo avisa).
+- **No (restaura también):** web y registro coinciden, pero el workflow debe revertir un commit en `main` (más piezas, CI y
+  riesgo de conflicto con otras PR) y deja de ser un solo paso.
+
 ## 1. Qué pasa hoy, por qué, qué recibe, qué pasa si no
 
 - **Hoy (antes de publicar):** la doble vuelta se baja antes del despliegue con `publicar_doble_vuelta.py --sitio`
@@ -36,8 +60,9 @@ orden D-217, fila T-535 del informe (`INFORME.md:255`). Nada de esto se ha lanza
 
 **Después de `deploy-pages`, tras persistir y promover (nuevo paso, antes de «Registrar evidencia» `p40:791`):**
 - «Comprobar lo público (T-535)»: `version_sitio.py comprobar-publico --url "$PAGE_URL" --esperado <run>.<intento>` pide
-  `version.json?r=<run>` con espera creciente y tope de 10 min (la caché de Pages es de unos 10 min: dato de memoria, por
-  verificar en el primer run). Imprime siempre «version.json público = <run>.<intento> (esperado <run>.<intento>)». Si no
+  `version.json?r=<run>` con espera creciente y tope de 10 min (tope de diseño; no se acredita desde la documentación
+  oficial cuánto tarda la caché de Pages en servir lo nuevo, así que el primer run real lo mide y el tope se ajusta con ese
+  dato). Imprime siempre «version.json público = <run>.<intento> (esperado <run>.<intento>)». Si no
   coincide al tope: `::error::PUBLICO_DISTINTO` y job en rojo; **no** deshace nada (la web ya está desplegada); la salida
   propone «Volver a la anterior».
 
@@ -61,8 +86,13 @@ orden D-217, fila T-535 del informe (`INFORME.md:255`). Nada de esto se ha lanza
 - **R2:** `subir_r2` (`p40:826-…`) recibe el mismo artefacto restaurado y sube A con `--p40-run` = run de A. Es «escribir la
   vigente» (D-188, `PLAN.md:329`): no hace falta reabrir D-188. Las claves por versión en R2 (F-3, segunda parte) quedan fuera.
 - **Retención:** `retention-days: 14` en `upload-pages-artifact` (`p40:715-718`). Unos 295 MB por run (F-9); con el ritmo de
-  F-4 (18 runs en unas dos semanas) son unos 5 GB de artefactos. Coste del almacén de Actions: de memoria, por verificar en
-  Settings → Billing antes de fusionar.
+  F-4 (18 runs en unas dos semanas) son unos 5,3 GB de artefactos vivos (18 × 295 MB). Hoy `upload-pages-artifact` retiene
+  1 día (valor por defecto, `actions/upload-pages-artifact` `action.yml:13-16`), así que «Volver a la anterior» solo serviría el
+  mismo día. Verificado en la documentación oficial: el almacén de artefactos de Actions tiene una cuota por plan (Free y Free
+  para organizaciones 500 MB, Pro 1 GB, Team 2 GB, Enterprise Cloud 50 GB; `github/docs`
+  `content/billing/reference/product-usage-included.md:24-32`), compartida con Packages, y el exceso se factura por GB-hora
+  (`content/billing/concepts/product-billing/github-actions.md:43-52`). El plan de la cuenta y la tarifa no constan en el
+  repositorio ni se acreditan desde la nube: los mira el propietario en Settings → Billing (pregunta b).
 
 ## 4. Qué cambia en P40 (1.8.0 → 1.9.0)
 
