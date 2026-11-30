@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.702
+Versión: 1.0.703
 Fecha: 2026-11-30
-Alcance: T-553 — Seguridad 4: permisos explícitos por job y test de gobernanza
+Alcance: T-553 — main en rojo: P00 Campaña en PENDIENTES del test
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t553-permisos-workflows.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.701_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_fix-main-rojo-p00-pendientes.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.702_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.701_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.703 · [2026-11-30 — T-553 — main en rojo: P00 Campaña en PENDIENTES del test](registro/2026-11-30_fix-main-rojo-p00-pendientes.md)
 - 1.0.702 · [2026-11-30 — T-553 — Seguridad 4: permisos explícitos por job y test de gobernanza](registro/2026-11-30_t553-permisos-workflows.md)
 - 1.0.701 · [2026-11-30 — T-577 — Cadena local de nac42 y nac43 con el exacto a un hilo y el pulido (informe)](registro/2026-11-30_t577-cadena-local.md)
 - 1.0.700 · [2026-11-19 — T-379 — P00 Campaña (PR 3): botón, cadena de un territorio, cierres y resultado](registro/2026-11-19_t379-p00-campana.md)
