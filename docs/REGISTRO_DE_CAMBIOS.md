@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.684
+Versión: 1.0.685
 Fecha: 2026-11-30
-Alcance: T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior
+Alcance: T-491 — A la primera: medición de fallos repetidos
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_claude-t570-linaje-nac22.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.683_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t491-a-la-primera.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.684_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.683_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.685 · [2026-11-30 — T-491 — A la primera: medición de fallos repetidos](registro/2026-11-30_t491-a-la-primera.md)
 - 1.0.684 · [2026-11-29 — T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior](registro/2026-11-29_claude-t570-linaje-nac22.md)
 - 1.0.683 · [2026-11-29 — T-482 — Diseño de «Busca tu distrito» por calle](registro/2026-11-29_claude-t-482-busca-distrito.md)
 - 1.0.682 · [2026-11-29 — Operador — Borrador de la ficha de campaña de la noche de las generales](registro/2026-11-29_operador-ficha-noche-generales.md)
