@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.718
+Versión: 1.0.720
 Fecha: 2026-11-30
-Alcance: T-581 — Diseño: año de población y seccionado de los distritos del Congreso de 2026
+Alcance: T-573 — Estado M06 completo y durable en R2 (diseño)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t581-poblacion-seccionado-2026.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.717_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t573-estado-m06-durable.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.719_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.717_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.720 · [2026-11-30 — T-573 — Estado M06 completo y durable en R2 (diseño)](registro/2026-11-30_t573-estado-m06-durable.md)
+- 1.0.719 · [2026-11-30 — T-585 — Inventario exacto de la ola 1 de borrado de ejecuciones de Actions](registro/2026-11-30_docs-t585-inventario-ola1.md)
 - 1.0.718 · [2026-11-30 — T-581 — Diseño: año de población y seccionado de los distritos del Congreso de 2026](registro/2026-11-30_t581-poblacion-seccionado-2026.md)
 - 1.0.717 · [2026-11-30 — Operador — Traspaso del Operador (tarde) y lecciones de la sesión](registro/2026-11-30_claude-wonderful-maxwell-6ci3lw-traspaso.md)
 - 1.0.716 · [2026-11-30 — T-585 — Test de gobernanza con la lista aprobada de workflows (limpieza, PR 1 de 4)](registro/2026-11-30_limpieza-workflows-pr1-test-lista.md)
