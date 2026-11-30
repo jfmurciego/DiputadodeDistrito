@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.725
+Versión: 1.0.727
 Fecha: 2026-11-30
-Alcance: T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial
+Alcance: T-585 — Ficha del borrado de ejecuciones, ola 1 (D-235)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t573-pr3-lectura-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.724_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_claude-operador-ficha-borrado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.726_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.724_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.727 · [2026-11-30 — T-585 — Ficha del borrado de ejecuciones, ola 1 (D-235)](registro/2026-11-30_claude-operador-ficha-borrado.md)
+- 1.0.726 · [2026-11-30 — T-585 — Poda de legacy/workflows/ (PR 2 de 4)](registro/2026-11-30_limpieza-legacy-workflows.md)
 - 1.0.725 · [2026-11-30 — T-573 — La puerta y la carga de resultados leen la copia durable del producto territorial](registro/2026-11-30_t573-pr3-lectura-r2.md)
 - 1.0.724 · [2026-11-30 — T-586 — El Gestor no da por completo un producto sin fecha de elección para otra elección](registro/2026-11-30_t586-gestor-sin-fecha.md)
 - 1.0.723 · [2026-11-30 — T-573 — La ejecución completa guarda en R2 la copia durable del producto territorial](registro/2026-11-30_t573-pr2-cierre-conserva.md)
