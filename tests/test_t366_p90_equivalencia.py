@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t430d
+from tests import _t430d, _t583
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +101,7 @@ class Fixtures(unittest.TestCase):
             datos = ruta.read_bytes()
             assert hashlib.sha256(datos).hexdigest() == sha, f"{nombre}: la copia congelada cambió"
             cls.viejos[k] = cargar_texto(datos.decode("utf-8"))
-        cls.p90 = cargar_texto((WF / "p90-automatico.yml").read_text(encoding="utf-8"))
+        cls.p90 = _t583.deshacer(cargar_texto((WF / "p90-automatico.yml").read_text(encoding="utf-8")))  # T-583 (P90 1.6.0): se deshace solo la CI por niveles
 
 
 class Disparadores(Fixtures):

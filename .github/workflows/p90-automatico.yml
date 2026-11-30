@@ -1,10 +1,18 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.5.6
+# VERSIÓN: 1.6.0
+# ANTERIOR: legacy/workflows/p90-automatico_v1.5.6_20261130.yml
+# CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
+#   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
+#   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
+#   el job `documentacion` (2 grupos) ejecuta los módulos de `tests/` que citan `docs/`, `"docs"`, `CLAUDE.md` o `.claude` (búsqueda en el
+#   run; también los que usan un ayudante `tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
+#   documentación (opción M, relaja D-49): solo guardián, como un push de robot (sin `estado_vivo`); lo demás lo cubre la nocturna.
+#   Código, tests, workflows, hooks y configuración: batería completa, como hoy. Nocturna, sin cambio.
 # NOMBRE DE VERSIÓN: P90 Automático — CI, IA de cierre de campaña, métricas y medición de la web en un solo workflow
 # FECHA: 2026-11-30
 # ESTADO: candidato
-# ANTERIOR: legacy/workflows/p90-automatico_v1.5.5_20261130.yml
+# ANTERIOR (1.5.6): legacy/workflows/p90-automatico_v1.5.5_20261130.yml
 # CAMBIOS 1.5.6: T-556 (como T-510 en P40 1.8.0; D-232, opción A): `publicar_web` y `limpiar_pruebas` declaran `environment: publicacion`, donde
 #   el propietario puso R2_SITIO_*, R2_WEB_* y sus buckets; sin entorno no los recibían. `pruebas_web` (corre en las PR) sigue sin entorno: el
 #   entorno protegido rechaza las ramas de PR; usa solo las claves de pruebas (R2_PRUEBAS_*), del repositorio. El resto, idéntico.
@@ -110,6 +118,9 @@ jobs:
       robot: ${{ steps.f.outputs.robot }}
       web: ${{ steps.f.outputs.web }}
       publicar_web: ${{ steps.f.outputs.publicar_web }}
+      documentacion: ${{ steps.f.outputs.documentacion }}
+      doc_grupo_1: ${{ steps.f.outputs.doc_grupo_1 }}
+      doc_grupo_2: ${{ steps.f.outputs.doc_grupo_2 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -123,6 +134,9 @@ jobs:
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|docs/registro/[^/]+\.md)$'
+          RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
+          LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
+          BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
           RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos_abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json)$'
         run: |
           set -uo pipefail
@@ -152,6 +166,44 @@ jobs:
             ajeno="$(grep -vE "$RUTAS_ROBOT" <<<"$files" || true)"
             if [[ -z "$ajeno" ]]; then robot=true; else echo "::notice::Push de robot con rutas fuera de la lista: suite completa. Ajenas: $ajeno"; fi
           fi
+          # T-583 (D-232): nivel 1 · documentación. Diff entero en RUTAS_DOC; cualquier duda (rc de grep > 1, sin módulos, reparto
+          # fallido o un grupo vacío) -> batería completa. Push a main (opción M): solo guardián, como un robot. PR: job `documentacion`.
+          documentacion=false; doc_grupo_1=""; doc_grupo_2=""
+          if [[ ( "$EVENTO" == "push" || "$EVENTO" == "pull_request" ) && "$files" != "todo" && -n "$files" && "$robot" != "true" ]]; then
+            rc=0; ajeno="$(grep -vE "$RUTAS_DOC" <<<"$files")" || rc=$?  # 0: hay ajenos; 1: ninguno; >1: error -> batería completa
+            if (( rc > 1 )); then echo "::notice::No se pudo clasificar como solo documentación (grep rc=$rc): batería completa."
+            elif [[ -z "$ajeno" && "$EVENTO" == "push" ]]; then documentacion=true; robot=true
+            elif [[ -z "$ajeno" ]]; then
+              rc=0; lectores="$(grep -lE "$LECTORES_DOC" tests/*.py)" || rc=$?  # tests y ayudantes (tests/_*.py, generar_*.py)
+              grupos=""
+              if (( rc == 0 )) && [[ -n "$lectores" ]]; then
+                rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          sys.path.insert(0, "herramientas")
+          from repartir_tests import pesos_de, repartir
+          leen = [Path(a) for a in sys.argv[1:]]
+          mods = {p.stem for p in leen if p.name.startswith("test_")}
+          ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
+          if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
+              patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
+              mods |= {p.stem for p in Path("tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
+          mods = sorted(mods)
+          tiempos = json.load(open("tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
+          for g in repartir(pesos_de(mods, tiempos), 2):
+              print(" ".join(g))
+          PY
+                )" || rc=$?
+              fi
+              doc_grupo_1="$(sed -n 1p <<<"$grupos")"; doc_grupo_2="$(sed -n 2p <<<"$grupos")"
+              if (( rc == 0 )) && [[ -n "$doc_grupo_1" && -n "$doc_grupo_2" ]]; then documentacion=true
+              else echo "::notice::Sin lista de módulos de documentación (rc=$rc): batería completa."; doc_grupo_1=""; doc_grupo_2=""; fi
+            fi
+          fi
+          echo "documentacion=$documentacion" >> "$GITHUB_OUTPUT"
+          echo "doc_grupo_1=$doc_grupo_1" >> "$GITHUB_OUTPUT"
+          echo "doc_grupo_2=$doc_grupo_2" >> "$GITHUB_OUTPUT"
+          echo "documentacion=$documentacion · grupo 1: $doc_grupo_1 · grupo 2: $doc_grupo_2"
           echo "robot=$robot" >> "$GITHUB_OUTPUT"
           echo "robot=$robot (evento=$EVENTO, actor=$ACTOR)"
           # T-430 3b (D-194, P6): PR que solo toca la web (y toca visor/v4/): pruebas de la web en vez de la batería completa.
@@ -224,7 +276,7 @@ jobs:
   suite:
     permissions: {contents: read}
     needs: cambios
-    if: ${{ needs.cambios.outputs.robot != 'true' && needs.cambios.outputs.web != 'true' }}
+    if: ${{ needs.cambios.outputs.robot != 'true' && needs.cambios.outputs.web != 'true' && needs.cambios.outputs.documentacion != 'true' }}
     concurrency:
       group: ${{ github.event_name == 'push' && needs.cambios.outputs.robot != 'true' && format('ddd-main-suite-{0}', matrix.grupo) || github.event_name == 'pull_request' && format('ddd-pr-{0}-suite-{1}', github.event.pull_request.number, matrix.grupo) || format('ddd-run-{0}-suite-{1}', github.run_id, matrix.grupo) }}
       cancel-in-progress: true
@@ -438,7 +490,7 @@ jobs:
     concurrency:
       group: ${{ github.event_name == 'push' && needs.cambios.outputs.robot != 'true' && 'ddd-main-pruebas' || github.event_name == 'pull_request' && format('ddd-pr-{0}-pruebas', github.event.pull_request.number) || format('ddd-run-{0}-pruebas', github.run_id) }}
       cancel-in-progress: true
-    needs: [guardian, suite, cambios, contratos, docs, productos, web]
+    needs: [guardian, suite, cambios, contratos, docs, productos, web, documentacion]
     if: ${{ always() && (github.event_name == 'push' || (github.event_name == 'schedule' && github.event.schedule == '23 2 * * *') || (github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'synchronize' || github.event.action == 'reopened'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -455,6 +507,8 @@ jobs:
           CONTRATOS: ${{ needs.contratos.result }}
           DOCS: ${{ needs.docs.result }}
           PRODUCTOS: ${{ needs.productos.result }}
+          ES_DOC: ${{ needs.cambios.outputs.documentacion }}
+          DOCUMENTACION: ${{ needs.documentacion.result }}
         run: |
           echo "guardian=$GUARDIAN suite=$SUITE contratos=$CONTRATOS docs=$DOCS productos=$PRODUCTOS"
           if [[ "$GUARDIAN" != "success" || "$CAMBIOS" != "success" ]]; then
@@ -465,8 +519,13 @@ jobs:
           if [[ "$ES_WEB" == "true" && "$WEB" != "success" ]]; then
             echo "::error::pruebas en rojo: PR solo de la web y web=$WEB."; exit 1
           fi
-          if [[ "$SUITE" != "success" && ! ( "$SUITE" == "skipped" && "$ROBOT" == "true" ) && ! ( "$SUITE" == "skipped" && "$ES_WEB" == "true" && "$WEB" == "success" ) ]]; then
-            echo "::error::pruebas en rojo: suite=$SUITE (robot=$ROBOT, web=$ES_WEB/$WEB)."; exit 1
+          # ...o en una PR solo de documentación (T-583, nivel 1): entonces el job `documentacion` tiene que estar en verde.
+          if [[ "$ES_DOC" == "true" && "$ROBOT" != "true" && "$DOCUMENTACION" != "success" ]]; then
+            echo "::error::pruebas en rojo: PR solo de documentación y documentacion=$DOCUMENTACION."; exit 1
+          fi
+          if [[ "$SUITE" != "success" && ! ( "$SUITE" == "skipped" && "$ROBOT" == "true" ) && ! ( "$SUITE" == "skipped" && "$ES_WEB" == "true" && "$WEB" == "success" ) \
+                && ! ( "$SUITE" == "skipped" && "$ES_DOC" == "true" && "$DOCUMENTACION" == "success" ) ]]; then
+            echo "::error::pruebas en rojo: suite=$SUITE (robot=$ROBOT, web=$ES_WEB/$WEB, documentacion=$ES_DOC/$DOCUMENTACION)."; exit 1
           fi
           for puerta in "contratos=$CONTRATOS" "docs=$DOCS" "productos=$PRODUCTOS"; do
             if [[ "${puerta#*=}" != "success" && "${puerta#*=}" != "skipped" ]]; then
@@ -503,6 +562,39 @@ jobs:
           python -m unittest discover -s tests -t . -p 'test_visor_v4*.py'
           python -m unittest tests.test_t428_v4_raiz tests.test_t429_textos_v4 tests.test_t419_publicar_doble_vuelta tests.test_visor_analitica \
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion
+
+  documentacion:
+    # T-583 (D-232, nivel 1): PR solo de documentación. Los módulos que leen docs/, CLAUDE.md o .claude/ y los barridos fijos, en 2 grupos
+    # (lista calculada por `cambios` en cada run); la batería completa no corre. `pruebas` exige este job en verde.
+    permissions: {contents: read}
+    needs: cambios
+    if: ${{ github.event_name == 'pull_request' && needs.cambios.outputs.documentacion == 'true' }}
+    concurrency:
+      group: ${{ format('ddd-pr-{0}-documentacion-{1}', github.event.pull_request.number, matrix.grupo) }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo: [1, 2]
+    env:
+      MODULOS: ${{ matrix.grupo == 1 && needs.cambios.outputs.doc_grupo_1 || needs.cambios.outputs.doc_grupo_2 }}
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir entorno reproducible
+        run: docker build --pull -t ddd-tests:${GITHUB_SHA} .
+      - name: Pruebas que leen la documentación (grupo ${{ matrix.grupo }} de 2)
+        shell: bash
+        run: |
+          read -r -a modulos <<<"$MODULOS"
+          if (( ${#modulos[@]} == 0 )); then echo "::error::Grupo sin módulos: falla cerrado."; exit 1; fi
+          echo "${#modulos[@]} módulos: $MODULOS"
+          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=1 -e PYTHONPATH=/app/tests --entrypoint python \
+            "ddd-tests:${GITHUB_SHA}" -m unittest -v "${modulos[@]}" 2>&1 | tee ci-documentacion.log
 
   catalogo:
     name: Regenerar catálogo de procedencia
@@ -709,7 +801,7 @@ jobs:
     permissions: {contents: read}
     name: Estado vivo
     needs: cambios
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.cambios.outputs.robot == 'true' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.cambios.outputs.robot == 'true' && needs.cambios.outputs.documentacion != 'true' }}
     continue-on-error: true
     concurrency:
       group: ddd-estado-vivo
@@ -842,7 +934,7 @@ jobs:
           ref: main
           persist-credentials: false
       - id: forense
-        uses: anthropics/claude-code-action@c84e279f859e2591391e95bd309286eb111c345f # v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         env:
           GH_TOKEN: ${{ github.token }}
         with:
