@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.690
+Versión: 1.0.692
 Fecha: 2026-11-30
-Alcance: T-578 — Plan 1.0.85
+Alcance: T-533 — La web que sube a R2 lleva `mapa/datos.json` con la dirección de los datos
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-85.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.689_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t533-web-r2-datos-json.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.691_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.689_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.692 · [2026-11-30 — T-533 — La web que sube a R2 lleva `mapa/datos.json` con la dirección de los datos](registro/2026-11-30_t533-web-r2-datos-json.md)
+- 1.0.691 · [2026-11-30 — T-316 — Diseño del fondo de mapa propio servido desde Cloudflare (solo informe)](registro/2026-11-30_t316-fondo-mapa-propio-diseno.md)
 - 1.0.690 · [2026-11-30 — T-578 — Plan 1.0.85](registro/2026-11-30_planificador-plan-1-0-85.md)
 - 1.0.689 · [2026-11-30 — T-548 — Inventario de tests clasificados y código sin cita (solo informe)](registro/2026-11-30_t548-inventario-tests-codigo.md)
 - 1.0.688 · [2026-11-30 — T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)](registro/2026-11-30_t531-datos-abiertos-reutilizables.md)
