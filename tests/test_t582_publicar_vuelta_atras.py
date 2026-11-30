@@ -10,8 +10,9 @@ FUNCIÓN: criterios de aceptación del diseño (§5). (1) Caso del 26-11 con R2 
   `upload-pages-artifact` y `deploy-pages`. (2) `comprobar-publico` contra un servidor local: 0 si coincide, ≠ 0 con PUBLICO_DISTINTO si no,
   y la línea «version.json público = …» en los dos casos. (3) Vuelta atrás byte a byte: dos sitios A y B empaquetados como `artifact.tar`;
   «recuperar» A da la lista de sha256 de A, fichero a fichero; con un fichero alterado sale ≠ 0; en modo `volver` no corre ningún paso de
-  construcción ni `persistir`. Además: la retención está en un solo sitio (14 días, D-232) y cada bloque `run:` nuevo se ejecuta con
-  `bash -eo pipefail` (rc 0 y fallo) con `python3` y `git` simulados.
+  construcción ni `persistir`. D-233: la copia vive en R2 (CLI `aws` simulada): guardar con sha256, poda por retención sin tocar las dos más
+  recientes, elegir la anterior a la pública, recuperar exigiendo la huella y fallar claro sin claves. Además: la retención está en un solo
+  sitio (14 días, D-232) y cada bloque `run:` nuevo se ejecuta con `bash -eo pipefail` (rc 0 y fallo) con `python3` y `git` simulados.
 """
 import hashlib
 import http.server
@@ -241,52 +242,114 @@ class VueltaAtras(unittest.TestCase):
         self.assertFalse((self.t / "fuera.txt").exists())
 
 
-class Anterior(unittest.TestCase):
-    """«Volver a la anterior» elige el último run anterior a la versión pública, desde main, desplegado y con artefacto vivo."""
+class AwsFalso:
+    """CLI `aws` simulada: s3 cp (subir/bajar con metadatos), s3api head-object y list-objects-v2, s3 rm --recursive."""
 
-    def api(self, publico='{"run":"300","intento":"1"}', artefactos=None, jobs=None):
-        artefactos = artefactos if artefactos is not None else {
-            1: [
-                {"id": 1, "name": "github-pages-1", "expired": False, "workflow_run": {"id": 310, "head_branch": "main"}},
-                {"id": 2, "name": "github-pages-1", "expired": False, "workflow_run": {"id": 290, "head_branch": "main"}},
-                {"id": 3, "name": "github-pages-1", "expired": False, "workflow_run": {"id": 285, "head_branch": "rama"}},
-                {"id": 4, "name": "github-pages-1", "expired": True, "workflow_run": {"id": 280, "head_branch": "main"}},
-                {"id": 5, "name": "github-pages-1", "expired": False, "workflow_run": {"id": 250, "head_branch": "main"}, "expires_at": "2026-12-14"},
-            ]}
-        jobs = jobs if jobs is not None else {
-            (290, 1): [{"name": "P40 / Desplegar página seleccionada", "conclusion": "failure"}],
-            (250, 1): [{"name": "Resolver qué se publica", "conclusion": "success"},
-                       {"name": "Desplegar página seleccionada", "conclusion": "success"}],
-        }
+    def __init__(self):
+        self.obj, self.meta, self.fecha, self.llamadas = {}, {}, {}, []
+        self.hoy = "2026-11-30T00:00:00+00:00"
 
-        def obtener(url, token=""):
-            if url.endswith("/pages"):
-                return b'{"html_url": "https://web.example/"}'
-            if "version.json" in url:
-                if publico is None:
-                    raise OSError("404")
-                return publico.encode()
-            if "/actions/artifacts?" in url:
-                i = int(url.split("name=github-pages-")[1].split("&")[0])
-                pagina = int(url.split("page=")[-1])
-                return json.dumps({"artifacts": artefactos.get(i, []) if pagina == 1 else []}).encode()
-            if "/jobs" in url:
-                partes = url.split("/runs/")[1].split("/")
-                return json.dumps({"jobs": jobs.get((int(partes[0]), int(partes[2])), [])}).encode()
-            raise AssertionError(url)
-        return obtener
+    def __call__(self, args, cuenta):
+        self.llamadas.append(args)
+        ok = lambda out="": subprocess.CompletedProcess(args, 0, out, "")  # noqa: E731
+        if args[:2] == ["s3", "cp"]:
+            a, b = args[2], args[3]
+            if a.startswith("s3://"):
+                k = a.split("/", 3)[3]
+                if k not in self.obj:
+                    return subprocess.CompletedProcess(args, 1, "", "NoSuchKey")
+                Path(b).write_bytes(self.obj[k])
+            else:
+                k = b.split("/", 3)[3]
+                self.obj[k] = Path(a).read_bytes()
+                self.meta[k] = dict(x.split("=", 1) for x in args[args.index("--metadata") + 1].split(","))
+                self.fecha[k] = self.hoy
+            return ok()
+        if args[:2] == ["s3api", "head-object"]:
+            k = args[args.index("--key") + 1]
+            return ok(json.dumps({"Metadata": self.meta[k], "ContentLength": len(self.obj[k])}))
+        if args[:2] == ["s3api", "list-objects-v2"]:
+            pre = args[args.index("--prefix") + 1]
+            return ok(json.dumps({"Contents": [{"Key": k, "LastModified": self.fecha[k]} for k in sorted(self.obj) if k.startswith(pre)]}))
+        if args[:2] == ["s3", "rm"]:
+            pre = args[2].split("/", 3)[3]
+            for k in [k for k in self.obj if k.startswith(pre)]:
+                del self.obj[k]
+            return ok()
+        raise AssertionError(args)
 
-    def test_elige_el_ultimo_valido(self):
-        a = vs.anterior("o/r", obtener=self.api())
-        self.assertEqual((a["publico"], a["run_anterior"], a["intento"], a["artefacto"]), ("300.1", "250", "1", "github-pages-1"))
 
-    def test_sin_candidato(self):
+ENV_R2 = {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "c", "AWS_ACCESS_KEY_ID": "k", "AWS_SECRET_ACCESS_KEY": "s"}
+
+
+class VersionesR2(unittest.TestCase):
+    """D-233: la versión anterior se guarda y se restaura desde R2, con su huella; nada en artefactos de GitHub."""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.addCleanup(self.td.cleanup)
+        self.t = Path(self.td.name)
+        self.aws = AwsFalso()
+        self.r2 = vs.R2(ENV_R2, self.aws)
+
+    def guardar(self, run, contenido, fecha="2026-11-30T00:00:00+00:00"):
+        self.aws.hoy = fecha
+        d = sitio(self.t / f"s{run}", contenido)
+        vs.escribir(d, str(run), "1", "c" * 40, "2026-11-30T00:00:00Z")
+        return vs.guardar_r2(d, 14, self.r2)
+
+    def publico(self, run):
+        return lambda url, *_: json.dumps({"run": str(run), "intento": "1"}).encode()
+
+    def test_guarda_con_sha256_y_ficha(self):
+        f = self.guardar(100, VueltaAtras.A)
+        self.assertEqual(f["clave"], "versiones-web/100.1/sitio.tar")
+        self.assertEqual(self.aws.meta["versiones-web/100.1/sitio.tar"]["sha256"], sha(self.aws.obj["versiones-web/100.1/sitio.tar"]))
+        self.assertEqual(json.loads(self.aws.obj["versiones-web/100.1/version.json"])["tar_sha256"], f["tar_sha256"])
+
+    def test_anterior_y_recuperar_byte_a_byte(self):
+        self.guardar(100, VueltaAtras.A)
+        self.guardar(200, VueltaAtras.B)
+        a = vs.anterior_r2(self.r2, "o/r", url="https://web.example/", obtener=self.publico(200))
+        self.assertEqual((a["publico"], a["version"], a["run_anterior"]), ("200.1", "100.1", "100"))
+        v = vs.recuperar_r2(self.r2, a["version"], self.t / "web")
+        self.assertEqual(v["run"], "100")
+        reales = {p.relative_to(self.t / "web").as_posix(): p.read_bytes() for p in (self.t / "web").rglob("*") if p.is_file()}
+        self.assertEqual({k: x for k, x in reales.items() if k not in ("version.json", "_sitio/ficheros.sha256")}, VueltaAtras.A)
+
+    def test_tar_alterado_en_r2_no_se_sirve(self):
+        self.guardar(100, VueltaAtras.A)
+        self.aws.obj["versiones-web/100.1/sitio.tar"] += b"\0"
+        with self.assertRaisesRegex(vs.ErrorSitio, "R2_HUELLA_DISTINTA"):
+            vs.recuperar_r2(self.r2, "100.1", self.t / "web")
+
+    def test_sin_anterior_o_sin_version_publica(self):
+        self.guardar(100, VueltaAtras.A)
         with self.assertRaisesRegex(vs.ErrorSitio, "SIN_VERSION_ANTERIOR"):
-            vs.anterior("o/r", obtener=self.api(jobs={}))
+            vs.anterior_r2(self.r2, "o/r", url="u/", obtener=self.publico(100))
 
-    def test_sin_version_publica(self):
+        def falla(*_):
+            raise OSError("404")
         with self.assertRaisesRegex(vs.ErrorSitio, "VERSION_PUBLICA_AUSENTE"):
-            vs.anterior("o/r", obtener=self.api(publico=None))
+            vs.anterior_r2(self.r2, "o/r", url="u/", obtener=falla)
+
+    def test_poda_por_retencion_sin_tocar_las_dos_recientes(self):
+        self.guardar(10, {"a": b"1"}, "2026-10-01T00:00:00+00:00")
+        self.guardar(20, {"a": b"2"}, "2026-10-02T00:00:00+00:00")
+        self.guardar(30, {"a": b"3"}, "2026-10-03T00:00:00+00:00")
+        self.guardar(40, {"a": b"4"}, "2026-11-29T00:00:00+00:00")  # al guardar 40 se podan las de más de 14 días salvo 30 y 40
+        self.assertEqual(sorted(vs.R2.versiones(self.r2)), ["30.1", "40.1"])
+        self.assertTrue(all(a[2].startswith("s3://b/versiones-web/") for a in self.aws.llamadas if a[:2] == ["s3", "rm"]))
+
+    def test_sin_claves_falla_claro(self):
+        d = sitio(self.t / "x", {"a": b"1"})
+        vs.escribir(d, "1", "1", "c", "f")
+        env = {k: v for k, v in os.environ.items() if k not in ENV_R2}
+        r = subprocess.run([sys.executable, str(HERR), "guardar-r2", "--sitio", str(d), "--retencion", "14"], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 3)
+        self.assertIn("R2_SIN_CLAVES", r.stdout)
+        r = subprocess.run([sys.executable, str(HERR), "recuperar-r2", "--version", "1.1", "--destino", str(self.t / "w")], capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 3)
 
 
 class Workflow(unittest.TestCase):
@@ -322,23 +385,25 @@ class Workflow(unittest.TestCase):
     def test_volver_recupera_y_despliega_lo_mismo(self):
         nombres = [p.get("name") for p in self.d["jobs"]["publicar"]["steps"]]
         rec = nombres.index("Recuperar el sitio anterior (T-535)")
-        self.assertLess(nombres.index("Recibir el sitio anterior (T-535)"), rec)
         sube = next(n for n, p in enumerate(self.d["jobs"]["publicar"]["steps"]) if str(p.get("uses", "")).startswith("actions/upload-pages-artifact"))
         self.assertLess(rec, sube)
         self.assertLess(nombres.index("Huella del sitio (T-535)"), sube)
         publico = nombres.index("Comprobar lo público (T-535)")
+        self.assertLess(nombres.index("Promover la doble vuelta a mapas/ (T-443)"), nombres.index("Guardar la versión en R2 (T-535)"))
         self.assertLess(nombres.index("Promover la doble vuelta a mapas/ (T-443)"), publico)
         self.assertLess(publico, nombres.index("Registrar evidencia"))
-        recibir = paso("publicar", "Recibir el sitio anterior (T-535)")
-        self.assertEqual(recibir["with"]["run-id"], "${{ needs.resolver.outputs.run_anterior }}")
-        self.assertIn("actions", self.d["permissions"])
+        self.assertIn("recuperar-r2", paso("publicar", "Recuperar el sitio anterior (T-535)")["run"])
+        # D-233: nada de artefactos de GitHub para la vuelta atrás
+        self.assertNotIn("download-artifact", str(self.d["jobs"]["publicar"]))
+        self.assertIn("volver", paso("publicar", "Guardar la versión en R2 (T-535)")["if"])
 
     def test_retencion_en_un_solo_sitio(self):
         import re
-        self.assertEqual(len(re.findall(r"RETENCION_PAGES_DIAS:\s*\d+", self.texto)), 1)
-        self.assertEqual(self.d["jobs"]["publicar"]["env"]["RETENCION_PAGES_DIAS"], 14)
+        self.assertEqual(len(re.findall(r"RETENCION_VERSIONES_WEB_DIAS:\s*\d+", self.texto)), 1)
+        self.assertEqual(self.d["jobs"]["publicar"]["env"]["RETENCION_VERSIONES_WEB_DIAS"], 14)
+        self.assertIn('--retencion "$RETENCION_VERSIONES_WEB_DIAS"', paso("publicar", "Guardar la versión en R2 (T-535)")["run"])
         sube = next(p for p in self.d["jobs"]["publicar"]["steps"] if str(p.get("uses", "")).startswith("actions/upload-pages-artifact"))
-        self.assertEqual(sube["with"]["retention-days"], "${{ env.RETENCION_PAGES_DIAS }}")
+        self.assertNotIn("retention-days", sube["with"])  # D-233: el artefacto de Pages no crece
 
     def test_r2_en_volver_sube_el_sitio_restaurado(self):
         s = self.d["jobs"]["subir_r2"]
@@ -352,7 +417,7 @@ echo "$*" >> "$STUB_LOG"
 if [[ "$1" == "-c" ]]; then exec "$REAL_PY" "$@"; fi
 case "$2" in
   leer) echo "123.1";;
-  anterior) echo '{"publico":"300.1","url":"u","run_anterior":"250","intento":"1","artefacto":"github-pages-1","caduca":"2026-12-14"}';;
+  anterior-r2) echo '{"publico":"300.1","url":"u","version":"250.1","run_anterior":"250","clave":"k","tar_sha256":"x","fecha":"2026-11-29"}';;
 esac
 exit "${STUB_RC:-0}"
 """
@@ -363,7 +428,7 @@ class BloquesBash(unittest.TestCase):
 
     BLOQUES = [("resolver", "Resolver la versión anterior (T-535)"), ("publicar", "Comprobar la promoción antes de desplegar (T-535)"),
                ("publicar", "Huella del sitio (T-535)"), ("publicar", "Recuperar el sitio anterior (T-535)"),
-               ("publicar", "Comprobar lo público (T-535)"), ("subir_r2", "Web en R2 (T-430)")]
+               ("publicar", "Guardar la versión en R2 (T-535)"), ("publicar", "Comprobar lo público (T-535)"), ("subir_r2", "Web en R2 (T-430)")]
 
     def setUp(self):
         self.td = tempfile.TemporaryDirectory()
@@ -377,7 +442,7 @@ class BloquesBash(unittest.TestCase):
         self.env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "REAL_PY": sys.executable, "STUB_LOG": str(self.t / "log"),
                     "GITHUB_OUTPUT": str(self.t / "out"), "GITHUB_STEP_SUMMARY": str(self.t / "sum"), "RUNNER_TEMP": str(self.t),
                     "GITHUB_REF_NAME": "main", "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "400", "GITHUB_RUN_ATTEMPT": "1",
-                    "TERRITORIOS": "", "SIMULAR": "true", "RUN_ANTERIOR": "250", "PAGE_URL": "https://web.example/", "P40_RUN_SITIO": "250"}
+                    "TERRITORIOS": "", "SIMULAR": "true", "VERSION_ANTERIOR": "250.1", "RETENCION_VERSIONES_WEB_DIAS": "14", "PAGE_URL": "https://web.example/", "P40_RUN_SITIO": "250"}
         self.d = wf()
 
     def correr(self, job, nombre, **env):
@@ -397,8 +462,8 @@ class BloquesBash(unittest.TestCase):
         r = self.correr("resolver", "Resolver la versión anterior (T-535)")
         self.assertEqual(r.returncode, 0, r.stderr)
         out = (self.t / "out").read_text(encoding="utf-8")
-        self.assertIn("modo=volver\nrun_anterior=250\nartefacto_anterior=github-pages-1\n", out)
-        self.assertIn("el sitio del run 250", (self.t / "sum").read_text(encoding="utf-8"))
+        self.assertIn("modo=volver\nrun_anterior=250\nversion_anterior=250.1\n", out)
+        self.assertIn("la versión 250.1 guardada en R2", (self.t / "sum").read_text(encoding="utf-8"))
 
     def test_resolver_volver_rechaza_territorios_y_ramas(self):
         self.assertNotEqual(self.correr("resolver", "Resolver la versión anterior (T-535)", TERRITORIOS="nac01").returncode, 0)

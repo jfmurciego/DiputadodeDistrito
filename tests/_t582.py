@@ -1,7 +1,7 @@
 """T-582 (P40 1.9.0, diseño T-535): se deshace solo eso para comparar con las copias congeladas.
 
 Quita la opción «Volver a la anterior», el paso y las salidas de `resolver`, `pages: read`, las condiciones `modo != 'volver'`, los pasos
-«(T-535)», `retention-days`, `RETENCION_PAGES_DIAS`, la salida `desplegado` y lo añadido a `subir_r2`.
+«(T-535)», `RETENCION_VERSIONES_WEB_DIAS`, la salida `desplegado` y lo añadido a `subir_r2`.
 """
 import copy
 
@@ -48,13 +48,13 @@ def deshacer_p40(d):
     jobs = d["jobs"]
     r = jobs["resolver"]
     r.get("permissions", {}).pop("pages", None)
-    for k in ("modo", "run_anterior", "artefacto_anterior"):
+    for k in ("modo", "run_anterior", "version_anterior"):
         r.get("outputs", {}).pop(k, None)
     for j in jobs.values():
         j["steps"] = _pasos(j.get("steps") or [])
     pub = jobs["publicar"]
     pub.get("outputs", {}).pop("desplegado", None)
-    pub.get("env", {}).pop("RETENCION_PAGES_DIAS", None)
+    pub.get("env", {}).pop("RETENCION_VERSIONES_WEB_DIAS", None)
     if "subir_r2" in jobs:
         s = jobs["subir_r2"]
         if s.get("needs") == ["resolver", "preparar", "publicar"]:

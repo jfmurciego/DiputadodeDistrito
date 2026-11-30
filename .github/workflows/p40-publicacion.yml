@@ -6,11 +6,13 @@
 #   para antes de lo público. (2) «Huella del sitio (T-535)»: `herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
 #   en el sitio. (3) «Comprobar lo público (T-535)» tras promover: pide `version.json` a la web pública (espera creciente, tope 10 min) e imprime
 #   «version.json público = …»; si no coincide, PUBLICO_DISTINTO y job en rojo (no deshace nada). (4) Opción «Volver a la anterior» de «Qué publicar»:
-#   `resolver` busca el último run desde main anterior a la versión pública con despliegue correcto y artefacto de Pages vivo (`pages: read`);
-#   `preparar` solo hace de puerta (sin commit de estado); `publicar` salta la construcción, el registro y la promoción, baja ese artefacto
-#   (`actions: read`), lo comprueba byte a byte contra su huella y lo vuelve a desplegar; `subir_r2` sube ese mismo sitio con su run. La vuelta
-#   atrás NO toca el registro de publicaciones (D-232). (5) Retención del artefacto de Pages: `RETENCION_PAGES_DIAS` del job `publicar` (único sitio;
-#   14 días, D-232). Orden despliegue → registro → promover, concurrencias, entornos y un solo job de Pages, sin cambios.
+#   cada P40 que despliega guarda su sitio en R2 («Guardar la versión en R2 (T-535)», `versiones-web/<run>.<intento>/`, sha256 comprobado; D-233:
+#   nada en el almacén de artefactos de GitHub); `resolver` elige en R2 la versión más reciente anterior a la pública (`pages: read`); `preparar`
+#   solo hace de puerta (sin commit de estado); `publicar` salta la construcción, el registro y la promoción, baja esa versión de R2, exige su
+#   sha256 y su huella byte a byte y la vuelve a desplegar; `subir_r2` sube ese mismo sitio con su run. La vuelta atrás NO toca el registro de
+#   publicaciones (D-232). (5) Retención de las versiones en R2: `RETENCION_VERSIONES_WEB_DIAS` del job `publicar` (único sitio; 14 días, D-232);
+#   el artefacto de Pages sigue con su retención por defecto. Orden despliegue → registro → promover, concurrencias, entornos y un solo job de
+#   Pages, sin cambios.
 # ANTERIOR (1.8.2): legacy/workflows/p40-publicacion_v1.8.2_20261130.yml
 # CAMBIOS 1.8.2: T-379 3c-ii (opción A del Planificador, 20-11; puesto al día sobre la 1.8.1 el 29-11): en una campaña de P00 todos los territorios comparten run. Entradas ocultas
 #   `workflow_call` `que_publicar`, `territorios` y `ref` (vacías = como hasta ahora): P00 llama con «Territorios», los sanos y el
@@ -139,7 +141,7 @@ jobs:
       publicar: ${{ steps.r.outputs.publicar }}
       modo: ${{ steps.volver.outputs.modo || 'publicar' }}
       run_anterior: ${{ steps.volver.outputs.run_anterior }}
-      artefacto_anterior: ${{ steps.volver.outputs.artefacto_anterior }}
+      version_anterior: ${{ steps.volver.outputs.version_anterior }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -197,22 +199,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TERRITORIOS: ${{ inputs.territorios }}
           SIMULAR: ${{ inputs.simular }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           [[ -z "$TERRITORIOS" ]] || { echo "::error::P40_TERRITORIOS_CON_VOLVER: «Volver a la anterior» no admite territorios"; exit 1; }
           [[ "$GITHUB_REF_NAME" == main ]] || { echo "::error::P40_VOLVER_SOLO_MAIN: la vuelta atrás solo se lanza desde main"; exit 1; }
           salida="$RUNNER_TEMP/anterior.json"
-          python3 herramientas/version_sitio.py anterior --repo "$GITHUB_REPOSITORY" > "$salida" || { cat "$salida"; exit 1; }
+          python3 herramientas/version_sitio.py anterior-r2 --repo "$GITHUB_REPOSITORY" > "$salida" || { cat "$salida"; exit 1; }
           cat "$salida"
-          read -r run artefacto publico caduca < <(python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); print(a["run_anterior"], a["artefacto"], a["publico"], a.get("caduca") or "?")' "$salida")
+          read -r run version publico fecha < <(python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); print(a["run_anterior"], a["version"], a["publico"], a.get("fecha") or "?")' "$salida")
           {
             echo "modo=volver"
             echo "run_anterior=$run"
-            echo "artefacto_anterior=$artefacto"
+            echo "version_anterior=$version"
           } >> "$GITHUB_OUTPUT"
           {
             echo "### P40: volver a la anterior"
-            echo "- La web sirve hoy $publico; se vuelve a desplegar, tal cual, el sitio del run $run (artefacto $artefacto, vivo hasta $caduca)."
+            echo "- La web sirve hoy $publico; se vuelve a desplegar, tal cual, la versión $version guardada en R2 ($fecha)."
             echo "- El registro de publicaciones no se toca: la siguiente P40 vuelve a la última publicación salvo que se revierta en main su commit de registro."
             [[ "$SIMULAR" != true ]] || echo "- Simulación: no se publica nada."
           } >> "$GITHUB_STEP_SUMMARY"
@@ -302,7 +309,7 @@ jobs:
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
       PYTHONPATH: ${{ github.workspace }}
       PUBLICATION_REGISTRY: orchestracion/publicaciones_visor.json
-      RETENCION_PAGES_DIAS: 14  # T-535 / D-232: días que vive el artefacto de Pages (alcance de «Volver a la anterior»); ÚNICO sitio del número
+      RETENCION_VERSIONES_WEB_DIAS: 14  # T-535 / D-232 / D-233: días que se guardan en R2 las versiones de la web (alcance de «Volver a la anterior»); ÚNICO sitio del número
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -825,25 +832,21 @@ jobs:
           # version.json y _sitio/ficheros.sha256: qué run sirve la web y con qué bytes (lo comprueban «Comprobar lo público» y «Volver a la anterior»).
           python3 herramientas/version_sitio.py escribir --sitio /tmp/site-candidate --run "$GITHUB_RUN_ID" --intento "$GITHUB_RUN_ATTEMPT" --commit "$(git rev-parse HEAD)"
 
-      - name: Recibir el sitio anterior (T-535)
-        if: ${{ needs.resolver.outputs.modo == 'volver' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ needs.resolver.outputs.artefacto_anterior }}
-          run-id: ${{ needs.resolver.outputs.run_anterior }}
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/anterior
-
       - name: Recuperar el sitio anterior (T-535)
         if: ${{ needs.resolver.outputs.modo == 'volver' }}
         shell: bash
         env:
-          RUN_ANTERIOR: ${{ needs.resolver.outputs.run_anterior }}
+          VERSION_ANTERIOR: ${{ needs.resolver.outputs.version_anterior }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          # Byte a byte, sin reconstruir: el sitio de ese run, comprobado contra su propia huella (_sitio/ficheros.sha256 y sitio_sha256).
-          python3 herramientas/version_sitio.py recuperar --tar "$RUNNER_TEMP/anterior/artifact.tar" --destino /tmp/site-candidate --esperado-run "$RUN_ANTERIOR"
-          echo "- Web: sitio del run $RUN_ANTERIOR recuperado byte a byte; registro de publicaciones sin tocar." >> "$GITHUB_STEP_SUMMARY"
+          # De R2, byte a byte y sin reconstruir: sha256 del tar según su ficha y huella del sitio (_sitio/ficheros.sha256 y sitio_sha256).
+          python3 herramientas/version_sitio.py recuperar-r2 --version "$VERSION_ANTERIOR" --destino /tmp/site-candidate
+          echo "- Web: versión $VERSION_ANTERIOR recuperada de R2 byte a byte; registro de publicaciones sin tocar." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verificar Pages habilitado para GitHub Actions
         shell: bash
@@ -864,7 +867,6 @@ jobs:
         with:
           path: /tmp/site-candidate
           name: github-pages-${{ github.run_attempt }}  # T-454: un nombre por intento (al repetir el job el del intento anterior seguía ahí y deploy-pages veía dos)
-          retention-days: ${{ env.RETENCION_PAGES_DIAS }}  # T-535 / D-232
       - name: Esperar a que el artefacto github-pages sea visible (T-454)
         shell: bash
         run: |
@@ -937,6 +939,21 @@ jobs:
           set -euo pipefail
           # D-198: mapas/ = lo publicado. Copia tal cual lo fijado (mismo sha256, comprobado tras subir); sin fijado no hace nada; un fallo pone el job en rojo.
           python3 herramientas/publicar_doble_vuelta.py promover
+
+      - name: Guardar la versión en R2 (T-535)
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && needs.resolver.outputs.modo != 'volver' }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # D-233: la copia para «Volver a la anterior» vive en R2 (versiones-web/<run>.<intento>/, sha256 comprobado), no en artefactos de GitHub.
+          # Poda lo de más de RETENCION_VERSIONES_WEB_DIAS días (nunca las dos más recientes). Sin claves de R2: R2_SIN_CLAVES y job en rojo.
+          python3 herramientas/version_sitio.py guardar-r2 --sitio /tmp/site-candidate --retencion "$RETENCION_VERSIONES_WEB_DIAS"
 
       - name: Comprobar lo público (T-535)
         if: ${{ !cancelled() && steps.deployment.outcome == 'success' }}
