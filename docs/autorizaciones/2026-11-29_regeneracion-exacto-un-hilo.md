@@ -1,14 +1,15 @@
 # Autorización de campaña 2026-11-29_regeneracion-exacto-un-hilo
 
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 FECHA: 2026-11-30
 ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
-CAMBIOS: 1.2.0 — condición previa 4 (el plan en seco del Gestor se cita aquí antes de la frase) y nota de qué elección carga cada 00.
+CAMBIOS: 1.3.0 — condición previa 5: la PR-1 y la PR-2 de T-573 (copia durable en R2 del producto territorial completo) fusionadas en `main`.
+  1.2.0 — condición previa 4 (el plan en seco del Gestor se cita aquí antes de la frase) y nota de qué elección carga cada 00.
   1.1.0 — (T-562, D-227) composición esperada de nac43 tras el pulido y tiempo esperado por territorio
   (medición local de T-562); la parada por 10 min pasa a la del tiempo esperado; pilotos de Madrid y Barcelona
   con su parada y la cota superior del pulido. 1.0.0 — ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
-MOTIVO: regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226. 1.2.0: orden del Planificador del 30-11, porque las provincias sin M06 localizable reciben aquí sus resultados de 2026.
-ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.1.0.md
+MOTIVO: 1.3.0: orden del Coordinador del 30-11 (T-573): sin la copia durable, cada producto territorial regenerado vuelve a caducar a los 14 días. Regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226. 1.2.0: orden del Planificador del 30-11, porque las provincias sin M06 localizable reciben aquí sus resultados de 2026.
+ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.2.0.md
 
 - Decisión: D-52 (autorización por campaña). Chat del Operador: el vigente cuando se dé la frase (hoy session_01KQDtFtZAFmbMHyrYt5nvU2).
 - Frase literal del propietario: PENDIENTE. Debe nombrar esta ficha y la fase («prueba», «ola 1», «ola 2» u «ola 3»).
@@ -25,6 +26,7 @@ ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.1
    (el canónico da FALLO_M04 en local). D-227: el pulido puede tardar ~25 min por territorio.
 3. Resuelto el exit 44 del piloto nac04 (P30 46277444492: «No existe un producto territorial certificado y reutilizable»). Por eso la regeneración va por la 00 y no por la P30 sola.
 4. Si alguna fase se lanza con el Gestor (`gestor-campanas.yml`), su plan en seco (`solo_plan=true`) se cita en esta ficha antes de pedir la frase. Plan en seco en local del 30-11 (`main` 0112f360, con T-572, registro 2026 simulado): `inicio=aprovechar fuentes` da «aprovechar_fuentes» para las 52; `inicio=reutilizar progreso` da «reutilizar» para las 52, que esta ficha prohíbe.
+5. T-573: la PR-1 (herramientas para guardar en R2 el producto territorial completo y su auditoría, y leerlos desde el localizador) y la PR-2 (el paso de la 00 que los guarda al cerrar) fusionadas en `main` y `main` en verde. Sin ellas, la 00 de la campaña no deja copia durable y su producto territorial caduca a los 14 días.
 
 ## Límites
 - **Qué se lanza:** la 00 («P00 Campaña», `ejecucion-completa-proyecto.yml`, skill `lanzar-00`) por territorio, en modo **«Generar desde fuente territorial acreditada»**. Cambian Deslinde y el modelo, así que los checkpoints M04/M06 no valen y «Reutilizar progreso existente» queda PROHIBIDO.

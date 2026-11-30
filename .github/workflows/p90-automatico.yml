@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.6.0
-# ANTERIOR: legacy/workflows/p90-automatico_v1.5.5_20261130.yml
+# ANTERIOR: legacy/workflows/p90-automatico_v1.5.6_20261130.yml
 # CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
 #   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
 #   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
@@ -9,11 +9,15 @@
 #   run; también los que usan un ayudante `tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
 #   documentación (opción M, relaja D-49): solo guardián, como un push de robot (sin `estado_vivo`); lo demás lo cubre la nocturna.
 #   Código, tests, workflows, hooks y configuración: batería completa, como hoy. Nocturna, sin cambio.
-# ANTERIOR (1.5.5): legacy/workflows/p90-automatico_v1.5.4_20261130.yml
-# CAMBIOS 1.5.5: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: `cambios`, `guardian`, `suite`, `contratos`, `docs`, `productos` y `estado_vivo` con `contents: read` (también `pruebas`, que solo agrega `needs`: `test_t366_p90_equivalencia` exige los permisos efectivos de antes). Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P90 Automático — CI, IA de cierre de campaña, métricas y medición de la web en un solo workflow
 # FECHA: 2026-11-30
 # ESTADO: candidato
+# ANTERIOR (1.5.6): legacy/workflows/p90-automatico_v1.5.5_20261130.yml
+# CAMBIOS 1.5.6: T-556 (como T-510 en P40 1.8.0; D-232, opción A): `publicar_web` y `limpiar_pruebas` declaran `environment: publicacion`, donde
+#   el propietario puso R2_SITIO_*, R2_WEB_* y sus buckets; sin entorno no los recibían. `pruebas_web` (corre en las PR) sigue sin entorno: el
+#   entorno protegido rechaza las ramas de PR; usa solo las claves de pruebas (R2_PRUEBAS_*), del repositorio. El resto, idéntico.
+# ANTERIOR (1.5.5): legacy/workflows/p90-automatico_v1.5.4_20261130.yml
+# CAMBIOS 1.5.5: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: `cambios`, `guardian`, `suite`, `contratos`, `docs`, `productos` y `estado_vivo` con `contents: read` (también `pruebas`, que solo agrega `needs`: `test_t366_p90_equivalencia` exige los permisos efectivos de antes). Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # ANTERIOR (1.5.4): legacy/workflows/p90-automatico_v1.5.3_20261126.yml
 # CAMBIOS 1.5.4: T-505 (D-211): el job `guardian` de las PR añade el paso «sin Co-authored-by ni Claude-Session» (`comprobar_guardian_main.py coautores`, base..head). El resto, idéntico.
 # ANTERIOR (1.5.3): legacy/workflows/p90-automatico_v1.5.2_20261124.yml
@@ -1139,6 +1143,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+    environment: publicacion  # T-556: aquí viven R2_SITIO_*/R2_WEB_* (como P40 `subir_r2`, T-510)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -1175,6 +1180,7 @@ jobs:
       queue: max
     permissions:
       contents: read
+    environment: publicacion  # T-556: aquí viven R2_SITIO_*/R2_WEB_* (como P40 `subir_r2`, T-510)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
