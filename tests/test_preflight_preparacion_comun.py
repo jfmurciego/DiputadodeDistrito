@@ -143,8 +143,11 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     }
                 },
             }, sort_keys=False), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "registro electoral obsoleto"):
-                preflight(root, "electoral", "Demo", "2025")
+            # T-568: evidencia de otra elección = no reutilizable (se prepara de nuevo), ya no aborta.
+            out = preflight(root, "electoral", "Demo", "2025")
+            self.assertFalse(out["registered"])
+            self.assertEqual(out["rejected_reason"], "ELECCION_DISTINTA")
+            self.assertEqual((out["rejected_election_id"], out["expected_election_id"]), ("demo_2024", "demo_2026"))
 
     def test_legacy_electoral_provenance_allows_contract_fallback_without_registered_artifact(self):
         with tempfile.TemporaryDirectory() as td:
