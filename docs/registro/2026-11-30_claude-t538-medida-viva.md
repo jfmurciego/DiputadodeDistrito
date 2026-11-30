@@ -1,0 +1,9 @@
+## 2026-11-30 — T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11
+
+**Causa.** `orchestracion/metricas_proceso.json` seguía fechado el 9-11. El job semanal de P90 («P90 · métricas del proceso», timeout 20 min) murió cancelado a los 20 min (run 45211273880, 23-11) sin empujar nada: con la ventana de 42 días hacía más de 1.000 consultas de jobs, casi todas de runs «skipped» de la fusión automática (97 en dos días), y la caché solo se guardaba al terminar, así que cada semana empezaba de cero. Es la pérdida de datos que T-491 dejó sin diagnosticar.
+
+**Cambio.** `herramientas/metricas_proceso.py` 1.1.2 → 1.2.0 (copia anterior en `legacy/`): (1) sección `motor_por_territorio` con minutos de pasos, de motor («Ejecutar módulo», «P26 rehacer M06») y de entorno y su porcentaje por territorio, sobre los runs de 00, P10, P20 y P30 identificados por territorio (`TERRITORY:`, run-name o evidencia, nunca por el orden); (2) presupuesto de tiempo `--presupuesto-min` (14): al agotarse guarda lo hecho y la caché, y marca `completo: false` para continuar la semana siguiente; (3) los runs «skipped» no consultan jobs. No toca workflows, motor ni datos.
+
+**Pruebas.** `tests.test_metricas_proceso` 22 en verde (6 nuevas, valores literales: 50 min de pasos con 1 de motor = 2,0 %). Contra la API real, 21 días: 74 territorios en la 00 y 23 con desglose (7 min de presupuesto, 319 runs pendientes por falta de tiempo): mediana de motor 0,9 %, entorno 37–70 %, coherente con el 2 % del informe de T-509.
+
+**Riesgos.** El primer job semanal puede quedar `completo: false` (sin token la lectura es más lenta que en CI); se completa en las siguientes. Los nombres de territorio sin normalizar (p. ej. «12 Galicia») salen tal cual del log. Sin cambio de huellas ni modo de 00. La regeneración del fichero la hace el job semanal (próximo lunes 7-12); esta PR no lo regenera.

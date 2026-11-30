@@ -2,17 +2,23 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.2
-NOMBRE DE VERSIÓN: Métricas del proceso con paginación completa
-FECHA: 2026-11-10
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
+FECHA: 2026-11-30
 ESTADO: candidato
+CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
+  job, de motor (pasos «Ejecutar módulo» y «P26 rehacer M06») y de entorno (preparar imagen, dependencias, checkout) y su
+  porcentaje. (2) Presupuesto de tiempo (--presupuesto-min, 14): al agotarse se guarda lo hecho con la caché y `completo`=false;
+  la semana siguiente continúa. (3) Los runs «skipped» no consultan jobs (0 min). Causa de la medida parada desde el 9-11:
+  el job semanal (timeout 20 min) hacía >1.000 consultas de jobs, casi todas de runs omitidos de la fusión automática, y moría
+  cancelado (run 45211273880, 23-11) antes de empujar; la caché solo se guardaba al terminar, así que cada semana empezaba de cero.
 CAMBIOS 1.1.2: T-366, el run de CI pasa a llamarse «P90 Automático» (p90-automatico.yml); se aceptan los dos nombres.
 CAMBIOS 1.1.1: T-215 (corte 5.0.0, paso 4), el run-name de la 00 empieza por «P00 Campaña»; se acepta también el viejo
   («00 Ejecución Completa del Proyecto») para el histórico.
 CAMBIOS: runs por ventanas de fechas (bisecta si una ventana llega al tope de 1.000), reintentos con espera en la API,
   minutos de Actions = suma de la duración real de los jobs (caché por run), no el reloj del run (T-161).
 MOTIVO: T-155 (#615): con una sola consulta topada a 1.000 daba 5.920 min frente a 46.284 reales (27-10 → 10-11).
-ANTERIOR: legacy/herramientas/metricas_proceso_v1.1.1_20261116.py
+ANTERIOR: legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
 QUÉ HACE: con la API REST de GitHub (stdlib; token de GH_TOKEN/GITHUB_TOKEN, o `gh api` si no hay) y los ficheros del
   repo escribe orchestracion/metricas_proceso.json (y un espejo opcional para el dashboard):
   - 00 por territorio: intentos hasta el primer éxito y % que pasan a la primera, por semana. El territorio sale de
@@ -58,6 +64,12 @@ TOPE_SEMANAL_MIN = 15000  # D-46 (propietario): aviso al 70 % y al 100 %, sin co
 AVISOS_PCT = (70, 100)
 TOPE_CONSULTA = 1000  # la API de runs no devuelve más de 1.000 resultados por consulta filtrada
 LINEA_TERRITORIO = re.compile(r"TERRITORY:\s*(.+?)\s*$")
+# T-538: tubería de un territorio (la 00 y las fases que encadena) y clasificación de pasos por el nombre.
+WF_TUBERIA = (WF_00, "p20-distritos.yml", "p10-fuentes.yml", "p30-resultados-electorales.yml")
+JOBS_PLANIFICAR = ("Planificar", "P20 Territorio y modo", "P20 Preparar contrato")
+PASO_MOTOR = re.compile(r"^(Ejecutar módulo|P26 rehacer M06)", re.I)
+PASO_ENTORNO = re.compile(r"(Preparar entorno|entorno del motor|dependencias|setup-buildx|setup-python|checkout|Set up job|Obtener código)", re.I)
+PRESUPUESTO_MIN = 14  # el job semanal tiene timeout de 20 min
 
 
 def ts(valor):
@@ -206,7 +218,7 @@ def cargar_evidencia(raiz):
 
 def territorio_de_log(api, run_id):
     jobs = api.get(f"actions/runs/{run_id}/jobs", {"per_page": 100})["jobs"]
-    plan = next((j for j in jobs if j["name"].startswith("Planificar")), None)
+    plan = next((j for j in jobs if j["name"].startswith(JOBS_PLANIFICAR)), None)
     if not plan:
         return None
     for linea in api.texto(f"actions/jobs/{plan['id']}/logs").splitlines():
@@ -216,7 +228,7 @@ def territorio_de_log(api, run_id):
     return None
 
 
-def resolver_territorios(api, runs_00, evidencia, cache, max_logs):
+def resolver_territorios(api, runs_00, evidencia, cache, max_logs, limite=None):
     por_run, por_nombre = evidencia
     res, descargas = {}, 0
     for r in sorted(runs_00, key=lambda x: x["created_at"], reverse=True):
@@ -228,7 +240,7 @@ def resolver_territorios(api, runs_00, evidencia, cache, max_logs):
             t = por_run[rid]
         elif rid in cache:
             t = cache[rid]
-        elif descargas < max_logs:
+        elif descargas < max_logs and not agotado(limite):
             descargas += 1
             try:
                 t = territorio_de_log(api, rid)
@@ -293,26 +305,55 @@ def calcular_00(runs_00, territorios):
     }
 
 
-def minutos_de_jobs(api, rid, cache_min):
-    """Duración real: suma de (completed_at - started_at) de todos los jobs del run (el /timing da 0 en repo público)."""
-    if rid not in cache_min:
+def desglose_de_jobs(jobs):
+    """[minutos de pasos, de motor, de entorno] de un run (suma de pasos; los jobs saltados no cuentan)."""
+    tot = mot = ent = 0.0
+    for j in jobs:
+        for p in j.get("steps") or []:
+            d = minutos(p.get("started_at"), p.get("completed_at"))
+            tot += d
+            if PASO_MOTOR.search(p.get("name") or ""):
+                mot += d
+            elif PASO_ENTORNO.search(p.get("name") or ""):
+                ent += d
+    return [round(tot, 3), round(mot, 3), round(ent, 3)]
+
+
+def minutos_de_jobs(api, rid, cache_min, cache_desg=None, forzar=False):
+    """Duración real: suma de (completed_at - started_at) de todos los jobs del run (el /timing da 0 en repo público).
+    Con `cache_desg` guarda también el desglose motor/entorno (T-538); `forzar` repite la consulta si falta ese desglose."""
+    if rid not in cache_min or (forzar and cache_desg is not None and rid not in cache_desg):
         jobs = paginar(api, f"actions/runs/{rid}/jobs", {"filter": "all"}, "jobs")
         cache_min[rid] = round(sum(minutos(j.get("started_at"), j.get("completed_at")) for j in jobs), 3) if jobs else None
+        if cache_desg is not None and jobs:
+            cache_desg[rid] = desglose_de_jobs(jobs)
     return cache_min[rid]
 
 
-def minutos_de_runs(api, runs, cache_min, max_detalle):
-    """run_id -> minutos. Jobs reales (con caché); sin jobs o pasado el tope de consultas, reloj del run. Devuelve (minutos, nº reloj)."""
+def agotado(limite):
+    """True si ya pasó el instante `limite` (time.monotonic) del presupuesto de tiempo; None = sin límite."""
+    return limite is not None and time.monotonic() >= limite
+
+
+def minutos_de_runs(api, runs, cache_min, max_detalle, cache_desg=None, con_desglose=(), limite=None):
+    """run_id -> minutos. Jobs reales (con caché); sin jobs, pasado el tope de consultas o el presupuesto de tiempo, reloj
+    del run (los «skipped» valen 0 sin consultar). Primero los runs de `con_desglose`. Devuelve (minutos, nº reloj)."""
     res, consultas, reloj = {}, 0, 0
-    for r in sorted(runs, key=lambda x: x["created_at"], reverse=True):
+    orden = sorted(runs, key=lambda x: x["created_at"], reverse=True)
+    orden.sort(key=lambda x: str(x["id"]) not in con_desglose)
+    for r in orden:
         if r.get("conclusion") is None:
             continue
         rid = str(r["id"])
+        if r.get("conclusion") == "skipped":
+            res[rid] = 0.0
+            continue
         m = cache_min.get(rid)
-        if rid not in cache_min and consultas < max_detalle:
+        falta = rid not in cache_min or (rid in con_desglose and cache_desg is not None and rid not in cache_desg)
+        if falta and consultas < max_detalle and not agotado(limite):
             consultas += 1
             try:
-                m = minutos_de_jobs(api, rid, cache_min)
+                m = minutos_de_jobs(api, rid, cache_min, cache_desg, forzar=rid in con_desglose)
             except (OSError, subprocess.CalledProcessError, KeyError, ValueError):
                 m = None
         if m is None:
@@ -359,6 +400,39 @@ def minutos_por_territorio(runs_00, territorios, por_run):
     return sorted(({"territorio": t, "minutos": round(m, 1)} for t, m in acc.items()), key=lambda f: -f["minutos"])
 
 
+def calcular_motor(runs, territorios, desglose):
+    """T-538: por territorio, minutos de pasos, de motor y de entorno de los runs de la tubería, y su porcentaje.
+    Cada run se identifica por su territorio (`TERRITORY:`/run-name/evidencia), nunca por el orden de los runs."""
+    acc = defaultdict(lambda: [0, 0.0, 0.0, 0.0])
+    sin_territorio = sin_desglose = 0
+    for r in runs:
+        rid = str(r["id"])
+        if r.get("conclusion") is None:
+            continue
+        t = territorios.get(rid)
+        if not t:
+            sin_territorio += 1
+            continue
+        d = desglose.get(rid)
+        if not d:
+            sin_desglose += 1
+            continue
+        a = acc[t]
+        a[0] += 1
+        for i in range(3):
+            a[i + 1] += d[i]
+    filas = [{"territorio": t, "runs": a[0], "minutos_pasos": round(a[1], 1), "minutos_motor": round(a[2], 1),
+              "minutos_entorno": round(a[3], 1),
+              "pct_motor": round(100 * a[2] / a[1], 1) if a[1] else None,
+              "pct_entorno": round(100 * a[3] / a[1], 1) if a[1] else None} for t, a in sorted(acc.items())]
+    pcts = [f["pct_motor"] for f in filas if f["pct_motor"] is not None]
+    return {"territorios": len(filas), "pct_motor_mediano": mediana(pcts),
+            "runs_sin_territorio": sin_territorio, "runs_sin_desglose": sin_desglose,
+            "nota": "pasos «Ejecutar módulo» y «P26 rehacer M06» = motor; entorno = imagen, dependencias, checkout; "
+                    "porcentajes sobre la suma de pasos de los jobs",
+            "por_territorio": filas}
+
+
 def calcular_prs(prs, desde):
     fusionadas = [p for p in prs if p.get("merged_at") and ts(p["merged_at"]) >= desde]
     por_dia = defaultdict(int)
@@ -384,13 +458,13 @@ def causa_de_jobs(jobs):
     return "(sin job fallido)"
 
 
-def fallos_ci(api, runs, cache_causas, max_detalle):
+def fallos_ci(api, runs, cache_causas, max_detalle, limite=None):
     fallidos = [r for r in runs if r.get("event") == "pull_request" and r.get("conclusion") == "failure"]
     consultas, cuenta = 0, defaultdict(int)
     for r in sorted(fallidos, key=lambda x: x["created_at"], reverse=True):
         rid = str(r["id"])
         if rid not in cache_causas:
-            if consultas >= max_detalle:
+            if consultas >= max_detalle or agotado(limite):
                 cuenta["(sin clasificar)"] += 1
                 continue
             consultas += 1
@@ -433,16 +507,21 @@ def leer_costes(raiz):
 
 
 # ------------------------------------------------------------------------ main
-def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ventana_horas=6):
+def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ventana_horas=6, limite=None):
     ahora = ahora or datetime.now(timezone.utc)
     desde = ahora - timedelta(days=dias)
     cache = (previo or {}).get("cache", {})
-    c_terr, c_min, c_causas = (dict(cache.get(k, {})) for k in ("territorio_por_run", "minutos_por_run", "causa_por_run"))
+    c_terr, c_min, c_causas, c_desg = (dict(cache.get(k, {})) for k in
+                                       ("territorio_por_run", "minutos_por_run", "causa_por_run", "desglose_por_run"))
     runs = runs_por_ventanas(api, desde, ahora, ventana_horas, {"status": "completed"})
     runs_00 = [r for r in runs if (r.get("path") or "").endswith(WF_00) and r.get("event") not in EVENTOS_NO_00]
-    terr = resolver_territorios(api, runs_00, cargar_evidencia(raiz), c_terr, max_logs)
+    runs_tub = [r for r in runs if (r.get("path") or "").endswith(WF_TUBERIA) and r.get("event") not in EVENTOS_NO_00
+                and r.get("conclusion") != "skipped"]
+    terr = resolver_territorios(api, runs_tub, cargar_evidencia(raiz), c_terr, max_logs, limite)
     p00 = calcular_00(runs_00, terr)
-    min_run, runs_reloj = minutos_de_runs(api, runs, c_min, max_detalle)
+    con_desglose = {str(r["id"]) for r in runs_tub if terr.get(str(r["id"]))}
+    min_run, runs_reloj = minutos_de_runs(api, runs, c_min, max_detalle, c_desg, con_desglose, limite)
+    motor = calcular_motor(runs_tub, terr, c_desg)
     por_terr = minutos_por_territorio(runs_00, terr, min_run)
     prs = paginar(api, "pulls", {"state": "closed", "sort": "updated", "direction": "desc"}, None,
                   parar=lambda p: ts(p["updated_at"]) < desde)
@@ -451,16 +530,20 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
     min_total = round(sum(f["minutos"] for f in por_wf), 1)
     cerradas = p00["con_exito"]
     vivos = {str(r["id"]) for r in runs}
+    pendientes = sum(1 for r in runs_tub if str(r["id"]) in con_desglose and str(r["id"]) not in c_desg)
     return {
         "schema": SCHEMA,
         "generado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repo": api.repo, "ventana": {"desde": desde.strftime("%Y-%m-%d"), "dias": dias},
+        "completo": not agotado(limite) and pendientes == 0,
+        "runs_tuberia_sin_desglose": pendientes,
         "ejecuciones_00": p00,
         "minutos_actions": {"total": min_total, "runs": len(min_run), "runs_con_reloj_en_vez_de_jobs": runs_reloj,
                             "por_workflow": por_wf, "por_territorio_00": por_terr,
                             "gasto_semanal": gasto_semanal(runs, min_run)},
         "pr": {**calcular_prs(prs, desde), "pruebas": calcular_pruebas(runs)},
-        "fallos_ci_pr": fallos_ci(api, runs, c_causas, max_detalle),
+        "motor_por_territorio": motor,
+        "fallos_ci_pr": fallos_ci(api, runs, c_causas, max_detalle, limite),
         "coste_agentes": costes,
         "coste_por_territorio_cerrado": {
             "territorios_con_exito_00": cerradas,
@@ -468,7 +551,8 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
             "tokens_agentes_por_territorio": round(costes["tokens_total"] / cerradas) if cerradas else None},
         "cache": {"territorio_por_run": {k: v for k, v in c_terr.items() if k in vivos},
                   "minutos_por_run": {k: v for k, v in c_min.items() if k in vivos},
-                  "causa_por_run": {k: v for k, v in c_causas.items() if k in vivos}},
+                  "causa_por_run": {k: v for k, v in c_causas.items() if k in vivos},
+                  "desglose_por_run": {k: v for k, v in c_desg.items() if k in vivos}},
     }
 
 
@@ -483,12 +567,15 @@ def main(argv=None):
     ap.add_argument("--max-logs", type=int, default=40, help="descargas de log de «Planificar» por ejecución")
     ap.add_argument("--max-detalle", type=int, default=1500, help="consultas de jobs por ejecución (minutos y causas de CI)")
     ap.add_argument("--ventana-horas", type=int, default=6, help="tamaño de las ventanas de fechas (tope de 1.000 por consulta)")
+    ap.add_argument("--presupuesto-min", type=float, default=PRESUPUESTO_MIN,
+                    help="tiempo máximo de consultas; al agotarse se guarda lo hecho y la semana siguiente continúa")
     ap.add_argument("--salida", default=SALIDA)
     ap.add_argument("--espejo", help="copia adicional para el dashboard (p. ej. dashboard/metricas_proceso.json)")
     a = ap.parse_args(argv)
     out = ROOT / a.salida
     previo = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
-    datos = generar(Cliente(a.repo), ROOT, a.dias, a.max_logs, a.max_detalle, previo=previo, ventana_horas=a.ventana_horas)
+    datos = generar(Cliente(a.repo), ROOT, a.dias, a.max_logs, a.max_detalle, previo=previo, ventana_horas=a.ventana_horas,
+                    limite=time.monotonic() + 60 * a.presupuesto_min)
     if previo and sin_fecha(previo) == sin_fecha(datos):
         datos["generado"] = previo["generado"]
     texto = json.dumps(datos, ensure_ascii=False, indent=1, sort_keys=False) + "\n"
@@ -501,6 +588,9 @@ def main(argv=None):
     print(f"00: {p0['territorios']} territorios, {p0['pct_a_la_primera']} % a la primera (objetivo {OBJETIVO_PRIMERA}); "
           f"minutos Actions {datos['minutos_actions']['total']}; PR fusionadas {datos['pr']['fusionadas']}; "
           f"fallos CI en PR {datos['fallos_ci_pr']['total']}; tokens agentes {datos['coste_agentes']['tokens_total']}")
+    m = datos["motor_por_territorio"]
+    print(f"Motor: {m['territorios']} territorios, mediana {m['pct_motor_mediano']} % de motor; completo={datos['completo']} "
+          f"(runs sin desglose {datos['runs_tuberia_sin_desglose']}, sin territorio {m['runs_sin_territorio']})")
     g = datos["minutos_actions"]["gasto_semanal"]
     if g["por_semana"]:
         u = g["por_semana"][-1]

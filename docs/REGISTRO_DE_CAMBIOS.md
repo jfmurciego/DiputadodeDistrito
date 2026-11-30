@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.682
-Fecha: 2026-11-29
-Alcance: Operador — Borrador de la ficha de campaña de la noche de las generales
+Versión: 1.0.697
+Fecha: 2026-11-30
+Alcance: T-516 — Guion de lanzar (D-217, bloque 1)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-29_operador-ficha-noche-generales.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.681_registro_20261129.md
+Cambios/motivo: entrada docs/registro/2026-11-30_claude-t516-guion-lanzar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.696_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,21 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.681_registro_20261129.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.697 · [2026-11-30 — T-516 — Guion de lanzar (D-217, bloque 1)](registro/2026-11-30_claude-t516-guion-lanzar.md)
+- 1.0.696 · [2026-11-30 — T-253/T-322 — Tests de estado vivo a fixture congelado (primer grupo del inventario de #1089)](registro/2026-11-30_t253-t322-fixtures-estado-vivo.md)
+- 1.0.695 · [2026-11-30 — T-194b — Datos reales mínimos de Soria en la CI](registro/2026-11-30_t194b-datos-reales-ci.md)
+- 1.0.694 · [2026-11-30 — T-231 — Estado operativo con muchas ejecuciones a la vez](registro/2026-11-30_claude-t231-estado-operativo-carrera.md)
+- 1.0.693 · [2026-11-30 — T-238 — El informe de la 00 lee `publicacion_visor_<run>.json` del lote](registro/2026-11-30_t238-informe-publicacion-lote.md)
+- 1.0.692 · [2026-11-30 — T-533 — La web que sube a R2 lleva `mapa/datos.json` con la dirección de los datos](registro/2026-11-30_t533-web-r2-datos-json.md)
+- 1.0.691 · [2026-11-30 — T-316 — Diseño del fondo de mapa propio servido desde Cloudflare (solo informe)](registro/2026-11-30_t316-fondo-mapa-propio-diseno.md)
+- 1.0.690 · [2026-11-30 — T-578 — Plan 1.0.85](registro/2026-11-30_planificador-plan-1-0-85.md)
+- 1.0.689 · [2026-11-30 — T-548 — Inventario de tests clasificados y código sin cita (solo informe)](registro/2026-11-30_t548-inventario-tests-codigo.md)
+- 1.0.688 · [2026-11-30 — T-531 — Datos abiertos reutilizables: descriptor de máquina, validador y guion (E-4)](registro/2026-11-30_t531-datos-abiertos-reutilizables.md)
+- 1.0.687 · [2026-11-30 — T-538 — Medida viva de la tubería: porcentaje de motor por territorio y fin de la parada del 9-11](registro/2026-11-30_claude-t538-medida-viva.md)
+- 1.0.686 · [2026-11-30 — T-339 — `--help` de todos los entrypoints en subproceso limpio](registro/2026-11-30_t339-help-entrypoints.md)
+- 1.0.685 · [2026-11-30 — T-491 — A la primera: medición de fallos repetidos](registro/2026-11-30_t491-a-la-primera.md)
+- 1.0.684 · [2026-11-29 — T-570 — Congreso Huesca (nac22): linaje fuente→producto roto por una P10 posterior](registro/2026-11-29_claude-t570-linaje-nac22.md)
+- 1.0.683 · [2026-11-29 — T-482 — Diseño de «Busca tu distrito» por calle](registro/2026-11-29_claude-t-482-busca-distrito.md)
 - 1.0.682 · [2026-11-29 — Operador — Borrador de la ficha de campaña de la noche de las generales](registro/2026-11-29_operador-ficha-noche-generales.md)
 - 1.0.681 · [2026-11-29 — Operador — Borrador de la ficha de campaña de la regeneración con el exacto a un hilo](registro/2026-11-29_operador-ficha-regeneracion-exacto-un-hilo.md)
 - 1.0.680 · [2026-11-30 — Operador — Traspaso del Operador (documento)](registro/2026-11-30_operador-traspaso-2026-11-30.md)

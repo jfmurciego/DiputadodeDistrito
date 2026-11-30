@@ -3,11 +3,16 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: motor 2 — orquestador de la competición «canónico + GerryChain»
-VERSIÓN: 1.6.0
-NOMBRE DE VERSIÓN: Competición · huella sin cotas abiertas del exacto
-FECHA: 2026-11-26
+VERSIÓN: 1.7.0
+NOMBRE DE VERSIÓN: Competición · candidato pulido
+FECHA: 2026-11-29
 ESTADO: candidato (motor 2; producción no lo importa)
-CAMBIOS: 1.6.0 — (T-503) en huella_resultado, las etapas del exacto que no terminan OPTIMAL entran sin su cota
+CAMBIOS: 1.7.0 — (T-562, diseño T-559, D-221) candidato «pulido» con D8, después del exacto: pulido.pulir parte del
+  mejor candidato juzgado (exacto incluido; con las unidades del canónico, como la pista del exacto) y reoptimiza
+  grupos de 2 y 3 distritos con CP-SAT (1 hilo, topes deterministas, freno de desvío máximo). Compite solo si baja la
+  clave D8; su decisión (versión, estado, subproblemas, sin cerrar, mejoras, presupuesto; o NO_APLICA con su motivo)
+  entra en huella_resultado y en COMPETICION.json («pulido»). Con A, C y D5, nada cambia.
+  1.6.0 — (T-503) en huella_resultado, las etapas del exacto que no terminan OPTIMAL entran sin su cota
   (nombre, estado y valor): la cota de CP-SAT de una etapa abierta cambia entre ejecuciones con la misma entrada
   (T-502, Sevilla). Las etapas cerradas (OPTIMAL, CONSTANTE) no cambian; la cota sigue en COMPETICION.json.
   1.5.0 — (T-297, Deslinde 1.1, H1) candidato «exacto» con D8: tras juzgar los demás, exacto.resolver
@@ -52,7 +57,8 @@ CAMBIOS: 1.6.0 — (T-503) en huella_resultado, las etapas del exacto que no ter
   1.1.0 — competir_publico (semillas públicas de semilla.py); Resultado.valido y Resultado.huella()
   (reproducibilidad bit a bit); sin referencia de núcleos y con unidades cerradas, ERROR_DATOS (indicador explícito:
   unidades con nucleo_cerrado, no el texto del aviso); pruebas de desempate por huella y de canónico fallido.
-MOTIVO: 1.6.0 — T-502 (#1029): con el exacto en Sevilla, huella_resultado no se repetía entre dos ejecuciones.
+MOTIVO: 1.7.0 — T-559: tras el exacto no había mejora local; L1 mejoró la clave D8 en 6 de 6 territorios.
+  1.6.0 — T-502 (#1029): con el exacto en Sevilla, huella_resultado no se repetía entre dos ejecuciones.
   1.5.0 — T-296 halló planes válidos mejores en D8 que el ganador (Burgos, Valladolid) que las cadenas no ven.
   1.4.3 — T-259 / D-66: la excepción explícita del contrato queda validada y anotada. 1.4.2 — T-265 / D-90: la semilla sale del código oficial y queda registrada en la huella.
   1.4.1 — T-261 (D-89): no gastar el 60-87 % de la competición en un exhaustivo que no acaba.
@@ -63,7 +69,7 @@ MOTIVO: 1.6.0 — T-502 (#1029): con el exacto en Sevilla, huella_resultado no s
   1.3.0 — T-205: D8 en la competición del motor nuevo (decisión tras T-179). 1.2.0 — T-175: enumeración exacta para territorios pequeños en el competidor del motor nuevo.
   T-163 / D-48: la primera versión del motor nuevo es una competición entre el canónico y N cadenas de
   GerryChain bajo el núcleo único de reglas; gana el mejor plan válido, así que nunca es peor que el canónico.
-ANTERIOR: legacy/ddd_motor2/competicion_v1.5.0_20261114.py
+ANTERIOR: legacy/ddd_motor2/competicion_v1.6.0_20261126.py
 QUÉ HACE: competir(entrada, canonico, cadena, semillas) ejecuta el generador canónico (una vez) y la cadena con cada
   semilla, a través de adaptadores (protocolo Generador: devuelven una composición M06). Cada candidato se juzga con el
   núcleo (adaptadores.problema_y_plan + reglas.evaluar, Criterio D-44 por defecto) y se ordena con la función de
@@ -95,7 +101,8 @@ from .adaptadores import problema_y_plan
 from .calidad import metricas
 from .reglas import Criterio, ErrorContrato, ErrorDatos, Reglas, evaluar
 
-VERSION = "1.6.0"
+from .pulido import MODELO as VERSION_PULIDO  # solo la constante: pulido.py importa ortools al resolver
+VERSION = "1.7.0"
 FUNCIONES = ("A", "C", "D5", "D8")
 ORDEN_A = ["evaluable", "violaciones_duras", "fuera_tolerancia", "desvio_max", "ecm", "huella_plan", "orden"]
 ORDEN_NATURAL = ["evaluable", "violaciones_duras", "fuera_tolerancia", "exceso_tope", "demarcaciones_partidas",
@@ -192,6 +199,7 @@ class Resultado:
     vigente: dict = field(default_factory=dict)  # T-217: si compitió y, si no, por qué
     excepciones_d66: list = field(default_factory=list)  # T-259: excepciones D-66 del contrato (validadas)
     exacto: dict = field(default_factory=dict)  # T-297: decisión del candidato exacto (solo D8)
+    pulido: dict = field(default_factory=dict)  # T-562: decisión del candidato pulido (solo D8)
 
     @property
     def valido(self) -> bool:
@@ -210,6 +218,10 @@ class Resultado:
             forma["exacto"] = [self.exacto.get(k) for k in ("version", "estado")] + [
                 _etapas_huella(self.exacto.get("etapas")), self.exacto.get("ortools")] + (
                 [] if self.exacto.get("aplicable") else [self.exacto.get("motivo")])
+        if self.pulido:  # T-562: con D8, siempre (también NO_APLICA); solo enteros y literales, sin tiempos
+            forma["pulido"] = [self.pulido.get(k) for k in ("version", "estado", "resueltos", "sin_cerrar", "mejoras",
+                                                            "presupuesto")] + (
+                [] if self.pulido.get("aplicable") else [self.pulido.get("motivo")])
         sp = self.semilla_publica or {}
         if sp.get("codigo"):  # T-265: la semilla y su derivación (código oficial y tabla maestra) entran en la huella
             forma["semilla"] = [sp.get("esquema"), sp["codigo"], (sp.get("tabla_maestra") or {}).get("sha256")]
@@ -223,6 +235,7 @@ class Resultado:
             **({"vigente": self.vigente} if self.vigente else {}),
             "excepciones_d66": self.excepciones_d66,
             **({"exacto": self.exacto} if self.exacto else {}),
+            **({"pulido": self.pulido} if self.pulido else {}),
             "funcion": self.funcion, "orden_calidad": ORDEN_A if self.funcion == "A" else ORDEN_NATURAL,
             "tiempo_total_s": round(self.tiempo_total_s, 3),
             "candidatos": [c.a_dict() for c in sorted(self.candidatos, key=Candidato.clave)],
@@ -355,6 +368,34 @@ def _exacto(entrada: EntradaTerritorio, sal_can: Salida, referencia: Path | None
                         extra={"exacto": {k: info.get(k) for k in ("estado", "etapas")}})
 
 
+def _pulido(entrada: EntradaTerritorio, sal_can: Salida, referencia: Path | None, criterio: Criterio, destino: Path,
+            funcion: str, semilla: Candidato, info_exacto: dict) -> tuple[dict, Salida | None]:
+    """Candidato pulido (pulido.py) sobre las unidades de la composición del canónico; semilla = el mejor candidato
+    juzgado si sus unidades son las mismas (si no, el plan del canónico)."""
+    from .exhaustivo import escribir_composicion
+    from .naturalidad_clave import natural_desde_m06
+    from .pulido import pulir
+    if sal_can.composicion is None or not Path(sal_can.composicion).is_file():
+        return {"version": VERSION_PULIDO, "aplicable": False, "estado": "NO_APLICA", "motivo": "sin composición del canónico"}, None
+    reglas = Reglas.desde_contrato(entrada.cfg, criterio)  # sin try, como el exacto: un error de datos se propaga
+    args = dict(referencia_nucleos=referencia,
+                atributos_secciones=sal_can.atributos_secciones or entrada.atributos_secciones,
+                respaldo_municipio_cusec=criterio.respaldo_municipio_cusec)
+    problema, plan, _ = problema_y_plan(sal_can.composicion, entrada.grafo_m03, entrada.cfg, **args)
+    if semilla.composicion and Path(semilla.composicion).is_file():
+        _, plan_s, _ = problema_y_plan(semilla.composicion, entrada.grafo_m03, entrada.cfg, **args)
+        if set(plan_s) == set(plan):
+            plan = plan_s
+    nat = natural_desde_m06(problema, reglas, sal_can.composicion, entrada.grafo_m03, entrada.cfg)
+    mejor, info = pulir(problema, reglas, nat, plan, funcion=funcion, info_exacto=info_exacto)
+    info["semilla"] = semilla.id
+    if mejor is None:
+        return info, None
+    comp = escribir_composicion(sal_can.composicion, mejor, destino / Path(sal_can.composicion).name, entrada.cfg)
+    return info, Salida(comp, "OK", atributos_secciones=sal_can.atributos_secciones,
+                        extra={"pulido": {k: info.get(k) for k in ("estado", "resueltos", "mejoras", "semilla")}})
+
+
 def competir(entrada: EntradaTerritorio, canonico: Generador, cadena: Generador, semillas: Iterable[int],
              destino: Path, *, criterio: Criterio | None = None, semilla_canonica: int | None = None,
              exhaustivo: bool = True, funcion: str = "A", vigente: Generador | None = None) -> Resultado:
@@ -433,6 +474,25 @@ def competir(entrada: EntradaTerritorio, canonico: Generador, cadena: Generador,
             juzgar(c, sal_x, entrada, criterio, referencia, funcion)
             c.tiempos["generar_s"] = round(time.monotonic() - t0, 3)
             pendientes.append((c, sal_x))
+    info_pulido: dict = {}
+    if funcion == "D8":
+        t0 = time.monotonic()
+        semilla_p = min((c for c, _ in pendientes), key=Candidato.clave)
+        if can.estado in ("FALLO_GENERADOR", "ERROR_DATOS", "ERROR_CONTRATO"):
+            info_pulido, sal_p = {"version": VERSION_PULIDO, "aplicable": False, "estado": "NO_APLICA",
+                                    "motivo": f"canónico {can.estado}"}, None
+        elif semilla_p.estado != "VALIDO":
+            info_pulido, sal_p = {"version": VERSION_PULIDO, "aplicable": False, "estado": "NO_APLICA",
+                                    "motivo": "sin candidato válido"}, None
+        else:
+            info_pulido, sal_p = _pulido(entrada, sal_can, referencia, criterio, destino / "pulido", funcion,
+                                         semilla_p, info_exacto)
+        if sal_p is not None:
+            c = Candidato("pulido", "pulido", None, len(pendientes))
+            c.extra = dict(sal_p.extra)
+            juzgar(c, sal_p, entrada, criterio, referencia, funcion)
+            c.tiempos["generar_s"] = round(time.monotonic() - t0, 3)
+            pendientes.append((c, sal_p))
     candidatos = [c for c, _ in pendientes]
     ganador = min(candidatos, key=Candidato.clave)
     assert ganador.clave() <= can.clave()  # por construcción: el canónico compite (y el vigente válido, si lo hay)
@@ -443,7 +503,7 @@ def competir(entrada: EntradaTerritorio, canonico: Generador, cadena: Generador,
     return Resultado(entrada.territorio, candidatos, ganador, can, huella,
                      {k: getattr(criterio, k) for k in criterio.__dataclass_fields__},
                      time.monotonic() - t_ini, exhaustivo=info_ex, funcion=funcion, vigente=info_vig,
-                     exacto=info_exacto)
+                     exacto=info_exacto, pulido=info_pulido)
 
 
 def competir_publico(entrada: EntradaTerritorio, canonico: Generador, cadena: Generador, destino: Path, *,
