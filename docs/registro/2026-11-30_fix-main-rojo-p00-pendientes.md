@@ -1,4 +1,4 @@
-## 2026-11-30 — main en rojo: P00 Campaña en PENDIENTES del test T-553
+## 2026-11-30 — T-553 — main en rojo: P00 Campaña en PENDIENTES del test
 
 - **Causa:** #1084 (T-379) añadió `p00-cadena.yml` y #1094 (T-553) el test de permisos; se fusionaron en ese orden y el test
   no conocía el workflow nuevo (`test_todos_los_workflows`, `p00-cadena.yml`: jobs sin `permissions`).
