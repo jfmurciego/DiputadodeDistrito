@@ -17,3 +17,5 @@ existe en disco y de que su copia está en legacy. Se quita de las listas de bot
 **Pruebas.** `python herramientas/comprobar_guardian_main.py registro` y `python -m unittest tests.test_t553_permisos_workflows`, más los tests tocados.
 
 **Riesgos.** Ninguno en producción; no exige cambios de motor ni una 00. Quien lanzara la activación por elección debe usar la P00 nueva.
+
+**Revisión.** `.dockerignore` 1.4.6 ya admite `legacy/workflows/*.yml` (la copia está en la raíz). El docstring de `herramientas/clave_eleccion.py` deja de citar el workflow (1.2.1, solo comentario; copia de 1.2.0 en legacy). Con la #1116 (T-594), el valor por defecto del workflow dejaba de resolverse con el registro vivo: un motivo más para retirarlo.
