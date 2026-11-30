@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.84
-Fecha: 2026-11-29
+Versión: 1.0.85
+Fecha: 2026-11-30
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-225 (la vigente de las 52 pasa a 2026, opción A), D-226 (sí a T-567; la regeneración espera a la mejora local); T-566 a T-569; cierres del 29-11
-Anterior: legacy/docs/PLAN_v1.0.83_20261129.md
+Cambios/motivo: D-227 (mejora local «completa»), D-228 (los resultados de 2026 se cargan dentro de la regeneración; requisitos previos), T-570 a T-578; cierres de la noche del 29 al 30-11
+Anterior: legacy/docs/PLAN_v1.0.84_20261129.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -365,6 +365,8 @@ Fase 4 — producto (en el privado):
 - D-224 (29-11, Planificador, a petición del propietario: «quiero avance claro»). Triage de las 178 tareas que no figuraban como hechas: 79 hechas sin anotar, 63 vivas, 16 obsoletas, 12 a la espera del propietario y 8 dudosas. Anexo: `docs/PLAN_TRIAGE_2026-11-29.md`; donde discrepe de una fila antigua, vale el anexo. Prioridad del día: la noche electoral (T-564, luego T-90 y T-92).
 - D-225 (29-11, propietario: «A»). Para cargar las generales del 29-11-2026 sobre los distritos vigentes, la elección vigente de nac01 a nac52 pasa a 2026 (opción A del diseño de T-566, #1063): configuración y un cambio en `preflight_preparacion_fuente.py`, sin tocar workflows; lo publicado de 2023 no cambia. La opción B (2023 y 2026 a la vez en el catálogo) queda para después. Lanzar y publicar siguen exigiendo las frases del propietario al Operador.
 - D-226 (29-11, propietario: «sí a T-567 y espera a la mejora local»). Aprobada T-567. Las olas de regeneración no empiezan hasta que T-562 (mejora local) esté fusionada, para regenerar una sola vez; el exacto a un hilo ya está en `main` (#1061) y la medición de los 13 territorios con K de 2 a 4 se repite en 26 de 26 ejecuciones (rama `t558-exacto-un-hilo`).
+- D-227 (29-11, propietario: «completa»). La mejora local (T-562) va con 60 unidades por etapa: iguala al laboratorio (Zaragoza de 8 a 3 demarcaciones partidas, 631,0 km) y deja de aplicársele el tope de 10 minutos. Medido en local: máximo 19 minutos (Valencia), Barcelona 22 min 41 s (entorno local con atajo, T-574); Madrid sin medir. En la regeneración, Madrid y Barcelona van como pilotos propios tras Tarragona; si el pulido pasa de 60 minutos se cancela, no se relanza y se trae al propietario una regla determinista por K.
+- D-228 (30-11, Planificador; hallazgos del Operador y de T-570 a T-573, pendiente de las aprobaciones que se indican). Los M06 que consumen la puerta 02 y P30 son artefactos de Actions de 14 días: caducaron los de las 52 provincias entre el 29 y el 30-11 y no existe copia durable completa (T-571, usar el blob publicado, cerrada como no viable: no trae el estado que piden la puerta y P30). Consecuencia: los resultados del 29-11-2026 se cargan dentro de la regeneración («Generar desde fuente»: 51 de 52 con el registro en 2026; Huesca con #1073), no sobre los mapas hoy publicados. Requisitos previos de la campaña de regeneración, en este orden: T-562 (#1068), T-572 y T-576 (#1076, #1086), T-573 (copia durable del estado completo; diseño #1078, espera aprobación) y las claves de R2 en el entorno `publicacion`. «Desde el principio» queda bloqueado en las 52 mientras el bloque territorial siga en 2023: el año de población de los distritos de 2026 lo decide el propietario (hoy 2023; hay población por sección hasta 2025 y seccionado hasta 2026) y, si cambia, cambia el texto de D-69 en la web (T-206).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -536,10 +538,10 @@ Fase 4 — producto (en el privado):
 | T-464 | Actualización del plan 1.0.78 | HECHA (#1018) |
 | T-465 | Banco de comparación: piloto, diseño y ejecución (T-466) (D-214; #1025) | HECHA (4 territorios; Madrid al banco completo, tras T-503 y la regeneración del 29-11) |
 | T-473 | Página de opciones de licencia, solo la licencia; marcas y voces quedan fuera (D-214) | HECHA (#1043) |
-| T-476 | Datos abiertos 2: votos por partido y distrito (D-214) | EN CURSO (#1045, borrador) |
-| T-478 | Indicadores por elección y sistema, 2011-2023: desproporcionalidad, número efectivo de partidos, prima al ganador, votos sin representación y desigualdad; sistema real, mayoría simple y doble vuelta por regla (D-214; no es la ficha por mapa, T-470) | EN CURSO (#1044, borrador) |
-| T-482 | Diseño de «busca tu distrito» por calle (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
-| T-491 | A la primera: medir y reducir los fallos repetidos (D-214) | EN ESPERA (sesión abierta el 27-11 y parada por el límite de 5 horas; se reanudan de una en una, con presupuesto) |
+| T-476 | Datos abiertos 2: votos por partido y distrito (D-214) | HECHA (#1045) |
+| T-478 | Indicadores por elección y sistema, 2011-2023: desproporcionalidad, número efectivo de partidos, prima al ganador, votos sin representación y desigualdad; sistema real, mayoría simple y doble vuelta por regla (D-214; no es la ficha por mapa, T-470) | HECHA (#1044) |
+| T-482 | Diseño de «busca tu distrito» por calle (D-214) | HECHA el diseño (#1074); abiertos: licencia del callejero del INE y verdad externa |
+| T-491 | A la primera: medir y reducir los fallos repetidos (D-214) | HECHA la medición (#1077); la puerta de relanzamiento espera aprobación del propietario |
 | T-499 | Diseño de la V5 con bolitas (D-212; #1016) | HECHA |
 | T-500 | Implementación de la V5, variante b (D-212; #1017) | HECHA (P40 45889763424) |
 | T-501 | Test inestable del Explorar (Castilla-La Mancha): esperar a la condición, no a vueltas fijas (#1026) | HECHA (T-501b: #1048) |
@@ -572,14 +574,14 @@ Fase 4 — producto (en el privado):
 | T-528 | Segunda copia, bloqueo y simulacro (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA el diseño (#1054); la implementación espera la aprobación del propietario |
 | T-529 | Mapa de almacenamiento y borrado condicionado (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la tabla y el test (#1055); el fallo duro y el borrado condicionado, cuando cierre T-528 |
 | T-530 | Catálogo, índice e inventario veraces (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la parte sin lanzamiento (#1056); el inventario fresco de los almacenes necesita la frase del propietario |
-| T-531 | Datos abiertos reutilizables (D-217, bloque 3; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-531 | Datos abiertos reutilizables (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA en local (#1087); el JSON-LD en la página y el DOI, al publicar |
 | T-532 | Versiones publicadas y fuentes con DOI (D-217, bloque 3; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-533 | Web en R2 de verdad (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 2) |
-| T-534 | Lista de corte a Cloudflare (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
-| T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
+| T-533 | Web en R2 de verdad (D-217, bloque 4; criterio: informe de T-509, apartado 4) | REVISIÓN (#1083) |
+| T-534 | Lista de corte a Cloudflare (D-217, bloque 4; criterio: informe de T-509, apartado 4) | REVISIÓN (#1079; propone no retirar Pages en el corte: cambia D-194, decide el propietario) |
+| T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | REVISIÓN (#1071, solo diseño; tres preguntas al propietario) |
 | T-536 | Enlace por distrito (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1058; sin publicar) |
 | T-537 | Errores pasajeros y techo de peso (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1052) |
-| T-538 | Medida viva de la tubería (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
+| T-538 | Medida viva de la tubería (D-217, bloque 5; criterio: informe de T-509, apartado 4) | HECHA (#1082) |
 | T-539 | Imagen construida una vez (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
 | T-540 | Un job para M01–M06 y líneas base de T-379 (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-541 | Reanudar por clave y huella única (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
@@ -588,8 +590,8 @@ Fase 4 — producto (en el privado):
 | T-544 | Higiene inmediata del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (#1051) |
 | T-545 | Gobernanza ligera de `legacy/` (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
 | T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
-| T-548 | Tests clasificados y código sin uso (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | REVISIÓN (#1080, solo diseño; revisa D-49, decide el propietario) |
+| T-548 | Tests clasificados y código sin uso (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA la parte de inventario (#1089) |
 | T-549 | Workflows sin bloques repetidos (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-550 | Seguridad 1: gobierno de las fusiones (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 2) |
 | T-551 | Seguridad 2: ajustes del repositorio en GitHub (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ajustes de GitHub: lo hace el propietario) |
@@ -597,22 +599,31 @@ Fase 4 — producto (en el privado):
 | T-553 | Seguridad 4: permisos y análisis de workflows (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
 | T-554 | Seguridad 5: revisión y operaciones irreversibles (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 3) |
 | T-555 | Actualización del plan 1.0.80 | HECHA (#1039) |
-| T-556 | P90: los jobs `publicar_web`, `pruebas_web` y `limpiar_pruebas` leen las claves de R2 sin declarar entorno (el mismo fallo que arregló T-510 en la P40) | PENDIENTE (CI de publicación: tras la regeneración del 29-11, con diseño) |
+| T-556 | P90: los jobs `publicar_web`, `pruebas_web` y `limpiar_pruebas` leen las claves de R2 sin declarar entorno (el mismo fallo que arregló T-510 en la P40) | REVISIÓN (#1072; `pruebas_web` falla con el entorno protegido: el propietario elige a o b) |
 | T-557 | Aplicar la licencia B (D-218): `LICENSE` con el texto oficial comprobado byte a byte, README y web | HECHA (#1046) |
 | T-558 | Medir en local el exacto con un solo hilo: ¿se repite y no empeora la clave? (D-219). Criterio: `repetir.sh` da un solo valor por territorio de ganador, composición, huella y cota, y la clave D8 no empeora frente a T-507 en ninguno de sus 25 territorios | HECHA (29-11; rama `t558-exacto-un-hilo`, sin PR; resultado en D-222) |
 | T-559 | Diseño de la mejora local exacta dentro de la competición (laboratorio L1, rama `investigacion/2026-11-28-L1-mejora-local`: mejora la clave en 6 de 6; Zaragoza confirmada por el verificador). Debe resolver Asturias (el desvío máximo sube del 37 % al 64 %) y el tope de tiempo (3 de 6 agotan 15 minutos) | HECHA (#1049; diseño aprobado, D-221) |
 | T-560 | Actualización del plan 1.0.81 | HECHA (#1047) |
 | T-561 | Exacto con un solo hilo: `HILOS = 1` y `MODELO` 1.1.0, y regenerar los territorios del exacto (D-222). Criterio: dos ejecuciones por territorio dan el mismo ganador, composición, huella y cota en los 20 medidos; ninguna competición pasa de 10 minutos | HECHA la implementación (#1061; diseño #1059). La regeneración espera a T-562 (D-226) y a la frase del propietario |
-| T-562 | Implementar la mejora local exacta según el diseño aprobado (D-221, #1049) | EN CURSO (29-11; diseño #1049 aprobado, D-221) |
+| T-562 | Implementar la mejora local exacta según el diseño aprobado (D-221, #1049) | REVISIÓN (#1068, 60 unidades por etapa, D-227; revisión independiente sin bloqueantes; espera la orden) |
 | T-563 | Actualización del plan 1.0.82 | HECHA (#1057) |
-| T-564 | Preparación de la noche electoral, sin lanzar (T-90, pasos 3-4): generador de los 52 contratos Infoelectoral 2026 probado con el ZIP de 2023 disfrazado, reglas de siglas 2026 y hoja de pasos para el Operador y el propietario. Criterio: 52 contratos válidos para 2026-11-29 en local y la 03 con M07/M08 de una provincia sin error | REVISIÓN (#1062; criterio cumplido en local) |
+| T-564 | Preparación de la noche electoral, sin lanzar (T-90, pasos 3-4): generador de los 52 contratos Infoelectoral 2026 probado con el ZIP de 2023 disfrazado, reglas de siglas 2026 y hoja de pasos para el Operador y el propietario. Criterio: 52 contratos válidos para 2026-11-29 en local y la 03 con M07/M08 de una provincia sin error | HECHA (#1062) |
 | T-565 | Actualización del plan 1.0.83 y triage (D-224) | HECHA (#1060) |
-| T-566 | Diseño: qué elección lee la 03 la noche del 29-11 (opciones A y B) | REVISIÓN (#1063; elegida A, D-225) |
-| T-567 | Votos por partido y distrito: `resultados_partidos` encuentra cero territorios por ids antiguos y borra los CSV existentes. Criterio: un `*_partidos.csv` por territorio con composición y un test que falla con cero territorios o con un borrado sin sustituto | EN CURSO (29-11, D-226) |
-| T-568 | Implementar la opción A (D-225): generador de las 104 filas de la vigente 2026, `legislatura_vigente.yaml` y `preflight_preparacion_fuente.py`. Criterio: punto 5 del diseño de T-566, sin lanzar | EN CURSO (29-11, prioridad del día) |
-| T-569 | Actualización del plan 1.0.84 | REVISIÓN (esta PR) |
+| T-566 | Diseño: qué elección lee la 03 la noche del 29-11 (opciones A y B) | HECHA (#1063; elegida A, D-225) |
+| T-567 | Votos por partido y distrito: `resultados_partidos` encuentra cero territorios por ids antiguos y borra los CSV existentes. Criterio: un `*_partidos.csv` por territorio con composición y un test que falla con cero territorios o con un borrado sin sustituto | HECHA (#1066) |
+| T-568 | Implementar la opción A (D-225): generador de las 104 filas de la vigente 2026, `legislatura_vigente.yaml` y `preflight_preparacion_fuente.py`. Criterio: punto 5 del diseño de T-566, sin lanzar | HECHA la primera entrega (#1067); las 104 filas, cuando existan los contratos 2026 |
+| T-569 | Actualización del plan 1.0.84 | HECHA (#1064) |
+| T-570 | Diagnóstico de nac22 (Huesca): bloqueo de linaje y barrido de las 52 con el registro en 2026 | HECHA (#1073); queda la decisión del año de población (D-228) |
+| T-571 | La puerta 02 acepta el M06 publicado como fuente durable | CERRADA sin código: no viable (D-228) |
+| T-572 | El Gestor juzga el estado con la elección vigente del territorio | REVISIÓN (#1076; revisión independiente sin bloqueantes) |
+| T-573 | Diseño: el estado completo del M06 se guarda en R2 al cerrar la 00 y lo leen el localizador, la puerta 02 y P30 | REVISIÓN (#1078, solo diseño; requisito previo de la regeneración; espera aprobación) |
+| T-574 | Diagnóstico: el canónico da FALLO_M04 en local en Barcelona | CERRADA sin PR: causa del entorno local (el atajo del seccionado pierde 22 aristas), no del motor |
+| T-575 | `datos/composicion` no casa con lo publicado | CERRADA sin PR: es el histórico por diseño; nada publicado sale mal |
+| T-576 | La elección en el manifiesto de la 00 y filtro por elección en el Gestor | REVISIÓN (#1086, detrás de #1076) |
+| T-577 | Ensayo local de punta a punta de la regeneración con el motor nuevo (Soria y Tarragona) | REVISIÓN (#1090; cadena local sin fallos; Tarragona con pulido tarda 626 s) |
+| T-578 | Actualización del plan 1.0.85 | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
-| T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | REVISIÓN (3c completa en #956, borrador; no se fusiona antes del 29-11) |
+| T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | REVISIÓN (PR nuevas con un commit limpio: #1084 → #1085 → #1088, revisión independiente PASS; las antiguas #913, #938 y #956 las cierra el propietario) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
 | T-434 | P50 sin código de Deslinde, «Retomar» el depósito, prueba sin Release (#960) | HECHA (Zenodo real publicado: run 45066466320, DOI 10.5281/zenodo.24448721) |
 | T-435 | Diseño de la estructura de R2 (D-188, D-190; #961, #962, #968) | HECHA (aplicarlo tras el 29-11: tarea nueva) |
