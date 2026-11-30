@@ -233,6 +233,10 @@ class ControlesNegativos(Fixtures):
     def test_detecta_permiso_a_nivel_de_workflow(self):
         n = copy.deepcopy(self.p90)
         n["permissions"] = {"contents": "write"}
+        del n["jobs"]["guardian"]["permissions"]  # T-553: el job declara el suyo; sin él hereda el de arriba
+        self.assertTrue(diferencias(self.viejos["pruebas"], "guardian", n, "guardian", conc_cambia=True))
+        n = copy.deepcopy(self.p90)
+        n["jobs"]["guardian"]["permissions"] = {"contents": "write"}
         self.assertTrue(diferencias(self.viejos["pruebas"], "guardian", n, "guardian", conc_cambia=True))
 
     def test_la_huella_de_las_copias_congeladas_es_obligatoria(self):

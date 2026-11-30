@@ -18,9 +18,10 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t428, _t430, _t430b, _t443, _t454, _t510
+from tests import _t379_3c, _t428, _t430, _t430b, _t443, _t454, _t510
 from tests._uses_sin_version import cargar as cargar_sin_version
 from tests._t379_2a import deshacer as sin_2a
+from tests._t379_3b import deshacer as sin_3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
@@ -82,7 +83,7 @@ LINEAS_V4_T409 = {l.strip() for l in CP_V4_T409.splitlines()}
 def diferencias(viejo, nuevo):
     """Diferencias NO permitidas del job de publicación (vacía = equivalente)."""
     a, b = sin_ensemble(viejo["jobs"]["publicar"]), nuevo["jobs"]["publicar"]
-    b = {**b, "steps": _t428.deshacer(_t430.deshacer(_t430b.deshacer(_t443.deshacer_p40_pasos(_t454.deshacer_p40_pasos(b["steps"])))))}  # T-428 (P40 1.3.0) y T-430 (1.4.0): se deshace solo eso
+    b = {**b, "steps": _t428.deshacer(_t430.deshacer(_t430b.deshacer(_t443.deshacer_p40_pasos(_t454.deshacer_p40_pasos(_t379_3c.deshacer(b["steps"]))))))}  # T-428 (P40 1.3.0) y T-430 (1.4.0): y T-379 3c-ii: se deshace solo eso
     d = []
     if a["environment"] != b["environment"]:
         d.append("entorno")
@@ -111,7 +112,7 @@ class Congelado(unittest.TestCase):
         cls.rec = cargar_sin_version((FIX / "reutilizable-publicar-sitio_3.17.0.yml").read_text(encoding="utf-8"))
         cls.des = cargar_sin_version((FIX / "desplegar-visor-publico_3.6.0.yml").read_text(encoding="utf-8"))
         cls.cad = cargar_sin_version((FIX / "cadena-publicacion_1.1.0.yml").read_text(encoding="utf-8"))
-        cls.p = sin_2a("p40-publicacion", _t510.deshacer_p40(cargar_sin_version((WF / "p40-publicacion.yml").read_text(encoding="utf-8"))))  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar  # sin la 2a (T-379): tests/test_t379_2a_entorno_registro.py
+        cls.p = sin_2a("p40-publicacion", _t510.deshacer_p40(sin_3b("p40-publicacion", cargar_sin_version((WF / "p40-publicacion.yml").read_text(encoding="utf-8")))))  # T-379 3b (G4) primero  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar  # sin la 2a (T-379): tests/test_t379_2a_entorno_registro.py
         cls.txt = (WF / "p40-publicacion.yml").read_text(encoding="utf-8")
 
 
@@ -172,7 +173,8 @@ class Equivalencia(Congelado):
 
     def test_puerta_produccion_intacta(self):
         a = self.des["jobs"]["preparar_publicacion"]["environment"]
-        b = self.p["jobs"]["preparar"]["environment"]
+        from tests._t379_3b import sin_p00_en_p40  # T-379 3b (G4): también la pide P00 Campaña nueva
+        b = sin_p00_en_p40(self.p["jobs"]["preparar"]["environment"])
         self.assertEqual(b, a.replace("P50 Publicación", "P40 Publicación"))
         self.assertIn("github.workflow == 'P40 Publicación'", b)
 

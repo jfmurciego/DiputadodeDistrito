@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from tests._t379_2a import APP, P40_PREPARAR, REGISTRO_PR, deshacer, es_registro
+from tests._t379_3b import deshacer as sin_3b, sin_p00_en_p40
 from tests import _t430d
 from tests._t379_2b import sin_t449
 from tests._uses_sin_version import cargar
@@ -44,6 +45,7 @@ INVENTARIO = {
     *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar")),
     *(("p90-automatico.yml", j) for j in ("catalogo", "resultados", "numeracion", "metricas")),
     ("preparacion-legislatura-vigente.yml", "registrar_par"),
+    ("p00-campana.yml", "cierre_main"),  # T-379 3b: el cierre escribe en main con la app (un solo commit)
 }
 # Entornos con los secretos que no son `registro` (D-162). Cada uno: (fichero, job) -> entorno exacto.
 OTROS_ENTORNOS = {
@@ -63,7 +65,12 @@ def usos_app(docs):
 def sin_entorno(docs):
     return sorted((f, j) for f, j in usos_app(docs)
                   if not es_registro(docs[f]["jobs"][j].get("environment"))
-                  and ((f, j) not in OTROS_ENTORNOS or docs[f]["jobs"][j].get("environment") != OTROS_ENTORNOS[(f, j)]))
+                  and ((f, j) not in OTROS_ENTORNOS or _sin_3b(docs[f]["jobs"][j].get("environment")) != OTROS_ENTORNOS[(f, j)]))
+
+
+def _sin_3b(env):
+    """T-379 3b (G4): la puerta de P40 `preparar` también pide `produccion` desde P00 Campaña nueva."""
+    return sin_p00_en_p40(env) if isinstance(env, str) else env
 
 
 def on(d):
@@ -92,7 +99,8 @@ class Huellas(Base):
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(ahora)))  # T-450 §4 (1.5.2), T-457 (1.5.3)
+                    from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(ahora))))  # T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
@@ -103,8 +111,16 @@ class Huellas(Base):
                     from tests import _t454
                     from tests import _t510  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar
                     ahora = _t443.deshacer_p40(_t454.deshacer_p40(_t510.deshacer_p40(ahora)))
+                if n == "p40-publicacion":  # T-379 3c-ii (P40 1.8.2): campaña de P00 en P40
+                    from tests import _t379_3c
+                    ahora = _t379_3c.deshacer_p40(ahora)
+                ahora = sin_3b(n, ahora)  # T-379 3b (registro en ensayo con campaña; G4 en P40), posterior a la 2a
                 from tests import _t505
                 ahora = _t505.deshacer(n, ahora)  # T-505 (auto-merge 1.3.4, P90 1.5.4), posterior a la 2a
+                from tests import _t553
+                ahora = _t553.deshacer(n, ahora)  # T-553 (auto-merge 1.3.5, P90 1.5.5): permisos por job
+                from tests import _t573
+                ahora = _t573.deshacer(n, ahora)  # T-573 PR-2 (P00 1.12.0): job de copia durable del producto territorial
                 self.assertEqual(deshacer(n, ahora), antes)
 
     def test_control_negativo_equivalencia(self):
@@ -136,7 +152,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 25)
+        self.assertEqual(len(INVENTARIO), 26)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
@@ -236,7 +252,7 @@ class SinPartir(Base):
 
     def test_puerta_humana_de_preparar_intacta(self):
         antes = yaml.safe_load((FIX / f"p40-publicacion_{HUELLAS['p40-publicacion'][0]}.yml").read_text(encoding="utf-8"))["jobs"]["preparar"]["environment"]
-        self.assertEqual(self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["environment"], antes.replace("|| ''", "|| 'registro'"))
+        self.assertEqual(_sin_3b(self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["environment"]), antes.replace("|| ''", "|| 'registro'"))
 
 
 if __name__ == "__main__":

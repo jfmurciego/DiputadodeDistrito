@@ -6,9 +6,12 @@ import yaml
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402  (T-220)
 
 ROOT = Path(__file__).resolve().parents[1]
-PARAMS = ROOT / "territorios/aut07/config/aut07_2025.yaml"
-CONTRACT = ROOT / "territorios/aut07/config/elecciones/castilla_y_leon_cortes_2026.json"
-RECON = ROOT / "territorios/aut07/evidencia/reconciliacion_secciones_2025_2026.json"
+from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
+
+FIX = raiz()
+PARAMS = FIX / "territorios/aut07/config/aut07_2025.yaml"
+CONTRACT = FIX / "territorios/aut07/config/elecciones/castilla_y_leon_cortes_2026.json"
+RECON = FIX / "territorios/aut07/evidencia/reconciliacion_secciones_2025_2026.json"
 
 
 class CastillaLeonElectoral2026(unittest.TestCase):
