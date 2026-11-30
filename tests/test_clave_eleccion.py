@@ -115,12 +115,8 @@ class ClaveEleccion(unittest.TestCase):
             for u in self.units:
                 self.assertIn(u["dispatch_name"], options, f"{phase}: {u['dispatch_name']}")
 
-    def test_workflow_de_activacion_por_eleccion(self):
-        data = yaml.safe_load((WF / "activacion-por-eleccion.yml").read_text(encoding="utf-8"))
-        inputs = data.get(True, data.get("on"))["workflow_dispatch"]["inputs"]
-        self.assertEqual(inputs["fase"]["options"], ["plan", "activar", "electoral", "completa"])
-        self.assertEqual(inputs["fase"]["default"], "plan")
-        self.assertEqual(data["permissions"]["actions"], "write")
+    def test_workflow_de_activacion_por_eleccion_retirado(self):
+        self.assertFalse((WF / "activacion-por-eleccion.yml").exists())  # T-589: retirado (copia en legacy/workflows)
         full = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
         self.assertIn("(github.actor != 'github-actions[bot]' || inputs.lanzado_por_eleccion)", full)
         # El relanzamiento interno del 00 no pasa la entrada: el encadenado ocurre como mucho una vez.
