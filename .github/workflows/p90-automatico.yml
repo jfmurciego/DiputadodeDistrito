@@ -5,8 +5,8 @@
 # CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
 #   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
 #   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
-#   el job `documentacion` (2 grupos) ejecuta los módulos de `tests/` que citan `docs/`, `CLAUDE.md` o `.claude/` (búsqueda literal en el
-#   run) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
+#   el job `documentacion` (2 grupos) ejecuta los módulos de `tests/` que citan `docs/`, `"docs"`, `CLAUDE.md` o `.claude` (búsqueda en el
+#   run; también los que usan un ayudante `tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
 #   documentación (opción M, relaja D-49): solo guardián, como un push de robot (sin `estado_vivo`); lo demás lo cubre la nocturna.
 #   Código, tests, workflows, hooks y configuración: batería completa, como hoy. Nocturna, sin cambio.
 # ANTERIOR (1.5.5): legacy/workflows/p90-automatico_v1.5.4_20261130.yml
@@ -131,7 +131,7 @@ jobs:
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|docs/registro/[^/]+\.md)$'
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
-          LECTORES_DOC: 'docs/|CLAUDE\.md|\.claude/'
+          LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
           RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos_abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json)$'
         run: |
@@ -170,14 +170,21 @@ jobs:
             if (( rc > 1 )); then echo "::notice::No se pudo clasificar como solo documentación (grep rc=$rc): batería completa."
             elif [[ -z "$ajeno" && "$EVENTO" == "push" ]]; then documentacion=true; robot=true
             elif [[ -z "$ajeno" ]]; then
-              rc=0; lectores="$(grep -lE "$LECTORES_DOC" tests/test_*.py)" || rc=$?
+              rc=0; lectores="$(grep -lE "$LECTORES_DOC" tests/*.py)" || rc=$?  # tests y ayudantes (tests/_*.py, generar_*.py)
               grupos=""
               if (( rc == 0 )) && [[ -n "$lectores" ]]; then
                 rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
-          import json, sys
+          import json, re, sys
+          from pathlib import Path
           sys.path.insert(0, "herramientas")
           from repartir_tests import pesos_de, repartir
-          mods = sorted({a.rsplit("/", 1)[-1][:-3] for a in sys.argv[1:]})
+          leen = [Path(a) for a in sys.argv[1:]]
+          mods = {p.stem for p in leen if p.name.startswith("test_")}
+          ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
+          if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
+              patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
+              mods |= {p.stem for p in Path("tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
+          mods = sorted(mods)
           tiempos = json.load(open("tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
           for g in repartir(pesos_de(mods, tiempos), 2):
               print(" ".join(g))

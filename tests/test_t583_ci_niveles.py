@@ -51,6 +51,9 @@ class Clasificador(unittest.TestCase):
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
             (repo / "tests" / "test_codigo.py").write_text("import herramientas\n")
+            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "docs" / "PLAN.md"\n' if lectores else "v = 1\n")
+            (repo / "tests" / "_ayudante.py").write_text('R = ROOT / ".claude" / "rules"\n' if lectores else "u = 1\n")
+            (repo / "tests" / "test_usa_ayudante.py").write_text("from tests import _ayudante\n")
             (repo / "tests" / "test_t220_renombrado.py").write_text("z = 1\n")
             (repo / "tests" / "test_r015_invariantes.py").write_text("w = 1\n")
             run("git", "add", "-A"); run("git", "commit", "-qm", "0")
@@ -72,7 +75,7 @@ class Clasificador(unittest.TestCase):
                 self.assertEqual((o["documentacion"], o["robot"], o["web"]), ("true", "false", "false"))
                 grupos = [o["doc_grupo_1"].split(), o["doc_grupo_2"].split()]
                 todos = sorted(grupos[0] + grupos[1])
-                self.assertEqual(todos, ["test_lee_claude", "test_lee_docs", "test_r015_invariantes", "test_t220_renombrado"])
+                self.assertEqual(todos, ["test_lee_claude", "test_lee_docs", "test_partes", "test_r015_invariantes", "test_t220_renombrado", "test_usa_ayudante"])
                 self.assertTrue(all(grupos))  # dos grupos, ninguno vacío, sin repetidos
                 self.assertNotIn("test_codigo", todos)
 
@@ -126,6 +129,70 @@ class Clasificador(unittest.TestCase):
     def test_push_de_robot_del_registro_sigue_igual(self):
         o = self.clasificar("push", ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md"], actor="ddd-registro[bot]")
         self.assertEqual((o["robot"], o["documentacion"]), ("true", "false"))  # estado_vivo corre como antes
+
+
+def lee_la_documentacion(ruta):
+    """Detector independiente del `grep` del workflow (AST): alguna cadena es «docs», empieza por «docs/», cita «/docs/»,
+    «CLAUDE.md» o «.claude», también como trozo de una ruta compuesta (ROOT / "docs" / …) o de un f-string."""
+    import ast
+    for n in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+            v = n.value
+            if v == "docs" or v.startswith("docs/") or "/docs/" in v or "CLAUDE.md" in v or v == ".claude" or ".claude/" in v:
+                return True
+    return False
+
+
+def importados(ruta):
+    import ast
+    nombres = set()
+    for n in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
+        if isinstance(n, ast.Import):
+            nombres |= {a.name.rsplit(".", 1)[-1] for a in n.names}
+        elif isinstance(n, ast.ImportFrom):
+            nombres |= {a.name for a in n.names} | ({n.module.rsplit(".", 1)[-1]} if n.module else set())
+    return nombres
+
+
+class ControlLectores(Clasificador):
+    """Todo módulo de tests/ que lee la documentación, por literal o por partes, o a través de un ayudante, cae en el nivel 1."""
+
+    def test_todo_lector_real_de_la_documentacion_entra_en_el_nivel_1(self):
+        reales = sorted((ROOT / "tests").glob("*.py"))
+        ayudantes = {p.stem for p in reales if not p.name.startswith("test_") and lee_la_documentacion(p)}
+        esperados = {p.stem for p in reales if p.name.startswith("test_")
+                     and (lee_la_documentacion(p) or importados(p) & ayudantes)}
+        self.assertIn("test_corte_5_0_0_equivalencias", esperados)  # usa ROOT / "docs" / …: control de que el detector no es vacío
+        self.assertIn("test_m05_real_repro_evidence", esperados)
+        paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")
+        with tempfile.TemporaryDirectory() as raw:
+            repo = Path(raw)
+            run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
+            run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
+            (repo / "tests").mkdir(); (repo / "herramientas").mkdir()
+            for p in reales:
+                shutil.copy(p, repo / "tests" / p.name)
+            shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
+            shutil.copy(ROOT / "herramientas" / "repartir_tests.py", repo / "herramientas" / "repartir_tests.py")
+            run("git", "add", "-A"); run("git", "commit", "-qm", "0")
+            (repo / "docs").mkdir(); (repo / "docs" / "a.md").write_text("1")
+            run("git", "add", "-A"); run("git", "commit", "-qm", "1")
+            out = repo / "salida.txt"; out.write_text("")
+            env = {**os.environ, **{k: str(v) for k, v in (paso.get("env") or {}).items() if "${{" not in str(v)},
+                   "EVENTO": "pull_request", "ACTOR": "persona", "BASE": "HEAD~1", "GITHUB_SHA": "HEAD", "GITHUB_OUTPUT": str(out)}
+            r = bash(paso["run"], env, cwd=repo)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            o = dict(l.split("=", 1) for l in out.read_text().splitlines() if "=" in l)
+        self.assertEqual(o["documentacion"], "true")
+        elegidos = set(o["doc_grupo_1"].split()) | set(o["doc_grupo_2"].split())
+        self.assertEqual(sorted(esperados - elegidos), [], "lectores de la documentación fuera del nivel 1")
+
+    def test_el_detector_ve_las_rutas_por_partes(self):
+        with tempfile.TemporaryDirectory() as raw:
+            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
+                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
+                f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
+                self.assertEqual(lee_la_documentacion(f), lee, texto)
 
 
 class Jobs(unittest.TestCase):
