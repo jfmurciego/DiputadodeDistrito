@@ -137,10 +137,6 @@ class HumanTerritoryLabelsTests(unittest.TestCase):
 
     def test_all_human_territory_selectors_use_same_labels_and_order(self):
         selectors = [
-            ("preparacion-fuentes.yml", "territory_id"),
-            ("produccion-distritos.yml", "territory_id"),
-            ("preparacion-resultados-electorales.yml", "territory_id"),
-            ("incorporacion-resultados-electorales.yml", "territory_id"),
             ("ejecucion-completa-proyecto.yml", "territory_id"),
         ]
         for workflow, key in selectors:
@@ -218,14 +214,29 @@ class HumanTerritoryLabelsTests(unittest.TestCase):
         self.assertIn("spec.territory_display_name||spec.territory_label", viewer)
 
     def test_technical_recovery_inputs_remain_canonical_internal_ids(self):
-        recovery = dispatch_inputs(WORKFLOWS / "recuperar-producto-electoral-durable.yml")
+        # T-368: el botón de P70 pide un código (`territorios`); las entradas técnicas solo existen en `workflow_call` (la 00)
+        p70 = yaml.safe_load((WORKFLOWS / "p70-archivo.yml").read_text(encoding="utf-8"))
+        triggers = p70.get(True, p70.get("on"))
+        recovery = triggers["workflow_call"]["inputs"]
         self.assertEqual(recovery["territory_id"]["type"], "string")
         self.assertNotIn("options", recovery["territory_id"])
-        self.assertIn("Identificador canónico", recovery["territory_id"]["description"])
+        boton = dispatch_inputs(WORKFLOWS / "p70-archivo.yml")
+        self.assertEqual(boton["territorios"]["type"], "string")
+        self.assertNotIn("options", boton["territorios"])
+        for tecnica in ("territory_id", "source_run_id", "artifact_sha256", "source_commit", "caduca_antes", "sha256_lista"):
+            self.assertNotIn(tecnica, boton)
 
-        publication = dispatch_inputs(WORKFLOWS / "publicar-version-mapa.yml")
-        self.assertEqual(publication["territory_id"]["type"], "string")
-        self.assertNotIn("options", publication["territory_id"])
+        publication = dispatch_inputs(WORKFLOWS / "p50-publicacion-academica.yml")
+        self.assertEqual(publication["territorios"]["type"], "string")
+        self.assertNotIn("options", publication["territorios"])
+        self.assertEqual(set(publication), {"accion", "territorios", "destino", "concepto_nuevo"})  # T-434: accion
+        # `accion` es una elección en español, sin ids internos ni datos técnicos (run, sha, versión, etiqueta)
+        accion = publication["accion"]
+        self.assertEqual(accion["type"], "choice")
+        self.assertEqual(accion["options"], ["Publicar una versión nueva", "Retomar el depósito en Zenodo de la última versión"])
+        self.assertEqual(accion["default"], "Publicar una versión nueva")
+        for texto in accion["options"] + [accion["description"]]:
+            self.assertNotRegex(texto, r"(?i)run[_ ]?id|sha|blob|\b(aut|nac)\d|\bv?\d+\.\d+\.\d+\b|mapas-v|_")
 
 
 if __name__ == "__main__":

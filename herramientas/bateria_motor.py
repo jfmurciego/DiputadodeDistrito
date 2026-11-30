@@ -3,10 +3,26 @@
 """Batería del motor (T-132): entradas reproducibles desde fuente, M04-M06 en local y matriz territorio × regla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.2
+VERSIÓN: 1.5.1
 NOMBRE DE VERSIÓN: Batería del motor
-FECHA: 2026-11-14
+FECHA: 2026-11-23
 ESTADO: candidato
+CAMBIOS 1.5.1 (T-443, 3.ª revisión de #988): `archivar-p10` sin edición del contrato ni ruta nueva falla con BATERIA_PAQUETE_P10_SIN_EDICION (antes caía
+  sin guarda a `arc-e/`); el paquete y el manifiesto de la edición suben con put condicional «solo si no existe» (If-None-Match: un 412 = otro lo
+  escribió antes → BATERIA_PAQUETE_P10_CONCURRENTE, salvo que haya quedado el mismo paquete). Un contrato que cambia dentro del mismo año exige
+  subir `territory.edition` (fuentes_oficiales.yaml): la edición es la carpeta inmutable.
+CAMBIOS 1.5.0 (T-443, D-188/D-190/D-198): `archivar-p10` escribe en el árbol nuevo, inmutable por edición del contrato:
+  `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` (si ya existe con otro sha256 en esa edición, BATERIA_PAQUETE_P10_EDICION_CAMBIADA:
+  hay que abrir edición nueva; nunca se pisa)
+  (`interno/competicion/<provincia>/` para la variante de 350) y el `manifiesto.json` de la carpeta (package_sha256 como huella, run de origen,
+  sha256 y bytes del zip). ARCHIVO_PAQUETES_P10.json anota la clave nueva y la vieja en `clave_anterior`. La lectura prueba la nueva primero y cae a la
+  vieja (por package_sha256, exacta) también si la nueva guarda el paquete de OTRO contrato (la ruta nueva se sustituye al cambiar el contrato);
+  zip inseguro o paquete que la 00 rechaza siguen fallando cerrado.
+CAMBIOS 1.4.4 (T-443, D-188/D-190): `paquete_p10_desde_r2` lee con doble ruta durante la transición del árbol de R2: primero
+  `fuentes/por-territorio/<ámbito>/<territorio>/paquete.zip` (herramientas/rutas_r2.py) y, si no está, `arc-e/paquetes-p10/<package_sha256>.zip`.
+  La validación (sha256 del bundle = package_sha256 del contrato) no cambia. `archivar-p10` sigue escribiendo la ruta vieja (cambia en la PR de escritores).
+CAMBIOS 1.4.3 (T-384): el error BATERIA_FALTA_PAQUETE_P10 remite a «P70 Archivo · P71 archivar · paquete de fuentes de un territorio»
+  (el workflow bateria-motor y su entrada archivar_p10 ya no existen: P80, D-132). Solo cambia el texto (también BATERIA_PAQUETE_P10_CORRUPTO); sin run id ni parámetros técnicos (D-130).
 CAMBIOS 1.4.2 (T-297): el recuento de candidatos cuenta el candidato exacto de Deslinde 1.1 (generador «exacto», solo con D8 y
   cuando aporta plan): esperados = 1 + N (+1 exhaustivo) (+1 exacto) (+1 vigente que compite); el exacto no es una cadena.
 CAMBIOS 1.4.1 (T-304): `entradas_uno` decide REUSE ANTES de ejecutar_fuentes_workflow (resolve_source_action sin fuente oficial disponible: o REUSE o
@@ -64,7 +80,7 @@ MOTIVO: responder en minutos y sin lanzar nada si el motor vigente produce distr
   (52 circunscripciones del Congreso + 19 comunidades) y qué cambia entre versiones del motor (decisión del
   propietario: opción B, batería primero).
 CAMBIOS 1.2.6 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/bateria_motor_v1.4.1_20261114.py
+ANTERIOR: legacy/herramientas/bateria_motor_v1.5.0_20261123.py
 QUÉ HACE: subcomandos
   nacionales  copias nacionales oficiales con sha256 en inputs/_nacional/: seccionado INE 2023/2024/2025 (shapefile
               nacional; el 2025 sale de inputs/partes) y la tabla INE 65034 (de inputs/partes, convertida a «;» como
@@ -462,6 +478,22 @@ def clave_paquete(ident: dict) -> str:
     return f"arc-e/paquetes-p10/{ident['package_sha256']}.zip"
 
 
+def rutas_r2_manifiesto(clave: str) -> str:
+    from herramientas import rutas_r2
+    return rutas_r2.ruta_manifiesto(clave)
+
+
+def claves_paquete_lectura(t: str, ident: dict) -> list[str]:
+    """Claves donde buscar el paquete P10 de ``t``, en orden (T-443): la de la edición del contrato en el árbol nuevo y, de respaldo, la vieja
+    por package_sha256."""
+    from herramientas import rutas_r2
+    try:
+        nueva = rutas_r2.ruta_paquete_p10(t, _anios_fuentes(t)[0])
+    except (rutas_r2.RutaInvalida, KeyError, OSError, TypeError, AttributeError):
+        nueva = None
+    return rutas_r2.candidatas(nueva, clave_paquete(ident))
+
+
 def _anios_fuentes(t: str) -> tuple[str, str, str]:
     d = yaml.safe_load((ROOT / "territorios" / carpeta_de(ROOT, t) / "config" / "fuentes_oficiales.yaml").read_text(encoding="utf-8"))
     terr = d.get("territory") or {}
@@ -500,20 +532,35 @@ def paquete_p10_desde_r2(t: str, out: Path) -> Path | None:
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     z = work / "paquete.zip"
-    try:
-        _r2_cp(f"s3://{bucket}/{clave_paquete(ident)}", str(z))
-    except (subprocess.CalledProcessError, KeyError, OSError):
-        shutil.rmtree(work, ignore_errors=True)
-        return None
-    carpeta = work / "pkg"
-    with zipfile.ZipFile(z) as zf:
-        raiz = carpeta.resolve()
-        for m in zf.infolist():
-            if raiz not in (carpeta / m.filename).resolve().parents and (carpeta / m.filename).resolve() != raiz:
-                raise PaqueteP10Corrupto(f"ruta insegura en el paquete: {m.filename}")
-        zf.extractall(carpeta)
-    validar_paquete_p10(t, carpeta)
-    return carpeta
+    claves = claves_paquete_lectura(t, ident)
+    pendiente: PaqueteP10Corrupto | None = None
+    for i, clave in enumerate(claves):
+        try:
+            _r2_cp(f"s3://{bucket}/{clave}", str(z))
+        except (subprocess.CalledProcessError, KeyError, OSError):
+            z.unlink(missing_ok=True)
+            continue
+        carpeta = work / f"pkg{i}"
+        with zipfile.ZipFile(z) as zf:
+            raiz = carpeta.resolve()
+            for m in zf.infolist():
+                if raiz not in (carpeta / m.filename).resolve().parents and (carpeta / m.filename).resolve() != raiz:
+                    raise PaqueteP10Corrupto(f"ruta insegura en el paquete: {m.filename}")
+            zf.extractall(carpeta)
+        try:
+            validar_paquete_p10(t, carpeta)
+        except PaqueteP10Corrupto as exc:
+            if i + 1 < len(claves) and "no es el del contrato" in str(exc):  # T-443: la ruta nueva guarda el paquete de otro contrato
+                shutil.rmtree(carpeta, ignore_errors=True)
+                z.unlink(missing_ok=True)
+                pendiente = exc
+                continue
+            raise
+        return carpeta
+    shutil.rmtree(work, ignore_errors=True)
+    if pendiente is not None:  # sin respaldo válido: el paquete de otro contrato es un fallo cerrado, no «falta»
+        raise pendiente
+    return None
 
 
 def entradas(args) -> int:
@@ -531,12 +578,12 @@ def entradas(args) -> int:
             try:
                 paquete = paquete_p10_desde_r2(t, out)
             except PaqueteP10Corrupto as exc:
-                print(f"::error::BATERIA_PAQUETE_P10_CORRUPTO {t}: {exc}. Vuelve a archivarlo (archivar_p10=<run de P10 de {t}>).", flush=True)
+                print(f"::error::BATERIA_PAQUETE_P10_CORRUPTO {t}: {exc}. Vuelve a archivarlo con «P70 Archivo · P71 archivar · paquete de fuentes de un territorio» ({t}).", flush=True)
                 fallos += 1
                 continue
             if paquete is None:
-                print(f"::error::BATERIA_FALTA_PAQUETE_P10 {t}: no hay paquete de fuentes en R2 ({clave_paquete(_identidad_contrato(t))}). "
-                      f"Archívalo una vez con «VER Verificación del motor» (archivar_p10=<run de P10 de {t}>, territorios={t}).", flush=True)
+                print(f"::error::BATERIA_FALTA_PAQUETE_P10 {t}: no hay paquete de fuentes en R2 ({' ni '.join(claves_paquete_lectura(t, _identidad_contrato(t)))}). "
+                      f"Archívalo una vez con «P70 Archivo · P71 archivar · paquete de fuentes de un territorio» ({t}).", flush=True)
                 fallos += 1
                 continue
         else:
@@ -557,7 +604,8 @@ def entradas(args) -> int:
 
 def archivar_p10(args) -> int:
     """Archiva en R2 (ARC-E) el paquete P10 de la fuente de ``territorio`` (carpeta ``--paquete`` = artefacto ddd-source-package-* ya
-    descomprimido): comprueba que es el del contrato y lo sube en ``arc-e/paquetes-p10/<package_sha256>.zip`` con su sha256."""
+    descomprimido): comprueba que es el del contrato y lo sube en ``fuentes/por-territorio/<ámbito>/<territorio>/paquete.zip`` con su sha256
+    y el ``manifiesto.json`` de la carpeta (T-443)."""
     from herramientas.archivar_artefactos_r2 import r2_cliente
     t, carpeta = args.territorio, Path(args.paquete)
     bucket, cuenta = os.environ.get("R2_BUCKET", ""), os.environ.get("R2_ACCOUNT_ID", "")
@@ -579,13 +627,45 @@ def archivar_p10(args) -> int:
             info.compress_type = zipfile.ZIP_DEFLATED
             zf.writestr(info, f.read_bytes())
     h = sha256(z)
-    clave = clave_paquete(ident)
+    claves = claves_paquete_lectura(t, ident)  # [nueva, vieja]; solo la vieja = sin edición o sin ruta nueva
+    clave = claves[0]
+    if clave == clave_paquete(ident):
+        print(f"::error::BATERIA_PAQUETE_P10_SIN_EDICION {t}: sin edición del contrato (territory.edition) o sin ruta nueva en el árbol de R2; "
+              "no se archiva en arc-e/ (D-198)")
+        return 1
     sha_remoto, subir = r2_cliente(bucket, cuenta)
-    if sha_remoto(clave) != h:
-        subir(clave, z, h)
+    remoto = sha_remoto(clave)
+    if remoto is not None and remoto != h:
+        print(f"::error::BATERIA_PAQUETE_P10_EDICION_CAMBIADA {t}: {clave} ya tiene otro paquete en esta edición (sha256 {remoto}); "
+              "el paquete es inmutable por edición del contrato: sube territory.edition (abre una edición nueva)")
+        return 1
+
+    def subir_nuevo(k: str, f: Path, hh: str, otro_vale: bool = False) -> bool:
+        """Put «solo si no existe» (If-None-Match); un 412 vale si quedó el mismo objeto (o, con `otro_vale`, cualquiera: el manifiesto que
+        otro escribió para este mismo paquete no se pisa)."""
+        try:
+            subir(k, f, hh, condicion="*")
+        except RuntimeError as exc:
+            if "R2_ESCRITURA_CONCURRENTE" not in str(exc) or (not otro_vale and sha_remoto(k) != hh):
+                print(f"::error::BATERIA_PAQUETE_P10_CONCURRENTE {t}: {k} ({exc})")
+                return False
+        return True
+
+    if remoto is None and not subir_nuevo(clave, z, h):
+        return 1
+    if sha_remoto(rutas_r2_manifiesto(clave)) is None:  # el manifiesto de la edición tampoco se reescribe
+        from herramientas import rutas_r2
+        man = rutas_r2.manifiesto({"paquete.zip": {"sha256": h, "bytes": z.stat().st_size}}, run=args.run, huella=ident["package_sha256"],
+                                  extra={"carpeta": clave.rsplit("/", 1)[0], "territorio": t})
+        mz = out / f"{t}-manifiesto.json"
+        mz.write_text(json.dumps(man, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        if not subir_nuevo(rutas_r2.ruta_manifiesto(clave), mz, sha256(mz), otro_vale=True):
+            return 1
     registro = {t: {"url": f"r2://{bucket}/{clave}", "clave": clave, "sha256_zip": h, "bytes": z.stat().st_size,
                     "package_sha256": ident["package_sha256"], "origen_run": args.run,
                     "archivado_en": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}}
+    if len(claves) > 1:
+        registro[t]["clave_anterior"] = claves[1]
     (out / "ARCHIVO_PAQUETES_P10.json").write_text(json.dumps(registro, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(registro[t]))
     return 0

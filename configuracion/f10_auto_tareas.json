@@ -308,7 +308,7 @@
         },
         {
           "path": "configuracion/contratos_minsait_provisionales.yaml",
-          "sha256": "55d7e83a9e897512077c0c33dedac238176074fd71820b247d0bf974bdce7da2"
+          "sha256": "25ada01c1d2e3f0a3fbff80eecbda7b856a52051dc363686cf0ed007fe238c8e"
         }
       ],
       "task": {

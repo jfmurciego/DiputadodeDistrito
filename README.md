@@ -1,9 +1,9 @@
 # Diputado de Distrito — motor de distritos uninominales
 
-**README rev. 5.0.0-r1** (BORRADOR para el corte 5.0.0; revisión del documento: licencia propietaria, T-280)  
-**Anterior:** `legacy/docs/README_v5.0.0-r0.md`
+**README rev. 5.0.0-r3** (BORRADOR para el corte 5.0.0; revisión del documento: licencia del código PolyForm Strict 1.0.0, T-557)  
+**Anterior:** `legacy/docs/README_v5.0.0-r2.md`
 
-[![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24093967.svg)](https://doi.org/10.5281/zenodo.24093967) Serie de versiones de mapa publicadas en Zenodo; no es la cita del proyecto entero. Cada depósito contiene el código fuente del repositorio en esa versión, no el paquete firmado `.tar.gz`.
+[![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24448721.svg)](https://doi.org/10.5281/zenodo.24448721) Serie de versiones de mapa publicadas en Zenodo; no es la cita del proyecto entero. Cada depósito contiene el código fuente del repositorio en esa versión, no el paquete firmado `.tar.gz`.
 
 ## Qué es
 
@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-11-16T10:47:43.329134+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-11-29T00:13:52.282090+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
@@ -188,7 +188,7 @@ Se ejecuta con flujos de GitHub Actions (`.github/workflows/`):
 |---|---|---|
 | P00 | **P00 Campaña**: ejecución completa de un territorio | `ejecucion-completa-proyecto.yml` |
 | P00 | **P00 Campaña — Gestor**: planifica (modo plan) y lanza campañas (nacional, autonómicas, provincias); guía en `docs/GUIA_GESTOR_CAMPANAS.md` | `gestor-campanas.yml` |
-| P50 | **P50 Publicación**: despliegue del visor público | `desplegar-visor-publico.yml` |
+| P40 | **P40 Publicación**: despliegue del visor público | `p40-publicacion.yml` |
 
 El visor solo muestra lo registrado en `orchestracion/publicaciones_visor.json`. Guía operativa: `docs/INVENTARIO_OPERATIVO.md`.
 
@@ -234,11 +234,11 @@ El visor solo muestra lo registrado en `orchestracion/publicaciones_visor.json`.
 
 Las fuentes oficiales conservan sus propias condiciones de reutilización.
 
-- **Código y resto del repositorio**: licencia propietaria, todos los derechos reservados (`LICENSE`), desde el 14-11-2026. Lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Las excepciones abiertas (D-92) están en `LICENSE`.
+- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026: se puede leer y ejecutar sin fines comerciales (investigación, comprobación); no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió la licencia propia 1.1.0 (`legacy/licencias/`); lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Material de terceros y demás avisos: `AVISOS_LICENCIA.md`.
 - **Datos** (`datos_abiertos/`): CC BY 4.0, citando «Diputado de Distrito» y el run de procedencia.
 
 ## Cómo citar
 
 Jesus Murciego (Independent researcher). *Diputado de Distrito: motor reproducible de distritos uninominales*. Software, versión 4.9.0 (la versión citada sigue a `CITATION.cff`; se actualiza en el corte 5.0.0). <https://github.com/jfmurciego/DiputadodeDistrito>.
 
-Metadatos en `CITATION.cff` y `.zenodo.json`. Serie de versiones de mapa en Zenodo: DOI de concepto (resuelve a la última; no es la cita del proyecto entero) [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967). Para citar un mapa concreto, usa su DOI de versión; el depósito vigente es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968). El depósito contiene el código fuente de esa versión; el paquete firmado y su manifiesto están en la Release de GitHub.
+Metadatos en `CITATION.cff` y `.zenodo.json`. Serie de versiones de mapa en Zenodo: DOI de concepto (resuelve a la última; no es la cita del proyecto entero) [10.5281/zenodo.24448721](https://doi.org/10.5281/zenodo.24448721). Para citar un mapa concreto, usa su DOI de versión; el depósito de la primera versión (mapa de Huesca) es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968). El depósito contiene el código fuente de esa versión; el paquete firmado y su manifiesto están en la Release de GitHub.

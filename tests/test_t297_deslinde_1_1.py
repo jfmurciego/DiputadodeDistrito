@@ -90,8 +90,11 @@ class Exacto(unittest.TestCase):
         from deslinde.exacto import resolver
         nat = _Natural({}, {}, {})
         p = rejilla()
-        for cfg, funcion, motivo in ((contrato(), "A", "función A"), (contrato(5), "D8", "K=5")):
-            plan, info = resolver(p, Reglas.desde_contrato(cfg, Criterio()), nat, None, funcion=funcion)
+        from unittest import mock
+        # T-503: con K > 4 aplica si cabe (átomos × K ≤ TAMANO_MAX); si no, el motivo literal de la 1.0.0 (6 × 5 = 30)
+        for cfg, funcion, motivo, tope in ((contrato(), "A", "función A", 2000), (contrato(5), "D8", "K=5", 29)):
+            with mock.patch("deslinde.exacto.TAMANO_MAX", tope):
+                plan, info = resolver(p, Reglas.desde_contrato(cfg, Criterio()), nat, None, funcion=funcion)
             self.assertIsNone(plan)
             self.assertEqual(info["estado"], "NO_APLICA")
             self.assertIn(motivo, info["motivo"])
@@ -183,7 +186,7 @@ class InstalacionOrtools(unittest.TestCase):
         self.assertEqual({k: paquete[k] for k in pines}, pines)
 
     def test_workflows_y_dockerfile_lo_instalan_sin_dependencias_y_con_hashes(self):
-        for f in (".github/workflows/bateria-motor.yml", ".github/workflows/_reutilizable-generacion-territorial.yml",
+        for f in (".github/workflows/p80-verificacion-motor.yml", ".github/workflows/p20-distritos.yml",
                   "Dockerfile"):
             texto = (ROOT / f).read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "

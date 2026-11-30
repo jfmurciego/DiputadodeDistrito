@@ -1,6 +1,24 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: orquestador principal
-# VERSIÓN: 1.10.0
+# VERSIÓN: 1.11.6
+# CAMBIOS 1.11.6: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
+# ANTERIOR (1.11.5): legacy/workflows/ejecucion-completa-proyecto_v1.11.5_20261123.yml
+# CAMBIOS 1.11.5: T-377 (D-139, P20): cambian solo las líneas `uses:` de los jobs `acreditar_generacion` y `generar` (las dos a `p20-distritos.yml`, «P20 Distritos»)
+#   y las rutas homónimas de `paths` del pull_request; entradas, `secrets` y condiciones idénticos.
+# ANTERIOR (1.11.4): legacy/workflows/ejecucion-completa-proyecto_v1.11.4_20261117.yml
+# CAMBIOS 1.11.4: T-376 (D-137, P30): cambia solo la línea `uses:` del job `incorporar` y la ruta homónima de `paths` (los dos ficheros viejos pasan a uno): ahora `p30-resultados-electorales.yml` («P30 Resultados electorales»); mismas entradas, `secrets` y condiciones.
+# ANTERIOR (1.11.3): legacy/workflows/ejecucion-completa-proyecto_v1.11.3_20261117.yml
+# CAMBIOS 1.11.3: T-375 (D-136, P10 Fuentes): cambian solo las dos líneas `uses:` (más el `territory_id` de esas dos llamadas: el id canónico `territory_id` en lugar del nombre, para que P10 agrupe por el mismo id en la 00 y en el botón) de `preparar_territorial` y `preparar_electoral` (ahora `p10-fuentes.yml` con `tipo: territoriales|electorales`) y la ruta homónima de `paths` del pull_request (queda `p10-fuentes.yml`); resto de entradas, `secrets`, condiciones y salidas idénticos.
+# CAMBIOS 1.11.2: T-372 (D-134, P40): cambia solo la línea `uses:` del job `publicar` y la ruta homónima de `paths`: ahora `p40-publicacion.yml` («P40 Publicación»); mismas entradas.
+# ANTERIOR (1.11.1): legacy/workflows/ejecucion-completa-proyecto_v1.11.1_20261116.yml
+# CAMBIOS 1.11.1: T-368 (P70 Archivo, D-131): cambian la línea `uses:` del job `recuperar_electoral` y la ruta homónima de `paths` del pull_request (p70-archivo.yml, P72 producto electoral); entradas, `secrets` y condiciones idénticos.
+# ANTERIOR: legacy/workflows/ejecucion-completa-proyecto_v1.11.0_20261116.yml
+# CAMBIOS 1.11.0: T-360 (paralelismo de la cadena): «Actualizar estado operativo único» y «Registrar manifiesto de ejecución
+#   completa» dejan los grupos únicos ddd-shared-operational-state/ddd-catalog-promotion: las cadenas ya no se esperan; el
+#   estado re-deriva desde el HEAD remoto con reintento (10, espera exponencial) y el manifiesto se registra con
+#   herramientas/registrar_en_main.py (re-aplicación, catálogo de procedencia en el mismo commit, PUSH_RECHAZADO_TRAS_N).
+#   El estado sube a 20 regeneraciones: en la r4, ya serializado, agotó las 10 en 4 de 100 runs (p. ej. 43792098960).
+# ANTERIOR (1.11.0): legacy/workflows/ejecucion-completa-proyecto_v1.10.0_20261116.yml
 # CAMBIOS 1.10.0: T-234 (relevo formal, D-82/D-84): `motor` por defecto = motor2 («Deslinde 1.0»: canónico + 10 cadenas ReCom +
 #   elección D8 + vigente como candidato) en el botón, en workflow_call, en la 02 y en la 00 electoral encadenada. m05 (ruta
 #   autónoma del canónico, RETIRADA) solo con elección expresa: «Planificar» avisa (::warning::) y motor2 con un algoritmo
@@ -99,13 +117,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/ejecucion-completa-proyecto.yml'
-      - '.github/workflows/preparacion-fuentes.yml'
-      - '.github/workflows/produccion-distritos.yml'
-      - '.github/workflows/preparacion-resultados-electorales.yml'
-      - '.github/workflows/incorporacion-resultados-electorales.yml'
-      - '.github/workflows/desplegar-visor-publico.yml'
-      - '.github/workflows/_reutilizable-generacion-territorial.yml'
-      - '.github/workflows/_reutilizable-incorporacion-electoral.yml'
+      - '.github/workflows/p10-fuentes.yml'
+      - '.github/workflows/p20-distritos.yml'
+      - '.github/workflows/p30-resultados-electorales.yml'
+      - '.github/workflows/p40-publicacion.yml'
       - 'herramientas/resolver_ejecucion_completa.py'
       - 'herramientas/consumir_par_fuentes_legislatura.py'
       - 'herramientas/registrar_par_fuentes_legislatura.py'
@@ -115,7 +130,7 @@ on:
       - 'herramientas/validar_puerta_ejecucion.py'
       - 'herramientas/generar_estado_operativo.py'
       - '.github/workflows/_reutilizable-puerta-validacion.yml'
-      - '.github/workflows/recuperar-producto-electoral-durable.yml'
+      - '.github/workflows/p70-archivo.yml'
       - 'herramientas/detectar_producto_electoral_huerfano.py'
       - 'herramientas/persistir_producto_electoral_operacional.py'
   workflow_dispatch:
@@ -916,6 +931,7 @@ jobs:
     name: Detectar M08 electoral materializado sin registro
     needs: planificar
     if: ${{ github.event_name != 'pull_request' && needs.planificar.result == 'success' && needs.planificar.outputs.persist_state == 'true' && needs.planificar.outputs.execution_mode_internal == 'reuse' && needs.planificar.outputs.publication_mode_effective == 'electoral' && needs.planificar.outputs.electoral_execution == 'EXECUTE' && needs.planificar.outputs.run_prepare_territorial == 'false' && needs.planificar.outputs.run_generate == 'false' && needs.planificar.outputs.run_prepare_electoral == 'false' }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       recover: ${{ steps.detect.outputs.recover }}
@@ -1073,10 +1089,11 @@ jobs:
     # from_start y cualquier plan que necesite reacreditar fuentes ejecutan 01;
     # los PR smoke siguen sin tocar producción.
     if: ${{ github.event_name != 'pull_request' && needs.planificar.result == 'success' && needs.planificar.outputs.run_prepare_territorial == 'true' }}
-    uses: ./.github/workflows/preparacion-fuentes.yml
+    uses: ./.github/workflows/p10-fuentes.yml
     secrets: inherit
     with:
-      territory_id: ${{ needs.planificar.outputs.territory_name }}
+      tipo: territoriales
+      territory_id: ${{ needs.planificar.outputs.territory_id }}
       data_edition: ${{ needs.planificar.outputs.edition }}
       population_year: ${{ needs.planificar.outputs.population_year }}
       section_year: ${{ needs.planificar.outputs.section_year }}
@@ -1107,7 +1124,7 @@ jobs:
     name: Acreditar habilitación previa a generación
     needs: [planificar, preparar_territorial, puerta_01]
     if: ${{ always() && needs.planificar.result == 'success' && needs.puerta_01.result == 'success' && needs.planificar.outputs.run_generate == 'true' && needs.planificar.outputs.pre_m04_accreditation_planned == 'true' }}
-    uses: ./.github/workflows/_reutilizable-generacion-territorial.yml
+    uses: ./.github/workflows/p20-distritos.yml
     secrets: inherit
     with:
       params: ${{ needs.planificar.outputs.contract_path }}
@@ -1125,7 +1142,7 @@ jobs:
     name: 02 Generar distritos autonómicos
     needs: [planificar, preparar_territorial, puerta_01, acreditar_generacion]
     if: ${{ always() && needs.planificar.result == 'success' && needs.puerta_01.result == 'success' && needs.planificar.outputs.run_generate == 'true' && (needs.planificar.outputs.pre_m04_accreditation_planned != 'true' || needs.acreditar_generacion.result == 'success') }}
-    uses: ./.github/workflows/produccion-distritos.yml
+    uses: ./.github/workflows/p20-distritos.yml
     secrets: inherit
     with:
       territory_id: ${{ needs.planificar.outputs.territory_name }}
@@ -1166,10 +1183,11 @@ jobs:
     needs: [planificar, preparar_territorial, acreditar_generacion, puerta_02]
     # En modo electoral, from_start y cualquier plan sin fuente electoral válida ejecutan 03.
     if: ${{ github.event_name != 'pull_request' && always() && needs.planificar.result == 'success' && needs.puerta_02.result == 'success' && needs.planificar.outputs.publication_mode_effective == 'electoral' && needs.planificar.outputs.electoral_execution == 'EXECUTE' && needs.planificar.outputs.run_prepare_electoral == 'true' }}
-    uses: ./.github/workflows/preparacion-resultados-electorales.yml
+    uses: ./.github/workflows/p10-fuentes.yml
     secrets: inherit
     with:
-      territory_id: ${{ needs.planificar.outputs.territory_name }}
+      tipo: electorales
+      territory_id: ${{ needs.planificar.outputs.territory_id }}
       data_edition: ${{ needs.planificar.outputs.edition }}
       reutilizar_si_ya_preparada: ${{ needs.planificar.outputs.execution_mode_internal != 'from_start' }}
       source_ref: ${{ needs.acreditar_generacion.result == 'success' && needs.acreditar_generacion.outputs.enabled_source_ref || (needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha) }}
@@ -1266,7 +1284,7 @@ jobs:
     name: 04 Incorporar resultados electorales
     needs: [planificar, preparar_territorial, acreditar_generacion, generar, puerta_02, puerta_03, detectar_recuperacion_electoral, clasificar_electoral]
     if: ${{ always() && needs.planificar.result == 'success' && needs.clasificar_electoral.result == 'success' && needs.clasificar_electoral.outputs.execution == 'EXECUTE' && needs.puerta_02.result == 'success' && needs.puerta_03.result == 'success' && needs.planificar.outputs.run_incorporate == 'true' && (needs.detectar_recuperacion_electoral.result == 'skipped' || (needs.detectar_recuperacion_electoral.result == 'success' && needs.detectar_recuperacion_electoral.outputs.recover != 'true')) }}
-    uses: ./.github/workflows/incorporacion-resultados-electorales.yml
+    uses: ./.github/workflows/p30-resultados-electorales.yml
     secrets: inherit
     with:
       territory_id: ${{ needs.planificar.outputs.territory_name }}
@@ -1285,7 +1303,7 @@ jobs:
     name: Reanudar registro M08 durable existente
     needs: [planificar, detectar_recuperacion_electoral, puerta_02, puerta_03, clasificar_electoral]
     if: ${{ always() && needs.clasificar_electoral.result == 'success' && needs.clasificar_electoral.outputs.execution == 'EXECUTE' && needs.detectar_recuperacion_electoral.result == 'success' && needs.detectar_recuperacion_electoral.outputs.recover == 'true' && needs.puerta_02.result == 'success' && needs.puerta_03.result == 'success' }}
-    uses: ./.github/workflows/recuperar-producto-electoral-durable.yml
+    uses: ./.github/workflows/p70-archivo.yml
     secrets: inherit
     with:
       territory_id: ${{ needs.planificar.outputs.territory_id }}
@@ -1318,13 +1336,10 @@ jobs:
     name: Actualizar estado operativo único
     needs: [planificar, puerta_01, puerta_02, puerta_03, puerta_04, clasificar_electoral]
     if: ${{ always() && needs.planificar.result == 'success' && needs.puerta_01.result == 'success' && needs.puerta_02.result == 'success' && ((needs.planificar.outputs.publication_mode_effective == 'territorial_only') || (needs.planificar.outputs.publication_mode_effective == 'electoral' && (needs.puerta_04.result == 'success' || (needs.clasificar_electoral.result == 'success' && needs.clasificar_electoral.outputs.execution == 'SKIP')))) }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       source_ref: ${{ steps.state.outputs.source_ref }}
-    concurrency:
-      group: ddd-shared-operational-state
-      cancel-in-progress: false
-      queue: max
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1362,7 +1377,7 @@ jobs:
           set -euo pipefail
           if [[ "$PERSIST" == "true" ]]; then
             source_ref="$(python -m herramientas.persistir_estado_operativo_compartido \
-              --root-dir . --edition "$EDITION" --target-branch main)"
+              --root-dir . --edition "$EDITION" --target-branch main --max-attempts 20)"
           else
             python -m herramientas.generar_estado_operativo --root-dir . --edition "$EDITION"
             source_ref="$(git rev-parse HEAD)"
@@ -1382,7 +1397,7 @@ jobs:
     name: 05 Publicar visor
     needs: [planificar, puerta_02, puerta_04, actualizar_estado, clasificar_electoral]
     if: ${{ always() && needs.planificar.result == 'success' && needs.planificar.outputs.publish_result == 'true' && needs.puerta_02.result == 'success' && needs.actualizar_estado.result == 'success' && ((needs.planificar.outputs.publication_mode_effective == 'territorial_only') || (needs.planificar.outputs.publication_mode_effective == 'electoral' && (needs.puerta_04.result == 'success' || (needs.clasificar_electoral.result == 'success' && needs.clasificar_electoral.outputs.execution == 'SKIP')))) }}
-    uses: ./.github/workflows/desplegar-visor-publico.yml
+    uses: ./.github/workflows/p40-publicacion.yml
     secrets: inherit
     with:
       pagina_publicar: Sitio completo
@@ -1523,11 +1538,8 @@ jobs:
     name: Registrar manifiesto de ejecución completa
     needs: [planificar, detectar_recuperacion_electoral, preparar_territorial, puerta_01, generar, puerta_02, preparar_electoral, clasificar_electoral, puerta_03, incorporar, recuperar_electoral, puerta_04, actualizar_estado, publicar]
     if: ${{ always() && needs.planificar.result == 'success' }}
+    environment: ${{ github.event_name != 'pull_request' && 'registro' || '' }}  # T-379 PR 2a: en el humo de las PR, sin entorno (una ref de PR no pasa la regla de ramas)
     runs-on: ubuntu-24.04
-    concurrency:
-      group: ddd-catalog-promotion
-      cancel-in-progress: false
-      queue: max
     env:
       TERRITORY_ID: ${{ needs.planificar.outputs.territory_id }}
       TERRITORY_NAME: ${{ needs.planificar.outputs.territory_name }}
@@ -1630,17 +1642,11 @@ jobs:
           target="territorios/$TERRITORY_ID/evidencia/ejecuciones_completas/$GITHUB_RUN_ID.json"
           mkdir -p "$(dirname "$target")"
           cp .ddd-full-run/manifest.json "$target"
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add "$target"
-          git diff --cached --quiet && exit 0
-          git commit -m "chore: registrar ejecución completa de $TERRITORY_ID"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            git rebase --abort >/dev/null 2>&1 || true
-            sleep $((attempt * 2))
-          done
-          echo "::error::No se pudo conservar el manifiesto durable tras tres intentos."; exit 50
+          python -m pip install --disable-pip-version-check --quiet PyYAML==6.0.2
+          rc=0
+          python -m herramientas.registrar_en_main --rama main --ruta "$target" \
+            --mensaje "chore: registrar ejecución completa de $TERRITORY_ID" || rc=$?
+          [[ "$rc" == 0 ]] || { echo "::error::No se pudo conservar el manifiesto durable (rc=$rc)."; exit 50; }
 
   encadenar_par_y_04:
     # La 04 exige un prepared_source_pair que sólo registra "Activación de Legislatura Vigente".

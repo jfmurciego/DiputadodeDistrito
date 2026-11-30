@@ -3,8 +3,16 @@
 """Votos por partido y distrito en git (T-67).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-11-14 · ESTADO: candidato
-CAMBIOS: 1.5.0 (T-291, D-65, decisión (a) del Planificador): con una elección distinta de 2023-07-23 la salida va a
+VERSIÓN: 1.6.0 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.6.0 (T-567): la composición se busca por el id del registro (nacNN), por su ``alias_de`` y por el id legacy
+  (prefijo antiguo): datos/composicion/MANIFEST.json sigue con ids legacy y antes ningún territorio casaba (0 hechos). Si hay
+  composición y ninguna casa con el registro, ``generar`` falla (SinTerritorios) sin tocar nada. Se retira el borrado de
+  ``*_partidos.csv`` que no estaban en ``nuevo``: un fichero existente nunca se borra sin sustituirlo; los que no se
+  regeneran se informan en ``huerfanos``. 2023 y 2026 no cambian de formato.
+  Con 2023 usa la composición del run del M08 vigente (datos/composicion/runs/<id>_<run>.csv, MANIFEST_RUNS.json) y, si
+  no la hay, la legacy; la legacy es de otro run en 12 provincias y daba «ganador ≠ M08». ``generar`` pasa la tabla
+  D-17 y la población como el archivista (sin ella, 40 de 52 provincias fallaban con «secciones del ZIP sin distrito»).
+  1.5.0 (T-291, D-65, decisión (a) del Planificador): con una elección distinta de 2023-07-23 la salida va a
   datos/resultados/<elección>/ (resultados_ligeros.salida_de) y las secciones del ZIP se llevan al M06 vigente con la
   tabla configuracion/equivalencia_seccionado_ine_2026_a_2023.csv y la regla de M07 7.4.0: sin repartir votos, 1:1 y
   contenida a su sección y la partida ENTERA al distrito con la mayor parte de su población (con censo, blancos y
@@ -33,7 +41,9 @@ CAMBIOS: 1.5.0 (T-291, D-65, decisión (a) del Planificador): con una elección 
 MOTIVO 1.4.0: con contratos de 2026 ``contratos()`` no habría encontrado ninguno.
 MOTIVO 1.1.0: Málaga, Alicante y Barcelona (T-101): el ZIP de Interior y el seccionado INE 2023 del M06 difieren en unas
   pocas secciones (recodificaciones) y el archivista fallaba con PARTIDOS_ORIGEN_FAILED.
-ANTERIOR: legacy/herramientas/resultados_partidos_v1.4.0_20261114.py
+MOTIVO 1.6.0: el bucle final borraba todos los CSV existentes y P70/P90 lo repiten en cada ejecución.
+ANTERIOR: legacy/herramientas/resultados_partidos_v1.5.0_20261129.py
+ANTERIOR 1.5.0: legacy/herramientas/resultados_partidos_v1.4.0_20261114.py
 ANTERIOR 1.4.0: legacy/herramientas/resultados_partidos_v1.3.0_20261110.py
 QUÉ HACE: por cada territorio con composición sección→distrito acreditada (datos/composicion, T-67) y M08 vigente
   (datos/resultados), agrega los votos por partido del ZIP nacional por mesa de Infoelectoral (release
@@ -44,7 +54,7 @@ QUÉ HACE: por cada territorio con composición sección→distrito acreditada (
   (salvo la tolerancia D-17 de ``agregar`` con tabla de equivalencia, que usa el archivista);
   la suma por partido de los distritos no es el total provincial del ZIP; o el ganador de algún distrito no es el del M08
   publicado. Añade la clave ``partidos`` a datos/resultados/MANIFEST.json (sha256 del CSV, de la composición y del ZIP).
-  Salida determinista; un CSV que no cambia no se reescribe.
+  Salida determinista; un CSV que no cambia no se reescribe; nunca se borra un CSV existente (T-567).
 Uso: python herramientas/resultados_partidos.py [--zip ZIP] [--salida DIR] [--composicion DIR] [--registro JSON]
   [--territorios t1,t2|todos]   (sin --zip lo baja del release con gh y comprueba su sha256)
 """
@@ -68,6 +78,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import fuente_infoelectoral_mesas as fim  # noqa: E402
 import resultados_ligeros as rl  # noqa: E402
+from ddd_core import territorio_ids as tid  # noqa: E402
 
 SALIDA = ROOT / "datos/resultados"
 COMPOSICION = ROOT / "datos/composicion"
@@ -80,6 +91,20 @@ EQUIVALENCIA_MAYORIA = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_
 TOPE_DESAJUSTE = 0.005  # D-17: fracción de los votos a candidaturas de la provincia
 CONTENIDA_MIN = 0.95  # T-103: parte mínima del área de la sección del ZIP en una sola sección M06 (UMBRAL de T-85)
 CABECERA = ["distrito", "partido", "votos", "porcentaje", "blancos", "nulos", "censo"]
+
+
+class SinTerritorios(ValueError):
+    """La composición no casa con ningún territorio del registro (ids distintos): no se escribe ni se borra nada."""
+
+
+def clave_composicion(t: str, producto: dict, comps: dict) -> str | None:
+    """Clave del MANIFEST de composición para el territorio `t` del registro: su id, su alias_de o su id legacy."""
+    candidatos = [t, producto.get("alias_de")]
+    try:
+        candidatos.append(tid.id_legacy(t))
+    except Exception:  # id fuera de la tabla maestra: solo valen los dos anteriores
+        pass
+    return next((k for k in candidatos if k and k in comps), None)
 
 
 def sha256(b: bytes) -> str:
@@ -398,8 +423,15 @@ def generar(salida: Path = SALIDA, registro: Path = rl.REGISTRO_VISOR, composici
     ruta_sal = salida / "MANIFEST.json"
     man = json.loads(ruta_sal.read_text(encoding="utf-8")) if ruta_sal.exists() else {"schema": "ddd.resultados-ligeros/1.0", "territorios": {}}
     previo = man.get("partidos", {})
+    ruta_runs = composicion / "MANIFEST_RUNS.json"
+    runs = json.loads(ruta_runs.read_text(encoding="utf-8"))["ficheros"] if ruta_runs.exists() else {}
+    claves = {t: clave_composicion(t, m08[t], comps) for t in m08}
+    if comps and not any(claves.values()):
+        raise SinTerritorios(f"ningún territorio del registro casa con la composición ({len(m08)} en el registro, "
+                             f"{len(comps)} en {ruta_man.name}; p. ej. {sorted(comps)[:2]} frente a {sorted(m08)[:2]})")
     nuevo: dict[str, dict] = {}
     omitidos: list[str] = []
+    eq = None
     tmp = tempfile.TemporaryDirectory()
     try:
         for t in sorted(m08):
@@ -407,7 +439,11 @@ def generar(salida: Path = SALIDA, registro: Path = rl.REGISTRO_VISOR, composici
                 if t in previo:
                     nuevo[t] = previo[t]
                 continue
-            cm, rutac = comps.get(t), composicion / f"{t}.csv"
+            cm = comps.get(claves[t]) if claves[t] else None
+            rutac = composicion / f"{claves[t] or t}.csv"
+            rr = runs.get(f"runs/{t}_{m08[t]['run_id']}.csv")  # composición del run del M08 vigente: gana a la legacy
+            if rr and (composicion / f"runs/{t}_{m08[t]['run_id']}.csv").exists():
+                cm, rutac = rr, composicion / f"runs/{t}_{m08[t]['run_id']}.csv"
             if t not in ctr or not cm or not rutac.exists() or sha256(rutac.read_bytes()) != cm["sha256_csv"]:
                 omitidos.append(t)
                 continue
@@ -422,8 +458,12 @@ def generar(salida: Path = SALIDA, registro: Path = rl.REGISTRO_VISOR, composici
                 continue
             if zip_path is None:
                 zip_path = bajar_zip(ctr[t], Path(tmp.name) / "mesa.zip")
-            cuerpo = agregar_informe(zip_path, ctr[t], leer_composicion(rutac), gan,
-                                     mayoria=None if fecha == FECHA else leer_equivalencia_mayoria())[0]
+            if fecha == FECHA:  # tolerancia D-17 como el archivista (archivo_origen.escribir_partidos)
+                extra = {"equivalencia": eq if eq is not None else (eq := leer_equivalencia()),
+                         "poblacion": leer_poblacion(rutac)}
+            else:
+                extra = {"mayoria": leer_equivalencia_mayoria()}
+            cuerpo = agregar_informe(zip_path, ctr[t], leer_composicion(rutac), gan, **extra)[0]
             if not rutap.exists() or rutap.read_bytes() != cuerpo:
                 rutap.write_bytes(cuerpo)
             nuevo[t] = {"blob_sha_m08": m08[t]["blob_sha"], "sha256_composicion": cm["sha256_csv"],
@@ -434,10 +474,8 @@ def generar(salida: Path = SALIDA, registro: Path = rl.REGISTRO_VISOR, composici
     texto = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
     if not ruta_sal.exists() or ruta_sal.read_text(encoding="utf-8") != texto:
         ruta_sal.write_text(texto, encoding="utf-8")
-    for viejo in salida.glob("*_partidos.csv"):
-        if viejo.name[:-len("_partidos.csv")] not in nuevo:
-            viejo.unlink()
-    return {"hechos": sorted(nuevo), "omitidos": omitidos}
+    huerfanos = sorted(v.name for v in salida.glob("*_partidos.csv") if v.name[:-len("_partidos.csv")] not in nuevo)
+    return {"hechos": sorted(nuevo), "omitidos": omitidos, "huerfanos": huerfanos}
 
 
 def main(argv=None) -> int:
@@ -453,7 +491,8 @@ def main(argv=None) -> int:
     ts = None if a.territorios.strip() in ("", "todos") else [t.strip() for t in a.territorios.split(",")]
     fecha = resolver_fecha(a.fecha)
     r = generar(rl.salida_de(fecha, a.salida), a.registro, a.composicion, a.zip, ts, fecha=fecha)
-    print(f"partidos: {len(r['hechos'])} territorios; sin composición/M08: {len(r['omitidos'])}")
+    print(f"partidos: {len(r['hechos'])} territorios; sin composición/M08: {len(r['omitidos'])}; "
+          f"CSV conservados sin regenerar: {len(r['huerfanos'])}")
     return 0
 
 

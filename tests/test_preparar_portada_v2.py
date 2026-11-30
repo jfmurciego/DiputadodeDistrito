@@ -66,7 +66,7 @@ class PrepararPortadaV2Tests(unittest.TestCase):
         self.assertNotIn('href="congreso/"', (self.site / "index.html").read_text(encoding="utf-8"))
 
     def test_flujo_p50_promueve_v2_despues_del_opt_in_y_antes_de_validar(self):
-        workflow = (ROOT / ".github" / "workflows" / "_reutilizable-publicar-sitio.yml").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github" / "workflows" / "p40-publicacion.yml").read_text(encoding="utf-8")
         congreso = workflow.index("- name: Preparar visor analítico Congreso opt-in")
         promocion = workflow.index("- name: Portada pública V2 y conservación V1")
         validacion = workflow.index("- name: Validar sitio candidato completo")
@@ -76,7 +76,11 @@ class PrepararPortadaV2Tests(unittest.TestCase):
         self.assertIn("python herramientas/preparar_portada_v2.py --site=/tmp/site-candidate", workflow)
         self.assertEqual(workflow.count("--site /tmp/site-candidate"), 1)
         self.assertIn("python herramientas/preparar_portada_v3.py --site=/tmp/site-candidate", workflow)
-        self.assertIn("grep -q 'url=v3/' /tmp/site-candidate/index.html", workflow)
+        # T-428 (D-184): tras la V3, la V4 pasa a la raíz; la validación comprueba la portada V4 (antes `url=v3/`)
+        self.assertIn("python herramientas/preparar_portada_v4.py --site=/tmp/site-candidate", workflow)
+        self.assertIn("grep -q '<title>Diputado de Distrito | Portada</title>' /tmp/site-candidate/index.html", workflow)
+        self.assertLess(workflow.index("- name: Promocionar portada pública V3"), workflow.index("- name: Promocionar la V4 como portada oficial (T-428)"))
+        self.assertLess(workflow.index("- name: Promocionar la V4 como portada oficial (T-428)"), validacion)
         self.assertLess(promocion, workflow.index("- name: Promocionar portada pública V3"))
         self.assertLess(workflow.index("- name: Promocionar portada pública V3"), validacion)
         self.assertIn('test -s /tmp/site-candidate/v1/index.html', workflow)

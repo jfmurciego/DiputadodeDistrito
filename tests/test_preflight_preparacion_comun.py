@@ -11,8 +11,8 @@ from herramientas.preflight_preparacion_fuente import preflight
 from herramientas.evaluar_persistencia_preparacion import resolve_persist_state, terminal_decision
 
 ROOT = Path(__file__).resolve().parents[1]
-WF01 = ROOT / ".github" / "workflows" / "preparacion-fuentes.yml"
-WF03 = ROOT / ".github" / "workflows" / "preparacion-resultados-electorales.yml"
+WF01 = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml"
+WF03 = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-electorales.yml"
 WF00 = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
 
 
@@ -143,8 +143,11 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     }
                 },
             }, sort_keys=False), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "registro electoral obsoleto"):
-                preflight(root, "electoral", "Demo", "2025")
+            # T-568: evidencia de otra elección = no reutilizable (se prepara de nuevo), ya no aborta.
+            out = preflight(root, "electoral", "Demo", "2025")
+            self.assertFalse(out["registered"])
+            self.assertEqual(out["rejected_reason"], "ELECCION_DISTINTA")
+            self.assertEqual((out["rejected_election_id"], out["expected_election_id"]), ("demo_2024", "demo_2026"))
 
     def test_legacy_electoral_provenance_allows_contract_fallback_without_registered_artifact(self):
         with tempfile.TemporaryDirectory() as td:
@@ -319,14 +322,16 @@ class CommonPreparationPreflightTests(unittest.TestCase):
         for path, preparation_job in ((WF01, "territoriales"), (WF03, "electorales")):
             data = yaml.safe_load(path.read_text(encoding="utf-8"))
             trigger = data.get("on") or data.get(True)
-            self.assertNotIn("persist_state", trigger["workflow_dispatch"]["inputs"])
+            p10 = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/p10-fuentes.yml").read_text(encoding="utf-8"))
+            self.assertNotIn("persist_state", (p10.get("on") or p10.get(True))["workflow_dispatch"]["inputs"])
             self.assertIn("persist_state", trigger["workflow_call"]["inputs"])
             self.assertTrue(trigger["workflow_call"]["inputs"]["persist_state"]["default"])
 
             resolver = data["jobs"]["resolver"]
             self.assertEqual(resolver["outputs"]["persist_state"], "${{ steps.resolve.outputs.persist_state }}")
             resolve_step = next(step for step in resolver["steps"] if step.get("id") == "resolve")
-            self.assertEqual(resolve_step["env"]["PERSIST_INPUT"], "${{ toJSON(inputs.persist_state) }}")
+            # T-379 2b: con `campana` no vacía P10 fuerza persist_state=false (sin registro en main); sin campaña, la entrada tal cual.
+            self.assertEqual(resolve_step["env"]["PERSIST_INPUT"], "${{ inputs.campana && 'false' || toJSON(inputs.persist_state) }}")
             self.assertIn("evaluar_persistencia_preparacion.py resolve", resolve_step["run"])
 
             registrar = data["jobs"]["registrar"]

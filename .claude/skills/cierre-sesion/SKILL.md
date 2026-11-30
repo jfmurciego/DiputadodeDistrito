@@ -1,6 +1,6 @@
 ---
 name: cierre-sesion
-description: Al terminar una sesión de trabajo en Diputado de Distrito, añade a CLAUDE.md las lecciones nuevas que costó descubrir y abre una PR pequeña. Úsala cuando el propietario diga que va a cerrar la sesión o pida guardar la experiencia.
+description: Al terminar una sesión de trabajo en Diputado de Distrito, añade a CLAUDE.md las lecciones nuevas que costó descubrir y abre una PR pequeña (si te invoca el Coordinador, devuelve el texto sin PR). Úsala cuando el propietario diga que va a cerrar la sesión o pida guardar la experiencia.
 ---
 
 # Cierre de sesión
@@ -20,7 +20,8 @@ Objetivo: que la próxima sesión no repita los tropiezos de esta. Mínimo consu
    - si corrige algo que ya estaba, sustitúyelo en vez de añadir;
    - añade una línea al «Historial de lecciones»: `AAAA-MM-DD · lección breve · PR/run de evidencia`.
    `CLAUDE.md` no pasa de 100 líneas: si se acerca, condensa entradas antiguas o muévelas a una regla.
-4. Rama `docs/experiencia-<fecha>` desde `origin/main`, commit, push y PR con título
+4. Si te invoca el Coordinador para archivarte, no abras rama ni PR: devuélvele las lecciones como texto, cada una con su
+   destino, y él las reúne en una sola PR. Si no, rama `docs/experiencia-<fecha>` desde `origin/main`, commit, push y PR con título
    `docs: experiencia de sesión <fecha>`. Añade su entrada en `docs/registro/<fecha>_docs-experiencia-<fecha>.md`
    (sin número; formato en `docs/registro/README.md`). No toques otros ficheros que `CLAUDE.md`, `.claude/rules/` y
    esa entrada.

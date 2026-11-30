@@ -9,13 +9,16 @@ ORCID = "0009-0002-4434-959X"
 
 
 class MetadatosZenodo(unittest.TestCase):
-    def test_zenodo_json(self):
-        z = json.loads((R / ".zenodo.json").read_text(encoding="utf-8"))
-        c = z["creators"][0]
-        self.assertEqual(c["name"], "Murciego, Jesus")
-        self.assertEqual(c["affiliation"], "Independent researcher")
-        self.assertEqual(c["orcid"], ORCID)
-        self.assertEqual(z["license"], "other-closed")  # T-280 (D-95): licencia propietaria
+    def test_metadatos_de_la_herramienta_y_zenodo_json_archivado(self):
+        # T-388 (D-146): los metadatos viven en la herramienta; `.zenodo.json` ya no está en la raíz (copia en legacy/)
+        self.assertFalse((R / ".zenodo.json").exists())
+        import sys
+        sys.path.insert(0, str(R / "herramientas"))
+        import zenodo_deposito as zd
+        m = zd.metadatos("1.0.0", "mapas-v1.0.0", "o/r")
+        c = m["creators"][0]
+        self.assertEqual((c["name"], c["affiliation"], c["orcid"]), ("Murciego, Jesus", "Independent researcher", ORCID))
+        self.assertEqual((m["license"], m["upload_type"]), ("cc-by-4.0", "dataset"))
 
     def test_citation_cff(self):
         t = (R / "CITATION.cff").read_text(encoding="utf-8")
@@ -29,17 +32,15 @@ class MetadatosZenodo(unittest.TestCase):
         self.assertNotIn("rellenar", t)
 
     def test_doi_concepto_y_version_coherentes(self):
-        concepto, version = "10.5281/zenodo.24093967", "10.5281/zenodo.24093968"
+        concepto, version = "10.5281/zenodo.24448721", "10.5281/zenodo.24093968"
         cff = (R / "CITATION.cff").read_text(encoding="utf-8")
         readme = (R / "README.md").read_text(encoding="utf-8")
         guia = (R / "docs/PUBLICACION_ZENODO.md").read_text(encoding="utf-8")
-        z = json.loads((R / ".zenodo.json").read_text(encoding="utf-8"))
         for doi in (concepto, version):
             self.assertIn(f'value: "{doi}"', cff)
             self.assertIn(doi, readme)
             self.assertIn(doi, guia)
         self.assertIn(f"zenodo.org/badge/DOI/{concepto}.svg", readme)
-        self.assertIn(concepto, [r["identifier"] for r in z["related_identifiers"]])
 
     def test_version_readme_y_paper(self):
         readme = (R / "README.md").read_text(encoding="utf-8")
@@ -54,8 +55,8 @@ class LicenciaPropietaria(unittest.TestCase):
     """T-280 (D-95): LICENSE propietaria, nota de la Apache-2.0 anterior y excepciones de D-92."""
 
     def test_license(self):
-        t = (R / "LICENSE").read_text(encoding="utf-8")
-        self.assertIn("Copyright (c) 2026 Jesus Murciego. Todos los derechos reservados.", t)
+        t = (R / "AVISOS_LICENCIA.md").read_text(encoding="utf-8")  # T-557: LICENSE es el texto oficial de PolyForm
+        self.assertIn("Copyright (c) 2026 Jesus Murciego.", t)
         self.assertIn("Apache-2.0", t)
         self.assertIn("14 de noviembre de 2026", t)
         self.assertIn("CC BY 4.0", t)
@@ -69,7 +70,7 @@ class LicenciaPropietaria(unittest.TestCase):
     def test_readme_sin_apache_como_licencia_vigente(self):
         readme = (R / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("**Código**: Apache-2.0", readme)
-        self.assertIn("licencia propietaria", readme)
+        self.assertIn("PolyForm Strict 1.0.0", readme)
 
 
 if __name__ == "__main__":

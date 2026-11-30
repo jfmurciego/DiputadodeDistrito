@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
-# VERSIÓN: 1.0.1
-# NOMBRE DE VERSIÓN: id canónico exacto (T-349)
-# FECHA: 2026-11-15
+# VERSIÓN: 1.1.0
+# NOMBRE DE VERSIÓN: evidencia de otra elección = no reutilizable (T-568)
+# FECHA: 2026-11-29
+# CAMBIOS 1.1.0 (T-568, D-225 opción A): si la evidencia electoral es de otra elección que la del registro (p. ej. 2023 con el
+#   registro en 2026-11-29), registered=false y rejected_reason=ELECCION_DISTINTA (se prepara de nuevo) en vez de abortar con rc=2.
+#   Un election_id vacío sigue abortando; la procedencia histórica (ddd-election-source-provenance) no cambia.
+# MOTIVO: con la vigente del Congreso en 2026, P10 abortaba con «registro electoral obsoleto» para las 52 provincias.
+# ANTERIOR (1.0.1): legacy/herramientas/preflight_preparacion_fuente_v1.0.1_20261129.py
 # CAMBIOS 1.0.1 (T-349, D-102): el paquete registrado se acepta solo con el id canónico EXACTO (nombre y territory_id); con alias, registered=false y rejected_reason=ID_NO_CANONICO.
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
 # ANTERIOR: legacy/herramientas/preflight_preparacion_fuente_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
@@ -26,6 +31,15 @@ except ModuleNotFoundError:  # ejecución directa como script
 
 CATALOG = Path("configuracion/catalogo_preparacion.yaml")
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+
+
+def _otra_eleccion(common: dict, observed: str, expected: str, evidence_rel: str) -> dict:
+    """T-568: la evidencia es de otra elección que la registrada; no se reutiliza (registered=false)."""
+    common["rejected_reason"] = "ELECCION_DISTINTA"
+    common["rejected_election_id"] = observed
+    common["expected_election_id"] = expected
+    common["rejected_evidence_path"] = evidence_rel
+    return common
 
 
 def _load_yaml(path: Path) -> dict:
@@ -200,11 +214,14 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             if isinstance(registered_election, dict):
                 expected_election_id = str(registered_election.get("election_id") or "")
                 receipt_election_id = str(data.get("election_id") or "")
-                if not expected_election_id or receipt_election_id != expected_election_id:
+                if not expected_election_id or not receipt_election_id:
                     raise ValueError(
                         f"{tid}/{edition}: registro electoral obsoleto: "
                         f"{receipt_election_id!r} != {expected_election_id!r}"
                     )
+                if receipt_election_id != expected_election_id:
+                    # T-568: evidencia de otra elección (2023 con el registro en 2026): no reutilizable, se prepara.
+                    return _otra_eleccion(common, receipt_election_id, expected_election_id, str(evidence_rel))
         # T-349: igualdad exacta con el id canónico; el paquete electoral registrado con id legacy no se reutiliza.
         prefix = (f"ddd-electoral-package-{tid}-{edition}-",)
         legacy_prefix = tuple(f"ddd-electoral-package-{v}-{edition}-" for v in variantes(tid))
