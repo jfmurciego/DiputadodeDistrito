@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3c_workflows"  # copias de la 1.0.0 (legacy/ no entra en la imagen de CI)
 SHA_FIX = {"p00-cadena_1.0.0.yml": "c881cdf0554e694054552323358ee9dc0cbad17429922bce6a564405e390f14a",
-           "p00-campana_1.0.0.yml": "80d23d721e6f6406a3f9eb5cdfc75605b899cae4dbd5987b8127ce329b7970ef"}
+           "p00-campana_1.0.0.yml": "15fb2f93cf217cf21588030938157c7f17fddbe587661c2127efa508777e074e"}
 
 
 def fijo(nombre):

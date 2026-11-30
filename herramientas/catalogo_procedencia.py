@@ -3,8 +3,9 @@
 """Catálogo de procedencia único, derivado de los registros existentes (T-74).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-11-14 · ESTADO: candidato
-CAMBIOS: 1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
+VERSIÓN: 1.5.1 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) en el índice, en la ruta vieja y en la nueva `interno/…` (antes buscaba `ddd-state-<run>`, que ya no se sube: 284 avisos falsos); el M06 cuenta la copia del M08 del mismo run (acumulativo). SIN_COPIA_R2 vuelve a avisar solo si falta de verdad.
+  1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
   1.4.1 (T-203): _nuevo captura solo IdTerritorioDesconocido; «eleccion_declarada» distingue election_date del registro de la elección por defecto.
   1.4.0 (T-203): cada producto lleva «eleccion» (election_date, por defecto 2023-07-23); la fuente (catalogo_preparacion, ids nuevos aut/nac tras T-220) se busca
   por id nuevo o viejo (resolver_id), antes las 71 fuentes salían vacías; ids de salida sin cambio.
@@ -16,7 +17,7 @@ CAMBIOS: 1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/
   1.0.0: fichero nuevo.
 MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junta por territorio y producto sin migrar
   a sus escritores.
-ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.4.1_20261114.py
+ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.5.0_20261114.py
 QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
   datos_abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
   configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
@@ -75,12 +76,31 @@ def _leer(raiz: Path, rel: str):
     return yaml.safe_load(texto) if rel.endswith((".yaml", ".yml")) else json.loads(texto)
 
 
-def _copias_r2(r2: dict, territorio: str, run_id, sufijo: str) -> list[dict]:
+def _indice_r2(r2: dict) -> dict:
+    """(territorio nuevo, run, etapa) → entradas del índice de R2, en la ruta vieja y en la nueva (`interno/…`).
+
+    La etapa sale del nombre del artefacto (`ddd-minimo-<run>-M06|M08`); el `ddd-state-` ya no se sube (T-530/E-7).
+    """
+    idx: dict = {}
+    for clave, a in sorted(r2.items()):
+        m = re.search(r"-(M0[68])$", str(a.get("artefacto", "")))
+        if m and a.get("run_id"):
+            idx.setdefault((_nuevo(str(a.get("territorio"))), str(a["run_id"]), m.group(1)), []).append(
+                {"url": a["url"], "sha256": a.get("sha256")})
+    return idx
+
+
+def _copias_r2(idx: dict, territorio: str, run_id, producto: str) -> list[dict]:
+    """Copias en R2 de un M06/M08: las de su etapa y, para el M06, las del M08 del mismo run (acumulativo, v1.1.0 del archivista)."""
     if not run_id:
         return []
-    clave = f"{territorio}/{run_id}/ddd-state-{run_id}-{sufijo}.zip"
-    a = r2.get(clave)
-    return [{"url": a["url"], "sha256": a.get("sha256")}] if a else []
+    etapas = (producto, "M08") if producto == "M06" else (producto,)
+    vistas: list[dict] = []
+    for e in etapas:
+        for c in idx.get((_nuevo(territorio), str(run_id), e), []):
+            if c not in vistas:
+                vistas.append(c)
+    return vistas
 
 
 def _fuentes(preparacion: dict | None) -> dict:
@@ -122,6 +142,7 @@ def generar(raiz: Path = ROOT) -> dict:
     d = {k: _leer(raiz, v) for k, v in ENTRADAS.items()}
     visor = d["visor"] or {"products": [], "ensembles": []}
     r2 = (d["r2"] or {}).get("artefactos", {})
+    idx_r2 = _indice_r2(r2)
     fuentes = _fuentes(d["preparacion"])
     dois = {}
     for p in (d["publicaciones"] or {}).get("publications", []) or []:
@@ -175,7 +196,7 @@ def generar(raiz: Path = ROOT) -> dict:
             "vigente": bool(run) and int(run) == vigente.get((tid, kind, _eleccion(p))),
             "sha256": p.get("sha256"),
             "copia_git": {"blob_sha": p["blob_sha"], "ruta": p.get("source_path")} if p.get("blob_sha") else None,
-            "copias_r2": _copias_r2(r2, tid, run, producto) if producto in ("M06", "M08") else [],
+            "copias_r2": _copias_r2(idx_r2, tid, run, producto) if producto in ("M06", "M08") else [],
             "publicacion": p.get("publication_status"),
         })
     for e in visor.get("ensembles", []):
@@ -247,12 +268,12 @@ def generar(raiz: Path = ROOT) -> dict:
             if not (p.get("copia_git") or p.get("copia_release") or p.get("copias_r2")):
                 inco("ERROR", tid, p["producto"], "SIN_COPIA", p["id"])
             if p["producto"] in ("M06", "M08") and p["vigente"] and not p["copias_r2"]:
-                inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: solo copia git")
+                inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: sin copia en R2 (índice orchestracion/archivo_r2.json)")
         if any(p["publicacion"] in PUBLICADO for p in t["productos"]) and not t["fuente_territorial"]:
-            inco("AVISO", tid, "fuente", "SIN_FUENTE_TERRITORIAL", "sin preparation_evidence en catalogo_preparacion")
+            inco("AVISO", tid, "fuente", "SIN_CAPITAL_TERRITORIAL", "sin preparation_evidence en catalogo_preparacion")
         if any(p["producto"] == "M08" and p["publicacion"] in PUBLICADO for p in t["productos"]) \
                 and not t["fuente_electoral"]:
-            inco("AVISO", tid, "fuente", "SIN_FUENTE_ELECTORAL", "M08 publicado sin recibo electoral en catálogo")
+            inco("AVISO", tid, "fuente", "SIN_CAPITAL_ELECTORAL", "M08 publicado sin recibo electoral en catálogo")
     for clave, a in sorted(r2.items()):
         if a.get("territorio") not in territorios:
             inco("AVISO", a.get("territorio"), "r2", "R2_SIN_PRODUCTO", clave)

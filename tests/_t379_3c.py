@@ -88,3 +88,17 @@ def deshacer(steps):
             s["run"] = run.replace(ind(nuevo), ind(viejo))
         assert vistos == 1, f"falta (o se repite) un cambio de la 3c-ii: {nuevo[:80]!r} ({vistos})"
     return steps
+
+
+def deshacer_p40(doc):
+    """P40 entero sin la 3c-ii: entradas ocultas de `workflow_call`, `ref` del checkout de `resolver` y pasos de `publicar`."""
+    import copy
+    d = copy.deepcopy(doc)
+    on = d.get("on") or d.get(True)
+    for k in ("que_publicar", "territorios", "ref"):
+        on["workflow_call"]["inputs"].pop(k, None)
+    paso = d["jobs"]["resolver"]["steps"][0]
+    if paso.get("with") == {"ref": "${{ inputs.ref }}"}:
+        paso.pop("with")
+    d["jobs"]["publicar"]["steps"] = deshacer(d["jobs"]["publicar"]["steps"])
+    return d

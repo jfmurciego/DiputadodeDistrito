@@ -207,7 +207,7 @@ jobs:
   cadena:
     name: Cadena
     needs: comprobar
-    if: ${{ needs.comprobar.outputs.lanzar == 'true' }}
+    if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' }}  # D-162: el humo de la PR no llama a reutilizables con la app
     permissions:
       contents: read
       actions: read
@@ -227,7 +227,8 @@ jobs:
   cierre_main:
     name: Cierre en main
     needs: [comprobar, cadena]
-    if: ${{ !cancelled() && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' }}
+    environment: registro  # D-162 (2a): los secretos de la app de registro solo llegan en este entorno, limitado a main
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -418,7 +419,7 @@ jobs:
   publicar:
     name: Publicación
     needs: [comprobar, cierre_main]
-    if: ${{ !cancelled() && needs.comprobar.outputs.publicar == 'true' && needs.cierre_main.result == 'success' && needs.cierre_main.outputs.commit == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.publicar == 'true' && needs.cierre_main.result == 'success' && needs.cierre_main.outputs.commit == 'true' }}
     permissions:
       contents: write
       actions: read

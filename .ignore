@@ -1,0 +1,54 @@
+# Zonas congeladas: ripgrep (y la herramienta Grep de los agentes) no las lee. No borra nada.
+# T-544 (D-217, informe T-509 D-4). Para buscar en el archivo: `rg --no-ignore ...` o `git grep ...`.
+# Sin efecto en git, en Docker ni en los tests (esos usan .gitignore y .dockerignore).
+
+# Archivo de versiones anteriores. Se readmiten los ficheros que el código, los tests o la imagen
+# Docker leen hoy (los mismos que .dockerignore); la lista completa con carga es T-545.
+legacy/*
+!legacy/configuracion/
+legacy/configuracion/*
+!legacy/configuracion/aragon_2025_v7.14.0.yaml
+!legacy/modulo02/
+legacy/modulo02/*
+!legacy/modulo02/02_construir_adyacencias_v7.3.2.py
+!legacy/modulo02/02_construir_adyacencias_v7.3.3.py
+!legacy/modulo03/
+legacy/modulo03/*
+!legacy/modulo03/03_construir_grafo_v7.5.0.py
+!legacy/n06_contrato_20261012/
+legacy/n06_contrato_20261012/*
+!legacy/n06_contrato_20261012/contrato_congreso_2026_v0.1.0.json
+!legacy/territorios/
+legacy/territorios/*
+!legacy/territorios/congreso/
+legacy/territorios/congreso/*
+!legacy/territorios/congreso/contrato_congreso_2026_pre_n06_integracion.json
+!legacy/n08_caceres_20261012/
+legacy/n08_caceres_20261012/*
+!legacy/n08_caceres_20261012/congreso_contract_v1_1.py
+!legacy/n08_caceres_20261012/contrato_congreso_2026_v0_3.json
+!legacy/n08_caceres_20261012/test_preflight_caceres_n08_v1.py
+!legacy/n08_caceres_20261012/congreso_preflight_adapter_v0_1.py
+!legacy/n08_caceres_20261012/m05_population_repair_v1_6.py
+!legacy/n08_caceres_20261012/preflight_caceres_n08_v1.py
+!legacy/gitattributes_pre_n08_20261013
+!legacy/n08_nac_20261019/
+legacy/n08_nac_20261019/*
+!legacy/n08_nac_20261019/congreso_contract_v1.2.0.py
+!legacy/ddd_core/
+legacy/ddd_core/*
+!legacy/ddd_core/m04_seed_engine_v7.6.4.py
+!legacy/modulo06/
+legacy/modulo06/*
+!legacy/modulo06/06_consolidar_distritos_v7.2.2.py
+!legacy/workflows/
+legacy/workflows/*
+!legacy/workflows/retirados_20261031/
+
+# Registro histórico, auditorías cerradas, salidas de chat, lotes sin cita y fixtures congelados.
+docs/REGISTRO_DE_CAMBIOS.md
+docs/AUDITORIAS/
+docs/auditorias/
+docs/SALIDAS_CHATGPT/
+resultados/lotes_autonomos/
+tests/fixtures/

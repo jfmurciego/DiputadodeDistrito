@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.1.4
+# VERSIÓN: 1.1.7
+# CAMBIOS 1.1.7: T-443 (D-198): P75 escribe en `interno/doble-vuelta/` (herramientas/p75_doble_vuelta_r2.py 1.2.0, informe fusionado por territorio); el resumen
+#   del job imprime `INFORME_CLAVE` con `clave_informe` de P75 (la clave que de verdad sube), no la compone. El resto, idéntico.
+# ANTERIOR (1.1.6): legacy/workflows/p70-archivo_v1.1.6_20261123.yml
+# CAMBIOS 1.1.6: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
+# ANTERIOR (1.1.5): legacy/workflows/p70-archivo_v1.1.5_20261123.yml
+# CAMBIOS 1.1.5: T-437: P74 Listar imprime el inventario (`salida_p74/inventario_r2.csv`) en el log, dentro de un grupo `::group::`, con un paso nuevo tras «Conservar el inventario de R2» (se lee con `gh api repos/<r>/actions/jobs/<id>/logs`, porque el artefacto no se descarga desde la nube). El resto, idéntico.
 # CAMBIOS 1.1.4: T-432: P74 Listar añade `--inventario salida_p74/inventario_r2.csv` (listar_r2.py 1.1.1; clave, bytes, tamaño legible, fecha y etag de todos los objetos, con total) y lo sube como artefacto `p74-inventario-<run>` junto al de duplicados. El resto, idéntico.
 # CAMBIOS 1.1.3: T-427: P75 también para los 19 `aut` con su autonómica vigente: `territorios` = `aut` (o códigos aut) en una ejecución aparte de los nac
 #   (herramientas/p75_doble_vuelta_r2.py 1.1.0; informe en doble_vuelta/autonomicas/<run>/). Solo cambian las descripciones; jobs y pasos, idénticos.
@@ -8,7 +14,7 @@
 # CAMBIOS 1.1.1: T-418 (D-178): P75 imprime en el log y en el resumen `INFORME_CLAVE=` e `INFORME_SHA256=` (y el sha256 y la clave de cada ZIP): es lo que se fija en
 #   configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
 # NOMBRE DE VERSIÓN: P70 Archivo
-# FECHA: 2026-11-20
+# FECHA: 2026-11-21
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;
@@ -27,7 +33,8 @@
 #   mantenimiento-programado.yml 1.1.0 (copias en legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
 #   bateria-motor.yml, que lo conserva hasta T-369); P74 listar es nuevo.
 # MOTIVO: D-129 a D-132: un workflow por familia, sin parámetros técnicos visibles.
-# ANTERIOR: legacy/workflows/p70-archivo_v1.1.3_20261120.yml
+# ANTERIOR: legacy/workflows/p70-archivo_v1.1.4_20261120.yml
+# ANTERIOR (1.1.3): legacy/workflows/p70-archivo_v1.1.3_20261120.yml
 # ANTERIOR (1.1.1): legacy/workflows/p70-archivo_v1.1.1_20261119.yml
 # ANTERIOR (1.1.0): legacy/workflows/p70-archivo_v1.1.0_20261119.yml
 # ANTERIOR (1.0.0): legacy/workflows/p70-archivo_v1.0.0_20261119.yml
@@ -111,6 +118,7 @@ jobs:
       contents: write
       actions: read
     name: Archivar y registrar manifiesto
+    environment: registro
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -228,6 +236,7 @@ jobs:
   resolver_producto:
     if: ${{ inputs.accion == 'P72 Recuperar producto electoral' }}
     name: Resolver el producto electoral huérfano de un territorio
+    environment: registro
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -403,6 +412,7 @@ jobs:
     name: Acreditar M08 durable y producto previo
     needs: resolver_producto
     if: ${{ !cancelled() && (inputs.confirm_recovery || needs.resolver_producto.outputs.recover == 'true') }}
+    environment: registro
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -619,6 +629,7 @@ jobs:
     name: Registrar producto electoral durable
     needs: [resolver_producto, acreditar, validar_m08]
     if: ${{ !cancelled() && needs.acreditar.result == 'success' && needs.validar_m08.result == 'success' && needs.validar_m08.outputs.decision == 'VALIDADO' }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       registration_status: ${{ steps.persist.outputs.registration_status }}
@@ -694,6 +705,7 @@ jobs:
     name: Acreditar catálogo y receipt recuperados
     needs: [resolver_producto, validar_m08, registrar]
     if: ${{ !cancelled() && needs.validar_m08.result == 'success' && needs.registrar.result == 'success' }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       source_run_id: ${{ steps.verify.outputs.source_run_id }}
@@ -788,6 +800,7 @@ jobs:
     permissions:
       contents: write
       actions: read
+    environment: registro
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -1030,6 +1043,17 @@ jobs:
           path: salida_p74/inventario_r2.csv
           if-no-files-found: warn
           retention-days: 30
+      - name: Imprimir el inventario en el log
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          if [ -f salida_p74/inventario_r2.csv ]; then
+            echo "::group::Inventario de R2 (CSV)"
+            cat salida_p74/inventario_r2.csv
+            echo "::endgroup::"
+          else
+            echo "::warning::P74_SIN_INVENTARIO: no se generó salida_p74/inventario_r2.csv"
+          fi
 
   # ---- P75 doble vuelta desde R2 (T-418)
   doble_vuelta_r2:
@@ -1063,9 +1087,11 @@ jobs:
           if [[ -s salida_p75/INFORME.json ]]; then
             python3 - salida_p75/INFORME.json >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import hashlib,json,sys
+          sys.path.insert(0,"herramientas")
+          from p75_doble_vuelta_r2 import clave_informe
           r=json.load(open(sys.argv[1]))
           print(f"### P75 · doble vuelta desde R2 · {r['eleccion']} · {r['ok']}/{r['total']} OK\n")
-          print(f"`INFORME_CLAVE=doble_vuelta/{r['eleccion']}/{r['run_p75']}/INFORME.json`  \n`INFORME_SHA256={hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()}`\n")
+          print(f"`INFORME_CLAVE={clave_informe(r, r['run_p75'])}`  \n`INFORME_SHA256={hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest()}`\n")
           print("| Territorio | Run | Estado | CSV M07 | Sin casar % | Sin bloque % |\n|---|---|---|---|---:|---:|")
           for f in r["territorios"]:
               print(f"| {f['territorio']} | {f['run']} | {f['estado']} | {f['trae_m07']} | {f['sin_casar_pct']} | {f['sin_bloque_pct']} |")

@@ -51,6 +51,10 @@ def _deshacer_p30(d):
 
 def deshacer(nombre, doc):
     d = copy.deepcopy(doc)
+    if nombre.startswith("p40"):  # G4: `preparar` pide `produccion` también desde P00 Campaña nueva
+        job = d["jobs"]["preparar"]
+        job["environment"] = sin_p00_en_p40(job["environment"])
+        return d
     if not es_3b(nombre, d):
         return d
     if nombre.startswith("p30"):

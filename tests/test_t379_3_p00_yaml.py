@@ -221,7 +221,9 @@ class Campana(unittest.TestCase):
         self.assertIn("github.ref != 'refs/heads/main'", r)
         for j in ("cierre_main", "cierre_rama"):
             self.assertIn("!cancelled()", self.jobs[j]["if"], j)
-            self.assertNotIn("environment", self.jobs[j], j)  # entra con la 2a (D-164)
+        self.assertEqual(self.jobs["cierre_main"].get("environment"), "registro")  # 2a (D-162): la app solo en `registro`
+        self.assertNotIn("environment", self.jobs["cierre_rama"])  # sin la app: no escribe en main
+        self.assertIn("github.event_name != 'pull_request'", self.jobs["cierre_main"]["if"])  # el humo de la PR no entra en `registro`
         self.assertNotIn("DDD_REGISTRO_APP", json.dumps(self.jobs["cierre_rama"]))
 
     def test_resultado(self):

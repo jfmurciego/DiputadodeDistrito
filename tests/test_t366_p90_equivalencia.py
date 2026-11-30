@@ -16,6 +16,7 @@ from pathlib import Path
 
 import yaml
 
+from tests import _t430d
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,7 +76,8 @@ def diferencias(viejo, job_viejo, nuevo, job_nuevo, *, cambios=False, conc_cambi
         if a.get(clave) != b.get(clave):
             d.append(f"{clave} difiere")
     if "steps" in a:
-        pasos_nuevos = b["steps"]
+        # T-505: el paso añadido al guardián de las PR (comprobación `coautores`) es el único cambio permitido
+        pasos_nuevos = [p for p in b["steps"] if "(T-505)" not in p.get("name", "")]
         if cambios:  # `cambios` solo cambia la ruta que se dispara a sí misma
             pasos_nuevos = yaml.safe_load(yaml.safe_dump(pasos_nuevos).replace("p90-automatico", "pruebas-plataforma"))
         if a["steps"] != pasos_nuevos:
@@ -106,7 +108,8 @@ class Disparadores(Fixtures):
     def test_nombre_sin_boton_manual_y_disparadores(self):
         self.assertEqual(self.p90["name"], "P90 Automático")
         d = on(self.p90)
-        self.assertEqual(set(d), {"push", "pull_request", "schedule", "workflow_run"})
+        self.assertEqual(set(d), {"push", "pull_request", "schedule", "workflow_run", "repository_dispatch"})
+        self.assertEqual(d["repository_dispatch"], {"types": ["medir-web"]})  # T-440 (P90 1.2.0): medición a petición, sin botón
         self.assertNotIn("workflow_dispatch", d)
         self.assertEqual(d["push"], {"branches": ["main"]})
         # igual que pruebas-plataforma: `pull_request` sin types = opened/synchronize/reopened (labeled/ready_for_review crearían
@@ -121,7 +124,7 @@ class Disparadores(Fixtures):
     def test_ningun_job_de_revisor_ni_fusion_en_p90(self):
         for j in ("veredicto", "revisar", "revisor_comprobar", "fusionar"):
             self.assertNotIn(j, self.p90["jobs"])
-        self.assertEqual(set(self.p90["jobs"]), set(MAPA.values()) | {"cierre_comprobar", "cierre_ia", "cierre_comentario"})
+        self.assertEqual(set(self.p90["jobs"]), set(MAPA.values()) | {"cierre_comprobar", "cierre_ia", "cierre_comentario", "medir_web", "pruebas_web", "limpiar_pruebas", "web", "publicar_web"})  # medir_web: T-440; pruebas_web y limpiar_pruebas: T-430 paso 3a
 
     def test_checks_intocables_conservan_nombre(self):
         jobs = self.p90["jobs"]
@@ -151,7 +154,12 @@ class Disparadores(Fixtures):
         f, v = am["jobs"]["fusionar"], self.viejos["merge"]["jobs"]["fusionar"]
         self.assertIn("github.event.workflow_run.path == '.github/workflows/p90-automatico.yml'", f["if"])
         self.assertEqual(am["permissions"], self.viejos["merge"]["permissions"])  # ningún job gana permisos
-        self.assertEqual(f["steps"], v["steps"])  # el cuerpo de la fusión no cambia (ref: main, decidir_auto_merge.py, --match-head-commit)
+        # el cuerpo de la fusión no cambia salvo la orden final (T-505: `gh pr merge` → REST con título y cuerpo explícitos)
+        self.assertEqual(f["steps"][0], v["steps"][0])
+        self.assertEqual(f["steps"][1]["env"], v["steps"][1]["env"])
+        nuevo_run = f["steps"][1]["run"]
+        viejo_run = v["steps"][1]["run"]
+        self.assertEqual(nuevo_run[:nuevo_run.index('  titulo="$(jq')], viejo_run[:viejo_run.index('  gh pr merge')])
         self.assertEqual(f["steps"][0]["with"]["ref"], "main")
         # concurrencia: sin cancelar y en cola (otro run del mismo SHA no cancela la fusión buena)
         self.assertEqual(am["concurrency"]["group"], self.viejos["merge"]["concurrency"]["group"])
@@ -164,7 +172,7 @@ class Equivalencia(Fixtures):
     def test_job_a_job_sin_diferencias(self):
         for (w, j), nuevo in MAPA.items():
             with self.subTest(antes=f"{w}:{j}", ahora=nuevo):
-                self.assertEqual([], diferencias(self.viejos[w], j, self.p90, nuevo, cambios=(w, j) == ("pruebas", "cambios"),
+                self.assertEqual([], diferencias(self.viejos[w], j, _t430d.deshacer(self.p90), nuevo, cambios=(w, j) == ("pruebas", "cambios"),  # T-430 3b: se deshace solo eso
                                                  conc_cambia=(w, j) in CONC_CAMBIA, if_propio=(w, j) in IF_PROPIO))
 
     def test_ningun_job_gana_permisos_y_workflow_solo_lectura(self):

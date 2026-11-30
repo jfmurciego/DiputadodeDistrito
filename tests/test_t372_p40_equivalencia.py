@@ -18,8 +18,10 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t379_3c, _t428, _t430
+from tests import _t379_3c, _t428, _t430, _t430b, _t443, _t454, _t510
 from tests._uses_sin_version import cargar as cargar_sin_version
+from tests._t379_2a import deshacer as sin_2a
+from tests._t379_3b import deshacer as sin_3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
@@ -81,7 +83,7 @@ LINEAS_V4_T409 = {l.strip() for l in CP_V4_T409.splitlines()}
 def diferencias(viejo, nuevo):
     """Diferencias NO permitidas del job de publicación (vacía = equivalente)."""
     a, b = sin_ensemble(viejo["jobs"]["publicar"]), nuevo["jobs"]["publicar"]
-    b = {**b, "steps": _t428.deshacer(_t430.deshacer(_t379_3c.deshacer(b["steps"])))}  # T-428 (1.3.0), T-430 (1.4.0) y T-379 3c-ii (1.4.1): solo eso
+    b = {**b, "steps": _t428.deshacer(_t430.deshacer(_t430b.deshacer(_t443.deshacer_p40_pasos(_t454.deshacer_p40_pasos(_t379_3c.deshacer(b["steps"]))))))}  # T-428 (P40 1.3.0) y T-430 (1.4.0): y T-379 3c-ii: se deshace solo eso
     d = []
     if a["environment"] != b["environment"]:
         d.append("entorno")
@@ -110,7 +112,7 @@ class Congelado(unittest.TestCase):
         cls.rec = cargar_sin_version((FIX / "reutilizable-publicar-sitio_3.17.0.yml").read_text(encoding="utf-8"))
         cls.des = cargar_sin_version((FIX / "desplegar-visor-publico_3.6.0.yml").read_text(encoding="utf-8"))
         cls.cad = cargar_sin_version((FIX / "cadena-publicacion_1.1.0.yml").read_text(encoding="utf-8"))
-        cls.p = cargar_sin_version((WF / "p40-publicacion.yml").read_text(encoding="utf-8"))
+        cls.p = sin_2a("p40-publicacion", _t510.deshacer_p40(sin_3b("p40-publicacion", cargar_sin_version((WF / "p40-publicacion.yml").read_text(encoding="utf-8")))))  # T-379 3b (G4) primero  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar  # sin la 2a (T-379): tests/test_t379_2a_entorno_registro.py
         cls.txt = (WF / "p40-publicacion.yml").read_text(encoding="utf-8")
 
 
@@ -194,7 +196,7 @@ class Equivalencia(Congelado):
     def test_salidas_del_publicador_y_artefactos_intactos(self):
         a = [s for s in self.rec["jobs"]["publicar"]["steps"] if s.get("uses", "").startswith(("actions/upload-artifact", "actions/deploy-pages",
                                                                                               "actions/upload-pages-artifact", "actions/configure-pages"))]
-        b = [s for s in self.p["jobs"]["publicar"]["steps"] if s.get("uses", "").startswith(("actions/upload-artifact", "actions/deploy-pages",
+        b = [s for s in _t454.deshacer_p40_pasos(self.p["jobs"]["publicar"]["steps"]) if s.get("uses", "").startswith(("actions/upload-artifact", "actions/deploy-pages",
                                                                                             "actions/upload-pages-artifact", "actions/configure-pages"))]
         self.assertTrue(a)
         self.assertEqual(json.loads(normalizar(json.dumps(a))), b)
