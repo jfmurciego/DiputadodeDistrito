@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.715
+Versión: 1.0.716
 Fecha: 2026-11-30
-Alcance: T-592 — Plan 1.0.88
+Alcance: T-585 — Test de gobernanza con la lista aprobada de workflows (limpieza, PR 1 de 4)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_planificador-plan-1-0-88.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.714_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_limpieza-workflows-pr1-test-lista.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.715_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.714_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.716 · [2026-11-30 — T-585 — Test de gobernanza con la lista aprobada de workflows (limpieza, PR 1 de 4)](registro/2026-11-30_limpieza-workflows-pr1-test-lista.md)
 - 1.0.715 · [2026-11-30 — T-592 — Plan 1.0.88](registro/2026-11-30_planificador-plan-1-0-88.md)
 - 1.0.714 · [2026-11-30 — T-585 — Diseño de la limpieza de los workflows (solo documento)](registro/2026-11-30_docs-t585-limpieza-workflows.md)
 - 1.0.713 · [2026-11-30 — T-584 — Plan 1.0.87](registro/2026-11-30_planificador-plan-1-0-87.md)
