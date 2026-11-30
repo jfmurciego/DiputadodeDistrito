@@ -49,12 +49,17 @@ def persist_rederived_tree(
     before_push: Callable[[int], None] | None = None,
     exhausted_message: str | None = None,
     backoff: Callable[[int], float] | None = None,
+    max_seconds: float | None = None,
 ) -> PersistenceResult:
     """Persist a semantic operation by re-deriving it from current remote HEAD.
 
     The operation callback is executed again after every rejected push. No local
     commit is rebased or conflict-resolved textually: each retry discards the
     stale tree, reloads the remote target branch and reapplies the operation.
+
+    T-231: un push rechazado significa que otra ejecución avanzó el remoto (progreso del sistema, no un
+    fallo propio); con ``max_seconds`` esos rechazos no agotan ``max_attempts`` mientras quede plazo, así
+    N ejecuciones simultáneas (N > intentos) terminan todas. Sin ``max_seconds`` el comportamiento es el de siempre.
     """
     root = root_dir.resolve()
     tracked_paths = tuple(dict.fromkeys(str(path) for path in paths))
@@ -66,7 +71,10 @@ def persist_rederived_tree(
     _git(root, "config", "user.name", "github-actions")
     _git(root, "config", "user.email", "github-actions@github.com")
 
-    for attempt in range(1, max_attempts + 1):
+    deadline = time.monotonic() + max_seconds if max_seconds else None
+    attempt = 0
+    while True:
+        attempt += 1
         _git(root, "fetch", "origin", target_branch)
         _git(root, "reset", "--hard", f"origin/{target_branch}")
 
@@ -104,7 +112,7 @@ def persist_rederived_tree(
                     attempt=attempt,
                     changed=False,
                 )
-            if attempt == max_attempts:
+            if attempt >= max_attempts:
                 prefix = exhausted_message or (
                     "No se pudo persistir la operación semántica tras "
                     f"{max_attempts} derivaciones desde el HEAD vigente"
@@ -134,15 +142,13 @@ def persist_rederived_tree(
                 changed=True,
             )
 
-        if attempt == max_attempts:
+        if attempt >= max_attempts and not (deadline is not None and time.monotonic() < deadline):
             prefix = exhausted_message or (
                 "No se pudo persistir la operación semántica tras "
                 f"{max_attempts} derivaciones desde el HEAD vigente"
             )
             raise RuntimeError(f"PUSH_RECHAZADO_TRAS_{max_attempts}: {prefix}: {pushed.stderr.strip()}")
         time.sleep(backoff(attempt) if backoff else min(attempt * 0.2, 1.0))
-
-    raise AssertionError("bucle de persistencia inalcanzable")
 
 
 def _regenerate(root: Path, edition: str, *, sync_dashboard_assets: bool) -> None:
@@ -165,6 +171,7 @@ def _regenerate(root: Path, edition: str, *, sync_dashboard_assets: bool) -> Non
 
 
 SHARED_STATE_MAX_ATTEMPTS = 10
+SHARED_STATE_MAX_SECONDS = 1200.0  # T-231: plazo para rechazos por carrera (51 ejecuciones a la vez, D-81)
 
 
 def shared_state_backoff(attempt: int) -> float:
@@ -180,6 +187,7 @@ def persist_shared_state(
     sync_dashboard_assets: bool = False,
     max_attempts: int = SHARED_STATE_MAX_ATTEMPTS,
     before_push: Callable[[int], None] | None = None,
+    max_seconds: float | None = SHARED_STATE_MAX_SECONDS,
 ) -> str:
     """
     Persist the repository-wide derived state without rebasing generated files.
@@ -203,6 +211,7 @@ def persist_shared_state(
             sync_dashboard_assets=sync_dashboard_assets,
         ),
         max_attempts=max_attempts,
+        max_seconds=max_seconds,
         before_push=before_push,
         backoff=shared_state_backoff,
         exhausted_message=(
@@ -220,6 +229,7 @@ def main() -> int:
     ap.add_argument("--target-branch", default="main")
     ap.add_argument("--sync-dashboard-assets", action="store_true")
     ap.add_argument("--max-attempts", type=int, default=SHARED_STATE_MAX_ATTEMPTS)
+    ap.add_argument("--max-seconds", type=float, default=SHARED_STATE_MAX_SECONDS)
     args = ap.parse_args()
     from herramientas.registrar_en_main import SALIDA_CATALOGO, CatalogoNoRegenerado
 
@@ -230,6 +240,7 @@ def main() -> int:
             target_branch=args.target_branch,
             sync_dashboard_assets=args.sync_dashboard_assets,
             max_attempts=args.max_attempts,
+            max_seconds=args.max_seconds,
         )
     except CatalogoNoRegenerado as exc:  # T-360: falla cerrado, sin push, salida 76 como registrar_en_main
         print(f"::error title=CATALOGO_PROCEDENCIA_NO_REGENERADO::{exc}", file=sys.stderr)

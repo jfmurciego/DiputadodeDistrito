@@ -61,6 +61,25 @@ class SitioR2(unittest.TestCase):
         self.assertLess(max(otros), min(html), "las páginas HTML se suben al final")
         self.assertFalse(any(s.es_dato(k) for k in r2.obj))
 
+    def test_datos_json_de_r2_no_va_vacio_y_el_del_sitio_no_se_toca(self):  # T-533 (R3 de la lista de corte, F-2 de T-509)
+        r2 = R2Falso()
+        idx = s.publicar(self.s, r2, "7")
+        subido = json.loads(r2.obj["mapa/datos.json"])
+        self.assertEqual(subido, {"actual": "https://datos.diputadodedistrito.es/web/actual/actual.json"})  # literal, no recalculado
+        self.assertEqual((self.s / "mapa/datos.json").read_bytes(), b'{"actual":""}')  # Pages sigue con rutas relativas
+        self.assertEqual(idx["ficheros"]["mapa/datos.json"], s.sha256(r2.obj["mapa/datos.json"]))
+        self.assertRegex(subido["actual"], r"^https://[a-z0-9.-]+/[^?#]*actual\.json$")  # la regla de explorar.js
+
+    def test_datos_json_con_otra_direccion_o_invalida(self):
+        r2 = R2Falso()
+        s.publicar(self.s, r2, "1", datos_actual="https://datos.nueva.example/web/actual/actual.json")
+        self.assertEqual(json.loads(r2.obj["mapa/datos.json"])["actual"], "https://datos.nueva.example/web/actual/actual.json")
+        for mala in ("http://x.es/actual.json", "https://x.es/a?b/actual.json", "https://x.es/otro.json"):
+            r3 = R2Falso()
+            with self.assertRaises(DatosWebError):
+                s.publicar(self.s, r3, "1", datos_actual=mala)
+            self.assertEqual(r3.escritos, [])  # aborta antes de subir nada
+
     def test_solo_sube_lo_que_cambia_y_borra_lo_que_sale(self):
         r2 = R2Falso()
         s.publicar(self.s, r2, "1")

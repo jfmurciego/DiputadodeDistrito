@@ -1,6 +1,8 @@
-"""Versión 1.0.0; puerta N08 Congreso; 2026-10-12; candidato.
+"""Versión 1.1.0; puerta N08 Congreso; 2026-11-30; candidato.
 Pruebas de checkpoint, políticas fail-closed y contratos sintéticos.
-Origen: nueva, sin predecesor.
+CAMBIOS 1.1.0: T-253/T-322, los seis tests que leían territorios/congreso/contrato_congreso_2026.json vivo leen una
+  copia congelada (tests/fixtures/preflight_caceres_n08, sha256 fijado); las aserciones no cambian.
+ANTERIOR: legacy/tests/test_preflight_caceres_n08_v1.0.0.py
 """
 import hashlib
 import importlib.util
@@ -15,6 +17,16 @@ SPEC = importlib.util.spec_from_file_location('caceres_preflight_tool', ROOT / '
 TOOL = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(TOOL)
 
+# T-253: copia congelada del contrato Congreso (estado de main el 2026-11-30); el vivo lo reescribe la planificación.
+CONTRATO_CONGELADO = ROOT / 'tests/fixtures/preflight_caceres_n08/contrato_congreso_2026.json'
+CONTRATO_CONGELADO_SHA256 = '3dbdbe42f2a7c77dc95140fcf81fb81cb7e847f496c92de971813b3dc1417223'
+
+
+def contrato_congelado():
+    data = CONTRATO_CONGELADO.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == CONTRATO_CONGELADO_SHA256, 'fixture del contrato alterado'
+    return json.loads(data)
+
 
 class CaceresN08PreflightTests(unittest.TestCase):
     def test_component_bound_failure_is_a_reportable_m04_block_not_abort(self):
@@ -24,7 +36,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
         self.assertFalse(result['feasibility_proven'])
 
     def test_m05_uses_exact_floor_not_target_for_non_divisible_province_mean(self):
-        contract = TOOL.read_json(TOOL.CONTRACT)
+        contract = contrato_congelado()
         source_binding = {
             role: {'edition': 2025, 'sha256': contract['sources'][role]['sha256']}
             for role in ('geometry', 'population')
@@ -56,7 +68,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
 
     def test_recorded_source_hashes_match_contract(self):
         report = json.loads((DOSSIER / 'preflight/PREFLIGHT.json').read_text())
-        contract = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
+        contract = contrato_congelado()
         for role in ('geometry', 'population'):
             self.assertEqual(report['source_binding'][role]['edition'], 2025)
             self.assertEqual(report['source_binding'][role]['sha256'], contract['sources'][role]['sha256'])
@@ -81,7 +93,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
 
     def test_m06_fixture_is_parameterized_and_rejects_wrong_quota(self):
         from ddd_core.congreso_preflight_adapter import audit_synthetic_partition
-        contract = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
+        contract = contrato_congelado()
         binding = {r: {'edition': 2025, 'sha256': contract['sources'][r]['sha256']} for r in ('geometry', 'population')}
         fixture = TOOL._synthetic_m06_contract(contract, binding, province='10', quota=3, population=388190)
         self.assertEqual(fixture['status'], 'SYNTHETIC_OUTPUT_AUDIT_PASS')
@@ -90,7 +102,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
             TOOL._synthetic_m06_contract(contract, binding, province='10', quota=2, population=388190)
 
     def test_m05_fixture_uses_actual_final_invariant_checker(self):
-        contract = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
+        contract = contrato_congelado()
         binding = {r: {'edition': 2025, 'sha256': contract['sources'][r]['sha256']} for r in ('geometry', 'population')}
         fixture = TOOL._synthetic_m06_contract(contract, binding, province='10', quota=3, population=388190)
         result = TOOL._synthetic_m05_contract(contract, fixture['_fixture_nodes'], fixture['_fixture_edges'], province='10')
@@ -98,7 +110,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
         self.assertFalse(result['optimizer_executed'])
 
     def test_m05_policy_is_derived_from_approved_contract_and_pending_fails_closed(self):
-        contract = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
+        contract = contrato_congelado()
         binding = {r: {'edition': 2025, 'sha256': contract['sources'][r]['sha256']} for r in ('geometry', 'population')}
         fixture = TOOL._synthetic_m06_contract(contract, binding, province='10', quota=3, population=388190)
         result = TOOL._synthetic_m05_contract(contract, fixture['_fixture_nodes'], fixture['_fixture_edges'], province='10')
@@ -150,7 +162,8 @@ class CaceresN08PreflightTests(unittest.TestCase):
         transition = ROOT / 'docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/TRANSICION.json'
         product = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
         topology = json.loads((product / 'manifest.json').read_text())
-        current_sha = hashlib.sha256((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_bytes()).hexdigest()
+        contrato_congelado()  # verifica el sha del fixture
+        current_sha = CONTRATO_CONGELADO_SHA256
         evidence = TOOL._verify_historical_transition(transition, product, topology, current_sha)
         self.assertEqual(evidence['status'], 'CANDIDATE_DIAGNOSTIC_ONLY')
         self.assertEqual(evidence['product_certification'], 'NOT_PERFORMED')
