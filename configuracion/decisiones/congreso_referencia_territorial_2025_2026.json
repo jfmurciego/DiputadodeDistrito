@@ -1,9 +1,9 @@
 {
   "schema": "ddd.territorial-reference-owner-decision/1.0",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "decision_id": "CONGRESO-20261111-PAIR-2025",
   "decision_date": "2026-11-11",
-  "status": "OWNER_DECISION_RELAYED_PENDING_PLAN_RECORD",
+  "status": "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY",
   "scope": "52 circunscripciones del Congreso: pareja territorial población/seccionado INE 2025/2025 para la legislatura de la elección general del 29-11-2026 (edición 2026 de sus contratos). No certifica correspondencia electoral.",
   "territory_ids": [
     "nac01",
@@ -72,11 +72,12 @@
   "generation_authorized_by_this_decision": false,
   "source_promotion_authorized_by_this_decision": false,
   "prior_products_and_lineage": "PRESERVED",
-  "approval_basis": "D-65 (docs/PLAN.md, chat del planificador, 10-11-2026) y D-80 (propietario, vía Planificador, 11-11-2026; se anotará en la próxima PR del plan). Orden T-225 del Planificador. No autoriza ejecuciones ni publicación.",
+  "approval_basis": "D-65 y D-80 (decisiones del propietario); D-231 (año de población: el de las cifras oficiales del reparto, RD 1117/2025, referencia 1-1-2025) y D-236 (A: seccionado 2025; C: 2025 fijado por esta decisión registrada y no por la evidencia temporal; D: los votos de 2026 sin sección de 2025 cuentan como pérdida acotada en la conciliación), en docs/PLAN.md 1.0.88 (PR #1112). Orden T-586 del Planificador. No autoriza ejecuciones ni publicación.",
   "review_requirements": [
     "Verificar la fuente oficial INE 2025/2025 de cada territorio con recibo auténtico de una 01",
     "Preparar la correspondencia 2026→2025 con el ZIP real de Interior",
     "No habilitar generación con esta decisión"
   ],
-  "status_note": "D-65 consta en docs/PLAN.md; D-80 llegó del propietario vía Planificador (11-11-2026) y aún no está en el plan: pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY cuando el Planificador la anote."
+  "status_note": "T-586 (30-11-2026): pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY con D-231 y D-236 del plan 1.0.88. Las filas de la matriz la citarán cuando la elección vigente pase a 2026.",
+  "previous_version": "legacy/configuracion/decisiones/congreso_referencia_territorial_2025_2026_v1.0.0.json"
 }
