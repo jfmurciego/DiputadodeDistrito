@@ -29,7 +29,7 @@ ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.0
   1. **Prueba:** nac43 Tarragona. Pasa si la composición del runner es la de la medición local de T-562 (`15b3f2286b60…`) y la competición
      dura < 30 min.
   2. **Ola 1 (17):** nac26, nac33, nac14, nac47, nac17, nac45, nac06, nac04, nac23, nac20, nac39, nac31, nac12, nac15, nac09, nac18, nac41. Mismo criterio de composición donde haya medición local.
-  3. **Ola 2 (13):** nac01, nac02, nac10, nac13, nac16, nac19, nac21, nac22, nac24, nac25, nac27, nac32, nac37. Antes, la medición local (D-216) o la aceptación expresa del tope de 10 min.
+  3. **Ola 2 (13):** nac01, nac02, nac10, nac13, nac16, nac19, nac21, nac22, nac24, nac25, nac27, nac32, nac37. Antes, la medición local (D-216); el tope de 10 min ya no rige para el pulido (D-227: ~25 min por territorio).
   4. **Ola 3 (21):** el resto de los publicados.
 - **Mapa/ensemble:** el exacto a un hilo de `main` (`MODELO` 1.1.0) con la mejora local de T-562.
 - **Publica:** NO. Cada ola se publica aparte con P40 («Territorios») y su propia frase (`publicar-visor`); D-219 fija qué se republica.

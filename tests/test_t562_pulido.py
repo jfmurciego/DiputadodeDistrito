@@ -131,12 +131,42 @@ class Mejora(unittest.TestCase):
         self.assertEqual(len({plan["u0"], plan["u1"], plan["u2"]}), 1)  # filas: ningún partido partido
 
     def test_freno_de_desvio(self):
-        # semilla equilibrada (300/300): el freno es desvío 0, el submodelo no admite ningún distrito desviado
-        from deslinde.pulido import _Instancia
-        p, nat = rejilla()
+        # Tipo Asturias: la clave D8 mejoraría (0 partidas en vez de 1) subiendo el desvío máximo de 5 a 15 habitantes.
+        # Línea u0..u6; partido A = u0..u3, B = u4..u6; población 100, 100, 100, 20, 100, 100, 90 (objetivo 305).
+        # Semilla: corte tras u2 (300 | 310, A partido). Única mejora de la clave: corte tras u3 (320 | 290, desvío 15).
+        from deslinde.pulido import pulir
+        pobs = [100, 100, 100, 20, 100, 100, 90]
+        us = tuple(Unidad(f"u{i}", p, municipio=f"30{i:03d}", provincia="30") for i, p in enumerate(pobs))
+        p = Problema(us, tuple((f"u{i}", f"u{i + 1}") for i in range(6)))
+        nat = _NatD8({f"u{i}": ("A" if i < 4 else "B") for i in range(7)}, {u.id: pb for u, pb in zip(us, pobs)})
         r = Reglas.desde_contrato(contrato(2), Criterio())
-        I = _Instancia(p, r, nat, {"u0": "1", "u3": "1", "u1": "1", "u2": "2", "u4": "2", "u5": "2"})
-        self.assertEqual(I.dmax0, 0)  # 300/300: el pulido no puede proponer ningún distrito desviado
+        semilla = {f"u{i}": ("1" if i < 3 else "2") for i in range(7)}
+        mejor = {f"u{i}": ("1" if i < 4 else "2") for i in range(7)}
+        self.assertLess(nat.clave(mejor, "D8")[:5], nat.clave(semilla, "D8")[:5])  # sin freno, ganaría
+        self.assertGreater(nat.clave(mejor, "D8")[4], nat.clave(semilla, "D8")[4])  # pero sube el desvío máximo
+        plan, info = pulir(p, r, nat, semilla, info_exacto={"estado": "MEJOR_VALIDO"})
+        self.assertIsNone(plan, info)
+        self.assertEqual(info["mejoras"], 0)
+
+
+class ModeloFijaParametros(unittest.TestCase):
+    """MODELO (lo que entra en la huella) → (HILOS, TIEMPO_DETERMINISTA, SUBPROBLEMAS_POR_DISTRITO, DETERMINISTA_TOTAL).
+    Las filas no se borran: son la historia de la huella. Cambiar un parámetro sin subir MODELO hace fallar el test."""
+    PARAMETROS = {"1.0.0": (1, 60.0, 30, 1200.0)}
+
+    def test_el_motor_coincide_con_su_fila(self):
+        from deslinde import pulido as P
+        self.assertEqual(self.PARAMETROS.get(P.MODELO),
+                         (P.HILOS, P.TIEMPO_DETERMINISTA, P.SUBPROBLEMAS_POR_DISTRITO, P.DETERMINISTA_TOTAL),
+                         "cambió un parámetro del pulido: sube MODELO y añade su fila")
+
+    def test_la_huella_lleva_el_modelo_y_no_la_version_del_fichero(self):
+        from deslinde import competicion as C
+        from deslinde import pulido as P
+        self.assertIs(C.VERSION_PULIDO, P.MODELO)
+        _, info = NoAplica()._pulir(k=1)
+        self.assertEqual((info["version"], info["version_fichero"]), (P.MODELO, P.VERSION))
+
 
     def test_sin_mejora_no_hay_candidato(self):
         from deslinde.pulido import pulir

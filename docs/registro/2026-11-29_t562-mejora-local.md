@@ -7,7 +7,8 @@
   unidades acumuladas; freno: ningún distrito por encima del desvío máximo de la semilla. `competicion.py` 1.6.0 → 1.7.0:
   candidato `pulido` tras el exacto (solo D8), bloque `pulido` en `huella_resultado` y `COMPETICION.json`
   (copia en `legacy/ddd_motor2/competicion_v1.6.0_20261126.py`). Deslinde 1.2.0 → 1.3.0 (catálogo de procedencia
-  regenerado). `tests/test_t562_pulido.py` nuevo; `tests/test_motor2_aceptacion.py` 1.3.0 con `HUELLAS_FIJAS` (D8)
+  regenerado). `tests/test_t562_pulido.py` nuevo (freno de desvío tipo Asturias; tabla `MODELO` → hilos y topes: `MODELO`, en la
+  huella, va aparte de la versión del fichero); `tests/test_motor2_aceptacion.py` 1.3.0 con `HUELLAS_FIJAS` (D8)
   regeneradas (NO_APLICA en los tres: el exacto demuestra el óptimo; planes iguales).
 - **Pruebas (local, 4 núcleos):** dos competiciones (10 cadenas, D8) de nac50 y nac33: mismo ganador, composición y
   `huella_resultado`. nac50: gana `pulido` (frontera 945,2 → 839,3 km; partidas 8 → 8), 465–504 s. nac33: el exacto

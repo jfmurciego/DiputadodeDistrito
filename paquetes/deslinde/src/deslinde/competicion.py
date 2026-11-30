@@ -101,7 +101,7 @@ from .adaptadores import problema_y_plan
 from .calidad import metricas
 from .reglas import Criterio, ErrorContrato, ErrorDatos, Reglas, evaluar
 
-from .pulido import VERSION as VERSION_PULIDO  # solo la constante: pulido.py importa ortools al resolver
+from .pulido import MODELO as VERSION_PULIDO  # solo la constante: pulido.py importa ortools al resolver
 VERSION = "1.7.0"
 FUNCIONES = ("A", "C", "D5", "D8")
 ORDEN_A = ["evaluable", "violaciones_duras", "fuera_tolerancia", "desvio_max", "ecm", "huella_plan", "orden"]

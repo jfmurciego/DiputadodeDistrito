@@ -21,7 +21,7 @@ QUÉ HACE: pulir(problema, reglas, natural, plan, funcion=, info_exacto=) parte 
   tríos; tras una mejora se vuelve a los pares. Un cambio se acepta solo si la clave D8 oficial (Natural.clave) baja
   estrictamente, Natural.valido es cierto y el desvío máximo no supera el de la semilla. Para solo por contadores
   (grupos agotados o presupuesto), nunca por el reloj: misma entrada ⇒ misma secuencia, mismo estado y mismo plan.
-  info: version, aplicable, estado (OPTIMO_LOCAL | PRESUPUESTO | NO_APLICA), motivo (si no aplica), resueltos,
+  info: version (MODELO; la del fichero va en version_fichero), aplicable, estado (OPTIMO_LOCAL | PRESUPUESTO | NO_APLICA), motivo (si no aplica), resueltos,
   sin_cerrar, mejoras, presupuesto (lista de constantes) y, aparte (fuera de la huella), el detalle de cada mejora.
   OPTIMO_LOCAL = ningún grupo pendiente (demostrado si además sin_cerrar = 0); PRESUPUESTO = se agotó un tope.
   Devuelve el plan solo si hubo al menos una mejora; si no, None.
@@ -39,7 +39,9 @@ from .exacto import ETAPAS, TOPE_D8, atomos
 from .reglas import Problema, Reglas
 from .reglas.evaluar import valido
 
-VERSION = "1.0.0"  # entra en la huella: sube si cambia el plan de una instancia aplicable
+VERSION = "1.0.0"  # versión del fichero (no entra en la huella)
+MODELO = "1.0.0"  # versión del modelo (entra en la huella); sube si cambia el plan de una instancia aplicable:
+# HILOS, TIEMPO_DETERMINISTA, SUBPROBLEMAS_POR_DISTRITO y DETERMINISTA_TOTAL la fijan (tests/test_t562_pulido.py)
 HILOS = 1  # fijo: con 1 hilo la búsqueda se repite (T-558, T-559 §2)
 TIEMPO_DETERMINISTA = 60.0  # por etapa (5 etapas), unidades deterministas de CP-SAT (D-227: con 12, Zaragoza no llega a L1)
 SUBPROBLEMAS_POR_DISTRITO = 30  # presupuesto de subproblemas resueltos: 30·K (T-559 §4)
@@ -301,7 +303,7 @@ def _clave_json(c) -> list:
 
 def pulir(problema: Problema, reglas: Reglas, natural, plan: Mapping[str, str], *, funcion: str = "D8",
           info_exacto: Mapping | None = None) -> tuple[dict | None, dict]:
-    info: dict = {"version": VERSION, "presupuesto": presupuesto(reglas.k)}
+    info: dict = {"version": MODELO, "version_fichero": VERSION, "presupuesto": presupuesto(reglas.k)}
     motivo = aplicable(reglas, funcion, info_exacto)
     if motivo is None and not valido(problema, reglas, dict(plan)):
         motivo = "la semilla no cumple el núcleo"
