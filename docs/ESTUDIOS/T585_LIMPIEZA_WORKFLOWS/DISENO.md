@@ -1,8 +1,8 @@
 # T-585 · Diseño de la limpieza de los workflows
 
 VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: propuesta para el propietario · ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS 1.0.0: fichero nuevo.
-MOTIVO: T-585 (D-129, D-130, D-155, D-159): dejar los workflows en uno por familia, sin nombres repetidos ni
+CAMBIOS 1.0.0: fichero nuevo; incluye el requisito D-234 del propietario (un solo «P00 Campaña» visible, §E).
+MOTIVO: T-585 (D-129, D-130, D-155, D-159, D-234): dejar los workflows en uno por familia, sin nombres repetidos ni
 parámetros técnicos, en una secuencia de PR que no toque el camino de la regeneración.
 
 Solo documento: no cambia workflows, código ni datos, y no lanza ni borra nada. Base: `main` f049fded (30-11).
@@ -18,7 +18,7 @@ filtrados en 2.500).
 |---|---|---|---|---|
 | «P00 Campaña» · `ejecucion-completa-proyecto` (1.739 l.) | La 00 de un territorio: fuentes, distritos, resultados, archivo y, si se pide, publicación | Botón del Operador; encadenado por el Gestor y por su propia cadena | 794 (524 lanzadas, 270 de prueba en PR) | **SE FUNDE EN «P00 Campaña» (`p00-campana`)** tras la regeneración: es la vía antigua (§B1) |
 | «P00 Campaña» · `p00-campana` (477) | Campaña de varios territorios en una sola ejecución, con comprobación previa, cierre e informe | Botón del Operador | 21 (2 lanzadas, 19 de prueba en PR) | **SE QUEDA**: es la campaña de un solo botón (D-130) |
-| «_P00 Campaña — cadena de un territorio» · `p00-cadena` (428) | Lo que la campaña nueva hace en cada territorio | Encadenado (por `p00-campana`) | 0 propias (cuentan dentro de la campaña) | **SE QUEDA**, sin botón |
+| «_P00 Campaña — cadena de un territorio» · `p00-cadena` (428) | Lo que la campaña nueva hace en cada territorio | Encadenado (por `p00-campana`) | 0 propias (cuentan dentro de la campaña) | **SE QUEDA** sin botón y renombrado «_Paso interno · cadena de un territorio» (D-234, §E1) |
 | «P00 Campaña — Gestor» · `gestor-campanas` (560) | Planifica y lanza la 00 por listas de territorios; históricos y mapa de 350 | Botón; prueba en cada PR | 213 (14 botón, 196 PR, 3 push) | **SE FUNDE EN «P00 Campaña»**: lista de territorios y elección ya son opciones de la nueva |
 | «P00 Campaña — Legislatura» · `preparacion-legislatura-vigente` (440) | Prepara las fuentes electorales vigentes de un territorio | Encadenado (la 00 con cadena electoral) | 225 | **SE FUNDE EN «P10 Fuentes»** (electorales), que la cadena nueva ya llama |
 | «_P00 Campaña — Elección» · `activacion-por-eleccion` (119) | Lanza preparación, fuentes o la 00 para todos los territorios de una elección | Botón (pese al «_») | 2 | **SE RETIRA**: lo cubre «P00 Campaña» con su opción de elección; casi sin uso |
@@ -26,7 +26,7 @@ filtrados en 2.500).
 | «P20 Distritos» · `p20-distritos` (2.351) | Genera los distritos de un territorio | Encadenado; botón para uno suelto | 0 propias | **SE QUEDA** (decisión 2: botón sí o no) |
 | «P30 Resultados electorales» · `p30-resultados-electorales` (752) | Calcula los resultados por distrito | Encadenado; botón | 1 | **SE QUEDA** (decisión 2: botón sí o no) |
 | «P40 Publicación» · `p40-publicacion` (990) | Publica el sitio o territorios en el visor | Botón; encadenado | 22 | **SE QUEDA** |
-| «Interno · P40 Puerta de validación» · `_reutilizable-puerta-validacion` (197) | Comprueba el producto antes de pasar a la fase siguiente | Encadenado (00, cadena, archivo) | 0 propias | **SE QUEDA** sin botón, renombrado «_P40 Publicación — Puerta de validación» (D-159: nada «Interno») |
+| «Interno · P40 Puerta de validación» · `_reutilizable-puerta-validacion` (197) | Comprueba el producto antes de pasar a la fase siguiente | Encadenado (00, cadena, archivo) | 0 propias | **SE QUEDA** sin botón, renombrado «_Paso interno · puerta de validación» (D-159: nada «Interno»; D-234) |
 | «P50 Publicación académica» · `p50-publicacion-academica` (290) | Deposita una versión de los mapas en Zenodo | Botón | 4 | **SE QUEDA** |
 | «P70 Archivo» · `p70-archivo` (1.108) | Archiva, recupera, poda y lista el archivo | Botón; automático (programado); encadenado | 25 (12 botón, 13 programado) | **SE QUEDA** |
 | «P80 Verificación del motor» · `p80-verificacion-motor` (257) | Compite y acepta el motor | Botón | 0 | **SE QUEDA**: es la aceptación del motor (D-129) |
@@ -58,7 +58,8 @@ Sobra **`ejecucion-completa-proyecto.yml`** (la 00 antigua). Para retirarla sin 
 
 Ocho (D-129), todos distintos: **«P00 Campaña», «P10 Fuentes», «P20 Distritos», «P30 Resultados electorales»,
 «P40 Publicación», «P50 Publicación académica», «P70 Archivo», «P80 Verificación del motor».** Sin botón y al final de
-la lista: «P90 Automático» y los cuatro con «_» de la tabla. Alternativa (decisión 2): seis, quitando el botón de P20 y
+la lista: «P90 Automático», los dos «_P90 Automático — …» y los dos «_Paso interno · …». De la familia P00 solo se
+ve uno (§E). Alternativa (decisión 2): seis, quitando el botón de P20 y
 P30 (0 y 1 uso en 30 días; todo pasa por P00).
 
 ### 3. Parámetros técnicos que desaparecen de los formularios
@@ -76,9 +77,8 @@ P30 (0 y 1 uso en 30 días; todo pasa por P00).
 ### 4. Listados fantasma y ejecuciones antiguas
 
 - **Fantasma visible:** «Pruebas de la Plataforma», 7.506 ejecuciones. Al borrar todas, desaparece de Actions.
-- **Retirados sin fila en la lista, con ejecuciones:** ≈5.008 (25.089 del repositorio − 20.081 de los workflows
-  listados; p. ej. `verificar-cataluna-2024`, `preparacion-fuentes`, `bateria-motor`, `forense-00`).
-- **Ola 1 (ahora, no toca nada vivo):** ≈12.514 ejecuciones. **Ola 2 (tras retirar la 00 antigua, el Gestor, la
+- **Retirados que GitHub sigue guardando:** 102 workflows con 5.009 ejecuciones (recorridas las 25.097; p. ej. `verificar-cataluna-2024`, `preparacion-fuentes`, `bateria-motor`, `forense-00`).
+- **Ola 1 (ahora, no toca nada vivo):** ≈12.515 ejecuciones. **Ola 2 (tras retirar la 00 antigua, el Gestor, la
   Legislatura y la Elección, y publicar la regeneración):** 2.504 + 919 + 375 + 2 = 3.800 más. Total ≈16.314.
 - Borrado por la API REST, una a una (≈3 h la ola 1 por el límite de peticiones), **solo con una frase del propietario
   al Operador** (T-397 b). La cifra exacta la da el inventario de T-397c (en curso); esta es su contraste.
@@ -110,7 +110,8 @@ a `.claude/rules/workflows.md`: al subir versión, la copia de la versión previ
 6. **PR 5 · formularios de P10 y P70 y renombre de la puerta** (están en el camino de la 00).
 7. **PR 6 · paridad de la P00 nueva** (§B1.2) y campaña de validación con ficha nueva (cambio de campaña: se presenta
    al detalle al propietario, D-129 paso 9).
-8. **PR 7 · retirar la 00 antigua, el Gestor y la Legislatura** y reapuntar consumidores (§B1.4). `no-automerge`.
+8. **PR 7 · retirar el Gestor (7a) y después la 00 antigua con la Legislatura (7b)** y reapuntar consumidores
+   (§B1.4, §E4). `no-automerge`.
 9. **Ola 2 de borrado** (frase).
 
 Tareas dormidas: T-397 (b) son las olas 1 y 2; T-397 (c) es el punto de Pages; T-397c da la cifra exacta; T-313
@@ -126,6 +127,7 @@ tras la PR 7; T-543 (ejecutor único) toma la lista final como entrada.
 | Botones (lanzamiento manual) | 12 | **8** (o 6, decisión 2) |
 | Filas en Actions | 21 (17 + 1 fantasma + 3 de GitHub) | **16** (13 + 3 de GitHub) |
 | Nombres repetidos | 1 par («P00 Campaña») | **0** |
+| Nombres que empiezan por «P00 Campaña» o «_P00 Campaña» (API) | 6 (4 + 2) | **1** |
 | `legacy/workflows/` | 526 ficheros | **≤ 200** |
 
 **Test de gobernanza** (`tests/test_t585_lista_workflows.py`, PR 1), sobre una lista aprobada fichero → nombre → botón
@@ -140,6 +142,68 @@ lo pone en rojo. Cada PR posterior acorta la lista en el mismo commit.
 1. Aprobar el veredicto de cada fila de la tabla A.
 2. Botones: ocho (D-129) o seis (sin P20 ni P30).
 3. Mapa de 350 dentro de P00 como opción, o dejarlo fuera.
-4. Frase al Operador para la ola 1 (≈12.514 ejecuciones) y, más adelante, la ola 2 (≈3.800).
+4. Frase al Operador para la ola 1 (≈12.515 ejecuciones) y, más adelante, la ola 2 (≈3.800).
 5. Regla de poda de `legacy/workflows/` (§B5).
 6. Quitar del formulario de P50 la casilla de la serie de DOI.
+7. Aprobar, opción por opción, los parámetros del único «P00 Campaña» (§E3) y el nombre de los pasos internos (§E1).
+
+## E. Requisito D-234: un solo «P00 Campaña» visible
+
+### 1. Resultado
+
+Queda **un** workflow visible de la familia: «P00 Campaña» (`p00-campana.yml`), con las opciones dentro. Hace falta
+**un** paso interno, `p00-cadena.yml`, sin botón y con un nombre que no se confunde: «_Paso interno · cadena de un
+territorio». No se puede fundir con el botón: la campaña reparte los territorios en una matriz (15 a la vez) y cada
+territorio debe hacer en orden fuentes → distritos → resultados con sus puertas; una casilla de matriz solo admite un
+job, así que la serie de cada territorio tiene que ser un workflow reutilizable aparte (diseño T-378, §3). La puerta de
+validación también pasa a «_Paso interno · puerta de validación»; su conversión en acción compuesta va en T-549. Los
+otros cuatro de la familia (la 00 antigua, el Gestor, la Legislatura y la Elección) se retiran (§B1, §E4).
+
+### 2. Lo que ve el propietario en Actions, contado por la API (30-11)
+
+| Nombre en Actions | Fichero | Ejecuciones (total) | Después |
+|---|---|---|---|
+| «P00 Campaña» | `ejecucion-completa-proyecto.yml` | 2.504 | se retira |
+| «P00 Campaña» | `p00-campana.yml` | 21 | **el único botón** |
+| «P00 Campaña — Gestor» | `gestor-campanas.yml` | 919 | se retira |
+| «P00 Campaña — Legislatura» | `preparacion-legislatura-vigente.yml` | 375 | se retira |
+| «_P00 Campaña — Elección» | `activacion-por-eleccion.yml` | 2 | se retira |
+| «_P00 Campaña — cadena de un territorio» | `p00-cadena.yml` | 0 | «_Paso interno · cadena de un territorio» |
+
+Los seis están en `main`. Recorridas las 25.097 ejecuciones del repositorio: hay **102 workflows retirados** que GitHub
+sigue guardando (5.009 ejecuciones; la API los marca «deleted» y conservan su último nombre) y **ninguno lleva el
+nombre «P00 Campaña»** (los más cercanos: «_Interno — Forense de la 00», 386 ejecuciones, y «_Interno — Controlar
+Ejecución», 5). La API cuenta 4 «P00 Campaña…» y 2 «_P00 Campaña…»; si el propietario ve 4 «_P00 Campaña», los dos
+que faltan no salen en la API: una captura de su barra de Actions permitiría localizarlos. Cifra: **antes 6 → después 1**.
+
+### 3. Parámetros del único botón (propuesta cerrada)
+
+| Nombre visible | Opciones | Por defecto | Sustituye a |
+|---|---|---|---|
+| Territorios | «todos», «congreso», «autonómicas» o códigos separados por comas (aut01, nac28) | sin valor: obligatorio | `territory_id`, `territory`, `tipo`, `territorios` del Gestor, `solo` |
+| Elección | «legislatura vigente», «generales 2019-11», «generales 2019-04», «generales 2016», «generales 2015», «generales 2011» | «legislatura vigente» | `eleccion` del Gestor y de la Elección; se quita «2026-11 (ensayo)» |
+| Cómo empezar | «Regenerar desde la fuente acreditada», «Reutilizar lo ya hecho», «Desde el principio» | «Regenerar desde la fuente acreditada» (el de hoy) | `execution_mode`, `inicio` del Gestor (su «aprovechar fuentes» pasa a «Reutilizar lo ya hecho») |
+| Qué hacer | «Solo comprobar», «Comprobar y lanzar» | «Solo comprobar» | `solo_plan`, `operation`, `fase` |
+| Publicar en el visor al terminar | «no», «sí» | «no» | `publish_result`, `publicar` del Gestor |
+| Mapa (solo si se aprueba la decisión 3) | «407 distritos», «350 escaños reales (no se publica)» | «407 distritos» | `mapa` del Gestor |
+
+**Desaparecen sin sustituto** (se resuelven en el código o ya no existen): edición de datos, estrategia o algoritmo de
+optimización, motor, ensemble, alcance «electoral / territorial_only» (la cadena hace siempre territorio → elección),
+«uso interno de la Activación», cadena electoral, run id de origen, territorios a la vez (fijo en 15), modo «gestor /
+matriz / continuar», campaña y reutilizar electoral.
+
+### 4. Camino de migración sin dejar una campaña a medias
+
+- **Hoy usan la vía antigua:** la regeneración (ficha `2026-11-29_regeneracion-exacto-un-hilo` 1.3.0: la 00 por
+  territorio en «Generar desde fuente territorial acreditada»; el Gestor solo si alguna fase se lanza con él, con plan
+  en seco) y la noche (ficha `2026-11-29_noche-generales` 1.1.0: la 00 por territorio con `publication_mode=electoral` y
+  `cadena_electoral=false`, y el Gestor en tandas de 10; caduca el 02-12). Ninguna usa la Elección ni el botón nuevo.
+- **Orden de retirada** (cada paso exige: ninguna ejecución viva de lo que se retira, comprobado por la API, y ninguna
+  ficha vigente que lo nombre):
+  1. La Elección (PR 3): no la usa ninguna ficha ni la llama nadie.
+  2. Paridad y validación del botón nuevo (PR 6) con una ficha nueva que lo nombre; mientras tanto, la vía antigua
+     sigue entera para la regeneración.
+  3. El Gestor (PR 7a): solo cuando hayan caducado o se hayan cerrado las dos fichas; nadie lo llama.
+  4. La 00 antigua y la Legislatura juntas (PR 7b): la Legislatura solo la lanza la 00 con cadena electoral; retirarla
+     antes rompería la 00.
+  5. Renombres de los pasos internos (con la PR 5) y ola 2 de borrado (frase).
