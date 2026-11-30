@@ -1,8 +1,11 @@
-"""T-556 (P90 1.5.5), posterior a la 2a: deshace en memoria SOLO el `environment: publicacion` de los tres jobs de R2 de la web.
+"""T-556 (P90 1.5.6, D-232 opción A), posterior a la 2a: deshace en memoria SOLO el `environment: publicacion` de `publicar_web` y
+`limpiar_pruebas`. `pruebas_web` corre en las PR y va sin entorno (el protegido rechaza las ramas de PR), solo con claves de pruebas.
 Si alguno no lo tiene exactamente, falla (control negativo)."""
 import copy
 
-JOBS = ("publicar_web", "pruebas_web", "limpiar_pruebas")
+JOBS = ("publicar_web", "limpiar_pruebas")
+SIN_ENTORNO = "pruebas_web"
+SECRETOS_PRUEBAS = {"R2_PRUEBAS_ACCESS_KEY_ID", "R2_PRUEBAS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID"}
 ENTORNO = "publicacion"
 
 

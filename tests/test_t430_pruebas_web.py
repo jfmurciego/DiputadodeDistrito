@@ -51,6 +51,12 @@ class PruebasWeb(unittest.TestCase):
             with self.assertRaises(p.PruebasError):
                 p.montar(dst, datos_actual="http://otra/actual.json")
 
+    def test_arbol_real_del_visor_sube_datos_json_con_direccion(self):  # T-533; vive aquí porque lee visor/v4 y este test corre en el job web
+        from herramientas import publicar_sitio_r2 as s
+        with tempfile.TemporaryDirectory() as d:
+            plan = s.plan(RAIZ / "visor" / "v4", "", Path(d))
+            self.assertTrue(json.loads(plan["mapa/datos.json"][1].read_text())["actual"].startswith("https://"))
+
     def test_subir_solo_en_su_carpeta(self):
         llamadas = []
         with tempfile.TemporaryDirectory() as d:

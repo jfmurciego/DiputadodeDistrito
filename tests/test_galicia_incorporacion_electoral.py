@@ -14,8 +14,11 @@ from ddd_core.electoral_contract import PartyDictionary
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, ruta_nueva  # noqa: E402  (T-220)
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "territorios/aut12/config/aut12_2025.yaml"
-CONTRACT = ROOT / "territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
+from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
+
+FIX = raiz()
+CONFIG = FIX / "territorios/aut12/config/aut12_2025.yaml"
+CONTRACT = FIX / "territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
 
 
 def load_m07():
@@ -31,7 +34,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
         m07 = cfg["modulos"]["modulo_07_agregar_resultados_electorales"]
         m08 = cfg["modulos"]["modulo_08_integrar_resultados"]
-        self.assertEqual(m07["election_contract"], str(CONTRACT.relative_to(ROOT)))
+        self.assertEqual(m07["election_contract"], str(CONTRACT.relative_to(FIX)))
         self.assertEqual(m07["section_id_field"], "CUSEC_KEY")
         self.assertIn("out_district_summary_csv", m07)
         self.assertIn("out_districts_with_results_geojson", m08)
@@ -82,7 +85,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         self.assertEqual(len(exceptions), 48)
         self.assertEqual(sum(int(x["expected_votes"]) for x in exceptions), 25086)
 
-        dictionary = ruta_existente(ROOT, contract["party_dictionary"]["path"])  # T-220
+        dictionary = ruta_existente(FIX, contract["party_dictionary"]["path"])  # T-220
         self.assertEqual(hashlib.sha256(dictionary.read_bytes()).hexdigest(), contract["party_dictionary"]["sha256"])
         PartyDictionary(json.loads(dictionary.read_text(encoding="utf-8")))
 
@@ -90,7 +93,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
         source = contract["sources"][0]
         declaration = source["adapter"]["structural_provenance"]
-        sidecar = ruta_existente(ROOT, declaration["path"])  # T-220
+        sidecar = ruta_existente(FIX, declaration["path"])  # T-220
         self.assertTrue(sidecar.is_file())
         self.assertEqual(
             hashlib.sha256(sidecar.read_bytes()).hexdigest(),

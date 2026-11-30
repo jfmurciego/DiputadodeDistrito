@@ -1,8 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
+# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.0.0_20261130.yml
+# CAMBIOS 1.0.1: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: los cuatro jobs con `contents: read`. Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P80 Verificación del motor
-# FECHA: 2026-11-16
+# FECHA: 2026-11-30
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada de la verificación del motor (D-129 a D-132, migración paso 3). Solo manual, sin programación. Botón:
 #   `alcance` = «motor vigente» (por defecto: jobs plan + competicion + aceptacion; función D8 y 10 cadenas FIJADAS en el código, PYTHONHASHSEED=0)
@@ -15,7 +17,7 @@
 #   `bateria_motor.py archivar-p10`, mismos permisos; el run del paquete lo resuelve el código). Las comas de `territorios` se pasan a espacios
 #   en cada paso antes de invocar la herramienta.
 # MOTIVO: D-129 a D-132: un workflow por familia, sin parámetros técnicos visibles.
-# ANTERIOR: legacy/workflows/bateria-motor_v1.3.1_20261116.yml
+# ANTERIOR (1.0.0): legacy/workflows/bateria-motor_v1.3.1_20261116.yml
 name: P80 Verificación del motor
 run-name: "P80 · ${{ inputs.alcance }} · ${{ inputs.territorios || 'todos' }}"
 
@@ -44,6 +46,7 @@ concurrency:
 
 jobs:
   bateria:
+    permissions: {contents: read}
     name: Batería del motor
     if: ${{ inputs.alcance == 'motor base M05' }}
     runs-on: ubuntu-24.04
@@ -95,6 +98,7 @@ jobs:
           retention-days: 14
 
   plan:
+    permissions: {contents: read}
     name: Plan del motor 2
     if: ${{ inputs.alcance == 'motor vigente' }}
     runs-on: ubuntu-24.04
@@ -119,6 +123,7 @@ jobs:
           echo "matriz=$(python herramientas/bateria_motor.py lista "${ts[@]}")" >> "$GITHUB_OUTPUT"
 
   competicion:
+    permissions: {contents: read}
     name: Competición ${{ matrix.t }}
     needs: plan
     runs-on: ubuntu-24.04
@@ -213,6 +218,7 @@ jobs:
           retention-days: 14
 
   aceptacion:
+    permissions: {contents: read}
     name: Aceptación del motor 2
     needs: [plan, competicion]
     if: ${{ always() && inputs.alcance == 'motor vigente' && needs.plan.result == 'success' }}
