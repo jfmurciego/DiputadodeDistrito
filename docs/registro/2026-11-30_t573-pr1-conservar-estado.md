@@ -13,7 +13,7 @@
     SHA-256 de la auditoría del manifiesto del producto: manifiesto que no casa, incompleto o ilegible = 45; error de R2
     distinto de «no existe» = 44; sin manifiesto (404) = como hoy; sin R2 configurado = error.
   - Ficha `docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md` 1.3.0: condición previa 5, PR-1 y PR-2 de T-573 en `main`.
-- **Pruebas.** `tests/test_t573_estado_m06_r2.py` (20, R2 simulado en directorio, Actions simulado, sin red ni claves): con el
+- **Pruebas.** `tests/test_t573_estado_m06_r2.py` (21, R2 simulado en directorio, Actions simulado, sin red ni claves): con el
   artefacto borrado el localizador sirve la copia de R2 verificada; un byte alterado da 45; sin copia, 44 como hoy;
   `conservar` falla si los bytes no casan con el digest y no resube; objeto sin metadato sha256 (ni se sirve ni se pisa);
   manifiesto incompleto; error de R2 distinto de 404; y la línea de órdenes con `--estado-sha256`, con y sin R2. En verde también `test_localizar_artefacto_durable`,
