@@ -80,11 +80,6 @@ class SitioR2(unittest.TestCase):
                 s.publicar(self.s, r3, "1", datos_actual=mala)
             self.assertEqual(r3.escritos, [])  # aborta antes de subir nada
 
-    def test_arbol_real_del_visor_sube_datos_json_con_direccion(self):  # sobre el árbol que se publica (visor/v4 + NO_PUBLICAR no afecta a mapa/)
-        raiz = Path(__file__).resolve().parents[1] / "visor" / "v4"
-        plan = s.plan(raiz, "", Path(self.d.name))
-        self.assertTrue(json.loads(plan["mapa/datos.json"][1].read_text())["actual"].startswith("https://"))
-
     def test_solo_sube_lo_que_cambia_y_borra_lo_que_sale(self):
         r2 = R2Falso()
         s.publicar(self.s, r2, "1")

@@ -7,3 +7,5 @@
 **Pruebas.** `tests.test_t430_sitio_r2` (3 nuevas: el objeto subido lleva la dirección literal y el del sitio queda intacto; otra dirección válida; tres direcciones inválidas abortan sin escribir; el árbol real `visor/v4` produce un `datos.json` con https), `test_visor_v4_mapa`, `test_t430_pruebas_web`.
 
 **Riesgos y huellas.** Sin efecto en M04/M05 ni en huellas. Sin 00 ni publicación. Solo actúa cuando P40 sube a R2 (variables `R2_SITIO_BUCKET`). Si el dominio de datos cambia, basta `vars.DATOS_WEB_ACTUAL` en `subir_r2` (cambio de P40, no hecho aquí). Pendiente fuera de T-533: aviso en el resumen del job si falta variable (T-510/T-535) y humo de navegador sobre R2.
+
+**Corrección de CI (T-533).** El test del árbol real `visor/v4` se mueve de `test_t430_sitio_r2` a `test_t430_pruebas_web` (lee la web, así que debe correr en el job «web», `test_ahorro_ci_pruebas`); `test_t430_web_fusion` espera ahora `mapa/datos.json` entre lo subido, porque la PR lo añade a propósito.
