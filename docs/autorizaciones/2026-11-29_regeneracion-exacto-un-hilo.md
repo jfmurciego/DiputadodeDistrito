@@ -1,13 +1,13 @@
 # Autorización de campaña 2026-11-29_regeneracion-exacto-un-hilo
 
-VERSIÓN: 1.0.0
-FECHA: 2026-11-29
+VERSIÓN: 1.1.0
+FECHA: 2026-11-30
 ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
-CAMBIOS: ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
-MOTIVO: regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226.
-ANTERIOR: ninguna (fichero nuevo)
+CAMBIOS: 1.1.0: condición previa 4 (el plan en seco del Gestor se cita aquí antes de la frase) y nota sobre qué elección carga cada 00. 1.0.0: ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
+MOTIVO: regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226. 1.1.0: orden del Planificador del 30-11, porque las provincias sin M06 localizable reciben aquí sus resultados de 2026.
+ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.0.0_20261130.md
 
-- Decisión: D-52 (autorización por campaña). Chat del Operador: el vigente cuando se dé la frase (hoy session_01KQDtFrBdPomBp75jyMxBMm).
+- Decisión: D-52 (autorización por campaña). Chat del Operador: el vigente cuando se dé la frase (hoy session_01KQDtFtZAFmbMHyrYt5nvU2).
 - Frase literal del propietario: PENDIENTE. Debe nombrar esta ficha y la fase («prueba», «ola 1», «ola 2» u «ola 3»).
 - Fecha y hora de la frase (Europe/Madrid): PENDIENTE.
 - Caducidad: 14 días desde la frase, o antes si cambia `MODELO`, Deslinde o la mejora local.
@@ -17,6 +17,7 @@ ANTERIOR: ninguna (fichero nuevo)
 1. T-562 (mejora local exacta) fusionada en `main` y `main` en verde (D-226).
 2. Composición esperada de la prueba tomada de la **medición local de T-562**: el valor `9d20d1f3b3cd` de T-558 deja de valer si T-562 cambia el mapa. El implementador de T-562 lo deja en esta ficha antes de la frase.
 3. Resuelto el exit 44 del piloto nac04 (P30 46277444492: «No existe un producto territorial certificado y reutilizable»). Por eso la regeneración va por la 00 y no por la P30 sola.
+4. Si alguna fase se lanza con el Gestor (`gestor-campanas.yml`), su plan en seco (`solo_plan=true`) se cita en esta ficha antes de pedir la frase. El 30-11, con el registro 2026 simulado, el Gestor nacional da «nada» para las 52 con `inicio=reutilizar progreso` y regeneración para las 52 con `inicio=aprovechar fuentes`, porque juzga «publicado» con el M08 de 2023 (T-572).
 
 ## Límites
 - **Qué se lanza:** la 00 («P00 Campaña», `ejecucion-completa-proyecto.yml`, skill `lanzar-00`) por territorio, en modo **«Generar desde fuente territorial acreditada»**. Cambian Deslinde y el modelo, así que los checkpoints M04/M06 no valen y «Reutilizar progreso existente» queda PROHIBIDO.
@@ -25,6 +26,7 @@ ANTERIOR: ninguna (fichero nuevo)
   2. **Ola 1 (17):** nac26, nac33, nac14, nac47, nac17, nac45, nac06, nac04, nac23, nac20, nac39, nac31, nac12, nac15, nac09, nac18, nac41. Mismo criterio de composición donde haya medición local.
   3. **Ola 2 (13):** nac01, nac02, nac10, nac13, nac16, nac19, nac21, nac22, nac24, nac25, nac27, nac32, nac37. Antes, la medición local (D-216) o la aceptación expresa del tope de 10 min.
   4. **Ola 3 (21):** el resto de los publicados.
+- **Qué elección carga:** la vigente en `main` al lanzar. Para que cada 00 cargue los resultados del 29-11-2026 hacen falta las condiciones A, B, C y D2 de la ficha `2026-11-29_noche-generales`; antes de D2 carga 2023. Las provincias que esa ficha deja FUERA por no tener M06 localizable reciben aquí sus resultados de 2026. Plan en seco de nac42 con el registro 2026 y este modo: `run_generate=true`, `run_prepare_electoral=true`, `run_incorporate=true`.
 - **Mapa/ensemble:** el exacto a un hilo de `main` (`MODELO` 1.1.0) con la mejora local de T-562.
 - **Publica:** NO. Cada ola se publica aparte con P40 («Territorios») y su propia frase (`publicar-visor`); D-219 fija qué se republica.
 - **Tope de coste:** prueba, 1 ejecución y 120 min de reloj; cada ola, 1 ejecución por territorio y 2 h de reloj por territorio.
