@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.696
+Versión: 1.0.697
 Fecha: 2026-11-30
-Alcance: T-253/T-322 — Tests de estado vivo a fixture congelado (primer grupo del inventario de #1089)
+Alcance: T-516 — Guion de lanzar (D-217, bloque 1)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t253-t322-fixtures-estado-vivo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.695_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_claude-t516-guion-lanzar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.696_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.695_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.697 · [2026-11-30 — T-516 — Guion de lanzar (D-217, bloque 1)](registro/2026-11-30_claude-t516-guion-lanzar.md)
 - 1.0.696 · [2026-11-30 — T-253/T-322 — Tests de estado vivo a fixture congelado (primer grupo del inventario de #1089)](registro/2026-11-30_t253-t322-fixtures-estado-vivo.md)
 - 1.0.695 · [2026-11-30 — T-194b — Datos reales mínimos de Soria en la CI](registro/2026-11-30_t194b-datos-reales-ci.md)
 - 1.0.694 · [2026-11-30 — T-231 — Estado operativo con muchas ejecuciones a la vez](registro/2026-11-30_claude-t231-estado-operativo-carrera.md)
