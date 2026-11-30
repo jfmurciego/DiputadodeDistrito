@@ -3,7 +3,10 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime, timezone
+import sys
 from pathlib import Path
+
+import yaml
 
 
 ELECTORAL_SKIP_ACTIVATIONS = {
@@ -89,6 +92,22 @@ def optimization_lineage(
     }
 
 
+def registered_election(root_dir: Path, territory_id: str) -> dict:
+    """T-576: elección del registro vigente (`election_id`, `election_date`) del territorio; None si no figura (p. ej. un id de prueba)."""
+    path = root_dir / "configuracion" / "registro_electoral.yaml"
+    row = None
+    if path.is_file():
+        territories = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        try:
+            from ddd_core.territorio_ids import en_mapa
+            row = en_mapa(territories, territory_id)
+        except ImportError:
+            row = territories.get(territory_id)
+    row = row if isinstance(row, dict) else {}
+    return {"election_id": str(row.get("election_id") or "") or None, "election_date": str(row.get("election_date") or "") or None}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--territory-id", required=True)
@@ -148,6 +167,7 @@ def main() -> None:
     ap.add_argument("--electoral-recovery-catalog-accredited", choices=["true", "false"], default="false")
     ap.add_argument("--chain-electoral-requested", choices=["true", "false"], default="false")
     ap.add_argument("--chain-origin-run-id", default="")
+    ap.add_argument("--root-dir", default=".")
     ap.add_argument("--output", required=True)
     ns = ap.parse_args()
 
@@ -303,6 +323,7 @@ def main() -> None:
         "territory_id": ns.territory_id,
         "territory_name": ns.territory_name,
         "edition": ns.edition,
+        **registered_election(Path(ns.root_dir), ns.territory_id),  # T-576: elección de la ejecución (registro vigente de este checkout)
         "execution_mode": ns.execution_mode,
         **optimization,
         "workflow_run_id": int(ns.workflow_run_id),
