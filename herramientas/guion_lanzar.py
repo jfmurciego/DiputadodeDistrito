@@ -170,7 +170,10 @@ def alcance_de_la_frase(texto: str, territorios: list[str]) -> None:
     if not any(k == "prueba" or k.startswith("ola ") for k in fases):
         return  # la ficha no divide la campaña en fases que la frase deba nombrar
     frase = (_campo(texto, "Frase literal del propietario") or "").lower()
-    nombradas = [k for k in fases if re.search(rf"(?<!\w){re.escape(k).replace(r'\ ', r'\s*')}(?!\d|\w)", frase)]
+    def _patron(clave: str) -> str:
+        return r"(?<!\w)" + re.escape(clave).replace("\\ ", r"\s*") + r"(?!\d|\w)"
+
+    nombradas = [k for k in fases if re.search(_patron(k), frase)]
     if not nombradas:
         raise Salida(SIN_FRASE, "la frase del propietario no nombra la fase (prueba, ola 1, ola 2, ola 3)")
     permitidos = set().union(*(fases[k] for k in nombradas))
