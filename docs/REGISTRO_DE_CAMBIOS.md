@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.730
+Versión: 1.0.731
 Fecha: 2026-11-30
-Alcance: T-582 — Publicar con comprobación y vuelta atrás
+Alcance: T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t582-publicar-comprobacion-vuelta-atras.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.729_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.730_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.729_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.731 · [2026-11-30 — T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales](registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md)
 - 1.0.730 · [2026-11-30 — T-582 — Publicar con comprobación y vuelta atrás](registro/2026-11-30_t582-publicar-comprobacion-vuelta-atras.md)
 - 1.0.729 · [2026-11-30 — T-595 — Plan 1.0.89 y traspaso del Planificador](registro/2026-11-30_planificador-plan-1-0-89.md)
 - 1.0.728 · [2026-11-30 — T-583 — CI por niveles: nivel de documentación en las PR y push de documentación con solo guardián](registro/2026-11-30_ci-t583-niveles.md)
