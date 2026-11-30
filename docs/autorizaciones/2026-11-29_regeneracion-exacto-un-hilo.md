@@ -4,7 +4,8 @@ VERSIÓN: 1.1.0
 FECHA: 2026-11-30
 ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
 CAMBIOS: 1.1.0 — (T-562, D-227) composición esperada de nac43 tras el pulido y tiempo esperado por territorio
-  (medición local de T-562); la parada por 10 min pasa a la del tiempo esperado. 1.0.0 — ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
+  (medición local de T-562); la parada por 10 min pasa a la del tiempo esperado; pilotos de Madrid y Barcelona
+  con su parada y la cota superior del pulido. 1.0.0 — ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
 MOTIVO: regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226.
 ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.0.0.md
 
@@ -28,6 +29,14 @@ ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.0
 - **Elección y territorios, en este orden (T-561 §4):**
   1. **Prueba:** nac43 Tarragona. Pasa si la composición del runner es la de la medición local de T-562 (`15b3f2286b60…`) y la competición
      dura < 30 min.
+  1b. **Pilotos sin medición local (después de la prueba y antes de la ola 1), uno cada uno:** nac28 Madrid (K = 37)
+     y nac08 Barcelona (K = 32). Su pulido no está medido (Madrid no se adquiere en la nube; en local, el canónico de
+     Barcelona da FALLO_M04). Parada: si el pulido pasa de 60 min en el runner o la 00 se acerca al límite del job, se
+     cancela, no se relanza y se lleva al propietario la regla determinista por K (punto c de D-227).
+     Cota superior con los topes del pulido (`MODELO` 1.0.0): 30·K subproblemas (Madrid 1.110, Barcelona 960), con
+     hasta 5 etapas × 60 ud = 300 ud cada uno (sin el tope acumulado, 333.000 y 288.000 ud). El tope de 1.200 ud
+     acumuladas se mira antes de cada subproblema, así que el máximo real es 1.200 + 300 = 1.500 ud en los dos.
+     Referencia local: Zaragoza, 546 ud en ~1.030 s (~1,9 s/ud), así que 1.500 ud ≈ 47 min en local.
   2. **Ola 1 (17):** nac26, nac33, nac14, nac47, nac17, nac45, nac06, nac04, nac23, nac20, nac39, nac31, nac12, nac15, nac09, nac18, nac41. Mismo criterio de composición donde haya medición local.
   3. **Ola 2 (13):** nac01, nac02, nac10, nac13, nac16, nac19, nac21, nac22, nac24, nac25, nac27, nac32, nac37. Antes, la medición local (D-216); el tope de 10 min ya no rige para el pulido (D-227: ~25 min por territorio).
   4. **Ola 3 (21):** el resto de los publicados.
