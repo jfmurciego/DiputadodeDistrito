@@ -1,6 +1,6 @@
-"""T-379 PR 3b: P10 1.0.2 y P20 1.0.2 con el registro en ensayo (opción A del Planificador, 19-11).
+"""T-379 PR 3b: P10 1.0.9, P20 1.0.3 y P30 1.0.6 con el registro en ensayo (opción A del Planificador, 19-11).
 
-- Sin campaña, idénticos a la 1.0.1: `tests/_t379_3b.deshacer(actual)` == copia congelada (sha256 abajo).
+- Sin campaña, idénticos a la versión anterior de main: `tests/_t379_3b.deshacer(actual)` == copia congelada (sha256 abajo).
 - Con campaña, cada job de registro de la lista cerrada de la 2b: la credencial de la app se salta; «Registro en ensayo
   (campaña)» va justo después y ANTES de cualquier paso que registre (así ningún push sale a GitHub); «Capturar el registro
   (campaña)» es el último paso; el orden de re-aplicación crece en la cadena; los grupos globales pasan a uno por campaña
@@ -28,11 +28,11 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3b_workflows"
 HUELLAS = {
-    "p10-fuentes": "67ae63df4b96cabe5ecd27ab0e368974c9ff8663806a1a9bfa5dc889b13e6e1c",
-    "p20-distritos": "c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732",
-    "p30-resultados-electorales": "0bb36d8cd475d38dd755474e80e8a2de863a7afeca8e2caac0899c568a8bc77b",
+    "p10-fuentes": "fd08be6337c51b8024033f267f09d2c26d177f50c4f03f0ee8f7a136a7264247",
+    "p20-distritos": "89397c74cfcfecfb9976bb367ffa30f4a55564f4de81bc66dbe1f550395a0672",
+    "p30-resultados-electorales": "cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2",
 }
-VERSION_CONGELADA = {"p10-fuentes": "1.0.1", "p20-distritos": "1.0.1", "p30-resultados-electorales": "1.0.3"}
+VERSION_CONGELADA = {"p10-fuentes": "1.0.8", "p20-distritos": "1.0.2", "p30-resultados-electorales": "1.0.5"}  # las de main (puesta al día 29-11)
 # Pares que el grafo deja en paralelo pero las condiciones excluyen: pre_m04_diagnostic solo corre con
 # `preflight_only == 'true'` (P20 acreditar) y m04…registrar solo sin él (P20 generar).
 EXCLUYENTES_P20 = {("auditoria", "pre_m04_diagnostic"), ("m04", "pre_m04_diagnostic"), ("m05", "pre_m04_diagnostic"),
@@ -65,7 +65,7 @@ class Equivalencia(unittest.TestCase):
     def test_control_negativo(self):
         d = leer("p10-fuentes")
         pasos(d, "p11_registrar")[0]["with"]["ref"] = "main"
-        self.assertNotEqual(deshacer("p10-fuentes", d), cargar((FIX / "p10-fuentes_1.0.1.yml").read_text(encoding="utf-8")))
+        self.assertNotEqual(deshacer("p10-fuentes", d), cargar((FIX / "p10-fuentes_1.0.8.yml").read_text(encoding="utf-8")))
 
 
 class ConCampana(unittest.TestCase):

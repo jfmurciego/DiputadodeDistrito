@@ -3,9 +3,9 @@ title: Cómo se hace este mapa
 hide:
   - navigation
 ---
-<!-- VERSIÓN: 2.0.0 · FECHA: 2026-11-19 · T-423: reescrita para el público general (decisión del propietario): capítulos en español llano,
+<!-- VERSIÓN: 2.0.2 · FECHA: 2026-11-28 · T-557 (D-218): la licencia del código es PolyForm Strict 1.0.0. ANTERIOR: legacy/documentacion_publica/docs/metodo_pre_t557_20261128.md. 2.0.1 · 2026-11-26 · T-463: solo afirmaciones ciertas hoy (sin «miles de mapas alternativos», sin «repetirlo»). 2.0.0 · 2026-11-19 · T-423: reescrita para el público general (decisión del propietario): capítulos en español llano,
      sin jerga ni códigos internos. Ejemplo de Huesca: cifras de datos_abiertos/INDEX.json (nac22) y visor/v2/datos/provincias.json.
-     ANTERIOR: legacy/documentacion_publica/docs/metodo_pre_t423_20261119.md -->
+     ANTERIOR: legacy/documentacion_publica/docs/metodo_pre_t463_20261126.md -->
 
 # Cómo se hace este mapa
 
@@ -28,7 +28,7 @@ Solo usamos datos oficiales y públicos:
 - **Los votos**: los resultados oficiales del Ministerio del Interior, mesa a mesa.
 - **Los escaños de hoy**: los publicados en el Boletín Oficial del Estado (BOE).
 
-¿Por qué solo datos oficiales? Porque así cualquiera puede repetir el trabajo y llegar al mismo resultado. Nada se estima a ojo ni se copia de memoria.
+¿Por qué solo datos oficiales? Porque así cualquiera puede comprobar de dónde sale cada cifra. Nada se estima a ojo ni se copia de memoria.
 
 ## 3. Cuánta gente vive en cada trozo del mapa
 
@@ -58,7 +58,7 @@ En Huesca el resultado son dos distritos: uno de 106.342 habitantes con 74 munic
 
 El primer dibujo casi nunca es el mejor. El ordenador lo va retocando, pasando secciones de un distrito a su vecino, para que las poblaciones se parezcan más sin romper ninguna de las reglas.
 
-Para saber si un mapa es razonable, además, se generan por ordenador **miles de mapas alternativos** que cumplen las mismas reglas. Comparar con todos ellos permite ver si el mapa elegido es normal o si favorece a alguien de forma sospechosa.
+Cada mapa compite con una docena de candidatos generados con las mismas reglas, y se publica el mejor según un criterio fijo y público.
 
 Al final, cada distrito se comprueba uno por uno: que tenga una sola pieza, que su población esté dentro de lo permitido y que respete los municipios. Si algo falla, el mapa no se publica.
 
@@ -68,7 +68,7 @@ Con el mapa ya dibujado, se suman los votos reales de cada mesa electoral al dis
 
 El mapa muestra dos formas de elegir al diputado:
 
-- **Más votado.** Gana el candidato con más votos, aunque no llegue a la mitad.
+- **Mayoría simple en el distrito.** Gana el candidato con más votos, aunque no llegue a la mitad. No es el sistema actual: hoy los escaños se reparten de forma proporcional por listas provinciales.
 - **Doble vuelta.** Si nadie supera la mitad de los votos, los dos más votados pasan a una segunda vuelta. Los votos de los demás se suman al finalista de su mismo bloque (Izquierdas, Nacionalistas o Patriotas). Si su bloque no tiene finalista, esos votos no cuentan en la segunda vuelta.
 
 La doble vuelta se ve con tres reglas: «Tres bloques» (cada bloque va unido desde el principio), «Dos bloques» (solo Izquierdas y Patriotas van unidos) y «Sin coaliciones» (cada partido por su cuenta). No se inventan porcentajes de trasvase: solo se suman votos reales.
@@ -79,7 +79,7 @@ Todo está publicado:
 
 - Los distritos de cada provincia y sus resultados se pueden descargar.
 - Cada fichero lleva una **huella digital**: un código que demuestra que el fichero no ha cambiado desde que se publicó. Si alguien lo modifica, aunque sea una coma, la huella deja de coincidir.
-- El programa que dibuja los distritos es público, para que cualquiera pueda revisarlo o repetirlo.
+- El código del programa que dibuja los distritos se puede leer en GitHub, para que cualquiera pueda revisarlo. Se puede ejecutar para investigar y comprobar los mapas, sin fines comerciales, según su licencia (PolyForm Strict 1.0.0); no se puede copiar ni modificar sin permiso escrito del autor.
 
 ## 9. Límites: lo que este mapa no dice
 

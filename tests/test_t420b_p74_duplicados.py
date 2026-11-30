@@ -14,7 +14,13 @@ HUELLA = "43b9f2a93dabc013723515cd6c6831e99e40c8cf7bf0ff5331932b9d858cb2d3"
 
 
 def carga(p):
-    return yaml.safe_load(p.read_text(encoding="utf-8"))
+    d = yaml.safe_load(p.read_text(encoding="utf-8"))
+    if p == WF:  # T-379 PR 2a: el workflow vigente, sin el entorno `registro` (su equivalencia: test_t379_2a_entorno_registro)
+        from tests._t379_2a import deshacer as sin_2a
+        d = sin_2a("p70-archivo", d)
+        from tests import _t443  # T-443 (p70 1.1.7): el resumen de P75 imprime la clave de `clave_informe`
+        d = _t443.deshacer(d)
+    return d
 
 
 class P74Duplicados(unittest.TestCase):
@@ -26,6 +32,7 @@ class P74Duplicados(unittest.TestCase):
         run = "\n".join(s.get("run", "") for s in self.j["steps"])
         self.assertIn("python3 herramientas/listar_r2.py --duplicados --json salida_p74/duplicados_r2.json", run)
         subida = [s for s in self.j["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact@")]
+        subida = [x for x in subida if x["with"]["name"].startswith("p74-duplicados-")]
         self.assertEqual(1, len(subida))
         self.assertEqual("p74-duplicados-${{ github.run_id }}", subida[0]["with"]["name"])
         self.assertEqual("salida_p74/duplicados_r2.json", subida[0]["with"]["path"])

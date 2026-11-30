@@ -3,9 +3,22 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.3 · FECHA: 2026-11-19 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/contrato_historico_epoca_v1.3.2_20261119.py
-CAMBIOS: 1.3.3: T-400 (D-180, propietario): en un territorio con particiones insulares (07, 35, 38) `validation.province_districts` ya no es {provincia: K} sino el reparto por partición de `component_hamilton` (materializar_contrato_generacion) con la población de la época, y la exención de suelo de una partición de un distrito bajo el suelo (`population_floor_exempt_partitions`, p. ej. 35-C02 Fuerteventura 2011) sale de la misma llamada, con `partition_populations` y `partition_apportionment_audit` y el motivo en `meta.historico_epoca.reparto_particiones`. Sin ello M04 fallaba «need=K > unidades abiertas=0».
+VERSIÓN: 1.6.0 · FECHA: 2026-11-23 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
+CAMBIOS: 1.6.0: T-448 (D-200, propietario, 23-11): una sección con población sin geometría en el seccionado del año cuya sucesora NO tiene
+  fila en la tabla ya no se excluye si su geometría (del donante) cae al 100 % dentro de la sucesora (≥ CONTENCION_SUCESORA de su área),
+  con el centroide dentro y en el mismo municipio: se ASIGNA a la sucesora, que recibe esa población como `reasignada` (cuenta como
+  estimada) y deja de ser «sin población» (no pasa por el reparto madre/hijas ni por el relleno). Resto de exclusiones, igual.
+  2011-11: Cardona 0804702003 (270) → 0804703001 y Las Palmas de Gran Canaria 3501602060 (730) → 3501603042.
+  D-201 (propietario, 23-11, opción b): esa población es el dato del Censo por secciones y NO se ajusta al total municipal de 1mun00; el municipio
+  de cada sucesora sin fila que no cuadra queda declarado en `poblacion.sin_cuadre_municipal` (`cuadre_sucesoras_sin_fila`) con su diferencia.
+  1.5.0: T-448 (D-197, propietario, 23-11): exención del tope del 1 % de población estimada para una provincia de UN diputado,
+  declarada en configuracion/historico_epoca/exenciones_relleno_epoca.json (atada al sha256 del seccionado y a la estimada medida;
+  2011-11: Ceuta 51). `aplicar_exenciones_relleno` la aplica al final de `construir_contrato`: BLOQUEADA_RELLENO → LISTA con
+  `exencion_relleno` (decisión, motivo, medida); con K ≠ 1, otro seccionado u otra medida falla cerrado. Sin declaración, nada cambia.
+  1.4.1: T-400 (D-185, propietario): exenciones de suelo de partición declaradas en configuracion/historico_epoca/exenciones_suelo_epoca.json (atadas al sha256 del seccionado; 38-G01 de 2011-11): `_reparto_particiones` las admite si coinciden con las que calcula el reparto por componentes y deja constancia en `meta.historico_epoca.reparto_particiones`; una exención de suelo no declarada y no gobernada por la política del contrato base sigue fallando cerrado.
+  1.4.0: T-400 (D-185, propietario): `contrato --total-municipal 1mun00.csv` carga el total MUNICIPAL del Censo 2011 (INE, 1-nov-2011; huella en configuracion/historico_epoca/total_municipal_censo_2011.json) y lo usa en `rellenar_sin_poblacion`: las rellenadas se ajustan al residuo municipal (el Padrón 29005 se descartó: otra fecha) y una única sección sin dato en ningún año de un municipio recibe el residuo (mínimo 0; `residuo_municipal_censo`); más de una sigue sin dato (BLOQUEADA_SIN_DATO). Sin la opción, nada cambia.
+  1.3.3: T-400 (D-180, propietario): en un territorio con particiones insulares (07, 35, 38) `validation.province_districts` ya no es {provincia: K} sino el reparto por partición de `component_hamilton` (materializar_contrato_generacion) con la población de la época, y la exención de suelo de una partición de un distrito bajo el suelo (`population_floor_exempt_partitions`, p. ej. 35-C02 Fuerteventura 2011) sale de la misma llamada, con `partition_populations` y `partition_apportionment_audit` y el motivo en `meta.historico_epoca.reparto_particiones`. Sin ello M04 fallaba «need=K > unidades abiertas=0».
   1.3.2: T-400: un puente topológico del contrato base cuyo extremo no existe en el seccionado de la época (nac35: La Graciosa 3502401010, que el INE segrega en 2019 de la 3502401005) se omite si una sección de la época ya lo contenía (M02 rechazaría un puente sin desconexión), declarada en configuracion/historico_epoca/puentes_epoca.json (atada al sha256 del seccionado, con la contención medida contra el donante 2019); sin declaración sigue fallando PUENTE_FUERA_DEL_SECCIONADO.
   1.3.1: 1.3.1: T-405: `materializar` emite `validation.topology_accreditation` desde configuracion/historico_epoca/topologia_administrativa.json (municipios no conexos del seccionado de la época; atada al sha256 del seccionado y comprobada contra sus secciones y CUMUN). Sin ella M04 fallaba en nac14 2011-11 (Fuente Palmera 14030).
   1.3.0: T-399 (D-158 B', decisión del propietario (17-11), confirmada en el chat del Planificador): 2011-11 mantiene el seccionado 2012. Las secciones del seccionado SIN fila en
@@ -66,7 +79,7 @@ for _p in (ROOT, ROOT / "herramientas"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-VERSION = "1.3.3"
+VERSION = "1.6.0"
 SCHEMA = "ddd.contrato-historico-epoca/1.0"
 DIR_CONTRATOS = "configuracion/historico_epoca"
 FUENTES_R2 = "orchestracion/fuentes_r2.json"
@@ -81,6 +94,7 @@ ELECCIONES = {"2011-11": "201111", "2015-12": "201512", "2016-06": "201606", "20
 VOTOS_FUERA_CSV = "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # votos del Observatorio en secciones fuera del seccionado (2011-11), D-158
 APARTADAS_POR_VOTOS = ("2011-11",)  # elecciones con provincias apartadas por votos sin asignar > 0,1 % (D-158)
 UMBRAL_RELLENO_PCT = 1  # D-126: > 1 % de población rellenada → la provincia no se publica sin decisión del propietario
+EXENCIONES_RELLENO = "configuracion/historico_epoca/exenciones_relleno_epoca.json"  # D-197: provincias de un diputado exentas del 1 %
 
 
 class ErrorContrato(SystemExit):
@@ -92,7 +106,10 @@ METODO_SIN_SECCIONADO = ("D-153/T-396: sección con población sin geometría en
                          "más cercano en años que la tenga (empate: el anterior); misma provincia (otra → APARTADA); sin geometría en "
                          "ningún año, punto fuera de todo el seccionado o sucesora sin fila en la tabla → excluida con su población "
                          "declarada. Reglas que D-153 no cita y declara este contrato: punto representativo si el centroide cae fuera; "
-                         "exclusión si la sucesora no tiene fila; origen dato+dato = dato (no cuenta como estimada)")
+                         "exclusión si la sucesora no tiene fila; origen dato+dato = dato (no cuenta como estimada). D-200: si la sucesora no "
+                         "tiene fila pero contiene la sección al 100 % (≥ 0,999 de su área), con el centroide dentro y en el mismo municipio, "
+                         "se asigna igual y la sucesora recibe esa población como `reasignada`")
+CONTENCION_SUCESORA = 0.999  # D-200: «contenida al 100 %» (tolerancia de cálculo sobre áreas del INE; medido 1,0000 en 0804702003 y 3501602060)
 
 
 def asignar_sin_seccionado(sin_geo: list[str], pob: dict[str, int], geo_anio: dict, donantes: list,
@@ -132,8 +149,13 @@ def asignar_sin_seccionado(sin_geo: list[str], pob: dict[str, int], geo_anio: di
             out[sec] = {**fila, "destino": "apartada", "sucesora": suc, "donante_anio": anio,
                         "motivo": f"la sucesora {suc} es de otra provincia"}
         elif con_fila is not None and suc not in con_fila:
-            out[sec] = {**fila, "destino": "excluida", "donante_anio": anio,
-                        "motivo": f"la sucesora {suc} no tiene fila en la tabla de población"}
+            cont = geom.intersection(geo_anio[suc]).area / geom.area if geom.area > 0 else 0.0
+            if punto == "centroide" and suc[:5] == sec[:5] and cont >= CONTENCION_SUCESORA:  # D-200
+                out[sec] = {**fila, "destino": "asignada", "sucesora": suc, "donante_anio": anio, "punto": punto,
+                            "mismo_municipio": True, "sucesora_sin_fila": True, "contencion": f"{min(cont, 1.0):.4f}"}
+            else:
+                out[sec] = {**fila, "destino": "excluida", "donante_anio": anio,
+                            "motivo": f"la sucesora {suc} no tiene fila en la tabla de población"}
         else:
             out[sec] = {**fila, "destino": "asignada", "sucesora": suc, "donante_anio": anio, "punto": punto,
                         "mismo_municipio": suc[:5] == sec[:5]}
@@ -152,6 +174,10 @@ def aplicar_asignacion(pob: dict[str, dict], asignadas: list[dict], excluidas: l
                                 f"{(pob.get(sec) or {}).get('poblacion')}")
         out.pop(sec, None)
     for x in asignadas:
+        if x.get("sucesora_sin_fila"):  # D-200: la sucesora sin fila nace con la población de la sección que contiene
+            if x["sucesora"] in pob:
+                raise ErrorContrato(f"SUCESORA_CON_FILA {x['sucesora']} (de {x['seccion']}): no es sucesora sin fila")
+            out.setdefault(x["sucesora"], {"poblacion": 0, "origen": "reasignada"})
         s = out.get(x["sucesora"])
         if s is None or s["poblacion"] is None:
             raise ErrorContrato(f"SUCESORA_SIN_FILA {x['sucesora']} (de {x['seccion']})")
@@ -159,6 +185,21 @@ def aplicar_asignacion(pob: dict[str, dict], asignadas: list[dict], excluidas: l
         if not (s["origen"] == "dato" and pob[x["seccion"]]["origen"] == "dato"):
             s["origen"] = "reasignada"
     return out
+
+def cuadre_sucesoras_sin_fila(final: dict[str, dict], asignadas: list[dict], total_mun: dict[str, int]) -> list[dict]:
+    """D-201 (b): por cada municipio con una sucesora sin fila (D-200), su suma de secciones frente al total municipal del Censo (1mun00);
+    solo los que no cuadran, con la diferencia (total − suma). Sin total municipal (otra elección o sin fuente), lista vacía."""
+    out = []
+    for mun in sorted({x["sucesora"][:5] for x in asignadas if x.get("sucesora_sin_fila")}):
+        if mun not in total_mun:
+            continue
+        suma = sum(v["poblacion"] or 0 for k, v in final.items() if k[:5] == mun)
+        if suma != total_mun[mun]:
+            out.append({"municipio": mun, "total_municipal_censo": total_mun[mun], "suma_secciones": suma,
+                        "diferencia": total_mun[mun] - suma, "decision": "D-201 (b)",
+                        "motivo": "la sucesora sin fila recibe el dato del Censo por secciones (D-200) sin ajuste al total municipal"})
+    return out
+
 
 ORIGEN_RELLENADA = "rellenada_año_cercano"
 ORIGEN_MADRE, ORIGEN_HIJA = "repartida_madre", "repartida_hija"
@@ -196,6 +237,17 @@ def rellenar_sin_poblacion(sin_pob: list[str], pob: dict[str, dict], atlas: dict
         suma_dato = sum(x["poblacion"] or 0 for k, x in pob.items() if k[:5] == mun)
         oficial = total_mun.get(mun)
         atlas_sum = sum(vals[s][0] for s in con)
+        if sd and oficial is not None and len(sd) == 1 and not con:
+            # D-185: única sección del municipio sin dato en ningún año; recibe el residuo del total municipal del Censo (mínimo 0)
+            s0 = sd[0]
+            sin_dato.remove(s0)
+            rellenadas.append({"seccion": s0, "poblacion": max(oficial - suma_dato, 0), "poblacion_atlas": None, "anio_atlas": None,
+                               "ajuste": "residuo_municipal_censo"})
+            cuadre.append({"municipio": mun, "total_municipal_censo": oficial, "suma_con_dato": suma_dato, "residuo": oficial - suma_dato,
+                           "secciones_rellenadas": 1, "rellenado_atlas": 0, "rellenado_final": max(oficial - suma_dato, 0),
+                           "estado": "residuo_sin_dato", "suma_municipio": suma_dato + max(oficial - suma_dato, 0),
+                           "exceso_sobre_censo": max(suma_dato - oficial, 0)})
+            continue
         if sd:
             estado, final = "aviso_sin_dato", [vals[s][0] for s in con]
         elif oficial is None:
@@ -454,15 +506,66 @@ def pct(parte: int, total: int) -> str:
     return f"{n // 10000}.{n % 10000:04d}"
 
 
+TOTAL_MUNICIPAL_2011 = "configuracion/historico_epoca/total_municipal_censo_2011.json"
+
+
+def leer_total_municipal(path: Path, root: Path = ROOT) -> tuple[dict[str, int], dict]:
+    """D-185: total municipal del Censo 2011 (INE 1mun00, «Ambos sexos» / «Total», 1-nov-2011) → ({municipio de 5 cifras: población}, declaración).
+    Falla cerrado si el sha256 no es el acreditado en `total_municipal_censo_2011.json`."""
+    decl = _json(TOTAL_MUNICIPAL_2011, root)
+    if sha256(path) != decl["fuente"]["sha256"]:
+        raise ErrorContrato(f"TOTAL_MUNICIPAL_HUELLA_DISTINTA {path.name}")
+    out: dict[str, int] = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.reader(f, delimiter=";"):
+            if len(r) == 4 and r[1] == "Ambos sexos" and r[2] == "Total" and r[3].strip() and r[0][:5].isdigit():
+                out[r[0][:5]] = int(r[3].replace(".", ""))
+    if not out:
+        raise ErrorContrato("TOTAL_MUNICIPAL_VACIO")
+    return out, decl
+
+
+def aplicar_exenciones_relleno(c: dict, root: Path = ROOT) -> dict:
+    """D-197 (propietario, 23-11): una provincia de UN diputado declarada en `exenciones_relleno_epoca.json` queda exenta del tope del 1 %
+    de población estimada (un único distrito: el reparto interno no cambia el mapa). Pasa de BLOQUEADA_RELLENO a LISTA con
+    `exencion_relleno`. Falla cerrado si la declaración es de otro seccionado, si K ≠ 1 o si la estimada medida no coincide."""
+    ruta = root / EXENCIONES_RELLENO
+    if not ruta.exists():
+        return c
+    e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(c.get("eleccion")) or {}
+    decl = e.get("provincias") or {}
+    if decl and e.get("seccionado_sha256") != c["seccionado"]["sha256"]:
+        raise ErrorContrato(f"EXENCION_RELLENO_DE_OTRO_SECCIONADO {c['eleccion']}: re-acreditar para {c['seccionado']['sha256'][:12]}")
+    for cpro, d in sorted(decl.items()):
+        p = c["provincias"].get(cpro)
+        if p is None:
+            raise ErrorContrato(f"EXENCION_RELLENO_SIN_PROVINCIA {c['eleccion']}/{cpro}")
+        if p["K"] != 1 or d["medido"]["K"] != 1:
+            raise ErrorContrato(f"EXENCION_RELLENO_SOLO_UN_DIPUTADO {c['eleccion']}/{cpro}: K={p['K']}")
+        pb = p["poblacion"]
+        medido = (pb["total"], pb["poblacion_no_dato"], pb["pct_no_dato"])
+        if medido != (d["medido"]["poblacion_total"], d["medido"]["poblacion_estimada"], d["medido"]["pct_estimada"]):
+            raise ErrorContrato(f"EXENCION_RELLENO_MEDIDA_DISTINTA {c['eleccion']}/{cpro}: {medido}")
+        if p["estado"] == "BLOQUEADA_RELLENO":
+            p["estado"] = "LISTA"
+            p["exencion_relleno"] = {"decision": d["decision"], "reason": d["reason"], "umbral_pct": UMBRAL_RELLENO_PCT,
+                                     "pct_estimada": pb["pct_no_dato"], "declaracion": EXENCIONES_RELLENO}
+    return c
+
+
 def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: str = VERSION,
                        anterior: str = "ninguna (fichero nuevo)", root: Path = ROOT, seccionado: Path | None = None,
-                       donantes: Path | None = None, atlas: Path | None = None, total_municipal: dict | None = None, censo: Path | None = None) -> dict:
+                       donantes: Path | None = None, atlas: Path | None = None, total_municipal: dict | None = None, censo: Path | None = None,
+                       total_municipal_fuente: Path | None = None) -> dict:
     """`seccionado` (zip del año, sha256 contra fuentes_r2.json) da las secciones con población sin geometría en el seccionado del
     año. D-153: se asignan a su sucesora o se excluyen (`asignar_sin_seccionado`, con los seccionados de `donantes`); las que no
     se resuelven (sucesora de otra provincia) quedan en `secciones_sin_seccionado` y la provincia en APARTADA.
     T-399: las secciones del seccionado sin población en la tabla se rellenan (`rellenar_sin_poblacion`; exige `atlas`, con sha256 de T-357; `total_municipal` =
     {municipio: total oficial del Censo 2011} si hay fuente con sha256, y si no se ajusta nada y queda declarado)."""
     e = _eleccion(eleccion, root)
+    tm_decl = None
+    if total_municipal_fuente is not None:
+        total_municipal, tm_decl = leer_total_municipal(total_municipal_fuente, root)
     fr2 = _json(FUENTES_R2, root)["fuentes"]
     nombre_secc = f"seccionado_{e['seccionado']}.zip"
     s = fr2.get(nombre_secc) or {}
@@ -532,7 +635,9 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
         pob_c = {k: x for k, x in pob.items() if k[:2] == c}
         rs = {k: r for k, r in resueltas.items() if k[:2] == c}
         asig = [{"seccion": k, "sucesora": r["sucesora"], "donante_anio": r["donante_anio"], "punto": r["punto"],
-                 "mismo_municipio": r["mismo_municipio"], "poblacion": r["poblacion"]} for k, r in rs.items() if r["destino"] == "asignada"]
+                 "mismo_municipio": r["mismo_municipio"], "poblacion": r["poblacion"],
+                 **({"sucesora_sin_fila": True, "contencion": r["contencion"], "decision": "D-200"} if r.get("sucesora_sin_fila") else {})}
+                for k, r in rs.items() if r["destino"] == "asignada"]
         excl = [{"seccion": k, "poblacion": r["poblacion"], "motivo": r["motivo"]} for k, r in rs.items() if r["destino"] == "excluida"]
         apart = [{"seccion": k, "poblacion": r["poblacion"], "motivo": r["motivo"]} for k, r in rs.items() if r["destino"] == "apartada"]
         final = aplicar_asignacion(pob_c, asig, excl)
@@ -543,6 +648,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
             final = aplicar_reparto(final, rep["repartos"])
             final = aplicar_relleno(final, rp["rellenadas"])
         filas = list(final.values())
+        sin_cuadre = cuadre_sucesoras_sin_fila(final, asig, total_municipal or {})
         sin_dato = sorted([k for k, x in pob_c.items() if x["poblacion"] is None] + (rp["sin_dato"] + rep["sin_dato"] if rep else []))
         total = sum(x["poblacion"] or 0 for x in filas)
         rell = filas_estimadas(filas)
@@ -571,13 +677,14 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
                               "sin_dato": sorted(rp["sin_dato"] + rep["sin_dato"]),
                               "habitantes_repartidos_a_hijas": sum(y["poblacion"] for x in rep["repartos"] for y in x["miembros"] if y["rol"] == "hija"),
                               "habitantes_madres_censo": sum(x["poblacion_censo_madre"] for x in rep["repartos"]),
-                              "habitantes_atlas": sum(x["poblacion_atlas"] for x in rp["rellenadas"]),
+                              "habitantes_atlas": sum(x["poblacion_atlas"] or 0 for x in rp["rellenadas"]),
                               "habitantes_rellenados": sum(x["poblacion"] for x in rp["rellenadas"]),
                               "cuadre_municipal": rp["cuadre"]}} if rep else {}),
+                          **({"sin_cuadre_municipal": sin_cuadre} if sin_cuadre else {}),
                           **({"votos_sin_asignar": votos_ap} if votos_ap else {})},
             "estado": estado,
         }
-    return {
+    return aplicar_exenciones_relleno({
         "schema": SCHEMA, "version": version, "anterior": anterior,
         "motivo": "D-125 (opción A: distritos con los datos de cada época), D-126/D-128 (población), T-199 (elección en el registro)",
         "generado_con": f"herramientas/contrato_historico_epoca.py {VERSION}",
@@ -587,13 +694,18 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
                        **({"donantes": [{k: v for k, v in d.items() if k != "ruta"} for d in don]} if (resueltas or cargas) else {})},
         "poblacion": {"fichero": tabla.name, "sha256": sha256(tabla), "origen": tabla_origen, "anio_referencia": e["poblacion_anio"],
                       "fuente": e["poblacion_fuente"],
-                      "regla_publicacion": f"> {UMBRAL_RELLENO_PCT} % estimada → BLOQUEADA_RELLENO (D-126/D-128; D-161: del reparto madre/hijas cuenta solo lo movido a las hijas más lo rellenado, no la madre); sin_dato → BLOQUEADA_SIN_DATO",
+                      "regla_publicacion": f"> {UMBRAL_RELLENO_PCT} % estimada → BLOQUEADA_RELLENO (D-126/D-128; D-161: del reparto madre/hijas cuenta solo lo movido a las hijas más lo rellenado, no la madre; D-197: exenta la provincia de un diputado declarada en {EXENCIONES_RELLENO}); sin_dato → BLOQUEADA_SIN_DATO",
                       "regla_sin_seccionado": METODO_SIN_SECCIONADO,
                       "regla_sin_poblacion": METODO_SIN_POBLACION,
                       **({"madres_verificadas_contra_censo": {"fuente": "indicadores_seccion_censal_csv.zip", "sha256": sumas.get("indicadores_seccion_censal_csv.zip")}}
                          if "censo" in cargas else {}),
-                      "total_municipal_oficial": {"fuente": None, "sha256": None,
-                                                  "motivo": "sin tabla del INE del total municipal del Censo 2011 con fuente y sha256 (D-158): el relleno no se ajusta"},
+                      "total_municipal_oficial": (
+                          {"fuente": tm_decl["fuente"]["nombre"], "url": tm_decl["fuente"]["url"], "sha256": tm_decl["fuente"]["sha256"],
+                           "referencia": "1-nov-2011", "decision": "D-185",
+                           "regla": "las rellenadas se ajustan al residuo municipal (total del Censo − secciones con dato); una única sección sin dato en ningún año "
+                                    "del municipio recibe el residuo (mínimo 0, `residuo_municipal_censo`)"} if tm_decl else
+                          {"fuente": None, "sha256": None,
+                           "motivo": "sin tabla del INE del total municipal del Censo 2011 con fuente y sha256 (D-158): el relleno no se ajusta"}),
                       "fuentes": {k: sumas.get(k) for k in ("30832.csv", "indicadores_seccion_censal_csv.zip")}},
         "escanos": {"csv": e["csv_boe"], "sha256": meta_boe["sha256_csv"], "boe": meta_boe.get("boe"),
                     "regla": "K de la provincia = escanos_circunscripcion del BOE de la elección (D-125)"},
@@ -602,7 +714,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
                    "contraste_boe": "historico_campana.contraste_boe (por partido, cobertura total, TOLERANCIA de cuadre_historico_espana)",
                    "escanos": "K del contrato = escaños BOE = distritos del M08"},
         "provincias": provincias,
-    }
+    }, root)
 
 
 def escribir_json(path: Path, data: dict) -> str:
@@ -772,7 +884,9 @@ def contrato_provincia(base: dict, c: dict, cpro: str, eleccion: str, secc_rel: 
         v["population_floor_exempt_partitions"] = list(reparto["exentas"])
         v["partition_apportionment_audit"] = reparto["auditoria"]
         tc["population_floor_exempt_partitions"] = list(reparto["exentas"])
-        m["historico_epoca"]["reparto_particiones"] = {k2: reparto[k2] for k2 in ("cuota", "exentas", "suelo_ratio", "motivo")}
+        if reparto["exenciones_declaradas"] and not tc.get("small_component_exception_policy"):
+            tc["small_component_exception_policy"] = reparto["politica_excepcion"]
+        m["historico_epoca"]["reparto_particiones"] = {k2: reparto[k2] for k2 in ("cuota", "exentas", "suelo_ratio", "motivo", "exenciones_declaradas")}
     if puentes is not None:  # T-400: puentes con los extremos que existen en el seccionado de la época
         cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"] = copy.deepcopy(puentes)
     cfg["generation_state"] = {
@@ -835,7 +949,20 @@ def _puentes_de_epoca(root: Path, c: dict, eleccion: str, cpro: str, base: dict,
     return salida
 
 
-def _reparto_particiones(root: Path, base: dict, territorio: str, k: int, pob: dict[str, dict]) -> dict | None:
+def _exenciones_declaradas(root: Path, eleccion: str | None, cpro: str | None, c: dict | None) -> list[dict]:
+    """D-185: exenciones de suelo de partición declaradas para (elección, provincia) en `exenciones_suelo_epoca.json`, atadas al sha256 del seccionado."""
+    ruta = root / DIR_CONTRATOS / "exenciones_suelo_epoca.json"
+    if not (ruta.exists() and eleccion and cpro and c):
+        return []
+    e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(eleccion) or {}
+    decl = (e.get("provincias") or {}).get(cpro) or []
+    if decl and e.get("seccionado_sha256") != c["seccionado"]["sha256"]:
+        raise ErrorContrato(f"EXENCIONES_DE_OTRO_SECCIONADO {eleccion}/{cpro}: re-acreditar para {c['seccionado']['sha256'][:12]}")
+    return decl
+
+
+def _reparto_particiones(root: Path, base: dict, territorio: str, k: int, pob: dict[str, dict], eleccion: str | None = None,
+                         cpro: str | None = None, c: dict | None = None) -> dict | None:
     """T-400 (D-180): reparto de K por partición insular con la población de la época (Hamilton por componentes, ≥ 1 por partición y
     suelo factible; `component_hamilton` de materializar_contrato_generacion, el mismo criterio que el contrato 2025). Una partición de
     un distrito bajo el suelo queda declarada como exención. None si el contrato base no es de particiones físicas."""
@@ -846,8 +973,15 @@ def _reparto_particiones(root: Path, base: dict, territorio: str, k: int, pob: d
     razon = float(base["territory_contract"]["population_floor_ratio"])
     cuota, exentas = mcg.component_hamilton(pops, k, razon)
     politica = base["territory_contract"].get("small_component_exception_policy")
+    declaradas = _exenciones_declaradas(root, eleccion, cpro, c)
+    if declaradas and not politica:  # D-185: la exención la gobierna la declaración atada al seccionado, no la política del contrato base
+        if set(exentas) != {d["particion"] for d in declaradas}:
+            raise ErrorContrato(f"EXENCION_DE_SUELO_DISTINTA_DE_LA_DECLARADA {territorio}: calculadas {exentas}, declaradas "
+                                f"{[d['particion'] for d in declaradas]}")
+        politica = declaradas[0]["politica"]
     auditoria = mcg.component_apportionment_audit(pops, cuota, k, razon, exentas, exception_policy=politica)
     return {"poblaciones": pops, "cuota": cuota, "exentas": exentas, "auditoria": auditoria, "suelo_ratio": razon,
+            "exenciones_declaradas": declaradas, "politica_excepcion": politica,
             "motivo": "D-180 (propietario, 19-11): K por partición insular con Hamilton y la población de la época; una partición de un distrito "
                       "bajo el suelo queda exenta (una isla, un distrito)"}
 
@@ -904,7 +1038,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
     huellas = {"seccionado": geometria["normalizado_sha256"], "poblacion": sha256(pob_local), "tabla": c["poblacion"]["sha256"],
                "contrato_base": p["contrato_base"]["sha256"], "votos": p["votos"]["sha256"], "escanos": c["escanos"]["sha256"]}
     topologia = _topologia_declarada(root, c, eleccion, cpro, secc)
-    cfg = contrato_provincia(base, c, cpro, eleccion, rel(secc_local), rel(pob_local), huellas, sha256(cpath), geometria, topologia, puentes, _reparto_particiones(root, base, territorio, p["K"], pob))
+    cfg = contrato_provincia(base, c, cpro, eleccion, rel(secc_local), rel(pob_local), huellas, sha256(cpath), geometria, topologia, puentes, _reparto_particiones(root, base, territorio, p["K"], pob, eleccion, cpro, c))
     out = root / f"territorios/{territorio}/config/{rn}.yaml"
     out.write_text("# Generado por herramientas/contrato_historico_epoca.py (T-365, D-125); no versionado: se regenera desde "
                    f"{rel(cpath)}.\n" + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
@@ -1103,6 +1237,7 @@ def main(argv=None) -> int:
     a1.add_argument("--donantes", type=Path, help="carpeta con seccionado_AAAA.zip de otros años (D-153)")
     a1.add_argument("--censo", type=Path, help="ZIP indicadores_seccion_censal_csv del Censo 2011 (T-399: verifica la población de las madres)")
     a1.add_argument("--atlas", type=Path, help="CSV 30832 del INE (T-399: relleno de secciones sin población)")
+    a1.add_argument("--total-municipal", type=Path, help="D-185: 1mun00.csv del INE (total municipal del Censo 2011, sha256 en total_municipal_censo_2011.json)")
     a1.add_argument("--version", default=VERSION)
     a1.add_argument("--anterior", default="ninguna (fichero nuevo)")
     a1.add_argument("--salida", type=Path)
@@ -1124,7 +1259,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.accion == "contrato":
         c = construir_contrato(a.eleccion, a.tabla, a.tabla_origen, a.version, a.anterior, seccionado=a.seccionado,
-                               donantes=a.donantes, atlas=a.atlas, censo=a.censo)
+                               donantes=a.donantes, atlas=a.atlas, censo=a.censo,
+                               total_municipal_fuente=a.total_municipal)
         out = a.salida or ruta_contrato(a.eleccion)
         print(out, escribir_json(out, c), Counter(p["estado"] for p in c["provincias"].values()))
         return 0

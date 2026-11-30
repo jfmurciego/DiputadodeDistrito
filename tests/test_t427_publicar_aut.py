@@ -105,16 +105,16 @@ class PublicarAut(unittest.TestCase):
 
 
 class FijadoAut(unittest.TestCase):
-    """`autonomicas` del fijado: literales de la huella verificada en el log del job de P75 (run 44723958051, intento 1, 13/19 OK)."""
+    """`autonomicas` del fijado: literales de la huella verificada en el log del job de P75 (run 45872763812, intento 1, 16/19 OK; T-460, «Derecha nacional»; aut11, aut18 y aut19 NO_APLICA)."""
 
     def setUp(self):
         self.pin = json.loads((ROOT / pdv.FIJADO).read_text(encoding="utf-8"))["autonomicas"]
 
     def test_valores_fijados(self):
         self.assertEqual(sorted(self.pin), ["informe_clave", "informe_sha256", "run_p75"])
-        self.assertEqual(self.pin["run_p75"], "44723958051-1")
-        self.assertEqual(self.pin["informe_clave"], "doble_vuelta/autonomicas/44723958051-1/INFORME.json")
-        self.assertEqual(self.pin["informe_sha256"], "2b5b5dc578d40621c4f4f73a0209f2883428c9d8d50034ec41127981933f39ea")
+        self.assertEqual(self.pin["run_p75"], "45872763812-1")
+        self.assertEqual(self.pin["informe_clave"], "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json")
+        self.assertEqual(self.pin["informe_sha256"], "2a77a8f1bf5a72068cd9e433fe092212c0be46720c7f2e5b9195e3cc9ebbffb9")
 
     def test_otro_informe_con_ese_nombre_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:

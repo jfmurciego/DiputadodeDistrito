@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de composición M06 y votos por partido (T-67)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-567): ids vigentes nacNN con composición legacy (alias_de), 0 territorios que casan, no borrar CSV, datos reales.
+ANTERIOR: legacy/tests/test_resultados_partidos_v1.0.0_20261129.py
 FUNCIÓN: ZIP Infoelectoral sintético (ancho fijo) + M06/M08 sintéticos: extracción y validación de la composición,
   votos por partido, porcentajes, blancos/nulos/censo, idempotencia y fallos (ganador distinto del M08, sección sin
   distrito, huella del ZIP, composición que no cuadra con el M06).
@@ -239,6 +240,76 @@ class Partidos(Base):
     def test_sin_composicion_se_omite(self):
         (self.comp / "MANIFEST.json").write_text(json.dumps({"territorios": {}}))
         self.assertEqual(self.partidos()["omitidos"], ["congreso_huesca"])
+
+
+class IdsVigentes(Base):
+    """T-567: el registro usa nacNN (con alias_de) y datos/composicion/MANIFEST.json sigue con ids legacy."""
+
+    def setUp(self):
+        super().setUp()
+        self.extraer()
+        self.reg.write_text(json.dumps({"products": [
+            {"kind": "canonical_m08", "territory_id": "nac22", "alias_de": "congreso_huesca", "run_id": "7",
+             "blob_sha": "m8", "sha256": rl.sha256(self.m08)}]}))
+        (self.m08dir / "nac22_7.zip").write_bytes(self.m08)
+        self.escribir_contrato(self.sha)
+        self.contratos.write_text(self.contratos.read_text().replace("territory_id: congreso_huesca", "territory_id: nac22"))
+
+    def test_casa_por_alias_de(self):
+        r = self.partidos()
+        self.assertEqual(r["hechos"], ["nac22"])
+        self.assertTrue((self.out / "nac22_partidos.csv").is_file())
+        self.assertIn("nac22", json.loads((self.out / "MANIFEST.json").read_text())["partidos"])
+
+    def test_casa_por_id_legacy_sin_alias(self):
+        reg = json.loads(self.reg.read_text())
+        del reg["products"][0]["alias_de"]
+        self.reg.write_text(json.dumps(reg))
+        self.assertEqual(self.partidos()["hechos"], ["nac22"])  # tid.id_legacy("nac22") == "congreso_huesca"
+
+    def test_cero_territorios_falla_y_no_borra(self):
+        self.partidos()
+        csv_ = self.out / "nac22_partidos.csv"
+        antes = csv_.read_bytes()
+        reg = json.loads(self.reg.read_text())
+        reg["products"][0].update({"territory_id": "zzz_inexistente", "alias_de": None})
+        self.reg.write_text(json.dumps(reg))
+        with self.assertRaises(rp.SinTerritorios):
+            rp.generar(self.out, self.reg, self.comp, self.zip, contratos_yaml=self.contratos)
+        self.assertEqual(csv_.read_bytes(), antes)
+
+    def test_no_borra_csv_existente_sin_sustituirlo(self):
+        self.partidos()
+        csv_ = self.out / "nac22_partidos.csv"
+        otro = self.out / "otro_partidos.csv"
+        otro.write_text("distrito,partido,votos\n")
+        antes = csv_.read_bytes()
+        r = rp.generar(self.out, self.reg, self.comp, self.zip, contratos_yaml=self.contratos, territorios=["nac99"])
+        self.assertTrue(otro.is_file())
+        self.assertTrue(csv_.is_file())
+        self.assertEqual(csv_.read_bytes(), antes)
+        self.assertIn("otro_partidos.csv", r["huerfanos"])
+
+    def test_gana_la_composicion_del_run_vigente(self):
+        runs = self.comp / "runs"
+        runs.mkdir()
+        # misma composición que la legacy, en la ruta del run 7: debe usarse (su sha va a la entrada del MANIFEST)
+        cuerpo = (self.comp / "congreso_huesca.csv").read_bytes()
+        (runs / "nac22_7.csv").write_bytes(cuerpo)
+        (self.comp / "MANIFEST_RUNS.json").write_text(json.dumps({"ficheros": {"runs/nac22_7.csv": {"sha256_csv": rp.sha256(cuerpo)}}}))
+        self.assertEqual(self.partidos()["hechos"], ["nac22"])
+
+
+class DatosPublicados(unittest.TestCase):
+    """T-567: los CSV de partidos están en git, uno por provincia del Congreso (52 = 50 + Ceuta y Melilla), y casan con el MANIFEST."""
+
+    def test_un_csv_por_provincia_y_manifest_no_vacio(self):
+        man = json.loads((ROOT / "datos/resultados/MANIFEST.json").read_text(encoding="utf-8"))["partidos"]
+        self.assertEqual(sorted(man), [f"nac{n:02d}" for n in range(1, 53)])
+        for t, e in man.items():
+            ruta = ROOT / f"datos/resultados/{t}_partidos.csv"
+            self.assertTrue(ruta.is_file(), t)
+            self.assertEqual(rp.sha256(ruta.read_bytes()), e["sha256_csv"], t)
 
 
 if __name__ == "__main__":

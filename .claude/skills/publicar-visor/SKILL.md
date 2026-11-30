@@ -5,6 +5,8 @@ description: Procedimiento para publicar territorios o escenarios en el visor p�
 
 # Publicar en el visor
 
+Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador lanza por API).
+
 1. Permiso explícito del propietario en este chat, con la lista de territorios o escenarios; o autorización de campaña
    vigente (D-52, `docs/autorizaciones/`) cuya ficha diga «publica: sí» y nombre esos territorios. Sin ese «sí», no se publica.
 2. Comprueba que cada territorio tiene una 00 completa (M06 + 04 en success) y anota su `production_run_id`.
@@ -19,4 +21,4 @@ description: Procedimiento para publicar territorios o escenarios en el visor p�
 3b. El dispatch (05 y 06) ya no espera aprobación en `produccion` (D-127): solo se lanza con la frase del propietario en este chat (D-52);
    da el enlace del run. La 05 llamada desde la 00 no pide un segundo clic.
 4. Ensembles: retirados (D-138, T-377); P40 ya no los publica.
-5. Una línea al planificador por publicación: territorio · run publicado · resultado. Sin vigilar el despliegue.
+5. Una línea al Coordinador por publicación: territorio · run publicado · resultado. Sin vigilar el despliegue.

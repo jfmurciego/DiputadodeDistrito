@@ -55,7 +55,7 @@ class PortadaV4(unittest.TestCase):
         for pag in PAGINAS:
             h = _txt(pag)
             self.assertNotIn("/v3/", h, pag)
-            self.assertNotIn("diputadodedistrito.es", h, pag)
+            self.assertNotIn("diputadodedistrito.es", re.sub(r"<(?:link|meta)[^>]*diputadodedistrito\.es[^>]*>", "", h), pag)  # T-429: canonical y og son absolutos por norma
         self.assertIn('href="mapa/"', _txt("index.html"))
 
     def test_cabecera_identica_en_todas_las_paginas(self):
@@ -121,18 +121,33 @@ class PortadaV4(unittest.TestCase):
         for f in PAGINAS + ["styles.css", "app.js", "catalogo-mapas.js", "assets-manifest.json", "NOTICE.md"]:
             self.assertIsNone(malo.search(_txt(f)), f)
         for pag in PAGINAS:
-            for u in re.findall(r'(?:src|href)="(https?://[^"]+)"', _txt(pag)):
+            for u in re.findall(r'(?:src|href)="(https?://[^"]+)"', re.sub(r'<link rel="canonical"[^>]*>', "", _txt(pag))):
                 self.assertTrue(u.startswith(("https://orcid.org/", "https://www.linkedin.com/")), f"{pag}: {u}")
         self.assertNotRegex(_txt("styles.css"), r"url\(\s*['\"]?https?:|@import")
 
     def test_webp_coinciden_con_manifiesto(self):
         man = json.loads(_txt("assets-manifest.json"))
-        self.assertEqual(len(man["assets"]), 3)
+        self.assertEqual(len(man["assets"]), 9)  # 3 originales de la autora + 2 copias reducidas (T-442) + vista previa e iconos (T-451)
+        for a in man["assets"]:
+            if a["source_type"] == "derived":  # toda copia declara su original con el sha256 del manifiesto
+                self.assertEqual(a["derived_from_sha256"], next(o["sha256"] for o in man["assets"] if o["file"] == a["derived_from"]), a["file"])
         for a in man["assets"]:
             h = hashlib.sha256((V4 / a["file"]).read_bytes()).hexdigest()
             self.assertEqual(h, a["sha256"], a["file"])
         h = hashlib.sha256((V4 / "assets/congreso.webp").read_bytes()).hexdigest()
         self.assertEqual(h, SHA["congreso.webp"])
+
+    def test_copias_reducidas_para_movil(self):
+        # T-442 (D-192): cada copia reducida declara su original con el sha256 de la autora y pesa menos; la portada la sirve solo en pantallas pequeñas
+        man = {a["file"]: a for a in json.loads(_txt("assets-manifest.json"))["assets"]}
+        portada = _txt("index.html")
+        for copia, original, ancho in (("assets/congreso-760.webp", "assets/congreso.webp", 600), ("assets/mapa_espana-320.webp", "assets/mapa_espana.webp", 1000)):
+            e = man[copia]
+            self.assertEqual((e["source_type"], e["derived_from"], e["derived_from_sha256"]), ("derived", original, man[original]["sha256"]))
+            self.assertLess((V4 / copia).stat().st_size, (V4 / original).stat().st_size)
+            self.assertIn(f'<source media="(max-width:{ancho}px)" srcset="{copia}"', portada)
+            self.assertIn(f'<img src="{original}"', portada)  # el original sigue para el resto de pantallas
+        self.assertEqual(hashlib.sha256((V4 / "assets/congreso.webp").read_bytes()).hexdigest(), SHA["congreso.webp"])
 
     def test_video_configurable_y_vacio(self):
         cfg = json.loads(_txt("video.json"))
@@ -211,12 +226,12 @@ class PortadaV4(unittest.TestCase):
     def test_doble_vuelta_en_comprender(self):
         h = _txt("comprender.html")
         self.assertIn('id="doble-vuelta"', h)
-        for t in ("Izquierdas", "Nacionalistas", "Patriotas", "Simulación sin valor oficial", "mapa/?regla=tres"):
+        for t in ("Izquierdas", "Nacionalistas", "Derecha nacional", "Simulación sin valor oficial", "mapa/?regla=tres"):
             self.assertIn(t, h)
         self.assertIn("tokens-bloques.css", h)
         # texto definitivo del propietario (19-11), con las correcciones ortográficas evidentes
         self.assertIn("La doble vuelta garantiza que el diputado sea elegido por la mayoría de su distrito. Si ningún candidato obtiene mayoría "
-                      "aritmética en la primera votación, los dos más votados irán a la segunda. Así, las minorías pueden negociar apoyos y hacer "
+                      "absoluta de los votos a candidaturas en la primera votación, los dos más votados irán a la segunda. Así, las minorías pueden negociar apoyos y hacer "
                       "públicos sus acuerdos antes de la elección definitiva. Así aseguramos que el ciudadano tenga la última palabra, no los partidos.", h)
         for malo in ("artimetica", "irana", "Asi "):
             self.assertNotIn(malo, h)
