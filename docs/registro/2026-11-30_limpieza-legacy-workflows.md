@@ -9,7 +9,7 @@
   workflow retirado (58) o está en `retirados_20261031/` (16). Las carpetas de archivo por fecha solo conservan lo citado.
   El guion (conteo y borrado) queda en `docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/PODA_LEGACY_GUION.py`. Test nuevo
   `tests/test_t585_poda_legacy_workflows.py` (límite 225; lee el árbol sin git y corre en CI; comprueba que cada ANTERIOR de los vigentes existe, en sus dos formas) `.dockerignore` 1.4.6 (incluye los .yml de la raíz de `legacy/workflows/`, copia 1.4.5 en `legacy/`) y una
-  línea en `.claude/rules/workflows.md`; no choca con la regla de copias de `gobernanza.md`, que la poda respeta (ANTERIOR
+  referencia en `.claude/rules/workflows.md` (sustituye la frase duplicada de coordinación: el fichero no puede crecer, `test_skills_coherencia`); no choca con la regla de copias de `gobernanza.md`, que la poda respeta (ANTERIOR
   siempre apunta a una copia existente). No se toca ningún workflow vigente.
 - **Pruebas:** suites que leen `legacy/` y workflows, `GovernanceHeaders`, `test_t220_renombrado`, `comprobar_guardian_main.py`.
 - **Efectos:** ninguno en motor, datos ni huellas; nada lanzado ni publicado. Desviación del diseño: quedan 218 (no ≤200) porque
