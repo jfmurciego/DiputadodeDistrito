@@ -46,6 +46,16 @@ REINTENTOS = 5
 # Los ids de causa coinciden con `.claude/agent-memory/forense/MEMORY.md` cuando existen allí; el resto son
 # familias de la medición (prefijo `fam_`) que aún no tienen causa raíz cerrada.
 CAUSAS = [
+    ("certificacion_territorial_bloqueada", re.compile(r"Certificaci[oó]n territorial bloqueada", re.I)),
+    ("manifiesto_durable_no_conservado", re.compile(r"No se pudo conservar el manifiesto durable", re.I)),
+    ("producto_territorial_no_registrado", re.compile(r"No se pudo registrar el producto territorial", re.I)),
+    ("persistencia_pending_no_registrada", re.compile(r"no qued[oó] persistido su estado PENDING", re.I)),
+    ("par_activacion_fallida", re.compile(r"La activaci[oó]n del par termin", re.I)),
+    ("clasificacion_03_tecnica", re.compile(r"03 fall[oó] t[eé]cnicamente", re.I)),
+    ("poblacion_bajo_limite", re.compile(r"distritos bajo l[ií]mite poblacional", re.I)),
+    ("zip_secciones_no_coinciden", re.compile(r"secciones del ZIP sin distrito", re.I)),
+    ("artefacto_no_disponible", re.compile(r"Artefacto requerido no disponible", re.I)),
+    ("pages_despliegue", re.compile(r"deploy-pages|github-pages", re.I)),
     ("par_incompatible", re.compile(r"TERRITORIAL_READY_PAIR_INCOMPATIBLE", re.I)),
     ("replan_receipt_antiguo", re.compile(r"TERRITORIAL_REPLAN_BLOCK", re.I)),
     ("m08_no_descargado_linaje", re.compile(r"DURABLE_LINEAGE_INCOMPATIBLE", re.I)),
@@ -63,7 +73,6 @@ CAUSAS = [
     ("fam_puerta_validacion", re.compile(r"Puerta de validaci", re.I)),
     ("fam_04_electoral", re.compile(r"04 Incorporar resultados|Generar producto electoral|Archivo en origen", re.I)),
     ("fam_gestor_e2e", re.compile(r"E2E sint|Gestor.*(?:Plan|Lanzar)", re.I)),
-    ("fam_publicacion_pages", re.compile(r"Desplegar p", re.I)),
 ]
 
 
@@ -92,7 +101,7 @@ def bajar_runs(workflow: str, desde: str) -> list[dict]:
             if r.get("conclusion") in TERMINALES:
                 runs.append({"id": r["id"], "workflow": workflow, "titulo": r.get("display_title"),
                              "concl": r["conclusion"], "creado": r["created_at"], "inicio": r["run_started_at"],
-                             "fin": r["updated_at"], "actor": (r.get("actor") or {}).get("login")})
+                             "fin": r["updated_at"], "sha": r.get("head_sha"), "actor": (r.get("actor") or {}).get("login")})
         if len(lote) < 100:
             break
     return runs
@@ -126,7 +135,8 @@ def detalle_fallo(run_id: int, cache: dict) -> list[dict]:
             continue
         ann = gh_api(f"repos/{REPO}/check-runs/{j['id']}/annotations") or []
         mensajes = [a.get("message", "") for a in ann if a.get("annotation_level") == "failure"]
-        salida.append({"job_id": j["id"], "job": j["name"], "pasos": pasos, "mensajes": mensajes})
+        salida.append({"job_id": j["id"], "job": j["name"], "pasos": pasos, "mensajes": mensajes,
+                       "fin": j.get("completed_at") or ""})
     cache.setdefault("fallos", {})[clave] = salida
     return salida
 
@@ -158,8 +168,13 @@ def clasificar(job: str, pasos: list[str], mensajes: list[str]) -> str:
     return "sin_clasificar"
 
 
+def primaria(r: dict) -> str:
+    """Causa primaria de un run fallido: la del primer job que falla; el resto son derivados del mismo run."""
+    return r["causas"][0] if r["causas"] else "sin_clasificar"
+
+
 def resumir(runs: list[dict]) -> dict:
-    """Resumen puro: runs con `territorio` y `causas` (lista de causa_id, vacía si el run no falló)."""
+    """Resumen puro: runs con `territorio` y `causas` (causa_id por job fallido, el primero en fallar delante)."""
     por_territorio = collections.defaultdict(list)
     for r in sorted(runs, key=lambda r: r["creado"]):
         if r["workflow"] in WORKFLOWS_00 and r.get("territorio"):
@@ -171,23 +186,28 @@ def resumir(runs: list[dict]) -> dict:
         if "success" in sec:
             con_exito += 1
             a_la_primera += sec[0] == "success"
-        cuenta = collections.Counter(c for r in lista if r["concl"] == "failure" for c in set(r["causas"]))
-        for c, n in cuenta.items():
+        fallos = [r for r in lista if r["concl"] == "failure"]
+        for c, n in collections.Counter(primaria(r) for r in fallos).items():
             if n >= 2:
-                repetidos.append({"territorio": t, "causa": c, "veces": n})
+                mismas = [r for r in fallos if primaria(r) == c]
+                # Relanzado con el mismo HEAD tras fallar por la misma causa (cota inferior: otro commit no
+                # relacionado ya cuenta como cambio).
+                igual = sum(1 for x, y in zip(mismas, mismas[1:]) if x.get("sha") and x.get("sha") == y.get("sha"))
+                repetidos.append({"territorio": t, "causa": c, "veces": n, "mismo_head": igual})
     total = sum(minutos(r) for r in runs)
     fallidos = sum(minutos(r) for r in runs if r["concl"] == "failure")
-    causas = collections.defaultdict(lambda: {"runs": 0, "minutos": 0.0, "territorios": set(), "ejemplo": None})
+    causas = collections.defaultdict(lambda: {"runs": 0, "minutos": 0.0, "territorios": set(), "ejemplo": None,
+                                              "derivados": 0})
     for r in runs:
         if r["concl"] != "failure":
             continue
-        for c in (set(r["causas"]) or {"sin_clasificar"}):
-            e = causas[c]
-            e["runs"] += 1
-            e["minutos"] += minutos(r)
-            if r.get("territorio"):
-                e["territorios"].add(r["territorio"])
-            e["ejemplo"] = e["ejemplo"] or r["id"]
+        e = causas[primaria(r)]
+        e["runs"] += 1
+        e["minutos"] += minutos(r)
+        e["derivados"] += max(len(r["causas"]) - 1, 0)
+        if r.get("territorio"):
+            e["territorios"].add(r["territorio"])
+        e["ejemplo"] = e["ejemplo"] or r["id"]
     return {
         "runs": len(runs), "fallidos": sum(r["concl"] == "failure" for r in runs),
         "minutos_totales": round(total), "minutos_fallidos": round(fallidos),
@@ -196,7 +216,7 @@ def resumir(runs: list[dict]) -> dict:
         "pct_a_la_primera": round(100 * a_la_primera / con_exito, 1) if con_exito else 0.0,
         "runs_00_sin_territorio": sum(1 for r in runs if r["workflow"] in WORKFLOWS_00 and not r.get("territorio")),
         "causas": sorted(({"causa": c, "runs": e["runs"], "minutos": round(e["minutos"]),
-                           "territorios": len(e["territorios"]), "ejemplo": e["ejemplo"]}
+                           "territorios": len(e["territorios"]), "derivados": e["derivados"], "ejemplo": e["ejemplo"]}
                           for c, e in causas.items()), key=lambda x: -x["minutos"]),
         "repetidos": sorted(repetidos, key=lambda x: (-x["veces"], x["territorio"])),
     }
@@ -210,11 +230,16 @@ def informe(res: dict, desde: str) -> str:
          f"- Territorios con 00 identificada: {res['territorios_00']}; con éxito: {res['con_exito']}; "
          f"a la primera: {res['a_la_primera']} ({res['pct_a_la_primera']} %). Meta: 90 %.",
          f"- Runs de la 00 sin territorio identificado: {res['runs_00_sin_territorio']}.", "",
-         "## Causas por minutos", "", "| Causa | Runs | Minutos | Territorios | Run de ejemplo |", "|---|---|---|---|---|"]
-    L += [f"| `{c['causa']}` | {c['runs']} | {c['minutos']} | {c['territorios']} | {c['ejemplo']} |"
+         "## Causa primaria por minutos", "",
+         "Un run cuenta una sola vez, por el primer job que falla; «Derivados» son los jobs que caen después en el "
+         "mismo run.", "",
+         "| Causa | Runs | Minutos | Territorios | Derivados | Run de ejemplo |", "|---|---|---|---|---|---|"]
+    L += [f"| `{c['causa']}` | {c['runs']} | {c['minutos']} | {c['territorios']} | {c['derivados']} | {c['ejemplo']} |"
           for c in res["causas"]]
-    L += ["", "## Misma causa repetida en un territorio", "", "| Territorio | Causa | Veces |", "|---|---|---|"]
-    L += [f"| {r['territorio']} | `{r['causa']}` | {r['veces']} |" for r in res["repetidos"]]
+    L += ["", "## Misma causa primaria repetida en un territorio", "",
+          "«Mismo HEAD»: relanzados sin que `main` cambiase entre un fallo y el siguiente.", "",
+          "| Territorio | Causa | Veces | Mismo HEAD |", "|---|---|---|---|"]
+    L += [f"| {r['territorio']} | `{r['causa']}` | {r['veces']} | {r['mismo_head']} |" for r in res["repetidos"]]
     return "\n".join(L) + "\n"
 
 
@@ -227,7 +252,9 @@ def medir(desde: str, cache: dict) -> list[dict]:
         r["territorio"] = territorio_de_run(r, {}, evidencia, cache)
         r["causas"] = []
         if r["concl"] == "failure":
-            r["causas"] = [clasificar(j["job"], j["pasos"], j["mensajes"]) for j in detalle_fallo(r["id"], cache)]
+            # En orden de fin: la primera es la causa primaria; el resto, fallos derivados del mismo run.
+            jobs = sorted(detalle_fallo(r["id"], cache), key=lambda j: j.get("fin", ""))
+            r["causas"] = [clasificar(j["job"], j["pasos"], j["mensajes"]) for j in jobs]
     return runs
 
 

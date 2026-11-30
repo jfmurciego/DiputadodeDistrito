@@ -15,10 +15,10 @@ import unittest
 from herramientas import medir_fallos_repetidos as m
 
 
-def run(i, t, concl, dia, causas=(), wf="p00-campana.yml", dur_min=10):
+def run(i, t, concl, dia, causas=(), wf="p00-campana.yml", dur_min=10, sha="a"):
     h = 8 + dur_min // 60
     mi = dur_min % 60
-    return {"id": i, "workflow": wf, "concl": concl, "territorio": t, "causas": list(causas),
+    return {"id": i, "workflow": wf, "concl": concl, "territorio": t, "causas": list(causas), "sha": sha,
             "creado": f"2026-11-{dia:02d}T08:00:00Z", "inicio": f"2026-11-{dia:02d}T08:00:00Z",
             "fin": f"2026-11-{dia:02d}T{h:02d}:{mi:02d}:00Z"}
 
@@ -34,6 +34,11 @@ class Clasificar(unittest.TestCase):
                                       ["Aplicar puerta de certificación territorial"], []),
                          "fam_puerta_certificacion_02")
 
+    def test_mensaje_de_certificacion(self):
+        self.assertEqual(m.clasificar("02 Generar", ["Aplicar puerta de certificación territorial"],
+                                      ["Certificación territorial bloqueada: BLOCK"]),
+                         "certificacion_territorial_bloqueada")
+
     def test_desconocido(self):
         self.assertEqual(m.clasificar("otro", ["paso"], ["algo nuevo"]), "sin_clasificar")
 
@@ -41,8 +46,8 @@ class Clasificar(unittest.TestCase):
 class Resumir(unittest.TestCase):
     def setUp(self):
         self.res = m.resumir([
-            run(1, "nac01", "failure", 1, ["par_incompatible"]),
-            run(2, "nac01", "failure", 2, ["par_incompatible"]),
+            run(1, "nac01", "failure", 1, ["par_incompatible", "fam_encadenado"], sha="x"),
+            run(2, "nac01", "failure", 2, ["par_incompatible"], sha="x"),
             run(3, "nac01", "success", 3),
             run(4, "nac02", "success", 1),
             run(5, "nac03", "failure", 1, ["fam_planificar"]),  # sin éxito: no cuenta para «a la primera»
@@ -61,7 +66,13 @@ class Resumir(unittest.TestCase):
         self.assertEqual((self.res["minutos_fallidos"], self.res["minutos_totales"]), (40, 70))
 
     def test_repetido_misma_causa(self):
-        self.assertEqual(self.res["repetidos"], [{"territorio": "nac01", "causa": "par_incompatible", "veces": 2}])
+        self.assertEqual(self.res["repetidos"],
+                         [{"territorio": "nac01", "causa": "par_incompatible", "veces": 2, "mismo_head": 1}])
+
+    def test_derivados_no_cuentan_como_causa(self):
+        c = {x["causa"]: x for x in self.res["causas"]}
+        self.assertNotIn("fam_encadenado", c)
+        self.assertEqual(c["par_incompatible"]["derivados"], 1)
 
     def test_causas_ordenadas_por_minutos(self):
         c = {x["causa"]: x for x in self.res["causas"]}
@@ -71,7 +82,7 @@ class Resumir(unittest.TestCase):
     def test_informe_menciona_metas(self):
         t = m.informe(self.res, "2026-11-01")
         self.assertIn("Meta: 90 %", t)
-        self.assertIn("| nac01 | `par_incompatible` | 2 |", t)
+        self.assertIn("| nac01 | `par_incompatible` | 2 | 1 |", t)
 
 
 if __name__ == "__main__":
