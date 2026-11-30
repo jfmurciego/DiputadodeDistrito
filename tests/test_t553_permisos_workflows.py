@@ -34,6 +34,7 @@ PENDIENTES = {
     "p40-publicacion.yml": "P40",
     "p70-archivo.yml": "llamado por la P00",
     "_reutilizable-puerta-validacion.yml": "llamado por la P00 y la P70",
+    "p00-cadena.yml": "P00 Campaña; T-553 no toca la cadena P00/P40",
 }
 
 
