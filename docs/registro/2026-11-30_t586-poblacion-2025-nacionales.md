@@ -23,9 +23,12 @@ Decisión del propietario: los mapas de 2026 no se publican solos; la web sigue 
   provincial del INE 2025 exacto; diferencia con el decreto ≤ 1,5 % por provincia y ≤ 0,1 % en España).
   `tests/test_registro_electoral_comun.py`: la ruta a la carga de resultados con la regla nueva y dos casos de fallo.
   `tests/test_t572_plan_vigente.py` (1.1.0): el registro de 2023 congelado sigue dando 52 «nada» y 19 «nada»; el vivo, 52 pendientes.
-  Ningún caso borrado.
+  Ningún caso borrado. `test_generar_provincias_congreso` y `_350` comprueban la vigente de 2026 (pendiente, sin contrato) y la
+  de 2023 sobre el registro congelado (sus 52 declaraciones y la clave de la elección entera siguen válidas).
 - **Riesgos.** Herramientas compartidas (Gestor, carga de resultados, publicación). El ensayo de la noche electoral de Huesca
   (contrato de ensayo) también se para mientras la elección esté pendiente (D-236 dejó la ficha de la noche sin objeto).
+  La clave por defecto de «Activación por elección» (`ES-NAC-20230723`) ya no resuelve con el registro vivo y se para
+  («Elección no registrada»): la legislatura de 2023 está cerrada (D-80).
   Cambiar la fuente territorial invalida puntos de control y huellas de las 52: «solo los mapas» va desde el principio.
 
 ### Antecedente T-586 (misma PR)
