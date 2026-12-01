@@ -131,7 +131,8 @@ class PaqueteElectoralCaducado(unittest.TestCase):
         rc, log, salida = ejecutar_previo(paso_previo_p10()["run"], [{"name": "ddd-electoral-package-aut11-2025-7", "expired": True}])
         self.assertEqual(rc, 0, log)
         self.assertIn("se prepara de nuevo", log)
-        self.assertNotIn("reused_candidate=true", salida)
+        self.assertNotIn("run_id=", salida)  # al reutilizar, el paso escribe run_id= y artifact_name= (revisión de #1178)
+        self.assertNotIn("artifact_name=", salida)
 
     def test_control_negativo_sin_la_guarda_del_caducado_falla(self):
         run = paso_previo_p10()["run"]

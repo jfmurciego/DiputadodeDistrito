@@ -1,8 +1,10 @@
-"""Regresiones del gestor nacional, versión 0.0.8, 2026-11-14.
+"""Regresiones del gestor nacional, versión 0.0.9, 2026-12-01.
+Cambio/motivo (0.0.9, T-591a-3c PR 2): se retiran las aserciones sobre la 00 llamada por el Gestor (campaign_instance),
+  función retirada sin uso en 30 días (D-245 4, decisión 2); apply_explicit_territorial_source se queda.
 Alcance: planificación pura y cierre de acreditación; estado: candidato.
 Cambio/motivo (0.0.8, T-322): los casos de aut12 (ruta y linaje) usan la raíz congelada previa a r3 (tests/fixtures/previo_r3). Antes (0.0.7): el caso histórico de Extremadura (sin par electoral) se evalúa sobre la raíz congelada
 aee8215e; Extremadura ya tiene fuente electoral y par en main.
-Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.7_20261114.py.
+Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.8_20261114.py.
 """
 import copy, json, os, re, shutil, subprocess, sys, tempfile, unittest
 import yaml
