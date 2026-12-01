@@ -48,6 +48,33 @@ class JobWeb(unittest.TestCase):
             self.assertFalse(re.search(rutas, f), f)
 
 
+class ClasificacionWebNavegador(unittest.TestCase):
+    """El bloque `web_navegador` de `cambios`, ejecutado bajo `bash -eo pipefail` con distintas listas de ficheros."""
+
+    def _salida(self, files):
+        run = next(s for s in WF["jobs"]["cambios"]["steps"] if s.get("id") == "f")["run"]
+        ini = run.index("web_navegador=false")
+        fin = run.index('echo "web_navegador=$web_navegador"\n', ini)
+        bloque = run[ini:fin] + 'echo "web_navegador=$web_navegador"\n'
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "o.txt"
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", 'files="$1"\n' + bloque, "x", files],
+                               env={**os.environ, "GITHUB_OUTPUT": str(out)}, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return out.read_text().strip()
+
+    def test_corre_en_la_web_el_test_del_solape_el_workflow_y_la_nocturna(self):
+        for files in ("visor/v4/styles.css\nherramientas/x.py", "tests/test_t621_portada_solape.py", "tests/test_visor_v4_busca.py\nx.py",
+                      ".github/workflows/p90-automatico.yml\ndocs/x.md", "todo"):
+            with self.subTest(files):
+                self.assertEqual(self._salida(files), "web_navegador=true")
+
+    def test_no_corre_sin_nada_de_la_web(self):
+        for files in ("herramientas/x.py\ndocs/x.md", "tests/test_otro.py", "", "visor/v3/v3.js", ".github/workflows/p10-fuentes.yml"):
+            with self.subTest(files):
+                self.assertEqual(self._salida(files), "web_navegador=false")
+
+
 class PasoDeInstalacion(unittest.TestCase):
     def _correr(self, falla):
         with tempfile.TemporaryDirectory() as t:

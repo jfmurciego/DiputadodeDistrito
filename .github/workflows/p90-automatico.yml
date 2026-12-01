@@ -5,7 +5,9 @@
 # CAMBIOS 1.7.2: T-623: el job `web` ejecuta los tests de navegador de la V4 en vez de omitirlos: instala Playwright (versión fijada) y su
 #   Chromium en un directorio temporal (paso «(T-623)»), exporta DDD_EXIGE_PLAYWRIGHT=1 (si falta, el test FALLA, no se omite) y añade
 #   `tests.test_t621_portada_solape` (la frase de la portada no pisa el mapa) a las pruebas del job. `RUTAS_WEB` admite
-#   `tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Sin permisos nuevos ni acciones nuevas.
+#   `tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Además `cambios` da la salida
+#   `web_navegador`: `web` corre también junto a la batería completa cuando la PR o el push toca `visor/v4/`, un test de la V4, el test del solape
+#   o este workflow, y en la nocturna; `pruebas` exige que, si corrió, esté en verde. Sin permisos nuevos ni acciones nuevas.
 # ANTERIOR (1.7.1): legacy/workflows/p90-automatico_v1.7.0_20261201.yml
 # CAMBIOS 1.7.1: T-612b (D-249; orden del propietario en el chat de la tarea, 01-12): RUTAS_ROBOT admite tres rutas YAML que la
 #   preparación territorial de 2025 escribe y la captura de «P00 Campaña» rechazaba (CAPTURA_RUTA_NO_ROBOT, código 3; Tarragona):
@@ -143,6 +145,7 @@ jobs:
       numeracion: ${{ steps.f.outputs.numeracion }}
       robot: ${{ steps.f.outputs.robot }}
       web: ${{ steps.f.outputs.web }}
+      web_navegador: ${{ steps.f.outputs.web_navegador }}
       publicar_web: ${{ steps.f.outputs.publicar_web }}
       documentacion: ${{ steps.f.outputs.documentacion }}
       doc_grupo_1: ${{ steps.f.outputs.doc_grupo_1 }}
@@ -241,6 +244,12 @@ jobs:
           fi
           echo "web=$web" >> "$GITHUB_OUTPUT"
           echo "web=$web"
+          # T-623: el job `web` (tests de navegador) corre también aunque la PR toque más ficheros, si toca la web, el test del solape o este
+          # workflow; y siempre en la nocturna (`todo`). Sin esto, el test Playwright solo corría en PR de solo web.
+          web_navegador=false
+          if [[ "$files" == "todo" ]] || grep -qE '^(visor/v4/|tests/test_t621_portada_solape\.|tests/test_visor_v4|\.github/workflows/p90-automatico\.yml$)' <<<"$files"; then web_navegador=true; fi
+          echo "web_navegador=$web_navegador" >> "$GITHUB_OUTPUT"
+          echo "web_navegador=$web_navegador"
           # T-430 3c (D-194, P7): push a main solo de la web (misma lista y mismo fallo cerrado): publicar la web sola (job `publicar_web`).
           publicar_web=false
           if [[ "$EVENTO" == "push" && "$files" != "todo" && -n "$files" ]]; then
@@ -545,6 +554,10 @@ jobs:
           if [[ "$ES_WEB" == "true" && "$WEB" != "success" ]]; then
             echo "::error::pruebas en rojo: PR solo de la web y web=$WEB."; exit 1
           fi
+          # T-623: si `web` corrió junto a la batería (toca la web, el test del solape o este workflow), también ha de estar en verde.
+          if [[ "$WEB" != "success" && "$WEB" != "skipped" ]]; then
+            echo "::error::pruebas en rojo: web=$WEB."; exit 1
+          fi
           # ...o en una PR solo de documentación (T-583, nivel 1): entonces el job `documentacion` tiene que estar en verde.
           if [[ "$ES_DOC" == "true" && "$ROBOT" != "true" && "$DOCUMENTACION" != "success" ]]; then
             echo "::error::pruebas en rojo: PR solo de documentación y documentacion=$DOCUMENTACION."; exit 1
@@ -563,9 +576,9 @@ jobs:
   web:
     # T-430 3b (D-194, P6): pruebas de la web para una PR que solo toca la web; la batería completa no corre (ver `cambios`).
     needs: cambios
-    if: ${{ needs.cambios.outputs.web == 'true' }}
+    if: ${{ needs.cambios.outputs.web == 'true' || needs.cambios.outputs.web_navegador == 'true' }}
     concurrency:
-      group: ${{ format('ddd-pr-{0}-web', github.event.pull_request.number) }}
+      group: ${{ format('ddd-pr-{0}-web', github.event.pull_request.number || github.run_id) }}
       cancel-in-progress: true
     permissions:
       contents: read
