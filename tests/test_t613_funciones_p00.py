@@ -155,6 +155,26 @@ class Replanificacion(Base):
         for modo in ("catalog_source", "from_start"):
             self.assertFalse(pf.replanificar({"execution_mode": modo}, {"geometric_reuse": {"available": True}}, root_dir=ROOT))
 
+    def test_recibo_ilegible_con_producto_previo_falla_cerrado(self):
+        """Revisión de #1162: sin recibo no se sabe si el producto previo es reutilizable; no se respalda en silencio."""
+        import tempfile
+        plan = {"execution_mode": "reuse", "territory_name": "Territorio que no existe", "edition": "2025",
+                "optimization_algorithm": "Canónico",
+                "existing": {"territorial_product": {"run_id": 123, "artifact_name": "ddd-state-123-M06"}}}
+        with self.assertRaisesRegex(pf.BloqueoPlan, "TERRITORIAL_REPLAN_BLOCK: recibo territorial no legible con producto previo 123"):
+            pf.recibo_territorial(plan, root_dir=ROOT)
+        with tempfile.TemporaryDirectory() as d:  # por la CLI: código 2 y la causa impresa, sin salidas
+            ruta = Path(d) / "plan.json"
+            ruta.write_text(json.dumps(plan), encoding="utf-8")
+            r = subprocess.run([sys.executable, str(ROOT / "herramientas/p00_funciones.py"), "plan", "--plan", str(ruta),
+                                "--reutilizar", "true", "--modo-p20", "Reutilizar progreso existente", "--acreditar", "false",
+                                "--root-dir", str(ROOT)], capture_output=True, text=True, cwd=d)
+        self.assertEqual((r.returncode, r.stdout), (2, ""))
+        self.assertIn("::error::TERRITORIAL_REPLAN_BLOCK", r.stderr)
+        # Control negativo: sin producto previo no hay nada que replanificar y se sigue como hoy.
+        plan["existing"] = {"territorial_product": {}}
+        self.assertIsNone(pf.recibo_territorial(plan, root_dir=ROOT))
+
     def test_misma_funcion_que_la_00(self):
         texto = (ROOT / "herramientas/p00_funciones.py").read_text(encoding="utf-8")
         self.assertIn("from herramientas.resolver_ejecucion_completa import replan_generation_for_incompatible_product", texto)

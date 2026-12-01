@@ -77,16 +77,26 @@ def replanificar(plan: dict, territorial: dict | None, *, root_dir: Path) -> boo
     return True
 
 
+def producto_previo(plan: dict) -> bool:
+    """¿El plan conoce un producto territorial (M06) previo del que reutilizar?"""
+    return bool(str(((plan.get("existing") or {}).get("territorial_product") or {}).get("run_id") or "").strip())
+
+
 def recibo_territorial(plan: dict, *, root_dir: Path) -> dict | None:
-    """Recibo territorial acreditado (resolve-territorial de la 00) o None si no lo hay: sin recibo no se replanifica."""
+    """Recibo territorial acreditado (resolve-territorial de la 00). Sin producto previo no hay nada que replanificar y
+    un recibo ausente devuelve None (la cadena sigue como hoy). CON producto previo, un recibo ausente, ilegible o
+    contradictorio es TERRITORIAL_REPLAN_BLOCK: sin él no se sabe si el producto es reutilizable (fallo cerrado)."""
     if plan.get("execution_mode") != "reuse":
         return None
     from herramientas.consumir_par_fuentes_legislatura import resolve_territorial_source
     try:
         return resolve_territorial_source(root_dir=root_dir, territory=str(plan["territory_name"]),
                                           edition=str(plan["edition"]))
-    except Exception as exc:  # noqa: BLE001 — sin recibo válido la cadena sigue como hoy (P20 decide)
-        print(f"Sin recibo territorial acreditado para replanificar: {exc}", file=sys.stderr)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — el catálogo avisa con SystemExit; solo se respalda sin producto previo
+        if producto_previo(plan):
+            raise BloqueoPlan("TERRITORIAL_REPLAN_BLOCK: recibo territorial no legible con producto previo "
+                              f"{plan['existing']['territorial_product']['run_id']}: {type(exc).__name__}: {exc}") from exc
+        print(f"Sin producto previo ni recibo territorial: no hay nada que replanificar ({exc})", file=sys.stderr)
         return None
 
 
