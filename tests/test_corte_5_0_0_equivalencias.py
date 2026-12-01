@@ -78,7 +78,11 @@ class Equivalencias(unittest.TestCase):
 
     def test_flujos_de_la_tabla_existen_en_disco(self):
         nombres = _nombres()
+        retirados = {"activacion-por-eleccion.yml"}  # T-589: retirado; la tabla del corte lo conserva como historia
         for fich, _, _, nombre_v5 in gen.FLUJOS:
+            if fich in retirados:
+                self.assertNotIn(fich, nombres)
+                continue
             self.assertEqual(nombres.get(fich), nombre_v5, fich)
 
     def test_nombres_visibles_unicos_y_con_codigo_v5(self):

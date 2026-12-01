@@ -46,8 +46,12 @@ TRANSICION_RETIRADOS = {
                             "que": "se funde en p00-campana.yml"},
     "preparacion-legislatura-vigente.yml": {"nombre": "P00 Campaña — Legislatura", "boton": True, "pr": "PR 7b",
                                             "que": "se funde en p10-fuentes.yml"},
-    "activacion-por-eleccion.yml": {"nombre": "_P00 Campaña — Elección", "boton": True, "pr": "PR 3",
-                                    "que": "se retira"},
+}
+# Retirados: ya no existen en `.github/workflows/`; su última versión está en `legacy/workflows/`.
+# fichero -> {pr, legacy}. Si reaparece uno, `comprobar` lo marca como fuera de la lista.
+RETIRADOS = {
+    "activacion-por-eleccion.yml": {"pr": "PR 3 (T-589)",
+                                    "legacy": "activacion-por-eleccion_v1.1.4_20261130.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {
@@ -124,6 +128,12 @@ class ListaWorkflows(unittest.TestCase):
         for t in TRANSICION_CAMBIOS.values():
             self.assertRegex(t["pr"], r"^PR \d")
 
+    def test_retirados_fuera_de_disco_y_con_copia_en_legacy(self):
+        self.assertFalse(set(RETIRADOS) & (set(APROBADOS) | set(TRANSICION_RETIRADOS)))
+        for f, r in RETIRADOS.items():
+            self.assertFalse((WF / f).exists(), f)
+            self.assertTrue((WF.parents[1] / "legacy" / "workflows" / r["legacy"]).is_file(), r["legacy"])
+
     # Controles negativos: el test debe ponerse en rojo.
     def test_negativo_workflow_fuera_de_lista(self):
         a = self.actuales()
@@ -147,8 +157,13 @@ class ListaWorkflows(unittest.TestCase):
 
     def test_negativo_retirado_ya_borrado_sigue_en_lista(self):
         a = self.actuales()
-        del a["activacion-por-eleccion.yml"]
+        del a["ejecucion-completa-proyecto.yml"]
         self.assertTrue(any("ya no existe" in x for x in comprobar(a)))
+
+    def test_negativo_retirado_que_reaparece(self):
+        a = self.actuales()
+        a["activacion-por-eleccion.yml"] = ("_P00 Campaña — Elección", True)
+        self.assertTrue(any("fuera de la lista" in x for x in comprobar(a)))
 
 
 if __name__ == "__main__":

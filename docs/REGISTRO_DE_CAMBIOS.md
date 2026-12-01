@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.731
+Versión: 1.0.733
 Fecha: 2026-11-30
-Alcance: T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales
+Alcance: T-589 — Retirar el workflow «_P00 Campaña — Elección» (limpieza, PR 3)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.730_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t589-retirar-activacion-por-eleccion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.732_registro_20261130.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.730_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.733 · [2026-11-30 — T-589 — Retirar el workflow «_P00 Campaña — Elección» (limpieza, PR 3)](registro/2026-11-30_t589-retirar-activacion-por-eleccion.md)
+- 1.0.732 · [2026-11-30 — T-597 — Plan 1.0.90: un workflow por número y PAUT](registro/2026-11-30_planificador-plan-1-0-90.md)
 - 1.0.731 · [2026-11-30 — T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales](registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md)
 - 1.0.730 · [2026-11-30 — T-582 — Publicar con comprobación y vuelta atrás](registro/2026-11-30_t582-publicar-comprobacion-vuelta-atras.md)
 - 1.0.729 · [2026-11-30 — T-595 — Plan 1.0.89 y traspaso del Planificador](registro/2026-11-30_planificador-plan-1-0-89.md)
