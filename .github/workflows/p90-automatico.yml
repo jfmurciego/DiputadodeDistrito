@@ -1,7 +1,19 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.6.0
-# ANTERIOR: legacy/workflows/p90-automatico_v1.5.6_20261130.yml
+# VERSIÓN: 1.7.0
+# ANTERIOR: legacy/workflows/p90-automatico_v1.6.0_20261201.yml
+# CAMBIOS 1.7.0: T-596 (D-239), PR 1 de 2: «PAUT Automáticos» junta P90, la fusión automática y el revisor de PR en este fichero (se
+#   conserva la ruta: la leen `campana_estado.py`, `metricas_proceso.py` y la fusión). (1) Revisor: jobs `revisor_comprobar`,
+#   `revisor` y `veredicto` (copia de `revisor-pr.yml` 1.1.4; el check `veredicto` del ruleset conserva el nombre); `pull_request`
+#   añade `ready_for_review` y `labeled`, y los jobs de P90 que no miraban la acción (`pruebas_web`) solo corren con opened,
+#   synchronize o reopened, como antes. (2) Fusión: un workflow no puede escucharse a sí mismo con `workflow_run`, así que
+#   `aviso_fusion` (en la PR, tras `pruebas` y `pruebas_web` en verde, lo mismo que exigía «run en success») envía un
+#   `repository_dispatch` «fusionar» con el id del run; `fusionar` corre con el código de `main` y el entorno `registro`, comprueba
+#   que ese run es de este fichero y de una PR, y decide como `auto-merge.yml` 1.3.5 (check-run `pruebas` del SHA y de la suite del
+#   run, `decidir_auto_merge.py`, squash REST con título y cuerpo vacío). `auto-merge.yml` y `revisor-pr.yml` siguen hasta la PR 2:
+#   la fusión vieja solo atiende runs que aún se llamen «P90 Automático» (referencias de merge anteriores). El disparo de la IA de
+#   cierre por «P00 Campaña» no cambia.
+# ANTERIOR (1.6.0): legacy/workflows/p90-automatico_v1.5.6_20261130.yml
 # CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
 #   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
 #   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
@@ -9,8 +21,8 @@
 #   run; también los que usan un ayudante `tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
 #   documentación (opción M, relaja D-49): solo guardián, como un push de robot (sin `estado_vivo`); lo demás lo cubre la nocturna.
 #   Código, tests, workflows, hooks y configuración: batería completa, como hoy. Nocturna, sin cambio.
-# NOMBRE DE VERSIÓN: P90 Automático — CI, IA de cierre de campaña, métricas y medición de la web en un solo workflow
-# FECHA: 2026-11-30
+# NOMBRE DE VERSIÓN: PAUT Automáticos — CI, fusión automática, revisor de PR, IA de cierre de campaña, métricas y medición de la web
+# FECHA: 2026-12-01
 # ESTADO: candidato
 # ANTERIOR (1.5.6): legacy/workflows/p90-automatico_v1.5.5_20261130.yml
 # CAMBIOS 1.5.6: T-556 (como T-510 en P40 1.8.0; D-232, opción A): `publicar_web` y `limpiar_pruebas` declaran `environment: publicacion`, donde
@@ -78,16 +90,18 @@
 #   - archivar_r2/extraer_m06: siguen en mantenimiento-programado.yml 1.1.0 hasta P70 (paso 2).
 #   Check-runs intactos: `pruebas`, `guardian`, `suite (n)`. Ids renombrados por colisión: comprobar→`forense_comprobar`, issue→`forense_issue`.
 # MOTIVO: reducir la lista de Actions a un único automático (D-129/D-130) sin perder los checks exigidos por el ruleset.
-name: P90 Automático
+name: PAUT Automáticos
 run-name: >-
   ${{ github.event_name == 'schedule' && (github.event.schedule == '23 2 * * *' && 'P90 · nocturna de pruebas' || 'P90 · métricas del proceso')
   || github.event_name == 'workflow_run' && format('P90 · {0} · run {1}', github.event.workflow_run.name, github.event.workflow_run.id)
+  || github.event_name == 'repository_dispatch' && github.event.action == 'fusionar' && 'PAUT · fusión automática'
   || github.event_name == 'repository_dispatch' && 'P90 · medir la web'
   || github.event.pull_request.title || github.event.head_commit.message }}
 on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]  # T-596: los dos últimos, solo para el revisor
   schedule:
     - cron: '23 2 * * *'
     - cron: '17 5 * * 1'
@@ -95,7 +109,7 @@ on:
     workflows: ["P00 Campaña"]
     types: [completed]
   repository_dispatch:
-    types: [medir-web]
+    types: [medir-web, fusionar]
 permissions:
   contents: read
 
@@ -1093,7 +1107,7 @@ jobs:
 
   pruebas_web:
     # T-430 paso 3a: vista de pruebas de la web por rama (solo ramas de este repositorio: las de forks no reciben secretos).
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action) && github.event.pull_request.head.repo.full_name == github.repository }}
     concurrency:
       group: ddd-pruebas-web-${{ github.head_ref }}
       cancel-in-progress: true
@@ -1222,3 +1236,203 @@ jobs:
             echo "::warning::main ya tiene cambios posteriores en visor/v4/ ($posteriores ficheros): no se publica esta. Si esa fusión tampoco publica, la web en R2 queda atrás hasta la siguiente P40."; exit 0
           fi
           python3 herramientas/publicar_sitio_r2.py --sitio "$sitio"
+
+  aviso_fusion:
+    # T-596 (D-239): la fusión automática vive en PAUT. GitHub no dispara un `workflow_run` de un workflow sobre sí mismo y el
+    # entorno `registro` solo admite `main`: este job (código de la PR, sin secretos) solo pide la fusión con un `repository_dispatch`
+    # (el único evento, con `workflow_dispatch`, que `github.token` sí dispara); quien decide y fusiona es `fusionar`, con el código de main.
+    # Equivale a «run de P90 en success» de `auto-merge.yml`: `pruebas` (agrega las puertas) y `pruebas_web` en verde (o omitido).
+    needs: [pruebas, pruebas_web]
+    if: ${{ always() && github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action) && github.event.pull_request.head.repo.full_name == github.repository && needs.pruebas.result == 'success' && (needs.pruebas_web.result == 'success' || needs.pruebas_web.result == 'skipped') }}
+    permissions: {contents: write}  # solo POST /dispatches; sin checkout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Pedir la fusión automática (repository_dispatch «fusionar»)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          jq -n --arg run "$RUN_ID" '{event_type: "fusionar", client_payload: {run_id: $run}}' > "$RUNNER_TEMP/aviso-fusion.json"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" --input "$RUNNER_TEMP/aviso-fusion.json"
+          echo "::notice::Fusión pedida para el run $RUN_ID."
+
+  fusionar:
+    # T-596: lógica de `auto-merge.yml` 1.3.5. El aviso no es de fiar (cualquiera con escritura puede enviarlo): se lee el run por la
+    # API y solo vale uno de este fichero lanzado por `pull_request`; SHA y suite salen del run, nunca del aviso.
+    if: ${{ github.event_name == 'repository_dispatch' && github.event.action == 'fusionar' }}
+    concurrency:
+      group: ddd-auto-merge-run-${{ github.event.client_payload.run_id }}
+      cancel-in-progress: false
+      queue: max
+    permissions: {contents: read, checks: read, pull-requests: read, actions: read}
+    environment: registro
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Fusionar si `pruebas` está en success sobre el HEAD exacto
+        shell: bash
+        env:
+          APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
+          APP_KEY: ${{ secrets.DDD_REGISTRO_APP_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.client_payload.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "${RUN_ID:-}" =~ ^[0-9]+$ ]] || { echo "::warning::Aviso de fusión sin id de run válido: no se fusiona."; exit 0; }
+          mkdir -p .ddd-am
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > .ddd-am/run.json
+          ruta="$(jq -r .path .ddd-am/run.json)"; evento="$(jq -r .event .ddd-am/run.json)"
+          SHA="$(jq -r .head_sha .ddd-am/run.json)"; SUITE="$(jq -r .check_suite_id .ddd-am/run.json)"
+          if [[ "$ruta" != ".github/workflows/p90-automatico.yml" || "$evento" != pull_request || ! "$SHA" =~ ^[0-9a-f]{40}$ || ! "$SUITE" =~ ^[0-9]+$ ]]; then
+            echo "::warning::El run $RUN_ID no es de PAUT en una PR ($ruta, $evento): no se fusiona."; exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" > .ddd-am/prs.json
+          mapfile -t prs < <(jq -r --arg sha "$SHA" '.[] | select(.state=="open" and .head.sha==$sha) | .number' .ddd-am/prs.json)
+          [[ ${#prs[@]} -gt 0 ]] || { echo "Sin PR abierta con HEAD ${SHA:0:10}."; exit 0; }
+          gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?check_name=pruebas&per_page=100" > .ddd-am/checks.json
+          fusionar=()
+          for pr in "${prs[@]}"; do
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" > ".ddd-am/pr-$pr.json"
+            res="$(python herramientas/decidir_auto_merge.py --pr ".ddd-am/pr-$pr.json" --checks .ddd-am/checks.json --sha "$SHA" --repo "$GITHUB_REPOSITORY" --suite "$SUITE")"
+            echo "#$pr: $res"
+            [[ "$(jq -r .decision <<<"$res")" == FUSIONAR ]] && fusionar+=("$pr")
+          done
+          [[ ${#fusionar[@]} -gt 0 ]] || exit 0
+          # Token de la app de registro (solo para fusionar, ya comprobado `pruebas`): el push a main dispara sus workflows.
+          if [[ -n "${APP_ID:-}" && -n "${APP_KEY:-}" ]]; then
+            b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+            now="$(date +%s)"; key="$(mktemp)"; printf '%s\n' "$APP_KEY" > "$key"
+            unsigned="$(printf '{"alg":"RS256","typ":"JWT"}' | b64).$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now-60)) $((now+540)) "$APP_ID" | b64)"
+            jwt="$unsigned.$(printf '%s' "$unsigned" | openssl dgst -sha256 -sign "$key" | b64)"; rm -f "$key"
+            auth=(-H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json")
+            inst="$(curl -fsS "${auth[@]}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation" | jq -r .id)"
+            token="$(curl -fsS -X POST "${auth[@]}" "$GITHUB_API_URL/app/installations/$inst/access_tokens" | jq -r .token)"
+            if [[ -n "$token" && "$token" != null ]]; then echo "::add-mask::$token"; export GH_TOKEN="$token"
+            else echo "::warning::La app de registro no devolvió token; sin permiso de escritura no se fusiona."; exit 0; fi
+          else
+            echo "::warning::Sin app de registro: no se fusiona (github.token es de solo lectura aquí)."; exit 0
+          fi
+          for pr in "${fusionar[@]}"; do
+            titulo="$(jq -r .title ".ddd-am/pr-$pr.json")"
+            # Título y cuerpo explícitos: con commit_message vacío GitHub no añade coautores al squash (T-505).
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$pr/merge" -f merge_method=squash -f sha="$SHA" \
+              -f commit_title="$titulo (#$pr)" -f commit_message=""
+            echo "::notice::#$pr fusionada (squash) con \`pruebas\` en success sobre ${SHA:0:10}."
+          done
+
+  revisor_comprobar:
+    # T-596: copia de `revisor-pr.yml` 1.1.4; la concurrencia por PR del workflow viejo pasa al job `revisor`.
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: >-
+      github.event_name == 'pull_request' &&
+      contains(github.event.pull_request.labels.*.name, 'revisar-ia') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'revisar-ia') &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.user.type != 'Bot'
+    outputs:
+      listo: ${{ steps.c.outputs.listo }}
+    steps:
+      - id: c
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${TOKEN:-}" ]]; then echo "::notice::Sin CLAUDE_CODE_OAUTH_TOKEN: revisor omitido."; echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [[ "$DRAFT" == "true" || "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then echo "::notice::PR en borrador o de un fork: revisor omitido."; echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "listo=true" >> "$GITHUB_OUTPUT"
+
+  revisor:
+    needs: revisor_comprobar
+    if: needs.revisor_comprobar.outputs.listo == 'true'
+    concurrency:
+      group: ddd-revisor-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      veredicto: ${{ steps.revisor.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - id: revisor
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Actúa como el subagente definido en .claude/agents/revisor.md (léelo primero) y revisa la PR
+            #${{ github.event.pull_request.number }} de ${{ github.repository }}.
+            HEAD: ${{ github.event.pull_request.head.sha }} · base: ${{ github.event.pull_request.base.sha }}.
+            Diff: `gh pr diff ${{ github.event.pull_request.number }}` o `git diff <base>...<HEAD>`.
+            Solo lectura: no edites, no hagas commit ni push, no comentes en GitHub. La CI corre en paralelo:
+            no esperes a ella ni bloquees por ella (ci = "no_aplica"); juzga el diff con CLAUDE.md y .claude/rules/.
+            Devuelve el JSON de la definición; "caso" = "PR-${{ github.event.pull_request.number }}" y "sha" = el HEAD.
+          claude_args: |
+            --model sonnet
+            --max-turns 30
+            --allowedTools Read,Grep,Glob,Bash(git diff:*),Bash(git show:*),Bash(git log:*),Bash(gh pr diff:*),Bash(gh pr view:*)
+            --json-schema '{"type":"object","properties":{"caso":{"type":"string"},"sha":{"type":"string"},"veredicto":{"type":"string","enum":["PASS","PASS_WITH_EXCEPTIONS","FAIL","BLOCKED"]},"defectos":{"type":"array","items":{"type":"object","properties":{"gravedad":{"type":"string"},"clase":{"type":"string"},"fichero":{"type":"string"},"linea":{"type":"integer"},"detalle":{"type":"string"}},"required":["gravedad","clase","fichero","detalle"]}},"ci":{"type":"string"},"siguiente":{"type":"string"}},"required":["caso","sha","veredicto","defectos","siguiente"]}'
+
+  veredicto:
+    # Check exigido por el ruleset `proteger-main`: no cambies el id del job.
+    needs: revisor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Publicar el veredicto en la PR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VEREDICTO: ${{ needs.revisor.outputs.veredicto }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$VEREDICTO" | jq -e . > veredicto.json || { echo "::error::El revisor no devolvió JSON."; exit 1; }
+          v="$(jq -r .veredicto veredicto.json)"; sha="$(jq -r .sha veredicto.json)"
+          [[ "$HEAD_SHA" == "$sha"* ]] || echo "::warning::El veredicto es de $sha y el HEAD es $HEAD_SHA: no vale para este HEAD."
+          marca="<!-- ddd-revisor -->"
+          {
+            echo "$marca"
+            echo "**Revisor automático (solo lectura)** · \`$v\` · HEAD \`${HEAD_SHA:0:10}\`"
+            echo
+            jq -r '.defectos[] | "- **\(.gravedad)** `\(.clase)` \(.fichero):\(.linea // 0) — \(.detalle)"' veredicto.json
+            echo
+            echo "Siguiente: $(jq -r .siguiente veredicto.json)"
+            echo
+            echo "<details><summary>JSON</summary>"
+            echo
+            echo '```json'
+            jq . veredicto.json
+            echo '```'
+            echo "</details>"
+          } > cuerpo.md
+          cat cuerpo.md >> "$GITHUB_STEP_SUMMARY"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate -q ".[] | select(.body | startswith(\"$marca\")) | .id" | head -1)"
+          if [[ -n "$id" ]]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@cuerpo.md >/dev/null
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@cuerpo.md >/dev/null
+          fi
+          if [[ "$v" == "FAIL" ]]; then echo "::error::Revisor: FAIL en ${HEAD_SHA:0:10}."; exit 1; fi

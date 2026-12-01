@@ -25,6 +25,7 @@ SITIO = {"index.html": PORTADA + b"vieja", "comprender.html": b"<html>c", "app.j
 # V4 de main tras la fusion: cambia la portada, quita viejo.html, anade nueva.html; lo de NO_PUBLICAR no sale.
 V4 = {"index.html": PORTADA + b"nueva", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "nueva.html": b"<html>n",
       "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "cabecera.html": b"interno",
+      "mapa/datos.json": b'{"actual": "https://datos.diputadodedistrito.es/web/actual/actual.json"}',  # T-604: la web real lo trae y P40 no publica si está vacío
       "NO_PUBLICAR.txt": b"# comentario\nNO_PUBLICAR.txt\ncabecera.html\n"}
 
 
@@ -77,7 +78,7 @@ class Montaje(unittest.TestCase):
         r2 = bucket(SITIO, {"huerfano.html": b"x"})  # en el bucket pero no en el indice: no entra
         w.montar(self.dest, r2, self.raiz, PREVIOS)
         hay = {p.relative_to(self.dest).as_posix() for p in self.dest.rglob("*") if p.is_file()}
-        self.assertEqual(hay, {"index.html", "comprender.html", "app.js", "styles.css", "nueva.html", "mapa/index.html", "mapa/explorar.js",
+        self.assertEqual(hay, {"index.html", "comprender.html", "app.js", "styles.css", "nueva.html", "mapa/index.html", "mapa/explorar.js", "mapa/datos.json",
                                "v4/index.html", "v4/comprender.html", "v4/nueva.html", "v4/mapa/index.html",
                                "v1/index.html", "v1/app.js", "v2/index.html", "v2/vendor/maplibre.js", "v3/index.html", "docs/index.html",
                                "dashboard/index.html", "robots.txt"})
@@ -89,7 +90,7 @@ class Montaje(unittest.TestCase):
         self.assertEqual(r2.escritos[-1], "_sitio/actual.json")
         self.assertEqual(set(r2.escritos[:-1]), {"index.html", "nueva.html", "v4/index.html", "v4/comprender.html", "v4/nueva.html",
                                                  "v4/mapa/index.html",
-                                                 "mapa/datos.json"})  # T-533: la web en R2 lleva mapa/datos.json con la dirección de los datos (el montaje no lo trae)
+                                                 "mapa/datos.json"})  # T-533: la web en R2 lleva mapa/datos.json con la dirección de los datos (la sube siempre el plan de R2, aunque el montaje lo traiga)
 
     def test_sin_indice_no_monta_nada(self):
         self.assertEqual(w.montar(self.dest, R2Falso({}), self.raiz), 0)

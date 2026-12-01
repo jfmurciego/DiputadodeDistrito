@@ -98,8 +98,9 @@ class DashboardPages(unittest.TestCase):
 
     def test_evidencia_oculta_de_publicacion_se_sube(self):
         reusable=REUSABLE.read_text(encoding="utf-8")
-        self.assertIn("path: .ddd-publication",reusable)
-        self.assertIn("include-hidden-files: true",reusable)
+        # T-598a: la evidencia (carpeta oculta) va a R2 con su sha256, no a un artefacto de Actions
+        self.assertIn("producto_ci_r2.py subir --flujo p40 --nombre publicacion --si-vacio error .ddd-publication",reusable)
+        self.assertNotIn("upload-artifact",reusable)
 
     def test_dashboard_conserva_estado_operativo_y_anade_activacion_completa(self):
         html=(ROOT/"dashboard/index.html").read_text(encoding="utf-8")

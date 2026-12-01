@@ -116,7 +116,7 @@ class JobsP90(unittest.TestCase):
         j = self.wf["jobs"]
         co = j["pruebas_web"]["steps"][1]
         self.assertEqual((co["with"]["ref"], co["with"]["path"], co["with"]["persist-credentials"]), ("main", "_main", False))
-        self.assertEqual(j["pruebas_web"]["if"], "${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}")
+        self.assertEqual(j["pruebas_web"]["if"], "${{ github.event_name == 'pull_request' && contains(fromJSON('[\"opened\",\"synchronize\",\"reopened\"]'), github.event.action) && github.event.pull_request.head.repo.full_name == github.repository }}")  # T-596
         self.assertEqual(j["limpiar_pruebas"]["if"], "${{ github.event_name == 'push' }}")
         for n in ("pruebas_web", "limpiar_pruebas"):
             self.assertEqual(j[n]["permissions"], {"contents": "read", "pull-requests": "read"})
