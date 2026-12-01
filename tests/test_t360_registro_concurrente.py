@@ -2,9 +2,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test T-360 del registro concurrente de las cadenas en main
-VERSIÓN: 1.0.0
-FECHA: 2026-11-16
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS 1.0.1: T-591a-3b (D-245): la clase CierreP00 añade los equivalentes en la P00 nueva (cierre de la campaña); las aserciones sobre la 00 se quedan mientras exista.
+FECHA: 2026-12-01
+ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.0_20261116.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
 herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
 promoción re-derivada (--aplicar) sobre un YAML compartido. Ningún push queda rechazado de forma definitiva y no se
@@ -485,6 +486,32 @@ class FallaCerradoYSalidas(unittest.TestCase):
         self.assertEqual(rm.main(["--root-dir", str(self.clon), "--mensaje", "x",
                                   "--ruta", "orchestracion/archivo_r2.json"]), 77)
         self.assertEqual(self._commits(), 2)
+
+
+class CierreP00(unittest.TestCase):
+    """T-591a-3b (D-245): equivalentes en la P00 nueva. El estado y el manifiesto los registra el cierre de la campaña
+    (un commit, `registrar_en_main` con 3 intentos), sin grupo único; las aserciones sobre la 00 siguen arriba."""
+
+    def test_cierre_sin_grupo_unico(self):
+        texto = (WF / "p00-campana.yml").read_text(encoding="utf-8")
+        datos = yaml.safe_load(texto)
+        for job in ("cierre_main", "cierre_rama"):
+            self.assertNotIn("concurrency", datos["jobs"][job], job)
+        self.assertNotIn("group: ddd-catalog-promotion", texto)
+        self.assertNotIn("group: ddd-shared-operational-state", texto)
+        self.assertNotIn("git pull --rebase", texto)
+
+    def test_cierre_con_el_registrador_comun_y_pyyaml_antes(self):
+        import inspect
+        from herramientas import campana_registro as cr
+        self.assertEqual(inspect.signature(cr.cerrar).parameters["intentos"].default, 3)
+        registro = (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8")
+        self.assertEqual(registro.count("from herramientas import registrar_en_main as rem"), 1)
+        pasos = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["cierre_main"]["steps"]
+        runs = [st.get("run", "") for st in pasos]
+        pyyaml = next(i for i, r in enumerate(runs) if "PyYAML" in r)
+        cierre = next(i for i, r in enumerate(runs) if "campana_registro.py cerrar" in r)
+        self.assertLess(pyyaml, cierre)  # el catálogo importa yaml y falla cerrado
 
 
 if __name__ == "__main__":
