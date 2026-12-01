@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
 from tests import _t591a  # noqa: E402
+from tests import _t591b  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -189,7 +190,7 @@ class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
     def test_cadena(self):
-        nuevo, viejo = leer(WF / "p00-cadena.yml"), leer(fijo("p00-cadena_1.0.0.yml"))
+        nuevo, viejo = _t591b.deshacer_cadena(leer(WF / "p00-cadena.yml")), leer(fijo("p00-cadena_1.0.0.yml"))
         d = copy.deepcopy(nuevo)
         j = d["jobs"]
         del j["puerta_04"]

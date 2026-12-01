@@ -1,7 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.1.0 · FECHA: 2026-11-20 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.0.0_20261120.yml
+# VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-cadena_v1.1.0_20261201.yml
+# CAMBIOS 1.2.0: T-591b (D-239, D-241; opción A del Planificador, 01-12): solo el nombre visible, «P00 Campaña · paso
+#   interno (no se lanza)». Sigue siendo un fichero aparte porque GitHub no deja que un workflow se llame a sí mismo
+#   y la serie de cada territorio necesita un reutilizable para repartirse en matriz. Jobs, permisos y plan, sin cambios.
+# MOTIVO 1.2.0: en la lista de Actions se lee como parte de la P00 y no como algo que se lanza.
 # CAMBIOS 1.1.0: T-379 3c-i (Planificador 20-11): job `puerta_04` (fase electoral_product, como la 00) tras P30 y obligatorio
 #   en «Cerrar P30»; las HUELLAS de «Cerrar P10/P20/P30» llevan además el plan (id, nombre, edición, modo), las salidas de las
 #   puertas 01-04 y la optimización efectiva del M06 (OPTIMIZATION_EXECUTION.json, como el job `manifestar` de la 00), para
@@ -25,7 +29,7 @@
 #   `source_ref` es siempre la versión de la campaña (`github.sha`): los commits del ensayo no existen en GitHub.
 #   P30 también registra en ensayo desde el humo 44615209522; la retirada del M06 la hace el cierre, por territorio.
 # NO HACE: escribir en main, lanzar ejecuciones por la API ni publicar.
-name: _P00 Campaña — cadena de un territorio
+name: P00 Campaña · paso interno (no se lanza)
 
 on:
   workflow_call:

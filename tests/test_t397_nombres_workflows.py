@@ -31,7 +31,6 @@ class NombresWorkflows(unittest.TestCase):
     SIN_BOTON = {
         "revisor-pr.yml": "_P90 Automático — Revisor de PR",
         "auto-merge.yml": "_P90 Automático — Fusión automática",
-        "p00-cadena.yml": "_P00 Campaña — cadena de un territorio",  # T-379 PR 3: solo workflow_call
     }
     # Pendientes de T-379 2a (#888, turno exclusivo): se pasan a SIN_BOTON después de fusionarla.
     PENDIENTES_2A = {
@@ -52,12 +51,16 @@ class NombresWorkflows(unittest.TestCase):
         for f, esperado in self.PENDIENTES_2A.items():
             self.assertEqual(nombre(WF / f), esperado, f)
 
+    def test_cadena_paso_interno(self):
+        """T-591b (opción A del Planificador): la cadena es el único paso interno de la P00, sin botón."""
+        self.assertEqual(nombre(WF / "p00-cadena.yml"), "P00 Campaña · paso interno (no se lanza)")
+
     def test_p90_automatico_conserva_su_nombre(self):
         """T-596 (D-239): se llama «PAUT Automáticos» y lleva dentro la fusión (por `repository_dispatch`, no `workflow_run`)."""
         self.assertEqual(nombre(WF / "p90-automatico.yml"), "PAUT Automáticos")
 
     def test_todos_cubiertos_y_sin_interno(self):
-        conocidos = set(self.CON_BOTON) | set(self.SIN_BOTON) | set(self.PENDIENTES_2A) | {"p90-automatico.yml"}
+        conocidos = set(self.CON_BOTON) | set(self.SIN_BOTON) | set(self.PENDIENTES_2A) | {"p90-automatico.yml", "p00-cadena.yml"}
         self.assertEqual({f.name for f in self.vivos()}, conocidos)
         for f in self.vivos():
             self.assertNotIn("Interno", nombre(f), f.name)
