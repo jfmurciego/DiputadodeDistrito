@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.739
+Versión: 1.0.740
 Fecha: 2026-12-01
-Alcance: T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario
+Alcance: T-603 — Plan 1.0.91: workflows sin esperar a la regeneración y frente de la web
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_claude-t-602-busca-distrito-decision.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.738_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-1-0-91.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.739_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.738_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.740 · [2026-12-01 — T-603 — Plan 1.0.91: workflows sin esperar a la regeneración y frente de la web](registro/2026-12-01_planificador-plan-1-0-91.md)
 - 1.0.739 · [2026-12-01 — T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario](registro/2026-12-01_claude-t-602-busca-distrito-decision.md)
 - 1.0.738 · [2026-12-01 — T-601 — Lista de corte a Cloudflare al día y ficha de preparación (D-241)](registro/2026-12-01_claude-operador-corte.md)
 - 1.0.737 · [2026-11-30 — T-590 — Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor](registro/2026-11-30_t590-limpieza-formularios.md)
