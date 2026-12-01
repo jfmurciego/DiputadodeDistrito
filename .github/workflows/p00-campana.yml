@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.1.0_20261130.yml
+# VERSIÓN: 1.2.1 · FECHA: 2026-12-01 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.2.0_20261201.yml
+# CAMBIOS 1.2.1: T-591a-2: las dos tandas «Histórico» van de 3 en 3 (`max-parallel: 3`), el valor por defecto de
+#   `max_paralelo` del Gestor que se retira. El lote de prueba sigue siendo una sola fila. El resto, idéntico.
 # CAMBIOS 1.2.0: T-591a-1 (D-241, T-585 §E3): paridad histórica con el Gestor. La Elección admite «generales 2019-11»,
 #   «generales 2019-04», «generales 2016», «generales 2015» y «generales 2011». Con una de ellas no hay semáforo ni cadena:
 #   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (herramientas/gestor_campanas_2.py, tipo nacional,
@@ -324,6 +326,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
+      max-parallel: 3  # T-591a-2: max_paralelo por defecto del Gestor
       matrix: ${{ fromJSON(needs.historico_plan.outputs.resto) }}
     env:
       GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
@@ -359,6 +362,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
+      max-parallel: 3  # T-591a-2: max_paralelo por defecto del Gestor
       matrix: ${{ fromJSON(needs.historico_plan.outputs.resto2) }}
     env:
       GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)

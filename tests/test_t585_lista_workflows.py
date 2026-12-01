@@ -42,8 +42,6 @@ SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados ele
 TRANSICION_RETIRADOS = {
     "ejecucion-completa-proyecto.yml": {"nombre": "P00 Campaña", "boton": True, "pr": "PR 7b",
                                         "que": "se funde en p00-campana.yml"},
-    "gestor-campanas.yml": {"nombre": "P00 Campaña — Gestor", "boton": True, "pr": "PR 7a",
-                            "que": "se funde en p00-campana.yml"},
     "preparacion-legislatura-vigente.yml": {"nombre": "P00 Campaña — Legislatura", "boton": True, "pr": "PR 7b",
                                             "que": "se funde en p10-fuentes.yml"},
 }
@@ -52,6 +50,7 @@ TRANSICION_RETIRADOS = {
 RETIRADOS = {
     "activacion-por-eleccion.yml": {"pr": "PR 3 (T-589)",
                                     "legacy": "activacion-por-eleccion_v1.1.4_20261130.yml"},
+    "gestor-campanas.yml": {"pr": "PR 7a (T-591a-2)", "legacy": "gestor-campanas_v1.11.3_20261117.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {
