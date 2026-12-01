@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: orquestador principal
-# VERSIÓN: 1.12.1
+# VERSIÓN: 1.12.2
+# CAMBIOS 1.12.2: T-614: nombre visible «_P00 en retirada · 00 antigua» (antes «P00 Campaña», igual que la P00 nueva) para no duplicar workflows en Actions; run-name con el prefijo nuevo; la comprobación de duplicados acepta también los dos títulos anteriores. P90 ya solo escucha la P00 nueva. Resto idéntico.
+# ANTERIOR (1.12.1): legacy/workflows/ejecucion-completa-proyecto_v1.12.1_20261201.yml
 # CAMBIOS 1.12.1: T-573 PR-3: `incorporar` pasa a P30 `territorial_product_artifact_digest` (el digest que acreditó la puerta 02 → 03),
 #   para que P30 lea la copia durable del producto territorial si el artefacto de Actions ya caducó. Resto idéntico.
 # ANTERIOR (1.12.0): legacy/workflows/ejecucion-completa-proyecto_v1.12.0_20261130.yml
@@ -75,8 +77,8 @@
 #   evita porque el relanzamiento lo dispara github-actions[bot], que no vuelve a encadenar.
 # MOTIVO: un único "Ejecutar desde el principio" debe llegar a la 04 sin pasos manuales.
 # FECHA: 2026-11-11
-name: P00 Campaña
-run-name: "${{ inputs.territory_id && format('P00 Campaña · {0} · {1}', inputs.territory_id, inputs.execution_mode) || 'P00 Campaña' }}"
+name: _P00 en retirada · 00 antigua
+run-name: "${{ inputs.territory_id && format('_P00 en retirada · 00 antigua · {0} · {1}', inputs.territory_id, inputs.execution_mode) || '_P00 en retirada · 00 antigua' }}"
 
 on:
   workflow_call:
@@ -1770,7 +1772,8 @@ jobs:
             estado NO_LANZADA "Activación en $conclusion: paquete electoral caducado o par incompatible; ver CLAUDE.md (TERRITORIAL_READY_PAIR_INCOMPATIBLE)."
             echo "::error::La activación del par terminó en $conclusion; no se relanza la 04 (paquete electoral caducado o par incompatible)."; exit 71
           fi
-          duplicada="$(en_curso ejecucion-completa-proyecto.yml "P00 Campaña · $TERRITORY ·")"
+          duplicada="$(en_curso ejecucion-completa-proyecto.yml "_P00 en retirada · 00 antigua · $TERRITORY ·")"
+          [[ -n "$duplicada" ]] || duplicada="$(en_curso ejecucion-completa-proyecto.yml "P00 Campaña · $TERRITORY ·")"  # T-614: título anterior
           [[ -n "$duplicada" ]] || duplicada="$(en_curso ejecucion-completa-proyecto.yml "00 Ejecución Completa del Proyecto · $TERRITORY ·")"  # T-215: 00 anteriores al corte
           if [[ -n "$duplicada" ]]; then
             estado CHAIN_DUPLICATE_SKIPPED "Ya hay una 00 de $TERRITORY en cola o en curso ($duplicada)."

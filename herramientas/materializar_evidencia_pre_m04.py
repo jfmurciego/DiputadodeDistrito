@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Materializador de evidencia pre-M04
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
 NOMBRE DE VERSIÓN: Acreditación fuente-vinculada con contadores verificables
-FECHA: 2026-11-12
+FECHA: 2026-12-01
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: materializa evidencia durable para la puerta pre-M04.
 CAMBIOS: conserva contadores municipales y solo normaliza a cero los subcontadores ausentes cuando M03 acredita exactamente cero desconexiones.
 MOTIVO: transportar evidencia verificable para discontinuidades admitidas y rechazar tipos o sumas inválidos.
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/materializar_evidencia_pre_m04_v1.0.1_20261112.py
+CAMBIOS 1.0.3 (T-612): registrar la evaluación (PENDING, BLOCKED o ENABLED) ya no escribe el `status` del catálogo
+  territorial maestro: es dato de referencia (solo cambia por PR) y el estado vive por edición en catalogo_preparacion.yaml
+  y en el contrato. Motivo: run 46637207433, CAPTURA_RUTA_NO_ROBOT (D-147).
+ANTERIOR: legacy/herramientas/materializar_evidencia_pre_m04_v1.0.2_20261201.py
+ANTERIOR (1.0.1): legacy/herramientas/materializar_evidencia_pre_m04_v1.0.1_20261112.py
 PREDECESOR: copia exacta del archivo de main antes de la primera versión integrada.
 """
 from __future__ import annotations
@@ -365,26 +369,6 @@ def _disable_contract_after_generation_evaluation(
     )
 
 
-def _set_master_generation_status(
-    *, root_dir: Path, territory_id: str, status: str
-) -> None:
-    path = root_dir / "configuracion/catalogo_territorios_espana_2025.yaml"
-    lines = path.read_text(encoding="utf-8").splitlines()
-    target = next(
-        (i for i, line in enumerate(lines) if f"territory_id: {territory_id}," in line),
-        None,
-    )
-    if target is None:
-        raise ValueError(f"{territory_id}: ausente del catálogo territorial maestro")
-    import re
-    line = lines[target]
-    if "status:" in line:
-        line = re.sub(r"status: [^,}]+", f"status: {status}", line)
-    else:
-        line = line[:-1] + f", status: {status}" + "}"
-    lines[target] = line
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
 def _enable_contract_after_pre_m04(
     *, root_dir: Path, contract_path: str, evidence: dict
 ) -> None:
@@ -403,14 +387,6 @@ def _enable_contract_after_pre_m04(
     path.write_text(
         yaml.safe_dump(contract, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
-    )
-
-
-def _enable_master_after_pre_m04(*, root_dir: Path, territory_id: str) -> None:
-    _set_master_generation_status(
-        root_dir=root_dir,
-        territory_id=territory_id,
-        status="generation_ready",
     )
 
 
@@ -466,18 +442,12 @@ def register_evidence_path(
             contract_path=contract_path,
             evidence=evidence,
         )
-        _enable_master_after_pre_m04(root_dir=root_dir, territory_id=territory_id)
     else:
         _replace_key(lines, start, end, state_indent, "generation_enabled", "false")
         _disable_contract_after_generation_evaluation(
             root_dir=root_dir,
             contract_path=contract_path,
             evidence=evidence,
-        )
-        _set_master_generation_status(
-            root_dir=root_dir,
-            territory_id=territory_id,
-            status="source_prepared_pending_pre_m04",
         )
     catalog.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

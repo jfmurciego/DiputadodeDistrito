@@ -32,7 +32,7 @@ def fijo(nombre):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
-from tests import _t591a  # noqa: E402
+from tests import _t591a, _t613  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -109,7 +109,9 @@ class Huellas(unittest.TestCase):
             "needs.p11.outputs.artifact_digest": "d1", "needs.p12.outputs.artifact_digest": "d2",
             "needs.plan.outputs.territory_id": "aut11", "needs.plan.outputs.territory_name": "Extremadura",
             "needs.plan.outputs.edition": "2025", "needs.plan.outputs.modo": "catalog_source",
-            "toJSON(needs.puerta_01.outputs)": json.dumps(PUERTA, indent=2)})
+            "toJSON(needs.puerta_01.outputs)": json.dumps(PUERTA, indent=2),
+            # T-613: claves nuevas de la 1.2.0 (alcance, replanificación y par), fuera de `plan`
+            "needs.plan.outputs.alcance": "completo", "needs.plan.outputs.replan": "false", "needs.par.outputs.pair_sha256": "d3"})
         self.assertEqual((h["paquete_territorial"], h["paquete_electoral"]), ("d1", "d2"))  # claves de la 1.0.0
         self.assertEqual(h["plan"], {"territory_id": "aut11", "territory_name": "Extremadura", "edition": "2025",
                                      "modo": "catalog_source"})
@@ -190,7 +192,7 @@ class Equivalencia(unittest.TestCase):
 
     def test_cadena(self):
         nuevo, viejo = leer(WF / "p00-cadena.yml"), leer(fijo("p00-cadena_1.0.0.yml"))
-        d = copy.deepcopy(nuevo)
+        d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]
         del j["plan"]["outputs"]["modo"]
@@ -214,7 +216,7 @@ class Equivalencia(unittest.TestCase):
         nuevo, viejo = leer(WF / "p00-campana.yml"), leer(fijo("p00-campana_1.0.0.yml"))
         texto = (WF / "p00-campana.yml").read_text(encoding="utf-8").split("\nname: ", 1)[1]
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
-        d = _t591a.deshacer(copy.deepcopy(nuevo))  # T-591a-1: paridad histórica
+        d = _t591a.deshacer(_t613.deshacer_campana(copy.deepcopy(nuevo)))  # T-591a-1: paridad histórica; T-613
         j = d["jobs"]
         for nombre in ("cierre_main", "cierre_rama"):
             p = paso(j[nombre], "cerrar")

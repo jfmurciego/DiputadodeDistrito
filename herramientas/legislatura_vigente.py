@@ -2,7 +2,9 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.0 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.7.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.7.1: T-614: la 00 antigua pasa a llamarse «_P00 en retirada · 00 antigua»; TITLE_00 nuevo y los dos títulos anteriores siguen contando como en curso. El nombre nuevo contiene « · », así que `running_00` ya no parte el título: busca el prefijo. El resto, idéntico.
+ANTERIOR (1.7.0): legacy/herramientas/legislatura_vigente_v1.7.0_20261201.py
 CAMBIOS 1.7.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira. Sin él no hay relevo `continuar`: al llegar al límite
   del job, `_relay` ya no lanza nada; anota los territorios sin terminar como «FALLO_SIN_RELEVO» (salida 1) para que el
   Operador los relance con la P00 nueva. Se retira `WF_GESTOR`. El resto, idéntico.
@@ -87,8 +89,8 @@ WF_00 = "ejecucion-completa-proyecto.yml"
 
 WF_05 = "p40-publicacion.yml"
 ARTIFACT_DAYS = 12  # margen bajo los 14 días de los artefactos M06/M08 de la 00
-TITLE_00 = "P00 Campaña"
-TITLES_00 = (TITLE_00, "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
+TITLE_00 = "_P00 en retirada · 00 antigua"
+TITLES_00 = (TITLE_00, "P00 Campaña", "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
 AMBITOS = ["legislatura completa", "nacional", "autonómicas", "comunidad", "provincias", "congreso 350"]
 VARIANT = "congreso_350"
 MODES = {
@@ -322,9 +324,13 @@ def running_00() -> dict[str, str]:
     out = {}
     for status in ("queued", "in_progress", "waiting", "pending", "requested"):
         for run in list_runs(WF_00, status=status):
-            parts = str(run.get("display_title") or "").split(" · ")
-            if len(parts) >= 3 and parts[0] in TITLES_00:
-                out.setdefault(parts[1], str(run["id"]))
+            titulo = str(run.get("display_title") or "")
+            for t00 in TITLES_00:  # T-614: el título nuevo contiene « · »; se busca el prefijo
+                if titulo.startswith(t00 + " · "):
+                    parts = titulo[len(t00) + 3:].split(" · ")
+                    if len(parts) >= 2:
+                        out.setdefault(parts[0], str(run["id"]))
+                    break
     return out
 
 def motor_00(algorithm: str) -> str:
