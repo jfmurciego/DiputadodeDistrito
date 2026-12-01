@@ -8,7 +8,7 @@ MOTIVO: D-235 (ola 1 de borrado de ejecuciones antiguas, T-585) y orden del Plan
 ANTERIOR: ninguna
 
 - Naturaleza: NO es una campaña D-52. «Borrado de runs» está en «FUERA siempre» de `docs/autorizaciones/README.md`: esta ficha solo prepara la petición; el permiso es una frase del propietario específica de este borrado, en el chat del Operador, sin reintentos ni herencia.
-- Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.»
+- Frase literal del propietario (30-11, ~00:24 Europe/Madrid, 23:24Z): «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.» Aclaración del 01-12: «Un error 500 cuenta como transitorio; reintenta el borrado de la ola 1.» y «si, relanza». (Antes figuraba: PENDIENTE.) Debe ser: «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.»
 - Fecha y hora de la frase (Europe/Madrid): PENDIENTE.
 - Caducidad: 24 h desde la frase.
 - Gasto semanal: el borrado por API no consume minutos de ejecución (0 min); el Operador mide el acumulado antes de pedir la frase.
