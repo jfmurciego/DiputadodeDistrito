@@ -1,7 +1,13 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.9
+# VERSIÓN: 1.0.10
+# CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
+#   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
+#   PENDING sale skipped por cascada y el 56 tapaba la causa. Ahora el 56 solo aplica con el registro en success; si
+#   el registro falla, el paso lo dice (::error::) y sale con el veredicto de evaluar_persistencia_preparacion
+#   (REGISTRATION_FAILURE). Resto idéntico a la 1.0.9.
+# ANTERIOR (1.0.9): legacy/workflows/p10-fuentes_v1.0.9_20261201.yml
 # CAMBIOS 1.0.9: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (p11_registrar, p11_generation_pending, p12_registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
 #   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,

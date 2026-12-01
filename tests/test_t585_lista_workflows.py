@@ -38,9 +38,9 @@ SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados ele
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
 TRANSICION_RETIRADOS = {
-    "ejecucion-completa-proyecto.yml": {"nombre": "P00 Campaña", "boton": True, "pr": "PR 7b",
+    "ejecucion-completa-proyecto.yml": {"nombre": "_P00 en retirada · 00 antigua", "boton": True, "pr": "PR 7b",
                                         "que": "se funde en p00-campana.yml"},
-    "preparacion-legislatura-vigente.yml": {"nombre": "P00 Campaña — Legislatura", "boton": True, "pr": "PR 7b",
+    "preparacion-legislatura-vigente.yml": {"nombre": "_P00 en retirada · Legislatura", "boton": True, "pr": "PR 7b",
                                             "que": "se funde en p10-fuentes.yml"},
 }
 # Retirados: ya no existen en `.github/workflows/`; su última versión está en `legacy/workflows/`.
@@ -60,7 +60,7 @@ TRANSICION_CAMBIOS = {
     "p30-resultados-electorales.yml": {"boton": True, "pr": "PR 4 (D-235: quitar el botón)"},
 }
 # Pares de nombre repetido admitidos hasta que la PR indicada borre el segundo.
-NOMBRES_REPETIDOS_TRANSITORIOS = {"P00 Campaña": {"ejecucion-completa-proyecto.yml", "p00-campana.yml"}}
+NOMBRES_REPETIDOS_TRANSITORIOS = {}  # T-614: la 00 antigua ya no repite «P00 Campaña»
 
 
 def leer(f: Path):

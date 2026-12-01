@@ -2,10 +2,12 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
 FECHA: 2026-12-01
 ESTADO: candidato
+CAMBIOS 1.2.2: T-614: RUN_NAME acepta también el run-name nuevo de la 00 antigua («_P00 en retirada · 00 antigua · …»). El resto, idéntico.
+ANTERIOR (1.2.1): legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
 CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
   job, de motor (pasos «Ejecutar módulo» y «P26 rehacer M06») y de entorno (preparar imagen, dependencias, checkout) y su
   porcentaje. (2) Presupuesto de tiempo (--presupuesto-min, 14): al agotarse se guarda lo hecho con la caché y `completo`=false;
@@ -60,7 +62,7 @@ NOMBRES_PRUEBAS = (NOMBRE_PRUEBAS, "P90 Automático", "PAUT Automáticos")  # T-
 OBJETIVO_PRIMERA = 60.0
 TERMINALES = {"success", "failure", "timed_out", "startup_failure"}
 EVENTOS_NO_00 = {"pull_request", "pull_request_target", "push"}
-RUN_NAME = re.compile(r"^(?:P00 Campaña|00 Ejecución Completa del Proyecto) · (.+?) · (.+)$")
+RUN_NAME = re.compile(r"^(?:_P00 en retirada · 00 antigua|P00 Campaña|00 Ejecución Completa del Proyecto) · (.+?) · (.+)$")
 REINTENTOS = 5
 TOPE_SEMANAL_MIN = 15000  # D-46 (propietario): aviso al 70 % y al 100 %, sin corte automático
 AVISOS_PCT = (70, 100)
