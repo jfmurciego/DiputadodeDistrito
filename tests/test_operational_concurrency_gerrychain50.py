@@ -94,17 +94,7 @@ class GerryChain50WiringTests(unittest.TestCase):
         self.assertIn("then gerrychain_entrypoint=gerrychain_50", run)
         self.assertIn("then require_unique_hashes=true", run)
 
-    def test_manual_00_derives_contract_and_preserves_campaign_checks(self):
-        data = load_yaml(WF / "ejecucion-completa-proyecto.yml")
-        outputs = data["jobs"]["planificar"]["outputs"]
-        self.assertIn("gerrychain_entrypoint", outputs)
-        self.assertIn("require_unique_hashes", outputs)
-        child = data["jobs"]["generar"]["with"]
-        self.assertIn("needs.planificar.outputs.gerrychain_entrypoint", child["gerrychain_entrypoint"])
-        self.assertIn("needs.planificar.outputs.require_unique_hashes", child["require_unique_hashes"])
-        source = (WF / "ejecucion-completa-proyecto.yml").read_text()
-        self.assertIn('"gerrychain_50" if p["optimization_algorithm"] == "GerryChain 50" else ""', source)
-        self.assertIn("Contrato de estrategia incompleto en el caller", source)
+    # T-591a-3c: retirado `GerryChain50WiringTests.test_manual_00_derives_contract_and_preserves_campaign_checks` (función retirada, sin uso en 30 días: rutas GerryChain* de la 00, D-82 y D-245 4 (3)).
 
     def test_gerrychain50_failure_cannot_fall_back_to_canonical(self):
         script = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
