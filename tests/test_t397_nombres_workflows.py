@@ -29,8 +29,6 @@ class NombresWorkflows(unittest.TestCase):
         "p00-campana.yml": "P00 Campaña",  # T-379 PR 3 (diseño T-378 §9: mismo nombre que la 00 mientras convivan)
     }
     SIN_BOTON = {
-        "revisor-pr.yml": "_P90 Automático — Revisor de PR",
-        "auto-merge.yml": "_P90 Automático — Fusión automática",
         "p00-cadena.yml": "_P00 Campaña — cadena de un territorio",  # T-379 PR 3: solo workflow_call
     }
     # Pendientes de T-379 2a (#888, turno exclusivo): se pasan a SIN_BOTON después de fusionarla.
