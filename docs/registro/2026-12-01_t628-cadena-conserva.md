@@ -16,6 +16,9 @@
     territorio.
   - `herramientas/almacen_m06_r2.py` 1.2.1: `conservar` busca cada artefacto por nombre (`?name=`). Antes miraba la
     primera página de 100, y en la P00 todas las cadenas de la matriz comparten run.
+- **Poda (T-585):** con la copia de `p00-cadena` 1.4.0, `legacy/workflows/` pasaba a 226 ficheros (límite 225). Se
+  borra `ejecucion-completa-proyecto_v1.8.0_20261111.yml`: no es la última versión de la 00 y solo la citan el registro
+  y `legacy/` (sigue en la historia de git).
 - **Pruebas:**
   - `test_t573_cierre_conserva` 1.1.0: `CierreConservaP00Tests` repite sobre la cadena las siete comprobaciones de la
     00: dependencias y condición, entorno y permisos, claves, los dos bloques `run` ejecutados con `bash -eo pipefail`,
