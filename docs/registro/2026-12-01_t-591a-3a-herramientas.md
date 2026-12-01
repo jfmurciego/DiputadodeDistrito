@@ -18,9 +18,15 @@
   para leer el historial de ejecuciones. `metricas_proceso.py` mide la 00 por territorio a partir de su nombre de
   ejecución. Las campañas de la P00 nueva son por campaña, con una cadena por territorio dentro, y medirlas por
   territorio exige leer los jobs de la cadena: queda para la PR que retira la 00, que es cuando deja de haber
-  ejecuciones nuevas que medir.
+  ejecuciones nuevas que medir. `legislatura_vigente.py` (su `lanzar` despacha la 00 por territorio y lo llamaba el
+  Gestor, ya retirado) va también con la 3c, cuando desaparece `WF_00`. Allí se retira su `lanzar`, una función
+  migrada a «Comprobar y lanzar» de la P00, y se conservan `generar` y `plan`.
 - **Pruebas:** `test_t516_guion_lanzar`, con una clase `P00` nueva de 7 tests sobre una copia de la ficha de
   regeneración 2.0.1 con sha256. Cubre: plan en seco, que lanzar exige la frase, territorio fuera del alcance, ficha
   sin P00, `--plan-seco` solo con p00, valor desconocido con fallo cerrado y publicar «sí». `test_clave_eleccion`:
   «completa» es una P00 con 52 códigos y opciones válidas del botón. También pasan los tests de los generadores de
   provincias, `test_resolver_territorio`, `test_t375_p10_equivalencia` y `GovernanceHeaders`.
+  `P00Gemelos`, 13 tests: cada caso de `--workflow 00` que se rompe al quitar la 00 (16 casos en total), repetido
+  contra la P00 sobre la ficha 2.0.1. Cubre sin frase, frase que no nombra la ficha, alcance y FUERA, caducidad a
+  14 días, estados vigentes, comando e inputs, envío simulado, ficha que publica, fases (prueba, olas 1 a 3) y
+  `validar_inputs` de la P00. La 3c retira el modo 00 y sus casos.
