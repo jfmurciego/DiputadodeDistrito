@@ -2,8 +2,12 @@
 """Vigente del Congreso → elección general del 29-11-2026 (T-568, D-225 opción A).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-586, vía b): opción `--solo-filas`: escribe las 104 filas y la legislatura vigente sin exigir los
+  contratos 2026 (la parte electoral sigue sin poder prepararse hasta que existan); `--escribir` sigue fallando sin ellos.
+  T-594: `--solo-filas` marca las 52 filas del registro con `datos_oficiales: PENDIENTES`; `--escribir` (con contratos) la quita
+  en el mismo cambio (marca y contrato a la vez son un error).
+ANTERIOR: legacy/herramientas/vigente_congreso_2026_v1.0.0_20261130.py
 QUÉ HACE: reescribe las 52 filas nacNN de `configuracion/registro_electoral.yaml` y las 52 de
   `configuracion/preparacion_legislatura_vigente.yaml` (104 filas: election_id, election_date, título y fuente electoral)
   con los datos de `configuracion/elecciones_generales_2026.yaml` (BOE-A-2026-20742, con sha256), y regenera
@@ -48,8 +52,9 @@ def universo(root: Path = ROOT) -> dict[str, dict]:
     return filas
 
 
-def transformar_registro(texto: str, filas: dict[str, dict]) -> tuple[str, int]:
-    """Filas `  nacNN: {…}` del registro: election_id, election_date y año del título."""
+def transformar_registro(texto: str, filas: dict[str, dict], pendiente: bool | None = None) -> tuple[str, int]:
+    """Filas `  nacNN: {…}` del registro: election_id, election_date y año del título.
+    `pendiente` (T-594): True añade `datos_oficiales: PENDIENTES`, False la quita, None no la toca."""
     out, n = [], 0
     for linea in texto.splitlines(keepends=True):
         m = re.match(r"^  (nac\d{2}): \{", linea)
@@ -58,6 +63,10 @@ def transformar_registro(texto: str, filas: dict[str, dict]) -> tuple[str, int]:
             nueva = re.sub(r"election_id: [^,}]+", f"election_id: {f['election_id']}", linea, count=1)
             nueva = re.sub(r"election_date: '[^']*'", f"election_date: '{f['election_date']}'", nueva, count=1)
             nueva = re.sub(r"(title: Congreso de los Diputados )\d{4}", r"\g<1>" + f["election_date"][:4], nueva, count=1)
+            if pendiente is not None:
+                nueva = nueva.replace(", datos_oficiales: PENDIENTES}", "}")
+                if pendiente:
+                    nueva = re.sub(r"\}(\s*)$", r", datos_oficiales: PENDIENTES}\1", nueva, count=1)
             n += nueva != linea
             linea = nueva
         out.append(linea)
@@ -94,7 +103,7 @@ def contratos_ausentes(root: Path, filas: dict[str, dict]) -> list[str]:
                   if not re.search(rf"^  {re.escape(f['election_id'])}:", texto, re.M))
 
 
-def _cabecera_preparacion(texto: str, legacy_rel: str) -> str:
+def _cabecera_preparacion(texto: str, legacy_rel: str, solo_filas: bool = False) -> str:
     m = re.search(r"^# VERSIÓN: (\d+)\.(\d+)\.(\d+)", texto, re.M)
     if not m:
         raise VigenteError(f"{PREPARACION}: sin cabecera VERSIÓN")
@@ -105,30 +114,32 @@ def _cabecera_preparacion(texto: str, legacy_rel: str) -> str:
     texto = re.sub(
         r"^# ANTERIOR: .*$",
         f"# CAMBIOS {nueva} (T-568, D-225 opción A): las 52 provincias del Congreso pasan a la elección del 29-11-2026\n"
-        "#   (election_id, election_date y fuente electoral) con herramientas/vigente_congreso_2026.py; lo territorial no cambia.\n"
+        "#   (election_id, election_date y fuente electoral) con herramientas/vigente_congreso_2026.py"
+        + (" --solo-filas (sin contratos 2026).\n" if solo_filas else "; lo territorial no cambia.\n")
+        +
         f"# ANTERIOR: {legacy_rel}",
         texto, count=1, flags=re.M,
     )
     return texto
 
 
-def aplicar(root: Path = ROOT, *, escribir: bool = False) -> dict:
+def aplicar(root: Path = ROOT, *, escribir: bool = False, solo_filas: bool = False) -> dict:
     filas = universo(root)
-    reg, n_reg = transformar_registro((root / REGISTRO).read_text(encoding="utf-8"), filas)
+    reg, n_reg = transformar_registro((root / REGISTRO).read_text(encoding="utf-8"), filas, pendiente=not escribir)
     prep_txt = (root / PREPARACION).read_text(encoding="utf-8")
     prep, n_prep = transformar_preparacion(prep_txt, filas)
     faltan = contratos_ausentes(root, filas)
     res = {"registro": n_reg, "preparacion": n_prep, "contratos_ausentes": len(faltan), "escrito": False}
-    if not escribir or (n_reg == 0 and n_prep == 0):
+    if not (escribir or solo_filas) or (n_reg == 0 and n_prep == 0):
         return res
-    if faltan:
+    if faltan and not solo_filas:
         raise VigenteError(f"faltan {len(faltan)} contratos 2026 en {CONTRATOS} (p. ej. {faltan[0]}): genera antes con T-564")
     m = re.search(r"^# VERSIÓN: (\d+\.\d+\.\d+)", prep_txt, re.M)
     legacy_rel = f"legacy/configuracion/preparacion_legislatura_vigente_v{m.group(1) if m else 'x'}_{FECHA.replace('-', '')}.yaml"
     if n_prep:
         (root / legacy_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / PREPARACION, root / legacy_rel)
-        prep = _cabecera_preparacion(prep, legacy_rel)
+        prep = _cabecera_preparacion(prep, legacy_rel, solo_filas)
     (root / REGISTRO).write_text(reg, encoding="utf-8")
     (root / PREPARACION).write_text(prep, encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -143,10 +154,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("accion", nargs="?", default="comprobar", choices=["comprobar"])
     ap.add_argument("--escribir", action="store_true", help="aplica las 104 filas y regenera la legislatura vigente")
+    ap.add_argument("--solo-filas", action="store_true",
+                    help="aplica las 104 filas y la legislatura vigente sin exigir contratos 2026 (T-586, vía b)")
     ap.add_argument("--root-dir", type=Path, default=ROOT)
     a = ap.parse_args(argv)
+    if a.escribir and a.solo_filas:
+        ap.error("--escribir y --solo-filas son excluyentes")
     try:
-        res = aplicar(a.root_dir, escribir=a.escribir)
+        res = aplicar(a.root_dir, escribir=a.escribir, solo_filas=a.solo_filas)
     except VigenteError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 3

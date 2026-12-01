@@ -4,6 +4,10 @@
 CAMBIOS 2026-10-30: un territorio piloto (pilot_code, p. ej. Congreso Huesca) se identifica por su
 pilot_code en lugar de CODAUTO.
 ANTERIOR: legacy/herramientas/resolver_eleccion_vigente_pre_pilotos_20261030.py
+CAMBIOS 2026-11-30 (T-594): estado «datos oficiales pendientes» (`datos_oficiales: PENDIENTES` en el registro electoral
+  común). `resolve_for_preparation` lo devuelve en la fila (`datos_oficiales_pendientes`) y `errores_ruta_03` fija la regla:
+  toda elección con datos tiene ruta técnica a la 03; sin ruta solo pasa si está marcada; marca y ruta a la vez = fallo.
+ANTERIOR (T-594): legacy/herramientas/resolver_eleccion_vigente_pre_t594_20261130.py
 """
 from __future__ import annotations
 
@@ -115,6 +119,28 @@ def resolve(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|
     return resolved[0]
 
 
+DATOS_OFICIALES_PENDIENTES = "PENDIENTES"
+RUTAS_POR_DECLARACION = frozenset({"governed_override", "auto_discovered_declaration", "materialized_election_contract"})
+
+
+def datos_oficiales_pendientes(entry: dict | None) -> bool:
+    """T-594: la elección está registrada pero sus datos oficiales aún no existen."""
+    return str((entry or {}).get("datos_oficiales") or "").strip().upper() == DATOS_OFICIALES_PENDIENTES
+
+
+def errores_ruta_03(filas, contratos) -> list[tuple[str, str, str]]:
+    """Regla de la ruta técnica a la 03 (T-594). `filas`: (registry_id, election_id, resolution_mode, pendiente);
+    `contratos`: election_id con contrato o adaptador de resultados oficiales (un ensayo no cuenta). Devuelve (registry_id, election_id, motivo) por cada fallo."""
+    errores = []
+    for registry_id, election_id, mode, pendiente in filas:
+        con_ruta = election_id in contratos or mode in RUTAS_POR_DECLARACION
+        if pendiente and con_ruta:
+            errores.append((registry_id, election_id, "MARCA_PENDIENTE_CON_CONTRATO"))
+        elif not pendiente and not con_ruta:
+            errores.append((registry_id, election_id, "SIN_RUTA_A_LA_03_Y_SIN_MARCA"))
+    return errores
+
+
 def resolve_for_preparation(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|None=None)->dict:
     """Identidad electoral permite iniciar 03; no implica fuente adquirible ni paquete."""
     root=root_dir.resolve(); registry=_load_yaml(root/ELECTION_REGISTRY); selected=str(edition or _load_yaml(root/PREPARATION_CATALOG).get("default_edition") or "")
@@ -134,13 +160,16 @@ def resolve_for_preparation(territory:str,path:Path=DEFAULT,root_dir:Path=Path("
     try:
         resolved=resolve(name,path,root,selected)
         resolved["codauto"]=codauto
+        if datos_oficiales_pendientes(entry): resolved["datos_oficiales_pendientes"]=True
         return resolved
     except SystemExit as exc:
         if not (str(exc).startswith("No existe elección resoluble") or str(exc).startswith("Elección vigente incompleta")): raise
     eid=str(entry.get("election_id") or ""); edate=str(entry.get("election_date") or "")
     if not eid or not edate: raise SystemExit(f"Elección registrada incompleta: {tid}")
     date.fromisoformat(edate)
-    return {"territory_id":tid,"name":name,"codauto":codauto,"territorial_edition":selected,"election_id":eid,"election_date":edate,"declaration":"","resolution_mode":"registered_identity_pending_source"}
+    row={"territory_id":tid,"name":name,"codauto":codauto,"territorial_edition":selected,"election_id":eid,"election_date":edate,"declaration":"","resolution_mode":"registered_identity_pending_source"}
+    if datos_oficiales_pendientes(entry): row["datos_oficiales_pendientes"]=True
+    return row
 
 
 def main():

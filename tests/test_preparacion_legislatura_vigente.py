@@ -109,11 +109,12 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
             r for r in validate_matrix(ROOT)
             if str(r["election_date"]).startswith("2026-")
         ]
+        # T-586: las 52 provincias del Congreso (elección de 2026) usan su propia decisión registrada.
         self.assertEqual(
             {r["territory_id"] for r in rows},
-            {"aut01", "aut02", "aut07"},
+            {"aut01", "aut02", "aut07"} | {f"nac{i:02d}" for i in range(1, 53)},
         )
-        for row in rows:
+        for row in (r for r in rows if r["territory_id"].startswith("aut")):
             territorial = row["territorial"]
             with self.subTest(territory=row["territory_id"]):
                 self.assertEqual(territorial["population_required_year"], 2026)

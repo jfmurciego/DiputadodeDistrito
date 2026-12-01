@@ -114,9 +114,17 @@ class Congreso350Tests(unittest.TestCase):
         units = ce.load_units(ROOT)
         self.assertEqual([], ce.validate(units))
         self.assertEqual(["congreso350_soria"], [u["territory_id"] for u in ce.expand("ES-NAC-R42-20230723", units)])
-        whole = ce.expand("ES-NAC-20230723", units)
+        whole = ce.expand("ES-NAC-20261129", units)  # T-594: la vigente es 2026 (datos oficiales pendientes)
         self.assertEqual(52, len(whole))
         self.assertFalse(any(u["territory_id"].startswith(g350.PREFIX) for u in whole))
+        import tempfile
+        from tests.test_t568_vigente_2026 import raiz_2023
+        with tempfile.TemporaryDirectory() as td:  # la clave de 2023, sobre el registro de 2023 congelado
+            units_2023 = ce.load_units(raiz_2023(Path(td)))
+            self.assertEqual([], ce.validate(units_2023))
+            whole_2023 = ce.expand("ES-NAC-20230723", units_2023)
+        self.assertEqual(52, len(whole_2023))
+        self.assertFalse(any(u["territory_id"].startswith(g350.PREFIX) for u in whole_2023))
 
     def test_gestor_scope_and_no_publication(self):
         cfg = lv.build_config(ROOT)

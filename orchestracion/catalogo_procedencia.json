@@ -63,7 +63,7 @@
   "territorios": 142,
   "productos": 674,
   "errores": 0,
-  "avisos": 16
+  "avisos": 120
  },
  "territorios": {
   "andalucia": {
@@ -3258,10 +3258,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac01/evidencia/fuentes_electorales/2025/a61086175809b61e150dc58213a24f77ebac68fdb3eb7dbcfc2247f6392dd820/43755542238/receipt.json",
-    "identity_sha256": "a61086175809b61e150dc58213a24f77ebac68fdb3eb7dbcfc2247f6392dd820"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -3376,10 +3373,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac02/evidencia/fuentes_electorales/2025/c73c24052e0e1149af295de2094e74c2fdb5df9bb8616f66ca05fc0e23dfd919/43758786834/receipt.json",
-    "identity_sha256": "c73c24052e0e1149af295de2094e74c2fdb5df9bb8616f66ca05fc0e23dfd919"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -3534,10 +3528,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac03/evidencia/fuentes_electorales/2025/1eb0bf1d1d36cd709caf394dae5eb0f3c9c4601ee09eebef45f0dae2f8a07054/43759649986/receipt.json",
-    "identity_sha256": "1eb0bf1d1d36cd709caf394dae5eb0f3c9c4601ee09eebef45f0dae2f8a07054"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -3652,10 +3643,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac04/evidencia/fuentes_electorales/2025/c5ca65c956df41d3a99bdd1f83e3e28c6b53b747ba08e8942b18af4613e78618/43760261427/receipt.json",
-    "identity_sha256": "c5ca65c956df41d3a99bdd1f83e3e28c6b53b747ba08e8942b18af4613e78618"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -3810,10 +3798,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac33/evidencia/fuentes_electorales/2025/12065241d588a6dce4413dad42e938ea490af251b0ee5cab2caaf6fa59718f57/43787218146/receipt.json",
-    "identity_sha256": "12065241d588a6dce4413dad42e938ea490af251b0ee5cab2caaf6fa59718f57"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -3924,10 +3909,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac05/evidencia/fuentes_electorales/2025/b7950ca73bcda65226b0228e131253ca46fd6ce1d787543dc667aa3b3d4e661e/43760414965/receipt.json",
-    "identity_sha256": "b7950ca73bcda65226b0228e131253ca46fd6ce1d787543dc667aa3b3d4e661e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4038,10 +4020,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac06/evidencia/fuentes_electorales/2025/af599ce33941c80ea1ff825b97bb6b377498b85b11cb42b15310efbe1337cd28/43760905297/receipt.json",
-    "identity_sha256": "af599ce33941c80ea1ff825b97bb6b377498b85b11cb42b15310efbe1337cd28"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4196,10 +4175,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac07/evidencia/fuentes_electorales/2025/dd01db5e7936cb92ee13ab263cff8121d5b00dea1e2571db00c72dc4586e7fbf/43762915906/receipt.json",
-    "identity_sha256": "dd01db5e7936cb92ee13ab263cff8121d5b00dea1e2571db00c72dc4586e7fbf"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4310,10 +4286,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac08/evidencia/fuentes_electorales/2025/c7a6d16a79157e465f13c90dec568f48cd993675c3332811dca89e38caed1951/43763288591/receipt.json",
-    "identity_sha256": "c7a6d16a79157e465f13c90dec568f48cd993675c3332811dca89e38caed1951"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4428,10 +4401,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac09/evidencia/fuentes_electorales/2025/2a1370921ccf64b06b6a30ae5ff11b44e6a4c1cfd0b5c92623cd7102a07dc9fc/43763027383/receipt.json",
-    "identity_sha256": "2a1370921ccf64b06b6a30ae5ff11b44e6a4c1cfd0b5c92623cd7102a07dc9fc"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4542,10 +4512,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac10/evidencia/fuentes_electorales/2025/d865a615c8616c203cd9f48ac172cc0c43d45e6be0c87fb345cf76d157682e03/43766904886/receipt.json",
-    "identity_sha256": "d865a615c8616c203cd9f48ac172cc0c43d45e6be0c87fb345cf76d157682e03"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4656,10 +4623,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac11/evidencia/fuentes_electorales/2025/e3b25e21c4f656681272f211ef0a6a97550fdb153ed304bbcc5990cbc9e27820/43767163695/receipt.json",
-    "identity_sha256": "e3b25e21c4f656681272f211ef0a6a97550fdb153ed304bbcc5990cbc9e27820"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4770,10 +4734,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac39/evidencia/fuentes_electorales/2025/1220d0dd61600eee1ea5b62e00e6857f540c67ee25a3b87b1a84fe3e980b89c3/43792257015/receipt.json",
-    "identity_sha256": "1220d0dd61600eee1ea5b62e00e6857f540c67ee25a3b87b1a84fe3e980b89c3"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4884,10 +4845,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac12/evidencia/fuentes_electorales/2025/632c05e68c8feec8f0debc0e43d3a4ad22964361fc5bf9c53db978638dcefba7/43767386714/receipt.json",
-    "identity_sha256": "632c05e68c8feec8f0debc0e43d3a4ad22964361fc5bf9c53db978638dcefba7"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -4998,10 +4956,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac51/evidencia/fuentes_electorales/2025/9df08c39103e2018f468661970b881e4b8496e85ea2de8ad575b56beda795275/43803649105/receipt.json",
-    "identity_sha256": "9df08c39103e2018f468661970b881e4b8496e85ea2de8ad575b56beda795275"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5112,10 +5067,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac13/evidencia/fuentes_electorales/2025/85640247b614d759459f8c0a27f89df6281e16a2606015b3e31412a6126fbbaa/43768375236/receipt.json",
-    "identity_sha256": "85640247b614d759459f8c0a27f89df6281e16a2606015b3e31412a6126fbbaa"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5226,10 +5178,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac14/evidencia/fuentes_electorales/2025/0b11c2caeeafc22aae123d708c756018214e0dfdbcf7f2c506c3bf115d5412af/43770603381/receipt.json",
-    "identity_sha256": "0b11c2caeeafc22aae123d708c756018214e0dfdbcf7f2c506c3bf115d5412af"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5340,10 +5289,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac16/evidencia/fuentes_electorales/2025/1586e3ed6de7c219f7c86a8e0fe29444a7989e035734e720f734cdd3068ace1a/43773668077/receipt.json",
-    "identity_sha256": "1586e3ed6de7c219f7c86a8e0fe29444a7989e035734e720f734cdd3068ace1a"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5454,10 +5400,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac17/evidencia/fuentes_electorales/2025/6ef800b1e09a2deb6c6a2b381ad210bd8a1a06f980875e2eb123eb26481f5032/43774376431/receipt.json",
-    "identity_sha256": "6ef800b1e09a2deb6c6a2b381ad210bd8a1a06f980875e2eb123eb26481f5032"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5568,10 +5511,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac18/evidencia/fuentes_electorales/2025/67599b305db32b0b5d51634b9c89b291d663ebf39275e7a6b685324062914832/43773790277/receipt.json",
-    "identity_sha256": "67599b305db32b0b5d51634b9c89b291d663ebf39275e7a6b685324062914832"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5682,10 +5622,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac19/evidencia/fuentes_electorales/2025/bddab13162c79867f009012dfa5563810903fbb2b579f7cfc0cf826933697011/43775071856/receipt.json",
-    "identity_sha256": "bddab13162c79867f009012dfa5563810903fbb2b579f7cfc0cf826933697011"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5796,10 +5733,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac20/evidencia/fuentes_electorales/2025/75bc9fbf954c02ac63fbcdacd55b30fe59843207f0838bdeac1202fef75f3da8/43774874633/receipt.json",
-    "identity_sha256": "75bc9fbf954c02ac63fbcdacd55b30fe59843207f0838bdeac1202fef75f3da8"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -5910,10 +5844,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac21/evidencia/fuentes_electorales/2025/271cdae4137f483244f5205f913be63beec479050e43068c38223086d7801379/43777250972/receipt.json",
-    "identity_sha256": "271cdae4137f483244f5205f913be63beec479050e43068c38223086d7801379"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6024,10 +5955,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac22/evidencia/fuentes_electorales/2025/8b2dd87a5166fbc446d2e7c3e9f801e8bcc19200c58f4c869216c31fcb31cf4c/43782799386/receipt.json",
-    "identity_sha256": "8b2dd87a5166fbc446d2e7c3e9f801e8bcc19200c58f4c869216c31fcb31cf4c"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6182,10 +6110,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac23/evidencia/fuentes_electorales/2025/f89dd862c1f449b88c288da4866c036314facf3aa02751155576d8e0c8150fe2/43775715761/receipt.json",
-    "identity_sha256": "f89dd862c1f449b88c288da4866c036314facf3aa02751155576d8e0c8150fe2"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6296,10 +6221,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac15/evidencia/fuentes_electorales/2025/54c9689795fe14c5a265c6dfc9693179b83a30fb8002fef1a867705a288252d8/43773285061/receipt.json",
-    "identity_sha256": "54c9689795fe14c5a265c6dfc9693179b83a30fb8002fef1a867705a288252d8"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6410,10 +6332,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac26/evidencia/fuentes_electorales/2025/882e6aec1865bcfc26d75d40bbeaba6845406f6502b1c676132522bb112187ff/43783635174/receipt.json",
-    "identity_sha256": "882e6aec1865bcfc26d75d40bbeaba6845406f6502b1c676132522bb112187ff"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6568,10 +6487,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac35/evidencia/fuentes_electorales/2025/ae893f50cd635a573b97c4eda7e85516dbdb08047e5525aea59d600ea8d79735/43789888372/receipt.json",
-    "identity_sha256": "ae893f50cd635a573b97c4eda7e85516dbdb08047e5525aea59d600ea8d79735"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6682,10 +6598,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac24/evidencia/fuentes_electorales/2025/d2d42bfd77778909b5b286686bb07bc27be88d771acb66f1afadfb72bce53822/43776267834/receipt.json",
-    "identity_sha256": "d2d42bfd77778909b5b286686bb07bc27be88d771acb66f1afadfb72bce53822"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6840,10 +6753,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac25/evidencia/fuentes_electorales/2025/f1c1c7f89ba4029c68559c9b6187bbe0b78265a16f5a9926b3e361bc6f01b3b0/43783404892/receipt.json",
-    "identity_sha256": "f1c1c7f89ba4029c68559c9b6187bbe0b78265a16f5a9926b3e361bc6f01b3b0"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -6954,10 +6864,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac27/evidencia/fuentes_electorales/2025/a5a9ad41f83ad012a1bf135eb551eeaefb1bcf34340c3b8e310655b73a9aed05/43783695976/receipt.json",
-    "identity_sha256": "a5a9ad41f83ad012a1bf135eb551eeaefb1bcf34340c3b8e310655b73a9aed05"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7112,10 +7019,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac28/evidencia/fuentes_electorales/2025/e5e6e69181242d514d338bbef9211e1a53f832ab4a57aec93679e1550fa6f03d/43784802147/receipt.json",
-    "identity_sha256": "e5e6e69181242d514d338bbef9211e1a53f832ab4a57aec93679e1550fa6f03d"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7226,10 +7130,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac29/evidencia/fuentes_electorales/2025/584c0498cea61c4fa32de1fbb12fc74e197c365ed022ed37646fdd0699a76699/43785974922/receipt.json",
-    "identity_sha256": "584c0498cea61c4fa32de1fbb12fc74e197c365ed022ed37646fdd0699a76699"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7344,10 +7245,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac52/evidencia/fuentes_electorales/2025/e029ddf09014079c4e19fba6464b86818daed997b872ffba2d2e3ef132ad061d/43807081485/receipt.json",
-    "identity_sha256": "e029ddf09014079c4e19fba6464b86818daed997b872ffba2d2e3ef132ad061d"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7458,10 +7356,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac30/evidencia/fuentes_electorales/2025/e9618ee215dc49f8039d3d851764bcbc6aee2e0c3b09a5920595bc549463e8ca/43785079571/receipt.json",
-    "identity_sha256": "e9618ee215dc49f8039d3d851764bcbc6aee2e0c3b09a5920595bc549463e8ca"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7572,10 +7467,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac31/evidencia/fuentes_electorales/2025/ed7c6da72b8161cfdfac25753c324d69ea539e43f2912343522f700d3ac644f4/43786026113/receipt.json",
-    "identity_sha256": "ed7c6da72b8161cfdfac25753c324d69ea539e43f2912343522f700d3ac644f4"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7686,10 +7578,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac32/evidencia/fuentes_electorales/2025/d319dfd731c261aaaea7d10be050a436565c196e8e65ef085ae5ef00ac8bf46a/43787701213/receipt.json",
-    "identity_sha256": "d319dfd731c261aaaea7d10be050a436565c196e8e65ef085ae5ef00ac8bf46a"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7800,10 +7689,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac34/evidencia/fuentes_electorales/2025/11f27047bf3862069ace0add31a31a1441db9da51616dca538e24ade9e077b7b/43789111330/receipt.json",
-    "identity_sha256": "11f27047bf3862069ace0add31a31a1441db9da51616dca538e24ade9e077b7b"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -7914,10 +7800,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac36/evidencia/fuentes_electorales/2025/9b3c1a021ef35abb95bcbdf8015bd71114ebc44839a6b2814ecd2da6fcb647ce/43789268552/receipt.json",
-    "identity_sha256": "9b3c1a021ef35abb95bcbdf8015bd71114ebc44839a6b2814ecd2da6fcb647ce"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8028,10 +7911,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac37/evidencia/fuentes_electorales/2025/4055100be146f5310f9aa30193ee18b7cb9dc8e2f173f0a2aa4ac25f8620593e/43791594547/receipt.json",
-    "identity_sha256": "4055100be146f5310f9aa30193ee18b7cb9dc8e2f173f0a2aa4ac25f8620593e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8142,10 +8022,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac38/evidencia/fuentes_electorales/2025/cf71aa03a36e70d8d558ca78d1618cf358ddd5c286fcd938bef7d6ca96a366ba/43791763543/receipt.json",
-    "identity_sha256": "cf71aa03a36e70d8d558ca78d1618cf358ddd5c286fcd938bef7d6ca96a366ba"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8296,10 +8173,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac40/evidencia/fuentes_electorales/2025/cca0636279d7a5287aabc4a354acb3b19b8fb78586bf596616d4f80e7a40abc2/43792544180/receipt.json",
-    "identity_sha256": "cca0636279d7a5287aabc4a354acb3b19b8fb78586bf596616d4f80e7a40abc2"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8410,10 +8284,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac41/evidencia/fuentes_electorales/2025/64c05ecba329441bbe61a7e01cf6c712943108b047049d3dbc5e8e3ff531448c/43792684136/receipt.json",
-    "identity_sha256": "64c05ecba329441bbe61a7e01cf6c712943108b047049d3dbc5e8e3ff531448c"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8524,10 +8395,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac42/evidencia/fuentes_electorales/2025/4c8a3d3f63f334f96904b61ca27ce2cfc242950408f39b1a944289ddd090551e/43793509791/receipt.json",
-    "identity_sha256": "4c8a3d3f63f334f96904b61ca27ce2cfc242950408f39b1a944289ddd090551e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8638,10 +8506,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac43/evidencia/fuentes_electorales/2025/c9f4faa278fc0c72569ce162b348207343aa531ab7943c6f6d6520ff1dd25803/43793598889/receipt.json",
-    "identity_sha256": "c9f4faa278fc0c72569ce162b348207343aa531ab7943c6f6d6520ff1dd25803"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8796,10 +8661,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac44/evidencia/fuentes_electorales/2025/d73793faaa730cd59cb3d9ecb51d88726ba9947f1b940e6c0099582aaa6290da/43795184293/receipt.json",
-    "identity_sha256": "d73793faaa730cd59cb3d9ecb51d88726ba9947f1b940e6c0099582aaa6290da"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -8910,10 +8772,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac45/evidencia/fuentes_electorales/2025/cd1abdeffaa7217b10700bf2da8aeac6d8f831b8a21755071d9577dfc592d9f6/43795839159/receipt.json",
-    "identity_sha256": "cd1abdeffaa7217b10700bf2da8aeac6d8f831b8a21755071d9577dfc592d9f6"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -9024,10 +8883,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac46/evidencia/fuentes_electorales/2025/105293e35302298b5175edf1a4496865443147508450a71bb20ab5b5c250adad/43797748793/receipt.json",
-    "identity_sha256": "105293e35302298b5175edf1a4496865443147508450a71bb20ab5b5c250adad"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -9182,10 +9038,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac47/evidencia/fuentes_electorales/2025/8bc8298db2374c99becfa5a992c51dd2ed561fa278f671a75e5c6ce6e48b4963/43797038928/receipt.json",
-    "identity_sha256": "8bc8298db2374c99becfa5a992c51dd2ed561fa278f671a75e5c6ce6e48b4963"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -9296,10 +9149,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac48/evidencia/fuentes_electorales/2025/cb388490e744da9c93e1dd23b2449af9f0787e49a69b56c0045795bcecbe61f0/43804368437/receipt.json",
-    "identity_sha256": "cb388490e744da9c93e1dd23b2449af9f0787e49a69b56c0045795bcecbe61f0"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -9410,10 +9260,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac49/evidencia/fuentes_electorales/2025/f2936e2f84a23d072cdd6b44da14c4a2b4d3ec2d286e4e17b856c4c245abadc4/43803801738/receipt.json",
-    "identity_sha256": "f2936e2f84a23d072cdd6b44da14c4a2b4d3ec2d286e4e17b856c4c245abadc4"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -9524,10 +9371,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac50/evidencia/fuentes_electorales/2025/53af8c697db509d54b1174e16c52243c7c87c48af54503d4fa1a854871770b64/43803940094/receipt.json",
-    "identity_sha256": "53af8c697db509d54b1174e16c52243c7c87c48af54503d4fa1a854871770b64"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -10497,10 +10341,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac01/evidencia/fuentes_electorales/2025/a61086175809b61e150dc58213a24f77ebac68fdb3eb7dbcfc2247f6392dd820/43755542238/receipt.json",
-    "identity_sha256": "a61086175809b61e150dc58213a24f77ebac68fdb3eb7dbcfc2247f6392dd820"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -10603,10 +10444,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac02/evidencia/fuentes_electorales/2025/c73c24052e0e1149af295de2094e74c2fdb5df9bb8616f66ca05fc0e23dfd919/43758786834/receipt.json",
-    "identity_sha256": "c73c24052e0e1149af295de2094e74c2fdb5df9bb8616f66ca05fc0e23dfd919"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -10709,10 +10547,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac03/evidencia/fuentes_electorales/2025/1eb0bf1d1d36cd709caf394dae5eb0f3c9c4601ee09eebef45f0dae2f8a07054/43759649986/receipt.json",
-    "identity_sha256": "1eb0bf1d1d36cd709caf394dae5eb0f3c9c4601ee09eebef45f0dae2f8a07054"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -10815,10 +10650,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac04/evidencia/fuentes_electorales/2025/c5ca65c956df41d3a99bdd1f83e3e28c6b53b747ba08e8942b18af4613e78618/43760261427/receipt.json",
-    "identity_sha256": "c5ca65c956df41d3a99bdd1f83e3e28c6b53b747ba08e8942b18af4613e78618"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -10921,10 +10753,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac05/evidencia/fuentes_electorales/2025/b7950ca73bcda65226b0228e131253ca46fd6ce1d787543dc667aa3b3d4e661e/43760414965/receipt.json",
-    "identity_sha256": "b7950ca73bcda65226b0228e131253ca46fd6ce1d787543dc667aa3b3d4e661e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11027,10 +10856,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac06/evidencia/fuentes_electorales/2025/af599ce33941c80ea1ff825b97bb6b377498b85b11cb42b15310efbe1337cd28/43760905297/receipt.json",
-    "identity_sha256": "af599ce33941c80ea1ff825b97bb6b377498b85b11cb42b15310efbe1337cd28"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11133,10 +10959,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac07/evidencia/fuentes_electorales/2025/dd01db5e7936cb92ee13ab263cff8121d5b00dea1e2571db00c72dc4586e7fbf/43762915906/receipt.json",
-    "identity_sha256": "dd01db5e7936cb92ee13ab263cff8121d5b00dea1e2571db00c72dc4586e7fbf"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11239,10 +11062,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac08/evidencia/fuentes_electorales/2025/c7a6d16a79157e465f13c90dec568f48cd993675c3332811dca89e38caed1951/43763288591/receipt.json",
-    "identity_sha256": "c7a6d16a79157e465f13c90dec568f48cd993675c3332811dca89e38caed1951"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11345,10 +11165,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac09/evidencia/fuentes_electorales/2025/2a1370921ccf64b06b6a30ae5ff11b44e6a4c1cfd0b5c92623cd7102a07dc9fc/43763027383/receipt.json",
-    "identity_sha256": "2a1370921ccf64b06b6a30ae5ff11b44e6a4c1cfd0b5c92623cd7102a07dc9fc"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11451,10 +11268,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac10/evidencia/fuentes_electorales/2025/d865a615c8616c203cd9f48ac172cc0c43d45e6be0c87fb345cf76d157682e03/43766904886/receipt.json",
-    "identity_sha256": "d865a615c8616c203cd9f48ac172cc0c43d45e6be0c87fb345cf76d157682e03"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11557,10 +11371,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac11/evidencia/fuentes_electorales/2025/e3b25e21c4f656681272f211ef0a6a97550fdb153ed304bbcc5990cbc9e27820/43767163695/receipt.json",
-    "identity_sha256": "e3b25e21c4f656681272f211ef0a6a97550fdb153ed304bbcc5990cbc9e27820"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11663,10 +11474,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac12/evidencia/fuentes_electorales/2025/632c05e68c8feec8f0debc0e43d3a4ad22964361fc5bf9c53db978638dcefba7/43767386714/receipt.json",
-    "identity_sha256": "632c05e68c8feec8f0debc0e43d3a4ad22964361fc5bf9c53db978638dcefba7"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11769,10 +11577,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac13/evidencia/fuentes_electorales/2025/85640247b614d759459f8c0a27f89df6281e16a2606015b3e31412a6126fbbaa/43768375236/receipt.json",
-    "identity_sha256": "85640247b614d759459f8c0a27f89df6281e16a2606015b3e31412a6126fbbaa"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11875,10 +11680,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac14/evidencia/fuentes_electorales/2025/0b11c2caeeafc22aae123d708c756018214e0dfdbcf7f2c506c3bf115d5412af/43770603381/receipt.json",
-    "identity_sha256": "0b11c2caeeafc22aae123d708c756018214e0dfdbcf7f2c506c3bf115d5412af"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -11981,10 +11783,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac15/evidencia/fuentes_electorales/2025/54c9689795fe14c5a265c6dfc9693179b83a30fb8002fef1a867705a288252d8/43773285061/receipt.json",
-    "identity_sha256": "54c9689795fe14c5a265c6dfc9693179b83a30fb8002fef1a867705a288252d8"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12087,10 +11886,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac16/evidencia/fuentes_electorales/2025/1586e3ed6de7c219f7c86a8e0fe29444a7989e035734e720f734cdd3068ace1a/43773668077/receipt.json",
-    "identity_sha256": "1586e3ed6de7c219f7c86a8e0fe29444a7989e035734e720f734cdd3068ace1a"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12193,10 +11989,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac17/evidencia/fuentes_electorales/2025/6ef800b1e09a2deb6c6a2b381ad210bd8a1a06f980875e2eb123eb26481f5032/43774376431/receipt.json",
-    "identity_sha256": "6ef800b1e09a2deb6c6a2b381ad210bd8a1a06f980875e2eb123eb26481f5032"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12299,10 +12092,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac18/evidencia/fuentes_electorales/2025/67599b305db32b0b5d51634b9c89b291d663ebf39275e7a6b685324062914832/43773790277/receipt.json",
-    "identity_sha256": "67599b305db32b0b5d51634b9c89b291d663ebf39275e7a6b685324062914832"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12405,10 +12195,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac19/evidencia/fuentes_electorales/2025/bddab13162c79867f009012dfa5563810903fbb2b579f7cfc0cf826933697011/43775071856/receipt.json",
-    "identity_sha256": "bddab13162c79867f009012dfa5563810903fbb2b579f7cfc0cf826933697011"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12511,10 +12298,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac20/evidencia/fuentes_electorales/2025/75bc9fbf954c02ac63fbcdacd55b30fe59843207f0838bdeac1202fef75f3da8/43774874633/receipt.json",
-    "identity_sha256": "75bc9fbf954c02ac63fbcdacd55b30fe59843207f0838bdeac1202fef75f3da8"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12617,10 +12401,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac21/evidencia/fuentes_electorales/2025/271cdae4137f483244f5205f913be63beec479050e43068c38223086d7801379/43777250972/receipt.json",
-    "identity_sha256": "271cdae4137f483244f5205f913be63beec479050e43068c38223086d7801379"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12723,10 +12504,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac22/evidencia/fuentes_electorales/2025/8b2dd87a5166fbc446d2e7c3e9f801e8bcc19200c58f4c869216c31fcb31cf4c/43782799386/receipt.json",
-    "identity_sha256": "8b2dd87a5166fbc446d2e7c3e9f801e8bcc19200c58f4c869216c31fcb31cf4c"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12829,10 +12607,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac23/evidencia/fuentes_electorales/2025/f89dd862c1f449b88c288da4866c036314facf3aa02751155576d8e0c8150fe2/43775715761/receipt.json",
-    "identity_sha256": "f89dd862c1f449b88c288da4866c036314facf3aa02751155576d8e0c8150fe2"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -12935,10 +12710,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac24/evidencia/fuentes_electorales/2025/d2d42bfd77778909b5b286686bb07bc27be88d771acb66f1afadfb72bce53822/43776267834/receipt.json",
-    "identity_sha256": "d2d42bfd77778909b5b286686bb07bc27be88d771acb66f1afadfb72bce53822"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13041,10 +12813,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac25/evidencia/fuentes_electorales/2025/f1c1c7f89ba4029c68559c9b6187bbe0b78265a16f5a9926b3e361bc6f01b3b0/43783404892/receipt.json",
-    "identity_sha256": "f1c1c7f89ba4029c68559c9b6187bbe0b78265a16f5a9926b3e361bc6f01b3b0"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13147,10 +12916,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac26/evidencia/fuentes_electorales/2025/882e6aec1865bcfc26d75d40bbeaba6845406f6502b1c676132522bb112187ff/43783635174/receipt.json",
-    "identity_sha256": "882e6aec1865bcfc26d75d40bbeaba6845406f6502b1c676132522bb112187ff"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13253,10 +13019,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac27/evidencia/fuentes_electorales/2025/a5a9ad41f83ad012a1bf135eb551eeaefb1bcf34340c3b8e310655b73a9aed05/43783695976/receipt.json",
-    "identity_sha256": "a5a9ad41f83ad012a1bf135eb551eeaefb1bcf34340c3b8e310655b73a9aed05"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13359,10 +13122,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac28/evidencia/fuentes_electorales/2025/e5e6e69181242d514d338bbef9211e1a53f832ab4a57aec93679e1550fa6f03d/43784802147/receipt.json",
-    "identity_sha256": "e5e6e69181242d514d338bbef9211e1a53f832ab4a57aec93679e1550fa6f03d"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13465,10 +13225,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac29/evidencia/fuentes_electorales/2025/584c0498cea61c4fa32de1fbb12fc74e197c365ed022ed37646fdd0699a76699/43785974922/receipt.json",
-    "identity_sha256": "584c0498cea61c4fa32de1fbb12fc74e197c365ed022ed37646fdd0699a76699"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13571,10 +13328,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac30/evidencia/fuentes_electorales/2025/e9618ee215dc49f8039d3d851764bcbc6aee2e0c3b09a5920595bc549463e8ca/43785079571/receipt.json",
-    "identity_sha256": "e9618ee215dc49f8039d3d851764bcbc6aee2e0c3b09a5920595bc549463e8ca"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13677,10 +13431,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac31/evidencia/fuentes_electorales/2025/ed7c6da72b8161cfdfac25753c324d69ea539e43f2912343522f700d3ac644f4/43786026113/receipt.json",
-    "identity_sha256": "ed7c6da72b8161cfdfac25753c324d69ea539e43f2912343522f700d3ac644f4"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13783,10 +13534,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac32/evidencia/fuentes_electorales/2025/d319dfd731c261aaaea7d10be050a436565c196e8e65ef085ae5ef00ac8bf46a/43787701213/receipt.json",
-    "identity_sha256": "d319dfd731c261aaaea7d10be050a436565c196e8e65ef085ae5ef00ac8bf46a"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13889,10 +13637,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac33/evidencia/fuentes_electorales/2025/12065241d588a6dce4413dad42e938ea490af251b0ee5cab2caaf6fa59718f57/43787218146/receipt.json",
-    "identity_sha256": "12065241d588a6dce4413dad42e938ea490af251b0ee5cab2caaf6fa59718f57"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -13995,10 +13740,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac34/evidencia/fuentes_electorales/2025/11f27047bf3862069ace0add31a31a1441db9da51616dca538e24ade9e077b7b/43789111330/receipt.json",
-    "identity_sha256": "11f27047bf3862069ace0add31a31a1441db9da51616dca538e24ade9e077b7b"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14101,10 +13843,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac35/evidencia/fuentes_electorales/2025/ae893f50cd635a573b97c4eda7e85516dbdb08047e5525aea59d600ea8d79735/43789888372/receipt.json",
-    "identity_sha256": "ae893f50cd635a573b97c4eda7e85516dbdb08047e5525aea59d600ea8d79735"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14207,10 +13946,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac36/evidencia/fuentes_electorales/2025/9b3c1a021ef35abb95bcbdf8015bd71114ebc44839a6b2814ecd2da6fcb647ce/43789268552/receipt.json",
-    "identity_sha256": "9b3c1a021ef35abb95bcbdf8015bd71114ebc44839a6b2814ecd2da6fcb647ce"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14313,10 +14049,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac37/evidencia/fuentes_electorales/2025/4055100be146f5310f9aa30193ee18b7cb9dc8e2f173f0a2aa4ac25f8620593e/43791594547/receipt.json",
-    "identity_sha256": "4055100be146f5310f9aa30193ee18b7cb9dc8e2f173f0a2aa4ac25f8620593e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14419,10 +14152,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac38/evidencia/fuentes_electorales/2025/cf71aa03a36e70d8d558ca78d1618cf358ddd5c286fcd938bef7d6ca96a366ba/43791763543/receipt.json",
-    "identity_sha256": "cf71aa03a36e70d8d558ca78d1618cf358ddd5c286fcd938bef7d6ca96a366ba"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14525,10 +14255,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac39/evidencia/fuentes_electorales/2025/1220d0dd61600eee1ea5b62e00e6857f540c67ee25a3b87b1a84fe3e980b89c3/43792257015/receipt.json",
-    "identity_sha256": "1220d0dd61600eee1ea5b62e00e6857f540c67ee25a3b87b1a84fe3e980b89c3"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14631,10 +14358,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac40/evidencia/fuentes_electorales/2025/cca0636279d7a5287aabc4a354acb3b19b8fb78586bf596616d4f80e7a40abc2/43792544180/receipt.json",
-    "identity_sha256": "cca0636279d7a5287aabc4a354acb3b19b8fb78586bf596616d4f80e7a40abc2"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14737,10 +14461,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac41/evidencia/fuentes_electorales/2025/64c05ecba329441bbe61a7e01cf6c712943108b047049d3dbc5e8e3ff531448c/43792684136/receipt.json",
-    "identity_sha256": "64c05ecba329441bbe61a7e01cf6c712943108b047049d3dbc5e8e3ff531448c"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14843,10 +14564,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac42/evidencia/fuentes_electorales/2025/4c8a3d3f63f334f96904b61ca27ce2cfc242950408f39b1a944289ddd090551e/43793509791/receipt.json",
-    "identity_sha256": "4c8a3d3f63f334f96904b61ca27ce2cfc242950408f39b1a944289ddd090551e"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -14949,10 +14667,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac43/evidencia/fuentes_electorales/2025/c9f4faa278fc0c72569ce162b348207343aa531ab7943c6f6d6520ff1dd25803/43793598889/receipt.json",
-    "identity_sha256": "c9f4faa278fc0c72569ce162b348207343aa531ab7943c6f6d6520ff1dd25803"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15055,10 +14770,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac44/evidencia/fuentes_electorales/2025/d73793faaa730cd59cb3d9ecb51d88726ba9947f1b940e6c0099582aaa6290da/43795184293/receipt.json",
-    "identity_sha256": "d73793faaa730cd59cb3d9ecb51d88726ba9947f1b940e6c0099582aaa6290da"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15161,10 +14873,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac45/evidencia/fuentes_electorales/2025/cd1abdeffaa7217b10700bf2da8aeac6d8f831b8a21755071d9577dfc592d9f6/43795839159/receipt.json",
-    "identity_sha256": "cd1abdeffaa7217b10700bf2da8aeac6d8f831b8a21755071d9577dfc592d9f6"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15267,10 +14976,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac46/evidencia/fuentes_electorales/2025/105293e35302298b5175edf1a4496865443147508450a71bb20ab5b5c250adad/43797748793/receipt.json",
-    "identity_sha256": "105293e35302298b5175edf1a4496865443147508450a71bb20ab5b5c250adad"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15373,10 +15079,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac47/evidencia/fuentes_electorales/2025/8bc8298db2374c99becfa5a992c51dd2ed561fa278f671a75e5c6ce6e48b4963/43797038928/receipt.json",
-    "identity_sha256": "8bc8298db2374c99becfa5a992c51dd2ed561fa278f671a75e5c6ce6e48b4963"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15479,10 +15182,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac48/evidencia/fuentes_electorales/2025/cb388490e744da9c93e1dd23b2449af9f0787e49a69b56c0045795bcecbe61f0/43804368437/receipt.json",
-    "identity_sha256": "cb388490e744da9c93e1dd23b2449af9f0787e49a69b56c0045795bcecbe61f0"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15585,10 +15285,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac49/evidencia/fuentes_electorales/2025/f2936e2f84a23d072cdd6b44da14c4a2b4d3ec2d286e4e17b856c4c245abadc4/43803801738/receipt.json",
-    "identity_sha256": "f2936e2f84a23d072cdd6b44da14c4a2b4d3ec2d286e4e17b856c4c245abadc4"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15691,10 +15388,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac50/evidencia/fuentes_electorales/2025/53af8c697db509d54b1174e16c52243c7c87c48af54503d4fa1a854871770b64/43803940094/receipt.json",
-    "identity_sha256": "53af8c697db509d54b1174e16c52243c7c87c48af54503d4fa1a854871770b64"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15797,10 +15491,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac51/evidencia/fuentes_electorales/2025/9df08c39103e2018f468661970b881e4b8496e85ea2de8ad575b56beda795275/43803649105/receipt.json",
-    "identity_sha256": "9df08c39103e2018f468661970b881e4b8496e85ea2de8ad575b56beda795275"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -15903,10 +15594,7 @@
     "population_year": 2023,
     "section_year": 2023
    },
-   "fuente_electoral": {
-    "receipt_path": "territorios/nac52/evidencia/fuentes_electorales/2025/e029ddf09014079c4e19fba6464b86818daed997b872ffba2d2e3ef132ad061d/43807081485/receipt.json",
-    "identity_sha256": "e029ddf09014079c4e19fba6464b86818daed997b872ffba2d2e3ef132ad061d"
-   },
+   "fuente_electoral": null,
    "doi": null,
    "productos": [
     {
@@ -16598,6 +16286,734 @@
    "producto": "r2",
    "codigo": "R2_SIN_PRODUCTO",
    "detalle": "congreso350_valladolid/42613899978/ddd-minimo-42613899978-M08.zip"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_alava",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_albacete",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_alicante",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_almeria",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_asturias",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_avila",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_badajoz",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_baleares",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_barcelona",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_burgos",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_caceres",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_cadiz",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_cantabria",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_castellon",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_ceuta",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_ciudad_real",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_cordoba",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_cuenca",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_gerona",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_granada",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_guadalajara",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_guipuzcoa",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_huelva",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_huesca",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_jaen",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_la_coruna",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_la_rioja",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_las_palmas",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_leon",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_lerida",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_lugo",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_madrid",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_malaga",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_melilla",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_murcia",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_navarra",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_orense",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_palencia",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_pontevedra",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_salamanca",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_santa_cruz_de_tenerife",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_segovia",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_sevilla",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_soria",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_tarragona",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_teruel",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_toledo",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_valencia",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_valladolid",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_vizcaya",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_zamora",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "congreso_zaragoza",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac01",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac02",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac03",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac04",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac05",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac06",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac07",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac08",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac09",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac10",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac11",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac12",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac13",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac14",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac15",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac16",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac17",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac18",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac19",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac20",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac21",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac22",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac23",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac24",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac25",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac26",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac27",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac28",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac29",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac30",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac31",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac32",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac33",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac34",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac35",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac36",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac37",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac38",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac39",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac40",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac41",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac42",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac43",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac44",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac45",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac46",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac47",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac48",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac49",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac50",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac51",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "nac52",
+   "producto": "fuente",
+   "codigo": "SIN_CAPITAL_ELECTORAL",
+   "detalle": "M08 publicado sin recibo electoral en catálogo"
   },
   {
    "nivel": "AVISO",

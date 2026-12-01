@@ -3,8 +3,10 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-LITERAL = ("Los distritos de las generales de 2026 están trazados con el padrón y el seccionado de 2023; "
-           "se actualizarán con el padrón de 2025.")
+# T-586 (D-236): texto propuesto por el diseño de T-581 (#1106) y aprobado por el propietario.
+LITERAL = ("Los distritos de las generales de 2026 están trazados con la población por sección del INE a 1 de enero de 2025 "
+           "y el seccionado de 2025, el año de las cifras oficiales con que se repartieron los escaños.")
+ANTIGUO = "seccionado de 2023; se actualizarán con el padrón de 2025"
 
 
 class TextoPadron2026(unittest.TestCase):
@@ -18,6 +20,7 @@ class TextoPadron2026(unittest.TestCase):
         html = (RAIZ / "visor/v3/index.html").read_text(encoding="utf-8")
         self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", html)
         self.assertIn('startsWith("2026")', (RAIZ / "visor/v3/v3.js").read_text(encoding="utf-8"))
+    # T-594: la comprobación del visor nacional y de la V4 está en tests/test_visor_v4_texto_padron_2026.py (job web).
 
 
 if __name__ == "__main__":
