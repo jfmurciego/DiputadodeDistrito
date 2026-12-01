@@ -40,7 +40,7 @@ class Encendido(unittest.TestCase):
         orden = [wf.index("- name: " + n) for n in ("Promocionar la V4 como portada oficial (T-428)", "Datos de «Busca tu distrito» (T-605)",
                                        "Doble vuelta de los territorios del Congreso para la V4 (D-172)")]
         self.assertEqual(orden, sorted(orden))
-        self.assertIn("python herramientas/preparar_busca_distrito.py --site /tmp/site-candidate", wf)
+        self.assertIn("python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate", wf)
 
     def test_cita_del_ine_con_la_formula_del_aviso_legal(self):
         js = (ROOT / "visor/v4/mapa/buscar.js").read_text(encoding="utf-8")

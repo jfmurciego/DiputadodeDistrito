@@ -968,13 +968,13 @@
     };
     $("search").addEventListener("keydown",e=>{if(e.key==="Enter")search(e.target.value);});
     // T-579: «Busca tu distrito», apagado por defecto: con la bandera en false no se crea nada ni se pide nada. Lo enciende el propietario.
-    if(BUSCA_TU_DISTRITO){const d=document.createElement("details");d.id="busca-tu-distrito";d.className="control";const s=document.createElement("summary");s.textContent="Busca tu distrito";d.appendChild(s);
+    if(BUSCA_TU_DISTRITO)try{const d=document.createElement("details");d.id="busca-tu-distrito";d.className="control";const s=document.createElement("summary");s.textContent="Busca tu distrito";d.appendChild(s);
       $("search").closest("label").after(d);
       d.addEventListener("toggle",()=>{if(!d.open||d.dataset.listo)return;d.dataset.listo="1";const sc=document.createElement("script");sc.src="buscar.js";
         sc.onload=()=>window.DDDBusca.montar({contenedor:d,base:"../datos/calles/",pedir:u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json();}),
           nombre:k=>getProvinceEntry(provinceFeatures().find(x=>getProvinceEntry(x)?.key===k))?.data.provincia||k,
           abrir:(k,n)=>{try{history.replaceState(null,"","?t="+k+"&d="+n+"&regla="+S.regla);}catch(e){}abrirEnlace();}});
-        document.head.appendChild(sc);});}
+        document.head.appendChild(sc);});}catch(e){} // un fallo del buscador no debe romper el mapa
     ["boundaries","labels"].forEach(id=>$(id).onchange=()=>paint());
     document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
       S.panel=b.dataset.panel;document.querySelectorAll("[data-panel]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderDetail();

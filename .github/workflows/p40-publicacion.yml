@@ -724,7 +724,7 @@ jobs:
         run: |
           set -euo pipefail
           # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, baja el callejero del INE (sha256 comprobado) y deja datos/calles/ en el sitio.
-          python herramientas/preparar_busca_distrito.py --site /tmp/site-candidate
+          python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate
 
       - name: Doble vuelta de los territorios del Congreso para la V4 (D-172)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
