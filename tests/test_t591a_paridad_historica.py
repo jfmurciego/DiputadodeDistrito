@@ -150,6 +150,35 @@ class ResultadoHistorico(unittest.TestCase):
         self.assertIn("Solo comprobar", log)
 
 
+class CredencialesPasoA(unittest.TestCase):
+    """El paso A (historico_campana.py) lee su token de GH_TOKEN o GITHUB_TOKEN: cada job histórico debe darlo."""
+
+    def _tokens_que_lee(self):
+        import re
+        src = (ROOT / "herramientas" / "historico_campana.py").read_text(encoding="utf-8")
+        nombres = set(re.findall(r"os\.environ\.get\(\"([A-Z_]+)\"", src))
+        tokens = {n for n in nombres if n.endswith("TOKEN")}
+        self.assertEqual(tokens, {"GH_TOKEN", "GITHUB_TOKEN"})  # si cambia, revisar los jobs
+        return tokens
+
+    def _faltan(self, wf):
+        tokens = self._tokens_que_lee()
+        return [j for j in ("historico_prueba", "historico", "historico_2")
+                if not tokens & set(wf["jobs"][j].get("env") or {})]
+
+    def test_cada_job_historico_da_el_token(self):
+        wf = _wf()
+        self.assertEqual(self._faltan(wf), [])
+        for j in ("historico_prueba", "historico", "historico_2"):
+            self.assertEqual(wf["jobs"][j]["env"]["GH_TOKEN"], "${{ github.token }}", j)
+            self.assertIn("historico_campana.py ejecutar", wf["jobs"][j]["steps"][-2]["run"], j)
+
+    def test_negativo_sin_token(self):
+        wf = _wf()
+        del wf["jobs"]["historico"]["env"]["GH_TOKEN"]
+        self.assertEqual(self._faltan(wf), ["historico"])
+
+
 class Estructura(unittest.TestCase):
     def test_vigente_conserva_semaforo_y_cadena(self):
         jobs = _wf()["jobs"]

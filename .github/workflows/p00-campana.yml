@@ -7,7 +7,7 @@
 #   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (herramientas/gestor_campanas_2.py, tipo nacional,
 #   mapa 407, sin publicar) y, con «Comprobar y lanzar» desde main, los jobs «Histórico prueba» y «Histórico» ejecutan el
 #   paso A por provincia (herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
-#   como el Gestor. «resultado» cuenta esos jobs. Con «legislatura vigente», todo idéntico a 1.1.0.
+#   como el Gestor (con GH_TOKEN, como el Gestor). «resultado» cuenta esos jobs. Con «legislatura vigente», todo idéntico a 1.1.0.
 # CAMBIOS 1.1.0: T-590 (D-235, T-585 §E3): formulario limpio con las cinco opciones aprobadas y nombre visible en castellano llano
 #   (Territorios, Elección, Cómo empezar, Qué hacer, Publicar al terminar). «2026-11 (ensayo)» sale de la Elección (solo queda
 #   «legislatura vigente»). Los valores se traducen dentro del workflow a los de siempre (`vigente`, `Reutilizar progreso existente`,
@@ -291,6 +291,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.historico_plan.outputs.prueba) }}
     env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
       CLAVE: ${{ matrix.clave }}
       TERRITORIO: ${{ matrix.territorio }}
       PROVINCIA: ${{ matrix.provincia }}
@@ -325,6 +326,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.historico_plan.outputs.resto) }}
     env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
       CLAVE: ${{ matrix.clave }}
       TERRITORIO: ${{ matrix.territorio }}
       PROVINCIA: ${{ matrix.provincia }}
@@ -359,6 +361,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.historico_plan.outputs.resto2) }}
     env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
       CLAVE: ${{ matrix.clave }}
       TERRITORIO: ${{ matrix.territorio }}
       PROVINCIA: ${{ matrix.provincia }}
