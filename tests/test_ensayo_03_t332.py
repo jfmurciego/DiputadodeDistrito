@@ -15,6 +15,7 @@ from herramientas.evaluar_persistencia_preparacion import resolve_persist_state,
 from herramientas.resolver_contrato_minsait_provisional import resolve as resolve_contract
 from herramientas.resolver_ensayo_electoral import resolve as resolve_ensayo
 from herramientas.resolver_eleccion_vigente import resolve_for_preparation
+from tests.test_t568_vigente_2026 import raiz_2023  # T-594: la vigente de 2023 congelada (la viva pasa a 2026, D-236)
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-electorales.yml"
@@ -51,7 +52,8 @@ class ResolutorEnsayo(unittest.TestCase):
 
     def test_la_eleccion_vigente_no_cambia(self):
         for tid, (_s, _c, _se, _p, _v, nombre) in ESPERADO.items():
-            row = resolve_for_preparation(nombre, root_dir=ROOT)
+            with tempfile.TemporaryDirectory() as td:
+                row = resolve_for_preparation(nombre, root_dir=raiz_2023(Path(td)))
             self.assertEqual(row["election_date"], "2023-07-23", tid)
             self.assertTrue(row["election_id"].endswith("_2023-07-23"))
 
@@ -166,19 +168,20 @@ class PersistStateFalse(unittest.TestCase):
 class PasoResolverBajoBash(unittest.TestCase):
     """Ejecuta el paso real «resolve» de la 03 bajo `bash -eo pipefail` (lección T-267)."""
 
-    def _run(self, eleccion: str, persist: str = "null") -> tuple[int, dict]:
+    def _run(self, eleccion: str, persist: str = "null", root: Path = ROOT) -> tuple[int, dict]:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
             out.touch()
             env = {**os.environ, "TERRITORY": "Congreso Huesca", "EDITION": "2025", "PERSIST_INPUT": persist,
                    "ELECCION": eleccion, "GITHUB_OUTPUT": str(out)}
-            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", _resolve_step_script()], cwd=ROOT, env=env,
+            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", _resolve_step_script()], cwd=root, env=env,
                                   capture_output=True, text=True)
             pairs = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines() if "=" in l)
             return proc.returncode, pairs
 
     def test_vigente_no_cambia(self):
-        rc, out = self._run("vigente")
+        with tempfile.TemporaryDirectory() as td:
+            rc, out = self._run("vigente", root=raiz_2023(Path(td)))
         self.assertEqual(rc, 0)
         self.assertEqual((out["ensayo"], out["persist_state"], out["election_id"], out["election_date"]),
                          ("false", "true", "congreso_huesca_2023-07-23", "2023-07-23"))
@@ -237,7 +240,7 @@ class AdaptadorYEntradaVacia(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out"
             out.touch()
-            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=ROOT, capture_output=True, text=True,
+            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=raiz_2023(Path(tmp)), capture_output=True, text=True,
                                   env={**os.environ, "TERRITORY": "Congreso Huesca", "EDITION": "2025", "PERSIST_INPUT": "null",
                                        "ELECCION": "", "GITHUB_OUTPUT": str(out)})
             pares = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines() if "=" in l)

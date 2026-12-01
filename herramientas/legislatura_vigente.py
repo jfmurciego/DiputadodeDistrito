@@ -2,7 +2,13 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.3 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.6.0 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.6.0: T-594 (D-237), estado «datos oficiales pendientes»: `generar` copia del registro electoral `datos_oficiales: PENDIENTES`
+  a la fila; `build_plan` da a esas filas el estado PENDIENTE_DATOS_OFICIALES y una única acción, `solo_mapas`, con publicar en «no»
+  (ni `reutilizar`, ni `publicar`, ni incorporar resultados, aunque se pida publicar o forzar). `solo_mapas` lanza la 00 con
+  `publication_mode=territorial_only`, `publish_result=false`, sin cadena electoral y «Ejecutar desde el principio»: la fuente
+  territorial cambia de año (2025) y ni «Reutilizar» ni la fuente acreditada del catálogo (2023) sirven (D-236).
+ANTERIOR (1.5.3): legacy/herramientas/legislatura_vigente_v1.5.3_20261130.py
 CAMBIOS 1.5.3: T-586, un manifiesto de la 00 sin `election_date` cuenta siempre como de la elección por defecto (2023-07-23), no como de la fila: con
   una vigente en otra fecha (nacional 2026, autonómica con fecha propia) ya no da COMPLETO_SIN_PUBLICAR ni «publicar» (caso Huesca, run 43783149315).
 ANTERIOR (1.5.2): legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
@@ -88,6 +94,7 @@ MODES = {
     "aprovechar_fuentes": "Generar desde fuente territorial acreditada",
 }
 INICIOS = ("auto", "aprovechar_fuentes", "desde_el_principio")
+PENDIENTE = "PENDIENTE_DATOS_OFICIALES"  # T-594: elección registrada, datos oficiales pendientes
 
 
 class GestorError(ValueError):
@@ -109,6 +116,7 @@ def build_config(root: Path = Path(".")) -> dict:
     prep = {str(t["territory_id"]): t for t in (yaml.safe_load((root / PREPARATION).read_text(encoding="utf-8"))
                                                   or {}).get("territories") or []}
     seats = json.loads((root / SEATS_2023).read_text(encoding="utf-8"))
+    registro = (yaml.safe_load((root / REGISTRY).read_text(encoding="utf-8")) or {}).get("territories") or {}
     territories = []
     for u in sorted(units, key=lambda u: (u["scope"] != "NAC", u["code"])):
         p = prep.get(u["territory_id"]) or {}
@@ -122,6 +130,8 @@ def build_config(root: Path = Path(".")) -> dict:
             "election_id": u["election_id"], "fecha": u["election_date"], "clave": u["key"],
             "fuente_resultados": source or "sin fuente",
         })
+        if str((registro.get(u["territory_id"]) or {}).get("datos_oficiales") or "").upper() == "PENDIENTES":
+            territories[-1]["datos_oficiales"] = "PENDIENTES"  # T-594
     nac_dates = sorted({t["fecha"] for t in territories if t["ambito"] == "nacional"})
     return {
         "schema": "ddd-legislatura-vigente/1.0",
@@ -247,9 +257,14 @@ def build_plan(cfg: dict, ambito: str, tokens: list[str], forzar: bool, running:
         if modo not in INICIOS:
             raise GestorError(f"Inicio desconocido: {modo}")
         publica = (r["ambito"] != VARIANT) if publicar is None else bool(publicar)
+        pendiente = r.get("datos_oficiales") == "PENDIENTES"
+        if pendiente:  # T-594: solo los mapas, sin publicar; el estado del visor (2023) no cuenta para esta elección
+            st, publica = {"estado": PENDIENTE, "run_id": ""}, False
         if r["selector_00"] in running:
             st = {"estado": "EN_CURSO", "run_id": running[r["selector_00"]]}
             accion = "esperar"
+        elif pendiente:
+            accion = "solo_mapas"
         elif modo != "auto":
             accion = modo
         else:
@@ -381,6 +396,15 @@ class Territorio:
             self._queue_publish(self.row["run_id"])
         elif acc == "esperar":
             self.fase = "00"
+        elif acc == "solo_mapas":  # T-594: datos oficiales pendientes: la 00 solo dibuja los mapas y nunca publica
+            self.row["publicar"] = False
+            modo = MODES["desde_el_principio"]  # la fuente territorial cambia de año (D-236)
+            dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
+                             "execution_mode": modo, "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),
+                             "publication_mode": "territorial_only", "publish_result": False, "cadena_electoral": False,
+                             "lanzado_por_eleccion": True})
+            self.fase = "00"
+            self.log(f"{self.tid}: 00 lanzada (solo los mapas, {modo}, sin publicar)")
         else:
             dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
                              "execution_mode": MODES[acc], "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),

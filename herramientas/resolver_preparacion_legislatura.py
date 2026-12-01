@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# CAMBIOS 2026-11-30 (T-586): la excepción territorial (par de años distinto del de la evidencia temporal) sale de las
+#   decisiones registradas del propietario (`territorial_2025_pair_decision` y la lista `territorial_reference_decisions`):
+#   territorios y años se leen del JSON, sin territorios escritos en el código; con decisión, el par lo fija ella.
+# ANTERIOR (d): legacy/herramientas/resolver_preparacion_legislatura_pre_t586_20261130.py
 # CAMBIOS 2026-11-15 (T-349): un paquete electoral o territorial registrado con id no canónico (alias del id viejo) ya no es
 #   reutilizable: razones ELECTORAL_ID_NO_CANONICO / TERRITORIAL_ID_NO_CANONICO y acción ACQUIRE; igualdad exacta, sin alias
 #   (también declaración, recibo territorial, referencias de procedencia y huella sellada con el id viejo, que solo se reconoce).
@@ -657,6 +661,8 @@ def _territorial_admissibility(action: str, candidate: dict) -> str:
 
 
 CROSSWALK_STATUSES = {"BLOCKED_PENDING_OFFICIAL_EVIDENCE", "ACCEPTED_M07_RECONCILIATION"}
+# Una decisión territorial nunca acredita la equivalencia electoral: queda bloqueada o preparada sin acreditar.
+DECISION_CROSSWALK_NOT_ACCREDITED = ("BLOCKED_PENDING_OFFICIAL_EVIDENCE", "PREPARED_NOT_ACCREDITED")
 
 
 def _electoral_admissibility(action: str, candidate: dict) -> str:
@@ -731,40 +737,60 @@ def _source_next_steps(
     return steps
 
 
-def _owner_approved_2025_pair(root: Path, matrix: dict) -> tuple[str, set[str]]:
-    """Autoriza sólo la referencia territorial 2025/2025, nunca la equivalencia electoral."""
-    policy = matrix.get("population_section_policy") or {}
-    rel = str(policy.get("territorial_2025_pair_decision") or "")
-    expected_path = "configuracion/decisiones/f10_referencia_territorial_2025_2026.json"
-    if rel != expected_path:
+def _decision_pair(root: Path, rel: str) -> dict:
+    """Una decisión registrada del propietario: territorios y par de años salen del JSON, no del código."""
+    if not rel.startswith("configuracion/decisiones/") or not rel.endswith(".json"):
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_PATH_MISSING_OR_INVALID")
     path = ruta_existente(root, rel)
     if not path.is_file():
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_MISSING")
     decision = _json(path)
-    expected_ids = {"aut01", "aut02", "aut07"}
+    ids = [_id(x) for x in decision.get("territory_ids") or []]
+    crosswalk = [v for k, v in decision.items() if k.startswith("electoral_crosswalk_")]
+    years = [decision.get(k) for k in ("selected_population_year", "selected_section_year", "election_year")]
     if (
         decision.get("schema") != "ddd.territorial-reference-owner-decision/1.0"
-        or decision.get("decision_id") != "F10-20261012-PAIR-2025"
+        or not str(decision.get("decision_id") or "").strip()
         or decision.get("status") != "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY"
-        or {_id(x) for x in decision.get("territory_ids") or []} != expected_ids
-        or len(decision.get("territory_ids") or []) != len(expected_ids)
-        or decision.get("selected_population_year") != 2025
-        or decision.get("selected_section_year") != 2025
-        or decision.get("election_year") != 2026
-        or decision.get("electoral_crosswalk_2025_to_2026") != "BLOCKED_PENDING_OFFICIAL_EVIDENCE"
+        or not ids
+        or len(set(ids)) != len(ids)
+        or not all(isinstance(y, int) and not isinstance(y, bool) for y in years)
+        or not (years[0] <= years[2] and years[1] <= years[2])
+        or len(crosswalk) != 1
+        or not str(crosswalk[0]).startswith(DECISION_CROSSWALK_NOT_ACCREDITED)
         or decision.get("generation_authorized_by_this_decision") is not False
         or decision.get("source_promotion_authorized_by_this_decision") is not False
     ):
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_INVALID")
-    return str(decision["decision_id"]), expected_ids
+    return {
+        "decision_id": str(decision["decision_id"]),
+        "population_year": years[0],
+        "section_year": years[1],
+        "election_year": years[2],
+        "ids": set(ids),
+    }
+
+
+def _owner_approved_reference_decisions(root: Path, matrix: dict) -> dict[str, dict]:
+    """Territorio → decisión registrada. Sólo la referencia territorial, nunca la equivalencia electoral."""
+    policy = matrix.get("population_section_policy") or {}
+    rels = [str(policy.get("territorial_2025_pair_decision") or "")]
+    rels += [str(x) for x in policy.get("territorial_reference_decisions") or []]
+    by_territory: dict[str, dict] = {}
+    for rel in rels:
+        decision = _decision_pair(root, rel)
+        for tid in decision["ids"]:
+            if tid in by_territory:
+                raise ValueError("TERRITORIAL_REFERENCE_DECISION_DUPLICATED_TERRITORY")
+            by_territory[tid] = decision
+    return by_territory
 
 
 def validate_matrix(root: Path) -> list[dict]:
     matrix = _yaml(root / MATRIX)
     registry = _yaml(root / REGISTRY)
     evidence = _temporal_evidence(root, matrix)
-    fallback_decision_id, fallback_ids = _owner_approved_2025_pair(root, matrix)
+    decisions = _owner_approved_reference_decisions(root, matrix)
     rows = matrix.get("territories") or []
     registered = registry.get("territories") or {}
     autonomous_rows = [r for r in rows if not r.get("pilot_code")]
@@ -797,7 +823,33 @@ def validate_matrix(root: Path) -> list[dict]:
         if str(terr.get("temporal_evidence") or "") != evidence["path"]:
             raise ValueError(f"{tid}: evidencia temporal no coincide con la fuente durable común")
 
-        if pop_required in pop_available:
+        decision = decisions.get(_id(tid))
+        if decision is not None:
+            if (
+                election_year != decision["election_year"]
+                or pop_selected not in pop_available
+                or section_selected not in section_available
+                or pop_selected != decision["population_year"]
+                or int(terr.get("population_lag_years", 0)) != pop_required - pop_selected
+                or section_selected != decision["section_year"]
+                or int(terr.get("section_lag_years", 0)) != section_required - section_selected
+                or terr.get("section_reference_label") != f"Secciones_{section_selected}"
+                or terr.get("territorial_reference_decision") != decision["decision_id"]
+                or not str(terr.get("reason") or "").strip()
+                or terr.get("electoral_2026_crosswalk_status") not in CROSSWALK_STATUSES
+                or (
+                    terr.get("electoral_2026_crosswalk_status") == "ACCEPTED_M07_RECONCILIATION"
+                    and not (terr.get("crosswalk_decided_at") and terr.get("crosswalk_rationale"))
+                )
+            ):
+                raise ValueError(f"{tid}: excepción territorial de la decisión registrada inconsistente o sin aprobación")
+        elif terr.get("territorial_reference_decision") or terr.get("electoral_2026_crosswalk_status"):
+            raise ValueError(f"{tid}: excepción territorial no autorizada para este territorio")
+
+        # Con decisión registrada, el par de años lo fija la decisión, no la fecha de la evidencia temporal.
+        if decision is not None:
+            pass
+        elif pop_required in pop_available:
             if pop_selected != pop_required or int(terr.get("population_lag_years", 0)) != 0:
                 raise ValueError(f"{tid}: población oficial del año requerida existe y no admite sustitución")
         else:
@@ -806,27 +858,10 @@ def validate_matrix(root: Path) -> list[dict]:
             if not str(terr.get("reason") or "").strip():
                 raise ValueError(f"{tid}: sustitución poblacional sin razón explícita")
 
-        if _id(tid) in fallback_ids:
-            if (
-                election_year != 2026
-                or pop_selected != 2025
-                or section_required != 2026
-                or section_selected != 2025
-                or int(terr.get("section_lag_years", 0)) != 1
-                or terr.get("section_reference_label") != "Secciones_2025"
-                or terr.get("territorial_reference_decision") != fallback_decision_id
-                or terr.get("electoral_2026_crosswalk_status") not in CROSSWALK_STATUSES
-                or (
-                    terr.get("electoral_2026_crosswalk_status") == "ACCEPTED_M07_RECONCILIATION"
-                    and not (terr.get("crosswalk_decided_at") and terr.get("crosswalk_rationale"))
-                )
-            ):
-                raise ValueError(f"{tid}: excepción territorial 2025/2025 inconsistente o sin aprobación")
-        elif terr.get("territorial_reference_decision") or terr.get("electoral_2026_crosswalk_status"):
-            raise ValueError(f"{tid}: excepción F10 no autorizada para este territorio")
-
-        if section_required in section_available:
-            if _id(tid) not in fallback_ids and (section_selected != section_required or int(terr.get("section_lag_years", 0)) != 0):
+        if decision is not None:
+            pass
+        elif section_required in section_available:
+            if section_selected != section_required or int(terr.get("section_lag_years", 0)) != 0:
                 raise ValueError(f"{tid}: seccionado oficial del año requerido existe y no admite sustitución")
         else:
             if section_selected != latest_section or int(terr.get("section_lag_years", 0)) != section_required - latest_section:
