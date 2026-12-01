@@ -90,6 +90,26 @@ class SitioR2(unittest.TestCase):
         self.assertEqual(r2.escritos[n:], ["comprender.html", "_sitio/actual.json"])
         self.assertEqual(r2.borrados, ["app.js"])
 
+    def test_huella_del_sitio_de_p40_no_se_sube_y_otras_rutas_reservadas_siguen_rechazadas(self):  # T-620
+        # P40 deja `_sitio/ficheros.sha256` (version_sitio.py escribir) en el sitio que recibe este paso: es de P40, no del bucket público.
+        (self.s / "_sitio").mkdir()
+        (self.s / "_sitio/ficheros.sha256").write_text("index.html abc\n", encoding="utf-8")
+        (self.s / "version.json").write_text('{"run":"1"}', encoding="utf-8")
+        r2 = R2Falso()
+        idx = s.publicar(self.s, r2, "7")
+        self.assertNotIn("_sitio/ficheros.sha256", idx["ficheros"])
+        self.assertNotIn("_sitio/ficheros.sha256", r2.escritos)
+        self.assertIn("version.json", idx["ficheros"])
+        self.assertEqual([k for k in r2.escritos if k.startswith("_sitio/")], ["_sitio/actual.json"])
+        # no se relaja la regla en general: cualquier otra ruta bajo `_sitio/` (incluido el índice) sigue siendo RUTA_NO_VALIDA
+        for otra in ("_sitio/otro.txt", "_sitio/actual.json", "_sitio/sub/ficheros.sha256"):
+            (self.s / otra).parent.mkdir(parents=True, exist_ok=True)
+            (self.s / otra).write_text("x", encoding="utf-8")
+            with self.assertRaisesRegex(DatosWebError, "RUTA_NO_VALIDA"):
+                s.plan(self.s)
+            (self.s / otra).unlink()
+        self.assertFalse(s.clave_valida("_sitio/ficheros.sha256"))  # y como clave de bucket sigue sin ser válida (ni subir ni borrar)
+
     def test_sin_portada_no_publica(self):
         (self.s / "index.html").unlink()
         r2 = R2Falso()
