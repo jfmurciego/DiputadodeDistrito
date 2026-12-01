@@ -200,11 +200,11 @@ class Campana(unittest.TestCase):
 
     def test_boton_sin_parametros_tecnicos(self):
         entradas = self.doc[True]["workflow_dispatch"]["inputs"]
-        self.assertEqual(list(entradas), ["territorios", "eleccion", "inicio", "modo", "publicar"])
+        self.assertEqual(list(entradas), ["territorios", "eleccion", "inicio", "alcance", "modo", "publicar"])  # T-613: «Qué producir»
         # T-590 (D-235, T-585 §E3): cinco opciones, nombre visible en castellano llano y valor por defecto (literales del diseño).
         self.assertEqual([e["description"] for e in entradas.values()],
                          ["Territorios: todos, congreso, autonómicas o códigos separados por comas (aut01, nac28)",
-                          "Elección", "Cómo empezar", "Qué hacer", "Publicar al terminar"])
+                          "Elección", "Cómo empezar", "Qué producir", "Qué hacer", "Publicar al terminar"])
         self.assertTrue(entradas["territorios"]["required"])
         self.assertNotIn("default", entradas["territorios"])  # obligatorio, sin valor
         self.assertEqual((entradas["eleccion"]["default"], entradas["eleccion"]["options"]),
@@ -212,7 +212,10 @@ class Campana(unittest.TestCase):
                                                   "generales 2015", "generales 2011"]))  # T-591a-1
         self.assertEqual((entradas["inicio"]["default"], entradas["inicio"]["options"]),
                          ("Regenerar desde la fuente acreditada",
-                          ["Regenerar desde la fuente acreditada", "Reutilizar lo ya hecho", "Desde el principio"]))
+                          ["Regenerar desde la fuente acreditada", "Reutilizar lo ya hecho", "Desde el principio",
+                           "Recuperar resultados ya calculados"]))  # T-613: recuperación del producto electoral (P72)
+        self.assertEqual((entradas["alcance"]["default"], entradas["alcance"]["options"]),
+                         ("Mapa y resultados", ["Mapa y resultados", "Solo el mapa"]))  # T-613: territorial_only de la 00
         self.assertEqual((entradas["modo"]["default"], entradas["modo"]["options"]),
                          ("Solo comprobar", ["Solo comprobar", "Comprobar y lanzar"]))
         self.assertEqual((entradas["publicar"]["default"], entradas["publicar"]["options"]), ("no", ["no", "sí"]))

@@ -1,7 +1,17 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.1.0 · FECHA: 2026-11-20 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.0.0_20261120.yml
+# VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-cadena_v1.1.0_20261120.yml
+# CAMBIOS 1.2.0: T-613 (D-245): funciones de la 00 que pasan a la cadena antes de retirarla. Entrada `alcance`
+#   («completo» por defecto = como la 1.1.0; «territorial» = `territorial_only` de la 00: sin P12, puerta 03, P30 ni
+#   puerta 04; «Cerrar P30» lo cierra el paso `cerrar_territorial`: ok sin obligatorios y con huella `alcance`). La `cadena_electoral` de la 00 es el
+#   alcance «completo»: P30 tras P20 en el mismo run, sin relanzar nada por la API. Paso «Funciones de la 00» tras el
+#   «Plan del territorio» (herramientas/p00_funciones.py): FROM_START_CONTRACT_BLOCK y replanificación de un producto
+#   geométrico no reutilizable (con «Reutilizar»: P20 desde la fuente acreditada); sin replanificar, `modo_p20` y
+#   `acreditar` salen iguales que en la 1.1.0. Job `par` (el par de la Legislatura, `registrar_par` de
+#   preparacion-legislatura-vigente.yml): tras P12, revalida los recibos, verifica los dos artefactos y materializa el
+#   recibo del par EN ENSAYO (captura 13 «par»; lo re-aplica el cierre). Su resultado y `pair_sha256` van en «Cerrar P10»
+#   (un fallo aparta; saltado no). La recuperación del producto electoral es de P00 Campaña (P72 de P70), no de la cadena.
 # CAMBIOS 1.1.0: T-379 3c-i (Planificador 20-11): job `puerta_04` (fase electoral_product, como la 00) tras P30 y obligatorio
 #   en «Cerrar P30»; las HUELLAS de «Cerrar P10/P20/P30» llevan además el plan (id, nombre, edición, modo), las salidas de las
 #   puertas 01-04 y la optimización efectiva del M06 (OPTIMIZATION_EXECUTION.json, como el job `manifestar` de la 00), para
@@ -34,6 +44,7 @@ on:
       territorio: {required: true, type: string}    # código de la tabla maestra (aut11, nac22)
       eleccion_p12: {required: false, type: string, default: ''}  # '' = vigente; «ensayo 2026-11-29» en el ensayo
       inicio: {required: false, type: string, default: 'Generar desde fuente territorial acreditada'}
+      alcance: {required: false, type: string, default: completo}  # T-613: completo | territorial (territorial_only de la 00)
 
 permissions:
   contents: read
@@ -52,9 +63,12 @@ jobs:
       population_year: ${{ steps.plan.outputs.population_year }}
       section_year: ${{ steps.plan.outputs.section_year }}
       contract_path: ${{ steps.plan.outputs.contract_path }}
-      acreditar: ${{ steps.plan.outputs.acreditar }}
+      acreditar: ${{ steps.funciones.outputs.acreditar }}
       reutilizar: ${{ steps.plan.outputs.reutilizar }}
-      modo_p20: ${{ steps.plan.outputs.modo_p20 }}
+      modo_p20: ${{ steps.funciones.outputs.modo_p20 }}
+      alcance: ${{ steps.funciones.outputs.alcance }}
+      electoral: ${{ steps.funciones.outputs.electoral }}
+      replan: ${{ steps.funciones.outputs.replan }}
       modo: ${{ steps.plan.outputs.modo }}
       ns: ${{ steps.plan.outputs.ns }}
     steps:
@@ -125,6 +139,22 @@ jobs:
             # NOMBRE_ARTEFACTO_NO_COINCIDE_CON_RUN (humo 44609048607).
             echo "ns=campaign-$GITHUB_RUN_ID-1--01--$(jq -r .territory_id "$plan")"
           } | tee -a "$GITHUB_OUTPUT"
+
+      - id: funciones
+        name: Funciones de la 00 (alcance, replanificación, contrato desde el principio)
+        if: ${{ steps.empezar.outputs.sano == 'true' }}
+        shell: bash
+        env:
+          ALCANCE: ${{ inputs.alcance }}
+          REUTILIZAR: ${{ steps.plan.outputs.reutilizar }}
+          MODO_P20: ${{ steps.plan.outputs.modo_p20 }}
+          ACREDITAR: ${{ steps.plan.outputs.acreditar }}
+        run: |
+          set -euo pipefail
+          # T-613: lo que decidía el «Planificar» de la 00 y la cadena no hacía; sin replanificar, modo_p20 y acreditar
+          # salen iguales que los del paso anterior.
+          python3 herramientas/p00_funciones.py plan --plan .ddd-cadena/plan.json --alcance "$ALCANCE" \
+            --reutilizar "$REUTILIZAR" --modo-p20 "$MODO_P20" --acreditar "$ACREDITAR" --root-dir . | tee -a "$GITHUB_OUTPUT"
   p11:
     name: P11 Territoriales
     needs: plan
@@ -158,7 +188,7 @@ jobs:
   p12:
     name: P12 Electorales
     needs: [plan, p11, puerta_01]
-    if: ${{ !cancelled() && needs.puerta_01.result == 'success' }}
+    if: ${{ !cancelled() && needs.puerta_01.result == 'success' && needs.plan.outputs.electoral == 'true' }}
     uses: ./.github/workflows/p10-fuentes.yml
     secrets: inherit
     with:
@@ -172,9 +202,146 @@ jobs:
       persist_state: true  # T-379 3b: el registro corre en ensayo (campana_registro.py) y lo re-aplica el cierre
       allow_source_gap_success: true
 
+  par:
+    name: Par de fuentes (Legislatura)
+    needs: [plan, p11, puerta_01, p12]
+    if: ${{ !cancelled() && needs.p12.result == 'success' && needs.p12.outputs.artifact_name != '' }}
+    environment: registro  # como los jobs que registran en P10 (T-379 2a); en campaña no empuja a GitHub
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      pair_sha256: ${{ steps.par.outputs.pair_sha256 }}
+      receipt_path: ${{ steps.par.outputs.receipt_path }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TERRITORY: ${{ needs.plan.outputs.territory_name }}
+      CAMPANA: ${{ inputs.campana }}
+      CAMPANA_TERRITORIO: ${{ inputs.territorio }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Credencial de registro
+        if: ${{ !inputs.campana }}  # como P10: en campaña el registro va al ensayo
+        shell: bash
+        env:
+          APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
+          APP_KEY: ${{ secrets.DDD_REGISTRO_APP_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${APP_ID:-}" || -z "${APP_KEY:-}" ]]; then echo "Registro con github.token (sin app propia)."; exit 0; fi
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now="$(date +%s)"; key="$(mktemp)"; printf '%s\n' "$APP_KEY" > "$key"
+          unsigned="$(printf '{"alg":"RS256","typ":"JWT"}' | b64).$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now-60)) $((now+540)) "$APP_ID" | b64)"
+          jwt="$unsigned.$(printf '%s' "$unsigned" | openssl dgst -sha256 -sign "$key" | b64)"; rm -f "$key"
+          auth=(-H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json")
+          inst="$(curl -fsS "${auth[@]}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation" | jq -r .id)"
+          token="$(curl -fsS -X POST "${auth[@]}" "$GITHUB_API_URL/app/installations/$inst/access_tokens" | jq -r .token)"
+          [[ -n "$token" && "$token" != null ]] || { echo "::error::La app de registro no devolvió token."; exit 1; }
+          echo "::add-mask::$token"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
+          echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - id: ensayo
+        name: Registro en ensayo (campaña)
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-613: origin pasa al repositorio de ensayo con los registros de P11 y P12 (capturas 10-12) ya aplicados.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama main --antes 13)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Revalidar receipts efectivos después de P11/P12
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY" --output .ddd-pair-plan.json
+          jq -e '.plans|length==1' .ddd-pair-plan.json >/dev/null
+          jq -e '.plans[0].territorial_action == "REUSE" or .plans[0].territorial_action == "REUSE_TEMPORAL_SUBSTITUTION"' .ddd-pair-plan.json >/dev/null || {
+            echo "::error::La fuente territorial efectiva no quedó acreditada."; exit 60;
+          }
+          jq -e '.plans[0].electoral_action == "REUSE"' .ddd-pair-plan.json >/dev/null || {
+            echo "::error::La fuente electoral efectiva no quedó acreditada."; exit 61;
+          }
+      - name: Verificar artefactos efectivos completos
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '{"schema":"ddd.prepared-source-pair-artifact-verification/1.0"}\n' > .ddd-pair-verification.json
+          verify_kind() {
+            local kind="$1" candidate run_id artifact expected pages merged total received matches count live digest
+            candidate="$(jq -c ".plans[0].${kind}_candidate" .ddd-pair-plan.json)"
+            run_id="$(jq -r '.run_id' <<<"$candidate")"
+            artifact="$(jq -r '.artifact_name' <<<"$candidate")"
+            expected="$(jq -r '.artifact_sha256' <<<"$candidate" | sed 's/^sha256://')"
+            pages="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
+            merged="$(jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' <<<"$pages")"
+            total="$(jq -r '.total_count' <<<"$merged")"
+            received="$(jq -r '.artifacts|length' <<<"$merged")"
+            [[ "$total" == "$received" ]] || { echo "::error::Inventario remoto incompleto para $kind"; exit 62; }
+            matches="$(jq -c --arg n "$artifact" '[.artifacts[]|select(.name==$n)]' <<<"$merged")"
+            count="$(jq 'length' <<<"$matches")"
+            [[ "$count" == 1 ]] || { echo "::error::Identidad remota no única para $kind"; exit 63; }
+            live="$(jq -c '.[0]' <<<"$matches")"
+            [[ "$(jq -r '.expired|tostring' <<<"$live")" == false ]] || { echo "::error::Artefacto expirado para $kind"; exit 64; }
+            digest="$(jq -r '.digest // empty' <<<"$live" | sed 's/^sha256://')"
+            [[ "$digest" == "$expected" ]] || { echo "::error::Digest remoto contradictorio para $kind"; exit 65; }
+            jq --arg k "$kind" --argjson run "$run_id" --arg name "$artifact" --arg sha "$digest" \
+              --argjson artifact_id "$(jq -r '.id' <<<"$live")" \
+              '.[$k]={run_id:$run,artifact_id:$artifact_id,artifact_name:$name,artifact_sha256:$sha,expired:false}' \
+              .ddd-pair-verification.json > .tmp && mv .tmp .ddd-pair-verification.json
+          }
+          verify_kind territorial
+          verify_kind electoral
+      - id: par
+        name: Materializar receipt versionado del par (en ensayo)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/registrar_par_fuentes_legislatura.py \
+            --root-dir . --territory "$TERRITORY" \
+            --remote-verification .ddd-pair-verification.json \
+            --persist --target-branch main --max-attempts 4 \
+            --output .ddd-prepared-source-pair.json
+          receipt="$(jq -r '.receipt_path' .ddd-prepared-source-pair.json)"
+          pair_sha="$(jq -r '.pair_sha256' .ddd-prepared-source-pair.json)"
+          promotion_sha="$(jq -r '.promotion_sha' .ddd-prepared-source-pair.json)"
+          test -s "$receipt"
+          [[ "$promotion_sha" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$promotion_sha" ]] || {
+            echo "::error::El par preparado no quedó en un commit verificable del ensayo."
+            exit 66
+          }
+          python herramientas/catalogo_preparacion.py --root-dir . validate
+          echo "receipt_path=$receipt" >> "$GITHUB_OUTPUT"
+          echo "pair_sha256=$pair_sha" >> "$GITHUB_OUTPUT"
+          python herramientas/registrar_par_fuentes_legislatura.py \
+            --root-dir . --territory "$TERRITORY" \
+            --remote-verification .ddd-pair-verification.json --verify-only >/dev/null
+      - name: Capturar el registro (campaña)
+        shell: bash
+        env:
+          BASE: ${{ steps.ensayo.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama main --orden 13 --nombre par --intento "$GITHUB_RUN_ATTEMPT"
+
   cerrar_p10:
     name: Cerrar P10 y empezar P20
-    needs: [plan, p11, puerta_01, p12]
+    needs: [plan, p11, puerta_01, p12, par]
     if: ${{ !cancelled() && needs.plan.outputs.sano == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -193,9 +360,9 @@ jobs:
           TERRITORIO: ${{ inputs.territorio }}
           INTENTO: ${{ github.run_attempt }}
           PASO: P10
-          RESULTADOS: ${{ format('{{"plan":"{0}","p11":"{1}","puerta_01":"{2}","p12":"{3}"}}', needs.plan.result, needs.p11.result, needs.puerta_01.result, needs.p12.result) }}
-          OBLIGATORIOS: plan p11 puerta_01 p12
-          HUELLAS: ${{ format('{{"paquete_territorial":"{0}","paquete_electoral":"{1}","plan":{{"territory_id":"{2}","territory_name":"{3}","edition":"{4}","modo":"{5}"}},"puerta_01":{6}}}', needs.p11.outputs.artifact_digest, needs.p12.outputs.artifact_digest, needs.plan.outputs.territory_id, needs.plan.outputs.territory_name, needs.plan.outputs.edition, needs.plan.outputs.modo, toJSON(needs.puerta_01.outputs)) }}
+          RESULTADOS: ${{ format('{{"plan":"{0}","p11":"{1}","puerta_01":"{2}","p12":"{3}","par":"{4}"}}', needs.plan.result, needs.p11.result, needs.puerta_01.result, needs.p12.result, needs.par.result) }}
+          OBLIGATORIOS: ${{ needs.plan.outputs.electoral == 'false' && 'plan p11 puerta_01' || 'plan p11 puerta_01 p12' }}
+          HUELLAS: ${{ format('{{"paquete_territorial":"{0}","paquete_electoral":"{1}","plan":{{"territory_id":"{2}","territory_name":"{3}","edition":"{4}","modo":"{5}"}},"alcance":"{6}","replan":"{7}","puerta_01":{8},"par":"{9}"}}', needs.p11.outputs.artifact_digest, needs.p12.outputs.artifact_digest, needs.plan.outputs.territory_id, needs.plan.outputs.territory_name, needs.plan.outputs.edition, needs.plan.outputs.modo, needs.plan.outputs.alcance, needs.plan.outputs.replan, toJSON(needs.puerta_01.outputs), needs.par.outputs.pair_sha256) }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
@@ -348,7 +515,7 @@ jobs:
   puerta_03:
     name: Puerta 03 → 04
     needs: [plan, p11, acreditar, p12, cerrar_p20]
-    if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' }}
+    if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' && needs.plan.outputs.electoral == 'true' }}
     uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
     secrets: inherit
     with:
@@ -398,12 +565,12 @@ jobs:
 
   cerrar_p30:
     name: Cerrar P30
-    needs: [cerrar_p20, puerta_03, p30, puerta_04]
+    needs: [plan, cerrar_p20, puerta_03, p30, puerta_04]
     if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
-      sano: ${{ steps.cerrar.outputs.sano }}
+      sano: ${{ steps.cerrar.outputs.sano || steps.cerrar_territorial.outputs.sano }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -411,6 +578,7 @@ jobs:
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: cerrar
         name: Cerrar P30 en R2
+        if: ${{ needs.plan.outputs.electoral != 'false' }}
         shell: bash
         env:
           CAMPANA: ${{ inputs.campana }}
@@ -420,6 +588,24 @@ jobs:
           RESULTADOS: ${{ format('{{"puerta_03":"{0}","p30":"{1}","puerta_04":"{2}"}}', needs.puerta_03.result, needs.p30.result, needs.puerta_04.result) }}
           OBLIGATORIOS: puerta_03 p30 puerta_04
           HUELLAS: ${{ format('{{"puerta_03":{0},"puerta_04":{1}}}', toJSON(needs.puerta_03.outputs), toJSON(needs.puerta_04.outputs)) }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: *cerrar
+      - id: cerrar_territorial
+        name: Cerrar P30 sin parte electoral (Solo el mapa)
+        if: ${{ needs.plan.outputs.electoral == 'false' }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          TERRITORIO: ${{ inputs.territorio }}
+          INTENTO: ${{ github.run_attempt }}
+          PASO: P30
+          RESULTADOS: ${{ format('{{"puerta_03":"{0}","p30":"{1}","puerta_04":"{2}"}}', needs.puerta_03.result, needs.p30.result, needs.puerta_04.result) }}
+          OBLIGATORIOS: ''
+          HUELLAS: ${{ format('{{"alcance":"{0}"}}', needs.plan.outputs.alcance) }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
