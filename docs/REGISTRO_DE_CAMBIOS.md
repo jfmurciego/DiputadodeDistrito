@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.777
+Versión: 1.0.779
 Fecha: 2026-12-01
-Alcance: T-626 — Con el par fallido, el territorio no sigue a la puerta 03 ni a P30
+Alcance: T-591a-3c — Huecos de la 00 y funciones sin uso, con gemelo o motivo (PR 2 de 3)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t626-par-falla-cadena.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.776_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t591a-3c-2-huecos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.778_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.776_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.779 · [2026-12-01 — T-591a-3c — Huecos de la 00 y funciones sin uso, con gemelo o motivo (PR 2 de 3)](registro/2026-12-01_t591a-3c-2-huecos.md)
+- 1.0.778 · [2026-12-01 — T-625 — P20 verifica los bytes del paquete de fuentes contra su digest](registro/2026-12-01_t625-p20-verifica-paquete.md)
 - 1.0.777 · [2026-12-01 — T-626 — Con el par fallido, el territorio no sigue a la puerta 03 ni a P30](registro/2026-12-01_t626-par-falla-cadena.md)
 - 1.0.776 · [2026-12-01 — T-591a-3c — Retirada de las aserciones de la 00 y la Legislatura con gemelo en la P00 (PR 1 de 3)](registro/2026-12-01_t591a-3c-1-gemelos.md)
 - 1.0.775 · [2026-12-01 — T-591b — La cadena de la P00 queda como único paso interno y cubre tres huecos de la 00](registro/2026-12-01_t591b-puerta-accion.md)
