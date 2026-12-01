@@ -28,6 +28,8 @@ FIX = ROOT / "tests" / "fixtures" / "guion_lanzar"
 GUION = ROOT / "herramientas" / "guion_lanzar.py"
 NOCHE = FIX / "2026-11-29_noche-generales.md"
 REGEN = FIX / "2026-11-29_regeneracion-exacto-un-hilo.md"
+REGEN_P00 = FIX / "v2" / "2026-11-29_regeneracion-exacto-un-hilo.md"  # T-591a-3a: copia de la ficha 2.0.1 (lanza «P00 Campaña»)
+SHA_REGEN_P00 = "5497676fa670cbb95909d9882a9ed4eec356eecd48af6e2e81ce0d5e86d918b5"
 ANTES = "2026-11-30T10:00"
 
 sys.path.insert(0, str(ROOT / "herramientas"))
@@ -290,6 +292,63 @@ class Revision1097(unittest.TestCase):
                 v("x.yml", {"publish_result": "false"})
             v("x.yml", {"publish_result": "false", "territory_id": "Congreso Soria"})
 
+
+
+class P00(unittest.TestCase):
+    """T-591a-3a: «P00 Campaña» (`p00-campana.yml`). Valores esperados: los de la ficha 2.0.1 («Qué se lanza»:
+    `eleccion=vigente`, `inicio=Generar desde fuente territorial acreditada`, `modo=comprobar y lanzar`, `publicar=no`)
+    traducidos a las opciones del botón de p00-campana.yml."""
+
+    def setUp(self):
+        import hashlib
+        self.assertEqual(hashlib.sha256(REGEN_P00.read_bytes()).hexdigest(), SHA_REGEN_P00, "fixture alterada")
+        self.d = tempfile.TemporaryDirectory()
+        self.addCleanup(self.d.cleanup)
+
+    def inputs(self, salida: str) -> dict[str, str]:
+        return dict(re.findall(r"inputs\[(\w+)\]=([^'\n]*)", salida))
+
+    def test_plan_seco_no_pide_frase_y_solo_comprueba(self):
+        r = cli(REGEN_P00, "--workflow", "p00", "--territorio", "nac43", "--plan-seco")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("actions/workflows/p00-campana.yml/dispatches", r.stdout)
+        self.assertEqual(self.inputs(r.stdout), {"eleccion": "legislatura vigente",
+                                                 "inicio": "Regenerar desde la fuente acreditada",
+                                                 "modo": "Solo comprobar", "territorios": "nac43", "publicar": "no"})
+
+    def test_lanzar_exige_frase(self):
+        self.assertEqual(cli(REGEN_P00, "--workflow", "p00", "--territorio", "nac43").returncode, 3)
+        f = con_frase(REGEN_P00, Path(self.d.name) / REGEN_P00.name,
+                      "«Autorizo 2026-11-29_regeneracion-exacto-un-hilo, prueba.»", "2026-11-30 11:00")
+        r = cli(f, "--workflow", "p00", "--territorio", "nac43")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.inputs(r.stdout)["modo"], "Comprobar y lanzar")
+
+    def test_fuera_del_alcance_sale_2(self):
+        self.assertEqual(cli(REGEN_P00, "--workflow", "p00", "--territorio", "nac12", "--plan-seco").returncode, 2)  # FUERA de la ficha
+
+    def test_ficha_sin_p00_sale_2(self):
+        r = cli(NOCHE, "--workflow", "p00", "--territorio", "nac42", "--plan-seco")  # la noche solo nombra la 00 y el Gestor
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("no lanza «P00 Campaña»", r.stderr)
+
+    def test_plan_seco_solo_con_p00(self):
+        self.assertEqual(cli(REGEN, "--workflow", "00", "--territorio", "nac43", "--plan-seco").returncode, 64)
+
+    def test_valor_desconocido_falla_cerrado(self):
+        t = REGEN_P00.read_text(encoding="utf-8").replace("`inicio=Generar desde fuente territorial acreditada`",
+                                                         "`inicio=Lo que sea`")
+        f = Path(self.d.name) / REGEN_P00.name
+        f.write_text(t, encoding="utf-8")
+        r = cli(f, "--workflow", "p00", "--territorio", "nac43", "--plan-seco")
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("no es una opción de p00-campana.yml", r.stderr)
+
+    def test_publicar_si_sale_2(self):
+        t = REGEN_P00.read_text(encoding="utf-8").replace("`publicar=no`", "`publicar=sí`")
+        f = Path(self.d.name) / REGEN_P00.name
+        f.write_text(t, encoding="utf-8")
+        self.assertEqual(cli(f, "--workflow", "p00", "--territorio", "nac43", "--plan-seco").returncode, 2)
 
 if __name__ == "__main__":
     unittest.main()
