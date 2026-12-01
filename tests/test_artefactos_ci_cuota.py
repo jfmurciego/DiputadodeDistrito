@@ -13,6 +13,7 @@ from pathlib import Path
 import unittest
 
 import yaml
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github/workflows"
@@ -27,12 +28,10 @@ PRODUCCION = {
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
     "_reutilizable-puerta-validacion.yml",
-    "ejecucion-completa-proyecto.yml",
     "gestor-campanas.yml",
     "p10-fuentes.yml",  # T-375: P10 Fuentes (P11 y P12 dentro)
-    "preparacion-legislatura-vigente.yml",
     "p20-distritos.yml",
-}
+} | EN_RETIRADA  # T-591a-3b: en retirada; la 3c los borra
 
 
 def _pasos_subida(path):

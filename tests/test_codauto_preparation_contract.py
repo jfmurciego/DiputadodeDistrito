@@ -15,6 +15,7 @@ from herramientas.catalogo_territorios import (
 from herramientas.preflight_preparacion_fuente import _state
 from herramientas.catalogo_preparacion import resolve as resolve_catalog, rows_for
 from herramientas.resolver_preparacion_legislatura import resolve
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "configuracion/catalogo_territorios_espana_2025.yaml"
@@ -151,9 +152,8 @@ class CodautoPreparationContractTests(unittest.TestCase):
                     self.assertNotIn("·", name)
 
         self.assertEqual(
-            manual,
+            sin_retirada(manual),  # T-591a-3b
             [
-                "ejecucion-completa-proyecto.yml",
                 "gestor-campanas.yml",
                 "p00-campana.yml",  # T-379 PR 3: P00 Campaña nueva (convive con la 00 hasta la PR de retirada)
                 "p10-fuentes.yml",  # T-375: P10 Fuentes (sustituye a preparacion-fuentes y preparacion-resultados-electorales; el selector de territorio ya no existe)
@@ -163,7 +163,6 @@ class CodautoPreparationContractTests(unittest.TestCase):
                 "p50-publicacion-academica.yml",  # T-370: P50 Publicación académica
                 "p70-archivo.yml",  # T-368: P70 Archivo (poda, recuperación, archivo diario y composición M06)
                 "p80-verificacion-motor.yml",  # T-369: P80 Verificación del motor
-                "preparacion-legislatura-vigente.yml",
             ],
         )
 

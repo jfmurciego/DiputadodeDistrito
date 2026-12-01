@@ -7,6 +7,7 @@ las fija test_corte_5_0_0_equivalencias y no tienen botón ni se buscan; renombr
 import re
 import unittest
 from pathlib import Path
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 WF = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 NOMBRE = re.compile(r"^name:\s*(.+?)\s*$", re.M)
@@ -18,10 +19,10 @@ def nombre(f: Path) -> str:
 
 class NombresWorkflows(unittest.TestCase):
     def vivos(self):
-        return [f for f in sorted(WF.glob("*.yml")) if not f.name.startswith("_reutilizable-")]
+        return [f for f in sin_retirada(sorted(WF.glob("*.yml"))) if not f.name.startswith("_reutilizable-")]
 
     CON_BOTON = {
-        "gestor-campanas.yml": "P00 Campaña — Gestor", "ejecucion-completa-proyecto.yml": "P00 Campaña",
+        "gestor-campanas.yml": "P00 Campaña — Gestor",  # T-591a-3b: la 00 antigua, en retirada
         "p10-fuentes.yml": "P10 Fuentes", "p20-distritos.yml": "P20 Distritos",
         "p30-resultados-electorales.yml": "P30 Resultados electorales", "p40-publicacion.yml": "P40 Publicación",
         "p50-publicacion-academica.yml": "P50 Publicación académica", "p70-archivo.yml": "P70 Archivo",
@@ -32,9 +33,7 @@ class NombresWorkflows(unittest.TestCase):
         "p00-cadena.yml": "_P00 Campaña — cadena de un territorio",  # T-379 PR 3: solo workflow_call
     }
     # Pendientes de T-379 2a (#888, turno exclusivo): se pasan a SIN_BOTON después de fusionarla.
-    PENDIENTES_2A = {
-        "preparacion-legislatura-vigente.yml": "P00 Campaña — Legislatura",
-    }
+    PENDIENTES_2A = {}  # T-591a-3b: la Legislatura, en retirada
 
     def test_con_boton_sin_guion_bajo(self):
         for f, esperado in self.CON_BOTON.items():
@@ -67,8 +66,8 @@ class NombresWorkflows(unittest.TestCase):
 
     def test_nombres_unicos(self):
         # Única excepción: P00 nueva repite «P00 Campaña» de la 00 mientras convivan (T-379 PR 3, diseño T-378 §9).
-        self.assertEqual(nombre(WF / "p00-campana.yml"), nombre(WF / "ejecucion-completa-proyecto.yml"))
-        ns = [nombre(f) for f in WF.glob("*.yml") if f.name != "p00-campana.yml"]
+        self.assertEqual(nombre(WF / "p00-campana.yml"), "P00 Campaña")  # T-591a-3b: la 00 antigua, en retirada
+        ns = [nombre(f) for f in sin_retirada(WF.glob("*.yml"))]
         self.assertEqual(len(ns), len(set(ns)), ns)
 
     def test_nadie_busca_los_nombres_viejos(self):

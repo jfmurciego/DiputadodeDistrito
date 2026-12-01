@@ -282,7 +282,7 @@ class RegistroConcurrente(unittest.TestCase):
 class SinGruposUnicos(unittest.TestCase):
     def test_jobs_de_registro_sin_grupo_unico(self):
         casos = {
-            "ejecucion-completa-proyecto.yml": ("actualizar_estado", "manifestar"),
+            "p00-campana.yml": ("cierre_main", "cierre_rama"),  # T-591a-3b: estado y manifiesto, en el cierre (antes la 00)
             "p20-distritos.yml": ("pre_m04_evidence", "pre_m04_diagnostic", "registrar"),
             "p30-resultados-electorales.yml": (),  # T-376: el registro va dentro del job por territorio (grupo propio, no el único)
         }
@@ -299,16 +299,20 @@ class SinGruposUnicos(unittest.TestCase):
         # r4 (15/16-11): con el grupo único, «Actualizar estado operativo único» agotó 10 regeneraciones en 4 de 100
         # runs (43777503207, 43779396654, 43787766893, 43792098960) y «Registrar producto territorial» agotó sus tres
         # `pull --rebase` (43786490819). Sin grupo la contención sube: 20 para el estado y 10 para el resto.
-        orq = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
-        estado = "\n".join(st.get("run", "") for st in orq["jobs"]["actualizar_estado"]["steps"])
-        self.assertIn("--max-attempts 20", estado)
+        # T-591a-3b: el estado y el manifiesto los registra hoy el cierre de la P00 (un commit por campaña,
+        # registrar_en_main con 3 intentos), no una regeneración por territorio: sin contención, sin las 20.
+        import inspect
+        from herramientas import campana_registro as cr
+        self.assertEqual(inspect.signature(cr.cerrar).parameters["intentos"].default, 3)
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertEqual(territorial.count("--max-attempts 10"), 2)
         self.assertNotIn("--max-attempts 4", territorial)
         self.assertEqual(rm.MAX_INTENTOS, 10)
-        pasos = orq["jobs"]["manifestar"]["steps"]
-        run = next(st["run"] for st in pasos if st.get("name") == "Conservar manifiesto durable en producción")
-        self.assertLess(run.index("PyYAML"), run.index("registrar_en_main"))  # el catálogo importa yaml y falla cerrado
+        pasos = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["cierre_main"]["steps"]
+        runs = [st.get("run", "") for st in pasos]
+        pyyaml = next(i for i, r in enumerate(runs) if "PyYAML" in r)
+        cierre = next(i for i, r in enumerate(runs) if "campana_registro.py cerrar" in r)
+        self.assertLess(pyyaml, cierre)  # el catálogo importa yaml y falla cerrado
 
     def test_registros_usan_el_registrador_comun(self):
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -316,8 +320,9 @@ class SinGruposUnicos(unittest.TestCase):
         self.assertIn("--aplicar \"$promote\"", territorial)
         electoral = (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8")
         self.assertEqual(electoral.count("python -m herramientas.registrar_en_main"), 1)
-        orq = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        self.assertEqual(orq.count("python -m herramientas.registrar_en_main"), 1)
+        # T-591a-3b: el manifiesto de ejecución completa lo escribe el cierre de la P00 con el mismo registrador.
+        registro = (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8")
+        self.assertEqual(registro.count("from herramientas import registrar_en_main as rem"), 1)
 
 
 class PasosBash(unittest.TestCase):

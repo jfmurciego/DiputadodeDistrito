@@ -16,6 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 import generar_equivalencias_5_0_0 as gen  # noqa: E402
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 WF = ROOT / ".github" / "workflows"
 NOMBRE_05 = "P40 Publicación"  # T-372
@@ -79,6 +80,8 @@ class Equivalencias(unittest.TestCase):
         nombres = _nombres()
         retirados = {"activacion-por-eleccion.yml"}  # T-589: retirado; la tabla del corte lo conserva como historia
         for fich, _, _, nombre_v5 in gen.FLUJOS:
+            if fich in EN_RETIRADA:  # T-591a-3b: en retirada; su nombre v5 lo lleva p00-campana.yml
+                continue
             if fich in retirados:
                 self.assertNotIn(fich, nombres)
                 continue
@@ -89,8 +92,9 @@ class Equivalencias(unittest.TestCase):
         nombres = _nombres()
         # Única excepción (T-379 PR 3, diseño T-378 §9): P00 nueva y la 00 se llaman «P00 Campaña» mientras convivan
         # (el disparo de P90 por nombre sirve para las dos); la PR de retirada borra la 00.
-        self.assertEqual(nombres.get("p00-campana.yml"), nombres["ejecucion-completa-proyecto.yml"])
-        nombres = {f: n for f, n in nombres.items() if f != "p00-campana.yml"}
+        # T-591a-3b: la 00 antigua está en retirada; «P00 Campaña» es de p00-campana.yml.
+        self.assertEqual(nombres.get("p00-campana.yml"), "P00 Campaña")
+        nombres = {f: n for f, n in nombres.items() if f not in EN_RETIRADA}
         self.assertEqual(len(set(nombres.values())), len(nombres), "dos flujos con el mismo nombre visible")
         for fich, _, flujo, nombre_v5 in gen.FLUJOS:
             self.assertTrue(nombre_v5.lstrip("_").startswith(flujo.split(" ")[0]), fich)

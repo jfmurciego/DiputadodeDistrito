@@ -17,6 +17,7 @@ import unittest
 from pathlib import Path
 
 import yaml
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WF_DIR = ROOT / ".github" / "workflows"
@@ -25,9 +26,7 @@ SHA = re.compile(r"@[0-9a-f]{40}$")
 # Cadena de la P00 y de la P40: sus jobs aún heredan el bloque de arriba. No se tocan en T-553 (un permiso de menos
 # rompe la 00 o la publicación); cuando un fichero quede completo, sale de esta lista (el test lo exige).
 PENDIENTES = {
-    "ejecucion-completa-proyecto.yml": "P00",
     "gestor-campanas.yml": "P00 (Gestor)",
-    "preparacion-legislatura-vigente.yml": "P00 (Legislatura; llama a P10)",
     "p10-fuentes.yml": "llamado por la P00",
     "p20-distritos.yml": "llamado por la P00",
     "p30-resultados-electorales.yml": "llamado por la P00",
@@ -83,7 +82,7 @@ class PermisosWorkflows(unittest.TestCase):
         self.assertTrue(ficheros)
         for f in ficheros:
             with self.subTest(workflow=f.name):
-                self.assertEqual(problemas(f.read_text(encoding="utf-8"), f.name not in PENDIENTES), [])
+                self.assertEqual(problemas(f.read_text(encoding="utf-8"), f.name not in PENDIENTES.keys() | EN_RETIRADA), [])
 
     def test_pendientes_solo_mientras_falten(self):
         for nombre in PENDIENTES:

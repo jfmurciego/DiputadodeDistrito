@@ -8,6 +8,7 @@ from herramientas.catalogo_preparacion import lookup,rows_for
 from herramientas.resolver_fuentes_territorio import territories
 from herramientas.resolver_producto_produccion import ROUTES,resolve_product,synthetic_matrix_decision
 from herramientas.validar_paquete_electoral import validate_package
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT=Path(__file__).resolve().parents[1]
 WF=ROOT/".github/workflows"
@@ -26,7 +27,7 @@ def triggers(path:Path):
 class MandatorySyntheticDesignATests(unittest.TestCase):
     def test_visible_workflows(self):
         visible={
-            "P00 Campaña":WF/"ejecucion-completa-proyecto.yml",
+            "P00 Campaña":WF/"p00-campana.yml",  # T-591a-3b
             "P10 Fuentes":WF/"p10-fuentes.yml",  # T-375: un botón; PREP y ELECTORAL_PREP son reutilizables sin botón
             "P20 Distritos":GEN,
             "P30 Resultados electorales":ELECTORAL_APPLY,
@@ -37,7 +38,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertEqual({load(p)["name"] for p in visible.values()},set(visible))
         self.assertEqual(load(WF/"p00-campana.yml")["name"],"P00 Campaña")  # T-379 PR 3, diseño T-378 §9: mismo nombre que la 00
         dispatch=[p.name for p in WF.glob("*.yml") if "workflow_dispatch" in triggers(p)]
-        self.assertEqual(sorted(dispatch),["ejecucion-completa-proyecto.yml","gestor-campanas.yml","p00-campana.yml","p10-fuentes.yml","p20-distritos.yml","p30-resultados-electorales.yml","p40-publicacion.yml","p50-publicacion-academica.yml","p70-archivo.yml","p80-verificacion-motor.yml","preparacion-legislatura-vigente.yml"])
+        self.assertEqual(sorted(sin_retirada(dispatch)),["gestor-campanas.yml","p00-campana.yml","p10-fuentes.yml","p20-distritos.yml","p30-resultados-electorales.yml","p40-publicacion.yml","p50-publicacion-academica.yml","p70-archivo.yml","p80-verificacion-motor.yml"])
 
     def test_preparation_supports_every_registered_territory_and_catalog_gates_generation(self):
         prep_options=expected_all=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")  # T-375: P10 ya no tiene selector; la lista viva es la de la tabla maestra

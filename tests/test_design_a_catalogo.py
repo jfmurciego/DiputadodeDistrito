@@ -3,6 +3,7 @@ import unittest,yaml
 from herramientas.catalogo_territorios import format_territory_label, load_master, selector_labels
 from herramientas.catalogo_preparacion import load_catalog,rows_for,validate_repository
 from herramientas.resolver_fuentes_territorio import territories
+from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT=Path(__file__).resolve().parents[1]
 WF=ROOT/".github/workflows"
@@ -15,7 +16,7 @@ def triggers(path):
 
 class DesignA(unittest.TestCase):
     def test_business_interfaces_are_named(self):
-        self.assertEqual(load(WF/"ejecucion-completa-proyecto.yml")["name"],"P00 Campaña")
+        self.assertEqual(load(WF/"p00-campana.yml")["name"],"P00 Campaña")  # T-591a-3b: la 00 antigua, en retirada
         self.assertEqual(load(WF/"p10-fuentes.yml")["name"],"P10 Fuentes")  # T-375: un botón; P11/P12 son reutilizables sin botón
         self.assertEqual(load(WF/"../../tests/fixtures/p10_vistas/_p11-territoriales.yml")["name"],"P10 Fuentes")
         self.assertEqual(load(WF/"../../tests/fixtures/p10_vistas/_p12-electorales.yml")["name"],"P10 Fuentes")
@@ -30,9 +31,7 @@ class DesignA(unittest.TestCase):
             if "workflow_dispatch" in t:
                 inputs=(t["workflow_dispatch"] or {}).get("inputs",{}) or {}
                 if "territory_id" in inputs: manual.append(path.name)
-        self.assertEqual(sorted(manual),[
-            "ejecucion-completa-proyecto.yml",
-        ])  # T-375 P10, T-376 P30 y T-377 P20: códigos, sin selector `territory_id`
+        self.assertEqual(sorted(sin_retirada(manual)),[])  # T-591a-3b: la P00 nueva recibe códigos (`territorios`), sin selector  # T-375 P10, T-376 P30 y T-377 P20: códigos, sin selector `territory_id`
 
     def test_internal_capabilities_remain(self):
         expected={
