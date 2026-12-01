@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.746
+Versión: 1.0.752
 Fecha: 2026-12-01
-Alcance: T-604 — `mapa/datos.json` no puede quedar con `actual` vacío (R3 de la lista de corte a Cloudflare)
+Alcance: T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t604-datos-json-actual.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.745_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t610-p10-r2-referencia-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.751_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,12 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.745_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.752 · [2026-12-01 — T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025](registro/2026-12-01_t610-p10-r2-referencia-2025.md)
+- 1.0.751 · [2026-12-01 — T-609 — La P80 no valida un paquete de fuentes de otra referencia temporal](registro/2026-12-01_t609-p80-paquete-referencia.md)
+- 1.0.750 · [2026-12-01 — T-605 — «Busca tu distrito» encendido con la cita del INE (D-243)](registro/2026-12-01_t605-busca-distrito-encendido.md)
+- 1.0.749 · [2026-12-01 — T-591a-1 — Paridad histórica de «P00 Campaña» con el Gestor](registro/2026-12-01_t-591a-1-paridad-historica.md)
+- 1.0.748 · [2026-12-01 — T-608 — Scripts de los workflows ejecutados por ruta encuentran `herramientas`](registro/2026-12-01_t-608-p10-desde-r2-path.md)
+- 1.0.747 · [2026-12-01 — T-598a — P40, P50, P70 y P80 guardan su producto en R2 y dejan de usar artefactos de Actions](registro/2026-12-01_t598a-r2-p40-p50-p70-p80.md)
 - 1.0.746 · [2026-12-01 — T-604 — `mapa/datos.json` no puede quedar con `actual` vacío (R3 de la lista de corte a Cloudflare)](registro/2026-12-01_t604-datos-json-actual.md)
 - 1.0.745 · [2026-12-01 — D-243 — Ficha de la campaña «cierre de frentes»](registro/2026-12-01_claude-operador-cierre-frentes.md)
 - 1.0.744 · [2026-12-01 — T-607 — Plan 1.0.92: frentes en verde sin más preguntas](registro/2026-12-01_planificador-plan-1-0-92.md)

@@ -1,7 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.0.1 · FECHA: 2026-11-20 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.0.0_20261120.yml
+# VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.0.1_20261120.yml
+# CAMBIOS 1.1.0: T-590 (D-235, T-585 §E3): formulario limpio con las cinco opciones aprobadas y nombre visible en castellano llano
+#   (Territorios, Elección, Cómo empezar, Qué hacer, Publicar al terminar). «2026-11 (ensayo)» sale de la Elección (solo queda
+#   «legislatura vigente»). Los valores se traducen dentro del workflow a los de siempre (`vigente`, `Reutilizar progreso existente`,
+#   `Ejecutar desde el principio`, `solo comprobar`/`comprobar y lanzar`): ninguna ejecución cambia de comportamiento. Las claves
+#   de las entradas, la prueba de humo, los permisos y la cadena no cambian.
 # CAMBIOS 1.0.1: T-379 3c: «cerrar» recibe `--source-sha "$GITHUB_SHA"` (campana_registro.py 1.1.0 escribe en el commit de
 #   cierre el manifiesto de ejecución completa de cada sano). `cierre_main` publica además `sha` (commit de cierre) y `sanos`;
 #   `publicar` llama a P40 con «Territorios», los sanos y `ref` = ese sha (D-177: solo si se eligió publicar, por defecto
@@ -28,36 +33,35 @@ on:
   workflow_dispatch:
     inputs:
       territorios:
-        description: 'Territorios: todos, congreso, autonómicas o códigos separados por comas (nac22, aut11)'
+        description: 'Territorios: todos, congreso, autonómicas o códigos separados por comas (aut01, nac28)'
         required: true
         type: string
       eleccion:
-        description: 'Elección: vigente o 2026-11 (ensayo)'
+        description: 'Elección'
         required: true
         type: choice
-        default: vigente
+        default: legislatura vigente
         options:
-          - vigente
-          - '2026-11'
+          - legislatura vigente
       inicio:
-        description: 'Inicio'
+        description: 'Cómo empezar'
         required: true
         type: choice
-        default: Generar desde fuente territorial acreditada
+        default: Regenerar desde la fuente acreditada
         options:
-          - Generar desde fuente territorial acreditada
-          - Reutilizar progreso existente
-          - Ejecutar desde el principio
+          - Regenerar desde la fuente acreditada
+          - Reutilizar lo ya hecho
+          - Desde el principio
       modo:
-        description: 'Modo'
+        description: 'Qué hacer'
         required: true
         type: choice
-        default: solo comprobar
+        default: Solo comprobar
         options:
-          - solo comprobar
-          - comprobar y lanzar
+          - Solo comprobar
+          - Comprobar y lanzar
       publicar:
-        description: 'Publicar en el visor'
+        description: 'Publicar al terminar'
         required: true
         type: choice
         default: 'no'
@@ -152,8 +156,8 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           TERRITORIOS: ${{ github.event_name == 'pull_request' && 'nac22, aut11, xyz99' || inputs.territorios }}
-          ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || inputs.eleccion }}
-          MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || inputs.modo }}
+          ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}  # la única opción visible es «legislatura vigente»
+          MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || (inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar') }}
           PUBLICAR: ${{ inputs.publicar == 'sí' }}
         run: |
           set -euo pipefail
@@ -226,7 +230,7 @@ jobs:
       campana: ${{ github.run_id }}
       territorio: ${{ matrix.territorio }}
       eleccion_p12: ${{ needs.comprobar.outputs.eleccion_p12 }}
-      inicio: ${{ inputs.inicio }}
+      inicio: ${{ inputs.inicio == 'Reutilizar lo ya hecho' && 'Reutilizar progreso existente' || inputs.inicio == 'Desde el principio' && 'Ejecutar desde el principio' || 'Generar desde fuente territorial acreditada' }}
 
   cierre_main:
     name: Cierre en main

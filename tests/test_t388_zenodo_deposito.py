@@ -6,6 +6,7 @@ PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tarfile
@@ -419,7 +420,9 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("secrets.", json.dumps({k: v for k, v in j.items() if k != "steps"}))
         for s in j["steps"]:
             if "Depositar" not in s.get("name", ""):
-                self.assertNotIn("secrets.", json.dumps(s))
+                # T-598a: el único otro paso con secretos recibe el lote de prueba de R2 con las claves de R2 del repositorio; nunca las de Zenodo
+                self.assertEqual([], [x for x in re.findall(r"secrets\.[A-Z0-9_]+", json.dumps(s))
+                                      if x not in ("secrets.R2_ACCESS_KEY_ID", "secrets.R2_SECRET_ACCESS_KEY")])
         self.assertEqual(j["permissions"], {"contents": "read"})
         self.assertEqual(j["environment"], "publicacion")
 

@@ -24,4 +24,5 @@ def _uses(v):
 
 
 def cargar(texto):
-    return sin_version(yaml.safe_load(texto))
+    from tests import _t598a  # T-598a: las comparaciones con versiones congeladas ven los pasos de Actions de antes de pasar a R2
+    return sin_version(_t598a.deshacer_auto(yaml.safe_load(texto)))

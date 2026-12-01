@@ -21,16 +21,14 @@ WORKFLOWS = ROOT / ".github/workflows"
 PRUEBAS = {"p90-automatico.yml"}
 
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
+# T-598a: P40, P50, P70 y P80 ya no suben artefactos (R2 con sha256); `tests/test_t598a_sin_artefactos_r2.py` lo impide.
 PRODUCCION = {
+    "p00-campana.yml",  # T-591a-1: paso A del histórico (como el Gestor)
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
-    "p40-publicacion.yml",
     "_reutilizable-puerta-validacion.yml",
     "ejecucion-completa-proyecto.yml",
     "gestor-campanas.yml",
-    "p50-publicacion-academica.yml",  # T-370: el plan pasa del resolutor al job de publicación
-    "p70-archivo.yml",
-    "p80-verificacion-motor.yml",
     "p10-fuentes.yml",  # T-375: P10 Fuentes (P11 y P12 dentro)
     "preparacion-legislatura-vigente.yml",
     "p20-distritos.yml",
