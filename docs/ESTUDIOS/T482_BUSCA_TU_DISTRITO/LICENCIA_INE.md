@@ -13,3 +13,5 @@ Texto literal, apartado «Reutilización de la información contenida en este si
 el del mapa publicado y se dice); (2) cita «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (`ATRIBUCION` en `buscar.js` y en
 `MANIFEST.json`); (3) fecha de la información: «Callejero del Censo Electoral, 30-06-2023»; (4) sin insinuar apoyo del INE. Nota: el pie del sitio dice
 «CC BY-SA 4.0», no «CC BY 4.0» como suponía el diseño; el aviso legal es el texto que manda y no exige compartir igual.
+
+**Corrección (T-602, 01-12-2026):** releído el pie, el enlace y los iconos apuntan a CC BY 4.0; solo el texto emergente dice «CC BY-SA 4.0». Ver `DECISION_ENCENDER.md`.
