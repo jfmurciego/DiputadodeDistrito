@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: preparacion-legislatura-vigente.yml
-# VERSIÓN: 1.0.13
+# VERSIÓN: 1.0.14
+# CAMBIOS 1.0.14: T-614: nombre visible «_P00 en retirada · Legislatura» (antes «P00 Campaña — Legislatura»). Sin run-name que ajustar al nombre (el run-name «Activación de Legislatura Vigente · …» no cambia: lo leen la 00 antigua y herramientas). Resto idéntico.
+# ANTERIOR (1.0.13): legacy/workflows/preparacion-legislatura-vigente_v1.0.13_20261201.yml
 # CAMBIOS 1.0.13: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.0.12): legacy/workflows/preparacion-legislatura-vigente_v1.0.12_20261123.yml
 # CAMBIOS 1.0.12: T-375 (D-136, P10 Fuentes): cambian solo las dos líneas `uses:` de `territorial` y `electoral` (y su `territory_id`: id canónico en lugar del nombre; nueva salida `territory_id` del plan) (ahora `p10-fuentes.yml` con `tipo: territoriales|electorales`); resto de entradas, `secrets` y condiciones idénticos.
@@ -23,7 +25,7 @@
 #   con ellas git enviaba dos Authorization (HTTP 400, run 41324108794).
 # ANTERIOR: legacy/workflows/preparacion-legislatura-vigente_v1.0.10_20261110.yml
 # CAMBIOS 1.0.10: T-149, solo el nombre visible ('Auxiliar — Activación de Legislatura Vigente') para ordenar la lista de Actions.
-name: P00 Campaña — Legislatura
+name: _P00 en retirada · Legislatura
 run-name: "Activación de Legislatura Vigente · ${{ inputs.territory || 'todos' }} · ${{ inputs.operation || 'plan' }}"
 
 on:
