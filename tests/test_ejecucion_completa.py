@@ -1,12 +1,13 @@
-"""Version: 1.0.10; name: full execution planning tests; date: 2026-12-01.
+"""Version: 1.0.11; name: full execution planning tests; date: 2026-12-01.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
-Status: candidate. Change/reason: 1.0.10: T-591a-3c (D-251): se retiran las aserciones sobre la 00 con gemelo en P00NuevaTests,
+Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena incluye `conservar` tras la puerta 02.
+  1.0.10: T-591a-3c (D-251): se retiran las aserciones sobre la 00 con gemelo en P00NuevaTests,
   test_t613_funciones_p00 o test_t613b_cobertura_p00 (cada retirada deja su comentario).
   1.0.9: T-613: P00NuevaTests incluye «Qué producir», la opción «Recuperar resultados ya calculados» y el job `par` de la cadena (listas exactas ampliadas, nada se quita).
   1.0.8: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
   1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.9.py.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.10.py.
 """
 from __future__ import annotations
 
@@ -949,7 +950,7 @@ class P00NuevaTests(unittest.TestCase):
         # el orden de fases de negocio vive en la cadena de un territorio.
         jobs = load(CADENA)["jobs"]
         self.assertEqual(list(jobs), ["plan", "p11", "puerta_01", "p12", "par", "cerrar_p10", "acreditar", "p20", "puerta_02",  # T-613: par
-                                      "cerrar_p20", "puerta_03", "p30", "puerta_04", "cerrar_p30"])
+                                      "conservar", "cerrar_p20", "puerta_03", "p30", "puerta_04", "cerrar_p30"])
         self.assertEqual(jobs["p11"]["uses"], "./.github/workflows/p10-fuentes.yml")
         self.assertEqual(jobs["p12"]["uses"], "./.github/workflows/p10-fuentes.yml")
         self.assertEqual(jobs["p20"]["uses"], "./.github/workflows/p20-distritos.yml")
