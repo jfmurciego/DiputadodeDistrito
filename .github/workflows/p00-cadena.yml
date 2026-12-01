@@ -1,7 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.4.0 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.3.0_20261201.yml
+# VERSIÓN: 1.5.0 · FECHA: 2026-12-01 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-cadena_v1.4.0_20261201.yml
+# CAMBIOS 1.5.0: T-628 (decisión 5 del Planificador; T-573 y lección T-67, archivar en origen): job nuevo `conservar`
+#   («Conservar copia durable del producto territorial»), el mismo que `conservar_producto_territorial` de la 00 antigua:
+#   tras P20 y la puerta 02 con decisión VALIDADO, en el entorno `publicacion`, `almacen_m06_r2.py conservar` guarda en R2
+#   (arc-p/m06/, clave determinista con el sha256 = digest de Actions) el producto territorial y la auditoría de este
+#   territorio (nombres con el namespace de la cadena, los mismos que certifica la puerta 02). Sin claves de R2 o sin la
+#   CLI aws falla con un mensaje claro. Va en serie (§3): `cerrar_p20` lo espera, pero no entra en sus resultados ni en
+#   OBLIGATORIOS: un fallo deja la cadena en rojo, como en la 00, sin apartar el territorio. Secretos de R2 en el paso.
 # CAMBIOS 1.4.0: T-626 (D-252 c): con el electoral activo, si el job `par` FALLA (exit 60 a 67) el territorio ya no sigue a
 #   puerta 03 ni a P30: «Cerrar P10» publica `electoral_pendiente` con el estado TERRITORIAL_READY_PAIR_FAILED y el mapa
 #   queda sano con lo electoral pendiente, igual que con el par incompatible. `par` sigue sin estar en OBLIGATORIOS.
@@ -515,9 +522,60 @@ jobs:
       artifact_namespace: ${{ needs.plan.outputs.ns }}
       source_ref: ${{ github.sha }}
 
+  conservar:
+    # T-628 (T-573): copia durable del producto territorial recién generado y certificado (los artefactos caducan a los 14 días).
+    name: Conservar copia durable del producto territorial
+    needs: [plan, p20, puerta_02]
+    if: ${{ github.event_name != 'pull_request' && !cancelled() && needs.p20.result == 'success' && needs.puerta_02.result == 'success' && needs.puerta_02.outputs.decision == 'VALIDADO' }}
+    environment: publicacion
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # `conservar` solo usa la biblioteca estándar y el repositorio; R2 va por la CLI `aws` del runner (como P71).
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+      - name: Validar configuración de R2
+        shell: bash
+        env:  # secretos de R2 en el paso, no en el job (regla de la cadena)
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          command -v aws >/dev/null || { echo "::error::CONSERVAR_SIN_AWS_CLI: el runner no trae la CLI aws; el producto territorial no se ha guardado."; exit 1; }
+          for name in AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY R2_ACCOUNT_ID R2_BUCKET; do
+            [[ -n "${!name:-}" ]] || { echo "::error::CONSERVAR_SIN_CLAVES_R2: ${name} está vacío en el entorno publicacion; el producto territorial no se ha guardado."; exit 1; }
+          done
+      - name: Conservar producto territorial y auditoría en R2
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          ESTADO: ddd-state-${{ github.run_id }}-M06-${{ needs.plan.outputs.ns }}
+          AUDITORIA: ddd-audit-${{ github.run_id }}-${{ needs.plan.outputs.ns }}
+          TERRITORIO: ${{ needs.plan.outputs.territory_id }}
+          EDICION: ${{ needs.plan.outputs.edition }}
+        run: |
+          set -euo pipefail
+          python -m herramientas.almacen_m06_r2 conservar --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" \
+            --estado "$ESTADO" --auditoria "$AUDITORIA" --territorio "$TERRITORIO" --edicion "$EDICION" --commit "$GITHUB_SHA"
+
   cerrar_p20:
     name: Cerrar P20 y empezar P30
-    needs: [plan, cerrar_p10, acreditar, p20, puerta_02]
+    needs: [plan, cerrar_p10, acreditar, p20, puerta_02, conservar]  # T-628: en serie (§3), sin entrar en el cierre
     if: ${{ !cancelled() && needs.cerrar_p10.result == 'success' && needs.cerrar_p10.outputs.sano == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15

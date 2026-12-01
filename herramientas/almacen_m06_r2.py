@@ -2,14 +2,16 @@
 """Archiva en R2 (ARC-P) los assets de las releases draft ``almacen-m06-*`` y mantiene su índice versionado.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
 NOMBRE DE VERSIÓN: Archivo en R2 del almacén M06
-FECHA: 2026-11-30
+FECHA: 2026-12-01
 ESTADO: candidato
 QUÉ HACE: ``archivar`` baja cada asset ``<artefacto>-<id>.zip`` de las releases ``almacen-m06-*``, comprueba su
   SHA-256 contra el digest que registra GitHub, lo sube a ``arc-p/m06/<asset>_<sha12>.zip`` (idempotente: no
   resube si R2 ya tiene el mismo sha256) y deja ``ARCHIVO_ALMACEN_M06.json``. ``indexar`` fusiona ese fichero en
   ``orchestracion/almacen_m06_r2.json`` (la entrada que ``localizar_artefacto_durable`` lee PRIMERO). No borra nada.
+CAMBIOS: 1.2.1 (T-628): `conservar` busca cada artefacto por nombre (`?name=`), no en la primera página de 100: en
+  P00 Campaña todas las cadenas de la matriz comparten run y pueden pasar de 100 artefactos. El resto, idéntico.
 CAMBIOS: 1.2.0 (T-573, PR-1): subcomando ``conservar``: baja de Actions el estado M06 completo y su auditoría de una 00, comprueba
   que su SHA-256 es el ``digest`` de Actions (si no, falla y no sube), los sube a la clave determinista
   ``arc-p/m06/<artefacto>_<sha12>.zip`` (idempotente; clave ocupada con otro sha256 = fallo) y deja el manifiesto
@@ -17,7 +19,7 @@ CAMBIOS: 1.2.0 (T-573, PR-1): subcomando ``conservar``: baja de Actions el estad
 CAMBIOS: 1.1.0 (T-302): también archiva los MANIFIESTO-*.tsv de cada release (índice de sus assets) y añade `listar` (BORRAR solo si todos
   los assets están en el índice con su sha256; si no, CONSERVAR). 1.0.0: fichero nuevo (T-302).
 MOTIVO: los seis ``almacen-m06-*`` (1,11 GB) son la única copia durable de sus artefactos (T-299).
-ANTERIOR: legacy/herramientas/almacen_m06_r2_v1.1.0_20261130.py
+ANTERIOR: legacy/herramientas/almacen_m06_r2_v1.2.0_20261130.py
 Entorno de ``archivar`` y ``conservar``: GH_TOKEN, R2_BUCKET, R2_ACCOUNT_ID y credenciales AWS_*.
 """
 from __future__ import annotations
@@ -32,6 +34,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Callable
+from urllib.parse import quote
 
 try:
     from herramientas.localizar_artefacto_durable import (RELEASE_PREFIX, INDICE_R2, gh_api, gh_download,
@@ -146,9 +149,10 @@ def conservar(repo: str, run_id: int, estado: str, auditoria: str, out: Path, *,
     """Guarda en R2 el estado M06 completo y la auditoría de ``run_id`` con sha256 = digest de Actions, más su manifiesto.
     Devuelve (manifiesto o None, nº de fallos). Con un fallo no se escribe el manifiesto: la copia no es localizable por él."""
     out.mkdir(parents=True, exist_ok=True)
-    artefactos = (api(f"repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100") or {}).get("artifacts") or []
     entradas, fallos = {}, 0
     for papel, nombre in (("estado", estado), ("auditoria", auditoria)):
+        # T-628: por nombre; con la matriz de P00 el run puede tener más de 100 artefactos.
+        artefactos = (api(f"repos/{repo}/actions/runs/{run_id}/artifacts?name={quote(nombre)}&per_page=100") or {}).get("artifacts") or []
         vivos = [a for a in artefactos if a.get("name") == nombre and not a.get("expired")]
         if len(vivos) != 1:
             print(f"::error::CONSERVAR_SIN_ARTEFACTO: {nombre} (run {run_id}): {len(vivos)} vivos")
