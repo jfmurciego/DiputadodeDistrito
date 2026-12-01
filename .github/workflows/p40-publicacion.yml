@@ -1,9 +1,6 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.9.1
-# CAMBIOS 1.9.1: T-604 (R3 de la lista de corte a Cloudflare): al validar el sitio candidato, `herramientas/publicar_sitio_r2.py --comprobar-sitio` exige que
-#   `mapa/datos.json` lleve una dirección válida en `actual` (vacío = DATOS_JSON_SITIO y P40 para antes de desplegar). Una línea; nada más cambia.
-# ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261130.yml
+# VERSIÓN: 1.9.0
 # CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
 #   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
 #   para antes de lo público. (2) «Huella del sitio (T-535)»: `herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
@@ -749,7 +746,6 @@ jobs:
           test -s /tmp/site-candidate/comprender.html
           test -s /tmp/site-candidate/mapa/index.html
           test -s /tmp/site-candidate/mapa/explorar.js
-          python herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --comprobar-sitio  # T-604: `actual` de mapa/datos.json no puede ir vacío
           grep -q 'url=../"' /tmp/site-candidate/v4/index.html
           grep -q 'url=../../mapa/"' /tmp/site-candidate/v4/mapa/index.html
           test -s /tmp/site-candidate/v1/app.js

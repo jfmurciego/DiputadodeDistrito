@@ -5,14 +5,12 @@ El valor esperado es literal: la dirección del índice que escribe `publicar_da
 P40 del 30-11, run 46423835988, job «Subir datos y sitio a R2») bajo el dominio de datos (registro T-533).
 """
 import json
-import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
-import yaml
-
-from herramientas import publicar_sitio_r2 as s
+from herramientas import preparar_portada_v4, publicar_sitio_r2 as s
 from herramientas.publicar_datos_web import DatosWebError
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -61,19 +59,22 @@ class GuardaDeActualVacio(unittest.TestCase):
         with self.assertRaisesRegex(DatosWebError, "DATOS_JSON_SITIO"):
             s.publicar(self.sitio('{"actual": ""}'), R2Mudo(), "1")
 
-    def test_cli_comprobar_sitio(self):
-        self.assertEqual(s.main(["--sitio", str(self.sitio('{"actual": ""}')), "--comprobar-sitio"]), 1)
-        self.assertEqual(s.main(["--sitio", str(self.sitio(json.dumps({"actual": ESPERADA}))), "--comprobar-sitio"]), 0)
 
+class PortadaV4ParaSiEstaVacio(unittest.TestCase):
+    """`preparar_portada_v4` es el paso de P40 que deja la V4 en la raíz antes de desplegar Pages (sin tocar el workflow)."""
 
-class P40CompruebaAntesDeDesplegar(unittest.TestCase):
-    def test_se_comprueba_al_validar_el_sitio_y_antes_de_subir_a_pages(self):
-        pasos = yaml.safe_load((RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8"))["jobs"]["publicar"]["steps"]
-        donde = [n for n, p in enumerate(pasos) if "publicar_sitio_r2.py --sitio /tmp/site-candidate --comprobar-sitio" in p.get("run", "")]
-        self.assertEqual(len(donde), 1)
-        self.assertEqual(pasos[donde[0]]["name"], "Validar sitio candidato completo")
-        subida = next(n for n, p in enumerate(pasos) if str(p.get("uses", "")).startswith("actions/upload-pages-artifact"))
-        self.assertLess(donde[0], subida)
+    def test_con_el_arbol_real_pasa_y_con_actual_vacio_para(self):
+        from tests.test_t428_v4_raiz import construir
+        with tempfile.TemporaryDirectory() as d:
+            sitio = Path(d) / "sitio"
+            construir(sitio, hasta_v3=True)
+            antes = Path(d) / "antes"
+            shutil.copytree(sitio, antes)
+            preparar_portada_v4.preparar_portada_v4(sitio)  # visor/v4 real: pasa
+            self.assertEqual(json.loads((sitio / "mapa/datos.json").read_text(encoding="utf-8")), {"actual": ESPERADA})
+            (antes / "v4/mapa/datos.json").write_text('{"actual": ""}\n', encoding="utf-8")
+            with self.assertRaisesRegex(DatosWebError, "DATOS_JSON_SITIO"):
+                preparar_portada_v4.preparar_portada_v4(antes)
 
 
 if __name__ == "__main__":

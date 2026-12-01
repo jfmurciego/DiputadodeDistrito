@@ -5,7 +5,7 @@ VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
 ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.1.0_20261130.py
 CAMBIOS 1.2.0 (T-604, R3 de la lista de corte a Cloudflare): el `mapa/datos.json` del propio sitio ya no puede ir vacío. `comprobar_datos_json_sitio`
   exige `{"actual": <https://…/actual.json>}` (misma regla que `explorar.js`) y `DATOS_JSON_SITIO` aborta; lo llaman `plan` (antes de subir nada)
-  y `--sitio X --comprobar-sitio` (sin R2 ni variables), que P40 ejecuta al construir el sitio, antes de desplegar Pages.
+  y `preparar_portada_v4.py` (1.1.0), que P40 ya ejecuta al construir el sitio, antes de desplegar Pages.
 CAMBIOS 1.1.0 (T-533, F-2 de T-509): `mapa/datos.json` de lo que sube a R2 ya no va vacío. El del repo sigue en `{"actual": ""}` (Pages sirve los datos
   por ruta relativa); al bucket va `{"actual": <índice de datos>}`, por defecto `https://datos.diputadodedistrito.es/web/actual/actual.json`
   (la que escribe `publicar_datos_web.py`), o la de `DATOS_WEB_ACTUAL` / `--datos-actual`. Una dirección que el visor no aceptaría
@@ -172,16 +172,8 @@ def main(argv=None) -> int:
     ap.add_argument("--p40-run", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--datos-actual", default=os.environ.get("DATOS_WEB_ACTUAL", ""), help="dirección del índice de datos para mapa/datos.json")
     ap.add_argument("--simular", action="store_true")
-    ap.add_argument("--comprobar-sitio", action="store_true", help="solo comprueba el mapa/datos.json del sitio (T-604); no toca R2")
     ap.add_argument("--permitir-borrado", action="store_true", help="anula el tope de borrado (solo a mano, con permiso)")
     a = ap.parse_args(argv)
-    if a.comprobar_sitio:
-        try:
-            print(f"[sitio_r2] mapa/datos.json del sitio: actual = {comprobar_datos_json_sitio(a.sitio)}")
-        except DatosWebError as exc:
-            print(f"::error::{exc}")
-            return 1
-        return 0
     if not a.bucket:
         print("[sitio_r2] sin R2_SITIO_BUCKET: no se sube nada (ensayo opcional)")
         return 0
