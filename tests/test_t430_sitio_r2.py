@@ -32,7 +32,7 @@ class R2Falso:
 
 
 FICHEROS = {"index.html": b"<html>portada", "comprender.html": b"<html>c", "styles.css": b"body{}", "app.js": b"1",
-            "assets/congreso.webp": b"img", "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "mapa/datos.json": b'{"actual":""}',
+            "assets/congreso.webp": b"img", "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "mapa/datos.json": b'{"actual":"https://datos.diputadodedistrito.es/web/actual/actual.json"}',
             "docs/metodo.html": b"<html>d", "v4/index.html": b"<html>r", "congreso/data/24.geojson": b"{}",  # piloto opt-in: web
             # datos: no van al sitio (los sirve datos.)
             "datos/INDEX.json": b"{}", "datos/nac01/distritos.geojson": b"{}", "mapa/datos/INDEX.json": b"{}", "v2/datos/provincias.json": b"[]",
@@ -66,7 +66,7 @@ class SitioR2(unittest.TestCase):
         idx = s.publicar(self.s, r2, "7")
         subido = json.loads(r2.obj["mapa/datos.json"])
         self.assertEqual(subido, {"actual": "https://datos.diputadodedistrito.es/web/actual/actual.json"})  # literal, no recalculado
-        self.assertEqual((self.s / "mapa/datos.json").read_bytes(), b'{"actual":""}')  # Pages sigue con rutas relativas
+        self.assertEqual((self.s / "mapa/datos.json").read_bytes(), FICHEROS["mapa/datos.json"])  # el del sitio no se toca (T-604: ya no va vacío)
         self.assertEqual(idx["ficheros"]["mapa/datos.json"], s.sha256(r2.obj["mapa/datos.json"]))
         self.assertRegex(subido["actual"], r"^https://[a-z0-9.-]+/[^?#]*actual\.json$")  # la regla de explorar.js
 
