@@ -1,9 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.10.0
- * FECHA: 2026-11-30
+ * VERSIÓN: 1.11.0
+ * FECHA: 2026-12-01
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.9.0_20261129.js
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.10.0_20261201.js
+ * CAMBIOS: 1.11.0 (T-605, D-243): «Busca tu distrito» encendido (BUSCA_TU_DISTRITO=true); la P40 sube los datos de calles (herramientas/preparar_busca_distrito.py) y el panel cita al INE con la fórmula de su aviso legal.
  * CAMBIOS: 1.10.0 (T-579): gancho de «Busca tu distrito» detrás de BUSCA_TU_DISTRITO (false: no crea nada ni pide nada); encendido, un desplegable que carga mapa/buscar.js al abrirse y deja ?t=…&d=… con abrirEnlace() (T-536).
  * CAMBIOS: 1.9.0 (T-536): enlace por distrito, ?t=nac28&d=7&regla=dos: abre el visor en ese distrito y regla; la dirección se actualiza al elegir distrito (un código inexistente abre la vista general). 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
  *   ordenado por partido (placa en Madrid, Barcelona, Vizcaya y Tenerife; línea guía en Barcelona), provincia con el relleno de «Partido más votado» (el mismo que la capa proporcional, sin aclarar; sustituye las 4 clases de intensidad del diseño por orden del propietario, 26-11),
@@ -88,7 +89,7 @@
     "cataluna":135,"comunidad_valenciana":99,"extremadura":65,"galicia":75,
     "madrid":135,"region_de_murcia":45,"comunidad_foral_de_navarra":50,
     "pais_vasco":75,"la_rioja":33,"ceuta":25,"melilla":25};
-  const BUSCA_TU_DISTRITO=false; // T-579: indicador de «Busca tu distrito» (apagado hasta que el propietario lo encienda)
+  const BUSCA_TU_DISTRITO=true; // T-579/T-605: indicador de «Busca tu distrito» (encendido; la P40 sube ../datos/calles/)
   const $=id=>document.getElementById(id);
   const normal=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
     .replace(/[^a-z0-9]/g,"");

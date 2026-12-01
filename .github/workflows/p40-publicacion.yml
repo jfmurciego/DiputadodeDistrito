@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.9.0
+# VERSIÓN: 1.10.0
+# CAMBIOS 1.10.0: T-605 (D-243): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` sube `datos/calles/` solo si la bandera de explorar.js está encendida; sin cambios en orden, concurrencias ni entornos.
+# ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261201.yml
 # CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
 #   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
 #   para antes de lo público. (2) «Huella del sitio (T-535)»: `herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
@@ -715,6 +717,14 @@ jobs:
         run: |
           set -euo pipefail
           python herramientas/preparar_portada_v4.py --site=/tmp/site-candidate
+
+      - name: Datos de «Busca tu distrito» (T-605)
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, baja el callejero del INE (sha256 comprobado) y deja datos/calles/ en el sitio.
+          python herramientas/preparar_busca_distrito.py --site /tmp/site-candidate
 
       - name: Doble vuelta de los territorios del Congreso para la V4 (D-172)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
