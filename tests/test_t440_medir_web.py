@@ -67,7 +67,7 @@ class MedirWeb(unittest.TestCase):
         texto = WF.read_text(encoding="utf-8")
         wf = yaml.safe_load(texto)
         on = wf.get(True, wf.get("on"))
-        self.assertEqual(on["repository_dispatch"], {"types": ["medir-web"]})
+        self.assertEqual(on["repository_dispatch"], {"types": ["medir-web", "fusionar"]})  # T-596: «fusionar», aviso de la fusión
         self.assertNotIn("workflow_dispatch", on)
         j = wf["jobs"]["medir_web"]
         self.assertEqual(j["if"], "${{ github.event_name == 'repository_dispatch' && github.event.action == 'medir-web' }}")
@@ -81,7 +81,11 @@ class MedirWeb(unittest.TestCase):
         for nombre, otro in wf["jobs"].items():
             if nombre != "medir_web":
                 self.assertTrue(otro.get("if") or otro.get("needs"), nombre)
-                self.assertNotIn("repository_dispatch", str(otro.get("if", "")), nombre)
+                cond = str(otro.get("if", ""))
+                if nombre == "fusionar":  # T-596: el otro aviso, «fusionar», con su propia acción
+                    self.assertIn("github.event.action == 'fusionar'", cond)
+                    continue
+                self.assertNotIn("repository_dispatch", cond, nombre)
 
 
 class CabeceraDeMedicion(unittest.TestCase):

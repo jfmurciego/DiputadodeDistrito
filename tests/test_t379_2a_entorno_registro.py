@@ -15,7 +15,7 @@ import yaml
 
 from tests._t379_2a import APP, P40_PREPARAR, REGISTRO_PR, deshacer, es_registro
 from tests._t379_3b import deshacer as sin_3b, sin_p00_en_p40
-from tests import _t430d, _t583
+from tests import _t430d, _t583, _t596  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._t379_2b import sin_t449
 from tests._uses_sin_version import cargar
 
@@ -36,6 +36,7 @@ HUELLAS = {
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
     ("auto-merge.yml", "fusionar"),
+    ("p90-automatico.yml", "fusionar"),  # T-596: la fusión, dentro de PAUT (repository_dispatch)
     ("ejecucion-completa-proyecto.yml", "detectar_recuperacion_electoral"), ("ejecucion-completa-proyecto.yml", "actualizar_estado"),
     ("ejecucion-completa-proyecto.yml", "manifestar"),
     ("p10-fuentes.yml", "p11_registrar"), ("p10-fuentes.yml", "p11_generation_pending"), ("p10-fuentes.yml", "p12_registrar"),
@@ -100,7 +101,7 @@ class Huellas(Base):
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
                     from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t583.deshacer(ahora)))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t596.deshacer(_t583.deshacer(ahora))))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
@@ -155,7 +156,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 26)
+        self.assertEqual(len(INVENTARIO), 27)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
@@ -169,7 +170,7 @@ class Entorno(Base):
                 job = d["jobs"][j]
                 cond = str(job.get("if", ""))
                 if job.get("environment") == REGISTRO_PR or "github.event_name == 'push'" in cond or "github.event_name == 'schedule'" in cond \
-                        or "github.event_name != 'pull_request'" in cond:
+                        or "github.event_name != 'pull_request'" in cond or "github.event_name == 'repository_dispatch'" in cond:
                     continue
                 previo = SIN_PR_POR_DEPENDENCIA.get((f, j))
                 if previo and f"needs.{previo}.result == 'success'" in cond and "github.event_name != 'pull_request'" in str(d["jobs"][previo]["if"]):
