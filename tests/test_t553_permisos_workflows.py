@@ -26,7 +26,6 @@ SHA = re.compile(r"@[0-9a-f]{40}$")
 # rompe la 00 o la publicación); cuando un fichero quede completo, sale de esta lista (el test lo exige).
 PENDIENTES = {
     "ejecucion-completa-proyecto.yml": "P00",
-    "gestor-campanas.yml": "P00 (Gestor)",
     "preparacion-legislatura-vigente.yml": "P00 (Legislatura; llama a P10)",
     "p10-fuentes.yml": "llamado por la P00",
     "p20-distritos.yml": "llamado por la P00",

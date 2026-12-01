@@ -3,11 +3,14 @@
 """Guion de lanzar (T-516, D-217): compone el `dispatch` REST de la 00 o del Gestor a partir de una ficha D-52.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Guion de lanzar
-FECHA: 2026-11-30
+FECHA: 2026-12-01
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/guion_lanzar_v1.0.0_20261130.py
+CAMBIOS: 1.1.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira; `--workflow gestor` sale 64 (uso) con el motivo, y
+  `--plan-seco` y la lectura de los inputs del Gestor en la ficha desaparecen. El modo de la P00 nueva llega con T-591a-3;
+  hasta entonces la P00 se lanza con el `gh api` de la skill lanzar-campana. La 00 (`--workflow 00`), idéntica.
 CAMBIOS: 1.0.0: fichero nuevo (la revisión de la #1097 se corrige antes de fusionar: `--ahora` vetado con `--enviar`; la frase de una ficha con fases debe nombrar la fase y acota el alcance; lista blanca de estados vigentes; booleanos y `required` validados, `cadena_electoral` y `lanzado_por_eleccion` en false salvo petición explícita).
 MOTIVO: las comprobaciones previas de `lanzar-00` y `lanzar-campana` (ficha vigente, territorio dentro de la ficha, frase del
   propietario) las hace una máquina y no la prosa (informe T-509, apartado 4, fila T-516).
@@ -15,13 +18,12 @@ QUÉ HACE: lee `docs/autorizaciones/AAAA-MM-DD_<campaña>.md`, comprueba y compo
   Por defecto SOLO LO IMPRIME. Con `--enviar` lo ejecuta (lo usa el Operador, nadie más).
   Salidas: 0 imprime (o envía) · 2 ficha caducada, cerrada o petición fuera de su alcance · 3 falta la frase del propietario
   · 64 uso incorrecto. Orden de comprobación: caducidad y estado → alcance → frase.
-  `--plan-seco` (solo Gestor) compone `solo_plan=true`: no tiene efectos y no exige la frase.
+  `--workflow gestor` sale 64: el Gestor se retiró en T-591a-2 (la P00 nueva va por la skill lanzar-campana).
 NO HACE: lanzar workflows salvo con `--enviar`; publicar nunca (una ficha con «Publica: sí» sale 2: la P40 va con `publicar-visor`);
   no cuenta topes de ejecuciones ni reintentos (los lleva el Operador en la tabla «Ejecutado» de la ficha).
 LÍMITE: lee la prosa de la ficha con reglas estrictas; si algo no se entiende, sale 2 (fallo cerrado), nunca lanza a ciegas.
 USO:
   python herramientas/guion_lanzar.py FICHA --workflow 00 --territorio nac42
-  python herramientas/guion_lanzar.py FICHA --workflow gestor --territorio nac42 nac43 --plan-seco
 """
 from __future__ import annotations
 
@@ -39,7 +41,9 @@ import yaml
 RAIZ = Path(__file__).resolve().parents[1]
 REPO = "jfmurciego/DiputadodeDistrito"
 TZ = ZoneInfo("Europe/Madrid")
-WORKFLOWS = {"00": "ejecucion-completa-proyecto.yml", "gestor": "gestor-campanas.yml"}
+WORKFLOWS = {"00": "ejecucion-completa-proyecto.yml"}
+RETIRADOS = {"gestor": "el Gestor (gestor-campanas.yml) se retiró en T-591a-2: la P00 nueva (p00-campana.yml) se lanza con "
+                       "el `gh api` de la skill lanzar-campana hasta que este guion tenga su modo (T-591a-3)"}
 CATALOGO = "configuracion/catalogo_territorios_espana_2025.yaml"
 ESTADOS_VIGENTES = ("BORRADOR", "EN_CURSO")
 OPCIONES_MODO_00 = ("Reutilizar progreso existente", "Generar desde fuente territorial acreditada", "Ejecutar desde el principio")
@@ -252,21 +256,6 @@ def inputs_00(texto: str, territorio: str, filas: dict[str, dict]) -> dict[str, 
     return kv
 
 
-def inputs_gestor(texto: str, territorios: list[str], filas: dict[str, dict], plan_seco: bool) -> dict[str, str]:
-    _publica_no(texto)
-    lanza = _bloque(_limites(texto), "Qué se lanza")
-    m = re.search(r"El Gestor \((.*?)\)", lanza, re.S)
-    if not m:
-        raise Salida(CADUCADA_O_FUERA, "la ficha no define inputs del Gestor (fuera de su alcance)")
-    kv = _pares(m.group(1))
-    if kv.get("publicar") != "no":
-        raise Salida(CADUCADA_O_FUERA, "la ficha no fija `publicar=no` para el Gestor")
-    kv.pop("territorios", None)
-    kv["territorios"] = ",".join(str(filas[t]["province_codes"][0]) for t in territorios)
-    kv["solo_plan"] = "true" if plan_seco else "false"
-    return kv
-
-
 def validar_inputs(workflow: str, kv: dict[str, str], explicitos: frozenset[str] = frozenset()) -> None:
     """Inputs que existen, opciones y booleanos válidos, `required` sin valor por defecto presentes, y las cadenas en false
     salvo que la ficha pida otra cosa de forma explícita (`explicitos`)."""
@@ -310,7 +299,7 @@ class _Parser(argparse.ArgumentParser):
         raise SystemExit(USO)
 
 
-def componer(ficha: Path, wf: str, territorios: list[str], ahora: dt.datetime, plan_seco: bool) -> list[str]:
+def componer(ficha: Path, wf: str, territorios: list[str], ahora: dt.datetime) -> list[str]:
     texto = ficha.read_text(encoding="utf-8")
     campana = ficha.stem
     comprobar_vigencia(texto, ahora)
@@ -322,38 +311,33 @@ def componer(ficha: Path, wf: str, territorios: list[str], ahora: dt.datetime, p
     desconocidos = sorted(t for t in territorios if t not in filas)
     if desconocidos:
         raise Salida(CADUCADA_O_FUERA, f"sin fila en el catálogo: {', '.join(desconocidos)}")
-    if wf == "00":
-        if len(territorios) != 1:
-            raise Salida(USO, "la 00 se lanza por territorio: un solo `--territorio`")
-        kv = inputs_00(texto, territorios[0], filas)
-    else:
-        kv = inputs_gestor(texto, territorios, filas, plan_seco)
+    if len(territorios) != 1:
+        raise Salida(USO, "la 00 se lanza por territorio: un solo `--territorio`")
+    kv = inputs_00(texto, territorios[0], filas)
     explicitos = frozenset(k for k, v in kv.items() if k in ("cadena_electoral", "lanzado_por_eleccion") and v == "true"
                            and re.search(rf"`{k}=true`", texto))
     validar_inputs(WORKFLOWS[wf], kv, explicitos)
-    if not (wf == "gestor" and plan_seco):
-        comprobar_frase(texto, campana)
-        alcance_de_la_frase(texto, territorios)
+    comprobar_frase(texto, campana)
+    alcance_de_la_frase(texto, territorios)
     return comando(WORKFLOWS[wf], kv)
 
 
 def main(argv: list[str] | None = None, enviar_fn=None, ahora: dt.datetime | None = None) -> int:
     p = _Parser(description=__doc__.split("\n")[0])
     p.add_argument("ficha", type=Path)
-    p.add_argument("--workflow", choices=sorted(WORKFLOWS), required=True)
+    p.add_argument("--workflow", choices=sorted({*WORKFLOWS, *RETIRADOS}), required=True)
     p.add_argument("--territorio", nargs="+", required=True, help="ids nacNN")
-    p.add_argument("--plan-seco", action="store_true", help="solo Gestor: solo_plan=true, sin frase")
     p.add_argument("--enviar", action="store_true", help="ejecuta el dispatch (solo el Operador)")
     p.add_argument("--ahora", help="AAAA-MM-DDTHH:MM en Europe/Madrid (pruebas)")
     a = p.parse_args(argv)
-    if a.plan_seco and a.workflow != "gestor":
-        p.error("--plan-seco solo vale con --workflow gestor")
+    if a.workflow in RETIRADOS:
+        p.error(RETIRADOS[a.workflow])
     if a.enviar and a.ahora:
         p.error("--ahora solo vale para pruebas: no se combina con --enviar")
     if ahora is None:
         ahora = dt.datetime.fromisoformat(a.ahora).replace(tzinfo=TZ) if a.ahora else dt.datetime.now(TZ)
     try:
-        args = componer(a.ficha, a.workflow, a.territorio, ahora, a.plan_seco)
+        args = componer(a.ficha, a.workflow, a.territorio, ahora)
     except Salida as e:
         sys.stderr.write(f"guion_lanzar: {e}\n")
         return e.codigo

@@ -21,7 +21,7 @@ class NombresWorkflows(unittest.TestCase):
         return [f for f in sorted(WF.glob("*.yml")) if not f.name.startswith("_reutilizable-")]
 
     CON_BOTON = {
-        "gestor-campanas.yml": "P00 Campaña — Gestor", "ejecucion-completa-proyecto.yml": "P00 Campaña",
+        "ejecucion-completa-proyecto.yml": "P00 Campaña",
         "p10-fuentes.yml": "P10 Fuentes", "p20-distritos.yml": "P20 Distritos",
         "p30-resultados-electorales.yml": "P30 Resultados electorales", "p40-publicacion.yml": "P40 Publicación",
         "p50-publicacion-academica.yml": "P50 Publicación académica", "p70-archivo.yml": "P70 Archivo",

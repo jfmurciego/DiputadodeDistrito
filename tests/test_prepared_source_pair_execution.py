@@ -522,14 +522,7 @@ class OrchestrationModeTests(unittest.TestCase):
         self.assertIn("publication_mode_effective == 'electoral'", jobs["preparar_electoral"]["if"])
         self.assertIn("run_prepare_territorial == 'false'", source_gate["if"])
 
-        campaign = yaml.load(
-            (ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"),
-            Loader=yaml.BaseLoader,
-        )
-        self.assertEqual(
-            campaign["jobs"]["territorios"]["with"]["publication_mode"],
-            "${{ matrix.publication_mode }}",
-        )
+        # T-591a-2: la aserción sobre la matriz del Gestor se retira (función retirada, sin uso en 30 días: modo matriz).
 
     def test_mode_is_resolved_before_source_requirement(self):
         workflow = (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(

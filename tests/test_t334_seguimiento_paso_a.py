@@ -93,7 +93,7 @@ class Seguimiento(unittest.TestCase):
             hc._m06("nac999", Path("/nonexistent/x.zip"))
 
     def test_el_gestor_llama_sin_mapa_y_el_defecto_es_2023(self):
-        wf = (ROOT / ".github/workflows/gestor-campanas.yml").read_text("utf-8")
+        wf = (ROOT / ".github/workflows/p00-campana.yml").read_text("utf-8")  # T-591a-2: antes el Gestor
         llamadas = re.findall(r"historico_campana\.py ejecutar[^\n]*(?:\\\n[^\n]*)*", wf)
         self.assertGreaterEqual(len(llamadas), 3)
         self.assertTrue(all("--mapa" not in l for l in llamadas))
