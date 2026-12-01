@@ -149,7 +149,7 @@ class Disparadores(Fixtures):
 
     def test_fusion_sigue_aparte_y_mantenimiento_ya_no_existe(self):
         self.assertFalse((WF / "mantenimiento-programado.yml").exists())  # T-368: lo recoge P70 Archivo (test_t368_p70_equivalencia)
-        am = cargar_texto((WF / "auto-merge.yml").read_text(encoding="utf-8"))
+        am = cargar_texto((WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
         self.assertEqual(on(am), {"workflow_run": {"workflows": ["P90 Automático"], "types": ["completed"]}})
         f, v = am["jobs"]["fusionar"], self.viejos["merge"]["jobs"]["fusionar"]
         self.assertIn("github.event.workflow_run.path == '.github/workflows/p90-automatico.yml'", f["if"])

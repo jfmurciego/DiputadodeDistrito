@@ -3,11 +3,16 @@
 """P10 desde la copia de R2 con aviso de cambios del INE (T-323, D-112).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.1
+VERSIÓN: 1.5.0
 NOMBRE DE VERSIÓN: P10 lee de R2 y consulta el INE sin descargar
 FECHA: 2026-12-01
 ESTADO: candidato
-CAMBIOS: 1.4.1: (T-608) la raíz del repositorio entra en `sys.path` (patrón `ROOT` + `sys.path.insert` del resto de `herramientas/`): el workflow lo ejecuta por ruta (`python herramientas/p10_desde_r2.py`) y `from herramientas import bateria_motor` fallaba con ModuleNotFoundError (Tarragona, run 46612238390). Sin cambio de lógica.
+CAMBIOS: 1.5.0: (T-610) los años con los que se compara lo pedido son los del PAQUETE que identifica el contrato de generación
+  (`resolved_source_contract` de `<t>_2025.yaml`, el que da `package_sha256`), no los de la declaración `fuentes_oficiales.yaml`. D-236 (T-594) pasó la
+  declaración de las 52 provincias a 2025 sin rematerializar el contrato (sigue con el paquete de 2023): P10 tomaba el paquete de 2023 por bueno, lo
+  restauraba de `arc-e/` y la validación lo rechazaba con P10_PAQUETE_R2_CORRUPTO (53; Tarragona, run 46624635943). Ahora es P10_R2_ANIOS_DISTINTOS
+  (aviso, `desde_r2=false`) y P10 prepara de nuevo la fuente oficial de 2025, como hace el preflight desde T-600.
+  1.4.1: (T-608) la raíz del repositorio entra en `sys.path` (patrón `ROOT` + `sys.path.insert` del resto de `herramientas/`): el workflow lo ejecuta por ruta (`python herramientas/p10_desde_r2.py`) y `from herramientas import bateria_motor` fallaba con ModuleNotFoundError (Tarragona, run 46612238390). Sin cambio de lógica.
   1.4.0: (T-323b) un extracto de referencia ilegible degrada a aviso; los extractos se comparan en forma canónica (tabulador, sin BOM; la copia de R2 va con tabulador y el INE con ';'). (D-119, matiza D-117) la parada del padrón 65034 se aplica al sha256 del EXTRACTO filtrado que entra al motor (misma función
   `_filter_population` de la adquisición, mismas reglas Periodo/Sexo/Edad y provincias del contrato), comparado con el extracto del paquete de R2 del
   contrato; el crudo solo se informa (sha256 normalizado y bytes). Distinto = FUENTE_INE_CAMBIADA (54); igual con crudo distinto = sigue con ::notice::.
@@ -21,7 +26,7 @@ CAMBIOS: 1.4.1: (T-608) la raíz del repositorio entra en `sys.path` (patrón `R
   1.0.0: fichero nuevo (T-323).
 MOTIVO: D-112: P10 no descarga del INE en cada ejecución; usa el paquete de R2 (clave por package_sha256 del contrato, sha256 verificado) y
   solo consulta el INE con HEAD (Content-Length, Last-Modified) frente a la huella del índice orchestracion/fuentes_r2.json.
-ANTERIOR: legacy/herramientas/p10_desde_r2_v1.4.0_20261114.py
+ANTERIOR: legacy/herramientas/p10_desde_r2_v1.4.1_20261201.py
 QUÉ HACE: `preparar`: 1) restaura el paquete P10 del contrato desde R2 y lo valida (bateria_motor.paquete_p10_desde_r2); sin paquete o sin
   credenciales: aviso y `desde_r2=false` (P10 adquiere como hasta ahora). 2) con paquete, consulta el INE (HEAD, sin descargar): fichero
   cambiado = evidencia positiva (Content-Length de un .zip distinto de `bytes`) → `::error::FUENTE_INE_CAMBIADA`, salida 54, sin sustituir nada (decide el propietario).
@@ -218,8 +223,21 @@ def comprobar_ine(nombres: list[str], head=head_ine, indice: Path = INDICE, desc
 
 
 def anios_contrato(territorio: str) -> tuple[str, str, str]:
-    """(edición, año de población, año de seccionado) del contrato del territorio, como los usa la validación del paquete."""
+    """(edición, año de población, año de seccionado) del paquete que identifica el contrato de generación (el de `package_sha256`).
+
+    Salen de `resolved_source_contract` del contrato (o de `validation.source_baseline`), que el materializador escribe junto a
+    `generation_state.package_sha256`. La declaración `fuentes_oficiales.yaml` dice lo que se pide AHORA y puede ir por delante del contrato
+    (D-236): compararse con ella tomaba por bueno el paquete de otro año (T-610). Sin años en el contrato, los de la declaración (como antes)."""
     from herramientas import bateria_motor as bm
+    cfg = bm._cfg(territorio)
+    rsc = cfg.get("resolved_source_contract") or {}
+    temporal = rsc.get("temporal") or {}
+    base = (cfg.get("validation") or {}).get("source_baseline") or {}
+    ed = (rsc.get("territory") or {}).get("project_edition") or base.get("edition")
+    pob = temporal.get("population_year") or base.get("population_year")
+    sec = temporal.get("section_year") or base.get("section_year")
+    if ed and pob and sec:
+        return (str(ed), str(pob), str(sec))
     return tuple(bm._anios_fuentes(territorio))  # type: ignore[return-value]
 
 
@@ -244,7 +262,7 @@ def preparar(territorio: str, edicion: str, anio_poblacion: str, anio_seccion: s
         print(f"::warning::P10_R2_SIN_CONTRATO {territorio}: {exc}")
     if contrato != pedido:
         print(f"::warning::P10_R2_ANIOS_DISTINTOS {territorio}: se pide (edición, población, sección)={pedido} y el contrato de R2 es {contrato}; "
-              "no se usa el paquete de R2 y P10 adquiere de la fuente oficial como hasta ahora.")
+              "no se usa el paquete de R2 y P10 adquiere de la fuente oficial como hasta ahora (T-610: el paquete del contrato es de otra referencia).")
         _salida("desde_r2", "false")
         return 0
     try:
