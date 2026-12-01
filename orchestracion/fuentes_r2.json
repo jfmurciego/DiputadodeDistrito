@@ -7192,6 +7192,18 @@
         "estado": "sin acreditar",
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
       }
+    },
+    "caj_esp_072023.zip": {
+      "clave": "arc-e/fuentes/ine/caj_esp_072023_1f17e473ae5b.zip",
+      "sha256": "1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3",
+      "bytes": 42701280,
+      "origen_url": "https://www.ine.es/prodyser/callejero/caj_esp/caj_esp_072023.zip",
+      "estado": "T-605: sha256 medido el 29-11-2026 y el 01-12-2026; pendiente de subir a R2 (herramientas/fuente_r2.py subir caj_esp_072023.zip <fichero>, con credenciales de R2)",
+      "licencia": {
+        "estado": "acreditada",
+        "texto": "Reutilización citando la fuente: «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (aviso legal del INE)",
+        "fuente": "docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md"
+      }
     }
   }
 }

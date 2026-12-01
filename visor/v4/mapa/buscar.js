@@ -1,6 +1,7 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: «Busca tu distrito» del visor V4 (T-579, diseño T-482 / #1074)
- * VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+ * VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: legacy/visor/v4/mapa/buscar_v1.0.0_20261201.js
+ * CAMBIOS: 1.0.1 (T-605): la cita del INE va en su propio bloque, separada del botón «Ver el distrito» (en la captura se pegaban).
  * QUÉ HACE: municipio → calle → número → distrito, con el índice del INE de los municipios repartidos entre varios distritos
  *   (`../datos/calles/`, que construye herramientas/construir_indice_calles.py). La dirección no sale del navegador: solo se piden
  *   ficheros estáticos por código de municipio. Se carga al enfocar el cuadro (explorar.js, detrás de BUSCA_TU_DISTRITO) y no cuenta
@@ -64,7 +65,7 @@
     var num = el("input", { id: "busca-numero", type: "number", min: "0", placeholder: "Número", disabled: true });
     var lista = el("ul", { id: "busca-vias" }), msg = el("p", { id: "busca-resultado", role: "status" });
     var ver = el("button", { id: "busca-ver", type: "button", textContent: "Ver el distrito", hidden: true });
-    var ayuda = el("small", { textContent: "La dirección no sale de tu navegador: solo se descarga el fichero de calles de tu municipio. " + ATRIBUCION + " Es el distrito del mapa publicado, no el de una circunscripción real." });
+    var ayuda = el("small", { style: "display:block;margin-top:.75rem", textContent: "La dirección no sale de tu navegador: solo se descarga el fichero de calles de tu municipio. " + ATRIBUCION + " Es el distrito del mapa publicado, no el de una circunscripción real." });
     [sel, calle, num, lista, msg, ver, ayuda].forEach(function (x) { cfg.contenedor.appendChild(x); });
 
     function resolver() {
