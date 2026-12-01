@@ -19,6 +19,6 @@ Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador l
      -f ref=main -f "inputs[que_publicar]=Territorios" -f "inputs[territorios]=<códigos>" -F "inputs[simular]=false"
    ```
 3b. El dispatch (05 y 06) ya no espera aprobación en `produccion` (D-127): solo se lanza con la frase del propietario en este chat (D-52);
-   da el enlace del run. La 05 llamada desde la 00 no pide un segundo clic.
+   da el enlace del run. La P40 llamada desde «P00 Campaña» (job `publicar`) no pide un segundo clic.
 4. Ensembles: retirados (D-138, T-377); P40 ya no los publica.
 5. Una línea al Coordinador por publicación: territorio · run publicado · resultado. Sin vigilar el despliegue.

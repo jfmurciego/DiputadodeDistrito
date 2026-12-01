@@ -2,7 +2,7 @@
 """Comprueba al planificar la 00 que el paquete electoral del par sigue descargable.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Puerta temprana del paquete electoral (T-246)
 FECHA: 2026-11-11
 ESTADO: candidato
@@ -16,7 +16,9 @@ CAMBIOS: herramienta nueva.
 MOTIVO: el paquete fuente se retiene 30 días; con «Reutilizar» la 00 no lo regenera y caía en la
 puerta 03 tras gastar M04-M06.
 CAMBIOS 1.0.1: T-375 (D-136): el remedio nombra «P10 Fuentes» (p10-fuentes.yml, tipo P12 electorales) en lugar de preparacion-resultados-electorales.yml.
-ANTERIOR: legacy/herramientas/comprobar_paquete_electoral_remoto_v1.0.0_20261116.py
+CAMBIOS 1.0.2: T-591a-3c: sin llamador tras el borrado de la 00 (en P00 Campaña, P12 corre antes de P20 y P10 regenera
+  el paquete caducado: tests/test_t613b_cobertura_p00.py). El remedio ya no cita la Legislatura ni la 00.
+ANTERIOR: legacy/herramientas/comprobar_paquete_electoral_remoto_v1.0.1_20261117.py
 """
 from __future__ import annotations
 
@@ -90,8 +92,8 @@ def _parse_time(value: object) -> dt.datetime | None:
 def remedio(territory: str) -> str:
     return (
         f"Regenera el paquete electoral de {territory}: «P10 Fuentes» (p10-fuentes.yml) con tipo «P12 electorales» y "
-        "«Regenerar aunque ya exista» marcado; después «preparacion-legislatura-vigente.yml» prepare_one del "
-        "territorio (registra el par nuevo) y relanza la 00."
+        "«Regenerar aunque ya exista» marcado; después relanza «P00 Campaña» en «Reutilizar lo ya hecho» (la cadena "
+        "registra el par nuevo en el mismo run)."
     )
 
 

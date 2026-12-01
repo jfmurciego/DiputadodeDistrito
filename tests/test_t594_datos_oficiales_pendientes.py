@@ -1,8 +1,9 @@
 """T-594 — elección de 2026 registrada con «datos oficiales pendientes»: tres cerrojos, plan en seco y tolerancia.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
+ANTERIOR: legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
 QUÉ PRUEBA (D-237, diseño de T-593): el Gestor solo ofrece rehacer los mapas, sin publicar; la carga de resultados se
   para sin leer contratos, descargar ni escribir; la publicación rechaza el producto; el plan en seco de «solo los mapas»
   en Soria, Cádiz y Madrid (2025/2025, sin parte electoral); la tolerancia aprobada del contraste de población (D-236 B).
@@ -55,23 +56,7 @@ class CerrojoGestor(unittest.TestCase):
         self.assertFalse({"publicar", "reutilizar", "nada"} & set(p["acciones"]))
         self.assertEqual({t["publicar"] for t in p["territorios"]}, {False})
 
-    def test_la_00_se_lanza_solo_territorial_y_sin_publicar(self):
-        fila = lv.build_plan(lv.load_config(ROOT), "provincias", ["Soria"], False, {}, root=ROOT, today=HOY)["territorios"][0]
-        enviados = []
-        original = lv.dispatch
-        lv.dispatch = lambda wf, inputs: enviados.append((wf, inputs))
-        try:
-            t = lv.Territorio(dict(fila, publicar=True), "Canónico", lambda _m: None)
-            t.start()
-        finally:
-            lv.dispatch = original
-        self.assertEqual(len(enviados), 1)
-        wf, inputs = enviados[0]
-        self.assertEqual(wf, "ejecucion-completa-proyecto.yml")
-        self.assertEqual((inputs["territory_id"], inputs["publication_mode"], inputs["publish_result"], inputs["cadena_electoral"],
-                          inputs["execution_mode"]),
-                         ("Congreso Soria", "territorial_only", False, False, "Ejecutar desde el principio"))
-        self.assertFalse(t.publishes)
+    # T-591a-3c: retirado `CerrojoGestor.test_la_00_se_lanza_solo_territorial_y_sin_publicar` (función retirada con el Gestor (T-591a-2, #1148): `legislatura_vigente lanzar` solo lo ejecutaba el Gestor; el lanzamiento es «Comprobar y lanzar» de P00 Campaña; gemelo de «solo los mapas»: tests.test_t613_funciones_p00.TerritorialOnlyP00 (alcance territorial, sin P12 ni P30)).
 
 
 class CerrojoCargaDeResultados(unittest.TestCase):

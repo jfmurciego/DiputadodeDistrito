@@ -11,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = (
-    ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml",
     ROOT / ".github" / "workflows" / "p40-publicacion.yml",
 )
 MODULE = "herramientas.persistir_estado_operativo_compartido"

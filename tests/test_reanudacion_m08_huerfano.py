@@ -1,7 +1,8 @@
-"""Version: 1.0.5; name: orphan M08 recovery tests; date: 2026-11-14.
+"""Version: 1.0.6; name: orphan M08 recovery tests; date: 2026-11-14.
+CAMBIOS 1.0.6: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 Scope: fail-closed recovery and exact durable M06/M08 lineage.
 Status: candidate. Change/reason: T-322 the Castilla-La Mancha regression reads a frozen fixture of aut08 before campaign r3 (tests/fixtures/previo_r3, sha256 in MANIFEST.json) instead of the live state, and asserts that a new P10 gives DURABLE_LINEAGE_INCOMPATIBLE.
-Previous: legacy/tests/test_reanudacion_m08_huerfano_v1.0.4.py.
+Previous: legacy/tests/test_reanudacion_m08_huerfano_v1.0.5_20261201.py.
 """
 from __future__ import annotations
 
@@ -40,7 +41,6 @@ from tests.test_registro_producto_electoral_concurrencia import (
 ROOT = Path(__file__).resolve().parents[1]
 from tests._raiz_congelada import frozen_root  # noqa: E402
 from tests._previo_r3 import raiz_previo_r3  # noqa: E402
-FULL = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
 MANIFEST_WRITER = ROOT / "herramientas" / "escribir_manifest_ejecucion_completa.py"
 
 TERRITORY = "demo"
@@ -695,26 +695,8 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         self.assertEqual(validation["status"], "NO_RECOVERY")
         self.assertEqual(validation["reason"], "M08_ABSENT")
 
-        jobs = yaml.safe_load(FULL.read_text(encoding="utf-8"))["jobs"]
-        detect_step = next(
-            step
-            for step in jobs["detectar_recuperacion_electoral"]["steps"]
-            if step.get("name") == "Resolver y acreditar candidato huérfano"
-        )
-        detect_script = detect_step["run"]
-        self.assertIn('if [[ "$status" == NO_RECOVERY ]]', detect_script)
-        self.assertIn('echo "recover=false"', detect_script)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00; gemelo: tests.test_t613_funciones_p00.RecuperacionP00 (detector y P72 de la P00)).
 
-        incorporate_if = str(jobs["incorporar"]["if"])
-        self.assertIn("needs.planificar.outputs.run_incorporate == 'true'", incorporate_if)
-        self.assertIn(
-            "needs.detectar_recuperacion_electoral.result == 'success'",
-            incorporate_if,
-        )
-        self.assertIn(
-            "needs.detectar_recuperacion_electoral.outputs.recover != 'true'",
-            incorporate_if,
-        )
 
     def test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06(self):
         # Regla, no instantánea: el M08 vigente sólo se reutiliza si su

@@ -1,6 +1,8 @@
 """T-113: «histórico: generales 2019-11» del Gestor 2.0 planifica el paso A de T-83 por provincia.
 
-VERSIÓN: 1.1.1 · FECHA: 2026-11-12
+VERSIÓN: 1.1.2 · FECHA: 2026-12-01
+CAMBIOS: 1.1.2 (T-591a-3c): `gestor_campanas_2 lanzar` ya no existe (se retiró con el Gestor): argparse lo rechaza con 2.
+ANTERIOR (1.1.1): legacy/tests/test_t113_gestor_historico_v1.1.1_20261112.py
 CAMBIOS: 1.1.0 (T-247): el plan se evalúa sobre una raíz con el INDEX de M06 publicados congelado (52 circunscripciones,
   tests/fixtures/t247_m06_publicados_52.json) y composiciones presentes; antes leía datos_abiertos/INDEX.json vivo, que
   reescribe la 05 del bot (9c0cab12 lo dejó en 17 territorios, sin Huesca) y ponía main en rojo sin tocar este código.
@@ -113,8 +115,8 @@ class Plan(unittest.TestCase):
             p.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
             r = subprocess.run([sys.executable, "herramientas/gestor_campanas_2.py", "lanzar", "--plan", str(p)],
                                cwd=REPO, capture_output=True, text=True)
-        self.assertEqual(r.returncode, 2)
-        self.assertIn("jobs «histórico»", r.stderr)
+        self.assertEqual(r.returncode, 2)  # T-591a-3c: `lanzar` retirado; argparse rechaza la acción (antes: «jobs «histórico»»)
+        self.assertIn("invalid choice: 'lanzar'", r.stderr)
 
 
 class Fuentes(unittest.TestCase):

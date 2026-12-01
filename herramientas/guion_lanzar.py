@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Guion de lanzar (T-516, D-217): compone el `dispatch` REST de la 00 o del Gestor a partir de una ficha D-52.
+"""Guion de lanzar (T-516, D-217): compone el `dispatch` REST de «P00 Campaña» a partir de una ficha D-52.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Guion de lanzar
 FECHA: 2026-12-01
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/guion_lanzar_v1.1.0_20261201.py
+ANTERIOR: legacy/herramientas/guion_lanzar_v1.2.0_20261201.py
+CAMBIOS: 1.3.0: T-591a-3c: la 00 (`ejecucion-completa-proyecto.yml`) se retira; `--workflow 00` sale 64 (uso) con el motivo,
+  como el Gestor. Desaparecen `inputs_00` y las opciones de modo de la 00. El modo p00, idéntico.
 CAMBIOS: 1.2.0: T-591a-3a: modo `--workflow p00` para «P00 Campaña» (`p00-campana.yml`). Lee de «Qué se lanza» la frase
   «P00 Campaña» (`p00-campana.yml`) con `eleccion=`, `inicio=`, `modo=` y `publicar=no`, admite los valores internos que
   usa la P00 (`vigente`, «Generar desde fuente territorial acreditada», «comprobar y lanzar»…) y los traduce a las opciones
@@ -23,13 +25,14 @@ QUÉ HACE: lee `docs/autorizaciones/AAAA-MM-DD_<campaña>.md`, comprueba y compo
   Por defecto SOLO LO IMPRIME. Con `--enviar` lo ejecuta (lo usa el Operador, nadie más).
   Salidas: 0 imprime (o envía) · 2 ficha caducada, cerrada o petición fuera de su alcance · 3 falta la frase del propietario
   · 64 uso incorrecto. Orden de comprobación: caducidad y estado → alcance → frase.
-  `--workflow gestor` sale 64: el Gestor se retiró en T-591a-2; la P00 nueva va con `--workflow p00`.
+  `--workflow gestor` y `--workflow 00` salen 64: el Gestor y la 00 se retiraron (T-591a-2, T-591a-3c); la P00 nueva va con
+  `--workflow p00`.
   `--plan-seco` (solo p00) compone «Solo comprobar»: sin lanzamiento y sin frase.
 NO HACE: lanzar workflows salvo con `--enviar`; publicar nunca (una ficha con «Publica: sí» sale 2: la P40 va con `publicar-visor`);
   no cuenta topes de ejecuciones ni reintentos (los lleva el Operador en la tabla «Ejecutado» de la ficha).
 LÍMITE: lee la prosa de la ficha con reglas estrictas; si algo no se entiende, sale 2 (fallo cerrado), nunca lanza a ciegas.
 USO:
-  python herramientas/guion_lanzar.py FICHA --workflow 00 --territorio nac42
+  python herramientas/guion_lanzar.py FICHA --workflow p00 --territorio nac42
 """
 from __future__ import annotations
 
@@ -47,8 +50,9 @@ import yaml
 RAIZ = Path(__file__).resolve().parents[1]
 REPO = "jfmurciego/DiputadodeDistrito"
 TZ = ZoneInfo("Europe/Madrid")
-WORKFLOWS = {"00": "ejecucion-completa-proyecto.yml", "p00": "p00-campana.yml"}
-RETIRADOS = {"gestor": "el Gestor (gestor-campanas.yml) se retiró en T-591a-2: use `--workflow p00` (P00 Campaña)"}
+WORKFLOWS = {"p00": "p00-campana.yml"}
+RETIRADOS = {"gestor": "el Gestor (gestor-campanas.yml) se retiró en T-591a-2: use `--workflow p00` (P00 Campaña)",
+             "00": "la 00 antigua se retiró en T-591a-3c: use `--workflow p00` (P00 Campaña)"}
 # Valores internos que la P00 usa por dentro (y que citan las fichas) → opción visible del botón (p00-campana.yml 1.1.0+).
 SINONIMOS_P00 = {
     "eleccion": {"vigente": "legislatura vigente"},
@@ -60,7 +64,6 @@ SINONIMOS_P00 = {
 SOLO_COMPROBAR = "Solo comprobar"
 CATALOGO = "configuracion/catalogo_territorios_espana_2025.yaml"
 ESTADOS_VIGENTES = ("BORRADOR", "EN_CURSO")
-OPCIONES_MODO_00 = ("Reutilizar progreso existente", "Generar desde fuente territorial acreditada", "Ejecutar desde el principio")
 
 CADUCADA_O_FUERA = 2
 SIN_FRASE = 3
@@ -250,26 +253,6 @@ def _limites(texto: str) -> str:
     return resto if fin < 0 else resto[:fin]
 
 
-def inputs_00(texto: str, territorio: str, filas: dict[str, dict]) -> dict[str, str]:
-    _publica_no(texto)
-    lanza = _bloque(_limites(texto), "Qué se lanza")
-    previo = lanza.split("El Gestor (")[0]
-    kv = _pares(previo)
-    if "execution_mode" not in kv:
-        m = re.search(r"modo\s+\*\*«([^»]+)»\*\*", previo)
-        if m:
-            kv["execution_mode"] = m.group(1)
-    if "execution_mode" not in kv:
-        raise Salida(CADUCADA_O_FUERA, "la ficha no fija el modo de la 00 (`execution_mode`)")
-    if kv.get("publish_result", "false") != "false":
-        raise Salida(CADUCADA_O_FUERA, "la ficha pide publish_result distinto de false")
-    kv["publish_result"] = "false"
-    for k in ("cadena_electoral", "lanzado_por_eleccion"):
-        kv.setdefault(k, "false")
-    kv["territory_id"] = filas[territorio]["name"]
-    return kv
-
-
 def inputs_p00(texto: str, territorios: list[str], plan_seco: bool) -> dict[str, str]:
     """Entradas de «P00 Campaña» desde la frase de «Qué se lanza» que la nombra con su fichero (fallo cerrado)."""
     _publica_no(texto)
@@ -347,16 +330,11 @@ def componer(ficha: Path, wf: str, territorios: list[str], ahora: dt.datetime, p
     desconocidos = sorted(t for t in territorios if t not in filas)
     if desconocidos:
         raise Salida(CADUCADA_O_FUERA, f"sin fila en el catálogo: {', '.join(desconocidos)}")
-    if wf == "p00":
-        kv = inputs_p00(texto, territorios, plan_seco)
-    else:
-        if len(territorios) != 1:
-            raise Salida(USO, "la 00 se lanza por territorio: un solo `--territorio`")
-        kv = inputs_00(texto, territorios[0], filas)
+    kv = inputs_p00(texto, territorios, plan_seco)
     explicitos = frozenset(k for k, v in kv.items() if k in ("cadena_electoral", "lanzado_por_eleccion") and v == "true"
                            and re.search(rf"`{k}=true`", texto))
     validar_inputs(WORKFLOWS[wf], kv, explicitos)
-    if not (wf == "p00" and kv["modo"] == SOLO_COMPROBAR):
+    if kv["modo"] != SOLO_COMPROBAR:
         comprobar_frase(texto, campana)
         alcance_de_la_frase(texto, territorios)
     return comando(WORKFLOWS[wf], kv)
@@ -373,8 +351,6 @@ def main(argv: list[str] | None = None, enviar_fn=None, ahora: dt.datetime | Non
     a = p.parse_args(argv)
     if a.workflow in RETIRADOS:
         p.error(RETIRADOS[a.workflow])
-    if a.plan_seco and a.workflow != "p00":
-        p.error("--plan-seco solo vale con --workflow p00")
     if a.enviar and a.ahora:
         p.error("--ahora solo vale para pruebas: no se combina con --enviar")
     if ahora is None:

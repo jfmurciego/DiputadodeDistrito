@@ -11,7 +11,7 @@ def load(name):
 class LightweightBusinessWorkflows(unittest.TestCase):
     def test_visible_business_names_are_numbered(self):
         expected={
-            "ejecucion-completa-proyecto.yml":"_P00 en retirada · 00 antigua",
+            "p00-campana.yml":"P00 Campaña",  # T-591a-3c: la 00 antigua se retiró
             "p10-fuentes.yml":"P10 Fuentes",
             "p20-distritos.yml":"P20 Distritos",
             "p30-resultados-electorales.yml":"P30 Resultados electorales",

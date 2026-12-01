@@ -20,7 +20,6 @@ from herramientas.resolver_ejecucion_completa import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-ORCH = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
 WRITER = ROOT / "herramientas/escribir_manifest_ejecucion_completa.py"
 
 
@@ -109,14 +108,7 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
         self.assertEqual(plan["electoral_activation"]["execution"], "EXECUTE")
         self.assertEqual(plan["electoral_activation"]["completion_status"], "PENDING")
 
-        workflow = yaml.load(ORCH.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        source_gate = workflow["jobs"]["verificar_fuentes_preparadas"]
-        self.assertIn("run_prepare_territorial == 'false'", source_gate["if"])
-        gate_text = ORCH.read_text(encoding="utf-8").split(
-            "  verificar_fuentes_preparadas:", 1
-        )[1].split("  detectar_recuperacion_electoral:", 1)[0]
-        self.assertIn("verify-territorial", gate_text)
-        self.assertNotIn("verify_side electoral", gate_text)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00 (T-591a-3c); gemelo de la verificación de bytes: tests.test_t625_p20_bytes_paquete (P20 verifica el sha256 de los bytes del paquete, T-625)).
 
     def test_r2_incompatible_pair_keeps_preferred_territorial_and_disables_electoral_jobs(self):
         preferred = {
@@ -487,14 +479,7 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
             "PAIR_ALTERNATIVE_NOT_AUTO_SELECTED_TO_PRESERVE_TERRITORIAL_INDEPENDENCE",
         )
 
-        workflow = ORCH.read_text(encoding="utf-8")
-        self.assertNotIn("reuse=pair_doc.get(\"geometric_reuse\")", workflow)
-        self.assertNotIn("FULL_PAIR_READY_WITH_ALTERNATIVE_TERRITORIAL", workflow)
-        source_gate = workflow.split(
-            "  verificar_fuentes_preparadas:", 1
-        )[1].split("  detectar_recuperacion_electoral:", 1)[0]
-        self.assertIn("resolve-territorial", source_gate)
-        self.assertNotIn("--root-dir . resolve \\", source_gate)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00 (T-591a-3c); gemelo de la verificación de bytes: tests.test_t625_p20_bytes_paquete (P20 verifica el sha256 de los bytes del paquete, T-625)).
 
 
 if __name__ == "__main__":

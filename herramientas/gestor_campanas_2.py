@@ -2,7 +2,10 @@
 """Gestor de Campañas 2.0 (T-105, D-22): seis entradas en español → plan en seco o campaña sin chats.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-11-16 · ESTADO: candidato
+VERSIÓN: 1.5.0 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.5.0 (T-591a-3c): se retira `lanzar` (solo lo usaba el Gestor, retirado en T-591a-2; el lanzamiento es «Comprobar y
+  lanzar» de P00 Campaña) y la consulta de 00 en curso: `plan` (el «Plan del histórico» de la P00) queda idéntico.
+ANTERIOR (1.4.0): legacy/herramientas/gestor_campanas_2_v1.4.0_20261116.py
 CAMBIOS: 1.4.0 (T-377, D-138): el ensemble se retira (P28 Alternativas, sin sustituto): «ensemble» distinto de «ninguno» falla al
   planificar (NoDisponible, sin lanzar) en toda elección; ya no se leen las configuraciones de ensemble (retiradas a legacy/) ni se pasa a `build_plan`.
 ANTERIOR (1.3.1): legacy/herramientas/gestor_campanas_2_v1.3.1_20261116.py
@@ -33,7 +36,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
 import yaml
@@ -275,7 +277,7 @@ def markdown(plan: dict, solo_plan: bool) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("accion", choices=["plan", "lanzar"])
+    ap.add_argument("accion", choices=["plan"])
     for k in ("eleccion", "tipo", "territorios", "inicio", "publicar", "ensemble", "mapa"):
         ap.add_argument(f"--{k}", default="")
     ap.add_argument("--solo-plan", default="true")
@@ -291,21 +293,14 @@ def main(argv: list[str] | None = None) -> int:
         if a.accion == "plan":
             entradas = {k: getattr(a, k) for k in ("eleccion", "tipo", "territorios", "inicio", "publicar",
                                                    "ensemble", "mapa")}
-            plan = build(entradas, {} if a.sin_api else lv.running_00())
+            plan = build(entradas, {})  # T-591a-3c: sin la 00 no hay ejecuciones en curso
             a.salida.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
             md = markdown(plan, a.solo_plan.lower() == "true")
             if a.resumen:
                 a.resumen.write_text(md, encoding="utf-8")
             print(md)
             return 0
-        plan = json.loads(a.plan.read_text(encoding="utf-8"))
-        if "territorios" not in plan:
-            raise lv.GestorError("El histórico lo ejecutan los jobs «histórico» del workflow, no «lanzar».")
-        cont = {**plan["entradas"], "solo_plan": "false", "max_paralelo": str(a.max_paralelo)}
-        report = lv.run_campaign(plan, "Canónico", max(1, a.max_paralelo), not a.sin_prueba,
-                                 time.time() + a.minutos * 60, cont)
-        print(json.dumps(report, ensure_ascii=False, indent=1))
-        return lv.exit_code(report)
+        raise lv.GestorError("acción desconocida")
     except (lv.GestorError, OSError, KeyError) as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 2

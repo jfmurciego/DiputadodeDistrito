@@ -2,9 +2,9 @@
 """Descarga un artefacto de Actions distinguiendo cuota de egress (transitorio) y caducidad (definitivo).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Descarga de artefactos con clasificación de fallos
-FECHA: 2026-11-11
+FECHA: 2026-12-01
 ESTADO: candidato
 QUÉ HACE: envuelve `gh run download <run> --name <artefacto> --dir <dir>` y clasifica el fallo:
   - «HTTP 503 Egress is over the account limit» → TRANSITORIO: reintenta con espera creciente
@@ -17,7 +17,8 @@ CAMBIOS: herramienta nueva (T-251).
 MOTIVO: la puerta de validación decía «No se pudo descargar» tanto si el artefacto había caducado
 como si la cuenta había agotado el egress de Actions; se tomaban por perdidos artefactos vivos.
 CAMBIOS 1.0.1: T-375 (D-136): los remedios nombran «P10 Fuentes» (p10-fuentes.yml) en lugar de los dos workflows retirados.
-ANTERIOR: legacy/herramientas/descargar_artefacto_v1.0.0_20261116.py
+CAMBIOS 1.0.2: T-591a-3c: la 00 se retira; los remedios nombran «P00 Campaña» con las opciones actuales de «Cómo empezar».
+ANTERIOR: legacy/herramientas/descargar_artefacto_v1.0.1_20261117.py
 """
 from __future__ import annotations
 
@@ -42,12 +43,13 @@ _MISSING = re.compile(
 )
 
 REMEDIACION = (
-    ("ddd-state-", "-M06", "regenerar con la 00 (ejecucion-completa-proyecto.yml) en «Generar desde fuente territorial "
-     "acreditada»; si la copia durable almacen-m06-* existe, la puerta la usa sola"),
-    ("ddd-audit-electoral-", "", "regenerar el producto electoral: 00 en «Reutilizar progreso existente» (rehace 03/04) "
-     "o, si caducó el paquete, P10 Fuentes (p10-fuentes.yml) con tipo «P12 electorales» y «Regenerar aunque ya exista»"),
-    ("ddd-audit-", "", "regenerar el producto territorial con la 00 en «Generar desde fuente territorial acreditada»"),
-    ("ddd-state-", "-M08", "regenerar el producto electoral con la 00 en «Reutilizar progreso existente» (rehace 03/04)"),
+    ("ddd-state-", "-M06", "regenerar con «P00 Campaña» (p00-campana.yml) en «Regenerar desde la fuente acreditada»; "
+     "si la copia durable del producto territorial existe en R2, la puerta la usa sola"),
+    ("ddd-audit-electoral-", "", "regenerar el producto electoral: «P00 Campaña» en «Reutilizar lo ya hecho» (rehace P12 y P30; "
+     "P10 vuelve a preparar un paquete electoral caducado) o, para forzarlo, P10 Fuentes (p10-fuentes.yml) con tipo "
+     "«P12 electorales» y «Regenerar aunque ya exista»"),
+    ("ddd-audit-", "", "regenerar el producto territorial con «P00 Campaña» en «Regenerar desde la fuente acreditada»"),
+    ("ddd-state-", "-M08", "regenerar el producto electoral con «P00 Campaña» en «Reutilizar lo ya hecho» (rehace P12 y P30)"),
     ("ddd-fuentes-", "", "regenerar el paquete con P10 Fuentes (p10-fuentes.yml, tipo «P11 territoriales»)"),
 )
 

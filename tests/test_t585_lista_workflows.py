@@ -38,12 +38,7 @@ SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados ele
 
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
-TRANSICION_RETIRADOS = {
-    "ejecucion-completa-proyecto.yml": {"nombre": "_P00 en retirada · 00 antigua", "boton": True, "pr": "PR 7b",
-                                        "que": "se funde en p00-campana.yml"},
-    "preparacion-legislatura-vigente.yml": {"nombre": "_P00 en retirada · Legislatura", "boton": True, "pr": "PR 7b",
-                                            "que": "se funde en p10-fuentes.yml"},
-}
+TRANSICION_RETIRADOS = {}  # T-591a-3c: la 00 y la Legislatura ya están en RETIRADOS
 # Retirados: ya no existen en `.github/workflows/`; su última versión está en `legacy/workflows/`.
 # fichero -> {pr, legacy}. Si reaparece uno, `comprobar` lo marca como fuera de la lista.
 RETIRADOS = {
@@ -52,6 +47,9 @@ RETIRADOS = {
     "activacion-por-eleccion.yml": {"pr": "PR 3 (T-589)",
                                     "legacy": "activacion-por-eleccion_v1.1.4_20261130.yml"},
     "gestor-campanas.yml": {"pr": "PR 7a (T-591a-2)", "legacy": "gestor-campanas_v1.11.3_20261117.yml"},
+    "ejecucion-completa-proyecto.yml": {"pr": "PR 7b (T-591a-3c)", "legacy": "ejecucion-completa-proyecto_v1.12.2_20261201.yml"},
+    "preparacion-legislatura-vigente.yml": {"pr": "PR 7b (T-591a-3c)",
+                                            "legacy": "preparacion-legislatura-vigente_v1.0.14_20261201.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {
@@ -155,9 +153,10 @@ class ListaWorkflows(unittest.TestCase):
         self.assertTrue(any("falta un workflow aprobado" in x for x in comprobar(a)))
 
     def test_negativo_retirado_ya_borrado_sigue_en_lista(self):
-        a = self.actuales()
-        del a["ejecucion-completa-proyecto.yml"]
-        self.assertTrue(any("ya no existe" in x for x in comprobar(a)))
+        # T-591a-3c: sin retirados en transición, se simula uno que sigue en la lista y ya no existe.
+        from unittest import mock
+        with mock.patch.dict(TRANSICION_RETIRADOS, {"x-retirado.yml": {"nombre": "_X", "boton": True, "pr": "PR x", "que": "x"}}):
+            self.assertTrue(any("ya no existe" in x for x in comprobar(self.actuales())))
 
     def test_negativo_retirado_que_reaparece(self):
         a = self.actuales()

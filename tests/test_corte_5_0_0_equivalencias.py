@@ -1,10 +1,11 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.1
+# VERSIÓN: 1.1.2
+# CAMBIOS 1.1.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 # CAMBIOS 1.1.1 (T-377, D-138): «P30 Distritos — P33 Alternativas» (06) se retira: ya no hay referencias por nombre a ella ni su entorno `produccion`.
 # CAMBIOS 1.1.0: T-215 (paso 4 del corte), nombres v5: la 05 es «P50 Publicación» y la 06 «P30 Distritos — P33 Alternativas»
 #   (siguen exigiendo `produccion`); el forense dispara con «P00 Campaña» (D-61/D-78), sin tolerancia al nombre viejo.
 # FECHA: 2026-11-10
-# ANTERIOR: legacy/tests/test_corte_5_0_0_equivalencias_v1.1.0_20261116.py
+# ANTERIOR: legacy/tests/test_corte_5_0_0_equivalencias_v1.1.1_20261201.py
 """T-198: guardas previas al corte 5.0.0 (D-61): referencias entre flujos y entornos de producción."""
 import re
 import sys
@@ -62,7 +63,6 @@ class ReferenciasPorNombre(unittest.TestCase):
                 self.assertIn("workflow_dispatch", l)
 
 
-RETIRADOS_T614 = {"ejecucion-completa-proyecto.yml": "_P00 en retirada · 00 antigua", "preparacion-legislatura-vigente.yml": "_P00 en retirada · Legislatura"}
 
 
 class Equivalencias(unittest.TestCase):
@@ -81,12 +81,12 @@ class Equivalencias(unittest.TestCase):
     def test_flujos_de_la_tabla_existen_en_disco(self):
         nombres = _nombres()
         retirados = {"activacion-por-eleccion.yml",  # T-589: retirado; la tabla del corte lo conserva como historia
-                     "gestor-campanas.yml"}  # T-591a-2: ídem
+                     "gestor-campanas.yml",  # T-591a-2: ídem
+                     "ejecucion-completa-proyecto.yml", "preparacion-legislatura-vigente.yml"}  # T-591a-3c: ídem
         for fich, _, _, nombre_v5 in gen.FLUJOS:
             if fich in retirados:
                 self.assertNotIn(fich, nombres)
                 continue
-            nombre_v5 = RETIRADOS_T614.get(fich, nombre_v5)  # T-614: la 00 antigua y la Legislatura pasan a «_P00 en retirada»
             self.assertEqual(nombres.get(fich), nombre_v5, fich)
 
     def test_nombres_visibles_unicos_y_con_codigo_v5(self):
@@ -94,7 +94,7 @@ class Equivalencias(unittest.TestCase):
         nombres = _nombres()
         # Única excepción (T-379 PR 3, diseño T-378 §9): P00 nueva y la 00 se llaman «P00 Campaña» mientras convivan
         # (el disparo de P90 por nombre sirve para las dos); la PR de retirada borra la 00.
-        self.assertNotEqual(nombres.get("p00-campana.yml"), nombres["ejecucion-completa-proyecto.yml"])  # T-614
+        self.assertNotIn("ejecucion-completa-proyecto.yml", nombres)  # T-591a-3c: retirada; la P00 es p00-campana.yml
         self.assertEqual(len(set(nombres.values())), len(nombres), "dos flujos con el mismo nombre visible")
         for fich, _, flujo, nombre_v5 in gen.FLUJOS:
             self.assertTrue(nombre_v5.lstrip("_").startswith(flujo.split(" ")[0]), fich)

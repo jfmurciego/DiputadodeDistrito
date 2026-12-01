@@ -24,27 +24,22 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
     "auto-merge": ("1.3.2", "893d08a77c02ad5fedd30c68d6c2b934567d0f3f21f383dc6f768d312f8228b1"),
-    "ejecucion-completa-proyecto": ("1.11.5", "0020929dad33a797344e5465afa579496b03a2facd959ef4e47ee1d4bf37cac8"),
     "p10-fuentes": ("1.0.1", "67ae63df4b96cabe5ecd27ab0e368974c9ff8663806a1a9bfa5dc889b13e6e1c"),
     "p20-distritos": ("1.0.1", "c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732"),
     "p30-resultados-electorales": ("1.0.3", "0bb36d8cd475d38dd755474e80e8a2de863a7afeca8e2caac0899c568a8bc77b"),
     "p40-publicacion": ("1.5.0", "86f7487cc8fbe750b56d712929713c4e8b893492aa3f4c14990bf53657b8e64c"),
     "p70-archivo": ("1.1.5", "1dd7b7dbf3ed6911017bab1c85906fa249412f2e7408262e67268c6711943d91"),
     "p90-automatico": ("1.4.0", "6702aa5d9a6fbfa3353a61d66e701cbf03779d0615445698eb635c64a2d7529d"),
-    "preparacion-legislatura-vigente": ("1.0.12", "b96beddd60487e4937e40e2ca5d5652efe4a739ed91e13f8ba7bce6e79cc8245"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
     ("p90-automatico.yml", "fusionar"),  # T-596: la fusión, dentro de PAUT (repository_dispatch)
-    ("ejecucion-completa-proyecto.yml", "detectar_recuperacion_electoral"), ("ejecucion-completa-proyecto.yml", "actualizar_estado"),
-    ("ejecucion-completa-proyecto.yml", "manifestar"),
     ("p10-fuentes.yml", "p11_registrar"), ("p10-fuentes.yml", "p11_generation_pending"), ("p10-fuentes.yml", "p12_registrar"),
     ("p20-distritos.yml", "pre_m04_evidence"), ("p20-distritos.yml", "pre_m04_diagnostic"), ("p20-distritos.yml", "registrar"),
     ("p30-resultados-electorales.yml", "incorporar"),
     ("p40-publicacion.yml", "preparar"), ("p40-publicacion.yml", "publicar"),
     *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar")),
     *(("p90-automatico.yml", j) for j in ("catalogo", "resultados", "numeracion", "metricas")),
-    ("preparacion-legislatura-vigente.yml", "registrar_par"),
     ("p00-campana.yml", "cierre_main"),  # T-379 3b: el cierre escribe en main con la app (un solo commit)
 }
 # Entornos con los secretos que no son `registro` (D-162). Cada uno: (fichero, job) -> entorno exacto.
@@ -55,7 +50,7 @@ OTROS_ENTORNOS = {
     ("p70-archivo.yml", "podar"): "${{ !inputs.simular && 'produccion' || '' }}",
 }
 # Jobs con la app en workflows con `pull_request` cuyo `if` no nombra el evento: no corren en PR porque dependen de un job que lo excluye.
-SIN_PR_POR_DEPENDENCIA = {("ejecucion-completa-proyecto.yml", "actualizar_estado"): "puerta_01"}
+SIN_PR_POR_DEPENDENCIA = {}  # T-591a-3c: el único caso era el «Actualizar estado» de la 00, retirada
 
 
 def usos_app(docs):
@@ -157,7 +152,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 26)
+        self.assertEqual(len(INVENTARIO), 22)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
@@ -180,9 +175,9 @@ class Entorno(Base):
             return out
         self.assertEqual(malos(self.docs), [])
         docs = copy.deepcopy(self.docs)
-        docs["ejecucion-completa-proyecto.yml"]["jobs"]["manifestar"]["environment"] = "registro"
-        docs["ejecucion-completa-proyecto.yml"]["jobs"]["puerta_01"]["if"] = "${{ always() }}"
-        self.assertEqual(malos(docs), [("ejecucion-completa-proyecto.yml", "actualizar_estado"), ("ejecucion-completa-proyecto.yml", "manifestar")])
+        # T-591a-3c: el control negativo pasa de la 00 (retirada) al cierre de la P00, que escribe con la app.
+        docs["p00-campana.yml"]["jobs"]["cierre_main"]["if"] = "${{ always() }}"
+        self.assertEqual(malos(docs), [("p00-campana.yml", "cierre_main")])
 
     def test_reutilizables_con_la_app_no_corren_en_las_pr(self):
         """Revisor de #888: un workflow con `pull_request` que llama con `secrets: inherit` a un reutilizable con la app (P10, P20, P30, P70…)
@@ -222,14 +217,14 @@ class Entorno(Base):
 
         llamadas = [(f, j) for f, d in self.docs.items() if "pull_request" in on(d)
                     for j, job in d["jobs"].items() if str(job.get("uses", "")).startswith("./") and con_app(job["uses"].rsplit("/", 1)[-1])]
-        self.assertGreaterEqual(len(llamadas), 6, llamadas)  # no vacuo: la 00 llama a P10, P20, P30, P40 y P70
+        self.assertGreaterEqual(len(llamadas), 3, llamadas)  # no vacuo (T-591a-3c): la P00 llama a la cadena (P10-P30), a P70 y a P40
         self.assertEqual(malos(self.docs), [])
         # control negativo: la llamada a P20 sin depender de la puerta 01 correría en la PR
         docs = copy.deepcopy(self.docs)
-        docs["ejecucion-completa-proyecto.yml"]["jobs"]["generar"]["if"] = "${{ always() }}"
+        docs["p00-campana.yml"]["jobs"]["cadena"]["if"] = "${{ always() }}"  # T-591a-3c: antes, la llamada de la 00 a P20
         self.docs, guardado = docs, self.docs
         try:
-            self.assertIn(("ejecucion-completa-proyecto.yml", "generar"), malos(docs))
+            self.assertIn(("p00-campana.yml", "cadena"), malos(docs))
         finally:
             self.docs = guardado
 

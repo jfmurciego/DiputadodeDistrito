@@ -76,7 +76,7 @@ class PreflightPaqueteElectoral(unittest.TestCase):
         self.assertEqual((r["decision"], r["code"]), ("BLOCK", "ELECTORAL_PACKAGE_EXPIRED"))
         self.assertIn("p10-fuentes.yml", r["message"])
         self.assertIn("Regenerar aunque ya exista", r["message"])
-        self.assertIn("prepare_one", r["message"])
+        self.assertIn("«P00 Campaña» en «Reutilizar lo ya hecho»", r["message"])  # T-591a-3c: antes «prepare_one» de la Legislatura
         self.assertIn("Andalucía", r["message"])
 
     def test_ausente_bloquea(self):
