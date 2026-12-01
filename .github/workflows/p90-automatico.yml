@@ -1,7 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.1
-# ANTERIOR: legacy/workflows/p90-automatico_v1.7.0_20261201.yml
+# VERSIÓN: 1.7.2
+# ANTERIOR: legacy/workflows/p90-automatico_v1.7.1_20261201.yml
+# CAMBIOS 1.7.2: T-623: el job `web` ejecuta los tests de navegador de la V4 en vez de omitirlos: instala Playwright (versión fijada) y su
+#   Chromium en un directorio temporal (paso «(T-623)»), exporta DDD_EXIGE_PLAYWRIGHT=1 (si falta, el test FALLA, no se omite) y añade
+#   `tests.test_t621_portada_solape` (la frase de la portada no pisa el mapa) a las pruebas del job. `RUTAS_WEB` admite
+#   `tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Sin permisos nuevos ni acciones nuevas.
+# ANTERIOR (1.7.1): legacy/workflows/p90-automatico_v1.7.0_20261201.yml
 # CAMBIOS 1.7.1: T-612b (D-249; orden del propietario en el chat de la tarea, 01-12): RUTAS_ROBOT admite tres rutas YAML que la
 #   preparación territorial de 2025 escribe y la captura de «P00 Campaña» rechazaba (CAPTURA_RUTA_NO_ROBOT, código 3; Tarragona):
 #   `territorios/nacNN/config/nacNN_2025.yaml`, `territorios/nacNN/config/fuentes_oficiales.yaml` y
@@ -154,7 +159,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
-          RUTAS_WEB: '^(visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|docs/registro/[^/]+\.md)$'
+          RUTAS_WEB: '^(visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|tests/test_t621_portada_solape\.(py|js)|docs/registro/[^/]+\.md)$'
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
@@ -565,7 +570,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -573,14 +578,26 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.11.13'
+      - name: Playwright y Chromium para los tests de navegador (T-623)
+        shell: bash
+        run: |
+          set -euo pipefail
+          pw="$RUNNER_TEMP/playwright"
+          mkdir -p "$pw"
+          npm install --prefix "$pw" --no-save --no-audit --no-fund --ignore-scripts playwright@1.63.0
+          "$pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$pw/node_modules" >> "$GITHUB_ENV"
       - name: Pruebas de la web
         shell: bash
+        env:
+          DDD_EXIGE_PLAYWRIGHT: '1'  # T-623: sin Playwright los tests de navegador fallan, no se omiten
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check -q "$(grep -E '^PyYAML==' requirements.lock)"
           # Todos los test_visor_v4* (un test nuevo de la web entra solo) y los demás tests de la batería que leen visor/v4/ o recorren visor/
           # (grep de «visor/v4» y «visor/» en tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
           python -m unittest discover -s tests -t . -p 'test_visor_v4*.py'
+          python -m unittest -v tests.test_t621_portada_solape  # T-623: Chromium real; el log muestra «ok», no «skipped»
           python -m unittest tests.test_t428_v4_raiz tests.test_t429_textos_v4 tests.test_t419_publicar_doble_vuelta tests.test_visor_analitica \
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion
 
