@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t510
+from tests import _t510, _t598a  # T-598a
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
@@ -32,7 +32,7 @@ R2_SECRETO = re.compile(r"\bsecrets\.R2_\w+")
 
 
 def carga(texto):
-    return yaml.safe_load(texto)
+    return _t598a.deshacer_auto(yaml.safe_load(texto))
 
 
 def pasos_web_fuera_de_publicacion(d):

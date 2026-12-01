@@ -7,6 +7,7 @@ versionado `paquetes/deslinde` (código del motor) y lo subió a la Release mapa
 LINAJE.json; el job `zenodo` falló con ZENODO_SIN_LINAJE. Los pasos de shell se EJECUTAN aquí (no se buscan cadenas): la copia
 congelada de la 1.1.0 (`tests/fixtures/t434_workflows/`, con sha256) reproduce el fallo y la 1.2.0 no.
 """
+from tests import _t598a  # T-598a
 import hashlib
 import io
 import json
@@ -99,7 +100,7 @@ class Congelado(unittest.TestCase):
         datos = FIX.read_bytes()
         assert hashlib.sha256(datos).hexdigest() == SHA_FIX, "la copia congelada cambió"
         cls.viejo = yaml.safe_load(datos.decode("utf-8"))
-        cls.nuevo = yaml.safe_load(WF.read_text(encoding="utf-8"))
+        cls.nuevo = _t598a.deshacer_auto(yaml.safe_load(WF.read_text(encoding="utf-8")))
 
 
 # ---------------------------------------------------------------- (1) el paquete de Deslinde no entra

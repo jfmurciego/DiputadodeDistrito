@@ -126,8 +126,8 @@ class EspejoIne(unittest.TestCase):
 
     def test_secretos_de_r2_solo_en_los_pasos_que_los_usan(self):
         wf = yaml.safe_load((ROOT / ".github/workflows/p80-verificacion-motor.yml").read_text(encoding="utf-8"))
-        esperado = {"bateria": ["Entradas desde R2 (paquete P10)"],
-                    "competicion": ["Entradas (R2, paquete P10)"], "plan": [], "aceptacion": []}
+        esperado = {"bateria": ["Entradas desde R2 (paquete P10)", "Guardar el producto en R2"],
+                    "competicion": ["Entradas (R2, paquete P10)", "Guardar la competición en R2"], "plan": [], "aceptacion": ["Recibir las competiciones desde R2", "Guardar la aceptación en R2"]}
         for job, pasos in esperado.items():
             j = wf["jobs"][job]
             self.assertFalse([k for k in j.get("env", {}) if k.startswith(("AWS_", "R2_"))], job)
