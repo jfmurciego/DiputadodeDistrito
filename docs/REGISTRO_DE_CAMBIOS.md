@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.760
+Versión: 1.0.761
 Fecha: 2026-12-01
-Alcance: T-612 — La preparación deja de escribir el catálogo territorial maestro y el 56 ya no tapa un registro fallido
+Alcance: T-615 — Portada: «¿En el sistema de partidos controlas a tu representante?»
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t612-catalogo-maestro.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.759_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t615-portada.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.760_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.759_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.761 · [2026-12-01 — T-615 — Portada: «¿En el sistema de partidos controlas a tu representante?»](registro/2026-12-01_t615-portada.md)
 - 1.0.760 · [2026-12-01 — T-612 — La preparación deja de escribir el catálogo territorial maestro y el 56 ya no tapa un registro fallido](registro/2026-12-01_t612-catalogo-maestro.md)
 - 1.0.759 · [2026-12-01 — T-617 — Plan 1.0.94: D-246 y decisiones de alcance del 01-12](registro/2026-12-01_planificador-plan-d246.md)
 - 1.0.758 · [2026-12-01 — T-616 — Traspaso del Planificador al entorno con rol](registro/2026-12-01_planificador-traspaso.md)
