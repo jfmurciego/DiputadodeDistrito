@@ -2,7 +2,11 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.7.0 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.7.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira. Sin él no hay relevo `continuar`: al llegar al límite
+  del job, `_relay` ya no lanza nada; anota los territorios sin terminar como «FALLO_SIN_RELEVO» (salida 1) para que el
+  Operador los relance con la P00 nueva. Se retira `WF_GESTOR`. El resto, idéntico.
+ANTERIOR (1.6.0): legacy/herramientas/legislatura_vigente_v1.6.0_20261130.py
 CAMBIOS 1.6.0: T-594 (D-237), estado «datos oficiales pendientes»: `generar` copia del registro electoral `datos_oficiales: PENDIENTES`
   a la fila; `build_plan` da a esas filas el estado PENDIENTE_DATOS_OFICIALES y una única acción, `solo_mapas`, con publicar en «no»
   (ni `reutilizar`, ni `publicar`, ni incorporar resultados, aunque se pida publicar o forzar). `solo_mapas` lanza la 00 con
@@ -82,7 +86,6 @@ VIEWER = Path("orchestracion/publicaciones_visor.json")
 WF_00 = "ejecucion-completa-proyecto.yml"
 
 WF_05 = "p40-publicacion.yml"
-WF_GESTOR = "gestor-campanas.yml"
 ARTIFACT_DAYS = 12  # margen bajo los 14 días de los artefactos M06/M08 de la 00
 TITLE_00 = "P00 Campaña"
 TITLES_00 = (TITLE_00, "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
@@ -553,11 +556,12 @@ def _report(todo: list[Territorio]) -> list[dict]:
 
 
 def _relay(todo: list[Territorio], inputs: dict, log) -> list[dict]:
-    """Relevo `continuar`: los iniciados van con «@auto» (se retoman por su estado, sin rehacerlos)."""
+    """Límite del job (T-591a-2): sin Gestor no hay relevo `continuar`; los no terminados salen FALLO_SIN_RELEVO."""
     rest = [t for t in todo if t.fase != "fin"]
-    log(f"Límite del job: relevo en modo continuar con {len(rest)} territorios.")
-    tokens = [t.tid if t.fase == "pendiente" else f"{t.tid}@auto" for t in rest]
-    dispatch(WF_GESTOR, {**inputs, "modo": "continuar", "territorios": ",".join(tokens)})
+    log(f"::warning::Límite del job con {len(rest)} territorios sin terminar: sin relevo (el Gestor se retiró en "
+        f"T-591a-2); relánzalos con la P00 nueva: {', '.join(t.tid for t in rest)}.")
+    for t in rest:
+        t.resultado = f"FALLO_SIN_RELEVO ({t.fase})"
     return _report(todo)
 
 
