@@ -3,7 +3,6 @@
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
-  "test_00_encadenado_par": 0.1,
   "test_00_manifest_scope": 0.2,
   "test_00_reuse_real_regressions": 0.4,
   "test_acreditacion_historica_territorial": 0.3,
@@ -35,7 +34,6 @@
   "test_barrido_comarca_surcharge": 0.0,
   "test_bateria_motor": 1.4,
   "test_binding_lineage_architecture": 27.6,
-  "test_cadena_electoral": 0.2,
   "test_calendario_autonomicas": 0.1,
   "test_capitales_partidos_judiciales": 0.2,
   "test_castilla_y_leon_electoral_reuse": 0.6,

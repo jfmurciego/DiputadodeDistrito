@@ -890,17 +890,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
         # En reuse, 01 debe recuperar el paquete ya acreditado; no volver a
         # descargarlo. La reacreditación es M01→pre-M04, no adquisición.
-        workflow = yaml.safe_load(
-            (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(
-                encoding="utf-8"
-            )
-        )
-        self.assertEqual(
-            workflow["jobs"]["preparar_territorial"]["with"][
-                "reutilizar_si_ya_preparada"
-            ],
-            "${{ needs.planificar.outputs.execution_mode_internal != 'from_start' }}",
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
 
     def test_00_reuse_reaccredits_valid_source_when_pre_m04_is_unreadable(self):
         with tempfile.TemporaryDirectory() as td:
@@ -1154,14 +1144,11 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         )
 
     def test_00_wiring_closes_preparation_before_generation_accreditation(self):
-        full = yaml.safe_load((ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
         preparation = yaml.safe_load((ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8"))
         reusable = yaml.safe_load((ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8"))
-        full_jobs = full["jobs"]
         prep_jobs = preparation["jobs"]
 
-        self.assertEqual(full_jobs["preparar_territorial"]["uses"], "./.github/workflows/p10-fuentes.yml")
-        self.assertIn("preparar_territorial", full_jobs["puerta_01"]["needs"])
         self.assertNotIn("pre_m04", prep_jobs)
         self.assertIn("generation_pending", prep_jobs)
         self.assertIn("generation_pending", prep_jobs["resultado"]["needs"])
@@ -1169,84 +1156,27 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertIn("GENERATION_PENDING_RESULT", terminal["env"])
         self.assertNotIn("PRE_M04_RESULT", terminal["env"])
 
-        accreditation = full_jobs["acreditar_generacion"]
-        self.assertEqual(
-            accreditation["uses"],
-            "./.github/workflows/p20-distritos.yml",
-        )
-        self.assertTrue(accreditation["with"]["preflight_only"])
-        self.assertIn("puerta_01", accreditation["needs"])
-        self.assertIn("acreditar_generacion", full_jobs["generar"]["needs"])
-        self.assertIn(
-            "needs.acreditar_generacion.result == 'success'",
-            full_jobs["generar"]["if"],
-        )
 
         self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
         self.assertIn("(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
         self.assertIn("pre_m04_diagnostic", reusable["jobs"])
 
     def test_00_generation_handoff_keeps_source_sha_and_transports_pre_m04_evidence(self):
-        full_text = (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        full = yaml.safe_load(full_text)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
         preparation = yaml.safe_load((ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8"))
         reusable = yaml.safe_load((ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8"))
         production_text = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
         production = yaml.safe_load(production_text)
 
-        plan_outputs = full["jobs"]["planificar"]["outputs"]
-        self.assertIn("pre_m04_accreditation_planned", plan_outputs)
-        self.assertEqual(plan_outputs["source_sha"], "${{ steps.plan.outputs.source_sha }}")
-        self.assertEqual(plan_outputs["source_ref"], "${{ steps.plan.outputs.source_sha }}")
-        self.assertIn('source_sha="$(git rev-parse HEAD)"', full_text)
-        self.assertIn(
-            "La acreditación pre-M04 planificada exige persist_state=true antes de habilitar generación.",
-            full_text,
-        )
 
-        generate = full["jobs"]["generar"]
-        self.assertEqual(generate["with"]["require_generation_gate"], True)
-        prepared_ref = "${{ needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha }}"
-        enabled_ref = "${{ needs.acreditar_generacion.result == 'success' && needs.acreditar_generacion.outputs.enabled_source_ref || (needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha) }}"
-        self.assertIn("preparar_territorial", generate["needs"])
-        self.assertIn("acreditar_generacion", generate["needs"])
-        self.assertEqual(generate["with"]["source_ref"], enabled_ref)
-        self.assertNotIn("'main'", generate["with"]["source_ref"])
-        self.assertEqual(full["jobs"]["puerta_01"]["with"]["source_ref"], prepared_ref)
-        self.assertEqual(
-            full["jobs"]["acreditar_generacion"]["with"]["source_ref"],
-            prepared_ref,
-        )
-        self.assertIn("preparar_territorial", full["jobs"]["puerta_02"]["needs"])
-        self.assertIn("acreditar_generacion", full["jobs"]["puerta_02"]["needs"])
-        self.assertEqual(full["jobs"]["puerta_02"]["with"]["source_ref"], enabled_ref)
         prep_outputs = ((preparation.get("on") or preparation.get(True) or {}).get("workflow_call") or {}).get("outputs") or {}
         self.assertEqual(
             prep_outputs["prepared_source_ref"]["value"],
             "${{ jobs.generation_pending.outputs.prepared_source_ref }}",
         )
         self.assertNotIn("enabled_source_ref", prep_outputs)
-        self.assertIn(
-            "pre_m04_accreditation_planned == 'true'",
-            generate["with"]["generation_preflight_artifact_name"],
-        )
-        self.assertIn(
-            "persist_state == 'true'",
-            generate["with"]["generation_preflight_artifact_name"],
-        )
-        self.assertEqual(
-            generate["with"]["source_package_artifact_sha256"],
-            "${{ needs.puerta_01.outputs.artifact_digest }}",
-        )
 
-        pre_m04 = full["jobs"]["acreditar_generacion"]["with"]
-        self.assertTrue(pre_m04["preflight_only"])
-        self.assertEqual(pre_m04["source_ref"], prepared_ref)
-        self.assertEqual(pre_m04["source_package_run_id"], "${{ needs.puerta_01.outputs.run_id }}")
-        self.assertEqual(
-            pre_m04["source_package_artifact_name"],
-            "${{ needs.puerta_01.outputs.artifact_name }}",
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
 
         reusable_inputs = ((reusable.get("on") or reusable.get(True) or {}).get("workflow_call") or {}).get("inputs") or {}
         for key in (

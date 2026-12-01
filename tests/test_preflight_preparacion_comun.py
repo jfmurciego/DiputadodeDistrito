@@ -248,12 +248,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
             self.assertFalse(preflight(root, "territorial", "Demo", "2025")["registered"])
             self.assertFalse(preflight(root, "electoral", "Demo", "2025")["registered"])
 
-    def test_00_passes_same_edition_into_03(self):
-        data = yaml.safe_load(WF00.read_text(encoding="utf-8"))
-        self.assertEqual(
-            data["jobs"]["preparar_electoral"]["with"]["data_edition"],
-            "${{ needs.planificar.outputs.edition }}",
-        )
+    # T-591a-3c: retirado `CommonPreparationPreflightTests.test_00_passes_same_edition_into_03` (gemelo: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p12_recibe_la_misma_edicion_que_p11).
 
     def test_01_reuse_path_skips_all_acquisition_steps(self):
         data = yaml.safe_load(WF01.read_text(encoding="utf-8"))

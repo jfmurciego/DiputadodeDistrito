@@ -555,41 +555,15 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
             build_declaration("Comunidad de Madrid", 2025)
 
     def test_current_legislature_workflow_uses_codauto_labels_and_resolves_them(self):
-        workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-        self.assertEqual(workflow["name"], "_P00 en retirada · Legislatura")
-        triggers = workflow.get("on") or workflow.get(True)
-        options = triggers["workflow_dispatch"]["inputs"]["territory"]["options"]
-        self.assertEqual(options[0], "Todos")
-        self.assertEqual(options[1], "01 Andalucía")
-        self.assertEqual(options[7], "07 Castilla y León")
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (la P00 recibe códigos, sin selector; gemelo de la resolución: las aserciones de `resolve` que siguen).
         # Tras las 19 etiquetas CODAUTO van los territorios piloto.
-        self.assertEqual(options[19], "19 Melilla")
-        self.assertEqual(options[20:], [row["name"] for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")])
         plain = resolve(ROOT, "Aragón")
         coded = resolve(ROOT, "02 Aragón")
         self.assertEqual(coded, plain)
 
-    def test_workflow_keeps_01_and_03_independent_and_never_runs_all_19(self):
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("uses: ./.github/workflows/p10-fuentes.yml", workflow)
-        self.assertIn("uses: ./.github/workflows/p10-fuentes.yml", workflow)
-        self.assertIn("prepare_one exige un territorio concreto", workflow)
-        self.assertNotIn("ejecucion-completa-proyecto.yml", workflow)
-        self.assertNotIn("p20-distritos.yml", workflow)
-        self.assertNotIn("incorpor", workflow.lower())
-        self.assertNotIn("publicar visor", workflow.lower())
+    # T-591a-3c: retirado `CurrentLegislaturePreparationTests.test_workflow_keeps_01_and_03_independent_and_never_runs_all_19` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_par_tras_las_dos_fuentes_y_antes_de_p20).
 
-    def test_workflow_requires_durable_pair_after_effective_preparations(self):
-        data = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-        pair_job = data["jobs"]["registrar_par"]
-        self.assertEqual(pair_job["needs"], ["planificar", "territorial", "electoral"])
-        self.assertIn("needs.territorial.result != 'failure'", str(pair_job["if"]))
-        self.assertIn("needs.electoral.result != 'failure'", str(pair_job["if"]))
-        result_job = data["jobs"]["resultado"]
-        self.assertIn("registrar_par", result_job["needs"])
-        terminal = "\n".join(step.get("run", "") for step in result_job["steps"])
-        self.assertIn("PAIR_RESULT", terminal)
-        self.assertIn("Las preparaciones terminaron sin un par durable válido", terminal)
+    # T-591a-3c: retirado `CurrentLegislaturePreparationTests.test_workflow_requires_durable_pair_after_effective_preparations` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_par_tras_las_dos_fuentes_y_antes_de_p20).
 
     def test_partial_preparation_cannot_materialize_pair(self):
         remote = {
@@ -837,12 +811,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                 )
                 self.assertTrue(plan["electoral_reason"])
 
-    def test_remote_reuse_requires_complete_paginated_inventory(self):
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("gh api --paginate --slurp", workflow)
-        self.assertIn("total=\"$(jq -r '.total_count'", workflow)
-        self.assertIn("received=\"$(jq -r '.artifacts|length'", workflow)
-        self.assertIn("BLOCKED_DURABLE_INVENTORY", workflow)
+    # T-591a-3c: retirado `CurrentLegislaturePreparationTests.test_remote_reuse_requires_complete_paginated_inventory` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_mismo_registro_que_la_legislatura).
 
     def test_matrix_does_not_invent_unknown_definitive_vote_gaps(self):
         matrix = yaml.safe_load(MATRIX.read_text(encoding="utf-8"))

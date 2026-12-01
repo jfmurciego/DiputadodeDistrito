@@ -7,56 +7,9 @@ ORCH = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
 
 
 class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
-    def test_manual_selector_drives_existing_territorial_only_path(self):
-        text = ORCH.read_text(encoding="utf-8")
-        data = yaml.load(text, Loader=yaml.BaseLoader)
-        selector = data["on"]["workflow_dispatch"]["inputs"]["publication_mode"]
+    # T-591a-3c: retirado `TerritorialOnlyManualSelectorRegression.test_manual_selector_drives_existing_territorial_only_path` (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00).
 
-        self.assertEqual(selector["type"], "choice")
-        self.assertEqual(selector["default"], "electoral")
-        self.assertEqual(selector["options"], ["electoral", "territorial_only"])
-        self.assertIn(
-            "PUBLICATION_MODE: ${{ github.event_name == 'pull_request' && 'electoral' || inputs.publication_mode || 'electoral' }}",
-            text,
-        )
-        self.assertIn('if effective_mode=="territorial_only":', text)
-        self.assertIn('p["run_prepare_electoral"]=False', text)
-        self.assertIn('p["run_incorporate"]=False', text)
-
-        jobs = data["jobs"]
-        self.assertIn("publication_mode_effective == 'electoral'", jobs["preparar_electoral"]["if"])
-        self.assertIn("run_prepare_electoral == 'true'", jobs["preparar_electoral"]["if"])
-        self.assertIn("run_prepare_territorial == 'true'", jobs["preparar_territorial"]["if"])
-        self.assertEqual(jobs["generar"]["needs"], ["planificar", "preparar_territorial", "puerta_01", "acreditar_generacion"])
-        self.assertNotIn("puerta_03", jobs["generar"]["needs"])
-        self.assertIn("puerta_02", jobs["publicar"]["needs"])
-        self.assertEqual(
-            jobs["publicar"]["with"]["production_run_id"],
-            "${{ needs.puerta_04.result == 'success' && needs.puerta_04.outputs.run_id || needs.puerta_02.outputs.run_id }}",
-        )
-
-    def test_electoral_mode_is_resolved_before_electoral_jobs(self):
-        text = ORCH.read_text(encoding="utf-8")
-        data = yaml.load(text, Loader=yaml.BaseLoader)
-        self.assertIn("effective=resolve_publication_mode(plan,requested,root_dir=Path(\".\"))", text)
-        self.assertLess(
-            text.index("effective=resolve_publication_mode(plan,requested,root_dir=Path(\".\"))"),
-            text.index("resolve-territorial"),
-        )
-        self.assertIn('p["publication_mode_requested"]=publication_mode', text)
-        self.assertIn('p["publication_mode_effective"]=effective_mode', text)
-        self.assertIn('p["publication_mode"]=effective_mode', text)
-        outputs = data["jobs"]["planificar"]["outputs"]
-        self.assertIn("publication_mode_requested", outputs)
-        self.assertIn("publication_mode_effective", outputs)
-        for job_name in ("puerta_03", "puerta_04"):
-            condition = data["jobs"][job_name]["if"]
-            self.assertIn("needs.planificar.outputs.publication_mode_effective == 'electoral'", condition)
-            self.assertNotIn("inputs.publication_mode", condition)
-        self.assertEqual(
-            data["jobs"]["campaign_status"]["env"]["PUBLICATION_MODE"],
-            "${{ needs.planificar.outputs.publication_mode_effective }}",
-        )
+    # T-591a-3c: retirado `TerritorialOnlyManualSelectorRegression.test_electoral_mode_is_resolved_before_electoral_jobs` (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00).
 
     def test_all_19_registered_identities_preserve_requested_electoral_mode(self):
         from herramientas.resolver_ejecucion_completa import resolve_publication_mode
@@ -119,23 +72,9 @@ class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
         plan = {"territory_name": "Extremadura", "edition": "2025", "run_prepare_electoral": True}
         self.assertEqual(resolve_publication_mode(plan, "electoral", root_dir=ROOT), "electoral")
 
-    def test_only_explicit_territorial_only_omits_electoral_scope(self):
-        from herramientas.resolver_ejecucion_completa import resolve_publication_mode
-        plan = {"territory_name": "Andalucía", "edition": "2025", "run_prepare_electoral": True}
-        self.assertEqual(resolve_publication_mode(plan, "territorial_only", root_dir=ROOT), "territorial_only")
-        text = ORCH.read_text(encoding="utf-8")
-        self.assertIn('if effective_mode=="territorial_only":', text)
-        self.assertIn('p["run_prepare_electoral"]=False', text)
-        self.assertIn('p["run_incorporate"]=False', text)
+    # T-591a-3c: retirado `TerritorialOnlyManualSelectorRegression.test_only_explicit_territorial_only_omits_electoral_scope` (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00).
 
-    def test_electoral_block_does_not_update_or_publish_territorial_success(self):
-        data = yaml.load(ORCH.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        state_condition = data["jobs"]["actualizar_estado"]["if"]
-        publish_condition = data["jobs"]["publicar"]["if"]
-        for condition in (state_condition, publish_condition):
-            self.assertIn("publication_mode_effective == 'territorial_only'", condition)
-            self.assertIn("publication_mode_effective == 'electoral'", condition)
-            self.assertIn("needs.puerta_04.result == 'success'", condition)
+    # T-591a-3c: retirado `TerritorialOnlyManualSelectorRegression.test_electoral_block_does_not_update_or_publish_territorial_success` (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00).
 
 
 if __name__ == "__main__":
