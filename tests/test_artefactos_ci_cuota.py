@@ -23,6 +23,7 @@ PRUEBAS = {"p90-automatico.yml"}
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
 # T-598a: P40, P50, P70 y P80 ya no suben artefactos (R2 con sha256); `tests/test_t598a_sin_artefactos_r2.py` lo impide.
 PRODUCCION = {
+    "p00-campana.yml",  # T-591a-1: paso A del histórico (como el Gestor)
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
     "_reutilizable-puerta-validacion.yml",
