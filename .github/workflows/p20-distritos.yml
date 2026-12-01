@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.6
+# VERSIÓN: 1.0.7
+# CAMBIOS 1.0.7: T-634: `registrar` (manifiesto M06 durable y registro del producto) obtiene el commit de código con
+#   herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
+#   re-aplicadas; ese único commit, con el asunto del ensayo y solo rutas de registro (RUTAS_ROBOT o el catálogo de
+#   preparación), no cuenta como código. Cualquier otro cambio sigue saliendo con 48.
+# MOTIVO 1.0.7: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado».
+# ANTERIOR (1.0.6): legacy/workflows/p20-distritos_v1.0.6_20261202.yml
 # CAMBIOS 1.0.6: T-632: (a) P27 («Restaurar estado M06») alinea el contrato con el paquete durable del estado M06
 #   (herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
 #   (b) La puerta de generación avisa (::warning::, no bloquea) si la evidencia del catálogo es de otro año que el producto
@@ -2333,8 +2339,9 @@ jobs:
           fi
           [[ -n "$territory_name" ]] || { echo '::error::Nombre territorial no resuelto.'; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          checkout_sha="$(git rev-parse HEAD)"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           if [[ "$FROM_STAGE" == M01 ]]; then CHECKPOINT_RUN_ID=""; fi
           checkpoint_args=(); [[ -n "$CHECKPOINT_RUN_ID" ]] && checkpoint_args=(--checkpoint-run-id "$CHECKPOINT_RUN_ID")
@@ -2378,8 +2385,9 @@ jobs:
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           [[ -n "$digest" ]] || { echo "::error::Artefacto M06 sin digest: $artifact_name"; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          checkout_sha="$(git rev-parse HEAD)"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           # T-360: la promoción se re-deriva desde el HEAD remoto en cada intento (sin rebase del catálogo YAML);
           # los valores (sha de checkout, digest, decisión) quedan fijados aquí, antes del primer intento.

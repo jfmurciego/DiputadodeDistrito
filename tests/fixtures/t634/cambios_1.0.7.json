@@ -1,0 +1,48 @@
+[
+ {
+  "ruta": [
+   "jobs",
+   "registrar",
+   "steps",
+   6
+  ],
+  "antes": {
+   "name": "Construir y materializar manifiesto M06 durable",
+   "shell": "bash",
+   "env": {
+    "TERRITORY_ID": "${{ needs.resolve.outputs.territory_id }}",
+    "TERRITORY_NAME": "",
+    "FROM_STAGE": "${{ needs.resolve.outputs.from_stage }}",
+    "TO_STAGE": "${{ needs.resolve.outputs.to_stage }}",
+    "CHECKPOINT_RUN_ID": "${{ needs.entrada.outputs.checkpoint_run_id }}",
+    "EXECUTION_MODE": "${{ needs.entrada.outputs.mode }}",
+    "OPTIMIZATION_ALGORITHM": "${{ needs.entrada.outputs.optimization_algorithm }}",
+    "WORKFLOW_SHA": "${{ github.workflow_sha }}",
+    "WORKFLOW_NAME": "${{ github.workflow }}",
+    "GERRYCHAIN_ENTRYPOINT": "${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.entrada.outputs.gerrychain_entrypoint }}",
+    "REQUIRE_UNIQUE_HASHES": "${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' || (needs.entrada.outputs.require_unique_hashes == 'true') }}"
+   },
+   "run": "set -euo pipefail\nterritory_name=\"$TERRITORY_NAME\"\nif [[ -z \"$territory_name\" ]]; then\n  territory_name=\"$(python - \"$TERRITORY_ID\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\nrows=(yaml.safe_load(Path(\"configuracion/catalogo_preparacion.yaml\").read_text(encoding=\"utf-8\")) or {}).get(\"territories\",[])\nprint(next((r.get(\"name\",\"\") for r in rows if r.get(\"territory_id\")==sys.argv[1]),\"\"))\nPY\n)\"\nfi\n[[ -n \"$territory_name\" ]] || { echo '::error::Nombre territorial no resuelto.'; exit 48; }\nmanifest=\"territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json\"\ncheckout_sha=\"$(git rev-parse HEAD)\"\nexpected_checkout=\"${{ needs.entrada.outputs.source_ref || github.sha }}\"\n[[ \"$checkout_sha\" =~ ^[0-9a-f]{40}$ && \"$checkout_sha\" == \"$expected_checkout\" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }\nif [[ \"$FROM_STAGE\" == M01 ]]; then CHECKPOINT_RUN_ID=\"\"; fi\ncheckpoint_args=(); [[ -n \"$CHECKPOINT_RUN_ID\" ]] && checkpoint_args=(--checkpoint-run-id \"$CHECKPOINT_RUN_ID\")\nunique_args=(); [[ \"$REQUIRE_UNIQUE_HASHES\" == true ]] && unique_args=(--require-unique-hashes)\npython herramientas/manifest_generacion_territorial.py \\\n  --root-dir . --state-dir .ddd-m06-state --audit-dir .ddd-m06-audit \\\n  --artifact-index .ddd-artifact-index.json --artifact-roles .ddd-artifact-roles.json \\\n  --territory-id \"$TERRITORY_ID\" --territory-name \"$territory_name\" \\\n  --edition \"$(python -c 'import os,yaml; print((yaml.safe_load(open(os.environ[\"PARAMS\"],encoding=\"utf-8\")) or {}).get(\"meta\",{}).get(\"year\",\"\"))')\" \\\n  --contract-path \"$PARAMS\" --workflow-run-id \"$GITHUB_RUN_ID\" \\\n  --workflow-run-attempt \"$GITHUB_RUN_ATTEMPT\" --workflow-sha \"$WORKFLOW_SHA\" \\\n  --checkout-sha \"$checkout_sha\" --workflow-name \"$WORKFLOW_NAME\" \\\n  --execution-mode \"$EXECUTION_MODE\" --from-stage \"$FROM_STAGE\" --to-stage \"$TO_STAGE\" \\\n  \"${checkpoint_args[@]}\" \\\n  --optimization-algorithm \"$OPTIMIZATION_ALGORITHM\" \\\n  --gerrychain-entrypoint \"$GERRYCHAIN_ENTRYPOINT\" \\\n  \"${unique_args[@]}\" \\\n  --output \"$manifest\"\n"
+  },
+  "despues_sha256": "83d532bf1fdd88dd7ca169016e5739d14243bc1f664143feea40b3a35621eecc"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "registrar",
+   "steps",
+   7
+  ],
+  "antes": {
+   "name": "Registrar producto territorial certificado",
+   "shell": "bash",
+   "env": {
+    "FROM_STAGE": "${{ needs.resolve.outputs.from_stage }}",
+    "M04_RESULT": "${{ needs.m04.result }}",
+    "M05_RESULT": "${{ needs.m05.result }}"
+   },
+   "run": "set -euo pipefail\nedition=\"$(python - <<'PY'\nimport os,yaml\ncfg=yaml.safe_load(open(os.environ[\"PARAMS\"],encoding=\"utf-8\")) or {}\nprint((cfg.get(\"meta\") or {}).get(\"year\",\"\"))\nPY\n)\"\n[[ -n \"$edition\" ]] || { echo '::error::No se pudo resolver edición desde el contrato.'; exit 48; }\nsuffix=''; [[ -n \"$ARTIFACT_NAMESPACE\" ]] && suffix=\"-$ARTIFACT_NAMESPACE\"\nartifact_name=\"ddd-state-$GITHUB_RUN_ID-M06$suffix\"\nstatus=\"$(find .ddd-m06-audit -name production_status.json -type f -print -quit)\"\n[[ -n \"$status\" ]] || { echo '::error::Falta production_status.json.'; exit 48; }\ndecision=\"$(jq -r '.decision // empty' \"$status\")\"\ncase \"$decision\" in PASS|PASS_WITH_EXCEPTIONS) ;; *) echo \"::error::M06 no certificable: $decision\"; exit 48;; esac\nartifact=\"$(gh api \"repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100\" --jq \".artifacts[] | select(.name==\\\"$artifact_name\\\")\")\"\ndigest=\"$(jq -r '.digest // empty' <<<\"$artifact\")\"\n[[ -n \"$digest\" ]] || { echo \"::error::Artefacto M06 sin digest: $artifact_name\"; exit 48; }\nmanifest=\"territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json\"\ncheckout_sha=\"$(git rev-parse HEAD)\"\nexpected_checkout=\"${{ needs.entrada.outputs.source_ref || github.sha }}\"\n[[ \"$checkout_sha\" =~ ^[0-9a-f]{40}$ && \"$checkout_sha\" == \"$expected_checkout\" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }\n# T-360: la promoción se re-deriva desde el HEAD remoto en cada intento (sin rebase del catálogo YAML);\n# los valores (sha de checkout, digest, decisión) quedan fijados aquí, antes del primer intento.\npromote=\"python herramientas/promover_catalogo_operacional.py --kind territorial_product\"\npromote+=\" --territory-id '$TERRITORY_ID' --edition '$edition' --run-id '$GITHUB_RUN_ID'\"\npromote+=\" --artifact-name '$artifact_name' --artifact-sha256 '$digest' --source-commit '$checkout_sha'\"\npromote+=\" --decision '$decision' --producer-manifest-path '$manifest'\"\npromote+=\" && python herramientas/catalogo_preparacion.py --root-dir . validate\"\nrc=0\npython -m herramientas.registrar_en_main --rama \"$GITHUB_REF_NAME\" --aplicar \"$promote\" \\\n  --ruta configuracion/catalogo_preparacion.yaml \\\n  --ruta \"territorios/$TERRITORY_ID/evidencia/catalogo/territorial_product_$edition.json\" --ruta \"$manifest\" \\\n  --mensaje \"chore: registrar producto territorial de $TERRITORY_ID\" || rc=$?\n[[ \"$rc\" == 0 ]] || { echo \"::error::No se pudo registrar el producto territorial (rc=$rc).\"; exit 48; }\n"
+  },
+  "despues_sha256": "45c71a35b5446aa6ad2e6cc8c48a0bb03d193b1ae8b7b1101d70043ea3f99709"
+ }
+]
