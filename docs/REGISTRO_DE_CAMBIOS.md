@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.772
+Versión: 1.0.773
 Fecha: 2026-12-01
-Alcance: T-624 — Plan: D-252 (huecos de T-591a-3c)
+Alcance: T-623 — Los tests de navegador de la web se ejecutan en la CI
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-d252.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.771_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t623-playwright-ci.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.772_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.771_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.773 · [2026-12-01 — T-623 — Los tests de navegador de la web se ejecutan en la CI](registro/2026-12-01_t623-playwright-ci.md)
 - 1.0.772 · [2026-12-01 — T-624 — Plan: D-252 (huecos de T-591a-3c)](registro/2026-12-01_planificador-plan-d252.md)
 - 1.0.771 · [2026-12-01 — T-621 — Portada: el texto ya no pisa el mapa de España](registro/2026-12-01_t621-portada-solape.md)
 - 1.0.770 · [2026-12-01 — T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025](registro/2026-12-01_t612b-rutas-robot-config.md)
