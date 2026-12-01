@@ -9,9 +9,14 @@
   registró) y solo entonces lo extrae; si no casan, el paso sale con 52 sin probar otro candidato. Con checkpoint, el paquete
   declarado se verifica igual antes de salir con 0 (salidas vacías, como antes). `consumir_par_fuentes_legislatura` no tenía
   una función de bytes reutilizable (la 00 comparaba el digest en pasos de shell), por eso la herramienta nueva.
+  Revisión del Coordinador: un paquete explícito sin digest sale con 52 (SOURCE_PACKAGE_DIGEST_REQUIRED); el digest verificado pasa
+  por `entrada` (`source_package_artifact_sha256`) al motor, cuyo paso «Recuperar datos territoriales preparados» ya no usa
+  `gh run download`: verifica los bytes con la misma herramienta antes de extraerlos (52 si no casan).
 - Pruebas: `tests/test_t625_p20_bytes_paquete.py` ejecuta el paso real bajo `bash -eo pipefail` con un `gh` falso: alterado → 52,
-  checkpoint con alterado → 52, correcto → 0 (y control negativo); con la 1.0.3 fallan 4 de 5. Equivalencias con copias
+  checkpoint con alterado → 52, correcto → 0, explícito sin digest → 52, motor con alterado → 52 sin extraer y motor
+  con correcto → usa los bytes verificados (y control negativo); con la 1.0.3 fallan 4 de 5. Equivalencias con copias
   congeladas: `tests/_t625.deshacer` encadenado en `tests/_t379_3b.deshacer`. Plan en seco de nac43 idéntico (sha256).
 - Poda: `legacy/workflows/andalucia-and05-m04-sweep_v1.0.0.yml` (no citada) para seguir en 225.
-- Riesgos: P00 (job `acreditar`) llama a P20 por `params`, sin este paso; el job `p20` pasa el digest de la puerta 01. El motor
-  vuelve a bajar el paquete con `gh run download` (job del motor) sin esta comprobación.
+- Riesgos: P00 (job `acreditar`) y la 00 antigua llaman a P20 por `params` sin `source_package_artifact_sha256`: el motor verifica
+  contra el digest registrado por GitHub, con aviso (pasarlo es de T-591b). Con checkpoint y sin paquete declarado (vía manual)
+  no hay nada que verificar: el motor no consume el paquete.

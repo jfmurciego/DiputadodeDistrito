@@ -8,7 +8,10 @@ QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de 
   (como `shell: bash` en Actions) con un `gh` falso que sirve el ZIP del artefacto desde un directorio temporal:
   1. paquete alterado (bytes distintos del digest declarado) → 52;
   2. lo mismo con CHECKPOINT_RUN_ID → 52 (antes salía con 0 sin mirar nada);
-  3. paquete correcto → 0 y salidas run_id/artifact_name; con checkpoint, 0 y salidas vacías.
+  3. paquete correcto → 0 y salidas run_id/artifact_name/artifact_sha256; con checkpoint, 0 y salidas vacías;
+  4. paquete explícito sin digest declarado → 52 (SOURCE_PACKAGE_DIGEST_REQUIRED);
+  5. el paso del motor «Recuperar datos territoriales preparados» usa solo bytes verificados: alterado → 52 sin extraer nada
+     ni llamar a docker; correcto → copia en .ddd-state/in/sources (docker falso que ejecuta el python local).
   El digest esperado es un literal fijado aquí (sha256 de los bytes que se declaran), no se recalcula como el código.
   Nada escribe en territorios/: todo va a directorios temporales.
 ANTERIOR: ninguna (fichero nuevo)
@@ -51,13 +54,24 @@ else:
 '''
 
 
-def _paso() -> str:
+FAKE_DOCKER = r'''#!/usr/bin/env python3
+import os, subprocess, sys
+args = sys.argv[1:]
+open(os.environ["FAKE_DOCKER_LOG"], "a").write(" ".join(args) + "\n")
+i = next(n for n, a in enumerate(args) if a.startswith("ddd-production:"))
+resto = [a.replace("/app/", "./") for a in args[i + 1:]]
+entrada = sys.stdin.read().replace("Path('/app')", "Path('.')") if resto[:1] == ["-"] else None
+sys.exit(subprocess.run([sys.executable, *resto], input=entrada, text=True).returncode)
+'''
+
+
+def _paso(clave: str, valor: str) -> str:
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     for job in doc["jobs"].values():
         for step in job.get("steps") or []:
-            if step.get("id") == "source_package":
+            if step.get(clave) == valor:
                 return step["run"]
-    raise AssertionError("paso source_package ausente")
+    raise AssertionError(f"paso {valor} ausente")
 
 
 def _zip_de(directorio: Path, extra: bytes | None = None) -> bytes:
@@ -88,11 +102,13 @@ class P20BytesPaquete(unittest.TestCase):
         cls.alterado.write_bytes(_zip_de(paquete, extra=b"manipulado"))
         bin_dir = base / "bin"
         bin_dir.mkdir()
-        gh = bin_dir / "gh"
-        gh.write_text(FAKE_GH.replace("/usr/bin/env python3", sys.executable), encoding="utf-8")
-        gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+        for nombre, texto in (("gh", FAKE_GH), ("docker", FAKE_DOCKER)):
+            f = bin_dir / nombre
+            f.write_text(texto.replace("/usr/bin/env python3", sys.executable), encoding="utf-8")
+            f.chmod(f.stat().st_mode | stat.S_IEXEC)
         cls.bin = bin_dir
-        cls.script = _paso()
+        cls.script = _paso("id", "source_package")
+        cls.motor = _paso("name", "Recuperar datos territoriales preparados")
 
     @classmethod
     def tearDownClass(cls):
@@ -134,18 +150,57 @@ class P20BytesPaquete(unittest.TestCase):
     def test_3_paquete_correcto_pasa(self):
         rc, out, log = self._ejecutar(zip_servido=self.bueno, digest_declarado=self._digest_bueno())
         self.assertEqual(rc, 0, log)
-        self.assertEqual(out, {"run_id": RUN_ID, "artifact_name": NAME})
+        self.assertEqual(out, {"run_id": RUN_ID, "artifact_name": NAME, "artifact_sha256": self._digest_bueno()})
 
     def test_3b_checkpoint_con_paquete_correcto_pasa_con_salidas_vacias(self):
         rc, out, log = self._ejecutar(zip_servido=self.bueno, digest_declarado=self._digest_bueno(),
                                       checkpoint="1111")
         self.assertEqual(rc, 0, log)
-        self.assertEqual(out, {"run_id": "", "artifact_name": ""})
+        self.assertEqual(out, {"run_id": "", "artifact_name": "", "artifact_sha256": ""})
 
     def test_control_digest_declarado_ajeno_bloquea_el_paquete_bueno(self):
         # Control negativo: el paquete bueno con un digest declarado literal que no es el suyo también da 52.
         rc, _, log = self._ejecutar(zip_servido=self.bueno, digest_declarado="sha256:" + "0" * 64)
         self.assertEqual(rc, 52, log)
+
+    def test_4_paquete_explicito_sin_digest_sale_con_52(self):
+        for checkpoint in ("", "1111"):
+            with self.subTest(checkpoint=checkpoint):
+                rc, out, log = self._ejecutar(zip_servido=self.bueno, digest_declarado="", checkpoint=checkpoint)
+                self.assertEqual(rc, 52, log)
+                self.assertIn("SOURCE_PACKAGE_DIGEST_REQUIRED", log)
+
+    def _motor(self, *, zip_servido: Path, digest: str) -> tuple[int, list[str], str, str]:
+        with tempfile.TemporaryDirectory(prefix="ddd_t625_motor_") as td:
+            cwd = Path(td)
+            shutil.copy(ROOT / "territorios/aut17/config/fuentes_oficiales.yaml", cwd / "declaracion.yaml")
+            log_docker = cwd / "docker.log"
+            env = {**os.environ,
+                   "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
+                   "PYTHONPATH": str(ROOT), "GITHUB_REPOSITORY": "dueno/repo", "GH_TOKEN": "x", "GITHUB_SHA": "x",
+                   "TERRITORY_ID": "aut17", "SOURCE_DECLARATION": "declaracion.yaml",
+                   "SOURCE_PACKAGE_RUN_ID": RUN_ID, "SOURCE_PACKAGE_ARTIFACT_NAME": NAME,
+                   "SOURCE_PACKAGE_ARTIFACT_SHA256": digest, "FAKE_DOCKER_LOG": str(log_docker),
+                   "FAKE_NAME": NAME, "FAKE_ZIP": str(zip_servido), "FAKE_DIGEST": "", "TMPDIR": td}
+            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", self.motor], cwd=cwd, env=env,
+                                  capture_output=True, text=True, timeout=300)
+            fuentes = cwd / ".ddd-state/in/sources"
+            copiados = sorted(p.relative_to(fuentes).as_posix() for p in fuentes.rglob("*") if p.is_file())
+            docker = log_docker.read_text(encoding="utf-8") if log_docker.exists() else ""
+            return proc.returncode, copiados, docker, proc.stdout + proc.stderr
+
+    def test_5_motor_con_paquete_alterado_sale_con_52_sin_usarlo(self):
+        rc, copiados, docker, log = self._motor(zip_servido=self.alterado, digest=self._digest_bueno())
+        self.assertEqual(rc, 52, log)
+        self.assertEqual(copiados, [])
+        self.assertEqual(docker, "")
+
+    def test_5b_motor_con_paquete_correcto_usa_los_bytes_verificados(self):
+        rc, copiados, docker, log = self._motor(zip_servido=self.bueno, digest=self._digest_bueno())
+        self.assertEqual(rc, 0, log)
+        with zipfile.ZipFile(self.bueno) as zf:
+            self.assertEqual(copiados, sorted(zf.namelist()))
+        self.assertIn("seleccionar_paquete_fuentes", docker)
 
 
 if __name__ == "__main__":

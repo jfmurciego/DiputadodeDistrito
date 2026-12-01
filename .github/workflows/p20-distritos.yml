@@ -4,7 +4,9 @@
 # CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
 #   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
 #   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
-#   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Sustituye la comprobación que hacía la 00 antigua.
+#   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Un paquete explícito sin digest sale con 52. El digest verificado
+#   pasa por `entrada` (source_package_artifact_sha256) al motor, que verifica igual los bytes que baja antes de extraerlos.
+#   Sustituye la comprobación que hacía la 00 antigua.
 # ANTERIOR (1.0.3): legacy/workflows/p20-distritos_v1.0.3_20261201.yml
 # CAMBIOS 1.0.3: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (pre_m04_evidence, pre_m04_diagnostic, registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
@@ -174,6 +176,7 @@ jobs:
       checkpoint_run_id: ${{ steps.checkpoint.outputs.checkpoint_run_id }}
       source_package_run_id: ${{ steps.source_package.outputs.run_id }}
       source_package_artifact_name: ${{ steps.source_package.outputs.artifact_name }}
+      source_package_artifact_sha256: ${{ steps.source_package.outputs.artifact_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -482,11 +485,12 @@ jobs:
           # T-625: validate_candidate <run> <artefacto> <digest esperado> <emitir 1|0> devuelve 0 (válido), 52 (los bytes del ZIP
           # no casan con el digest esperado o, sin él, con el que GitHub registró: fallo cerrado, sin probar otro candidato) o 1.
           validate_candidate() {
-            local run_id="$1" artifact_name="$2" expected="$3" emit="$4" tmp vrc=0
+            local run_id="$1" artifact_name="$2" expected="$3" emit="$4" tmp vrc=0 vout=''
             [[ -n "$run_id" && -n "$artifact_name" ]] || return 1
             tmp="$(mktemp -d)"
-            python -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$run_id" \
-              --name "$artifact_name" --expected "$expected" --dir "$tmp" >&2 || vrc=$?
+            vout="$(python -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$run_id" \
+              --name "$artifact_name" --expected "$expected" --dir "$tmp")" || vrc=$?
+            [[ -z "$vout" ]] || echo "$vout" >&2
             if [[ "$vrc" != 0 ]]; then
               rm -rf "$tmp"
               [[ "$vrc" == 52 ]] && return 52
@@ -512,6 +516,7 @@ jobs:
               if [[ "$emit" == 1 ]]; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+                echo "artifact_sha256=sha256:${vout##*sha256:}" >> "$GITHUB_OUTPUT"
               fi
               rm -rf "$tmp"
               return 0
@@ -523,6 +528,10 @@ jobs:
             echo "::error::SOURCE_PACKAGE_DIGEST_BLOCK: los bytes del paquete territorial $1 (run $2) no coinciden con su digest; no se usa."
             exit 52
           }
+          if [[ ( -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ) && -z "$OVERRIDE_SOURCE_ARTIFACT_SHA256" ]]; then
+            echo "::error::SOURCE_PACKAGE_DIGEST_REQUIRED: el paquete territorial explícito ($OVERRIDE_SOURCE_ARTIFACT_NAME, run $OVERRIDE_SOURCE_RUN_ID) exige source_package_artifact_sha256; sin él no se usa."
+            exit 52
+          fi
 
           if [[ -n "$CHECKPOINT_RUN_ID" ]]; then
             # T-625: el checkpoint no consume el paquete, pero el declarado se verifica antes de salir con 0.
@@ -537,6 +546,7 @@ jobs:
             fi
             echo "run_id=" >> "$GITHUB_OUTPUT"
             echo "artifact_name=" >> "$GITHUB_OUTPUT"
+            echo "artifact_sha256=" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -596,6 +606,7 @@ jobs:
       checkpoint_run_id: ${{ steps.entrada.outputs.checkpoint_run_id }}
       source_package_run_id: ${{ steps.entrada.outputs.source_package_run_id }}
       source_package_artifact_name: ${{ steps.entrada.outputs.source_package_artifact_name }}
+      source_package_artifact_sha256: ${{ steps.entrada.outputs.source_package_artifact_sha256 }}
       execution_authorization: ${{ steps.entrada.outputs.execution_authorization }}
       source_ref: ${{ steps.entrada.outputs.source_ref }}
       persist_state: ${{ steps.entrada.outputs.persist_state }}
@@ -621,6 +632,7 @@ jobs:
           RI_CHECKPOINT_RUN_ID: ${{ needs.resolver_interfaz.outputs.checkpoint_run_id }}
           RI_SOURCE_PACKAGE_RUN_ID: ${{ needs.resolver_interfaz.outputs.source_package_run_id }}
           RI_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.resolver_interfaz.outputs.source_package_artifact_name }}
+          RI_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.resolver_interfaz.outputs.source_package_artifact_sha256 }}
           IN_PARAMS: ${{ inputs.params }}
           IN_MODE: ${{ inputs.mode }}
           IN_FROM_STAGE: ${{ inputs.from_stage }}
@@ -628,6 +640,7 @@ jobs:
           IN_CHECKPOINT_RUN_ID: ${{ inputs.checkpoint_run_id }}
           IN_SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
           IN_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
+          IN_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
           IN_EXECUTION_AUTHORIZATION: ${{ inputs.execution_authorization }}
           IN_SOURCE_REF: ${{ inputs.source_ref }}
           IN_PERSIST_STATE: ${{ inputs.persist_state }}
@@ -651,6 +664,7 @@ jobs:
             params="$RI_PARAMS"; mode=execute; from_stage="$RI_FROM_STAGE"; to_stage="$RI_TO_STAGE"
             checkpoint_run_id="$RI_CHECKPOINT_RUN_ID"
             source_package_run_id="$RI_SOURCE_PACKAGE_RUN_ID"; source_package_artifact_name="$RI_SOURCE_PACKAGE_ARTIFACT_NAME"
+            source_package_artifact_sha256="$RI_SOURCE_PACKAGE_ARTIFACT_SHA256"
             execution_authorization=EXECUTE_WITH_EXPLICIT_USER_AUTHORIZATION
             if [[ "$IN_INVOCATION_CONTEXT" != reusable || "$IN_PERSIST_STATE" == true ]]; then persist_state=true; else persist_state=false; fi
             if [[ "$alg" == 'GerryChain 50' ]]; then gerrychain_entrypoint=gerrychain_50; else gerrychain_entrypoint="$IN_GERRYCHAIN_ENTRYPOINT"; fi
@@ -662,6 +676,7 @@ jobs:
             params="$IN_PARAMS"; mode="$IN_MODE"; from_stage="$IN_FROM_STAGE"; to_stage="$IN_TO_STAGE"
             checkpoint_run_id="$IN_CHECKPOINT_RUN_ID"
             source_package_run_id="$IN_SOURCE_PACKAGE_RUN_ID"; source_package_artifact_name="$IN_SOURCE_PACKAGE_ARTIFACT_NAME"
+            source_package_artifact_sha256="$IN_SOURCE_PACKAGE_ARTIFACT_SHA256"
             execution_authorization="$IN_EXECUTION_AUTHORIZATION"
             persist_state="$(bool "$IN_PERSIST_STATE")"
             gerrychain_entrypoint="$IN_GERRYCHAIN_ENTRYPOINT"
@@ -679,6 +694,7 @@ jobs:
             echo "checkpoint_run_id=$checkpoint_run_id"
             echo "source_package_run_id=$source_package_run_id"
             echo "source_package_artifact_name=$source_package_artifact_name"
+            echo "source_package_artifact_sha256=$source_package_artifact_sha256"
             echo "execution_authorization=$execution_authorization"
             echo "source_ref=$IN_SOURCE_REF"
             echo "persist_state=$persist_state"
@@ -860,11 +876,17 @@ jobs:
       - name: Recuperar datos territoriales preparados
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
+        env:
+          SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
           rm -rf .ddd-prepared-source-package .ddd-state/in
           mkdir -p .ddd-prepared-source-package .ddd-state/in/sources
-          gh run download "$SOURCE_PACKAGE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$SOURCE_PACKAGE_ARTIFACT_NAME" --dir .ddd-prepared-source-package
+          # T-625: el motor usa exactamente los bytes verificados: el ZIP se compara con el digest que verificó `resolver_interfaz`
+          # (o el que declara quien llama); sin ninguno, con el que registró GitHub. Si no casan, sale con 52 antes de extraerlo.
+          [[ -n "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" ]] || echo "::warning::SOURCE_PACKAGE_DIGEST_NOT_DECLARED: sin digest declarado para $SOURCE_PACKAGE_ARTIFACT_NAME; se verifica contra el registrado por GitHub."
+          python3 -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$SOURCE_PACKAGE_RUN_ID" \
+            --name "$SOURCE_PACKAGE_ARTIFACT_NAME" --expected "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" --dir .ddd-prepared-source-package
           read -r source_edition population_year section_year < <(docker run --rm -i -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} - "$SOURCE_DECLARATION" <<'PY'
           import sys,yaml
           from pathlib import Path
