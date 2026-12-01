@@ -124,6 +124,8 @@ class Huellas(Base):
                 ahora = _t553.deshacer(n, ahora)  # T-553 (auto-merge 1.3.5, P90 1.5.5): permisos por job
                 from tests import _t573
                 ahora = _t573.deshacer(n, ahora)  # T-573 PR-2 (P00 1.12.0): job de copia durable del producto territorial
+                from tests import _t614
+                ahora = _t614.deshacer(n, ahora)  # T-614 (P00 1.12.2, Legislatura 1.0.14): nombre visible de retirada
                 self.assertEqual(deshacer(n, ahora), antes)
 
     def test_control_negativo_equivalencia(self):

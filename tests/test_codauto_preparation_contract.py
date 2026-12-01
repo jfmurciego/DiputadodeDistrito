@@ -148,6 +148,8 @@ class CodautoPreparationContractTests(unittest.TestCase):
             manual.append(path.name)
             for name in iter_names(data):
                 with self.subTest(workflow=path.name, name=name):
+                    if name in ("_P00 en retirada · 00 antigua", "_P00 en retirada · Legislatura"):  # T-614: nombres de retirada fijados por el propietario (conjunto exacto)
+                        continue
                     self.assertNotIn("·", name)
 
         self.assertEqual(
