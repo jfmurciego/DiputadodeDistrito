@@ -21,7 +21,6 @@ class NombresWorkflows(unittest.TestCase):
         return [f for f in sorted(WF.glob("*.yml")) if not f.name.startswith("_reutilizable-")]
 
     CON_BOTON = {
-        "ejecucion-completa-proyecto.yml": "P00 Campaña",
         "p10-fuentes.yml": "P10 Fuentes", "p20-distritos.yml": "P20 Distritos",
         "p30-resultados-electorales.yml": "P30 Resultados electorales", "p40-publicacion.yml": "P40 Publicación",
         "p50-publicacion-academica.yml": "P50 Publicación académica", "p70-archivo.yml": "P70 Archivo",
@@ -29,11 +28,12 @@ class NombresWorkflows(unittest.TestCase):
         "p00-campana.yml": "P00 Campaña",  # T-379 PR 3 (diseño T-378 §9: mismo nombre que la 00 mientras convivan)
     }
     SIN_BOTON = {
+        "ejecucion-completa-proyecto.yml": "_P00 en retirada · 00 antigua",  # T-614: en retirada, al final de la lista
         "p00-cadena.yml": "_P00 Campaña — cadena de un territorio",  # T-379 PR 3: solo workflow_call
     }
     # Pendientes de T-379 2a (#888, turno exclusivo): se pasan a SIN_BOTON después de fusionarla.
     PENDIENTES_2A = {
-        "preparacion-legislatura-vigente.yml": "P00 Campaña — Legislatura",
+        "preparacion-legislatura-vigente.yml": "_P00 en retirada · Legislatura",  # T-614: nombre de retirada
     }
 
     def test_con_boton_sin_guion_bajo(self):
@@ -67,8 +67,8 @@ class NombresWorkflows(unittest.TestCase):
 
     def test_nombres_unicos(self):
         # Única excepción: P00 nueva repite «P00 Campaña» de la 00 mientras convivan (T-379 PR 3, diseño T-378 §9).
-        self.assertEqual(nombre(WF / "p00-campana.yml"), nombre(WF / "ejecucion-completa-proyecto.yml"))
-        ns = [nombre(f) for f in WF.glob("*.yml") if f.name != "p00-campana.yml"]
+        self.assertNotEqual(nombre(WF / "p00-campana.yml"), nombre(WF / "ejecucion-completa-proyecto.yml"))  # T-614
+        ns = [nombre(f) for f in WF.glob("*.yml")]
         self.assertEqual(len(ns), len(set(ns)), ns)
 
     def test_nadie_busca_los_nombres_viejos(self):
