@@ -7,7 +7,7 @@
 # QUÉ HACE: reejecuta M01-M06 de Castilla y León ante cualquier cambio común y certifica sus invariantes territoriales.
 # CAMBIOS: elimina el disparador push; una regresión pesada solo se ejecuta por orden manual expresa.
 # MOTIVO: impedir que cambios de código o documentación recalculen M01-M06 de forma incidental.
-# ANTERIOR: legacy/workflows/regresion-m06-castilla-y-leon_v1.2.0.yml
+# ANTERIOR: regresion-m06-castilla-y-leon v1.2.0, podada en T-632 (regla de poda de T-585, §B5); está en la historia de git.
 name: Regresión M06 — Castilla y León
 
 on:

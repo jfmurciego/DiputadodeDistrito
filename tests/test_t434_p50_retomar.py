@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """T-434: P50 1.2.0 — paquete de Deslinde fuera del lote, «Retomar el depósito en Zenodo» y prueba sin Release pública.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-20 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t434_p50_retomar_v1.0.0_20261201.py
+CAMBIOS 1.0.1 (T-632): `_arbol` fija la fecha del commit de cada árbol temporal (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE). Los dos
+  árboles se comparan miembro a miembro y el hash del commit entra en LINAJE.json: si los commits caían en segundos
+  distintos, el hash cambiaba y el test fallaba por reloj (#1184 tras fusionar main). La comparación no cambia.
 Hecho de partida (run 44748912809, main@622bc97f): la 1.1.0 empaquetaba con `for d in paquetes/*/`, que recoge el directorio
 versionado `paquetes/deslinde` (código del motor) y lo subió a la Release mapas-v1.0.0 como ddd-deslinde-v1.0.0.tar.gz, sin
 LINAJE.json; el job `zenodo` falló con ZENODO_SIN_LINAJE. Los pasos de shell se EJECUTAN aquí (no se buscan cadenas): la copia
@@ -117,7 +121,8 @@ class PasosDePublicar(Congelado):
         (d / "plan.json").write_text(json.dumps(plan))
         g = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
         subprocess.run(["git", "init", "-q", str(d)], check=True)
-        subprocess.run(g + ["-C", str(d), "commit", "-q", "--allow-empty", "-m", "x"], check=True)
+        fecha = {"GIT_AUTHOR_DATE": "2026-01-01T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-01T00:00:00Z"}
+        subprocess.run(g + ["-C", str(d), "commit", "-q", "--allow-empty", "-m", "x"], check=True, env={**os.environ, **fecha})
 
     def _publicar(self, wf, d: Path, tmp: Path, base: str):
         for t in json.loads((d / "plan.json").read_text())["mapa"]:

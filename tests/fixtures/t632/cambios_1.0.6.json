@@ -1,0 +1,39 @@
+[
+ {
+  "ruta": [
+   "jobs",
+   "resolver_interfaz",
+   "steps",
+   7
+  ],
+  "antes": {
+   "name": "Validar puerta efectiva antes de Formación inicial",
+   "if": "${{ inputs.require_generation_gate }}",
+   "shell": "bash",
+   "env": {
+    "TERRITORY_ID": "${{ steps.resolve.outputs.territory_id }}",
+    "EDITION": "${{ needs.interfaz.outputs.data_edition }}",
+    "GENERATION_PREFLIGHT_ARTIFACT_NAME": "${{ inputs.generation_preflight_artifact_name }}",
+    "SOURCE_PACKAGE_RUN_ID": "${{ inputs.source_package_run_id }}",
+    "SOURCE_PACKAGE_ARTIFACT_NAME": "${{ inputs.source_package_artifact_name }}",
+    "SOURCE_PACKAGE_ARTIFACT_SHA256": "${{ inputs.source_package_artifact_sha256 }}"
+   },
+   "run": "set -euo pipefail\npython - <<'PY'\nimport json\nfrom pathlib import Path\nimport yaml\nfrom herramientas.resolver_ejecucion_completa import generation_enablement\n\nroot = Path(\".\")\nenv = __import__(\"os\").environ\ncatalog = yaml.safe_load((root / \"configuracion/catalogo_preparacion.yaml\").read_text(encoding=\"utf-8\")) or {}\nterritory_id = env[\"TERRITORY_ID\"]\nedition = env[\"EDITION\"]\nrow = next(r for r in (catalog.get(\"territories\") or []) if r.get(\"territory_id\") == territory_id)\nstate = (row.get(\"editions\") or {}).get(edition) or {}\nevidence = None\npreparation_evidence = state.get(\"preparation_evidence\") or {}\nexplicit_name = env.get(\"GENERATION_PREFLIGHT_ARTIFACT_NAME\", \"\")\nif explicit_name:\n    candidates = sorted((root / \".ddd-generation-preflight\").rglob(\"*.json\"))\n    if len(candidates) != 1:\n        raise SystemExit(f\"GENERATION_CONTRACT_BLOCK: evidencia pre-M04 explícita no única: {len(candidates)}\")\n    evidence = json.loads(candidates[0].read_text(encoding=\"utf-8\"))\n    expected_run = env.get(\"SOURCE_PACKAGE_RUN_ID\", \"\")\n    expected_artifact = env.get(\"SOURCE_PACKAGE_ARTIFACT_NAME\", \"\")\n    expected_digest = env.get(\"SOURCE_PACKAGE_ARTIFACT_SHA256\", \"\").removeprefix(\"sha256:\")\n    source = evidence.get(\"source\") or {}\n    source_run = source.get(\"run_id\", evidence.get(\"run_id\"))\n    if str(source_run or \"\") != expected_run:\n        raise SystemExit(\"GENERATION_CONTRACT_BLOCK: run de fuente ligado a evidencia pre-M04 no coincide con la fuente validada\")\n    if str(source.get(\"artifact_name\") or \"\") != expected_artifact:\n        raise SystemExit(\"GENERATION_CONTRACT_BLOCK: artefacto de evidencia pre-M04 no coincide con la fuente validada\")\n    if str(source.get(\"artifact_sha256\") or \"\").removeprefix(\"sha256:\") != expected_digest:\n        raise SystemExit(\"GENERATION_CONTRACT_BLOCK: digest de evidencia pre-M04 no coincide con la fuente validada\")\n    preparation_evidence = {\n        \"run_id\": evidence.get(\"run_id\"),\n        \"artifact_name\": source.get(\"artifact_name\"),\n        \"artifact_sha256\": source.get(\"artifact_sha256\"),\n        \"package_sha256\": source.get(\"package_sha256\"),\n        \"compatibility_identity_sha256\": source.get(\"compatibility_identity_sha256\"),\n        \"population_year\": source.get(\"population_year\"),\n        \"section_year\": source.get(\"section_year\"),\n    }\nelse:\n    evidence_path = ((state.get(\"evidence\") or {}).get(\"generation_preflight\"))\n    if evidence_path:\n        evidence = json.loads((root / evidence_path).read_text(encoding=\"utf-8\"))\ngate = generation_enablement(\n    root_dir=root,\n    contract_path=state.get(\"contract_path\"),\n    territory_id=territory_id,\n    certified_product_ready=bool(state.get(\"territorial_product_available\")),\n    first_generation_evidence=evidence,\n    preparation_evidence=preparation_evidence,\n    require_source=True,\n)\nif not gate.get(\"allowed\"):\n    raise SystemExit(\"GENERATION_CONTRACT_BLOCK: \" + str(gate.get(\"reason\") or gate))\nprint(json.dumps(gate, ensure_ascii=False))\nPY\n"
+  },
+  "despues_sha256": "1bb26d75e3943f980019030d717ceb529d22c35adfdd0517cce864d4df0b9649"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "auditoria",
+   "steps",
+   5
+  ],
+  "antes": {
+   "name": "Restaurar estado M06",
+   "shell": "bash",
+   "run": "set -euo pipefail\nmkdir -p \"$CACHE_DIR\" \"$RUNS_DIR\"\ncp -a .ddd-state/in/cache/. \"$CACHE_DIR/\"\ncp -a .ddd-state/in/run/. \"$RUNS_DIR/\"\n"
+  },
+  "despues_sha256": "413550dd15400403ec2c49b7c6c72c69001ae0e6ff48c4e1dfdb181dc42ca989"
+ }
+]
