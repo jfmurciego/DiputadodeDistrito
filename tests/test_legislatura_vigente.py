@@ -10,6 +10,7 @@ CAMBIOS 1.1.0: T-102, los 49 gemelos Congreso 350 van aparte (ámbito congreso_3
 CAMBIOS 1.2.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 """
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import legislatura_vigente as lv  # noqa: E402
 
-WF = ROOT / ".github/workflows/gestor-campanas.yml"
+WF = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: antes gestor-campanas.yml
 
 
 class Configuracion(unittest.TestCase):
@@ -308,20 +309,22 @@ class Lanzar(unittest.TestCase):
 
 
 class Workflow(unittest.TestCase):
-    def test_formulario_2_0_y_plan_en_pr(self):
-        text = WF.read_text(encoding="utf-8")
-        data = yaml.safe_load(text)
-        inputs = data.get(True, data.get("on"))["workflow_dispatch"]["inputs"]
-        self.assertEqual(list(inputs)[:8], ["eleccion", "tipo", "territorios", "inicio", "publicar", "ensemble",
-                                            "mapa", "solo_plan"])  # orden de D-22
-        self.assertIs(inputs["solo_plan"]["default"], True)
-        self.assertEqual(inputs["modo"]["default"], "gestor")
-        job = data["jobs"]["legislatura"]
-        self.assertIn("inputs.modo == 'gestor' && !inputs.solo_plan) && 'produccion'", job["environment"])
-        self.assertIn("github.event_name == 'pull_request'", job["if"])
-        self.assertIn("generar --comprobar", text)
-        self.assertIn("inputs.modo == 'matriz'", data["jobs"]["preparar"]["if"])
+    # T-591a-2: el Gestor (gestor-campanas.yml) se retira. Lo que sigue existiendo se comprueba contra la P00 nueva
+    # (p00-campana.yml): el plan en seco por defecto («Solo comprobar», antes `solo_plan=true`) y la prueba en cada PR.
+    # Se retiran, por función retirada sin uso en 30 días: el orden del formulario del Gestor (el de la P00 lo fija
+    # test_t379_3_p00_yaml), `modo=gestor` y el job `preparar` del modo matriz, y el entorno `produccion` (sin efecto, D-127).
+    def test_plan_en_seco_por_defecto_y_prueba_en_pr(self):
+        data = yaml.safe_load(WF.read_text(encoding="utf-8"))
+        disparos = data.get(True, data.get("on"))
+        self.assertEqual(disparos["workflow_dispatch"]["inputs"]["modo"]["default"], "Solo comprobar")
+        self.assertIn("pull_request", disparos)
 
+    def test_generar_comprobar_coincide_con_sus_fuentes(self):
+        # Antes lo ejecutaba el job «legislatura» del Gestor en cada campaña y en cada PR; ahora, la suite.
+        r = subprocess.run([sys.executable, "herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("coincide con sus fuentes", r.stdout)
 
 if __name__ == "__main__":
     unittest.main()

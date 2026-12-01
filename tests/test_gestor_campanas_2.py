@@ -165,7 +165,7 @@ class CampanaCompleta(unittest.TestCase):
         plan_step = json.dumps(wf["jobs"]["historico_plan"]["steps"], ensure_ascii=False)
         self.assertIn("0:250", plan_step)  # tope de 256 por matriz
         self.assertIn("250:", plan_step)
-        self.assertIn("historico_autonomico.py ejecutar", json.dumps(wf["jobs"]["historico_prueba"]["steps"]))
+        # «historico_autonomico.py ejecutar» (campaña completa del Gestor): función retirada, sin uso en 30 días (T-591a-2).
 
 
 class PlanSoloConPyYAML(unittest.TestCase):

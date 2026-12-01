@@ -93,8 +93,9 @@ class Alcance(unittest.TestCase):
         self.assertEqual(cli(NOCHE, "--workflow", "00", "--territorio", "nac22", "nac42").returncode, 2)
 
     def test_gestor_sin_inputs_en_la_ficha_sale_2(self):
-        r = cli(REGEN, "--workflow", "gestor", "--territorio", "nac43", "--plan-seco")
-        self.assertEqual(r.returncode, 2, r.stderr)
+        # T-591a-2: el Gestor retirado se rechaza antes de leer la ficha (64), aunque la ficha no lo nombre.
+        r = cli(REGEN, "--workflow", "gestor", "--territorio", "nac43")
+        self.assertEqual(r.returncode, 64, r.stderr)
 
     def test_la_00_es_de_un_territorio(self):
         r = cli(NOCHE, "--workflow", "00", "--territorio", "nac42", "nac43")
@@ -150,20 +151,20 @@ class Comando(unittest.TestCase):
             "publish_result": "false", "lanzado_por_eleccion": "false", "cadena_electoral": "false",
             "territory_id": "Congreso Soria"})
 
+    # T-591a-2: el Gestor se retira; estos dos casos (plan en seco y lanzar) exigen ahora que se rechace con salida 64
+    # (uso) y el motivo, con o sin frase y con o sin `--plan-seco` (que ya no existe). El modo P00 llega con T-591a-3.
     def test_gestor_plan_seco_no_pide_frase_y_no_lanza(self):
-        r = cli(NOCHE, "--workflow", "gestor", "--territorio", "nac42", "nac43", "--plan-seco")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        i = self.inputs(r.stdout)
-        self.assertEqual(i["solo_plan"], "true")
-        self.assertEqual(i["territorios"], "42,43")
-        self.assertEqual((i["inicio"], i["publicar"], i["ensemble"], i["mapa"], i["max_paralelo"], i["modo"]),
-                         ("reutilizar progreso", "no", "ninguno", "407", "3", "gestor"))
+        r = cli(NOCHE, "--workflow", "gestor", "--territorio", "nac42", "nac43")
+        self.assertEqual(r.returncode, 64, r.stderr)
+        self.assertIn("se retiró en T-591a-2", r.stderr)
+        self.assertEqual(r.stdout, "")
+        self.assertEqual(cli(NOCHE, "--workflow", "gestor", "--territorio", "nac42", "--plan-seco").returncode, 64)
 
     def test_gestor_lanzar_exige_frase(self):
-        self.assertEqual(cli(NOCHE, "--workflow", "gestor", "--territorio", "nac42").returncode, 3)
-        r = cli(self.noche, "--workflow", "gestor", "--territorio", "nac42")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(self.inputs(r.stdout)["solo_plan"], "false")
+        self.assertEqual(cli(NOCHE, "--workflow", "gestor", "--territorio", "nac42").returncode, 64)
+        r = cli(self.noche, "--workflow", "gestor", "--territorio", "nac42")  # con frase, también
+        self.assertEqual(r.returncode, 64, r.stderr)
+        self.assertEqual(r.stdout, "")
 
     def test_regeneracion_usa_el_modo_de_la_ficha(self):
         f = con_frase(REGEN, Path(self.d.name) / REGEN.name,
