@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.757
+Versión: 1.0.758
 Fecha: 2026-12-01
-Alcance: T-591a-3b — Equivalentes en la P00 nueva de los tests de la 00 antigua
+Alcance: T-616 — Traspaso del Planificador al entorno con rol
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t591a-3b-tests-00.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.756_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_planificador-traspaso.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.757_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.756_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.758 · [2026-12-01 — T-616 — Traspaso del Planificador al entorno con rol](registro/2026-12-01_planificador-traspaso.md)
 - 1.0.757 · [2026-12-01 — T-591a-3b — Equivalentes en la P00 nueva de los tests de la 00 antigua](registro/2026-12-01_t591a-3b-tests-00.md)
 - 1.0.756 · [2026-12-01 — T-591a-3a — Herramientas de lanzamiento apuntan a la P00 nueva](registro/2026-12-01_t-591a-3a-herramientas.md)
 - 1.0.755 · [2026-12-01 — T-591a-2 — Retirada del Gestor de campañas](registro/2026-12-01_t-591a-2-retirar-gestor.md)
