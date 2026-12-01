@@ -1,0 +1,184 @@
+"""T-598a (P40 1.10.0, P50 1.4.0, P70 1.2.0, P80 1.2.0): se deshace solo el paso de subida a R2 para comparar con las copias congeladas.
+
+Los pasos `producto_ci_r2.py` vuelven a ser los `actions/upload-artifact` / `actions/download-artifact` de antes (mismos nombres, rutas y
+retención). Idempotente y sin efecto en un documento que ya los lleva. Lo usan los tests de equivalencia con versiones previas;
+`tests/test_t598a_sin_artefactos_r2.py` lee los workflows reales, sin deshacer nada.
+"""
+import copy
+
+import yaml
+
+UP = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
+DN = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2"
+
+# (workflow, job, nombre del paso nuevo) -> pasos de Actions anteriores (texto YAML de una lista)
+ANTES = {
+    ("p80-verificacion-motor", "bateria", "Guardar el producto en R2"): f"""
+- uses: {UP}
+  if: always()
+  with:
+    name: bateria-motor-${{{{ github.run_id }}}}
+    path: |
+      bateria/MATRIZ.*
+      bateria/entradas/*/ENTRADAS.json
+      bateria/motor/*/*/RESULTADO.json
+      bateria/motor/*/*/VALIDACION.json
+    retention-days: 14
+""",
+    ("p80-verificacion-motor", "competicion", "Guardar la competición en R2"): f"""
+- uses: {UP}
+  if: always()
+  with:
+    name: bateria-motor2-${{{{ github.run_id }}}}-${{{{ matrix.t }}}}
+    path: |
+      bateria/competicion/${{{{ matrix.t }}}}
+      bateria/entradas/${{{{ matrix.t }}}}/ENTRADAS.json
+    retention-days: 14
+""",
+    ("p80-verificacion-motor", "aceptacion", "Recibir las competiciones desde R2"): f"""
+- uses: {DN}
+  with:
+    pattern: bateria-motor2-${{{{ github.run_id }}}}-*
+    path: bateria
+    merge-multiple: true
+""",
+    ("p80-verificacion-motor", "aceptacion", "Guardar la aceptación en R2"): f"""
+- uses: {UP}
+  if: always()
+  with:
+    name: bateria-motor2-${{{{ github.run_id }}}}-aceptacion
+    path: |
+      bateria/ACEPTACION.*
+      bateria/competicion/RESUMEN.*
+    retention-days: 30
+""",
+    ("p50-publicacion-academica", "resolver", "Guardar el plan en R2"): f"""
+- uses: {UP}
+  with:
+    name: p50-plan
+    path: plan.json
+""",
+    ("p50-publicacion-academica", "publicar", "Recibir el plan desde R2"): f"""
+- uses: {DN}
+  with:
+    name: p50-plan
+    github-token: ${{{{ github.token }}}}
+""",
+    ("p50-publicacion-academica", "publicar", "Guardar el lote de prueba en R2 (sin Release)"): f"""
+- name: Guardar el lote de prueba (sin Release)
+  if: ${{{{ inputs.destino == 'prueba' }}}}
+  uses: {UP}
+  with:
+    name: p50-lote-prueba
+    path: |
+      salida/ddd-*-v*.tar.gz
+      salida/SHA256SUMS
+      salida/MAPAS.json
+    retention-days: 7
+""",
+    ("p50-publicacion-academica", "zenodo", "Lote de prueba de este run (sin Release), desde R2"): f"""
+- name: Lote de prueba de este run (sin Release)
+  if: ${{{{ needs.resolver.outputs.modo == 'nueva' && inputs.destino == 'prueba' }}}}
+  uses: {DN}
+  with:
+    name: p50-lote-prueba
+    path: lote
+""",
+    ("p40-publicacion", "publicar", "Publicar evidencia (en R2)"): f"""
+- name: Publicar evidencia
+  if: always()
+  uses: {UP}
+  with:
+    name: ddd-publication-${{{{ github.run_id }}}}
+    path: .ddd-publication
+    include-hidden-files: true
+    if-no-files-found: error
+    retention-days: 30
+""",
+    ("p70-archivo", "archivar_p10", "Guardar el informe del paquete P10 en R2"): f"""
+- uses: {UP}
+  if: always()
+  with:
+    name: p70-paquete-p10-${{{{ github.run_id }}}}
+    path: bateria/ARCHIVO_PAQUETES_P10.json
+    retention-days: 30
+""",
+    ("p70-archivo", "podar", "Conservar informe y manifiesto en R2"): f"""
+- name: Conservar informe y manifiesto como artefacto
+  if: ${{{{ always() && !inputs.simular }}}}
+  uses: {UP}
+  with:
+    name: poda-r2-informe-${{{{ github.run_id }}}}
+    path: |
+      docs/ESTUDIOS/T145_PODA_R2/informes/
+      orchestracion/archivo_r2.json
+    if-no-files-found: warn
+    retention-days: 90
+""",
+    ("p70-archivo", "listar", "Conservar el JSON de duplicados en R2"): f"""
+- name: Conservar el JSON de duplicados
+  if: ${{{{ always() }}}}
+  uses: {UP}
+  with:
+    name: p74-duplicados-${{{{ github.run_id }}}}
+    path: salida_p74/duplicados_r2.json
+    if-no-files-found: warn
+    retention-days: 30
+""",
+    ("p70-archivo", "listar", "Conservar el inventario de R2 en R2"): f"""
+- name: Conservar el inventario de R2
+  if: ${{{{ always() }}}}
+  uses: {UP}
+  with:
+    name: p74-inventario-${{{{ github.run_id }}}}
+    path: salida_p74/inventario_r2.csv
+    if-no-files-found: warn
+    retention-days: 30
+""",
+    ("p70-archivo", "doble_vuelta_r2", "Conservar el informe en R2"): f"""
+- name: Conservar el informe
+  if: ${{{{ always() }}}}
+  uses: {UP}
+  with:
+    name: p75-informe-${{{{ github.run_id }}}}
+    path: salida_p75/INFORME.json
+    if-no-files-found: ignore
+    retention-days: 14
+""",
+}
+MENSAJE_NUEVO = "del producto poda-r2-informe en R2 (ci-productos/p70/$GITHUB_RUN_ID/poda-r2-informe.tar.gz; mira PRODUCTO_R2 en el log)."
+MENSAJE_ANTES = "del artefacto poda-r2-informe-$GITHUB_RUN_ID."
+_PASOS = {k: yaml.safe_load(v)[0] for k, v in ANTES.items()}
+
+
+def deshacer_job(nombre, job_nombre, job):
+    j = copy.deepcopy(job)
+    if "steps" not in j:
+        return j
+    j["steps"] = [_PASOS[(nombre, job_nombre, p.get("name"))] if (nombre, job_nombre, p.get("name")) in _PASOS else p
+                  for p in j["steps"]]
+    for p in j["steps"]:
+        if "run" in p:
+            p["run"] = p["run"].replace(MENSAJE_NUEVO, MENSAJE_ANTES)
+    return j
+
+
+def deshacer(nombre, doc):
+    """`doc` = el YAML cargado del workflow `nombre` (sin .yml); devuelve el de antes de T-598a."""
+    if not any(k[0] == nombre for k in ANTES):
+        return doc
+    d = copy.deepcopy(doc)
+    for jn, job in list((d.get("jobs") or {}).items()):
+        d["jobs"][jn] = deshacer_job(nombre, jn, job)
+    return d
+
+
+NOMBRES = {"P40 Publicación": "p40-publicacion", "P50 Publicación académica": "p50-publicacion-academica",
+           "P70 Archivo": "p70-archivo", "P80 Verificación del motor": "p80-verificacion-motor"}
+
+
+def deshacer_auto(doc):
+    """Como `deshacer`, reconociendo el workflow por su `name:` (para los cargadores comunes de los tests de equivalencia)."""
+    if isinstance(doc, dict) and doc.get("name") in NOMBRES:
+        return deshacer(NOMBRES[doc["name"]], doc)
+    return doc

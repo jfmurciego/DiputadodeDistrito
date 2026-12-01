@@ -35,7 +35,8 @@ class CongressViewerContractTests(unittest.TestCase):
         validate_start = workflow.index("- name: Validar sitio candidato completo")
         self.assertNotIn("/congreso/", workflow[core_start:pilot_start])
         optional_step = workflow[pilot_start:validate_start]
-        self.assertIn("if: ${{ inputs.include_congreso_analytical_preview }}", optional_step)
+        # T-582: sigue exigiendo el opt-in; solo añade que en «Volver a la anterior» (P40 1.9.0) no se construye nada
+        self.assertIn("if: ${{ inputs.include_congreso_analytical_preview && needs.resolver.outputs.modo != 'volver' }}", optional_step)
         self.assertIn("mkdir -p /tmp/site-candidate/congreso/data", optional_step)
         self.assertNotIn("congreso/data", (ROOT / "orchestracion/publicaciones_visor.json").read_text(encoding="utf-8"))
 

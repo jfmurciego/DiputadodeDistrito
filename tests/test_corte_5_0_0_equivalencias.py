@@ -45,7 +45,6 @@ class ReferenciasPorNombre(unittest.TestCase):
         esperadas = sorted([
             ("p40-publicacion.yml", NOMBRE_05),
             ("p90-automatico.yml", "P00 Campaña"),  # forense, D-61/D-78 (T-366)
-            ("auto-merge.yml", "P90 Automático"),  # fusión: workflow_run de P90 (T-366)
         ])
         self.assertEqual(sorted(encontradas), esperadas, "referencia por nombre nueva o perdida: revisa y actualiza la lista")
 
@@ -63,6 +62,9 @@ class ReferenciasPorNombre(unittest.TestCase):
                 self.assertIn("workflow_dispatch", l)
 
 
+RETIRADOS_T614 = {"ejecucion-completa-proyecto.yml": "_P00 en retirada · 00 antigua", "preparacion-legislatura-vigente.yml": "_P00 en retirada · Legislatura"}
+
+
 class Equivalencias(unittest.TestCase):
     def test_documento_generado_al_dia(self):
         doc = ROOT / "docs" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
@@ -78,7 +80,13 @@ class Equivalencias(unittest.TestCase):
 
     def test_flujos_de_la_tabla_existen_en_disco(self):
         nombres = _nombres()
+        retirados = {"activacion-por-eleccion.yml",  # T-589: retirado; la tabla del corte lo conserva como historia
+                     "gestor-campanas.yml"}  # T-591a-2: ídem
         for fich, _, _, nombre_v5 in gen.FLUJOS:
+            if fich in retirados:
+                self.assertNotIn(fich, nombres)
+                continue
+            nombre_v5 = RETIRADOS_T614.get(fich, nombre_v5)  # T-614: la 00 antigua y la Legislatura pasan a «_P00 en retirada»
             self.assertEqual(nombres.get(fich), nombre_v5, fich)
 
     def test_nombres_visibles_unicos_y_con_codigo_v5(self):
@@ -86,13 +94,12 @@ class Equivalencias(unittest.TestCase):
         nombres = _nombres()
         # Única excepción (T-379 PR 3, diseño T-378 §9): P00 nueva y la 00 se llaman «P00 Campaña» mientras convivan
         # (el disparo de P90 por nombre sirve para las dos); la PR de retirada borra la 00.
-        self.assertEqual(nombres.get("p00-campana.yml"), nombres["ejecucion-completa-proyecto.yml"])
-        nombres = {f: n for f, n in nombres.items() if f != "p00-campana.yml"}
+        self.assertNotEqual(nombres.get("p00-campana.yml"), nombres["ejecucion-completa-proyecto.yml"])  # T-614
         self.assertEqual(len(set(nombres.values())), len(nombres), "dos flujos con el mismo nombre visible")
         for fich, _, flujo, nombre_v5 in gen.FLUJOS:
             self.assertTrue(nombre_v5.lstrip("_").startswith(flujo.split(" ")[0]), fich)
         self.assertEqual(nombres["p70-archivo.yml"], "P70 Archivo")  # T-368
-        self.assertEqual(nombres["p90-automatico.yml"], "P90 Automático")  # T-366
+        self.assertEqual(nombres["p90-automatico.yml"], "PAUT Automáticos")  # T-366, T-596 (D-239)
         internos = [n for f, n in nombres.items() if f.startswith("_reutilizable-")]
         self.assertTrue(internos and all(re.match(r"^Interno · P\d0 ", n) for n in internos), internos)
 

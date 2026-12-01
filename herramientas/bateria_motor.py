@@ -3,10 +3,20 @@
 """Batería del motor (T-132): entradas reproducibles desde fuente, M04-M06 en local y matriz territorio × regla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.1
+VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: Batería del motor
-FECHA: 2026-11-23
+FECHA: 2026-12-01
 ESTADO: candidato
+CAMBIOS 1.6.0 (T-609, D-236): antes de bajar el paquete P10 registrado, `entradas` pregunta al comprobador de T-600
+  (`campana_estado.causa_paquete_territorial`, el mismo preflight que P10/P00) si es de la referencia temporal del territorio.
+  Si es de otra (PAQUETE_FUENTES_OTRA_REFERENCIA: p. ej. paquete 2023 con la referencia 2025), no lo baja ni lo valida: prepara
+  las fuentes de la referencia desde las copias nacionales verificadas (solo las ediciones que declara el territorio; 2025 sale
+  de inputs/partes) y sigue con M01-M03. Cualquier otra causa del comprobador para antes de gastar cómputo con
+  BATERIA_PAQUETE_P10_SIN_REFERENCIA; sin copias nacionales de la referencia, BATERIA_FUENTES_REFERENCIA_NO_DISPONIBLES.
+  Si el propio contrato (meta.source_population_year/section_year, y con él su package_sha256) no es de la referencia de
+  fuentes_oficiales.yaml, para antes de bajar nada con BATERIA_CONTRATO_OTRA_REFERENCIA: M01 leería las rutas y POP_ del
+  contrato viejo (nac42 2023 frente a 2025, run 46622745179); hay que preparar la referencia con la P00 y archivar con P71.
+  `nacionales` acepta las ediciones a obtener (por defecto, todas).
 CAMBIOS 1.5.1 (T-443, 3.ª revisión de #988): `archivar-p10` sin edición del contrato ni ruta nueva falla con BATERIA_PAQUETE_P10_SIN_EDICION (antes caía
   sin guarda a `arc-e/`); el paquete y el manifiesto de la edición suben con put condicional «solo si no existe» (If-None-Match: un 412 = otro lo
   escribió antes → BATERIA_PAQUETE_P10_CONCURRENTE, salvo que haya quedado el mismo paquete). Un contrato que cambia dentro del mismo año exige
@@ -80,7 +90,7 @@ MOTIVO: responder en minutos y sin lanzar nada si el motor vigente produce distr
   (52 circunscripciones del Congreso + 19 comunidades) y qué cambia entre versiones del motor (decisión del
   propietario: opción B, batería primero).
 CAMBIOS 1.2.6 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/bateria_motor_v1.5.0_20261123.py
+ANTERIOR: legacy/herramientas/bateria_motor_v1.5.1_20261201.py
 QUÉ HACE: subcomandos
   nacionales  copias nacionales oficiales con sha256 en inputs/_nacional/: seccionado INE 2023/2024/2025 (shapefile
               nacional; el 2025 sale de inputs/partes) y la tabla INE 65034 (de inputs/partes, convertida a «;» como
@@ -232,12 +242,12 @@ def obtener_fuente_nacional(nombre: str, destino: Path) -> Path:
     return dest
 
 
-def nacionales(args) -> int:
+def nacionales(args, ediciones=EDICIONES) -> int:
     NACIONAL.mkdir(parents=True, exist_ok=True)
     for nombre in ("65034.csv.zip", "seccionado_2025.zip"):
         if (ROOT / "inputs" / nombre).is_file() and not (NACIONAL / nombre).is_file():
             shutil.move(str(ROOT / "inputs" / nombre), NACIONAL / nombre)
-    for nombre in ["65034.csv.zip", *(f"seccionado_{ed}.zip" for ed in EDICIONES)]:
+    for nombre in ["65034.csv.zip", *(f"seccionado_{ed}.zip" for ed in ediciones)]:
         obtener_fuente_nacional(nombre, NACIONAL)
     totales = NACIONAL / "65034_totales.csv.zip"
     if not totales.is_file():
@@ -563,18 +573,72 @@ def paquete_p10_desde_r2(t: str, out: Path) -> Path | None:
     return None
 
 
+def causa_referencia(t: str) -> str | None:
+    """T-609: causa del paquete de fuentes registrado de ``t`` frente a su referencia temporal (D-236), con el comprobador de T-600."""
+    from herramientas.campana_estado import causa_paquete_territorial
+    return causa_paquete_territorial(t, ROOT, _anios_fuentes(t)[0])
+
+
+def ediciones_referencia(t: str) -> tuple[int, ...]:
+    """Ediciones del INE que necesita la referencia de ``t`` (año de población y de seccionado de su declaración)."""
+    _, pob, sec = _anios_fuentes(t)
+    return tuple(sorted({int(pob), int(sec)}))
+
+
+def referencia_contrato(t: str) -> tuple[int, ...]:
+    """Años (población, seccionado) con los que está generado el contrato de ``t`` (y, con él, su package_sha256)."""
+    meta = _cfg(t).get("meta") or {}
+    return int(meta.get("source_population_year") or 0), int(meta.get("source_section_year") or 0)
+
+
+def fuentes_de_referencia(t: str) -> dict:
+    """T-609: copias nacionales verificadas (sha256 de fuentes_r2.json) de la referencia de ``t``; FuenteNacionalError si falta alguna."""
+    nacionales(None, ediciones_referencia(t))
+    return json.loads((NACIONAL / "NACIONALES.json").read_text(encoding="utf-8"))["ficheros"]
+
+
 def entradas(args) -> int:
     """T-303: la batería usa la MISMA fuente que producción y recalcula con el código vigente. Toma el paquete P10 de la fuente del
     territorio (R2, ARC-E, por package_sha256 del contrato, verificado) y ejecuta como la 00 la restauración de fuentes y M01, M02 y M03
     con el contrato. No hay M03 archivado que usar: un cambio de M02/M03 cambia lo calculado. Nunca va al INE. Sin paquete:
     BATERIA_FALTA_PAQUETE_P10; paquete que no es el del contrato o alterado: BATERIA_PAQUETE_P10_CORRUPTO.
-    ``--desde-fuente`` (solo diagnóstico local) reconstruye desde las fuentes nacionales verificadas."""
+    ``--desde-fuente`` (solo diagnóstico local) reconstruye desde las fuentes nacionales verificadas. T-609: antes de bajar nada, el
+    comprobador de T-600 decide si el paquete registrado es de la referencia; si no, se preparan las fuentes de la referencia."""
     nac = None
     out = Path(args.out)
     fallos = 0
     for t in (territorios() if args.todos else args.territorios):
         paquete = None
-        if not args.desde_fuente:
+        nac_t, secc = None, args.seccionado
+        causa = None if args.desde_fuente else causa_referencia(t)
+        ref_t = tuple(int(x) for x in _anios_fuentes(t)[1:])
+        ref_c = ref_t if args.desde_fuente else referencia_contrato(t)
+        if ref_c != ref_t:
+            # T-609: contrato (y su paquete) de otra referencia: validarlo contra la vigente solo puede fallar; se para sin bajar nada.
+            print(f"::error::BATERIA_CONTRATO_OTRA_REFERENCIA {t}: el contrato y su paquete de fuentes son de población/seccionado "
+                  f"{ref_c[0]}/{ref_c[1]} y la referencia del territorio es {ref_t[0]}/{ref_t[1]} (D-236); no se baja ni se valida el paquete "
+                  f"ni se calcula nada. Prepara las fuentes de la referencia con la P00 del territorio y archiva su paquete con «P70 Archivo · "
+                  f"P71 archivar · paquete de fuentes de un territorio» ({t}); después, la P80.", flush=True)
+            fallos += 1
+            continue
+        if causa == "PAQUETE_FUENTES_OTRA_REFERENCIA":
+            # T-609: el paquete registrado es de otra referencia: ni se baja ni se valida contra la vigente; se preparan sus fuentes.
+            ref = "/".join(map(str, ediciones_referencia(t)))
+            try:
+                nac_t, secc = fuentes_de_referencia(t), "shapefile"
+            except (FuenteNacionalError, OSError, KeyError, ValueError) as exc:
+                print(f"::error::BATERIA_FUENTES_REFERENCIA_NO_DISPONIBLES {t}: el paquete de fuentes registrado no es de la referencia {ref} "
+                      f"y no hay copias nacionales verificadas para prepararla ({exc}).", flush=True)
+                fallos += 1
+                continue
+            print(f"{t}: el paquete de fuentes registrado no es de la referencia {ref}; se preparan sus fuentes desde las copias nacionales "
+                  "verificadas.", flush=True)
+        elif causa:
+            print(f"::error::BATERIA_PAQUETE_P10_SIN_REFERENCIA {t}: {causa}. El paquete de fuentes registrado no acredita la referencia "
+                  f"{_anios_fuentes(t)[0]}; no se usa ni se calcula nada. Prepara las fuentes con la P10 de la P00 ({t}).", flush=True)
+            fallos += 1
+            continue
+        elif not args.desde_fuente:
             try:
                 paquete = paquete_p10_desde_r2(t, out)
             except PaqueteP10Corrupto as exc:
@@ -595,7 +659,7 @@ def entradas(args) -> int:
                     obtener_fuente_nacional(nombre, NACIONAL)
                 nacionales(args)
                 nac = json.loads((NACIONAL / "NACIONALES.json").read_text(encoding="utf-8"))["ficheros"]
-        r = entradas_uno(t, out, nac or {}, args.seccionado, paquete=paquete)
+        r = entradas_uno(t, out, nac_t if nac_t is not None else (nac or {}), secc, paquete=paquete)
         iguales = {k: v["igual_contrato"] for k, v in (r.get("fuentes") or {}).items()}
         print(f"{t}: {r['estado']} {r['tiempos']} huella=contrato {iguales}", flush=True)
         fallos += r["estado"] != "OK"

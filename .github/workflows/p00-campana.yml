@@ -1,7 +1,29 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.0.1 · FECHA: 2026-11-20 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.0.0_20261120.yml
+# VERSIÓN: 1.3.0 · FECHA: 2026-12-01 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.2.1_20261201.yml
+# CAMBIOS 1.3.0: T-613 (D-245): funciones de la 00 que pasan a P00 antes de retirarla.
+#   - «Qué producir» (nueva, por defecto «Mapa y resultados» = como la 1.2.1): «Solo el mapa» es el `territorial_only` de
+#     la 00 (la cadena recibe `alcance: territorial`); la `cadena_electoral` de la 00 es «Mapa y resultados» (P30 tras
+#     P20 en la misma cadena, sin relanzar nada).
+#   - «Cómo empezar» admite «Recuperar resultados ya calculados» (la recuperación del producto electoral de la 00,
+#     `detectar_recuperacion_electoral` + `recuperar_electoral`): un territorio por campaña; sin cadena ni cierre, el job
+#     «Detectar producto electoral recuperable» repite el detector de la 00 (mismo paso; solo lectura, sin la app de registro) y, si
+#     hay candidato válido, «Recuperar producto electoral» llama a P70 (P72) con las mismas entradas que la 00.
+#   El resto (semáforo, cadena, cierre, publicación, histórico) idéntico; «resultado» cuenta los dos jobs nuevos.
+# CAMBIOS 1.2.1: T-591a-2: las dos tandas «Histórico» van de 3 en 3 (`max-parallel: 3`), el valor por defecto de
+#   `max_paralelo` del Gestor que se retira. El lote de prueba sigue siendo una sola fila. El resto, idéntico.
+# CAMBIOS 1.2.0: T-591a-1 (D-241, T-585 §E3): paridad histórica con el Gestor. La Elección admite «generales 2019-11»,
+#   «generales 2019-04», «generales 2016», «generales 2015» y «generales 2011». Con una de ellas no hay semáforo ni cadena:
+#   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (herramientas/gestor_campanas_2.py, tipo nacional,
+#   mapa 407, sin publicar) y, con «Comprobar y lanzar» desde main, los jobs «Histórico prueba» y «Histórico» ejecutan el
+#   paso A por provincia (herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
+#   como el Gestor (con GH_TOKEN, como el Gestor). «resultado» cuenta esos jobs. Con «legislatura vigente», todo idéntico a 1.1.0.
+# CAMBIOS 1.1.0: T-590 (D-235, T-585 §E3): formulario limpio con las cinco opciones aprobadas y nombre visible en castellano llano
+#   (Territorios, Elección, Cómo empezar, Qué hacer, Publicar al terminar). «2026-11 (ensayo)» sale de la Elección (solo queda
+#   «legislatura vigente»). Los valores se traducen dentro del workflow a los de siempre (`vigente`, `Reutilizar progreso existente`,
+#   `Ejecutar desde el principio`, `solo comprobar`/`comprobar y lanzar`): ninguna ejecución cambia de comportamiento. Las claves
+#   de las entradas, la prueba de humo, los permisos y la cadena no cambian.
 # CAMBIOS 1.0.1: T-379 3c: «cerrar» recibe `--source-sha "$GITHUB_SHA"` (campana_registro.py 1.1.0 escribe en el commit de
 #   cierre el manifiesto de ejecución completa de cada sano). `cierre_main` publica además `sha` (commit de cierre) y `sanos`;
 #   `publicar` llama a P40 con «Territorios», los sanos y `ref` = ese sha (D-177: solo si se eligió publicar, por defecto
@@ -28,36 +50,49 @@ on:
   workflow_dispatch:
     inputs:
       territorios:
-        description: 'Territorios: todos, congreso, autonómicas o códigos separados por comas (nac22, aut11)'
+        description: 'Territorios: todos, congreso, autonómicas o códigos separados por comas (aut01, nac28)'
         required: true
         type: string
       eleccion:
-        description: 'Elección: vigente o 2026-11 (ensayo)'
+        description: 'Elección'
         required: true
         type: choice
-        default: vigente
+        default: legislatura vigente
         options:
-          - vigente
-          - '2026-11'
+          - legislatura vigente
+          - generales 2019-11
+          - generales 2019-04
+          - generales 2016
+          - generales 2015
+          - generales 2011
       inicio:
-        description: 'Inicio'
+        description: 'Cómo empezar'
         required: true
         type: choice
-        default: Generar desde fuente territorial acreditada
+        default: Regenerar desde la fuente acreditada
         options:
-          - Generar desde fuente territorial acreditada
-          - Reutilizar progreso existente
-          - Ejecutar desde el principio
+          - Regenerar desde la fuente acreditada
+          - Reutilizar lo ya hecho
+          - Desde el principio
+          - Recuperar resultados ya calculados
+      alcance:
+        description: 'Qué producir'
+        required: true
+        type: choice
+        default: Mapa y resultados
+        options:
+          - Mapa y resultados
+          - Solo el mapa
       modo:
-        description: 'Modo'
+        description: 'Qué hacer'
         required: true
         type: choice
-        default: solo comprobar
+        default: Solo comprobar
         options:
-          - solo comprobar
-          - comprobar y lanzar
+          - Solo comprobar
+          - Comprobar y lanzar
       publicar:
-        description: 'Publicar en el visor'
+        description: 'Publicar al terminar'
         required: true
         type: choice
         default: 'no'
@@ -144,6 +179,7 @@ jobs:
           echo '{"campana": {"ci_verde": true, "r2_responde": true, "gasto_semanal_min": 0}}' > .ddd-p00/hechos.json
       - id: semaforo
         name: Semáforo por territorio
+        if: ${{ github.event_name == 'pull_request' || inputs.eleccion == 'legislatura vigente' }}  # histórico: job «Plan del histórico»
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -152,8 +188,8 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           TERRITORIOS: ${{ github.event_name == 'pull_request' && 'nac22, aut11, xyz99' || inputs.territorios }}
-          ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || inputs.eleccion }}
-          MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || inputs.modo }}
+          ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}  # la única opción visible es «legislatura vigente»
+          MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || (inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar') }}
           PUBLICAR: ${{ inputs.publicar == 'sí' }}
         run: |
           set -euo pipefail
@@ -186,7 +222,9 @@ jobs:
           [[ "$rc" == 0 ]] || { echo "::error::CAMPANA_NO_LANZABLE: $(jq -r '.bloqueos | join(", ")' .ddd-p00/semaforo.json)"; exit 3; }
       - id: issue
         name: Issue de la campaña
-        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.semaforo.conclusion != 'skipped' }}
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && (steps.semaforo.conclusion != 'skipped' || (inputs.eleccion != 'legislatura vigente' && success())) }}
+        env:
+          ELECCION_BOTON: ${{ inputs.eleccion }}
         shell: bash
         run: |
           set -euo pipefail
@@ -200,6 +238,8 @@ jobs:
               echo "| Territorio | Semáforo | Causas |"
               echo "|---|---|---|"
               jq -r '.territorios[] | "| \(.etiqueta) | \(.color) | \(.causas | join(", ")) |"' .ddd-p00/semaforo.json
+            elif [[ "$ELECCION_BOTON" != 'legislatura vigente' ]]; then
+              echo "Histórico «$ELECCION_BOTON»: el plan por provincia va en el job «Plan del histórico» de la ejecución."
             else
               echo "Sin semáforo: la comprobación previa no llegó a calcularlo."
             fi
@@ -208,10 +248,168 @@ jobs:
             | gh api -X POST "repos/$GITHUB_REPOSITORY/issues" --input - --jq .number)"
           echo "numero=$numero" >> "$GITHUB_OUTPUT"
 
+  historico_plan:
+    name: Plan del histórico
+    needs: comprobar
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.eleccion != 'legislatura vigente' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      prueba: ${{ steps.plan.outputs.historico_prueba }}
+      resto: ${{ steps.plan.outputs.historico_resto }}
+      resto2: ${{ steps.plan.outputs.historico_resto2 }}
+    env:
+      ELECCION: ${{ inputs.eleccion }}
+      TERRITORIOS: ${{ inputs.territorios }}
+      MODO: ${{ inputs.modo }}
+      PUBLICAR: ${{ inputs.publicar }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - id: plan
+        name: Plan en seco del histórico (T-591a-1)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$MODO" == 'Comprobar y lanzar' && "$GITHUB_REF_NAME" != main ]]; then
+            echo "::error::Las campañas sólo se lanzan desde main."; exit 21
+          fi
+          # El histórico es solo de generales al Congreso: «todos» y «congreso» son todas las provincias.
+          t="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
+          [[ "$t" == congreso ]] && TERRITORIOS=todos
+          python herramientas/gestor_campanas_2.py plan --eleccion "histórico: $ELECCION" --tipo nacional \
+            --territorios "$TERRITORIOS" --inicio "reutilizar progreso" --publicar "$PUBLICAR" --ensemble ninguno \
+            --mapa 407 --solo-plan true --sin-api --salida plan.json --resumen plan.md
+          cat plan.md >> "$GITHUB_STEP_SUMMARY"
+          jq -e 'has("historico")' plan.json >/dev/null || { echo "::error::El plan no trae histórico."; exit 1; }
+          [[ "$MODO" == 'Comprobar y lanzar' ]] || { echo "Solo comprobar: plan en seco hecho, no se lanza nada."; exit 0; }
+          C="$(jq -r .historico.clave plan.json)"
+          jq -c --arg c "$C" '[.historico.include[] | . + {clave: (.clave // $c), provincia: (.provincia // "")}]' plan.json > filas.json
+          jq -c '[first // empty]' filas.json > pruebas.json
+          jq -c '.[1:]' filas.json > resto.json
+          echo "historico_prueba=$(jq -c '{include: .}' pruebas.json)" >> "$GITHUB_OUTPUT"
+          if jq -e 'length > 0' resto.json >/dev/null; then
+            echo "historico_resto=$(jq -c '{include: .[0:250]}' resto.json)" >> "$GITHUB_OUTPUT"
+          fi
+          if jq -e 'length > 250' resto.json >/dev/null; then
+            echo "historico_resto2=$(jq -c '{include: .[250:]}' resto.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+  historico_prueba:
+    name: Histórico prueba ${{ matrix.clave }} ${{ matrix.territorio }}
+    needs: historico_plan
+    if: ${{ needs.historico_plan.outputs.prueba != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.historico_plan.outputs.prueba) }}
+    env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
+      CLAVE: ${{ matrix.clave }}
+      TERRITORIO: ${{ matrix.territorio }}
+      PROVINCIA: ${{ matrix.provincia }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check -r requirements.lock
+      - name: Paso A del histórico (reagregación → M07/M08) con puerta
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            --eleccion "$CLAVE" --salida salida_historico
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          path: salida_historico
+          if-no-files-found: warn
+          retention-days: 90
+
+  historico:
+    name: Histórico ${{ matrix.clave }} ${{ matrix.territorio }}
+    needs: [historico_plan, historico_prueba]
+    if: ${{ success() && needs.historico_plan.outputs.resto != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3  # T-591a-2: max_paralelo por defecto del Gestor
+      matrix: ${{ fromJSON(needs.historico_plan.outputs.resto) }}
+    env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
+      CLAVE: ${{ matrix.clave }}
+      TERRITORIO: ${{ matrix.territorio }}
+      PROVINCIA: ${{ matrix.provincia }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check -r requirements.lock
+      - name: Paso A del histórico (reagregación → M07/M08) con puerta
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            --eleccion "$CLAVE" --salida salida_historico
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          path: salida_historico
+          if-no-files-found: warn
+          retention-days: 90
+
+  historico_2:
+    name: Histórico (2) ${{ matrix.clave }} ${{ matrix.territorio }}
+    needs: [historico_plan, historico_prueba]
+    if: ${{ success() && needs.historico_plan.outputs.resto2 != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3  # T-591a-2: max_paralelo por defecto del Gestor
+      matrix: ${{ fromJSON(needs.historico_plan.outputs.resto2) }}
+    env:
+      GH_TOKEN: ${{ github.token }}  # historico_campana.py baja el blob M06 con él (sin él, API anónima: 60/h)
+      CLAVE: ${{ matrix.clave }}
+      TERRITORIO: ${{ matrix.territorio }}
+      PROVINCIA: ${{ matrix.provincia }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check -r requirements.lock
+      - name: Paso A del histórico (reagregación → M07/M08) con puerta
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            --eleccion "$CLAVE" --salida salida_historico
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() }}
+        with:
+          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          path: salida_historico
+          if-no-files-found: warn
+          retention-days: 90
+
   cadena:
     name: Cadena
     needs: comprobar
-    if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' }}  # D-162: el humo de la PR no llama a reutilizables con la app
+    if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && inputs.inicio != 'Recuperar resultados ya calculados' }}  # D-162: el humo de la PR no llama a reutilizables con la app
     permissions:
       contents: read
       actions: read
@@ -226,12 +424,183 @@ jobs:
       campana: ${{ github.run_id }}
       territorio: ${{ matrix.territorio }}
       eleccion_p12: ${{ needs.comprobar.outputs.eleccion_p12 }}
-      inicio: ${{ inputs.inicio }}
+      inicio: ${{ inputs.inicio == 'Reutilizar lo ya hecho' && 'Reutilizar progreso existente' || inputs.inicio == 'Desde el principio' && 'Ejecutar desde el principio' || 'Generar desde fuente territorial acreditada' }}
+      alcance: ${{ inputs.alcance == 'Solo el mapa' && 'territorial' || 'completo' }}  # T-613
+
+  recuperacion:
+    name: Detectar producto electoral recuperable
+    needs: comprobar
+    if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && inputs.inicio == 'Recuperar resultados ya calculados' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      recover: ${{ steps.detect.outputs.recover }}
+      status: ${{ steps.detect.outputs.status }}
+      territory_id: ${{ steps.ctx.outputs.territory_id }}
+      edition: ${{ steps.ctx.outputs.edition }}
+      source_run_id: ${{ steps.detect.outputs.source_run_id }}
+      artifact_name: ${{ steps.detect.outputs.artifact_name }}
+      artifact_digest: ${{ steps.detect.outputs.artifact_digest }}
+      source_commit: ${{ steps.detect.outputs.source_commit }}
+      context_fingerprint: ${{ steps.detect.outputs.context_fingerprint }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - id: ctx
+        name: Territorio y edición (un territorio por campaña)
+        shell: bash
+        env:
+          MATRIZ: ${{ needs.comprobar.outputs.matriz }}
+        run: |
+          set -euo pipefail
+          [[ "$(jq 'length' <<<"$MATRIZ")" == 1 ]] || {
+            echo "::error::RECUPERACION_UN_TERRITORIO: «Recuperar resultados ya calculados» es de un territorio por campaña ($MATRIZ)."; exit 2;
+          }
+          territorio="$(jq -r '.[0]' <<<"$MATRIZ")"
+          edicion="$(python3 herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$territorio" \
+            | jq -re '.plans | if length == 1 then .[0].project_edition else error("se esperaba un territorio") end')"
+          { echo "territory_id=$territorio"; echo "edition=$edicion"; } | tee -a "$GITHUB_OUTPUT"
+      - id: detect
+        name: Resolver y acreditar candidato huérfano
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TERRITORY_ID: ${{ steps.ctx.outputs.territory_id }}
+          EDITION: ${{ steps.ctx.outputs.edition }}
+        run: |
+          set -uo pipefail
+          mkdir -p .ddd-orphan-recovery/evidence/audit .ddd-orphan-recovery/evidence/report
+          scan=.ddd-orphan-recovery/scan.json
+          candidate=.ddd-orphan-recovery/candidate.json
+          python -m herramientas.detectar_producto_electoral_huerfano scan \
+            --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" --output "$scan"
+          scan_rc=$?
+          status="$(jq -r '.status // "BLOCKED"' "$scan")"
+          reason="$(jq -r '.reason // empty' "$scan")"
+          if [[ "$scan_rc" -ne 0 ]]; then
+            {
+              echo "recover=false"
+              echo "status=$status"
+              echo "reason=$reason"
+            } >> "$GITHUB_OUTPUT"
+            exit "$scan_rc"
+          fi
+          if [[ "$status" == NONE ]]; then
+            {
+              echo "recover=false"
+              echo "status=NONE"
+              echo "reason=$reason"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          while IFS= read -r row; do
+            run_id="$(jq -r '.run_id' <<<"$row")"
+            evidence=".ddd-orphan-recovery/evidence/$run_id"
+            audit="ddd-audit-electoral-$run_id"
+            report="ddd-electoral-application-report-$run_id"
+            mkdir -p "$evidence/audit" "$evidence/report"
+
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$evidence/run.json"
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
+              | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
+              > "$evidence/artifacts.initial.json"
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$audit" --dir "$evidence/audit" || true
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$report" --dir "$evidence/report" || true
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
+              | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
+              > "$evidence/artifacts.confirm.json"
+          done < <(jq -c '.candidates[]' "$scan")
+
+          python -m herramientas.detectar_producto_electoral_huerfano resolve \
+            --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" \
+            --scan-json "$scan" --evidence-root .ddd-orphan-recovery/evidence \
+            --output "$candidate"
+          validate_rc=$?
+          status="$(jq -r '.status // "BLOCKED"' "$candidate")"
+          reason="$(jq -r '.reason // empty' "$candidate")"
+          if [[ "$validate_rc" -ne 0 ]]; then
+            {
+              echo "recover=false"
+              echo "status=$status"
+              echo "reason=$reason"
+            } >> "$GITHUB_OUTPUT"
+            exit "$validate_rc"
+          fi
+          if [[ "$status" == NO_RECOVERY ]]; then
+            {
+              echo "recover=false"
+              echo "status=NO_RECOVERY"
+              echo "reason=$reason"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$status" != VALID ]]; then
+            {
+              echo "recover=false"
+              echo "status=$status"
+              echo "reason=$reason"
+            } >> "$GITHUB_OUTPUT"
+            echo "::error::Estado inesperado del detector M08: $status"
+            exit 46
+          fi
+
+          context_fingerprint="$(
+            TERRITORY_ID="$TERRITORY_ID" EDITION="$EDITION" python - <<'PY'
+          import os
+          from pathlib import Path
+          from herramientas.persistir_producto_electoral_operacional import recovery_context_fingerprint
+          print(recovery_context_fingerprint(
+              root_dir=Path("."),
+              territory_id=os.environ["TERRITORY_ID"],
+              edition=os.environ["EDITION"],
+          ))
+          PY
+          )"
+          {
+            echo "recover=true"
+            echo "status=VALID"
+            echo "reason="
+            echo "source_run_id=$(jq -r .source_run_id "$candidate")"
+            echo "artifact_name=$(jq -r .artifact_name "$candidate")"
+            echo "artifact_digest=$(jq -r .artifact_sha256 "$candidate")"
+            echo "source_commit=$(jq -r .source_commit "$candidate")"
+            echo "audit_artifact_name=$(jq -r .audit_artifact_name "$candidate")"
+            echo "report_artifact_name=$(jq -r .report_artifact_name "$candidate")"
+            echo "context_fingerprint=$context_fingerprint"
+            echo "origin_manifest=$(jq -r .origin_manifest "$candidate")"
+          } >> "$GITHUB_OUTPUT"
+
+  recuperar:
+    name: Recuperar producto electoral
+    needs: recuperacion
+    if: ${{ !cancelled() && needs.recuperacion.result == 'success' && needs.recuperacion.outputs.recover == 'true' }}
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/p70-archivo.yml
+    secrets: inherit
+    with:
+      territory_id: ${{ needs.recuperacion.outputs.territory_id }}
+      data_edition: ${{ needs.recuperacion.outputs.edition }}
+      source_run_id: ${{ needs.recuperacion.outputs.source_run_id }}
+      artifact_name: ${{ needs.recuperacion.outputs.artifact_name }}
+      artifact_sha256: ${{ needs.recuperacion.outputs.artifact_digest }}
+      source_commit: ${{ needs.recuperacion.outputs.source_commit }}
+      expected_context_fingerprint: ${{ needs.recuperacion.outputs.context_fingerprint }}
+      confirm_recovery: true
 
   cierre_main:
     name: Cierre en main
     needs: [comprobar, cadena]
-    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && github.ref == 'refs/heads/main' && inputs.inicio != 'Recuperar resultados ya calculados' }}
     environment: registro  # D-162 (2a): los secretos de la app de registro solo llegan en este entorno, limitado a main
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -329,7 +698,7 @@ jobs:
   cierre_rama:
     name: Cierre en rama de validación
     needs: [comprobar, cadena]
-    if: ${{ !cancelled() && needs.comprobar.outputs.lanzar == 'true' && github.ref != 'refs/heads/main' }}
+    if: ${{ !cancelled() && needs.comprobar.outputs.lanzar == 'true' && github.ref != 'refs/heads/main' && inputs.inicio != 'Recuperar resultados ya calculados' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -442,7 +811,7 @@ jobs:
 
   resultado:
     name: resultado
-    needs: [comprobar, cadena, cierre_main, cierre_rama, publicar]
+    needs: [comprobar, cadena, cierre_main, cierre_rama, publicar, historico_plan, historico_prueba, historico, historico_2, recuperacion, recuperar]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -461,6 +830,17 @@ jobs:
           CIERRE_MAIN: ${{ needs.cierre_main.result }}
           CIERRE_RAMA: ${{ needs.cierre_rama.result }}
           PUBLICAR: ${{ needs.publicar.result }}
+          HISTORICO: ${{ github.event_name == 'workflow_dispatch' && inputs.eleccion != 'legislatura vigente' }}
+          MODO_BOTON: ${{ inputs.modo }}
+          H_PLAN: ${{ needs.historico_plan.result }}
+          H_PRUEBA: ${{ needs.historico_prueba.result }}
+          H_RESTO: ${{ needs.historico.result }}
+          H_RESTO2: ${{ needs.historico_2.result }}
+          RECUPERAR: ${{ inputs.inicio == 'Recuperar resultados ya calculados' }}
+          REC_DETECTAR: ${{ needs.recuperacion.result }}
+          REC_HAY: ${{ needs.recuperacion.outputs.recover }}
+          REC_ESTADO: ${{ needs.recuperacion.outputs.status }}
+          REC_P72: ${{ needs.recuperar.result }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
@@ -469,7 +849,22 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$COMPROBAR" == success ]] || { echo "::error::La comprobación previa no terminó en verde ($COMPROBAR)."; exit 1; }
+          if [[ "$HISTORICO" == true ]]; then  # T-591a-1: el histórico no tiene cadena ni cierre
+            [[ "$H_PLAN" == success ]] || { echo "::error::El plan del histórico no terminó en verde ($H_PLAN)."; exit 1; }
+            if [[ "$MODO_BOTON" != 'Comprobar y lanzar' ]]; then echo "Histórico, solo comprobar: plan en seco hecho."; exit 0; fi
+            [[ "$H_PRUEBA" == success ]] || { echo "::error::El lote de prueba del histórico no terminó en verde ($H_PRUEBA)."; exit 1; }
+            for r in "$H_RESTO" "$H_RESTO2"; do
+              [[ "$r" == success || "$r" == skipped ]] || { echo "::error::Una tanda del histórico no terminó en verde ($r)."; exit 1; }
+            done
+            echo "Histórico terminado: artefactos ddd-historico-<clave>-<territorio> de esta ejecución."; exit 0
+          fi
           if [[ "$LANZAR" != true ]]; then echo "Solo comprobar (o prueba de humo): sin cadena ni cierre."; exit 0; fi
+          if [[ "$RECUPERAR" == true ]]; then  # T-613: recuperación del producto electoral (P72), sin cadena ni cierre
+            [[ "$REC_DETECTAR" == success ]] || { echo "::error::La detección del producto recuperable no terminó en verde ($REC_DETECTAR)."; exit 1; }
+            if [[ "$REC_HAY" != true ]]; then echo "Nada que recuperar ($REC_ESTADO)."; exit 0; fi
+            [[ "$REC_P72" == success ]] || { echo "::error::La recuperación (P72) no terminó en verde ($REC_P72)."; exit 1; }
+            echo "Producto electoral recuperado y registrado por P72."; exit 0
+          fi
           [[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \
             || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."

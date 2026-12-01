@@ -3,12 +3,12 @@
 """Licencia de cada fuente del índice de ARC-E (E-8, T-530).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
-CAMBIOS: 1.0.0: fichero nuevo.
+VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-605): regla del Callejero del Censo Electoral del INE (aviso legal: reutilización citando la fuente), acreditada en docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md. 1.0.0: fichero nuevo.
 MOTIVO: las 651 fuentes de orchestracion/fuentes_r2.json no llevaban licencia. Una licencia no se escribe de memoria:
   cada regla cita el fichero del repositorio donde consta y la frase que lo prueba; si esa frase ya no está en el fichero,
   la comprobación falla. Lo que ninguna regla acredita queda «sin acreditar» (y se cuenta aparte), nunca se rellena.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/licencias_fuentes_v1.0.0_20261201.py
 QUÉ HACE: asigna a cada entrada de `fuentes` el campo `licencia` = {estado, texto, fuente} (acreditada) o
   {estado: «sin acreditar», motivo}. Reglas por origen_url:
   - Ministerio del Interior (Infoelectoral): `license` de configuracion/contratos_infoelectoral.yaml.
@@ -41,6 +41,10 @@ REGLAS = (
      ("license: 'CC BY 4.0 (datos.gob.es); cita obligatoria: «Origen de los datos: Ministerio del Interior»'",)),
     (r"^https://www\.ine\.es/prodyser/cartografia/seccionado_\d{4}\.zip$",
      "CC BY 4.0", TABLA, ("Cartografía digitalizada de secciones censales", "CC BY 4.0")),
+    (r"^https://www\.ine\.es/prodyser/callejero/caj_esp/caj_esp_\d{6}\.zip$",
+     "Reutilización citando la fuente: «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (aviso legal del INE)",
+     "docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md",
+     ("Elaboración propia con datos extraídos del sitio web del INE: www.ine.es", "Debe citarse la fuente de la información objeto de reutilización")),
     (r"^https://abertos\.xunta\.gal/",
      "Reutilización citando la fuente (datos abiertos de cada comunidad)", TABLA,
      ("Comunidades autónomas", "Reutilización citando la fuente (datos abiertos de cada comunidad)")),

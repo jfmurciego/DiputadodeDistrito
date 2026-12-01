@@ -128,7 +128,15 @@ def preparation_evidence(population_year: int = 2023, section_year: int = 2023) 
 
 class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_current_matrix_has_19_codauto_ordered_temporal_combinations(self):
-        matrix = yaml.safe_load(MATRIX.read_text(encoding="utf-8"))
+        # T-594: la matriz viva lleva las 52 provincias del Congreso con 2025/2025 (D-236); la de 2023, congelada en
+        # tests/fixtures/t568_2023, se comprueba con los mismos literales de antes.
+        frozen = MATRIX.parents[1] / "tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml"
+        for path, nac_pair, n_2025 in ((frozen, (2023, 2023), 4), (MATRIX, (2025, 2025), 56)):
+            with self.subTest(matrix=str(path.relative_to(MATRIX.parents[1]))):
+                self._check_matrix(path, nac_pair, n_2025)
+
+    def _check_matrix(self, path, nac_pair, n_2025):
+        matrix = yaml.safe_load(path.read_text(encoding="utf-8"))
         observed = [
             (
                 row["territory_id"],
@@ -157,9 +165,10 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
             ("aut17", 2023, 2023),
             ("aut18", 2023, 2023),
             ("aut19", 2023, 2023),
-        ] + [(row["territory_id"], 2023, 2023) for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")]
+        ] + [(row["territory_id"], *(nac_pair if str(row["territory_id"]).startswith("nac") else (2023, 2023)))
+             for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")]
         self.assertEqual(observed, expected)
-        self.assertEqual(sum(pair[1:] == (2025, 2025) for pair in observed), 4)
+        self.assertEqual(sum(pair[1:] == (2025, 2025) for pair in observed), n_2025)
 
     def test_config_separates_edition_population_and_section_years(self):
         with tempfile.TemporaryDirectory() as td:

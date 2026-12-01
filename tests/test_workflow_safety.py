@@ -53,7 +53,7 @@ class WorkflowSafety(unittest.TestCase):
         manual_inputs=viewer_triggers["workflow_dispatch"]["inputs"]
         self.assertEqual(set(manual_inputs),{"que_publicar","territorios","simular"})  # T-372: botón sin parámetros técnicos; escenario solo por workflow_call
         self.assertEqual(manual_inputs["que_publicar"]["type"],"choice")
-        self.assertEqual(manual_inputs["que_publicar"]["options"],["Solo el sitio","Territorios"])
+        self.assertEqual(manual_inputs["que_publicar"]["options"],["Solo el sitio","Territorios","Volver a la anterior"])  # T-582
         self.assertEqual(manual_inputs["territorios"]["type"],"string")
         self.assertEqual(manual_inputs["simular"]["type"],"boolean")
         self.assertIs(manual_inputs["simular"]["default"],True)

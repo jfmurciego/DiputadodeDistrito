@@ -52,10 +52,7 @@ class GestorProvincias(unittest.TestCase):
                                   strategy="Canónico", campaign_instance="t06", root=raiz_previo_r3())
         self.assertEqual(manifest["territories"][0]["execution_route"], "SOURCE_PREPARATION_REQUIRED")
 
-    def test_workflow_ofrece_la_campana_nacional(self):
-        data = yaml.safe_load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"))
-        inputs = data.get(True, data.get("on"))["workflow_dispatch"]["inputs"]
-        self.assertEqual(inputs["campana"]["options"], ["Autonómica 2025", "Nacional 2023"])
+    # test_workflow_ofrece_la_campana_nacional: retirado en T-591a-2 (función retirada, sin uso en 30 días: «campana» del modo matriz).
 
 
 if __name__ == "__main__":

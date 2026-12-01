@@ -109,11 +109,12 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
             r for r in validate_matrix(ROOT)
             if str(r["election_date"]).startswith("2026-")
         ]
+        # T-586: las 52 provincias del Congreso (elección de 2026) usan su propia decisión registrada.
         self.assertEqual(
             {r["territory_id"] for r in rows},
-            {"aut01", "aut02", "aut07"},
+            {"aut01", "aut02", "aut07"} | {f"nac{i:02d}" for i in range(1, 53)},
         )
-        for row in rows:
+        for row in (r for r in rows if r["territory_id"].startswith("aut")):
             territorial = row["territorial"]
             with self.subTest(territory=row["territory_id"]):
                 self.assertEqual(territorial["population_required_year"], 2026)
@@ -555,7 +556,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_current_legislature_workflow_uses_codauto_labels_and_resolves_them(self):
         workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-        self.assertEqual(workflow["name"], "P00 Campaña — Legislatura")
+        self.assertEqual(workflow["name"], "_P00 en retirada · Legislatura")
         triggers = workflow.get("on") or workflow.get(True)
         options = triggers["workflow_dispatch"]["inputs"]["territory"]["options"]
         self.assertEqual(options[0], "Todos")

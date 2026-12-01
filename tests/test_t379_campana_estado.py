@@ -86,7 +86,9 @@ class Territorios(unittest.TestCase):
 
     def test_vigente_mixto_toma_la_eleccion_de_cada_territorio(self):
         s = ce.comprobar("nac22, aut11", "vigente")
-        self.assertEqual([f["color"] for f in s["territorios"]], ["verde", "verde"])
+        # T-600: la provincia trae su paquete territorial de 2023 frente a la referencia 2025 (D-236): ámbar, se prepara de nuevo.
+        self.assertEqual([(f["color"], f["causas"]) for f in s["territorios"]],
+                         [("ámbar", ["PAQUETE_FUENTES_OTRA_REFERENCIA"]), ("verde", [])])
         self.assertEqual(s["territorios"][0]["etiqueta"], "NAC22 · Huesca")
         self.assertNotEqual(s["territorios"][0]["election_id"], s["territorios"][1]["election_id"])
 
@@ -94,7 +96,8 @@ class Territorios(unittest.TestCase):
         s = ce.comprobar("nac22, nac42, nac52", "vigente", {
             "territorios": {"nac22": ["PAQUETE_FUENTES_CADUCADO"], "nac42": ["BLOQUEADA_SIN_DATO"]},
             "campana": {"ci_verde": True, "r2_responde": None}})
-        self.assertEqual([f["color"] for f in s["territorios"]], ["ámbar", "rojo", "verde"])
+        self.assertEqual([f["color"] for f in s["territorios"]], ["ámbar", "rojo", "ámbar"])  # T-600: nac52, paquete de 2023
+        self.assertEqual(s["territorios"][2]["causas"], ["PAQUETE_FUENTES_OTRA_REFERENCIA"])
         self.assertEqual(s["lanzados"], ["nac22", "nac52"])
         self.assertTrue(s["lanzable"])
         self.assertIn("R2_NO_RESPONDE_SIN_COMPROBAR", s["avisos"])
@@ -395,7 +398,7 @@ class ArreglosRevisor(Base):
     def test_5_entradas_saneadas(self):
         s = ce.comprobar("nac22, @jfmurciego, nac.22, aut0é, " + "a" * 41 + ", <b>x</b>", "vigente")
         filas = {f["territorio"]: (f["color"], f["causas"]) for f in s["territorios"]}
-        self.assertEqual(filas.pop("nac22"), ("verde", []))
+        self.assertEqual(filas.pop("nac22"), ("ámbar", ["PAQUETE_FUENTES_OTRA_REFERENCIA"]))  # T-600: paquete de 2023 (D-236)
         self.assertEqual(sorted(filas), sorted(["??jfmurciego", "?nac?22", "?aut0?", "?" + "a" * 40, "??b?x??b?"]))
         self.assertTrue(all(v == ("rojo", ["CODIGO_INEXISTENTE"]) for v in filas.values()))
         self.assertTrue(s["lanzable"])

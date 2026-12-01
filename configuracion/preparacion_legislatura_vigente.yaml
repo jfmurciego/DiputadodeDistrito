@@ -1,5 +1,5 @@
-# VERSIÓN: 1.1.3 — Piloto Congreso Huesca (elección general 2023, referencia 2023/2023)
-# FECHA: 2026-11-12; ESTADO: candidato para revisión y CI
+# VERSIÓN: 1.2.0 — Congreso: elección general del 29-11-2026
+# FECHA: 2026-11-30; ESTADO: candidato para revisión y CI
 # CAMBIOS 1.0.4: Andalucía y Castilla y León pasan a ACCEPTED_M07_RECONCILIATION (decisión del
 #   propietario 2026-10-29); ningún territorio queda con el crosswalk 2025→2026 bloqueante.
 # CAMBIOS 1.0.3: Extremadura pasa de BLOCKED_PROVISIONAL a ACQUIRE con la excepción de producción
@@ -14,7 +14,11 @@
 # CAMBIOS 1.1.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.1.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.1.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/configuracion/preparacion_legislatura_vigente_v1.1.2_20261112.yaml
+# CAMBIOS 1.2.0 (T-568, D-225 opción A): las 52 provincias del Congreso pasan a la elección del 29-11-2026
+#   (election_id, election_date y fuente electoral) con herramientas/vigente_congreso_2026.py --solo-filas (sin contratos 2026).
+# CAMBIOS 1.2.0 (T-586, D-231, D-236): las 52 provincias del Congreso pasan a población y seccionado INE 2025
+#   (referencia 1-1-2025), fijados por configuracion/decisiones/congreso_referencia_territorial_2025_2026.json.
+# ANTERIOR: legacy/configuracion/preparacion_legislatura_vigente_v1.1.3_20261129.yaml
 schema: ddd-current-legislature-preparation/1.0
 project_edition: '2025'
 as_of: '2026-09-30'
@@ -26,6 +30,8 @@ population_section_policy:
   current_section_collection: WMS_INE_SECCIONES_G01:SU.VectorStatisticalUnit
   rule: independent_population_and_section_years_with_verified_temporal_evidence
   territorial_2025_pair_decision: configuracion/decisiones/f10_referencia_territorial_2025_2026.json
+  territorial_reference_decisions:
+    - configuracion/decisiones/congreso_referencia_territorial_2025_2026.json
 territories:
   - territory_id: aut01
     name: Andalucía
@@ -144,367 +150,367 @@ territories:
   - territory_id: nac01
     pilot_code: C01
     name: Congreso Álava
-    election_id: congreso_alava_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_alava_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac02
     pilot_code: C02
     name: Congreso Albacete
-    election_id: congreso_albacete_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_albacete_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac03
     pilot_code: C03
     name: Congreso Alicante
-    election_id: congreso_alicante_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_alicante_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac04
     pilot_code: C04
     name: Congreso Almería
-    election_id: congreso_almeria_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_almeria_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac05
     pilot_code: C05
     name: Congreso Ávila
-    election_id: congreso_avila_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_avila_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac06
     pilot_code: C06
     name: Congreso Badajoz
-    election_id: congreso_badajoz_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_badajoz_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac07
     pilot_code: C07
     name: Congreso Baleares
-    election_id: congreso_baleares_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_baleares_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac08
     pilot_code: C08
     name: Congreso Barcelona
-    election_id: congreso_barcelona_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_barcelona_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac09
     pilot_code: C09
     name: Congreso Burgos
-    election_id: congreso_burgos_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_burgos_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac10
     pilot_code: C10
     name: Congreso Cáceres
-    election_id: congreso_caceres_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_caceres_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac11
     pilot_code: C11
     name: Congreso Cádiz
-    election_id: congreso_cadiz_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_cadiz_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac12
     pilot_code: C12
     name: Congreso Castellón
-    election_id: congreso_castellon_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_castellon_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac13
     pilot_code: C13
     name: Congreso Ciudad Real
-    election_id: congreso_ciudad_real_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_ciudad_real_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac14
     pilot_code: C14
     name: Congreso Córdoba
-    election_id: congreso_cordoba_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_cordoba_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac15
     pilot_code: C15
     name: Congreso La Coruña
-    election_id: congreso_la_coruna_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_la_coruna_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac16
     pilot_code: C16
     name: Congreso Cuenca
-    election_id: congreso_cuenca_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_cuenca_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac17
     pilot_code: C17
     name: Congreso Gerona
-    election_id: congreso_gerona_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_gerona_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac18
     pilot_code: C18
     name: Congreso Granada
-    election_id: congreso_granada_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_granada_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac19
     pilot_code: C19
     name: Congreso Guadalajara
-    election_id: congreso_guadalajara_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_guadalajara_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac20
     pilot_code: C20
     name: Congreso Guipúzcoa
-    election_id: congreso_guipuzcoa_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_guipuzcoa_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac21
     pilot_code: C21
     name: Congreso Huelva
-    election_id: congreso_huelva_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_huelva_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac22
     pilot_code: C22
     name: Congreso Huesca
-    election_id: congreso_huesca_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Piloto Congreso: elección general del 23-07-2023; existen población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — resultados por mesa, Congreso 2023 (pendiente de declaración)', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_huesca_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac23
     pilot_code: C23
     name: Congreso Jaén
-    election_id: congreso_jaen_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_jaen_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac24
     pilot_code: C24
     name: Congreso León
-    election_id: congreso_leon_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_leon_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac25
     pilot_code: C25
     name: Congreso Lérida
-    election_id: congreso_lerida_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_lerida_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac26
     pilot_code: C26
     name: Congreso La Rioja
-    election_id: congreso_la_rioja_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_la_rioja_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac27
     pilot_code: C27
     name: Congreso Lugo
-    election_id: congreso_lugo_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_lugo_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac28
     pilot_code: C28
     name: Congreso Madrid
-    election_id: congreso_madrid_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_madrid_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac29
     pilot_code: C29
     name: Congreso Málaga
-    election_id: congreso_malaga_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_malaga_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac30
     pilot_code: C30
     name: Congreso Murcia
-    election_id: congreso_murcia_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_murcia_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac31
     pilot_code: C31
     name: Congreso Navarra
-    election_id: congreso_navarra_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_navarra_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac32
     pilot_code: C32
     name: Congreso Orense
-    election_id: congreso_orense_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_orense_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac33
     pilot_code: C33
     name: Congreso Asturias
-    election_id: congreso_asturias_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_asturias_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac34
     pilot_code: C34
     name: Congreso Palencia
-    election_id: congreso_palencia_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_palencia_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac35
     pilot_code: C35
     name: Congreso Las Palmas
-    election_id: congreso_las_palmas_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_las_palmas_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac36
     pilot_code: C36
     name: Congreso Pontevedra
-    election_id: congreso_pontevedra_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_pontevedra_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac37
     pilot_code: C37
     name: Congreso Salamanca
-    election_id: congreso_salamanca_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_salamanca_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac38
     pilot_code: C38
     name: Congreso Santa Cruz de Tenerife
-    election_id: congreso_santa_cruz_de_tenerife_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_santa_cruz_de_tenerife_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac39
     pilot_code: C39
     name: Congreso Cantabria
-    election_id: congreso_cantabria_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_cantabria_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac40
     pilot_code: C40
     name: Congreso Segovia
-    election_id: congreso_segovia_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_segovia_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac41
     pilot_code: C41
     name: Congreso Sevilla
-    election_id: congreso_sevilla_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_sevilla_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac42
     pilot_code: C42
     name: Congreso Soria
-    election_id: congreso_soria_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_soria_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac43
     pilot_code: C43
     name: Congreso Tarragona
-    election_id: congreso_tarragona_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_tarragona_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac44
     pilot_code: C44
     name: Congreso Teruel
-    election_id: congreso_teruel_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_teruel_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac45
     pilot_code: C45
     name: Congreso Toledo
-    election_id: congreso_toledo_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_toledo_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac46
     pilot_code: C46
     name: Congreso Valencia
-    election_id: congreso_valencia_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_valencia_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac47
     pilot_code: C47
     name: Congreso Valladolid
-    election_id: congreso_valladolid_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_valladolid_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac48
     pilot_code: C48
     name: Congreso Vizcaya
-    election_id: congreso_vizcaya_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_vizcaya_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac49
     pilot_code: C49
     name: Congreso Zamora
-    election_id: congreso_zamora_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_zamora_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac50
     pilot_code: C50
     name: Congreso Zaragoza
-    election_id: congreso_zaragoza_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_zaragoza_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac51
     pilot_code: C51
     name: Congreso Ceuta
-    election_id: congreso_ceuta_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_ceuta_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: nac52
     pilot_code: C52
     name: Congreso Melilla
-    election_id: congreso_melilla_2023-07-23
-    election_date: '2023-07-23'
-    territorial: {population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}
-    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
+    election_id: congreso_melilla_2026-11-29
+    election_date: '2026-11-29'
+    territorial: {population_required_year: 2026, population_current_year: 2025, population_selected_year: 2025, population_lag_years: 1, population_reference_date: '2025-01-01', section_required_year: 2026, section_current_year: 2026, section_selected_year: 2025, section_lag_years: 1, section_reference_label: 'Secciones_2025', temporal_evidence: configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, territorial_reference_decision: CONGRESO-20261111-PAIR-2025, electoral_2026_crosswalk_status: ACCEPTED_M07_RECONCILIATION, crosswalk_decided_at: '2026-11-30', crosswalk_rationale: 'D-236 D: los votos de 2026 en secciones sin correspondencia con el seccionado de 2025 cuentan como pérdida acotada en la conciliación de resultados.', reason: 'Congreso 29-11-2026: población por sección del INE a 1-1-2025 y seccionado de 2025, el año de las cifras oficiales del reparto (RD 1117/2025, BOE-A-2025-25362; D-231, D-236), fijado por la decisión registrada.'}
+    electoral: {source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}
   - territory_id: congreso350_alava
     pilot_code: R01
     name: Congreso 350 Álava

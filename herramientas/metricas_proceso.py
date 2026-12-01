@@ -2,10 +2,12 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.2
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
-FECHA: 2026-11-30
+FECHA: 2026-12-01
 ESTADO: candidato
+CAMBIOS 1.2.2: T-614: RUN_NAME acepta también el run-name nuevo de la 00 antigua («_P00 en retirada · 00 antigua · …»). El resto, idéntico.
+ANTERIOR (1.2.1): legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
 CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
   job, de motor (pasos «Ejecutar módulo» y «P26 rehacer M06») y de entorno (preparar imagen, dependencias, checkout) y su
   porcentaje. (2) Presupuesto de tiempo (--presupuesto-min, 14): al agotarse se guarda lo hecho con la caché y `completo`=false;
@@ -18,7 +20,9 @@ CAMBIOS 1.1.1: T-215 (corte 5.0.0, paso 4), el run-name de la 00 empieza por «P
 CAMBIOS: runs por ventanas de fechas (bisecta si una ventana llega al tope de 1.000), reintentos con espera en la API,
   minutos de Actions = suma de la duración real de los jobs (caché por run), no el reloj del run (T-161).
 MOTIVO: T-155 (#615): con una sola consulta topada a 1.000 daba 5.920 min frente a 46.284 reales (27-10 → 10-11).
-ANTERIOR: legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
+ANTERIOR: legacy/herramientas/metricas_proceso_v1.2.0_20261201.py
+CAMBIOS 1.2.1: T-596 (D-239), el run de CI pasa a llamarse «PAUT Automáticos» (mismo p90-automatico.yml); se aceptan los tres nombres.
+ANTERIOR (1.2.0): legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
 QUÉ HACE: con la API REST de GitHub (stdlib; token de GH_TOKEN/GITHUB_TOKEN, o `gh api` si no hay) y los ficheros del
   repo escribe orchestracion/metricas_proceso.json (y un espejo opcional para el dashboard):
   - 00 por territorio: intentos hasta el primer éxito y % que pasan a la primera, por semana. El territorio sale de
@@ -54,11 +58,11 @@ SCHEMA = "ddd.metricas-proceso/1"
 SALIDA = "orchestracion/metricas_proceso.json"
 WF_00 = "ejecucion-completa-proyecto.yml"
 NOMBRE_PRUEBAS = "Pruebas de la Plataforma"  # nombre anterior a T-366
-NOMBRES_PRUEBAS = (NOMBRE_PRUEBAS, "P90 Automático")  # el segundo desde T-366
+NOMBRES_PRUEBAS = (NOMBRE_PRUEBAS, "P90 Automático", "PAUT Automáticos")  # T-366; el tercero desde T-596
 OBJETIVO_PRIMERA = 60.0
 TERMINALES = {"success", "failure", "timed_out", "startup_failure"}
 EVENTOS_NO_00 = {"pull_request", "pull_request_target", "push"}
-RUN_NAME = re.compile(r"^(?:P00 Campaña|00 Ejecución Completa del Proyecto) · (.+?) · (.+)$")
+RUN_NAME = re.compile(r"^(?:_P00 en retirada · 00 antigua|P00 Campaña|00 Ejecución Completa del Proyecto) · (.+?) · (.+)$")
 REINTENTOS = 5
 TOPE_SEMANAL_MIN = 15000  # D-46 (propietario): aviso al 70 % y al 100 %, sin corte automático
 AVISOS_PCT = (70, 100)

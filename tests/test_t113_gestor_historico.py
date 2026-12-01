@@ -136,17 +136,21 @@ class Fuentes(unittest.TestCase):
 class Workflow(unittest.TestCase):
     def test_job_historico_tras_el_plan_aprobado(self):
         import yaml
-        wf = yaml.safe_load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"))
+        # T-591a-2: el histórico pasa del Gestor a «P00 Campaña» (p00-campana.yml); el plan es el job «historico_plan»
+        # y «solo plan» es «Solo comprobar» (sin salidas de matriz: los jobs no corren). Tope: el max_paralelo por defecto
+        # del Gestor (3).
+        wf = yaml.safe_load((ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8"))
         job = wf["jobs"]["historico"]
-        self.assertEqual(job["needs"], ["legislatura", "historico_prueba"])
+        self.assertEqual(job["needs"], ["historico_plan", "historico_prueba"])
         self.assertIn("success()", job["if"])
-        self.assertIn("max_paralelo", job["strategy"]["max-parallel"])
+        self.assertEqual(job["strategy"]["max-parallel"], 3)
         prueba = wf["jobs"]["historico_prueba"]
-        self.assertEqual(prueba["needs"], "legislatura")
+        self.assertEqual(prueba["needs"], "historico_plan")
         self.assertNotIn("max-parallel", prueba["strategy"])
-        self.assertIn("!inputs.solo_plan", job["if"])
+        plan = json.dumps(wf["jobs"]["historico_plan"]["steps"], ensure_ascii=False)
+        self.assertIn("Solo comprobar: plan en seco hecho, no se lanza nada.", plan)
         self.assertIn("historico_campana.py ejecutar", json.dumps(job["steps"], ensure_ascii=False))
-        self.assertIn("historico", wf["jobs"]["legislatura"]["outputs"])
+        self.assertIn("resto", wf["jobs"]["historico_plan"]["outputs"])
 
 
 if __name__ == "__main__":

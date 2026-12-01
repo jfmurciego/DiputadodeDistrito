@@ -1,6 +1,23 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.8.2
+# VERSIÓN: 1.11.0
+# CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
+# ANTERIOR (1.10.0): legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
+# CAMBIOS 1.10.0: T-598a (D-233, D-242): sin subir artefactos de Actions: la evidencia de la publicación (`.ddd-publication`) se guarda en R2. La descarga del sitio de Pages en `subir_r2` no cambia. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
+# ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261116.yml
+# CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
+#   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
+#   para antes de lo público. (2) «Huella del sitio (T-535)»: `herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
+#   en el sitio. (3) «Comprobar lo público (T-535)» tras promover: pide `version.json` a la web pública (espera creciente, tope 10 min) e imprime
+#   «version.json público = …»; si no coincide, PUBLICO_DISTINTO y job en rojo (no deshace nada). (4) Opción «Volver a la anterior» de «Qué publicar»:
+#   cada P40 que despliega guarda su sitio en R2 («Guardar la versión en R2 (T-535)», `versiones-web/<run>.<intento>/`, sha256 comprobado; D-233:
+#   nada en el almacén de artefactos de GitHub); `resolver` elige en R2 la versión más reciente anterior a la pública (`pages: read`); `preparar`
+#   solo hace de puerta (sin commit de estado); `publicar` salta la construcción, el registro y la promoción, baja esa versión de R2, exige su
+#   sha256 y su huella byte a byte y la vuelve a desplegar; `subir_r2` sube ese mismo sitio con su run. La vuelta atrás NO toca el registro de
+#   publicaciones (D-232). (5) Retención de las versiones en R2: `RETENCION_VERSIONES_WEB_DIAS` del job `publicar` (único sitio; 14 días, D-232);
+#   el artefacto de Pages sigue con su retención por defecto. Orden despliegue → registro → promover, concurrencias, entornos y un solo job de
+#   Pages, sin cambios.
+# ANTERIOR (1.8.2): legacy/workflows/p40-publicacion_v1.8.2_20261130.yml
 # CAMBIOS 1.8.2: T-379 3c-ii (opción A del Planificador, 20-11; puesto al día sobre la 1.8.1 el 29-11): en una campaña de P00 todos los territorios comparten run. Entradas ocultas
 #   `workflow_call` `que_publicar`, `territorios` y `ref` (vacías = como hasta ahora): P00 llama con «Territorios», los sanos y el
 #   sha del commit de cierre (`resolver` lo saca con ese ref para ver los manifiestos que escribió el cierre). El lote admite
@@ -57,7 +74,7 @@
 #   configuracion/doble_vuelta_publicada.json (sin ese fichero no hace nada), verifica sha256 y escribe `v4/mapa/datos/` en el sitio candidato (datos de la doble vuelta y la geometría de los distritos, que sale del GeoJSON que este mismo P40 materializa en `datos/`, simplificada con tolerancia fija); mismas credenciales R2 que el resto, `contents: read`,
 #   sin datos en git, sin entradas nuevas. Además P40 copia `visor/v4/` completo al sitio candidato (dos líneas, junto al `cp` de V3: copia y borrado de lo listado en visor/v4/NO_PUBLICAR.txt; V2 y V3 no cambian) para que el visor V4 y su
 #   `v4/mapa/datos/` lleguen juntos; la copia no publica nada por sí sola. El resto, idéntico.
-# FECHA: 2026-11-16
+# FECHA: 2026-12-01
 # ESTADO: candidato
 # CAMBIOS 1.1.0: T-377 (D-138, P28 Alternativas retirada sin sustituto): se quitan las entradas `workflow_call` `ensemble_release_tag`, `ensemble_sha256`,
 #   `scenario_id` y `scenario_strategy`, la ruta del ensemble (`resolver` ya no se salta; `publicar` corre si `preparar` terminó bien) y el paso
@@ -97,6 +114,7 @@ on:
         options:
           - Solo el sitio
           - Territorios
+          - Volver a la anterior
       territorios:
         description: Códigos separados por comas (p. ej. aut01,nac42); solo con «Territorios»
         required: false
@@ -121,9 +139,13 @@ jobs:
     permissions:
       contents: read
       actions: read
+      pages: read  # T-535: dirección pública de la web para «Volver a la anterior»
     outputs:
       production_run_id: ${{ steps.r.outputs.production_run_id }}
       publicar: ${{ steps.r.outputs.publicar }}
+      modo: ${{ steps.volver.outputs.modo || 'publicar' }}
+      run_anterior: ${{ steps.volver.outputs.run_anterior }}
+      version_anterior: ${{ steps.volver.outputs.version_anterior }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -173,6 +195,38 @@ jobs:
             echo "- Runs a publicar: ${ids:-ninguno (solo el sitio)}"
             [[ "$publicar" == true ]] || echo "- Simulación: no se publica nada."
           } >> "$GITHUB_STEP_SUMMARY"
+      - id: volver
+        name: Resolver la versión anterior (T-535)
+        if: ${{ inputs.que_publicar == 'Volver a la anterior' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TERRITORIOS: ${{ inputs.territorios }}
+          SIMULAR: ${{ inputs.simular }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          [[ -z "$TERRITORIOS" ]] || { echo "::error::P40_TERRITORIOS_CON_VOLVER: «Volver a la anterior» no admite territorios"; exit 1; }
+          [[ "$GITHUB_REF_NAME" == main ]] || { echo "::error::P40_VOLVER_SOLO_MAIN: la vuelta atrás solo se lanza desde main"; exit 1; }
+          salida="$RUNNER_TEMP/anterior.json"
+          python3 herramientas/version_sitio.py anterior-r2 --repo "$GITHUB_REPOSITORY" > "$salida" || { cat "$salida"; exit 1; }
+          cat "$salida"
+          read -r run version publico fecha < <(python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); print(a["run_anterior"], a["version"], a["publico"], a.get("fecha") or "?")' "$salida")
+          {
+            echo "modo=volver"
+            echo "run_anterior=$run"
+            echo "version_anterior=$version"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### P40: volver a la anterior"
+            echo "- La web sirve hoy $publico; se vuelve a desplegar, tal cual, la versión $version guardada en R2 ($fecha)."
+            echo "- El registro de publicaciones no se toca: la siguiente P40 vuelve a la última publicación salvo que se revierta en main su commit de registro."
+            [[ "$SIMULAR" != true ]] || echo "- Simulación: no se publica nada."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   preparar:
     name: Preparar promoción web
@@ -193,6 +247,7 @@ jobs:
           ref: main
           token: ${{ github.token }}
       - name: Credencial de registro
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior», solo la puerta
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -213,8 +268,10 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
-      - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior», solo la puerta
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: resolve
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior», solo la puerta
         name: Regenerar promoción compartida desde el HEAD vigente
         shell: bash
         env:
@@ -248,6 +305,7 @@ jobs:
     outputs:  # T-510: lo que necesita `subir_r2` (job aparte, entorno publicacion)
       registro_persistido: ${{ steps.persistir.outcome }}
       artefacto_pages: github-pages-${{ github.run_attempt }}
+      desplegado: ${{ steps.deployment.outcome }}  # T-535: `subir_r2` en «Volver a la anterior»
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
@@ -255,6 +313,7 @@ jobs:
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
       PYTHONPATH: ${{ github.workspace }}
       PUBLICATION_REGISTRY: orchestracion/publicaciones_visor.json
+      RETENCION_VERSIONES_WEB_DIAS: 14  # T-535 / D-232 / D-233: días que se guardan en R2 las versiones de la web (alcance de «Volver a la anterior»); ÚNICO sitio del número
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -262,6 +321,7 @@ jobs:
           token: ${{ github.token }}
 
       - name: Credencial de registro
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se registra nada
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -283,7 +343,7 @@ jobs:
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
       - name: Sincronizar registro durable actual
-        if: ${{ github.ref_name == 'main' }}
+        if: ${{ github.ref_name == 'main' && needs.resolver.outputs.modo != 'volver' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -291,6 +351,7 @@ jobs:
           git reset --hard origin/main
 
       - name: Preparar dependencias y materializador verificable
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -362,6 +423,7 @@ jobs:
           chmod +x .ddd-publication/materializar_registro.sh
 
       - name: Preflight completo del registro vigente
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -560,6 +622,7 @@ jobs:
           done < <(jq -c '.[]' /tmp/product-descriptors.json)
 
       - name: Construir candidato sin tocar el registro durable
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -567,12 +630,14 @@ jobs:
           python herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
 
       - name: Preflight completo del registro candidato
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
           .ddd-publication/materializar_registro.sh             /tmp/publicaciones_visor.candidate.json             /tmp/publications-candidate
 
       - name: Construir sitio candidato completo
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -605,7 +670,7 @@ jobs:
           python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
       - name: Preparar visor analítico Congreso opt-in
-        if: ${{ inputs.include_congreso_analytical_preview }}
+        if: ${{ inputs.include_congreso_analytical_preview && needs.resolver.outputs.modo != 'volver' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -633,12 +698,14 @@ jobs:
           PY
 
       - name: Portada pública V2 y conservación V1
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
           python herramientas/preparar_portada_v2.py --site=/tmp/site-candidate
 
       - name: Promocionar portada pública V3
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -647,12 +714,29 @@ jobs:
           python -m unittest discover -s tests -p test_preparar_portada_v3.py
 
       - name: Promocionar la V4 como portada oficial (T-428)
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
           python herramientas/preparar_portada_v4.py --site=/tmp/site-candidate
 
+      - name: Datos de «Busca tu distrito» (T-605)
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, toma de R2 el callejero del INE (espejo, sha256 comprobado) y deja datos/calles/ en el sitio
+          # (después los sube «Datos de la web en R2 (T-430)»). Si falla algo, degrada: el sitio sale con el buscador apagado y un aviso; no bloquea la publicación.
+          python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate
+
       - name: Doble vuelta de los territorios del Congreso para la V4 (D-172)
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -666,6 +750,7 @@ jobs:
           python3 herramientas/publicar_doble_vuelta.py --sitio /tmp/site-candidate --destino /tmp/site-candidate/mapa/datos
 
       - name: Validar sitio candidato completo
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
@@ -745,6 +830,44 @@ jobs:
             done
           fi
 
+      - name: Comprobar la promoción antes de desplegar (T-535)
+        if: ${{ github.ref == 'refs/heads/main' && inputs.simular != true && needs.resolver.outputs.modo != 'volver' }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # Misma validación que «Promover la doble vuelta a mapas/» sin escribir nada: un INFORME_SHA256_DISTINTO para aquí, antes de lo público.
+          python3 herramientas/publicar_doble_vuelta.py promover --comprobar
+
+      - name: Huella del sitio (T-535)
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # version.json y _sitio/ficheros.sha256: qué run sirve la web y con qué bytes (lo comprueban «Comprobar lo público» y «Volver a la anterior»).
+          python3 herramientas/version_sitio.py escribir --sitio /tmp/site-candidate --run "$GITHUB_RUN_ID" --intento "$GITHUB_RUN_ATTEMPT" --commit "$(git rev-parse HEAD)"
+
+      - name: Recuperar el sitio anterior (T-535)
+        if: ${{ needs.resolver.outputs.modo == 'volver' }}
+        shell: bash
+        env:
+          VERSION_ANTERIOR: ${{ needs.resolver.outputs.version_anterior }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # De R2, byte a byte y sin reconstruir: sha256 del tar según su ficha y huella del sitio (_sitio/ficheros.sha256 y sitio_sha256).
+          python3 herramientas/version_sitio.py recuperar-r2 --version "$VERSION_ANTERIOR" --destino /tmp/site-candidate
+          echo "- Web: versión $VERSION_ANTERIOR recuperada de R2 byte a byte; registro de publicaciones sin tocar." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Verificar Pages habilitado para GitHub Actions
         shell: bash
         run: |
@@ -795,6 +918,7 @@ jobs:
 
       - name: Persistir registro sólo después del despliegue
         id: persistir
+        if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535 / D-232: la vuelta atrás no toca el registro
         shell: bash
         run: |
           set -euo pipefail
@@ -823,7 +947,7 @@ jobs:
           done
 
       - name: Promover la doble vuelta a mapas/ (T-443)
-        if: ${{ github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && inputs.simular != true }}
+        if: ${{ github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && inputs.simular != true && needs.resolver.outputs.modo != 'volver' }}
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -835,6 +959,32 @@ jobs:
           set -euo pipefail
           # D-198: mapas/ = lo publicado. Copia tal cual lo fijado (mismo sha256, comprobado tras subir); sin fijado no hace nada; un fallo pone el job en rojo.
           python3 herramientas/publicar_doble_vuelta.py promover
+
+      - name: Guardar la versión en R2 (T-535)
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && needs.resolver.outputs.modo != 'volver' }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # D-233: la copia para «Volver a la anterior» vive en R2 (versiones-web/<run>.<intento>/, sha256 comprobado), no en artefactos de GitHub.
+          # Poda lo de más de RETENCION_VERSIONES_WEB_DIAS días (nunca las dos más recientes). Sin claves de R2: R2_SIN_CLAVES y job en rojo.
+          python3 herramientas/version_sitio.py guardar-r2 --sitio /tmp/site-candidate --retencion "$RETENCION_VERSIONES_WEB_DIAS"
+
+      - name: Comprobar lo público (T-535)
+        if: ${{ !cancelled() && steps.deployment.outcome == 'success' }}
+        shell: bash
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          # Lo público es lo publicado: version.json de la web = run.intento del sitio desplegado. No deshace nada; si no coincide, PUBLICO_DISTINTO.
+          esperado="$(python3 herramientas/version_sitio.py leer --sitio /tmp/site-candidate)"
+          python3 herramientas/version_sitio.py comprobar-publico --url "$PAGE_URL" --esperado "$esperado"
 
       - name: Registrar evidencia
         if: always()
@@ -862,22 +1012,23 @@ jobs:
           case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json
 
-      - name: Publicar evidencia
+      - name: Publicar evidencia (en R2)
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-publication-${{ github.run_id }}
-          path: .ddd-publication
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 herramientas/producto_ci_r2.py subir --flujo p40 --nombre publicacion --si-vacio error .ddd-publication
 
   subir_r2:
     name: Subir datos y sitio a R2
     # T-510: los secretos y variables de los buckets de la web (R2_WEB_*, R2_SITIO_*) están en el entorno `publicacion`; un job solo admite un
     # entorno y el de Pages es github-pages. Recibe por artefacto el sitio que ya desplegó `publicar` (no reconstruye nada); un fallo no toca Pages.
-    needs: [preparar, publicar]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.publicar.outputs.registro_persistido == 'success' }}
+    needs: [resolver, preparar, publicar]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.publicar.outputs.registro_persistido == 'success' || (needs.resolver.outputs.modo == 'volver' && needs.publicar.outputs.desplegado == 'success')) }}  # T-535
     environment: publicacion
     runs-on: ubuntu-24.04
     permissions:
@@ -929,10 +1080,11 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_WEB_BUCKET: ${{ vars.R2_WEB_BUCKET }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}  # solo para rechazar que el bucket web sea el de trabajo
+          P40_RUN_SITIO: ${{ needs.resolver.outputs.run_anterior || github.run_id }}  # T-535: en «Volver a la anterior», el run del sitio restaurado
         run: |
           set -euo pipefail
           # Fase 1 (D-186): en paralelo a Pages, después de desplegarla. Sin la variable R2_WEB_BUCKET no hace nada; un fallo avisa y no para P40.
-          python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate
+          python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
 
       - name: Web en R2 (T-430)
         id: web_r2
@@ -947,10 +1099,11 @@ jobs:
           R2_SITIO_BUCKET: ${{ vars.R2_SITIO_BUCKET }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}  # para rechazar que el bucket del sitio sea el de trabajo
           R2_WEB_BUCKET: ${{ vars.R2_WEB_BUCKET }}  # o el de datos
+          P40_RUN_SITIO: ${{ needs.resolver.outputs.run_anterior || github.run_id }}  # T-535: en «Volver a la anterior», el run del sitio restaurado
         run: |
           set -euo pipefail
           # Paso 2 (D-193/D-194): la web, sin los datos, al bucket del sitio, en paralelo a Pages. Sin la variable R2_SITIO_BUCKET no hace nada.
-          python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate
+          python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
 
       - name: Resumen de la subida a R2 (T-510)
         if: ${{ always() }}

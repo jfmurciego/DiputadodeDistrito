@@ -1,13 +1,16 @@
 """T-86: legislatura vigente (71 territorios con fuente) y plan/lanzamiento del Gestor de Campañas.
 
-VERSIÓN: 1.2.2 · FECHA: 2026-11-12
+VERSIÓN: 1.2.3 · FECHA: 2026-11-30
+CAMBIOS 1.2.3: T-586, la vigente del Congreso es la elección del 29-11-2026; el plan del Gestor se prueba sobre la vigente
+  de 2023 congelada (tests/fixtures/t568_2023), cuyos estados y runs son conocidos.
+ANTERIOR: legacy/tests/test_legislatura_vigente_v1.2.2_20261130.py
 CAMBIOS 1.2.1: T-215, títulos simulados de la 05 y la 06 con los nombres v5; un run en curso con el título viejo de la 00 cuenta.
 CAMBIOS 1.2.0: T-105, relevo con «@auto» para los iniciados, ensemble tras publicar y formulario 2.0 (D-22).
 CAMBIOS 1.1.0: T-102, los 49 gemelos Congreso 350 van aparte (ámbito congreso_350); siguen 71 de la legislatura.
 CAMBIOS 1.2.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_legislatura_vigente_v1.2.1_20261112.py
 """
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import legislatura_vigente as lv  # noqa: E402
 
-WF = ROOT / ".github/workflows/gestor-campanas.yml"
+WF = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: antes gestor-campanas.yml
 
 
 class Configuracion(unittest.TestCase):
@@ -52,7 +55,7 @@ class Configuracion(unittest.TestCase):
             self.assertTrue(r["clave"].endswith(r["fecha"].replace("-", "")))
             self.assertNotEqual(r["fuente_resultados"], "sin fuente", r["territory_id"])
         nac = [r for r in self.cfg["territorios"] if r["ambito"] == "nacional"]
-        self.assertEqual({r["fecha"] for r in nac}, {"2023-07-23"})
+        self.assertEqual({r["fecha"] for r in nac}, {"2026-11-29"})  # T-586 (vía b)
         self.assertEqual(self.cfg["nacional"]["escanos_oficiales"]["boe"], "BOE-A-2023-18907")
 
     def test_selector_existe_en_el_00(self):
@@ -63,7 +66,8 @@ class Configuracion(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def setUp(self):
-        self.cfg = lv.load_config(ROOT)
+        # Vigente de 2023 congelada: los runs y publicaciones del repositorio son de esa elección.
+        self.cfg = yaml.safe_load((ROOT / "tests/fixtures/t568_2023/legislatura_vigente.yaml").read_text(encoding="utf-8"))
 
     def plan(self, ambito="legislatura completa", tokens=(), forzar=False, running=None):
         return lv.build_plan(self.cfg, ambito, list(tokens), forzar, running or {}, ROOT, date(2026, 11, 7))
@@ -134,8 +138,8 @@ class Lanzar(unittest.TestCase):
 
     def fake_dispatch(self, wf, inputs):
         self.dispatched.append((wf, dict(inputs)))
-        if wf == lv.WF_GESTOR:
-            return
+        if wf == "gestor-campanas.yml":  # T-591a-2: retirado; ningún camino puede lanzarlo
+            raise AssertionError("dispatch al Gestor retirado")
         self.n += 1
         title = (f"{lv.TITLE_00} · {inputs['territory_id']} · {inputs['execution_mode']}" if wf == lv.WF_00
                  else "P40 Publicación")
@@ -281,11 +285,15 @@ class Lanzar(unittest.TestCase):
         self.assertTrue(report[0]["resultado"].startswith("OK 00 101"), report)
 
     def test_relevo_al_limite(self):
+        # T-591a-2: sin Gestor no hay relevo `continuar`. Al límite no se lanza nada más (solo la 00 de la prueba, ya
+        # iniciada) y los dos territorios sin terminar salen FALLO_SIN_RELEVO, con salida 1.
         report = self.campaign([self.row("A"), self.row("B")], deadline=0)
-        self.assertEqual(self.dispatched[-1][0], lv.WF_GESTOR)
-        self.assertEqual(self.dispatched[-1][1]["modo"], "continuar")
-        self.assertEqual(self.dispatched[-1][1]["territorios"], "a@auto,b")  # A (prueba) ya iniciada
+        self.assertFalse(hasattr(lv, "WF_GESTOR"))
+        self.assertTrue(all(wf == lv.WF_00 for wf, _ in self.dispatched), self.dispatched)
+        self.assertEqual(len(self.dispatched), 1)  # A (prueba) ya iniciada; B nunca
+        self.assertEqual([r["resultado"].split(" ")[0] for r in report], ["FALLO_SIN_RELEVO", "FALLO_SIN_RELEVO"])
         self.assertEqual(len(report), 2)
+        self.assertEqual(lv.exit_code(report), 1)
 
 
     def test_sin_ensemble_tras_publicar(self):  # T-377 (D-138): el Gestor ya no lanza la 06, aunque la fila traiga «ensemble»
@@ -305,20 +313,22 @@ class Lanzar(unittest.TestCase):
 
 
 class Workflow(unittest.TestCase):
-    def test_formulario_2_0_y_plan_en_pr(self):
-        text = WF.read_text(encoding="utf-8")
-        data = yaml.safe_load(text)
-        inputs = data.get(True, data.get("on"))["workflow_dispatch"]["inputs"]
-        self.assertEqual(list(inputs)[:8], ["eleccion", "tipo", "territorios", "inicio", "publicar", "ensemble",
-                                            "mapa", "solo_plan"])  # orden de D-22
-        self.assertIs(inputs["solo_plan"]["default"], True)
-        self.assertEqual(inputs["modo"]["default"], "gestor")
-        job = data["jobs"]["legislatura"]
-        self.assertIn("inputs.modo == 'gestor' && !inputs.solo_plan) && 'produccion'", job["environment"])
-        self.assertIn("github.event_name == 'pull_request'", job["if"])
-        self.assertIn("generar --comprobar", text)
-        self.assertIn("inputs.modo == 'matriz'", data["jobs"]["preparar"]["if"])
+    # T-591a-2: el Gestor (gestor-campanas.yml) se retira. Lo que sigue existiendo se comprueba contra la P00 nueva
+    # (p00-campana.yml): el plan en seco por defecto («Solo comprobar», antes `solo_plan=true`) y la prueba en cada PR.
+    # Se retiran, por función retirada sin uso en 30 días: el orden del formulario del Gestor (el de la P00 lo fija
+    # test_t379_3_p00_yaml), `modo=gestor` y el job `preparar` del modo matriz, y el entorno `produccion` (sin efecto, D-127).
+    def test_plan_en_seco_por_defecto_y_prueba_en_pr(self):
+        data = yaml.safe_load(WF.read_text(encoding="utf-8"))
+        disparos = data.get(True, data.get("on"))
+        self.assertEqual(disparos["workflow_dispatch"]["inputs"]["modo"]["default"], "Solo comprobar")
+        self.assertIn("pull_request", disparos)
 
+    def test_generar_comprobar_coincide_con_sus_fuentes(self):
+        # Antes lo ejecutaba el job «legislatura» del Gestor en cada campaña y en cada PR; ahora, la suite.
+        r = subprocess.run([sys.executable, "herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=300)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("coincide con sus fuentes", r.stdout)
 
 if __name__ == "__main__":
     unittest.main()

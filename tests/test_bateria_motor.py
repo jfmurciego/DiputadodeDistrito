@@ -101,7 +101,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
     def test_modo_m05_intacto_y_motor2_en_matriz(self):
         j = self.wf["jobs"]
         self.assertEqual(j["bateria"]["timeout-minutes"], 300)
-        self.assertEqual(j["bateria"]["if"], "${{ inputs.alcance == 'motor base M05' }}")
+        self.assertEqual(j["bateria"]["if"], "${{ inputs.alcance == 'motor anterior' }}")
         self.assertEqual(j["competicion"]["timeout-minutes"], 360)
         self.assertFalse(j["competicion"]["strategy"]["fail-fast"])
         self.assertEqual(j["competicion"]["env"]["PYTHONHASHSEED"], "0")
@@ -117,7 +117,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
         job = self.wf["jobs"]["competicion"]
         self.assertFalse([k for k in job["env"] if k.startswith(("AWS_", "R2_"))])
         con = [s["name"] for s in job["steps"] if any(k.startswith("AWS_") for k in s.get("env", {}))]
-        self.assertEqual(con, ["Entradas (R2, paquete P10)"])
+        self.assertEqual(con, ["Entradas (R2, paquete P10)", "Guardar la competición en R2"])  # T-598a
 
     def test_lista_valida_territorios(self):
         import contextlib

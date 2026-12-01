@@ -2,7 +2,19 @@
 """Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.3 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.7.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.7.1: T-614: la 00 antigua pasa a llamarse «_P00 en retirada · 00 antigua»; TITLE_00 nuevo y los dos títulos anteriores siguen contando como en curso. El nombre nuevo contiene « · », así que `running_00` ya no parte el título: busca el prefijo. El resto, idéntico.
+ANTERIOR (1.7.0): legacy/herramientas/legislatura_vigente_v1.7.0_20261201.py
+CAMBIOS 1.7.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira. Sin él no hay relevo `continuar`: al llegar al límite
+  del job, `_relay` ya no lanza nada; anota los territorios sin terminar como «FALLO_SIN_RELEVO» (salida 1) para que el
+  Operador los relance con la P00 nueva. Se retira `WF_GESTOR`. El resto, idéntico.
+ANTERIOR (1.6.0): legacy/herramientas/legislatura_vigente_v1.6.0_20261130.py
+CAMBIOS 1.6.0: T-594 (D-237), estado «datos oficiales pendientes»: `generar` copia del registro electoral `datos_oficiales: PENDIENTES`
+  a la fila; `build_plan` da a esas filas el estado PENDIENTE_DATOS_OFICIALES y una única acción, `solo_mapas`, con publicar en «no»
+  (ni `reutilizar`, ni `publicar`, ni incorporar resultados, aunque se pida publicar o forzar). `solo_mapas` lanza la 00 con
+  `publication_mode=territorial_only`, `publish_result=false`, sin cadena electoral y «Ejecutar desde el principio»: la fuente
+  territorial cambia de año (2025) y ni «Reutilizar» ni la fuente acreditada del catálogo (2023) sirven (D-236).
+ANTERIOR (1.5.3): legacy/herramientas/legislatura_vigente_v1.5.3_20261130.py
 CAMBIOS 1.5.3: T-586, un manifiesto de la 00 sin `election_date` cuenta siempre como de la elección por defecto (2023-07-23), no como de la fila: con
   una vigente en otra fecha (nacional 2026, autonómica con fecha propia) ya no da COMPLETO_SIN_PUBLICAR ni «publicar» (caso Huesca, run 43783149315).
 ANTERIOR (1.5.2): legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
@@ -76,10 +88,9 @@ VIEWER = Path("orchestracion/publicaciones_visor.json")
 WF_00 = "ejecucion-completa-proyecto.yml"
 
 WF_05 = "p40-publicacion.yml"
-WF_GESTOR = "gestor-campanas.yml"
 ARTIFACT_DAYS = 12  # margen bajo los 14 días de los artefactos M06/M08 de la 00
-TITLE_00 = "P00 Campaña"
-TITLES_00 = (TITLE_00, "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
+TITLE_00 = "_P00 en retirada · 00 antigua"
+TITLES_00 = (TITLE_00, "P00 Campaña", "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
 AMBITOS = ["legislatura completa", "nacional", "autonómicas", "comunidad", "provincias", "congreso 350"]
 VARIANT = "congreso_350"
 MODES = {
@@ -88,6 +99,7 @@ MODES = {
     "aprovechar_fuentes": "Generar desde fuente territorial acreditada",
 }
 INICIOS = ("auto", "aprovechar_fuentes", "desde_el_principio")
+PENDIENTE = "PENDIENTE_DATOS_OFICIALES"  # T-594: elección registrada, datos oficiales pendientes
 
 
 class GestorError(ValueError):
@@ -109,6 +121,7 @@ def build_config(root: Path = Path(".")) -> dict:
     prep = {str(t["territory_id"]): t for t in (yaml.safe_load((root / PREPARATION).read_text(encoding="utf-8"))
                                                   or {}).get("territories") or []}
     seats = json.loads((root / SEATS_2023).read_text(encoding="utf-8"))
+    registro = (yaml.safe_load((root / REGISTRY).read_text(encoding="utf-8")) or {}).get("territories") or {}
     territories = []
     for u in sorted(units, key=lambda u: (u["scope"] != "NAC", u["code"])):
         p = prep.get(u["territory_id"]) or {}
@@ -122,6 +135,8 @@ def build_config(root: Path = Path(".")) -> dict:
             "election_id": u["election_id"], "fecha": u["election_date"], "clave": u["key"],
             "fuente_resultados": source or "sin fuente",
         })
+        if str((registro.get(u["territory_id"]) or {}).get("datos_oficiales") or "").upper() == "PENDIENTES":
+            territories[-1]["datos_oficiales"] = "PENDIENTES"  # T-594
     nac_dates = sorted({t["fecha"] for t in territories if t["ambito"] == "nacional"})
     return {
         "schema": "ddd-legislatura-vigente/1.0",
@@ -247,9 +262,14 @@ def build_plan(cfg: dict, ambito: str, tokens: list[str], forzar: bool, running:
         if modo not in INICIOS:
             raise GestorError(f"Inicio desconocido: {modo}")
         publica = (r["ambito"] != VARIANT) if publicar is None else bool(publicar)
+        pendiente = r.get("datos_oficiales") == "PENDIENTES"
+        if pendiente:  # T-594: solo los mapas, sin publicar; el estado del visor (2023) no cuenta para esta elección
+            st, publica = {"estado": PENDIENTE, "run_id": ""}, False
         if r["selector_00"] in running:
             st = {"estado": "EN_CURSO", "run_id": running[r["selector_00"]]}
             accion = "esperar"
+        elif pendiente:
+            accion = "solo_mapas"
         elif modo != "auto":
             accion = modo
         else:
@@ -304,9 +324,13 @@ def running_00() -> dict[str, str]:
     out = {}
     for status in ("queued", "in_progress", "waiting", "pending", "requested"):
         for run in list_runs(WF_00, status=status):
-            parts = str(run.get("display_title") or "").split(" · ")
-            if len(parts) >= 3 and parts[0] in TITLES_00:
-                out.setdefault(parts[1], str(run["id"]))
+            titulo = str(run.get("display_title") or "")
+            for t00 in TITLES_00:  # T-614: el título nuevo contiene « · »; se busca el prefijo
+                if titulo.startswith(t00 + " · "):
+                    parts = titulo[len(t00) + 3:].split(" · ")
+                    if len(parts) >= 2:
+                        out.setdefault(parts[0], str(run["id"]))
+                    break
     return out
 
 def motor_00(algorithm: str) -> str:
@@ -381,6 +405,15 @@ class Territorio:
             self._queue_publish(self.row["run_id"])
         elif acc == "esperar":
             self.fase = "00"
+        elif acc == "solo_mapas":  # T-594: datos oficiales pendientes: la 00 solo dibuja los mapas y nunca publica
+            self.row["publicar"] = False
+            modo = MODES["desde_el_principio"]  # la fuente territorial cambia de año (D-236)
+            dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
+                             "execution_mode": modo, "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),
+                             "publication_mode": "territorial_only", "publish_result": False, "cadena_electoral": False,
+                             "lanzado_por_eleccion": True})
+            self.fase = "00"
+            self.log(f"{self.tid}: 00 lanzada (solo los mapas, {modo}, sin publicar)")
         else:
             dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
                              "execution_mode": MODES[acc], "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),
@@ -529,11 +562,12 @@ def _report(todo: list[Territorio]) -> list[dict]:
 
 
 def _relay(todo: list[Territorio], inputs: dict, log) -> list[dict]:
-    """Relevo `continuar`: los iniciados van con «@auto» (se retoman por su estado, sin rehacerlos)."""
+    """Límite del job (T-591a-2): sin Gestor no hay relevo `continuar`; los no terminados salen FALLO_SIN_RELEVO."""
     rest = [t for t in todo if t.fase != "fin"]
-    log(f"Límite del job: relevo en modo continuar con {len(rest)} territorios.")
-    tokens = [t.tid if t.fase == "pendiente" else f"{t.tid}@auto" for t in rest]
-    dispatch(WF_GESTOR, {**inputs, "modo": "continuar", "territorios": ",".join(tokens)})
+    log(f"::warning::Límite del job con {len(rest)} territorios sin terminar: sin relevo (el Gestor se retiró en "
+        f"T-591a-2); relánzalos con la P00 nueva: {', '.join(t.tid for t in rest)}.")
+    for t in rest:
+        t.resultado = f"FALLO_SIN_RELEVO ({t.fase})"
     return _report(todo)
 
 

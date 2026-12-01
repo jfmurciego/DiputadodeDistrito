@@ -1,6 +1,7 @@
 # T-534 · Lista de corte a Cloudflare (la web de GitHub Pages a R2)
 
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: propuesta, a la espera del propietario (decisiones D1-D4) · ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: puesta al día con ensayo en seco (T-601, D-241); a la espera del propietario (D1-D4 y la frase de la ficha) · ANTERIOR: 1.0.0 (`legacy/`)
+CAMBIOS 1.1.0: estado real de R1-R5 contra `main` de hoy (§6), ensayo en seco sin cambiar nada, y ficha D-52 `docs/autorizaciones/2026-12-01_corte-cloudflare-preparacion.md`. La web antigua (Pages) no se apaga el día del corte (§3, §4 V3).
 
 **Qué es.** La lista de una página que recorre el corte paso a paso: quién hace cada paso, qué se comprueba tras él y cómo se
 vuelve atrás. Criterio: informe de T-509, `F_publicacion.md` §4 F-5 (rama `investigacion/2026-11-28`). Sustituye a
@@ -77,3 +78,24 @@ certificado, por verificar). Se hace en V3, y solo si D2 es «no».
   verificar (el informe, §6, tampoco pudo abrir Cloudflare desde la nube): los resuelve el ensayo.
 - F-3 (versiones inmutables y `revertir` en R2) va contra D-188 y no está aquí: la vuelta atrás de esta lista es la de dominio
   y Pages, no la de una publicación concreta.
+
+## 6. Ensayo en seco del 2026-12-01 (T-601; solo lectura, sin tocar DNS, Pages ni R2)
+
+Hecho desde la sesión del Operador con `main` de hoy. Límite: la red de la nube bloquea `diputadodedistrito.es` y sus subdominios y
+`github.io` (403 del proxy del entorno), y el panel de Cloudflare no se alcanza: **ninguna comprobación de dominio se pudo hacer**; son del
+propietario (E1-E5, C0-C6) o de un entorno con esos hosts permitidos.
+
+| # | Estado hoy | Cómo se sabe |
+|---|---|---|
+| R1 | Hecho en lo que se ve: la P40 `46423835988` (30-11, `main`) terminó en éxito con «Subida a R2 completa (datos y sitio)»; las claves de R2 funcionan. La lista de variables y secretos del entorno `publicacion` no se puede leer desde la nube (403) | Run y log de P40 |
+| R2 | **Sin verificar** (paneles y dominios `nueva.`/`pruebas.`; la nube no llega) | Lo comprueba el propietario: `curl -sI https://nueva.diputadodedistrito.es/` |
+| R3 | **PENDIENTE de código**: `visor/v4/mapa/datos.json` en `main` sigue siendo `{"actual": ""}` y no hay guarda que falle si queda vacío. T-533 figura HECHA (#1083) pero no cubrió este fichero (último cambio: #1082, otra cosa). Sin R3 el mapa en R2 no pinta distritos | `git show origin/main:visor/v4/mapa/datos.json` |
+| R4 | Hecho una vez: P40 `46423835988` con «Subida a R2 completa» (`p40:935`). Falta la comprobación de `_sitio/actual.json` en `nueva.` (hosts bloqueados) | Run en `main` |
+| R5 | Hecho: T-556 (#1072, arreglo #1104); `publicar_web` de P90 declara `environment: publicacion` | `p90-automatico.yml` 1.5.6 |
+| «Dos P40 seguidas completas» (D4) | **1 de 2**: la única con «Subida a R2 completa» verificada es la del 30-11; las anteriores (hasta 29-11) son previas a las claves de R2 | Historial de P40 |
+| `comprobar_corte.py` | No existe: E4 sigue manual | `ls herramientas` |
+| Referencias a `github.io` (V4) | Siguen en `CITATION.cff`, `herramientas/zenodo_deposito.py`, `visor/v2/construir_vista_previa.py` y los tests/reglas que las citan; no se tocan hasta V3/V4 | `git grep github.io` |
+
+**Falta para estar «listo para cortar»:** (1) PR de código R3 (dirección de `actual.json` y guarda); (2) una segunda P40 con «Subida a R2 completa»
+(la lanza el Operador con frase aparte, o la próxima de la cadena normal); (3) R2 y E1-E5 hechos por el propietario, con D1-D4 contestadas;
+(4) decidir si la tarea del guion `comprobar_corte.py` va antes del corte. El corte en sí (§3) no se ejecuta sin la frase de la ficha.

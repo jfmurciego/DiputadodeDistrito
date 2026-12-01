@@ -3,7 +3,9 @@
 """Generador de los 52 contratos Infoelectoral de las generales del 29-11-2026 (T-564, T-90 paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS 1.0.1 (T-594): `verificar` resuelve el contrato sintético sin consultar el registro electoral (no es una carga).
+ANTERIOR (1.0.0): legacy/herramientas/generar_contratos_infoelectoral_2026_v1.0.0_20261130.py
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: con el ZIP nacional por mesa de Interior ya espejado en un release, dar de alta los 52 contratos de
   `configuracion/contratos_infoelectoral.yaml` (uno por circunscripción de `elecciones_generales_2026.yaml`) sin
@@ -200,7 +202,7 @@ def verificar(zip_path: Path, cs: dict[str, dict], *, con_siglas: bool = False, 
                                                   allow_unicode=True, sort_keys=False), encoding="utf-8")
         for eid, c in cs.items():
             ct = fim.resolve(election_id=eid, territory_id=c["territory_id"], election_date=c["election_date"],
-                             root_dir=d, contract_path=Path("c.yaml"))
+                             root_dir=d, contract_path=Path("c.yaml"), comprobar_registro=False)
             resumen = fim.convert(zip_path, ct, d / "m.csv")
             if con_siglas:
                 import csv

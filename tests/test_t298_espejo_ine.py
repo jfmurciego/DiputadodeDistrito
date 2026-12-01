@@ -126,8 +126,8 @@ class EspejoIne(unittest.TestCase):
 
     def test_secretos_de_r2_solo_en_los_pasos_que_los_usan(self):
         wf = yaml.safe_load((ROOT / ".github/workflows/p80-verificacion-motor.yml").read_text(encoding="utf-8"))
-        esperado = {"bateria": ["Entradas desde R2 (paquete P10)"],
-                    "competicion": ["Entradas (R2, paquete P10)"], "plan": [], "aceptacion": []}
+        esperado = {"bateria": ["Entradas desde R2 (paquete P10)", "Guardar el producto en R2"],
+                    "competicion": ["Entradas (R2, paquete P10)", "Guardar la competición en R2"], "plan": [], "aceptacion": ["Recibir las competiciones desde R2", "Guardar la aceptación en R2"]}
         for job, pasos in esperado.items():
             j = wf["jobs"][job]
             self.assertFalse([k for k in j.get("env", {}) if k.startswith(("AWS_", "R2_"))], job)
@@ -226,7 +226,7 @@ class EspejoIne(unittest.TestCase):
 
         def salida(efecto):
             buf = io.StringIO()
-            with mock.patch.object(b, "paquete_p10_desde_r2", efecto), mock.patch.object(b, "_identidad_contrato", lambda t: ident), \
+            with mock.patch.object(b, "causa_referencia", lambda t: None), mock.patch.object(b, "referencia_contrato", lambda t: (2025, 2025)), mock.patch.object(b, "paquete_p10_desde_r2", efecto), mock.patch.object(b, "_identidad_contrato", lambda t: ident), \
                     contextlib.redirect_stdout(buf):
                 self.assertEqual(b.entradas(a), 1)
             return buf.getvalue()
@@ -244,12 +244,12 @@ class EspejoIne(unittest.TestCase):
         a = argparse.Namespace(territorios=["nac42"], todos=False, out="/nonexistent", desde_fuente=False,
                                seccionado="shapefile", permitir_red_ine=False)
         buf = io.StringIO()
-        with mock.patch.object(b, "paquete_p10_desde_r2", mock.Mock(return_value=None)), \
+        with mock.patch.object(b, "causa_referencia", lambda t: None), mock.patch.object(b, "referencia_contrato", lambda t: (2025, 2025)), mock.patch.object(b, "paquete_p10_desde_r2", mock.Mock(return_value=None)), \
                 mock.patch.object(b, "_identidad_contrato", lambda t: {"package_sha256": "ab" * 32, "contrato_sha256": "1"}), \
                 contextlib.redirect_stdout(buf):
             self.assertEqual(b.entradas(a), 1)
         buf2 = io.StringIO()
-        with mock.patch.object(b, "paquete_p10_desde_r2", mock.Mock(side_effect=b.PaqueteP10Corrupto("x"))), \
+        with mock.patch.object(b, "causa_referencia", lambda t: None), mock.patch.object(b, "referencia_contrato", lambda t: (2025, 2025)), mock.patch.object(b, "paquete_p10_desde_r2", mock.Mock(side_effect=b.PaqueteP10Corrupto("x"))), \
                 mock.patch.object(b, "_identidad_contrato", lambda t: {"package_sha256": "ab" * 32, "contrato_sha256": "1"}), \
                 contextlib.redirect_stdout(buf2):
             self.assertEqual(b.entradas(a), 1)

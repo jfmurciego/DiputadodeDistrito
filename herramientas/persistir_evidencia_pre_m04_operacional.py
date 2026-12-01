@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# PROYECTO: Diputado de Distrito
+# HERRAMIENTA: persistencia concurrente de la evaluación pre-M04
+# VERSIÓN: 1.0.1
+# FECHA: 2026-12-01
+# CAMBIOS 1.0.1 (T-612): la comprobación de registro durable ya no exige el `status` del catálogo territorial maestro
+#   (la preparación dejó de escribirlo: es dato de referencia); bastan catálogo de preparación, contrato y evidencia.
+# MOTIVO: run 46637207433 (nac43), CAPTURA_RUTA_NO_ROBOT sobre el maestro (D-147).
+# ANTERIOR: legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.0_20261201.py (sin cabecera: 1.0.0 por convenio)
 from __future__ import annotations
 
 import argparse
@@ -253,14 +261,13 @@ def _registration_matches(
     contract = _contract(root, contract_path)
     generation = contract.get("generation_state") or {}
     evaluation_status = _candidate_evaluation_status(candidate)
-    master_status = str(_master_row(root, territory_id).get("status") or "")
     if evaluation_status != "ENABLED":
         # Un PENDING/BLOCKED duradero con la misma evidencia es un NO_OP.
         # Jamás interpretar estos estados como habilitación de generación.
+        # T-612: el maestro es dato de referencia; su `status` no cuenta.
         return (
             state.get("generation_enabled") is False
             and generation.get("generation_enabled") is False
-            and master_status == "source_prepared_pending_pre_m04"
         )
     if state.get("generation_enabled") is not True:
         return False
@@ -276,7 +283,7 @@ def _registration_matches(
     ):
         return False
 
-    return master_status == "generation_ready"
+    return True
 
 
 def _write_result(
