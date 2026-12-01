@@ -30,7 +30,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
             "P10 Fuentes":WF/"p10-fuentes.yml",  # T-375: un botón; PREP y ELECTORAL_PREP son reutilizables sin botón
             "P20 Distritos":GEN,
             "P30 Resultados electorales":ELECTORAL_APPLY,
-            "P90 Automático":WF/"p90-automatico.yml",
+            "PAUT Automáticos":WF/"p90-automatico.yml",  # T-596 (D-239)
             "P40 Publicación":WF/"p40-publicacion.yml",
             "P00 Campaña — Gestor":WF/"gestor-campanas.yml",
         }

@@ -31,7 +31,8 @@ def _nombres():
 
 class ReferenciasPorNombre(unittest.TestCase):
     def test_workflow_run_y_github_workflow_nombran_flujos_existentes(self):
-        existentes = set(_nombres().values())
+        # T-596 PR 1 de 2: `auto-merge.yml` sigue (solo atiende runs que aún se llaman «P90 Automático»); la PR 2 lo retira.
+        existentes = set(_nombres().values()) | {"P90 Automático"}
         encontradas = []
         for f in sorted(WF.glob("*.yml")):
             txt = "\n".join(l for l in f.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith("#"))
@@ -96,7 +97,7 @@ class Equivalencias(unittest.TestCase):
         for fich, _, flujo, nombre_v5 in gen.FLUJOS:
             self.assertTrue(nombre_v5.lstrip("_").startswith(flujo.split(" ")[0]), fich)
         self.assertEqual(nombres["p70-archivo.yml"], "P70 Archivo")  # T-368
-        self.assertEqual(nombres["p90-automatico.yml"], "P90 Automático")  # T-366
+        self.assertEqual(nombres["p90-automatico.yml"], "PAUT Automáticos")  # T-366, T-596 (D-239)
         internos = [n for f, n in nombres.items() if f.startswith("_reutilizable-")]
         self.assertTrue(internos and all(re.match(r"^Interno · P\d0 ", n) for n in internos), internos)
 
