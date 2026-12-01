@@ -91,6 +91,62 @@ class SoloComprobar(unittest.TestCase):
         self.assertEqual((s["lanzable"], s["lanzados"], s["bloqueos"]), (False, [], ["NINGUN_TERRITORIO_LANZABLE"]))
 
 
+def raiz_con_evidencia(td: Path, cambios: dict, quitar=(), recibo: str | None = None) -> Path:
+    """Copia temporal (sin enlaces) de configuracion/ y de la declaración de nac43, con su preparation_evidence cambiada."""
+    shutil.copytree(ROOT / "configuracion", td / "configuracion")
+    (td / "territorios/nac43/config").mkdir(parents=True)
+    shutil.copyfile(ROOT / "territorios/nac43/config/fuentes_oficiales.yaml", td / "territorios/nac43/config/fuentes_oficiales.yaml")
+    cat_path = td / "configuracion/catalogo_preparacion.yaml"
+    cat = yaml.safe_load(cat_path.read_text(encoding="utf-8"))
+    ev = next(t for t in cat["territories"] if t["territory_id"] == "nac43")["editions"]["2025"]["preparation_evidence"]
+    for k in quitar:
+        ev.pop(k, None)
+    ev.update(cambios)
+    if recibo is not None:
+        (td / "recibo.json").write_text(recibo, encoding="utf-8")
+        ev["receipt_path"] = "recibo.json"
+    cat_path.write_text(yaml.safe_dump(cat, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    return td
+
+
+class FallaCerrado(unittest.TestCase):
+    """Sin años acreditados del paquete, nunca se toman los de la declaración (revisión de #1131)."""
+
+    CASOS = {
+        "años ausentes y sin recibo": dict(cambios={"receipt_path": "no_existe.json"}, quitar=("population_year", "section_year")),
+        "valor no numérico": dict(cambios={"population_year": "dos mil veinticinco", "section_year": 2025}),
+        "recibo corrupto": dict(cambios={}, quitar=("population_year", "section_year"), recibo="{no es json"),
+        "recibo sin años": dict(cambios={}, quitar=("population_year", "section_year"), recibo='{"population_year": null}'),
+    }
+
+    def test_el_preflight_no_ofrece_el_paquete(self):
+        for nombre, caso in self.CASOS.items():
+            with self.subTest(caso=nombre), tempfile.TemporaryDirectory() as td:
+                out = pf.preflight(raiz_con_evidencia(Path(td), **caso), "territorial", "nac43", "2025")
+                self.assertEqual((out["registered"], out["run_id"], out["rejected_reason"]),
+                                 (False, None, "REFERENCIA_TEMPORAL_NO_ACREDITADA"))
+
+    def test_solo_comprobar_da_ambar(self):
+        for nombre, caso in self.CASOS.items():
+            with self.subTest(caso=nombre), tempfile.TemporaryDirectory() as td:
+                fila = ce.comprobar("nac43", "vigente", root=raiz_con_evidencia(Path(td), **caso))["territorios"][0]
+                self.assertEqual((fila["color"], fila["causas"]), ("ámbar", ["PAQUETE_FUENTES_SIN_REFERENCIA"]))
+
+    def test_excepcion_del_preflight_da_rojo(self):
+        for exc in (ValueError("registro incoherente"), OSError("sin disco"), SystemExit(2), KeyError("x")):
+            with self.subTest(excepcion=repr(exc)), mock.patch.object(pf, "preflight", side_effect=exc):
+                s = ce.comprobar("nac43", "vigente")
+            self.assertEqual((s["territorios"][0]["color"], s["territorios"][0]["causas"]), ("rojo", ["PAQUETE_FUENTES_ILEGIBLE"]))
+            self.assertFalse(s["lanzable"])
+
+    def test_paquete_ofrecido_sin_anios_legibles_da_rojo(self):
+        ofrecido = {"registered": True, "population_year": 2025, "section_year": 2025}
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(pf, "preflight", return_value=ofrecido):
+            r = raiz_con_evidencia(Path(td), **self.CASOS["valor no numérico"])
+            fila = ce.comprobar("nac43", "vigente", root=r)["territorios"][0]
+        self.assertEqual((fila["color"], fila["causas"]), ("rojo", ["PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"]))
+
+
 class PlanEnSecoTarragona(unittest.TestCase):
     def test_nac43_limpio(self):
         fila = lv.build_plan(lv.load_config(ROOT), "provincias", ["Congreso Tarragona"], False, {}, root=ROOT,

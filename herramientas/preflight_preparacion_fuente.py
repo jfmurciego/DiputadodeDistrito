@@ -6,6 +6,8 @@
 #   o, si faltan, su recibo), no los de la declaración vigente. Si no coinciden con los que pide la declaración (2023 frente a
 #   2025 en las 52 provincias del Congreso), registered=false y rejected_reason=REFERENCIA_TEMPORAL_DISTINTA, con los años del
 #   paquete y los pedidos: P10 lo prepara de nuevo en vez de bajarlo y abortar (run 46592953095, Tarragona, exit 2).
+#   Falla cerrado: sin años acreditados del paquete (ausentes, no numéricos o recibo ilegible), registered=false y
+#   rejected_reason=REFERENCIA_TEMPORAL_NO_ACREDITADA; nunca se toman los de la declaración.
 # MOTIVO: la declaración ya decía 2025 y el preflight anunciaba 2025 para un paquete de 2023.
 # ANTERIOR (1.1.0): legacy/herramientas/preflight_preparacion_fuente_v1.1.0_20261201.py
 # CAMBIOS 1.1.0 (T-568, D-225 opción A): si la evidencia electoral es de otra elección que la del registro (p. ej. 2023 con el
@@ -99,20 +101,32 @@ def _artifact_fields(data: dict, *, expected_prefix: str | tuple[str, ...], labe
     return run_id, artifact_name, artifact_sha256
 
 
-def _package_years(root: Path, evidence: dict) -> tuple[int | None, int | None]:
+class ReferenciaNoAcreditada(ValueError):
+    """T-600: el paquete registrado no acredita sus años (ausentes, no numéricos o recibo ilegible)."""
+
+
+def _package_years(root: Path, evidence: dict) -> tuple[int, int]:
     """Años del paquete territorial registrado: los de preparation_evidence o, si faltan, los de su recibo.
-    (None, None) si ninguno los acredita (registros antiguos): entonces mandan los de la declaración, como antes."""
+    Falla cerrado (ReferenciaNoAcreditada) si ninguno los acredita: nunca se sustituyen por los de la declaración."""
     pop, sec = evidence.get("population_year"), evidence.get("section_year")
     if pop in (None, "") or sec in (None, ""):
         rel = str(evidence.get("receipt_path") or "")
         path = ruta_existente(root, rel) if rel else None
         if path is None or not path.is_file():
-            return None, None
-        receipt = json.loads(path.read_text(encoding="utf-8"))
+            raise ReferenciaNoAcreditada("sin años en el registro del paquete ni recibo legible")
+        try:
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            raise ReferenciaNoAcreditada(f"recibo ilegible: {rel}") from exc
+        if not isinstance(receipt, dict):
+            raise ReferenciaNoAcreditada(f"recibo sin objeto JSON: {rel}")
         pop, sec = receipt.get("population_year"), receipt.get("section_year")
         if pop in (None, "") or sec in (None, ""):
-            return None, None
-    return int(pop), int(sec)
+            raise ReferenciaNoAcreditada(f"recibo sin años: {rel}")
+    try:
+        return int(pop), int(sec)
+    except (TypeError, ValueError) as exc:
+        raise ReferenciaNoAcreditada(f"años no numéricos: {pop!r}, {sec!r}") from exc
 
 
 def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
@@ -168,8 +182,14 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             legacy_year = int(territory.get("source_year", territory.get("edition", edition)))
             population_year = int(territory.get("population_year", legacy_year))
             section_year = int(territory.get("section_year", legacy_year))
-        pkg_population, pkg_section = _package_years(root, evidence)
-        if pkg_population is not None and (pkg_population, pkg_section) != (population_year, section_year):
+        try:
+            pkg_population, pkg_section = _package_years(root, evidence)
+        except ReferenciaNoAcreditada as exc:
+            # T-600: falla cerrado: sin años acreditados del paquete no se reutiliza; P10 lo prepara de nuevo.
+            common.update(rejected_reason="REFERENCIA_TEMPORAL_NO_ACREDITADA", rejected_artifact_name=artifact_name,
+                          rejected_detail=str(exc), population_year=population_year, section_year=section_year)
+            return common
+        if (pkg_population, pkg_section) != (population_year, section_year):
             # T-600: el paquete registrado es de otra referencia temporal: no se reutiliza, se prepara de nuevo.
             common.update(
                 rejected_reason="REFERENCIA_TEMPORAL_DISTINTA",

@@ -10,7 +10,9 @@ ESTADO: candidato
 CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territoriales registrado de cada territorio con el
   mismo preflight que usa P10. Si es de otra referencia temporal (2023 frente a 2025), ámbar PAQUETE_FUENTES_OTRA_REFERENCIA:
   P10 lo prepara de nuevo. Si el preflight lo ofreciera para reutilizar con años distintos de los del paquete, rojo
-  PAQUETE_FUENTES_REFERENCIA_INCOHERENTE: «Solo comprobar» se para (antes salía en verde, run 46592720001).
+  PAQUETE_FUENTES_REFERENCIA_INCOHERENTE: «Solo comprobar» se para (antes salía en verde, run 46592720001). Falla cerrado:
+  sin años acreditados del paquete, ámbar PAQUETE_FUENTES_SIN_REFERENCIA (se prepara de nuevo); si el preflight no puede
+  leer el registro, rojo PAQUETE_FUENTES_ILEGIBLE (P10 también se pararía).
 ANTERIOR (1.2.0): legacy/herramientas/campana_estado_v1.2.0_20261201.py
 ANTERIOR (1.1.0): legacy/herramientas/campana_estado_v1.1.0_20261119.py
 CAMBIOS 1.2.0 (T-379 PR 3b, D-147 y diseño §6): el plan del cierre admite `configuracion/catalogo_preparacion.yaml`, la
@@ -76,9 +78,9 @@ ENSAYO_P12 = "ensayo 2026-11-29"  # única opción de ensayo de preparacion-resu
 GRUPOS = {"todos": None, "congreso": "NAC", "autonómicas": "AUT", "autonomicas": "AUT"}
 
 # Semáforo (§3). Causas de los hechos que aporta la comprobación previa del workflow (PR 3) y las que resuelve esta herramienta.
-AMBAR = {"PAQUETE_FUENTES_CADUCADO", "CHECKPOINT_INCOMPATIBLE", "PAQUETE_FUENTES_OTRA_REFERENCIA"}
+AMBAR = {"PAQUETE_FUENTES_CADUCADO", "CHECKPOINT_INCOMPATIBLE", "PAQUETE_FUENTES_OTRA_REFERENCIA", "PAQUETE_FUENTES_SIN_REFERENCIA"}
 ROJO = {"FUENTE_SIN_ESPEJO", "BLOQUEADA_SIN_DATO", "SIN_ELECCION", "ELECCION_NO_SOPORTADA", "CODIGO_INEXISTENTE",
-        "CONGRESO_350", "ENSAYO_SIN_CONTRATO", "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"}
+        "CONGRESO_350", "ENSAYO_SIN_CONTRATO", "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE", "PAQUETE_FUENTES_ILEGIBLE"}
 # Causas acreditadas en `main` (código → (transitoria, salida, cita)). Transitoria = se puede re-ejecutar en la misma
 # ejecución (§4); el resto, no. Una causa fuera de la tabla es NO transitoria (fallo cerrado).
 CAUSAS = {
@@ -296,17 +298,23 @@ def _causa_territorio(codigo: str, el: dict, root: Path) -> tuple[str | None, di
 
 def causa_paquete_territorial(codigo: str, root: Path, edicion: str = "2025") -> str | None:
     """T-600: causa del paquete de fuentes territoriales registrado, con el mismo preflight que usa P10 (o None)."""
-    from herramientas.preflight_preparacion_fuente import _package_years, _state, preflight
+    from herramientas import preflight_preparacion_fuente as pfm
     try:
-        pf = preflight(root, "territorial", codigo, edicion)
-    except (ValueError, SystemExit, OSError):
-        return None  # sin registro legible no hay paquete que reutilizar: P10 lo prepara (y para con su propio error)
-    if pf.get("rejected_reason") == "REFERENCIA_TEMPORAL_DISTINTA":
+        pf = pfm.preflight(root, "territorial", codigo, edicion)
+    except (Exception, SystemExit):  # noqa: BLE001 — falla cerrado: si el preflight no lee el registro, P10 tampoco podrá
+        return "PAQUETE_FUENTES_ILEGIBLE"
+    motivo = pf.get("rejected_reason")
+    if motivo == "REFERENCIA_TEMPORAL_DISTINTA":
         return "PAQUETE_FUENTES_OTRA_REFERENCIA"
+    if motivo == "REFERENCIA_TEMPORAL_NO_ACREDITADA":
+        return "PAQUETE_FUENTES_SIN_REFERENCIA"
     if pf.get("registered"):
-        evidencia = (_state(root.resolve(), codigo, edicion)[2] or {}).get("preparation_evidence") or {}
-        anios = _package_years(root.resolve(), evidencia)
-        if anios[0] is not None and anios != (pf.get("population_year"), pf.get("section_year")):
+        try:
+            evidencia = (pfm._state(root.resolve(), codigo, edicion)[2] or {}).get("preparation_evidence") or {}
+            anios = pfm._package_years(root.resolve(), evidencia)
+        except (Exception, SystemExit):  # noqa: BLE001 — años no acreditados de un paquete que se ofrece: se para
+            return "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"
+        if anios != (pf.get("population_year"), pf.get("section_year")):
             return "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"
     return None
 
