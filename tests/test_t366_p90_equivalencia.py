@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t430d, _t583
+from tests import _t430d, _t583, _t596  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +101,7 @@ class Fixtures(unittest.TestCase):
             datos = ruta.read_bytes()
             assert hashlib.sha256(datos).hexdigest() == sha, f"{nombre}: la copia congelada cambió"
             cls.viejos[k] = cargar_texto(datos.decode("utf-8"))
-        cls.p90 = _t583.deshacer(cargar_texto((WF / "p90-automatico.yml").read_text(encoding="utf-8")))  # T-583 (P90 1.6.0): se deshace solo la CI por niveles
+        cls.p90 = _t596.deshacer(_t583.deshacer(cargar_texto((WF / "p90-automatico.yml").read_text(encoding="utf-8"))))  # T-583 (P90 1.6.0): se deshace solo la CI por niveles
 
 
 class Disparadores(Fixtures):
@@ -149,7 +149,7 @@ class Disparadores(Fixtures):
 
     def test_fusion_sigue_aparte_y_mantenimiento_ya_no_existe(self):
         self.assertFalse((WF / "mantenimiento-programado.yml").exists())  # T-368: lo recoge P70 Archivo (test_t368_p70_equivalencia)
-        am = cargar_texto((WF / "auto-merge.yml").read_text(encoding="utf-8"))
+        am = cargar_texto((WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
         self.assertEqual(on(am), {"workflow_run": {"workflows": ["P90 Automático"], "types": ["completed"]}})
         f, v = am["jobs"]["fusionar"], self.viejos["merge"]["jobs"]["fusionar"]
         self.assertIn("github.event.workflow_run.path == '.github/workflows/p90-automatico.yml'", f["if"])

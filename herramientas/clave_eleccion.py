@@ -2,7 +2,7 @@
 """Clave de elección y expansión elección → territorios.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-08 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-01 · ESTADO: candidato
 QUÉ HACE: define la clave `ES-<ámbito>-[<unidad>-]<AAAAMMDD>` y la resuelve contra el registro electoral.
   - Ámbito NAC (Congreso): unidad = número INE de provincia (canónico, D-2) o letras de matrícula (alias).
     `ES-NAC-20230723` es la elección entera (todas sus provincias); `ES-NAC-22-20230723` = `ES-NAC-HU-20230723`.
@@ -11,13 +11,18 @@ QUÉ HACE: define la clave `ES-<ámbito>-[<unidad>-]<AAAAMMDD>` y la resuelve co
   La fecha forma parte de la clave: dos elecciones distintas nunca resuelven al mismo territorio, y cada
   elección histórica necesita su propio territory_id (catálogo, checkpoints y artefactos van por territory_id).
   `validar` comprueba que ninguna clave canónica ni territory_id se repite en el registro.
-NO HACE: lanzar ejecuciones. El plan que imprime lo consume `.github/workflows/activacion-por-eleccion.yml`.
+NO HACE: lanzar ejecuciones. El workflow que consumía el plan (`activacion-por-eleccion.yml`) se retiró en T-589; el plan sigue disponible por línea de comandos.
 CAMBIOS 1.0.1: D-2 confirmada (INE canónico); solo matrículas en español, las del catálogo maestro
   (PM, GE, OR…); IB, GI u OU se rechazan.
 CAMBIOS 1.1.0: T-102, producto paralelo «Congreso 350» (pilot_code Rnn, variant congreso_350): clave
   `ES-NAC-R<CPRO>-AAAAMMDD`; la elección entera (`ES-NAC-AAAAMMDD`) no incluye las variantes.
 CAMBIOS 1.2.0: T-375 (D-136): la fase `electoral` lanza `p10-fuentes.yml` (tipo «P12 electorales», `territorio` = código canónico, `regenerar` en lugar de `reutilizar_si_ya_preparada`; sin `data_edition`).
-ANTERIOR: legacy/herramientas/clave_eleccion_v1.1.0_20261116.py
+CAMBIOS 1.2.1: T-589, solo el docstring: el workflow `activacion-por-eleccion.yml` está retirado (su última versión, en legacy/workflows). Código intacto.
+CAMBIOS 1.3.0: T-591a-3a: la 00 (`ejecucion-completa-proyecto.yml`) y la Legislatura (`preparacion-legislatura-vigente.yml`)
+  se retiran. `completa` compone UNA «P00 Campaña» (`p00-campana.yml`, D-130: una campaña = una ejecución) con los códigos
+  canónicos de la elección en `territorios`, «legislatura vigente», «Solo comprobar» y sin publicar (las `inputs` pueden
+  cambiar `inicio` y `modo`); `activar` prepara el electoral con P10 como `electoral` (lo que hacía `prepare_one`).
+ANTERIOR: legacy/herramientas/clave_eleccion_v1.2.1_20261130.py
 """
 from __future__ import annotations
 
@@ -36,9 +41,10 @@ MASTER = Path("configuracion/catalogo_territorios_espana_2025.yaml")
 
 # Workflow, input del territorio y entradas fijas de cada fase.
 PHASES = {
-    "activar": ("preparacion-legislatura-vigente.yml", "territory", {"operation": "prepare_one"}),
+    "activar": ("p10-fuentes.yml", "territorio", {"tipo": "P12 electorales"}),  # T-591a-3a: antes la Legislatura (prepare_one)
     "electoral": ("p10-fuentes.yml", "territorio", {"tipo": "P12 electorales"}),
-    "completa": ("ejecucion-completa-proyecto.yml", "territory_id", {}),
+    "completa": ("p00-campana.yml", "territorios", {"eleccion": "legislatura vigente", "modo": "Solo comprobar",
+                                                    "publicar": "no"}),  # T-591a-3a: una campaña con todos los códigos
 }
 
 _KEY = re.compile(r"^ES-(NAC|AUT)-(?:([0-9A-Z]{1,3})-)?(\d{8})$")
@@ -175,9 +181,15 @@ def plan(key: str, phase: str, units: list[dict], only: list[str] | None = None,
     workflow, field, fixed = PHASES[phase]
     rows = expand(key, units, only)
     dispatches = []
+    if phase == "completa":
+        # T-591a-3a (D-130): una sola «P00 Campaña» con todos los códigos canónicos; sin publicar.
+        extra = {k: v for k, v in (inputs or {}).items() if k in ("inicio", "modo")}
+        args = {field: ", ".join(u["territory_id"] for u in rows), **fixed, **extra}
+        dispatches = [{"key": canonical(key, units), "territory_id": "", "workflow": workflow, "inputs": args}] if rows else []
+        return {"election": canonical(key, units), "phase": phase, "count": len(rows), "dispatches": dispatches}
     for u in rows:
         args = {field: u["dispatch_name"], **fixed}
-        if phase == "electoral":
+        if phase in ("electoral", "activar"):
             # T-375 (D-136): P10 Fuentes recibe UN código canónico (`territorio`) (sin edición: va fijada en el código)
             # y «regenerar aunque exista» en lugar de reutilizar_si_ya_preparada.
             args[field] = u["territory_id"]
@@ -185,8 +197,6 @@ def plan(key: str, phase: str, units: list[dict], only: list[str] | None = None,
             if "reutilizar_si_ya_preparada" in extra:
                 extra["regenerar"] = "false" if str(extra.pop("reutilizar_si_ya_preparada")).lower() == "true" else "true"
             args.update(extra)
-        elif phase == "completa":
-            args.update({"data_edition": u["edition"], **(inputs or {}), "lanzado_por_eleccion": "true"})
         dispatches.append({"key": u["key"], "territory_id": u["territory_id"], "workflow": workflow, "inputs": args})
     return {"election": canonical(key, units), "phase": phase, "count": len(dispatches), "dispatches": dispatches}
 

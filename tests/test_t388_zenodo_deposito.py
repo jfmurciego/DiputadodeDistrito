@@ -6,6 +6,7 @@ PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 import tarfile
@@ -419,18 +420,22 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("secrets.", json.dumps({k: v for k, v in j.items() if k != "steps"}))
         for s in j["steps"]:
             if "Depositar" not in s.get("name", ""):
-                self.assertNotIn("secrets.", json.dumps(s))
+                # T-598a: el único otro paso con secretos recibe el lote de prueba de R2 con las claves de R2 del repositorio; nunca las de Zenodo
+                self.assertEqual([], [x for x in re.findall(r"secrets\.[A-Z0-9_]+", json.dumps(s))
+                                      if x not in ("secrets.R2_ACCESS_KEY_ID", "secrets.R2_SECRET_ACCESS_KEY")])
         self.assertEqual(j["permissions"], {"contents": "read"})
         self.assertEqual(j["environment"], "publicacion")
 
     def test_concepto_nuevo_desmarcado_por_defecto_y_solo_en_el_real(self):
         e = (self.w.get("on") or self.w.get(True))["workflow_dispatch"]["inputs"]
-        self.assertEqual((e["concepto_nuevo"]["type"], e["concepto_nuevo"]["default"]), ("boolean", False))
+        self.assertNotIn("concepto_nuevo", e)  # T-590 (D-235): la casilla salió del formulario...
         self.assertEqual(e["destino"]["default"], "prueba")
         self.assertEqual(e["destino"]["options"], ["prueba", "Zenodo"])
         pasos = {s.get("name", ""): s for s in self.w["jobs"]["zenodo"]["steps"]}
         self.assertNotIn("permitir-concepto-nuevo", pasos["Depositar en Zenodo (prueba)"]["run"])
         self.assertIn("permitir-concepto-nuevo", pasos["Depositar en Zenodo (real)"]["run"])
+        self.assertEqual(pasos["Depositar en Zenodo (real)"]["env"]["CONCEPTO_NUEVO"], "false")  # ...y queda fijo en su valor por defecto
+        self.assertNotIn("CONCEPTO_NUEVO", pasos["Depositar en Zenodo (prueba)"].get("env", {}))
 
     def test_bash_n_de_los_pasos(self):
         for s in self.w["jobs"]["zenodo"]["steps"]:

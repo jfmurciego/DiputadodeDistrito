@@ -62,9 +62,7 @@ class DefectosYCallers(unittest.TestCase):
         self.assertNotIn("inputs.motor || 'm05'", texto)
         self.assertIn("DDD_MOTOR: ${{ inputs.motor || 'motor2' }}", texto)
 
-    def test_el_modo_matriz_del_gestor_pasa_el_motor_de_forma_expresa(self):
-        w = _wf("gestor-campanas.yml")["jobs"]["territorios"]["with"]
-        self.assertEqual(w["motor"], "${{ matrix.optimization_algorithm == 'Canónico' && 'motor2' || 'm05' }}")
+    # test_el_modo_matriz_del_gestor_pasa_el_motor_de_forma_expresa: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz).
 
     def test_el_gestor_2_lanza_la_00_con_motor2(self):
         from herramientas import legislatura_vigente as lv  # noqa: PLC0415

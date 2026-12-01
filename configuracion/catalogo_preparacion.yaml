@@ -754,8 +754,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -775,10 +775,7 @@ territories:
         section_year: 2023
         source_commit: d6d251164e9cd39e78d033db1bc62df697fa1bc6
       evidence:
-        electoral_source: territorios/nac01/evidencia/fuentes_electorales/2025/a61086175809b61e150dc58213a24f77ebac68fdb3eb7dbcfc2247f6392dd820/43755542238/receipt.json
-        prepared_source_pair: territorios/nac01/evidencia/pares_fuentes/2025/30f1ce87b811d2e5a4d7a510c37ec4a1a508ed3d745324b110cfa855b64ef8ee.json
         territorial_product: territorios/nac01/evidencia/catalogo/territorial_product_2025.json
-        electoral_product: territorios/nac01/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac01/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac02
@@ -793,8 +790,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -814,10 +811,7 @@ territories:
         section_year: 2023
         source_commit: 2db7445e9d266c37b20d8ee122454bb13e2c75bf
       evidence:
-        electoral_source: territorios/nac02/evidencia/fuentes_electorales/2025/c73c24052e0e1149af295de2094e74c2fdb5df9bb8616f66ca05fc0e23dfd919/43758786834/receipt.json
         territorial_product: territorios/nac02/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac02/evidencia/pares_fuentes/2025/e5f91aafe732b163ba7eedf51c4429d76aea5d3debe60591274fc1c8a0c79b4a.json
-        electoral_product: territorios/nac02/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac02/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac03
@@ -832,8 +826,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -853,10 +847,7 @@ territories:
         section_year: 2023
         source_commit: 7316e60682d97ddd6136a6010a40d817ed815750
       evidence:
-        electoral_source: territorios/nac03/evidencia/fuentes_electorales/2025/1eb0bf1d1d36cd709caf394dae5eb0f3c9c4601ee09eebef45f0dae2f8a07054/43759649986/receipt.json
         territorial_product: territorios/nac03/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac03/evidencia/pares_fuentes/2025/292c52a9b39b58c1414cb434adaa44cde58b8a33fb80326c181c93104b37f31c.json
-        electoral_product: territorios/nac03/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac03/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac04
@@ -871,8 +862,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -892,10 +883,7 @@ territories:
         section_year: 2023
         source_commit: 307d96cf928e328ea9f449c65f630d39ea3ba266
       evidence:
-        electoral_source: territorios/nac04/evidencia/fuentes_electorales/2025/c5ca65c956df41d3a99bdd1f83e3e28c6b53b747ba08e8942b18af4613e78618/43760261427/receipt.json
         territorial_product: territorios/nac04/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac04/evidencia/pares_fuentes/2025/4803ddcb1a0edc67ad3196a6d31a3e245580cc7cc79ea975fba6e2dc8174aea0.json
-        electoral_product: territorios/nac04/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac04/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac05
@@ -910,8 +898,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -931,10 +919,7 @@ territories:
         section_year: 2023
         source_commit: 1032aa4444abf4ff5f6b805e024697692ed6e643
       evidence:
-        electoral_source: territorios/nac05/evidencia/fuentes_electorales/2025/b7950ca73bcda65226b0228e131253ca46fd6ce1d787543dc667aa3b3d4e661e/43760414965/receipt.json
         territorial_product: territorios/nac05/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac05/evidencia/pares_fuentes/2025/e2082c318654856af0668fb6733ce6e73e40e6646695eaa2e871ee1b47fa06d4.json
-        electoral_product: territorios/nac05/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac05/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac06
@@ -949,8 +934,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -970,10 +955,7 @@ territories:
         section_year: 2023
         source_commit: 629743e1550cd44524e952034b54c53d2d3bbda4
       evidence:
-        electoral_source: territorios/nac06/evidencia/fuentes_electorales/2025/af599ce33941c80ea1ff825b97bb6b377498b85b11cb42b15310efbe1337cd28/43760905297/receipt.json
         territorial_product: territorios/nac06/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac06/evidencia/pares_fuentes/2025/52b29c5eca1404df03e8c912a3ac8240bf3a5aaa237cd6f6545099a43a40d6a2.json
-        electoral_product: territorios/nac06/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac06/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac07
@@ -988,8 +970,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1009,10 +991,7 @@ territories:
         section_year: 2023
         source_commit: 200ce388adbc357161a606a5d2fc8be54de160c0
       evidence:
-        electoral_source: territorios/nac07/evidencia/fuentes_electorales/2025/dd01db5e7936cb92ee13ab263cff8121d5b00dea1e2571db00c72dc4586e7fbf/43762915906/receipt.json
-        prepared_source_pair: territorios/nac07/evidencia/pares_fuentes/2025/372cc096da52400c83ec55b20df3042f88945353f64721c1b578e3f149b96cc2.json
         territorial_product: territorios/nac07/evidencia/catalogo/territorial_product_2025.json
-        electoral_product: territorios/nac07/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac07/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac08
@@ -1027,8 +1006,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1048,10 +1027,7 @@ territories:
         section_year: 2023
         source_commit: 200ce388adbc357161a606a5d2fc8be54de160c0
       evidence:
-        electoral_source: territorios/nac08/evidencia/fuentes_electorales/2025/c7a6d16a79157e465f13c90dec568f48cd993675c3332811dca89e38caed1951/43763288591/receipt.json
-        prepared_source_pair: territorios/nac08/evidencia/pares_fuentes/2025/f76cd4bba58493a740c59382496954fb6e09e1d3482567f369d3b33b4f7b4a93.json
         territorial_product: territorios/nac08/evidencia/catalogo/territorial_product_2025.json
-        electoral_product: territorios/nac08/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac08/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac09
@@ -1066,8 +1042,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1087,10 +1063,7 @@ territories:
         section_year: 2023
         source_commit: 200ce388adbc357161a606a5d2fc8be54de160c0
       evidence:
-        electoral_source: territorios/nac09/evidencia/fuentes_electorales/2025/2a1370921ccf64b06b6a30ae5ff11b44e6a4c1cfd0b5c92623cd7102a07dc9fc/43763027383/receipt.json
         territorial_product: territorios/nac09/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac09/evidencia/pares_fuentes/2025/571002bfe6e8c3af240722e7cb06e4064cc96acaa29256b3cec6fedfa37541c2.json
-        electoral_product: territorios/nac09/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac09/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac10
@@ -1105,8 +1078,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1126,10 +1099,7 @@ territories:
         section_year: 2023
         source_commit: 849a7a28ee6caea7b9b48544ef5e8934b1b8001e
       evidence:
-        electoral_source: territorios/nac10/evidencia/fuentes_electorales/2025/d865a615c8616c203cd9f48ac172cc0c43d45e6be0c87fb345cf76d157682e03/43766904886/receipt.json
         territorial_product: territorios/nac10/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac10/evidencia/pares_fuentes/2025/7899bb1694b8003e139525ba559bc6ae7bcf4aee66629ba99fc1dabca5e71795.json
-        electoral_product: territorios/nac10/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac10/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac11
@@ -1144,8 +1114,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1165,10 +1135,7 @@ territories:
         section_year: 2023
         source_commit: 849a7a28ee6caea7b9b48544ef5e8934b1b8001e
       evidence:
-        electoral_source: territorios/nac11/evidencia/fuentes_electorales/2025/e3b25e21c4f656681272f211ef0a6a97550fdb153ed304bbcc5990cbc9e27820/43767163695/receipt.json
-        prepared_source_pair: territorios/nac11/evidencia/pares_fuentes/2025/401c52d4fbbb27b7fe8996e50369f7b8d58d96c0f0d829edea1bceb457179bb7.json
         territorial_product: territorios/nac11/evidencia/catalogo/territorial_product_2025.json
-        electoral_product: territorios/nac11/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac11/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac12
@@ -1183,8 +1150,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1204,10 +1171,7 @@ territories:
         section_year: 2023
         source_commit: ed7b5b16da62b90b088f8bbb791bfb3f1c6f4590
       evidence:
-        electoral_source: territorios/nac12/evidencia/fuentes_electorales/2025/632c05e68c8feec8f0debc0e43d3a4ad22964361fc5bf9c53db978638dcefba7/43767386714/receipt.json
         territorial_product: territorios/nac12/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac12/evidencia/pares_fuentes/2025/b3b2c7045a7c1e574c5d12b8efd5465fccee2d9baf598ce3213241b072c16e4f.json
-        electoral_product: territorios/nac12/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac12/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac13
@@ -1222,8 +1186,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1243,10 +1207,7 @@ territories:
         section_year: 2023
         source_commit: 20de5d535c044bf9b2f67097e0e0bb3903b36d1c
       evidence:
-        electoral_source: territorios/nac13/evidencia/fuentes_electorales/2025/85640247b614d759459f8c0a27f89df6281e16a2606015b3e31412a6126fbbaa/43768375236/receipt.json
         territorial_product: territorios/nac13/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac13/evidencia/pares_fuentes/2025/650d677d294f70d0249f981884b16c681170ad7ad947d6c51e87948d36dba25f.json
-        electoral_product: territorios/nac13/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac13/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac14
@@ -1261,8 +1222,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1282,10 +1243,7 @@ territories:
         section_year: 2023
         source_commit: 2fd9a7f13d1e7c1e3a4c2106817fc5dec6f3ddaa
       evidence:
-        electoral_source: territorios/nac14/evidencia/fuentes_electorales/2025/0b11c2caeeafc22aae123d708c756018214e0dfdbcf7f2c506c3bf115d5412af/43770603381/receipt.json
         territorial_product: territorios/nac14/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac14/evidencia/pares_fuentes/2025/7ba9a12207a1eac04b4f6ceeffd9dd980c1cef09d3b56dce1f242b2dda11378a.json
-        electoral_product: territorios/nac14/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac14/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac15
@@ -1300,8 +1258,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1321,10 +1279,7 @@ territories:
         section_year: 2023
         source_commit: 1184d12764735cd949d585bb0f4f4e2c843fcdc5
       evidence:
-        electoral_source: territorios/nac15/evidencia/fuentes_electorales/2025/54c9689795fe14c5a265c6dfc9693179b83a30fb8002fef1a867705a288252d8/43773285061/receipt.json
         territorial_product: territorios/nac15/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac15/evidencia/pares_fuentes/2025/5d5467b7e4bad7651532e44428794cf0ea45b4970f4d9c66340f767317214905.json
-        electoral_product: territorios/nac15/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac15/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac16
@@ -1339,8 +1294,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1360,10 +1315,7 @@ territories:
         section_year: 2023
         source_commit: 1184d12764735cd949d585bb0f4f4e2c843fcdc5
       evidence:
-        electoral_source: territorios/nac16/evidencia/fuentes_electorales/2025/1586e3ed6de7c219f7c86a8e0fe29444a7989e035734e720f734cdd3068ace1a/43773668077/receipt.json
         territorial_product: territorios/nac16/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac16/evidencia/pares_fuentes/2025/7845483fe35f0bf5868818983bbf49a6fdfa4eda8df8afca377e049af8c7bdae.json
-        electoral_product: territorios/nac16/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac16/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac17
@@ -1378,8 +1330,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1399,10 +1351,7 @@ territories:
         section_year: 2023
         source_commit: 4c7c9fe149f90659c016d4232541f7b9990255e9
       evidence:
-        electoral_source: territorios/nac17/evidencia/fuentes_electorales/2025/6ef800b1e09a2deb6c6a2b381ad210bd8a1a06f980875e2eb123eb26481f5032/43774376431/receipt.json
         territorial_product: territorios/nac17/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac17/evidencia/pares_fuentes/2025/6a789eb5f101f3e4ed1b503394ec6398551e6b9b608dfe43a0a2824505c6f253.json
-        electoral_product: territorios/nac17/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac17/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac18
@@ -1417,8 +1366,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1438,10 +1387,7 @@ territories:
         section_year: 2023
         source_commit: 75c151eaca9b0dda7aeae077b08aa8a16dcbdda3
       evidence:
-        electoral_source: territorios/nac18/evidencia/fuentes_electorales/2025/67599b305db32b0b5d51634b9c89b291d663ebf39275e7a6b685324062914832/43773790277/receipt.json
         territorial_product: territorios/nac18/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac18/evidencia/pares_fuentes/2025/5cba1d12af26e746e5b6e96419331c11907de891115c48842c4be46299ed0b26.json
-        electoral_product: territorios/nac18/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac18/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac19
@@ -1456,8 +1402,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1477,10 +1423,7 @@ territories:
         section_year: 2023
         source_commit: 75c151eaca9b0dda7aeae077b08aa8a16dcbdda3
       evidence:
-        electoral_source: territorios/nac19/evidencia/fuentes_electorales/2025/bddab13162c79867f009012dfa5563810903fbb2b579f7cfc0cf826933697011/43775071856/receipt.json
         territorial_product: territorios/nac19/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac19/evidencia/pares_fuentes/2025/23e6a7ae9879ca4733a5a685a9ee1961a9330ec48fd6e07d3d59745aeab311e0.json
-        electoral_product: territorios/nac19/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac19/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac20
@@ -1495,8 +1438,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1516,10 +1459,7 @@ territories:
         section_year: 2023
         source_commit: cf2066068368147f178bde7e86f8caaf2ba7358a
       evidence:
-        electoral_source: territorios/nac20/evidencia/fuentes_electorales/2025/75bc9fbf954c02ac63fbcdacd55b30fe59843207f0838bdeac1202fef75f3da8/43774874633/receipt.json
         territorial_product: territorios/nac20/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac20/evidencia/pares_fuentes/2025/111b1bf52f9b9c4afb1f0d6133ad427d1043001d5ac7935ac1d4dfb40c46af76.json
-        electoral_product: territorios/nac20/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac20/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac21
@@ -1534,8 +1474,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1555,10 +1495,7 @@ territories:
         section_year: 2023
         source_commit: 3f00aeeb0bcf77e9e4970332eea0a2c04f3c3d03
       evidence:
-        electoral_source: territorios/nac21/evidencia/fuentes_electorales/2025/271cdae4137f483244f5205f913be63beec479050e43068c38223086d7801379/43777250972/receipt.json
         territorial_product: territorios/nac21/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac21/evidencia/pares_fuentes/2025/6dd96f7b3942f424baf0f0e48ba967a49edc60a2ad6ad777a5c2ac0339770c03.json
-        electoral_product: territorios/nac21/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac21/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac22
@@ -1573,8 +1510,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1596,9 +1533,6 @@ territories:
       generation_enabled: false
       evidence:
         territorial_product: territorios/nac22/evidencia/catalogo/territorial_product_2025.json
-        electoral_source: territorios/nac22/evidencia/fuentes_electorales/2025/8b2dd87a5166fbc446d2e7c3e9f801e8bcc19200c58f4c869216c31fcb31cf4c/43782799386/receipt.json
-        prepared_source_pair: territorios/nac22/evidencia/pares_fuentes/2025/df9ee2437574b0d41a1abea772290b6d9bd9ffb7bff08a61102417a8f865a169.json
-        electoral_product: territorios/nac22/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac22/evidencia/catalogo/generation_preflight_2025.json
 - territory_id: nac23
   name: Congreso Jaén
@@ -1612,8 +1546,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1633,10 +1567,7 @@ territories:
         section_year: 2023
         source_commit: 3f00aeeb0bcf77e9e4970332eea0a2c04f3c3d03
       evidence:
-        electoral_source: territorios/nac23/evidencia/fuentes_electorales/2025/f89dd862c1f449b88c288da4866c036314facf3aa02751155576d8e0c8150fe2/43775715761/receipt.json
         territorial_product: territorios/nac23/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac23/evidencia/pares_fuentes/2025/0f428735b68534a37ed403bd0ea266b525bca68ff800e2703ef4d93841c62e9f.json
-        electoral_product: territorios/nac23/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac23/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac24
@@ -1651,8 +1582,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1672,10 +1603,7 @@ territories:
         section_year: 2023
         source_commit: c810ab63fdd7b6949634cd2c7e38c0352c95feca
       evidence:
-        electoral_source: territorios/nac24/evidencia/fuentes_electorales/2025/d2d42bfd77778909b5b286686bb07bc27be88d771acb66f1afadfb72bce53822/43776267834/receipt.json
         territorial_product: territorios/nac24/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac24/evidencia/pares_fuentes/2025/2a5f1c224ce433f66ec97d9e99e6309e06d6c6b26e92bf7efbb5a501dc7edd57.json
-        electoral_product: territorios/nac24/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac24/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac25
@@ -1690,8 +1618,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1711,10 +1639,7 @@ territories:
         section_year: 2023
         source_commit: 91505a1d1e59eab38b70d59e8920c917f86db636
       evidence:
-        electoral_source: territorios/nac25/evidencia/fuentes_electorales/2025/f1c1c7f89ba4029c68559c9b6187bbe0b78265a16f5a9926b3e361bc6f01b3b0/43783404892/receipt.json
         territorial_product: territorios/nac25/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac25/evidencia/pares_fuentes/2025/fee07fdac85b284b1d17fafb3f0023232d20ac0ff4f960a1d0831a6da06d344b.json
-        electoral_product: territorios/nac25/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac25/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac26
@@ -1729,8 +1654,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1750,10 +1675,7 @@ territories:
         section_year: 2023
         source_commit: 5cbf4c62656e9738634173472af6110cad123037
       evidence:
-        electoral_source: territorios/nac26/evidencia/fuentes_electorales/2025/882e6aec1865bcfc26d75d40bbeaba6845406f6502b1c676132522bb112187ff/43783635174/receipt.json
         territorial_product: territorios/nac26/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac26/evidencia/pares_fuentes/2025/4eafbd8c75dc2d024cabbab9dd539abb4c152ca15a6df233ce7cfcffca3134d6.json
-        electoral_product: territorios/nac26/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac26/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac27
@@ -1768,8 +1690,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1789,10 +1711,7 @@ territories:
         section_year: 2023
         source_commit: 784638d2e68957a5b56a992253b75140725eb35e
       evidence:
-        electoral_source: territorios/nac27/evidencia/fuentes_electorales/2025/a5a9ad41f83ad012a1bf135eb551eeaefb1bcf34340c3b8e310655b73a9aed05/43783695976/receipt.json
         territorial_product: territorios/nac27/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac27/evidencia/pares_fuentes/2025/5ee27e31410e11c51c76f12ad997cf554fa00d75c4752652871715bf2e32b603.json
-        electoral_product: territorios/nac27/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac27/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac28
@@ -1807,8 +1726,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1828,10 +1747,7 @@ territories:
         section_year: 2023
         source_commit: 35374eadb583dbb06de6899b139a3f4b9413c3bd
       evidence:
-        electoral_source: territorios/nac28/evidencia/fuentes_electorales/2025/e5e6e69181242d514d338bbef9211e1a53f832ab4a57aec93679e1550fa6f03d/43784802147/receipt.json
         territorial_product: territorios/nac28/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac28/evidencia/pares_fuentes/2025/7fb9e5b883c1a88d075365e833c2530c64ba5cc137e9f377e73a9faa49b7d958.json
-        electoral_product: territorios/nac28/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac28/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac29
@@ -1846,8 +1762,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1867,10 +1783,7 @@ territories:
         section_year: 2023
         source_commit: 4ad94a5b528a9c676595b8a666dedb70ba384f42
       evidence:
-        electoral_source: territorios/nac29/evidencia/fuentes_electorales/2025/584c0498cea61c4fa32de1fbb12fc74e197c365ed022ed37646fdd0699a76699/43785974922/receipt.json
         territorial_product: territorios/nac29/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac29/evidencia/pares_fuentes/2025/156dca9ed8c14cec01dd08602f0ee12dcdfd511e72a88537383c45d97723382a.json
-        electoral_product: territorios/nac29/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac29/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac30
@@ -1885,8 +1798,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1906,10 +1819,7 @@ territories:
         section_year: 2023
         source_commit: 9ebb961b0383288e2d035f548dc9022b9b667621
       evidence:
-        electoral_source: territorios/nac30/evidencia/fuentes_electorales/2025/e9618ee215dc49f8039d3d851764bcbc6aee2e0c3b09a5920595bc549463e8ca/43785079571/receipt.json
-        prepared_source_pair: territorios/nac30/evidencia/pares_fuentes/2025/88976bbe273341a161ad6614c1ede35c7b05f063bcfa087006137124c862cdd2.json
         territorial_product: territorios/nac30/evidencia/catalogo/territorial_product_2025.json
-        electoral_product: territorios/nac30/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac30/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac31
@@ -1924,8 +1834,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1945,10 +1855,7 @@ territories:
         section_year: 2023
         source_commit: 2d6d3d471a44ade6e9b53a195b35e6b15148a4fe
       evidence:
-        electoral_source: territorios/nac31/evidencia/fuentes_electorales/2025/ed7c6da72b8161cfdfac25753c324d69ea539e43f2912343522f700d3ac644f4/43786026113/receipt.json
         territorial_product: territorios/nac31/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac31/evidencia/pares_fuentes/2025/3bda9d4a7912af208c8b09db16287959e1065e1a0653cfe391eb7388a1d3baa7.json
-        electoral_product: territorios/nac31/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac31/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac32
@@ -1963,8 +1870,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -1984,10 +1891,7 @@ territories:
         section_year: 2023
         source_commit: 94acec4045dc26f19b0eb0b44d8f32837c64fd9a
       evidence:
-        electoral_source: territorios/nac32/evidencia/fuentes_electorales/2025/d319dfd731c261aaaea7d10be050a436565c196e8e65ef085ae5ef00ac8bf46a/43787701213/receipt.json
         territorial_product: territorios/nac32/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac32/evidencia/pares_fuentes/2025/2ebbd8f57d0d6d31a8f53e2cebfbf2d90c3be8913917f02b39f4b577a458a36d.json
-        electoral_product: territorios/nac32/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac32/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac33
@@ -2002,8 +1906,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2023,10 +1927,7 @@ territories:
         section_year: 2023
         source_commit: 8271ac46607a6a5a2d19bb22b843e5c5559f5a8d
       evidence:
-        electoral_source: territorios/nac33/evidencia/fuentes_electorales/2025/12065241d588a6dce4413dad42e938ea490af251b0ee5cab2caaf6fa59718f57/43787218146/receipt.json
         territorial_product: territorios/nac33/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac33/evidencia/pares_fuentes/2025/2848ee7ecf59bebccd4fcbe1b8cbc597ac18172bafba7e56275d5b4ea658bd48.json
-        electoral_product: territorios/nac33/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac33/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac34
@@ -2041,8 +1942,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2062,10 +1963,7 @@ territories:
         section_year: 2023
         source_commit: dedaee0f6910bf626f8465cd0c615b393d4e7124
       evidence:
-        electoral_source: territorios/nac34/evidencia/fuentes_electorales/2025/11f27047bf3862069ace0add31a31a1441db9da51616dca538e24ade9e077b7b/43789111330/receipt.json
         territorial_product: territorios/nac34/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac34/evidencia/pares_fuentes/2025/ce9ae71632aaf0cb669aaa8b430e52b3944aac54e9ddfc8b7b0d43bb481774cd.json
-        electoral_product: territorios/nac34/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac34/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac35
@@ -2080,8 +1978,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2101,10 +1999,7 @@ territories:
         section_year: 2023
         source_commit: 10d54bb902f4b02f57db28dc12581609df5d2ec1
       evidence:
-        electoral_source: territorios/nac35/evidencia/fuentes_electorales/2025/ae893f50cd635a573b97c4eda7e85516dbdb08047e5525aea59d600ea8d79735/43789888372/receipt.json
         territorial_product: territorios/nac35/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac35/evidencia/pares_fuentes/2025/5c1aefd2f7e802a2077d4b22605cc7eb910436eb43309d1f1cf6fe92f5697e70.json
-        electoral_product: territorios/nac35/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac35/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac36
@@ -2119,8 +2014,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2140,10 +2035,7 @@ territories:
         section_year: 2023
         source_commit: b35783c50e8c03d73d77765f7757534683f07b45
       evidence:
-        electoral_source: territorios/nac36/evidencia/fuentes_electorales/2025/9b3c1a021ef35abb95bcbdf8015bd71114ebc44839a6b2814ecd2da6fcb647ce/43789268552/receipt.json
         territorial_product: territorios/nac36/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac36/evidencia/pares_fuentes/2025/a5feab884cf53879daf94e180c5a7a99735b54407158ebeda9d64932b067057a.json
-        electoral_product: territorios/nac36/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac36/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac37
@@ -2158,8 +2050,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2179,10 +2071,7 @@ territories:
         section_year: 2023
         source_commit: e48cf24373570a7a92f0137d65617df78d0f0d13
       evidence:
-        electoral_source: territorios/nac37/evidencia/fuentes_electorales/2025/4055100be146f5310f9aa30193ee18b7cb9dc8e2f173f0a2aa4ac25f8620593e/43791594547/receipt.json
         territorial_product: territorios/nac37/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac37/evidencia/pares_fuentes/2025/44a28bde78f081bd1eca52991743b65ad8285cde87d577942e6e5f560aabfa6d.json
-        electoral_product: territorios/nac37/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac37/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac38
@@ -2197,8 +2086,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2218,10 +2107,7 @@ territories:
         section_year: 2023
         source_commit: 8a8e398d7594e581d8e2aee5dbb751576f555cfa
       evidence:
-        electoral_source: territorios/nac38/evidencia/fuentes_electorales/2025/cf71aa03a36e70d8d558ca78d1618cf358ddd5c286fcd938bef7d6ca96a366ba/43791763543/receipt.json
         territorial_product: territorios/nac38/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac38/evidencia/pares_fuentes/2025/3b54b8f2626ec750bb07e039b14c42c8192a440a581a1d9685d42332473a252b.json
-        electoral_product: territorios/nac38/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac38/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac39
@@ -2236,8 +2122,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2257,10 +2143,7 @@ territories:
         section_year: 2023
         source_commit: fb3408d5994afd07390d4f7808f663e53ec2bd32
       evidence:
-        electoral_source: territorios/nac39/evidencia/fuentes_electorales/2025/1220d0dd61600eee1ea5b62e00e6857f540c67ee25a3b87b1a84fe3e980b89c3/43792257015/receipt.json
         territorial_product: territorios/nac39/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac39/evidencia/pares_fuentes/2025/6167b9e6c9d419a8ca4d4638656eef4eb65cd2783c4a4c6cecd414615a3ed1fb.json
-        electoral_product: territorios/nac39/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac39/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac40
@@ -2275,8 +2158,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2296,10 +2179,7 @@ territories:
         section_year: 2023
         source_commit: 9dba1a609e93e340ba4c361e87121e8d899551af
       evidence:
-        electoral_source: territorios/nac40/evidencia/fuentes_electorales/2025/cca0636279d7a5287aabc4a354acb3b19b8fb78586bf596616d4f80e7a40abc2/43792544180/receipt.json
         territorial_product: territorios/nac40/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac40/evidencia/pares_fuentes/2025/41271ea6542f82ed7d5a8e5b67fd2ebe119312fa99bb3ff340518122e73ad1f6.json
-        electoral_product: territorios/nac40/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac40/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac41
@@ -2314,8 +2194,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2335,10 +2215,7 @@ territories:
         section_year: 2023
         source_commit: 9dba1a609e93e340ba4c361e87121e8d899551af
       evidence:
-        electoral_source: territorios/nac41/evidencia/fuentes_electorales/2025/64c05ecba329441bbe61a7e01cf6c712943108b047049d3dbc5e8e3ff531448c/43792684136/receipt.json
         territorial_product: territorios/nac41/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac41/evidencia/pares_fuentes/2025/cf81f8a9748ce61d74070ca35ee9c97fe7544e47e631bc6caa8c03f794ab447d.json
-        electoral_product: territorios/nac41/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac41/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac42
@@ -2353,8 +2230,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2374,10 +2251,7 @@ territories:
         section_year: 2023
         source_commit: 9e91b140d6eb637c6945caba253a709d1fdf44e8
       evidence:
-        electoral_source: territorios/nac42/evidencia/fuentes_electorales/2025/4c8a3d3f63f334f96904b61ca27ce2cfc242950408f39b1a944289ddd090551e/43793509791/receipt.json
         territorial_product: territorios/nac42/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac42/evidencia/pares_fuentes/2025/8d050f0e43505dd8926f4817b205709e7f46716a24aff475e765ba0fabbb0a3e.json
-        electoral_product: territorios/nac42/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac42/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac43
@@ -2392,8 +2266,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2413,10 +2287,7 @@ territories:
         section_year: 2023
         source_commit: acb3c4d0e217da69699c72125693e359c0c882db
       evidence:
-        electoral_source: territorios/nac43/evidencia/fuentes_electorales/2025/c9f4faa278fc0c72569ce162b348207343aa531ab7943c6f6d6520ff1dd25803/43793598889/receipt.json
         territorial_product: territorios/nac43/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac43/evidencia/pares_fuentes/2025/2f09b512af6dffb49241f129a56635efcbc03ae56fae567f99fe69682086ade5.json
-        electoral_product: territorios/nac43/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac43/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac44
@@ -2431,8 +2302,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2452,10 +2323,7 @@ territories:
         section_year: 2023
         source_commit: 868f12ee40e5d253d0c4e732bc4e0031cf4ebaed
       evidence:
-        electoral_source: territorios/nac44/evidencia/fuentes_electorales/2025/d73793faaa730cd59cb3d9ecb51d88726ba9947f1b940e6c0099582aaa6290da/43795184293/receipt.json
         territorial_product: territorios/nac44/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac44/evidencia/pares_fuentes/2025/5aa2687e85c03a7d69b584d68c1a6cd64f88b7c626c50af5650051d3ef8cb977.json
-        electoral_product: territorios/nac44/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac44/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac45
@@ -2470,8 +2338,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2491,10 +2359,7 @@ territories:
         section_year: 2023
         source_commit: 6edf30e5ebe2b9c0671cdd28f4112aea3768d476
       evidence:
-        electoral_source: territorios/nac45/evidencia/fuentes_electorales/2025/cd1abdeffaa7217b10700bf2da8aeac6d8f831b8a21755071d9577dfc592d9f6/43795839159/receipt.json
         territorial_product: territorios/nac45/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac45/evidencia/pares_fuentes/2025/d44021ba4278ed57d59483f3b73a369bb53b47f6167d9907f7ca10a1f709bcdf.json
-        electoral_product: territorios/nac45/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac45/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac46
@@ -2509,8 +2374,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2530,10 +2395,7 @@ territories:
         section_year: 2023
         source_commit: 0e68db5c92c8f45a1dbc4d67de8074666414d253
       evidence:
-        electoral_source: territorios/nac46/evidencia/fuentes_electorales/2025/105293e35302298b5175edf1a4496865443147508450a71bb20ab5b5c250adad/43797748793/receipt.json
         territorial_product: territorios/nac46/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac46/evidencia/pares_fuentes/2025/dc93dde815c981a3a04e39f48ad848fcee51f15d61c4e4dfb8f6e645ae7fc098.json
-        electoral_product: territorios/nac46/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac46/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac47
@@ -2548,8 +2410,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2569,10 +2431,7 @@ territories:
         section_year: 2023
         source_commit: 0e68db5c92c8f45a1dbc4d67de8074666414d253
       evidence:
-        electoral_source: territorios/nac47/evidencia/fuentes_electorales/2025/8bc8298db2374c99becfa5a992c51dd2ed561fa278f671a75e5c6ce6e48b4963/43797038928/receipt.json
         territorial_product: territorios/nac47/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac47/evidencia/pares_fuentes/2025/f8da4b3aeb5829482a2cc96e6122bf1026c643fe1597d2d1af4d51e026d96b3d.json
-        electoral_product: territorios/nac47/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac47/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac48
@@ -2587,8 +2446,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2608,10 +2467,7 @@ territories:
         section_year: 2023
         source_commit: 42fbd328e693883412bf36822d4cfa831e94ff22
       evidence:
-        electoral_source: territorios/nac48/evidencia/fuentes_electorales/2025/cb388490e744da9c93e1dd23b2449af9f0787e49a69b56c0045795bcecbe61f0/43804368437/receipt.json
         territorial_product: territorios/nac48/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac48/evidencia/pares_fuentes/2025/5987d08723d04666b4aa0b7f3753bb88edf32c46c542aebd750fb739d89b6eae.json
-        electoral_product: territorios/nac48/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac48/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac49
@@ -2626,8 +2482,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2647,10 +2503,7 @@ territories:
         section_year: 2023
         source_commit: 3fcb60b8cfc3c017038180a331e1c60f1b988aa4
       evidence:
-        electoral_source: territorios/nac49/evidencia/fuentes_electorales/2025/f2936e2f84a23d072cdd6b44da14c4a2b4d3ec2d286e4e17b856c4c245abadc4/43803801738/receipt.json
         territorial_product: territorios/nac49/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac49/evidencia/pares_fuentes/2025/760cae77ce93ae40efa0a1f8f0f1ea32d558b5aeb8f47f2fcd12177f907b5c5a.json
-        electoral_product: territorios/nac49/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac49/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac50
@@ -2665,8 +2518,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2686,10 +2539,7 @@ territories:
         section_year: 2023
         source_commit: 3fcb60b8cfc3c017038180a331e1c60f1b988aa4
       evidence:
-        electoral_source: territorios/nac50/evidencia/fuentes_electorales/2025/53af8c697db509d54b1174e16c52243c7c87c48af54503d4fa1a854871770b64/43803940094/receipt.json
         territorial_product: territorios/nac50/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac50/evidencia/pares_fuentes/2025/da30bb0c18f5b6b5bf80a6c2941022199f45181ebe3e584529045f03ebf9231c.json
-        electoral_product: territorios/nac50/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac50/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac51
@@ -2704,8 +2554,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2725,10 +2575,7 @@ territories:
         section_year: 2023
         source_commit: a179bd18dd5251b7bb5b91620a1acf26a13f52d1
       evidence:
-        electoral_source: territorios/nac51/evidencia/fuentes_electorales/2025/9df08c39103e2018f468661970b881e4b8496e85ea2de8ad575b56beda795275/43803649105/receipt.json
         territorial_product: territorios/nac51/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac51/evidencia/pares_fuentes/2025/78901c881bb41d30e464fa5e93279b844c0c353d2272906a3c7a95c16e4e1ef0.json
-        electoral_product: territorios/nac51/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac51/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: nac52
@@ -2743,8 +2590,8 @@ territories:
       territorial_sources_prepared: true
       territorial_contract_complete: true
       territorial_product_available: true
-      electoral_source_prepared: true
-      electoral_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
@@ -2764,10 +2611,7 @@ territories:
         section_year: 2023
         source_commit: 884b945bbe9e12e3e8fb7d3a60737dd95e8cbc68
       evidence:
-        electoral_source: territorios/nac52/evidencia/fuentes_electorales/2025/e029ddf09014079c4e19fba6464b86818daed997b872ffba2d2e3ef132ad061d/43807081485/receipt.json
         territorial_product: territorios/nac52/evidencia/catalogo/territorial_product_2025.json
-        prepared_source_pair: territorios/nac52/evidencia/pares_fuentes/2025/980cf7095829215c67471d3dba74140fc4c9b9cbfb66b992c73811f15bd07aba.json
-        electoral_product: territorios/nac52/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/nac52/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: congreso350_alava

@@ -1,7 +1,11 @@
 """T-568 (D-225 opción A): la vigente del Congreso pasa a 2026-11-29 sin abortar ni dar SOURCE_GAP.
 
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30
+CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas`); las pruebas de la transición parten
+  del estado de 2023 congelado en tests/fixtures/t568_2023 (copias de main antes de T-586).
+  T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023); se restituye
+  la aserción `run_generate=False` (reutiliza el M06 vigente) sobre ese catálogo.
+ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
 Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
 """
@@ -39,6 +43,18 @@ def raiz_temporal(td: Path) -> Path:
     return r
 
 
+FIX_2023 = ROOT / "tests/fixtures/t568_2023"
+
+
+def raiz_2023(td: Path) -> Path:
+    """Raíz temporal con registro, preparación y vigente de 2023 (estado previo a la transición)."""
+    r = raiz_temporal(td)
+    for p in FIX_2023.iterdir():
+        (r / "configuracion" / p.name).unlink()
+        shutil.copyfile(p, r / "configuracion" / p.name)
+    return r
+
+
 def a_2026(r: Path) -> None:
     """Solo las 104 filas (sin contratos): el estado que el preflight y la 00 ven con la vigente en 2026."""
     f = v.universo(r)
@@ -73,9 +89,9 @@ def valores(o, clave: str) -> list:
 class Generador(unittest.TestCase):
     def test_104_filas_y_nada_mas(self):
         f = v.universo(ROOT)
-        reg_txt = (ROOT / v.REGISTRO).read_text(encoding="utf-8")
+        reg_txt = (FIX_2023 / v.REGISTRO.name).read_text(encoding="utf-8")
         reg, n_reg = v.transformar_registro(reg_txt, f)
-        prep, n_prep = v.transformar_preparacion((ROOT / v.PREPARACION).read_text(encoding="utf-8"), f)
+        prep, n_prep = v.transformar_preparacion((FIX_2023 / v.PREPARACION.name).read_text(encoding="utf-8"), f)
         self.assertEqual((n_reg, n_prep), (52, 52))
         antes = yaml.safe_load(reg_txt)["territories"]
         despues = yaml.safe_load(reg)["territories"]
@@ -93,7 +109,7 @@ class Generador(unittest.TestCase):
 
     def test_escribir_exige_contratos_2026_y_regenera_la_vigente(self):
         with tempfile.TemporaryDirectory() as td:
-            r = raiz_temporal(Path(td))
+            r = raiz_2023(Path(td))
             ajenos = [r / "orchestracion/publicaciones_visor.json", r / "datos_abiertos/INDEX.json"]
             huellas = [hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos]
             reg0 = (r / v.REGISTRO).read_bytes()
@@ -118,12 +134,16 @@ class PreflightYPlan(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.td = tempfile.TemporaryDirectory()
-        cls.r = raiz_temporal(Path(cls.td.name))
+        cls.r = raiz_2023(Path(cls.td.name))
         a_2026(cls.r)
+
+        cls.td0 = tempfile.TemporaryDirectory()
+        cls.r0 = raiz_2023(Path(cls.td0.name))
 
     @classmethod
     def tearDownClass(cls):
         cls.td.cleanup()
+        cls.td0.cleanup()
 
     def test_preflight_evidencia_2023_con_registro_2026_no_reutilizable(self):
         for tid, prov in (("nac22", "huesca"), ("nac01", "alava")):
@@ -135,18 +155,18 @@ class PreflightYPlan(unittest.TestCase):
             self.assertEqual(out["expected_election_id"], f"congreso_{prov}_2026-11-29")
 
     def test_preflight_con_registro_2023_sigue_reutilizable(self):
-        rc, out = preflight(ROOT, "nac01")
+        rc, out = preflight(self.r0, "nac01")
         self.assertEqual(rc, 0)
         self.assertTrue(out["registered"])
 
     def test_negativo_election_id_vacio_sigue_bloqueando(self):
         """El recibo sin election_id no se descarta como «otra elección»: preflight rc=2 y la 00 sigue en SOURCE_GAP."""
         with tempfile.TemporaryDirectory() as td:
-            r = raiz_temporal(Path(td))
+            r = raiz_2023(Path(td))
             a_2026(r)
             cat_rel = "configuracion/catalogo_preparacion.yaml"
             (r / cat_rel).unlink()
-            cat = yaml.safe_load((ROOT / cat_rel).read_text(encoding="utf-8"))
+            cat = yaml.safe_load((FIX_2023 / "catalogo_preparacion.yaml").read_text(encoding="utf-8"))  # T-594: catálogo de 2023
             ed = next(t for t in cat["territories"] if t["territory_id"] == "nac01")["editions"]["2025"]
             recibo = json.loads((ROOT / ed["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
             recibo["election_id"] = ""
@@ -166,9 +186,9 @@ class PreflightYPlan(unittest.TestCase):
     def test_plan_00_prepara_electoral_sin_source_gap(self):
         d = plan(self.r, "nac01")
         self.assertEqual(valores(d, "run_prepare_electoral")[:1], [True])
-        self.assertEqual(valores(d, "run_generate")[:1], [False])  # reutiliza el M06 vigente
         self.assertNotIn("SOURCE_GAP", json.dumps(d))
-        self.assertEqual(valores(plan(ROOT, "nac01"), "run_prepare_electoral")[:1], [False])  # control 2023
+        self.assertEqual(valores(d, "run_generate")[:1], [False])  # reutiliza el M06 vigente (catálogo de 2023 congelado)
+        self.assertEqual(valores(plan(self.r0, "nac01"), "run_prepare_electoral")[:1], [False])  # control 2023
 
 
 if __name__ == "__main__":

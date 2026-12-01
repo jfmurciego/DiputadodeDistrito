@@ -32,6 +32,7 @@ def fijo(nombre):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
+from tests import _t591a  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -213,7 +214,7 @@ class Equivalencia(unittest.TestCase):
         nuevo, viejo = leer(WF / "p00-campana.yml"), leer(fijo("p00-campana_1.0.0.yml"))
         texto = (WF / "p00-campana.yml").read_text(encoding="utf-8").split("\nname: ", 1)[1]
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
-        d = copy.deepcopy(nuevo)
+        d = _t591a.deshacer(copy.deepcopy(nuevo))  # T-591a-1: paridad histórica
         j = d["jobs"]
         for nombre in ("cierre_main", "cierre_rama"):
             p = paso(j[nombre], "cerrar")
@@ -225,6 +226,18 @@ class Equivalencia(unittest.TestCase):
         j["publicar"]["if"] = j["publicar"]["if"].replace(" && needs.cierre_main.outputs.sanos != ''", "")
         for k in ("que_publicar", "territorios", "ref"):
             del j["publicar"]["with"][k]
+        # T-590 (1.1.0, D-235): formulario con nombres llanos y valores traducidos dentro del workflow; se deshace aquí sin
+        # tocar nada más (las descripciones y valores nuevos los fija tests/test_t379_3_p00_yaml.py).
+        ent_nuevas, ent_viejas = d[True]["workflow_dispatch"]["inputs"], viejo[True]["workflow_dispatch"]["inputs"]
+        self.assertEqual(list(ent_nuevas), list(ent_viejas))
+        for k in ent_viejas:
+            self.assertEqual({c: v for c, v in ent_nuevas[k].items() if c not in ("description", "default", "options")},
+                             {c: v for c, v in ent_viejas[k].items() if c not in ("description", "default", "options")}, k)
+        d[True]["workflow_dispatch"]["inputs"] = copy.deepcopy(ent_viejas)
+        env = next(x for x in j["comprobar"]["steps"] if x.get("id") == "semaforo")["env"]
+        env["ELECCION"] = "${{ github.event_name == 'pull_request' && '2026-11' || inputs.eleccion }}"
+        env["MODO"] = "${{ github.event_name == 'pull_request' && 'solo comprobar' || inputs.modo }}"
+        j["cadena"]["with"]["inicio"] = "${{ inputs.inicio }}"
         self.assertEqual(d, viejo)
         d["jobs"]["publicar"]["with"]["pagina_publicar"] = "Otra"  # control negativo
         self.assertNotEqual(d, viejo)

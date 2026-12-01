@@ -51,16 +51,24 @@ class CongressProvincesTests(unittest.TestCase):
         matrix = {row["territory_id"]: row for row in _load("configuracion/preparacion_legislatura_vigente.yaml")["territories"]}
         registry = _load("configuracion/registro_electoral.yaml")["territories"]
         contracts = _load("configuracion/contratos_infoelectoral.yaml")["contracts"]
+        # T-594: la vigente pasa a 2026 con los datos oficiales pendientes; la de 2023 se comprueba en el registro congelado.
+        matrix_2023 = {row["territory_id"]: row for row in _load("tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml")["territories"]}
+        registry_2023 = _load("tests/fixtures/t568_2023/registro_electoral.yaml")["territories"]
         labels = set(selector_labels())
         for tid, pilot in self.pilots.items():
             with self.subTest(territory=tid):
                 k = self.reparto[tid]["k"]
                 election_id = f"{id_legacy(tid)}_2023-07-23"  # T-220: los election_id no se renombran
+                election_2026 = f"{id_legacy(tid)}_2026-11-29"
                 self.assertEqual(k, pilot["k_districts"])
                 self.assertEqual(k, policy[tid]["k"])
-                self.assertEqual(election_id, matrix[tid]["election_id"])
-                self.assertEqual(election_id, registry[tid]["election_id"])
-                self.assertEqual(self.reparto[tid]["code"], contracts[election_id]["province"])
+                self.assertEqual(election_id, matrix_2023[tid]["election_id"])
+                self.assertEqual(election_id, registry_2023[tid]["election_id"])
+                self.assertEqual(election_2026, matrix[tid]["election_id"])
+                self.assertEqual(election_2026, registry[tid]["election_id"])
+                self.assertEqual("PENDIENTES", registry[tid]["datos_oficiales"])
+                self.assertNotIn(election_2026, contracts)  # sin contrato mientras los datos estén pendientes
+                self.assertEqual(self.reparto[tid]["code"], contracts[election_id]["province"])  # la declaración de 2023 sigue válida
                 self.assertIn(pilot["name"], labels)
                 contract = _load(f"territorios/{tid}/config/{tid}_2025.yaml")
                 self.assertEqual(k, contract["validation"]["expected_districts"])

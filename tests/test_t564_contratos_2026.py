@@ -99,6 +99,10 @@ def _disfrazar(origen: Path, destino: Path) -> Path:
 def _raiz_temporal(td: Path) -> Path:
     (td / "configuracion").mkdir()
     shutil.copyfile(ROOT / g.CONTRATOS, td / g.CONTRATOS)
+    # T-594: la carga falla cerrado sin registro; aquí, el registro con los datos ya llegados (sin la marca de pendiente).
+    (td / "configuracion/registro_electoral.yaml").write_text(
+        (ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
+        encoding="utf-8")
     return td
 
 

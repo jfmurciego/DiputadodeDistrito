@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ANTERIOR: legacy/tests/test_t225_congreso_2025_v1.0.0_20261112.py
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ANTERIOR: legacy/tests/test_t225_congreso_2025_v1.0.1_20261130.py
+CAMBIOS 1.0.2 (T-586): la decisión del Congreso pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY (D-231 y D-236, plan 1.0.88).
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 Tests de T-225 (D-65, D-80): contratos de la edición 2026 de las 52 circunscripciones del Congreso con el par INE
 2025/2025, su decisión, los inventarios insulares 2025 y la equivalencia seccionado INE 2026 → 2025."""
@@ -67,7 +68,7 @@ class Contratos2026(unittest.TestCase):
         self.assertIs(d["generation_authorized_by_this_decision"], False)
         self.assertIn("D-65", d["approval_basis"])
         self.assertIn("D-80", d["approval_basis"])
-        self.assertEqual(d["status"], "OWNER_DECISION_RELAYED_PENDING_PLAN_RECORD")  # D-80 aún no está en el plan
+        self.assertEqual(d["status"], "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY")  # T-586: D-231 y D-236 en el plan 1.0.88
 
     def test_inventario_insular_2025(self):
         p = json.loads((ROOT / "configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"]

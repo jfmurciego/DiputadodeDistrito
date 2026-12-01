@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import yaml
-from herramientas.resolver_eleccion_vigente import resolve, resolve_for_preparation
+from herramientas.resolver_eleccion_vigente import resolve, resolve_for_preparation, errores_ruta_03, datos_oficiales_pendientes
 from herramientas.preparar_fuente_electoral import prepare
 from herramientas.adaptador_eleccionesdb import ELECTIONS
 from herramientas.catalogo_territorios import load_pilot_territories  # noqa: E402
@@ -77,24 +77,32 @@ class TestRegistroElectoralComun(unittest.TestCase):
             (ROOT/"configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8")
         )["contracts"]
         self.assertIn("adapter=infoelectoral_mesas",workflow)
-        unresolved=[]
+        filas=[]
         for registry_id,entry in self.registry["territories"].items():
             row=resolve_for_preparation(entry["name"],root_dir=ROOT,edition="2025")
-            mode=row["resolution_mode"]
-            election_id=entry["election_id"]
-            routed=(
-                election_id in ELECTIONS
-                or mode in {"governed_override","auto_discovered_declaration","materialized_election_contract"}
-                or election_id in minsait_contracts
-                or election_id in infoelectoral_contracts
-            )
-            if not routed:
-                unresolved.append((registry_id,election_id,mode))
-        self.assertEqual(unresolved,[])
+            self.assertEqual(bool(row.get("datos_oficiales_pendientes")),datos_oficiales_pendientes(entry),registry_id)
+            filas.append((registry_id,entry["election_id"],row["resolution_mode"],datos_oficiales_pendientes(entry)))
+        # Un contrato de ensayo (rehearsal, datos de 2023 reetiquetados) no es una ruta a resultados oficiales.
+        contratos=set(ELECTIONS)|{e for e,c in minsait_contracts.items() if not (c or {}).get("rehearsal")}|set(infoelectoral_contracts)
+        # T-594: toda elección con datos tiene ruta; sin ruta solo pasa marcada como pendiente; marca y ruta a la vez fallan.
+        self.assertEqual(errores_ruta_03(filas,contratos),[])
+        pendientes=sorted(r for r,e,m,p in filas if p)
+        self.assertEqual(pendientes,[f"nac{i:02d}" for i in range(1,53)])
+        self.assertTrue(all(e.endswith("_2026-11-29") for r,e,m,p in filas if p))
         self.assertIn("andalucia_parlamento_2026",minsait_contracts)
         self.assertIn("extremadura_asamblea_2025-12-21",minsait_contracts)
         self.assertIn("congreso_huesca_2023-07-23",infoelectoral_contracts)
 
+    def test_marca_pendiente_y_contrato_a_la_vez_falla(self):  # T-594
+        filas=[("nac22","congreso_huesca_2023-07-23","registered_identity_pending_source",True)]
+        self.assertEqual(errores_ruta_03(filas,{"congreso_huesca_2023-07-23"}),
+                         [("nac22","congreso_huesca_2023-07-23","MARCA_PENDIENTE_CON_CONTRATO")])
+        filas=[("aut11","extremadura_asamblea_2025-12-21","governed_override",True)]
+        self.assertEqual(errores_ruta_03(filas,set()),[("aut11","extremadura_asamblea_2025-12-21","MARCA_PENDIENTE_CON_CONTRATO")])
+    def test_eleccion_sin_ruta_y_sin_marca_falla(self):  # T-594
+        filas=[("nac42","congreso_soria_2026-11-29","registered_identity_pending_source",False)]
+        self.assertEqual(errores_ruta_03(filas,set()),[("nac42","congreso_soria_2026-11-29","SIN_RUTA_A_LA_03_Y_SIN_MARCA")])
+        self.assertEqual(errores_ruta_03([("nac42","congreso_soria_2026-11-29","registered_identity_pending_source",True)],set()),[])
     def test_identified_election_without_source_reaches_acquisition_and_blocks(self):
         row=resolve_for_preparation("Andalucía",root_dir=ROOT,edition="2025")
         self.assertEqual(row["resolution_mode"],"registered_identity_pending_source")

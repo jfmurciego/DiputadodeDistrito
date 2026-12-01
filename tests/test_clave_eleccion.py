@@ -1,6 +1,7 @@
 """Clave de elección: INE ↔ matrícula, expansión elección → territorios y simulación en seco (T-03)."""
 from pathlib import Path
 import copy
+import re
 import unittest
 
 import yaml
@@ -18,9 +19,15 @@ def _options(workflow: str, field: str) -> list[str]:
 
 
 class ClaveEleccion(unittest.TestCase):
+    """T-594: las claves de 2023 se comprueban sobre el registro de 2023 congelado (tests/fixtures/t568_2023); la vigente
+    de 2026, sobre el registro vivo (ClaveEleccionVigente2026)."""
+
     @classmethod
     def setUpClass(cls):
-        cls.units = ce.load_units(ROOT)
+        import tempfile
+        from tests.test_t568_vigente_2026 import raiz_2023
+        with tempfile.TemporaryDirectory() as td:
+            cls.units = ce.load_units(raiz_2023(Path(td)))
 
     def test_registro_sin_colisiones(self):
         self.assertEqual(ce.validate(self.units), [])
@@ -91,17 +98,30 @@ class ClaveEleccion(unittest.TestCase):
             ce.expand("ES-NAC-20230723", self.units, ["Aragón"])
 
     def test_simulacion_en_seco_del_00_por_eleccion(self):
-        p = ce.plan("ES-NAC-20230723", "completa", self.units, inputs={"execution_mode": "Reutilizar progreso existente"})
-        self.assertEqual((p["election"], p["count"]), ("ES-NAC-20230723", 52))
-        names = set(_options("ejecucion-completa-proyecto.yml", "territory_id"))
-        for d in p["dispatches"]:
-            self.assertEqual(d["workflow"], "ejecucion-completa-proyecto.yml")
-            self.assertIn(d["inputs"]["territory_id"], names)
-            self.assertEqual(d["inputs"]["lanzado_por_eleccion"], "true")
-            self.assertIn(d["inputs"]["data_edition"], _options("ejecucion-completa-proyecto.yml", "data_edition"))
+        # T-591a-3a: la 00 por territorio pasa a UNA «P00 Campaña» con los 52 códigos (D-130), «Solo comprobar» y sin
+        # publicar; `inicio` y `modo` se pueden pedir y deben ser opciones del botón. (Antes: 52 dispatches de la 00 con
+        # `lanzado_por_eleccion=true` y `data_edition` de su selector.)
+        p = ce.plan("ES-NAC-20230723", "completa", self.units, inputs={"inicio": "Reutilizar lo ya hecho"})
+        self.assertEqual((p["election"], p["count"], len(p["dispatches"])), ("ES-NAC-20230723", 52, 1))
+        d = p["dispatches"][0]
+        self.assertEqual(d["workflow"], "p00-campana.yml")
+        codigos = [c.strip() for c in d["inputs"]["territorios"].split(",")]
+        self.assertEqual(len(codigos), 52)
+        self.assertTrue(all(re.fullmatch(r"nac\d{2}", c) for c in codigos), codigos)
+        for campo in ("eleccion", "inicio", "modo", "publicar"):
+            self.assertIn(d["inputs"][campo], _options("p00-campana.yml", campo), campo)
+        self.assertEqual((d["inputs"]["modo"], d["inputs"]["publicar"]), ("Solo comprobar", "no"))
+        self.assertNotIn("lanzado_por_eleccion", d["inputs"])
 
     def test_todos_los_territorios_son_lanzables_en_cada_fase(self):
         for phase, (workflow, field, _fixed) in ce.PHASES.items():
+            if workflow == "p00-campana.yml":  # T-591a-3a: códigos canónicos en `territorios` (sin selector)
+                self.assertEqual(_options(workflow, "eleccion")[0], "legislatura vigente")
+                for u in self.units:
+                    if u["variant"] == "congreso_350":
+                        continue
+                    self.assertRegex(u["territory_id"], r"^(nac|aut)\d{2}$", phase)
+                continue
             if workflow == "p10-fuentes.yml":  # T-375: códigos canónicos (no selector por nombre)
                 # T-449: la 3.ª opción (espejo de fuente oficial) no lanza fases por territorio; T-462: tampoco las dos de imágenes de distritos
                 self.assertEqual(_options(workflow, "tipo"), ["P11 territoriales", "P12 electorales", "Espejo de fuente oficial",
@@ -115,17 +135,27 @@ class ClaveEleccion(unittest.TestCase):
             for u in self.units:
                 self.assertIn(u["dispatch_name"], options, f"{phase}: {u['dispatch_name']}")
 
-    def test_workflow_de_activacion_por_eleccion(self):
-        data = yaml.safe_load((WF / "activacion-por-eleccion.yml").read_text(encoding="utf-8"))
-        inputs = data.get(True, data.get("on"))["workflow_dispatch"]["inputs"]
-        self.assertEqual(inputs["fase"]["options"], ["plan", "activar", "electoral", "completa"])
-        self.assertEqual(inputs["fase"]["default"], "plan")
-        self.assertEqual(data["permissions"]["actions"], "write")
+    def test_workflow_de_activacion_por_eleccion_retirado(self):
+        self.assertFalse((WF / "activacion-por-eleccion.yml").exists())  # T-589: retirado (copia en legacy/workflows)
         full = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
         self.assertIn("(github.actor != 'github-actions[bot]' || inputs.lanzado_por_eleccion)", full)
         # El relanzamiento interno del 00 no pasa la entrada: el encadenado ocurre como mucho una vez.
         relaunch = full.split("encadenar_par_y_04:", 1)[1]
         self.assertNotIn("lanzado_por_eleccion]", relaunch)
+
+
+class ClaveEleccionVigente2026(unittest.TestCase):
+    """Registro vivo (T-594): la elección general del 29-11-2026 expande a las 52 provincias; la de 2023 ya no está registrada."""
+
+    def test_eleccion_2026_expande_a_52_y_2023_no_registrada(self):
+        units = ce.load_units(ROOT)
+        self.assertEqual(ce.validate(units), [])
+        rows = ce.expand("ES-NAC-20261129", units)
+        self.assertEqual(len(rows), 52)
+        self.assertEqual({r["election_date"] for r in rows}, {"2026-11-29"})
+        self.assertEqual(ce.canonical("ES-NAC-HU-20261129", units), "ES-NAC-22-20261129")
+        with self.assertRaises(ce.ClaveError):
+            ce.expand("ES-NAC-20230723", units)
 
 
 if __name__ == "__main__":

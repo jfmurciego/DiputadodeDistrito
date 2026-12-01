@@ -2,15 +2,17 @@
 # -*- coding: utf-8 -*-
 # PROYECTO: Diputado de Distrito
 # CLASE: herramienta auxiliar de publicación
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.1.0
 # NOMBRE DE VERSIÓN: V4 oficial en la raíz del sitio
-# FECHA: 2026-11-20
+# FECHA: 2026-12-01
 # ESTADO: candidato
 # CAMBIOS: T-428 (D-184): tras preparar_portada_v3.py, la portada de la V4 (y Comprender y Explorar) pasa a la raíz del sitio
 #   construido; /v4/ queda como redirecciones a la raíz; los recursos de la V1 (app.js, escenarios.js, styles.css) se mueven a /v1/
 #   porque la V4 usa esos nombres en la raíz. /v2/, /v3/, /docs/, /datos/ y /data/ no se tocan.
 # MOTIVO: la V4 es la versión oficial (propietario, 20-11) sin perder ninguna ruta pública ni los enlaces ya compartidos a /v4/.
-# ANTERIOR: ninguna (fichero nuevo)
+# CAMBIOS 1.1.0: T-604 (R3 de la lista de corte a Cloudflare): al terminar, el `mapa/datos.json` de la raíz debe llevar una dirección válida en `actual`
+#   (`comprobar_datos_json_sitio` de publicar_sitio_r2.py); vacío = DATOS_JSON_SITIO y P40 para antes de desplegar. Sin cambios en el workflow.
+# ANTERIOR: legacy/herramientas/preparar_portada_v4_v1.0.0_20261120.py (1.0.0; fichero nuevo en T-428)
 """Promociona la V4 (copiada en <sitio>/v4/) a la raíz del sitio, conservando /v1/, /v2/, /v3/ y los enlaces a /v4/.
 
 Uso: python herramientas/preparar_portada_v4.py --site /tmp/site-candidate
@@ -20,6 +22,8 @@ from __future__ import annotations
 import argparse
 import shutil
 from pathlib import Path
+
+from herramientas.publicar_sitio_r2 import comprobar_datos_json_sitio
 
 V1_RECURSOS = {"styles.css": 'href="styles.css"', "escenarios.js": 'src="escenarios.js"', "app.js": 'src="app.js"'}
 MARCA_V4 = "<title>Diputado de Distrito | Portada</title>"
@@ -88,6 +92,7 @@ def preparar_portada_v4(site: Path) -> None:
 
     if MARCA_V4 not in principal.read_text(encoding="utf-8"):
         raise ValueError("La raíz no es la portada de la V4")
+    comprobar_datos_json_sitio(site)  # T-604: `actual` de mapa/datos.json no puede ir vacío
 
 
 def main() -> None:

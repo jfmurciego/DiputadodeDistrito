@@ -20,58 +20,58 @@ territories:
   aut17: {codauto: '17', name: La Rioja, election_id: la_rioja_parlamento_2023, election_date: '2023-05-28', title: Parlamento de La Rioja 2023}
   aut18: {codauto: '18', name: Ceuta, election_id: ceuta_asamblea_local_2023, election_date: '2023-05-28', title: Asamblea de Ceuta — elecciones locales 2023}
   aut19: {codauto: '19', name: Melilla, election_id: melilla_asamblea_local_2023, election_date: '2023-05-28', title: Asamblea de Melilla — elecciones locales 2023}
-  nac01: {pilot_code: C01, name: Congreso Álava, election_id: congreso_alava_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Álava}
-  nac02: {pilot_code: C02, name: Congreso Albacete, election_id: congreso_albacete_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Albacete}
-  nac03: {pilot_code: C03, name: Congreso Alicante, election_id: congreso_alicante_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Alicante}
-  nac04: {pilot_code: C04, name: Congreso Almería, election_id: congreso_almeria_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Almería}
-  nac05: {pilot_code: C05, name: Congreso Ávila, election_id: congreso_avila_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Ávila}
-  nac06: {pilot_code: C06, name: Congreso Badajoz, election_id: congreso_badajoz_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Badajoz}
-  nac07: {pilot_code: C07, name: Congreso Baleares, election_id: congreso_baleares_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Baleares}
-  nac08: {pilot_code: C08, name: Congreso Barcelona, election_id: congreso_barcelona_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Barcelona}
-  nac09: {pilot_code: C09, name: Congreso Burgos, election_id: congreso_burgos_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Burgos}
-  nac10: {pilot_code: C10, name: Congreso Cáceres, election_id: congreso_caceres_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Cáceres}
-  nac11: {pilot_code: C11, name: Congreso Cádiz, election_id: congreso_cadiz_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Cádiz}
-  nac12: {pilot_code: C12, name: Congreso Castellón, election_id: congreso_castellon_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Castellón}
-  nac13: {pilot_code: C13, name: Congreso Ciudad Real, election_id: congreso_ciudad_real_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Ciudad Real}
-  nac14: {pilot_code: C14, name: Congreso Córdoba, election_id: congreso_cordoba_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Córdoba}
-  nac15: {pilot_code: C15, name: Congreso La Coruña, election_id: congreso_la_coruna_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — La Coruña}
-  nac16: {pilot_code: C16, name: Congreso Cuenca, election_id: congreso_cuenca_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Cuenca}
-  nac17: {pilot_code: C17, name: Congreso Gerona, election_id: congreso_gerona_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Gerona}
-  nac18: {pilot_code: C18, name: Congreso Granada, election_id: congreso_granada_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Granada}
-  nac19: {pilot_code: C19, name: Congreso Guadalajara, election_id: congreso_guadalajara_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Guadalajara}
-  nac20: {pilot_code: C20, name: Congreso Guipúzcoa, election_id: congreso_guipuzcoa_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Guipúzcoa}
-  nac21: {pilot_code: C21, name: Congreso Huelva, election_id: congreso_huelva_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Huelva}
-  nac22: {pilot_code: C22, name: Congreso Huesca, election_id: congreso_huesca_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — piloto Huesca}
-  nac23: {pilot_code: C23, name: Congreso Jaén, election_id: congreso_jaen_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Jaén}
-  nac24: {pilot_code: C24, name: Congreso León, election_id: congreso_leon_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — León}
-  nac25: {pilot_code: C25, name: Congreso Lérida, election_id: congreso_lerida_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Lérida}
-  nac26: {pilot_code: C26, name: Congreso La Rioja, election_id: congreso_la_rioja_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — La Rioja}
-  nac27: {pilot_code: C27, name: Congreso Lugo, election_id: congreso_lugo_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Lugo}
-  nac28: {pilot_code: C28, name: Congreso Madrid, election_id: congreso_madrid_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Madrid}
-  nac29: {pilot_code: C29, name: Congreso Málaga, election_id: congreso_malaga_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Málaga}
-  nac30: {pilot_code: C30, name: Congreso Murcia, election_id: congreso_murcia_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Murcia}
-  nac31: {pilot_code: C31, name: Congreso Navarra, election_id: congreso_navarra_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Navarra}
-  nac32: {pilot_code: C32, name: Congreso Orense, election_id: congreso_orense_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Orense}
-  nac33: {pilot_code: C33, name: Congreso Asturias, election_id: congreso_asturias_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Asturias}
-  nac34: {pilot_code: C34, name: Congreso Palencia, election_id: congreso_palencia_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Palencia}
-  nac35: {pilot_code: C35, name: Congreso Las Palmas, election_id: congreso_las_palmas_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Las Palmas}
-  nac36: {pilot_code: C36, name: Congreso Pontevedra, election_id: congreso_pontevedra_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Pontevedra}
-  nac37: {pilot_code: C37, name: Congreso Salamanca, election_id: congreso_salamanca_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Salamanca}
-  nac38: {pilot_code: C38, name: Congreso Santa Cruz de Tenerife, election_id: congreso_santa_cruz_de_tenerife_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Santa Cruz de Tenerife}
-  nac39: {pilot_code: C39, name: Congreso Cantabria, election_id: congreso_cantabria_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Cantabria}
-  nac40: {pilot_code: C40, name: Congreso Segovia, election_id: congreso_segovia_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Segovia}
-  nac41: {pilot_code: C41, name: Congreso Sevilla, election_id: congreso_sevilla_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Sevilla}
-  nac42: {pilot_code: C42, name: Congreso Soria, election_id: congreso_soria_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Soria}
-  nac43: {pilot_code: C43, name: Congreso Tarragona, election_id: congreso_tarragona_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Tarragona}
-  nac44: {pilot_code: C44, name: Congreso Teruel, election_id: congreso_teruel_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Teruel}
-  nac45: {pilot_code: C45, name: Congreso Toledo, election_id: congreso_toledo_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Toledo}
-  nac46: {pilot_code: C46, name: Congreso Valencia, election_id: congreso_valencia_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Valencia}
-  nac47: {pilot_code: C47, name: Congreso Valladolid, election_id: congreso_valladolid_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Valladolid}
-  nac48: {pilot_code: C48, name: Congreso Vizcaya, election_id: congreso_vizcaya_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Vizcaya}
-  nac49: {pilot_code: C49, name: Congreso Zamora, election_id: congreso_zamora_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Zamora}
-  nac50: {pilot_code: C50, name: Congreso Zaragoza, election_id: congreso_zaragoza_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Zaragoza}
-  nac51: {pilot_code: C51, name: Congreso Ceuta, election_id: congreso_ceuta_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Ceuta}
-  nac52: {pilot_code: C52, name: Congreso Melilla, election_id: congreso_melilla_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Melilla}
+  nac01: {pilot_code: C01, name: Congreso Álava, election_id: congreso_alava_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Álava, datos_oficiales: PENDIENTES}
+  nac02: {pilot_code: C02, name: Congreso Albacete, election_id: congreso_albacete_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Albacete, datos_oficiales: PENDIENTES}
+  nac03: {pilot_code: C03, name: Congreso Alicante, election_id: congreso_alicante_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Alicante, datos_oficiales: PENDIENTES}
+  nac04: {pilot_code: C04, name: Congreso Almería, election_id: congreso_almeria_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Almería, datos_oficiales: PENDIENTES}
+  nac05: {pilot_code: C05, name: Congreso Ávila, election_id: congreso_avila_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Ávila, datos_oficiales: PENDIENTES}
+  nac06: {pilot_code: C06, name: Congreso Badajoz, election_id: congreso_badajoz_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Badajoz, datos_oficiales: PENDIENTES}
+  nac07: {pilot_code: C07, name: Congreso Baleares, election_id: congreso_baleares_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Baleares, datos_oficiales: PENDIENTES}
+  nac08: {pilot_code: C08, name: Congreso Barcelona, election_id: congreso_barcelona_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Barcelona, datos_oficiales: PENDIENTES}
+  nac09: {pilot_code: C09, name: Congreso Burgos, election_id: congreso_burgos_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Burgos, datos_oficiales: PENDIENTES}
+  nac10: {pilot_code: C10, name: Congreso Cáceres, election_id: congreso_caceres_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Cáceres, datos_oficiales: PENDIENTES}
+  nac11: {pilot_code: C11, name: Congreso Cádiz, election_id: congreso_cadiz_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Cádiz, datos_oficiales: PENDIENTES}
+  nac12: {pilot_code: C12, name: Congreso Castellón, election_id: congreso_castellon_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Castellón, datos_oficiales: PENDIENTES}
+  nac13: {pilot_code: C13, name: Congreso Ciudad Real, election_id: congreso_ciudad_real_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Ciudad Real, datos_oficiales: PENDIENTES}
+  nac14: {pilot_code: C14, name: Congreso Córdoba, election_id: congreso_cordoba_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Córdoba, datos_oficiales: PENDIENTES}
+  nac15: {pilot_code: C15, name: Congreso La Coruña, election_id: congreso_la_coruna_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — La Coruña, datos_oficiales: PENDIENTES}
+  nac16: {pilot_code: C16, name: Congreso Cuenca, election_id: congreso_cuenca_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Cuenca, datos_oficiales: PENDIENTES}
+  nac17: {pilot_code: C17, name: Congreso Gerona, election_id: congreso_gerona_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Gerona, datos_oficiales: PENDIENTES}
+  nac18: {pilot_code: C18, name: Congreso Granada, election_id: congreso_granada_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Granada, datos_oficiales: PENDIENTES}
+  nac19: {pilot_code: C19, name: Congreso Guadalajara, election_id: congreso_guadalajara_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Guadalajara, datos_oficiales: PENDIENTES}
+  nac20: {pilot_code: C20, name: Congreso Guipúzcoa, election_id: congreso_guipuzcoa_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Guipúzcoa, datos_oficiales: PENDIENTES}
+  nac21: {pilot_code: C21, name: Congreso Huelva, election_id: congreso_huelva_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Huelva, datos_oficiales: PENDIENTES}
+  nac22: {pilot_code: C22, name: Congreso Huesca, election_id: congreso_huesca_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — piloto Huesca, datos_oficiales: PENDIENTES}
+  nac23: {pilot_code: C23, name: Congreso Jaén, election_id: congreso_jaen_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Jaén, datos_oficiales: PENDIENTES}
+  nac24: {pilot_code: C24, name: Congreso León, election_id: congreso_leon_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — León, datos_oficiales: PENDIENTES}
+  nac25: {pilot_code: C25, name: Congreso Lérida, election_id: congreso_lerida_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Lérida, datos_oficiales: PENDIENTES}
+  nac26: {pilot_code: C26, name: Congreso La Rioja, election_id: congreso_la_rioja_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — La Rioja, datos_oficiales: PENDIENTES}
+  nac27: {pilot_code: C27, name: Congreso Lugo, election_id: congreso_lugo_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Lugo, datos_oficiales: PENDIENTES}
+  nac28: {pilot_code: C28, name: Congreso Madrid, election_id: congreso_madrid_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Madrid, datos_oficiales: PENDIENTES}
+  nac29: {pilot_code: C29, name: Congreso Málaga, election_id: congreso_malaga_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Málaga, datos_oficiales: PENDIENTES}
+  nac30: {pilot_code: C30, name: Congreso Murcia, election_id: congreso_murcia_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Murcia, datos_oficiales: PENDIENTES}
+  nac31: {pilot_code: C31, name: Congreso Navarra, election_id: congreso_navarra_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Navarra, datos_oficiales: PENDIENTES}
+  nac32: {pilot_code: C32, name: Congreso Orense, election_id: congreso_orense_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Orense, datos_oficiales: PENDIENTES}
+  nac33: {pilot_code: C33, name: Congreso Asturias, election_id: congreso_asturias_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Asturias, datos_oficiales: PENDIENTES}
+  nac34: {pilot_code: C34, name: Congreso Palencia, election_id: congreso_palencia_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Palencia, datos_oficiales: PENDIENTES}
+  nac35: {pilot_code: C35, name: Congreso Las Palmas, election_id: congreso_las_palmas_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Las Palmas, datos_oficiales: PENDIENTES}
+  nac36: {pilot_code: C36, name: Congreso Pontevedra, election_id: congreso_pontevedra_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Pontevedra, datos_oficiales: PENDIENTES}
+  nac37: {pilot_code: C37, name: Congreso Salamanca, election_id: congreso_salamanca_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Salamanca, datos_oficiales: PENDIENTES}
+  nac38: {pilot_code: C38, name: Congreso Santa Cruz de Tenerife, election_id: congreso_santa_cruz_de_tenerife_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Santa Cruz de Tenerife, datos_oficiales: PENDIENTES}
+  nac39: {pilot_code: C39, name: Congreso Cantabria, election_id: congreso_cantabria_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Cantabria, datos_oficiales: PENDIENTES}
+  nac40: {pilot_code: C40, name: Congreso Segovia, election_id: congreso_segovia_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Segovia, datos_oficiales: PENDIENTES}
+  nac41: {pilot_code: C41, name: Congreso Sevilla, election_id: congreso_sevilla_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Sevilla, datos_oficiales: PENDIENTES}
+  nac42: {pilot_code: C42, name: Congreso Soria, election_id: congreso_soria_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Soria, datos_oficiales: PENDIENTES}
+  nac43: {pilot_code: C43, name: Congreso Tarragona, election_id: congreso_tarragona_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Tarragona, datos_oficiales: PENDIENTES}
+  nac44: {pilot_code: C44, name: Congreso Teruel, election_id: congreso_teruel_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Teruel, datos_oficiales: PENDIENTES}
+  nac45: {pilot_code: C45, name: Congreso Toledo, election_id: congreso_toledo_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Toledo, datos_oficiales: PENDIENTES}
+  nac46: {pilot_code: C46, name: Congreso Valencia, election_id: congreso_valencia_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Valencia, datos_oficiales: PENDIENTES}
+  nac47: {pilot_code: C47, name: Congreso Valladolid, election_id: congreso_valladolid_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Valladolid, datos_oficiales: PENDIENTES}
+  nac48: {pilot_code: C48, name: Congreso Vizcaya, election_id: congreso_vizcaya_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Vizcaya, datos_oficiales: PENDIENTES}
+  nac49: {pilot_code: C49, name: Congreso Zamora, election_id: congreso_zamora_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Zamora, datos_oficiales: PENDIENTES}
+  nac50: {pilot_code: C50, name: Congreso Zaragoza, election_id: congreso_zaragoza_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Zaragoza, datos_oficiales: PENDIENTES}
+  nac51: {pilot_code: C51, name: Congreso Ceuta, election_id: congreso_ceuta_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Ceuta, datos_oficiales: PENDIENTES}
+  nac52: {pilot_code: C52, name: Congreso Melilla, election_id: congreso_melilla_2026-11-29, election_date: '2026-11-29', title: Congreso de los Diputados 2026 — Melilla, datos_oficiales: PENDIENTES}
   congreso350_alava: {pilot_code: R01, name: Congreso 350 Álava, election_id: congreso350_alava_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Álava}
   congreso350_albacete: {pilot_code: R02, name: Congreso 350 Albacete, election_id: congreso350_albacete_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Albacete}
   congreso350_alicante: {pilot_code: R03, name: Congreso 350 Alicante, election_id: congreso350_alicante_2023-07-23, election_date: '2023-07-23', title: Congreso de los Diputados 2023 — Alicante}

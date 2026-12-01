@@ -3,16 +3,18 @@
 """Depósito de mapas de Deslinde en Zenodo por la API REST (T-388, D-146): solo mapas, sin código.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
 NOMBRE DE VERSIÓN: Depósito de mapas en Zenodo
-FECHA: 2026-11-20
+FECHA: 2026-11-30
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-434): `preparar --lote D --version V --salida S` elige SOLO los paquetes de los territorios del MAPAS.json
+CAMBIOS: 1.2.1 (T-590): el error ZENODO_CONCEPTO_NUEVO_NO_PERMITIDO ya no manda «marcar concepto_nuevo en el botón» (la casilla salió del formulario de P50): dice que el Operador consulte. Lógica idéntica.
+  1.2.0 (T-434): `preparar --lote D --version V --salida S` elige SOLO los paquetes de los territorios del MAPAS.json
   del lote (excluye cualquier otro `ddd-*`, p. ej. el código de `paquetes/deslinde` que la 1.1.0 del workflow metió en la
   Release mapas-v1.0.0), comprueba su sha256 contra el SHA256SUMS de la Release, escribe un SHA256SUMS solo con ellos y
   el LINAJE.json unido, cruzando territorio, versión y sha256 del M06 con el MAPAS.json.
 CAMBIOS 1.1.0: concepto nuevo solo si Zenodo rechaza EXACTAMENTE el cambio de tipo (campo upload_type) y solo con `--permitir-concepto-nuevo`; el resto de 400/422 falla cerrado con el borrador documentado; idempotencia por versión Y título; tiempo de espera ajustable. 1.0.0: fichero nuevo (T-388).
-ANTERIOR: legacy/herramientas/zenodo_deposito_v1.1.0_20261120.py
+ANTERIOR: legacy/herramientas/zenodo_deposito_v1.2.0_20261120.py
+ANTERIOR (1.1.0): legacy/herramientas/zenodo_deposito_v1.1.0_20261120.py
 QUÉ HACE: `preparar --lote D --version V --salida S`: del lote de una Release (paquetes, SHA256SUMS, MAPAS.json) deja en S
   solo los paquetes de los territorios de MAPAS.json, con su SHA256SUMS y LINAJE.json; fallo cerrado si falta o no cuadra algo.
   `linaje --dir D --salida F` une los LINAJE.json de los paquetes `ddd-*-v*.tar.gz` de D en un solo fichero.
@@ -295,7 +297,7 @@ def _borrador(c: Cliente, estado: dict, concepto_id: str | None, meta: dict, dec
                 raise  # cualquier otro error: falla cerrado, borrador documentado, sin serie nueva
             if not permitir_nuevo:
                 raise ErrorDeposito("ZENODO_CONCEPTO_NUEVO_NO_PERMITIDO: Zenodo no admite pasar la serie de software a dataset; crear un "
-                                    "concepto nuevo abre una serie de DOI nueva y exige marcar «concepto_nuevo» en el botón. "
+                                    "concepto nuevo abre una serie de DOI nueva y no está permitido desde el formulario: el Operador debe consultarlo. "
                                     f"Detalle: {str(e)[:200]}") from None
             declarar(f"aviso: Zenodo no admite el cambio de tipo en la serie ({str(e)[:200]}); concepto nuevo (permitido)")
             c.delete(dep["links"]["self"])  # si no se borra, se aborta: no se crea un segundo borrador

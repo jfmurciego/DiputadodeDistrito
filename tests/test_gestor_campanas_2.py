@@ -95,18 +95,29 @@ class Workflow(unittest.TestCase):
             return loader.construct_mapping(node)
 
         Estricto.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
-        yaml.load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"), Loader=Estricto)
+        # T-591a-2: el Gestor se retira; la regla vale para todos los workflows vivos (la P00 incluida).
+        for wf in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            with self.subTest(workflow=wf.name):
+                yaml.load(wf.read_text(encoding="utf-8"), Loader=Estricto)
 
 
 class Plan(unittest.TestCase):
     def test_plan_en_seco_muestra_entradas_y_cadena(self):
-        plan = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, ROOT)
+        # T-594: con la elección de 2023 (registro congelado), igual que antes; con la viva (2026, datos oficiales
+        # pendientes), el Gestor solo ofrece rehacer los mapas y sin publicar aunque se pida.
+        import tempfile
+        from tests.test_t568_vigente_2026 import raiz_2023
+        with tempfile.TemporaryDirectory() as td:
+            plan = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, raiz_2023(Path(td)))
         self.assertEqual([(r["territory_id"], r["accion"], r["publicar"]) for r in plan["territorios"]],
                          [("nac22", "desde_el_principio", True)])
         md = g.markdown(plan, True)
         self.assertIn("SOLO PLAN (no se lanza nada)", md)
         self.assertIn("5) Publicar: sí", md)
         json.dumps(plan)  # el plan viaja como JSON al paso de lanzamiento
+        vivo = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, ROOT)
+        self.assertEqual([(r["territory_id"], r["accion"], r["publicar"]) for r in vivo["territorios"]],
+                         [("nac22", "solo_mapas", False)])
 
 
 class CampanaCompleta(unittest.TestCase):
@@ -147,12 +158,14 @@ class CampanaCompleta(unittest.TestCase):
                 g.resolve({**self.C, **kw}, ROOT)
 
     def test_workflow_matriz_con_clave_y_tope_de_256(self):
-        wf = yaml.safe_load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"))
+        # T-591a-2: el histórico pasa del Gestor a «P00 Campaña» (p00-campana.yml, T-591a-1).
+        wf = yaml.safe_load((ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8"))
         for job in ("historico_prueba", "historico", "historico_2"):
             self.assertIn("matrix.clave", json.dumps(wf["jobs"][job]["steps"]), job)
-        plan_step = json.dumps(wf["jobs"]["legislatura"]["steps"], ensure_ascii=False)
+        plan_step = json.dumps(wf["jobs"]["historico_plan"]["steps"], ensure_ascii=False)
         self.assertIn("0:250", plan_step)  # tope de 256 por matriz
-        self.assertIn("historico_autonomico.py ejecutar", json.dumps(wf["jobs"]["historico_prueba"]["steps"]))
+        self.assertIn("250:", plan_step)
+        # «historico_autonomico.py ejecutar» (campaña completa del Gestor): función retirada, sin uso en 30 días (T-591a-2).
 
 
 class PlanSoloConPyYAML(unittest.TestCase):

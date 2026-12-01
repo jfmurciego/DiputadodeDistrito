@@ -45,7 +45,6 @@ class ReferenciasPorNombre(unittest.TestCase):
         esperadas = sorted([
             ("p40-publicacion.yml", NOMBRE_05),
             ("p90-automatico.yml", "P00 Campaña"),  # forense, D-61/D-78 (T-366)
-            ("auto-merge.yml", "P90 Automático"),  # fusión: workflow_run de P90 (T-366)
         ])
         self.assertEqual(sorted(encontradas), esperadas, "referencia por nombre nueva o perdida: revisa y actualiza la lista")
 
@@ -78,7 +77,12 @@ class Equivalencias(unittest.TestCase):
 
     def test_flujos_de_la_tabla_existen_en_disco(self):
         nombres = _nombres()
+        retirados = {"activacion-por-eleccion.yml",  # T-589: retirado; la tabla del corte lo conserva como historia
+                     "gestor-campanas.yml"}  # T-591a-2: ídem
         for fich, _, _, nombre_v5 in gen.FLUJOS:
+            if fich in retirados:
+                self.assertNotIn(fich, nombres)
+                continue
             self.assertEqual(nombres.get(fich), nombre_v5, fich)
 
     def test_nombres_visibles_unicos_y_con_codigo_v5(self):
@@ -92,7 +96,7 @@ class Equivalencias(unittest.TestCase):
         for fich, _, flujo, nombre_v5 in gen.FLUJOS:
             self.assertTrue(nombre_v5.lstrip("_").startswith(flujo.split(" ")[0]), fich)
         self.assertEqual(nombres["p70-archivo.yml"], "P70 Archivo")  # T-368
-        self.assertEqual(nombres["p90-automatico.yml"], "P90 Automático")  # T-366
+        self.assertEqual(nombres["p90-automatico.yml"], "PAUT Automáticos")  # T-366, T-596 (D-239)
         internos = [n for f, n in nombres.items() if f.startswith("_reutilizable-")]
         self.assertTrue(internos and all(re.match(r"^Interno · P\d0 ", n) for n in internos), internos)
 

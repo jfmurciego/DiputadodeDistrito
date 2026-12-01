@@ -17,6 +17,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 import yaml
+from tests import _t598a  # T-598a
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
@@ -70,7 +71,7 @@ class Inventario(unittest.TestCase):
 
 
 def carga(p):
-    d = yaml.safe_load(p.read_text(encoding="utf-8"))
+    d = _t598a.deshacer_auto(yaml.safe_load(p.read_text(encoding="utf-8")))
     if p == WF:  # T-379 PR 2a: el workflow vigente, sin el entorno `registro` (su equivalencia: test_t379_2a_entorno_registro)
         from tests._t379_2a import deshacer as sin_2a
         d = sin_2a("p70-archivo", d)

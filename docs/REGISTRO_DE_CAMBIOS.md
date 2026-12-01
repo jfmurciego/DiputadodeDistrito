@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.731
-Fecha: 2026-11-30
-Alcance: T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales
+Versión: 1.0.760
+Fecha: 2026-12-01
+Alcance: T-612 — La preparación deja de escribir el catálogo territorial maestro y el 56 ya no tapa un registro fallido
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.730_registro_20261130.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t612-catalogo-maestro.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.759_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,35 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.730_registro_20261130.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.760 · [2026-12-01 — T-612 — La preparación deja de escribir el catálogo territorial maestro y el 56 ya no tapa un registro fallido](registro/2026-12-01_t612-catalogo-maestro.md)
+- 1.0.759 · [2026-12-01 — T-617 — Plan 1.0.94: D-246 y decisiones de alcance del 01-12](registro/2026-12-01_planificador-plan-d246.md)
+- 1.0.758 · [2026-12-01 — T-616 — Traspaso del Planificador al entorno con rol](registro/2026-12-01_planificador-traspaso.md)
+- 1.0.757 · [2026-12-01 — T-591a-3b — Equivalentes en la P00 nueva de los tests de la 00 antigua](registro/2026-12-01_t591a-3b-tests-00.md)
+- 1.0.756 · [2026-12-01 — T-591a-3a — Herramientas de lanzamiento apuntan a la P00 nueva](registro/2026-12-01_t-591a-3a-herramientas.md)
+- 1.0.755 · [2026-12-01 — T-591a-2 — Retirada del Gestor de campañas](registro/2026-12-01_t-591a-2-retirar-gestor.md)
+- 1.0.754 · [2026-12-01 — T-611 — Plan 1.0.93: lista de Actions de destino y retirada de los _P90](registro/2026-12-01_planificador-plan-1-0-93.md)
+- 1.0.753 · [2026-12-01 — T-596 — PAUT Automáticos: retirar `auto-merge.yml` y `revisor-pr.yml` (PR 2 de 2)](registro/2026-12-01_t596-paut-pr2.md)
+- 1.0.752 · [2026-12-01 — T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025](registro/2026-12-01_t610-p10-r2-referencia-2025.md)
+- 1.0.751 · [2026-12-01 — T-609 — La P80 no valida un paquete de fuentes de otra referencia temporal](registro/2026-12-01_t609-p80-paquete-referencia.md)
+- 1.0.750 · [2026-12-01 — T-605 — «Busca tu distrito» encendido con la cita del INE (D-243)](registro/2026-12-01_t605-busca-distrito-encendido.md)
+- 1.0.749 · [2026-12-01 — T-591a-1 — Paridad histórica de «P00 Campaña» con el Gestor](registro/2026-12-01_t-591a-1-paridad-historica.md)
+- 1.0.748 · [2026-12-01 — T-608 — Scripts de los workflows ejecutados por ruta encuentran `herramientas`](registro/2026-12-01_t-608-p10-desde-r2-path.md)
+- 1.0.747 · [2026-12-01 — T-598a — P40, P50, P70 y P80 guardan su producto en R2 y dejan de usar artefactos de Actions](registro/2026-12-01_t598a-r2-p40-p50-p70-p80.md)
+- 1.0.746 · [2026-12-01 — T-604 — `mapa/datos.json` no puede quedar con `actual` vacío (R3 de la lista de corte a Cloudflare)](registro/2026-12-01_t604-datos-json-actual.md)
+- 1.0.745 · [2026-12-01 — D-243 — Ficha de la campaña «cierre de frentes»](registro/2026-12-01_claude-operador-cierre-frentes.md)
+- 1.0.744 · [2026-12-01 — T-607 — Plan 1.0.92: frentes en verde sin más preguntas](registro/2026-12-01_planificador-plan-1-0-92.md)
+- 1.0.743 · [2026-12-01 — T-606 — Estado por temas](registro/2026-12-01_planificador-estado-por-temas.md)
+- 1.0.742 · [2026-12-01 — T-600 — Un paquete de fuentes territoriales de 2023 no se reutiliza con la referencia de 2025](registro/2026-12-01_t600-paquete-fuentes-2025.md)
+- 1.0.741 · [2026-12-01 — T-596 — PAUT Automáticos: P90, fusión automática y revisor de PR en un solo workflow (PR 1 de 2)](registro/2026-12-01_t596-paut-automaticos.md)
+- 1.0.740 · [2026-12-01 — T-603 — Plan 1.0.91: workflows sin esperar a la regeneración y frente de la web](registro/2026-12-01_planificador-plan-1-0-91.md)
+- 1.0.739 · [2026-12-01 — T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario](registro/2026-12-01_claude-t-602-busca-distrito-decision.md)
+- 1.0.738 · [2026-12-01 — T-601 — Lista de corte a Cloudflare al día y ficha de preparación (D-241)](registro/2026-12-01_claude-operador-corte.md)
+- 1.0.737 · [2026-11-30 — T-590 — Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor](registro/2026-11-30_t590-limpieza-formularios.md)
+- 1.0.736 · [2026-12-01 — T-586 — Ficha de la regeneración 2.0.0, «solo los mapas» (D-236)](registro/2026-12-01_claude-operador-regeneracion.md)
+- 1.0.735 · [2026-11-30 — T-594 — Elección de 2026 con «datos oficiales pendientes» y las 52 provincias del Congreso con población y seccionado de 2025](registro/2026-11-30_t586-poblacion-2025-nacionales.md)
+- 1.0.734 · [2026-11-30 — T-583 — Reparto de la suite al día: tiempos por módulo desde el log de la nocturna](registro/2026-11-30_ci-t583-reparto.md)
+- 1.0.733 · [2026-11-30 — T-589 — Retirar el workflow «_P00 Campaña — Elección» (limpieza, PR 3)](registro/2026-11-30_t589-retirar-activacion-por-eleccion.md)
+- 1.0.732 · [2026-11-30 — T-597 — Plan 1.0.90: un workflow por número y PAUT](registro/2026-11-30_planificador-plan-1-0-90.md)
 - 1.0.731 · [2026-11-30 — T-593 — Diseño: registrar la elección de 2026 antes de sus datos oficiales](registro/2026-11-30_t593-diseno-eleccion-2026-pendiente.md)
 - 1.0.730 · [2026-11-30 — T-582 — Publicar con comprobación y vuelta atrás](registro/2026-11-30_t582-publicar-comprobacion-vuelta-atras.md)
 - 1.0.729 · [2026-11-30 — T-595 — Plan 1.0.89 y traspaso del Planificador](registro/2026-11-30_planificador-plan-1-0-89.md)
