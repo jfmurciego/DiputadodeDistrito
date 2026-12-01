@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Detecta que la evidencia que habilita la generación no es del año del producto que se va a generar.
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.0.0
+NOMBRE DE VERSIÓN: Años de la evidencia de generación
+FECHA: 2026-12-01
+ESTADO: candidato
+ANTERIOR: ninguna (fichero nuevo)
+MOTIVO: T-632 (b). La puerta de generación de P20 («Validar puerta efectiva antes de Formación inicial») acredita con
+  la `preparation_evidence` y la evidencia pre-M04 del catálogo de `main`. En campaña, P11 y la puerta 01 validan el
+  paquete de 2025, pero el catálogo de `main` sigue con la evidencia de 2023 hasta el cierre (nac43: run 43788811870,
+  2023/2023, paquete 39e68085…). La puerta pasa con una evidencia de otro año.
+QUÉ HACE: compara los años (población, seccionado) de la evidencia del catálogo con los de la declaración de fuentes
+  efectiva del territorio (la del catálogo o `territorios/<t>/config/fuentes_oficiales.yaml`). Si difieren, devuelve
+  GENERATION_EVIDENCE_YEAR_MISMATCH con los dos pares. En el workflow sale como `::warning::` y no bloquea.
+NO HACE: acreditar con la evidencia de 2025. Eso exige que la P20 de la cadena reciba la evidencia pre-M04 que produce
+  el job de acreditación en el ensayo (hoy no se le pasa `generation_preflight_artifact_name`) y que el plan pida esa
+  acreditación cuando los años no coinciden (T-632 b, acotado en docs/registro/2026-12-01_t632-p27-puerta-2025.md).
+SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 1 si hay desajuste.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from ddd_core.territorio_ids import mismo_territorio  # noqa: E402
+
+
+def _anios(d: dict[str, Any]) -> tuple[int | None, int | None]:
+    def num(v: Any) -> int | None:
+        return int(v) if v not in (None, "") else None
+    return num(d.get("population_year")), num(d.get("section_year"))
+
+
+def desajuste(root: Path, territory_id: str, edition: str) -> dict[str, Any] | None:
+    catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+    rows = [r for r in catalog.get("territories") or [] if mismo_territorio(str(r.get("territory_id") or ""), territory_id)]
+    if len(rows) != 1:
+        return None
+    state = ((rows[0].get("editions") or {}).get(str(edition)) or {})
+    evidencia = _anios(state.get("preparation_evidence") or {})
+    rel = state.get("territorial_source_declaration") or f"territorios/{territory_id}/config/fuentes_oficiales.yaml"
+    path = root / rel
+    if not path.is_file():
+        return None
+    territory = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territory") or {}
+    source_year = territory.get("source_year")
+    declarados = _anios({
+        "population_year": territory.get("population_year", source_year),
+        "section_year": territory.get("section_year", source_year),
+    })
+    if None in evidencia or None in declarados or evidencia == declarados:
+        return None
+    return {
+        "code": "GENERATION_EVIDENCE_YEAR_MISMATCH",
+        "territory_id": territory_id,
+        "edition": str(edition),
+        "evidence_years": list(evidencia),
+        "product_years": list(declarados),
+        "evidence_run_id": (state.get("preparation_evidence") or {}).get("run_id"),
+        "declaration": str(rel),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root-dir", default=".")
+    ap.add_argument("--territory-id", required=True)
+    ap.add_argument("--edition", required=True)
+    ap.add_argument("--estricto", action="store_true")
+    args = ap.parse_args(argv)
+    found = desajuste(Path(args.root_dir), args.territory_id, args.edition)
+    print(json.dumps(found or {"code": "OK"}, ensure_ascii=False))
+    if found:
+        print(f"::warning title=GENERATION_EVIDENCE_YEAR_MISMATCH::la puerta de generación acredita con evidencia "
+              f"{found['evidence_years']} (run {found['evidence_run_id']}) y el producto es {found['product_years']}")
+        return 1 if args.estricto else 0
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

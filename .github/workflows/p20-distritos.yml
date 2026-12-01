@@ -1,6 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.5
+# VERSIÓN: 1.0.6
+# CAMBIOS 1.0.6: T-632: (a) P27 («Restaurar estado M06») alinea el contrato con el paquete durable del estado M06
+#   (herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
+#   (b) La puerta de generación avisa (::warning::, no bloquea) si la evidencia del catálogo es de otro año que el producto
+#   (herramientas/anios_evidencia_generacion.py); acreditar con la de 2025 queda acotado en el registro de T-632.
+# MOTIVO 1.0.6: ensayo local de la cadena nac43 (T-629): P27 auditaba con el contrato de 2023 y la puerta acreditaba con
+#   la evidencia pre-M04 de 2023 (run 43788811870).
+# ANTERIOR (1.0.5): legacy/workflows/p20-distritos_v1.0.5_20261201.yml
 # CAMBIOS 1.0.5: T-629: «Instalar fuentes en sus rutas contractuales» corre en cada etapa (y P24 unidades internas al restaurar):
 #   herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
 #   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
@@ -468,6 +475,8 @@ jobs:
               raise SystemExit("GENERATION_CONTRACT_BLOCK: " + str(gate.get("reason") or gate))
           print(json.dumps(gate, ensure_ascii=False))
           PY
+          # T-632 (b): aviso (no bloquea) si la evidencia que habilita es de otro año que el producto.
+          python -m herramientas.anios_evidencia_generacion --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION"
 
       - id: source_package
         name: Resolver paquete territorial preparado
@@ -1986,6 +1995,13 @@ jobs:
           mkdir -p "$CACHE_DIR" "$RUNS_DIR"
           cp -a .ddd-state/in/cache/. "$CACHE_DIR/"
           cp -a .ddd-state/in/run/. "$RUNS_DIR/"
+          # T-632 (a): P27 audita con el mismo contrato que M01-M06 (alineado con el paquete durable del estado M06).
+          test -f .ddd-state/in/sources/manifest.json || { echo '::error::El estado M06 no trae el paquete durable de fuentes.'; exit 24; }
+          rm -rf .ddd-source-package && mkdir -p .ddd-source-package && cp -a .ddd-state/in/sources/. .ddd-source-package/
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - id: geometric
         name: Auditar componentes geométricos de M06
         continue-on-error: true
