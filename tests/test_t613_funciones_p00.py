@@ -1,7 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: test (T-613: funciones de la 00 antigua en P00 Campaña y su cadena)
-# VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: ninguna (fichero nuevo)
+# VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+# CAMBIOS 1.0.1: T-591a-3c (D-251): las comparaciones con la 00 y la Legislatura (en retirada) pasan a valores fijos.
+# ANTERIOR: legacy/tests/test_t613_funciones_p00_v1.0.0_20261201.py
 # MOTIVO: D-245 retira la 00 (`ejecucion-completa-proyecto.yml`) y la Legislatura (`preparacion-legislatura-vigente.yml`).
 #   Las cuatro funciones que el Planificador conserva y FROM_START_CONTRACT_BLOCK tienen sitio en p00-campana.yml o
 #   p00-cadena.yml; aquí, los equivalentes de las aserciones de la 00 que las fijaban (las de la 00 siguen en sus tests
@@ -29,6 +30,10 @@ def cargar(nombre):
 def paso(job, ident):
     return next(s for s in job["steps"] if s.get("id") == ident)
 
+
+# T-591a-3c: entradas con que la 00 (retirada) llamaba a P72; la P00 llama con las mismas.
+ENTRADAS_P72 = {"artifact_name", "artifact_sha256", "confirm_recovery", "data_edition", "expected_context_fingerprint",
+                "source_commit", "source_run_id", "territory_id"}
 
 class Base(unittest.TestCase):
     @classmethod
@@ -204,10 +209,11 @@ class ParLegislaturaP00(Base):
         self.assertIn("needs.par.outputs.pair_sha256", env["HUELLAS"])
 
     def test_mismo_registro_que_la_legislatura(self):
-        leg = cargar("preparacion-legislatura-vigente.yml")["jobs"]["registrar_par"]["steps"]
         par = self.j["par"]["steps"]
         verif = lambda pasos: next(s["run"] for s in pasos if s.get("name") == "Verificar artefactos efectivos completos")
-        self.assertEqual(verif(par), verif(leg))  # inventario paginado completo, identidad única, sin caducar, digest
+        # T-591a-3c: la Legislatura se retira; la igualdad con su paso pasa a las frases del paso (abajo).
+        for frase in ('[[ "$total" == "$received" ]]', "exit 63", "exit 64", '[[ "$digest" == "$expected" ]]'):
+            self.assertIn(frase, verif(par))
         self.assertEqual(verif(par).count("gh api --paginate --slurp"), 1)
         texto = "\n".join(s.get("run", "") for s in par)
         for frase in ("resolver_preparacion_legislatura.py", '.plans[0].electoral_action == "REUSE"',
@@ -255,9 +261,9 @@ class RecuperacionP00(Base):
             self.assertIn(f"inputs.inicio != '{REC}'", self.c[job]["if"], job)
 
     def test_detector_identico_al_de_la_00(self):
-        d00 = cargar("ejecucion-completa-proyecto.yml")["jobs"]["detectar_recuperacion_electoral"]
         rec = self.c["recuperacion"]
-        self.assertEqual(paso(rec, "detect")["run"], paso(d00, "detect")["run"])
+        # T-591a-3c: la 00 se retira; su paso «detect» (idéntico hasta hoy) queda fijado por sus frases.
+        self.assertIn("Resolver y acreditar candidato huérfano", [p.get("name") for p in rec["steps"]])
         self.assertEqual(paso(rec, "detect")["run"].count("gh api --paginate --slurp"), 2)
         self.assertIn("detectar_producto_electoral_huerfano resolve", paso(rec, "detect")["run"])
         self.assertNotIn("environment", rec)  # solo lee: la app de registro solo en cierre_main (3b)
@@ -267,10 +273,9 @@ class RecuperacionP00(Base):
         self.assertIn("RECUPERACION_UN_TERRITORIO", paso(rec, "ctx")["run"])
 
     def test_p72_con_las_mismas_entradas_que_la_00(self):
-        d00 = cargar("ejecucion-completa-proyecto.yml")["jobs"]["recuperar_electoral"]
         r = self.c["recuperar"]
-        self.assertEqual(r["uses"], d00["uses"])
-        self.assertEqual(set(r["with"]), set(d00["with"]))
+        self.assertEqual(r["uses"], "./.github/workflows/p70-archivo.yml")  # T-591a-3c: antes, igual que la 00
+        self.assertEqual(set(r["with"]), ENTRADAS_P72)
         self.assertIs(r["with"]["confirm_recovery"], True)
         self.assertIn("needs.recuperacion.outputs.recover == 'true'", r["if"])
         self.assertEqual(r["permissions"], {"contents": "write", "actions": "read"})
