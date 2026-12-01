@@ -3,11 +3,16 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
-FECHA: 2026-11-19
+FECHA: 2026-12-01
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/campana_estado_v1.1.0_20261119.py
+CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territoriales registrado de cada territorio con el
+  mismo preflight que usa P10. Si es de otra referencia temporal (2023 frente a 2025), ámbar PAQUETE_FUENTES_OTRA_REFERENCIA:
+  P10 lo prepara de nuevo. Si el preflight lo ofreciera para reutilizar con años distintos de los del paquete, rojo
+  PAQUETE_FUENTES_REFERENCIA_INCOHERENTE: «Solo comprobar» se para (antes salía en verde, run 46592720001).
+ANTERIOR (1.2.0): legacy/herramientas/campana_estado_v1.2.0_20261201.py
+ANTERIOR (1.1.0): legacy/herramientas/campana_estado_v1.1.0_20261119.py
 CAMBIOS 1.2.0 (T-379 PR 3b, D-147 y diseño §6): el plan del cierre admite `configuracion/catalogo_preparacion.yaml`, la
   ÚNICA ruta fuera de RUTAS_ROBOT (el cierre la escribe y su commit lanza la CI completa de main); la 1.0.x la rechazaba,
   al revés de D-147. Cualquier otra ruta fuera de RUTAS_ROBOT sigue siendo CIERRE_RUTA_NO_ROBOT.
@@ -71,9 +76,9 @@ ENSAYO_P12 = "ensayo 2026-11-29"  # única opción de ensayo de preparacion-resu
 GRUPOS = {"todos": None, "congreso": "NAC", "autonómicas": "AUT", "autonomicas": "AUT"}
 
 # Semáforo (§3). Causas de los hechos que aporta la comprobación previa del workflow (PR 3) y las que resuelve esta herramienta.
-AMBAR = {"PAQUETE_FUENTES_CADUCADO", "CHECKPOINT_INCOMPATIBLE"}
+AMBAR = {"PAQUETE_FUENTES_CADUCADO", "CHECKPOINT_INCOMPATIBLE", "PAQUETE_FUENTES_OTRA_REFERENCIA"}
 ROJO = {"FUENTE_SIN_ESPEJO", "BLOQUEADA_SIN_DATO", "SIN_ELECCION", "ELECCION_NO_SOPORTADA", "CODIGO_INEXISTENTE",
-        "CONGRESO_350", "ENSAYO_SIN_CONTRATO"}
+        "CONGRESO_350", "ENSAYO_SIN_CONTRATO", "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"}
 # Causas acreditadas en `main` (código → (transitoria, salida, cita)). Transitoria = se puede re-ejecutar en la misma
 # ejecución (§4); el resto, no. Una causa fuera de la tabla es NO transitoria (fallo cerrado).
 CAUSAS = {
@@ -289,6 +294,23 @@ def _causa_territorio(codigo: str, el: dict, root: Path) -> tuple[str | None, di
     return None, {"election_id": eid, "election_date": str(universo["election_date"])}
 
 
+def causa_paquete_territorial(codigo: str, root: Path, edicion: str = "2025") -> str | None:
+    """T-600: causa del paquete de fuentes territoriales registrado, con el mismo preflight que usa P10 (o None)."""
+    from herramientas.preflight_preparacion_fuente import _package_years, _state, preflight
+    try:
+        pf = preflight(root, "territorial", codigo, edicion)
+    except (ValueError, SystemExit, OSError):
+        return None  # sin registro legible no hay paquete que reutilizar: P10 lo prepara (y para con su propio error)
+    if pf.get("rejected_reason") == "REFERENCIA_TEMPORAL_DISTINTA":
+        return "PAQUETE_FUENTES_OTRA_REFERENCIA"
+    if pf.get("registered"):
+        evidencia = (_state(root.resolve(), codigo, edicion)[2] or {}).get("preparation_evidence") or {}
+        anios = _package_years(root.resolve(), evidencia)
+        if anios[0] is not None and anios != (pf.get("population_year"), pf.get("section_year")):
+            return "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE"
+    return None
+
+
 def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publicar: bool = False,
               root: Path = ROOT) -> dict:
     """Semáforo de la comprobación previa (§2, §3). Un rojo es por territorio; solo es global la entrada inválida."""
@@ -303,6 +325,10 @@ def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publi
     for c in codigos:
         causa, datos = _causa_territorio(c, el, root)
         causas = [causa] if causa else []
+        if not causa and not el["ensayo"]:
+            paquete = causa_paquete_territorial(c, root)  # T-600
+            if paquete:
+                causas.append(paquete)
         for h in por_terr.get(c) or []:
             if h not in AMBAR | ROJO:
                 raise EstadoError(f"causa desconocida en los hechos de {c}: {h!r}")

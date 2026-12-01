@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-# VERSIÓN: 1.1.0
-# NOMBRE DE VERSIÓN: evidencia de otra elección = no reutilizable (T-568)
-# FECHA: 2026-11-29
+# VERSIÓN: 1.2.0
+# NOMBRE DE VERSIÓN: paquete territorial de otra referencia temporal = no reutilizable (T-600)
+# FECHA: 2026-12-01
+# CAMBIOS 1.2.0 (T-600, D-236): los años de un paquete territorial registrado son los suyos (preparation_evidence del catálogo
+#   o, si faltan, su recibo), no los de la declaración vigente. Si no coinciden con los que pide la declaración (2023 frente a
+#   2025 en las 52 provincias del Congreso), registered=false y rejected_reason=REFERENCIA_TEMPORAL_DISTINTA, con los años del
+#   paquete y los pedidos: P10 lo prepara de nuevo en vez de bajarlo y abortar (run 46592953095, Tarragona, exit 2).
+# MOTIVO: la declaración ya decía 2025 y el preflight anunciaba 2025 para un paquete de 2023.
+# ANTERIOR (1.1.0): legacy/herramientas/preflight_preparacion_fuente_v1.1.0_20261201.py
 # CAMBIOS 1.1.0 (T-568, D-225 opción A): si la evidencia electoral es de otra elección que la del registro (p. ej. 2023 con el
 #   registro en 2026-11-29), registered=false y rejected_reason=ELECCION_DISTINTA (se prepara de nuevo) en vez de abortar con rc=2.
 #   Un election_id vacío sigue abortando; la procedencia histórica (ddd-election-source-provenance) no cambia.
@@ -93,6 +99,22 @@ def _artifact_fields(data: dict, *, expected_prefix: str | tuple[str, ...], labe
     return run_id, artifact_name, artifact_sha256
 
 
+def _package_years(root: Path, evidence: dict) -> tuple[int | None, int | None]:
+    """Años del paquete territorial registrado: los de preparation_evidence o, si faltan, los de su recibo.
+    (None, None) si ninguno los acredita (registros antiguos): entonces mandan los de la declaración, como antes."""
+    pop, sec = evidence.get("population_year"), evidence.get("section_year")
+    if pop in (None, "") or sec in (None, ""):
+        rel = str(evidence.get("receipt_path") or "")
+        path = ruta_existente(root, rel) if rel else None
+        if path is None or not path.is_file():
+            return None, None
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+        pop, sec = receipt.get("population_year"), receipt.get("section_year")
+        if pop in (None, "") or sec in (None, ""):
+            return None, None
+    return int(pop), int(sec)
+
+
 def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
     root = root.resolve()
     tid, name, state = _state(root, territory, edition)
@@ -146,6 +168,18 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             legacy_year = int(territory.get("source_year", territory.get("edition", edition)))
             population_year = int(territory.get("population_year", legacy_year))
             section_year = int(territory.get("section_year", legacy_year))
+        pkg_population, pkg_section = _package_years(root, evidence)
+        if pkg_population is not None and (pkg_population, pkg_section) != (population_year, section_year):
+            # T-600: el paquete registrado es de otra referencia temporal: no se reutiliza, se prepara de nuevo.
+            common.update(
+                rejected_reason="REFERENCIA_TEMPORAL_DISTINTA",
+                rejected_artifact_name=artifact_name,
+                package_population_year=pkg_population,
+                package_section_year=pkg_section,
+                population_year=population_year,
+                section_year=section_year,
+            )
+            return common
         common.update(
             registered=True,
             run_id=run_id,
