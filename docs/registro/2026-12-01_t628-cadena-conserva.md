@@ -12,8 +12,9 @@
     - valida las claves de R2 y la CLI `aws`;
     - llama a `almacen_m06_r2 conservar` con los nombres que certifica la puerta 02, con el namespace de la cadena.
 
-    No entra en ningún cierre ni cambia otro job: si falla, la cadena queda en rojo, como en la 00, sin apartar el
-    territorio.
+    Va en serie (§3, `test_t379_3_p00_yaml.test_serie`): `cerrar_p20` lo espera, pero no entra en sus resultados ni
+    en OBLIGATORIOS. Si falla, la cadena queda en rojo, como en la 00, sin apartar el territorio. Los secretos de R2 van
+    en el `env` de cada paso, no en el del job (regla de la cadena).
   - `herramientas/almacen_m06_r2.py` 1.2.1: `conservar` busca cada artefacto por nombre (`?name=`). Antes miraba la
     primera página de 100, y en la P00 todas las cadenas de la matriz comparten run.
 - **Poda (T-585):** con la copia de `p00-cadena` 1.4.0, `legacy/workflows/` pasaba a 226 ficheros (límite 225). Se
@@ -25,6 +26,8 @@
     una clave vacía y nombres iguales a los de la puerta. Con control negativo sin el job.
   - `ConservarEnUnRunDeCampana`: con 150 artefactos en el run encuentra los suyos. Falla con la 1.2.0 y pasa con la
     1.2.1.
+  - `tests/_t628.py` deshace el cambio en la equivalencia congelada de `test_t379_3c_manifiesto`. La lista de jobs
+    de `P00NuevaTests` incluye `conservar` (`test_ejecucion_completa` 1.0.11).
   - Plan en seco de nac43 (pasos reales del job con `aws` y `python` simulados), en la PR.
   - Suite completa comparada por nombre con `origin/main`, en la PR. Guardián, `GovernanceHeaders` y
     `test_t220_renombrado`, en verde.

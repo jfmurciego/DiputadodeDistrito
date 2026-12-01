@@ -127,6 +127,15 @@ class CierreConservaP00Tests(CierreConservaTests):
     PUERTA_ESTADO = "format('ddd-state-{0}-M06-{1}', github.run_id, needs.plan.outputs.ns)"
     PUERTA_AUDITORIA = "format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns)"
 
+    def test_entorno_publicacion_y_permisos_minimos(self):  # en la cadena, los secretos de R2 van en cada paso
+        job = self._job()
+        self.assertEqual("publicacion", job["environment"])
+        self.assertEqual({"contents": "read", "actions": "read"}, job["permissions"])
+        self.assertNotIn("env", job)
+        for paso in [p for p in job["steps"] if "run" in p]:
+            for var in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET"):
+                self.assertIn(var, paso["env"], paso["name"])
+
     def test_control_negativo_sin_el_job_falla(self):
         import copy
         jobs = copy.deepcopy(self.jobs)
