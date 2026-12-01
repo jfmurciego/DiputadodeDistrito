@@ -8,7 +8,8 @@
 #   D-252 (tres huecos de la 00 antigua): (b) P12 ya admitía el hueco de fuente, pero una fuente electoral no apta
 #   (SKIPPED_ELECTORAL_SOURCE_INVALID) deja el mapa sano y la parte electoral pendiente
 #   (TERRITORIAL_READY_ELECTORAL_PENDING) y ya no aparta el territorio en la puerta 03; (c) par incompatible: si el par acredita otro paquete
-#   territorial que el que usa la cadena (digest de la puerta 01), el job `par` no lo materializa y el territorio queda
+#   territorial que el que usa la cadena (identidad material: `territorial_identity_sha256` o `package_sha256` del
+#   recibo de P11 del paquete de la puerta 01, nunca el digest del ZIP), el job `par` no lo materializa y el territorio queda
 #   igual (TERRITORIAL_READY_PAIR_INCOMPATIBLE); «Cerrar P10» publica `electoral_pendiente`, que salta puerta 03, P30 y
 #   puerta 04 y cierra P30 por `cerrar_territorial` con la huella `electoral`; (d) P30 recibe el digest de la puerta 02
 #   (`territorial_product_artifact_digest`, T-573: lee la copia durable de R2 si el artefacto caducó).
@@ -265,23 +266,40 @@ jobs:
         name: Compatibilidad del par con el territorial de la cadena (T-591b)
         shell: bash
         env:
-          DIGEST_CADENA: ${{ needs.puerta_01.outputs.artifact_digest }}
+          TERRITORY_ID: ${{ needs.plan.outputs.territory_id }}
+          RUN_CADENA: ${{ needs.puerta_01.outputs.run_id }}
+          ARTEFACTO_CADENA: ${{ needs.puerta_01.outputs.artifact_name }}
         run: |
           set -euo pipefail
-          # Como la 00 (select_territorial_for_prepared_pair): el par no cambia la fuente de M04-M06. Si acredita otro
-          # paquete territorial que el de la puerta 01, la parte electoral queda pendiente y el mapa sigue sano.
-          cadena="${DIGEST_CADENA#sha256:}"
-          par="$(jq -r '.plans[0].territorial_candidate.artifact_sha256 // empty' .ddd-pair-plan.json)"
-          par="${par#sha256:}"
-          [[ "$cadena" =~ ^[0-9a-f]{64}$ && "$par" =~ ^[0-9a-f]{64}$ ]] || {
-            echo "::error::PAIR_SELECTION_BLOCK: identidad territorial ausente (cadena «$cadena», par «$par»)."; exit 67;
-          }
-          if [[ "$cadena" == "$par" ]]; then
-            echo "compatible=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::TERRITORIAL_READY_PAIR_INCOMPATIBLE: el par acredita $par y la cadena usa $cadena; electoral pendiente."
-            echo "compatible=false" >> "$GITHUB_OUTPUT"
-          fi
+          # Como la 00 (select_territorial_for_prepared_pair): el par no cambia la fuente de M04-M06 y se compara por
+          # identidad material, nunca por el digest del ZIP. La identidad de la cadena sale del recibo de P11 del paquete
+          # que validó la puerta 01; la del par, de su candidato territorial. Sin identidad comparable, falla cerrado.
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          run, nombre, tid = os.environ["RUN_CADENA"], os.environ["ARTEFACTO_CADENA"], os.environ["TERRITORY_ID"]
+          sin = lambda v: str(v or "").removeprefix("sha256:")
+          cand = ((json.loads(pathlib.Path(".ddd-pair-plan.json").read_text(encoding="utf-8")).get("plans") or [{}])[0]
+                  .get("territorial_candidate") or {})
+          propios = []
+          for r in pathlib.Path("territorios", tid, "evidencia", "fuentes_territoriales").glob("*/*/*/receipt.json"):
+              d = json.loads(r.read_text(encoding="utf-8"))
+              if d.get("kind") == "territorial_source" and str(d.get("run_id")) == run and d.get("artifact_name") == nombre:
+                  propios.append(d)
+          if len(propios) != 1:
+              print(f"::error::PAIR_SELECTION_BLOCK: {len(propios)} recibos de P11 para {nombre} (run {run})."); sys.exit(67)
+          rec = propios[0]
+          for campo in ("territorial_identity_sha256", "package_sha256"):
+              a, b = sin(rec.get(campo)), sin(cand.get(campo))
+              if len(a) == 64 and len(b) == 64:
+                  break
+          else:
+              print("::error::PAIR_SELECTION_BLOCK: identidad territorial ausente en la cadena o en el par."); sys.exit(67)
+          ok = a == b
+          if not ok:
+              print(f"::warning::TERRITORIAL_READY_PAIR_INCOMPATIBLE: el par acredita {campo} {b} y la cadena usa {a}; electoral pendiente.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"compatible={'true' if ok else 'false'}\n")
+          PY
       - name: Verificar artefactos efectivos completos
         if: ${{ steps.compat.outputs.compatible == 'true' }}
         shell: bash

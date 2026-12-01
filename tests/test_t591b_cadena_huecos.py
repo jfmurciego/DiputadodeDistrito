@@ -8,6 +8,7 @@
 Cada caso falla con la cadena 1.2.0 (copia en legacy) y pasa con la vigente. Los pasos de shell nuevos se ejecutan
 bajo `bash -eo pipefail`, como en GitHub.
 """
+import json
 import os
 import re
 import subprocess
@@ -21,6 +22,23 @@ ROOT = Path(__file__).resolve().parents[1]
 VIGENTE = ROOT / ".github" / "workflows" / "p00-cadena.yml"
 ANTERIOR = ROOT / "legacy" / "workflows" / "p00-cadena_v1.2.0_20261201.yml"
 D1, D2 = "a" * 64, "b" * 64
+ID1, ID2, Z1, Z2 = "1" * 64, "2" * 64, "c" * 64, "d" * 64  # identidades materiales y digests de ZIP
+
+
+def arbol_par(d_, ident_par, zip_par, ident_cadena, zip_cadena, campo="territorial_identity_sha256", recibo=True):
+    """Árbol mínimo: plan del par (candidato territorial) y recibo de P11 del paquete que validó la puerta 01."""
+    Path(d_, ".ddd-pair-plan.json").write_text(json.dumps(
+        {"plans": [{"territorial_candidate": {campo: ident_par, "artifact_sha256": "sha256:" + zip_par}}]}))
+    if recibo:
+        r = Path(d_, "territorios/aut11/evidencia/fuentes_territoriales/2025", ident_cadena, "900")
+        r.mkdir(parents=True)
+        (r / "receipt.json").write_text(json.dumps({"kind": "territorial_source", "run_id": 900, "artifact_name": "pkg",
+                                                    campo: ident_cadena, "artifact_sha256": zip_cadena}))
+
+
+def compat(j, d_):
+    return ejecutar(paso(j["par"], "compat")["run"], {"TERRITORY_ID": "aut11", "RUN_CADENA": "900",
+                                                     "ARTEFACTO_CADENA": "pkg", "DIGEST_CADENA": "sha256:" + Z1}, cwd=d_)
 
 
 def leer(ruta):
@@ -72,8 +90,8 @@ def hueco_c_cubierto(d):
     if s is None:
         return False
     with tempfile.TemporaryDirectory() as d_:
-        Path(d_, ".ddd-pair-plan.json").write_text('{"plans":[{"territorial_candidate":{"artifact_sha256":"sha256:%s"}}]}' % D2)
-        rc, out = ejecutar(s["run"], {"DIGEST_CADENA": "sha256:" + D1}, cwd=d_)
+        arbol_par(d_, ID2, Z1, ID1, Z1)  # mismo ZIP, otra identidad material
+        rc, out = compat(j, d_)
     if (rc, out) != (0, {"compatible": "false"}):
         return False
     rc, out = ejecutar(paso(j["cerrar_p10"], "electoral")["run"],
@@ -114,9 +132,8 @@ class Huecos(unittest.TestCase):
     def test_modo_normal_sin_cambios(self):
         """Fuente apta y par compatible: electoral no pendiente, puerta 03 y cierre electoral como antes."""
         with tempfile.TemporaryDirectory() as d_:
-            Path(d_, ".ddd-pair-plan.json").write_text('{"plans":[{"territorial_candidate":{"artifact_sha256":"%s"}}]}' % D1)
-            self.assertEqual(ejecutar(paso(self.j["par"], "compat")["run"], {"DIGEST_CADENA": "sha256:" + D1}, cwd=d_),
-                             (0, {"compatible": "true"}))
+            arbol_par(d_, ID1, Z1, ID1, Z1)
+            self.assertEqual(compat(self.j, d_), (0, {"compatible": "true"}))
         rc, out = ejecutar(paso(self.j["cerrar_p10"], "electoral")["run"],
                            {"ELECTORAL": "true", "P12": "success", "P12_OUTCOME": "READY", "PAR": "success", "PAR_COMPATIBLE": "true"})
         self.assertEqual((rc, out), (0, {"pendiente": "false", "estado": ""}))
@@ -126,12 +143,30 @@ class Huecos(unittest.TestCase):
         self.assertTrue(condicion(paso(self.j["cerrar_p30"], "cerrar")["if"], v))
         self.assertFalse(condicion(paso(self.j["cerrar_p30"], "cerrar_territorial")["if"], v))
 
+    def test_c_dos_zip_distintos_con_el_mismo_contenido_son_compatibles(self):
+        """Revisor (#1172): el digest del ZIP no decide; dos ZIP del mismo paquete material no son un par incompatible."""
+        with tempfile.TemporaryDirectory() as d_:
+            arbol_par(d_, ID1, Z2, ID1, Z1)
+            self.assertEqual(compat(self.j, d_), (0, {"compatible": "true"}))
+
+    def test_c_contenido_distinto_es_incompatible_aunque_coincida_el_zip(self):
+        with tempfile.TemporaryDirectory() as d_:
+            arbol_par(d_, ID2, Z1, ID1, Z1)
+            self.assertEqual(compat(self.j, d_), (0, {"compatible": "false"}))
+
+    def test_c_sin_identidad_territorial_usa_package_sha256(self):
+        for par, cadena, esperado in ((ID1, ID1, "true"), (ID2, ID1, "false")):
+            with tempfile.TemporaryDirectory() as d_:
+                arbol_par(d_, par, Z2, cadena, Z1, campo="package_sha256")
+                self.assertEqual(compat(self.j, d_), (0, {"compatible": esperado}))
+
     def test_identidad_ausente_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as d_:
-            Path(d_, ".ddd-pair-plan.json").write_text('{"plans":[{"territorial_candidate":{}}]}')
-            rc, out = ejecutar(paso(self.j["par"], "compat")["run"], {"DIGEST_CADENA": "sha256:" + D1}, cwd=d_)
-        self.assertEqual(rc, 67)
-        self.assertEqual(out, {})
+            arbol_par(d_, "", Z1, ID1, Z1)  # el par sin identidad
+            self.assertEqual(compat(self.j, d_), (67, {}))
+        with tempfile.TemporaryDirectory() as d_:
+            arbol_par(d_, ID1, Z1, ID1, Z1, recibo=False)  # sin recibo de P11 del paquete de la cadena
+            self.assertEqual(compat(self.j, d_), (67, {}))
 
     def test_p12_fallido_sigue_apartando(self):
         """Un P12 que falla técnicamente no se reclasifica como electoral pendiente."""
