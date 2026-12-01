@@ -20,7 +20,6 @@ from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E4
 
 
 ROOT_VIVO = Path(__file__).resolve().parents[1]
-ORCHESTRATION = ROOT_VIVO / ".github/workflows/ejecucion-completa-proyecto.yml"
 # T-335: el estado de aut12 (catálogo, recibos, checkpoint) se lee de la raíz congelada previa a r3; un P10/P00 nuevo
 # reescribe el vivo (run id, paquete, recibos) y rompía estas pruebas. Se monta en setUpModule.
 ROOT = PARAMS = CONTRACT = CATALOG = REGISTRY = None

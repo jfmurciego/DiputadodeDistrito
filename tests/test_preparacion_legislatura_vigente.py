@@ -30,7 +30,6 @@ from herramientas.resolver_preparacion_legislatura import _electoral_plan, resol
 from herramientas.catalogo_territorios import load_pilot_territories  # noqa: E402
 from ddd_core.territorio_ids import ruta_existente  # noqa: E402  (T-220)
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github/workflows/preparacion-legislatura-vigente.yml"
 MATRIX = ROOT / "configuracion/preparacion_legislatura_vigente.yaml"
 REGISTRY = ROOT / "configuracion/registro_electoral.yaml"
 TEMPORAL = ROOT / "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"

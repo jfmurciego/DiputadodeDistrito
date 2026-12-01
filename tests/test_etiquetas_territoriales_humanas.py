@@ -135,13 +135,7 @@ class HumanTerritoryLabelsTests(unittest.TestCase):
                 build_declaration("07 · Castilla-La Mancha", 2025, source_year=2025)
             source_registry.assert_not_called()
 
-    def test_all_human_territory_selectors_use_same_labels_and_order(self):
-        selectors = [
-            ("ejecucion-completa-proyecto.yml", "territory_id"),
-        ]
-        for workflow, key in selectors:
-            with self.subTest(workflow=workflow):
-                self.assertEqual(dispatch_inputs(WORKFLOWS / workflow)[key]["options"], [*EXPECTED, *PILOTS])
+    # T-591a-3c: retirado `HumanTerritoryLabelsTests.test_all_human_territory_selectors_use_same_labels_and_order` (función retirada con la 00 (T-591a-3c): la 00 era el único selector humano de territorio; la P00 recibe códigos).
 
 
     def test_planning_accepts_visible_label_without_changing_plan(self):

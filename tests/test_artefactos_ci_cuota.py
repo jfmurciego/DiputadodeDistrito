@@ -1,13 +1,14 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: artefactos de diagnóstico de CI desacoplados de la cuota de almacenamiento
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 FECHA: 2026-11-14
 CAMBIO: T-271. Todo upload-artifact de los workflows de pruebas sube solo si el job falla, con
 continue-on-error y retention-days <= 1, para que el veredicto dependa de los tests y no de la cuota
 («Artifact storage quota has been hit», main 439af6a). Los workflows de producción conservan sus
 subidas en éxito.
-ANTERIOR: ninguna.
+ANTERIOR: legacy/tests/test_artefactos_ci_cuota_v1.0.0_20261201.py
 """
 from pathlib import Path
 import unittest
@@ -27,9 +28,7 @@ PRODUCCION = {
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
     "_reutilizable-puerta-validacion.yml",
-    "ejecucion-completa-proyecto.yml",
     "p10-fuentes.yml",  # T-375: P10 Fuentes (P11 y P12 dentro)
-    "preparacion-legislatura-vigente.yml",
     "p20-distritos.yml",
 }
 

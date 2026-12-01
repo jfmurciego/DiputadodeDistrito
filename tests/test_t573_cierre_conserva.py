@@ -2,8 +2,9 @@
 """T-573 PR-2: el cierre de la ejecución completa deja la copia durable del producto territorial en R2.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t573_cierre_conserva_v1.0.0_20261130.py
+VERSIÓN: 1.1.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.1.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+ANTERIOR: legacy/tests/test_t573_cierre_conserva_v1.1.0_20261201.py
 CAMBIOS: 1.1.0: T-628 (decisión 5 del Planificador): `CierreConservaP00Tests`, gemelo en la cadena de P00 Campaña
   (`p00-cadena.yml`, job `conservar`) de las mismas siete comprobaciones; los nombres llevan el namespace de la cadena.
   La clase de la 00 sigue igual mientras el fichero exista.
@@ -24,11 +25,12 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-WF = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
-JOB = "conservar_producto_territorial"
+WF = ROOT / ".github" / "workflows" / "p00-cadena.yml"  # T-591a-3c: la 00 se retiró; queda la cadena de la P00
+JOB = "conservar"
 
 
-class CierreConservaTests(unittest.TestCase):
+class _CierreConserva:
+    """Comprobaciones comunes (T-573). T-591a-3c: la clase de la 00 se retira; gemelo: CierreConservaP00Tests."""
     WF, JOB, GENERAR, PLAN = WF, JOB, "generar", "planificar"
     ESTADO = "ddd-state-${{ github.run_id }}-M06${{ needs.planificar.outputs.artifact_suffix }}"
     AUDITORIA = "ddd-audit-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}"
@@ -119,7 +121,7 @@ class CierreConservaTests(unittest.TestCase):
         self.assertIn(self.PUERTA_AUDITORIA, puerta["audit_artifact_name"])
 
 
-class CierreConservaP00Tests(CierreConservaTests):
+class CierreConservaP00Tests(_CierreConserva, unittest.TestCase):
     """T-628: el mismo job en la cadena de P00 Campaña (archivar en origen, lección T-67)."""
     WF, JOB, GENERAR, PLAN = ROOT / ".github" / "workflows" / "p00-cadena.yml", "conservar", "p20", "plan"
     ESTADO = "ddd-state-${{ github.run_id }}-M06-${{ needs.plan.outputs.ns }}"

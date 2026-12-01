@@ -26,7 +26,7 @@ def triggers(path:Path):
 class MandatorySyntheticDesignATests(unittest.TestCase):
     def test_visible_workflows(self):
         visible={
-            "_P00 en retirada · 00 antigua":WF/"ejecucion-completa-proyecto.yml",
+            "P00 Campaña":WF/"p00-campana.yml",  # T-591a-3c: la 00 antigua se retiró
             "P10 Fuentes":WF/"p10-fuentes.yml",  # T-375: un botón; PREP y ELECTORAL_PREP son reutilizables sin botón
             "P20 Distritos":GEN,
             "P30 Resultados electorales":ELECTORAL_APPLY,
@@ -36,7 +36,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertEqual({load(p)["name"] for p in visible.values()},set(visible))
         self.assertEqual(load(WF/"p00-campana.yml")["name"],"P00 Campaña")  # T-614: ya no repite el nombre de la 00 antigua
         dispatch=[p.name for p in WF.glob("*.yml") if "workflow_dispatch" in triggers(p)]
-        self.assertEqual(sorted(dispatch),["ejecucion-completa-proyecto.yml","p00-campana.yml","p10-fuentes.yml","p20-distritos.yml","p30-resultados-electorales.yml","p40-publicacion.yml","p50-publicacion-academica.yml","p70-archivo.yml","p80-verificacion-motor.yml","preparacion-legislatura-vigente.yml"])
+        self.assertEqual(sorted(dispatch),["p00-campana.yml","p10-fuentes.yml","p20-distritos.yml","p30-resultados-electorales.yml","p40-publicacion.yml","p50-publicacion-academica.yml","p70-archivo.yml","p80-verificacion-motor.yml"])
 
     def test_preparation_supports_every_registered_territory_and_catalog_gates_generation(self):
         prep_options=expected_all=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")  # T-375: P10 ya no tiene selector; la lista viva es la de la tabla maestra

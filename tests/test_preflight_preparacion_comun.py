@@ -13,7 +13,6 @@ from herramientas.evaluar_persistencia_preparacion import resolve_persist_state,
 ROOT = Path(__file__).resolve().parents[1]
 WF01 = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml"
 WF03 = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-electorales.yml"
-WF00 = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
 
 
 def write_catalog(root: Path, state: dict):

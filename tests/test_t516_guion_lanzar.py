@@ -183,24 +183,15 @@ class Revision1097(unittest.TestCase):
 
     def test_4_validar_inputs_rechaza_booleano_malo_cadena_en_true_y_required_ausente(self):
         v = guion_lanzar.validar_inputs
-        base = {"territory_id": "Congreso Soria", "publish_result": "false", "cadena_electoral": "false",
-                "lanzado_por_eleccion": "false"}
-        v("ejecucion-completa-proyecto.yml", base)
-        with self.assertRaises(guion_lanzar.Salida):
-            v("ejecucion-completa-proyecto.yml", base | {"publish_result": "no"})
-        with self.assertRaises(guion_lanzar.Salida):
-            v("ejecucion-completa-proyecto.yml", base | {"cadena_electoral": "true"})
-        with self.assertRaises(guion_lanzar.Salida):
-            v("ejecucion-completa-proyecto.yml", base | {"lanzado_por_eleccion": "true"})
-        v("ejecucion-completa-proyecto.yml", base | {"cadena_electoral": "true"}, frozenset({"cadena_electoral"}))
-        sin_territorio = {k: x for k, x in base.items() if k != "territory_id"}
-        v("ejecucion-completa-proyecto.yml", sin_territorio)  # tiene valor por defecto: vale
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00: el esquema real era el suyo; gemelo: P00Gemelos.test_validar_inputs_de_la_p00).
         # un input obligatorio sin valor por defecto debe venir (formulario simulado: ninguno de los reales lo carece)
         falso = {"territory_id": {"required": True, "type": "string"}, "publish_result": {"type": "boolean", "default": False}}
         with mock.patch.object(guion_lanzar, "_esquema", return_value=falso):
             with self.assertRaises(guion_lanzar.Salida):
                 v("x.yml", {"publish_result": "false"})
             v("x.yml", {"publish_result": "false", "territory_id": "Congreso Soria"})
+            with self.assertRaises(guion_lanzar.Salida):  # booleano malo (antes sobre el esquema de la 00)
+                v("x.yml", {"publish_result": "no", "territory_id": "Congreso Soria"})
 
 
 

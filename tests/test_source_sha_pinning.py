@@ -8,7 +8,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
-FULL = WF / "ejecucion-completa-proyecto.yml"
 
 
 def load(path: Path) -> dict:
