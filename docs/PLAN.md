@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.97
+Versión: 1.0.98
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-251 (T-591a-3c); T-619 hecha; filas T-613b, T-620, T-621, T-622
-Anterior: legacy/docs/PLAN_v1.0.96_20261201.md
+Cambios/motivo: D-252 (huecos de T-591a-3c a T-591b); T-622 hecha; T-623, T-624
+Anterior: legacy/docs/PLAN_v1.0.97_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -390,6 +390,7 @@ Fase 4 — producto (en el privado):
 - D-249 (01-12, propietario, en el chat del Planificador: «Sí, añadirlas»). Excepción a D-147: RUTAS_ROBOT incluye, por provincia, solo `territorios/nacNN/config/nacNN_2025.yaml` y la declaración `territorios/nacNN/config/fuentes_oficiales.yaml`, para que la campaña registre el contrato y la declaración de 2025 (cuarto fallo de Tarragona, T-612). Incluye también la copia archivada de esa declaración, `territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<n>/fuentes_oficiales.yaml`, que el registro escribe junto a ella (T-612b, ruta 3). Patrones anclados a nac01-nac52 y 2025. Ninguna otra ruta; `configuracion/catalogo_preparacion.yaml` sigue fuera. La frase vale como decisión, no como autorización para implementarlo: esta la da el propietario en el chat de T-612b (D-52 y la regla de CLAUDE.md sobre ampliar la autoridad del robot).
 - D-250 (01-12, propietario, en el chat del Planificador: «te lo apruebo ya», sobre el paso a Cloudflare). Sí al corte de la web a R2 (lista `docs/ESTUDIOS/T430_WEB_EDITABLE/LISTA_DE_CORTE.md`). D1-D4 con la respuesta recomendada de la lista: `www.` redirige al dominio; GitHub Pages sigue viva con una página que lleva al dominio; 404 técnico de R2 en el corte y Worker después; umbrales de D4. Los pasos `P` (paneles y DNS de Cloudflare) los hace el propietario a mano; los `O`, el Operador con la frase de la ficha `2026-12-01_corte-cloudflare-preparacion` en su chat.
 - D-251 (01-12, Planificador, por D-243). T-591a-3c: (1) antes de borrar la 00 antigua, T-613b cubre sus dos funciones sin otro llamador (verificar bytes de la fuente territorial acreditada, `consumir_par_fuentes_legislatura`; paso temprano del paquete electoral, `comprobar_paquete_electoral_remoto`): si P20 o P21/P10 ya comprueban el mismo invariante, se retiran con el motivo escrito y sus tests apuntan allí; si no, pasan a la cadena con plan en seco de nac43. (2) El anclaje `source_sha` frente al ref preparado cambia por diseño (la cadena usa `github.sha`): sus 5 aserciones se retiran listadas con ese motivo. (3) 3c en tres PR: listas de workflows, gemelos existentes y huecos; el borrado de ficheros, en la última.
+- D-252 (01-12, Planificador, por D-243). Huecos sin gemelo de T-591a-3c: (a) el interruptor del motor m05 de la 00 se retira por diseño (D-82: la P00 fija motor2). (b) y (c) la cadena trata «fuente electoral no apta» y «par incompatible» como «mapa sano, electoral pendiente», no como fallo (coherente con 2026 sin datos oficiales). (d) la cadena pasa a P30 el digest de la puerta 02 para leer la copia durable de R2 cuando el artefacto caduca (T-573). (b), (c) y (d) van en T-591b, cada uno con un test que reproduce el hueco; la PR 3/3 de T-591a-3c (borrado) no se fusiona antes que T-591b.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -658,7 +659,7 @@ Fase 4 — producto (en el privado):
 | T-589 | Limpieza 3: retirar el proceso «Elección», que nadie llama (D-235) | LISTA (D-239; sonnet) |
 | T-590 | Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor (D-235) | LISTA (D-239; sonnet) |
 | T-591a | Retirar la P00 antigua, el Gestor y la Legislatura en tres PR (Planificador, 01-12, por D-243): (1) paridad histórica en la P00 nueva (las 7 ejecuciones históricas de 30 días con equivalente, plan en seco de una y test); (2) retirar el Gestor; (3) retirar la 00 antigua y la Legislatura, reapuntando tests y herramientas sin borrar aserciones. La 2 y la 3 se fusionan tras una campaña real terminada en la P00 nueva (Tarragona) | EN CURSO (1: #1143 hecha; 2: #1148; 3: abierta) |
-| T-591b | Puerta de validación como acción compuesta en la cadena y en P70, y renombrar la cadena «P00 Campaña · paso interno (no se lanza)» (D-245). Criterio: tras borrar las ejecuciones de lo retirado, la lista de Actions muestra los diez de D-245 y nada más | EN CURSO (tras T-591a-3) |
+| T-591b | Puerta de validación como acción compuesta en la cadena y en P70, y renombrar la cadena «P00 Campaña · paso interno (no se lanza)» (D-245), y los huecos (b), (c) y (d) de D-252 con sus tests. Criterio: tras borrar las ejecuciones de lo retirado, la lista de Actions muestra los diez de D-245 y nada más | EN CURSO (tras T-591a-3) |
 | T-592 | Actualización del plan 1.0.88 | HECHA (#1112) |
 | T-593 | Diseño: registrar la elección de 2026 antes de tener sus datos oficiales | HECHA (#1118; aprobada la opción A, D-237) |
 | T-594 | Implementar D-237 y D-236 en una sola entrega: estado «datos oficiales pendientes» con sus tres cerrojos, población y seccionado de 2025 en las 52 provincias, las 104 filas de la elección, tolerancia y textos de la web. Criterio: los de los diseños #1118 y #1106 | EN CURSO (prioridad 1) |
@@ -692,7 +693,9 @@ Fase 4 — producto (en el privado):
 | T-613b | Cubrir antes del borrado las dos funciones de la 00 sin otro llamador (D-251 1) (opus) | EN CURSO |
 | T-620 | La subida a R2 del sitio rechaza `_sitio/ficheros.sha256` (RUTA_NO_VALIDA, P40 46674808241): test que lo reproduce, arreglo y plan de subida en local; después P40 solo sitio con «Subida a R2 completa» (sonnet) | EN CURSO |
 | T-621 | Portada: la frase pisa el mapa en escritorio (~1325 px). El texto termina antes del mapa a todo ancho; test Playwright de cajas que no se cruzan en 390, 1024, 1100, 1280, 1325, 1366, 1440, 1600 y 1920, con capturas; P40 solo sitio en cuanto se fusione. Prioridad 0 de la web (sonnet) | EN CURSO |
-| T-622 | Actualización del plan 1.0.97 (D-251) | REVISIÓN (esta PR) |
+| T-622 | Actualización del plan 1.0.97 (D-251) | HECHA (#1165) |
+| T-623 | El job web de pruebas ejecuta los tests Playwright del visor (solape de la portada, «Busca tu distrito») con el Chromium del runner; RUTAS_WEB los incluye. Criterio: el log de la PR muestra que se ejecutan, y revertir el CSS de T-621 hace fallar el de solape. Turno exclusivo en el workflow de pruebas (sonnet) | LISTA (tras #1169) |
+| T-624 | Actualización del plan (D-252) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
