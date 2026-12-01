@@ -20,13 +20,23 @@
   `max-parallel: 3` en las tandas del histórico. `herramientas/guion_lanzar.py` 1.1.0: `--workflow gestor` sale 64 con
   el motivo y desaparecen `--plan-seco` y la lectura de inputs del Gestor (el modo P00 llega en T-591a-3). La skill
   `lanzar-campana` y el README apuntan a la P00 nueva; la skill dice cómo lanzarla con `gh api` hasta T-591a-3.
+  `herramientas/legislatura_vigente.py` 1.7.0: sin Gestor no hay relevo `continuar`; al límite del job, `_relay` ya no
+  lanza nada y marca los no terminados como `FALLO_SIN_RELEVO` (salida 1); se retira `WF_GESTOR`. La ficha
+  `2026-11-29_regeneracion-exacto-un-hilo` pasa a 2.0.1 (condición 4 y plan en seco sin el Gestor como camino).
+  Las copias de `legacy/` del Gestor 1.11.3 y de `p00-campana` 1.2.0 citan como ANTERIOR copias podadas aquí; la
+  regla de T-585 lo permite (solo se exige el ANTERIOR de los vigentes).
 - **Aserciones reescritas contra la P00 nueva** (siguen existiendo): listas de workflows (`test_design_a_matriz_sintetica`,
   `test_codauto_preparation_contract`, `test_t397`, `test_t553`, `test_t585_lista`, `test_artefactos_ci_cuota`). En
   el histórico: matriz con clave y tope de 250 (`test_gestor_campanas_2`), orden de jobs, tope 3 y «solo plan» = «Solo
   comprobar» (`test_t113`), llamadas sin `--mapa` (`test_t334`). Claves YAML duplicadas, ahora en todos los workflows
   (`test_gestor_campanas_2`). Plan en seco por defecto y prueba en PR (`test_legislatura_vigente`).
   `legislatura_vigente.py generar --comprobar`, que solo ejecutaba el Gestor, pasa a ejecutarse en la suite. Los
-  casos del Gestor en `test_t516` exigen ahora la salida 64.
+  casos del Gestor en `test_t516` exigen ahora la salida 64. `tests/_test_gestor_campana_core.py` (lo carga
+  `test_gestor_campana`) compara ahora con `p00-campana.yml`. Lo comprueba en cuatro tests: la PR nunca publica
+  (P40 exige un evento que no sea PR), la prueba es sintética, el formulario no lleva entradas de portafolio, no hay
+  jobs de galerías y la P00 llama a P40 solo con el sha del cierre. Además, sin `repository_dispatch`,
+  `gh workflow run`, `rerun` ni `sleep`, y el YAML se carga. `test_relevo_al_limite` exige el fin sin relevo y que
+  nadie lance el Gestor.
 - **Aserciones retiradas** (motivo de todas: «función retirada, sin uso en 30 días»):
   - `test_gestor_campana_nacional`, tests completos: `test_actual_workflow_child_manifest_transmission`,
     `test_workflow_persists_only_source_preparation`, `test_minimal_campaign_form_aggregates_without_publication`,
@@ -44,7 +54,14 @@
   - Aserciones sueltas: `historico_autonomico.py ejecutar` en `test_gestor_campanas_2` (campaña completa), la matriz
     del Gestor en `test_prepared_source_pair_execution` y, en `test_legislatura_vigente`, el orden del formulario,
     `modo=gestor`, `produccion` y el `preparar` del modo matriz.
+  - En `_test_gestor_campana_core`: `gerrychain_entrypoint` en la fila del Gestor; el nombre «P00 Campaña — Gestor»,
+    las entradas `campana`, `estrategia` y `publication_mode` y `execution_mode` por fila; el job `resumen`,
+    `publish_result: false` y `persist_state` por fila; y «no llama a P40», que cambia porque la P00 publica con P40
+    solo si se pide (D-177) y se comprueba con el sha del cierre.
 - **Pruebas:** suite completa en local comparada por nombre de test con `origin/main`. Al fusionar `main`,
   `p00-campana.yml` y la poda se rehacen si #1141 ha entrado antes.
-- **Riesgos:** la columna «acción» del plan del Gestor no tiene equivalente en la P00. `no-automerge`: se fusiona
+- **Riesgos:** la columna «acción» del plan del Gestor no tiene equivalente en la P00. Las fichas D-52 la citaban
+  para comprobar que el plan no reutiliza; en la P00 la acción la fija «Cómo empezar» y no se elige sola, pero el
+  «Solo comprobar» no la muestra. No es un cambio pequeño: mezcla vigente nacional y autonómica, y el plan del Gestor
+  solo admite una a la vez. Queda anotado para T-591a-3. `no-automerge`: se fusiona
   después de la prueba real de Tarragona en la P00 nueva.

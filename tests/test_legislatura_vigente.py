@@ -138,8 +138,8 @@ class Lanzar(unittest.TestCase):
 
     def fake_dispatch(self, wf, inputs):
         self.dispatched.append((wf, dict(inputs)))
-        if wf == lv.WF_GESTOR:
-            return
+        if wf == "gestor-campanas.yml":  # T-591a-2: retirado; ningún camino puede lanzarlo
+            raise AssertionError("dispatch al Gestor retirado")
         self.n += 1
         title = (f"{lv.TITLE_00} · {inputs['territory_id']} · {inputs['execution_mode']}" if wf == lv.WF_00
                  else "P40 Publicación")
@@ -285,11 +285,15 @@ class Lanzar(unittest.TestCase):
         self.assertTrue(report[0]["resultado"].startswith("OK 00 101"), report)
 
     def test_relevo_al_limite(self):
+        # T-591a-2: sin Gestor no hay relevo `continuar`. Al límite no se lanza nada más (solo la 00 de la prueba, ya
+        # iniciada) y los dos territorios sin terminar salen FALLO_SIN_RELEVO, con salida 1.
         report = self.campaign([self.row("A"), self.row("B")], deadline=0)
-        self.assertEqual(self.dispatched[-1][0], lv.WF_GESTOR)
-        self.assertEqual(self.dispatched[-1][1]["modo"], "continuar")
-        self.assertEqual(self.dispatched[-1][1]["territorios"], "a@auto,b")  # A (prueba) ya iniciada
+        self.assertFalse(hasattr(lv, "WF_GESTOR"))
+        self.assertTrue(all(wf == lv.WF_00 for wf, _ in self.dispatched), self.dispatched)
+        self.assertEqual(len(self.dispatched), 1)  # A (prueba) ya iniciada; B nunca
+        self.assertEqual([r["resultado"].split(" ")[0] for r in report], ["FALLO_SIN_RELEVO", "FALLO_SIN_RELEVO"])
         self.assertEqual(len(report), 2)
+        self.assertEqual(lv.exit_code(report), 1)
 
 
     def test_sin_ensemble_tras_publicar(self):  # T-377 (D-138): el Gestor ya no lanza la 06, aunque la fila traiga «ensemble»
