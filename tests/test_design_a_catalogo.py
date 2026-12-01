@@ -21,7 +21,7 @@ class DesignA(unittest.TestCase):
         self.assertEqual(load(WF/"../../tests/fixtures/p10_vistas/_p12-electorales.yml")["name"],"P10 Fuentes")
         self.assertEqual(load(WF/"p20-distritos.yml")["name"],"P20 Distritos")
         self.assertEqual(load(WF/"p30-resultados-electorales.yml")["name"],"P30 Resultados electorales")
-        self.assertEqual(load(WF/"p90-automatico.yml")["name"],"P90 Automático")
+        self.assertEqual(load(WF/"p90-automatico.yml")["name"],"PAUT Automáticos")  # T-596 (D-239)
 
     def test_business_workflows_with_territory_selector_are_explicit(self):
         manual=[]

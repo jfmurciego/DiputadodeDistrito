@@ -54,6 +54,9 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                         "run_id": 123,
                         "artifact_name": "ddd-source-package-demo-2025-123",
                         "artifact_sha256": digest,
+                        # T-600: la identidad completa incluye los años del paquete (sin ellos, falla cerrado).
+                        "population_year": 2025,
+                        "section_year": 2025,
                     },
                 },
             )
