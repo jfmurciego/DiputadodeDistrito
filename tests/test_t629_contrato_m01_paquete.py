@@ -83,6 +83,27 @@ class ContratoM01DesdePaquete(unittest.TestCase):
                 alinear(root, Path(REL), package)
             self.assertEqual(params.read_bytes(), antes)
 
+    def test_manifiesto_sin_claves_o_con_id_legacy_no_para(self):
+        import json
+        from ddd_core.territorio_ids import id_legacy
+        from herramientas.contrato_m01_desde_paquete import alinear
+
+        with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
+            root, params, package = self._raiz(td)
+            ruta = package / "manifest.json"
+            original = json.loads(ruta.read_text(encoding="utf-8"))
+            for nombre, cambio in (
+                ("sin territory_id ni edition", lambda m: (m.pop("territory_id", None), m.pop("edition", None))),
+                ("id legacy y edición como texto", lambda m: m.update(territory_id=id_legacy("nac43"), edition="2025")),
+            ):
+                with self.subTest(nombre):
+                    m = dict(original)
+                    cambio(m)
+                    ruta.write_text(json.dumps(m), encoding="utf-8")
+                    self.assertIn(alinear(root, Path(REL), package)["decision"], ("REMATERIALIZADO", "SIN_CAMBIOS"))
+            cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
+
 
 DOCKER_FALSO = """#!/usr/bin/env bash
 # docker run --rm -v X:/app -w /app --entrypoint python IMAGEN args... → python args (con /app = $PWD)

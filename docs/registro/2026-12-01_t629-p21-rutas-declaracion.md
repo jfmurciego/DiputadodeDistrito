@@ -11,12 +11,13 @@
   (`resolved_source_contract.temporal`), lo rematerializa en el runner con `materializar_contrato_generacion.materialize` (la misma
   función que usa P11) y comprueba que escribe el mismo `PARAMS`; con el mismo año no lo toca. En M01, además, comprueba las rutas
   con el mensaje de siempre. Antes de tocar nada, para si el paquete no es del territorio o la edición del contrato
-  (PAQUETE_OTRO_TERRITORIO, PAQUETE_OTRA_EDICION). `p20-distritos.yml` 1.0.5: el paso «Instalar fuentes en sus rutas contractuales» corre en todas las
+  (PAQUETE_OTRO_TERRITORIO, PAQUETE_OTRA_EDICION), solo con la clave presente y distinta (un id legacy del mismo territorio o
+  una clave ausente no paran). `p20-distritos.yml` 1.0.5: el paso «Instalar fuentes en sus rutas contractuales» corre en todas las
   etapas del ancla de módulos (M01-M06) y P24 «Preparar unidades internas» alinea igual al restaurar, para que todas las etapas
   lean el mismo contrato. Sin commit: `main` lo sigue actualizando el cierre. Se poda una copia no citada de `legacy/workflows`
   (`g10-ejecutar-tramo-certificado_v1.0.2.yml`, límite de T-585); la cabecera de su sucesora en `legacy/workflows/local_first/`
   ya no la cita como ruta.
-- **Pruebas.** `tests/test_t629_contrato_m01_paquete.py` (7): con el contrato real de nac43 y un paquete sintético de 2025,
+- **Pruebas.** `tests/test_t629_contrato_m01_paquete.py` (8): con el contrato real de nac43 y un paquete sintético de 2025,
   `rutas_m01_faltantes` reproduce `inputs/seccionado_2023.zip` y, tras alinear, no falta nada (`year_value` 2025); un contrato ya
   alineado no cambia; un paquete de otro territorio (nac11) o de otra edición se para sin tocar el contrato; sin la fuente
   sigue fallando con el mensaje; el bloque `run` real del paso bajo `bash -eo pipefail` (M01 bien,

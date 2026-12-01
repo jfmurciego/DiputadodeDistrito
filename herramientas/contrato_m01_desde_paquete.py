@@ -13,7 +13,8 @@ MOTIVO: T-629. Tarragona cayó cinco veces en P21 (run 46695828840, job 14286138
   paquete de 2025 en el registro de ensayo, que solo llega a `main` en el cierre; P20 hace checkout de `main` y
   lee el contrato de 2023: rutas (`seccionado_2023.zip`), filtro `year_value: 2023` y `POP_2023`.
 QUÉ HACE: en cada job de módulo de P20, con el paquete durable ya en `.ddd-source-package`:
-  0. para (PAQUETE_OTRO_TERRITORIO / PAQUETE_OTRA_EDICION) si el paquete no es del territorio y la edición del contrato;
+  0. para (PAQUETE_OTRO_TERRITORIO / PAQUETE_OTRA_EDICION) solo si el manifiesto del paquete trae territorio o edición y no
+     son los del contrato (un id legacy del mismo territorio vale; una clave ausente no para);
   1. lee los años del paquete (`resolved_source_contract.temporal`, o el manifiesto);
   2. si el contrato ya declara esos años (`meta.source_population_year`, `meta.source_section_year`), no toca nada;
   3. si no, lo rematerializa en el runner con `materializar_contrato_generacion.materialize` (lo mismo que hace P11
@@ -64,10 +65,12 @@ def comprobar_identidad(package: Path, meta: dict[str, Any]) -> None:
     manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
     tid, edition = str(meta.get("territory_id") or ""), str(meta.get("year") or "")
     ptid, pedition = str(manifest.get("territory_id") or ""), str(manifest.get("edition") or "")
-    if not ptid or not mismo_territorio(ptid, tid):
-        raise SystemExit(f"PAQUETE_OTRO_TERRITORIO: el paquete es de {ptid or '?'} y el contrato de {tid or '?'}")
-    if pedition != edition:
-        raise SystemExit(f"PAQUETE_OTRA_EDICION: el paquete es de {pedition or '?'} y el contrato de {edition or '?'}")
+    # Solo para con evidencia positiva: una clave ausente en uno de los dos no para (paquetes antiguos); un id legacy
+    # del mismo territorio (congreso_guipuzcoa ~ nac20) tampoco.
+    if ptid and tid and not mismo_territorio(ptid, tid):
+        raise SystemExit(f"PAQUETE_OTRO_TERRITORIO: el paquete es de {ptid} y el contrato de {tid}")
+    if pedition and edition and pedition != edition:
+        raise SystemExit(f"PAQUETE_OTRA_EDICION: el paquete es de {pedition} y el contrato de {edition}")
 
 
 def rutas_m01_faltantes(root: Path, params: Path) -> list[str]:
