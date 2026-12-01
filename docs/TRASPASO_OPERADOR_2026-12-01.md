@@ -10,7 +10,7 @@ ANTERIOR: docs/TRASPASO_OPERADOR_2026-11-30b.md
 > **Aviso (D-52, D-160).** Nada de lo de abajo se hereda. El sucesor solo acepta las frases anotadas en las fichas si el propietario dice UNA VEZ en su chat: «las frases anotadas en su ficha valen para el Operador sucesor». Sin esa frase, pide repetirlas.
 
 ## Sesiones vivas
-- Planificador: session_01KQDtFtbjHrVwhhgHnNE6nU figura INACTIVO (los mensajes no se entregan); pasa todo por el Coordinador.
+- Planificador nuevo: session_01KQDtFvU3z6LpGYG4HD3b3e («DDD Planificador»); el anterior (…bjHrVwhhgHnNE6nU) está archivado.
 - Coordinador: session_01KQDtFsRapKvmmZaWddgWeF.
 - Implementadores: T-608 (session_01KQDtFqmekafMoDn2rJPtpb, hecho), T-610 (session_01KQDtFvLvrjuRotp9EAUqv3, hecho), T-612 (session_01KQDtFtRmWpRMm5ukxQzSGZ, en curso: Tarragona, ruta `catalogo_territorios_espana_2025.yaml`).
 
@@ -23,18 +23,18 @@ ANTERIOR: docs/TRASPASO_OPERADOR_2026-11-30b.md
 6. 01-12 ~12:30: «Autorizo subir a R2 el ZIP del callejero del INE para "Busca tu distrito".» (la nube no tiene claves de R2; la subida la hizo el propietario a mano, 01-12 ~14:30; no verificado, véase abajo).
 
 ## En vuelo
-- Ningún run mío. Último de Tarragona: 46637207433 (FALLO, ver abajo). Hay procesos locales de borrado de la ola 1 (ver abajo); mueren con este chat.
+- Nada. Sin runs míos vivos ni procesos de borrado. Último P40: 46674808241 (Pages OK; R2 FALLA, ver abajo). Último P00 de Tarragona: 46637207433 (FALLO).
 
-## Borrado de ejecuciones de la ola 1 (ficha `2026-11-30_borrado-ejecuciones-ola1.md`)
-- Inventario: 12.514 ejecuciones de 103 procesos retirados; los ids están en `ids.json` del scratchpad del saliente (se pierde: el sucesor regenera con `herramientas`/`docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py` y borra con `DELETE repos/<r>/actions/runs/{id}`; 404 = ya borrada; reintenta 429, 500, 502, 503, 504 hasta 8 veces).
-- Estado al escribir esto (13:58Z): total de ejecuciones del repositorio 16.049 (de 25.393 al empezar; objetivo ≈ 12.879). Tres procesos borrando en paralelo, ~90/min.
-- Al terminar: comprobar por API que los 103 procesos están a cero, informar `CONFIRMADO` al Coordinador y anotar frases y resultado en la ficha (PR de docs). Un proceso en segundo plano máximo de 2 h; hay que relanzar por tandas.
+## Borrados de ejecuciones (hechos, 01-12 ~16:45 Europe/Madrid)
+- **Ola 1** (ficha `2026-11-30_borrado-ejecuciones-ola1.md`): CONFIRMADO. Inventario de solo lectura repetido a las 14:51Z: los 103 procesos a cero ejecuciones (12.514 borradas).
+- **Workflows retirados** (frase 5): ya habían salido de `main` `auto-merge.yml`, `revisor-pr.yml` y `gestor-campanas.yml`; 8.616 ejecuciones completadas borradas (5.652 + 2.030 + 934); comprobado a 0 al terminar. Total de ejecuciones del repositorio: 25.393 → 4.637. Un fallo transitorio («unexpected end of JSON input») reintentado una vez.
+- Siguen en `main` (NO se borran aún): `ejecucion-completa-proyecto.yml` (2.524), `preparacion-legislatura-vigente.yml` (375), `p00-cadena.yml`, `_reutilizable-puerta-validacion.yml` (26). «P00 Campaña — Elección» no se encontró con ese nombre. Al salir cada fichero: repetir la comprobación contra `main` y borrar solo ese (un reintento ante 5xx). Nunca `p00-campana.yml` ni `p90-automatico.yml`.
 
 ## Campaña «cierre de frentes» (ficha `2026-12-01_cierre-de-frentes.md`)
 1. **Tarragona (nac43), regeneración, solo mapas, sin publicar.** Cinco intentos, todos con fallos no transitorios en cadena: paquete 2023 (T-600), import `herramientas` (T-608), paquete 2025 inexistente en R2 (T-610), ruta `configuracion/catalogo_territorios_espana_2025.yaml` fuera de `RUTAS_ROBOT` (run 46637207433, T-612 en curso). Relanzar tras T-612 en `main` con CI en verde: «Solo comprobar» (P00, `territorios=nac43`, `publicar=no`) y luego «Comprobar y lanzar». Esperado: composición `15b3f2286b60…`, competición < 30 min, tope 120 min, sin reintentos. Después Madrid (nac28), Barcelona (nac08) y las olas.
-2. **Publicar el sitio (P40 «Solo el sitio»)** cuando T-615 (portada) esté en `main`; el Coordinador avisa. Antes comprobar en el log del paso de «Busca tu distrito» el `::warning::` de degradación o su ausencia: el callejero (`arc-e/fuentes/ine/caj_esp_072023_1f17e473ae5b.zip`) lo subió el propietario a mano y NO está verificado. Si falta, el buscador no debe aparecer en el sitio. Al publicar, mandar al Coordinador la URL y la hora.
+2. **Publicación del sitio** (P40 «Solo el sitio», run 46674808241, 15:04Z, `main` bd0e3eb3): Pages desplegada con la portada T-615 y «Busca tu distrito» encontró el callejero (sin ::warning::; verificado). La subida a R2 FALLA: job «Subir datos y sitio a R2» 142752919823, `RUTA_NO_VALIDA: '_sitio/ficheros.sha256'` → `R2_SUBIDA_FALLIDA`. Pendiente: arreglo de `publicar_sitio_r2.py` con test (lo encarga el Coordinador); después relanzar la P40 «Solo el sitio» dentro de la ficha y comprobar «Subida a R2 completa». R3 ya está (#1140). El propietario aprobó el corte a Cloudflare (D-250); sus pasos los guía el Planificador (session_01KQDtFvU3z6LpGYG4HD3b3e, nuevo).
 3. **Prueba P80 (T-598a):** hecha, cumple (PRODUCTO_R2 y RECIBIDO, 0 artefactos); falla por paquete 2023 (T-609 en main).
-4. **Borrado de runs retirados:** nada borrable aún; ningún fichero listado ha salido de `main`. Vigilar T-591a (Gestor #1148, Legislatura, P00 antigua), PR del P90 y la cadena; al salir cada fichero, repetir la comprobación contra `main` y borrar solo ese workflow (con su lista de ids en la ficha).
+4. **Borrado de runs retirados:** hecho para P90 Fusión automática, P90 Revisor y Gestor (ver arriba); quedan los que aún estén en `main`.
 5. **Cloudflare:** lista de corte 1.1.0 (#1133), ficha `2026-12-01_corte-cloudflare-preparacion.md` en BORRADOR. Falta R3 (`visor/v4/mapa/datos.json` vacío), D1-D4 del propietario y una segunda P40 completa. Los dominios están bloqueados desde la nube.
 
 ## Gasto semanal (D-46)
