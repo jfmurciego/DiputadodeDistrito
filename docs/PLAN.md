@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.93
+Versión: 1.0.94
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-245 (lista de Actions: diez, con la cadena de la P00 como único paso interno; fin de las excepciones de D-135 y D-144); T-596 hecha; T-607 a T-611
-Anterior: legacy/docs/PLAN_v1.0.92_20261201.md
+Cambios/motivo: D-246 (portada) y decisiones de alcance del 01-12 (T-591a-2, T-591a-3, T-613); filas T-612 a T-617; relevo del Planificador
+Anterior: legacy/docs/PLAN_v1.0.93_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -384,6 +384,9 @@ Fase 4 — producto (en el privado):
 - D-243 (01-12, propietario, en el chat del Planificador: «te autorizo a que avances lo que necesites para conseguir que los frentes abiertos queden verdes sin preguntarme más»). Como la autorización solo vale en el chat que ejecuta, se concreta en dos frases: una en el chat del Coordinador (fusionar sin pedir orden, hasta el 08-12, toda PR de los frentes abiertos con revisión independiente aprobada y CI en verde en la PR y en `main`; dada el 01-12) y otra en el del Operador (campaña «cierre de frentes» hasta el 08-12; pendiente). Decisiones de alcance dentro de los frentes: las toma el Planificador sin preguntar y las registra aquí.
 - D-244 (01-12, propietario, en el chat del Coordinador: «necesito verlo visualmente en una imagen antes de subirlo a la web»). Sí a encender «Busca tu distrito», citando al INE con la fórmula de su aviso legal, después de que el propietario apruebe las capturas de escritorio y de móvil (T-605).
 - D-245 (01-12, Planificador, por D-243). (1) `auto-merge.yml` y `revisor-pr.yml` retirados (#1152, T-596): PAUT fusiona y emite `veredicto`, comprobado en #1137, #1142, #1144 y #1152 (de 32 a 41 s); terminan las excepciones de D-135 y D-144. (2) La cadena de la P00 no se puede meter dentro de la P00 sin repartir por fases, que haría que un territorio que falla pare a los demás (GitHub no deja que un workflow se llame a sí mismo, D-148). Se queda como único workflow interno, sin botón, con el nombre «P00 Campaña · paso interno (no se lanza)» (lo permite D-234). La lista de Actions de destino es de diez: P00, P10, P20, P30, P40, P50, P70, P80, PAUT y el paso interno. (3) Retirar la P00 antigua, el Gestor y la Legislatura ya no espera a Tarragona: su fallo está en las fuentes. (4) Las aserciones de funciones retiradas sin uso en 30 días se retiran listadas una a una; las de lo que sigue existiendo se reescriben.
+- D-246 (01-12, propietario, en el chat del Planificador; aprobó la imagen final con «ahora sí, adelante» y pidió «lo quiero publicado ASAP»). Portada: «Contra el sistema de partidos / TU REPRESENTANTE» se sustituye por una sola frase, «¿En el sistema de partidos controlas a tu representante?», en dos líneas en escritorio (max-width de unos 21em en `.statement`, en `styles.css`). «ABSTENCIÓN CONSCIENTE» no cambia. El cambio también va en `compartir-tarjeta.html` y en el alt de `assets-manifest.json`. Se publica en cuanto se fusione (solo el sitio, dentro de la campaña del Operador), sin exponer «Busca tu distrito» sin callejero.
+- D-247 (01-12, Planificador, por D-243; registradas en el relevo). (a) T-591a-2: las funciones del modo matriz del Gestor sin uso en 30 días se retiran con sus aserciones listadas; las de herramienta se conservan; max-parallel 3. (b) T-591a-3 se parte en 3a (herramientas, #1154, hecha), 3b (tests de la 00, #1155, hecha) y 3c (borrado, detrás de T-613). (c) Las cuatro funciones de la 00 usadas en 30 días (`territorial_only`/`cadena_electoral`, recuperación del producto electoral, par de la Legislatura, replanificación) no se pierden: pasan a la P00 o a su cadena (T-613) antes de retirar.
+- D-248 (01-12, propietario, en el chat del Planificador: «si a todo»). Sí a: reanudar el borrado de la ola 1 (parado en unas 8.600 de 12.514), publicar el sitio en cuanto T-615 esté en `main` y relanzar Tarragona tras T-612. El callejero del INE ya está en R2 (subido a mano; se comprueba en la primera P40). La frase vale como decisión, no como autorización de lanzar: esta la da el propietario en el chat del Operador que lanza (CLAUDE.md, D-52).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -673,7 +676,13 @@ Fase 4 — producto (en el privado):
 | T-608 | Los scripts que los workflows ejecutan por ruta resuelven los imports desde la raíz (segundo fallo de Tarragona) | HECHA (#1144) |
 | T-609 | La P80 no valida un paquete de fuentes de otra referencia temporal | HECHA (#1147) |
 | T-610 | P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025 (tercer fallo de Tarragona); cadena P11→P12 de nac43 probada en local antes de relanzar | HECHA (#1149; cuarto intento en vuelo) |
-| T-611 | Actualización del plan 1.0.93 (D-245) | REVISIÓN (esta PR) |
+| T-611 | Actualización del plan 1.0.93 (D-245) | HECHA |
+| T-612 | Tarragona, cuarto fallo: CAPTURA_RUTA_NO_ROBOT al registrar `configuracion/catalogo_territorios_espana_2025.yaml` y código 56 en «Verificar resultado durable»; sin tocar la política del robot; cadena completa de nac43 en local antes de relanzar (opus) | EN CURSO |
+| T-613 | Llevar a la P00 o a su cadena las cuatro funciones de la 00 usadas en 30 días (D-247 c), con los 61 tests reescritos y un plan en seco de cada una (opus) | EN CURSO |
+| T-614 | Renombrar `ejecucion-completa-proyecto.yml` y `preparacion-legislatura-vigente.yml` «_P00 en retirada · …», sin romper la escucha por nombre de PAUT (sonnet) | EN CURSO |
+| T-615 | Portada de D-246, con capturas en 1280, 1366, 1920 y 390 (sonnet); prioridad 1 de la web | EN CURSO |
+| T-616 | Traspaso del Planificador al entorno con rol | REVISIÓN (#1156) |
+| T-617 | Actualización del plan 1.0.94 (D-246 a D-248) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
