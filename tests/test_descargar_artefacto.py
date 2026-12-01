@@ -60,7 +60,7 @@ class DescargarArtefacto(unittest.TestCase):
                 self.assertEqual((r.rc, r.clase, r.intentos), (44, "missing", 1))
                 self.assertEqual(dormidas, [])
                 self.assertIn("ARTIFACT_MISSING", r.mensaje)
-                self.assertIn("Generar desde fuente territorial acreditada", r.mensaje)
+                self.assertIn("Regenerar desde la fuente acreditada", r.mensaje)  # T-591a-3c: P00 Campaña
 
     def test_otro_fallo_no_se_reintenta(self):
         r, dormidas = self._run(Guion((1, "HTTP 401: Bad credentials")))
@@ -79,7 +79,7 @@ class DescargarArtefacto(unittest.TestCase):
 
     def test_remediacion_por_tipo_de_artefacto(self):
         self.assertIn("p10-fuentes.yml", d.remediacion("ddd-audit-electoral-9", "9"))
-        self.assertIn("Reutilizar progreso existente", d.remediacion("ddd-state-9-M08", "9"))
+        self.assertIn("«P00 Campaña» en «Reutilizar lo ya hecho»", d.remediacion("ddd-state-9-M08", "9"))  # T-591a-3c
         self.assertIn("run 9", d.remediacion("otro", "9"))
 
     def test_tope_por_defecto_razonable(self):

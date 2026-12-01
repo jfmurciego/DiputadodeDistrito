@@ -30,9 +30,9 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
    `DESCONOCIDO` y la ref de autorización (mensaje del propietario). Con `DESCONOCIDO` (dispatch sin run visible, timeout,
    fusión dudosa) reconcilia con `gh api` antes de reintentar: un segundo lanzamiento duplica el efecto.
 6. Tras un fallo: no relanzar «para ver qué pasa». Causa con la skill `diagnosticar-run` y al Coordinador.
-7. Sin esperas activas: no vigilar runs en el chat. La cadena 00 territorial → Activación → 00 electoral va en GitHub:
-   lanza la 00 con `publication_mode=territorial_only` y `cadena_electoral=true` (T-52); el eslabón electoral sale sin
-   publicar y no se duplica si el territorio ya tiene un run en curso. Ya no hace falta el Mac.
+7. Sin esperas activas: no vigilar runs en el chat. Cada territorio corre su cadena completa (P11 → P12 → par → P20 → P30)
+   dentro de «P00 Campaña», en el mismo run; «Qué producir: Solo el mapa» hace solo la parte territorial (T-613).
+   Ya no hace falta el Mac.
 
 Fusión de PR: no se fusiona a mano. La fusión automática (job `fusionar` de «PAUT Automáticos», T-596; `auto-merge.yml` retirado) se dispara al terminar `pruebas` en verde y
 fusiona (squash) una PR no borrador hacia `main` solo si el check-run `pruebas` de su HEAD exacto está en success.
