@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.785
+Versión: 1.0.786
 Fecha: 2026-12-01
-Alcance: T-632 — P27 audita con el contrato de 2025 y la puerta de generación avisa de evidencia de otro año
+Alcance: T-635 — Plan: T-628 a T-632 hechas; T-633 y T-634
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t632-p27-puerta-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.784_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-t634.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.785_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.784_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.786 · [2026-12-01 — T-635 — Plan: T-628 a T-632 hechas; T-633 y T-634](registro/2026-12-01_planificador-plan-t634.md)
 - 1.0.785 · [2026-12-01 — T-632 — P27 audita con el contrato de 2025 y la puerta de generación avisa de evidencia de otro año](registro/2026-12-01_t632-p27-puerta-2025.md)
 - 1.0.784 · [2026-12-01 — T-591a-3c — Borrado de la 00 antigua y la Legislatura (PR 3 de 3)](registro/2026-12-01_t591a-3c-3-borrado.md)
 - 1.0.783 · [2026-12-01 — T-629 — P20 alinea el contrato del runner con el paquete de fuentes antes de M01](registro/2026-12-01_t629-p21-rutas-declaracion.md)
