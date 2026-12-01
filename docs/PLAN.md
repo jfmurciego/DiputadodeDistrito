@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.100
+Versión: 1.0.101
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-253 (excepción de T-628 a D-233); T-625 y T-626 hechas; filas T-628 a T-631
-Anterior: legacy/docs/PLAN_v1.0.99_20261201.md
+Cambios/motivo: T-628 a T-632 hechas; filas T-632 a T-635
+Anterior: legacy/docs/PLAN_v1.0.100_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -700,10 +700,14 @@ Fase 4 — producto (en el privado):
 | T-625 | P20 compara el sha256 de los bytes del paquete descargado con `source_package_artifact_sha256` y sale con 52 si difiere, también en la vía CHECKPOINT_RUN_ID (cubre lo que hacía `consumir_par_fuentes_legislatura` en la 00, D-251). Criterio: paquete alterado → 52 (normal y con checkpoint); correcto → pasa; plan en seco de nac43 sin cambios. La PR 3/3 de T-591a-3c espera a esta y a T-591b (opus) | HECHA (#1176) |
 | T-626 | Con el electoral activo, si el job `par` de la cadena falla (60-67), ese territorio no sigue a puerta_03 ni a P30; el mapa queda sano y lo electoral pendiente (D-252 c). Criterio: test con par en 61 y con par en 0; plan en seco de nac43. Tras T-591b (sonnet) | HECHA (#1177) |
 | T-627 | Actualización del plan (T-625, T-626) | HECHA (#1175) |
-| T-628 | La cadena conserva en R2 el producto territorial tras la puerta 02 (gemelo de test_t573_cierre_conserva; D-253) | REVISIÓN (#1179) |
-| T-629 | Tarragona, quinto fallo (run 46695828840, P21): el contrato `nac43_2025.yaml` apunta `io.input` al seccionado de 2023. Rematerializar con el paquete 2025 o resolver desde la declaración; test que reproduce el mensaje; cadena de nac43 en local hasta M01; revisar las 52 en solo lectura (opus). Prioridad 1 de la regeneración | EN CURSO |
-| T-630 | PAUT sin artefactos en GitHub: los 5 `upload-artifact` de `p90-automatico.yml` pasan a R2 si alguien los consume o se quitan con motivo; test de gobernanza; ejecución real en la PR. Turno exclusivo en `p90-automatico.yml` (sonnet) | EN CURSO |
-| T-631 | Actualización del plan (D-253, T-628 a T-630) | REVISIÓN (esta PR) |
+| T-628 | La cadena conserva en R2 el producto territorial tras la puerta 02 (gemelo de test_t573_cierre_conserva; D-253) | HECHA (#1179) |
+| T-629 | Tarragona, quinto fallo (run 46695828840, P21): el contrato `nac43_2025.yaml` apunta `io.input` al seccionado de 2023. Rematerializar con el paquete 2025 o resolver desde la declaración; test que reproduce el mensaje; cadena de nac43 en local hasta M01; revisar las 52 en solo lectura (opus). Prioridad 1 de la regeneración | HECHA (#1181) |
+| T-630 | PAUT sin artefactos en GitHub: los 5 `upload-artifact` de `p90-automatico.yml` pasan a R2 si alguien los consume o se quitan con motivo; test de gobernanza; ejecución real en la PR. Turno exclusivo en `p90-automatico.yml` (sonnet) | HECHA (#1182) |
+| T-631 | Actualización del plan (D-253, T-628 a T-630) | HECHA (#1180) |
+| T-632 | Tarragona antes de lanzar: P27 audita con el contrato rematerializado (contract_sha256 de 2025) y la puerta de generación acredita con la evidencia de 2025; tests y tabla nac43 en local repetida (opus) | HECHA (#1184) |
+| T-633 | Flecos de T-591a-3c: `metricas_proceso` mide «P00 a la primera» con «P00 Campaña»; se borran `comprobar_paquete_electoral_remoto.py` y `consumir_par_fuentes_legislatura.py` con sus tests (cubiertos en P20, D-251/T-625); `tests/legacy` se queda. Tras Tarragona (sonnet) | PENDIENTE |
+| T-634 | Tarragona, sexto fallo (run 46759275496, P26 exit 48, «SHA de checkout distinto»): el ensayo de `campana_registro.py` (T-379 3b) cambia el HEAD en el mismo job. P26 compara con el SHA del checkout original o el ensayo restaura el HEAD; test que falla si algún paso entre checkout y P26 cambia el HEAD; grep de otros jobs; P26 repetido en local con el ensayo (opus). Prioridad 1 de la regeneración | EN CURSO |
+| T-635 | Actualización del plan (T-632 a T-634) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
