@@ -1,20 +1,18 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: artefactos de diagnóstico de CI desacoplados de la cuota de almacenamiento
-VERSIÓN: 1.0.1
-CAMBIOS 1.0.1: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
-FECHA: 2026-12-01
+VERSIÓN: 1.0.0
+FECHA: 2026-11-14
 CAMBIO: T-271. Todo upload-artifact de los workflows de pruebas sube solo si el job falla, con
 continue-on-error y retention-days <= 1, para que el veredicto dependa de los tests y no de la cuota
 («Artifact storage quota has been hit», main 439af6a). Los workflows de producción conservan sus
 subidas en éxito.
-ANTERIOR: legacy/tests/test_artefactos_ci_cuota_v1.0.0_20261114.py
+ANTERIOR: ninguna.
 """
 from pathlib import Path
 import unittest
 
 import yaml
-from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github/workflows"
@@ -29,10 +27,12 @@ PRODUCCION = {
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
     "_reutilizable-puerta-validacion.yml",
+    "ejecucion-completa-proyecto.yml",
     "gestor-campanas.yml",
     "p10-fuentes.yml",  # T-375: P10 Fuentes (P11 y P12 dentro)
+    "preparacion-legislatura-vigente.yml",
     "p20-distritos.yml",
-} | EN_RETIRADA  # T-591a-3b: en retirada; la 3c los borra
+}
 
 
 def _pasos_subida(path):
@@ -72,7 +72,7 @@ class ArtefactosDiagnosticoCi(unittest.TestCase):
             self.assertNotIn("actions/download-artifact@", texto, nombre)
 
     def test_produccion_conserva_subidas_en_exito(self):
-        for nombre in sorted(PRODUCCION - EN_RETIRADA):  # T-591a-3b
+        for nombre in sorted(PRODUCCION):
             path = WORKFLOWS / nombre
             self.assertTrue(path.exists(), nombre)
             pasos = list(_pasos_subida(path))

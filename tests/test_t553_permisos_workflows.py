@@ -3,10 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test de gobernanza T-553 (Seguridad 4) — permisos declarados y acciones fijadas por sha en los workflows
-VERSIÓN: 1.0.1
-CAMBIOS 1.0.1: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
-FECHA: 2026-12-01
-ANTERIOR: legacy/tests/test_t553_permisos_workflows_v1.0.0_20261130.py
+VERSIÓN: 1.0.0
+FECHA: 2026-11-30
+ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: un workflow o un job sin `permissions:` recibe los permisos por defecto del repositorio, y una acción de terceros
   por etiqueta puede cambiar sin que cambie el workflow. Falla si un workflow no declara sus permisos arriba, si un job
@@ -18,7 +17,6 @@ import unittest
 from pathlib import Path
 
 import yaml
-from tests._t591a_3b import EN_RETIRADA, sin_retirada  # T-591a-3b
 
 ROOT = Path(__file__).resolve().parents[1]
 WF_DIR = ROOT / ".github" / "workflows"
@@ -27,7 +25,9 @@ SHA = re.compile(r"@[0-9a-f]{40}$")
 # Cadena de la P00 y de la P40: sus jobs aún heredan el bloque de arriba. No se tocan en T-553 (un permiso de menos
 # rompe la 00 o la publicación); cuando un fichero quede completo, sale de esta lista (el test lo exige).
 PENDIENTES = {
+    "ejecucion-completa-proyecto.yml": "P00",
     "gestor-campanas.yml": "P00 (Gestor)",
+    "preparacion-legislatura-vigente.yml": "P00 (Legislatura; llama a P10)",
     "p10-fuentes.yml": "llamado por la P00",
     "p20-distritos.yml": "llamado por la P00",
     "p30-resultados-electorales.yml": "llamado por la P00",
@@ -83,7 +83,7 @@ class PermisosWorkflows(unittest.TestCase):
         self.assertTrue(ficheros)
         for f in ficheros:
             with self.subTest(workflow=f.name):
-                self.assertEqual(problemas(f.read_text(encoding="utf-8"), f.name not in PENDIENTES.keys() | EN_RETIRADA), [])
+                self.assertEqual(problemas(f.read_text(encoding="utf-8"), f.name not in PENDIENTES), [])
 
     def test_pendientes_solo_mientras_falten(self):
         for nombre in PENDIENTES:

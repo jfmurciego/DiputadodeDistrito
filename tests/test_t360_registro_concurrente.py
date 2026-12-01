@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: test T-360 del registro concurrente de las cadenas en main
 VERSIÓN: 1.0.1
-CAMBIOS 1.0.1: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
+CAMBIOS 1.0.1: T-591a-3b (D-245): la clase CierreP00 añade los equivalentes en la P00 nueva (cierre de la campaña); las aserciones sobre la 00 se quedan mientras exista.
 FECHA: 2026-12-01
 ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.0_20261116.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
@@ -283,7 +283,7 @@ class RegistroConcurrente(unittest.TestCase):
 class SinGruposUnicos(unittest.TestCase):
     def test_jobs_de_registro_sin_grupo_unico(self):
         casos = {
-            "p00-campana.yml": ("cierre_main", "cierre_rama"),  # T-591a-3b: estado y manifiesto, en el cierre (antes la 00)
+            "ejecucion-completa-proyecto.yml": ("actualizar_estado", "manifestar"),
             "p20-distritos.yml": ("pre_m04_evidence", "pre_m04_diagnostic", "registrar"),
             "p30-resultados-electorales.yml": (),  # T-376: el registro va dentro del job por territorio (grupo propio, no el único)
         }
@@ -300,20 +300,16 @@ class SinGruposUnicos(unittest.TestCase):
         # r4 (15/16-11): con el grupo único, «Actualizar estado operativo único» agotó 10 regeneraciones en 4 de 100
         # runs (43777503207, 43779396654, 43787766893, 43792098960) y «Registrar producto territorial» agotó sus tres
         # `pull --rebase` (43786490819). Sin grupo la contención sube: 20 para el estado y 10 para el resto.
-        # T-591a-3b: el estado y el manifiesto los registra hoy el cierre de la P00 (un commit por campaña,
-        # registrar_en_main con 3 intentos), no una regeneración por territorio: sin contención, sin las 20.
-        import inspect
-        from herramientas import campana_registro as cr
-        self.assertEqual(inspect.signature(cr.cerrar).parameters["intentos"].default, 3)
+        orq = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
+        estado = "\n".join(st.get("run", "") for st in orq["jobs"]["actualizar_estado"]["steps"])
+        self.assertIn("--max-attempts 20", estado)
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertEqual(territorial.count("--max-attempts 10"), 2)
         self.assertNotIn("--max-attempts 4", territorial)
         self.assertEqual(rm.MAX_INTENTOS, 10)
-        pasos = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["cierre_main"]["steps"]
-        runs = [st.get("run", "") for st in pasos]
-        pyyaml = next(i for i, r in enumerate(runs) if "PyYAML" in r)
-        cierre = next(i for i, r in enumerate(runs) if "campana_registro.py cerrar" in r)
-        self.assertLess(pyyaml, cierre)  # el catálogo importa yaml y falla cerrado
+        pasos = orq["jobs"]["manifestar"]["steps"]
+        run = next(st["run"] for st in pasos if st.get("name") == "Conservar manifiesto durable en producción")
+        self.assertLess(run.index("PyYAML"), run.index("registrar_en_main"))  # el catálogo importa yaml y falla cerrado
 
     def test_registros_usan_el_registrador_comun(self):
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -321,9 +317,8 @@ class SinGruposUnicos(unittest.TestCase):
         self.assertIn("--aplicar \"$promote\"", territorial)
         electoral = (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8")
         self.assertEqual(electoral.count("python -m herramientas.registrar_en_main"), 1)
-        # T-591a-3b: el manifiesto de ejecución completa lo escribe el cierre de la P00 con el mismo registrador.
-        registro = (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8")
-        self.assertEqual(registro.count("from herramientas import registrar_en_main as rem"), 1)
+        orq = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
+        self.assertEqual(orq.count("python -m herramientas.registrar_en_main"), 1)
 
 
 class PasosBash(unittest.TestCase):
@@ -491,6 +486,32 @@ class FallaCerradoYSalidas(unittest.TestCase):
         self.assertEqual(rm.main(["--root-dir", str(self.clon), "--mensaje", "x",
                                   "--ruta", "orchestracion/archivo_r2.json"]), 77)
         self.assertEqual(self._commits(), 2)
+
+
+class CierreP00(unittest.TestCase):
+    """T-591a-3b (D-245): equivalentes en la P00 nueva. El estado y el manifiesto los registra el cierre de la campaña
+    (un commit, `registrar_en_main` con 3 intentos), sin grupo único; las aserciones sobre la 00 siguen arriba."""
+
+    def test_cierre_sin_grupo_unico(self):
+        texto = (WF / "p00-campana.yml").read_text(encoding="utf-8")
+        datos = yaml.safe_load(texto)
+        for job in ("cierre_main", "cierre_rama"):
+            self.assertNotIn("concurrency", datos["jobs"][job], job)
+        self.assertNotIn("group: ddd-catalog-promotion", texto)
+        self.assertNotIn("group: ddd-shared-operational-state", texto)
+        self.assertNotIn("git pull --rebase", texto)
+
+    def test_cierre_con_el_registrador_comun_y_pyyaml_antes(self):
+        import inspect
+        from herramientas import campana_registro as cr
+        self.assertEqual(inspect.signature(cr.cerrar).parameters["intentos"].default, 3)
+        registro = (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8")
+        self.assertEqual(registro.count("from herramientas import registrar_en_main as rem"), 1)
+        pasos = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["cierre_main"]["steps"]
+        runs = [st.get("run", "") for st in pasos]
+        pyyaml = next(i for i, r in enumerate(runs) if "PyYAML" in r)
+        cierre = next(i for i, r in enumerate(runs) if "campana_registro.py cerrar" in r)
+        self.assertLess(pyyaml, cierre)  # el catálogo importa yaml y falla cerrado
 
 
 if __name__ == "__main__":
