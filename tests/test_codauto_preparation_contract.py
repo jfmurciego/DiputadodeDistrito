@@ -148,6 +148,8 @@ class CodautoPreparationContractTests(unittest.TestCase):
             manual.append(path.name)
             for name in iter_names(data):
                 with self.subTest(workflow=path.name, name=name):
+                    if name.startswith("_P00 en retirada · "):  # T-614: nombres de retirada fijados por el propietario
+                        continue
                     self.assertNotIn("·", name)
 
         self.assertEqual(

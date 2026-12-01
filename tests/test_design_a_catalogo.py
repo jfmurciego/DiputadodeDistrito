@@ -15,7 +15,7 @@ def triggers(path):
 
 class DesignA(unittest.TestCase):
     def test_business_interfaces_are_named(self):
-        self.assertEqual(load(WF/"ejecucion-completa-proyecto.yml")["name"],"P00 Campaña")
+        self.assertEqual(load(WF/"ejecucion-completa-proyecto.yml")["name"],"_P00 en retirada · 00 antigua")
         self.assertEqual(load(WF/"p10-fuentes.yml")["name"],"P10 Fuentes")  # T-375: un botón; P11/P12 son reutilizables sin botón
         self.assertEqual(load(WF/"../../tests/fixtures/p10_vistas/_p11-territoriales.yml")["name"],"P10 Fuentes")
         self.assertEqual(load(WF/"../../tests/fixtures/p10_vistas/_p12-electorales.yml")["name"],"P10 Fuentes")
