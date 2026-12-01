@@ -7,7 +7,6 @@ paths:
 
 # Workflows y CI
 
-- T-596 (D-239): `auto-merge.yml` y `revisor-pr.yml`, retirados (copia en `legacy/workflows/`): la fusión (aviso `repository_dispatch` «fusionar» → job `fusionar`, código de main) y el revisor (`veredicto`) viven en «PAUT Automáticos» (`p90-automatico.yml` 1.7.0). Las líneas de abajo que citan esos ficheros son historia.
 - Cabecera VERSIÓN y copia en `legacy/workflows/<nombre>_v<anterior>.yml`; poda y límite: `test_t585_poda_legacy_workflows`.
 - Los nombres visibles y la lista de workflows con `workflow_dispatch` están fijados en
   `tests/test_design_a_catalogo.py` y `tests/test_design_a_matriz_sintetica.py` (diseño A); `p90-automatico.yml`
