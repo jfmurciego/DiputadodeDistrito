@@ -2,8 +2,11 @@
 """T-573 PR-2: el cierre de la ejecución completa deja la copia durable del producto territorial en R2.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t573_cierre_conserva_v1.0.0_20261130.py
+CAMBIOS: 1.1.0: T-628 (decisión 5 del Planificador): `CierreConservaP00Tests`, gemelo en la cadena de P00 Campaña
+  (`p00-cadena.yml`, job `conservar`) de las mismas siete comprobaciones; los nombres llevan el namespace de la cadena.
+  La clase de la 00 sigue igual mientras el fichero exista.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio 2 del diseño de T-573 (#1078). Falla si desaparece el job que guarda el producto territorial y su
 auditoría tras la puerta de certificación, si cambia de qué depende, si deja de usar el entorno con las claves de R2,
@@ -26,19 +29,25 @@ JOB = "conservar_producto_territorial"
 
 
 class CierreConservaTests(unittest.TestCase):
+    WF, JOB, GENERAR, PLAN = WF, JOB, "generar", "planificar"
+    ESTADO = "ddd-state-${{ github.run_id }}-M06${{ needs.planificar.outputs.artifact_suffix }}"
+    AUDITORIA = "ddd-audit-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}"
+    PUERTA_ESTADO = "format('ddd-state-{0}-M06{1}', github.run_id, needs.planificar.outputs.artifact_suffix)"
+    PUERTA_AUDITORIA = "format('ddd-audit-{0}{1}', github.run_id, needs.planificar.outputs.artifact_suffix)"
+
     @classmethod
     def setUpClass(cls):
-        cls.jobs = yaml.safe_load(WF.read_text(encoding="utf-8"))["jobs"]
+        cls.jobs = yaml.safe_load(cls.WF.read_text(encoding="utf-8"))["jobs"]
 
     def _job(self):
-        self.assertIn(JOB, self.jobs, "la ejecución completa ya no guarda la copia durable del producto territorial")
-        return self.jobs[JOB]
+        self.assertIn(self.JOB, self.jobs, f"{self.WF.name} ya no guarda la copia durable del producto territorial")
+        return self.jobs[self.JOB]
 
     def test_depende_de_generar_y_de_la_puerta_certificada(self):
         job = self._job()
-        self.assertTrue({"generar", "puerta_02"} <= set(job["needs"]))
+        self.assertTrue({self.GENERAR, "puerta_02"} <= set(job["needs"]))
         cond = job["if"]
-        for parte in ("needs.generar.result == 'success'", "needs.puerta_02.result == 'success'",
+        for parte in (f"needs.{self.GENERAR}.result == 'success'", "needs.puerta_02.result == 'success'",
                       "needs.puerta_02.outputs.decision == 'VALIDADO'", "github.event_name != 'pull_request'"):
             self.assertIn(parte, cond)
 
@@ -58,8 +67,8 @@ class CierreConservaTests(unittest.TestCase):
         self.assertIn("python -m herramientas.almacen_m06_r2 conservar", conservar["run"])
         self.assertIn('--run-id "$GITHUB_RUN_ID"', conservar["run"])
         env = conservar["env"]
-        self.assertEqual("ddd-state-${{ github.run_id }}-M06${{ needs.planificar.outputs.artifact_suffix }}", env["ESTADO"])
-        self.assertEqual("ddd-audit-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}", env["AUDITORIA"])
+        self.assertEqual(self.ESTADO, env["ESTADO"])
+        self.assertEqual(self.AUDITORIA, env["AUDITORIA"])
         for arg in ('--estado "$ESTADO"', '--auditoria "$AUDITORIA"'):
             self.assertIn(arg, conservar["run"])
 
@@ -106,10 +115,26 @@ class CierreConservaTests(unittest.TestCase):
 
     def test_los_nombres_coinciden_con_los_que_certifica_la_puerta(self):
         puerta = self.jobs["puerta_02"]["with"]
-        self.assertIn("format('ddd-state-{0}-M06{1}', github.run_id, needs.planificar.outputs.artifact_suffix)",
-                      puerta["artifact_name"])
-        self.assertIn("format('ddd-audit-{0}{1}', github.run_id, needs.planificar.outputs.artifact_suffix)",
-                      puerta["audit_artifact_name"])
+        self.assertIn(self.PUERTA_ESTADO, puerta["artifact_name"])
+        self.assertIn(self.PUERTA_AUDITORIA, puerta["audit_artifact_name"])
+
+
+class CierreConservaP00Tests(CierreConservaTests):
+    """T-628: el mismo job en la cadena de P00 Campaña (archivar en origen, lección T-67)."""
+    WF, JOB, GENERAR, PLAN = ROOT / ".github" / "workflows" / "p00-cadena.yml", "conservar", "p20", "plan"
+    ESTADO = "ddd-state-${{ github.run_id }}-M06-${{ needs.plan.outputs.ns }}"
+    AUDITORIA = "ddd-audit-${{ github.run_id }}-${{ needs.plan.outputs.ns }}"
+    PUERTA_ESTADO = "format('ddd-state-{0}-M06-{1}', github.run_id, needs.plan.outputs.ns)"
+    PUERTA_AUDITORIA = "format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns)"
+
+    def test_control_negativo_sin_el_job_falla(self):
+        import copy
+        jobs = copy.deepcopy(self.jobs)
+        del jobs[self.JOB]
+        t = CierreConservaP00Tests("test_depende_de_generar_y_de_la_puerta_certificada")
+        t.jobs = jobs
+        with self.assertRaises(AssertionError):
+            t.test_depende_de_generar_y_de_la_puerta_certificada()
 
 
 if __name__ == "__main__":
