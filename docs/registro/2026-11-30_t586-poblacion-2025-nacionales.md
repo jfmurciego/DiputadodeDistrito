@@ -31,8 +31,6 @@ Decisión del propietario: los mapas de 2026 no se publican solos; la web sigue 
   `tests/test_visor_v4_texto_padron_2026.py` (job web). Suite completa en local comparada por nombre con `origin/main`.
 - **Riesgos.** Herramientas compartidas (Gestor, carga de resultados, publicación). El ensayo de la noche electoral de Huesca
   (contrato de ensayo) también se para mientras la elección esté pendiente (D-236 dejó la ficha de la noche sin objeto).
-  La clave por defecto de «Activación por elección» (`ES-NAC-20230723`) ya no resuelve con el registro vivo y se para
-  («Elección no registrada»): la legislatura de 2023 está cerrada (D-80).
   Cambiar la fuente territorial invalida puntos de control y huellas de las 52: «solo los mapas» va desde el principio.
 
 ### Antecedente T-586 (misma PR)
