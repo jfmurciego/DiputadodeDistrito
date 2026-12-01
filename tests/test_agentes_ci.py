@@ -14,6 +14,7 @@ ESCRITURA = {"write"}
 
 
 def cargar(nombre):
+    nombre = nombre.split("#")[0]  # T-596: «fichero#rol» (revisor y forense en PAUT)
     return yaml.safe_load((WF / nombre).read_text(encoding="utf-8"))
 
 
@@ -22,14 +23,14 @@ def disparadores(d):
 
 
 class AgentesEnCI(unittest.TestCase):
-    # T-366: el forense vive en p90-automatico.yml (ids renombrados por colisión); el revisor sigue en revisor-pr.yml.
+    # T-366: el forense vive en p90-automatico.yml (ids renombrados por colisión); T-596: el revisor también («PAUT Automáticos»).
     CASOS = {
-        "revisor-pr.yml": ("comprobar", "revisar", "veredicto", ".claude/agents/revisor.md"),
+        "p90-automatico.yml#revisor": ("revisor_comprobar", "revisor", "veredicto", ".claude/agents/revisor.md"),
         "p90-automatico.yml": ("cierre_comprobar", "cierre_ia", "cierre_comentario", ".claude/agents/forense.md"),
     }
 
     def test_sin_boton_manual_y_disparador_esperado(self):
-        self.assertIn("pull_request", disparadores(cargar("revisor-pr.yml")))
+        self.assertIn("pull_request", disparadores(cargar("p90-automatico.yml")))
         run = disparadores(cargar("p90-automatico.yml"))["workflow_run"]
         self.assertEqual(run["workflows"], ["P00 Campaña"])  # T-215, D-78
         self.assertEqual(run["types"], ["completed"])
@@ -41,17 +42,17 @@ class AgentesEnCI(unittest.TestCase):
     def test_revisor_solo_con_etiqueta_revisar_ia(self):
         # T-293: sin la etiqueta (o con borrador/PR de robot) comprobar se salta y arrastra revisar y veredicto a «skipped»
         # (= check `veredicto` cumplido). Los tipos se mantienen para que el check exista en cada HEAD.
-        d = cargar("revisor-pr.yml")
+        d = cargar("p90-automatico.yml")
         tipos = disparadores(d)["pull_request"]["types"]
         self.assertEqual(set(tipos), {"opened", "synchronize", "reopened", "ready_for_review", "labeled"})
-        cond = " ".join(d["jobs"]["comprobar"]["if"].split())
+        cond = " ".join(d["jobs"]["revisor_comprobar"]["if"].split())
         self.assertIn("contains(github.event.pull_request.labels.*.name, 'revisar-ia')", cond)
         self.assertIn("github.event.label.name == 'revisar-ia'", cond)
         self.assertIn("github.event.pull_request.draft == false", cond)
         self.assertIn("github.event.pull_request.user.type != 'Bot'", cond)
-        self.assertFalse(d["concurrency"]["cancel-in-progress"])
-        self.assertEqual(d["jobs"]["revisar"]["needs"], "comprobar")
-        self.assertEqual(d["jobs"]["veredicto"]["needs"], "revisar")
+        self.assertFalse(d["jobs"]["revisor"]["concurrency"]["cancel-in-progress"])  # T-596: concurrencia por PR, en el job
+        self.assertEqual(d["jobs"]["revisor"]["needs"], "revisor_comprobar")
+        self.assertEqual(d["jobs"]["veredicto"]["needs"], "revisor")
 
     def test_sin_secreto_se_salta_limpiamente(self):
         for nombre, (comprobar, agente, publicar, _) in self.CASOS.items():

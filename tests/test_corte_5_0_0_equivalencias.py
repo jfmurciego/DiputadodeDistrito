@@ -31,8 +31,7 @@ def _nombres():
 
 class ReferenciasPorNombre(unittest.TestCase):
     def test_workflow_run_y_github_workflow_nombran_flujos_existentes(self):
-        # T-596 PR 1 de 2: `auto-merge.yml` sigue (solo atiende runs que aún se llaman «P90 Automático»); la PR 2 lo retira.
-        existentes = set(_nombres().values()) | {"P90 Automático"}
+        existentes = set(_nombres().values())
         encontradas = []
         for f in sorted(WF.glob("*.yml")):
             txt = "\n".join(l for l in f.read_text(encoding="utf-8").splitlines() if not l.lstrip().startswith("#"))
@@ -46,7 +45,6 @@ class ReferenciasPorNombre(unittest.TestCase):
         esperadas = sorted([
             ("p40-publicacion.yml", NOMBRE_05),
             ("p90-automatico.yml", "P00 Campaña"),  # forense, D-61/D-78 (T-366)
-            ("auto-merge.yml", "P90 Automático"),  # fusión: workflow_run de P90 (T-366)
         ])
         self.assertEqual(sorted(encontradas), esperadas, "referencia por nombre nueva o perdida: revisa y actualiza la lista")
 

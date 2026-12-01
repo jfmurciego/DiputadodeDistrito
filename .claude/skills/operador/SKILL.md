@@ -34,7 +34,7 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
    lanza la 00 con `publication_mode=territorial_only` y `cadena_electoral=true` (T-52); el eslabón electoral sale sin
    publicar y no se duplica si el territorio ya tiene un run en curso. Ya no hace falta el Mac.
 
-Fusión de PR: no se fusiona a mano. El workflow «Fusión automática» (`auto-merge.yml`, T-366) se dispara al terminar «P90 Automático» y
+Fusión de PR: no se fusiona a mano. La fusión automática (job `fusionar` de «PAUT Automáticos», T-596; `auto-merge.yml` retirado) se dispara al terminar `pruebas` en verde y
 fusiona (squash) una PR no borrador hacia `main` solo si el check-run `pruebas` de su HEAD exacto está en success.
 Una PR con la etiqueta `no-automerge` queda fuera: esa la fusiona el propietario, o el operador con su permiso explícito.
 El permiso general de «fusionar la cola» o la orden del planificador no basta para una PR con `no-automerge` ni para una
