@@ -208,7 +208,8 @@ class Campana(unittest.TestCase):
         self.assertTrue(entradas["territorios"]["required"])
         self.assertNotIn("default", entradas["territorios"])  # obligatorio, sin valor
         self.assertEqual((entradas["eleccion"]["default"], entradas["eleccion"]["options"]),
-                         ("legislatura vigente", ["legislatura vigente"]))
+                         ("legislatura vigente", ["legislatura vigente", "generales 2019-11", "generales 2019-04", "generales 2016",
+                                                  "generales 2015", "generales 2011"]))  # T-591a-1
         self.assertEqual((entradas["inicio"]["default"], entradas["inicio"]["options"]),
                          ("Regenerar desde la fuente acreditada",
                           ["Regenerar desde la fuente acreditada", "Reutilizar lo ya hecho", "Desde el principio"]))

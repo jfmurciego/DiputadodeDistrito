@@ -22,6 +22,7 @@ PRUEBAS = {"p90-automatico.yml"}
 
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
 PRODUCCION = {
+    "p00-campana.yml",  # T-591a-1: paso A del histórico (como el Gestor)
     "p20-distritos.yml",
     "p30-resultados-electorales.yml",
     "p40-publicacion.yml",
