@@ -287,7 +287,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
 
 
     def test_generation_success_recovers_optimization_evidence_even_if_gate_02_fails(self):
-        # T-591a-3b: la cadena la recupera del M06 que acreditó la puerta 02, de esta ejecución.
+        # T-591a-3b: la cadena la recupera del producto territorial que acreditó la puerta 02, de esta ejecución.
         pasos = load(CADENA)["jobs"]["cerrar_p20"]["steps"]
         bajada = _paso({"steps": pasos}, "Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)")
         self.assertEqual(bajada["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
@@ -739,7 +739,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
 
 
     def test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06(self):
-        # T-591a-3b: «Generar desde fuente territorial acreditada» reutiliza la fuente y genera el M06 de cero.
+        # T-591a-3b: «Generar desde fuente territorial acreditada» reutiliza la fuente y genera los distritos de cero.
         jobs = load(CADENA)["jobs"]
         plan = _paso(jobs["plan"], "Plan del territorio")["run"]
         self.assertIn('"Generar desde fuente territorial acreditada") modo=catalog_source; reutilizar=true; modo_p20="Ejecutar desde el principio"', plan)
