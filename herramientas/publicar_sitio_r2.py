@@ -1,8 +1,11 @@
 """Sube la web (sin los datos) al bucket público del sitio en R2 y reescribe su índice (T-430, D-193/D-194, paso 2 de REDISENO_R2 §9).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.0.0_20261130.py
+VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.1.0_20261130.py
+CAMBIOS 1.2.0 (T-604, R3 de la lista de corte a Cloudflare): el `mapa/datos.json` del propio sitio ya no puede ir vacío. `comprobar_datos_json_sitio`
+  exige `{"actual": <https://…/actual.json>}` (misma regla que `explorar.js`) y `DATOS_JSON_SITIO` aborta; lo llaman `plan` (antes de subir nada)
+  y `--sitio X --comprobar-sitio` (sin R2 ni variables), que P40 ejecuta al construir el sitio, antes de desplegar Pages.
 CAMBIOS 1.1.0 (T-533, F-2 de T-509): `mapa/datos.json` de lo que sube a R2 ya no va vacío. El del repo sigue en `{"actual": ""}` (Pages sirve los datos
   por ruta relativa); al bucket va `{"actual": <índice de datos>}`, por defecto `https://datos.diputadodedistrito.es/web/actual/actual.json`
   (la que escribe `publicar_datos_web.py`), o la de `DATOS_WEB_ACTUAL` / `--datos-actual`. Una dirección que el visor no aceptaría
@@ -66,10 +69,27 @@ def valida_datos_actual(url: str) -> str:
     return url
 
 
+def comprobar_datos_json_sitio(sitio: Path) -> str:
+    """T-604: el `mapa/datos.json` del sitio candidato lleva una dirección válida en `actual`; vacío, ausente o inválido -> DATOS_JSON_SITIO."""
+    f = sitio / FICHERO_DATOS_ACTUAL
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise DatosWebError(f"DATOS_JSON_SITIO: {FICHERO_DATOS_ACTUAL} ilegible o ausente ({type(exc).__name__})") from exc
+    actual = d.get("actual") if isinstance(d, dict) else None
+    if not isinstance(actual, str) or not actual.strip():
+        raise DatosWebError(f"DATOS_JSON_SITIO: `actual` vacío o ausente en {FICHERO_DATOS_ACTUAL}; el mapa no encontraría sus datos")
+    try:
+        return valida_datos_actual(actual.strip())
+    except DatosWebError as exc:
+        raise DatosWebError(f"DATOS_JSON_SITIO: {exc}") from exc
+
+
 def plan(sitio: Path, datos_actual: str = "", tmp: Path | None = None) -> dict[str, tuple[str, Path]]:
     """Ruta -> (sha256, origen). `mapa/datos.json` se sustituye por el de R2 (T-533) en un fichero de `tmp`; el del sitio no se toca."""
     if not (sitio / "index.html").is_file():
         raise DatosWebError("SITIO_SIN_PORTADA: el sitio candidato no tiene index.html en la raíz; no se publica ni se borra nada")
+    comprobar_datos_json_sitio(sitio)
     out = {}
     for p in sorted(sitio.rglob("*")):
         if p.is_file():
@@ -152,8 +172,16 @@ def main(argv=None) -> int:
     ap.add_argument("--p40-run", default=os.environ.get("GITHUB_RUN_ID", ""))
     ap.add_argument("--datos-actual", default=os.environ.get("DATOS_WEB_ACTUAL", ""), help="dirección del índice de datos para mapa/datos.json")
     ap.add_argument("--simular", action="store_true")
+    ap.add_argument("--comprobar-sitio", action="store_true", help="solo comprueba el mapa/datos.json del sitio (T-604); no toca R2")
     ap.add_argument("--permitir-borrado", action="store_true", help="anula el tope de borrado (solo a mano, con permiso)")
     a = ap.parse_args(argv)
+    if a.comprobar_sitio:
+        try:
+            print(f"[sitio_r2] mapa/datos.json del sitio: actual = {comprobar_datos_json_sitio(a.sitio)}")
+        except DatosWebError as exc:
+            print(f"::error::{exc}")
+            return 1
+        return 0
     if not a.bucket:
         print("[sitio_r2] sin R2_SITIO_BUCKET: no se sube nada (ensayo opcional)")
         return 0
