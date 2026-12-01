@@ -1,10 +1,11 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.1
+# VERSIÓN: 1.1.2
+# CAMBIOS 1.1.2: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
 # CAMBIOS 1.1.1 (T-377, D-138): «P30 Distritos — P33 Alternativas» (06) se retira: ya no hay referencias por nombre a ella ni su entorno `produccion`.
 # CAMBIOS 1.1.0: T-215 (paso 4 del corte), nombres v5: la 05 es «P50 Publicación» y la 06 «P30 Distritos — P33 Alternativas»
 #   (siguen exigiendo `produccion`); el forense dispara con «P00 Campaña» (D-61/D-78), sin tolerancia al nombre viejo.
-# FECHA: 2026-11-10
-# ANTERIOR: legacy/tests/test_corte_5_0_0_equivalencias_v1.1.0_20261116.py
+# FECHA: 2026-12-01
+# ANTERIOR: legacy/tests/test_corte_5_0_0_equivalencias_v1.1.1_20261201.py
 """T-198: guardas previas al corte 5.0.0 (D-61): referencias entre flujos y entornos de producción."""
 import re
 import sys

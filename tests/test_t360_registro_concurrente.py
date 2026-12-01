@@ -2,9 +2,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test T-360 del registro concurrente de las cadenas en main
-VERSIÓN: 1.0.0
-FECHA: 2026-11-16
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS 1.0.1: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
+FECHA: 2026-12-01
+ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.0_20261116.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
 herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
 promoción re-derivada (--aplicar) sobre un YAML compartido. Ningún push queda rechazado de forma definitiva y no se

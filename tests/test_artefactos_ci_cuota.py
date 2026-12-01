@@ -1,13 +1,14 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: artefactos de diagnóstico de CI desacoplados de la cuota de almacenamiento
-VERSIÓN: 1.0.0
-FECHA: 2026-11-14
+VERSIÓN: 1.0.1
+CAMBIOS 1.0.1: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
+FECHA: 2026-12-01
 CAMBIO: T-271. Todo upload-artifact de los workflows de pruebas sube solo si el job falla, con
 continue-on-error y retention-days <= 1, para que el veredicto dependa de los tests y no de la cuota
 («Artifact storage quota has been hit», main 439af6a). Los workflows de producción conservan sus
 subidas en éxito.
-ANTERIOR: ninguna.
+ANTERIOR: legacy/tests/test_artefactos_ci_cuota_v1.0.0_20261114.py
 """
 from pathlib import Path
 import unittest

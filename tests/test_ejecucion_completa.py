@@ -1,8 +1,9 @@
-"""Version: 1.0.7; name: full execution planning tests; date: 2026-11-30.
+"""Version: 1.0.8; name: full execution planning tests; date: 2026-12-01.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
-Status: candidate. Change/reason: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
+Status: candidate. Change/reason: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
+  1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.6.py.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.7.py.
 """
 from __future__ import annotations
 
