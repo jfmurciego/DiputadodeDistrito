@@ -20,14 +20,7 @@ class TextoPadron2026(unittest.TestCase):
         html = (RAIZ / "visor/v3/index.html").read_text(encoding="utf-8")
         self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", html)
         self.assertIn('startsWith("2026")', (RAIZ / "visor/v3/v3.js").read_text(encoding="utf-8"))
-
-    def test_visor_nacional_y_v4_llevan_el_literal_y_ninguno_el_antiguo(self):
-        nacional = (RAIZ / "visor/nacional/nacional.js").read_text(encoding="utf-8")
-        v4 = (RAIZ / "visor/v4/mapa/index.html").read_text(encoding="utf-8")
-        self.assertEqual(nacional.count(LITERAL), 1)
-        self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", v4)
-        for rel in ("visor/nacional/nacional.js", "visor/v2/v2.js", "visor/v3/index.html", "visor/v4/mapa/index.html"):
-            self.assertNotIn(ANTIGUO, (RAIZ / rel).read_text(encoding="utf-8"), rel)
+    # T-594: la comprobación del visor nacional y de la V4 está en tests/test_visor_v4_texto_padron_2026.py (job web).
 
 
 if __name__ == "__main__":

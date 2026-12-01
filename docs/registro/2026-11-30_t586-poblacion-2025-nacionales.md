@@ -25,6 +25,10 @@ Decisión del propietario: los mapas de 2026 no se publican solos; la web sigue 
   `tests/test_t572_plan_vigente.py` (1.1.0): el registro de 2023 congelado sigue dando 52 «nada» y 19 «nada»; el vivo, 52 pendientes.
   Ningún caso borrado. `test_generar_provincias_congreso` y `_350` comprueban la vigente de 2026 (pendiente, sin contrato) y la
   de 2023 sobre el registro congelado (sus 52 declaraciones y la clave de la elección entera siguen válidas).
+  Con el mismo criterio (2023 sobre la copia congelada, 2026 sobre la viva): `test_clave_eleccion`,
+  `test_temporal_source_preflight_contract`, `test_gestor_campanas_2` y `test_visor_v4_mapa` (2.3.1: huella nueva de
+  `visor/v3/index.html`, cuyo único cambio es la nota aprobada). La parte de `test_t206` que lee la V4 pasa a
+  `tests/test_visor_v4_texto_padron_2026.py` (job web). Suite completa en local comparada por nombre con `origin/main`.
 - **Riesgos.** Herramientas compartidas (Gestor, carga de resultados, publicación). El ensayo de la noche electoral de Huesca
   (contrato de ensayo) también se para mientras la elección esté pendiente (D-236 dejó la ficha de la noche sin objeto).
   La clave por defecto de «Activación por elección» (`ES-NAC-20230723`) ya no resuelve con el registro vivo y se para

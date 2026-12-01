@@ -18,9 +18,15 @@ def _options(workflow: str, field: str) -> list[str]:
 
 
 class ClaveEleccion(unittest.TestCase):
+    """T-594: las claves de 2023 se comprueban sobre el registro de 2023 congelado (tests/fixtures/t568_2023); la vigente
+    de 2026, sobre el registro vivo (ClaveEleccionVigente2026)."""
+
     @classmethod
     def setUpClass(cls):
-        cls.units = ce.load_units(ROOT)
+        import tempfile
+        from tests.test_t568_vigente_2026 import raiz_2023
+        with tempfile.TemporaryDirectory() as td:
+            cls.units = ce.load_units(raiz_2023(Path(td)))
 
     def test_registro_sin_colisiones(self):
         self.assertEqual(ce.validate(self.units), [])
@@ -126,6 +132,20 @@ class ClaveEleccion(unittest.TestCase):
         # El relanzamiento interno del 00 no pasa la entrada: el encadenado ocurre como mucho una vez.
         relaunch = full.split("encadenar_par_y_04:", 1)[1]
         self.assertNotIn("lanzado_por_eleccion]", relaunch)
+
+
+class ClaveEleccionVigente2026(unittest.TestCase):
+    """Registro vivo (T-594): la elección general del 29-11-2026 expande a las 52 provincias; la de 2023 ya no está registrada."""
+
+    def test_eleccion_2026_expande_a_52_y_2023_no_registrada(self):
+        units = ce.load_units(ROOT)
+        self.assertEqual(ce.validate(units), [])
+        rows = ce.expand("ES-NAC-20261129", units)
+        self.assertEqual(len(rows), 52)
+        self.assertEqual({r["election_date"] for r in rows}, {"2026-11-29"})
+        self.assertEqual(ce.canonical("ES-NAC-HU-20261129", units), "ES-NAC-22-20261129")
+        with self.assertRaises(ce.ClaveError):
+            ce.expand("ES-NAC-20230723", units)
 
 
 if __name__ == "__main__":

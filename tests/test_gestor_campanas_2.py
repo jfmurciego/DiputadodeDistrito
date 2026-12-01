@@ -100,13 +100,21 @@ class Workflow(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def test_plan_en_seco_muestra_entradas_y_cadena(self):
-        plan = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, ROOT)
+        # T-594: con la elección de 2023 (registro congelado), igual que antes; con la viva (2026, datos oficiales
+        # pendientes), el Gestor solo ofrece rehacer los mapas y sin publicar aunque se pida.
+        import tempfile
+        from tests.test_t568_vigente_2026 import raiz_2023
+        with tempfile.TemporaryDirectory() as td:
+            plan = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, raiz_2023(Path(td)))
         self.assertEqual([(r["territory_id"], r["accion"], r["publicar"]) for r in plan["territorios"]],
                          [("nac22", "desde_el_principio", True)])
         md = g.markdown(plan, True)
         self.assertIn("SOLO PLAN (no se lanza nada)", md)
         self.assertIn("5) Publicar: sí", md)
         json.dumps(plan)  # el plan viaja como JSON al paso de lanzamiento
+        vivo = g.build({**BASE, "territorios": "Huesca", "inicio": "desde el principio", "publicar": "sí"}, {}, ROOT)
+        self.assertEqual([(r["territory_id"], r["accion"], r["publicar"]) for r in vivo["territorios"]],
+                         [("nac22", "solo_mapas", False)])
 
 
 class CampanaCompleta(unittest.TestCase):
