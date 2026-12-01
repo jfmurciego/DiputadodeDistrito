@@ -49,6 +49,9 @@ def deshacer_p40(d):
     except (KeyError, TypeError):
         pass
     jobs = d["jobs"]
+    for j in jobs.values():  # T-605 (P40 1.10.0): el paso de «Busca tu distrito» es lo último: se deshace primero
+        if "steps" in j:
+            j["steps"] = [x for x in j["steps"] if x.get("name") != "Datos de «Busca tu distrito» (T-605)"]
     r = jobs["resolver"]
     r.get("permissions", {}).pop("pages", None)
     for k in ("modo", "run_anterior", "version_anterior"):

@@ -17,6 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
+LEG = ROOT / "legacy" / "workflows"  # T-596 PR 2: últimas versiones de los dos retirados
 REPO = "jfmurciego/DiputadodeDistrito"
 SHA = "b" * 40
 SUITE = 555
@@ -62,7 +63,7 @@ class Estructura(unittest.TestCase):
         self.assertNotIn("workflow_dispatch", o)
         self.assertEqual(o["workflow_run"], {"workflows": ["P00 Campaña"], "types": ["completed"]})  # cierre de campañas
         self.assertEqual(o["pull_request"]["types"], ["opened", "synchronize", "reopened", "ready_for_review", "labeled"])
-        self.assertEqual(on(cargar("revisor-pr.yml"))["pull_request"]["types"], o["pull_request"]["types"])
+        self.assertEqual(on(yaml.safe_load((LEG / "revisor-pr_v1.1.4_20261201.yml").read_text(encoding="utf-8")))["pull_request"]["types"], o["pull_request"]["types"])
         self.assertEqual(o["repository_dispatch"], {"types": ["medir-web", "fusionar"]})
 
     def test_checks_obligatorios_conservan_el_nombre(self):
@@ -71,7 +72,7 @@ class Estructura(unittest.TestCase):
             self.assertNotIn("name", self.jobs[j], j)
 
     def test_revisor_es_copia_de_revisor_pr(self):
-        viejo = cargar("revisor-pr.yml")["jobs"]
+        viejo = yaml.safe_load((LEG / "revisor-pr_v1.1.4_20261201.yml").read_text(encoding="utf-8"))["jobs"]
         self.assertEqual(self.jobs["revisor"]["steps"], viejo["revisar"]["steps"])
         self.assertEqual(self.jobs["revisor"]["permissions"], viejo["revisar"]["permissions"])
         self.assertEqual(json.dumps(self.jobs["veredicto"]["steps"]),
@@ -116,7 +117,7 @@ class Estructura(unittest.TestCase):
         self.assertNotIn("SHA", env)
         self.assertNotIn("SUITE", env)
         nuevo = j["steps"][1]["run"]
-        viejo = cargar("auto-merge.yml")["jobs"]["fusionar"]["steps"][1]["run"]
+        viejo = yaml.safe_load((LEG / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))["jobs"]["fusionar"]["steps"][1]["run"]
         cola = viejo[viejo.index('gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls"'):]
         self.assertTrue(nuevo.endswith(cola))
         for prohibido in ("--auto", "--admin", "mergeable_state", "gh pr merge"):
