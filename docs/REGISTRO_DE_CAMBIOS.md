@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.752
+Versión: 1.0.770
 Fecha: 2026-12-01
-Alcance: T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025
+Alcance: T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t610-p10-r2-referencia-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.751_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t612b-rutas-robot-config.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.769_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,24 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.751_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.770 · [2026-12-01 — T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025](registro/2026-12-01_t612b-rutas-robot-config.md)
+- 1.0.769 · [2026-12-01 — T-620 — La subida del sitio a R2 deja de rechazar la huella de P40 (`_sitio/ficheros.sha256`)](registro/2026-12-01_claude-t620-sitio-r2-huella.md)
+- 1.0.768 · [2026-11-30 — T-518 — Límites de rol por entorno: lanzar solo el operador, editar el plan solo el planificador](registro/2026-11-30_t518-limites-rol.md)
+- 1.0.767 · [2026-12-01 — T-616b — Traspaso del Operador y frases anotadas en las fichas](registro/2026-12-01_claude-operador-traspaso.md)
+- 1.0.766 · [2026-12-01 — T-622 — Plan 1.0.97: D-251 (alcance de T-591a-3c)](registro/2026-12-01_planificador-plan-d251.md)
+- 1.0.765 · [2026-12-01 — T-619 — Plan 1.0.96: D-250 (corte a Cloudflare)](registro/2026-12-01_planificador-plan-d250.md)
+- 1.0.764 · [2026-12-01 — T-618 — Plan 1.0.95: D-249 (RUTAS_ROBOT para 2025)](registro/2026-12-01_planificador-plan-d249.md)
+- 1.0.763 · [2026-12-01 — T-613 — Funciones de la 00 y de la Legislatura llevadas a P00 Campaña](registro/2026-12-01_t613-funciones-p00.md)
+- 1.0.762 · [2026-12-01 — T-614 — Renombrar la 00 antigua y la Legislatura como «_P00 en retirada»](registro/2026-12-01_t614-p00-en-retirada.md)
+- 1.0.761 · [2026-12-01 — T-615 — Portada: «¿En el sistema de partidos controlas a tu representante?»](registro/2026-12-01_t615-portada.md)
+- 1.0.760 · [2026-12-01 — T-612 — La preparación deja de escribir el catálogo territorial maestro y el 56 ya no tapa un registro fallido](registro/2026-12-01_t612-catalogo-maestro.md)
+- 1.0.759 · [2026-12-01 — T-617 — Plan 1.0.94: D-246 y decisiones de alcance del 01-12](registro/2026-12-01_planificador-plan-d246.md)
+- 1.0.758 · [2026-12-01 — T-616 — Traspaso del Planificador al entorno con rol](registro/2026-12-01_planificador-traspaso.md)
+- 1.0.757 · [2026-12-01 — T-591a-3b — Equivalentes en la P00 nueva de los tests de la 00 antigua](registro/2026-12-01_t591a-3b-tests-00.md)
+- 1.0.756 · [2026-12-01 — T-591a-3a — Herramientas de lanzamiento apuntan a la P00 nueva](registro/2026-12-01_t-591a-3a-herramientas.md)
+- 1.0.755 · [2026-12-01 — T-591a-2 — Retirada del Gestor de campañas](registro/2026-12-01_t-591a-2-retirar-gestor.md)
+- 1.0.754 · [2026-12-01 — T-611 — Plan 1.0.93: lista de Actions de destino y retirada de los _P90](registro/2026-12-01_planificador-plan-1-0-93.md)
+- 1.0.753 · [2026-12-01 — T-596 — PAUT Automáticos: retirar `auto-merge.yml` y `revisor-pr.yml` (PR 2 de 2)](registro/2026-12-01_t596-paut-pr2.md)
 - 1.0.752 · [2026-12-01 — T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025](registro/2026-12-01_t610-p10-r2-referencia-2025.md)
 - 1.0.751 · [2026-12-01 — T-609 — La P80 no valida un paquete de fuentes de otra referencia temporal](registro/2026-12-01_t609-p80-paquete-referencia.md)
 - 1.0.750 · [2026-12-01 — T-605 — «Busca tu distrito» encendido con la cita del INE (D-243)](registro/2026-12-01_t605-busca-distrito-encendido.md)

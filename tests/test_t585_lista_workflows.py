@@ -27,8 +27,6 @@ APROBADOS = {
     "p70-archivo.yml": ("P70 Archivo", True),
     "p80-verificacion-motor.yml": ("P80 Verificación del motor", True),
     "p90-automatico.yml": ("PAUT Automáticos", False),  # T-596 (D-239): P90, fusión y revisor en uno
-    "revisor-pr.yml": ("_P90 Automático — Revisor de PR", False),
-    "auto-merge.yml": ("_P90 Automático — Fusión automática", False),
     "p00-cadena.yml": ("P00 Campaña · paso interno (no se lanza)", False),  # T-591b (opción A): único paso interno
     "_reutilizable-puerta-validacion.yml": ("_Paso interno · puerta de validación", False),
 }
@@ -41,18 +39,19 @@ SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados ele
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
 TRANSICION_RETIRADOS = {
-    "ejecucion-completa-proyecto.yml": {"nombre": "P00 Campaña", "boton": True, "pr": "PR 7b",
+    "ejecucion-completa-proyecto.yml": {"nombre": "_P00 en retirada · 00 antigua", "boton": True, "pr": "PR 7b",
                                         "que": "se funde en p00-campana.yml"},
-    "gestor-campanas.yml": {"nombre": "P00 Campaña — Gestor", "boton": True, "pr": "PR 7a",
-                            "que": "se funde en p00-campana.yml"},
-    "preparacion-legislatura-vigente.yml": {"nombre": "P00 Campaña — Legislatura", "boton": True, "pr": "PR 7b",
+    "preparacion-legislatura-vigente.yml": {"nombre": "_P00 en retirada · Legislatura", "boton": True, "pr": "PR 7b",
                                             "que": "se funde en p10-fuentes.yml"},
 }
 # Retirados: ya no existen en `.github/workflows/`; su última versión está en `legacy/workflows/`.
 # fichero -> {pr, legacy}. Si reaparece uno, `comprobar` lo marca como fuera de la lista.
 RETIRADOS = {
+    "auto-merge.yml": {"pr": "T-596 PR 2 (D-239: dentro de PAUT)", "legacy": "auto-merge_v1.3.5_20261201.yml"},
+    "revisor-pr.yml": {"pr": "T-596 PR 2 (D-239: dentro de PAUT)", "legacy": "revisor-pr_v1.1.4_20261201.yml"},
     "activacion-por-eleccion.yml": {"pr": "PR 3 (T-589)",
                                     "legacy": "activacion-por-eleccion_v1.1.4_20261130.yml"},
+    "gestor-campanas.yml": {"pr": "PR 7a (T-591a-2)", "legacy": "gestor-campanas_v1.11.3_20261117.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {
@@ -61,7 +60,7 @@ TRANSICION_CAMBIOS = {
     "p30-resultados-electorales.yml": {"boton": True, "pr": "PR 4 (D-235: quitar el botón)"},
 }
 # Pares de nombre repetido admitidos hasta que la PR indicada borre el segundo.
-NOMBRES_REPETIDOS_TRANSITORIOS = {"P00 Campaña": {"ejecucion-completa-proyecto.yml", "p00-campana.yml"}}
+NOMBRES_REPETIDOS_TRANSITORIOS = {}  # T-614: la 00 antigua ya no repite «P00 Campaña»
 
 
 def leer(f: Path):
@@ -147,8 +146,8 @@ class ListaWorkflows(unittest.TestCase):
 
     def test_negativo_interno_con_boton(self):
         a = self.actuales()
-        a["auto-merge.yml"] = (a["auto-merge.yml"][0], True)
-        self.assertTrue(any("auto-merge.yml" in x and "botón" in x for x in comprobar(a)))
+        a["p00-cadena.yml"] = (a["p00-cadena.yml"][0], True)  # T-596: auto-merge.yml, retirado
+        self.assertTrue(any("p00-cadena.yml" in x and "botón" in x for x in comprobar(a)))
 
     def test_negativo_falta_aprobado(self):
         a = self.actuales()

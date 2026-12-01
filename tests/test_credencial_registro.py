@@ -1,5 +1,6 @@
 """T-10: todo job que registra en main empuja con la credencial de registro (app propia o github.token)."""
 from pathlib import Path
+import json
 import re
 import subprocess
 import unittest
@@ -11,6 +12,9 @@ PUSHERS = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_oper
                      r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|git push")
 # Solo los llama este reutilizable sin llamadores activos.
 UNREACHABLE = set()
+# T-613: jobs de P00 que nombran una herramienta de registro pero nunca empujan a GitHub (D-163: la cadena es solo lectura y
+# en la campaña la app solo está en cierre_main). Se comprueba en test_solo_lectura_sin_credencial; no basta con listarlos.
+SIN_PUSH = {("p00-cadena.yml", "par"): "ensayo", ("p00-campana.yml", "recuperacion"): "solo_lectura"}
 # T-379 2b (D-163): P10-P30 tienen GITHUB_TOKEN de solo lectura; su credencial no cae en github.token.
 SIN_RESPALDO = {"p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml"}
 
@@ -22,6 +26,8 @@ class CredencialRegistro(unittest.TestCase):
                 continue
             for name, job in ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("jobs") or {}).items():
                 steps = job.get("steps") or []
+                if (p.name, name) in SIN_PUSH:
+                    continue
                 if any(PUSHERS.search(str(s.get("run", "")) + str(s.get("with", ""))) for s in steps):
                     yield p.name, name, steps
 
@@ -77,6 +83,24 @@ class CredencialRegistro(unittest.TestCase):
         self.assertEqual(self.checkout_que_alimenta_el_push([co, cred, push]), 0)
         steps = [co, otro, co, otro, cred, push]  # credencial separada del checkout que alimenta el push: debe detectarse
         self.assertNotEqual(steps[self.checkout_que_alimenta_el_push(steps) + 1].get("name"), "Credencial de registro")
+
+    def test_solo_lectura_sin_credencial(self):
+        for (wf, nombre), motivo in SIN_PUSH.items():
+            with self.subTest(workflow=wf, job=nombre):
+                doc = yaml.safe_load((WF / wf).read_text(encoding="utf-8"))
+                job = doc["jobs"][nombre]
+                runs = [str(s.get("run", "")) for s in job["steps"]]
+                self.assertTrue(any(PUSHERS.search(r) for r in runs))  # si deja de nombrarla, sobra la exención
+                self.assertNotIn("DDD_REGISTRO_APP", json.dumps(job, ensure_ascii=False))
+                self.assertNotIn("git push", "\n".join(runs))
+                self.assertEqual((job.get("permissions") or doc["permissions"]).get("contents"), "read")
+                if motivo == "ensayo":  # origin pasa al repositorio de ensayo ANTES de registrar
+                    ens = next(i for i, r in enumerate(runs) if "campana_registro.py ensayo" in r)
+                    self.assertLess(ens, next(i for i, r in enumerate(runs) if PUSHERS.search(r)))
+                    self.assertTrue(doc[True]["workflow_call"]["inputs"]["campana"]["required"])
+                else:  # solo importa la huella de contexto; nunca ejecuta el persistidor
+                    self.assertNotIn("-m herramientas.persistir_producto_electoral_operacional", "\n".join(runs))
+                    self.assertIn("recovery_context_fingerprint", "\n".join(runs))
 
     def test_cada_job_que_registra_usa_la_credencial_tras_el_checkout(self):
         found = list(self.jobs())

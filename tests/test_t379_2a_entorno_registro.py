@@ -35,7 +35,6 @@ HUELLAS = {
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
-    ("auto-merge.yml", "fusionar"),
     ("p90-automatico.yml", "fusionar"),  # T-596: la fusión, dentro de PAUT (repository_dispatch)
     ("ejecucion-completa-proyecto.yml", "detectar_recuperacion_electoral"), ("ejecucion-completa-proyecto.yml", "actualizar_estado"),
     ("ejecucion-completa-proyecto.yml", "manifestar"),
@@ -95,7 +94,7 @@ class Huellas(Base):
         for n, (v, _) in HUELLAS.items():
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
-                texto = (WF / f"{n}.yml").read_text(encoding="utf-8")
+                texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
                 ahora = cargar(texto)
@@ -125,6 +124,8 @@ class Huellas(Base):
                 ahora = _t553.deshacer(n, ahora)  # T-553 (auto-merge 1.3.5, P90 1.5.5): permisos por job
                 from tests import _t573
                 ahora = _t573.deshacer(n, ahora)  # T-573 PR-2 (P00 1.12.0): job de copia durable del producto territorial
+                from tests import _t614
+                ahora = _t614.deshacer(n, ahora)  # T-614 (P00 1.12.2, Legislatura 1.0.14): nombre visible de retirada
                 self.assertEqual(deshacer(n, ahora), antes)
 
     def test_control_negativo_equivalencia(self):
@@ -138,7 +139,7 @@ class Huellas(Base):
             with self.subTest(workflow=n):
                 v = HUELLAS[n][0]
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
-                ahora = cargar((WF / f"{n}.yml").read_text(encoding="utf-8"))
+                ahora = cargar((WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
                 mutar(ahora)
                 self.assertNotEqual(deshacer(n, ahora), antes)
 
@@ -156,7 +157,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 27)
+        self.assertEqual(len(INVENTARIO), 26)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job

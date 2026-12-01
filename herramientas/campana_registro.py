@@ -3,11 +3,14 @@
 """Registro de P10-P30 en ensayo dentro de una campaña de P00 y re-aplicación en el cierre (T-379 PR 3b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Registro de campaña P00
-FECHA: 2026-11-20
+FECHA: 2026-12-01
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/campana_registro_v1.0.0_20261120.py
+ANTERIOR: legacy/herramientas/campana_registro_v1.1.0_20261120.py
+CAMBIOS 1.2.0 (T-613): con el alcance «territorial» de la cadena (huella `alcance` de P10; `territorial_only` de
+  la 00) el manifiesto sale `territorial_only`: P12 y P30 sin ejecutar («skipped») y sin exigir las puertas 03 y 04.
+  Sin esa huella (o con «completo») los argumentos son idénticos a la 1.1.0.
 CAMBIOS: 1.1.0 (T-379 3c-i, Planificador 20-11): `cerrar` escribe, en el mismo commit y por territorio sano, el manifiesto
   de ejecución completa `territorios/<id>/evidencia/ejecuciones_completas/<run>.json` (el que el job `manifestar` de la 00
   escribe con escribir_manifest_ejecucion_completa.py), con los datos de las puertas 01-04 y la optimización que la cadena
@@ -278,15 +281,20 @@ def argumentos_manifiesto(alm, campana: str, territorio: str, run_id: str, sourc
     faltan = [k for k in ("territory_id", "territory_name", "edition", "modo") if not plan.get(k)]
     if not optim.get("effective_algorithm"):
         faltan.append("optimizacion.effective_algorithm")
+    territorial = h["P10"].get("alcance") == "territorial"  # T-613: territorial_only de la 00
+    modo_pub = "territorial_only" if territorial else "electoral"
     args = ["--territory-id", str(plan.get("territory_id", "")), "--territory-name", str(plan.get("territory_name", "")),
             "--edition", str(plan.get("edition", "")), "--execution-mode", str(plan.get("modo", "")),
             "--optimization-algorithm", "Canónico", "--optimization-evidence", str(evidencia),
             "--workflow-run-id", str(run_id), "--source-sha", source_sha,
-            "--publication-mode-requested", "electoral", "--publication-mode-effective", "electoral",
+            "--publication-mode-requested", modo_pub, "--publication-mode-effective", modo_pub,
             "--publish-requested", "false", "--publish-result", "skipped"]
     for fase in ("prepare-territorial", "generate", "prepare-electoral", "incorporate"):
-        args += [f"--{fase}-result", "success", f"--{fase}-executed", "true"]
+        sin = territorial and fase in ("prepare-electoral", "incorporate")
+        args += [f"--{fase}-result", "skipped" if sin else "success", f"--{fase}-executed", "false" if sin else "true"]
     for paso, puerta, prefijo in PUERTAS:
+        if territorial and paso == "P30":
+            continue
         p = h[paso].get(puerta) or {}
         for campo in ("run_id", "artifact_name", "artifact_digest", "phase_decision"):
             if not str(p.get(campo) or "").strip():

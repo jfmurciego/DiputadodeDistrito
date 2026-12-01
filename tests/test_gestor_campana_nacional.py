@@ -82,44 +82,7 @@ def generation_fixture(root, mode="territorial_only", with_receipt=True):
  return m,plan
 
 class NationalCampaignTests(unittest.TestCase):
- def test_actual_workflow_child_manifest_transmission(self):
-  manager=yaml.safe_load((ROOT/".github/workflows/gestor-campanas.yml").read_text())
-  child=yaml.safe_load((ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text())
-  caller=next(job["with"] for job in manager["jobs"].values()
-              if job.get("uses")=="./.github/workflows/ejecucion-completa-proyecto.yml")
-  step=next(s for s in child["jobs"]["planificar"]["steps"]
-            if "validate_campaign_child(" in s.get("run",""))
-  code=step["run"].split('if [[ -n "$CAMPAIGN_INSTANCE" ]]; then',1)[1].split("python - <<'PY'\n",1)[1].split("\nPY",1)[0]
-  for mode in ("electoral","territorial_only"):
-   with self.subTest(mode=mode), tempfile.TemporaryDirectory() as td:
-    root=Path(td); m,p=generation_fixture(root,mode)
-    # The suite container has no Git. Model only checkout SHA resolution;
-    # manifest transmission and the actual child validator remain unmocked.
-    bindir=root/"bin"; bindir.mkdir(); git=bindir/"git"
-    git.write_text(f"#!{sys.executable}\nimport sys\nassert sys.argv[1:]==['rev-parse','HEAD']\nprint({m['source_sha']!r})\n")
-    git.chmod(0o755)
-    freeze(m); matrix=build_matrix(m,"EXECUTE_CAMPAIGN_CONFIRMED")["include"][0]
-    inputs={}
-    for name,value in caller.items():
-     match=re.fullmatch(r"\$\{\{ matrix\.([\w.]+)(?: \|\| '')? \}\}",str(value))
-     if match:
-      resolved=matrix
-      for key in match[1].split("."): resolved=resolved.get(key,{}) if isinstance(resolved,dict) else {}
-      inputs[name]=resolved if resolved!={} else ""
-     elif name=="persist_state" and "matrix.persist_state" in str(value):
-      inputs[name]=str(matrix["persist_state"]).lower()
-    env={**os.environ,"PYTHONPATH":str(ROOT),"PATH":str(bindir)}
-    for name,value in step["env"].items():
-     match=re.fullmatch(r"\$\{\{ inputs\.(\w+) \}\}",str(value))
-     if match: env[name]=str(inputs.get(match[1],""))
-    for rel,payload in ((".ddd-campaign/campaign-manifest.json",m),(".ddd-full-run/plan.json",p)):
-     path=root/rel; path.parent.mkdir(); path.write_text(json.dumps(payload))
-    result=subprocess.run([sys.executable,"-c",code],cwd=root,env=env,capture_output=True,text=True)
-    self.assertEqual(result.returncode,0,result.stderr)
-    for name in (k for k in env if k.startswith("CAMPAIGN_") and k not in ("CAMPAIGN_INSTANCE","CAMPAIGN_NAMESPACE")):
-     result=subprocess.run([sys.executable,"-c",code],cwd=root,env={**env,name:"drift"},capture_output=True,text=True)
-     self.assertNotEqual(result.returncode,0,name)
-     self.assertIn("CAMPAIGN_MANIFEST_MISMATCH",result.stderr,name)
+ # test_actual_workflow_child_manifest_transmission: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
  def test_campaign_continuity_routes_require_frozen_product_and_common_resolver(self):
   from unittest.mock import patch
@@ -176,9 +139,7 @@ class NationalCampaignTests(unittest.TestCase):
 
  def test_dispatch_contract_path_and_electoral_persistence(self):
   ROOT=frozen_root()  # Galicia pendiente de incorporar: caso congelado en aee8215e
-  manager=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  self.assertIn("campaign_contract_path: ${{ matrix.contract_path }}",manager)
-  self.assertIn("persist_state: ${{ matrix.persist_state }}",manager)
+  # T-591a-2: las dos aserciones sobre gestor-campanas.yml se retiran (función retirada, sin uso en 30 días: modo matriz).
   m=build_manifest(selected=["principado_de_asturias"],publication_mode="electoral",
                    source_sha="a"*40,strategy="Canónico",campaign_instance="electoral-resume",root=ROOT)
   row=m["territories"][0]
@@ -203,11 +164,7 @@ class NationalCampaignTests(unittest.TestCase):
   self.assertTrue(row_g["execution_plan"]["run_incorporate"])
   self.assertTrue(build_matrix(galicia,"EXECUTE_CAMPAIGN_CONFIRMED")["include"][0]["persist_state"])
 
- def test_workflow_persists_only_source_preparation(self):
-  manager=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  self.assertIn("persist_state: ${{ matrix.persist_state }}",manager)
-  self.assertIn("publish_result: false",manager)
-  self.assertIn("fail-fast: false",manager)
+ # test_workflow_persists_only_source_preparation: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
  def test_effective_campaign_persistence_is_not_overridden_by_dispatch(self):
   workflow=(ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
@@ -503,14 +460,7 @@ class NationalCampaignTests(unittest.TestCase):
  def test_partial_release_set_rejected(self):
   with self.assertRaisesRegex(ValueError,"parciales"):
    publication_matrix([{"territory_id":"a","release_tag":"r","namespace":"n"}],2)
- def test_workflow_is_single_manager_and_safe(self):
-  text=Path(".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  self.assertIn("name: P00 Campaña — Gestor",text)
-  self.assertIn("fail-fast: false",text); self.assertIn("max-parallel: 5",text)
-  self.assertIn("publish_result: false",text); self.assertIn("persist_state: ${{ matrix.persist_state }}",text)
-  self.assertNotIn("retry_failed: true",text)
-  self.assertNotIn("preparacion-fuentes.yml",text)
-  self.assertNotIn("preparacion-resultados-electorales.yml",text)
+ # test_workflow_is_single_manager_and_safe: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
  def test_modes_are_explicit(self):
   from herramientas.gestor_campana_nacional import MODES
   self.assertEqual(MODES,{"electoral","territorial_only"})
@@ -599,63 +549,27 @@ class NationalCampaignTests(unittest.TestCase):
    publication_matrix([{"territory_id":"aut12","release_tag":"r","namespace":"n"}],1,["aut06"])
 
  def test_workflow_freezes_every_strategy_and_handles_all_blocked_without_children(self):
-  text=Path(".github/workflows/gestor-campanas.yml").read_text()
-  self.assertIn("campaign_instance: ${{ matrix.campaign_instance }}",text)
-  self.assertIn("expected_district_count: ${{ matrix.expected_district_count }}",text)
-  self.assertIn("needs.preparar.outputs.ready_count != '0'",text)
+  # T-591a-2: las tres aserciones sobre gestor-campanas.yml se retiran (función retirada, sin uso en 30 días: modo matriz).
   child=Path(".github/workflows/ejecucion-completa-proyecto.yml").read_text()
   self.assertIn("name: ddd-campaign-manifest-${{ inputs.campaign_instance }}",child)
   self.assertIn("validate_campaign_child(",child)
   self.assertNotIn('cs=p.get("catalog_state") or {}',child)
 
  def test_child_consumes_exact_manifest_references_and_recovery_bypasses_generation_gate(self):
-  text=Path(".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
+  # T-591a-2: se retiran las aserciones sobre gestor-campanas.yml (función retirada, sin uso en 30 días: modo matriz);
+  # las de la 00 se conservan.
   child=Path(".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
   for token in ("campaign_contract_sha256","campaign_generation_evidence_sha256",
                 "campaign_source_artifact_sha256","campaign_source_package_sha256",
                 "campaign_evidence_receipt_sha256","campaign_territorial_identity_sha256"):
-   self.assertIn(token,text); self.assertIn(token,child)
+   self.assertIn(token,child)
   self.assertIn("CAMPAIGN_MANIFEST_MISMATCH",child)
-  self.assertNotIn("  recuperar_portfolio:",text)
-  self.assertNotIn("  publicar_recuperacion:",text)
 
- def test_minimal_campaign_form_aggregates_without_publication(self):
-  text=Path(".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  form=text[text.index("  workflow_dispatch:"):text.index("  pull_request:")]
-  for required in ("campana:","estrategia:","publication_mode:","territorios:"):
-   self.assertIn(required,form)
-  for forbidden in ("confirmacion:","portfolio_run_id:","portfolio_artifact_id:","portfolio_source_sha:"):
-   self.assertNotIn(forbidden,form)
-  summary=text[text.index("  resumen:"):]
-  self.assertIn("always()",summary)
-  self.assertNotIn("strategy == 'GerryChain 50'",summary)
-  self.assertIn("ddd-campaign-summary-",summary)
-  self.assertNotIn("  promover_galerias:",text)
-  self.assertNotIn("  publicar_galerias:",text)
-  self.assertNotIn("p40-publicacion.yml",text)
+ # test_minimal_campaign_form_aggregates_without_publication: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
- def test_workflow_aggregate_uses_import_safe_package_invocation(self):
-  text=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  summary=text[text.index("  resumen:"):]
-  self.assertIn("python -m herramientas.gestor_campana_nacional aggregate",summary)
-  self.assertNotIn("python herramientas/gestor_campana_nacional.py aggregate",summary)
-  self.assertIn("needs: [preparar, territorios]",summary)
-  self.assertIn("always()",summary)
-  self.assertIn("if-no-files-found: error",summary)
-  self.assertNotIn("  promover_galerias:",text)
-  self.assertNotIn("  publicar_galerias:",text)
+ # test_workflow_aggregate_uses_import_safe_package_invocation: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
- def test_campaign_summary_upload_precedes_terminal_failure_gate(self):
-  text=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  summary=text[text.index("  resumen:"):]
-  upload=summary.index("name: ddd-campaign-summary-")
-  terminal=summary.index("CAMPAIGN_ZERO_EXECUTABLE")
-  self.assertLess(upload,terminal)
-  self.assertIn("CAMPAIGN_INCOMPLETE",summary)
-  self.assertIn(".completion_status == \"COMPLETE\" and .status == \"PASS\"",summary)
-  self.assertIn("needs.preparar.outputs.ready_count",summary)
-  self.assertIn("jq '.territories | length' .ddd-campaign/campaign-manifest.json",summary)
-  self.assertNotIn("  publicar_galerias:",text)
+ # test_campaign_summary_upload_precedes_terminal_failure_gate: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
  def test_mixed_states_are_valid_summary_but_not_certified(self):
   m={"campaign_instance":"mixed","source_sha":"a"*40,"optimization_algorithm":"Canónico",
@@ -721,12 +635,7 @@ class NationalCampaignTests(unittest.TestCase):
     {"territory_id":"a","status":"PASS"},{"territory_id":"b","status":"FAIL"}]}
   with self.assertRaises(ValueError):
    validate_campaign_summary_for_promotion(summary)
-  text=Path(".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-  self.assertNotIn("  promover_galerias:",text)
-  self.assertNotIn("  publicar_galerias:",text)
-  self.assertNotIn("  resultado_publicacion:",text)
-  self.assertIn("publish_result: false",text)
-  self.assertIn("persist_state: ${{ matrix.persist_state }}",text)
+  # T-591a-2: las aserciones sobre gestor-campanas.yml se retiran (función retirada, sin uso en 30 días: modo matriz).
 
 
 
@@ -743,13 +652,7 @@ class SelectionInputTests(unittest.TestCase):
     with self.assertRaises(ValueError):
       parse_selection("",ROOT)
 
-  def test_caller_grants_what_the_called_00_requests(self):
-    import re
-    gestor=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
-    called=(ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-    top=gestor[gestor.index("\npermissions:"):gestor.index("\njobs:")]
-    for scope in set(re.findall(r"^\s+([a-z-]+): write",called,re.M)):
-      self.assertIn(f"{scope}: write",top)
+  # test_caller_grants_what_the_called_00_requests: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
 
 if __name__=="__main__": unittest.main()

@@ -40,7 +40,7 @@ from herramientas.gestor_campana import (
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "configuracion/campanas/campana_cinco_territorios_v1.json"
-WORKFLOW = ROOT / ".github/workflows/gestor-campanas.yml"
+WORKFLOW = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: el Gestor se retira; lo que sigue existiendo se comprueba en la P00 nueva
 ORCH = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
 
 
@@ -238,8 +238,11 @@ class CampaignManagerTests(unittest.TestCase):
         self.assertIn("github.event_name == 'workflow_dispatch'", manager)
         self.assertNotIn("inputs.operacion", manager)
         self.assertIn("github.event_name == 'pull_request'", manager)
-        self.assertIn("publish_result: false", manager)
-        self.assertIn("E2E sintético del Gestor nacional", manager)
+        # T-591a-2: en la P00 nueva, la PR nunca publica (el job de P40 exige un evento que no sea pull_request) y la
+        # prueba de la PR es sintética (antes «publish_result: false» y el «E2E sintético del Gestor nacional»).
+        p00 = yaml.safe_load(manager)
+        self.assertIn("github.event_name != 'pull_request'", p00["jobs"]["publicar"]["if"])
+        self.assertIn("Hechos sintéticos (prueba de humo)", manager)
         self.assertIn("github.event_name != 'pull_request'", orchestration)
         self.assertIn("publish=false", orchestration)
         self.assertIn("needs.planificar.outputs.run_prepare_territorial == 'true'", orchestration)
@@ -256,7 +259,8 @@ class CampaignManagerTests(unittest.TestCase):
         production = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")  # T-377: un fichero
         reusable = production
         procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
-        for text in (manager, orchestration, production, reusable):
+        # T-591a-2: el Gestor (modo matriz) pasaba la estrategia por fila; se retira esa aserción (función retirada, sin uso en 30 días: modo matriz del Gestor).
+        for text in (orchestration, production, reusable):
             self.assertIn("gerrychain_entrypoint", text)
             self.assertIn("require_unique_hashes", text)
         self.assertIn("DDD_GERRYCHAIN_ENTRYPOINT", reusable)
@@ -949,37 +953,36 @@ class CampaignManagerTests(unittest.TestCase):
                 validate_portfolio_bundle(bundle, expected_districts=1)
 
     def test_campaign_manager_keeps_reuse_without_manual_portfolio_inputs(self):
+        # T-591a-2: contra el formulario de la P00 nueva. Se retiran, por función retirada, sin uso en 30 días: modo matriz del Gestor, el nombre
+        # «P00 Campaña — Gestor», las entradas «campana», «estrategia» y «publication_mode» y `execution_mode` por fila.
         manager = WORKFLOW.read_text(encoding="utf-8")
         form = manager[manager.index("  workflow_dispatch:"):manager.index("  pull_request:")]
-        self.assertIn("name: P00 Campaña — Gestor", manager)
-        self.assertIn("campana:", form)
         self.assertIn("territorios:", form)
-        self.assertIn("estrategia:", form)
-        self.assertIn("publication_mode:", form)
+        self.assertIn("inicio:", form)  # la reutilización se pide en «Cómo empezar»
+        self.assertIn("Reutilizar lo ya hecho", form)
         self.assertNotIn("portfolio_artifact_id:", form)
         self.assertNotIn("portfolio_artifact_sha256:", form)
         self.assertNotIn("confirmacion:", form)
-        self.assertIn("execution_mode: ${{ matrix.execution_mode }}", manager)
 
     def test_campaign_aggregates_every_strategy_without_publication(self):
+        # T-591a-2: contra la P00 nueva, sin los jobs de galerías ni de recuperación de portafolio. Se retiran, por
+        # función retirada, sin uso en 30 días: modo matriz del Gestor, el job `resumen` (agregado por estrategia), `publish_result: false` y
+        # `persist_state` por fila, y «no llama a P40»: la P00 publica con P40 solo si se pide (D-177; ver el test siguiente).
         manager = WORKFLOW.read_text(encoding="utf-8")
-        summary = manager[manager.index("  resumen:"):]
-        self.assertIn("always()", summary)
-        self.assertIn("needs: [preparar, territorios]", summary)
-        self.assertIn("ddd-campaign-summary-", summary)
-        self.assertNotIn("GerryChain 50", summary)
+        self.assertNotIn("GerryChain 50", manager)
         for job in ("  promover_galerias:", "  publicar_galerias:",
                     "  recuperar_portfolio:", "  publicar_recuperacion:",
                     "  resultado_publicacion:"):
             self.assertNotIn(job, manager)
-        self.assertNotIn("uses: ./.github/workflows/p40-publicacion.yml", manager)
-        self.assertIn("publish_result: false", manager)
-        self.assertIn("persist_state: ${{ matrix.persist_state }}", manager)
 
     def test_campaign_does_not_bypass_publisher_sha_contract(self):
         manager = WORKFLOW.read_text(encoding="utf-8")
         publisher = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertNotIn("p40-publicacion.yml", manager)
+        # T-591a-2: la P00 nueva llama a P40 solo con el commit del cierre en main (`ref` = su sha), nunca con otra ref.
+        publicar = yaml.safe_load(manager)["jobs"]["publicar"]
+        self.assertEqual(publicar["uses"], "./.github/workflows/p40-publicacion.yml")
+        self.assertEqual(publicar["with"]["ref"], "${{ needs.cierre_main.outputs.sha }}")
+        self.assertIn("needs.cierre_main.outputs.commit == 'true'", publicar["if"])
         self.assertNotIn("inputs.ensemble_sha256", publisher)  # T-377 (D-138): P40 ya no publica ensembles
 
     def test_workflows_parse(self):

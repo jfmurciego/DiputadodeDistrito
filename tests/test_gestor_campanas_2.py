@@ -95,7 +95,10 @@ class Workflow(unittest.TestCase):
             return loader.construct_mapping(node)
 
         Estricto.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
-        yaml.load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"), Loader=Estricto)
+        # T-591a-2: el Gestor se retira; la regla vale para todos los workflows vivos (la P00 incluida).
+        for wf in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            with self.subTest(workflow=wf.name):
+                yaml.load(wf.read_text(encoding="utf-8"), Loader=Estricto)
 
 
 class Plan(unittest.TestCase):
@@ -155,12 +158,14 @@ class CampanaCompleta(unittest.TestCase):
                 g.resolve({**self.C, **kw}, ROOT)
 
     def test_workflow_matriz_con_clave_y_tope_de_256(self):
-        wf = yaml.safe_load((ROOT / ".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8"))
+        # T-591a-2: el histórico pasa del Gestor a «P00 Campaña» (p00-campana.yml, T-591a-1).
+        wf = yaml.safe_load((ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8"))
         for job in ("historico_prueba", "historico", "historico_2"):
             self.assertIn("matrix.clave", json.dumps(wf["jobs"][job]["steps"]), job)
-        plan_step = json.dumps(wf["jobs"]["legislatura"]["steps"], ensure_ascii=False)
+        plan_step = json.dumps(wf["jobs"]["historico_plan"]["steps"], ensure_ascii=False)
         self.assertIn("0:250", plan_step)  # tope de 256 por matriz
-        self.assertIn("historico_autonomico.py ejecutar", json.dumps(wf["jobs"]["historico_prueba"]["steps"]))
+        self.assertIn("250:", plan_step)
+        # «historico_autonomico.py ejecutar» (campaña completa del Gestor): función retirada, sin uso en 30 días (T-591a-2).
 
 
 class PlanSoloConPyYAML(unittest.TestCase):
