@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.99
+Versión: 1.0.100
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: T-624 hecha; filas T-625 a T-627 (bytes de la fuente en P20, par en la cadena)
-Anterior: legacy/docs/PLAN_v1.0.98_20261201.md
+Cambios/motivo: D-253 (excepción de T-628 a D-233); T-625 y T-626 hechas; filas T-628 a T-631
+Anterior: legacy/docs/PLAN_v1.0.99_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -391,6 +391,7 @@ Fase 4 — producto (en el privado):
 - D-250 (01-12, propietario, en el chat del Planificador: «te lo apruebo ya», sobre el paso a Cloudflare). Sí al corte de la web a R2 (lista `docs/ESTUDIOS/T430_WEB_EDITABLE/LISTA_DE_CORTE.md`). D1-D4 con la respuesta recomendada de la lista: `www.` redirige al dominio; GitHub Pages sigue viva con una página que lleva al dominio; 404 técnico de R2 en el corte y Worker después; umbrales de D4. Los pasos `P` (paneles y DNS de Cloudflare) los hace el propietario a mano; los `O`, el Operador con la frase de la ficha `2026-12-01_corte-cloudflare-preparacion` en su chat.
 - D-251 (01-12, Planificador, por D-243). T-591a-3c: (1) antes de borrar la 00 antigua, T-613b cubre sus dos funciones sin otro llamador (verificar bytes de la fuente territorial acreditada, `consumir_par_fuentes_legislatura`; paso temprano del paquete electoral, `comprobar_paquete_electoral_remoto`): si P20 o P21/P10 ya comprueban el mismo invariante, se retiran con el motivo escrito y sus tests apuntan allí; si no, pasan a la cadena con plan en seco de nac43. (2) El anclaje `source_sha` frente al ref preparado cambia por diseño (la cadena usa `github.sha`): sus 5 aserciones se retiran listadas con ese motivo. (3) 3c en tres PR: listas de workflows, gemelos existentes y huecos; el borrado de ficheros, en la última.
 - D-252 (01-12, Planificador, por D-243). Huecos sin gemelo de T-591a-3c: (a) el interruptor del motor m05 de la 00 se retira por diseño (D-82: la P00 fija motor2). (b) y (c) la cadena trata «fuente electoral no apta» y «par incompatible» como «mapa sano, electoral pendiente», no como fallo (coherente con 2026 sin datos oficiales). (d) la cadena pasa a P30 el digest de la puerta 02 para leer la copia durable de R2 cuando el artefacto caduca (T-573). (b), (c) y (d) van en T-591b, cada uno con un test que reproduce el hueco; la PR 3/3 de T-591a-3c (borrado) no se fusiona antes que T-591b.
+- D-253 (01-12, Planificador, por D-243). Se acepta la excepción de T-628 (#1179) a D-233: el job `conservar` de la cadena aún lee ddd-state y ddd-audit de Actions para llevarlos a R2; corre en la misma ejecución, minutos después de la puerta 02, y la caducidad de 14 días solo afecta al repetir ejecuciones antiguas. Se cierra en T-598b (escritura directa en R2 en origen). Además (propietario, 01-12, «Si»): PAUT pasa a R2 ya (T-630), sin esperar a la regeneración.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -696,9 +697,13 @@ Fase 4 — producto (en el privado):
 | T-622 | Actualización del plan 1.0.97 (D-251) | HECHA (#1165) |
 | T-623 | El job web de pruebas ejecuta los tests Playwright del visor (solape de la portada, «Busca tu distrito») con el Chromium del runner; RUTAS_WEB los incluye. Criterio: el log de la PR muestra que se ejecutan, y revertir el CSS de T-621 hace fallar el de solape. Turno exclusivo en el workflow de pruebas (sonnet) | LISTA (tras #1169) |
 | T-624 | Actualización del plan (D-252) | HECHA (#1170) |
-| T-625 | P20 compara el sha256 de los bytes del paquete descargado con `source_package_artifact_sha256` y sale con 52 si difiere, también en la vía CHECKPOINT_RUN_ID (cubre lo que hacía `consumir_par_fuentes_legislatura` en la 00, D-251). Criterio: paquete alterado → 52 (normal y con checkpoint); correcto → pasa; plan en seco de nac43 sin cambios. La PR 3/3 de T-591a-3c espera a esta y a T-591b (opus) | LISTA |
-| T-626 | Con el electoral activo, si el job `par` de la cadena falla (60-67), ese territorio no sigue a puerta_03 ni a P30; el mapa queda sano y lo electoral pendiente (D-252 c). Criterio: test con par en 61 y con par en 0; plan en seco de nac43. Tras T-591b (sonnet) | LISTA |
-| T-627 | Actualización del plan (T-625, T-626) | REVISIÓN (esta PR) |
+| T-625 | P20 compara el sha256 de los bytes del paquete descargado con `source_package_artifact_sha256` y sale con 52 si difiere, también en la vía CHECKPOINT_RUN_ID (cubre lo que hacía `consumir_par_fuentes_legislatura` en la 00, D-251). Criterio: paquete alterado → 52 (normal y con checkpoint); correcto → pasa; plan en seco de nac43 sin cambios. La PR 3/3 de T-591a-3c espera a esta y a T-591b (opus) | HECHA (#1176) |
+| T-626 | Con el electoral activo, si el job `par` de la cadena falla (60-67), ese territorio no sigue a puerta_03 ni a P30; el mapa queda sano y lo electoral pendiente (D-252 c). Criterio: test con par en 61 y con par en 0; plan en seco de nac43. Tras T-591b (sonnet) | HECHA (#1177) |
+| T-627 | Actualización del plan (T-625, T-626) | HECHA (#1175) |
+| T-628 | La cadena conserva en R2 el producto territorial tras la puerta 02 (gemelo de test_t573_cierre_conserva; D-253) | REVISIÓN (#1179) |
+| T-629 | Tarragona, quinto fallo (run 46695828840, P21): el contrato `nac43_2025.yaml` apunta `io.input` al seccionado de 2023. Rematerializar con el paquete 2025 o resolver desde la declaración; test que reproduce el mensaje; cadena de nac43 en local hasta M01; revisar las 52 en solo lectura (opus). Prioridad 1 de la regeneración | EN CURSO |
+| T-630 | PAUT sin artefactos en GitHub: los 5 `upload-artifact` de `p90-automatico.yml` pasan a R2 si alguien los consume o se quitan con motivo; test de gobernanza; ejecución real en la PR. Turno exclusivo en `p90-automatico.yml` (sonnet) | EN CURSO |
+| T-631 | Actualización del plan (D-253, T-628 a T-630) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
