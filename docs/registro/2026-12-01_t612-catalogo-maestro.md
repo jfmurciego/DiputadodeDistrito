@@ -20,9 +20,9 @@
   ciclo de vida, y P20 lo vuelve a escribir al acreditar pre-M04 (capturas `pre_m04_evidence` y `registrar`). Hay dos salidas, y las
   dos piden decisión: ampliar RUTAS_ROBOT (D-147), o preparar y acreditar nac43 fuera de campaña (P10 y P20 con registro directo en
   `main`) antes de la campaña.
-- **Cambio.** `materializar_contrato_generacion.py` (h): `update_master_entry` solo comprueba el maestro (K, `k_source`, `k_rationale`,
-  `contract_level`, `production_authorization`). Si algo difiere, falla con MASTER_DESALINEADO, porque el maestro se corrige por PR, y
-  nunca escribe el `status`. `materializar_evidencia_pre_m04.py` 1.0.3: registrar PENDING, BLOCKED o ENABLED ya no toca el maestro.
+- **Cambio.** `materializar_contrato_generacion.py` (h): `update_master_entry` nunca escribe el `status`. Con la fila ya en producción solo
+  comprueba K, `k_source`, `k_rationale`, `contract_level` y `production_authorization`; si algo difiere, falla con
+  MASTER_DESALINEADO, porque el maestro se corrige por PR. Solo el alta de un territorio nuevo (fila bootstrap, sin K) recibe esos datos. `materializar_evidencia_pre_m04.py` 1.0.3: registrar PENDING, BLOCKED o ENABLED ya no toca el maestro.
   `persistir_evidencia_pre_m04_operacional.py` 1.0.1: el registro durable ya no exige el `status` del maestro. `p10-fuentes.yml` 1.0.10:
   el 56 solo aplica con el registro en success; si el registro falla, el paso lo dice (::error::) y sale con REGISTRATION_FAILURE.
   No cambia `RUTAS_ROBOT` ni la política del robot.

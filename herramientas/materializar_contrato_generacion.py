@@ -7,8 +7,9 @@ industrialización manual territorio a territorio. 01 prepara fuentes y este
 materializador completa automáticamente el contrato que 02 necesita.
 
 CAMBIOS 2026-12-01 (h): T-612, el catálogo territorial maestro es dato de referencia y la preparación ya no lo
-  escribe: `update_master_entry` solo comprueba que K, k_source, k_rationale, contract_level y production_authorization
-  coinciden (fallo cerrado MASTER_DESALINEADO si no) y nunca toca `status`.
+  escribe: `update_master_entry` nunca toca `status`; con la fila ya en producción solo comprueba K, k_source,
+  k_rationale, contract_level y production_authorization (MASTER_DESALINEADO si difieren); solo el alta (fila
+  bootstrap sin K) recibe esos datos.
 MOTIVO (h): run 46637207433 (nac43, campaña) cayó con CAPTURA_RUTA_NO_ROBOT porque la preparación reescribía el
   `status` del maestro (generation_ready → source_prepared_pending_pre_m04), fuera de RUTAS_ROBOT (D-147).
 ANTERIOR (h): legacy/herramientas/materializar_contrato_generacion_pre_maestro_solo_lectura_20261201.py
@@ -91,11 +92,11 @@ def ywrite(path: Path, data: dict[str, Any]) -> None:
 
 
 def update_master_entry(path: Path, territory_id: str, *, status: str | None = None, authorization: str, k: int, k_source: str, k_rationale: str) -> None:
-    """Comprueba (sin escribir) la fila del catálogo maestro (T-612).
+    """Fila del catálogo maestro (T-612): nunca escribe `status` (`status` se ignora).
 
-    El maestro es dato de referencia que solo cambia por PR: la preparación no lo
-    escribe y su `status` no forma parte del estado operativo (vive por edición en
-    configuracion/catalogo_preparacion.yaml y en el contrato). `status` se ignora.
+    Una fila ya en producción (`contract_level: production_m01_m06` con K) es dato de referencia que solo cambia por
+    PR: aquí solo se comprueba y, si difiere, falla con MASTER_DESALINEADO. Solo el alta de un territorio (fila
+    bootstrap, sin K) recibe K, k_source, k_rationale, contract_level y production_authorization.
     """
     del status
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -113,12 +114,30 @@ def update_master_entry(path: Path, territory_id: str, *, status: str | None = N
         "k_source": str(k_source),
         "k_rationale": str(k_rationale),
     }
-    diffs = [key for key, value in expected.items() if str(row.get(key)) != value]
-    if diffs:
-        raise ValueError(
-            f"MASTER_DESALINEADO: {territory_id}: el catálogo maestro difiere en {', '.join(diffs)}; "
-            "corrígelo por PR con su fuente (la preparación no lo escribe, T-612)"
-        )
+    if row.get("contract_level") == "production_m01_m06" and row.get("k_districts") not in (None, ""):
+        diffs = [key for key, value in expected.items() if str(row.get(key)) != value]
+        if diffs:
+            raise ValueError(
+                f"MASTER_DESALINEADO: {territory_id}: el catálogo maestro difiere en {', '.join(diffs)}; "
+                "corrígelo por PR con su fuente (la preparación no lo escribe, T-612)"
+            )
+        return
+    # Alta: la fila bootstrap recibe los datos de producción; su `status` no se toca.
+    lines = path.read_text(encoding="utf-8").splitlines()
+    idx = next((i for i, line in enumerate(lines) if f"territory_id: {territory_id}," in line), None)
+    if idx is None:
+        raise ValueError(f"{territory_id}: ausente del catálogo territorial maestro")
+    line = lines[idx]
+    values = dict(expected, k_rationale=json.dumps(str(k_rationale), ensure_ascii=False))
+    for key, value in values.items():
+        pattern = re.compile(rf"{re.escape(key)}:\s*(?:\"[^\"]*\"|'[^']*'|[^,}}]+)")
+        replacement = f"{key}: {value}"
+        if pattern.search(line):
+            line = pattern.sub(lambda _m, r=replacement: r, line)
+        else:
+            line = line[:-1] + f", {replacement}" + "}"
+    lines[idx] = line
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def _source_by_role(source_inputs: list[dict[str, Any]], role: str) -> dict[str, Any]:
     matches = [row for row in source_inputs if str(row.get("role") or "") == role]

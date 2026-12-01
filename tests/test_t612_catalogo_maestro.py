@@ -74,6 +74,12 @@ class MaestroSoloLectura(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, f"MASTER_DESALINEADO: demo: .*{campo}"):
                         update_master_entry(master, "demo", authorization="AUTHORIZED", **kwargs)
                     self.assertEqual(master.read_text(encoding="utf-8"), MASTER_TXT)
+            alta = Path(td) / "alta.yaml"
+            alta.write_text("territories:\n  - {territory_id: nuevo, name: Nuevo, status: bootstrap, contract_level: bootstrap_m01_m03}\n", encoding="utf-8")
+            update_master_entry(alta, "nuevo", status="source_prepared_pending_pre_m04", authorization="AUTHORIZED",
+                                k=3, k_source="formula", k_rationale="Alta")
+            fila = yaml.safe_load(alta.read_text(encoding="utf-8"))["territories"][0]
+            self.assertEqual((fila["status"], fila["k_districts"], fila["contract_level"]), ("bootstrap", 3, "production_m01_m06"))
             with self.assertRaisesRegex(ValueError, "ausente"):
                 update_master_entry(master, "otro", authorization="AUTHORIZED", k=7, k_source="formula", k_rationale="x")
 
