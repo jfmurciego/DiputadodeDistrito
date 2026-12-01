@@ -1,7 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: test (T-613b / T-591a-3c: lo que la cadena de P00 Campaña hace donde la 00 antigua tenía pasos propios)
-# VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: legacy/tests/test_t613b_cobertura_p00_v1.0.0_20261201.py
+# VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+# CAMBIOS 1.0.2: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
+#   electoral el territorio se aparta en el cierre de P10 y P20 no corre (gemelo de `WorkflowPlanificar`); el paquete
+#   caducado se prueba ejecutando el paso real de P10 con `gh` simulado (revisión de #1168: la frase estaba en un comentario).
+# ANTERIOR: legacy/tests/test_t613b_cobertura_p00_v1.0.1_20261201.py
 # CAMBIO 1.0.1 (T-625): el bloque explícito se busca al nivel superior del script («\nif»), no en el `if` anidado
 #   de la rama de checkpoint (con su propio exit 46), y acaba en `validate_candidate "$PREPARED…` (ya sin `if`): si no,
 #   el trozo llegaba al exit 46 final y ocultaba la mutación del control negativo.
@@ -15,6 +18,9 @@
 #   Además, las entradas de la cadena que hacen de gemelo de aserciones de la 00 (motor, edición y años). Cada test
 #   lleva su control negativo sobre el YAML real mutado en memoria.
 import copy
+import os
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -81,11 +87,6 @@ class PaqueteElectoral(Base):
     def test_p12_se_salta_con_alcance_territorial(self):
         p12_saltado_con_alcance_territorial(self.j)
 
-    def test_p10_vuelve_a_preparar_un_paquete_electoral_caducado(self):
-        texto = (WF / "p10-fuentes.yml").read_text(encoding="utf-8")
-        self.assertIn("Artefacto electoral registrado no disponible (caducado o eliminado)", texto)
-        self.assertIn("caducado o eliminado no contradice la identidad registrada: se prepara de nuevo", texto)
-
     def test_control_negativo_sin_p12_en_obligatorios(self):
         j = copy.deepcopy(self.j)
         env = paso(j["cerrar_p10"], "Cerrar P10 en R2")["env"]
@@ -101,6 +102,83 @@ class PaqueteElectoral(Base):
         j = copy.deepcopy(self.j)
         j["p12"]["if"] = "${{ !cancelled() && needs.puerta_01.result == 'success' }}"
         self.falla(p12_saltado_con_alcance_territorial, j)
+
+
+def paso_previo_p10():
+    jobs = cargar("p10-fuentes.yml")["jobs"]
+    return next(p for j in jobs.values() for p in j.get("steps", []) if p.get("name") == "Recuperar paquete electoral registrado")
+
+
+def ejecutar_previo(run, artefactos):
+    """Ejecuta el paso real de P10 con un `gh` simulado que devuelve `artefactos` como inventario del run registrado."""
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td)
+        (d / "bin").mkdir()
+        gh = d / "bin" / "gh"
+        gh.write_text("#!/bin/sh\ncat \"$INVENTARIO\"\n", encoding="utf-8")
+        gh.chmod(0o755)
+        (d / "inventario.json").write_text(__import__("json").dumps({"artifacts": artefactos}), encoding="utf-8")
+        env = {**os.environ, "PATH": f"{d / 'bin'}:{os.environ['PATH']}", "INVENTARIO": str(d / "inventario.json"),
+               "REGISTERED_RUN_ID": "7", "REGISTERED_ARTIFACT_NAME": "ddd-electoral-package-aut11-2025-7",
+               "REGISTERED_ARTIFACT_SHA256": "a" * 64, "TERRITORY_ID": "aut11", "EDITION": "2025",
+               "GITHUB_REPOSITORY": "x/y", "GITHUB_STEP_SUMMARY": str(d / "resumen"), "GITHUB_OUTPUT": str(d / "salida")}
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=d, env=env, capture_output=True, text=True)
+        salida = (d / "salida").read_text(encoding="utf-8") if (d / "salida").exists() else ""
+        return r.returncode, r.stdout + r.stderr, salida
+
+
+class PaqueteElectoralCaducado(unittest.TestCase):
+    """P10 vuelve a preparar un paquete electoral registrado que caducó: el paso «previo» sale 0 sin reutilizarlo."""
+
+    def test_caducado_no_se_reutiliza_y_se_prepara_de_nuevo(self):
+        rc, log, salida = ejecutar_previo(paso_previo_p10()["run"], [{"name": "ddd-electoral-package-aut11-2025-7", "expired": True}])
+        self.assertEqual(rc, 0, log)
+        self.assertIn("se prepara de nuevo", log)
+        self.assertNotIn("run_id=", salida)  # al reutilizar, el paso escribe run_id= y artifact_name= (revisión de #1178)
+        self.assertNotIn("artifact_name=", salida)
+
+    def test_control_negativo_sin_la_guarda_del_caducado_falla(self):
+        run = paso_previo_p10()["run"]
+        guarda = next(l for l in run.splitlines() if l.lstrip().startswith('[[ -n "$match" ]] ||'))
+        rc, log, _ = ejecutar_previo(run.replace(guarda, ""), [{"name": "ddd-electoral-package-aut11-2025-7", "expired": True}])
+        self.assertNotEqual(rc, 0, log)
+
+
+class SinPaqueteElectoral(Base):
+    """Gemelo de `WorkflowPlanificar` (D-245 4, decisión 1): si falta el paquete electoral y P12 no lo prepara, el
+    territorio se aparta al cerrar P10 y P20 no corre (con alcance completo)."""
+
+    def _cerrar_p10(self, resultados, obligatorios):
+        from herramientas import campana_estado as ce
+        with tempfile.TemporaryDirectory() as td:
+            alm = ce.AlmacenLocal(Path(td))
+            ce.guardar_semaforo(alm, "900", ce.comprobar("aut11", "vigente"))
+            ce.empezar(alm, "900", "aut11", "P10", 1)
+            return ce.cerrar_paso(alm, "900", "aut11", "P10", 1, resultados, obligatorios)
+
+    def _obligatorios(self, electoral):
+        expr = paso(self.j["cerrar_p10"], "Cerrar P10 en R2")["env"]["OBLIGATORIOS"]
+        cuerpo = expr.strip("${} ")
+        si, no = cuerpo.split("&&", 1)[1].split("||")
+        return (no if electoral == "true" else si).strip().strip("'").split()
+
+    def test_p12_fallido_aparta_el_territorio_y_p20_no_corre(self):
+        from tests.test_t591b_cadena_huecos import condicion
+        obligatorios = self._obligatorios("true")
+        self.assertIn("p12", obligatorios)
+        r = self._cerrar_p10({"plan": "success", "p11": "success", "puerta_01": "success", "p12": "failure", "par": "skipped"},
+                             obligatorios)
+        self.assertFalse(r["sano"], r)
+        v = {"needs.cerrar_p10.result": "success", "needs.cerrar_p10.outputs.sano": str(r["sano"]).lower(),
+             "needs.acreditar.result": "skipped", "needs.plan.outputs.acreditar": "false"}
+        self.assertFalse(condicion(self.j["p20"]["if"], v))
+        v["needs.cerrar_p10.outputs.sano"] = "true"
+        self.assertTrue(condicion(self.j["p20"]["if"], v))  # control: con el cierre sano, P20 sí corre
+
+    def test_control_negativo_sin_p12_obligatorio_el_territorio_seguiria(self):
+        r = self._cerrar_p10({"plan": "success", "p11": "success", "puerta_01": "success", "p12": "skipped", "par": "skipped"},
+                             self._obligatorios("false"))
+        self.assertTrue(r["sano"], r)
 
 
 class SalidasDeBloqueo(Base):
