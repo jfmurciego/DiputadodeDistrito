@@ -1,8 +1,12 @@
 """Sube la web (sin los datos) al bucket público del sitio en R2 y reescribe su índice (T-430, D-193/D-194, paso 2 de REDISENO_R2 §9).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-01 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.1.0_20261130.py
+VERSIÓN: 1.2.1 · FECHA: 2026-12-01 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.2.0_20261201.py
+CAMBIOS 1.2.1 (T-620): `plan` salta `_sitio/ficheros.sha256` (`FICHEROS_DE_P40`), la lista de huellas que P40 deja en el sitio con
+  `version_sitio.py escribir` (desde #1132) para comprobar el tar de Pages y la vuelta atrás; es de P40, no de la web pública, y el índice
+  `_sitio/actual.json` ya lleva el sha256 de todo lo subido. Antes `clave_valida` la rechazaba y el job abortaba con RUTA_NO_VALIDA.
+  Solo esa ruta exacta: cualquier otra bajo `_sitio/` sigue siendo RUTA_NO_VALIDA, y como clave de bucket (subir, borrar) sigue sin ser válida.
 CAMBIOS 1.2.0 (T-604, R3 de la lista de corte a Cloudflare): el `mapa/datos.json` del propio sitio ya no puede ir vacío. `comprobar_datos_json_sitio`
   exige `{"actual": <https://…/actual.json>}` (misma regla que `explorar.js`) y `DATOS_JSON_SITIO` aborta; lo llaman `plan` (antes de subir nada)
   y `preparar_portada_v4.py` (1.1.0), que P40 ya ejecuta al construir el sitio, antes de desplegar Pages.
@@ -42,6 +46,7 @@ INDICE = "_sitio/actual.json"
 CACHE = "public, max-age=60"
 DATOS_ACTUAL = "https://datos.diputadodedistrito.es/web/actual/actual.json"
 FICHERO_DATOS_ACTUAL = "mapa/datos.json"
+FICHEROS_DE_P40 = frozenset({"_sitio/ficheros.sha256"})  # T-620: huella del sitio de P40 (version_sitio.LISTA); no se sube a la web
 TOPE_BORRAR_FICHEROS = 50
 TOPE_BORRAR_PCT = 10
 TOPE_BORRAR_MINIMO = 5
@@ -94,6 +99,8 @@ def plan(sitio: Path, datos_actual: str = "", tmp: Path | None = None) -> dict[s
     for p in sorted(sitio.rglob("*")):
         if p.is_file():
             ruta = p.relative_to(sitio).as_posix()
+            if ruta in FICHEROS_DE_P40:
+                continue
             if not es_dato(ruta):
                 if not clave_valida(ruta):
                     raise DatosWebError(f"RUTA_NO_VALIDA: {ruta!r}")
