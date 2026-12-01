@@ -166,35 +166,10 @@ class NationalCampaignTests(unittest.TestCase):
 
  # test_workflow_persists_only_source_preparation: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 
- def test_effective_campaign_persistence_is_not_overridden_by_dispatch(self):
-  workflow=(ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-  self.assertIn('elif [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && -z "$CAMPAIGN_INSTANCE" ]]; then',workflow)
-  self.assertIn('persist="$PERSIST_INPUT"',workflow)
-  self.assertIn('if [[ "$pre_m04_planned" == "true" && "$persist" != "true"',workflow)
-  import subprocess
-  full=yaml.safe_load(workflow)
-  step=next(x for x in full["jobs"]["planificar"]["steps"] if x.get("id")=="plan")
-  run=step["run"]
-  start=run.index('persist="$PERSIST_INPUT"')
-  end=run.index('if [[ "$persist" == "true" && "$GITHUB_REF_NAME" != "main" ]]; then',start)
-  script="set -euo pipefail\n"+run[start:end]+"\nprintf '%s' \"$persist\"\n"
-  for event,campaign,requested,expected in (
-      ("workflow_dispatch","campaign-123","false","false"),
-      ("workflow_dispatch","campaign-123","true","true"),
-      ("workflow_dispatch","","false","true"),
-      ("pull_request","campaign-123","true","false")):
-   with self.subTest(event=event,campaign=campaign,requested=requested):
-    env={**os.environ,"GITHUB_EVENT_NAME":event,"CAMPAIGN_INSTANCE":campaign,
-         "PERSIST_INPUT":requested,"PUBLISH_INPUT":"false"}
-    result=subprocess.run(["bash","-c",script],env=env,text=True,capture_output=True,check=True)
-    self.assertEqual(result.stdout,expected)
+ # T-591a-3c: retirado `NationalCampaignTests.test_effective_campaign_persistence_is_not_overridden_by_dispatch` (función retirada, sin uso en 30 días: la 00 llamada por el Gestor (campaign_instance), D-245 4 (2)).
 
  def test_child_uses_manifest_when_explicit_reuse_inputs_are_absent(self):
-  workflow=(ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-  self.assertIn("elif not campaign_instance or any((reuse_run_id, reuse_artifact, reuse_digest, reuse_source_sha)):",workflow)
-  self.assertIn("validate_campaign_child(",workflow)
-  self.assertIn("CAMPAIGN_MANIFEST_SHA256",workflow)
-  self.assertIn("CAMPAIGN_SOURCE_ARTIFACT_SHA256",workflow)
+  # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada, sin uso en 30 días: la 00 llamada por el Gestor (campaign_instance), D-245 4 (2)).
   from herramientas.resolver_ejecucion_completa import apply_explicit_territorial_source
   with self.assertRaisesRegex(ValueError,"Procedencia explícita incompleta"):
    apply_explicit_territorial_source({},campaign_instance="campaign-test")
@@ -548,22 +523,9 @@ class NationalCampaignTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"territorios seleccionados"):
    publication_matrix([{"territory_id":"aut12","release_tag":"r","namespace":"n"}],1,["aut06"])
 
- def test_workflow_freezes_every_strategy_and_handles_all_blocked_without_children(self):
-  # T-591a-2: las tres aserciones sobre gestor-campanas.yml se retiran (función retirada, sin uso en 30 días: modo matriz).
-  child=Path(".github/workflows/ejecucion-completa-proyecto.yml").read_text()
-  self.assertIn("name: ddd-campaign-manifest-${{ inputs.campaign_instance }}",child)
-  self.assertIn("validate_campaign_child(",child)
-  self.assertNotIn('cs=p.get("catalog_state") or {}',child)
+ # T-591a-3c: retirado `NationalCampaignTests.test_workflow_freezes_every_strategy_and_handles_all_blocked_without_children` (función retirada, sin uso en 30 días: la 00 llamada por el Gestor (campaign_instance), D-245 4 (2)).
 
- def test_child_consumes_exact_manifest_references_and_recovery_bypasses_generation_gate(self):
-  # T-591a-2: se retiran las aserciones sobre gestor-campanas.yml (función retirada, sin uso en 30 días: modo matriz);
-  # las de la 00 se conservan.
-  child=Path(".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-  for token in ("campaign_contract_sha256","campaign_generation_evidence_sha256",
-                "campaign_source_artifact_sha256","campaign_source_package_sha256",
-                "campaign_evidence_receipt_sha256","campaign_territorial_identity_sha256"):
-   self.assertIn(token,child)
-  self.assertIn("CAMPAIGN_MANIFEST_MISMATCH",child)
+ # T-591a-3c: retirado `NationalCampaignTests.test_child_consumes_exact_manifest_references_and_recovery_bypasses_generation_gate` (función retirada, sin uso en 30 días: la 00 llamada por el Gestor (campaign_instance), D-245 4 (2)).
 
  # test_minimal_campaign_form_aggregates_without_publication: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz del Gestor).
 

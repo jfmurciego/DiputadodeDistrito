@@ -150,15 +150,7 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
         self.assertEqual(selected["status"], "TERRITORIAL_READY_PAIR_INCOMPATIBLE")
         self.assertEqual(selected["selected_identity_sha256"], "a" * 64)
 
-        workflow = yaml.load(ORCH.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        self.assertIn(
-            "needs.clasificar_electoral.outputs.execution == 'EXECUTE'",
-            workflow["jobs"]["incorporar"]["if"],
-        )
-        self.assertIn(
-            "needs.clasificar_electoral.outputs.execution == 'SKIP'",
-            workflow["jobs"]["actualizar_estado"]["if"],
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t591b_cadena_huecos.Huecos.test_c_par_incompatible_deja_el_mapa_y_la_electoral_pendiente).
 
     def test_r3_invalid_territorial_remains_fail_closed_before_generation(self):
         state = {
@@ -327,7 +319,7 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
         prep = (ROOT / "tests/fixtures/p10_vistas/_p12-electorales.yml").read_text(
             encoding="utf-8"
         )
-        workflow = ORCH.read_text(encoding="utf-8")
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t591b_cadena_huecos.Huecos.test_b_fuente_electoral_no_apta_deja_el_mapa_y_la_electoral_pendiente).
         self.assertIn(
             "allow_source_gap_success: {required: false, type: boolean, default: false}",
             prep,
@@ -335,24 +327,6 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
         self.assertIn("electoral_outcome=SKIPPED_ELECTORAL_SOURCE_INVALID", prep)
         self.assertIn("needs.electorales.outputs.electoral_outcome == 'READY'", prep)
         self.assertIn("Fuente electoral no apta: terminal válido sin promoción ni registro.", prep)
-        self.assertIn("allow_source_gap_success: true", workflow)
-        self.assertIn("Clasificar resultado de la rama electoral", workflow)
-        self.assertIn(
-            "PREPARED_PAIR_SHA: ${{ needs.planificar.outputs.prepared_source_pair_sha256 }}",
-            workflow,
-        )
-        self.assertIn(
-            "no existe prepared_source_pair acreditado para la entrada electoral",
-            workflow,
-        )
-        self.assertIn(
-            'PREP_OUTCOME" == "SKIPPED_ELECTORAL_SOURCE_INVALID"',
-            workflow,
-        )
-        self.assertIn(
-            "03 falló técnicamente; no puede reclasificarse como source gap electoral",
-            workflow,
-        )
         self.assertIn(
             'production_eligible="${{ steps.policy.outputs.production_eligible }}"',
             prep,
@@ -384,18 +358,6 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
         self.assertIn(
             "Decisión electoral no reconocida",
             prep,
-        )
-        self.assertIn(
-            "electoral:{run_id:$electoral_run_id,artifact:$electoral_artifact,execution:$electoral_execution,completion_status:$electoral_completion_status}",
-            workflow,
-        )
-        self.assertIn(
-            "RUN_PREP_E: ${{ needs.preparar_electoral.result != 'skipped' }}",
-            workflow,
-        )
-        self.assertIn(
-            "RUN_INC: ${{ needs.incorporar.result != 'skipped' }}",
-            workflow,
         )
 
     def test_legislature_resolution_corruption_is_not_downgraded_to_source_gap(self):

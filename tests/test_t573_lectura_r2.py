@@ -2,8 +2,9 @@
 """T-573 PR-3: la puerta del producto territorial y la carga de resultados leen la copia durable cuando Actions ya no la tiene.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.0.1: T-591a-3c PR 2: se retira la aserción sobre la 00 (CadenaTests); gemelos en test_t591b_cadena_huecos (d) y P30Tests.
+ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.0_20261130.py
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio de PR-3 de T-573: un producto territorial de más de 14 días (artefacto de Actions borrado) se reutiliza y se
 incorpora el electoral sin regenerar; con el artefacto vivo, como hoy; si la copia no casa con su sha256, se para. Ejecuta de
@@ -209,10 +210,8 @@ class PuertaTests(Base):
 
 
 class CadenaTests(unittest.TestCase):
-    def test_la_ejecucion_completa_pasa_a_p30_el_digest_acreditado_por_la_puerta(self):
-        jobs = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))["jobs"]
-        self.assertEqual("${{ needs.puerta_02.outputs.artifact_digest }}",
-                         jobs["incorporar"]["with"]["territorial_product_artifact_digest"])
+    # T-591a-3c: retirado `CadenaTests.test_la_ejecucion_completa_pasa_a_p30_el_digest_acreditado_por_la_puerta` (gemelo: tests.test_t591b_cadena_huecos.Huecos.test_d_p30_recibe_el_digest_de_la_puerta_02 y P30Tests.test_producto_caducado_se_lee_de_la_copia_durable).
+    pass
 
 
 if __name__ == "__main__":
