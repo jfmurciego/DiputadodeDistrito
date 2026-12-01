@@ -11,6 +11,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable
 
+ROOT = Path(__file__).resolve().parents[1]  # T-608: por ruta (promover_catalogo_operacional.py) `herramientas.*` se importa en funciones
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 SHARED_PATHS = (
     "README.md",

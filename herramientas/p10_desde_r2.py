@@ -3,11 +3,12 @@
 """P10 desde la copia de R2 con aviso de cambios del INE (T-323, D-112).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
 NOMBRE DE VERSIÓN: P10 lee de R2 y consulta el INE sin descargar
-FECHA: 2026-11-14
+FECHA: 2026-12-01
 ESTADO: candidato
-CAMBIOS: 1.4.0: (T-323b) un extracto de referencia ilegible degrada a aviso; los extractos se comparan en forma canónica (tabulador, sin BOM; la copia de R2 va con tabulador y el INE con ';'). (D-119, matiza D-117) la parada del padrón 65034 se aplica al sha256 del EXTRACTO filtrado que entra al motor (misma función
+CAMBIOS: 1.4.1: (T-608) la raíz del repositorio entra en `sys.path` (patrón `ROOT` + `sys.path.insert` del resto de `herramientas/`): el workflow lo ejecuta por ruta (`python herramientas/p10_desde_r2.py`) y `from herramientas import bateria_motor` fallaba con ModuleNotFoundError (Tarragona, run 46612238390). Sin cambio de lógica.
+  1.4.0: (T-323b) un extracto de referencia ilegible degrada a aviso; los extractos se comparan en forma canónica (tabulador, sin BOM; la copia de R2 va con tabulador y el INE con ';'). (D-119, matiza D-117) la parada del padrón 65034 se aplica al sha256 del EXTRACTO filtrado que entra al motor (misma función
   `_filter_population` de la adquisición, mismas reglas Periodo/Sexo/Edad y provincias del contrato), comparado con el extracto del paquete de R2 del
   contrato; el crudo solo se informa (sha256 normalizado y bytes). Distinto = FUENTE_INE_CAMBIADA (54); igual con crudo distinto = sigue con ::notice::.
   El crudo se lee en streaming (se pre-filtra por filas pertinentes y no se guarda): el coste es el ancho de banda (~1,6 GB), no disco ni memoria.
@@ -20,7 +21,7 @@ CAMBIOS: 1.4.0: (T-323b) un extracto de referencia ilegible degrada a aviso; los
   1.0.0: fichero nuevo (T-323).
 MOTIVO: D-112: P10 no descarga del INE en cada ejecución; usa el paquete de R2 (clave por package_sha256 del contrato, sha256 verificado) y
   solo consulta el INE con HEAD (Content-Length, Last-Modified) frente a la huella del índice orchestracion/fuentes_r2.json.
-ANTERIOR: ninguna (fichero nuevo; 1.0.0 solo existió en esta PR)
+ANTERIOR: legacy/herramientas/p10_desde_r2_v1.4.0_20261114.py
 QUÉ HACE: `preparar`: 1) restaura el paquete P10 del contrato desde R2 y lo valida (bateria_motor.paquete_p10_desde_r2); sin paquete o sin
   credenciales: aviso y `desde_r2=false` (P10 adquiere como hasta ahora). 2) con paquete, consulta el INE (HEAD, sin descargar): fichero
   cambiado = evidencia positiva (Content-Length de un .zip distinto de `bytes`) → `::error::FUENTE_INE_CAMBIADA`, salida 54, sin sustituir nada (decide el propietario).
@@ -43,6 +44,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 INDICE = ROOT / "orchestracion" / "fuentes_r2.json"
 SALIDA_CAMBIADA = 54
 SALIDA_CORRUPTO = 53
