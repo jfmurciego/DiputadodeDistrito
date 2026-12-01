@@ -108,18 +108,32 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
         with self._raiz((2025, 2025), (2025, 2025)) as td:
             self.assertIsNone(desajuste(Path(td), "nac43", "2025"))
 
-    def test_estado_real_de_nac43_reproduce_la_incoherencia(self):
+    def test_el_aviso_no_es_fatal_si_la_declaracion_es_ilegible(self):
+        run = _paso("resolver_interfaz", "Validar puerta efectiva antes de Formación inicial")["run"]
+        ini = run.index("python -m herramientas.anios_evidencia_generacion")
+        orden = run[ini:]
+        with self._raiz((2023, 2023), (2025, 2025)) as td:
+            (Path(td) / "territorios/nac43/config/fuentes_oficiales.yaml").write_text("territory: [no: es: yaml", encoding="utf-8")
+            env = dict(os.environ, TERRITORY_ID="nac43", EDITION="2025", PYTHONPATH=str(ROOT))
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", orden], cwd=td, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("::warning::No se pudo comprobar el año de la evidencia", r.stdout)
+
+
+class EvidenciaDelAnioDelProducto(unittest.TestCase):
+    """T-632 (b), pendiente: la puerta de generación de nac43 debe acreditar con evidencia del año del producto.
+
+    Hoy el catálogo de `main` acredita con la de 2023 (run 43788811870) y el producto es 2025: falla y es lo esperado.
+    El día que la puerta acredite con 2025 (plan con acreditación pre-M04 y `generation_preflight_artifact_name` en
+    p00-cadena, o el cierre que lleve la evidencia de 2025 a `main`), deja de fallar y la suite se rompe: entonces se
+    quita `expectedFailure` y se pasa el aviso de la puerta a `--estricto`.
+    """
+
+    @unittest.expectedFailure
+    def test_nac43_acredita_con_evidencia_del_anio_del_producto(self):
         from herramientas.anios_evidencia_generacion import desajuste
 
-        found = desajuste(ROOT, "nac43", "2025")
-        if found is None:
-            self.skipTest("el catálogo de main ya acredita nac43 con evidencia del año del producto")
-        self.assertNotEqual(found["evidence_years"], found["product_years"])
-
-    def test_la_puerta_llama_al_aviso_sin_bloquear(self):
-        run = _paso("resolver_interfaz", "Validar puerta efectiva antes de Formación inicial")["run"]
-        linea = next(l for l in run.splitlines() if "herramientas.anios_evidencia_generacion" in l)
-        self.assertNotIn("--estricto", linea)
+        self.assertIsNone(desajuste(ROOT, "nac43", "2025"))
 
 
 if __name__ == "__main__":

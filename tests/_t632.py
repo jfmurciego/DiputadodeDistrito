@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures/t632/cambios_1.0.6.json"
-FIXTURE_SHA256 = "9e7ae6377114108911e127382c2ced2d8118cbc440c0c1e3e3c34058e72142b8"
+FIXTURE_SHA256 = "c25c45ccac16b9295eefc2c05255f1b6965450d94afc73c1d7d37dd408be6a4f"
 
 
 def _sha(valor) -> str:

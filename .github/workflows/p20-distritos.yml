@@ -476,7 +476,8 @@ jobs:
           print(json.dumps(gate, ensure_ascii=False))
           PY
           # T-632 (b): aviso (no bloquea) si la evidencia que habilita es de otro año que el producto.
-          python -m herramientas.anios_evidencia_generacion --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION"
+          python -m herramientas.anios_evidencia_generacion --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" \
+            || echo "::warning::No se pudo comprobar el año de la evidencia de generación (aviso omitido; la puerta ya decidió)."
 
       - id: source_package
         name: Resolver paquete territorial preparado

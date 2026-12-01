@@ -17,7 +17,9 @@ QUÉ HACE: compara los años (población, seccionado) de la evidencia del catál
 NO HACE: acreditar con la evidencia de 2025. Eso exige que la P20 de la cadena reciba la evidencia pre-M04 que produce
   el job de acreditación en el ensayo (hoy no se le pasa `generation_preflight_artifact_name`) y que el plan pida esa
   acreditación cuando los años no coinciden (T-632 b, acotado en docs/registro/2026-12-01_t632-p27-puerta-2025.md).
-SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 1 si hay desajuste.
+SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 1 si hay desajuste. En la puerta, un fallo de la
+  propia comprobación (YAML ilegible) no bloquea: `|| echo ::warning::`.
+PENDIENTE: tests/test_t632_p27_puerta_2025.py::EvidenciaDelAnioDelProducto (expectedFailure) rompe cuando se arregle.
 """
 from __future__ import annotations
 
@@ -33,7 +35,6 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ddd_core.territorio_ids import mismo_territorio  # noqa: E402
 
 
 def _anios(d: dict[str, Any]) -> tuple[int | None, int | None]:
@@ -44,7 +45,8 @@ def _anios(d: dict[str, Any]) -> tuple[int | None, int | None]:
 
 def desajuste(root: Path, territory_id: str, edition: str) -> dict[str, Any] | None:
     catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
-    rows = [r for r in catalog.get("territories") or [] if mismo_territorio(str(r.get("territory_id") or ""), territory_id)]
+    # Igualdad exacta, como la puerta de P20 (`r.get("territory_id") == territory_id`): se mira la misma fila que acredita.
+    rows = [r for r in catalog.get("territories") or [] if r.get("territory_id") == territory_id]
     if len(rows) != 1:
         return None
     state = ((rows[0].get("editions") or {}).get(str(edition)) or {})
