@@ -1,10 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: test (T-613b / T-591a-3c: lo que la cadena de P00 Campaña hace donde la 00 antigua tenía pasos propios)
-# VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
-# CAMBIOS 1.0.1: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
+# VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+# CAMBIOS 1.0.2: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
 #   electoral el territorio se aparta en el cierre de P10 y P20 no corre (gemelo de `WorkflowPlanificar`); el paquete
 #   caducado se prueba ejecutando el paso real de P10 con `gh` simulado (revisión de #1168: la frase estaba en un comentario).
-# ANTERIOR: legacy/tests/test_t613b_cobertura_p00_v1.0.0_20261201.py
+# ANTERIOR: legacy/tests/test_t613b_cobertura_p00_v1.0.1_20261201.py
+# CAMBIO 1.0.1 (T-625): el bloque explícito se busca al nivel superior del script («\nif»), no en el `if` anidado
+#   de la rama de checkpoint (con su propio exit 46), y acaba en `validate_candidate "$PREPARED…` (ya sin `if`): si no,
+#   el trozo llegaba al exit 46 final y ocultaba la mutación del control negativo.
 # MOTIVO: D-251 (Planificador). Al borrar la 00 (`ejecucion-completa-proyecto.yml`) se quedan sin llamador
 #   `herramientas.consumir_par_fuentes_legislatura` («Verificar bytes de la fuente territorial acreditada») y
 #   `herramientas.comprobar_paquete_electoral_remoto` (paso temprano del paquete electoral).
@@ -59,7 +62,7 @@ def par_sale_65_si_el_digest_no_coincide(j):
 
 def p20_sale_46_sin_sustituir_un_paquete_explicito(p20):
     run = paso(p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")["run"]
-    explicito = run.split('if [[ -n "$OVERRIDE_SOURCE_RUN_ID"', 1)[1].split('if validate_candidate "$PREPARED_SOURCE_RUN_ID"', 1)[0]
+    explicito = run.split('\nif [[ -n "$OVERRIDE_SOURCE_RUN_ID"', 1)[1].split('validate_candidate "$PREPARED_SOURCE_RUN_ID"', 1)[0]
     assert "se prohíbe sustituirlo por el catálogo" in explicito and "exit 46" in explicito, explicito
 
 

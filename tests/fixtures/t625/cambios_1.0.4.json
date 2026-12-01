@@ -1,0 +1,138 @@
+[
+ {
+  "antes": {
+   "checkpoint_policy": "${{ steps.resolve.outputs.checkpoint_policy }}",
+   "checkpoint_run_id": "${{ steps.checkpoint.outputs.checkpoint_run_id }}",
+   "from_stage": "${{ steps.checkpoint.outputs.from_stage }}",
+   "params": "${{ steps.resolve.outputs.params }}",
+   "prepared_source_artifact_name": "${{ steps.resolve.outputs.prepared_source_artifact_name }}",
+   "prepared_source_run_id": "${{ steps.resolve.outputs.prepared_source_run_id }}",
+   "product": "${{ steps.resolve.outputs.product }}",
+   "source_package_artifact_name": "${{ steps.source_package.outputs.artifact_name }}",
+   "source_package_run_id": "${{ steps.source_package.outputs.run_id }}",
+   "territory_id": "${{ steps.resolve.outputs.territory_id }}",
+   "to_stage": "${{ steps.resolve.outputs.to_stage }}"
+  },
+  "despues_sha256": "340f1e07c5337caf3ee9e91685001b695d9840252da82150ade17a3522732166",
+  "ruta": [
+   "jobs",
+   "resolver_interfaz",
+   "outputs"
+  ]
+ },
+ {
+  "antes": {
+   "env": {
+    "CHECKPOINT_RUN_ID": "${{ steps.checkpoint.outputs.checkpoint_run_id }}",
+    "EDITION": "${{ needs.interfaz.outputs.data_edition }}",
+    "GH_TOKEN": "${{ github.token }}",
+    "OVERRIDE_SOURCE_ARTIFACT_NAME": "${{ inputs.source_package_artifact_name }}",
+    "OVERRIDE_SOURCE_RUN_ID": "${{ inputs.source_package_run_id }}",
+    "PREPARED_SOURCE_ARTIFACT_NAME": "${{ steps.resolve.outputs.prepared_source_artifact_name }}",
+    "PREPARED_SOURCE_RUN_ID": "${{ steps.resolve.outputs.prepared_source_run_id }}",
+    "TERRITORY_ID": "${{ steps.resolve.outputs.territory_id }}"
+   },
+   "id": "source_package",
+   "name": "Resolver paquete territorial preparado",
+   "run": "set -euo pipefail\n# La declaración efectiva es la que acredita el catálogo; config/ es solo el valor por omisión.\nSOURCE_DECLARATION=\"$(python herramientas/catalogo_preparacion.py lookup --territory \"$TERRITORY_ID\" --edition \"$EDITION\" | jq -r '.territorial_source_declaration // empty')\"\nSOURCE_DECLARATION=\"${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}\"\nexport SOURCE_DECLARATION\nif [[ -n \"$CHECKPOINT_RUN_ID\" ]]; then\n  echo \"run_id=\" >> \"$GITHUB_OUTPUT\"\n  echo \"artifact_name=\" >> \"$GITHUB_OUTPUT\"\n  exit 0\nfi\n\nvalidate_candidate() {\n  local run_id=\"$1\" artifact_name=\"$2\" tmp\n  [[ -n \"$run_id\" && -n \"$artifact_name\" ]] || return 1\n  tmp=\"$(mktemp -d)\"\n  if ! gh run download \"$run_id\" --repo \"$GITHUB_REPOSITORY\" --name \"$artifact_name\" --dir \"$tmp\" >/dev/null 2>&1; then\n    rm -rf \"$tmp\"\n    return 1\n  fi\n  read -r source_edition population_year section_year < <(python - \"$SOURCE_DECLARATION\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\nd=yaml.safe_load(Path(sys.argv[1]).read_text(encoding=\"utf-8\")) or {}\nt=d.get(\"territory\") or {}\nedition=t.get(\"edition\")\npopulation=t.get(\"population_year\", t.get(\"source_year\"))\nsection=t.get(\"section_year\", t.get(\"source_year\"))\nif edition in (None,\"\") or population in (None,\"\") or section in (None,\"\"):\n    raise SystemExit(\"La declaración debe fijar edition, population_year y section_year\")\nprint(edition, population, section)\nPY\n  )\n  [[ \"$source_edition\" == \"$EDITION\" ]] || return 1\n  if python -m herramientas.seleccionar_paquete_fuentes \\\n    --package \"$tmp\" --territory-id \"$TERRITORY_ID\" --edition \"$source_edition\" \\\n    --population-year \"$population_year\" --section-year \"$section_year\" >/dev/null; then\n    echo \"run_id=$run_id\" >> \"$GITHUB_OUTPUT\"\n    echo \"artifact_name=$artifact_name\" >> \"$GITHUB_OUTPUT\"\n    rm -rf \"$tmp\"\n    return 0\n  fi\n  rm -rf \"$tmp\"\n  return 1\n}\n\nif [[ -n \"$OVERRIDE_SOURCE_RUN_ID\" || -n \"$OVERRIDE_SOURCE_ARTIFACT_NAME\" ]]; then\n  if validate_candidate \"$OVERRIDE_SOURCE_RUN_ID\" \"$OVERRIDE_SOURCE_ARTIFACT_NAME\"; then\n    exit 0\n  fi\n  echo \"::error::El paquete territorial explícito no es válido; se prohíbe sustituirlo por el catálogo.\"\n  exit 46\nfi\nif validate_candidate \"$PREPARED_SOURCE_RUN_ID\" \"$PREPARED_SOURCE_ARTIFACT_NAME\"; then\n  exit 0\nfi\n\nprefix=\"ddd-source-package-$TERRITORY_ID-$EDITION-\"\nmapfile -t candidates < <(\n  gh api --paginate \"repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100\" |\n    jq -r --arg p \"$prefix\" '.artifacts[]? | select((.name|startswith($p)) and (.expired|not)) | \"\\(.workflow_run.id)|\\(.name)\"'\n)\nfor candidate in \"${candidates[@]}\"; do\n  run_id=\"${candidate%%|*}\"\n  artifact_name=\"${candidate#*|}\"\n  [[ \"$run_id\" == \"$PREPARED_SOURCE_RUN_ID\" && \"$artifact_name\" == \"$PREPARED_SOURCE_ARTIFACT_NAME\" ]] && continue\n  if validate_candidate \"$run_id\" \"$artifact_name\"; then\n    exit 0\n  fi\ndone\n\necho \"::error::La generación requiere datos territoriales preparados, íntegros y de la misma edición.\"\nexit 46\n",
+   "shell": "bash"
+  },
+  "despues_sha256": "8f05b7b6fa97c4ab6a054b53e8fc8008730552696306ff00ce199b791acac8b1",
+  "ruta": [
+   "jobs",
+   "resolver_interfaz",
+   "steps",
+   8
+  ]
+ },
+ {
+  "antes": {
+   "artifact_namespace": "${{ steps.entrada.outputs.artifact_namespace }}",
+   "checkpoint_run_id": "${{ steps.entrada.outputs.checkpoint_run_id }}",
+   "execution_authorization": "${{ steps.entrada.outputs.execution_authorization }}",
+   "from_stage": "${{ steps.entrada.outputs.from_stage }}",
+   "gerrychain_entrypoint": "${{ steps.entrada.outputs.gerrychain_entrypoint }}",
+   "mode": "${{ steps.entrada.outputs.mode }}",
+   "motor": "${{ steps.entrada.outputs.motor }}",
+   "optimization_algorithm": "${{ steps.entrada.outputs.optimization_algorithm }}",
+   "params": "${{ steps.entrada.outputs.params }}",
+   "persist_state": "${{ steps.entrada.outputs.persist_state }}",
+   "preflight_only": "${{ steps.entrada.outputs.preflight_only }}",
+   "require_unique_hashes": "${{ steps.entrada.outputs.require_unique_hashes }}",
+   "source_evidence_artifact_name": "${{ steps.entrada.outputs.source_evidence_artifact_name }}",
+   "source_evidence_artifact_sha256": "${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}",
+   "source_evidence_package_sha256": "${{ steps.entrada.outputs.source_evidence_package_sha256 }}",
+   "source_evidence_run_id": "${{ steps.entrada.outputs.source_evidence_run_id }}",
+   "source_package_artifact_name": "${{ steps.entrada.outputs.source_package_artifact_name }}",
+   "source_package_run_id": "${{ steps.entrada.outputs.source_package_run_id }}",
+   "source_ref": "${{ steps.entrada.outputs.source_ref }}",
+   "to_stage": "${{ steps.entrada.outputs.to_stage }}"
+  },
+  "despues_sha256": "554cc79d11bfd66a10eee816b46cd1887c923b0d4f96fad29c53810678f8b88a",
+  "ruta": [
+   "jobs",
+   "entrada",
+   "outputs"
+  ]
+ },
+ {
+  "antes": {
+   "env": {
+    "IN_ARTIFACT_NAMESPACE": "${{ inputs.artifact_namespace }}",
+    "IN_CHECKPOINT_RUN_ID": "${{ inputs.checkpoint_run_id }}",
+    "IN_EXECUTION_AUTHORIZATION": "${{ inputs.execution_authorization }}",
+    "IN_FROM_STAGE": "${{ inputs.from_stage }}",
+    "IN_GERRYCHAIN_ENTRYPOINT": "${{ inputs.gerrychain_entrypoint }}",
+    "IN_INVOCATION_CONTEXT": "${{ inputs.invocation_context }}",
+    "IN_MODE": "${{ inputs.mode }}",
+    "IN_MOTOR": "${{ inputs.motor }}",
+    "IN_OPTIMIZATION_ALGORITHM": "${{ inputs.optimization_algorithm }}",
+    "IN_PARAMS": "${{ inputs.params }}",
+    "IN_PERSIST_STATE": "${{ inputs.persist_state }}",
+    "IN_PREFLIGHT_ONLY": "${{ inputs.preflight_only }}",
+    "IN_REQUIRE_UNIQUE_HASHES": "${{ inputs.require_unique_hashes }}",
+    "IN_SOURCE_EVIDENCE_ARTIFACT_NAME": "${{ inputs.source_evidence_artifact_name }}",
+    "IN_SOURCE_EVIDENCE_ARTIFACT_SHA256": "${{ inputs.source_evidence_artifact_sha256 }}",
+    "IN_SOURCE_EVIDENCE_PACKAGE_SHA256": "${{ inputs.source_evidence_package_sha256 }}",
+    "IN_SOURCE_EVIDENCE_RUN_ID": "${{ inputs.source_evidence_run_id }}",
+    "IN_SOURCE_PACKAGE_ARTIFACT_NAME": "${{ inputs.source_package_artifact_name }}",
+    "IN_SOURCE_PACKAGE_RUN_ID": "${{ inputs.source_package_run_id }}",
+    "IN_SOURCE_REF": "${{ inputs.source_ref }}",
+    "IN_TO_STAGE": "${{ inputs.to_stage }}",
+    "RI_CHECKPOINT_RUN_ID": "${{ needs.resolver_interfaz.outputs.checkpoint_run_id }}",
+    "RI_FROM_STAGE": "${{ needs.resolver_interfaz.outputs.from_stage }}",
+    "RI_PARAMS": "${{ needs.resolver_interfaz.outputs.params }}",
+    "RI_SOURCE_PACKAGE_ARTIFACT_NAME": "${{ needs.resolver_interfaz.outputs.source_package_artifact_name }}",
+    "RI_SOURCE_PACKAGE_RUN_ID": "${{ needs.resolver_interfaz.outputs.source_package_run_id }}",
+    "RI_TO_STAGE": "${{ needs.resolver_interfaz.outputs.to_stage }}",
+    "RUTA": "${{ needs.resolver_interfaz.result == 'success' && 'generar' || 'acreditar' }}"
+   },
+   "id": "entrada",
+   "name": "Normalizar la entrada del motor",
+   "run": "set -euo pipefail\nbool() { [[ \"$1\" == true ]] && echo true || echo false; }\nalg=\"${IN_OPTIMIZATION_ALGORITHM:-Canónico}\"\nif [[ \"$RUTA\" == generar ]]; then\n  # Lo que el job `ruta` de produccion-distritos.yml 8.3.0 pasaba al reutilizable (las demás entradas, con su valor por omisión).\n  params=\"$RI_PARAMS\"; mode=execute; from_stage=\"$RI_FROM_STAGE\"; to_stage=\"$RI_TO_STAGE\"\n  checkpoint_run_id=\"$RI_CHECKPOINT_RUN_ID\"\n  source_package_run_id=\"$RI_SOURCE_PACKAGE_RUN_ID\"; source_package_artifact_name=\"$RI_SOURCE_PACKAGE_ARTIFACT_NAME\"\n  execution_authorization=EXECUTE_WITH_EXPLICIT_USER_AUTHORIZATION\n  if [[ \"$IN_INVOCATION_CONTEXT\" != reusable || \"$IN_PERSIST_STATE\" == true ]]; then persist_state=true; else persist_state=false; fi\n  if [[ \"$alg\" == 'GerryChain 50' ]]; then gerrychain_entrypoint=gerrychain_50; else gerrychain_entrypoint=\"$IN_GERRYCHAIN_ENTRYPOINT\"; fi\n  if [[ \"$alg\" == 'GerryChain 50' || \"$IN_REQUIRE_UNIQUE_HASHES\" == true ]]; then require_unique_hashes=true; else require_unique_hashes=false; fi\n  preflight_only=false\n  source_evidence_run_id=''; source_evidence_artifact_name=''; source_evidence_artifact_sha256=''; source_evidence_package_sha256=''\nelse\n  # Llamada directa al motor (job `acreditar_generacion` de la 00): las entradas tal cual.\n  params=\"$IN_PARAMS\"; mode=\"$IN_MODE\"; from_stage=\"$IN_FROM_STAGE\"; to_stage=\"$IN_TO_STAGE\"\n  checkpoint_run_id=\"$IN_CHECKPOINT_RUN_ID\"\n  source_package_run_id=\"$IN_SOURCE_PACKAGE_RUN_ID\"; source_package_artifact_name=\"$IN_SOURCE_PACKAGE_ARTIFACT_NAME\"\n  execution_authorization=\"$IN_EXECUTION_AUTHORIZATION\"\n  persist_state=\"$(bool \"$IN_PERSIST_STATE\")\"\n  gerrychain_entrypoint=\"$IN_GERRYCHAIN_ENTRYPOINT\"\n  require_unique_hashes=\"$(bool \"$IN_REQUIRE_UNIQUE_HASHES\")\"\n  preflight_only=\"$(bool \"$IN_PREFLIGHT_ONLY\")\"\n  source_evidence_run_id=\"$IN_SOURCE_EVIDENCE_RUN_ID\"; source_evidence_artifact_name=\"$IN_SOURCE_EVIDENCE_ARTIFACT_NAME\"\n  source_evidence_artifact_sha256=\"$IN_SOURCE_EVIDENCE_ARTIFACT_SHA256\"; source_evidence_package_sha256=\"$IN_SOURCE_EVIDENCE_PACKAGE_SHA256\"\nfi\n[[ -n \"$params\" ]] || { echo \"::error::P20_ENTRADA_SIN_CONTRATO: el motor necesita un contrato (ruta $RUTA)\" >&2; exit 2; }\n{\n  echo \"params=$params\"\n  echo \"mode=$mode\"\n  echo \"from_stage=$from_stage\"\n  echo \"to_stage=$to_stage\"\n  echo \"checkpoint_run_id=$checkpoint_run_id\"\n  echo \"source_package_run_id=$source_package_run_id\"\n  echo \"source_package_artifact_name=$source_package_artifact_name\"\n  echo \"execution_authorization=$execution_authorization\"\n  echo \"source_ref=$IN_SOURCE_REF\"\n  echo \"persist_state=$persist_state\"\n  echo \"optimization_algorithm=$alg\"\n  echo \"artifact_namespace=$IN_ARTIFACT_NAMESPACE\"\n  echo \"gerrychain_entrypoint=$gerrychain_entrypoint\"\n  echo \"require_unique_hashes=$require_unique_hashes\"\n  echo \"preflight_only=$preflight_only\"\n  echo \"motor=${IN_MOTOR:-motor2}\"\n  echo \"source_evidence_run_id=$source_evidence_run_id\"\n  echo \"source_evidence_artifact_name=$source_evidence_artifact_name\"\n  echo \"source_evidence_artifact_sha256=$source_evidence_artifact_sha256\"\n  echo \"source_evidence_package_sha256=$source_evidence_package_sha256\"\n} >> \"$GITHUB_OUTPUT\"\n",
+   "shell": "bash"
+  },
+  "despues_sha256": "fb0088c012d9bcca1566bf1a2acae06ed28a40d1ed25f6af17cc094f861df028",
+  "ruta": [
+   "jobs",
+   "entrada",
+   "steps",
+   0
+  ]
+ },
+ {
+  "antes": {
+   "if": "${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}",
+   "name": "Recuperar datos territoriales preparados",
+   "run": "set -euo pipefail\nrm -rf .ddd-prepared-source-package .ddd-state/in\nmkdir -p .ddd-prepared-source-package .ddd-state/in/sources\ngh run download \"$SOURCE_PACKAGE_RUN_ID\" --repo \"$GITHUB_REPOSITORY\" --name \"$SOURCE_PACKAGE_ARTIFACT_NAME\" --dir .ddd-prepared-source-package\nread -r source_edition population_year section_year < <(docker run --rm -i -v \"$PWD:/app\" -w /app --entrypoint python ddd-production:${GITHUB_SHA} - \"$SOURCE_DECLARATION\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\nd=yaml.safe_load((Path('/app') / sys.argv[1]).read_text(encoding='utf-8')) or {}\nt=d.get('territory') or {}\nedition=t.get('edition')\npopulation=t.get('population_year', t.get('source_year'))\nsection=t.get('section_year', t.get('source_year'))\nif edition in (None,'') or population in (None,'') or section in (None,''):\n    raise SystemExit('La declaración debe fijar edition, population_year y section_year')\nprint(edition, population, section)\nPY\n)\ndocker run --rm -v \"$PWD:/app\" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \\\n  -m herramientas.seleccionar_paquete_fuentes \\\n  --package /app/.ddd-prepared-source-package \\\n  --territory-id \"$TERRITORY_ID\" \\\n  --edition \"$source_edition\" \\\n  --population-year \"$population_year\" \\\n  --section-year \"$section_year\"\ncp -a .ddd-prepared-source-package/. .ddd-state/in/sources/\n",
+   "shell": "bash"
+  },
+  "despues_sha256": "d83fc9604734c4069364f06b60983be812affd1186174070b45ace15c9d91660",
+  "ruta": [
+   "jobs",
+   "official_sources",
+   "steps",
+   6
+  ]
+ }
+]
