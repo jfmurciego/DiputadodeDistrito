@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 import yaml
+from tests import _t598a  # T-598a
 
 from tests.test_t388_zenodo_deposito import Base, TOKEN
 
@@ -22,7 +23,7 @@ INFORME = {"destino": "prueba", "deposito_id": 123, "concepto_nuevo": False, "pu
 
 
 def carga(p):
-    return yaml.safe_load(p.read_text(encoding="utf-8"))
+    return _t598a.deshacer_auto(yaml.safe_load(p.read_text(encoding="utf-8")))
 
 
 def paso(wf, nombre):

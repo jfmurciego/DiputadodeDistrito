@@ -8,6 +8,7 @@ ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: valores esperados a mano (distrito de DISENO T-409 §7 adaptado): éxito con salida determinista, sha256 distinto, paquete sin el CSV de M07,
   sin paquete, cobertura baja (elección distinta), selección de territorios y subida a R2 de los ZIP.
 """
+from tests import _t598a  # T-598a
 import csv
 import hashlib
 import io
@@ -239,7 +240,7 @@ class P75(unittest.TestCase):
     def test_el_resumen_de_p70_imprime_la_clave_que_sube_p75(self):
         """Bloqueante 1 de la revisión de #988: el resumen del job no compone la clave por su cuenta; usa `clave_informe` de P75."""
         import yaml
-        wf = yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))
+        wf = _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8")))
         run = next(x for x in wf["jobs"]["doble_vuelta_r2"]["steps"] if x.get("name", "").startswith("Calcular"))["run"]
         self.assertIn("clave_informe(", run)
         self.assertNotIn("INFORME_CLAVE=doble_vuelta/", run)
@@ -273,7 +274,7 @@ class P75(unittest.TestCase):
 
     def test_resumen_del_workflow_imprime_el_sha_del_informe(self):
         import yaml
-        wf = yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))
+        wf = _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8")))
         run = next(s for s in wf["jobs"]["doble_vuelta_r2"]["steps"] if s.get("name", "").startswith("Calcular"))["run"]
         self.assertIn("INFORME_SHA256=", run)
         self.assertIn("INFORME_CLAVE=", run)
@@ -331,7 +332,7 @@ class Workflow(unittest.TestCase):
     def setUpClass(cls):
         import yaml
         from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
-        cls.wf = sin_2a("p70-archivo", yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8")))
+        cls.wf = sin_2a("p70-archivo", _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))))
         f = ROOT / "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml"  # copia congelada (en CI no hay legacy/)
         assert f.is_file(), f
         cls.antes = yaml.safe_load(f.read_text(encoding="utf-8"))

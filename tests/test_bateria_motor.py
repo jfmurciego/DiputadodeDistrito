@@ -117,7 +117,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
         job = self.wf["jobs"]["competicion"]
         self.assertFalse([k for k in job["env"] if k.startswith(("AWS_", "R2_"))])
         con = [s["name"] for s in job["steps"] if any(k.startswith("AWS_") for k in s.get("env", {}))]
-        self.assertEqual(con, ["Entradas (R2, paquete P10)"])
+        self.assertEqual(con, ["Entradas (R2, paquete P10)", "Guardar la competición en R2"])  # T-598a
 
     def test_lista_valida_territorios(self):
         import contextlib
