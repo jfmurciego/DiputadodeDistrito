@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.735
+Versión: 1.0.736
 Fecha: 2026-12-01
-Alcance: T-594 — Elección de 2026 con «datos oficiales pendientes» y las 52 provincias del Congreso con población y seccionado de 2025
+Alcance: T-586 — Ficha de la regeneración 2.0.0, «solo los mapas» (D-236)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t586-poblacion-2025-nacionales.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.734_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_claude-operador-regeneracion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.735_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.734_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.736 · [2026-12-01 — T-586 — Ficha de la regeneración 2.0.0, «solo los mapas» (D-236)](registro/2026-12-01_claude-operador-regeneracion.md)
 - 1.0.735 · [2026-11-30 — T-594 — Elección de 2026 con «datos oficiales pendientes» y las 52 provincias del Congreso con población y seccionado de 2025](registro/2026-11-30_t586-poblacion-2025-nacionales.md)
 - 1.0.734 · [2026-11-30 — T-583 — Reparto de la suite al día: tiempos por módulo desde el log de la nocturna](registro/2026-11-30_ci-t583-reparto.md)
 - 1.0.733 · [2026-11-30 — T-589 — Retirar el workflow «_P00 Campaña — Elección» (limpieza, PR 3)](registro/2026-11-30_t589-retirar-activacion-por-eleccion.md)
