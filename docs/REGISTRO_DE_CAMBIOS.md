@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.767
+Versión: 1.0.768
 Fecha: 2026-12-01
-Alcance: T-616b — Traspaso del Operador y frases anotadas en las fichas
+Alcance: T-518 — Límites de rol por entorno: lanzar solo el operador, editar el plan solo el planificador
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_claude-operador-traspaso.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.766_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-11-30_t518-limites-rol.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.767_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.766_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.768 · [2026-11-30 — T-518 — Límites de rol por entorno: lanzar solo el operador, editar el plan solo el planificador](registro/2026-11-30_t518-limites-rol.md)
 - 1.0.767 · [2026-12-01 — T-616b — Traspaso del Operador y frases anotadas en las fichas](registro/2026-12-01_claude-operador-traspaso.md)
 - 1.0.766 · [2026-12-01 — T-622 — Plan 1.0.97: D-251 (alcance de T-591a-3c)](registro/2026-12-01_planificador-plan-d251.md)
 - 1.0.765 · [2026-12-01 — T-619 — Plan 1.0.96: D-250 (corte a Cloudflare)](registro/2026-12-01_planificador-plan-d250.md)
