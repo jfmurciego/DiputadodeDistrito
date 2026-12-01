@@ -4,7 +4,7 @@
 # NOMBRE: Ejecutar tramo certificado G10 por contrato
 # QUÉ HACE: resuelve el territorio desde un contrato admitido, verifica checkpoints y ejecuta tramo sólo bajo orden explícita.
 # CAMBIO: elimina la selección Aragón/Castilla y León codificada; el YAML suministra identidad, caché y rutas.
-# ANTERIOR: legacy/workflows/g10-ejecutar-tramo-certificado_v1.0.2.yml
+# ANTERIOR: g10-ejecutar-tramo-certificado v1.0.2, podada en T-629 (regla de poda de T-585, §B5); está en la historia de git (commit 7f521f4^).
 name: G10 Ejecutar tramo certificado
 
 on:

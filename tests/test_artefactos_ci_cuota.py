@@ -18,8 +18,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github/workflows"
 
-# Workflows de pruebas: sus artefactos son solo diagnóstico.
-PRUEBAS = {"p90-automatico.yml"}
+# Workflows de pruebas: sus artefactos son solo diagnóstico. T-630: PAUT (p90-automatico.yml) ya no sube ninguno;
+# `tests/test_t630_paut_sin_artefactos.py` lo impide. Si vuelve a haber uno, se añade aquí con su exención.
+PRUEBAS = set()
 
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
 # T-598a: P40, P50, P70 y P80 ya no suben artefactos (R2 con sha256); `tests/test_t598a_sin_artefactos_r2.py` lo impide.
@@ -62,7 +63,7 @@ class ArtefactosDiagnosticoCi(unittest.TestCase):
                 retencion = (paso.get("with") or {}).get("retention-days")
                 self.assertIsNotNone(retencion, etiqueta)
                 self.assertLessEqual(int(retencion), 1, etiqueta)
-        self.assertEqual(5, total)
+        self.assertEqual(0, total)  # T-630: PAUT sin subidas; antes 5
 
     def test_pruebas_no_comparten_artefactos_entre_jobs(self):
         for nombre in PRUEBAS:
