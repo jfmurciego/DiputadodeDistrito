@@ -1,11 +1,20 @@
-## 2026-12-01 — T-591b — La cadena de la P00 queda como único paso interno y la puerta pasa a acción compuesta
+## 2026-12-01 — T-591b — La cadena de la P00 queda como único paso interno y cubre tres huecos de la 00
 
-- Causa: D-239 y D-241 piden que en Actions solo se vea un workflow por número. La cadena no puede ir dentro de
-  `p00-campana.yml`: la serie de cada territorio solo se reparte en matriz si es un reutilizable aparte, y GitHub no deja
-  que un workflow se llame a sí mismo. El Planificador eligió la opción A (01-12).
-- Cambio: `p00-cadena.yml` 1.2.0, solo el nombre visible, «P00 Campaña · paso interno (no se lanza)»; tests de nombres
-  (`test_t397`, `test_t585_lista_workflows`) y `tests/_t591b.py`, que deshace el nombre para la equivalencia de la 3c.
-  Poda de `legacy/workflows/`: sale `p00-cadena_v1.0.0_20261120.yml`, que ya nadie cita como ANTERIOR.
+- Causa: D-239 y D-241 piden un workflow por número en Actions. La cadena no puede ir dentro de `p00-campana.yml`: la
+  serie de cada territorio solo se reparte en matriz si es un reutilizable aparte, y GitHub no deja que un workflow se
+  llame a sí mismo (opción A del Planificador, 01-12). D-252 añade tres huecos que la 00 antigua cubría y la cadena no.
+- Cambio: `p00-cadena.yml` 1.3.0. Nombre visible «P00 Campaña · paso interno (no se lanza)». (b) Fuente electoral no
+  apta (P12 con SKIPPED_ELECTORAL_SOURCE_INVALID): antes la puerta 03 corría sin artefacto y apartaba el territorio;
+  ahora el mapa queda sano y la parte electoral pendiente (TERRITORIAL_READY_ELECTORAL_PENDING). (c) Par incompatible
+  (el par acredita otro paquete territorial que el de la puerta 01): el job `par` no lo materializa y el territorio
+  queda igual (TERRITORIAL_READY_PAIR_INCOMPATIBLE), como `select_territorial_for_prepared_pair` en la 00; identidad
+  ausente falla cerrado (exit 67). «Cerrar P10» publica `electoral_pendiente`, que salta la puerta 03, P30 y la puerta
+  04 y cierra P30 por `cerrar_territorial` con la huella `electoral`. (d) P30 recibe el digest de la puerta 02 (T-573).
+- Tests: `tests/test_t591b_cadena_huecos.py` (cada hueco falla con la 1.2.0 de legacy y pasa con la 1.3.0; pasos de
+  shell bajo `bash -eo pipefail`; modo normal sin cambios), `tests/_t591b.py` (deshace lo nuevo para las equivalencias),
+  nombres en `test_t397` y `test_t585_lista_workflows`, `if` de cierre en `test_t613_funciones_p00`.
 - Pruebas: plan en seco de la cadena (paso «Plan del territorio» leído del YAML) para nac43 y aut11, idéntico antes y
-  después; tests de los workflows de la P00.
-- Riesgos: ninguno en ejecución (no cambian jobs, permisos ni entradas).
+  después. Poda de `legacy/workflows/` (225).
+- Riesgos: (c) compara el digest de la puerta 01 con el `artifact_sha256` del candidato territorial del par; si en
+  alguna campaña real difieren por formato y no por contenido, la parte electoral quedaría pendiente sin apartar el
+  territorio (visible en el aviso del job `par`). Pendiente: la puerta como acción compuesta, tras el borrado de la 00.
