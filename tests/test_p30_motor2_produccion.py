@@ -185,10 +185,7 @@ class Flujos(unittest.TestCase):
         self.assertEqual(r["default"], "motor2")
         p = self._wf("p20-distritos.yml")[True]["workflow_call"]["inputs"]["motor"]
         self.assertEqual(p["default"], "motor2")
-        e = self._wf("ejecucion-completa-proyecto.yml")[True]
-        self.assertEqual(e["workflow_call"]["inputs"]["motor"]["default"], "motor2")
-        boton = e["workflow_dispatch"]["inputs"]["motor"]
-        self.assertEqual((boton["default"], boton["options"]), ("motor2", ["motor2", "m05"]))
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p20_con_deslinde_y_el_canonico).
 
     def test_pasos_p30_solo_con_motor2_en_m06(self):
         jobs = self._wf("p20-distritos.yml")["jobs"]
@@ -199,11 +196,7 @@ class Flujos(unittest.TestCase):
         # el ancla es la misma en todos los jobs de módulo: en M04/M05 los pasos existen pero no se cumplen
         self.assertEqual(jobs["m04"]["env"]["STAGE"], "M04")
 
-    def test_la_00_pasa_el_motor_a_la_02_y_a_la_cadena(self):
-        texto = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        gen = self._wf("ejecucion-completa-proyecto.yml")["jobs"]["generar"]["with"]
-        self.assertEqual(gen["motor"], "${{ inputs.motor || 'motor2' }}")
-        self.assertIn('-f "inputs[motor]=$MOTOR"', texto)
+    # T-591a-3c: retirado `Flujos.test_la_00_pasa_el_motor_a_la_02_y_a_la_cadena` (gemelo: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p20_con_deslinde_y_el_canonico).
 
 
 class FlujoFallaCerrado(unittest.TestCase):

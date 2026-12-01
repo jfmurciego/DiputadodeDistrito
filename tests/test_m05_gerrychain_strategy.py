@@ -621,13 +621,10 @@ class ContractTests(unittest.TestCase):
             data=yaml.safe_load(path.read_text(encoding="utf-8")) or {}
             return data.get("on") or data.get(True) or {}
         w02=load(ROOT/".github/workflows/p20-distritos.yml")
-        w00=load(ROOT/".github/workflows/ejecucion-completa-proyecto.yml")
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada, sin uso en 30 días: optimization_algorithm GerryChain*, 0 runs).
         expected=["Canónico","GerryChain","GerryChain 25","GerryChain 50"]
         self.assertNotIn("optimization_algorithm",w02["workflow_dispatch"]["inputs"])  # T-377 (D-139): P20 sin selector (Canónico)
         self.assertEqual(w02["workflow_call"]["inputs"]["optimization_algorithm"]["default"],"Canónico")
-        self.assertEqual(w00["workflow_dispatch"]["inputs"]["optimization_algorithm"]["options"],expected)
-        text00=(ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        self.assertIn("optimization_algorithm: ${{ needs.planificar.outputs.optimization_algorithm }}",text00)
 
 
 @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "GerryChain no instalado")

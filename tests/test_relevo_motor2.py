@@ -52,10 +52,7 @@ class InterruptorDeLa00(unittest.TestCase):
 
 
 class DefectosYCallers(unittest.TestCase):
-    def test_la_cadena_electoral_hereda_motor2(self):
-        texto = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        self.assertNotIn("inputs.motor || 'm05'", texto)
-        self.assertEqual(texto.count("inputs.motor || 'motor2'"), 3)  # 02, cadena electoral, interruptor
+    # T-591a-3c: retirado `DefectosYCallers.test_la_cadena_electoral_hereda_motor2` (gemelo: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p20_con_deslinde_y_el_canonico).
 
     def test_la_02_pasa_motor2_al_reutilizable_y_a_la_seleccion(self):
         texto = (WF / "p20-distritos.yml").read_text(encoding="utf-8")

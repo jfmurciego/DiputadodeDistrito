@@ -251,24 +251,7 @@ class GhApiClasificacion(unittest.TestCase):
                 f()
 
 
-class WorkflowPlanificar(unittest.TestCase):
-    def test_paso_temprano_en_planificar_antes_de_generar(self):
-        wf = yaml.load((ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"),
-                       Loader=yaml.BaseLoader)
-        steps = wf["jobs"]["planificar"]["steps"]
-        ids = [s.get("id") for s in steps]
-        i = ids.index("electoral_package")
-        self.assertGreater(i, ids.index("plan"))
-        step = steps[i]
-        self.assertIn("herramientas.comprobar_paquete_electoral_remoto", step["run"])
-        cond = step["if"]
-        for frag in ("github.event_name != 'pull_request'",
-                     "steps.plan.outputs.run_prepare_electoral == 'false'",
-                     "steps.plan.outputs.electoral_execution == 'EXECUTE'",
-                     "steps.plan.outputs.prepared_source_pair_sha256 != ''"):
-            self.assertIn(frag, cond)
-        self.assertNotIn("||", cond)
-        self.assertEqual(step["env"]["GH_TOKEN"], "${{ github.token }}")
+# T-591a-3c: retirado `WorkflowPlanificar` (T-613b, D-251: cubierto en la P00 por construcción; gemelo: tests.test_t613b_cobertura_p00.PaqueteElectoralAntesDeP20).
 
 
 if __name__ == "__main__":

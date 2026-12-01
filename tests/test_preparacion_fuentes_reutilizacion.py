@@ -401,11 +401,7 @@ class PreparedSourceReuseTests(unittest.TestCase):
         self.assertIn("reuse_enabled=true", resolver_run)
         self.assertIn("persist_requested=true", resolver_run)
         self.assertIn("EDITION_INPUT", territorial["jobs"]["resolver"]["steps"][-1]["env"])
-        activacion = yaml.safe_load((ROOT / ".github/workflows/preparacion-legislatura-vigente.yml").read_text(encoding="utf-8"))
-        territorial_call = activacion["jobs"]["territorial"]["with"]
-        self.assertEqual(territorial_call["population_year"], "${{ needs.planificar.outputs.population_year }}")
-        self.assertEqual(territorial_call["section_year"], "${{ needs.planificar.outputs.section_year }}")
-        self.assertFalse(territorial_call["reutilizar_si_ya_preparada"])
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p11_recibe_los_anos_del_plan).
         self.assertEqual(
             [k for k in electoral_trigger["workflow_call"]["inputs"] if k not in ("tipo", "source_year", "population_year", "section_year", "recover_run_id", "recover_artifact_sha256")],
             ["territory_id", "data_edition", "reutilizar_si_ya_preparada", "source_ref", "persist_state", "allow_source_gap_success", "eleccion"],

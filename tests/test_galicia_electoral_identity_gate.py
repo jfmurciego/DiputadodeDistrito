@@ -377,15 +377,7 @@ class GaliciaElectoralIdentityGateTests(unittest.TestCase):
         self.assertFalse(plan["run_prepare_electoral"])
         self.assertTrue(plan["run_incorporate"])
 
-        orchestration = ORCHESTRATION.read_text(encoding="utf-8")
-        self.assertIn(
-            "needs.planificar.outputs.run_generate == 'false'",
-            orchestration,
-        )
-        self.assertIn(
-            "needs.planificar.outputs.run_prepare_electoral == 'false'",
-            orchestration,
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00.test_el_alcance_se_resuelve_antes_de_los_jobs_electorales).
 
     def test_incompatible_historical_m08_is_rejected_by_recovery_validation(self):
         with tempfile.TemporaryDirectory() as td:

@@ -420,12 +420,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
         self.assertTrue(m08_enlaza_m06_vigente(root, "aut08", territorial, electoral))  # rama fijada por el fixture congelado
         self.assertEqual(plan["existing"]["electoral_product"]["run_id"], electoral["run_id"])
 
-    def test_workflow_accepts_future_label_without_exposing_interface_yet(self):
-        workflow = (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        self.assertIn('"Continuar desde el último resultado válido") mode=reuse', workflow)
-        self.assertIn('if [[ "$mode" == "reuse" ]]', workflow)
-        dispatch = workflow.split("workflow_dispatch:", 1)[1].split("permissions:", 1)[0]
-        self.assertNotIn("Continuar desde el último resultado válido\n", dispatch)
+    # T-591a-3c: retirado `ContinueFromLastValidTests.test_workflow_accepts_future_label_without_exposing_interface_yet` (función retirada, sin uso en 30 días: la etiqueta «Continuar desde el último resultado válido» nunca se expuso).
 
 
 if __name__ == "__main__":

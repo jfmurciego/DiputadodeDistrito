@@ -439,102 +439,14 @@ class GeometricReuseTests(unittest.TestCase):
 
 
 class OrchestrationModeTests(unittest.TestCase):
-    def test_00_executes_real_territorial_reuse_route_without_preparing_source(self):
-        workflow_path = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
-        workflow = yaml.load(workflow_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        run = next(
-            step["run"]
-            for step in workflow["jobs"]["planificar"]["steps"]
-            if "resolve-territorial" in step.get("run", "")
-        )
-        marker = 'if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then'
-        fragment = marker + run.split(marker, 1)[1].split(
-            'python - "$PUBLICATION_MODE"', 1
-        )[0]
+    # T-591a-3c: retirado `OrchestrationModeTests.test_00_executes_real_territorial_reuse_route_without_preparing_source` (T-613b, D-251: cubierto en la P00 por construcción; gemelo: tests.test_t613b_cobertura_p00.BytesDeLaFuenteTerritorial).
 
-        with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            _, _, receipt = build_source_fixture(
-                root,
-                include_pair=False,
-                include_electoral=False,
-            )
-            state = root / ".ddd-full-run"
-            state.mkdir()
-            plan_path = state / "plan.json"
-            plan = {"run_prepare_territorial": False}
-            plan_path.write_text(json.dumps(plan) + "\n", encoding="utf-8")
-            receipt_path = root / "evidence/territorial.json"
-            receipt_before = receipt_path.read_bytes()
-
-            completed = subprocess.run(
-                ["bash", "-euo", "pipefail", "-c", fragment],
-                cwd=root,
-                env={
-                    **os.environ,
-                    "PYTHONPATH": str(ROOT),
-                    "GITHUB_EVENT_NAME": "workflow_dispatch",
-                    "mode": "reuse",
-                    "TERRITORY": "Demo",
-                    "EDITION": "2025",
-                },
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(completed.returncode, 0, completed.stderr)
-            resolved = json.loads(
-                (state / "prepared_territorial.json").read_text(encoding="utf-8")
-            )
-            self.assertEqual(resolved["decision"], "READY")
-            self.assertEqual(resolved["territorial_source"]["run_id"], receipt["run_id"])
-            self.assertEqual(json.loads(plan_path.read_text(encoding="utf-8")), plan)
-            self.assertEqual(receipt_path.read_bytes(), receipt_before)
-
-    def test_manual_and_campaign_paths_share_mode_sensitive_source_gate(self):
-        workflow_path = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
-        workflow = workflow_path.read_text(encoding="utf-8")
-        data = yaml.load(workflow, Loader=yaml.BaseLoader)
-        jobs = data["jobs"]
-        triggers = data.get("on") or data.get(True)
-
-        self.assertIn("workflow_dispatch", triggers)
-        self.assertIn("workflow_call", triggers)
-        self.assertIn("publication_mode", triggers["workflow_dispatch"]["inputs"])
-        self.assertIn("publication_mode", triggers["workflow_call"]["inputs"])
-
-        source_gate = jobs["verificar_fuentes_preparadas"]
-        self.assertEqual(source_gate["needs"], "planificar")
-        self.assertNotIn("publication_mode_effective == 'electoral'", source_gate["if"])
-
-        self.assertEqual(
-            jobs["puerta_01"]["needs"],
-            ["planificar", "verificar_fuentes_preparadas", "preparar_territorial"],
-        )
-        self.assertEqual(jobs["generar"]["needs"], ["planificar", "preparar_territorial", "puerta_01", "acreditar_generacion"])
-        self.assertNotIn("puerta_03", jobs["generar"]["needs"])
-        self.assertIn(
-            "publication_mode_effective == 'electoral'",
-            jobs["puerta_03"]["if"],
-        )
-        self.assertIn("run_prepare_territorial == 'true'", jobs["preparar_territorial"]["if"])
-        self.assertIn("github.event_name != 'pull_request'", jobs["preparar_territorial"]["if"])
-        self.assertIn("run_prepare_electoral == 'true'", jobs["preparar_electoral"]["if"])
-        self.assertIn("publication_mode_effective == 'electoral'", jobs["preparar_electoral"]["if"])
-        self.assertIn("run_prepare_territorial == 'false'", source_gate["if"])
+    # T-591a-3c: retirado `OrchestrationModeTests.test_manual_and_campaign_paths_share_mode_sensitive_source_gate` (T-613b, D-251: cubierto en la P00 por construcción; gemelo: tests.test_t613b_cobertura_p00.BytesDeLaFuenteTerritorial).
 
         # T-591a-2: la aserción sobre la matriz del Gestor se retira (función retirada, sin uso en 30 días: modo matriz).
 
-    def test_mode_is_resolved_before_source_requirement(self):
-        workflow = (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(
-            encoding="utf-8"
-        )
-        mode_pos = workflow.index("publication_mode.json")
-        territorial_pos = workflow.index("resolve-territorial")
-        pair_pos = workflow.index("pair_doc=resolve_pair(")
-        self.assertLess(mode_pos, territorial_pos)
-        self.assertLess(mode_pos, pair_pos)
-        self.assertIn("Verificar bytes de la fuente territorial acreditada", workflow)
-        self.assertNotIn("--root-dir . resolve \\", workflow)
+    # T-591a-3c: retirado `OrchestrationModeTests.test_mode_is_resolved_before_source_requirement` (T-613b, D-251: cubierto en la P00 por construcción; gemelo: tests.test_t613b_cobertura_p00.BytesDeLaFuenteTerritorial).
+    pass
 
 
 if __name__ == "__main__":

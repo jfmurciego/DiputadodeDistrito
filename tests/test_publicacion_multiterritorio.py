@@ -289,13 +289,7 @@ class MultiterritoryPublicationTests(unittest.TestCase):
             observed = hashlib.sha256(path.read_bytes()).hexdigest()
             self.assertEqual(observed, digest)
 
-    def test_full_orchestrator_can_publish_certified_m06_without_electoral_gate(self):
-        workflow = FULL.read_text(encoding="utf-8")
-        self.assertIn("needs: [planificar, puerta_02, puerta_04, actualizar_estado, clasificar_electoral]", workflow)
-        self.assertIn("needs.puerta_02.result == 'success'", workflow)
-        self.assertIn("needs.actualizar_estado.result == 'success'", workflow)
-        self.assertIn("needs.clasificar_electoral.outputs.execution == 'SKIP'", workflow)
-        self.assertIn("needs.puerta_04.result == 'success' && needs.puerta_04.outputs.run_id || needs.puerta_02.outputs.run_id", workflow)
+    # T-591a-3c: retirado `MultiterritoryPublicationTests.test_full_orchestrator_can_publish_certified_m06_without_electoral_gate` (gemelo: tests._test_gestor_campana_core (la P00 llama a P40 solo con el sha del cierre)).
 
     def test_valid_geojson_with_wrong_district_count_blocks_candidate_and_preserves_registry_bytes(self):
         with tempfile.TemporaryDirectory() as td:
