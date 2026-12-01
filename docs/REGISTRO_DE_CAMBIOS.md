@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.737
+Versión: 1.0.739
 Fecha: 2026-12-01
-Alcance: T-590 — Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor
+Alcance: T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-11-30_t590-limpieza-formularios.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.736_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_claude-t-602-busca-distrito-decision.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.738_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.736_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.739 · [2026-12-01 — T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario](registro/2026-12-01_claude-t-602-busca-distrito-decision.md)
+- 1.0.738 · [2026-12-01 — T-601 — Lista de corte a Cloudflare al día y ficha de preparación (D-241)](registro/2026-12-01_claude-operador-corte.md)
 - 1.0.737 · [2026-11-30 — T-590 — Limpieza 4: formularios de la campaña nueva, la publicación académica y la verificación del motor](registro/2026-11-30_t590-limpieza-formularios.md)
 - 1.0.736 · [2026-12-01 — T-586 — Ficha de la regeneración 2.0.0, «solo los mapas» (D-236)](registro/2026-12-01_claude-operador-regeneracion.md)
 - 1.0.735 · [2026-11-30 — T-594 — Elección de 2026 con «datos oficiales pendientes» y las 52 provincias del Congreso con población y seccionado de 2025](registro/2026-11-30_t586-poblacion-2025-nacionales.md)
