@@ -11,7 +11,8 @@ MOTIVO: T-634. Run 46759275496, job 143085140172 (nac43, P26 «Registrar product
   del commit inmóvil autorizado» (exit 48). El paso «Registro en ensayo (campaña)» (`campana_registro.py ensayo`) aplica
   en el checkout las capturas anteriores del territorio y las confirma con un commit encima del commit autorizado
   (26b7e912), así que `git rev-parse HEAD` deja de serlo.
-QUÉ HACE: con `--esperado <sha>` imprime el commit de código del checkout:
+QUÉ HACE: con `--esperado <sha>` y `--original <sha del checkout antes del ensayo>` imprime el commit de código:
+  - el original, si no es el esperado (el checkout ya no era el autorizado antes del ensayo);
   - HEAD, si HEAD es el esperado (sin campaña, o campaña sin capturas que re-aplicar);
   - el esperado, si HEAD es EXACTAMENTE un commit encima de él, con un solo padre, con el asunto del ensayo
     («P00 campaña <c>: re-aplicación de <t> (ensayo)») y que solo toca rutas de registro (RUTAS_ROBOT de P90 o el
@@ -44,8 +45,10 @@ def _git(root: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
 
 
-def commit_de_codigo(root: Path, esperado: str) -> str:
+def commit_de_codigo(root: Path, esperado: str, original: str = "") -> str:
     head = _git(root, "rev-parse", "HEAD")
+    if original and original != esperado:  # el checkout ya no era el autorizado antes del ensayo
+        return original
     if head == esperado:
         return head
     padres = _git(root, "rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
@@ -64,9 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root-dir", default=".")
     ap.add_argument("--esperado", required=True)
+    ap.add_argument("--original", default="", help="SHA del checkout guardado antes del ensayo (vacío sin campaña)")
     args = ap.parse_args(argv)
     try:
-        print(commit_de_codigo(Path(args.root_dir).resolve(), args.esperado))
+        print(commit_de_codigo(Path(args.root_dir).resolve(), args.esperado, args.original))
     except subprocess.CalledProcessError as exc:
         print(f"::error::checkout_inmovil: git falló: {exc.stderr.strip()}", file=sys.stderr)
         return 2

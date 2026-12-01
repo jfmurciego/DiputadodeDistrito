@@ -1,7 +1,7 @@
 """T-634 (P20 1.0.7): deshace en memoria la comprobación de checkout tras el ensayo de campaña para las equivalencias.
 
 `tests/fixtures/t634/cambios_1.0.7.json` (sha256 abajo) lista los pasos de p20-distritos que cambiaron de la 1.0.6 a la
-1.0.7 (los dos de `registrar` que comprueban el commit inmóvil) con su valor anterior y el sha256 del nuevo. Solo se
+1.0.7 (el ensayo de `registrar` y sus dos pasos que comprueban el commit inmóvil) con su valor anterior y el sha256 del nuevo. Solo se
 restaura un paso si su valor actual es exactamente el de la 1.0.7.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures/t634/cambios_1.0.7.json"
-FIXTURE_SHA256 = "58116b1b409b5d5b37edfd1726620a75d2d4939f177204158d1eaedca6a7493b"
+FIXTURE_SHA256 = "643e1ac32a47b48400ed43aef15f87f48d9c067bd9cf70fea82804277e12e767"
 
 
 def _sha(valor) -> str:

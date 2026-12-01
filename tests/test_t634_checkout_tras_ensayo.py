@@ -14,6 +14,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -79,6 +80,8 @@ class CheckoutTrasEnsayo(unittest.TestCase):
             r1 = subprocess.run(["bash", "-eo", "pipefail", "-c", ensayo], cwd=repo, env=env, capture_output=True, text=True)
             self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
             movido = _git(repo, "rev-parse", "HEAD") != esperado
+            salidas = dict(l.split("=", 1) for l in (td / "out.txt").read_text(encoding="utf-8").splitlines() if "=" in l)
+            env["CHECKOUT_ORIGINAL"] = salidas.get("checkout_original", "")  # como `steps.ensayo_campana.outputs`
             r2 = subprocess.run(["bash", "-eo", "pipefail", "-c", comprobacion.replace(EXPR, esperado)],
                                 cwd=repo, env=env, capture_output=True, text=True)
             return movido, r2
@@ -100,6 +103,34 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         movido, r = self._cadena(VIGENTE, "modulos/m.py")
         self.assertTrue(movido)
         self.assertEqual(r.returncode, 48)
+
+
+class NingunPasoMueveHeadSalvoElEnsayo(unittest.TestCase):
+    """Criterio del Planificador: falla si un paso entre el checkout y P26 cambia el HEAD (salvo el ensayo, que lo declara)."""
+
+    MUEVE = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?(commit|checkout|reset|rebase|merge|switch|pull|am|cherry-pick|stash|revert)\b")
+
+    def test_pasos_de_registrar_antes_de_la_comprobacion(self):
+        steps = yaml.safe_load(VIGENTE.read_text(encoding="utf-8"))["jobs"]["registrar"]["steps"]
+        fin = next(i for i, s in enumerate(steps) if s.get("name") == "Construir y materializar manifiesto M06 durable")
+        self.assertTrue(steps[0].get("uses", "").startswith("actions/checkout"))
+        for s in steps[1:fin + 1]:
+            nombre = s.get("name") or s.get("uses") or "(sin nombre)"
+            uses = s.get("uses", "")
+            self.assertTrue(not uses or uses.startswith("actions/download-artifact"), nombre)
+            run = s.get("run", "")
+            if s.get("id") == "ensayo_campana":
+                self.assertLess(run.index("checkout_original=$(git rev-parse HEAD)"), run.index("campana_registro.py ensayo"))
+                continue
+            self.assertNotIn("campana_registro.py ensayo", run, nombre)
+            self.assertIsNone(self.MUEVE.search(run), f"{nombre} mueve el HEAD")
+
+    def test_la_comprobacion_usa_el_sha_previo_al_ensayo(self):
+        steps = yaml.safe_load(VIGENTE.read_text(encoding="utf-8"))["jobs"]["registrar"]["steps"]
+        for nombre in ("Construir y materializar manifiesto M06 durable", "Registrar producto territorial certificado"):
+            s = next(x for x in steps if x.get("name") == nombre)
+            self.assertEqual(s["env"]["CHECKOUT_ORIGINAL"], "${{ steps.ensayo_campana.outputs.checkout_original }}")
+            self.assertIn('--original "${CHECKOUT_ORIGINAL:-}"', s["run"])
 
 
 class CommitDeCodigo(unittest.TestCase):
@@ -128,6 +159,7 @@ class CommitDeCodigo(unittest.TestCase):
             _git(repo, "add", "-A")
             _git(repo, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: re-aplicación de nac43 (ensayo)")
             self.assertEqual(commit_de_codigo(repo, esperado), _git(repo, "rev-parse", "HEAD"))  # dos commits
+            self.assertEqual(commit_de_codigo(repo, esperado, original="f" * 40), "f" * 40)  # checkout previo ajeno
 
 
 if __name__ == "__main__":

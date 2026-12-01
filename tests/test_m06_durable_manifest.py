@@ -145,8 +145,8 @@ class DurableM06ManifestTests(unittest.TestCase):
     def test_workflow_records_real_checkout_sha_and_requires_source_lineage(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
-        self.assertIn('checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout")"', workflow)
-        self.assertEqual(workflow.count('herramientas/checkout_inmovil.py --esperado "$expected_checkout"'), 2)
+        orden = 'checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"'
+        self.assertEqual(workflow.count(orden), 2)
         self.assertIn('--checkout-sha "$checkout_sha"', workflow)
         self.assertIn("--source-commit '$checkout_sha'", workflow)  # T-360: dentro de la orden re-derivada
         self.assertNotIn('--checkout-sha "$GITHUB_SHA"', workflow)

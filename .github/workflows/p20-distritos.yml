@@ -1,8 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
 # VERSIÓN: 1.0.7
-# CAMBIOS 1.0.7: T-634: `registrar` (manifiesto M06 durable y registro del producto) obtiene el commit de código con
-#   herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
+# CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
+#   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
+#   obtienen el commit de código con herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
 #   re-aplicadas; ese único commit, con el asunto del ensayo y solo rutas de registro (RUTAS_ROBOT o el catálogo de
 #   preparación), no cuenta como código. Cualquier otro cambio sigue saliendo con 48.
 # MOTIVO 1.0.7: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado».
@@ -2222,6 +2223,8 @@ jobs:
         run: |
           set -euo pipefail
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          # T-634: SHA del checkout ANTES del ensayo (el ensayo confirma capturas encima); registrar compara con él.
+          echo "checkout_original=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 22)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
@@ -2314,6 +2317,7 @@ jobs:
       - name: Construir y materializar manifiesto M06 durable
         shell: bash
         env:
+          CHECKOUT_ORIGINAL: ${{ steps.ensayo_campana.outputs.checkout_original }}
           TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
           TERRITORY_NAME: '' # Se resuelve de forma fiable desde el catálogo por territory_id
           FROM_STAGE: ${{ needs.resolve.outputs.from_stage }}
@@ -2341,7 +2345,7 @@ jobs:
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
-          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout")"
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           if [[ "$FROM_STAGE" == M01 ]]; then CHECKPOINT_RUN_ID=""; fi
           checkpoint_args=(); [[ -n "$CHECKPOINT_RUN_ID" ]] && checkpoint_args=(--checkpoint-run-id "$CHECKPOINT_RUN_ID")
@@ -2363,6 +2367,7 @@ jobs:
       - name: Registrar producto territorial certificado
         shell: bash
         env:
+          CHECKOUT_ORIGINAL: ${{ steps.ensayo_campana.outputs.checkout_original }}
           FROM_STAGE: ${{ needs.resolve.outputs.from_stage }}
           M04_RESULT: ${{ needs.m04.result }}
           M05_RESULT: ${{ needs.m05.result }}
@@ -2387,7 +2392,7 @@ jobs:
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
-          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout")"
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           # T-360: la promoción se re-deriva desde el HEAD remoto en cada intento (sin rebase del catálogo YAML);
           # los valores (sha de checkout, digest, decisión) quedan fijados aquí, antes del primer intento.
