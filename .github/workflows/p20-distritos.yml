@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.3
+# VERSIÓN: 1.0.4
+# CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
+#   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
+#   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
+#   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Sustituye la comprobación que hacía la 00 antigua.
+# ANTERIOR (1.0.3): legacy/workflows/p20-distritos_v1.0.3_20261201.yml
 # CAMBIOS 1.0.3: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (pre_m04_evidence, pre_m04_diagnostic, registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
 #   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
@@ -467,24 +472,24 @@ jobs:
           PREPARED_SOURCE_ARTIFACT_NAME: ${{ steps.resolve.outputs.prepared_source_artifact_name }}
           OVERRIDE_SOURCE_RUN_ID: ${{ inputs.source_package_run_id }}
           OVERRIDE_SOURCE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
+          OVERRIDE_SOURCE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
           # La declaración efectiva es la que acredita el catálogo; config/ es solo el valor por omisión.
           SOURCE_DECLARATION="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.territorial_source_declaration // empty')"
           SOURCE_DECLARATION="${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           export SOURCE_DECLARATION
-          if [[ -n "$CHECKPOINT_RUN_ID" ]]; then
-            echo "run_id=" >> "$GITHUB_OUTPUT"
-            echo "artifact_name=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
+          # T-625: validate_candidate <run> <artefacto> <digest esperado> <emitir 1|0> devuelve 0 (válido), 52 (los bytes del ZIP
+          # no casan con el digest esperado o, sin él, con el que GitHub registró: fallo cerrado, sin probar otro candidato) o 1.
           validate_candidate() {
-            local run_id="$1" artifact_name="$2" tmp
+            local run_id="$1" artifact_name="$2" expected="$3" emit="$4" tmp vrc=0
             [[ -n "$run_id" && -n "$artifact_name" ]] || return 1
             tmp="$(mktemp -d)"
-            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1; then
+            python -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$run_id" \
+              --name "$artifact_name" --expected "$expected" --dir "$tmp" >&2 || vrc=$?
+            if [[ "$vrc" != 0 ]]; then
               rm -rf "$tmp"
+              [[ "$vrc" == 52 ]] && return 52
               return 1
             fi
             read -r source_edition population_year section_year < <(python - "$SOURCE_DECLARATION" <<'PY'
@@ -504,25 +509,49 @@ jobs:
             if python -m herramientas.seleccionar_paquete_fuentes \
               --package "$tmp" --territory-id "$TERRITORY_ID" --edition "$source_edition" \
               --population-year "$population_year" --section-year "$section_year" >/dev/null; then
-              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-              echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+              if [[ "$emit" == 1 ]]; then
+                echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+                echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+              fi
               rm -rf "$tmp"
               return 0
             fi
             rm -rf "$tmp"
             return 1
           }
+          digest_block() {
+            echo "::error::SOURCE_PACKAGE_DIGEST_BLOCK: los bytes del paquete territorial $1 (run $2) no coinciden con su digest; no se usa."
+            exit 52
+          }
+
+          if [[ -n "$CHECKPOINT_RUN_ID" ]]; then
+            # T-625: el checkpoint no consume el paquete, pero el declarado se verifica antes de salir con 0.
+            if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]; then
+              rc=0
+              validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_ARTIFACT_SHA256" 0 || rc=$?
+              [[ "$rc" == 52 ]] && digest_block "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_RUN_ID"
+              if [[ "$rc" != 0 ]]; then
+                echo "::error::El paquete territorial explícito no es válido; no se reanuda desde el checkpoint."
+                exit 46
+              fi
+            fi
+            echo "run_id=" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]; then
-            if validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME"; then
-              exit 0
-            fi
+            rc=0
+            validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_ARTIFACT_SHA256" 1 || rc=$?
+            [[ "$rc" == 0 ]] && exit 0
+            [[ "$rc" == 52 ]] && digest_block "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_RUN_ID"
             echo "::error::El paquete territorial explícito no es válido; se prohíbe sustituirlo por el catálogo."
             exit 46
           fi
-          if validate_candidate "$PREPARED_SOURCE_RUN_ID" "$PREPARED_SOURCE_ARTIFACT_NAME"; then
-            exit 0
-          fi
+          rc=0
+          validate_candidate "$PREPARED_SOURCE_RUN_ID" "$PREPARED_SOURCE_ARTIFACT_NAME" "" 1 || rc=$?
+          [[ "$rc" == 0 ]] && exit 0
+          [[ "$rc" == 52 ]] && digest_block "$PREPARED_SOURCE_ARTIFACT_NAME" "$PREPARED_SOURCE_RUN_ID"
 
           prefix="ddd-source-package-$TERRITORY_ID-$EDITION-"
           mapfile -t candidates < <(
@@ -533,9 +562,10 @@ jobs:
             run_id="${candidate%%|*}"
             artifact_name="${candidate#*|}"
             [[ "$run_id" == "$PREPARED_SOURCE_RUN_ID" && "$artifact_name" == "$PREPARED_SOURCE_ARTIFACT_NAME" ]] && continue
-            if validate_candidate "$run_id" "$artifact_name"; then
-              exit 0
-            fi
+            rc=0
+            validate_candidate "$run_id" "$artifact_name" "" 1 || rc=$?
+            [[ "$rc" == 0 ]] && exit 0
+            [[ "$rc" == 52 ]] && digest_block "$artifact_name" "$run_id"
           done
 
           echo "::error::La generación requiere datos territoriales preparados, íntegros y de la misma edición."
