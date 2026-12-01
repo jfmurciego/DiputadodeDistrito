@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.96
+Versión: 1.0.97
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-250 (corte a Cloudflare); T-618 hecha; T-619
-Anterior: legacy/docs/PLAN_v1.0.95_20261201.md
+Cambios/motivo: D-251 (T-591a-3c); T-619 hecha; filas T-613b, T-620, T-621, T-622
+Anterior: legacy/docs/PLAN_v1.0.96_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -389,6 +389,7 @@ Fase 4 — producto (en el privado):
 - D-248 (01-12, propietario, en el chat del Planificador: «si a todo»). Sí a: reanudar el borrado de la ola 1 (parado en unas 8.600 de 12.514), publicar el sitio en cuanto T-615 esté en `main` y relanzar Tarragona tras T-612. El callejero del INE ya está en R2 (subido a mano; se comprueba en la primera P40). La frase vale como decisión, no como autorización de lanzar: esta la da el propietario en el chat del Operador que lanza (CLAUDE.md, D-52).
 - D-249 (01-12, propietario, en el chat del Planificador: «Sí, añadirlas»). Excepción a D-147: RUTAS_ROBOT incluye, por provincia, solo `territorios/nacNN/config/nacNN_2025.yaml` y la declaración `territorios/nacNN/config/fuentes_oficiales.yaml`, para que la campaña registre el contrato y la declaración de 2025 (cuarto fallo de Tarragona, T-612). Incluye también la copia archivada de esa declaración, `territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<n>/fuentes_oficiales.yaml`, que el registro escribe junto a ella (T-612b, ruta 3). Patrones anclados a nac01-nac52 y 2025. Ninguna otra ruta; `configuracion/catalogo_preparacion.yaml` sigue fuera. La frase vale como decisión, no como autorización para implementarlo: esta la da el propietario en el chat de T-612b (D-52 y la regla de CLAUDE.md sobre ampliar la autoridad del robot).
 - D-250 (01-12, propietario, en el chat del Planificador: «te lo apruebo ya», sobre el paso a Cloudflare). Sí al corte de la web a R2 (lista `docs/ESTUDIOS/T430_WEB_EDITABLE/LISTA_DE_CORTE.md`). D1-D4 con la respuesta recomendada de la lista: `www.` redirige al dominio; GitHub Pages sigue viva con una página que lleva al dominio; 404 técnico de R2 en el corte y Worker después; umbrales de D4. Los pasos `P` (paneles y DNS de Cloudflare) los hace el propietario a mano; los `O`, el Operador con la frase de la ficha `2026-12-01_corte-cloudflare-preparacion` en su chat.
+- D-251 (01-12, Planificador, por D-243). T-591a-3c: (1) antes de borrar la 00 antigua, T-613b cubre sus dos funciones sin otro llamador (verificar bytes de la fuente territorial acreditada, `consumir_par_fuentes_legislatura`; paso temprano del paquete electoral, `comprobar_paquete_electoral_remoto`): si P20 o P21/P10 ya comprueban el mismo invariante, se retiran con el motivo escrito y sus tests apuntan allí; si no, pasan a la cadena con plan en seco de nac43. (2) El anclaje `source_sha` frente al ref preparado cambia por diseño (la cadena usa `github.sha`): sus 5 aserciones se retiran listadas con ese motivo. (3) 3c en tres PR: listas de workflows, gemelos existentes y huecos; el borrado de ficheros, en la última.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -687,7 +688,11 @@ Fase 4 — producto (en el privado):
 | T-616 | Traspaso del Planificador al entorno con rol | HECHA (#1156) |
 | T-617 | Actualización del plan 1.0.94 (D-246 a D-248) | HECHA (#1157) |
 | T-618 | Actualización del plan 1.0.95 (D-249) | HECHA (#1160) |
-| T-619 | Actualización del plan 1.0.96 (D-250) | REVISIÓN (esta PR) |
+| T-619 | Actualización del plan 1.0.96 (D-250) | HECHA (#1163) |
+| T-613b | Cubrir antes del borrado las dos funciones de la 00 sin otro llamador (D-251 1) (opus) | EN CURSO |
+| T-620 | La subida a R2 del sitio rechaza `_sitio/ficheros.sha256` (RUTA_NO_VALIDA, P40 46674808241): test que lo reproduce, arreglo y plan de subida en local; después P40 solo sitio con «Subida a R2 completa» (sonnet) | EN CURSO |
+| T-621 | Portada: la frase pisa el mapa en escritorio (~1325 px). El texto termina antes del mapa a todo ancho; test Playwright de cajas que no se cruzan en 390, 1024, 1100, 1280, 1325, 1366, 1440, 1600 y 1920, con capturas; P40 solo sitio en cuanto se fusione. Prioridad 0 de la web (sonnet) | EN CURSO |
+| T-622 | Actualización del plan 1.0.97 (D-251) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
