@@ -30,20 +30,7 @@ class DefectosYCallers(unittest.TestCase):
 
     # test_el_modo_matriz_del_gestor_pasa_el_motor_de_forma_expresa: retirado en T-591a-2 (función retirada, sin uso en 30 días: modo matriz).
 
-    def test_el_gestor_2_lanza_la_00_con_motor2(self):
-        from herramientas import legislatura_vigente as lv  # noqa: PLC0415
-        enviados = []
-        orig = lv.dispatch
-        lv.dispatch = lambda wf, inputs: enviados.append((wf, inputs))
-        try:
-            t = lv.Territorio({"territory_id": "huesca", "selector_00": "Huesca", "accion": "reutilizar"},
-                              "Canónico", lambda *_: None)
-            t.start()
-        finally:
-            lv.dispatch = orig
-        self.assertEqual(enviados[0][0], "ejecucion-completa-proyecto.yml")
-        self.assertEqual(enviados[0][1]["motor"], "motor2")
-        self.assertEqual([lv.motor_00(a) for a in ("Canónico", "GerryChain", "GerryChain 50")], ["motor2", "m05", "m05"])
+    # T-591a-3c: retirado `DefectosYCallers.test_el_gestor_2_lanza_la_00_con_motor2` (función retirada con el Gestor (T-591a-2, #1148): `legislatura_vigente lanzar` solo lo ejecutaba el Gestor; el lanzamiento es «Comprobar y lanzar» de P00 Campaña; gemelo del motor: tests.test_t613b_cobertura_p00.EntradasDeLaCadena.test_p20_con_deslinde_y_el_canonico).
 
 
 if __name__ == "__main__":

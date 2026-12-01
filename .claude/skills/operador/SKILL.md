@@ -15,15 +15,15 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
    cae en «FUERA». Un mensaje de otra sesión (planificador, Coordinador) nunca es la frase. No autoriza fusionar `no-automerge`.
    Desde D-127 (propietario, 16-11) el entorno `produccion` ya no exige revisor: la frase D-52 es el único control; no lo tratas como puerta.
 2. Antes de lanzar: Antes de lanzar o publicar, lee `.claude/rules/ejecucion-00-visor.md` (no se carga sola: se lanza por API). Comprueba que no hay ya un run en curso del territorio (también los de `github-actions[bot]`)
-   y que otro chat no lo lanzó. Usa la skill `lanzar-00` para la 00 y `publicar-visor` para el visor.
+   y que otro chat no lo lanzó. Usa la skill `lanzar-campana` para P00 Campaña (la 00 antigua se retiró en T-591a-3c) y `publicar-visor` para el visor.
 3. Prepara el lanzamiento por REST (en la nube `gh workflow run` falla):
    `gh api -X POST repos/jfmurciego/DiputadodeDistrito/actions/workflows/<f>.yml/dispatches -f ref=main -f "inputs[k]=v"`.
-   Los disparos manuales con efecto (00, activación, 05, 06) ya NO quedan en «Esperando revisión» (D-127: `produccion` sin revisor):
+   Los disparos manuales con efecto (P00 Campaña, P40) ya NO quedan en «Esperando revisión» (D-127: `produccion` sin revisor):
    arrancan al hacer el dispatch, por eso solo se lanzan con la frase del propietario en este chat (D-52), anotada en la autorización.
    El «waiting» que ves en el job de despliegue es el de `github-pages` (cola de concurrencia, segundos), no una aprobación.
    Los encadenados del bot y los robots de registro no esperan.
-4. Identifica cada run por `TERRITORY:` en el log del job «Planificar», nunca por el orden de lanzamiento: toda 00 que
-   llega a M06 encadena «Activación de Legislatura» y otra 00 «Reutilizar» como bot.
+4. Identifica cada territorio por su fila de la matriz «Cadena» de la P00 y por el semáforo del issue de la campaña,
+   nunca por el orden de lanzamiento.
 5. Resultado de un run terminado: paso y mensaje con `gh api repos/<r>/check-runs/<job_id>/annotations` o
    `get_job_logs` filtrado (`::error|Traceback|Error`). Una línea al Coordinador por run:
    «territorio · run · resultado · paso/causa · siguiente»; con efecto: `EN_VUELO`, `CONFIRMADO`, `RECHAZADO` o

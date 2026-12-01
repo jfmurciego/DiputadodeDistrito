@@ -186,7 +186,7 @@ Se ejecuta con flujos de GitHub Actions (`.github/workflows/`):
 
 | Fase | Flujo | Fichero |
 |---|---|---|
-| P00 | **P00 Campaña**: ejecución completa de un territorio | `ejecucion-completa-proyecto.yml` |
+| P00 | **P00 Campaña**: campaña de uno o varios territorios (cadena por territorio) | `p00-campana.yml` |
 | P00 | **P00 Campaña** (nueva): campaña de uno o varios territorios, legislatura vigente o generales históricas (solo comprobar · comprobar y lanzar); el Gestor se retiró en T-591a-2 | `p00-campana.yml` |
 | P40 | **P40 Publicación**: despliegue del visor público | `p40-publicacion.yml` |
 
