@@ -5,6 +5,13 @@
 # CAMBIOS 1.3.0: T-591b (D-239, D-241, D-252; opción A del Planificador, 01-12): nombre visible «P00 Campaña · paso
 #   interno (no se lanza)». Sigue siendo un fichero aparte porque GitHub no deja que un workflow se llame a sí mismo
 #   y la serie de cada territorio necesita un reutilizable para repartirse en matriz.
+#   D-252 (tres huecos de la 00 antigua): (b) P12 ya admitía el hueco de fuente, pero una fuente electoral no apta
+#   (SKIPPED_ELECTORAL_SOURCE_INVALID) deja el mapa sano y la parte electoral pendiente
+#   (TERRITORIAL_READY_ELECTORAL_PENDING) y ya no aparta el territorio en la puerta 03; (c) par incompatible: si el par acredita otro paquete
+#   territorial que el que usa la cadena (digest de la puerta 01), el job `par` no lo materializa y el territorio queda
+#   igual (TERRITORIAL_READY_PAIR_INCOMPATIBLE); «Cerrar P10» publica `electoral_pendiente`, que salta puerta 03, P30 y
+#   puerta 04 y cierra P30 por `cerrar_territorial` con la huella `electoral`; (d) P30 recibe el digest de la puerta 02
+#   (`territorial_product_artifact_digest`, T-573: lee la copia durable de R2 si el artefacto caducó).
 # MOTIVO 1.3.0: en la lista de Actions se lee como parte de la P00 y no como algo que se lanza.
 # ANTERIOR (1.1.0): legacy/workflows/p00-cadena_v1.1.0_20261120.yml
 # CAMBIOS 1.2.0: T-613 (D-245): funciones de la 00 que pasan a la cadena antes de retirarla. Entrada `alcance`
@@ -210,10 +217,11 @@ jobs:
   par:
     name: Par de fuentes (Legislatura)
     needs: [plan, p11, puerta_01, p12]
-    if: ${{ !cancelled() && needs.p12.result == 'success' && needs.p12.outputs.artifact_name != '' }}
+    if: ${{ !cancelled() && needs.p12.result == 'success' && needs.p12.outputs.artifact_name != '' && needs.p12.outputs.electoral_outcome != 'SKIPPED_ELECTORAL_SOURCE_INVALID' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
+      compatible: ${{ steps.compat.outputs.compatible }}
       pair_sha256: ${{ steps.par.outputs.pair_sha256 }}
       receipt_path: ${{ steps.par.outputs.receipt_path }}
     env:
@@ -253,7 +261,29 @@ jobs:
           jq -e '.plans[0].electoral_action == "REUSE"' .ddd-pair-plan.json >/dev/null || {
             echo "::error::La fuente electoral efectiva no quedó acreditada."; exit 61;
           }
+      - id: compat
+        name: Compatibilidad del par con el territorial de la cadena (T-591b)
+        shell: bash
+        env:
+          DIGEST_CADENA: ${{ needs.puerta_01.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          # Como la 00 (select_territorial_for_prepared_pair): el par no cambia la fuente de M04-M06. Si acredita otro
+          # paquete territorial que el de la puerta 01, la parte electoral queda pendiente y el mapa sigue sano.
+          cadena="${DIGEST_CADENA#sha256:}"
+          par="$(jq -r '.plans[0].territorial_candidate.artifact_sha256 // empty' .ddd-pair-plan.json)"
+          par="${par#sha256:}"
+          [[ "$cadena" =~ ^[0-9a-f]{64}$ && "$par" =~ ^[0-9a-f]{64}$ ]] || {
+            echo "::error::PAIR_SELECTION_BLOCK: identidad territorial ausente (cadena «$cadena», par «$par»)."; exit 67;
+          }
+          if [[ "$cadena" == "$par" ]]; then
+            echo "compatible=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::TERRITORIAL_READY_PAIR_INCOMPATIBLE: el par acredita $par y la cadena usa $cadena; electoral pendiente."
+            echo "compatible=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Verificar artefactos efectivos completos
+        if: ${{ steps.compat.outputs.compatible == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -285,6 +315,7 @@ jobs:
           verify_kind electoral
       - id: par
         name: Materializar receipt versionado del par (en ensayo)
+        if: ${{ steps.compat.outputs.compatible == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -308,6 +339,7 @@ jobs:
             --root-dir . --territory "$TERRITORY" \
             --remote-verification .ddd-pair-verification.json --verify-only >/dev/null
       - name: Capturar el registro (campaña)
+        if: ${{ steps.compat.outputs.compatible == 'true' }}
         shell: bash
         env:
           BASE: ${{ steps.ensayo.outputs.base }}
@@ -329,11 +361,38 @@ jobs:
     timeout-minutes: 15
     outputs:
       sano: ${{ steps.empezar.outputs.sano || steps.cerrar.outputs.sano }}
+      electoral_pendiente: ${{ steps.electoral.outputs.pendiente }}
+      electoral_estado: ${{ steps.electoral.outputs.estado }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - id: electoral
+        name: Parte electoral pendiente (T-591b)
+        shell: bash
+        env:
+          ELECTORAL: ${{ needs.plan.outputs.electoral }}
+          P12: ${{ needs.p12.result }}
+          P12_OUTCOME: ${{ needs.p12.outputs.electoral_outcome }}
+          PAR: ${{ needs.par.result }}
+          PAR_COMPATIBLE: ${{ needs.par.outputs.compatible }}
+        run: |
+          set -euo pipefail
+          # Mismo criterio que la 00: fuente electoral no apta o par incompatible = mapa sano, electoral pendiente.
+          estado=""
+          if [[ "$ELECTORAL" == true && "$P12" == success && "$P12_OUTCOME" == SKIPPED_ELECTORAL_SOURCE_INVALID ]]; then
+            estado=TERRITORIAL_READY_ELECTORAL_PENDING
+          elif [[ "$ELECTORAL" == true && "$PAR" == success && "$PAR_COMPATIBLE" == false ]]; then
+            estado=TERRITORIAL_READY_PAIR_INCOMPATIBLE
+          fi
+          if [[ -n "$estado" ]]; then
+            echo "::warning::$estado: el mapa sigue; la parte electoral queda pendiente."
+            echo "pendiente=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pendiente=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "estado=$estado" >> "$GITHUB_OUTPUT"
       - id: cerrar
         name: Cerrar P10 en R2
         shell: bash
@@ -496,8 +555,8 @@ jobs:
 
   puerta_03:
     name: Puerta 03 → 04
-    needs: [plan, p11, acreditar, p12, cerrar_p20]
-    if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' && needs.plan.outputs.electoral == 'true' }}
+    needs: [plan, p11, acreditar, p12, cerrar_p10, cerrar_p20]
+    if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' && needs.plan.outputs.electoral == 'true' && needs.cerrar_p10.outputs.electoral_pendiente != 'true' }}
     uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
     secrets: inherit
     with:
@@ -521,6 +580,7 @@ jobs:
       data_edition: ${{ needs.plan.outputs.edition }}
       territorial_run_id: ${{ needs.puerta_02.outputs.run_id }}
       territorial_product_artifact_name: ${{ needs.puerta_02.outputs.artifact_name }}
+      territorial_product_artifact_digest: ${{ needs.puerta_02.outputs.artifact_digest }}  # T-591b (d), T-573
       territorial_audit_artifact_name: ${{ format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}
       electoral_package_run_id: ${{ needs.puerta_03.outputs.run_id }}
       electoral_package_artifact_name: ${{ needs.puerta_03.outputs.artifact_name }}
@@ -547,7 +607,7 @@ jobs:
 
   cerrar_p30:
     name: Cerrar P30
-    needs: [plan, cerrar_p20, puerta_03, p30, puerta_04]
+    needs: [plan, cerrar_p10, cerrar_p20, puerta_03, p30, puerta_04]
     if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -560,7 +620,7 @@ jobs:
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: cerrar
         name: Cerrar P30 en R2
-        if: ${{ needs.plan.outputs.electoral != 'false' }}
+        if: ${{ needs.plan.outputs.electoral != 'false' && needs.cerrar_p10.outputs.electoral_pendiente != 'true' }}
         shell: bash
         env:
           CAMPANA: ${{ inputs.campana }}
@@ -578,7 +638,7 @@ jobs:
         run: *cerrar
       - id: cerrar_territorial
         name: Cerrar P30 sin parte electoral (Solo el mapa)
-        if: ${{ needs.plan.outputs.electoral == 'false' }}
+        if: ${{ needs.plan.outputs.electoral == 'false' || needs.cerrar_p10.outputs.electoral_pendiente == 'true' }}
         shell: bash
         env:
           CAMPANA: ${{ inputs.campana }}
@@ -587,7 +647,7 @@ jobs:
           PASO: P30
           RESULTADOS: ${{ format('{{"puerta_03":"{0}","p30":"{1}","puerta_04":"{2}"}}', needs.puerta_03.result, needs.p30.result, needs.puerta_04.result) }}
           OBLIGATORIOS: ''
-          HUELLAS: ${{ format('{{"alcance":"{0}"}}', needs.plan.outputs.alcance) }}
+          HUELLAS: ${{ format('{{"alcance":"{0}","electoral":"{1}"}}', needs.plan.outputs.alcance, needs.cerrar_p10.outputs.electoral_estado) }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto

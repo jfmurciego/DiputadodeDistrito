@@ -63,8 +63,10 @@ class TerritorialOnlyP00(Base):
                          "${{ needs.plan.outputs.electoral == 'false' && 'plan p11 puerta_01' || 'plan p11 puerta_01 p12' }}")
         cerrar, territorial = paso(self.j["cerrar_p30"], "cerrar"), paso(self.j["cerrar_p30"], "cerrar_territorial")
         self.assertEqual(cerrar["env"]["OBLIGATORIOS"], "puerta_03 p30 puerta_04")  # con parte electoral, como la 1.1.0
-        self.assertEqual((cerrar["if"], territorial["if"]), ("${{ needs.plan.outputs.electoral != 'false' }}",
-                                                             "${{ needs.plan.outputs.electoral == 'false' }}"))
+        # T-591b: además, la parte electoral pendiente (fuente no apta o par incompatible) cierra por `cerrar_territorial`
+        self.assertEqual((cerrar["if"], territorial["if"]), (
+            "${{ needs.plan.outputs.electoral != 'false' && needs.cerrar_p10.outputs.electoral_pendiente != 'true' }}",
+            "${{ needs.plan.outputs.electoral == 'false' || needs.cerrar_p10.outputs.electoral_pendiente == 'true' }}"))
         self.assertEqual((territorial["env"]["OBLIGATORIOS"], territorial["run"]), ("", cerrar["run"]))
         self.assertEqual(self.j["cerrar_p30"]["outputs"]["sano"],
                          "${{ steps.cerrar.outputs.sano || steps.cerrar_territorial.outputs.sano }}")
