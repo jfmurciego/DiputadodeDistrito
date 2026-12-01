@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.744
+Versión: 1.0.745
 Fecha: 2026-12-01
-Alcance: T-607 — Plan 1.0.92: frentes en verde sin más preguntas
+Alcance: D-243 — Ficha de la campaña «cierre de frentes»
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-1-0-92.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.743_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_claude-operador-cierre-frentes.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.744_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.743_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.745 · [2026-12-01 — D-243 — Ficha de la campaña «cierre de frentes»](registro/2026-12-01_claude-operador-cierre-frentes.md)
 - 1.0.744 · [2026-12-01 — T-607 — Plan 1.0.92: frentes en verde sin más preguntas](registro/2026-12-01_planificador-plan-1-0-92.md)
 - 1.0.743 · [2026-12-01 — T-606 — Estado por temas](registro/2026-12-01_planificador-estado-por-temas.md)
 - 1.0.742 · [2026-12-01 — T-600 — Un paquete de fuentes territoriales de 2023 no se reutiliza con la referencia de 2025](registro/2026-12-01_t600-paquete-fuentes-2025.md)
