@@ -131,7 +131,8 @@ class Cadena(unittest.TestCase):
                     pasos.setdefault(env["PASO"], []).append((nombre, paso["id"]))
         self.assertEqual(pasos, {"P10": [("plan", "empezar"), ("cerrar_p10", "cerrar")],
                                  "P20": [("cerrar_p10", "empezar"), ("cerrar_p20", "cerrar")],
-                                 "P30": [("cerrar_p20", "empezar"), ("cerrar_p30", "cerrar")]})
+                                 "P30": [("cerrar_p20", "empezar"), ("cerrar_p30", "cerrar"),
+                                         ("cerrar_p30", "cerrar_territorial")]})  # T-613: «Solo el mapa»
 
     def test_secretos_r2_en_el_paso(self):
         for nombre, job in self.jobs.items():

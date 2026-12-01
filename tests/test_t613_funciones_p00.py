@@ -195,11 +195,10 @@ class ParLegislaturaP00(Base):
 
     def test_en_ensayo_sin_escribir_en_github(self):
         par = self.j["par"]
-        self.assertEqual(par["environment"], "registro")  # como los jobs que registran en P10 (T-379 2a)
-        self.assertNotIn("permissions", par)  # hereda contents: read de la cadena
+        self.assertNotIn("environment", par)
+        self.assertNotIn("permissions", par)  # hereda contents: read de la cadena (D-163)
         texto = "\n".join(s.get("run", "") for s in par["steps"])
-        cred = next(s for s in par["steps"] if s.get("name") == "Credencial de registro")
-        self.assertEqual(cred["if"], "${{ !inputs.campana }}")  # en la cadena siempre hay campaña: nunca empuja a GitHub
+        self.assertNotIn("DDD_REGISTRO_APP", json.dumps(par, ensure_ascii=False))
         self.assertTrue(self.cadena[True]["workflow_call"]["inputs"]["campana"]["required"])
         self.assertIn("campana_registro.py ensayo", texto)
         self.assertIn("--antes 13", texto)
@@ -239,9 +238,8 @@ class RecuperacionP00(Base):
         self.assertEqual(paso(rec, "detect")["run"], paso(d00, "detect")["run"])
         self.assertEqual(paso(rec, "detect")["run"].count("gh api --paginate --slurp"), 2)
         self.assertIn("detectar_producto_electoral_huerfano resolve", paso(rec, "detect")["run"])
-        self.assertEqual(rec["environment"], d00["environment"])
-        cred = lambda job: next(s for s in job["steps"] if s.get("name") == "Credencial de registro")
-        self.assertEqual(cred(rec), cred(d00))
+        self.assertNotIn("environment", rec)  # solo lee: la app de registro solo en cierre_main (3b)
+        self.assertNotIn("DDD_REGISTRO_APP", json.dumps(rec, ensure_ascii=False))
         self.assertEqual(rec["permissions"], {"contents": "read", "actions": "read"})
         self.assertIn("github.ref == 'refs/heads/main'", rec["if"])
         self.assertIn("RECUPERACION_UN_TERRITORIO", paso(rec, "ctx")["run"])

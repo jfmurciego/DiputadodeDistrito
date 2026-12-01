@@ -8,7 +8,7 @@
 #     P20 en la misma cadena, sin relanzar nada).
 #   - «Cómo empezar» admite «Recuperar resultados ya calculados» (la recuperación del producto electoral de la 00,
 #     `detectar_recuperacion_electoral` + `recuperar_electoral`): un territorio por campaña; sin cadena ni cierre, el job
-#     «Detectar producto electoral recuperable» repite el detector de la 00 (mismo paso, credencial y entorno) y, si
+#     «Detectar producto electoral recuperable» repite el detector de la 00 (mismo paso; solo lectura, sin la app de registro) y, si
 #     hay candidato válido, «Recuperar producto electoral» llama a P70 (P72) con las mismas entradas que la 00.
 #   El resto (semáforo, cadena, cierre, publicación, histórico) idéntico; «resultado» cuenta los dos jobs nuevos.
 # CAMBIOS 1.2.1: T-591a-2: las dos tandas «Histórico» van de 3 en 3 (`max-parallel: 3`), el valor por defecto de
@@ -430,7 +430,6 @@ jobs:
   recuperacion:
     name: Detectar producto electoral recuperable
     needs: comprobar
-    environment: registro  # como `detectar_recuperacion_electoral` de la 00 (solo main)
     if: ${{ github.event_name != 'pull_request' && needs.comprobar.outputs.lanzar == 'true' && inputs.inicio == 'Recuperar resultados ya calculados' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -452,27 +451,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Credencial de registro
-        shell: bash
-        env:
-          APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
-          APP_KEY: ${{ secrets.DDD_REGISTRO_APP_KEY }}
-        run: |
-          set -euo pipefail
-          if [[ -z "${APP_ID:-}" || -z "${APP_KEY:-}" ]]; then echo "Registro con github.token (sin app propia)."; exit 0; fi
-          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
-          now="$(date +%s)"; key="$(mktemp)"; printf '%s\n' "$APP_KEY" > "$key"
-          unsigned="$(printf '{"alg":"RS256","typ":"JWT"}' | b64).$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now-60)) $((now+540)) "$APP_ID" | b64)"
-          jwt="$unsigned.$(printf '%s' "$unsigned" | openssl dgst -sha256 -sign "$key" | b64)"; rm -f "$key"
-          auth=(-H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json")
-          inst="$(curl -fsS "${auth[@]}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation" | jq -r .id)"
-          token="$(curl -fsS -X POST "${auth[@]}" "$GITHUB_API_URL/app/installations/$inst/access_tokens" | jq -r .token)"
-          [[ -n "$token" && "$token" != null ]] || { echo "::error::La app de registro no devolvió token."; exit 1; }
-          echo "::add-mask::$token"
-          git config --local --unset-all http.https://github.com/.extraheader || true
-          for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
-          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
-          echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+          persist-credentials: false
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: ctx
         name: Territorio y edición (un territorio por campaña)

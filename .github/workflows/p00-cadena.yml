@@ -206,7 +206,6 @@ jobs:
     name: Par de fuentes (Legislatura)
     needs: [plan, p11, puerta_01, p12]
     if: ${{ !cancelled() && needs.p12.result == 'success' && needs.p12.outputs.artifact_name != '' }}
-    environment: registro  # como los jobs que registran en P10 (T-379 2a); en campaña no empuja a GitHub
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     outputs:
@@ -221,28 +220,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Credencial de registro
-        if: ${{ !inputs.campana }}  # como P10: en campaña el registro va al ensayo
-        shell: bash
-        env:
-          APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
-          APP_KEY: ${{ secrets.DDD_REGISTRO_APP_KEY }}
-        run: |
-          set -euo pipefail
-          if [[ -z "${APP_ID:-}" || -z "${APP_KEY:-}" ]]; then echo "Registro con github.token (sin app propia)."; exit 0; fi
-          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
-          now="$(date +%s)"; key="$(mktemp)"; printf '%s\n' "$APP_KEY" > "$key"
-          unsigned="$(printf '{"alg":"RS256","typ":"JWT"}' | b64).$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now-60)) $((now+540)) "$APP_ID" | b64)"
-          jwt="$unsigned.$(printf '%s' "$unsigned" | openssl dgst -sha256 -sign "$key" | b64)"; rm -f "$key"
-          auth=(-H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json")
-          inst="$(curl -fsS "${auth[@]}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation" | jq -r .id)"
-          token="$(curl -fsS -X POST "${auth[@]}" "$GITHUB_API_URL/app/installations/$inst/access_tokens" | jq -r .token)"
-          [[ -n "$token" && "$token" != null ]] || { echo "::error::La app de registro no devolvió token."; exit 1; }
-          echo "::add-mask::$token"
-          git config --local --unset-all http.https://github.com/.extraheader || true
-          for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
-          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
-          echo "Registro con la app propia (exenta en el ruleset proteger-main)."
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: ensayo
         name: Registro en ensayo (campaña)
