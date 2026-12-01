@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.748
+Versión: 1.0.749
 Fecha: 2026-12-01
-Alcance: T-608 — Scripts de los workflows ejecutados por ruta encuentran `herramientas`
+Alcance: T-591a-1 — Paridad histórica de «P00 Campaña» con el Gestor
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t-608-p10-desde-r2-path.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.747_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t-591a-1-paridad-historica.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.748_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.747_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.749 · [2026-12-01 — T-591a-1 — Paridad histórica de «P00 Campaña» con el Gestor](registro/2026-12-01_t-591a-1-paridad-historica.md)
 - 1.0.748 · [2026-12-01 — T-608 — Scripts de los workflows ejecutados por ruta encuentran `herramientas`](registro/2026-12-01_t-608-p10-desde-r2-path.md)
 - 1.0.747 · [2026-12-01 — T-598a — P40, P50, P70 y P80 guardan su producto en R2 y dejan de usar artefactos de Actions](registro/2026-12-01_t598a-r2-p40-p50-p70-p80.md)
 - 1.0.746 · [2026-12-01 — T-604 — `mapa/datos.json` no puede quedar con `actual` vacío (R3 de la lista de corte a Cloudflare)](registro/2026-12-01_t604-datos-json-actual.md)
