@@ -1,16 +1,18 @@
 # Autorización de campaña 2026-12-01_cierre-de-frentes
 
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 FECHA: 2026-12-01
-ESTADO: BORRADOR (la frase de abajo se dio antes de existir esta ficha; el propietario debe repetirla nombrándola)
-CAMBIOS: ficha nueva.
+ESTADO: VIGENTE hasta 2026-12-08 23:59 (frase del propietario en el chat del Operador; no se hereda)
+CAMBIOS: 1.0.1 — pasa de BORRADOR a VIGENTE y anota las frases literales del propietario con su hora aproximada. 1.0.0 — ficha nueva (borrador).
 MOTIVO: D-243 (el propietario quiere los frentes abiertos en verde sin más preguntas) y su frase en el chat del Operador del 01-12.
-ANTERIOR: ninguna
+ANTERIOR: legacy/docs/autorizaciones/2026-12-01_cierre-de-frentes_v1.0.0.md
 
 - Decisión: D-52 (autorización por campaña) y D-243. Chat del Operador: session_01KQDtFu6q11dDZsn1qikKDd.
 - Frase literal del propietario (01-12, antes de que existiera la ficha): «Autorizo la campaña "cierre de frentes" (D-243) hasta el 08-12: regeneración completa de los mapas de 2026 (Tarragona, Madrid, Barcelona y todas las olas, solo mapas), ejecuciones de prueba de workflows y R2, borrado de ejecuciones de lo retirado, publicación de la web y paso a Cloudflare. Tope: 70 % del gasto semanal; un reintento por paso ante fallos transitorios, incluidos los errores 5xx de GitHub. Fuera: borrar datos de R2 y cambiar ajustes del repositorio. Ante un fallo no transitorio, parar ese paso, encargar el arreglo y seguir con el resto sin preguntarme.»
-- Frase para dar por vigente esta ficha: PENDIENTE. Debe ser: «Autorizo la ficha 2026-12-01_cierre-de-frentes.» Hasta entonces el Operador no ejecuta nada de esta ficha.
-- Fecha y hora de la frase (Europe/Madrid): PENDIENTE.
+- Frase para dar por vigente esta ficha (01-12, ~10:15 Europe/Madrid, chat del Operador): «Autorizo la ficha 2026-12-01_cierre-de-frentes».
+- Frase adicional (01-12; la hora exacta no se conserva, entre las ~10:15 y las 11:00 Europe/Madrid): «Autorizo borrar las ejecuciones de los workflows retirados de main hasta el 08-12: "P00 Campaña — Elección", "P90 Automático — Fusión automática", "P90 Automático — Revisor de PR", la "P00 Campaña" antigua, "P00 Campaña — Gestor", "P00 Campaña — Legislatura", "P00 Campaña — cadena de un territorio" e "Interno · P40 Puerta de validación". Cada uno solo después de que su fichero haya salido de main. Un reintento ante errores 5xx de GitHub. Fuera: cualquier otro workflow y R2.» (la «P00 Campaña» antigua es `ejecucion-completa-proyecto.yml`; la nueva, `p00-campana.yml`, no se borra).
+- Frase adicional (01-12; la hora exacta no se conserva, hacia las 13:30 Europe/Madrid): «Autorizo subir a R2 el ZIP del callejero del INE para "Busca tu distrito".» (la subida la hizo el propietario a mano).
+- Fecha y hora de la frase (Europe/Madrid): 01-12 ~10:15 (las horas son aproximadas).
 - Caducidad: 2026-12-08 23:59 (Europe/Madrid).
 - Gasto semanal al autorizar: se mide con `metricas_proceso.py` al dar la frase y se anota aquí. Tope de la campaña: **70 % de 15.000 min = 10.500 min/semana acumulados** (contando lo ya gastado); al llegar, parar y avisar. Medida del 01-12: 1.632 min (10,9 %) en la comprobación de la P00 y 5.112 min (34,1 %) en la medición completa del 00:36Z; el Operador toma la mayor de las dos mientras no se aclare la diferencia (ventana de la semana).
 

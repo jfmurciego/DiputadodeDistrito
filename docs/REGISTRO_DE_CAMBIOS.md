@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.764
+Versión: 1.0.769
 Fecha: 2026-12-01
-Alcance: T-618 — Plan 1.0.95: D-249 (RUTAS_ROBOT para 2025)
+Alcance: T-620 — La subida del sitio a R2 deja de rechazar la huella de P40 (`_sitio/ficheros.sha256`)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-d249.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.763_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_claude-t620-sitio-r2-huella.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.768_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.763_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.769 · [2026-12-01 — T-620 — La subida del sitio a R2 deja de rechazar la huella de P40 (`_sitio/ficheros.sha256`)](registro/2026-12-01_claude-t620-sitio-r2-huella.md)
+- 1.0.768 · [2026-11-30 — T-518 — Límites de rol por entorno: lanzar solo el operador, editar el plan solo el planificador](registro/2026-11-30_t518-limites-rol.md)
+- 1.0.767 · [2026-12-01 — T-616b — Traspaso del Operador y frases anotadas en las fichas](registro/2026-12-01_claude-operador-traspaso.md)
+- 1.0.766 · [2026-12-01 — T-622 — Plan 1.0.97: D-251 (alcance de T-591a-3c)](registro/2026-12-01_planificador-plan-d251.md)
+- 1.0.765 · [2026-12-01 — T-619 — Plan 1.0.96: D-250 (corte a Cloudflare)](registro/2026-12-01_planificador-plan-d250.md)
 - 1.0.764 · [2026-12-01 — T-618 — Plan 1.0.95: D-249 (RUTAS_ROBOT para 2025)](registro/2026-12-01_planificador-plan-d249.md)
 - 1.0.763 · [2026-12-01 — T-613 — Funciones de la 00 y de la Legislatura llevadas a P00 Campaña](registro/2026-12-01_t613-funciones-p00.md)
 - 1.0.762 · [2026-12-01 — T-614 — Renombrar la 00 antigua y la Legislatura como «_P00 en retirada»](registro/2026-12-01_t614-p00-en-retirada.md)

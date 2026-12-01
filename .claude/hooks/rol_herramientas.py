@@ -2,8 +2,9 @@
 """Hook PreToolUse de Claude Code: allowlist de herramientas por rol, aplicada por configuración.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+ANTERIOR: legacy/hooks/rol_herramientas_v1.0.0_20261130.py
+CAMBIOS: T-518. Solo restringe: lanzar workflows exige rol operador y editar docs/PLAN.md exige rol planificador.
 QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si no, el `agent_type` del subagente que
   llama (revisor y forense → solo-lectura); si no, la variable DDD_ROL del entorno de la sesión.
   - `solo-lectura` (subagentes revisor y forense): bloquea las herramientas que escriben
@@ -11,7 +12,11 @@ QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si 
     lectura (git diff/show/log…, gh api GET, gh pr/run/issue view, cat/grep/jq…); bloquea redirecciones a fichero.
   - `operador` (sesión con DDD_ROL=operador en su entorno): bloquea la edición de ficheros (Edit, Write,
     NotebookEdit). Bash no se restringe: el Operador lanza con `gh api -X POST …/dispatches`.
-  - Sin rol: deja pasar (salida 0).
+  - Sin rol: deja pasar, salvo los dos límites de T-518 (valen para cualquier rol que no sea el nombrado):
+    · lanzar un workflow (`gh workflow run`, `gh api -X POST …/dispatches`, `mcp__github__actions_run_trigger`)
+      solo con `DDD_ROL=operador`;
+    · editar `docs/PLAN.md` (Edit/Write/MultiEdit/NotebookEdit o un Bash que no sea de lectura) solo con
+      `DDD_ROL=planificador`.
   Bloquear = salida 2 con el motivo en stderr (Claude Code lo devuelve al modelo).
 MOTIVO: T-78, gobierno de agentes en runtime: que la autoridad de cada rol no dependa solo de la instrucción.
 """
@@ -114,8 +119,45 @@ def bash_solo_lectura(comando: str) -> str | None:
     return None
 
 
+def _es_plan(ruta: str) -> bool:
+    return os.path.normpath(ruta.strip()).replace("\\", "/").endswith("docs/PLAN.md")
+
+
+def _lanza_workflow(comando: str) -> bool:
+    """True si algún segmento del comando lanza un workflow de GitHub Actions."""
+    for tokens in _segmentos(comando):
+        if tokens[0].rsplit("/", 1)[-1] != "gh":
+            continue
+        if tokens[1:3] == ["workflow", "run"]:
+            return True
+        if len(tokens) > 1 and tokens[1] == "api" and _gh_api_escribe(tokens[2:]) \
+                and any(t.rstrip("/").endswith("/dispatches") for t in tokens[2:]):
+            return True
+    return False
+
+
+def limite_por_rol(rol: str | None, entrada: dict) -> str | None:
+    """T-518: límites que valen para todo rol distinto del nombrado. Solo restringen."""
+    herramienta = entrada.get("tool_name", "")
+    datos = entrada.get("tool_input") or {}
+    if rol != "operador":
+        if herramienta == "mcp__github__actions_run_trigger" or \
+                (herramienta == "Bash" and _lanza_workflow(datos.get("command", ""))):
+            return f"{herramienta} lanza un workflow: solo el rol operador"
+    if rol != "planificador":
+        if herramienta in ESCRITURA and _es_plan(str(datos.get("file_path") or datos.get("notebook_path") or "")):
+            return f"{herramienta} edita docs/PLAN.md: solo el rol planificador"
+        comando = datos.get("command", "") if herramienta == "Bash" else ""
+        if "PLAN.md" in comando and bash_solo_lectura(comando):
+            return "Bash escribe en docs/PLAN.md: solo el rol planificador"
+    return None
+
+
 def decidir(rol: str | None, entrada: dict) -> str | None:
     herramienta = entrada.get("tool_name", "")
+    limite = limite_por_rol(rol, entrada)
+    if limite:
+        return limite
     if rol == "solo-lectura":
         if herramienta in SOLO_LECTURA_DENEGADAS:
             return f"{herramienta} denegada al rol solo-lectura"
