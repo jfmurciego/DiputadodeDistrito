@@ -26,7 +26,7 @@ APROBADOS = {
     "p50-publicacion-academica.yml": ("P50 Publicación académica", True),
     "p70-archivo.yml": ("P70 Archivo", True),
     "p80-verificacion-motor.yml": ("P80 Verificación del motor", True),
-    "p90-automatico.yml": ("P90 Automático", False),
+    "p90-automatico.yml": ("PAUT Automáticos", False),  # T-596 (D-239): P90, fusión y revisor en uno
     "revisor-pr.yml": ("_P90 Automático — Revisor de PR", False),
     "auto-merge.yml": ("_P90 Automático — Fusión automática", False),
     "p00-cadena.yml": ("_Paso interno · cadena de un territorio", False),
@@ -35,7 +35,7 @@ APROBADOS = {
 
 # Sin «_» pese a no tener botón: «P90 Automático» (diseño §B2); P20 y P30 pierden el botón (D-235) y su nombre
 # final no está fijado en el diseño (se decide en la PR de formularios).
-SIN_BOTON_SIN_GUION = {"P90 Automático", "P20 Distritos", "P30 Resultados electorales"}
+SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados electorales"}
 
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
