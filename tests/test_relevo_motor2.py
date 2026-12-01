@@ -17,38 +17,7 @@ def _wf(nombre):
     return yaml.safe_load((WF / nombre).read_text(encoding="utf-8"))
 
 
-class InterruptorDeLa00(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        pasos = _wf("ejecucion-completa-proyecto.yml")["jobs"]["planificar"]["steps"]
-        cls.paso = next(s for s in pasos if s.get("name") == "Resolver fases necesarias")
-        run = cls.paso["run"]
-        ini = run.index("# T-234")
-        cls.guion = "set -euo pipefail\n" + run[ini:run.index("esac", ini) + 4] + "\n"
-
-    def _correr(self, motor, algoritmo="Canónico"):
-        r = subprocess.run(["bash", "-c", self.guion], capture_output=True, text=True,
-                           env={"UI_MOTOR": motor, "UI_ALGORITHM": algoritmo, "PATH": "/usr/bin:/bin"})
-        return r.returncode, r.stdout
-
-    def test_el_paso_recibe_el_motor_con_motor2_por_defecto(self):
-        self.assertEqual(self.paso["env"]["UI_MOTOR"], "${{ inputs.motor || 'motor2' }}")
-
-    def test_motor2_canonico_pasa_sin_aviso(self):
-        rc, out = self._correr("motor2")
-        self.assertEqual(rc, 0)
-        self.assertNotIn("::warning::", out)
-
-    def test_m05_explicito_sigue_funcionando_y_avisa(self):
-        for alg in ("Canónico", "GerryChain 50"):
-            rc, out = self._correr("m05", alg)
-            self.assertEqual(rc, 0, alg)
-            self.assertIn("::warning::motor=m05: ruta autónoma del canónico RETIRADA", out)
-
-    def test_motor2_con_gerrychain_y_motor_desconocido_fallan_cerrado(self):
-        self.assertEqual(self._correr("motor2", "GerryChain 50")[0], 20)
-        self.assertEqual(self._correr("motor3")[0], 20)
-        self.assertEqual(self._correr("")[0], 20)
+# T-591a-3c: retirado `InterruptorDeLa00` (por diseño, D-82 y D-252: la P00 fija motor2; el interruptor m05 de la 00 se retira).
 
 
 class DefectosYCallers(unittest.TestCase):

@@ -728,7 +728,11 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
         self.assertNotIn("source_ref: ${{ needs.registrar.outputs.promotion_sha }}", preparation)
         self.assertIn("enabled_source_ref", reusable)
         self.assertIn('echo "enabled_source_ref=$enabled_source_ref" >> "$GITHUB_OUTPUT"', reusable)
-        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
+        full = (ROOT / ".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
+        prepared_ref = "${{ needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha }}"
+        enabled_ref = "${{ needs.acreditar_generacion.result == 'success' && needs.acreditar_generacion.outputs.enabled_source_ref || (needs.preparar_territorial.result == 'success' && needs.preparar_territorial.outputs.prepared_source_ref || needs.planificar.outputs.source_sha) }}"
+        self.assertIn("source_ref: " + prepared_ref, full)
+        self.assertIn("source_ref: " + enabled_ref, full)
         self.assertNotIn('legacy_year="$EDITION"', preparation)
         for body in (reusable, production):
             self.assertIn("--population-year", body)

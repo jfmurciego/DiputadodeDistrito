@@ -1,18 +1,17 @@
 # PROYECTO: Diputado de Distrito
-# CLASE: test (T-613b / T-591a-3c: cobertura en P00 Campaña de lo que la 00 antigua comprobaba por su cuenta)
+# CLASE: test (T-613b / T-591a-3c: lo que la cadena de P00 Campaña hace donde la 00 antigua tenía pasos propios)
 # VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato
 # ANTERIOR: ninguna (fichero nuevo)
 # MOTIVO: D-251 (Planificador). Al borrar la 00 (`ejecucion-completa-proyecto.yml`) se quedan sin llamador
 #   `herramientas.consumir_par_fuentes_legislatura` («Verificar bytes de la fuente territorial acreditada») y
-#   `herramientas.comprobar_paquete_electoral_remoto` (paso temprano del paquete electoral). Las dos cubrían un riesgo de la
-#   00 que la P00 evita por construcción: aquí se fija esa construcción, para que no se pierda sin aviso.
-#   (1) Bytes de la fuente: la 00 podía consumir el paquete territorial de un run ANTERIOR y por eso lo verificaba contra
-#   el recibo del commit. La cadena consume siempre el paquete de P11 de ESTE run, acreditado por la puerta 01 con su
-#   digest; P20 lo descarga por nombre, lo valida con `seleccionar_paquete_fuentes` y, si no vale, sale 46 sin sustituirlo
-#   por otro; y el job `par` compara el digest remoto con el del recibo (sale 65 si no coincide).
-#   (2) Paquete electoral: la 00 con «Reutilizar» no ejecutaba la 03 y podía llegar con un paquete caducado a la puerta 03
-#   tras gastar M04-M06. En la cadena P12 corre siempre antes de P20 (cerrar_p10 espera a P12 y al par) y P10 vuelve a
-#   preparar el paquete registrado si caducó o se borró.
+#   `herramientas.comprobar_paquete_electoral_remoto` (paso temprano del paquete electoral).
+#   - Bytes de la fuente territorial: HUECO ABIERTO (revisión de #1168). Nada en la cadena compara el sha256 de los
+#     bytes que P20 descarga con el digest acreditado: P20 solo valida el paquete con `seleccionar_paquete_fuentes` y el
+#     job `par` compara el digest de la API con el del recibo. Aquí no se da por cubierto; lo decide el Planificador.
+#   - Paquete electoral: la cadena corre P12 antes de P20 y lo exige en el cierre de P10 (con alcance completo).
+#   Además, las entradas de la cadena que hacen de gemelo de aserciones de la 00 (motor, edición y años). Cada test
+#   lleva su control negativo sobre el YAML real mutado en memoria.
+import copy
 import unittest
 from pathlib import Path
 
@@ -26,50 +25,102 @@ def cargar(nombre):
     return yaml.safe_load((WF / nombre).read_text(encoding="utf-8"))
 
 
+def paso(job, nombre):
+    return next(p for p in job["steps"] if p.get("name") == nombre)
+
+
+# --- comprobaciones (cada una recibe el YAML para poder mutarlo en los controles negativos)
+
+def p12_antes_de_p20(j):
+    assert "puerta_01" in j["p12"]["needs"]
+    assert j["p12"]["uses"] == "./.github/workflows/p10-fuentes.yml" and j["p12"]["with"]["tipo"] == "electorales"
+    assert "p12" in j["cerrar_p10"]["needs"] and "cerrar_p10" in j["p20"]["needs"]
+
+
+def p12_obligatorio_con_alcance_completo(j):
+    obligatorios = paso(j["cerrar_p10"], "Cerrar P10 en R2")["env"]["OBLIGATORIOS"]
+    assert obligatorios == "${{ needs.plan.outputs.electoral == 'false' && 'plan p11 puerta_01' || 'plan p11 puerta_01 p12' }}", obligatorios
+
+
+def p12_saltado_con_alcance_territorial(j):
+    assert "needs.plan.outputs.electoral == 'true'" in j["p12"]["if"], j["p12"]["if"]
+
+
+def par_sale_65_si_el_digest_no_coincide(j):
+    run = paso(j["par"], "Verificar artefactos efectivos completos")["run"]
+    assert '[[ "$digest" == "$expected" ]] || { echo "::error::Digest remoto contradictorio para $kind"; exit 65; }' in run
+
+
+def p20_sale_46_sin_sustituir_un_paquete_explicito(p20):
+    run = paso(p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")["run"]
+    explicito = run.split('if [[ -n "$OVERRIDE_SOURCE_RUN_ID"', 1)[1].split('if validate_candidate "$PREPARED_SOURCE_RUN_ID"', 1)[0]
+    assert "se prohíbe sustituirlo por el catálogo" in explicito and "exit 46" in explicito, explicito
+
+
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.j = cargar("p00-cadena.yml")["jobs"]
+        cls.p20 = cargar("p20-distritos.yml")
+
+    def falla(self, comprobacion, dato):
+        with self.assertRaises(AssertionError):
+            comprobacion(dato)
 
 
-class BytesDeLaFuenteTerritorial(Base):
-    def test_p20_consume_el_paquete_de_p11_de_este_run_con_el_digest_de_la_puerta_01(self):
-        w = self.j["p20"]["with"]
-        self.assertEqual(self.j["p20"]["uses"], "./.github/workflows/p20-distritos.yml")
-        self.assertEqual(w["source_package_run_id"], "${{ github.run_id }}")
-        self.assertEqual(w["source_package_artifact_name"], "${{ needs.puerta_01.outputs.artifact_name }}")
-        self.assertEqual(w["source_package_artifact_sha256"], "${{ needs.puerta_01.outputs.artifact_digest }}")
-        self.assertIn("puerta_01", self.j["p20"]["needs"])
-        self.assertEqual(self.j["acreditar"]["with"]["source_package_run_id"], "${{ github.run_id }}")
-
-    def test_p20_valida_los_bytes_y_no_sustituye_un_paquete_explicito(self):
-        pasos = cargar("p20-distritos.yml")["jobs"]["resolver_interfaz"]["steps"]
-        run = next(p["run"] for p in pasos if p.get("name") == "Resolver paquete territorial preparado")
-        self.assertIn('gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name"', run)
-        self.assertIn("python -m herramientas.seleccionar_paquete_fuentes", run)
-        explicito = run.split('if [[ -n "$OVERRIDE_SOURCE_RUN_ID"', 1)[1].split('if validate_candidate "$PREPARED_SOURCE_RUN_ID"', 1)[0]
-        self.assertIn("se prohíbe sustituirlo por el catálogo", explicito)
-        self.assertIn("exit 46", explicito)
-
-    def test_el_par_compara_el_digest_remoto_con_el_del_recibo(self):
-        run = next(p["run"] for p in self.j["par"]["steps"] if p.get("name") == "Verificar artefactos efectivos completos")
-        for frase in ("gh api --paginate --slurp", '[[ "$digest" == "$expected" ]]', "exit 65", "verify_kind territorial"):
-            self.assertIn(frase, run)
-
-
-class PaqueteElectoralAntesDeP20(Base):
+class PaqueteElectoral(Base):
     def test_p12_corre_antes_de_p20(self):
-        self.assertIn("puerta_01", self.j["p12"]["needs"])
-        self.assertEqual(self.j["p12"]["uses"], "./.github/workflows/p10-fuentes.yml")
-        self.assertEqual(self.j["p12"]["with"]["tipo"], "electorales")
-        self.assertIn("p12", self.j["cerrar_p10"]["needs"])
-        self.assertIn("par", self.j["cerrar_p10"]["needs"])
-        self.assertIn("cerrar_p10", self.j["p20"]["needs"])
+        p12_antes_de_p20(self.j)
+
+    def test_p12_es_obligatorio_en_el_cierre_de_p10_con_alcance_completo(self):
+        p12_obligatorio_con_alcance_completo(self.j)
+
+    def test_p12_se_salta_con_alcance_territorial(self):
+        p12_saltado_con_alcance_territorial(self.j)
 
     def test_p10_vuelve_a_preparar_un_paquete_electoral_caducado(self):
         texto = (WF / "p10-fuentes.yml").read_text(encoding="utf-8")
         self.assertIn("Artefacto electoral registrado no disponible (caducado o eliminado)", texto)
         self.assertIn("caducado o eliminado no contradice la identidad registrada: se prepara de nuevo", texto)
+
+    def test_control_negativo_sin_p12_en_obligatorios(self):
+        j = copy.deepcopy(self.j)
+        env = paso(j["cerrar_p10"], "Cerrar P10 en R2")["env"]
+        env["OBLIGATORIOS"] = env["OBLIGATORIOS"].replace(" p12", "")
+        self.falla(p12_obligatorio_con_alcance_completo, j)
+
+    def test_control_negativo_p20_sin_esperar_a_p12(self):
+        j = copy.deepcopy(self.j)
+        j["cerrar_p10"]["needs"] = [n for n in j["cerrar_p10"]["needs"] if n != "p12"]
+        self.falla(p12_antes_de_p20, j)
+
+    def test_control_negativo_p12_sin_condicion_de_alcance(self):
+        j = copy.deepcopy(self.j)
+        j["p12"]["if"] = "${{ !cancelled() && needs.puerta_01.result == 'success' }}"
+        self.falla(p12_saltado_con_alcance_territorial, j)
+
+
+class SalidasDeBloqueo(Base):
+    """Hechos de la cadena y de P20 (no prueban que los bytes consumidos sean los acreditados: hueco abierto, arriba)."""
+
+    def test_el_par_sale_65_si_el_digest_remoto_no_coincide_con_el_recibo(self):
+        par_sale_65_si_el_digest_no_coincide(self.j)
+
+    def test_p20_sale_46_sin_sustituir_un_paquete_explicito(self):
+        p20_sale_46_sin_sustituir_un_paquete_explicito(self.p20)
+
+    def test_control_negativo_par_sin_exit_65(self):
+        j = copy.deepcopy(self.j)
+        p = paso(j["par"], "Verificar artefactos efectivos completos")
+        p["run"] = p["run"].replace("exit 65", "exit 0")
+        self.falla(par_sale_65_si_el_digest_no_coincide, j)
+
+    def test_control_negativo_p20_sin_exit_46(self):
+        p20 = copy.deepcopy(self.p20)
+        p = paso(p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")
+        p["run"] = p["run"].replace("se prohíbe sustituirlo por el catálogo.\"\n  exit 46", "se prohíbe sustituirlo por el catálogo.\"\n  exit 0")
+        self.assertNotEqual(p["run"], paso(self.p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")["run"])
+        self.falla(p20_sale_46_sin_sustituir_un_paquete_explicito, p20)
 
 
 class EntradasDeLaCadena(Base):
@@ -87,27 +138,13 @@ class EntradasDeLaCadena(Base):
         self.assertEqual(w["population_year"], "${{ needs.plan.outputs.population_year }}")
         self.assertEqual(w["section_year"], "${{ needs.plan.outputs.section_year }}")
 
-
-class ControlesNegativos(Base):
-    """Los tests de arriba fallan si la cadena vuelve a consumir un paquete de otro run o deja de esperar a P12."""
-
-    def _falla(self, clase, metodo, jobs):
-        t = clase(metodo)
-        t.j = jobs
+    def test_control_negativo_motor_m05(self):
+        j = copy.deepcopy(self.j)
+        j["p20"]["with"]["motor"] = "m05"
+        t = EntradasDeLaCadena("test_p20_con_deslinde_y_el_canonico")
+        t.j = j
         with self.assertRaises(AssertionError):
-            getattr(t, metodo)()
-
-    def test_un_paquete_de_otro_run_se_detecta(self):
-        import copy
-        j = copy.deepcopy(self.j)
-        j["p20"]["with"]["source_package_run_id"] = "${{ inputs.run_previo }}"
-        self._falla(BytesDeLaFuenteTerritorial, "test_p20_consume_el_paquete_de_p11_de_este_run_con_el_digest_de_la_puerta_01", j)
-
-    def test_p20_sin_esperar_a_p12_se_detecta(self):
-        import copy
-        j = copy.deepcopy(self.j)
-        j["cerrar_p10"]["needs"] = [n for n in j["cerrar_p10"]["needs"] if n != "p12"]
-        self._falla(PaqueteElectoralAntesDeP20, "test_p12_corre_antes_de_p20", j)
+            t.test_p20_con_deslinde_y_el_canonico()
 
 
 if __name__ == "__main__":
