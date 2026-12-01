@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
 # VERSIÓN: 1.10.0
-# CAMBIOS 1.10.0: T-605 (D-243): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` sube `datos/calles/` solo si la bandera de explorar.js está encendida; sin cambios en orden, concurrencias ni entornos.
+# CAMBIOS 1.10.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
 # ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261201.yml
 # CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
 #   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
@@ -721,9 +721,16 @@ jobs:
       - name: Datos de «Busca tu distrito» (T-605)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, baja el callejero del INE (sha256 comprobado) y deja datos/calles/ en el sitio.
+          # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, toma de R2 el callejero del INE (espejo, sha256 comprobado) y deja datos/calles/ en el sitio
+          # (después los sube «Datos de la web en R2 (T-430)»). Si falla algo, degrada: el sitio sale con el buscador apagado y un aviso; no bloquea la publicación.
           python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate
 
       - name: Doble vuelta de los territorios del Congreso para la V4 (D-172)
