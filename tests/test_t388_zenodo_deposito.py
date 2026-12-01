@@ -425,12 +425,14 @@ class Workflow(unittest.TestCase):
 
     def test_concepto_nuevo_desmarcado_por_defecto_y_solo_en_el_real(self):
         e = (self.w.get("on") or self.w.get(True))["workflow_dispatch"]["inputs"]
-        self.assertEqual((e["concepto_nuevo"]["type"], e["concepto_nuevo"]["default"]), ("boolean", False))
+        self.assertNotIn("concepto_nuevo", e)  # T-590 (D-235): la casilla salió del formulario...
         self.assertEqual(e["destino"]["default"], "prueba")
         self.assertEqual(e["destino"]["options"], ["prueba", "Zenodo"])
         pasos = {s.get("name", ""): s for s in self.w["jobs"]["zenodo"]["steps"]}
         self.assertNotIn("permitir-concepto-nuevo", pasos["Depositar en Zenodo (prueba)"]["run"])
         self.assertIn("permitir-concepto-nuevo", pasos["Depositar en Zenodo (real)"]["run"])
+        self.assertEqual(pasos["Depositar en Zenodo (real)"]["env"]["CONCEPTO_NUEVO"], "false")  # ...y queda fijo en su valor por defecto
+        self.assertNotIn("CONCEPTO_NUEVO", pasos["Depositar en Zenodo (prueba)"].get("env", {}))
 
     def test_bash_n_de_los_pasos(self):
         for s in self.w["jobs"]["zenodo"]["steps"]:

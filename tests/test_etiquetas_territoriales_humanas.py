@@ -229,7 +229,8 @@ class HumanTerritoryLabelsTests(unittest.TestCase):
         publication = dispatch_inputs(WORKFLOWS / "p50-publicacion-academica.yml")
         self.assertEqual(publication["territorios"]["type"], "string")
         self.assertNotIn("options", publication["territorios"])
-        self.assertEqual(set(publication), {"accion", "territorios", "destino", "concepto_nuevo"})  # T-434: accion
+        self.assertEqual(set(publication), {"accion", "territorios", "destino"})  # T-434: accion; T-590 (D-235): fuera `concepto_nuevo` (serie de DOI)
+        self.assertNotIn("concepto_nuevo", publication)  # ninguna casilla técnica en el formulario; el paso real lo fija en false
         # `accion` es una elección en español, sin ids internos ni datos técnicos (run, sha, versión, etiqueta)
         accion = publication["accion"]
         self.assertEqual(accion["type"], "choice")
