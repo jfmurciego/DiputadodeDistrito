@@ -3,32 +3,29 @@ paths:
   - "orchestracion/**"
   - "territorios/**"
   - "herramientas/generar_estado_operativo.py"
-  - ".github/workflows/ejecucion-completa-proyecto.yml"
+  - ".github/workflows/p00-campana.yml"
+  - ".github/workflows/p00-cadena.yml"
   - ".github/workflows/p40-publicacion.yml"
 ---
 
 # Ejecución 00 y visor (movido de CLAUDE.md, T-515)
 
-## Ejecución 00 (`ejecucion-completa-proyecto.yml`)
-- «Reutilizar progreso existente» reutiliza checkpoints M04 aunque haya cambiado el contrato. Tras cambiar umbrales,
-  motor o fuente, usa «Generar desde fuente territorial acreditada» o «Ejecutar desde el principio».
-- Si cambia el producto territorial (M06), el par electoral queda incompatible (`TERRITORIAL_READY_PAIR_INCOMPATIBLE`):
-  1. si el paquete electoral ha caducado → `p10-fuentes.yml` (P10 Fuentes, tipo P12 electorales, «regenerar»);
-  2. `preparacion-legislatura-vigente.yml` `prepare_one` del territorio;
-  3. 00 en «Reutilizar progreso existente» (hace 03/04).
+## P00 Campaña (`p00-campana.yml` → `p00-cadena.yml`; la 00 antigua y la Legislatura se retiraron en T-591a-3c)
+- Se lanza con la skill `lanzar-campana`. «Reutilizar lo ya hecho» reutiliza checkpoints M04 aunque haya cambiado el
+  contrato: tras cambiar umbrales, motor o fuente, usa «Regenerar desde la fuente acreditada» o «Desde el principio».
+- La cadena hace P11, P12 y el par en el mismo run. Si el par es incompatible o la fuente electoral no es apta, el mapa
+  queda sano con lo electoral pendiente (T-591b, T-626).
 - Los artefactos de Actions caducan; un producto viejo puede ser válido en el catálogo y no descargable.
   Reutilizar un mapa exige su artefacto vivo (14 días) o la copia durable que lee `localizar_artefacto_durable`, y la incorporación de
   resultados lo baja de Actions con el run de origen. Antes de planear nada sobre mapas existentes, mira `caducidad_original` en
   `orchestracion/archivo_r2.json` (el 29/30-11 caducaron los de las 52 provincias la noche electoral).
 - «Reutilizar» no ejecuta 02/04 ni archivo R2 y re-registra receipts de runs fallidos: para 04+R2 usa «Generar desde fuente»; verifica 04 y R2 antes de publicar. Restaura el último checkpoint REGISTRADO: si el run bueno no llegó a registrar (fallo de push), toma uno
   anterior (Murcia volvió al M03 en 3035, `CHECKPOINT_RUN_ID` en el log del paso M04). Mira ese valor antes de concluir.
-- La 00 encadena sola par (`prepare_one`) y otra 00 como github-actions[bot] si la 04 se salta por falta de par;
-  desde #389 solo si la puerta 02 pasó. El Gestor sigue la 00 que lanzó, no la hija «Reutilizar» del bot (#579).
-- Desde la 1.6.0 el run-name de la 00 lleva el territorio; en runs antiguos, `territorios/*/evidencia/ejecuciones_completas/<run>.json`
-  o `TERRITORY:` de «Planificar». `/timing` da 0 min facturables (repo público): usa la duración de los jobs. La API
-  resetea conexiones en lotes largos: reintentos y caché.
-- Identifica cada run por su territorio (`TERRITORY:` en el log del job «Planificar»), nunca por el orden: toda 00 que
-  llega a M06 encadena sola «Activación de Legislatura» y otra 00 «Reutilizar» como `github-actions[bot]`, y se cuelan.
+- Runs antiguos de la 00 (histórico): el territorio está en el run-name (desde la 1.6.0), en
+  `territorios/*/evidencia/ejecuciones_completas/<run>.json` o en `TERRITORY:` de «Planificar». `/timing` da 0 min
+  facturables (repo público): usa la duración de los jobs. La API resetea conexiones en lotes largos: reintentos y caché.
+- En una campaña, cada territorio es una fila de la matriz «Cadena»: identifícalo por esa fila y por el semáforo del
+  issue de la campaña, nunca por el orden.
 
 ## Visor y dashboard
 - El visor solo muestra lo que está en `orchestracion/publicaciones_visor.json`. Publica con

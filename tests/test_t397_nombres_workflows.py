@@ -33,10 +33,7 @@ class NombresWorkflows(unittest.TestCase):
     PENDIENTES_2A = {
     }
     # T-614: retirados con nombre fijado por el propietario; conservan su botón (workflow_dispatch) pero llevan «_» y « · ».
-    RETIRADOS = {
-        "ejecucion-completa-proyecto.yml": "_P00 en retirada · 00 antigua",
-        "preparacion-legislatura-vigente.yml": "_P00 en retirada · Legislatura",
-    }
+    RETIRADOS = {}  # T-591a-3c: la 00 y la Legislatura se borraron (última versión en legacy/workflows/)
 
     def test_con_boton_sin_guion_bajo(self):
         for f, esperado in self.CON_BOTON.items():
@@ -78,7 +75,7 @@ class NombresWorkflows(unittest.TestCase):
 
     def test_nombres_unicos(self):
         # Única excepción: P00 nueva repite «P00 Campaña» de la 00 mientras convivan (T-379 PR 3, diseño T-378 §9).
-        self.assertNotEqual(nombre(WF / "p00-campana.yml"), nombre(WF / "ejecucion-completa-proyecto.yml"))  # T-614
+        self.assertFalse((WF / "ejecucion-completa-proyecto.yml").exists())  # T-591a-3c: ya no hay nombre que repetir
         ns = [nombre(f) for f in WF.glob("*.yml")]
         self.assertEqual(len(ns), len(set(ns)), ns)
 

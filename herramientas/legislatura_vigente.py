@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Legislatura vigente: configuración, plan y lanzamiento por ámbito del Gestor de Campañas.
+"""Legislatura vigente: configuración y plan por ámbito (el lanzamiento es «Comprobar y lanzar» de P00 Campaña).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.8.0 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS 1.8.0: T-591a-3c: la 00 (`ejecucion-completa-proyecto.yml`) se retira y con ella `lanzar`, que solo ejecutaba el Gestor
+  (retirado en T-591a-2): su sustituto es «Comprobar y lanzar» de P00 Campaña. Fuera `Territorio`, `run_campaign`, el
+  relevo, `dispatch`, `registro_00` y la consulta de 00 en curso (`running_00`): `plan` ya no busca ejecuciones de la 00
+  (no puede haber ninguna) y `--sin-api` se acepta sin efecto. `generar` y `plan`, idénticos.
+ANTERIOR (1.7.1): legacy/herramientas/legislatura_vigente_v1.7.1_20261201.py
 CAMBIOS 1.7.1: T-614: la 00 antigua pasa a llamarse «_P00 en retirada · 00 antigua»; TITLE_00 nuevo y los dos títulos anteriores siguen contando como en curso. El nombre nuevo contiene « · », así que `running_00` ya no parte el título: busca el prefijo. El resto, idéntico.
 ANTERIOR (1.7.0): legacy/herramientas/legislatura_vigente_v1.7.0_20261201.py
 CAMBIOS 1.7.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira. Sin él no hay relevo `continuar`: al llegar al límite
@@ -52,9 +57,7 @@ QUÉ HACE: T-86.
     `--comprobar` falla si el fichero versionado no coincide con lo generado.
   - `plan` lista, por ámbito, los territorios con su clave T-03, estado actual y acción: `nada` (M08 publicado),
     `publicar` (00 completa sin publicar), `reutilizar`, `desde_el_principio` o `esperar` (00 en curso).
-  - `lanzar` ejecuta un plan: primero un territorio de prueba si el lote es > 1, después el resto con concurrencia
-    limitada; por territorio 00 (con el encadenado par → 00 electoral de la propia 00) → 05 del run final (D-3).
-    Si se acerca al límite del job, se relanza a sí mismo en modo `continuar` (bot, sin segundo clic).
+  - `lanzar` se retiró en T-591a-3c (solo lo ejecutaba el Gestor, retirado en T-591a-2).
 NO HACE: aprobar el entorno `produccion` (el clic es del propietario, una vez por campaña) ni reintentar fallos.
 """
 from __future__ import annotations
@@ -62,10 +65,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
-import subprocess
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -85,12 +85,8 @@ REGISTRY = Path("configuracion/registro_electoral.yaml")
 PREPARATION = Path("configuracion/preparacion_legislatura_vigente.yaml")
 SEATS_2023 = Path("configuracion/resultados_oficiales_congreso_2023.json")
 VIEWER = Path("orchestracion/publicaciones_visor.json")
-WF_00 = "ejecucion-completa-proyecto.yml"
 
-WF_05 = "p40-publicacion.yml"
 ARTIFACT_DAYS = 12  # margen bajo los 14 días de los artefactos M06/M08 de la 00
-TITLE_00 = "_P00 en retirada · 00 antigua"
-TITLES_00 = (TITLE_00, "P00 Campaña", "00 Ejecución Completa del Proyecto")  # T-215: el viejo, para runs anteriores al corte
 AMBITOS = ["legislatura completa", "nacional", "autonómicas", "comunidad", "provincias", "congreso 350"]
 VARIANT = "congreso_350"
 MODES = {
@@ -295,303 +291,18 @@ def plan_markdown(plan: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-# --------------------------------------------------------------------------- GitHub (gh api)
-
-def _gh(*args: str) -> str:
-    for attempt in range(5):
-        p = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
-        if p.returncode == 0:
-            return p.stdout
-        time.sleep(2 ** (attempt + 1))
-    raise GestorError(f"gh api {' '.join(args)}: {p.stderr.strip()}")
-
-
-def _repo() -> str:
-    return os.environ["GITHUB_REPOSITORY"]
-
-
-def list_runs(workflow: str, since: str = "", status: str = "") -> list[dict]:
-    q = "per_page=100"
-    if since:
-        q += f"&created=%3E%3D{since}"
-    if status:
-        q += f"&status={status}"
-    return json.loads(_gh(f"repos/{_repo()}/actions/workflows/{workflow}/runs?{q}")).get("workflow_runs") or []
-
-
-def running_00() -> dict[str, str]:
-    """Selector del 00 → run en cola o en curso, por el run-name «00 … · <territorio> · <modo>»."""
-    out = {}
-    for status in ("queued", "in_progress", "waiting", "pending", "requested"):
-        for run in list_runs(WF_00, status=status):
-            titulo = str(run.get("display_title") or "")
-            for t00 in TITLES_00:  # T-614: el título nuevo contiene « · »; se busca el prefijo
-                if titulo.startswith(t00 + " · "):
-                    parts = titulo[len(t00) + 3:].split(" · ")
-                    if len(parts) >= 2:
-                        out.setdefault(parts[0], str(run["id"]))
-                    break
-    return out
-
-def motor_00(algorithm: str) -> str:
-    """T-234: Deslinde 1.0 (motor2) con el Canónico; una estrategia GerryChain es la ruta retirada m05 (elección expresa)."""
-    return "motor2" if algorithm == "Canónico" else "m05"
-
-
-def dispatch(workflow: str, inputs: dict) -> None:
-    args = ["-X", "POST", f"repos/{_repo()}/actions/workflows/{workflow}/dispatches", "-f", "ref=main"]
-    for k, v in inputs.items():
-        args += ["-F" if isinstance(v, bool) else "-f", f"inputs[{k}]={str(v).lower() if isinstance(v, bool) else v}"]
-    _gh(*args)
-
-
-def registro_00(territory_id: str, run_id: str) -> dict | None:
-    """Registro durable de la 00 en `main` (None si aún no está; otro error de gh = GestorError)."""
-    args = ["gh", "api", "-H", "Accept: application/vnd.github.raw",
-            f"repos/{_repo()}/contents/territorios/{territory_id}/evidencia/ejecuciones_completas/{run_id}.json?ref=main"]
-    for attempt in range(5):  # reintentos con backoff ante 5xx/cortes (como `_gh`); 404 = «aún no está», sin reintento
-        p = subprocess.run(args, capture_output=True, text=True)
-        if p.returncode == 0:
-            try:
-                rec = json.loads(p.stdout)
-            except json.JSONDecodeError as exc:
-                raise GestorError(f"registro de la 00 {run_id} con JSON inválido: {exc}") from exc
-            if not isinstance(rec, dict):
-                raise GestorError(f"registro de la 00 {run_id} no es un objeto JSON")
-            return rec
-        if "404" in p.stderr or "Not Found" in p.stderr:
-            return None
-        if attempt < 4:
-            time.sleep(2 ** (attempt + 1))
-    raise GestorError(f"gh api registro 00 {run_id}: {p.stderr.strip()}")
-
-
-def registro_valido(rec: dict) -> bool:
-    """Misma exigencia que `resolver_cadena_publicacion`: SUCCESS y puertas 02 y 04 VALIDADAS con run y artefacto."""
-    def ok(prefijo: str) -> bool:
-        f = next((x for x in rec.get("phases") or [] if isinstance(x, dict) and str(x.get("name", "")).startswith(prefijo)), {})
-        return (f.get("validation_decision") == "VALIDADO" and f.get("phase_decision") in ("PASS", "PASS_WITH_EXCEPTIONS")
-                and f.get("run_id") not in (None, "") and bool(f.get("artifact")))
-    return rec.get("status") == "SUCCESS" and ok("04") and ok("02")
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-# --------------------------------------------------------------------------- lanzamiento
-
-class Territorio:
-    """Máquina de estados de un territorio: 00 (y su cadena) → 05 del run final."""
-
-    def __init__(self, row: dict, algorithm: str, log):
-        self.row, self.algorithm, self.log = row, algorithm, log
-        self.fase, self.since, self.run_id, self.resultado = "pendiente", "", row.get("run_id") or "", ""
-        self.idle_since = 0.0
-        self.espera_registro = 0.0
-
-    @property
-    def tid(self) -> str:
-        return self.row["territory_id"]
-
-    def start(self) -> None:
-        acc = self.row["accion"]
-        self.since = _now()
-        if acc == "nada":
-            self._ok(f"OK sin 00 ({self.row.get('estado', '')})")
-        elif acc == "publicar" and not self.publishes:
-            self._ok("OK sin publicar (D-18)")
-        elif acc == "publicar":
-            self._queue_publish(self.row["run_id"])
-        elif acc == "esperar":
-            self.fase = "00"
-        elif acc == "solo_mapas":  # T-594: datos oficiales pendientes: la 00 solo dibuja los mapas y nunca publica
-            self.row["publicar"] = False
-            modo = MODES["desde_el_principio"]  # la fuente territorial cambia de año (D-236)
-            dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
-                             "execution_mode": modo, "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),
-                             "publication_mode": "territorial_only", "publish_result": False, "cadena_electoral": False,
-                             "lanzado_por_eleccion": True})
-            self.fase = "00"
-            self.log(f"{self.tid}: 00 lanzada (solo los mapas, {modo}, sin publicar)")
-        else:
-            dispatch(WF_00, {"territory_id": self.row["selector_00"], "data_edition": "2025",
-                             "execution_mode": MODES[acc], "optimization_algorithm": self.algorithm, "motor": motor_00(self.algorithm),
-                             "publication_mode": "electoral", "publish_result": self.publishes,
-                             "lanzado_por_eleccion": True})
-            self.fase = "00"
-            self.log(f"{self.tid}: 00 lanzada ({MODES[acc]})")
-
-    @property
-    def publishes(self) -> bool:
-        """«Publicar» del Gestor 2.0; por defecto, Congreso 350 (T-102) no publica (D-18)."""
-        return bool(self.row.get("publicar", self.row.get("ambito") != VARIANT))
-
-    def _queue_publish(self, run_id: str) -> None:
-        self.run_id, self.fase = run_id, "cola_05"
-
-    def registro_listo(self) -> bool:
-        """T-372: P40 elige la última 00 válida del REGISTRO de `main`; si el de la 00 del Gestor aún no está, publicaría una anterior.
-        Fallo cerrado: True solo si `main` ya trae el registro de esta 00 con la 04 en verde. Ausente (≤ 20 min) = False y se reintenta;
-        un fallo de gh persistente, un JSON corrupto, el plazo o un registro no válido terminan SOLO este territorio (`_end`), no la campaña."""
-        try:
-            rec = registro_00(self.row["territory_id"], self.run_id)
-        except GestorError as exc:
-            self._end(f"FALLO P40 sin lanzar: {exc}")
-            return False
-        if rec is None:
-            self.espera_registro = self.espera_registro or time.time()
-            if time.time() - self.espera_registro > 1200:
-                self._end(f"FALLO P40 sin lanzar: el registro de la 00 {self.run_id} no llegó a main")
-            return False
-        if not registro_valido(rec):
-            self._end(f"FALLO P40 sin lanzar: la 00 {self.run_id} no está completa con la 04 en verde")
-            return False
-        return True
-
-    def publish(self) -> None:
-        """Una sola 05 del Gestor a la vez: la 05 no lleva el run en su nombre y se identifica por orden (ver `registro_listo`)."""
-        self.since = _now()
-        # T-372: P40 toma del registro durable la última 00 completa con la 04 en verde del territorio (ya no se pasa el run).
-        dispatch(WF_05, {"que_publicar": "Territorios", "territorios": self.row["territory_id"], "simular": False})
-        self.fase = "05"
-        self.log(f"{self.tid}: P40 lanzada para {self.row['territory_id']} (00 {self.run_id})")
-
-    def _ok(self, text: str) -> None:
-        self._end(text)
-
-    def poll(self) -> None:
-        if self.fase == "00":
-            mark = tuple(f"{t} · {self.row['selector_00']} · " for t in TITLES_00)  # T-215: también el título viejo
-            waiting = self.row["accion"] == "esperar"
-            runs = [r for r in list_runs(WF_00, since="" if waiting else self.since[:10])
-                    if str(r.get("display_title") or "").startswith(mark)
-                    and (int(r["id"]) >= int(self.row["run_id"]) if waiting else r.get("created_at", "") >= self.since)]
-            if not runs:
-                return
-            if any(r.get("status") != "completed" for r in runs):
-                self.idle_since = 0.0
-                return
-            # La cadena (par → 00 electoral) se lanza antes de terminar la 00: margen para verla aparecer.
-            if not self.idle_since:
-                self.idle_since = time.time()
-                return
-            if time.time() - self.idle_since < 120:
-                return
-            own = min(runs, key=lambda r: (r.get("created_at", ""), int(r["id"])))  # la que lanzó el Gestor
-            last = max(runs, key=lambda r: (r.get("created_at", ""), int(r["id"])))  # hijas encadenadas por el bot
-            self.run_id = str(own["id"])
-            if own.get("conclusion") != "success":
-                self._end(f"FALLO 00 {self.run_id} ({own.get('conclusion')})")
-            elif not self.publishes:
-                self._ok(f"OK 00 {self.run_id} (sin publicar)")
-            elif len(runs) == 1 and self.row["accion"] != "esperar":
-                self._ok(f"OK 00 {self.run_id} (publicada por la propia 00)")
-            elif last.get("conclusion") != "success":
-                self.run_id = str(last["id"])
-                self._end(f"FALLO 00 {self.run_id} ({last.get('conclusion')}, eslabón encadenado)")
-            else:
-                self._queue_publish(str(last["id"]))  # eslabón electoral de la cadena: no publica, publica el Gestor
-        elif self.fase == "05":
-            runs = [r for r in list_runs(WF_05, since=self.since[:10]) if r.get("created_at", "") >= self.since]
-            if runs and all(r.get("status") == "completed" for r in runs):
-                last = min(runs, key=lambda r: r.get("created_at", ""))
-                ok = last.get("conclusion") == "success"
-                text = f"{'OK' if ok else 'FALLO'} 05 {last['id']} (00 {self.run_id})"
-                if ok:
-                    self._ok(text)
-                else:
-                    self._end(text)
-
-    def _end(self, text: str) -> None:
-        self.fase, self.resultado = "fin", text
-        self.log(f"{self.tid}: {text}")
-
-    @property
-    def ok(self) -> bool:
-        return self.resultado.startswith("OK") and "FALLO" not in self.resultado
-
-
-def run_campaign(plan: dict, algorithm: str, max_parallel: int, test_first: bool, deadline: float,
-                 continue_inputs: dict, poll_seconds: int = 60, log=print) -> list[dict]:
-    todo = [Territorio(r, algorithm, log) for r in plan["territorios"] if r["accion"] != "nada"]
-    if not todo:
-        log("Nada que lanzar: todos los territorios están publicados.")
-        return []
-    pending = list(todo)
-    if test_first and len(todo) > 1:
-        probe = pending.pop(0)
-        log(f"Territorio de prueba: {probe.tid}")
-        probe.start()
-        while probe.fase != "fin":
-            if time.time() > deadline:
-                return _relay(todo, continue_inputs, log)
-            time.sleep(poll_seconds)
-            _step([probe])
-        if not probe.ok:
-            log(f"::error::El territorio de prueba falló ({probe.resultado}); no se lanza el resto.")
-            return _report(todo)
-    active: list[Territorio] = []
-    while pending or active:
-        if time.time() > deadline:
-            return _relay(todo, continue_inputs, log)
-        while pending and len(active) < max_parallel:
-            t = pending.pop(0)
-            t.start()
-            active.append(t)
-        time.sleep(poll_seconds)
-        _step(active)
-        active = [t for t in active if t.fase != "fin"]
-    return _report(todo)
-
-
-def _step(active: list[Territorio]) -> None:
-    for t in active:
-        if t.fase in ("00", "05"):
-            t.poll()
-    if not any(t.fase == "05" for t in active):
-        # T-372: se sondea el registro de TODOS los de la cola; lanza el primero que esté listo (uno atascado no bloquea a los demás).
-        for t in [t for t in active if t.fase == "cola_05"]:
-            if t.registro_listo():
-                t.publish()
-                break
-
-
-def _report(todo: list[Territorio]) -> list[dict]:
-    return [{"territory_id": t.tid, "accion": t.row["accion"], "resultado": t.resultado or "NO_INICIADO"} for t in todo]
-
-
-def _relay(todo: list[Territorio], inputs: dict, log) -> list[dict]:
-    """Límite del job (T-591a-2): sin Gestor no hay relevo `continuar`; los no terminados salen FALLO_SIN_RELEVO."""
-    rest = [t for t in todo if t.fase != "fin"]
-    log(f"::warning::Límite del job con {len(rest)} territorios sin terminar: sin relevo (el Gestor se retiró en "
-        f"T-591a-2); relánzalos con la P00 nueva: {', '.join(t.tid for t in rest)}.")
-    for t in rest:
-        t.resultado = f"FALLO_SIN_RELEVO ({t.fase})"
-    return _report(todo)
-
-
-def exit_code(report: list[dict]) -> int:
-    return 1 if any("FALLO" in r["resultado"] for r in report) else 0
-
-
 # --------------------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("accion", choices=["generar", "plan", "lanzar"])
+    ap.add_argument("accion", choices=["generar", "plan"])
     ap.add_argument("--comprobar", action="store_true")
     ap.add_argument("--ambito", default="legislatura completa")
     ap.add_argument("--territorios", default="")
     ap.add_argument("--forzar", default="false")
-    ap.add_argument("--sin-api", action="store_true", help="plan sin consultar runs en curso")
+    ap.add_argument("--sin-api", action="store_true", help="sin efecto desde T-591a-3c (antes: no consultar 00 en curso)")
     ap.add_argument("--salida", type=Path, default=Path("plan.json"))
     ap.add_argument("--resumen", type=Path)
-    ap.add_argument("--plan", type=Path, default=Path("plan.json"))
-    ap.add_argument("--estrategia", default="Canónico")
-    ap.add_argument("--max-paralelo", type=int, default=3)
-    ap.add_argument("--sin-prueba", action="store_true")
-    ap.add_argument("--minutos", type=int, default=320, help="presupuesto del job antes del relevo")
     a = ap.parse_args(argv)
     try:
         if a.accion == "generar":
@@ -606,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.accion == "plan":
             tokens = [t.strip() for t in a.territorios.split(",") if t.strip()]
-            running = {} if a.sin_api else running_00()
+            running: dict[str, str] = {}  # T-591a-3c: sin la 00 no hay ejecuciones en curso que esperar
             plan = build_plan(load_config(), a.ambito, tokens, a.forzar.lower() == "true", running)
             a.salida.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
             md = plan_markdown(plan)
@@ -614,12 +325,7 @@ def main(argv: list[str] | None = None) -> int:
                 a.resumen.write_text(md, encoding="utf-8")
             print(md)
             return 0
-        plan = json.loads(a.plan.read_text(encoding="utf-8"))
-        cont = {"estrategia": a.estrategia, "max_paralelo": str(a.max_paralelo), "forzar": a.forzar.lower()}
-        report = run_campaign(plan, a.estrategia, max(1, a.max_paralelo), not a.sin_prueba,
-                              time.time() + a.minutos * 60, cont)
-        print(json.dumps(report, ensure_ascii=False, indent=1))
-        return exit_code(report)
+        raise GestorError("acción desconocida")
     except (GestorError, OSError, KeyError) as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 2

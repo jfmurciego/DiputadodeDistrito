@@ -33,7 +33,6 @@ class DurableElectoralProductRecoveryWorkflowTests(unittest.TestCase):
         self.assertEqual(set(event), {"schedule", "workflow_call", "workflow_dispatch"})  # T-368: P70 reúne el archivo diario
 
         for forbidden in (
-            "ejecucion-completa-proyecto.yml",
             "p30-resultados-electorales.yml",
             "preparacion-fuentes.yml",
             "preparacion-resultados-electorales.yml",

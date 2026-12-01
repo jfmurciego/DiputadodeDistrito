@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.0 · FECHA: 2026-11-17 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.1 · FECHA: 2026-11-17 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.0_20261201.py
+CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t375_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el test
 FALLA (no se salta). P10 lleva los jobs de P11 (`p11_*`) y P12 (`p12_*`); la «vista» de cada tipo (`tests/generar_vistas_p10.py`) les devuelve la forma vieja y se compara
 job a job, salvo las diferencias declaradas. Controles negativos al final.
@@ -259,12 +260,11 @@ class P10(unittest.TestCase):
         self.assertNotEqual(boton("P12 electorales", "aut12"), boton("P11 territoriales", "aut12"))
         self.assertNotEqual(boton("P12 electorales", "aut12"), llamada("electorales", "Galicia"))
         # Los callers de P10 pasan el id canónico.
-        for fichero, jobs in (("ejecucion-completa-proyecto.yml", ("preparar_territorial", "preparar_electoral")),
-                              ("preparacion-legislatura-vigente.yml", ("territorial", "electoral"))):
-            w = cargar(WF / fichero)
-            for job in jobs:
-                self.assertEqual(w["jobs"][job]["with"]["territory_id"], "${{ needs.planificar.outputs.territory_id }}", (fichero, job))
-        self.assertIn("territory_id", cargar(WF / "preparacion-legislatura-vigente.yml")["jobs"]["planificar"]["outputs"])
+        # T-591a-3c: la 00 y la Legislatura se retiraron; el caller de P10 es la cadena de la P00.
+        w = cargar(WF / "p00-cadena.yml")
+        for job in ("p11", "p12"):
+            self.assertEqual(w["jobs"][job]["with"]["territory_id"], "${{ needs.plan.outputs.territory_id }}", job)
+        self.assertIn("territory_id", w["jobs"]["plan"]["outputs"])
 
     def test_gating_por_tipo_y_entrada(self):
         j = self.p10["jobs"]
@@ -278,14 +278,14 @@ class P10(unittest.TestCase):
 
     def test_los_callers_pasan_tipo_y_entradas_validas(self):
         entradas = on(self.p10)["workflow_call"]["inputs"]
-        for fichero, jobs in (("ejecucion-completa-proyecto.yml", {"preparar_territorial": "territoriales", "preparar_electoral": "electorales"}),
-                              ("preparacion-legislatura-vigente.yml", {"territorial": "territoriales", "electoral": "electorales"})):
+        for fichero, jobs in (("p00-cadena.yml", {"p11": "territoriales", "p12": "electorales"}),):  # T-591a-3c: antes la 00 y la Legislatura
             w = cargar(WF / fichero)
             for job, tipo in jobs.items():
                 j = w["jobs"][job]
                 self.assertEqual(j["uses"], "./.github/workflows/p10-fuentes.yml", (fichero, job))
                 self.assertEqual(j["with"]["tipo"], tipo)
-                self.assertTrue(set(j["with"]) <= set(entradas), (fichero, job, set(j["with"]) - set(entradas)))
+                pasa = set(j["with"]) - {"campana"}  # T-591a-3c: `campana` es la entrada oculta de T-379 2b (aquí, P10 sin ella)
+                self.assertTrue(pasa <= set(entradas), (fichero, job, pasa - set(entradas)))
                 for k, v in entradas.items():
                     if v.get("required"):
                         self.assertIn(k, j["with"])

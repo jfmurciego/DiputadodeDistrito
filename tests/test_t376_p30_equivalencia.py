@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-376 (D-137, paso 7): P30 Resultados electorales sustituye a `incorporacion-resultados-electorales.yml` y `_reutilizable-incorporacion-electoral.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.0.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.1_20261201.py
+CAMBIOS 1.0.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 CAMBIOS: 1.0.1 (T-573 PR-3): `test_llamada_de_la_00` deshace en la 00 la entrada nueva `territorial_product_artifact_digest`
 (`tests._t573`), igual que en P30. 1.0.0: fichero nuevo.
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t376_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella
@@ -217,12 +218,12 @@ class Equivalencia(unittest.TestCase):
         self.assertNotIn("inputs.artifact_namespace != ''", texto)
 
     def test_llamada_de_la_00(self):
-        from tests import _t573  # T-573: la entrada nueva se deshace en los dos lados
-        oo = _t573.deshacer("ejecucion-completa-proyecto", yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")))
-        inc = oo["jobs"]["incorporar"]
+        oo = yaml.safe_load((WF / "p00-cadena.yml").read_text(encoding="utf-8"))  # T-591a-3c: antes la 00
+        inc = oo["jobs"]["p30"]
         self.assertEqual(inc["uses"], "./.github/workflows/p30-resultados-electorales.yml")
         self.assertEqual(inc["secrets"], "inherit")
-        self.assertLessEqual(set(inc["with"]), set(on(self.nuevo)["workflow_call"]["inputs"]))
+        p30 = yaml.safe_load((WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8"))  # el vigente: la cadena usa sus entradas nuevas
+        self.assertLessEqual(set(inc["with"]), set(on(p30)["workflow_call"]["inputs"]))
 
     # --- controles negativos: el comparador detecta cambios
     def test_control_negativo_comando(self):

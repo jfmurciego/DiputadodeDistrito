@@ -22,7 +22,7 @@ paths:
   `vigente`. Los núcleos cerrados salen del M04 del canónico: un mapa de otro M04 puede incumplir R-NUCLEO sin ser malo
   (reparación mínima: Cataluña 3 secciones, Ávila 1 unidad). Un vigente de otro seccionado no compite ni siembra
   («vigente excluido: otro seccionado») y deja el territorio «sin vigente comparable» (T-224).
-- **P30 = batería**: el P30 de la 00 y `competir_territorio` son la misma competición; un generador nuevo debe llegar a
+- **P30 = batería**: el P30 de la P00 y `competir_territorio` son la misma competición; un generador nuevo debe llegar a
   `produccion.generadores_por_defecto` (test de paridad). Todo dato que cambie el resultado (`datos/composicion/*.csv`)
   entra en la huella `motor2`. `competir` sale con 6 sin `PYTHONHASHSEED=0`.
 - **Cambio de ganador entre dos pruebas con las mismas entradas**: antes de culpar al entorno, `git diff <a> <b> -- ddd_motor2`
@@ -31,7 +31,7 @@ paths:
   `composicion_m06_sha256`; un P30 de la 1.0.0 ya no certifica. Misma regla de contrato que con M05.
 - **00 con P30**: un paso que reescribe la entrada de M06 rompe el linaje M05: guarda la salida M05 y restáurala byte a byte.
   Los pasos de módulo son un ancla YAML (`*module_steps`): condiciónalos con `env.STAGE == 'M0x' && inputs.…`.
-  `tests/test_ejecucion_completa.py` fija la lista EXACTA de entradas de la 00 (toda entrada nueva lo rompe).
+  `tests/test_ejecucion_completa.py` (`P00NuevaTests`) fija la lista EXACTA de entradas de la P00 (toda entrada nueva lo rompe).
   Los ficheros que escribe docker son root: `sudo chown -R` antes de escribirlos desde Python.
 - **Entorno de la batería**: instalar el lock del ensemble sube pandas/geopandas y rompe el canónico. Se instala solo
   gerrychain `--no-deps` + networkx/rustworkx/scipy/tqdm/six con pines del lock del laboratorio, y un paso falla si cambia
@@ -43,7 +43,7 @@ paths:
   modo auto). El revisor en solo lectura no ejecuta Python: los tests los pasa quien implementa y lo declara. Tras un
   squash no se empujan más commits a esa PR; nueva PR. Cita el HEAD copiándolo de `git log` tras el push.
 - **Renombres de workflows (corte 5.0.0)**: sin «·» en ningún `name:` de flujos con botón (separador « — »;
-  `test_codauto_preparation_contract`). Renombrar la 00 toca además run-name, búsqueda de duplicados (`en_curso`),
+  `test_codauto_preparation_contract`). Renombrar la P00 toca además run-name, búsqueda de duplicados (`en_curso`),
   TITLE_00/poll del Gestor y RUN_NAME de métricas; aceptar el título viejo para runs en vuelo e históricos. Al fusionar main
   con PRs paralelas que suben VERSIÓN del mismo workflow: versión por encima y ANTERIOR a copia nueva de la de main.
   actionlint da 34 avisos preexistentes: compara contra main.

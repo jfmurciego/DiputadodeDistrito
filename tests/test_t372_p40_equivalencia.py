@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.0_20261201.py
+CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t372_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el
 test FALLA (no se salta). Controles negativos: un permiso, entorno, concurrencia, paso o comando cambiados se detectan.
 """
@@ -146,7 +147,7 @@ class Boton(Congelado):
         self.assertIn("inputs.target_page || inputs.pagina_publicar || 'Sitio completo'", self.txt)
 
     def test_llamadores_apuntan_al_fichero_nuevo(self):
-        g = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))["jobs"]["publicar"]
+        g = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["publicar"]  # T-591a-3c: antes la 00
         self.assertEqual(g["uses"], "./.github/workflows/p40-publicacion.yml")
         self.assertEqual(g["with"]["pagina_publicar"], "Sitio completo")
         self.assertFalse((WF / "generar-alternativas-territoriales.yml").exists())  # T-377 (D-138): retirado sin sustituto

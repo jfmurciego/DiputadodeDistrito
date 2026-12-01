@@ -1,4 +1,4 @@
-"""T-573 (P00 `ejecucion-completa-proyecto` 1.12.0-1.12.1, P30 1.0.7), posterior a la 2a: se deshace solo eso para comparar con las copias congeladas.
+"""T-573 (la 00 antigua, retirada en T-591a-3c; P30 1.0.7), posterior a la 2a: se deshace solo eso para comparar con las copias congeladas.
 
 PR-2: se quita el job `conservar_producto_territorial`. PR-3: se quita la entrada `territorial_product_artifact_digest` (P30 y su
 llamada desde la P00), el entorno R2 y la rama de la copia durable del paso «Localizar producto territorial certificado», y el `if`
@@ -14,11 +14,7 @@ RUN_TERRITORIAL = [('set -euo pipefail\nOVERRIDE_PRODUCT_DIGEST="${OVERRIDE_PROD
 
 
 def deshacer(nombre, doc):
-    if nombre == "ejecucion-completa-proyecto":
-        d = copy.deepcopy(doc)
-        d.get("jobs", {}).pop("conservar_producto_territorial", None)
-        ((d.get("jobs", {}).get("incorporar") or {}).get("with") or {}).pop(ENTRADA, None)
-        return d
+    # T-591a-3c: la rama de la 00 (job de copia durable y entrada de P30) se retira con la 00.
     if nombre != "p30-resultados-electorales":
         return doc
     d = copy.deepcopy(doc)

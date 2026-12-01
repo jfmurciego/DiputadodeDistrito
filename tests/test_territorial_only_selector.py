@@ -3,7 +3,6 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-ORCH = ROOT / ".github" / "workflows" / "ejecucion-completa-proyecto.yml"
 
 
 class TerritorialOnlyManualSelectorRegression(unittest.TestCase):

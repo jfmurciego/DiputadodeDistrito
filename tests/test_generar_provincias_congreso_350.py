@@ -1,4 +1,6 @@
-"""Versión 1.0.0; 2026-11-08; candidato. Origen: nuevo, sin predecesor (T-102, decisión D-19).
+"""Versión 1.0.1; 2026-12-01; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.0_20261108.py.
+Cambio 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
+Origen 1.0.0: nuevo, sin predecesor (T-102, decisión D-19).
 Coherencia del producto paralelo «Congreso 350»: cada gemelo `congreso350_<prov>` toma K de los escaños reales
 de 2023 (CSV oficial BOE-A-2023-18907), copia del 407 todo lo que gobierna M01–M03 y los límites de población,
 no toca los 407 y nunca publica desde el Gestor (D-18).
@@ -135,9 +137,7 @@ class Congreso350Tests(unittest.TestCase):
                          {r["territory_id"] for r in sel})
         self.assertEqual(71, len(lv.select(cfg, "legislatura completa", [])))
         self.assertEqual(52, len(lv.select(cfg, "nacional", [])))
-        row = {**sel[0], "accion": "desde_el_principio"}
-        self.assertFalse(lv.Territorio(row, "auto", print).publishes)
-        self.assertTrue(lv.Territorio({**row, "ambito": "nacional"}, "auto", print).publishes)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con el Gestor (T-591a-2, #1148): `legislatura_vigente lanzar` solo lo ejecutaba el Gestor; el lanzamiento es «Comprobar y lanzar» de P00 Campaña; gemelo: tests.test_t268_guarda_350.GuardaTerritorio350P00 (los congreso350 no entran en la P00)).
 
 
 if __name__ == "__main__":

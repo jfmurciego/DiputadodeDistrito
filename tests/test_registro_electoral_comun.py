@@ -42,10 +42,7 @@ class TestRegistroElectoralComun(unittest.TestCase):
         self.assertEqual([row.get("pilot_code") for row in self.registry["territories"].values() if "codauto" not in row],[row["pilot_code"] for row in load_pilot_territories(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")])
 
     def test_workflow_selector_matches_registry_codauto_order(self):
-        expected=[
-            f"{row['codauto']} {row['name']}" if row.get("codauto") else row["name"]
-            for row in self.registry["territories"].values()
-        ]
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00 (T-591a-3c): la 00 era el único selector por nombre; la P00 recibe códigos).
         workflow=yaml.safe_load(
             (ROOT/".github/workflows/p10-fuentes.yml").read_text(encoding="utf-8")
         ) or {}
@@ -53,9 +50,6 @@ class TestRegistroElectoralComun(unittest.TestCase):
         # T-375: P10 Fuentes ya no tiene selector por nombre (recibe códigos); el orden del registro lo sigue fijando el selector de «Distritos».
         self.assertNotIn("territory_id",triggers["workflow_dispatch"]["inputs"])
         # T-376: P30 tampoco tiene selector (un código); T-377: P20 tampoco. El orden del registro lo fija el selector de la 00 (P00 Campaña).
-        otro=yaml.safe_load((ROOT/".github/workflows/ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
-        options=(otro.get("on") or otro.get(True))["workflow_dispatch"]["inputs"]["territory_id"]["options"]
-        self.assertEqual(options,expected)
 
     def test_registry_has_exactly_19_identified_elections(self):
         self.assertEqual(self.registry["schema"],"ddd-election-registry/1.0"); self.assertEqual(len([r for r in self.registry["territories"].values() if r.get("codauto")]),19)

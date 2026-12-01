@@ -3,7 +3,7 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.3.1
 NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-01
 ESTADO: candidato
@@ -13,6 +13,8 @@ CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territ
   PAQUETE_FUENTES_REFERENCIA_INCOHERENTE: «Solo comprobar» se para (antes salía en verde, run 46592720001). Falla cerrado:
   sin años acreditados del paquete, ámbar PAQUETE_FUENTES_SIN_REFERENCIA (se prepara de nuevo); si el preflight no puede
   leer el registro, rojo PAQUETE_FUENTES_ILEGIBLE (P10 también se pararía).
+CAMBIOS 1.3.1 (T-591a-3c): los comentarios y la descripción de SALIDA_50 ya no citan la 00 retirada. El resto, idéntico.
+ANTERIOR (1.3.0): legacy/herramientas/campana_estado_v1.3.0_20261201.py
 ANTERIOR (1.2.0): legacy/herramientas/campana_estado_v1.2.0_20261201.py
 ANTERIOR (1.1.0): legacy/herramientas/campana_estado_v1.1.0_20261119.py
 CAMBIOS 1.2.0 (T-379 PR 3b, D-147 y diseño §6): el plan del cierre admite `configuracion/catalogo_preparacion.yaml`, la
@@ -98,12 +100,12 @@ CAUSAS = {
     "SALIDA_48": (False, 48, "registro o certificación fallidos: p20-distritos.yml l. 2115-2177, "
                   "preparacion-fuentes.yml l. 534, preparacion-resultados-electorales.yml l. 458"),
     "SALIDA_50": (False, 50, "registro durable incoherente: preparacion-fuentes.yml l. 536, "
-                  "preparacion-resultados-electorales.yml l. 647, ejecucion-completa-proyecto.yml l. 1637"),
+                  "preparacion-resultados-electorales.yml l. 647 y la 00 antigua, retirada en T-591a-3c"),
 }
 PREFIJO_PUSH = "PUSH_RECHAZADO_TRAS_"
 # Salida del proceso → causa, solo cuando no hay código impreso. La 75 tiene tres orígenes: dos transitorios
 # (registrar_en_main.py PUSH_RECHAZADO_TRAS_N; puerta ARTIFACT_EGRESS_QUOTA) y uno que no lo es
-# (ejecucion-completa-proyecto.yml l. 897, «Digest remoto territorial contradice la acreditación»): sin el código impreso,
+# (en la 00 antigua, retirada en T-591a-3c: «Digest remoto territorial contradice la acreditación»): sin el código impreso,
 # SALIDA_75 es NO transitoria (fallo cerrado).
 SALIDAS = {75: "SALIDA_75", 76: "CATALOGO_PROCEDENCIA_NO_REGENERADO", 77: "RUTA_NO_FUSIONABLE", 48: "SALIDA_48", 50: "SALIDA_50"}
 CAUSA_DESCONOCIDA = "CAUSA_DESCONOCIDA"

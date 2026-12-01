@@ -2,7 +2,8 @@
 """T-377 (D-138, D-139, paso 8): P20 Distritos sustituye a `produccion-distritos.yml` y `_reutilizable-generacion-territorial.yml`;
 `generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `configuracion/ensemble/`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t377_p20_equivalencia_v1.0.0_20261116.py
+CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t377_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su
 huella el test FALLA (no se salta). Controles negativos: un permiso, paso, comando, `needs`, `if`, entorno o artefacto cambiados se detectan.
 """
@@ -33,7 +34,6 @@ SHAS = {
     "reutilizable-generacion-territorial_1.6.0.yml": "fb056ee2791febdbb8edb891262bc9a2e31da890de9bfe554b801b1e2507e8fa",
     "generar-alternativas-territoriales_2.6.2.yml": "3cf9864cf042603e9e809d22f0ed5c4e02b90caadd773ebf72d1c7d69fec18e9",
     "p40-publicacion_1.0.0.yml": "f3674bc14a3c942b8bfb87d9428f2e44d07154d317573c21a83391599095880d",
-    "ejecucion-completa-proyecto_1.11.2.yml": "0d36d547ac8e28189afe9b10648a17908528b8a30cc750ddb2f9cf113e938e3e",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",
@@ -106,7 +106,6 @@ class Congelado(unittest.TestCase):
         cls.pd = carga(FIX / "produccion-distritos_8.3.0.yml")
         cls.ru = carga(FIX / "reutilizable-generacion-territorial_1.6.0.yml")
         cls.p40v = carga(FIX / "p40-publicacion_1.0.0.yml")
-        cls.c00v = carga(FIX / "ejecucion-completa-proyecto_1.11.2.yml")
         cls.p = carga(WF / "p20-distritos.yml")
         cls.txt = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
 
@@ -141,15 +140,13 @@ class Boton(Congelado):
         self.assertEqual(on(self.p)["workflow_call"]["outputs"], on(self.ru)["workflow_call"]["outputs"])
 
     def test_la_00_solo_cambia_los_uses(self):
-        n = carga(WF / "ejecucion-completa-proyecto.yml")
-        for job in ("acreditar_generacion", "generar"):
-            a, b = copy.deepcopy(self.c00v["jobs"][job]), copy.deepcopy(n["jobs"][job])
-            self.assertEqual(b.pop("uses"), "./.github/workflows/p20-distritos.yml")
-            a.pop("uses")
-            self.assertEqual(a, b, job)
-        # El resto de la 00 lo cambian otras PR de la migración (T-375 P10, T-376 P30): aquí solo que nadie más llama a P20 ni a lo borrado.
+        # T-591a-3c: la 00 se retiró (su equivalencia con la 1.11.2 congelada, también); en la cadena de la P00 solo
+        # `acreditar` y `p20` llaman a P20.
+        n = carga(WF / "p00-cadena.yml")
+        for job in ("acreditar", "p20"):
+            self.assertEqual(n["jobs"][job]["uses"], "./.github/workflows/p20-distritos.yml")
         for job, d in n["jobs"].items():
-            if job not in ("acreditar_generacion", "generar"):
+            if job not in ("acreditar", "p20"):
                 self.assertNotIn("p20-distritos", str(d.get("uses", "")), job)
 
     def test_un_territorio_por_ejecucion_sin_autollamada(self):
@@ -508,7 +505,7 @@ class Retirada(Congelado):
         import legislatura_vigente as lv
         import gestor_campanas_2 as g2
         self.assertFalse(hasattr(lv, "WF_06"))
-        self.assertFalse(hasattr(lv.Territorio, "ensemble"))
+        self.assertFalse(hasattr(lv, "Territorio"))  # T-591a-3c: sin `lanzar`, ya no hay máquina de estados que lance la 06
         texto = (ROOT / "herramientas" / "legislatura_vigente.py").read_text(encoding="utf-8")
         self.assertNotIn('dispatch(WF_06', texto)
         self.assertNotIn("cola_06\"", texto)

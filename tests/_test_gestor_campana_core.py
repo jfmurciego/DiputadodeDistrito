@@ -41,7 +41,6 @@ from herramientas.gestor_campana import (
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "configuracion/campanas/campana_cinco_territorios_v1.json"
 WORKFLOW = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: el Gestor se retira; lo que sigue existiendo se comprueba en la P00 nueva
-ORCH = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
 
 
 class CampaignManagerTests(unittest.TestCase):
@@ -234,7 +233,6 @@ class CampaignManagerTests(unittest.TestCase):
 
     def test_pull_request_never_schedules_productive_campaign_or_pages(self):
         manager = WORKFLOW.read_text(encoding="utf-8")
-        orchestration = ORCH.read_text(encoding="utf-8")
         self.assertIn("github.event_name == 'workflow_dispatch'", manager)
         self.assertNotIn("inputs.operacion", manager)
         self.assertIn("github.event_name == 'pull_request'", manager)
@@ -243,11 +241,9 @@ class CampaignManagerTests(unittest.TestCase):
         p00 = yaml.safe_load(manager)
         self.assertIn("github.event_name != 'pull_request'", p00["jobs"]["publicar"]["if"])
         self.assertIn("Hechos sintéticos (prueba de humo)", manager)
-        self.assertIn("github.event_name != 'pull_request'", orchestration)
-        self.assertIn("publish=false", orchestration)
-        self.assertIn("needs.planificar.outputs.run_prepare_territorial == 'true'", orchestration)
-        self.assertIn("needs.planificar.outputs.run_generate == 'true'", orchestration)
-        self.assertIn("needs.planificar.outputs.run_incorporate == 'true'", orchestration)
+        # T-591a-3c: las aserciones sobre la 00 se retiran; su gemelo es el `if` de la cadena (no corre en la PR, arriba)
+        # y P00NuevaTests.test_pull_request_smoke_stops_after_territorial_product_gate.
+        self.assertIn("github.event_name != 'pull_request'", p00["jobs"]["cadena"]["if"])
         self.assertNotIn("repository_dispatch", manager)
         self.assertNotIn("gh workflow run", manager)
         self.assertNotIn("rerun", manager.lower())
@@ -255,12 +251,11 @@ class CampaignManagerTests(unittest.TestCase):
 
     def test_contract_is_propagated_to_runtime_runner(self):
         manager = WORKFLOW.read_text(encoding="utf-8")
-        orchestration = ORCH.read_text(encoding="utf-8")
         production = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")  # T-377: un fichero
         reusable = production
         procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
         # T-591a-2: el Gestor (modo matriz) pasaba la estrategia por fila; se retira esa aserción (función retirada, sin uso en 30 días: modo matriz del Gestor).
-        for text in (orchestration, production, reusable):
+        for text in (production, reusable):  # T-591a-3c: sin la 00 (rutas GerryChain*, retiradas sin uso: D-82, D-245 4 (3))
             self.assertIn("gerrychain_entrypoint", text)
             self.assertIn("require_unique_hashes", text)
         self.assertIn("DDD_GERRYCHAIN_ENTRYPOINT", reusable)
@@ -270,7 +265,6 @@ class CampaignManagerTests(unittest.TestCase):
 
     def test_no_implicit_latest_checkpoint_in_campaign_contract(self):
         manager = WORKFLOW.read_text(encoding="utf-8")
-        orchestration = ORCH.read_text(encoding="utf-8")
         production = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
         self.assertNotIn("reuse_run_id: ${{ matrix.", manager)
         self.assertNotIn("reuse_artifact_name: ${{ matrix.", manager)
@@ -278,7 +272,7 @@ class CampaignManagerTests(unittest.TestCase):
         self.assertNotIn("reuse_source_sha: ${{ matrix.", manager)
         self.assertIn("prepared_source_pair", (ROOT / "herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
         self.assertIn("territorial_source_receipt", (ROOT / "herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
-        self.assertIn("apply_explicit_territorial_source(", orchestration)
+        # T-591a-3c: `apply_explicit_territorial_source(` en la 00 era la hija del Gestor (retirada sin uso, D-245 4 (2)).
         self.assertIn('if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]', production)
         self.assertLess(production.index("se prohíbe sustituirlo por el catálogo"),
                         production.index('validate_candidate "$PREPARED_SOURCE_RUN_ID"'))
@@ -988,7 +982,7 @@ class CampaignManagerTests(unittest.TestCase):
     def test_workflows_parse(self):
         for path in (
             WORKFLOW,
-            ORCH,
+            ROOT / ".github/workflows/p00-cadena.yml",  # T-591a-3c: antes la 00
             ROOT / ".github/workflows/p20-distritos.yml",
             ROOT / ".github/workflows/p30-resultados-electorales.yml",
             ROOT / ".github/workflows/_reutilizable-puerta-validacion.yml",

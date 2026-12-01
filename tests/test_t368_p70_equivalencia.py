@@ -2,7 +2,8 @@
 """T-368 (D-131/D-132): P70 Archivo sustituye a `podar-r2.yml`, `recuperar-producto-electoral-durable.yml` y `mantenimiento-programado.yml`
 sin cambiar comandos, permisos, entornos ni concurrencia.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t368_p70_equivalencia_v1.0.0_20261201.py
+CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t368_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una copia
 o cambia su huella el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso o un entorno
 cambiados se detectan.
@@ -121,8 +122,8 @@ class Disparadores(Congelado):
         self.assertIn("github.event.schedule == '17 5 * * *'", self.p["jobs"]["archivar_r2"]["if"])
 
     def test_la_00_solo_cambia_el_uses(self):
-        cero = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
-        j = cero["jobs"]["recuperar_electoral"]
+        cero = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))  # T-591a-3c: antes la 00
+        j = cero["jobs"]["recuperar"]
         self.assertEqual(j["uses"], "./.github/workflows/p70-archivo.yml")
         self.assertEqual(set(j["with"]), set(on(self.p)["workflow_call"]["inputs"]))
 

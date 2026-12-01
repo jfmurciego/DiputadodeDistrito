@@ -72,23 +72,7 @@ class CodautoPreparationContractTests(unittest.TestCase):
         self.assertNotIn("population_current_year", body)
         self.assertNotIn("section_current_year", body)
 
-    def test_all_manual_territory_doors_emit_same_canonical_codauto_labels(self):
-        # 19 etiquetas CODAUTO en orden y, al final, los territorios piloto (Congreso Huesca).
-        expected = selector_labels(MASTER)
-        direct = [
-            ("ejecucion-completa-proyecto.yml", "territory_id"),
-        ]
-        for workflow, key in direct:
-            with self.subTest(workflow=workflow):
-                options = dispatch_inputs(WORKFLOWS / workflow)[key]["options"]
-                self.assertEqual(options, expected)
-                self.assertTrue(all(" · " not in item for item in options))
-
-        for workflow in ("preparacion-legislatura-vigente.yml",):
-            with self.subTest(workflow=workflow):
-                options = dispatch_inputs(WORKFLOWS / workflow)["territory"]["options"]
-                self.assertEqual(options, ["Todos", *expected])
-                self.assertTrue(all(" · " not in item for item in options[1:]))
+    # T-591a-3c: retirado `CodautoPreparationContractTests.test_all_manual_territory_doors_emit_same_canonical_codauto_labels` (función retirada con la 00 (T-591a-3c): la 00 y la Legislatura eran las dos únicas puertas con selector de territorio; la P00 recibe códigos).
 
 
 
@@ -148,14 +132,11 @@ class CodautoPreparationContractTests(unittest.TestCase):
             manual.append(path.name)
             for name in iter_names(data):
                 with self.subTest(workflow=path.name, name=name):
-                    if name in ("_P00 en retirada · 00 antigua", "_P00 en retirada · Legislatura"):  # T-614: nombres de retirada fijados por el propietario (conjunto exacto)
-                        continue
                     self.assertNotIn("·", name)
 
         self.assertEqual(
             manual,
             [
-                "ejecucion-completa-proyecto.yml",
                 "p00-campana.yml",  # T-379 PR 3: P00 Campaña nueva (convive con la 00 hasta la PR de retirada)
                 "p10-fuentes.yml",  # T-375: P10 Fuentes (sustituye a preparacion-fuentes y preparacion-resultados-electorales; el selector de territorio ya no existe)
                 "p20-distritos.yml",  # T-377: P20 Distritos (sustituye a la 02); P28 Alternativas retirada
@@ -164,7 +145,6 @@ class CodautoPreparationContractTests(unittest.TestCase):
                 "p50-publicacion-academica.yml",  # T-370: P50 Publicación académica
                 "p70-archivo.yml",  # T-368: P70 Archivo (poda, recuperación, archivo diario y composición M06)
                 "p80-verificacion-motor.yml",  # T-369: P80 Verificación del motor
-                "preparacion-legislatura-vigente.yml",
             ],
         )
 

@@ -17,14 +17,8 @@ from herramientas import campana_estado as ce
 from herramientas.guarda_territorio_350 import es_territorio_350
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github/workflows/ejecucion-completa-proyecto.yml"
 PASO = "Rechazar territorios del mapa de 350"
 P00 = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-3b
-
-
-def _pasos():
-    wf = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    return wf["jobs"]["planificar"]["steps"]
 
 
 # T-591a-3c: retirado `GuardaTerritorio350` (gemelo: GuardaTerritorio350P00, mismos cinco tests).
