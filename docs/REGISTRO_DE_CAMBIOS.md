@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.752
+Versión: 1.0.753
 Fecha: 2026-12-01
-Alcance: T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025
+Alcance: T-596 — PAUT Automáticos: retirar `auto-merge.yml` y `revisor-pr.yml` (PR 2 de 2)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t610-p10-r2-referencia-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.751_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t596-paut-pr2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.752_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.751_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.753 · [2026-12-01 — T-596 — PAUT Automáticos: retirar `auto-merge.yml` y `revisor-pr.yml` (PR 2 de 2)](registro/2026-12-01_t596-paut-pr2.md)
 - 1.0.752 · [2026-12-01 — T-610 — P10 no restaura de R2 el paquete de 2023 cuando se piden las fuentes de 2025](registro/2026-12-01_t610-p10-r2-referencia-2025.md)
 - 1.0.751 · [2026-12-01 — T-609 — La P80 no valida un paquete de fuentes de otra referencia temporal](registro/2026-12-01_t609-p80-paquete-referencia.md)
 - 1.0.750 · [2026-12-01 — T-605 — «Busca tu distrito» encendido con la cita del INE (D-243)](registro/2026-12-01_t605-busca-distrito-encendido.md)
