@@ -5,6 +5,9 @@ description: Procedimiento para lanzar una campaña (legislatura vigente o gener
 
 # Lanzar una campaña de la legislatura vigente
 
+Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador lanza por API). La 00 antigua y su
+skill `lanzar-00` se retiraron en T-591a-3c: toda campaña va por P00 Campaña.
+
 Fuente de la legislatura vigente: `configuracion/legislatura_vigente.yaml` (71 territorios: 52 provincias del Congreso
 2023-07-23 y 19 autonómicas), generado con `herramientas/legislatura_vigente.py generar` (la suite comprueba que coincide).
 Si cambia una elección, se regenera; nunca se edita a mano.

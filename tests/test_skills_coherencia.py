@@ -34,7 +34,7 @@ OBLIGADAS = (
     ("disenar-agente", "ESPERA_APROBACIÓN"),
     ("operador", "Ya no hace falta el Mac"),
     ("operador", "ejecucion-00-visor.md"),
-    ("lanzar-00", "ejecucion-00-visor.md"),
+    ("lanzar-campana", "ejecucion-00-visor.md"),  # T-591a-3c: lanzar-00 se retiró con la 00
     ("publicar-visor", "ejecucion-00-visor.md"),
     ("presupuesto", "solo con la frase del propietario"),
     ("diagnosticar-run", "con frase del propietario"),
