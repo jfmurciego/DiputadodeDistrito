@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.755
+Versión: 1.0.759
 Fecha: 2026-12-01
-Alcance: T-591a-2 — Retirada del Gestor de campañas
+Alcance: T-617 — Plan 1.0.94: D-246 y decisiones de alcance del 01-12
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t-591a-2-retirar-gestor.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.754_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-d246.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.758_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.754_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.759 · [2026-12-01 — T-617 — Plan 1.0.94: D-246 y decisiones de alcance del 01-12](registro/2026-12-01_planificador-plan-d246.md)
+- 1.0.758 · [2026-12-01 — T-616 — Traspaso del Planificador al entorno con rol](registro/2026-12-01_planificador-traspaso.md)
+- 1.0.757 · [2026-12-01 — T-591a-3b — Equivalentes en la P00 nueva de los tests de la 00 antigua](registro/2026-12-01_t591a-3b-tests-00.md)
+- 1.0.756 · [2026-12-01 — T-591a-3a — Herramientas de lanzamiento apuntan a la P00 nueva](registro/2026-12-01_t-591a-3a-herramientas.md)
 - 1.0.755 · [2026-12-01 — T-591a-2 — Retirada del Gestor de campañas](registro/2026-12-01_t-591a-2-retirar-gestor.md)
 - 1.0.754 · [2026-12-01 — T-611 — Plan 1.0.93: lista de Actions de destino y retirada de los _P90](registro/2026-12-01_planificador-plan-1-0-93.md)
 - 1.0.753 · [2026-12-01 — T-596 — PAUT Automáticos: retirar `auto-merge.yml` y `revisor-pr.yml` (PR 2 de 2)](registro/2026-12-01_t596-paut-pr2.md)
