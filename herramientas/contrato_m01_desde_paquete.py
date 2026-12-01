@@ -13,6 +13,7 @@ MOTIVO: T-629. Tarragona cayó cinco veces en P21 (run 46695828840, job 14286138
   paquete de 2025 en el registro de ensayo, que solo llega a `main` en el cierre; P20 hace checkout de `main` y
   lee el contrato de 2023: rutas (`seccionado_2023.zip`), filtro `year_value: 2023` y `POP_2023`.
 QUÉ HACE: en cada job de módulo de P20, con el paquete durable ya en `.ddd-source-package`:
+  0. para (PAQUETE_OTRO_TERRITORIO / PAQUETE_OTRA_EDICION) si el paquete no es del territorio y la edición del contrato;
   1. lee los años del paquete (`resolved_source_contract.temporal`, o el manifiesto);
   2. si el contrato ya declara esos años (`meta.source_population_year`, `meta.source_section_year`), no toca nada;
   3. si no, lo rematerializa en el runner con `materializar_contrato_generacion.materialize` (lo mismo que hace P11
@@ -36,6 +37,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from herramientas.materializar_contrato_generacion import materialize, resolved_source_contract  # noqa: E402
+from ddd_core.territorio_ids import mismo_territorio  # noqa: E402
 
 
 def _yaml(path: Path) -> dict[str, Any]:
@@ -57,6 +59,17 @@ def anios_contrato(cfg: dict[str, Any]) -> tuple[int | None, int | None]:
     return (int(pop) if pop not in (None, "") else None, int(sec) if sec not in (None, "") else None)
 
 
+def comprobar_identidad(package: Path, meta: dict[str, Any]) -> None:
+    """El paquete ha de ser del territorio y la edición del contrato; si no, se para sin tocar el contrato."""
+    manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+    tid, edition = str(meta.get("territory_id") or ""), str(meta.get("year") or "")
+    ptid, pedition = str(manifest.get("territory_id") or ""), str(manifest.get("edition") or "")
+    if not ptid or not mismo_territorio(ptid, tid):
+        raise SystemExit(f"PAQUETE_OTRO_TERRITORIO: el paquete es de {ptid or '?'} y el contrato de {tid or '?'}")
+    if pedition != edition:
+        raise SystemExit(f"PAQUETE_OTRA_EDICION: el paquete es de {pedition or '?'} y el contrato de {edition or '?'}")
+
+
 def rutas_m01_faltantes(root: Path, params: Path) -> list[str]:
     io_in = ((_yaml(params).get("io") or {}).get("input") or {})
     paths = [(io_in.get("seccionado") or {}).get("path")]
@@ -68,6 +81,7 @@ def alinear(root: Path, params: Path, package: Path) -> dict[str, Any]:
     params = (root / params) if not params.is_absolute() else params
     cfg = _yaml(params)
     meta = cfg.get("meta") or {}
+    comprobar_identidad(package, meta)
     pedidos = anios_paquete(package)
     actuales = anios_contrato(cfg)
     if actuales == pedidos:

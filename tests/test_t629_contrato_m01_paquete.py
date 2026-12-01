@@ -66,6 +66,23 @@ class ContratoM01DesdePaquete(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip"):
                 main(["--root-dir", str(root), "--params", REL, "--package", str(package), "--comprobar-rutas"])
 
+    def test_paquete_de_otro_territorio_o_edicion_se_para(self):
+        import json
+        from herramientas.contrato_m01_desde_paquete import alinear
+
+        with temp_root("nac11", "Congreso Cádiz", ["11"]) as otro, temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
+            root, params, package = self._raiz(td)
+            antes = params.read_bytes()
+            ajeno = population_package(Path(otro), [("1100101001", 900_000)], population_year=2025, section_year=2025)
+            with self.assertRaisesRegex(SystemExit, "PAQUETE_OTRO_TERRITORIO: el paquete es de nac11 y el contrato de nac43"):
+                alinear(root, Path(REL), ajeno)
+            manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+            manifest["edition"] = 2026
+            (package / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "PAQUETE_OTRA_EDICION: el paquete es de 2026 y el contrato de 2025"):
+                alinear(root, Path(REL), package)
+            self.assertEqual(params.read_bytes(), antes)
+
 
 DOCKER_FALSO = """#!/usr/bin/env bash
 # docker run --rm -v X:/app -w /app --entrypoint python IMAGEN args... → python args (con /app = $PWD)
