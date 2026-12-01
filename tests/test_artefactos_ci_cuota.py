@@ -72,7 +72,7 @@ class ArtefactosDiagnosticoCi(unittest.TestCase):
             self.assertNotIn("actions/download-artifact@", texto, nombre)
 
     def test_produccion_conserva_subidas_en_exito(self):
-        for nombre in sorted(PRODUCCION):
+        for nombre in sorted(PRODUCCION - EN_RETIRADA):  # T-591a-3b
             path = WORKFLOWS / nombre
             self.assertTrue(path.exists(), nombre)
             pasos = list(_pasos_subida(path))
