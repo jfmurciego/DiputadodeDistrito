@@ -2,31 +2,25 @@
 """Promueve evidencia operacional sin perder el enlace productor M06.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.5
+VERSIÓN: 1.1.4
 NOMBRE DE VERSIÓN: Cargador de ids de territorio con módulo registrado
-FECHA: 2026-12-01
+FECHA: 2026-11-15
 ESTADO: candidato
 QUÉ HACE: registra recibos operativos y rederiva su persistencia desde el HEAD destino.
 CAMBIOS: al registrar territorial_product retira territorial_product_source_lineage si pertenece a otro run.
 MOTIVO: Aragón registró el M06 40656036271 conservando el linaje del producto 36321736287, y la reutilización geométrica atribuía el producto nuevo a la fuente antigua.
 CAMBIOS 1.1.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-CAMBIOS 1.1.5 (T-608): la raíz del repositorio entra en `sys.path` (patrón `ROOT` + `sys.path.insert`): por ruta (p10-fuentes, p20-distritos) `persistir_estado_operativo_compartido` importa `herramientas.generar_estado_operativo` y `herramientas.registrar_en_main` en funciones y fallaba. Sin cambio de lógica.
 CAMBIOS 1.1.4 (T-338): _territorio_ids_t220 registra el módulo en sys.modules antes de exec_module (el dataclass fallaba con AttributeError en proceso limpio).
-ANTERIOR: legacy/herramientas/promover_catalogo_operacional_v1.1.4_20261115.py
+ANTERIOR: legacy/herramientas/promover_catalogo_operacional_v1.1.3_20261115.py
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 import yaml
-
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 def _territorio_ids_t220():
     """T-220: resolutor sin tocar sys.path (la herramienta se ejecuta también por ruta y en árboles mínimos)."""
     import importlib.util
