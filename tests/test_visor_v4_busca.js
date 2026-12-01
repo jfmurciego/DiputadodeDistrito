@@ -37,9 +37,9 @@ assert.equal(B.texto({ estado: "unico", distritos: [7] }, "Madrid"), "Tu distrit
 assert.match(B.texto({ estado: "fuera", distritos: [] }, "Madrid"), /no consta/);
 assert.match(B.ATRIBUCION, /Elaboración propia con datos extraídos del sitio web del INE: www\.ine\.es/);
 
-// bandera: apagada por defecto, el HTML del mapa no enlaza buscar.js (no cuenta en la carga inicial)
+// bandera: encendida (T-605); el HTML del mapa no enlaza buscar.js (no cuenta en la carga inicial)
 const ex = fs.readFileSync(path.join(ROOT, "visor/v4/mapa/explorar.js"), "utf8");
-assert.match(ex, /const BUSCA_TU_DISTRITO=false;/);
+assert.match(ex, /const BUSCA_TU_DISTRITO=true;/);
 assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "visor/v4/mapa/index.html"), "utf8"), /buscar\.js/);
 // privacidad: el módulo solo pide ficheros por código de municipio
 const js = fs.readFileSync(path.join(ROOT, "visor/v4/mapa/buscar.js"), "utf8");
