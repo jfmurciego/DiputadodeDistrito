@@ -27,13 +27,14 @@ APROBADOS = {
     "p70-archivo.yml": ("P70 Archivo", True),
     "p80-verificacion-motor.yml": ("P80 Verificación del motor", True),
     "p90-automatico.yml": ("PAUT Automáticos", False),  # T-596 (D-239): P90, fusión y revisor en uno
-    "p00-cadena.yml": ("_Paso interno · cadena de un territorio", False),
+    "p00-cadena.yml": ("P00 Campaña · paso interno (no se lanza)", False),  # T-591b (opción A): único paso interno
     "_reutilizable-puerta-validacion.yml": ("_Paso interno · puerta de validación", False),
 }
 
 # Sin «_» pese a no tener botón: «P90 Automático» (diseño §B2); P20 y P30 pierden el botón (D-235) y su nombre
 # final no está fijado en el diseño (se decide en la PR de formularios).
-SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados electorales"}
+SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados electorales",
+                       "P00 Campaña · paso interno (no se lanza)"}  # T-591b: nombre elegido por el Planificador
 
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
@@ -54,7 +55,6 @@ RETIRADOS = {
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {
-    "p00-cadena.yml": {"nombre": "_P00 Campaña — cadena de un territorio", "pr": "PR 5"},
     "_reutilizable-puerta-validacion.yml": {"nombre": "Interno · P40 Puerta de validación", "pr": "PR 5"},
     "p20-distritos.yml": {"boton": True, "pr": "PR 4 (D-235: quitar el botón)"},
     "p30-resultados-electorales.yml": {"boton": True, "pr": "PR 4 (D-235: quitar el botón)"},

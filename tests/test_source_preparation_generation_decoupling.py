@@ -246,44 +246,14 @@ class WorkflowDecouplingTests(unittest.TestCase):
         preparation = yaml.safe_load(
             (WF / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8")
         )
-        full = yaml.safe_load(
-            (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: P00NuevaTests.test_orchestrator_calls_business_phases_in_order (acreditar antes de p20)).
         jobs = preparation["jobs"]
         self.assertNotIn("pre_m04", jobs)
         self.assertIn("generation_pending", jobs)
         self.assertIn("generation_pending", jobs["resultado"]["needs"])
 
-        full_jobs = full["jobs"]
-        self.assertLess(
-            list(full_jobs).index("preparar_territorial"),
-            list(full_jobs).index("acreditar_generacion"),
-        )
-        self.assertLess(
-            list(full_jobs).index("acreditar_generacion"),
-            list(full_jobs).index("generar"),
-        )
-        self.assertTrue(full_jobs["acreditar_generacion"]["with"]["preflight_only"])
-        self.assertIn("acreditar_generacion", full_jobs["generar"]["needs"])
-        self.assertIn(
-            "needs.acreditar_generacion.result == 'success'",
-            full_jobs["generar"]["if"],
-        )
 
-    def test_activation_can_register_pair_without_generation_becoming_ready(self):
-        activation = yaml.safe_load(
-            (WF / "preparacion-legislatura-vigente.yml").read_text(encoding="utf-8")
-        )
-        pair = activation["jobs"]["registrar_par"]
-        self.assertEqual(pair["needs"], ["planificar", "territorial", "electoral"])
-        self.assertNotIn("generation", pair["if"].lower())
-        self.assertIn(
-            "needs.planificar.outputs.electoral_action != 'BLOCKED_PROVISIONAL'",
-            pair["if"],
-        )
-        closing = activation["jobs"]["resultado"]
-        self.assertIn("registrar_par", closing["needs"])
-        self.assertNotIn("gener", closing["if"].lower())
+    # T-591a-3c: retirado `WorkflowDecouplingTests.test_activation_can_register_pair_without_generation_becoming_ready` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_par_tras_las_dos_fuentes_y_antes_de_p20).
 
     def test_source_and_pair_writers_use_common_rederived_persistence_not_rebase(self):
         territorial = yaml.safe_load(
@@ -294,9 +264,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        activation = yaml.safe_load(
-            (WF / "preparacion-legislatura-vigente.yml").read_text(encoding="utf-8")
-        )
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_mismo_registro_que_la_legislatura (--persist)).
 
         territorial_run = next(
             step["run"]
@@ -308,12 +276,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
             for step in electoral["jobs"]["registrar"]["steps"]
             if step.get("name") == "Registrar preparación electoral"
         )
-        pair_run = next(
-            step["run"]
-            for step in activation["jobs"]["registrar_par"]["steps"]
-            if step.get("name") == "Materializar receipt versionado del par"
-        )
-        for body in (territorial_run, electoral_run, pair_run):
+        for body in (territorial_run, electoral_run):
             self.assertIn("--persist", body)
             self.assertNotIn("git pull --rebase", body)
 
@@ -395,15 +358,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
                             "READY_FOR_FIRST_GENERATION",
                         )
 
-    def test_provisional_electoral_source_does_not_form_productive_pair(self):
-        text = (WF / "preparacion-legislatura-vigente.yml").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("BLOCKED_PROVISIONAL", text)
-        self.assertIn(
-            "Fuente electoral provisional: queda explícitamente bloqueada para producción.",
-            text,
-        )
+    # T-591a-3c: retirado `WorkflowDecouplingTests.test_provisional_electoral_source_does_not_form_productive_pair` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_mismo_registro_que_la_legislatura (electoral_action == "REUSE" o sale 61)).
 
 
 if __name__ == "__main__":

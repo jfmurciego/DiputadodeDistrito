@@ -334,19 +334,7 @@ class OrphanM08DetectionTests(unittest.TestCase):
                     evidence_root=evidence,
                 )
 
-    def test_workflow_paginates_both_artifact_inventory_reads(self):
-        jobs = yaml.safe_load(FULL.read_text(encoding="utf-8"))["jobs"]
-        detect_step = next(
-            step
-            for step in jobs["detectar_recuperacion_electoral"]["steps"]
-            if step.get("name") == "Resolver y acreditar candidato huérfano"
-        )
-        script = detect_step["run"]
-        self.assertEqual(script.count("gh api --paginate --slurp"), 2)
-        self.assertEqual(script.count("total_count:(.[0].total_count // 0)"), 2)
-        self.assertIn("jq -c '.candidates[]'", script)
-        self.assertIn("detectar_producto_electoral_huerfano resolve", script)
-        self.assertIn('evidence=".ddd-orphan-recovery/evidence/$run_id"', script)
+    # T-591a-3c: retirado `OrphanM08DetectionTests.test_workflow_paginates_both_artifact_inventory_reads` (gemelo: tests.test_t613_funciones_p00.RecuperacionP00.test_detector_identico_al_de_la_00).
 
     def test_multiple_failed_manifests_are_not_products_until_accredited(self):
         with tempfile.TemporaryDirectory() as td:
@@ -918,27 +906,7 @@ class OrphanM08RecoveryCollisionTests(unittest.TestCase):
 
 
 class FullRunRecoveryContractTests(unittest.TestCase):
-    def test_00_uses_internal_recovery_without_executing_04(self):
-        text = FULL.read_text(encoding="utf-8")
-        data = yaml.safe_load(text)
-        jobs = data["jobs"]
-        self.assertIn("detectar_recuperacion_electoral", jobs)
-        self.assertEqual(
-            jobs["recuperar_electoral"]["uses"],
-            "./.github/workflows/p70-archivo.yml",
-        )
-        self.assertIn(
-            "needs.detectar_recuperacion_electoral.outputs.recover != 'true'",
-            str(jobs["incorporar"]["if"]),
-        )
-        self.assertIn(
-            "needs.recuperar_electoral.outputs.source_run_id",
-            yaml.safe_dump(jobs["puerta_04"], allow_unicode=True),
-        )
-        publish_if = str(jobs["publicar"]["if"])
-        self.assertIn("needs.planificar.outputs.publish_result == 'true'", publish_if)
-        self.assertIn("needs.puerta_04.result == 'success'", publish_if)
-        self.assertNotIn("NO_RECOVERY", publish_if)
+    # T-591a-3c: retirado `FullRunRecoveryContractTests.test_00_uses_internal_recovery_without_executing_04` (gemelo: tests.test_t613_funciones_p00.RecuperacionP00.test_p72_con_las_mismas_entradas_que_la_00).
 
     def _manifest(self, *, catalog_ok: bool, receipt_ok: bool) -> dict:
         with tempfile.TemporaryDirectory() as td:

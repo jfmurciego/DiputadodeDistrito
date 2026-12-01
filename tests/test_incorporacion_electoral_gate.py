@@ -10,7 +10,7 @@ import yaml
 from herramientas.validar_elegibilidad_incorporacion_electoral import resolve_eligibility
 
 ROOT=Path(__file__).resolve().parents[1]
-ORCH=ROOT/".github/workflows/ejecucion-completa-proyecto.yml"
+ORCH=ROOT/".github/workflows/p00-cadena.yml"
 WF04=ROOT/".github/workflows/p30-resultados-electorales.yml"
 
 def fixture(prepared: bool):

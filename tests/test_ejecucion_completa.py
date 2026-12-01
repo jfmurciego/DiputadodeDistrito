@@ -1,10 +1,12 @@
-"""Version: 1.0.9; name: full execution planning tests; date: 2026-12-01.
+"""Version: 1.0.10; name: full execution planning tests; date: 2026-12-01.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
-Status: candidate. Change/reason: T-613: P00NuevaTests incluye «Qué producir», la opción «Recuperar resultados ya calculados» y el job `par` de la cadena (listas exactas ampliadas, nada se quita).
+Status: candidate. Change/reason: 1.0.10: T-591a-3c (D-251): se retiran las aserciones sobre la 00 con gemelo en P00NuevaTests,
+  test_t613_funciones_p00 o test_t613b_cobertura_p00 (cada retirada deja su comentario).
+  1.0.9: T-613: P00NuevaTests incluye «Qué producir», la opción «Recuperar resultados ya calculados» y el job `par` de la cadena (listas exactas ampliadas, nada se quita).
   1.0.8: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
   1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.8.py.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.9.py.
 """
 from __future__ import annotations
 
@@ -41,91 +43,16 @@ def _paso(job: dict, nombre: str) -> dict:
 
 class FullProjectOrchestratorTests(unittest.TestCase):
 
-    def test_newly_produced_artifacts_do_not_reuse_previous_digest(self):
-        orchestration = ORCH.read_text(encoding="utf-8")
-        self.assertIn(
-            "needs.preparar_territorial.result != 'success' && needs.planificar.outputs.existing_territorial_source_digest || ''",
-            orchestration,
-        )
-        self.assertIn(
-            "needs.generar.result != 'success' && needs.planificar.outputs.existing_territorial_product_digest || ''",
-            orchestration,
-        )
-        self.assertIn(
-            "needs.preparar_electoral.result != 'success' && needs.planificar.outputs.existing_electoral_source_digest || ''",
-            orchestration,
-        )
-        self.assertIn(
-            "needs.incorporar.result != 'success' && needs.planificar.outputs.existing_electoral_product_digest || ''",
-            orchestration,
-        )
-        self.assertNotIn("result == 'success' && '' || needs.planificar.outputs.existing_", orchestration)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_newly_produced_artifacts_do_not_reuse_previous_digest` (gemelo: P00NuevaTests.test_newly_produced_artifacts_do_not_reuse_previous_digest).
 
     def test_run_id_se_extrae_del_nombre_real_del_artefacto(self):
         self.assertEqual(_run_from_artifact("ddd-state-123456-M06", 999999), 123456)
         self.assertEqual(_run_from_artifact("ddd-state-654321-M08", None), 654321)
         self.assertEqual(_run_from_artifact("ddd-source-package-galicia-2025-777777", 1), 777777)
 
-    def test_orchestrator_exposes_only_functional_controls(self):
-        data = load(ORCH)
-        self.assertEqual(data["name"], "_P00 en retirada · 00 antigua")  # T-614
-        inputs = triggers(ORCH)["workflow_dispatch"]["inputs"]
-        self.assertEqual(list(inputs), ["territory_id", "data_edition", "execution_mode", "optimization_algorithm", "motor", "publication_mode", "publish_result", "lanzado_por_eleccion", "cadena_electoral", "cadena_origen_run_id"])
-        self.assertEqual(
-            inputs["execution_mode"]["options"],
-            [
-                "Reutilizar progreso existente",
-                "Generar desde fuente territorial acreditada",
-                "Ejecutar desde el principio",
-            ],
-        )
-        self.assertEqual(inputs["optimization_algorithm"]["options"], ["Canónico", "GerryChain", "GerryChain 25", "GerryChain 50"])
-        self.assertEqual(inputs["publication_mode"]["options"], ["electoral", "territorial_only"])
-        self.assertFalse(inputs["publish_result"]["default"])
-        dumped = yaml.safe_dump(inputs, allow_unicode=True)
-        for forbidden in ("checkpoint_run_id:", "from_stage:", "to_stage:", "product:"):
-            self.assertNotIn(forbidden, dumped)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_orchestrator_exposes_only_functional_controls` (gemelo: P00NuevaTests.test_orchestrator_exposes_only_functional_controls).
 
-    def test_orchestrator_runs_safe_premerge_smoke_directly(self):
-        t = triggers(ORCH)
-        self.assertIn("workflow_call", t)
-        self.assertIn("pull_request", t)
-        call_inputs = t["workflow_call"]["inputs"]
-        self.assertIn("source_ref", call_inputs)
-        self.assertIn("persist_state", call_inputs)
-        text = ORCH.read_text(encoding="utf-8")
-        self.assertIn("github.event_name == 'pull_request' && 'Castilla-La Mancha'", text)
-        self.assertIn("github.event_name == 'pull_request' && '2025'", text)
-        self.assertIn("github.event_name == 'pull_request' && 'Ejecutar desde el principio'", text)
-        self.assertIn("github.event_name == 'pull_request' && 'Canónico'", text)
-        self.assertIn("github.event_name == 'pull_request' && 'electoral'", text)
-        self.assertIn("inputs.publication_mode || 'electoral'", text)
-        self.assertIn('if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]', text)
-        self.assertIn("persist=false", text)
-        self.assertIn("publish=false", text)
-        self.assertIn('[[ "$persist" == "true" && "$GITHUB_REF_NAME" != "main" ]]', text)
-        self.assertIn("La persistencia durable sólo está permitida desde main", text)
-        self.assertIn(
-            '"$pre_m04_planned" == "true" && "$persist" != "true" && "$GITHUB_EVENT_NAME" != "pull_request"',
-            text,
-        )
-        jobs = load(ORCH)["jobs"]
-        self.assertIn(
-            "github.event_name != 'pull_request'",
-            str(jobs["preparar_territorial"]["if"]),
-        )
-        self.assertIn(
-            "github.event_name != 'pull_request'",
-            str(jobs["puerta_01"]["if"]),
-        )
-        self.assertIn(
-            "needs.puerta_01.result == 'success'",
-            str(jobs["acreditar_generacion"]["if"]),
-        )
-        self.assertIn(
-            "needs.puerta_01.result == 'success'",
-            str(jobs["generar"]["if"]),
-        )
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_orchestrator_runs_safe_premerge_smoke_directly` (gemelo: P00NuevaTests.test_orchestrator_runs_safe_premerge_smoke_directly).
 
     def test_premerge_smoke_cannot_persist_catalog_state(self):
         for name in (
@@ -145,70 +72,11 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                 self.assertIn("needs.resolver.outputs.persistir == 'true'", step["if"])
         self.assertIn("toJSON(inputs.persist_state)", (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8"))
 
-    def test_orchestrator_false_persistence_is_respected_by_generation(self):
-        orchestration=load(ORCH)
-        generation=load(WF / "p20-distritos.yml")
-        generar=orchestration["jobs"]["generar"]["with"]
-        self.assertEqual(
-            generar["persist_state"],
-            "${{ needs.planificar.outputs.persist_state == 'true' }}",
-        )
-        generation_triggers=triggers(WF / "p20-distritos.yml")
-        self.assertEqual(
-            generation_triggers["workflow_call"]["inputs"]["invocation_context"]["default"],
-            "reusable",
-        )
-        # T-377: la regla del antiguo job `ruta` la aplica el job `entrada` (reusable + persist_state=false ⇒ no persiste).
-        self.assertIn('if [[ "$IN_INVOCATION_CONTEXT" != reusable || "$IN_PERSIST_STATE" == true ]]; then persist_state=true; else persist_state=false; fi',
-                      generation["jobs"]["entrada"]["steps"][0]["run"])
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_orchestrator_false_persistence_is_respected_by_generation` (gemelo: P00NuevaTests.test_orchestrator_false_persistence_is_respected_by_generation).
 
-    def test_manual_generation_does_not_require_gerrychain_contract(self):
-        data = load(ORCH)
-        outputs = data["jobs"]["planificar"]["outputs"]
-        self.assertIn("gerrychain_entrypoint", outputs)
-        self.assertIn("require_unique_hashes", outputs)
-        generation = data["jobs"]["generar"]["with"]
-        self.assertIn("needs.planificar.outputs.gerrychain_entrypoint", generation["gerrychain_entrypoint"])
-        self.assertIn("needs.planificar.outputs.require_unique_hashes", generation["require_unique_hashes"])
-        dispatch_inputs = triggers(ORCH)["workflow_dispatch"]["inputs"]
-        self.assertNotIn("gerrychain_entrypoint", dispatch_inputs)
-        self.assertNotIn("require_unique_hashes", dispatch_inputs)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_manual_generation_does_not_require_gerrychain_contract` (gemelo: P00NuevaTests.test_manual_generation_does_not_require_gerrychain_contract).
 
-    def test_orchestrator_calls_business_phases_in_order(self):
-        data = load(ORCH)
-        jobs = data["jobs"]
-        self.assertEqual(
-            list(jobs),
-            [
-                "planificar",
-                "verificar_fuentes_preparadas",
-                "detectar_recuperacion_electoral",
-                "preparar_territorial",
-                "puerta_01",
-                "acreditar_generacion",
-                "generar",
-                "puerta_02",
-                "conservar_producto_territorial",
-                "preparar_electoral",
-                "clasificar_electoral",
-                "puerta_03",
-                "incorporar",
-                "recuperar_electoral",
-                "puerta_04",
-                "actualizar_estado",
-                "publicar",
-                "campaign_status",
-                "manifestar",
-                "encadenar_par_y_04",
-            ],
-        )
-        self.assertEqual(jobs["preparar_territorial"]["uses"], "./.github/workflows/p10-fuentes.yml")
-        self.assertEqual(jobs["acreditar_generacion"]["uses"], "./.github/workflows/p20-distritos.yml")
-        self.assertEqual(jobs["generar"]["uses"], "./.github/workflows/p20-distritos.yml")
-        self.assertEqual(jobs["preparar_electoral"]["uses"], "./.github/workflows/p10-fuentes.yml")
-        self.assertEqual(jobs["incorporar"]["uses"], "./.github/workflows/p30-resultados-electorales.yml")
-        self.assertEqual(jobs["recuperar_electoral"]["uses"], "./.github/workflows/p70-archivo.yml")
-        self.assertEqual(jobs["publicar"]["uses"], "./.github/workflows/p40-publicacion.yml")
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_orchestrator_calls_business_phases_in_order` (gemelo: P00NuevaTests.test_orchestrator_calls_business_phases_in_order).
 
     def test_business_phases_are_reusable(self):
         for name in (
@@ -220,60 +88,13 @@ class FullProjectOrchestratorTests(unittest.TestCase):
         ):
             self.assertIn("workflow_call", triggers(WF / name), name)
 
-    def test_from_start_disables_checkpoint_and_prepared_package_reuse(self):
-        generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
-        preparation = (WF / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8")
-        self.assertIn('if [[ "$mode" == from_start ]]', generation)
-        self.assertIn('echo "from_stage=M01"', generation)
-        self.assertIn("reutilizar_si_ya_preparada", preparation)
-        data = load(ORCH)
-        expected = "${{ needs.planificar.outputs.execution_mode_internal != 'from_start' }}"
-        self.assertEqual(data["jobs"]["preparar_territorial"]["with"]["reutilizar_si_ya_preparada"], expected)
-        self.assertEqual(data["jobs"]["preparar_electoral"]["with"]["reutilizar_si_ya_preparada"], expected)
-        self.assertEqual(
-            data["jobs"]["generar"]["with"]["execution_mode"],
-            "${{ needs.planificar.outputs.generation_execution_mode }}",
-        )
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_from_start_disables_checkpoint_and_prepared_package_reuse` (gemelo: P00NuevaTests.test_from_start_disables_checkpoint_and_prepared_package_reuse).
 
-    def test_current_run_artifacts_can_feed_next_phase(self):
-        orchestration = ORCH.read_text(encoding="utf-8")
-        self.assertIn("source_package_run_id:", orchestration)
-        self.assertIn("territorial_run_id:", orchestration)
-        self.assertIn("electoral_package_run_id:", orchestration)
-        self.assertIn("github.run_id", orchestration)
-        self.assertIn("needs.puerta_01.outputs.run_id", orchestration)
-        self.assertIn("needs.puerta_02.outputs.run_id", orchestration)
-        self.assertIn("needs.puerta_03.outputs.run_id", orchestration)
-        self.assertIn("needs.puerta_04.outputs.run_id", orchestration)
-        generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
-        electoral = (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8")
-        self.assertIn("OVERRIDE_SOURCE_RUN_ID", generation)
-        self.assertIn("OVERRIDE_RUN_ID", electoral)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_current_run_artifacts_can_feed_next_phase` (gemelo: P00NuevaTests.test_current_run_artifacts_can_feed_next_phase).
 
-    def test_validation_gates_block_following_phases(self):
-        data = load(ORCH)
-        jobs = data["jobs"]
-        self.assertIn("needs.puerta_01.result == 'success'", jobs["generar"]["if"])
-        self.assertIn("needs.acreditar_generacion.result == 'success'", jobs["generar"]["if"])
-        self.assertIn("run_prepare_electoral == 'true'", jobs["preparar_electoral"]["if"])
-        self.assertIn("publication_mode_effective == 'electoral'", jobs["preparar_electoral"]["if"])
-        self.assertIn("needs.puerta_02.result == 'success'", jobs["puerta_03"]["if"])
-        self.assertIn("needs.puerta_03.result == 'success'", jobs["incorporar"]["if"])
-        self.assertIn("needs.puerta_04.result == 'success'", jobs["actualizar_estado"]["if"])
-        self.assertIn("needs.actualizar_estado.result == 'success'", jobs["publicar"]["if"])
-        for name in ("puerta_01", "puerta_02", "puerta_03", "puerta_04"):
-            self.assertEqual(jobs[name]["uses"], "./.github/workflows/_reutilizable-puerta-validacion.yml")
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_validation_gates_block_following_phases` (gemelo: P00NuevaTests.test_validation_gates_block_following_phases).
 
-    def test_pull_request_smoke_stops_after_territorial_product_gate(self):
-        data = load(ORCH)
-        jobs = data["jobs"]
-        puerta_03_if = jobs["puerta_03"]["if"]
-        self.assertIn("github.event_name != 'pull_request'", puerta_03_if)
-        self.assertIn("needs.puerta_03.result == 'success'", jobs["incorporar"]["if"])
-        self.assertIn("needs.puerta_03.result == 'success'", jobs["puerta_04"]["if"])
-        gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
-        self.assertIn('audit_name="ddd-audit-electoral-$resolved_run_id"', gate)
-        self.assertNotIn('audit_name="ddd-audit-$resolved_run_id"\n              audit_name="ddd-audit-electoral-', gate)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_pull_request_smoke_stops_after_territorial_product_gate` (gemelo: P00NuevaTests.test_pull_request_smoke_stops_after_territorial_product_gate).
 
     def test_validation_gate_contract_exposes_digest_and_spanish_decision(self):
         gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
@@ -284,25 +105,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
         self.assertIn("BLOQUEADO", validator)
         self.assertNotIn("preflight", gate.lower())
 
-    def test_operational_state_updates_readme_and_dashboard_before_publication(self):
-        data = load(ORCH)
-        jobs = data["jobs"]
-        self.assertIn("actualizar_estado", jobs)
-        self.assertIn("python -m herramientas.persistir_estado_operativo_compartido", ORCH.read_text(encoding="utf-8"))
-        # T-360: sin grupo único; el persistidor re-deriva desde el HEAD remoto con reintento.
-        self.assertNotIn("concurrency", jobs["actualizar_estado"])
-        self.assertIn("actualizar_estado", jobs["publicar"]["needs"])
-        generator = (ROOT / "herramientas/generar_estado_operativo.py").read_text(encoding="utf-8")
-        self.assertIn("orchestracion/estado_operativo.json", generator)
-        self.assertIn("publicado/dashboard/status.json", generator)
-        self.assertIn("README.md", generator)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_operational_state_updates_readme_and_dashboard_before_publication` (gemelo: P00NuevaTests.test_operational_state_updates_readme_and_dashboard_before_publication).
 
-    def test_manifest_is_uploaded_and_durable_on_main(self):
-        text = ORCH.read_text(encoding="utf-8")
-        self.assertIn("ddd-full-run-manifest-${{ github.run_id }}", text)
-        self.assertIn("retention-days: 90", text)
-        self.assertIn("ejecuciones_completas/$GITHUB_RUN_ID.json", text)
-        self.assertIn("github.ref_name == 'main'", text)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_manifest_is_uploaded_and_durable_on_main` (gemelo: P00NuevaTests.test_manifest_is_uploaded_and_durable_on_main).
 
     def test_manifest_records_requested_and_effective_algorithm_after_fallback(self):
         with tempfile.TemporaryDirectory() as td:
@@ -364,26 +169,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
         self.assertIsNone(lineage["optimization_algorithm_effective"])
         self.assertEqual(lineage["optimization_evidence_status"], "REUSED_EXISTING_PRODUCT")
 
-    def test_workflow_downloads_effective_optimization_evidence_for_manifest(self):
-        orchestration = ORCH.read_text(encoding="utf-8")
-        self.assertIn("Recuperar evidencia de optimización efectiva", orchestration)
-        self.assertIn("OPTIMIZATION_EXECUTION.json", orchestration)
-        self.assertIn("--optimization-evidence", orchestration)
-        self.assertIn('if [[ "$RUN_GEN" == "true" && "$GEN_RESULT" == "success" ]]', orchestration)
-        self.assertIn("La generación completó correctamente pero no dejó evidencia de estrategia efectiva.", orchestration)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_workflow_downloads_effective_optimization_evidence_for_manifest` (gemelo: P00NuevaTests.test_workflow_downloads_effective_optimization_evidence_for_manifest).
 
-    def test_generation_success_recovers_optimization_evidence_even_if_gate_02_fails(self):
-        orchestration = ORCH.read_text(encoding="utf-8")
-        self.assertIn(
-            "needs.planificar.outputs.run_generate == 'true' && needs.generar.result == 'success'",
-            orchestration,
-        )
-        self.assertNotIn(
-            "needs.planificar.outputs.run_generate == 'true' && needs.puerta_02.result == 'success'",
-            orchestration,
-        )
-        self.assertIn("name: ${{ needs.puerta_02.outputs.artifact_name }}", orchestration)
-        self.assertIn("run-id: ${{ github.run_id }}", orchestration)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_generation_success_recovers_optimization_evidence_even_if_gate_02_fails` (gemelo: P00NuevaTests.test_generation_success_recovers_optimization_evidence_even_if_gate_02_fails).
 
     def test_manifest_cli_integrates_effective_optimization_evidence(self):
         import subprocess
@@ -829,111 +617,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                     )
         self.assertTrue(base_state["preparation_evidence"]["package_sha256"])
 
-    def test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06(self):
-        data = load(ORCH)
-        jobs = data["jobs"]
-        dispatch = triggers(ORCH)["workflow_dispatch"]["inputs"]
-        self.assertNotIn("reuse_run_id", dispatch)
-        self.assertNotIn("reuse_artifact_name", dispatch)
-        self.assertNotIn("reuse_artifact_sha256", dispatch)
-        self.assertNotIn("reuse_source_sha", dispatch)
-        self.assertEqual(
-            jobs["puerta_01"]["with"]["run_id"],
-            "${{ needs.preparar_territorial.result == 'success' && github.run_id || needs.planificar.outputs.existing_territorial_source_run_id }}",
-        )
-        self.assertEqual(
-            jobs["puerta_01"]["with"]["expected_digest"],
-            "${{ needs.preparar_territorial.result != 'success' && needs.planificar.outputs.existing_territorial_source_digest || '' }}",
-        )
-        self.assertEqual(
-            jobs["puerta_02"]["with"]["run_id"],
-            "${{ needs.generar.result == 'success' && github.run_id || needs.planificar.outputs.existing_territorial_product_run_id }}",
-        )
-        self.assertEqual(
-            jobs["incorporar"]["with"]["territorial_run_id"],
-            "${{ needs.puerta_02.outputs.run_id }}",
-        )
-        self.assertEqual(
-            jobs["preparar_electoral"]["with"]["reutilizar_si_ya_preparada"],
-            "${{ needs.planificar.outputs.execution_mode_internal != 'from_start' }}",
-        )
-        gate = (ROOT / "herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
-        self.assertIn('phase == "territorial_source"', gate)
-        self.assertIn("validate_prepared_package(", gate)
-        generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
-        self.assertNotIn("SOURCE_RECALCULATION_PLANNED", generation)
-        self.assertNotIn("source_recalculation_planned=", generation)
-        self.assertIn("require_generation_gate", generation)
-        self.assertIn("generation_preflight_artifact_name", generation)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06` (gemelo: P00NuevaTests.test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06).
 
-    def test_melilla_from_start_electoral_ignores_prior_sources_and_runs_full_chain(self):
-        catalog_path = ROOT / "configuracion/catalogo_preparacion.yaml"
-        catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
-        melilla = next(
-            row for row in catalog["territories"]
-            if row["territory_id"] == "aut19"
-        )
-        state = melilla["editions"]["2025"]
-        state["territorial_sources_prepared"] = True
-        state["electoral_source_prepared"] = True
-        state["generation_enabled"] = False
-        evidence = state.setdefault("evidence", {})
-        evidence.pop("prepared_source_pair", None)
-        evidence.pop("generation_preflight", None)
-
-        with tempfile.TemporaryDirectory() as td:
-            synthetic_catalog = Path(td) / "catalog.yaml"
-            synthetic_catalog.write_text(
-                yaml.safe_dump(catalog, allow_unicode=True, sort_keys=False),
-                encoding="utf-8",
-            )
-            plan = build_plan(
-                territory="aut19",
-                edition="2025",
-                execution_mode="from_start",
-                catalog=synthetic_catalog,
-                root_dir=ROOT,
-                optimization_algorithm="Canónico",
-                force_selected_algorithm=False,
-            )
-
-        self.assertTrue(plan["run_prepare_territorial"])
-        self.assertTrue(plan["pre_m04_accreditation_planned"])
-        self.assertTrue(plan["run_generate"])
-        self.assertTrue(plan["run_prepare_electoral"])
-        self.assertTrue(plan["run_incorporate"])
-        self.assertEqual(plan["population_year"], 2023)
-        self.assertEqual(plan["section_year"], 2023)
-        self.assertNotEqual((plan["population_year"], plan["section_year"]), (2025, 2025))
-
-        data = load(ORCH)
-        jobs = data["jobs"]
-        self.assertIn("run_prepare_territorial == 'true'", jobs["preparar_territorial"]["if"])
-        self.assertIn("run_prepare_electoral == 'true'", jobs["preparar_electoral"]["if"])
-        self.assertIn("run_prepare_territorial == 'false'", jobs["verificar_fuentes_preparadas"]["if"])
-        self.assertEqual(
-            jobs["preparar_territorial"]["with"]["population_year"],
-            "${{ needs.planificar.outputs.population_year }}",
-        )
-        self.assertEqual(
-            jobs["preparar_territorial"]["with"]["section_year"],
-            "${{ needs.planificar.outputs.section_year }}",
-        )
-        self.assertEqual(
-            data["jobs"]["planificar"]["outputs"]["population_year"],
-            "${{ steps.plan.outputs.population_year }}",
-        )
-        self.assertEqual(
-            data["jobs"]["planificar"]["outputs"]["section_year"],
-            "${{ steps.plan.outputs.section_year }}",
-        )
-
-        text = ORCH.read_text(encoding="utf-8")
-        self.assertIn('if [[ "$mode" != "from_start"', text)
-        self.assertIn('if p.get("execution_mode")!="from_start" and territorial_path.is_file():', text)
-        self.assertIn('effective_mode=="electoral"', text)
-        self.assertIn("FROM_START_CONTRACT_BLOCK", text)
-        self.assertIn("TEMPORAL_CONTRACT_BLOCK: 00 no puede lanzar 01 sin contrato temporal", text)
+    # T-591a-3c: retirado `FullProjectOrchestratorTests.test_melilla_from_start_electoral_ignores_prior_sources_and_runs_full_chain` (gemelo: P00NuevaTests.test_melilla_from_start_electoral_ignores_prior_sources_and_runs_full_chain).
 
     def test_from_start_without_generation_contract_blocks_before_business_phases(self):
         with tempfile.TemporaryDirectory() as td:
@@ -1115,6 +801,8 @@ class TerritorialSourceVerificationShellTests(unittest.TestCase):
         self.assertEqual(help_result.returncode, 0, help_result.stderr)
 
 
+
+
 class AsturiasIncompatibleGeometricReuseRegressionTests(unittest.TestCase):
     @staticmethod
     def _replan_fixture():
@@ -1188,14 +876,7 @@ class AsturiasIncompatibleGeometricReuseRegressionTests(unittest.TestCase):
         self.assertFalse(plan["run_generate"])
         self.assertFalse(plan["pre_m04_accreditation_planned"])
 
-    def test_real_00_workflow_preserves_new_pre_m04_preparation(self):
-        jobs = load(ORCH)["jobs"]
-        commands = "\n".join(step.get("run", "") for step in jobs["planificar"]["steps"])
-        self.assertIn('replan_generation_for_incompatible_product(p, root_dir=Path("."))', commands)
-        self.assertIn('and not p.get("pre_m04_accreditation_planned")', commands)
-        self.assertIn("pre_m04_accreditation_planned == 'true'", jobs["acreditar_generacion"]["if"])
-        self.assertIn("execution_mode_internal != 'from_start'",
-                      jobs["preparar_territorial"]["with"]["reutilizar_si_ya_preparada"])
+    # T-591a-3c: retirado `AsturiasIncompatibleGeometricReuseRegressionTests.test_real_00_workflow_preserves_new_pre_m04_preparation` (gemelo: tests.test_t613_funciones_p00.Replanificacion.test_la_cadena_usa_el_modo_replanificado).
 
 
 

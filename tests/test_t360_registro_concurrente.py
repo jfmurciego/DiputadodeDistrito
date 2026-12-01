@@ -2,10 +2,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test T-360 del registro concurrente de las cadenas en main
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS 1.0.2: T-591a-3c (D-251): se retiran las aserciones sobre la 00 (en retirada); gemelos en CierreP00.
 CAMBIOS 1.0.1: T-591a-3b (D-245): la clase CierreP00 añade los equivalentes en la P00 nueva (cierre de la campaña); las aserciones sobre la 00 se quedan mientras exista.
 FECHA: 2026-12-01
-ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.0_20261116.py
+ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.1_20261201.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
 herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
 promoción re-derivada (--aplicar) sobre un YAML compartido. Ningún push queda rechazado de forma definitiva y no se
@@ -283,7 +284,7 @@ class RegistroConcurrente(unittest.TestCase):
 class SinGruposUnicos(unittest.TestCase):
     def test_jobs_de_registro_sin_grupo_unico(self):
         casos = {
-            "ejecucion-completa-proyecto.yml": ("actualizar_estado", "manifestar"),
+            # T-591a-3c: la 00 sale de la lista; gemelo: CierreP00.test_cierre_sin_grupo_unico.
             "p20-distritos.yml": ("pre_m04_evidence", "pre_m04_diagnostic", "registrar"),
             "p30-resultados-electorales.yml": (),  # T-376: el registro va dentro del job por territorio (grupo propio, no el único)
         }
@@ -300,16 +301,11 @@ class SinGruposUnicos(unittest.TestCase):
         # r4 (15/16-11): con el grupo único, «Actualizar estado operativo único» agotó 10 regeneraciones en 4 de 100
         # runs (43777503207, 43779396654, 43787766893, 43792098960) y «Registrar producto territorial» agotó sus tres
         # `pull --rebase` (43786490819). Sin grupo la contención sube: 20 para el estado y 10 para el resto.
-        orq = yaml.safe_load((WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8"))
-        estado = "\n".join(st.get("run", "") for st in orq["jobs"]["actualizar_estado"]["steps"])
-        self.assertIn("--max-attempts 20", estado)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: CierreP00.test_cierre_con_el_registrador_comun_y_pyyaml_antes (3 intentos en un solo commit)).
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertEqual(territorial.count("--max-attempts 10"), 2)
         self.assertNotIn("--max-attempts 4", territorial)
         self.assertEqual(rm.MAX_INTENTOS, 10)
-        pasos = orq["jobs"]["manifestar"]["steps"]
-        run = next(st["run"] for st in pasos if st.get("name") == "Conservar manifiesto durable en producción")
-        self.assertLess(run.index("PyYAML"), run.index("registrar_en_main"))  # el catálogo importa yaml y falla cerrado
 
     def test_registros_usan_el_registrador_comun(self):
         territorial = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -317,8 +313,7 @@ class SinGruposUnicos(unittest.TestCase):
         self.assertIn("--aplicar \"$promote\"", territorial)
         electoral = (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8")
         self.assertEqual(electoral.count("python -m herramientas.registrar_en_main"), 1)
-        orq = (WF / "ejecucion-completa-proyecto.yml").read_text(encoding="utf-8")
-        self.assertEqual(orq.count("python -m herramientas.registrar_en_main"), 1)
+        # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: CierreP00.test_cierre_con_el_registrador_comun_y_pyyaml_antes).
 
 
 class PasosBash(unittest.TestCase):
@@ -371,14 +366,7 @@ class PasosBash(unittest.TestCase):
             self.assertEqual(ko.returncode, rc_fallo, paso)
             self.assertIn("ARCHIVO_ORIGEN_FAILED", ko.stdout)
 
-    def test_manifiesto_conserva_su_salida_50(self):
-        frag = self._fragmento("ejecucion-completa-proyecto.yml", "Conservar manifiesto durable en producción", "rc=0")
-        env = {"TERRITORY_ID": "aut07", "target": "territorios/aut07/evidencia/ejecuciones_completas/1.json"}
-        frag = f"target='{env['target']}'\n" + frag
-        self.assertEqual(self._correr(frag, 0, env).returncode, 0)
-        ko = self._correr(frag, 75, env)
-        self.assertEqual(ko.returncode, 50)
-        self.assertIn("rc=75", ko.stdout)
+    # T-591a-3c: retirado `PasosBash.test_manifiesto_conserva_su_salida_50` (gemelo: CierreP00.test_cierre_con_el_registrador_comun_y_pyyaml_antes; el manifiesto lo registra el cierre).
 
 
 class FallaCerradoYSalidas(unittest.TestCase):
