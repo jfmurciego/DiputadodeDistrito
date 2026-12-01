@@ -1,8 +1,9 @@
-"""Version: 1.0.7; name: full execution planning tests; date: 2026-11-30.
+"""Version: 1.0.8; name: full execution planning tests; date: 2026-12-01.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
-Status: candidate. Change/reason: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
+Status: candidate. Change/reason: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
+  1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.6.py.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.7.py.
 """
 from __future__ import annotations
 
@@ -20,6 +21,8 @@ from herramientas.escribir_manifest_ejecucion_completa import optimization_linea
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 ORCH = WF / "ejecucion-completa-proyecto.yml"
+P00 = WF / "p00-campana.yml"  # T-591a-3b
+CADENA = WF / "p00-cadena.yml"  # T-591a-3b
 
 
 def load(path: Path) -> dict:
@@ -29,6 +32,10 @@ def load(path: Path) -> dict:
 def triggers(path: Path) -> dict:
     data = load(path)
     return data.get("on") or data.get(True) or {}
+
+
+def _paso(job: dict, nombre: str) -> dict:
+    return next(p for p in job["steps"] if p.get("name") == nombre)
 
 
 class FullProjectOrchestratorTests(unittest.TestCase):
@@ -1189,6 +1196,195 @@ class AsturiasIncompatibleGeometricReuseRegressionTests(unittest.TestCase):
         self.assertIn("execution_mode_internal != 'from_start'",
                       jobs["preparar_territorial"]["with"]["reutilizar_si_ya_preparada"])
 
+
+
+class P00NuevaTests(unittest.TestCase):
+    """T-591a-3b (D-245): equivalentes en la P00 nueva de las aserciones sobre la 00 antigua de FullProjectOrchestratorTests,
+    que se quedan como estaban mientras la 00 exista. Lo que no tiene sitio en la P00 (T-613) sigue solo arriba."""
+
+    def test_newly_produced_artifacts_do_not_reuse_previous_digest(self):
+        # las huellas del cierre de cada paso salen de las salidas de ESTA ejecución, nunca de un plan previo.
+        text = CADENA.read_text(encoding="utf-8")
+        self.assertIn("needs.p11.outputs.artifact_digest, needs.p12.outputs.artifact_digest", text)
+        self.assertIn("needs.puerta_02.outputs.artifact_digest", text)
+        self.assertNotIn("existing_territorial_source_digest", text)
+        self.assertNotIn("existing_territorial_product_digest", text)
+
+    def test_orchestrator_exposes_only_functional_controls(self):
+        # botón de la P00 nueva (p00-campana.yml); los tres modos llegan a la cadena con sus nombres de siempre.
+        data = load(P00)
+        self.assertEqual(data["name"], "P00 Campaña")
+        inputs = triggers(P00)["workflow_dispatch"]["inputs"]
+        self.assertEqual(list(inputs), ["territorios", "eleccion", "inicio", "modo", "publicar"])
+        self.assertEqual(inputs["inicio"]["options"],
+                         ["Regenerar desde la fuente acreditada", "Reutilizar lo ya hecho", "Desde el principio"])
+        plan = _paso(load(CADENA)["jobs"]["plan"], "Plan del territorio")["run"]
+        for modo in ("Reutilizar progreso existente", "Generar desde fuente territorial acreditada", "Ejecutar desde el principio"):
+            self.assertIn(f'"{modo}")', plan)
+        self.assertIn("--optimization-algorithm Canónico", plan)
+        dumped = yaml.safe_dump(inputs, allow_unicode=True)
+        for forbidden in ("checkpoint_run_id:", "from_stage:", "to_stage:", "product:"):
+            self.assertNotIn(forbidden, dumped)
+
+    def test_orchestrator_runs_safe_premerge_smoke_directly(self):
+        # la prueba de humo de la P00 nueva es la comprobación previa sintética, sin R2 ni cadena.
+        t = triggers(P00)
+        self.assertIn("pull_request", t)
+        jobs = load(P00)["jobs"]
+        humo = _paso(jobs["comprobar"], "Hechos sintéticos (prueba de humo)")
+        self.assertIn("github.event_name == 'pull_request'", str(humo["if"]))
+        for job in ("cadena", "cierre_main"):
+            self.assertIn("github.event_name != 'pull_request'", str(jobs[job]["if"]), job)
+        self.assertIn("github.ref == 'refs/heads/main'", str(jobs["cierre_main"]["if"]))  # persistencia solo desde main
+        cadena = load(CADENA)["jobs"]
+        self.assertIn("needs.puerta_01.result == 'success'", str(cadena["p12"]["if"]))
+        self.assertIn("needs.acreditar.result == 'success'", str(cadena["p20"]["if"]))
+
+    def test_orchestrator_false_persistence_is_respected_by_generation(self):
+        # la cadena registra en ensayo (persist_state true) y solo el cierre escribe en main.
+        cadena = load(CADENA)["jobs"]
+        for job in ("p11", "p12", "acreditar", "p20"):
+            self.assertIs(cadena[job]["with"]["persist_state"], True, job)
+        generation = load(WF / "p20-distritos.yml")
+        generation_triggers = triggers(WF / "p20-distritos.yml")
+        self.assertEqual(generation_triggers["workflow_call"]["inputs"]["invocation_context"]["default"], "reusable")
+        self.assertIn('if [[ "$IN_INVOCATION_CONTEXT" != reusable || "$IN_PERSIST_STATE" == true ]]; then persist_state=true; else persist_state=false; fi',
+                      generation["jobs"]["entrada"]["steps"][0]["run"])
+
+    def test_manual_generation_does_not_require_gerrychain_contract(self):
+        # la cadena llama a P20 con Canónico y motor2, sin contrato de GerryChain.
+        p20 = load(CADENA)["jobs"]["p20"]["with"]
+        self.assertEqual(p20["optimization_algorithm"], "Canónico")
+        self.assertEqual(p20["motor"], "motor2")
+        self.assertNotIn("gerrychain_entrypoint", p20)
+        self.assertNotIn("require_unique_hashes", p20)
+        dispatch_inputs = triggers(P00)["workflow_dispatch"]["inputs"]
+        self.assertNotIn("gerrychain_entrypoint", dispatch_inputs)
+        self.assertNotIn("require_unique_hashes", dispatch_inputs)
+
+    def test_orchestrator_calls_business_phases_in_order(self):
+        # el orden de fases de negocio vive en la cadena de un territorio.
+        jobs = load(CADENA)["jobs"]
+        self.assertEqual(list(jobs), ["plan", "p11", "puerta_01", "p12", "cerrar_p10", "acreditar", "p20", "puerta_02",
+                                      "cerrar_p20", "puerta_03", "p30", "puerta_04", "cerrar_p30"])
+        self.assertEqual(jobs["p11"]["uses"], "./.github/workflows/p10-fuentes.yml")
+        self.assertEqual(jobs["p12"]["uses"], "./.github/workflows/p10-fuentes.yml")
+        self.assertEqual(jobs["p20"]["uses"], "./.github/workflows/p20-distritos.yml")
+        self.assertEqual(jobs["p30"]["uses"], "./.github/workflows/p30-resultados-electorales.yml")
+        self.assertEqual(load(P00)["jobs"]["publicar"]["uses"], "./.github/workflows/p40-publicacion.yml")
+
+    def test_from_start_disables_checkpoint_and_prepared_package_reuse(self):
+        # «Ejecutar desde el principio» no reutiliza paquetes preparados ni el progreso de P20.
+        jobs = load(CADENA)["jobs"]
+        plan = _paso(jobs["plan"], "Plan del territorio")["run"]
+        self.assertIn('"Ejecutar desde el principio") modo=from_start; reutilizar=false; modo_p20="Ejecutar desde el principio"', plan)
+        for job in ("p11", "p12"):
+            self.assertEqual(jobs[job]["with"]["reutilizar_si_ya_preparada"], "${{ needs.plan.outputs.reutilizar == 'true' }}")
+        self.assertEqual(jobs["p20"]["with"]["execution_mode"], "${{ needs.plan.outputs.modo_p20 }}")
+        generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
+        preparation = (WF / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8")
+        self.assertIn('if [[ "$mode" == from_start ]]', generation)
+        self.assertIn('echo "from_stage=M01"', generation)
+        self.assertIn("reutilizar_si_ya_preparada", preparation)
+
+    def test_current_run_artifacts_can_feed_next_phase(self):
+        # P20 lee el paquete de fuentes de esta ejecución, el que acreditó la puerta 01.
+        p20 = load(CADENA)["jobs"]["p20"]["with"]
+        self.assertEqual(p20["source_package_run_id"], "${{ github.run_id }}")
+        self.assertEqual(p20["source_package_artifact_name"], "${{ needs.puerta_01.outputs.artifact_name }}")
+        self.assertEqual(p20["source_package_artifact_sha256"], "${{ needs.puerta_01.outputs.artifact_digest }}")
+        self.assertIn("OVERRIDE_SOURCE_RUN_ID", (WF / "p20-distritos.yml").read_text(encoding="utf-8"))
+        self.assertIn("OVERRIDE_RUN_ID", (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8"))
+        cadena = load(CADENA)["jobs"]
+        self.assertEqual(cadena["p30"]["with"]["territorial_run_id"], "${{ needs.puerta_02.outputs.run_id }}")  # como `incorporar` de la 00
+
+    def test_validation_gates_block_following_phases(self):
+        # cada puerta de la cadena bloquea la fase siguiente.
+        jobs = load(CADENA)["jobs"]
+        self.assertIn("needs.puerta_01.result == 'success'", jobs["p12"]["if"])
+        self.assertIn("needs.cerrar_p10.outputs.sano == 'true'", jobs["p20"]["if"])
+        self.assertIn("needs.acreditar.result == 'success'", jobs["p20"]["if"])
+        self.assertIn("needs.p20.result == 'success'", jobs["puerta_02"]["if"])
+        self.assertIn("needs.cierre_main.outputs.sanos", str(load(P00)["jobs"]["publicar"]))
+        for name in ("puerta_01", "puerta_02", "puerta_03", "puerta_04"):
+            self.assertEqual(jobs[name]["uses"], "./.github/workflows/_reutilizable-puerta-validacion.yml")
+
+    def test_pull_request_smoke_stops_after_territorial_product_gate(self):
+        # en la PR no corre la cadena (ni las puertas ni la incorporación); la 03 → 04 exige la 02 → 03.
+        p00 = load(P00)["jobs"]
+        self.assertIn("github.event_name != 'pull_request'", p00["cadena"]["if"])
+        jobs = load(CADENA)["jobs"]
+        self.assertIn("cerrar_p20", jobs["puerta_03"]["needs"])
+        self.assertIn("puerta_02", jobs["cerrar_p20"]["needs"])
+        self.assertIn("puerta_03", jobs["p30"]["needs"])
+        gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
+        self.assertIn('audit_name="ddd-audit-electoral-$resolved_run_id"', gate)
+        self.assertNotIn('audit_name="ddd-audit-$resolved_run_id"\n              audit_name="ddd-audit-electoral-', gate)
+
+    def test_operational_state_updates_readme_and_dashboard_before_publication(self):
+        # el estado lo registra el cierre (un commit) y la publicación espera a ese cierre.
+        jobs = load(P00)["jobs"]
+        self.assertNotIn("concurrency", jobs["cierre_main"])
+        self.assertIn("cierre_main", jobs["publicar"]["needs"])
+        generator = (ROOT / "herramientas" / "generar_estado_operativo.py").read_text(encoding="utf-8")
+        self.assertIn("orchestracion/estado_operativo.json", generator)
+        self.assertIn("publicado/dashboard/status.json", generator)
+        self.assertIn("README.md", generator)
+
+    def test_manifest_is_uploaded_and_durable_on_main(self):
+        # el manifiesto de ejecución completa lo escribe el cierre en main (campana_registro.py, --source-sha).
+        cierre = _paso(load(P00)["jobs"]["cierre_main"], "Un commit con lo de los sanos y objeto «cierre» en R2 (§6.3-§6.5)")["run"]
+        self.assertIn('--source-sha "$GITHUB_SHA"', cierre)
+        self.assertIn("ejecuciones_completas", (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8"))
+
+    def test_workflow_downloads_effective_optimization_evidence_for_manifest(self):
+        # la evidencia de optimización efectiva la recupera el cierre de P20 de la cadena.
+        text = CADENA.read_text(encoding="utf-8")
+        self.assertIn("Recuperar evidencia de optimización efectiva", text)
+        self.assertIn("OPTIMIZATION_EXECUTION.json", text)
+        self.assertIn("El M06 no trae OPTIMIZATION_EXECUTION.json: sin evidencia de estrategia efectiva.", text)
+
+    def test_generation_success_recovers_optimization_evidence_even_if_gate_02_fails(self):
+        # la cadena la recupera del M06 que acreditó la puerta 02, de esta ejecución.
+        pasos = load(CADENA)["jobs"]["cerrar_p20"]["steps"]
+        bajada = _paso({"steps": pasos}, "Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)")
+        self.assertEqual(bajada["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
+        self.assertEqual(bajada["with"]["run-id"], "${{ github.run_id }}")
+
+    def test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06(self):
+        # «Generar desde fuente territorial acreditada» reutiliza la fuente y genera el M06 de cero.
+        jobs = load(CADENA)["jobs"]
+        plan = _paso(jobs["plan"], "Plan del territorio")["run"]
+        self.assertIn('"Generar desde fuente territorial acreditada") modo=catalog_source; reutilizar=true; modo_p20="Ejecutar desde el principio"', plan)
+        dispatch = triggers(P00)["workflow_dispatch"]["inputs"]
+        for k in ("reuse_run_id", "reuse_artifact_name", "reuse_artifact_sha256", "reuse_source_sha"):
+            self.assertNotIn(k, dispatch)
+        self.assertEqual(jobs["puerta_01"]["with"]["run_id"], "${{ github.run_id }}")
+        self.assertEqual(jobs["puerta_02"]["with"]["run_id"], "${{ github.run_id }}")
+        gate = (ROOT / "herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
+        self.assertIn('phase == "territorial_source"', gate)
+        self.assertIn("validate_prepared_package(", gate)
+        generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
+        self.assertNotIn("SOURCE_RECALCULATION_PLANNED", generation)
+        self.assertNotIn("source_recalculation_planned=", generation)
+        self.assertIn("require_generation_gate", generation)
+        self.assertIn("generation_preflight_artifact_name", generation)
+        self.assertIs(load(CADENA)["jobs"]["p20"]["with"]["require_generation_gate"], True)
+
+    def test_melilla_from_start_electoral_ignores_prior_sources_and_runs_full_chain(self):
+        # La cadena pasa a P11 los años que resolvió su plan (los del contrato, no 2025) y corre P12 y P30.
+        jobs = load(CADENA)["jobs"]
+        self.assertEqual(jobs["p11"]["with"]["population_year"], "${{ needs.plan.outputs.population_year }}")
+        self.assertEqual(jobs["p11"]["with"]["section_year"], "${{ needs.plan.outputs.section_year }}")
+        self.assertEqual(jobs["plan"]["outputs"]["population_year"], "${{ steps.plan.outputs.population_year }}")
+        self.assertEqual(jobs["plan"]["outputs"]["section_year"], "${{ steps.plan.outputs.section_year }}")
+        self.assertIn("p12", jobs)
+        self.assertIn("p30", jobs)
+        plan = _paso(jobs["plan"], "Plan del territorio")["run"]
+        self.assertIn("python3 -m herramientas.resolver_ejecucion_completa", plan)  # el plan de la cadena es este resolutor
+        self.assertIn('"Ejecutar desde el principio") modo=from_start', plan)
+        self.assertIn("TEMPORAL_CONTRACT_BLOCK", (ROOT / "herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8"))
+        # FROM_START_CONTRACT_BLOCK (paso de «Planificar» de la 00) no tiene sitio en la cadena: T-613.
 
 
 if __name__ == "__main__":
