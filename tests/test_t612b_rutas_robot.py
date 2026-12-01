@@ -46,6 +46,10 @@ RECHAZADAS = [
     f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/x1/fuentes_oficiales.yaml",
     f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/otro.yaml",
     "territorios/nac43/evidencia/fuentes_oficiales.yaml",
+    "territorios/nac43/config/nac01_2025.yaml",                      # NN del nombre distinto del de la carpeta
+    "territorios/nac01/config/nac43_2025.yaml",
+    "territorios/nac43/config/../../herramientas/x.yaml",           # salida con «..»
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/../../../../../../herramientas/fuentes_oficiales.yaml",
 ]
 
 
