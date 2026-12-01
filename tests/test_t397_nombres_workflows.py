@@ -53,8 +53,8 @@ class NombresWorkflows(unittest.TestCase):
             self.assertEqual(nombre(WF / f), esperado, f)
 
     def test_p90_automatico_conserva_su_nombre(self):
-        """Es el objetivo de los `workflow_run` de auto-merge: renombrarlo rompe la fusión."""
-        self.assertEqual(nombre(WF / "p90-automatico.yml"), "P90 Automático")
+        """T-596 (D-239): se llama «PAUT Automáticos» y lleva dentro la fusión (por `repository_dispatch`, no `workflow_run`)."""
+        self.assertEqual(nombre(WF / "p90-automatico.yml"), "PAUT Automáticos")
 
     def test_todos_cubiertos_y_sin_interno(self):
         conocidos = set(self.CON_BOTON) | set(self.SIN_BOTON) | set(self.PENDIENTES_2A) | {"p90-automatico.yml"}
