@@ -17,9 +17,10 @@ QUÉ HACE: compara los años (población, seccionado) de la evidencia del catál
 NO HACE: acreditar con la evidencia de 2025. Eso exige que la P20 de la cadena reciba la evidencia pre-M04 que produce
   el job de acreditación en el ensayo (hoy no se le pasa `generation_preflight_artifact_name`) y que el plan pida esa
   acreditación cuando los años no coinciden (T-632 b, acotado en docs/registro/2026-12-01_t632-p27-puerta-2025.md).
-SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 1 si hay desajuste. En la puerta, un fallo de la
-  propia comprobación (YAML ilegible) no bloquea: `|| echo ::warning::`.
-PENDIENTE: tests/test_t632_p27_puerta_2025.py::EvidenciaDelAnioDelProducto (expectedFailure) rompe cuando se arregle.
+SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 3 si hay desajuste (la puerta sale con 3). Cualquier
+  otro fallo de la propia comprobación (YAML ilegible) solo avisa en la puerta.
+PENDIENTE: tests/test_t632_p27_puerta_2025.py::EvidenciaDelAnioDelProducto (expectedFailure, datos sintéticos) rompe el
+  día que la puerta pase a `--estricto`.
 """
 from __future__ import annotations
 
@@ -86,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     if found:
         print(f"::warning title=GENERATION_EVIDENCE_YEAR_MISMATCH::la puerta de generación acredita con evidencia "
               f"{found['evidence_years']} (run {found['evidence_run_id']}) y el producto es {found['product_years']}")
-        return 1 if args.estricto else 0
+        return 3 if args.estricto else 0
     return 0
 
 

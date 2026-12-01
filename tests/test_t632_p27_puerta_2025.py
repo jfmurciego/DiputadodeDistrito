@@ -104,7 +104,7 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
             self.assertEqual(found["code"], "GENERATION_EVIDENCE_YEAR_MISMATCH")
             self.assertEqual((found["evidence_years"], found["product_years"]), ([2023, 2023], [2025, 2025]))
             self.assertEqual(main(["--root-dir", td, "--territory-id", "nac43", "--edition", "2025"]), 0)  # aviso
-            self.assertEqual(main(["--root-dir", td, "--territory-id", "nac43", "--edition", "2025", "--estricto"]), 1)
+            self.assertEqual(main(["--root-dir", td, "--territory-id", "nac43", "--edition", "2025", "--estricto"]), 3)
         with self._raiz((2025, 2025), (2025, 2025)) as td:
             self.assertIsNone(desajuste(Path(td), "nac43", "2025"))
 
@@ -120,20 +120,27 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
             self.assertIn("::warning::No se pudo comprobar el año de la evidencia", r.stdout)
 
 
-class EvidenciaDelAnioDelProducto(unittest.TestCase):
-    """T-632 (b), pendiente: la puerta de generación de nac43 debe acreditar con evidencia del año del producto.
+class EvidenciaDelAnioDelProducto(PuertaAvisaEvidenciaDeOtroAnio):
+    """T-632 (b), pendiente: la puerta de generación no debe dejar pasar evidencia de otro año que el producto.
 
-    Hoy el catálogo de `main` acredita con la de 2023 (run 43788811870) y el producto es 2025: falla y es lo esperado.
-    El día que la puerta acredite con 2025 (plan con acreditación pre-M04 y `generation_preflight_artifact_name` en
-    p00-cadena, o el cierre que lleve la evidencia de 2025 a `main`), deja de fallar y la suite se rompe: entonces se
-    quita `expectedFailure` y se pasa el aviso de la puerta a `--estricto`.
+    Datos sintéticos (evidencia 2023, producto 2025) sobre la orden REAL de la puerta en p20-distritos: no depende del
+    catálogo de `main`, así que el cierre de una campaña no lo cambia. Hoy la puerta solo avisa (rc 0): falla y es lo
+    esperado. El día que la puerta bloquee (plan con acreditación pre-M04 y `generation_preflight_artifact_name` en
+    p00-cadena, y el aviso pasado a `--estricto`), deja de fallar y la suite se rompe: entonces se quita la marca.
     """
 
     @unittest.expectedFailure
-    def test_nac43_acredita_con_evidencia_del_anio_del_producto(self):
-        from herramientas.anios_evidencia_generacion import desajuste
+    def test_la_puerta_no_deja_pasar_evidencia_de_otro_anio(self):
+        run = _paso("resolver_interfaz", "Validar puerta efectiva antes de Formación inicial")["run"]
+        orden = run[run.index("python -m herramientas.anios_evidencia_generacion"):]
+        with self._raiz((2023, 2023), (2025, 2025)) as td:
+            env = dict(os.environ, TERRITORY_ID="nac43", EDITION="2025", PYTHONPATH=str(ROOT))
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", orden], cwd=td, env=env, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 3, "la puerta deja pasar evidencia 2023 para un producto 2025")
 
-        self.assertIsNone(desajuste(ROOT, "nac43", "2025"))
+    # Los tests heredados ya corren en la clase madre.
+    test_evidencia_2023_con_producto_2025_se_detecta = None
+    test_el_aviso_no_es_fatal_si_la_declaracion_es_ilegible = None
 
 
 if __name__ == "__main__":
