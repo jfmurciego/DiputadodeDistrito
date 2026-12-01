@@ -1,0 +1,89 @@
+"""T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025 que la captura rechazaba.
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato
+ANTERIOR: ninguna (fichero nuevo)
+QUÉ PRUEBA: con P90 1.7.1 (D-249, orden del propietario), la lista que leen la captura y el cierre de «P00 Campaña»
+  (`campana_estado.rutas_robot`) y el `grep -E` del job `cambios` admiten `territorios/nacNN/config/nacNN_2025.yaml`,
+  `territorios/nacNN/config/fuentes_oficiales.yaml` y `territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<run>/
+  fuentes_oficiales.yaml` (nac01..nac52), y siguen rechazando las rutas vecinas. Rutas literales; Tarragona = nac43.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "herramientas"))
+
+import campana_estado as ce  # noqa: E402
+
+SHA = "0123456789abcdef" * 4
+ADMITIDAS = [
+    "territorios/nac43/config/nac43_2025.yaml",
+    "territorios/nac43/config/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/46600000001/fuentes_oficiales.yaml",
+    "territorios/nac01/config/nac01_2025.yaml",
+    "territorios/nac52/config/fuentes_oficiales.yaml",
+    f"territorios/nac52/evidencia/fuentes_territoriales/2025/{SHA}/1/fuentes_oficiales.yaml",
+]
+RECHAZADAS = [
+    "territorios/aut09/config/aut09_2025.yaml",                      # comunidad, no provincia
+    "territorios/aut09/config/fuentes_oficiales.yaml",
+    "territorios/nac53/config/nac53_2025.yaml",                      # fuera de nac01..nac52
+    "territorios/nac00/config/fuentes_oficiales.yaml",
+    "territorios/nac43/config/nac43_2023.yaml",                      # otra edición
+    "territorios/nac43/config/contrato.yaml",                        # otro fichero de config/
+    "territorios/nac43/config/sub/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/otra_carpeta/2025/{SHA}/1/fuentes_oficiales.yaml",  # .yaml en otra carpeta de evidencia
+    f"territorios/nac43/evidencia/fuentes_territoriales/2023/{SHA}/1/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA[:-1]}/1/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA.upper()}/1/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/x1/fuentes_oficiales.yaml",
+    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/otro.yaml",
+    "territorios/nac43/evidencia/fuentes_oficiales.yaml",
+]
+
+
+class RutasRobotPython(unittest.TestCase):
+    """La lista que leen la captura y el cierre (re.match con ^…$)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.patron = ce.rutas_robot(ROOT)
+
+    def test_admite_las_tres_rutas(self):
+        for r in ADMITIDAS:
+            with self.subTest(r=r):
+                self.assertTrue(self.patron.match(r))
+
+    def test_rechaza_las_vecinas(self):
+        for r in RECHAZADAS:
+            with self.subTest(r=r):
+                self.assertIsNone(self.patron.match(r))
+
+    def test_lo_anterior_sigue_igual(self):
+        self.assertTrue(self.patron.match("territorios/nac43/evidencia/x/y.json"))
+        self.assertIsNone(self.patron.match("configuracion/catalogo_preparacion.yaml"))
+        self.assertIsNone(self.patron.match("herramientas/intruso.py"))
+
+
+@unittest.skipUnless(shutil.which("grep"), "sin grep")
+class RutasRobotGrep(unittest.TestCase):
+    """El job `cambios` de P90 clasifica con `grep -vE "$RUTAS_ROBOT"`: mismo veredicto que Python."""
+
+    def test_grep_da_lo_mismo(self):
+        texto = (ROOT / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
+        expr = re.search(r"RUTAS_ROBOT:\s*'([^']+)'", texto).group(1)
+        entrada = "\n".join(ADMITIDAS + RECHAZADAS) + "\n"
+        r = subprocess.run(["grep", "-vE", expr], input=entrada, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout.splitlines(), RECHAZADAS)
+
+
+if __name__ == "__main__":
+    unittest.main()
