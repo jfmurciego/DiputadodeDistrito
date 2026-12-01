@@ -1,21 +1,21 @@
 # Autorización de campaña 2026-11-29_regeneracion-exacto-un-hilo
 
-VERSIÓN: 1.3.0
-FECHA: 2026-11-30
+VERSIÓN: 2.0.0
+FECHA: 2026-12-01
 ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
-CAMBIOS: 1.3.0 — condición previa 5: la PR-1 y la PR-2 de T-573 (copia durable en R2 del producto territorial completo) fusionadas en `main`.
-  1.2.0 — condición previa 4 (el plan en seco del Gestor se cita aquí antes de la frase) y nota de qué elección carga cada 00.
+CAMBIOS: 2.0.0 — D-236 y T-594: la regeneración es «solo los mapas» con población y seccionado de 2025, desde «P00 Campaña» (`p00-campana.yml`, «Generar desde fuente territorial acreditada»); los resultados de 2026 se incorporan después, reutilizando la copia durable. Condiciones 1 a 5 cumplidas (T-562, T-573 con #1103 y #1105, T-586, T-594 #1116 en `main`). Esta versión pide la frase solo para la fase «prueba» (Tarragona); Madrid y Barcelona y cada ola llevan su propia frase. Se retira la dependencia de las fichas A–D2 de la noche. 
+MOTIVO: orden del Coordinador del 01-12 (Planificador): plan en seco «solo los mapas» de Tarragona, ficha cerrada con ese modo y frase en el chat del Operador.
   1.1.0 — (T-562, D-227) composición esperada de nac43 tras el pulido y tiempo esperado por territorio
   (medición local de T-562); la parada por 10 min pasa a la del tiempo esperado; pilotos de Madrid y Barcelona
   con su parada y la cota superior del pulido. 1.0.0 — ficha nueva, redactada por el Operador por encargo del Planificador vía Coordinador.
 MOTIVO: 1.3.0: orden del Coordinador del 30-11 (T-573): sin la copia durable, cada producto territorial regenerado vuelve a caducar a los 14 días. Regenerar con el exacto a un hilo (T-561, `MODELO` 1.1.0, #1061) y la mejora local exacta (T-562), D-223 y D-226. 1.2.0: orden del Planificador del 30-11, porque las provincias sin M06 localizable reciben aquí sus resultados de 2026.
-ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.2.0.md
+ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.3.0.md
 
 - Decisión: D-52 (autorización por campaña). Chat del Operador: el vigente cuando se dé la frase (hoy session_01KQDtFtZAFmbMHyrYt5nvU2).
-- Frase literal del propietario: PENDIENTE. Debe nombrar esta ficha y la fase («prueba», «ola 1», «ola 2» u «ola 3»).
+- Frase literal del propietario: PENDIENTE. Debe nombrar esta ficha y la fase. Esta versión se pide solo para la fase «prueba» (nac43 Tarragona).
 - Fecha y hora de la frase (Europe/Madrid): PENDIENTE.
 - Caducidad: 14 días desde la frase, o antes si cambia `MODELO`, Deslinde o la mejora local.
-- Gasto semanal al autorizar: se mide al pedir la frase (D-46, 15.000 min/semana; aviso al 70 %). Los runners cuestan 0 USD (repositorio público); el reloj se mide por la duración de los jobs.
+- Gasto semanal al autorizar: medido el 2026-12-01 00:36Z, semana 2026-W49: 5.112 de 15.000 min (34,1 %); previsto de la prueba: hasta 120 min (0,8 %), acumulado resultante ≈ 35 % (sin aviso). Regla: se mide al pedir la frase (D-46, 15.000 min/semana; aviso al 70 %). Los runners cuestan 0 USD (repositorio público); el reloj se mide por la duración de los jobs.
 
 ## Condición previa (todas, antes de pedir la frase)
 1. T-562 (mejora local exacta) fusionada en `main` y `main` en verde (D-226).
@@ -29,7 +29,7 @@ ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.2
 5. T-573: la PR-1 (herramientas para guardar en R2 el producto territorial completo y su auditoría, y leerlos desde el localizador) y la PR-2 (el paso de la 00 que los guarda al cerrar) fusionadas en `main` y `main` en verde. Sin ellas, la 00 de la campaña no deja copia durable y su producto territorial caduca a los 14 días.
 
 ## Límites
-- **Qué se lanza:** la 00 («P00 Campaña», `ejecucion-completa-proyecto.yml`, skill `lanzar-00`) por territorio, en modo **«Generar desde fuente territorial acreditada»**. Cambian Deslinde y el modelo, así que los checkpoints M04/M06 no valen y «Reutilizar progreso existente» queda PROHIBIDO.
+- **Qué se lanza (2.0.0):** «P00 Campaña» (`p00-campana.yml`) con `territorios=nac43`, `eleccion=vigente`, `inicio=Generar desde fuente territorial acreditada`, `modo=comprobar y lanzar`, `publicar=no`. Plan en seco del 01-12 sobre `main` 17cf4c90: Gestor, `nac43` «solo_mapas», no publica, estado PENDIENTE_DATOS_OFICIALES; la 00 resuelve población y seccionado 2025, prepara el territorio, genera y la puerta lo permite. «Solo los mapas»: no carga resultados de 2026. La 00 antigua queda sin uso. Cambian Deslinde, el modelo y el año de la fuente (2025), así que los checkpoints M04/M06 no valen y «Reutilizar progreso existente» queda PROHIBIDO.
 - **Elección y territorios, en este orden (T-561 §4):**
   1. **Prueba:** nac43 Tarragona. Pasa si la composición del runner es la de la medición local de T-562 (`15b3f2286b60…`) y la competición
      dura < 30 min.
@@ -57,5 +57,5 @@ ANTERIOR: legacy/docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo_v1.2
 |---|---|---|---|---|---|---|
 
 ## Cierre
-Estado: `BORRADOR`. Último uso: —.
+Estado: `BORRADOR` (lista para pedir la frase de la fase «prueba»). Último uso: —.
 Una línea al Coordinador por run y al cierre; el fichero se actualiza en una PR de documentación del Operador (sin código).
