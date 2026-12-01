@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.770
+Versión: 1.0.772
 Fecha: 2026-12-01
-Alcance: T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025
+Alcance: T-624 — Plan: D-252 (huecos de T-591a-3c)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t612b-rutas-robot-config.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.769_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-d252.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.771_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.769_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.772 · [2026-12-01 — T-624 — Plan: D-252 (huecos de T-591a-3c)](registro/2026-12-01_planificador-plan-d252.md)
+- 1.0.771 · [2026-12-01 — T-621 — Portada: el texto ya no pisa el mapa de España](registro/2026-12-01_t621-portada-solape.md)
 - 1.0.770 · [2026-12-01 — T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025](registro/2026-12-01_t612b-rutas-robot-config.md)
 - 1.0.769 · [2026-12-01 — T-620 — La subida del sitio a R2 deja de rechazar la huella de P40 (`_sitio/ficheros.sha256`)](registro/2026-12-01_claude-t620-sitio-r2-huella.md)
 - 1.0.768 · [2026-11-30 — T-518 — Límites de rol por entorno: lanzar solo el operador, editar el plan solo el planificador](registro/2026-11-30_t518-limites-rol.md)
