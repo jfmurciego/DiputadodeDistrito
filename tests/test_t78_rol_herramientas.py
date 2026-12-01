@@ -1,4 +1,10 @@
-"""T-78: allowlist de herramientas por rol (`.claude/hooks/rol_herramientas.py` y su cableado)."""
+"""T-78 y T-518: allowlist de herramientas por rol (`.claude/hooks/rol_herramientas.py` y su cableado).
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t78_rol_herramientas_v1.0.0_20261130.py
+CAMBIOS: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar docs/PLAN.md solo el planificador.
+"""
 from __future__ import annotations
 
 import json
@@ -15,8 +21,8 @@ HOOK = ROOT / ".claude" / "hooks" / "rol_herramientas.py"
 
 
 def _hook(tool: str, rol: str | None = None, comando: str = "", env_rol: str | None = None,
-          agente: str | None = None):
-    datos = {"tool_name": tool, "tool_input": {"command": comando, "file_path": "/tmp/x"}}
+          agente: str | None = None, ruta: str = "/tmp/x"):
+    datos = {"tool_name": tool, "tool_input": {"command": comando, "file_path": ruta}}
     if agente:
         datos["agent_type"] = agente
     entrada = json.dumps(datos)
@@ -83,6 +89,69 @@ class Operador(unittest.TestCase):
     def test_sin_rol_no_restringe(self):
         for tool in ("Edit", "Write"):
             self.assertEqual(_hook(tool).returncode, 0, tool)
+
+
+LANZAR = (
+    "gh workflow run f.yml",
+    "gh api -X POST repos/o/r/actions/workflows/f.yml/dispatches -f ref=main",
+    'gh api --method POST repos/o/r/actions/workflows/f.yml/dispatches -f "inputs[k]=v"',
+    "cd x && gh workflow run f.yml -f k=v",
+    "gh api -X POST repos/o/r/dispatches -f event_type=x",
+)
+SIN_ROL_DE_OPERADOR = (None, "planificador", "coordinador", "implementador", "solo-lectura")
+PLAN = "docs/PLAN.md"
+
+
+class LimitesDeRol(unittest.TestCase):
+    """T-518: los límites solo restringen; ningún rol gana autoridad."""
+
+    def test_sin_rol_de_operador_no_lanza_workflow(self):
+        for rol in SIN_ROL_DE_OPERADOR:
+            for comando in LANZAR:
+                with self.subTest(rol=rol, comando=comando):
+                    res = _hook("Bash", env_rol=rol, comando=comando)
+                    self.assertEqual(res.returncode, 2, res.stderr)
+            with self.subTest(rol=rol, tool="mcp__github__actions_run_trigger"):
+                self.assertEqual(_hook("mcp__github__actions_run_trigger", env_rol=rol).returncode, 2)
+        # el rol por --rol y el de subagente tampoco lanzan
+        self.assertEqual(_hook("Bash", rol="planificador", comando=LANZAR[0]).returncode, 2)
+        self.assertEqual(_hook("Bash", comando=LANZAR[0], agente="revisor").returncode, 2)
+
+    def test_operador_sigue_lanzando_y_leer_runs_no_se_bloquea(self):
+        for comando in LANZAR:
+            with self.subTest(comando=comando):
+                self.assertEqual(_hook("Bash", env_rol="operador", comando=comando).returncode, 0, comando)
+        self.assertEqual(_hook("mcp__github__actions_run_trigger", env_rol="operador").returncode, 0)
+        for rol in (None, "planificador", "operador"):
+            for comando in ("gh run list", "gh run view 9", "gh api repos/o/r/actions/runs/9",
+                            "gh api -X GET repos/o/r/actions/workflows/f.yml/runs", "gh workflow view f.yml"):
+                with self.subTest(rol=rol, comando=comando):
+                    self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 0, comando)
+
+    def test_sin_rol_de_planificador_no_edita_el_plan(self):
+        rutas = (PLAN, "./" + PLAN, str(ROOT / PLAN), "docs/../docs/PLAN.md")
+        for rol in (None, "operador", "coordinador", "implementador", "solo-lectura"):
+            for tool in ("Edit", "MultiEdit", "Write", "NotebookEdit"):
+                for ruta in rutas:
+                    with self.subTest(rol=rol, tool=tool, ruta=ruta):
+                        self.assertEqual(_hook(tool, env_rol=rol, ruta=ruta).returncode, 2)
+            for comando in ("sed -i s/a/b/ docs/PLAN.md", "echo x >> docs/PLAN.md", "cat a | tee docs/PLAN.md",
+                            "git checkout origin/main -- docs/PLAN.md"):
+                with self.subTest(rol=rol, comando=comando):
+                    self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 2, comando)
+
+    def test_planificador_edita_el_plan_y_todos_leen_y_editan_lo_demas(self):
+        for tool in ("Edit", "MultiEdit", "Write"):
+            self.assertEqual(_hook(tool, env_rol="planificador", ruta=PLAN).returncode, 0, tool)
+        self.assertEqual(_hook("Bash", env_rol="planificador", comando="sed -i s/a/b/ docs/PLAN.md").returncode, 0)
+        for rol in (None, "operador", "planificador", "solo-lectura"):
+            for comando in ("grep T-518 docs/PLAN.md", "cat docs/PLAN.md | head -5", "sed -n 1,5p docs/PLAN.md"):
+                with self.subTest(rol=rol, comando=comando):
+                    self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 0, comando)
+        for ruta in ("docs/PLAN_antiguo.md", "docs/registro/PLAN.md.txt", "herramientas/x.py"):
+            for rol in (None, "planificador"):
+                with self.subTest(rol=rol, ruta=ruta):
+                    self.assertEqual(_hook("Edit", env_rol=rol, ruta=ruta).returncode, 0, ruta)
 
 
 class Cableado(unittest.TestCase):

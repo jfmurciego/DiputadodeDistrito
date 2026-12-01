@@ -18,7 +18,9 @@ def _uno(texto, viejo, nuevo, que):
 
 
 def deshacer(p90):
-    p = copy.deepcopy(p90)
+    from tests import _t612b  # T-612b (P90 1.7.1): RUTAS_ROBOT ampliada, posterior; se deshace primero
+    from tests import _t623  # T-623 (P90 1.7.2): tests de navegador en el job web, lo último: se deshace antes que nada
+    p = _t612b.deshacer(_t623.deshacer(p90))
     c = p["jobs"]["cambios"]
     for k in ("documentacion", "doc_grupo_1", "doc_grupo_2"):
         assert c["outputs"].pop(k) == "${{ steps.f.outputs.%s }}" % k, f"falta la salida {k}"
