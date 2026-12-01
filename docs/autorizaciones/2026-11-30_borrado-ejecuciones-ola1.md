@@ -1,16 +1,16 @@
 # Autorización puntual 2026-11-30_borrado-ejecuciones-ola1
 
-VERSIÓN: 1.0.0
-FECHA: 2026-11-30
-ESTADO: BORRADOR (sin frase del propietario; no autoriza nada)
-CAMBIOS: ficha nueva.
+VERSIÓN: 1.0.1
+FECHA: 2026-12-01
+ESTADO: COMPLETADA (la frase del propietario se dio el 30-11 y el borrado terminó el 01-12; 103 procesos a cero)
+CAMBIOS: 1.0.1 — se anota la frase literal, su fecha y hora, y el resultado. 1.0.0 — ficha nueva.
 MOTIVO: D-235 (ola 1 de borrado de ejecuciones antiguas, T-585) y orden del Planificador del 30-11.
-ANTERIOR: ninguna
+ANTERIOR: legacy/docs/autorizaciones/2026-11-30_borrado-ejecuciones-ola1_v1.0.0.md
 
 - Naturaleza: NO es una campaña D-52. «Borrado de runs» está en «FUERA siempre» de `docs/autorizaciones/README.md`: esta ficha solo prepara la petición; el permiso es una frase del propietario específica de este borrado, en el chat del Operador, sin reintentos ni herencia.
 - Frase literal del propietario (30-11, ~00:24 Europe/Madrid, 23:24Z): «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.» Aclaración del 01-12: «Un error 500 cuenta como transitorio; reintenta el borrado de la ola 1.» y «si, relanza». (Antes figuraba: PENDIENTE.) Debe ser: «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.»
-- Fecha y hora de la frase (Europe/Madrid): PENDIENTE.
-- Caducidad: 24 h desde la frase.
+- Fecha y hora de la frase: 2026-11-30 23:24Z (2026-12-01 00:24 Europe/Madrid).
+- Caducidad: 24 h desde la frase, es decir 2026-12-01 23:24Z. El «si, relanza» del 01-12 (~13:45Z) y la aclaración sobre el 500 no renuevan ni amplían la caducidad: se dieron dentro del plazo y solo reanudaron el mismo borrado. El borrado terminó el 01-12 antes de las 15:00Z.
 - Gasto semanal: el borrado por API no consume minutos de ejecución (0 min); el Operador mide el acumulado antes de pedir la frase.
 
 ## Qué se borra
@@ -140,4 +140,4 @@ Primer error no transitorio (no un 429 ni un reintento de red), un proceso fuera
 |---|---|---|---|---|
 
 ## Cierre
-Estado: `BORRADOR` | `EN_CURSO` | `COMPLETADA` | `PARADA` (causa) | `CADUCADA`. Último uso: —.
+Estado: `COMPLETADA`. Inventario de solo lectura repetido el 2026-12-01 14:51Z: los 103 procesos a cero ejecuciones (12.514 borradas; el total del repositorio pasó de 25.393 a unas 13.230 al acabar esta ola). Último uso: 2026-12-01 ~14:30Z.

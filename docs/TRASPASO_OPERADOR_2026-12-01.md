@@ -7,7 +7,7 @@ CAMBIOS: traspaso nuevo por relevo de rol (D-238): el Coordinador abre un Operad
 MOTIVO: D-160 y D-238. Operador saliente: session_01KQDtFu6q11dDZsn1qikKDd (sucesor del que archivé, session_01KQDtFtZAFmbMHyrYt5nvU2).
 ANTERIOR: docs/TRASPASO_OPERADOR_2026-11-30b.md
 
-> **Aviso (D-52, D-160).** Nada de lo de abajo se hereda. El sucesor solo acepta las frases anotadas en las fichas si el propietario dice UNA VEZ en su chat: «las frases anotadas en su ficha valen para el Operador sucesor». Sin esa frase, pide repetirlas.
+> **Aviso (D-52, D-160).** Nada de lo de abajo se hereda: una autorización D-52 nunca pasa por traspaso ni por `send_message`. Para que el Operador nuevo lance, borre o publique, el propietario repite en el chat del sucesor la frase de cada campaña nombrando su ficha (con el gasto semanal D-46 a la vista). Las frases literales de abajo son un registro de lo ocurrido, no una autorización.
 
 ## Sesiones vivas
 - Planificador nuevo: session_01KQDtFvU3z6LpGYG4HD3b3e («DDD Planificador»); el anterior (…bjHrVwhhgHnNE6nU) está archivado.
@@ -15,12 +15,12 @@ ANTERIOR: docs/TRASPASO_OPERADOR_2026-11-30b.md
 - Implementadores: T-608 (session_01KQDtFqmekafMoDn2rJPtpb, hecho), T-610 (session_01KQDtFvLvrjuRotp9EAUqv3, hecho), T-612 (session_01KQDtFtRmWpRMm5ukxQzSGZ, en curso: Tarragona, ruta `catalogo_territorios_espana_2025.yaml`).
 
 ## Frases del propietario recibidas (literales; hora aproximada en Europe/Madrid)
-1. 30-11 ~00:24 (UTC 23:24Z): «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.» Caduca 01-12 23:24Z (24 h). El 01-12 aclaró: «Un error 500 cuenta como transitorio; reintenta el borrado de la ola 1.» y el 01-12 ~15:45 «si, relanza».
+1. 30-11 ~00:24 (UTC 23:24Z): «Autorizo el borrado de las 12.514 ejecuciones de la ola 1 tal como figura en la ficha 2026-11-30_borrado-ejecuciones-ola1.» Caduca 01-12 23:24Z (24 h; las aclaraciones posteriores no la renuevan). El 01-12 aclaró: «Un error 500 cuenta como transitorio; reintenta el borrado de la ola 1.» y el 01-12 ~15:45 «si, relanza».
 2. 01-12 ~07:40: «Autorizo la ficha 2026-11-29_regeneracion-exacto-un-hilo, fase prueba (Tarragona), con un gasto semanal del 35 %.» (agotada con el primer fallo).
 3. 01-12 ~09:55: «Autorizo la ficha de regeneración 2.0.0 (docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md), fase prueba: una nueva ejecución de Tarragona, solo mapas, sin publicar, tras el arreglo de las fuentes de 2025.»
 4. 01-12 ~10:00: «Autorizo la campaña "cierre de frentes" (D-243) hasta el 08-12: …» (texto íntegro en `docs/autorizaciones/2026-12-01_cierre-de-frentes.md`) y poco después «Autorizo la ficha 2026-12-01_cierre-de-frentes». Caduca 08-12 23:59.
-5. 01-12 ~10:30: «Autorizo borrar las ejecuciones de los workflows retirados de main hasta el 08-12: "P00 Campaña — Elección", "P90 Automático — Fusión automática", "P90 Automático — Revisor de PR", la "P00 Campaña" antigua, "P00 Campaña — Gestor", "P00 Campaña — Legislatura", "P00 Campaña — cadena de un territorio" e "Interno · P40 Puerta de validación". Cada uno solo después de que su fichero haya salido de main. Un reintento ante errores 5xx de GitHub. Fuera: cualquier otro workflow y R2.» Cuidado: «P00 Campaña» tiene dos workflows; la nueva (`p00-campana.yml`) NO se borra; la antigua es `ejecucion-completa-proyecto.yml`.
-6. 01-12 ~12:30: «Autorizo subir a R2 el ZIP del callejero del INE para "Busca tu distrito".» (la nube no tiene claves de R2; la subida la hizo el propietario a mano, 01-12 ~14:30; no verificado, véase abajo).
+5. 01-12 (hora exacta no conservada, entre las ~10:15 y las 11:00 Madrid): «Autorizo borrar las ejecuciones de los workflows retirados de main hasta el 08-12: "P00 Campaña — Elección", "P90 Automático — Fusión automática", "P90 Automático — Revisor de PR", la "P00 Campaña" antigua, "P00 Campaña — Gestor", "P00 Campaña — Legislatura", "P00 Campaña — cadena de un territorio" e "Interno · P40 Puerta de validación". Cada uno solo después de que su fichero haya salido de main. Un reintento ante errores 5xx de GitHub. Fuera: cualquier otro workflow y R2.» Cuidado: «P00 Campaña» tiene dos workflows; la nueva (`p00-campana.yml`) NO se borra; la antigua es `ejecucion-completa-proyecto.yml`.
+6. 01-12 (hora exacta no conservada, hacia las 13:30 Madrid): «Autorizo subir a R2 el ZIP del callejero del INE para "Busca tu distrito".» (la nube no tiene claves de R2; la subida la hizo el propietario a mano, 01-12 ~14:30; no verificado, véase abajo).
 
 ## En vuelo
 - Nada. Sin runs míos vivos ni procesos de borrado. Último P40: 46674808241 (Pages OK; R2 FALLA, ver abajo). Último P00 de Tarragona: 46637207433 (FALLO).
