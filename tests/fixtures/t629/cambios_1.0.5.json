@@ -1,0 +1,106 @@
+[
+ {
+  "ruta": [
+   "jobs",
+   "m01",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "m02",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "m03",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "m04",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "m05",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "m06",
+   "steps",
+   8
+  ],
+  "antes": {
+   "name": "Instalar fuentes en sus rutas contractuales",
+   "if": "${{ env.STAGE == 'M01' }}",
+   "shell": "bash",
+   "run": "set -euo pipefail\ncp -a .ddd-sources/materialized/. .\npython - \"$PARAMS\" <<'PY'\nimport sys,yaml\nfrom pathlib import Path\ncfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}\nio_in=((cfg.get('io') or {}).get('input') or {})\npaths=[(io_in.get('seccionado') or {}).get('path')]\npaths.extend((io_in.get('population_cip') or {}).get('paths') or [])\nmissing=[p for p in paths if p and not Path(p).is_file()]\nif missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))\nPY\n"
+  },
+  "despues_sha256": "77eeb1af042a63f3035c30f55c3521e8a403ab8a7dd62327ce247970b73d32d1"
+ },
+ {
+  "ruta": [
+   "jobs",
+   "internal_units",
+   "steps",
+   5
+  ],
+  "antes": {
+   "name": "Restaurar entrada contractual",
+   "shell": "bash",
+   "run": "set -euo pipefail\nmkdir -p \"$CACHE_DIR\" \"$RUNS_DIR\" .ddd-internal-units .ddd-source-package\ncp -a .ddd-state/in/cache/. \"$CACHE_DIR/\"\ncp -a .ddd-state/in/run/. \"$RUNS_DIR/\"\ntest -d .ddd-state/in/sources || { echo '::error::M03 no transportó fuentes durables.'; exit 24; }\ncp -a .ddd-state/in/sources/. .ddd-source-package/\ntest -f \"$RUNS_DIR/CHAIN_STATE.json\"\n"
+  },
+  "despues_sha256": "fb4bf3618594c4484a3fd9c7460dce85e124dda1c0609658d9474e831bee5f3f"
+ }
+]

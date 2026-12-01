@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.4
+# VERSIÓN: 1.0.5
+# CAMBIOS 1.0.5: T-629: «Instalar fuentes en sus rutas contractuales» corre en cada etapa (y P24 unidades internas al restaurar):
+#   herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
+#   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
+#   Con contrato y paquete del mismo año, el contrato no cambia.
+# MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2023.zip».
+# ANTERIOR (1.0.4): legacy/workflows/p20-distritos_v1.0.4_20261201.yml
 # CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
 #   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
 #   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
@@ -1090,21 +1096,17 @@ jobs:
           name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
           path: .ddd-source-package
       - name: Instalar fuentes en sus rutas contractuales
-        if: ${{ env.STAGE == 'M01' }}
         shell: bash
         run: |
           set -euo pipefail
-          cp -a .ddd-sources/materialized/. .
-          python - "$PARAMS" <<'PY'
-          import sys,yaml
-          from pathlib import Path
-          cfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}
-          io_in=((cfg.get('io') or {}).get('input') or {})
-          paths=[(io_in.get('seccionado') or {}).get('path')]
-          paths.extend((io_in.get('population_cip') or {}).get('paths') or [])
-          missing=[p for p in paths if p and not Path(p).is_file()]
-          if missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))
-          PY
+          # T-629: en campaña el contrato de main puede ser de otro año que el paquete (P11 lo rematerializa solo en el
+          # ensayo); se alinea en el runner con el paquete durable, en cada etapa, sin commit.
+          rutas=()
+          if [[ "$STAGE" == M01 ]]; then cp -a .ddd-sources/materialized/. .; rutas=(--comprobar-rutas); fi
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package "${rutas[@]}"
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - name: Huella de puentes antes de M02
         if: ${{ env.STAGE == 'M02' }}
         shell: bash
@@ -1447,6 +1449,11 @@ jobs:
           test -d .ddd-state/in/sources || { echo '::error::M03 no transportó fuentes durables.'; exit 24; }
           cp -a .ddd-state/in/sources/. .ddd-source-package/
           test -f "$RUNS_DIR/CHAIN_STATE.json"
+          # T-629: mismo contrato que M01-M03 (alineado con el paquete durable).
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - name: Materializar unidades internas
         shell: bash
         run: |
