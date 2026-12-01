@@ -28,9 +28,11 @@
 # CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `herramientas/publicar_datos_web.py` sube los datos del
 #   sitio candidato (datos/, mapa/datos/, v2/datos/, data/) al bucket público de la web en `web/actual/` (solo la vigente, D-188: sube lo que cambió, verifica su sha256,
 #   reescribe `web/actual/actual.json` y borra lo que salió del índice, con tope: un candidato truncado o sin territorios aborta sin borrar). Solo desde `main` (otra rama no toca el índice de producción). Sin la variable `R2_WEB_BUCKET` no hace nada; `continue-on-error` mientras dure el ensayo en paralelo a Pages. El resto, idéntico.
+# ANTERIOR (1.8.1): legacy/workflows/p40-publicacion_v1.8.1_20261129.yml
 # CAMBIOS 1.8.1: T-379 PR 3b (G4, Planificador 19-11): `preparar` pide también `produccion` cuando lo llama P00 Campaña nueva (en vez de `registro`)
 #   (`github.workflow_ref` con `p00-campana.yml`; llamado, `github.workflow` es «P00 Campaña» y la condición de la 1.8.0 no la pedía).
 #   La 00 vieja, que también se llama «P00 Campaña», no cambia. Una frase de campaña D-52 no aprueba `produccion`. El resto, idéntico.
+# ANTERIOR (1.8.0): legacy/workflows/p40-publicacion_v1.8.0_20261129.yml
 # CAMBIOS 1.8.0: T-510 («solución B»): las dos subidas a R2 de la web («Datos de la web en R2 (T-430)» y «Web en R2 (T-430)») salen del job de Pages
 #   (`publicar`, entorno github-pages) a un job propio, `subir_r2`, con `environment: publicacion`, donde están R2_WEB_*, R2_SITIO_*, R2_WEB_BUCKET y
 #   R2_SITIO_BUCKET (en github-pages no llegaban: run 45900288067, «sin R2_WEB_BUCKET: no se sube nada», 0 objetos). `subir_r2` recibe el artefacto
@@ -38,6 +40,7 @@
 #   tras el despliegue (salidas `registro_persistido` y `artefacto_pages` de `publicar`, paso con `id: persistir`). Concurrencia propia `ddd-r2-web-prod`
 #   (en orden, sin cancelar). Un fallo de la subida no toca Pages: pasos con `continue-on-error`, ::error:: R2_SUBIDA_FALLIDA y una línea en el resumen del
 #   run. El job de Pages (entorno, concurrencia ddd-pages-prod, deploy-pages, registro y promover) no cambia de comportamiento.
+# ANTERIOR (1.7.0): legacy/workflows/p40-publicacion_v1.7.0_20261127.yml
 # CAMBIOS 1.7.0: T-454: paso «Esperar a que el artefacto github-pages sea visible (T-454)» entre `upload-pages-artifact` y `deploy-pages`. `deploy-pages` fallaba en 1 s con
 #   «No artifacts named "github-pages" were found» (runs 45362250945 y 45382628274): carrera con la visibilidad del artefacto recién subido. El paso consulta
 #   `actions/runs/<run>/artifacts` con espera creciente y tope (~90 s), artefacto con nombre único por intento (`github-pages-<intento>` en `upload-pages-artifact` y `artifact_name` de `deploy-pages`: al repetir el job `deploy-pages` veía dos «github-pages», run 45382628274 intento 2), margen de 10 s tras verlo y, si no aparece, solo avisa (::warning::) y deja que `deploy-pages` decida; no cambia ningún

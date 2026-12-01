@@ -14,14 +14,14 @@ MOTIVO: los artefactos de Actions caducan, consumen la cuota de almacenamiento y
   estándar y la CLI `aws` del runner (como P71 y `almacen_m06_r2`); sin boto3 ni pip.
 QUÉ HACE:
   `subir --flujo p80 --nombre bateria-motor RUTA...`: empaqueta las rutas (globs relativos al directorio actual) en un tar.gz,
-  calcula su sha256, lo sube a `ci-productos/<flujo>/<run>-<intento>/<nombre>.tar.gz` con el metadato `sha256` y un `.sha256` al lado,
+  calcula su sha256, lo sube a `ci-productos/<flujo>/<run>/<nombre>.tar.gz` (sin el intento: un «Re-run failed jobs» encuentra lo que subió el intento anterior; el job que se repite pisa su propio producto) con el metadato `sha256` y un `.sha256` al lado,
   comprueba con `head-object` tamaño y metadato, e imprime `PRODUCTO_R2 clave=… sha256=… bytes=… ficheros=…` (el log es lo único que
   se lee desde la nube) y lo añade al resumen del job. `--base DIR` toma las rutas relativas a DIR. `--si-vacio error|aviso|ignorar` (por defecto `aviso`: lo que hacía
   `if-no-files-found: warn`).
   `bajar --flujo p80 --nombre plan [--destino .]`: baja el tar.gz, comprueba su sha256 contra el `.sha256` de R2 (y contra `--sha256`
   si se da) y lo extrae. `bajar --carpeta competicion` baja todos los de una subcarpeta (el traspaso de una matriz). Código 45 = el
   sha256 no coincide: se para.
-CLAVES DE ENTORNO: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET (las del repositorio), GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT.
+CLAVES DE ENTORNO: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET (las del repositorio), GITHUB_RUN_ID.
 """
 from __future__ import annotations
 
@@ -47,11 +47,11 @@ class ProductoError(Exception):
         self.codigo = codigo
 
 
-def clave_producto(flujo: str, run: str, intento: str, nombre: str) -> str:
+def clave_producto(flujo: str, run: str, nombre: str) -> str:
     for parte in (flujo, nombre):
         if not parte or parte.startswith("/") or ".." in parte.split("/"):
             raise ProductoError(SALIDA_CONFIG, f"PRODUCTO_NOMBRE_INVALIDO: {parte!r}")
-    return f"{RAIZ}/{flujo}/{run}-{intento}/{nombre}.tar.gz"
+    return f"{RAIZ}/{flujo}/{run}/{nombre}.tar.gz"
 
 
 def sha256_de(ruta: Path) -> str:
@@ -87,12 +87,11 @@ def _resumen(texto: str) -> None:
             f.write(texto + "\n")
 
 
-def _contexto(args) -> tuple[str, str]:
+def _contexto(args) -> str:
     run = args.run or os.environ.get("GITHUB_RUN_ID", "")
-    intento = args.intento or os.environ.get("GITHUB_RUN_ATTEMPT", "1")
     if not run:
         raise ProductoError(SALIDA_CONFIG, "PRODUCTO_SIN_RUN: falta --run o GITHUB_RUN_ID")
-    return run, intento
+    return run
 
 
 def _expandir(patrones: list[str]) -> list[str]:
@@ -119,7 +118,7 @@ def empaquetar(rutas: list[str], destino: Path) -> int:
 
 
 def subir(args) -> int:
-    run, intento = _contexto(args)
+    run = _contexto(args)
     if args.base:
         os.chdir(args.base)
     rutas = _expandir(args.rutas)
@@ -131,7 +130,7 @@ def subir(args) -> int:
             print(f"::warning::{msg}")
         return 0
     cfg = _config()
-    k = clave_producto(args.flujo, run, intento, args.nombre)
+    k = clave_producto(args.flujo, run, args.nombre)
     with tempfile.TemporaryDirectory() as tmp:
         tar = Path(tmp) / "producto.tar.gz"
         ficheros = empaquetar(rutas, tar)
@@ -176,13 +175,13 @@ def _bajar_uno(cfg: dict[str, str], k: str, destino: Path, sha_esperado: str | N
 
 
 def bajar(args) -> int:
-    run, intento = _contexto(args)
+    run = _contexto(args)
     cfg = _config()
     destino = Path(args.destino)
     if args.nombre:
-        _bajar_uno(cfg, clave_producto(args.flujo, run, intento, args.nombre), destino, args.sha256)
+        _bajar_uno(cfg, clave_producto(args.flujo, run, args.nombre), destino, args.sha256)
         return 0
-    prefijo = clave_producto(args.flujo, run, intento, args.carpeta + "/x")[: -len("x.tar.gz")]
+    prefijo = clave_producto(args.flujo, run, args.carpeta + "/x")[: -len("x.tar.gz")]
     p = _aws(["s3api", "list-objects-v2", "--bucket", cfg["bucket"], "--prefix", prefijo, "--query", "Contents[].Key", "--output", "json"], cfg)
     claves = sorted(c for c in (json.loads(p.stdout or "null") or []) if c.endswith(".tar.gz"))
     if len(claves) < args.minimo:
@@ -200,7 +199,6 @@ def main(argv: list[str] | None = None) -> int:
     comunes = argparse.ArgumentParser(add_help=False)
     comunes.add_argument("--flujo", required=True, help="p40, p50, p70 o p80")
     comunes.add_argument("--run", default="")
-    comunes.add_argument("--intento", default="")
     s = sub.add_parser("subir", parents=[comunes])
     s.add_argument("--nombre", required=True)
     s.add_argument("--base", default="", help="directorio desde el que se toman las rutas (en el tar quedan relativas a él)")

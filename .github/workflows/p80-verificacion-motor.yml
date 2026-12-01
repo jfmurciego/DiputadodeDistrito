@@ -2,7 +2,7 @@
 # FICHERO: p80-verificacion-motor.yml
 # VERSIÓN: 1.2.0
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml
-# CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: los cuatro pasos de subida y la descarga de la aceptación pasan a R2 (`bateria-motor`, `competicion/<territorio>`, `aceptacion`). El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
+# CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: los cuatro pasos de subida y la descarga de la aceptación pasan a R2 (`bateria-motor`, `competicion/<territorio>`, `aceptacion`); la aceptación exige tantas competiciones como filas tiene la matriz. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.0.1_20261130.yml
 # CAMBIOS 1.1.0: T-590 (D-235): la opción del botón que nombraba el motor antiguo por código de módulo pasa a «motor anterior» y la ayuda deja de llevar
 #   códigos de módulo y versión. El job `bateria` es el mismo (versión 7.4.4 fijada en su `env`), con el `if` sobre el valor nuevo; el valor por defecto
@@ -250,7 +250,10 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py bajar --flujo p80 --carpeta competicion --destino .
+          MATRIZ: ${{ needs.plan.outputs.matriz }}
+        run: |
+          # solo se acepta el lote completo: tantas competiciones como filas tiene la matriz (un reintento de las que fallaron las repone)
+          python3 herramientas/producto_ci_r2.py bajar --flujo p80 --carpeta competicion --destino . --minimo "$(jq '.include | length' <<<"$MATRIZ")"
       - name: Criterio de aceptación (T-194)
         shell: bash
         run: |

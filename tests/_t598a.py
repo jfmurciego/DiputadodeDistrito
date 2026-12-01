@@ -146,7 +146,7 @@ ANTES = {
     retention-days: 14
 """,
 }
-MENSAJE_NUEVO = "del producto poda-r2-informe en R2 (ci-productos/p70/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/poda-r2-informe.tar.gz; mira PRODUCTO_R2 en el log)."
+MENSAJE_NUEVO = "del producto poda-r2-informe en R2 (ci-productos/p70/$GITHUB_RUN_ID/poda-r2-informe.tar.gz; mira PRODUCTO_R2 en el log)."
 MENSAJE_ANTES = "del artefacto poda-r2-informe-$GITHUB_RUN_ID."
 _PASOS = {k: yaml.safe_load(v)[0] for k, v in ANTES.items()}
 

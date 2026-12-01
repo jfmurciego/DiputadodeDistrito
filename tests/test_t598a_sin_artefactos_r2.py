@@ -105,7 +105,8 @@ class SinArtefactosDeActions(unittest.TestCase):
             for jn, job, p in pasos_r2(self.docs[n]):
                 total += 1
                 etiqueta = f"{n}:{jn}:{p.get('name')}"
-                self.assertEqual(ENV_R2, p.get("env"), etiqueta)  # solo repositorio: sin entornos ni secretos nuevos, sin respaldo cruzado
+                extra = {"MATRIZ": "${{ needs.plan.outputs.matriz }}"} if p.get("name") == "Recibir las competiciones desde R2" else {}
+                self.assertEqual({**ENV_R2, **extra}, p.get("env"), etiqueta)  # solo repositorio: sin entornos ni secretos nuevos, sin respaldo cruzado
                 self.assertEqual("bash", p.get("shell"), etiqueta)
                 self.assertIn(f"--flujo {n.split('-')[0]} ", p["run"], etiqueta)
         self.assertEqual(14, total)  # P40 1 · P50 4 · P70 5 · P80 4: se fija para que no desaparezca ninguno
@@ -117,7 +118,18 @@ class SinArtefactosDeActions(unittest.TestCase):
             self.assertTrue(any(f"--nombre {nombre} " in r for r in subidos["p50"]), nombre)
         self.assertTrue(any('--nombre "competicion/$T"' in r for r in subidos["p80"]))
         bajan = [p["run"] for _, _, p in pasos_r2(p80) if " bajar " in p["run"]]
-        self.assertEqual(["python3 herramientas/producto_ci_r2.py bajar --flujo p80 --carpeta competicion --destino ."], bajan)
+        self.assertEqual(1, len(bajan))
+        self.assertIn("bajar --flujo p80 --carpeta competicion --destino .", bajan[0])
+        self.assertIn("--minimo \"$(jq '.include | length' <<<\"$MATRIZ\")\"", bajan[0])  # el lote completo, no el que haya
+
+    def test_deshacer_cubre_todos_los_pasos_de_r2_y_solo_ellos(self):
+        from tests import _t598a  # el cargador de los tests de equivalencia oculta estos pasos: aquí se comprueba que no esconde otros
+        for n in CUATRO:
+            reales = {(jn, p["name"]) for jn, _, p in pasos_r2(self.docs[n])}
+            self.assertEqual({(k[1], k[2]) for k in _t598a.ANTES if k[0] == n}, reales, n)
+            antes = _t598a.deshacer(n, self.docs[n])
+            self.assertEqual([], list(pasos_r2(antes)), n)
+            self.assertTrue(usa_artefactos(antes, "actions/upload-artifact"), n)
 
     def test_el_paso_de_la_poda_apunta_a_r2(self):
         run = next(p["run"] for _, _, p in pasos_r2(self.docs["p70-archivo"]) if "poda-r2-informe" in p["run"])
@@ -159,7 +171,7 @@ class ProductoCiR2(unittest.TestCase):
         self.assertEqual(0, r.returncode, r.stderr)
         m = re.search(r"PRODUCTO_R2 clave=(\S+) sha256=([0-9a-f]{64}) bytes=(\d+) ficheros=2", r.stdout)
         self.assertTrue(m, r.stdout)
-        self.assertEqual("ci-productos/p80/123-1/uno.tar.gz", m.group(1))
+        self.assertEqual("ci-productos/p80/123/uno.tar.gz", m.group(1))
         sidecar = (self.tmp / "bucket" / f"{m.group(1)}.sha256").read_text()
         self.assertTrue(sidecar.startswith(m.group(2)))
         destino = self.tmp / "destino"
@@ -173,7 +185,7 @@ class ProductoCiR2(unittest.TestCase):
         self.assertEqual(45, r.returncode)
         self.assertFalse((self.tmp / "d").exists())
         # el objeto alterado en R2 tampoco pasa aunque nadie pida un sha concreto
-        obj = self.tmp / "bucket" / "ci-productos" / "p50" / "123-1" / "plan.tar.gz"
+        obj = self.tmp / "bucket" / "ci-productos" / "p50" / "123" / "plan.tar.gz"
         obj.write_bytes(obj.read_bytes() + b"x")
         r = self.correr("bajar", "--flujo", "p50", "--nombre", "plan", "--destino", str(self.tmp / "d"))
         self.assertEqual(45, r.returncode)
@@ -185,6 +197,18 @@ class ProductoCiR2(unittest.TestCase):
         self.assertEqual(0, r.returncode, r.stderr)
         self.assertEqual(2, r.stdout.count("PRODUCTO_R2_RECIBIDO"))
         self.assertEqual(1, self.correr("bajar", "--flujo", "p80", "--carpeta", "competicion", "--minimo", "3", "--destino", str(self.tmp / "m2")).returncode)
+
+    def test_un_reintento_encuentra_lo_que_subio_el_intento_anterior(self):
+        # «Re-run failed jobs»: el job que recibe corre en el intento 2 y lo subido en el 1 sigue valiendo (con el intento en la clave, no)
+        e1, e2 = dict(self.env, GITHUB_RUN_ATTEMPT="1"), dict(self.env, GITHUB_RUN_ATTEMPT="2")
+        self.assertEqual(0, self.correr("subir", "--flujo", "p50", "--nombre", "plan", ".oculta", env=e1).returncode)
+        r = self.correr("bajar", "--flujo", "p50", "--nombre", "plan", "--destino", str(self.tmp / "p"), env=e2)
+        self.assertEqual(0, r.returncode, r.stderr)
+        self.assertEqual(0, self.correr("subir", "--flujo", "p80", "--nombre", "competicion/a", "bateria", env=e1).returncode)
+        self.assertEqual(0, self.correr("subir", "--flujo", "p80", "--nombre", "competicion/b", "bateria", env=e2).returncode)
+        r = self.correr("bajar", "--flujo", "p80", "--carpeta", "competicion", "--minimo", "2", "--destino", str(self.tmp / "m"), env=e2)
+        self.assertEqual(0, r.returncode, r.stderr)
+        self.assertEqual(2, r.stdout.count("PRODUCTO_R2_RECIBIDO"))
 
     def test_vacio_segun_modo(self):
         a = ("subir", "--flujo", "p70", "--nombre", "nada", "no_existe.json")
@@ -213,7 +237,7 @@ class ProductoCiR2(unittest.TestCase):
         (self.origen / "bateria" / "entradas" / "nac42" / "ENTRADAS.json").write_text("{}", encoding="utf-8")
         ok = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=self.origen, env=dict(self.env, T="nac42"), capture_output=True, text=True)
         self.assertEqual(0, ok.returncode, ok.stderr)
-        self.assertIn("clave=ci-productos/p80/123-1/competicion/nac42.tar.gz", ok.stdout)
+        self.assertIn("clave=ci-productos/p80/123/competicion/nac42.tar.gz", ok.stdout)
         self.assertIn("ficheros=2", ok.stdout)  # RESULTADO.json y ENTRADAS.json
         sin = {k: v for k, v in self.env.items() if k != "AWS_ACCESS_KEY_ID"} | {"T": "nac42", "AWS_ACCESS_KEY_ID": ""}
         mal = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=self.origen, env=sin, capture_output=True, text=True)
