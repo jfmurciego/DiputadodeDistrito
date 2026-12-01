@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.740
+Versión: 1.0.741
 Fecha: 2026-12-01
-Alcance: T-603 — Plan 1.0.91: workflows sin esperar a la regeneración y frente de la web
+Alcance: T-596 — PAUT Automáticos: P90, fusión automática y revisor de PR en un solo workflow (PR 1 de 2)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-1-0-91.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.739_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t596-paut-automaticos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.740_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.739_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.741 · [2026-12-01 — T-596 — PAUT Automáticos: P90, fusión automática y revisor de PR en un solo workflow (PR 1 de 2)](registro/2026-12-01_t596-paut-automaticos.md)
 - 1.0.740 · [2026-12-01 — T-603 — Plan 1.0.91: workflows sin esperar a la regeneración y frente de la web](registro/2026-12-01_planificador-plan-1-0-91.md)
 - 1.0.739 · [2026-12-01 — T-602 — «Busca tu distrito»: licencia, verdad externa y pregunta al propietario](registro/2026-12-01_claude-t-602-busca-distrito-decision.md)
 - 1.0.738 · [2026-12-01 — T-601 — Lista de corte a Cloudflare al día y ficha de preparación (D-241)](registro/2026-12-01_claude-operador-corte.md)
