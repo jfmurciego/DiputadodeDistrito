@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.98
+Versión: 1.0.99
 Fecha: 2026-12-01
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-252 (huecos de T-591a-3c a T-591b); T-622 hecha; T-623, T-624
-Anterior: legacy/docs/PLAN_v1.0.97_20261201.md
+Cambios/motivo: T-624 hecha; filas T-625 a T-627 (bytes de la fuente en P20, par en la cadena)
+Anterior: legacy/docs/PLAN_v1.0.98_20261201.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -695,7 +695,10 @@ Fase 4 — producto (en el privado):
 | T-621 | Portada: la frase pisa el mapa en escritorio (~1325 px). El texto termina antes del mapa a todo ancho; test Playwright de cajas que no se cruzan en 390, 1024, 1100, 1280, 1325, 1366, 1440, 1600 y 1920, con capturas; P40 solo sitio en cuanto se fusione. Prioridad 0 de la web (sonnet) | EN CURSO |
 | T-622 | Actualización del plan 1.0.97 (D-251) | HECHA (#1165) |
 | T-623 | El job web de pruebas ejecuta los tests Playwright del visor (solape de la portada, «Busca tu distrito») con el Chromium del runner; RUTAS_WEB los incluye. Criterio: el log de la PR muestra que se ejecutan, y revertir el CSS de T-621 hace fallar el de solape. Turno exclusivo en el workflow de pruebas (sonnet) | LISTA (tras #1169) |
-| T-624 | Actualización del plan (D-252) | REVISIÓN (esta PR) |
+| T-624 | Actualización del plan (D-252) | HECHA (#1170) |
+| T-625 | P20 compara el sha256 de los bytes del paquete descargado con `source_package_artifact_sha256` y sale con 52 si difiere, también en la vía CHECKPOINT_RUN_ID (cubre lo que hacía `consumir_par_fuentes_legislatura` en la 00, D-251). Criterio: paquete alterado → 52 (normal y con checkpoint); correcto → pasa; plan en seco de nac43 sin cambios. La PR 3/3 de T-591a-3c espera a esta y a T-591b (opus) | LISTA |
+| T-626 | Con el electoral activo, si el job `par` de la cadena falla (60-67), ese territorio no sigue a puerta_03 ni a P30; el mapa queda sano y lo electoral pendiente (D-252 c). Criterio: test con par en 61 y con par en 0; plan en seco de nac43. Tras T-591b (sonnet) | LISTA |
+| T-627 | Actualización del plan (T-625, T-626) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
