@@ -137,5 +137,48 @@ class CierreConservaP00Tests(CierreConservaTests):
             t.test_depende_de_generar_y_de_la_puerta_certificada()
 
 
+
+class ConservarEnUnRunDeCampana(unittest.TestCase):
+    """T-628: en P00 Campaña la matriz comparte run; con más de 100 artefactos, `conservar` los busca por nombre."""
+
+    def _conservar(self, muchos: int):
+        import hashlib
+        from herramientas import almacen_m06_r2 as am
+        zips = {11: b"estado", 12: b"auditoria"}
+        nombres = {11: "ddd-state-9-M06-campaign-9-1--01--nac43", 12: "ddd-audit-9-campaign-9-1--01--nac43"}
+        propios = [{"id": i, "name": n, "expired": False, "digest": "sha256:" + hashlib.sha256(zips[i]).hexdigest()}
+                   for i, n in nombres.items()]
+        ajenos = [{"id": 1000 + i, "name": f"ddd-state-9-M06-campaign-9-1--01--otro{i}", "expired": False, "digest": "x"}
+                  for i in range(muchos)]
+        todos = ajenos + propios
+
+        def api(path):  # como la API: sin `name`, solo la primera página de 100
+            from urllib.parse import parse_qs, urlparse
+            q = parse_qs(urlparse(path).query)
+            if "name" in q:
+                return {"artifacts": [a for a in todos if a["name"] == q["name"][0]]}
+            return {"artifacts": todos[:100]}
+
+        subidos = {}
+        with tempfile.TemporaryDirectory() as td:
+            man, fallos = am.conservar("o/r", 9, nombres[11], nombres[12], Path(td), api=api,
+                                       download=lambda p, t, r: t.write_bytes(zips[int(p.split("/")[-2])]),
+                                       r2_sha=lambda k: subidos.get(k), r2_subir=lambda k, f, sha, **kw: subidos.__setitem__(k, sha),
+                                       territorio="nac43", edicion="2025", commit="c")
+        return man, fallos
+
+    def test_con_150_artefactos_en_el_run_encuentra_los_suyos(self):
+        man, fallos = self._conservar(150)
+        self.assertEqual(0, fallos)
+        self.assertEqual("nac43", man["territorio"])
+
+    def test_control_negativo_buscando_en_la_primera_pagina_no_los_encontraria(self):
+        from herramientas import almacen_m06_r2 as am
+        import inspect
+        fuente = inspect.getsource(am.conservar)
+        self.assertIn("artifacts?name={quote(nombre)}", fuente)
+        self.assertNotIn('artifacts?per_page=100") or {}).get("artifacts")', fuente)
+
+
 if __name__ == "__main__":
     unittest.main()
