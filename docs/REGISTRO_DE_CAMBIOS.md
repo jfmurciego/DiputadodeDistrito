@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.779
+Versión: 1.0.780
 Fecha: 2026-12-01
-Alcance: T-591a-3c — Huecos de la 00 y funciones sin uso, con gemelo o motivo (PR 2 de 3)
+Alcance: T-628 — La cadena de P00 Campaña conserva en R2 el producto territorial
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_t591a-3c-2-huecos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.778_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-01_t628-cadena-conserva.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.779_registro_20261201.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.778_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.780 · [2026-12-01 — T-628 — La cadena de P00 Campaña conserva en R2 el producto territorial](registro/2026-12-01_t628-cadena-conserva.md)
 - 1.0.779 · [2026-12-01 — T-591a-3c — Huecos de la 00 y funciones sin uso, con gemelo o motivo (PR 2 de 3)](registro/2026-12-01_t591a-3c-2-huecos.md)
 - 1.0.778 · [2026-12-01 — T-625 — P20 verifica los bytes del paquete de fuentes contra su digest](registro/2026-12-01_t625-p20-verifica-paquete.md)
 - 1.0.777 · [2026-12-01 — T-626 — Con el par fallido, el territorio no sigue a la puerta 03 ni a P30](registro/2026-12-01_t626-par-falla-cadena.md)
