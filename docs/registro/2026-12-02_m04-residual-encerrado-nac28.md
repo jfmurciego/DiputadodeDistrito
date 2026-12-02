@@ -16,7 +16,10 @@
 - **Modo de la 00/P00.** Cambia M04: «Desde el principio».
 - **D-261 (en curso, sin cerrar).** `m04_seed_engine_v7410.py` 7.4.19 admite una lista de restos (`<prov>:<mun>:R` y
   `<prov>:<mun>:2:R`). La fachada, con `validation.large_capital_min_full_districts` (N) y una unidad abierta
-  infactible, convierte en segundo resto el núcleo que más linda con ella. Madrid local con N=10: Pozuelo + segundo
+  infactible, convierte en segundo resto el núcleo que más linda con ella. Madrid local (N=20, D-261/D-263, solo Madrid): Pozuelo + segundo
   resto = 138.202 (cabe), pero M05 deja 4 distritos fuera: Tres Cantos 54.506, Majadahonda 73.662, sierra 74.332 y
   sur 219.243. Sin demostrar si es infactible o falta de búsqueda. Faltan validadores R012 (M05, validar_ejecucion,
   verificador independiente, certificador, motor2) con el umbral.
+- **Estudio D-261 (2 h, local).** CP-SAT sobre la zona abierta con dos restos (180 unidades en 25 distritos, 426
+  aristas, conexidad por flujo, suelo y techo): UNKNOWN a los 7.000 s. Deslinde (canónico + 5 cadenas GerryChain):
+  el canónico es inválido (4 distritos duros) y las cadenas no arrancan (BASELINE_INVALID, rc 42). Sin decidir.
