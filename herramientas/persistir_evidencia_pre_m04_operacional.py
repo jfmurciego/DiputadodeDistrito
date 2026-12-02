@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
 # HERRAMIENTA: persistencia concurrente de la evaluación pre-M04
-# VERSIÓN: 1.0.1
-# FECHA: 2026-12-01
+# VERSIÓN: 1.0.2
+# FECHA: 2026-12-02
+# CAMBIOS 1.0.2 (T-690): el checkout inicial vale si es el source_commit o el único commit del «Registro en ensayo» de
+#   una campaña encima de él (herramientas/checkout_inmovil.py, T-634: asunto del ensayo y solo rutas de registro).
+#   Cualquier otro HEAD sigue saliendo con PRE_M04_SOURCE_CHECKOUT_MISMATCH.
+# MOTIVO 1.0.2: run 46930295861 (nac08): en campaña HEAD es el commit local del ensayo, nunca SOURCE_REF.
+# ANTERIOR: legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.1_20261202.py
 # CAMBIOS 1.0.1 (T-612): la comprobación de registro durable ya no exige el `status` del catálogo territorial maestro
 #   (la preparación dejó de escribirlo: es dato de referencia); bastan catálogo de preparación, contrato y evidencia.
 # MOTIVO: run 46637207433 (nac43), CAPTURA_RUTA_NO_ROBOT sobre el maestro (D-147).
-# ANTERIOR: legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.0_20261201.py (sin cabecera: 1.0.0 por convenio)
+# ANTERIOR (1.0.0): legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.0_20261201.py (sin cabecera: 1.0.0 por convenio)
 from __future__ import annotations
 
 import argparse
@@ -321,6 +326,13 @@ def _write_result(
     )
 
 
+def _campaign_rehearsal_over(root: Path, source_commit: str) -> bool:
+    """HEAD es el único commit del ensayo de campaña sobre `source_commit` (T-690, criterio de T-634)."""
+    from herramientas.checkout_inmovil import commit_de_codigo
+
+    return commit_de_codigo(root, source_commit) == source_commit
+
+
 def persist_pre_m04_evidence(
     *,
     root_dir: Path,
@@ -357,7 +369,7 @@ def persist_pre_m04_evidence(
         stderr=subprocess.PIPE,
         check=True,
     ).stdout.strip().lower()
-    if initial_head != source_commit:
+    if initial_head != source_commit and not _campaign_rehearsal_over(root, source_commit):
         raise ValueError(
             "PRE_M04_SOURCE_CHECKOUT_MISMATCH: el checkout del escritor "
             f"({initial_head}) no coincide con el source_commit del run "

@@ -1,7 +1,14 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.10
+# VERSIÓN: 1.0.11
+# CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
+#   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
+#   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
+#   PENDING. Sin campaña (checkout = promotion_sha) devuelve HEAD, como antes. En campaña, un HEAD que no sea GITHUB_SHA
+#   ni su único commit de ensayo sale con 58 (fallo cerrado; el paso recibe CAMPANA).
+# MOTIVO 1.0.11: run 46930295861 (nac08): la identidad del código en la ruta de campaña es SOURCE_REF (= github.sha de la P00).
+# ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
 #   PENDING sale skipped por cascada y el 56 tapaba la causa. Ahora el 56 solo aplica con el registro en success; si
