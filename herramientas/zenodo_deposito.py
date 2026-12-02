@@ -3,17 +3,19 @@
 """Depósito de mapas de Deslinde en Zenodo por la API REST (T-388, D-146): solo mapas, sin código.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
 NOMBRE DE VERSIÓN: Depósito de mapas en Zenodo
-FECHA: 2026-11-30
+FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.2.1 (T-590): el error ZENODO_CONCEPTO_NUEVO_NO_PERMITIDO ya no manda «marcar concepto_nuevo en el botón» (la casilla salió del formulario de P50): dice que el Operador consulte. Lógica idéntica.
+CAMBIOS: 1.2.2 (T-678): solo el comentario de CONCEPTO_REAL (la serie vigente es 10.5281/zenodo.24448721). Lógica idéntica.
+  1.2.1 (T-590): el error ZENODO_CONCEPTO_NUEVO_NO_PERMITIDO ya no manda «marcar concepto_nuevo en el botón» (la casilla salió del formulario de P50): dice que el Operador consulte. Lógica idéntica.
   1.2.0 (T-434): `preparar --lote D --version V --salida S` elige SOLO los paquetes de los territorios del MAPAS.json
   del lote (excluye cualquier otro `ddd-*`, p. ej. el código de `paquetes/deslinde` que la 1.1.0 del workflow metió en la
   Release mapas-v1.0.0), comprueba su sha256 contra el SHA256SUMS de la Release, escribe un SHA256SUMS solo con ellos y
   el LINAJE.json unido, cruzando territorio, versión y sha256 del M06 con el MAPAS.json.
 CAMBIOS 1.1.0: concepto nuevo solo si Zenodo rechaza EXACTAMENTE el cambio de tipo (campo upload_type) y solo con `--permitir-concepto-nuevo`; el resto de 400/422 falla cerrado con el borrador documentado; idempotencia por versión Y título; tiempo de espera ajustable. 1.0.0: fichero nuevo (T-388).
-ANTERIOR: legacy/herramientas/zenodo_deposito_v1.2.0_20261120.py
+ANTERIOR: legacy/herramientas/zenodo_deposito_v1.2.1_20261130.py
+ANTERIOR (1.2.0): legacy/herramientas/zenodo_deposito_v1.2.0_20261120.py
 ANTERIOR (1.1.0): legacy/herramientas/zenodo_deposito_v1.1.0_20261120.py
 QUÉ HACE: `preparar --lote D --version V --salida S`: del lote de una Release (paquetes, SHA256SUMS, MAPAS.json) deja en S
   solo los paquetes de los territorios de MAPAS.json, con su SHA256SUMS y LINAJE.json; fallo cerrado si falta o no cuadra algo.
@@ -44,7 +46,7 @@ import urllib.request
 from pathlib import Path
 
 BASES = {"prueba": "https://sandbox.zenodo.org", "Zenodo": "https://zenodo.org"}
-CONCEPTO_REAL = "24093968"  # registro de la serie de mapas en Zenodo (DOI de concepto 10.5281/zenodo.24093967)
+CONCEPTO_REAL = "24093968"  # registro de la serie de mapas en Zenodo (registro de Huesca de la serie antigua 24093967; la serie vigente es 10.5281/zenodo.24448721)
 CREADOR = {"name": "Murciego, Jesus", "affiliation": "Independent researcher", "orcid": "0009-0002-4434-959X"}
 VISOR = "https://jfmurciego.github.io/DiputadodeDistrito/"
 REQUERIDOS = ("SHA256SUMS", "LINAJE.json", "LICENCIA_CC-BY-4.0.txt", "NOTA_FUENTES.md")

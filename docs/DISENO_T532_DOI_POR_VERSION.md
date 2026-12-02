@@ -1,11 +1,12 @@
 # T-532 · DOI por versión publicada (diseño; sin código ni lanzamientos)
 
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: propuesta para el propietario (T-661, D-262) · ANTERIOR: ninguna
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: propuesta para el propietario (T-661, D-262) · ANTERIOR: legacy/docs/DISENO_T532_DOI_POR_VERSION_v1.0.0_20261202.md
+CAMBIOS 1.0.1 (T-678): el DOI de la serie es 10.5281/zenodo.24448721 (CITATION.cff, README); 24093967 era la serie antigua de Huesca. El sandbox reparte DOI 10.5072/…, no 10.5281/….
 Criterio de origen: D-217, bloque 3; informe de T-509, apartado 4. No cambia P40, P50 ni Zenodo: solo describe.
 
 ## Qué es
 Que cada versión publicada de los mapas pueda citarse con un DOI propio e inmutable (hoy solo existe el DOI de la serie,
-`10.5281/zenodo.24093967`, que resuelve a la última), y que las fuentes en que se apoya (INE, Interior) queden fijadas con su sha256.
+`10.5281/zenodo.24448721`, que resuelve a la última), y que las fuentes en que se apoya (INE, Interior) queden fijadas con su sha256.
 Sirve para que un estudio cite «la versión que usé» y se pueda comprobar que no ha cambiado.
 
 ## Qué hay hoy

@@ -40,6 +40,7 @@ INVENTARIO = {
     ("p40-publicacion.yml", "preparar"), ("p40-publicacion.yml", "publicar"),
     *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar")),
     *(("p90-automatico.yml", j) for j in ("catalogo", "resultados", "numeracion", "metricas")),
+    ("p50-publicacion-academica.yml", "registrar_doi"),  # T-678: solo sandbox; añade la fila del DOI de la versión al registro
     ("p00-campana.yml", "cierre_main"),  # T-379 3b: el cierre escribe en main con la app (un solo commit)
 }
 # Entornos con los secretos que no son `registro` (D-162). Cada uno: (fichero, job) -> entorno exacto.
@@ -153,7 +154,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 22)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura
+        self.assertEqual(len(INVENTARIO), 23)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
