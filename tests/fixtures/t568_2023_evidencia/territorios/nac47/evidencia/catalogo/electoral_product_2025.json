@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac47",
+  "territory_name": "Congreso Valladolid",
+  "edition": "2025",
+  "run_id": 43797487792,
+  "artifact_name": "ddd-state-43797487792-M08",
+  "artifact_sha256": "327161a2186740b6e3713de24735239b850eeb27a3bbf5ad20b7688dfd7d8546",
+  "source_commit": "da7702d47e48c2598261894ccea3ead7535bcb5e",
+  "stage": "M08"
+}

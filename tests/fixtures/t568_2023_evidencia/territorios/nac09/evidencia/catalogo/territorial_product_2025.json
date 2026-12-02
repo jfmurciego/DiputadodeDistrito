@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac09",
+  "territory_name": "Congreso Burgos",
+  "edition": "2025",
+  "run_id": 43758000236,
+  "artifact_name": "ddd-state-43758000236-M06",
+  "artifact_sha256": "a7b76d92a91e56409675a548c69079eba9b5870de422fe5495a2a21b3b8ab566",
+  "source_commit": "7dcc6dde4d29461ee7b5053cab369817b4b8e0a0",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac09/evidencia/generaciones_m06/43758000236.json"
+}

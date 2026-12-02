@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac12",
+  "territory_name": "Congreso Castellón",
+  "edition": "2025",
+  "run_id": 43769013184,
+  "artifact_name": "ddd-state-43769013184-M08",
+  "artifact_sha256": "16161daab6208dfabe627f4b48eceef8903ba4e0809d1b777b1a800cbdbf27d1",
+  "source_commit": "29a909ec79edd72c5c1d229eef80221ad66b6b49",
+  "stage": "M08"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut14",
+  "territory_name": "Región de Murcia",
+  "edition": "2025",
+  "run_id": 43747068843,
+  "artifact_name": "ddd-state-43747068843-M06",
+  "artifact_sha256": "7d52f2b58f0fa3ff0fd5435649672670543110b04ae09e29bf0d89e9491478de",
+  "source_commit": "ff469e339d797e2f634795bd870d476d57fd6fba",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/aut14/evidencia/generaciones_m06/43747068843.json"
+}

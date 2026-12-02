@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut08",
+  "territory_name": "Castilla-La Mancha",
+  "edition": "2025",
+  "run_id": 43745006294,
+  "artifact_name": "ddd-state-43745006294-M08",
+  "artifact_sha256": "33be5fce7fe62c7153c0f2819feb3f17a429f7f7fe86e5ba58666f7679e82bdf",
+  "source_commit": "15ed17d44d9eab665dd4e37f8bb83f4cac4757f0",
+  "stage": "M08"
+}

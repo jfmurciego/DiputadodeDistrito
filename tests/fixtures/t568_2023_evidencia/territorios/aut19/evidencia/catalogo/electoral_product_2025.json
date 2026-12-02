@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut19",
+  "territory_name": "Melilla",
+  "edition": "2025",
+  "run_id": 43755885850,
+  "artifact_name": "ddd-state-43755885850-M08",
+  "artifact_sha256": "3e391b66cd9cf955c22c509271edf865fc6521093bd8088a6b1a98cba09d84f3",
+  "source_commit": "cbccb52a05c3272332ffad5bc2b2761c65a2bb8e",
+  "stage": "M08"
+}

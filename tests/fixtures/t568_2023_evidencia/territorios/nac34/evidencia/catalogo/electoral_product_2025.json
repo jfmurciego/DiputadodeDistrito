@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac34",
+  "territory_name": "Congreso Palencia",
+  "edition": "2025",
+  "run_id": 43789454074,
+  "artifact_name": "ddd-state-43789454074-M08",
+  "artifact_sha256": "df0bb8b49e283061a92b0425180e3b8a299d67eefa57978703d608c0d1d6f60e",
+  "source_commit": "9338a37743328580dd1d8d4022cd7cb495869daa",
+  "stage": "M08"
+}

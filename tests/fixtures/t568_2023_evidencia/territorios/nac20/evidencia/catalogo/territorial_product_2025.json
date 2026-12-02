@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac20",
+  "territory_name": "Congreso Guipúzcoa",
+  "edition": "2025",
+  "run_id": 43764679394,
+  "artifact_name": "ddd-state-43764679394-M06",
+  "artifact_sha256": "d73f40761eb80f03c265fa707ea967ad564890b07a7c922c03fae7700e2d88dc",
+  "source_commit": "2f801199ff60ec796306ce34326cc8cf86146591",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac20/evidencia/generaciones_m06/43764679394.json"
+}

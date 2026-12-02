@@ -1,11 +1,17 @@
 """T-568 (D-225 opción A): la vigente del Congreso pasa a 2026-11-29 sin abortar ni dar SOURCE_GAP.
 
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02
+CAMBIOS 1.2.0 (T-637): `raiz_2023` superpone en `territorios/` las 222 evidencias de catálogo que cita el catálogo de 2023
+  congelado y lo que el cierre de una campaña puede reescribir (RUTAS_ROBOT): los 52 `nacNN_2025.yaml` y sus
+  `fuentes_oficiales.yaml` (tests/fixtures/t568_2023_evidencia, copias de main antes del cierre de nac43, 592d78b3^). Antes enlazaba la
+  evidencia viva: el cierre de cada campaña la reescribe (nac43, P00 46776024414) y el catálogo de 2023 dejaba de validar
+  («evaluación pre-generación contradice preparation_evidence…»). `RaizCongelada` lo comprueba.
 CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas`); las pruebas de la transición parten
   del estado de 2023 congelado en tests/fixtures/t568_2023 (copias de main antes de T-586).
   T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023); se restituye
   la aserción `run_generate=False` (reutiliza el M06 vigente) sobre ese catálogo.
-ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
+ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.1.0_20261202.py
+ANTERIOR (1.1.0): legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
 Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
 """
@@ -44,14 +50,31 @@ def raiz_temporal(td: Path) -> Path:
 
 
 FIX_2023 = ROOT / "tests/fixtures/t568_2023"
+FIX_2023_EVIDENCIA = ROOT / "tests/fixtures/t568_2023_evidencia"
+
+
+def _superponer(src: Path, dst: Path, fijo: Path) -> None:
+    """`dst` enlaza cada entrada de `src`, salvo las que hay en `fijo`, que se copian (y se bajan por directorios)."""
+    dst.mkdir(parents=True, exist_ok=True)
+    for p in src.iterdir():
+        f = fijo / p.name
+        if f.is_dir() and p.is_dir():
+            _superponer(p, dst / p.name, f)
+        elif f.is_file():
+            shutil.copyfile(f, dst / p.name)
+        else:
+            os.symlink(p, dst / p.name)
 
 
 def raiz_2023(td: Path) -> Path:
-    """Raíz temporal con registro, preparación y vigente de 2023 (estado previo a la transición)."""
+    """Raíz temporal con registro, preparación y vigente de 2023 (estado previo a la transición), y la evidencia de
+    catálogo que ese registro cita, congelada (el cierre de una campaña reescribe la viva)."""
     r = raiz_temporal(td)
     for p in FIX_2023.iterdir():
         (r / "configuracion" / p.name).unlink()
         shutil.copyfile(p, r / "configuracion" / p.name)
+    (r / "territorios").unlink()
+    _superponer(ROOT / "territorios", r / "territorios", FIX_2023_EVIDENCIA / "territorios")
     return r
 
 
@@ -84,6 +107,34 @@ def valores(o, clave: str) -> list:
     if isinstance(o, list):
         return [x for e in o for x in valores(e, clave)]
     return []
+
+
+class RaizCongelada(unittest.TestCase):
+    """T-637: la raíz de 2023 no depende de lo que el cierre de una campaña escriba en `territorios/`."""
+
+    def test_el_catalogo_de_2023_valida_con_su_evidencia_congelada(self):
+        with tempfile.TemporaryDirectory() as td:
+            r = raiz_2023(Path(td))
+            p = subprocess.run([sys.executable, str(ROOT / "herramientas/catalogo_preparacion.py"), "--root-dir", str(r),
+                                "validate"], capture_output=True, text=True, cwd=r)
+            self.assertEqual(p.returncode, 0, p.stderr[-800:])
+            cat = yaml.safe_load((r / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            citadas = {v for t in cat["territories"] for st in (t.get("editions") or {}).values()
+                       for v in ((st or {}).get("evidence") or {}).values() if v and "/evidencia/catalogo/" in v}
+            self.assertEqual(len(citadas), 222)
+            for rel in citadas:  # ninguna es un enlace a la evidencia viva
+                self.assertFalse((r / rel).is_symlink(), rel)
+                self.assertEqual((r / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes(), rel)
+
+    def test_un_cierre_simulado_en_la_evidencia_viva_no_la_cambia(self):
+        with tempfile.TemporaryDirectory() as td:
+            vivo = Path(td) / "vivo"
+            rel = "territorios/nac08/evidencia/catalogo/generation_preflight_2025.json"
+            (vivo / Path(rel).parent).mkdir(parents=True)
+            (vivo / rel).write_text('{"source": {"artifact_sha256": "cierre"}}', encoding="utf-8")
+            dst = Path(td) / "r"
+            _superponer(vivo / "territorios", dst / "territorios", FIX_2023_EVIDENCIA / "territorios")
+            self.assertEqual((dst / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes())
 
 
 class Generador(unittest.TestCase):

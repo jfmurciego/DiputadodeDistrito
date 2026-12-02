@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut05",
+  "territory_name": "Canarias",
+  "edition": "2025",
+  "run_id": 43733630946,
+  "artifact_name": "ddd-state-43733630946-M08",
+  "artifact_sha256": "095276a785c19d4c3a590eb8f8e3a52e9ba06288f9de7dd96fa6e9c0486c94ba",
+  "source_commit": "339b03b05dcbc3a87a617ad956a8b9e12103f9f4",
+  "stage": "M08"
+}

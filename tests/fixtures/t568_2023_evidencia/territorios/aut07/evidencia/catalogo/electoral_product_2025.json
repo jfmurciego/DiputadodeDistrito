@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut07",
+  "territory_name": "Castilla y León",
+  "edition": "2025",
+  "run_id": 43744356991,
+  "artifact_name": "ddd-state-43744356991-M08",
+  "artifact_sha256": "035ab8e83db900fec513c0a8231a4c7c83c37234494eaea803638035e7ff9e5b",
+  "source_commit": "aaaea2084dfcb3d18a655fffedf443eb9f846a74",
+  "stage": "M08"
+}

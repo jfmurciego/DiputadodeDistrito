@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac17",
+  "territory_name": "Congreso Gerona",
+  "edition": "2025",
+  "run_id": 43784273078,
+  "artifact_name": "ddd-state-43784273078-M08",
+  "artifact_sha256": "65b00d42db16c0d2092e13f164d59a202f659da0840bb3465af98a59990536b5",
+  "source_commit": "c9c413430d4c650d11413af686dd4b5502c453c9",
+  "stage": "M08"
+}

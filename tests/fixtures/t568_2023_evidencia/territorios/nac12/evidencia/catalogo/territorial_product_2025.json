@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac12",
+  "territory_name": "Congreso Castellón",
+  "edition": "2025",
+  "run_id": 43761791985,
+  "artifact_name": "ddd-state-43761791985-M06",
+  "artifact_sha256": "912ce47ce7042279d51a2955ad5df5d18f63df9fc6710da81dd3e0ae8cc1b780",
+  "source_commit": "022dc60cd5968e2a99d3fb91a5ff00964f8790fd",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac12/evidencia/generaciones_m06/43761791985.json"
+}
