@@ -31,3 +31,13 @@ Las huellas de T-521a no salen con ninguno de los tres montajes probados:
 - contrato `_2025` rematerializado con `contrato_m01_desde_paquete.py` y el paquete de la adquisición (nac01: `afef44563fd0958c`/`6c41f69a72578c6d` frente a `c330a20a…`/`d326719f…`).
 
 T-521a se hizo con un paquete sintético que no está guardado y con un contrato `_2025` rematerializado. Con ese montaje fallaban nac25, nac35 y nac47, que con los montajes A y C pasan. La diferencia es del montaje, no del código: con las mismas entradas, `main` y la rama son idénticos.
+
+## Nueva línea base (para la próxima comparación)
+`LINEA_BASE.json` guarda todo lo necesario para repetirla:
+- **Entradas con su huella:**
+  - seccionado nacional `55c9da7e…`, en `inputs/partes`;
+  - 65034 original `91d3ff9a…`, en `inputs/partes`;
+  - 65034 normalizado, guardado en `entradas/` (zip `697ca774…`, CSV `278ccb16…`; el zip sale byte a byte con `normalizar_65034.py`);
+  - sha256 de los 52 contratos `_2026`, que son los mismos en `main@f7249e67` y en la rama.
+- **Código:** `main@f7249e67` y la rama.
+- **Resultado:** las huellas de formación y de optimización de cada provincia en los dos códigos (50 de 52 iguales).

@@ -21,6 +21,11 @@ for r in rd:
     r[i["Secciones"]] = r[i["Secciones"]].strip()[:10]
     w.writerow(r)
     n += 1
-with zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as z:
-    z.writestr("65034.csv", ("﻿" + out.getvalue()).encode("utf-8"))
-print(f"filas {n}, vacías omitidas {vacias}")  # 36554 y 338 con el 65034 de inputs/partes
+import hashlib
+datos = ("\ufeff" + out.getvalue()).encode("utf-8")  # con BOM, como el CSV del INE
+info = zipfile.ZipInfo("65034.csv", date_time=(2025, 1, 1, 0, 0, 0))  # fecha fija: zip reproducible byte a byte
+info.compress_type = zipfile.ZIP_DEFLATED
+with zipfile.ZipFile(sys.argv[2], "w") as z:
+    z.writestr(info, datos)
+print(f"filas {n}, vacías omitidas {vacias}, csv_sha256 {hashlib.sha256(datos).hexdigest()}, "
+      f"zip_sha256 {hashlib.sha256(open(sys.argv[2], 'rb').read()).hexdigest()}")
