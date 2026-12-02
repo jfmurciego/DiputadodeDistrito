@@ -65,3 +65,12 @@ Antes de cualquier formación, M04 valida la geometría M01 y el grafo M03 (con 
 `ENTRADA_POBLACION_FALTA` (sección sin nodo o nodo sin población entera ≥ 0), `ENTRADA_SIN_GEOMETRIA` (nodo sin
 sección o geometría nula o vacía) y `ENTRADA_MUNICIPIO_NO_CONEXO` (un municipio en varios trozos que ningún enlace
 declarado une). Las provincias que hoy pasan no tienen ningún defecto: su salida no cambia.
+
+## Islas en la formación global (Deslinde 1.6, adaptador 1.2.0, T-666b)
+La formación global admite las exenciones por partición (suelo: todos los distritos de la partición; techo: solo con
+un distrito, D-83). Una partición de un distrito es la partición entera, o un certificado aritmético de su clase. El
+informe lleva `componentes` (`paquetes/deslinde/src/deslinde/componentes.py`): componentes físicos (grafo con los enlaces
+declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilton como desempate) frente al declarado, y
+los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
+suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo), el de menor desviación
+máxima. El reparto declarado por el propietario se respeta; el informe dice si coincide.

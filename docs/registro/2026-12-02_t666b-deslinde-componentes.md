@@ -1,0 +1,22 @@
+## 2026-12-02 — T-666b — Deslinde 1.6: componentes físicos, reparto exacto de K e islas en la formación global (PR-2 de la fase 2)
+
+Criterios (D-216). Qué pasa hoy: la formación global no cubre las islas (`FORMACION_GLOBAL_NO_APLICA`). Las exenciones insulares (P11-P20) están escritas a mano por territorio y sin prueba aritmética. El reparto de K por isla es Hamilton o una cifra declarada, sin comprobar que cada isla quepa. Por qué: D-266 punto 2 (aprobado) y D-268 (la clase «entre suelo y techo» la resuelve la escalera, por desviación máxima). Qué recibe el propietario: cada isla con sus distritos posibles; si no caben, su clase con un certificado aritmético; el reparto exacto de K comparado con el declarado; y la formación global también en islas. Qué pasa si no: las islas siguen fuera de la formación global y sus exenciones, sin prueba. Criterio de aceptación: (a) las provincias que hoy pasan dan la misma huella que `main` (LINEA_BASE); (b) islas sintéticas de cada clase, con mapa o con certificado; (c) Baleares y Las Palmas medidas; (d) tabla parche → parte → test para P08-P20 y P31.
+
+Causa: D-266 punto 2.
+Cambio:
+- `paquetes/deslinde/src/deslinde/componentes.py` (nuevo): componentes físicos, intervalo ⌈P/techo⌉-⌊P/suelo⌋, clases («isla menor que un distrito», «isla entre suelo y techo» con peldaño ①, «isla indivisible mayor que el techo» con peldaño ②, «reparto de K imposible») con su certificado, y reparto exacto de K (desviación máxima, suma de desviaciones y Hamilton como desempate) frente al declarado. Deslinde pasa a 1.6.0.
+- `paquetes/deslinde/src/deslinde/formacion.py` 1.1.0: admite las exenciones por partición (techo solo con un distrito, D-83). Una partición de un distrito es la partición entera o el certificado de su clase. En islas, la exención municipal se compara por el código INE. `validar` pasa la partición al núcleo de reglas. Las instancias sin islas no cambian.
+- `ddd_core/m04_formacion_global.py` 1.2.0: `componentes` en el informe y en el certificado, con qué exenciones declaradas quedan probadas, por tipo.
+- `herramientas/huella_checkpoint_motor.py` 1.4.0: `componentes.py` entra en la capa M04.
+- `tests/test_t666_formacion_global.py` 1.1.0: las islas entran.
+- Copias de las versiones anteriores en `legacy/`; `docs/MODULOS/M04_SOLUCION_INICIAL.md`; estudio en `docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md`.
+
+Pruebas:
+- `tests/test_t666b_componentes.py` (14 tests).
+- Baleares, con la formación global forzada en una copia del contrato: reparto exacto 7/1/2, igual al declarado. Las dos exenciones declaradas quedan probadas (Menorca, isla menor; Ibiza y Formentera, ①). PLAN en 20 s, `hard=0`.
+- Las Palmas: reparto exacto 7/1/2 frente al declarado 8/1/1. Para Lanzarote y La Graciosa, la regla de D-268 elige ① (2 distritos exentos de suelo, 0,288) en vez de ② (D-83, 1 distrito exento de techo, 0,424). Con lo declarado, PLAN en 88 s. Con el techo nominal 1,15, PLAN con los dos repartos; con el exacto, `hard=0`.
+- Huellas de las 52 frente a `main`: ver el estudio.
+
+Modo de la 00: cambia la formación, así que va «Desde el principio». Los contratos con `physical_components` van con «Generar desde fuente territorial acreditada».
+
+Riesgos: la formación global solo entra cuando la rápida se para o no repara; en islas, hoy no entra. Quedan pendientes de decisión del propietario: Las Palmas (D-83 frente a ①; P08 y P09) y la medición de aut04 y aut05, que no se puede hacer porque falta el seccionado INE 2023 en la nube.
