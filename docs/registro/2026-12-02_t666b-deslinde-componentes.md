@@ -15,7 +15,7 @@ Pruebas:
 - `tests/test_t666b_componentes.py` (14 tests).
 - Baleares, con la formación global forzada en una copia del contrato: reparto exacto 7/1/2, igual al declarado. Las dos exenciones declaradas quedan probadas (Menorca, isla menor; Ibiza y Formentera, ①). PLAN en 20 s, `hard=0`.
 - Las Palmas: reparto exacto 7/1/2 frente al declarado 8/1/1. Para Lanzarote y La Graciosa, la regla de D-268 elige ① (2 distritos exentos de suelo, 0,288) en vez de ② (D-83, 1 distrito exento de techo, 0,424). Con lo declarado, PLAN en 88 s. Con el techo nominal 1,15, PLAN con los dos repartos; con el exacto, `hard=0`.
-- Huellas de las 52 frente a `main`: ver el estudio.
+- Huellas de las 52 frente a `main` (montaje C, mismo entorno): **52 de 52 iguales**, Madrid y Málaga incluidas.
 
 Modo de la 00: cambia la formación, así que va «Desde el principio». Los contratos con `physical_components` van con «Generar desde fuente territorial acreditada».
 

@@ -55,6 +55,11 @@ Pasar de uno a otro es decisión del propietario (D-83 y P09). Esta PR no cambia
 | P20 Lanzarote y La Graciosa, techo exento (nac35) | b | clase «entre suelo y techo»: ② es una opción | Las Palmas: la regla de D-268 elige ① (0,288 frente a 0,424) | en conflicto con D-83: decide el propietario |
 | P31 huecos cartográficos de Burgos | c | `entradas.enlaces_hueco` + M02 7.5.0 (PR-1) | `HuecoM02`; 56 de 71 territorios medidos | sin activar (T-666c) |
 
+## Igual que `main` en las 52
+Montaje C desde cero, mismo entorno que la PR-1 (`LINEA_BASE.json`, `medicion_t666b`): **52 de 52 iguales** en formación
+y optimización, Madrid y Málaga incluidas (`huellas_rama_pr2.csv`). En las provincias continentales la formación global
+no cambia (sin exenciones por partición, el modelo es el mismo).
+
 ## Tests
 - `tests/test_t666b_componentes.py`: clases, reparto exacto, reparto declarado, K imposible, componentes con enlace
   declarado, archipiélago sintético con plan válido, isla pequeña sin exención (certificado), isla indivisible sobre el
