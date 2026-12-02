@@ -1533,6 +1533,7 @@ territories:
       generation_enabled: false
       evidence:
         territorial_product: territorios/nac22/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac22/evidencia/catalogo/generation_preflight_2025.json
 - territory_id: nac23
   name: Congreso Jaén
   editions:
