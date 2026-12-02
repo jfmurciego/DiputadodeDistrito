@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.808
+Versión: 1.0.809
 Fecha: 2026-12-02
-Alcance: T-541a — Reanudar por clave y huella: diseño y librería (D-262)
+Alcance: T-661 — Worker de página 404, estado de #778/#783 y diseño de T-532
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t541a-reanudacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d86f7c467782a4a25b9138174a0b5e4653aa08f8
+Cambios/motivo: entrada docs/registro/2026-12-02_t661-worker-404-doi.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:244ddc5f2116cffb07df40f0ba01b88db8211b58
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d86f7c467782a4a25b9138174a0b5e4653aa08f8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.809 · [2026-12-02 — T-661 — Worker de página 404, estado de #778/#783 y diseño de T-532](registro/2026-12-02_t661-worker-404-doi.md)
 - 1.0.808 · [2026-12-02 — T-541a — Reanudar por clave y huella: diseño y librería (D-262)](registro/2026-12-02_t541a-reanudacion.md)
 - 1.0.807 · [2026-12-02 — T-668 — Plan: D-264 y D-265 (formación global, sin parches)](registro/2026-12-02_planificador-plan-d265.md)
 - 1.0.806 · [2026-12-02 — T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice](registro/2026-12-02_t664-cartografia-censo2011-r2.md)
