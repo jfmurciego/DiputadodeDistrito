@@ -1,6 +1,6 @@
 <#
 PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS 1.0.0 (regla de determinismo, decidida tras el diagnostico real de CPRO=01 (296 features iguales; solo difiere el timeStamp de primer nivel): dos descargas que difieren SOLO en el VALOR del campo de primer nivel timeStamp (una unica aparicion por fichero, fuera de las features) se dan por iguales si, sustituyendo ese valor por una constante, el resto es identico byte a byte (mismo sha256 de lo restante); se sube y se indexa la PRIMERA descarga tal cual, con su sha256 real, y el MANIFIESTO anota comparacion_excluye = timeStamp; cualquier otra diferencia sigue siendo NO_DETERMINISTA. NO_DETERMINISTA conserva los dos ficheros y escribe un diagnostico corto sin datos personales: numero de features de cada descarga, campos de primer nivel que difieren (sin features) y si las features ordenadas por CUSEC son identicas; -Provincia 01 repite solo esa provincia; el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
+CAMBIOS 1.0.0 (regla de determinismo, decidida tras el diagnostico real de CPRO=01 (296 features iguales; solo difiere el timeStamp de primer nivel) y condicionada por el planificador: se decide sobre el JSON PARSEADO (no sobre el texto, sin regex): dos descargas se dan por iguales si ambas traen la clave de primer nivel timeStamp y, quitada solo esa clave, los objetos parseados son iguales; se sube y se indexa la PRIMERA descarga tal cual, con su sha256 real; el MANIFIESTO anota comparacion_excluye = timeStamp y una huella normalizada INFORMATIVA de PowerShell (sha256_normalizado_ps1_informativa); la huella normalizada canonica la calcula `espejo_ine_ogc.py indexar` con una unica funcion de Python (herramientas/espejo_ine_ogc.py: huella_normalizada) y es la que usan las comparaciones futuras con una descarga viva; cualquier otra diferencia sigue siendo NO_DETERMINISTA. NO_DETERMINISTA conserva los dos ficheros y escribe un diagnostico corto sin datos personales: numero de features de cada descarga, campos de primer nivel que difieren (sin features) y si las features ordenadas por CUSEC son identicas; -Provincia 01 repite solo esa provincia; el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
 cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
 MOTIVO: el INE corta la conexion a los runners y a la nube; el espejo con huella lo lee la adquisicion (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -37,32 +37,26 @@ $URL_PADRON = 'https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv'
 $ASSET_PADRON = 'padron_65034.csv.gz'
 $UA = 'DiputadoDeDistrito/2.1 (+espejo INE)'
 
-$LATIN1 = [Text.Encoding]::GetEncoding(28591)   # ISO-8859-1: 1 byte = 1 caracter, ida y vuelta sin perdidas
-
-function Sha256-Texto([string]$t) {
+function Sha256-Utf8([string]$t) {
     $sha = [Security.Cryptography.SHA256]::Create()
-    (($sha.ComputeHash($LATIN1.GetBytes($t)) | ForEach-Object { $_.ToString('x2') }) -join '')
+    (($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($t)) | ForEach-Object { $_.ToString('x2') }) -join '')
 }
 
-# Regla de determinismo (estricta, sin normalizacion general): dos descargas son iguales si difieren SOLO en el valor del campo de primer nivel timeStamp.
-# Una unica aparicion de "timeStamp" por fichero, y fuera de toda feature (profundidad de llaves 1 y de corchetes 0 en ese punto); sustituido su valor por una constante, el
-# resto debe ser identico byte a byte y con el mismo sha256. Cualquier otra diferencia, $false (NO_DETERMINISTA).
+# Regla de determinismo (estricta, sin normalizacion general, sobre el JSON PARSEADO y sin regex): dos descargas son iguales si ambas traen la clave de primer nivel timeStamp y,
+# quitada SOLO esa clave, los objetos parseados son iguales (se comparan serializados con el mismo serializador). Devuelve Igual y una huella normalizada INFORMATIVA de PowerShell;
+# la huella normalizada canonica la calcula `espejo_ine_ogc.py indexar` (Python) a partir de los assets del release. Cualquier otra diferencia: Igual = $false (NO_DETERMINISTA).
 function Igual-Salvo-TimeStamp([string]$f1, [string]$f2) {
-    $t1 = $LATIN1.GetString([IO.File]::ReadAllBytes($f1)); $t2 = $LATIN1.GetString([IO.File]::ReadAllBytes($f2))
-    $re = '("timeStamp"\s*:\s*")([^"]*)(")'
-    $n = @()
-    foreach ($t in @($t1, $t2)) {
-        if ([regex]::Matches($t, '"timeStamp"').Count -ne 1) { return $false }
-        $m = [regex]::Match($t, $re)
-        if (-not $m.Success) { return $false }
-        $pre = $t.Substring(0, $m.Groups[2].Index)
-        $llaves = ($pre.Length - $pre.Replace('{', '').Length) - ($pre.Length - $pre.Replace('}', '').Length)
-        $corchetes = ($pre.Length - $pre.Replace('[', '').Length) - ($pre.Length - $pre.Replace(']', '').Length)
-        if ($llaves -ne 1 -or $corchetes -ne 0) { return $false }
-        $n += $t.Remove($m.Groups[2].Index, $m.Groups[2].Length).Insert($m.Groups[2].Index, 'TIMESTAMP_NORMALIZADO')
-    }
-    if (-not [string]::Equals($n[0], $n[1], [StringComparison]::Ordinal)) { return $false }
-    return ((Sha256-Texto $n[0]) -eq (Sha256-Texto $n[1]))
+    Add-Type -AssemblyName System.Web.Extensions
+    $js = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+    $js.MaxJsonLength = [int]::MaxValue; $js.RecursionLimit = 1000
+    $d1 = $js.DeserializeObject([IO.File]::ReadAllText($f1, [Text.Encoding]::UTF8))
+    $d2 = $js.DeserializeObject([IO.File]::ReadAllText($f2, [Text.Encoding]::UTF8))
+    if (-not ($d1 -is [System.Collections.IDictionary] -and $d2 -is [System.Collections.IDictionary])) { return [pscustomobject]@{ Igual = $false; Huella = '' } }
+    if (-not ($d1.ContainsKey('timeStamp') -and $d2.ContainsKey('timeStamp'))) { return [pscustomobject]@{ Igual = $false; Huella = '' } }
+    [void]$d1.Remove('timeStamp'); [void]$d2.Remove('timeStamp')
+    $s1 = $js.Serialize($d1); $s2 = $js.Serialize($d2)
+    if (-not [string]::Equals($s1, $s2, [StringComparison]::Ordinal)) { return [pscustomobject]@{ Igual = $false; Huella = '' } }
+    return [pscustomobject]@{ Igual = $true; Huella = (Sha256-Utf8 $s1) }
 }
 
 function Url-De([string]$cpro) {
@@ -307,16 +301,18 @@ try {
         if ($existentes.ContainsKey($asset)) {
             $d = Del-Release $asset
             Write-Host "${cpro} ya estaba en el release"
-            $sha = $d.Sha; $bytes = $d.Bytes; $excluyeTs = $false
+            $sha = $d.Sha; $bytes = $d.Bytes; $excluyeTs = $false; $huellaPs1 = ''
         } else {
             if (-not (Bajar-Url $url $f 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE" }
             if (-not (Bajar-Url $url "${f}.2" 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE (2.a vez)" }
             $a1 = Sha256Hex $f; $a2 = Sha256Hex "${f}.2"
-            $excluyeTs = $false
-            if ($a1 -ne $a2 -and (Igual-Salvo-TimeStamp $f "${f}.2")) {
-                # difieren SOLO en el valor de timeStamp: se usa la primera descarga tal cual, con su sha256 real
-                $excluyeTs = $true
-                Write-Host "  ${cpro}: las dos descargas difieren SOLO en el valor de timeStamp (comprobado byte a byte); se usa la primera tal cual"
+            $excluyeTs = $false; $huellaPs1 = ''
+            $cmp = $null
+            if ($a1 -ne $a2) { $cmp = Igual-Salvo-TimeStamp $f "${f}.2" }
+            if ($a1 -ne $a2 -and $cmp.Igual) {
+                # los objetos parseados solo difieren en la clave de primer nivel timeStamp: se usa la primera descarga tal cual, con su sha256 real
+                $excluyeTs = $true; $huellaPs1 = $cmp.Huella
+                Write-Host "  ${cpro}: las dos descargas difieren SOLO en la clave de primer nivel timeStamp (JSON parseado); se usa la primera tal cual"
             } elseif ($a1 -ne $a2) {
                 # se CONSERVAN los dos ficheros y se explica en que difieren (sin features completas ni datos personales)
                 Diagnostico-NoDeterminista $f "${f}.2" $cpro $a1 $a2 $nuevo
@@ -331,7 +327,7 @@ try {
             Write-Host "${cpro} $sha"
         }
         $pieza = [ordered]@{ cpro = $cpro; asset = $asset; url = $url; sha256 = $sha; bytes = [long]$bytes }
-        if ($excluyeTs) { $pieza['comparacion_excluye'] = 'timeStamp' }
+        if ($excluyeTs) { $pieza['comparacion_excluye'] = 'timeStamp'; $pieza['sha256_normalizado_ps1_informativa'] = $huellaPs1 }
         [void]$piezas.Add($pieza)
     }
 
@@ -365,7 +361,7 @@ try {
     }
 
     # ---- MANIFIESTO
-    $manifiesto = [ordered]@{ edicion = 2025; regla_determinismo = 'sha256 igual en dos descargas, o difieren SOLO en el valor del campo de primer nivel timeStamp (resto identico byte a byte); se sube la primera descarga tal cual'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
+    $manifiesto = [ordered]@{ edicion = 2025; regla_determinismo = 'sha256 igual en dos descargas, o los objetos JSON parseados difieren SOLO en la clave de primer nivel timeStamp; se sube la primera descarga tal cual; la huella normalizada canonica la calcula espejo_ine_ogc.py indexar'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
     $json = $manifiesto | ConvertTo-Json -Depth 5
     $fm = Join-Path $nuevo 'MANIFIESTO.json'
     [IO.File]::WriteAllText($fm, $json + "`n", (New-Object Text.UTF8Encoding($false)))
