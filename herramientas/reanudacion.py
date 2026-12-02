@@ -18,7 +18,9 @@ DISEÑO:
   - Huella del contrato: identidad del índice del fichero `territorios/<t>/config/<t>_<edición>.yaml`.
   - Huella de la etapa Mxx (encadenada): identidad del índice de su código (`modulos/0x_*.py` y su cierre de imports
     `ddd_core`, como `huella_checkpoint_m05.engine_files`, más lo que se carga de forma dinámica: `ddd_core/m04_*.py` y
-    `configuracion/m04_engine.json` en M04, `ddd_core/m05_gerrychain_*.py` en M05) más líneas virtuales: `@contrato`
+    `configuracion/m04_engine.json` en M04, `ddd_core/m05_gerrychain_*.py` en M05; con motor2, en M05 también `@motor2`:
+    la huella de producción `ddd_motor2.produccion.huella_motor(territorio=…)`, que cubre ddd_motor2, Deslinde, los datos
+    de naturalidad, `datos/composicion/*.csv` y el mapa vigente publicado del territorio) más líneas virtuales: `@contrato`
     (huella del contrato), `@previa` (huella de la etapa anterior; vacía en M01), `@parametros` (sha256 del JSON canónico
     de los parámetros de ejecución de esa etapa, completos: esquema cerrado PARAMETROS con los que pasa P20 al motor
     —algoritmo, motor, punto de entrada de GerryChain, hashes únicos—; el omitido toma su valor por defecto declarado, el
@@ -68,7 +70,7 @@ OBLIGATORIO = object()
 # u OBLIGATORIO. Un parámetro nuevo que cambie el resultado se añade aquí; si no, el llamador no puede pasarlo.
 PARAMETROS: dict[str, dict[str, object]] = {
     "M01": {}, "M02": {}, "M03": {}, "M04": {},
-    "M05": {"algoritmo": "Canónico", "motor": "m05", "gerrychain_entrypoint": "", "require_unique_hashes": "false"},
+    "M05": {"algoritmo": "Canónico", "motor": "motor2", "gerrychain_entrypoint": "", "require_unique_hashes": "false"},
     "M06": {},
 }
 _HEX = re.compile(r"^[0-9a-f]{64}$")
@@ -142,16 +144,28 @@ def parametros_completos(parametros: dict | None) -> dict[str, dict[str, str]]:
                 raise ValueError(f"REANUDACION_PARAMETRO_OBLIGATORIO: {etapa}.{nombre}")
             else:
                 salida[etapa][nombre] = str(defecto)
+    motor, alg = salida["M05"]["motor"], salida["M05"]["algoritmo"]
+    if motor not in ("m05", "motor2"):
+        raise ValueError(f"REANUDACION_MOTOR_DESCONOCIDO: {motor!r} (m05 | motor2)")
+    if motor == "motor2" and alg != "Canónico":  # p20-distritos.yml, job `resolve`
+        raise ValueError(f"REANUDACION_MOTOR2_SOLO_CANONICO: {alg!r}")
     return salida
 
 
+def huella_motor2(root: Path, territorio: str) -> str:
+    from ddd_motor2.produccion import huella_motor
+    return huella_motor(root=Path(root), territorio=territorio)["fingerprint"]
+
+
 def huella_etapa(root: Path, etapa: str, contrato: str, previa: str, *, parametros: dict | None = None,
-                 fuentes: str = "", entorno: str = "") -> str:
+                 fuentes: str = "", entorno: str = "", territorio: str = "") -> str:
     root = Path(root)
     lineas = {rel: _sha_fichero(root / rel) for rel in ficheros_etapa(root, etapa)}
     lineas["@contrato"] = contrato
     lineas["@previa"] = previa
     lineas["@parametros"] = hashlib.sha256(_canon(parametros or {})).hexdigest()
+    if etapa == "M05" and (parametros or {}).get("motor") == "motor2":
+        lineas["@motor2"] = huella_motor2(root, territorio)
     if etapa == "M01":
         if not _HEX.match(fuentes or ""):
             raise ValueError(f"REANUDACION_FUENTES_INVALIDAS: {fuentes!r} (package_sha256 del paquete P11)")
@@ -199,7 +213,8 @@ def plan(root: Path, territorio: str, edicion: str, almacen, *, fuentes: str,
     entorno = huella_entorno(root)
     previa, pendiente, etapas = "", False, []
     for etapa in ETAPAS:
-        h = huella_etapa(root, etapa, contrato, previa, parametros=parametros.get(etapa), fuentes=fuentes, entorno=entorno)
+        h = huella_etapa(root, etapa, contrato, previa, parametros=parametros.get(etapa), fuentes=fuentes, entorno=entorno,
+                        territorio=territorio)
         k = clave(territorio, edicion, contrato, etapa, h)
         ident = None if pendiente else almacen.existe(k)
         pendiente = pendiente or ident is None

@@ -1,7 +1,7 @@
 """PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 T-541a (D-262): reanudar por clave y huella. Relanzar sin cambios ejecuta 0 etapas; cambiar un byte de M02 deja M01
 saltada y repite M02-M06; fuentes (mismo camino, otro contenido), algoritmo, semilla, GerryChain dinámico y
-requirements.lock invalidan la clave; parámetros con esquema cerrado y --fuentes obligatorio; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
+requirements.lock invalidan la clave; parámetros con esquema cerrado (defectos de P20, motor2 con su huella) y --fuentes obligatorio; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
 import io
 import json
 import shutil
@@ -116,25 +116,24 @@ class Reanudacion(unittest.TestCase):
 
     def test_cambiar_el_algoritmo_de_m05_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
-        self._hacer_todo(almacen, parametros={"M05": {"algoritmo": "Canónico"}})
-        p = self._plan(almacen, parametros={"M05": {"algoritmo": "GerryChain 50"}})
+        self._hacer_todo(almacen, parametros={"M05": {"motor": "m05", "algoritmo": "Canónico"}})
+        p = self._plan(almacen, parametros={"M05": {"motor": "m05", "algoritmo": "GerryChain 50"}})
         self.assertEqual(_acciones(p), ["saltar"] * 4 + ["ejecutar"] * 2)
 
     def test_cambiar_el_motor_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
-        self._hacer_todo(almacen)
+        self._hacer_todo(almacen, parametros={"M05": {"motor": "m05"}})
         p = self._plan(almacen, parametros={"M05": {"motor": "motor2"}})
         self.assertEqual(_acciones(p), ["saltar"] * 4 + ["ejecutar"] * 2)
 
     def test_sin_parametros_distinto_de_parametros_no_por_defecto(self):
         sin = self._plan(R.AlmacenMemoria())
-        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"algoritmo": "GerryChain 50"}})
+        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"motor": "m05"}})
         self.assertNotEqual(sin["etapas"][4]["clave"], con["etapas"][4]["clave"])
 
     def test_omitido_igual_que_por_defecto_declarado(self):
-        # Valores por defecto de p20-distritos.yml (job `entrada`): «Canónico», motor m05.
         sin = self._plan(R.AlmacenMemoria())
-        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"algoritmo": "Canónico", "motor": "m05"}})
+        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"algoritmo": "Canónico", "motor": "motor2"}})
         self.assertEqual([e["clave"] for e in sin["etapas"]], [e["clave"] for e in con["etapas"]])
         self.assertEqual(sin["parametros"]["M05"]["algoritmo"], "Canónico")
 
@@ -142,6 +141,27 @@ class Reanudacion(unittest.TestCase):
         for malos in ({"M09": {"x": 1}}, {"M04": {"semilla": "1"}}, {"M05": {"algoritmoo": "x"}}):
             with self.assertRaises(ValueError, msg=repr(malos)):
                 self._plan(R.AlmacenMemoria(), parametros=malos)
+
+    def test_motor2_solo_con_canonico_y_motor_conocido(self):
+        for malos in ({"M05": {"algoritmo": "GerryChain 50"}}, {"M05": {"motor": "motor3"}}):
+            with self.assertRaises(ValueError, msg=repr(malos)):
+                self._plan(R.AlmacenMemoria(), parametros=malos)
+
+    def test_motor2_codigo_y_datos_repiten_m05_y_m06(self):
+        (self.root / "ddd_motor2").mkdir()
+        (self.root / "ddd_motor2" / "gen.py").write_text("A = 1\n", encoding="utf-8")
+        (self.root / "datos" / "composicion").mkdir(parents=True)
+        (self.root / "datos" / "composicion" / "tx.csv").write_text("s,d\n1,0\n", encoding="utf-8")
+        for cambio in (lambda: (self.root / "ddd_motor2" / "gen.py").write_text("A = 2\n", encoding="utf-8"),
+                       lambda: (self.root / "datos" / "composicion" / "tx.csv").write_text("s,d\n1,1\n", encoding="utf-8")):
+            almacen = R.AlmacenMemoria()
+            self._hacer_todo(almacen)
+            m05 = R.AlmacenMemoria(dict(almacen.hechas))
+            self._hacer_todo(m05, parametros={"M05": {"motor": "m05"}})
+            cambio()
+            self.assertEqual(_acciones(self._plan(almacen)), ["saltar"] * 4 + ["ejecutar"] * 2)
+            # con el canónico (m05), ddd_motor2 y la composición no entran
+            self.assertEqual(self._plan(m05, parametros={"M05": {"motor": "m05"}})["a_ejecutar"], 0)
 
     def test_parametro_sin_defecto_es_obligatorio(self):
         esquema = dict(R.PARAMETROS)
@@ -174,6 +194,25 @@ class Reanudacion(unittest.TestCase):
             R.clave("../x", "2026", p["huella_contrato"], "M01", e["huella"])
         with self.assertRaises(ValueError):
             R.clave("tx", "2026", p["huella_contrato"], "M07", e["huella"])
+
+
+class DefectosComoP20(unittest.TestCase):
+    """Los valores por defecto del esquema son los de p20-distritos.yml (entradas de workflow_call y job `entrada`)."""
+
+    def test_defectos_iguales_que_p20(self):
+        import yaml
+        texto = (RAIZ / ".github" / "workflows" / "p20-distritos.yml").read_text(encoding="utf-8")
+        wf = yaml.safe_load(texto)
+        entradas = (wf.get("on") or wf.get(True))["workflow_call"]["inputs"]
+        nombres = {"algoritmo": "optimization_algorithm", "motor": "motor",
+                   "gerrychain_entrypoint": "gerrychain_entrypoint", "require_unique_hashes": "require_unique_hashes"}
+        self.assertEqual(set(R.PARAMETROS["M05"]), set(nombres))
+        for nuestro, suyo in nombres.items():
+            d = entradas[suyo]["default"]
+            self.assertEqual(R.PARAMETROS["M05"][nuestro], str(d).lower() if isinstance(d, bool) else str(d), nuestro)
+        self.assertIn('echo "motor=${IN_MOTOR:-' + R.PARAMETROS["M05"]["motor"] + '}"', texto)
+        self.assertIn('alg="${IN_OPTIMIZATION_ALGORITHM:-' + R.PARAMETROS["M05"]["algoritmo"] + '}"', texto)
+        self.assertIn('== motor2 && "${{ needs.entrada.outputs.optimization_algorithm }}" != "Canónico"', texto)
 
 
 class IdentidadComoT598b(unittest.TestCase):
@@ -220,13 +259,13 @@ class PlanEnSecoNac43(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             R.main(["plan", "--territorio", "nac43", "--edicion", "2026", "--fuentes", FUENTE_NAC43,
-                    "--parametro", "M05.algoritmo=GerryChain 50", "--json"])
+                    "--parametro", "M05.motor=m05", "--parametro", "M05.algoritmo=GerryChain 50", "--json"])
         p = json.loads(out.getvalue())
         with tempfile.TemporaryDirectory() as d:
             hechas = Path(d) / "hechas.json"
             hechas.write_text(json.dumps({e["clave"]: "0" * 64 for e in p["etapas"][:3]}), encoding="utf-8")
             r = R.plan(RAIZ, "nac43", "2026", R.AlmacenFichero(hechas), fuentes=FUENTE_NAC43,
-                       parametros={"M05": {"algoritmo": "GerryChain 50"}})
+                       parametros={"M05": {"motor": "m05", "algoritmo": "GerryChain 50"}})
         self.assertEqual(_acciones(r), ["saltar"] * 3 + ["ejecutar"] * 3)
 
 
