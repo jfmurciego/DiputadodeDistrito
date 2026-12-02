@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 de los aut (T-427): autonómica vigente sobre el mapa del run M08 vigente, con R2 simulado y repositorio sintético
 VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS 1.0.1 (T-676): `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023): aut18 casa; aut19 está en CUADRE_NO_OK (0,72 % > D-17) y los dos siguen en `NO_APLICA` de P75 hasta decidir aut19.
+CAMBIOS 1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `procesar_aut` no da OK a aut19 mientras su cuadre sea falso; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023): aut18 casa; aut19 está en CUADRE_NO_OK (0,72 % > D-17) y los dos siguen en `NO_APLICA` de P75 hasta decidir aut19.
 ANTERIOR: legacy/tests/test_t427_p75_aut_v1.0.0_20261120.py
 FUNCIÓN: valores a mano: un aut OK con tabla y alias de SU comunidad; ningún aut en silencio (NO_APLICA con motivo, SIN_VOTOS_AUTONOMICOS,
   VOTOS_DE_OTRO_MAPA, DISTRITOS_NO_CASAN); nac y aut no se mezclan; los datos reales del repo cubren los 13 aut con votos y su MANIFEST casa
@@ -118,7 +118,7 @@ class P75Aut(unittest.TestCase):
         inf, f, _ = self.correr()
         self.assertEqual(sorted(f), ["aut01", "aut02", "aut18"])  # todos los aut del registro; ningún nac
         self.assertEqual(f["aut18"]["estado"], "NO_APLICA")
-        self.assertIn("Ceuta", f["aut18"]["motivo"])
+        self.assertIn("T-682", f["aut18"]["motivo"])  # T-676: ya no «no elige parlamento autonómico»
         self.assertEqual(f["aut02"]["estado"], "SIN_VOTOS_AUTONOMICOS")  # tiene autonómica pero no votos en el mapa vigente
         self.assertIn("doble_vuelta_autonomicas/aut02/202602", f["aut02"]["motivo"])
         self.assertEqual((inf["ok"], inf["no_aplica"], inf["total"]), (1, 1, 3))
@@ -199,6 +199,18 @@ class DatosReales(unittest.TestCase):
             if t in ("aut18", "aut19"):  # T-676: ya tienen votos oficiales; siguen NO_APLICA hasta decidir aut19 (CUADRE_NO_OK)
                 continue
             self.assertFalse((ROOT / p75.VOTOS_AUT / t).exists(), t)
+
+    def test_aut19_no_sale_ok_con_cuadre_roto(self):
+        """T-676: mientras el MANIFEST de aut19 tenga `cuadre.ok` falso, `procesar_aut` no la da por OK, ni con la exclusión de NO_APLICA ni sin ella."""
+        run = dict(p75.territorios_aut(ROOT))["aut19"]
+        man = json.loads((ROOT / p75.VOTOS_AUT / "aut19/202305/MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertIs(man["cuadre"]["ok"], False)
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(p75.procesar_aut(ROOT, "aut19", run, Path(td))["estado"], "NO_APLICA")
+            with mock.patch.dict(p75.NO_APLICA, clear=True):  # como si T-682 ya la hubiera retirado de la lista
+                f = p75.procesar_aut(ROOT, "aut19", run, Path(td))
+        self.assertEqual((f["estado"], f["eleccion"]), ("CUADRE_NO_OK", "2023-05"))
+        self.assertIsNone(f["sha256_salida"])
 
 
 class Boton(unittest.TestCase):

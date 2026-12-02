@@ -1,4 +1,5 @@
 {
+ "como_se_obtuvo": "API de datos abiertos del BOE (legislación consolidada), texto XML, descargado el 2026-12-02",
  "motivo": "T-676: las elecciones a la Asamblea de Ceuta y de Melilla son las elecciones locales (arts. 7 y 8.3 de sus Estatutos)",
  "obtenida": "2026-12-02",
  "organismo": "Boletín Oficial del Estado",
@@ -13,7 +14,9 @@
    "bytes": 55664,
    "identificador": "BOE-A-1995-6358",
    "sha256": "f0e2b4542f0623cbef80710e11881ad8beacd7492c5a6ced770ed77c8faf1d01",
-   "titulo": "Ley Orgánica 1/1995, de 13 de marzo, de Estatuto de Autonomía de Ceuta"
+   "titulo": "Ley Orgánica 1/1995, de 13 de marzo, de Estatuto de Autonomía de Ceuta",
+   "url_consolidada": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-6358",
+   "url_texto": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-6358/texto"
   },
   "BOE-A-1995-6359_LO_2_1995_Melilla.xml": {
    "articulos": [
@@ -24,8 +27,9 @@
    "bytes": 55554,
    "identificador": "BOE-A-1995-6359",
    "sha256": "611615a3e9abc6fbc6eb82f9a7a1d3e1e7d08dce4c25421fb5633e0c57c4bfbe",
-   "titulo": "Ley Orgánica 2/1995, de 13 de marzo, de Estatuto de Autonomía de Melilla"
+   "titulo": "Ley Orgánica 2/1995, de 13 de marzo, de Estatuto de Autonomía de Melilla",
+   "url_consolidada": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-6359",
+   "url_texto": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1995-6359/texto"
   }
- },
- "url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/<identificador>/texto"
+ }
 }
