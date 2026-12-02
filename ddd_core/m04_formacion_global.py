@@ -49,11 +49,13 @@ VERSION = "1.0.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
-TOPE_SONDA = 1800  # segundos de reloj para la sonda de la optimización; agotarlo = sonda fallida (como hoy)
+TOPE_SONDA = 1800  # segundos de reloj para la sonda de la optimización; agotarlo = sonda fallida (como hoy).
+# Depende de la máquina: en un runner lento puede conservarse la rápida donde en otro entraría la global; nunca da
+# un certificado ni otro plan distinto del que da la global sin tope.
 # Paradas de la formación rápida que son ATASCO de la búsqueda (la global puede decidir). Las de datos o contrato
 # (columnas, vínculos administrativos, particiones, municipio no conexo en el grafo…) salen como hoy.
 ATASCO = ("crecimiento conexo", "SEQUENTIAL_PARTITION_SEARCH_EXHAUSTED", "INSUFFICIENT_ATOMIC_UNITS",
-          "INVALID_PARTITION_CARDINALITY", "sin cardinalidad factible", "no admiten need=", "need=",
+          "INVALID_PARTITION_CARDINALITY", "sin cardinalidad factible", "no admiten need=", "> unidades abiertas=",
           "no quedan distritos abiertos", "núcleos cerrados=", "fuera de suelo/techo",
           "conjunto a particionar no conexo", "desconectado antes de exportar")
 
@@ -198,26 +200,13 @@ def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
     return rep
 
 
-def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> str:
-    """Ejecuta la formación global: escribe la salida («global») o para con el certificado (SystemExit). Si no aplica
-    o agota el presupuesto y la formación rápida terminó, conserva la rápida como hoy («rapida_sin_global»)."""
+def particionador(reglas):
+    """Reparto del resto de un municipio partido con el particionador de la formación de hoy (crecimiento +
+    reequilibrio de m04_seed_engine_v7410); CP-SAT de Deslinde si falla y el resto es pequeño (≤ 400 secciones)."""
     from deslinde import formacion as F  # noqa: PLC0415
     from ddd_core import m04_seed_engine_v7410 as base  # noqa: PLC0415
 
-    cfg = load_params_yaml(params_path)
-    s4 = _paso4(cfg)
-    try:
-        g, idf, secs, aristas, nombres = _cargar(cfg)
-        reglas = F.reglas_desde_contrato(cfg, sum(s.poblacion for s in secs), s4.get(
-            "municipality_atomicity_limit_ratio", (cfg.get("validation") or {}).get("population_cap_ratio")))
-    except Exception as exc:  # no aplica o no se puede cargar: como hoy (la causa original manda)
-        if rapida_ok:
-            print(f"[Módulo 4] {CODIGO_NO_APLICA}: {exc}; se conserva la formación rápida")
-            return "rapida_sin_global"
-        raise SystemExit(str(entrada.get("causa") or f"M04 {CODIGO_NO_APLICA}: {exc}")) from exc
-
     def particionar(nodos, j, adj, pesos, suelo, techo, exento):
-        """El particionador de la formación de hoy (crecimiento + reequilibrio); CP-SAT si falla y es pequeño."""
         sub = {n: {v for v in adj[n] if v in nodos} for n in nodos}
         partes = None
         try:
@@ -231,6 +220,29 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
             return [set(p) for p in partes]
         return F._particionar_cpsat(nodos, j, adj, pesos, suelo, techo, exento) if len(nodos) <= 400 else None
 
+    return particionar
+
+
+def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> str:
+    """Ejecuta la formación global: escribe la salida («global») o para con el certificado (SystemExit). Si no aplica
+    o agota el presupuesto y la formación rápida terminó, conserva la rápida como hoy («rapida_sin_global»)."""
+    from deslinde import formacion as F  # noqa: PLC0415
+
+    cfg = load_params_yaml(params_path)
+    s4 = _paso4(cfg)
+    try:
+        g, idf, secs, aristas, nombres = _cargar(cfg)
+        reglas = F.reglas_desde_contrato(cfg, sum(s.poblacion for s in secs), s4.get(
+            "municipality_atomicity_limit_ratio", (cfg.get("validation") or {}).get("population_cap_ratio")))
+    except (F.FormacionError, ValueError, KeyError) as exc:  # no aplica o datos incompletos: como hoy
+        import traceback  # noqa: PLC0415
+        traceback.print_exc()  # traza completa en el log antes del NO_APLICA (un defecto propio no queda oculto)
+        if rapida_ok:
+            print(f"[Módulo 4] {CODIGO_NO_APLICA}: {exc}; se conserva la formación rápida")
+            return "rapida_sin_global"
+        raise SystemExit(str(entrada.get("causa") or f"M04 {CODIGO_NO_APLICA}: {exc}")) from exc
+
+    particionar = particionador(reglas)
     territorio = str((cfg.get("meta") or {}).get("territory_id") or "")
     res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionar, territorio=territorio,
                    log=lambda x: print(x, flush=True))

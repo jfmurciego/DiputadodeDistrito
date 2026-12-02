@@ -162,6 +162,18 @@ class MalagaReal(unittest.TestCase):
         self.assertIn("Mijas", res.certificado["lectura"])
         self.assertIn("Benalmádena", res.certificado["lectura"])
 
+    def test_con_la_exencion_declarada_formar_da_plan_valido(self):
+        # camino completo: nivel 1, nivel 2 y reparto de restos con el particionador de la formación de hoy
+        from ddd_core.m04_formacion_global import particionador
+        secs, aristas, nombres, cfg = _malaga(exento=True)
+        reglas = _reglas(cfg, sum(s.poblacion for s in secs))
+        res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionador(reglas), territorio="nac29")
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        self.assertEqual(len(set(res.plan.values())), 15)
+        fuengirola = {res.plan[s.id] for s in secs if s.municipio == "29054"}
+        self.assertEqual(len(fuengirola), 1)  # entera, en su distrito exento
+
     def test_con_la_exencion_declarada_el_nivel_1_es_factible(self):
         from collections import defaultdict
         secs, aristas, nombres, cfg = _malaga(exento=True)
@@ -242,12 +254,24 @@ class EntradaCondicional(unittest.TestCase):
 
     def test_solo_los_atascos_derivan_a_la_global(self):
         G = self.G
-        self.assertTrue(G.es_atasco("M04: componente abierto sin cardinalidad factible provincia 28: {...}"))
-        self.assertTrue(G.es_atasco("M04: SEQUENTIAL_PARTITION_SEARCH_EXHAUSTED 28/28079/Madrid; attempts=3"))
-        for datos in ("M04: falta columna CUMUN", "M04: municipio 28/28079 no conexo en M03",
-                      "M04: invalid administrative component source binding: {}",
-                      "M04: lookup de particiones inexistente: x", None, ""):
-            self.assertFalse(G.es_atasco(datos), datos)
+        reales = (  # mensajes literales de parada de la formación rápida (Madrid 2025, run 46834486074, y el código)
+            "M04: componente abierto sin cardinalidad factible provincia 28: {'units': 1, 'pop': 75363, 'kmin': 1, "
+            "'kmax': 0, 'ids': ['28:28074:R']}",
+            "M04: componentes abiertos no admiten need=12 provincia 28; componentes=[{'units': 3}]",
+            "M04: provincia 28: need=30 > unidades abiertas=25",
+            "M04: SEQUENTIAL_PARTITION_SEARCH_EXHAUSTED 28/28079/Madrid; attempts=3 protected=[]; no structural",
+            "M04: crecimiento conexo multistart bloqueado",
+            "M04: núcleo 30/30030/Murcia/U2 fuera de suelo/techo: 160000",
+        )
+        for msg in reales:
+            self.assertTrue(G.es_atasco(msg), msg)
+        datos = ("M04: falta columna CUMUN", "M04: municipio 28/28079 no conexo en M03",
+                 "M04: invalid administrative component source binding: {'present': False}",
+                 "M04: lookup de particiones inexistente: x", "M04: cuotas provinciales suman 58, esperado 59",
+                 "M04: fuente sin CUSEC/need_municipality para particiones",  # «need» sin el patrón de atasco
+                 "M04: INCOMPATIBLE_ATOMIC_POPULATION provincia 35-G01", None, "")
+        for msg in datos:
+            self.assertFalse(G.es_atasco(msg), msg)
 
     def test_atasco_entra(self):
         via, _, fg = self._decidir(True, ["R-POB-TECHO:10 163644 > 137324.0"], ["R-POB-TECHO:10"])

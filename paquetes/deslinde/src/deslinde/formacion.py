@@ -35,7 +35,8 @@ QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con 
   DETERMINISTA: 1 hilo, interleave_search, random_seed 0 y tope en tiempo DETERMINISTA de CP-SAT (nunca de reloj):
   misma entrada, mismo resultado. Presupuesto: tope por resolución (nivel 1, nivel 2, restos), iteraciones por grano y
   PRESUPUESTO determinista total por provincia y TOPE_RELOJ de seguridad (incluye el reparto de restos y el núcleo
-  mínimo del certificado); agotar cualquiera da SIN_SOLUCION (nunca certificado ni otro plan).
+  mínimo del certificado); agotar cualquiera da SIN_SOLUCION (nunca certificado ni otro plan). TOPE_RELOJ depende de
+  la máquina (runner lento → SIN_SOLUCION donde otro da plan); el plan, cuando sale, no depende de ella.
   ALCANCE: disciplina municipal activa y un mixto por municipio partido (las reglas de hoy); si no, FormacionError
   («modelo no aplicable»): fuera de ellas un INFEASIBLE no sería un certificado válido.
 """
@@ -58,6 +59,8 @@ TIEMPO_RESTO = 60.0  # reparto por defecto del resto de un municipio partido
 MAX_ITERACIONES = 12  # por grano
 PRESUPUESTO = 3600.0  # tiempo determinista total de CP-SAT por provincia; agotarlo da SIN_SOLUCION (no certificado)
 TOPE_RELOJ = 5400.0  # segundos de reloj por llamada a formar (seguridad: corta y da SIN_SOLUCION, nunca otro plan)
+# TOPE_RELOJ (y TOPE_SONDA del adaptador de la formación) dependen de la MÁQUINA, no de la entrada: en un runner lento
+# pueden dar SIN_SOLUCION (o conservar la formación rápida) donde otro da plan; nunca un certificado ni otro plan.
 TOPE_ENUMERACION = 20000  # conjuntos explorados por municipio en la prueba local
 HILOS = 1
 
