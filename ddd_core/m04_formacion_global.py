@@ -21,6 +21,8 @@ CAMBIOS: 1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (D
   1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
   deslinde.entradas (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO); un defecto para con
   su código. _cargar ya no da población 0 a un nodo sin `pop` (lo para la validación). Lo que hoy pasa no cambia.
+  Una entrada M01 (tabla geográfica) sin columna de geometría para con ENTRADA_SIN_GEOMETRIA; solo la composición
+  certificada (tabla sin tipo geográfico ni columna de geometría) pasa sin comprobar la geometría, con aviso (T-666d).
   1.0.0 — fichero nuevo.
 MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código, nunca un relleno silencioso.
   1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
@@ -131,7 +133,24 @@ def validar_entradas(cfg, load_geo=None) -> dict:
     munf = s4.get("municipality_field", "CUMUN")
     if munf not in g.columns:
         raise SystemExit(f"M04 {E.MUNICIPIO_NO_CONEXO}: la geometría no trae el campo de municipio {munf!r}")
-    llena = ~(g.geometry.isna() | g.geometry.is_empty)
+    try:
+        import geopandas as gpd  # noqa: PLC0415
+        geografica = isinstance(g, gpd.GeoDataFrame)
+    except ImportError:
+        geografica = False
+    if not geografica and "geometry" not in g.columns:
+        # Ruta de la composición certificada (M06 certificada, sin geometría por diseño: una tabla sin tipo geográfico
+        # ni columna de geometría). Se comprueban ids, población y municipios; la geometría no se puede comprobar y
+        # no se rellena. La ruta normal (GeoJSON de M01) siempre llega como tabla geográfica: allí falta = para.
+        llena = [True] * len(g)
+        print("[Módulo 4] entrada sin geometría (composición certificada): no se comprueba ENTRADA_SIN_GEOMETRIA; "
+              "ids, población y municipios sí")
+    else:
+        try:
+            geom = g.geometry
+        except AttributeError as exc:
+            raise SystemExit(f"M04 {E.SIN_GEOMETRIA}: la entrada M01 no trae columna de geometría") from exc
+        llena = ~(geom.isna() | geom.is_empty)
     secs = [E.SeccionEntrada(str(i), str(m), bool(ok)) for i, m, ok in zip(g[idf], g[munf], llena)]
     nodos = {str(n["id"]): n.get("pop") for n in grafo["nodes"]}
     aristas = [(str(e["u"]), str(e["v"])) for e in grafo["edges"]]
