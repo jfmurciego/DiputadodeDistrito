@@ -2,9 +2,9 @@
 """T-666b (Deslinde 1.6, D-266 punto 2): componentes físicos, reparto exacto de K y clases insulares con certificado.
 Datos sintéticos (objetivo 100, suelo 85, techo 115 salvo que se diga): ninguna cifra oficial.
 
-- clasificar: intervalo normal; «isla menor que un distrito»; intervalo vacío con peldaño ① («isla entre suelo y
-  techo», n exentos de suelo) o ② («isla indivisible mayor que el techo», 1 exento de techo), por la desviación
-  máxima; con n ≥ 3 solo ①.
+- clasificar: intervalo normal; «isla menor que un distrito»; intervalo vacío en el orden de D-268 (el primero que
+  resuelve): ① «isla entre suelo y techo» (n exentos de suelo) aunque ② se desvíe menos; ② «isla indivisible mayor
+  que el techo» solo si es un único municipio indivisible.
 - repartir: suma K con desviación máxima mínima; reparto declarado comprobado; K imposible → certificado.
 - componentes_fisicos: islas separadas y unidas por un enlace declarado.
 - formar (OR-Tools): archipiélago con exenciones por partición → plan válido; sin la exención de la isla pequeña →
@@ -52,17 +52,27 @@ class Clasificar(unittest.TestCase):
         self.assertEqual((c["clase"], c["permitidos"], c["exencion"]), (C.ENTRE, [2], {2: "suelo"}))
         self.assertEqual(c["certificado"]["prueba"]["eleccion"], "peldaño_1")
 
+    def test_isla_entre_peldano_1_aunque_se_desvie_mas(self):
+        # 2 → 65 (−0,35); 1 → 130 (+0,30): manda el orden de D-268 (el primero que resuelve), no la desviación
+        c = C.clasificar(_c("E", 65, 65), OBJ, SUELO, TECHO, ATOM)
+        self.assertEqual((c["clase"], c["permitidos"], c["exencion"]), (C.ENTRE, [2], {2: "suelo"}))
+        self.assertEqual(c["certificado"]["prueba"]["eleccion"], "peldaño_1")
+        self.assertIn("peldaño_2", c["certificado"]["prueba"]["opciones"])
+
     def test_isla_indivisible_peldano_2(self):
-        c = C.clasificar(_c("E", 65, 65), OBJ, SUELO, TECHO, ATOM)  # 2 → 65 (−0,35); 1 → 130 (+0,30)
+        # un solo municipio de 130, indivisible (límite atómico 1,75): ① no la puede partir → ②
+        c = C.clasificar(_c("I", 130), OBJ, SUELO, TECHO, Fraction(175))
         self.assertEqual((c["clase"], c["permitidos"], c["exencion"]), (C.INDIVISIBLE, [1], {1: "techo"}))
-        self.assertIn("isla indivisible mayor que el techo", c["certificado"]["lectura"])
         self.assertEqual(c["certificado"]["prueba"]["eleccion"], "peldaño_2")
+        self.assertIn("isla indivisible mayor que el techo", c["certificado"]["lectura"])
+        # con el límite atómico del Congreso (1,15 = techo) un municipio sobre el techo es divisible: ①
+        self.assertEqual(C.clasificar(_c("I", 130), OBJ, SUELO, TECHO, ATOM)["clase"], C.ENTRE)
 
     def test_entre_con_tres_o_mas_solo_peldano_1(self):
         # 3 distritos: 85·2=170 < P=260 < 3·85=255? no; P=250: ⌈250/115⌉=3 > ⌊250/85⌋=2
         c = C.clasificar(_c("E", 125, 125), OBJ, SUELO, TECHO, Fraction(175))
         self.assertEqual((c["clase"], c["permitidos"]), (C.ENTRE, [3]))
-        self.assertNotIn("peldaño_2", c["certificado"]["prueba"]["opciones"])
+        self.assertFalse(c["certificado"]["prueba"]["opciones"]["peldaño_2"]["admisible"])
 
 
 class Repartir(unittest.TestCase):
@@ -160,9 +170,10 @@ class FormarIslas(unittest.TestCase):
         self.assertEqual((res.certificado["provincia"], res.certificado["clase"]), ("07-C02", "isla_menor_que_distrito"))
         self.assertIn("isla menor que un distrito", res.certificado["lectura"])
 
-    def test_isla_indivisible_sobre_techo(self):
-        # A: 100 + 100 (K=2); L: 70 + 70 (K=1). Total 340, K=3: objetivo 113,3, suelo 96,3, techo 130,3. L (140) no
-        # admite dos distritos sobre el suelo y uno solo supera el techo: peldaño ② (desviación 0,235 frente a 0,382)
+    def test_isla_entre_suelo_y_techo_con_un_distrito(self):
+        # A: 100 + 100 (K=2); L: 70 + 70 (K=1). Total 340, K=3: objetivo 113,3, suelo 96,3, techo 130,3. Con la
+        # exención de techo declarada (D-83) hay plan; sin ella, certificado: D-268 pide ① (2 distritos exentos de
+        # suelo), que con K=1 no cabe
         secs = [F.Seccion("A0", 100, "35-C01", "35001:35-C01"), F.Seccion("A1", 100, "35-C01", "35002:35-C01"),
                 F.Seccion("L0", 70, "35-G01", "35100:35-G01"), F.Seccion("L1", 70, "35-G01", "35101:35-G01")]
         aristas = [("A0", "A1", 5.0), ("L0", "L1", 5.0)]
@@ -171,8 +182,15 @@ class FormarIslas(unittest.TestCase):
         self.assertEqual(res.estado, "PLAN", res.motivo)
         self.assertEqual(F.validar(res, secs, aristas, cfg), [])
         res = self._formar(_cfg_islas({"35-C01": 2, "35-G01": 1}), secs, aristas)
+        self.assertEqual((res.estado, res.certificado["clase"]), ("CERTIFICADO", "isla_entre_suelo_y_techo"))
+        self.assertEqual(res.certificado["prueba"]["prueba"]["eleccion"], "peldaño_1")
+
+    def test_isla_indivisible_sobre_techo_da_su_certificado(self):
+        # L: un solo municipio de 140 con límite atómico 1,75 (objetivo 113,3, techo 130,3): clase indivisible
+        secs = [F.Seccion("A0", 100, "35-C01", "35001:35-C01"), F.Seccion("A1", 100, "35-C01", "35002:35-C01"),
+                F.Seccion("L0", 140, "35-G01", "35100:35-G01")]
+        res = self._formar(_cfg_islas({"35-C01": 2, "35-G01": 1}), secs, [("A0", "A1", 5.0)], atom=1.75)
         self.assertEqual((res.estado, res.certificado["clase"]), ("CERTIFICADO", "isla_indivisible_sobre_techo"))
-        self.assertEqual(res.certificado["prueba"]["prueba"]["eleccion"], "peldaño_2")
 
     def test_techo_exento_con_mas_de_un_distrito_falla_cerrado(self):
         secs, aristas = _archipielago()

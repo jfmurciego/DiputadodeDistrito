@@ -72,5 +72,5 @@ un distrito, D-83). Una partición de un distrito es la partición entera, o un 
 informe lleva `componentes` (`paquetes/deslinde/src/deslinde/componentes.py`): componentes físicos (grafo con los enlaces
 declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilton como desempate) frente al declarado, y
 los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
-suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo), el de menor desviación
-máxima. El reparto declarado por el propietario se respeta; el informe dice si coincide.
+suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo, solo si ① no la puede partir),
+en el orden de D-268: el primero que resuelve. El reparto declarado se respeta; el informe dice si coincide.
