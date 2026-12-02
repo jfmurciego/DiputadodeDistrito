@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.835
+Versión: 1.0.836
 Fecha: 2026-12-02
-Alcance: T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`
+Alcance: T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t682c-promover-apartadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b903eae785d0ffe265b3699a63a3b32d57d69d83
+Cambios/motivo: entrada docs/registro/2026-12-02_t684-ruta-acreditar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:e55eb5faa5f975c296579ef7e8d86f0883224ef8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:b903eae785d0ffe265b3699a63a3b32d57d69d83
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
 - 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
 - 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)
 - 1.0.833 · [2026-12-02 — T-682 — La P75 aparta la comunidad que no cuadra y publica las demás](registro/2026-12-02_t682-p75-aparta-comunidades.md)
