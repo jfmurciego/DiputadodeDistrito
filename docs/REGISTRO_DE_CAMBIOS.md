@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.837
+Versión: 1.0.841
 Fecha: 2026-12-02
-Alcance: T-688 — Plan: D-273 a D-276
+Alcance: Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d273-d276.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2f1cad7cb2e0a24fb4c825d7e089f00a8c2878d7
+Cambios/motivo: entrada docs/registro/2026-12-02_coord-lecciones-0212.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:268163ebd7d4ca91acc7a1953bdfd9e4d8428374
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:2f1cad7cb2e0a24fb4c825d7e089f00a8c2878d7
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.841 · [2026-12-02 — Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`](registro/2026-12-02_coord-lecciones-0212.md)
+- 1.0.840 · [2026-12-02 — T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo](registro/2026-12-02_t693-test-linaje-sintetico.md)
+- 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
+- 1.0.838 · [2026-12-02 — T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo](registro/2026-12-02_t690-acreditar-campana.md)
 - 1.0.837 · [2026-12-02 — T-688 — Plan: D-273 a D-276](registro/2026-12-02_planificador-plan-d273-d276.md)
 - 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
 - 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
