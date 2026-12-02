@@ -105,15 +105,19 @@ class Votos(unittest.TestCase):
             self.assertIn("derivado", cera["nota"])
             self.assertEqual((c["cera_origen"], cera["origen"]), ("derivado", "derivado"))  # no confundir con aut14, donde el CERA es oficial
 
-    def test_cera_derivado_es_coherente_y_el_cuadre_vale(self):
-        """Coherente: nada negativo, censo de escrutinio de más y participación menor que la de las mesas. Entonces D-17 se cumple y `ok` es verdadero."""
+    def test_cera_derivado_cumple_la_regla_y_el_cuadre_vale(self):
+        """Regla del CERA derivado (más estricta que D-17): no negativo, ≤ 2 % del total, participación menor que la de las mesas y exclusión documentada."""
         for aut, com in COMUNIDAD.items():
             d = del_fichero(com)
             c = self.man(aut)["cuadre"]
             cera = c["cera_derivado"]
             self.assertTrue(cera["votos_candidaturas"] > 0 and cera["blancos"] >= 0 and cera["nulos"] >= 0 and cera["censo"] > 0, aut)
+            self.assertLessEqual(cera["votos_candidaturas"] / d["of"]["cand"], 0.02, aut)
             votantes_mesas = d["me"]["cand"] + d["me"]["blancos"] + d["me"]["nulos"]
             self.assertLess(cera["votantes"] / cera["censo"], votantes_mesas / d["me"]["censo"], aut)
+            self.assertEqual(cera["condiciones"], {"no_negativo": True, "hasta_2_por_ciento": True, "participacion_menor_que_mesas": True,
+                                                    "exclusion_documentada": True}, aut)
+            self.assertEqual(cera["tope_cera_derivado"], 0.02)
             self.assertEqual((c["defecto_frente_total"], c["dentro_tope_d17"], c["ok"]), (0.0, True, True), aut)
             self.assertEqual(c["tope_d17"], 0.005)
             self.assertIn("CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 b441f5f5", c["motivo"])
@@ -121,27 +125,55 @@ class Votos(unittest.TestCase):
         self.assertGreater(self.man("aut19")["cuadre"]["defecto_frente_total_bruto"], 0.005)
         self.assertLessEqual(self.man("aut18")["cuadre"]["defecto_frente_total_bruto"], 0.005)
 
-    def test_solo_la_participacion_rompe_el_cuadre(self):
-        """CERA con votos y censo positivos y sin negativos: lo único que cambia es la participación (mayor que la de las mesas) y `ok` pasa a falso."""
-        def caso(censo_oficial):
-            d = {"oficial_08": {"A": 160}, "oficial_07": {"cand": 160, "blancos": 0, "nulos": 0, "censo": censo_oficial}, "por_partido": {"A": 100},
-                 "mesas": {"cand": 100, "blancos": 0, "nulos": 0, "censo": 200}}  # mesas: participación 50 %; CERA: 60 votos
-            return a.cuadre(d)
-        bien, mal = caso(1000), caso(260)  # censo CERA 800 (7,5 %) frente a 60 (100 %)
-        for c in (bien, mal):
-            cera = c["cera_derivado"]
-            self.assertTrue(cera["votos_candidaturas"] > 0 and cera["blancos"] >= 0 and cera["nulos"] >= 0 and cera["censo"] > 0)
-        self.assertTrue(bien["dentro_tope_d17"])
-        self.assertGreater(mal["cera_derivado"]["participacion"], mal["cera_derivado"]["participacion_mesas"])
-        self.assertFalse(mal["dentro_tope_d17"])  # `cuadre.ok` del MANIFEST = ok de la construcción Y dentro_tope_d17
+    @staticmethod
+    def caso(cand_oficial=1000, censo_oficial=12000, blancos=0, nulos=0, documentado=True):
+        """Mesas: 970 votos, censo 2.000 (48,5 %). Oficial: `cand_oficial` votos y `censo_oficial` de censo (CERA = diferencia)."""
+        d = {"oficial_08": {"A": cand_oficial}, "oficial_07": {"cand": cand_oficial, "blancos": blancos, "nulos": nulos, "censo": censo_oficial},
+             "por_partido": {"A": 970}, "mesas": {"cand": 970, "blancos": 0, "nulos": 0, "censo": 2000}}
+        return a.cuadre(d, documentado)
 
-    def test_derivacion_incoherente_no_cuadra(self):
-        """Si la fuente trajera MÁS votos en mesas que en el total (CERA negativo), el cuadre no vale."""
-        d = {"oficial_08": {"A": 90}, "oficial_07": {"cand": 90, "blancos": 1, "nulos": 1, "censo": 100}, "por_partido": {"A": 100},
-             "mesas": {"cand": 100, "blancos": 1, "nulos": 1, "censo": 100}}
-        c = a.cuadre(d)
+    def test_regla_caso_que_pasa(self):
+        self.assertFalse(self.caso(cand_oficial=990)["dentro_tope_d17"])  # 20/990 = 2,02 %: justo por encima del 2 %
+        c = self.caso(cand_oficial=985)  # 15/985 = 1,52 %; censo CERA 10.000: participación 0,15 %
+        self.assertTrue(c["dentro_tope_d17"])
+        self.assertEqual(c["defecto_frente_total"], 0.0)
+        self.assertEqual(set(c["cera_derivado"]["condiciones"].values()), {True})
+
+    def test_regla_cera_del_3_por_ciento_no_pasa(self):
+        """CERA de 30 votos sobre 1.000 (3 %): es lo único que falla (no negativo, participación baja y documentado)."""
+        c = self.caso(cand_oficial=1000)
+        self.assertEqual(c["cera_derivado"]["sobre_total_oficial"], 0.03)
+        self.assertEqual(c["cera_derivado"]["condiciones"], {"no_negativo": True, "hasta_2_por_ciento": False,
+                                                              "participacion_menor_que_mesas": True, "exclusion_documentada": True})
         self.assertFalse(c["dentro_tope_d17"])
-        self.assertEqual(c["defecto_frente_total"], c["defecto_frente_total_bruto"])
+        self.assertEqual(c["defecto_frente_total"], 0.03)  # queda el bruto
+
+    def test_regla_solo_la_participacion_falla(self):
+        """CERA positivo, 1,5 % del total, censo positivo, pero con más participación que las mesas (100 % frente a 48,5 %)."""
+        c = self.caso(cand_oficial=985, censo_oficial=2015)  # censo CERA 15 = 15 votos
+        self.assertEqual(c["cera_derivado"]["condiciones"], {"no_negativo": True, "hasta_2_por_ciento": True,
+                                                              "participacion_menor_que_mesas": False, "exclusion_documentada": True})
+        self.assertFalse(c["dentro_tope_d17"])
+
+    def test_regla_sin_fichero_de_exclusion_falla(self):
+        c = self.caso(cand_oficial=985, documentado=False)
+        self.assertEqual(c["cera_derivado"]["condiciones"], {"no_negativo": True, "hasta_2_por_ciento": True,
+                                                              "participacion_menor_que_mesas": True, "exclusion_documentada": False})
+        self.assertFalse(c["dentro_tope_d17"])
+        self.assertFalse(a.cuadre({"oficial_08": {"A": 985}, "oficial_07": {"cand": 985, "blancos": 0, "nulos": 0, "censo": 12000},
+                                   "por_partido": {"A": 970}, "mesas": {"cand": 970, "blancos": 0, "nulos": 0, "censo": 2000}})["dentro_tope_d17"])  # por defecto, cerrado
+
+    def test_regla_cera_negativo_falla(self):
+        c = self.caso(cand_oficial=960, censo_oficial=12000)  # hay más votos en mesas que en el total
+        self.assertFalse(c["cera_derivado"]["condiciones"]["no_negativo"])
+        self.assertFalse(c["dentro_tope_d17"])
+
+    def test_exclusion_documentada_con_el_fichero_real_y_sin_el(self):
+        self.assertTrue(a.exclusion_documentada(ORIGEN))
+        with tempfile.TemporaryDirectory() as td:
+            self.assertFalse(a.exclusion_documentada(Path(td)))  # sin FICHEROS.doc
+            (Path(td) / "FICHEROS.doc").write_bytes(b"otro documento")
+            self.assertFalse(a.exclusion_documentada(Path(td)))  # sha256 distinto
 
     def test_csv_suma_las_mesas(self):
         for aut, v in OFICIAL.items():

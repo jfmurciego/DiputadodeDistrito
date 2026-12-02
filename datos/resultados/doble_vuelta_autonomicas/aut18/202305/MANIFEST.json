@@ -6,11 +6,19 @@
   "cera_derivado": {
    "blancos": 1,
    "censo": 2959,
+   "condiciones": {
+    "exclusion_documentada": true,
+    "hasta_2_por_ciento": true,
+    "no_negativo": true,
+    "participacion_menor_que_mesas": true
+   },
    "nota": "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA",
    "nulos": 18,
    "origen": "derivado",
    "participacion": 0.052,
    "participacion_mesas": 0.5723,
+   "sobre_total_oficial": 0.003984,
+   "tope_cera_derivado": 0.02,
    "votantes": 154,
    "votos_candidaturas": 135
   },

@@ -16,8 +16,9 @@ QUÉ HACE: `extraer` recorta del ZIP (verificado por sha256) las filas de las co
   Cuadre D-17 (TOPE_D17 0,005): el total oficial de la comunidad (fichero 08, sin mirar las mesas; contrastado con el 07) frente a la suma de mesas.
   Lo que el total oficial trae y las mesas no es el CERA DERIVADO (decisión del Planificador, T-676/T-681): total oficial − suma de mesas, porque en
   municipales los ficheros de mesas no incluyen el CERA (FICHEROS.doc de Interior, guardado con su sha256). No es una cifra oficial de CERA: el MANIFEST
-  la declara derivada (votos, votantes, blancos, nulos y censo) y va a `fuera_de_distritos`; no se reparte. Es válida solo si es coherente (ningún
-  componente negativo, censo de escrutinio de más y participación menor que la de las mesas); si no, `cuadre.ok` es falso.
+  la declara derivada (votos, votantes, blancos, nulos y censo) y va a `fuera_de_distritos`; no se reparte. REGLA DEL CERA DERIVADO (Planificador, más
+  estricta que D-17): se acepta solo si (1) no es negativo, (2) es ≤ 2 % del total oficial, (3) su participación es menor que la de las mesas y (4) la
+  exclusión está documentada en un fichero oficial con sha256 (FICHEROS.doc); si falla cualquiera, `cuadre.ok` es falso y la comunidad queda apartada.
 NO HACE: descargar, lanzar ni publicar.
 Uso: python herramientas/adaptador_infoelectoral_asambleas_2023.py extraer --zip 04202305_MESA.zip
      python herramientas/adaptador_infoelectoral_asambleas_2023.py construir [--aut aut18 aut19]
@@ -42,6 +43,8 @@ ORIGEN_DIR = "fuentes/infoelectoral_asambleas_2023"
 SALIDA_DIR = "datos/resultados/doble_vuelta_autonomicas"
 ELECCION = "202305"
 TOPE_D17 = dv.TOPE_D17
+TOPE_CERA_DERIVADO = 0.02  # regla del CERA derivado de D-17 (Planificador, 02-12): como mucho el 2 % del total oficial
+CITA_EXCLUSION = "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes"
 ZIP_SHA256 = "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
 ZIP_BYTES = 8503878
 FICHEROS_DOC_SHA256 = "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5"  # FICHEROS.doc del ZIP: formatos de Interior
@@ -129,9 +132,21 @@ def leer(origen: Path, com: str) -> dict:
             "oficial_08": ofi08, "oficial_07": {"cand": int(o[141:149]), "blancos": int(o[125:133]), "nulos": int(o[133:141]), "censo": int(o[85:93])}}
 
 
-def cuadre(d: dict) -> dict:
+def exclusion_documentada(origen: Path) -> bool:
+    """Condición 4: `FICHEROS.doc` de Interior está en el repositorio, con el sha256 fijado, y trae la cita que excluye el CERA de los ficheros de mesas."""
+    f = origen / "FICHEROS.doc"
+    if not f.is_file():
+        return False
+    b = f.read_bytes()
+    return sha256(b) == FICHEROS_DOC_SHA256 and CITA_EXCLUSION.encode("cp1252") in b
+
+
+def cuadre(d: dict, documentado: bool = False) -> dict:
     """D-17 con CERA derivado: el total oficial de la comunidad (08, contrastado con el 07) frente a la suma de mesas; la diferencia (votos, blancos,
-    nulos, votantes y censo) es el CERA DERIVADO. Sin cifras a mano: todo sale del fichero. `ok` solo si la derivación es coherente."""
+    nulos, votantes y censo) es el CERA DERIVADO. Sin cifras a mano: todo sale del fichero.
+    REGLA DEL CERA DERIVADO (más estricta que D-17, no la relaja): se acepta SOLO si (1) no es negativo, (2) es ≤ 2 % del total oficial, (3) su participación es
+    menor que la de las mesas y (4) la exclusión del CERA está documentada en un fichero oficial con sha256 (`documentado`; por defecto NO, falla cerrado).
+    Si falla cualquiera, `dentro_tope_d17` es falso (`cuadre.ok=false`) y el defecto queda en el bruto."""
     of, me = d["oficial_07"], d["mesas"]
     of08 = sum(d["oficial_08"].values())
     if of08 != of["cand"]:
@@ -144,14 +159,20 @@ def cuadre(d: dict) -> dict:
     votantes_mesas = me["cand"] + me["blancos"] + me["nulos"]
     cera["participacion"] = round(cera["votantes"] / cera["censo"], 4) if cera["censo"] > 0 else None
     cera["participacion_mesas"] = round(votantes_mesas / me["censo"], 4)
-    coherente = (all(cera[k] >= 0 for k in ("votos_candidaturas", "blancos", "nulos")) and cera["censo"] > 0
-                 and cera["participacion"] is not None and cera["participacion"] < cera["participacion_mesas"])
-    bruto = round(cera["votos_candidaturas"] / of08, 6) if of08 else 0.0
-    defecto = 0.0 if coherente else bruto  # con CERA derivado coherente, la fuente por mesa cubre el total oficial sin CERA
+    cera["sobre_total_oficial"] = round(cera["votos_candidaturas"] / of08, 6) if of08 else 0.0
+    cond = {"no_negativo": all(cera[k] >= 0 for k in ("votos_candidaturas", "blancos", "nulos")) and cera["censo"] > 0,
+            "hasta_2_por_ciento": cera["sobre_total_oficial"] <= TOPE_CERA_DERIVADO,
+            "participacion_menor_que_mesas": cera["participacion"] is not None and cera["participacion"] < cera["participacion_mesas"],
+            "exclusion_documentada": bool(documentado)}
+    aceptado = all(cond.values())
+    bruto = cera["sobre_total_oficial"]
+    defecto = 0.0 if aceptado else bruto  # con CERA derivado aceptado, la fuente por mesa cubre el total oficial sin CERA
     cera["origen"] = "derivado"  # a diferencia de aut14, donde `cera_votos_a_candidaturas_excluidos` es una cifra oficial
     cera["nota"] = "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA"
+    cera["condiciones"] = cond
+    cera["tope_cera_derivado"] = TOPE_CERA_DERIVADO
     return {"total_oficial": of08, "votos_mesas": me["cand"], "cera_origen": "derivado", "cera_derivado": cera, "defecto_frente_total_bruto": bruto,
-            "defecto_frente_total": defecto, "tope_d17": TOPE_D17, "dentro_tope_d17": defecto <= TOPE_D17 and coherente,
+            "defecto_frente_total": defecto, "tope_d17": TOPE_D17, "dentro_tope_d17": aceptado and defecto <= TOPE_D17,
             "dif_max_partido": max(abs(o - d["por_partido"].get(s, 0)) for s, o in d["oficial_08"].items())}
 
 
@@ -159,7 +180,7 @@ def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = RO
     com = next(c for c, v in COMUNIDADES.items() if v[0] == aut)
     _, _, _, run = COMUNIDADES[com]
     d = leer(origen, com)
-    c = cuadre(d)
+    c = cuadre(d, exclusion_documentada(origen))
     salida = salida_base / aut / ELECCION
     salida.mkdir(parents=True, exist_ok=True)
     entrada = salida / "secciones.csv"
@@ -182,7 +203,7 @@ def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = RO
     man["cuadre"]["ok"] = bool(man["cuadre"]["ok"]) and c["dentro_tope_d17"]
     man["cuadre"]["motivo"] = (f"CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 {FICHEROS_DOC_SHA256[:8]}…: "
                                "en municipales los ficheros de mesas no incluyen el CERA)"
-                               + ("" if man["cuadre"]["ok"] else "; la derivación NO es coherente: cuadre no válido"))
+                               + ("" if man["cuadre"]["ok"] else "; el CERA derivado NO cumple la regla: cuadre no válido"))
     man_p.write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     entrada.unlink()  # el CSV de entrada se reconstruye de los recortes; en el MANIFEST queda su sha256
     return man
