@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.848
+Versión: 1.0.849
 Fecha: 2026-12-02
-Alcance: T-696 — Tests que fijaban el estado vivo de nac22/nac52 (main en rojo tras las P10 de hoy)
+Alcance: T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t696-tests-estado-vivo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:58d565cbce7511ed38708b9612326c32f0584f9a
+Cambios/motivo: entrada docs/registro/2026-12-02_t696b-estado-final-catalogo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:60029951f908f4f0a800b0a160cdc716e6863680
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:58d565cbce7511ed38708b9612326c32f0584f9a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.849 · [2026-12-02 — T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final](registro/2026-12-02_t696b-estado-final-catalogo.md)
 - 1.0.848 · [2026-12-02 — T-696 — Tests que fijaban el estado vivo de nac22/nac52 (main en rojo tras las P10 de hoy)](registro/2026-12-02_t696-tests-estado-vivo.md)
 - 1.0.847 · [2026-12-02 — T-695 — Workflows: listados de artefactos por nombre (2.ª parte)](registro/2026-12-02_t-695-workflows.md)
 - 1.0.846 · [2026-12-02 — T-695 — Listados de artefactos: por nombre o paginación completa](registro/2026-12-02_t-695-listados-artefactos.md)
