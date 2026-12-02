@@ -1,7 +1,14 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.10
+# VERSIÓN: 1.1.0
+# CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
+#   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
+# ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
 #   PENDING sale skipped por cascada y el 56 tapaba la causa. Ahora el 56 solo aplica con el registro en success; si
@@ -194,7 +201,7 @@ jobs:
     name: Preparar resultados electorales
     needs: resolver
     runs-on: ubuntu-24.04
-    outputs: {artifact_digest: '${{ steps.upload.outputs.artifact-digest }}', artifact_name: '${{ steps.meta.outputs.artifact_name }}', adapter: '${{ steps.mode.outputs.adapter }}', source_status: '${{ steps.policy.outputs.source_status }}', production_eligible: '${{ steps.policy.outputs.production_eligible }}', electoral_outcome: '${{ steps.outcome.outputs.electoral_outcome }}', electoral_skip_reason: '${{ steps.outcome.outputs.electoral_skip_reason }}'}
+    outputs: {artifact_digest: '${{ steps.upload.outputs.identidad }}', artifact_name: '${{ steps.meta.outputs.artifact_name }}', adapter: '${{ steps.mode.outputs.adapter }}', source_status: '${{ steps.policy.outputs.source_status }}', production_eligible: '${{ steps.policy.outputs.production_eligible }}', electoral_outcome: '${{ steps.outcome.outputs.electoral_outcome }}', electoral_skip_reason: '${{ steps.outcome.outputs.electoral_skip_reason }}'}
     env: {GH_TOKEN: '${{ github.token }}', TERRITORY_ID: '${{ needs.resolver.outputs.territory_id }}', EDITION: '${{ needs.resolver.outputs.edition }}', PARAMS: '${{ needs.resolver.outputs.contract_path }}', DECLARATION: '${{ needs.resolver.outputs.electoral_declaration }}', ELECTION_ID: '${{ needs.resolver.outputs.election_id }}', ELECTION_DATE: '${{ needs.resolver.outputs.election_date }}', ENSAYO: '${{ needs.resolver.outputs.ensayo }}'}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -203,14 +210,15 @@ jobs:
       - id: previous
         name: Recuperar paquete electoral registrado
         if: ${{ (inputs.reutilizar_si_ya_preparada || (inputs.territorio != '' && !inputs.regenerar)) && needs.resolver.outputs.registered_run_id != '' }}
-        env: {REGISTERED_RUN_ID: '${{ needs.resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.resolver.outputs.registered_artifact_sha256 }}'}
+        env: {REGISTERED_RUN_ID: '${{ needs.resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.resolver.outputs.registered_artifact_sha256 }}', AWS_ACCESS_KEY_ID: '${{ secrets.R2_ACCESS_KEY_ID }}', AWS_SECRET_ACCESS_KEY: '${{ secrets.R2_SECRET_ACCESS_KEY }}', AWS_DEFAULT_REGION: auto, R2_ACCOUNT_ID: '${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}', R2_BUCKET: '${{ vars.R2_BUCKET }}'}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
+          # T-598b: R2 con su identidad; un registro anterior, de Actions con su digest.
+          brc=0; python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || brc=$?
+          [[ "$brc" == 0 || "$brc" == 44 ]] || { echo "::error::Paquete electoral registrado no utilizable (rc $brc)."; exit "$brc"; }
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
-          [[ -n "$match" ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"; [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto electoral no coincide con el registro."; exit 45; }
-          mkdir -p .ddd-electoral-previous; gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-electoral-previous; test -s .ddd-electoral-previous/manifest.json
+          [[ "$brc" == 0 ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          test -s .ddd-electoral-previous/manifest.json
           # T-349: igualdad EXACTA con el id canónico (sin alias): un paquete registrado con otro id no se reutiliza, se prepara de nuevo.
           declared="$(jq -r '.territory_id // empty' .ddd-electoral-previous/manifest.json)"
           if [[ "$declared" != "$TERRITORY_ID" || "$REGISTERED_ARTIFACT_NAME" != "ddd-electoral-package-$TERRITORY_ID-$EDITION-$REGISTERED_RUN_ID" ]]; then
@@ -296,26 +304,29 @@ jobs:
             --snapshot-out .ddd-official-electoral-snapshot \
             --package-out .ddd-electoral-package \
             --workers "$workers"
-      - name: Conservar checkpoint de adquisición oficial si existe
-        if: ${{ always() && steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ddd-electoral-official-checkpoint-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}
-          path: |
-            .ddd-official-electoral-snapshot/.checkpoint-sections
-            .ddd-official-electoral-snapshot/.checkpoint-meta.json
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Conservar snapshot oficial adquirido
-        if: ${{ steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ddd-electoral-official-snapshot-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}
-          path: .ddd-official-electoral-snapshot
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
+      - name: "Conservar checkpoint de adquisición oficial si existe"
+        if: "${{ always() && steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-official-checkpoint-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-official-electoral-snapshot .checkpoint-sections .checkpoint-meta.json --si-vacio aviso
+      - name: "Conservar snapshot oficial adquirido"
+        if: "${{ steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-official-snapshot-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-official-electoral-snapshot"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Recuperar snapshot EleccionesDB durable y verificar huella
         if: ${{ steps.mode.outputs.adapter == 'eleccionesdb' && steps.previous.outputs.run_id == '' }}
         run: |
@@ -594,9 +605,18 @@ jobs:
           fi
       - id: meta
         run: echo "artifact_name=ddd-electoral-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-      - id: upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with: {name: 'ddd-electoral-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}', path: .ddd-electoral-package, include-hidden-files: true, if-no-files-found: error, retention-days: 30}
+      - name: "Guardar ddd-electoral-package en R2 (T-598b)"
+        id: upload
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-electoral-package"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - id: outcome
         name: Aplicar decisión electoral
         shell: bash

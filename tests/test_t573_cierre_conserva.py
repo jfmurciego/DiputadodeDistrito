@@ -2,7 +2,9 @@
 """T-573 PR-2: el cierre de la ejecución completa deja la copia durable del producto territorial en R2.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.1.2 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.1.2: T-598b: `conservar` llama a `producto_r2.py conservar` (copia en R2 lo que P20 escribió en R2; sin leer Actions).
+ANTERIOR (1.1.1): legacy/tests/test_t573_cierre_conserva_v1.1.1_20261202.py
 CAMBIOS 1.1.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 ANTERIOR: legacy/tests/test_t573_cierre_conserva_v1.1.0_20261201.py
 CAMBIOS: 1.1.0: T-628 (decisión 5 del Planificador): `CierreConservaP00Tests`, gemelo en la cadena de P00 Campaña
@@ -66,8 +68,8 @@ class _CierreConserva:
         claves, conservar = pasos
         self.assertIn("CONSERVAR_SIN_CLAVES_R2", claves["run"])
         self.assertIn("exit 1", claves["run"])
-        self.assertIn("python -m herramientas.almacen_m06_r2 conservar", conservar["run"])
-        self.assertIn('--run-id "$GITHUB_RUN_ID"', conservar["run"])
+        self.assertIn("python3 herramientas/producto_r2.py conservar", conservar["run"])  # T-598b
+        self.assertIn('--run "$GITHUB_RUN_ID"', conservar["run"])
         env = conservar["env"]
         self.assertEqual(self.ESTADO, env["ESTADO"])
         self.assertEqual(self.AUDITORIA, env["AUDITORIA"])
@@ -84,7 +86,8 @@ class _CierreConserva:
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(tmp))
         log = tmp / "python.args"
-        for nombre, cuerpo in (("aws", "exit 0"), ("python", f'printf "%s\\n" "$@" > "{log}"')):
+        for nombre, cuerpo in (("aws", "exit 0"), ("python", f'printf "%s\\n" "$@" > "{log}"'),
+                               ("python3", f'printf "%s\\n" "$@" > "{log}"')):
             f = tmp / nombre
             f.write_text(f"#!/bin/bash\n{cuerpo}\n")
             f.chmod(f.stat().st_mode | stat.S_IEXEC)
@@ -103,7 +106,7 @@ class _CierreConserva:
     def test_los_bloques_run_pasan_con_las_variables(self):
         res, log = self._ejecutar({})
         self.assertEqual(0, res.returncode, res.stdout + res.stderr)
-        self.assertEqual(["-m", "herramientas.almacen_m06_r2", "conservar", "--repo", "o/r", "--run-id", "123",
+        self.assertEqual(["herramientas/producto_r2.py", "conservar", "--run", "123",
                           "--estado", "ddd-state-123-M06", "--auditoria", "ddd-audit-123", "--territorio", "nac51",
                           "--edicion", "2025", "--commit", "abc"], log.read_text().splitlines())
 

@@ -1,7 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.5.0 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.4.0_20261201.yml
+# VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# CAMBIOS 1.6.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). `conservar` copia en R2 (arc-p/m06/) lo que P20
+#   ya escribió en R2, sin leer Actions; «Cerrar P20» lee el M06 de R2; el par verifica en R2.
+# ANTERIOR (1.5.0): legacy/workflows/p00-cadena_v1.5.0_20261202.yml
+# ANTERIOR (1.4.0): legacy/workflows/p00-cadena_v1.4.0_20261201.yml
 # CAMBIOS 1.5.0: T-628 (decisión 5 del Planificador; T-573 y lección T-67, archivar en origen): job nuevo `conservar`
 #   («Conservar copia durable del producto territorial»), el mismo que `conservar_producto_territorial` de la 00 antigua:
 #   tras P20 y la puerta 02 con decisión VALIDADO, en el entorno `publicacion`, `almacen_m06_r2.py conservar` guarda en R2
@@ -315,15 +322,33 @@ jobs:
       - name: Verificar artefactos efectivos completos
         if: ${{ steps.compat.outputs.compatible == 'true' }}
         shell: bash
+        env:  # T-598b: R2 primero (identidad del índice canónico); Actions solo para recibos anteriores
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           printf '{"schema":"ddd.prepared-source-pair-artifact-verification/1.0"}\n' > .ddd-pair-verification.json
           verify_kind() {
-            local kind="$1" candidate run_id artifact expected pages merged total received matches count live digest
+            local kind="$1" candidate run_id artifact expected pages merged total received matches count live digest erc ident
             candidate="$(jq -c ".plans[0].${kind}_candidate" .ddd-pair-plan.json)"
             run_id="$(jq -r '.run_id' <<<"$candidate")"
             artifact="$(jq -r '.artifact_name' <<<"$candidate")"
             expected="$(jq -r '.artifact_sha256' <<<"$candidate" | sed 's/^sha256://')"
+            erc=0
+            live="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$run_id" --nombre "$artifact")" || erc=$?
+            if [[ "$erc" == 0 ]]; then
+              ident="$(jq -r '.digest' <<<"$live" | sed 's/^sha256://')"
+              [[ "$ident" == "$expected" ]] || { echo "::error::Identidad en R2 contradictoria para $kind"; exit 65; }
+              jq --arg k "$kind" --argjson run "$run_id" --arg name "$artifact" --arg sha "$ident" \
+                --argjson artifact_id "$(jq -r '.id' <<<"$live")" \
+                '.[$k]={run_id:$run,artifact_id:$artifact_id,artifact_name:$name,artifact_sha256:$sha,expired:false}' \
+                .ddd-pair-verification.json > .tmp && mv .tmp .ddd-pair-verification.json
+              return 0
+            fi
+            [[ "$erc" == 44 ]] || { echo "::error::R2 no responde para $kind (rc $erc)"; exit 62; }
             pages="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
             merged="$(jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' <<<"$pages")"
             total="$(jq -r '.total_count' <<<"$merged")"
@@ -557,8 +582,7 @@ jobs:
           done
       - name: Conservar producto territorial y auditoría en R2
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
+        env:  # T-598b: copia en R2 lo que P20 ya escribió en R2; no lee Actions
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
@@ -570,7 +594,7 @@ jobs:
           EDICION: ${{ needs.plan.outputs.edition }}
         run: |
           set -euo pipefail
-          python -m herramientas.almacen_m06_r2 conservar --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" \
+          python3 herramientas/producto_r2.py conservar --run "$GITHUB_RUN_ID" \
             --estado "$ESTADO" --auditoria "$AUDITORIA" --territorio "$TERRITORIO" --edicion "$EDICION" --commit "$GITHUB_SHA"
 
   cerrar_p20:
@@ -586,15 +610,19 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
-      - name: Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)
-        if: ${{ needs.puerta_02.result == 'success' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ needs.puerta_02.outputs.artifact_name }}
-          path: .ddd-optimization-state
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ github.run_id }}
+      - name: "Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)"
+        if: "${{ needs.puerta_02.result == 'success' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "${{ needs.puerta_02.outputs.artifact_name }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-optimization-state"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - id: optim
         name: Optimización efectiva para el manifiesto
         if: ${{ needs.puerta_02.result == 'success' }}

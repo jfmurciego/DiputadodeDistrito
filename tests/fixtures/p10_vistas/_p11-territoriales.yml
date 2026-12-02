@@ -1,7 +1,14 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P11); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.10
+# VERSIÓN: 1.1.0
+# CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
+#   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
+# ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
 #   PENDING sale skipped por cascada y el 56 tapaba la causa. Ahora el 56 solo aplica con el registro en success; si
@@ -252,7 +259,7 @@ jobs:
     needs: resolver
     runs-on: ubuntu-24.04
     outputs:
-      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      artifact_digest: ${{ steps.upload.outputs.identidad }}
       artifact_name: ${{ steps.meta.outputs.artifact_name }}
     timeout-minutes: 120
     env:
@@ -297,13 +304,20 @@ jobs:
           REGISTERED_ARTIFACT_NAME: ${{ needs.resolver.outputs.registered_artifact_name }}
           REGISTERED_ARTIFACT_SHA256: ${{ needs.resolver.outputs.registered_artifact_sha256 }}
           EXPLICIT_RECOVERY: ${{ needs.resolver.outputs.explicit_recovery }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?per_page=100")"
-          named="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '[.artifacts[]|select(.name==$n)]' <<<"$arts")"
-          [[ "$(jq 'length' <<<"$named")" -le 1 ]] || { echo "::error::Artefacto territorial registrado ambiguo: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit 44; }
-          match="$(jq -c '[.[]|select(.expired|not)] | if length==1 then .[0] else empty end' <<<"$named")"
-          if [[ -z "$match" ]]; then
+          # T-598b: el paquete registrado se baja de R2 con su identidad (o, si es anterior, de Actions con su digest).
+          rm -rf .ddd-source-package
+          brc=0
+          python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" \
+            --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-source-package --respaldo-actions || brc=$?
+          [[ "$brc" == 0 || "$brc" == 44 ]] || { echo "::error::Paquete territorial registrado no utilizable (rc $brc): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit "$brc"; }
+          if [[ "$brc" == 44 ]]; then
             # La recuperación exacta solo admite esos bytes. En la reutilización ordinaria,
             # caducado o eliminado no contradice la identidad registrada: se vuelve a adquirir
             # desde la fuente oficial y el registro apuntará al paquete nuevo.
@@ -312,10 +326,6 @@ jobs:
             echo "reused_candidate=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"
-          [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto territorial no coincide con el registro."; exit 45; }
-          rm -rf .ddd-source-package
-          gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
           rc=0
           python -m herramientas.seleccionar_paquete_fuentes --package .ddd-source-package --territory-id "$TERRITORY_ID" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" || rc=$?
           if [[ "$rc" == 3 ]]; then
@@ -397,26 +407,33 @@ jobs:
         if: ${{ steps.previous.outputs.reused_candidate != 'true' && steps.r2.outputs.desde_r2 != 'true' }}
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-source-preparation:${GITHUB_SHA}             -m herramientas.ejecutar_fuentes_workflow             --declaration "/app/$SOURCE_DECLARATION" --working /app/.ddd-source-package             --checkpoint-out /app/.ddd-source-checkpoint --acquisition-evidence "/app/$EVIDENCE_DIR"             --environment production --acquisition-mode '${{ steps.mode.outputs.mode }}' --root-dir /app
-      - name: Publicar diagnóstico de adquisición fallida
-        if: ${{ failure() && steps.acquire.outcome == 'failure' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-source-diagnostics-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}
-          path: ${{ env.EVIDENCE_DIR }}
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Publicar diagnóstico de adquisición fallida"
+        if: "${{ failure() && steps.acquire.outcome == 'failure' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-diagnostics-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ env.EVIDENCE_DIR }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - id: meta
         name: Identificar paquete territorial
         run: echo "artifact_name=ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-      - id: upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Guardar ddd-source-package en R2 (T-598b)"
+        id: upload
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   registrar:
     name: Registrar fuentes territoriales preparadas
@@ -491,10 +508,18 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
+      - name: "Recuperar ddd-source-package de R2 (T-598b)"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - id: register
         name: Registrar preparación territorial
         shell: bash

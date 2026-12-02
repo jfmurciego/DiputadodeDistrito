@@ -122,6 +122,7 @@ def ejecutar_previo(run, artefactos):
                "REGISTERED_RUN_ID": "7", "REGISTERED_ARTIFACT_NAME": "ddd-electoral-package-aut11-2025-7",
                "REGISTERED_ARTIFACT_SHA256": "a" * 64, "TERRITORY_ID": "aut11", "EDITION": "2025",
                "GITHUB_REPOSITORY": "x/y", "GITHUB_STEP_SUMMARY": str(d / "resumen"), "GITHUB_OUTPUT": str(d / "salida")}
+        run = run.replace("herramientas/producto_r2.py", str(ROOT / "herramientas" / "producto_r2.py"))  # T-598b: sin R2, Actions
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=d, env=env, capture_output=True, text=True)
         salida = (d / "salida").read_text(encoding="utf-8") if (d / "salida").exists() else ""
         return r.returncode, r.stdout + r.stderr, salida
@@ -139,7 +140,7 @@ class PaqueteElectoralCaducado(unittest.TestCase):
 
     def test_control_negativo_sin_la_guarda_del_caducado_falla(self):
         run = paso_previo_p10()["run"]
-        guarda = next(l for l in run.splitlines() if l.lstrip().startswith('[[ -n "$match" ]] ||'))
+        guarda = next(l for l in run.splitlines() if l.lstrip().startswith('[[ "$brc" == 0 ]] ||'))  # T-598b
         rc, log, _ = ejecutar_previo(run.replace(guarda, ""), [{"name": "ddd-electoral-package-aut11-2025-7", "expired": True}])
         self.assertNotEqual(rc, 0, log)
 

@@ -137,9 +137,9 @@ class Huellas(unittest.TestCase):
         j = self.jobs["cerrar_p20"]
         nombres = [p.get("id") or p.get("name") for p in j["steps"]]
         self.assertLess(nombres.index("optim"), nombres.index("cerrar"))
-        bajar = next(p for p in j["steps"] if str(p.get("uses", "")).startswith("actions/download-artifact"))
-        self.assertEqual(bajar["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
-        self.assertEqual(bajar["with"]["run-id"], "${{ github.run_id }}")
+        bajar = next(p for p in j["steps"] if "producto_r2.py bajar" in str(p.get("run", "")))  # T-598b: de R2
+        self.assertEqual(bajar["env"]["PRODUCTO"], "${{ needs.puerta_02.outputs.artifact_name }}")
+        self.assertEqual(bajar["env"]["RUN_PRODUCTO"], "${{ github.run_id }}")
         self.assertIn("OPTIMIZATION_EXECUTION.json", paso(j, "optim")["run"])
 
     def test_p30_puertas_03_y_04(self):
@@ -191,7 +191,8 @@ class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
     def test_cadena(self):
-        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(leer(WF / "p00-cadena.yml"))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628
+        from tests import _t598b  # T-598b (cadena 1.6.0), la más reciente: se deshace la primera
+        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t598b.deshacer("p00-cadena", leer(WF / "p00-cadena.yml")))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628
         d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]

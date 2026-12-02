@@ -305,7 +305,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
             self.assertIsInstance(parsed,dict)
         self.assertIn('audit_name="ddd-audit-electoral-$resolved_run_id"',gate_text)
         self.assertIn('audit_name="ddd-audit-$resolved_run_id"',gate_text)
-        self.assertIn("name: ddd-audit-electoral-${{ github.run_id }}".replace("\\$","$"),incorporation_text)
+        self.assertIn('PRODUCTO: "ddd-audit-electoral-${{ github.run_id }}',incorporation_text)  # T-598b: a R2 con el mismo nombre
         self.assertNotIn("name: ddd-audit-${{ github.run_id }}\n          path: .ddd-audit".replace("\\$","$"),incorporation_text)
         jq_filter='[.artifacts[]|select(.name==$n and (.expired|not))]|length'
         self.assertIn(jq_filter,gate_text)

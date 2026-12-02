@@ -642,10 +642,11 @@ class PreM04EvidenceHandoffRegressionTests(unittest.TestCase):
             for step in job["steps"]
             if step.get("name") == "Publicar evidencia pre-M04 inmutable"
         )
-        self.assertEqual(
-            upload["with"]["path"],
+        self.assertEqual(  # T-598b: a R2 con producto_r2.py
+            upload["env"]["PRODUCTO_RUTA"],
             "${{ runner.temp }}/ddd-pre-m04-evidence-${{ github.run_id }}.json",
         )
+        self.assertIn("producto_r2.py subir", upload["run"])
 
 
 class RealTerritoryPreM04ContractTests(unittest.TestCase):
@@ -1204,7 +1205,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertEqual(checkout["with"]["ref"], "${{ needs.entrada.outputs.source_ref || github.sha }}")  # T-377
         self.assertTrue(any("--preparation-evidence-json" in str(step.get("run", "")) for step in pre_m04_job["steps"]))
         self.assertTrue(any(
-            step.get("with", {}).get("name") == "ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
+            step.get("env", {}).get("PRODUCTO") == "ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
             for step in pre_m04_job["steps"]
         ))
 

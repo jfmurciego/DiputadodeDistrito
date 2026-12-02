@@ -954,8 +954,9 @@ class P00NuevaTests(unittest.TestCase):
         # la cadena la recupera del M06 que acreditó la puerta 02, de esta ejecución.
         pasos = load(CADENA)["jobs"]["cerrar_p20"]["steps"]
         bajada = _paso({"steps": pasos}, "Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)")
-        self.assertEqual(bajada["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
-        self.assertEqual(bajada["with"]["run-id"], "${{ github.run_id }}")
+        self.assertEqual(bajada["env"]["PRODUCTO"], "${{ needs.puerta_02.outputs.artifact_name }}")  # T-598b: de R2
+        self.assertEqual(bajada["env"]["RUN_PRODUCTO"], "${{ github.run_id }}")
+        self.assertIn("producto_r2.py bajar", bajada["run"])
 
     def test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06(self):
         # «Generar desde fuente territorial acreditada» reutiliza la fuente y genera el M06 de cero.

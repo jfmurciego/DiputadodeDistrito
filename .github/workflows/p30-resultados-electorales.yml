@@ -1,6 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz operativa principal
-# VERSIÓN: 1.0.7
+# VERSIÓN: 1.1.0
+# CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Producto territorial, auditoría, paquete
+#   electoral y evidencia de la puerta 03 de R2 (la identidad de la puerta 02 llega en `territorial_product_artifact_digest`); M08
+#   archivado desde R2.
+# ANTERIOR (1.0.7): legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-573 PR-3: input `territorial_product_artifact_digest`. Si el producto territorial del run indicado ya no está vivo
 #   en Actions y llega su digest, «Localizar producto territorial certificado» lo lee de la copia durable con el localizador (sha256
 #   verificado; la auditoría, atada a ese sha256 por el manifiesto de R2) y las dos descargas de Actions se saltan. Bytes que no
@@ -174,8 +182,8 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCESS_KEY_ID != '' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
-          R2_BUCKET: ${{ secrets.R2_ACCESS_KEY_ID != '' && vars.R2_BUCKET || '' }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           OVERRIDE_PRODUCT_DIGEST="${OVERRIDE_PRODUCT_DIGEST#sha256:}"
@@ -192,7 +200,22 @@ jobs:
             if [[ "$run_id" == "$OVERRIDE_RUN_ID" && -n "$OVERRIDE_AUDIT_ARTIFACT_NAME" ]]; then audit_name="$OVERRIDE_AUDIT_ARTIFACT_NAME"; fi
             durable=false
             tmp="$(mktemp -d)"
-            if jq -e --arg n "$product_name" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null \
+            # T-598b: R2 primero (identidad del índice canónico; la de la puerta 02 si llega); Actions y la copia durable, para runs anteriores.
+            esperada=""; [[ "$run_id" != "$OVERRIDE_RUN_ID" ]] || esperada="$OVERRIDE_PRODUCT_DIGEST"
+            r2rc=0
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run_id" --nombre "$product_name" --identidad "$esperada" \
+              --destino "$tmp/state" >/dev/null || r2rc=$?
+            (( r2rc != 45 )) || { echo "::error::$product_name en R2 no tiene la identidad acreditada; no se usa."; exit 45; }
+            if (( r2rc == 0 )); then
+              r2rc=0
+              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run_id" --nombre "$audit_name" --destino "$tmp/audit" >/dev/null || r2rc=$?
+              (( r2rc != 45 )) || { echo "::error::$audit_name en R2 no tiene su identidad; no se usa."; exit 45; }
+              (( r2rc == 0 )) || { rm -rf "$tmp"; continue; }
+              durable=true  # ya bajados y verificados: los pasos siguientes los leen de aquí
+              echo "Producto territorial y auditoría desde R2 (run $run_id)"
+            elif (( r2rc != 44 && r2rc != 2 )); then  # 2 = sin claves de R2: solo Actions (runs anteriores a T-598b)
+              echo "::error::R2 no responde al buscar $product_name (rc $r2rc)."; exit "$r2rc"
+            elif jq -e --arg n "$product_name" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null \
               && jq -e --arg n "$audit_name" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null; then
               if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$product_name" --dir "$tmp/state" >/dev/null 2>&1; then
                 rm -rf "$tmp"; continue
@@ -271,6 +294,11 @@ jobs:
           OVERRIDE_ARTIFACT_NAME: ${{ inputs.electoral_package_artifact_name }}
           OVERRIDE_ARTIFACT_DIGEST: ${{ inputs.electoral_package_artifact_digest }}
           ARTIFACT_NAMESPACE: ${{ inputs.artifact_namespace }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           prefix="ddd-electoral-package-$TERRITORY_ID-$EDITION-"
@@ -281,26 +309,21 @@ jobs:
               exit 46
             }
             expected_digest="${OVERRIDE_ARTIFACT_DIGEST#sha256:}"
-            metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$OVERRIDE_RUN_ID/artifacts?per_page=100")"
-            artifact_matches="$(jq --arg n "$OVERRIDE_ARTIFACT_NAME" --arg d "$expected_digest" '[.artifacts[]|select(.name==$n and (.expired|not))|select((((.digest//"")|sub("^sha256:";""))==$d))]|length' <<<"$metadata")"
-            [[ "$artifact_matches" == "1" ]] || {
-              echo "::error::ELECTORAL_GATE_BLOCK: run/artefacto/digest deben identificar exactamente un artefacto electoral durable; encontrados=$artifact_matches."
-              exit 46
-            }
-            artifact_row="$(jq -c --arg n "$OVERRIDE_ARTIFACT_NAME" --arg d "$expected_digest" '[.artifacts[]|select(.name==$n and (.expired|not))|select((((.digest//"")|sub("^sha256:";""))==$d))]|.[0]' <<<"$metadata")"
-
+            # T-598b: paquete de R2 con la identidad acreditada por la puerta 03 (un run anterior: Actions con el digest de su ZIP);
+            # la evidencia de la puerta 03, de R2 (este run).
             tmp="$(mktemp -d)"
             gate_suffix=""
             [[ -n "$ARTIFACT_NAMESPACE" ]] && gate_suffix="-$ARTIFACT_NAMESPACE"
             gate_name="ddd-puerta-electoral_source-$GITHUB_RUN_ID$gate_suffix"
-            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$gate_name" --dir "$tmp/gate" >/dev/null 2>&1 || {
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --nombre "$gate_name" --destino "$tmp/gate" >/dev/null || {
               rm -rf "$tmp"
               echo "::error::ELECTORAL_GATE_BLOCK: falta evidencia durable de puerta 03→04: $gate_name"
               exit 46
             }
-            gh run download "$OVERRIDE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$OVERRIDE_ARTIFACT_NAME" --dir "$tmp/package" >/dev/null 2>&1 || {
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$OVERRIDE_RUN_ID" --nombre "$OVERRIDE_ARTIFACT_NAME" \
+              --identidad "$expected_digest" --destino "$tmp/package" --respaldo-actions >/dev/null || {
               rm -rf "$tmp"
-              echo "::error::ELECTORAL_GATE_BLOCK: no se pudo recuperar el paquete electoral acreditado."
+              echo "::error::ELECTORAL_GATE_BLOCK: run/artefacto/identidad no identifican el paquete electoral acreditado."
               exit 46
             }
             gate_file="$(find "$tmp/gate" -name puerta.json -type f -print -quit)"
@@ -377,25 +400,35 @@ jobs:
           [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::SHA de cálculo no acreditable"; exit 49; }
           echo "source_commit=$source_commit" >> "$GITHUB_OUTPUT"
 
-      - name: Recuperar producto territorial consolidado
-        if: ${{ steps.territorial.outputs.durable != 'true' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ steps.territorial.outputs.product_artifact_name != '' && steps.territorial.outputs.product_artifact_name || format('ddd-state-{0}-M06', steps.territorial.outputs.run_id) }}
-          path: .ddd-territorial-product
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.territorial.outputs.run_id }}
+      - name: "Recuperar producto territorial consolidado"
+        if: "${{ steps.territorial.outputs.durable != 'true' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "${{ steps.territorial.outputs.product_artifact_name != '' && steps.territorial.outputs.product_artifact_name || format('ddd-state-{0}-M06', steps.territorial.outputs.run_id) }}"
+          RUN_PRODUCTO: "${{ steps.territorial.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-territorial-product"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
 
-      - name: Recuperar certificación territorial existente
-        if: ${{ steps.territorial.outputs.durable != 'true' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ steps.territorial.outputs.audit_artifact_name != '' && steps.territorial.outputs.audit_artifact_name || format('ddd-audit-{0}', steps.territorial.outputs.run_id) }}
-          path: .ddd-territorial-certification
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.territorial.outputs.run_id }}
+      - name: "Recuperar certificación territorial existente"
+        if: "${{ steps.territorial.outputs.durable != 'true' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "${{ steps.territorial.outputs.audit_artifact_name != '' && steps.territorial.outputs.audit_artifact_name || format('ddd-audit-{0}', steps.territorial.outputs.run_id) }}"
+          RUN_PRODUCTO: "${{ steps.territorial.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-territorial-certification"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
 
       - name: Verificar producto territorial certificado
         shell: bash
@@ -414,14 +447,19 @@ jobs:
           completed="$(jq -r '.completed_stage // 0' .ddd-territorial-product/run/CHAIN_STATE.json)"
           test "$completed" -ge 6 || { echo "::error::El producto territorial no alcanza la consolidación territorial."; exit 44; }
 
-      - name: Recuperar resultados electorales preparados
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ steps.electoral.outputs.artifact_name }}
-          path: .ddd-electoral-package
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.electoral.outputs.run_id }}
+      - name: "Recuperar resultados electorales preparados"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "${{ steps.electoral.outputs.artifact_name }}"
+          RUN_PRODUCTO: "${{ steps.electoral.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-electoral-package"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
 
       - name: Verificar resultados electorales preparados
         shell: bash
@@ -504,14 +542,17 @@ jobs:
           cp -a "$RUNS_DIR/." .ddd-state-electoral/run/
           cp -a .ddd-source-package/. .ddd-state-electoral/sources/
 
-      - name: Conservar resultado agregado
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-state-${{ github.run_id }}-M07${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}
-          path: .ddd-state-electoral
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Conservar resultado agregado"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ github.run_id }}-M07${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}"
+          PRODUCTO_RUTA: ".ddd-state-electoral"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
       - name: Generar producto electoral territorial
         shell: bash
@@ -570,15 +611,18 @@ jobs:
             echo "::error title=DIAG_VALIDACION::${body}"
           fi
 
-      - id: upload_product
-        name: Conservar producto electoral territorial
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-state-${{ github.run_id }}-M08${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}
-          path: .ddd-state-product
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Conservar producto electoral territorial"
+        id: upload_product
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ github.run_id }}-M08${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}"
+          PRODUCTO_RUTA: ".ddd-state-product"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
       - name: Preservar certificación para publicación posterior
         shell: bash
@@ -601,14 +645,17 @@ jobs:
           Path(dst).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        name: Conservar certificación consumible por publicación
-        with:
-          name: ddd-audit-electoral-${{ github.run_id }}${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}
-          path: .ddd-audit
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Conservar certificación consumible por publicación"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-audit-electoral-${{ github.run_id }}${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}"
+          PRODUCTO_RUTA: ".ddd-audit"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
       - name: Generar informe de incorporación
         shell: bash
@@ -654,15 +701,16 @@ jobs:
           Path(".ddd-electoral-report/report.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-electoral-application-report-${{ github.run_id }}${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}
-          path: |
-            .ddd-electoral-report
-            .ddd-electoral-evidence
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Guardar ddd-electoral-application-report en R2 (T-598b)"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-application-report-${{ github.run_id }}${{ env.ARTIFACT_NAMESPACE != '' && format('-{0}', env.ARTIFACT_NAMESPACE) || '' }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base . .ddd-electoral-report .ddd-electoral-evidence --si-vacio error
 
       - name: Cargar persistidor vigente compatible con main
         if: ${{ success() && needs.resolver.outputs.persistir == 'true' }}
@@ -732,10 +780,11 @@ jobs:
           artifact_name="ddd-state-$GITHUB_RUN_ID-M08$suffix"
           extra=(); [[ -d "$GITHUB_WORKSPACE/doble_vuelta" ]] && extra=(--extra "$GITHUB_WORKSPACE/doble_vuelta")
           sustituye="$TERRITORIAL_RUN_ID"; [[ -z "${CAMPANA:-}" ]] || sustituye=''  # T-379 3b: con campaña retira el cierre
+          # T-598b: el estado M08 sale de R2 (identidad verificada) y de ahí se archiva; sin la API de Actions.
+          python3 herramientas/producto_r2.py bajar --nombre "$artifact_name" --destino .ddd-m08-state
           python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
-            --sustituye-m06-run "$sustituye" "${extra[@]}"
+            --estado-dir .ddd-m08-state --sustituye-m06-run "$sustituye" "${extra[@]}"
           t1=$(date +%s)
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir .ddd-m08-state
           python herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
             --run-id "$GITHUB_RUN_ID" --run-territorial "$TERRITORIAL_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s partidos=$(( $(date +%s)-t1 ))s"
@@ -749,7 +798,7 @@ jobs:
         shell: bash
         working-directory: persistidor
         env:
-          PRODUCT_DIGEST: ${{ steps.upload_product.outputs.artifact-digest }}
+          PRODUCT_DIGEST: ${{ steps.upload_product.outputs.identidad }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto

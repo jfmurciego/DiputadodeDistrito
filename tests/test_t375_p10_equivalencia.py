@@ -20,7 +20,12 @@ from pathlib import Path
 import yaml
 
 from tests._t379_2b import deshacer as sin_2b
-from tests._t612 import deshacer as sin_t612  # T-612: P10 1.0.10
+from tests._t612 import deshacer as sin_t612_solo  # T-612: P10 1.0.10
+from tests._t598b import deshacer as sin_t598b  # T-598b: P10 1.1.0, posterior: se deshace primero
+
+
+def sin_t612(nombre, doc):
+    return sin_t612_solo(nombre, sin_t598b(nombre, doc))
 from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
 
 ROOT = Path(__file__).resolve().parents[1]

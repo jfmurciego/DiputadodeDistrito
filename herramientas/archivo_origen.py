@@ -3,9 +3,9 @@
 """Archivo en origen: el propio run guarda en R2 su M06/M08 y en git la composición y los votos por partido (T-72).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.6
+VERSIÓN: 1.0.7
 NOMBRE DE VERSIÓN: Archivo en origen
-FECHA: 2026-11-23
+FECHA: 2026-12-02
 ESTADO: candidato
 CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion/publicaciones_visor.json) y no existe
   datos/composicion/<territorio>.csv (o es de otro run), composicion lo promueve también a canónico con su entrada en
@@ -21,11 +21,14 @@ CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion
   M06 y M08; antes solo veían *.geojson sueltos).
   1.0.1 (T-72b): r2 sube el paquete mínimo y no el ZIP de estado (R2 total ≤ 8 GB); --extra; --sustituye-m06-run (el M08 acumulativo retira su M06 de R2) y el check acepta el M08
   que contiene el M06 publicado.
+CAMBIOS 1.0.7 (T-598b, D-256): `r2 --estado-dir DIR` toma el estado ya bajado de R2 (producto de herramientas/producto_r2.py) en
+  vez del artefacto de Actions: el artefacto es la ficha del producto (id e identidad del índice canónico) y el ZIP que se
+  empaqueta se hace con DIR. Sin `--estado-dir`, como la 1.0.6.
 CAMBIOS 1.0.6 (T-443, D-198): `r2` archiva con el árbol nuevo del archivista 1.2.0 (huecos `publicado/` y `ultimo/`, guarda por el metadato
   `run` de R2) y localiza su entrada por el id del artefacto, no por la clave (fija por territorio): si un run mayor ya está en `ultimo/` y este
   no es el publicado, falla con ARCHIVO_R2_SUPERADO en vez de devolver la entrada de otro run.
 CAMBIOS 1.0.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/archivo_origen_v1.0.5_20261123.py
+ANTERIOR: legacy/herramientas/archivo_origen_v1.0.6_20261202.py
 QUÉ HACE: cinco subcomandos (r2, composicion, canonica, partidos, comprobar).
   r2          sube a R2 el paquete mínimo (``ddd-minimo-<run>-M06``/M08: GeoJSON distritales, CSV/JSON de M06-M08,
               VALIDACION, manifiestos y ``--extra``; herramientas/archivar_artefactos_r2.empaquetar_minimo) del
@@ -137,9 +140,20 @@ def r2_borrador(bucket: str, cuenta: str):
     return borrar
 
 
+def _zip_de(directorio: Path):
+    """T-598b: `descargar` que hace el ZIP del estado ya bajado de R2 (rutas relativas, orden fijo)."""
+    def descargar(_art: dict, destino: Path) -> None:
+        with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in sorted(p for p in Path(directorio).rglob("*") if p.is_file()):
+                z.write(f, f.relative_to(directorio).as_posix())
+    return descargar
+
+
 def cmd_r2(a) -> int:
     root = Path(a.root_dir)
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
+    if a.estado_dir:
+        token = token or "-"  # con el estado de R2 no se consulta la API de Actions
     bucket, cuenta = os.environ.get("R2_BUCKET", ""), os.environ.get("R2_ACCOUNT_ID", "")
     faltan = [n for n, v in (("GITHUB_REPOSITORY", repo), ("GITHUB_TOKEN", token), ("R2_BUCKET", bucket),
                              ("R2_ACCOUNT_ID", cuenta), ("AWS_ACCESS_KEY_ID", os.environ.get("AWS_ACCESS_KEY_ID")),
@@ -148,13 +162,22 @@ def cmd_r2(a) -> int:
         print(f"::error title=ARCHIVO_R2_FAILED::Faltan {', '.join(faltan)}; {a.artefacto} no se archiva en R2.")
         return 1
     try:
-        lote = ar._gh_json(f"https://api.github.com/repos/{repo}/actions/runs/{a.run_id}/artifacts?per_page=100", token)
-        cand = [x for x in lote.get("artifacts", []) if x.get("name") == a.artefacto and not x.get("expired")]
-        if len(cand) != 1:
-            raise ValueError(f"esperado un artefacto {a.artefacto} en el run {a.run_id}, hay {len(cand)}")
-        art = {**cand[0], "workflow_run": {"id": int(a.run_id)}}
+        if a.estado_dir:
+            import producto_r2 as pr
+            cab = pr._cabecera(pr._config(), pr.clave(str(a.run_id), a.artefacto))
+            if cab is None:
+                raise ValueError(f"{a.artefacto} no está en R2 (run {a.run_id})")
+            art = {**pr.ficha(str(a.run_id), a.artefacto, cab), "workflow_run": {"id": int(a.run_id)}}
+            descargar = _zip_de(Path(a.estado_dir))
+        else:
+            lote = ar._gh_json(f"https://api.github.com/repos/{repo}/actions/runs/{a.run_id}/artifacts?per_page=100", token)
+            cand = [x for x in lote.get("artifacts", []) if x.get("name") == a.artefacto and not x.get("expired")]
+            if len(cand) != 1:
+                raise ValueError(f"esperado un artefacto {a.artefacto} en el run {a.run_id}, hay {len(cand)}")
+            art = {**cand[0], "workflow_run": {"id": int(a.run_id)}}
+            descargar = ar.descargar_gh(repo, token)
         sha, subir = ar.r2_cliente(bucket, cuenta)
-        e = archivar_uno(art, a.territorio, root, ar.descargar_gh(repo, token), sha, subir, bucket,
+        e = archivar_uno(art, a.territorio, root, descargar, sha, subir, bucket,
                          empaquetar=ar.empaquetar_minimo(tuple(a.extra)), r2_cab=ar.r2_cabecera(bucket, cuenta))
     except Exception as exc:  # noqa: BLE001 - el paso debe fallar con mensaje claro
         print(f"::error title=ARCHIVO_R2_FAILED::{a.artefacto}: {exc}")
@@ -379,6 +402,7 @@ def main(argv=None) -> int:
     p.add_argument("--territorio", required=True)
     p.add_argument("--sustituye-m06-run", default="")
     p.add_argument("--extra", action="append", default=[], help="fichero o directorio local que entra en el paquete")
+    p.add_argument("--estado-dir", default="", help="T-598b: estado ya bajado de R2 (sin la API de Actions)")
     p = sub.add_parser("composicion")
     p.add_argument("--estado", required=True)
     p.add_argument("--territorio", required=True)
