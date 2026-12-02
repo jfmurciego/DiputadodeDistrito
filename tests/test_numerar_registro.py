@@ -1,4 +1,5 @@
 """Registro por fragmentos (T-46): numeración automática y comprobaciones del guardián. Sin red."""
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -43,6 +44,16 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
+    def git_commit(self):
+        """Repositorio real en el directorio temporal, con el registro ya confirmado (el predecesor del git:<sha>)."""
+        def git(*a):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=self.raiz, check=True,
+                           capture_output=True)
+        git("init", "-q")
+        git("add", "-A")
+        git("commit", "-q", "-m", "base")
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.raiz, capture_output=True, text=True).stdout.strip()
+
     def frag(self, nombre, texto):
         (self.raiz / "docs/registro" / nombre).write_text(texto, encoding="utf-8")
 
@@ -52,6 +63,7 @@ class Numeracion(Base):
         self.frag("2026-11-08_claude-t48-ci.md", entrada("2026-11-08", "T-48", "Revisor en CI"))
         self.frag("2026-11-07_claude-t47-b.md", entrada("2026-11-07", "T-47", "Otra"))
         self.frag("README.md", "# Cómo escribir una entrada\n")
+        sha = self.git_commit()
         hechos = nr.numerar(self.raiz, "2026-11-09")
         self.assertEqual(hechos, [("1.0.106", "docs/registro/2026-11-07_claude-t47-b.md"),
                                   ("1.0.107", "docs/registro/2026-11-08_claude-t48-ci.md")])
@@ -60,8 +72,10 @@ class Numeracion(Base):
         self.assertIn("Alcance: T-48 — Revisor en CI", texto)
         self.assertIn("Texto histórico.", texto)
         self.assertEqual([v for v, _ in nr.indice(texto)], ["1.0.107", "1.0.106"])
-        for v in ("1.0.105", "1.0.106"):
-            self.assertTrue((self.raiz / f"legacy/docs/REGISTRO_DE_CAMBIOS_v{v}_registro_20261109.md").is_file())
+        # T-545: ni una copia nueva en legacy/docs; el predecesor se cita por git:
+        self.assertEqual(sorted(p.name for p in (self.raiz / "legacy/docs").iterdir()),
+                         ["REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md"])
+        self.assertIn(f"Anterior: git:{sha}", texto)
         self.assertEqual(g.comprobar_registro(self.raiz), [])
         self.assertEqual(g.comprobar_fragmentos(self.raiz), [])
         self.assertEqual(nr.numerar(self.raiz, "2026-11-09"), [])
@@ -110,3 +124,56 @@ class Guardian(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnteriorGit(Base):
+    def _con_anterior(self, anterior):
+        import re
+        t = (self.raiz / nr.REGISTRO).read_text(encoding="utf-8")
+        t = re.sub(r"(?m)^Anterior:.*$", f"Anterior: {anterior}", t, count=1)
+        (self.raiz / nr.REGISTRO).write_text(t, encoding="utf-8")
+
+    def test_sha_inexistente_falla(self):
+        self.git_commit()
+        self._con_anterior("git:" + "a" * 40)
+        self.assertTrue(any("no existe" in e for e in g.comprobar_registro(self.raiz)))
+
+    def test_sin_git_falla_cerrado(self):
+        self._con_anterior("git:" + "a" * 40)
+        self.assertNotEqual(g.comprobar_registro(self.raiz), [])
+
+    def test_sha_real_con_version_posterior_pasa(self):
+        self._con_anterior("git:" + "0" * 40)
+        sha = self.git_commit()
+        self._con_anterior(f"git:{sha}")
+        t = (self.raiz / nr.REGISTRO).read_text(encoding="utf-8").replace("Versión: 1.0.105", "Versión: 1.0.106", 1)
+        (self.raiz / nr.REGISTRO).write_text(t, encoding="utf-8")
+        self.assertEqual(g.comprobar_registro(self.raiz), [])
+
+    def test_rechaza_sha_mal_formado_y_el_centinela(self):
+        for malo in ("git:abc", "git:sin-commit-previo"):
+            self._con_anterior(malo)
+            self.assertTrue(any("40 hex" in e for e in g.comprobar_registro(self.raiz)), malo)
+
+    def test_clon_superficial_pide_el_sha_a_origin_y_pasa(self):
+        origen = self.raiz / "origen"
+        origen.mkdir()
+        (origen / "docs").mkdir()
+        (origen / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
+        def git(cwd, *a):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        git(origen, "init", "-q")
+        git(origen, "add", "-A")
+        git(origen, "commit", "-q", "-m", "a")
+        sha = git(origen, "rev-parse", "HEAD")
+        (origen / "otro.txt").write_text("x", encoding="utf-8")
+        git(origen, "add", "-A")
+        git(origen, "commit", "-q", "-m", "b")
+        clon = self.raiz / "clon"
+        git(self.raiz, "clone", "-q", "--depth=1", f"file://{origen}", str(clon))
+        self.assertNotEqual(subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=clon, capture_output=True).returncode, 0)
+        texto = CABECERA.replace("Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md", f"Anterior: git:{sha}") \
+            .replace("Versión: 1.0.105", "Versión: 1.0.106")
+        (clon / nr.REGISTRO).write_text(texto, encoding="utf-8")
+        self.assertEqual(g.comprobar_registro(clon), [])
