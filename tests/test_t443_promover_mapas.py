@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P40 promueve a `mapas/` la doble vuelta fijada (T-443, D-198) y el lector la busca primero allí
-VERSIÓN: 1.0.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t443_promover_mapas_v1.0.0_20261123.py
+CAMBIOS: 1.0.1 (T-682c): una fila OK con `apartada_en` no se promueve a `mapas/` (simetría con el publicador).
 FUNCIÓN: R2 simulado en memoria (objetos con metadatos y ETag). Claves esperadas escritas a mano (`mapas/nacionales/congreso-2023/alava/…`,
   `mapas/autonomicas/andalucia-2026/…`). Controles negativos: sha256 de origen distinto (nada se escribe), objeto que no queda con su sha256
   tras subir, put concurrente con otro contenido; idempotencia (segunda pasada sin escrituras); el fijado no se reescribe.
@@ -159,6 +160,25 @@ class Promover(unittest.TestCase):
         aut = sorted(k for k in self.m.objetos if k.startswith("mapas/autonomicas/"))
         self.assertEqual(aut, [ZIP_AND, "mapas/autonomicas/andalucia-2026/manifiesto.json", INF_AUT,
                                "mapas/autonomicas/manifiesto.json"])  # la fila NO_APLICA no se promueve
+
+    def test_fila_ok_con_apartada_en_no_se_promueve(self):
+        """T-682c: informe antiguo o editado a mano con una fila OK (y su ZIP en R2) que lleva `apartada_en`: no llega a `mapas/`."""
+        z = zip_de(resultados(), detalle())
+        clave = "interno/doble-vuelta/autonomicas/andalucia-2026/doble-vuelta.zip"
+        self.m.objetos[clave] = z
+        fila = lambda t, **k: dict({"territorio": t, "run": "2001", "estado": "OK", "eleccion": "2026-06", "sha256_salida": sha(z), "clave_r2": clave}, **k)
+        for apartada_en in ({"run_p75": "88-1", "estado": "CUADRE_NO_OK", "motivo": "el cuadre no es correcto"}, {"run_p75": "88-1"}, "x"):
+            inf = {"eleccion": "autonomicas", "run_p75": "88-1", "entradas": {"bloques": {"sha256": "b" * 64}, "alias": {"sha256": "a" * 64}}, "total": 2,
+                   "territorios": [fila("aut01"), fila("aut02", apartada_en=apartada_en)]}
+            ib = json.dumps(inf).encode()
+            self.m.objetos["interno/doble-vuelta/autonomicas/informe-doble-vuelta.json"] = ib
+            self.m.pin["autonomicas"] = {"run_p75": "88-1", "informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json",
+                                         "informe_sha256": sha(ib)}
+            self.m.escribir_pin()
+            self.promover()
+            zips = sorted(k for k in self.m.objetos if k.startswith("mapas/autonomicas/") and k.endswith("doble-vuelta.zip"))
+            self.assertEqual(zips, [ZIP_AND], apartada_en)  # solo aut01 (andalucia); aut02 (aragon-2026) no
+            self.assertNotIn("mapas/autonomicas/aragon-2026/doble-vuelta.zip", self.m.objetos)
 
 
 class Lector(unittest.TestCase):
