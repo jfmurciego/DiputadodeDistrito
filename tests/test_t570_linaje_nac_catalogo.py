@@ -1,7 +1,9 @@
 """T-570: el catálogo vivo de las 52 circunscripciones del Congreso no bloquea la 00 «Reutilizar» por linaje.
 
-VERSIÓN: 1.1.0 · FECHA: 2026-12-02
-ANTERIOR: 1.0.0 (git:origin/main; sin copia en legacy/ por ser test)
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02
+ANTERIOR: 1.1.0 (git:origin/main; sin copia en legacy/ por ser test)
+CAMBIOS 1.2.0 (T-672b): la exención se limita al bloqueo «territorial_source→territorial_product» y la pendiente exige
+también que el run_id del preflight (no solo el de su `source`) coincida con `preparation_evidence`.
 CAMBIOS 1.1.0 (T-672): una fuente nueva con «evaluación de generación pendiente» explícita (generation_preflight del
 catálogo con decision/evaluation_status PENDING, ligado al mismo run y sha256 del paquete registrado y con
 generation_enabled distinto de true) no cuenta como bloqueo de linaje: es el estado transitorio que escribe la P10/P11
@@ -17,6 +19,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import yaml
@@ -31,6 +34,9 @@ NAC22_PAQUETE = {
 }
 
 
+ENLACE_FUENTE_PRODUCTO = "territorial_source→territorial_product"
+
+
 def _fila_2025(catalogo: dict, territorio: str) -> dict:
     fila = next(t for t in catalogo["territories"] if t["territory_id"] == territorio)
     return fila["editions"]["2025"]
@@ -40,7 +46,7 @@ def generacion_pendiente(edicion: dict, root: Path = ROOT) -> bool:
     """True solo si el catálogo declara de forma explícita «evaluación de generación pendiente» del paquete registrado.
 
     Exige: generation_enabled distinto de true; generation_preflight legible con decision y evaluation_status PENDING,
-    y su `source` con el mismo run_id y artifact_sha256 que `preparation_evidence` (la pendiente es de ESTE paquete).
+    y su `run_id` y su `source` (run_id, artifact_sha256) iguales a los de `preparation_evidence` (la pendiente es de ESTE paquete).
     """
     if edicion.get("generation_enabled") is True:
         return False
@@ -57,6 +63,7 @@ def generacion_pendiente(edicion: dict, root: Path = ROOT) -> bool:
         ev.get("kind") == "generation_preflight"
         and ev.get("decision") == "PENDING"
         and ev.get("evaluation_status") == "PENDING"
+        and str(ev.get("run_id")) == str(prep.get("run_id"))
         and str(src.get("run_id")) == str(prep.get("run_id"))
         and src.get("artifact_sha256") == prep.get("artifact_sha256")
     )
@@ -70,8 +77,13 @@ def bloqueos_de_linaje(catalogo_path: Path, root: Path = ROOT, territorios=None,
         try:
             build_plan(territory=t, edition="2025", execution_mode="reuse", catalog=catalogo_path, root_dir=root)
         except ValueError as exc:
-            if "DURABLE_LINEAGE" in str(exc) and not generacion_pendiente(_fila_2025(cat, t), raiz_evidencia):
-                bloqueadas[t] = str(exc)
+            msg = str(exc)
+            if "DURABLE_LINEAGE" not in msg:
+                continue
+            # Solo el bloqueo fuente→producto puede ser una pendiente; cualquier otra contradicción de linaje cuenta.
+            if ENLACE_FUENTE_PRODUCTO in msg and generacion_pendiente(_fila_2025(cat, t), raiz_evidencia):
+                continue
+            bloqueadas[t] = msg
     return bloqueadas
 
 
@@ -116,7 +128,7 @@ class GeneracionPendiente(unittest.TestCase):
             rel = f"evidencia_{t}.json"
             (self.raiz / rel).write_text(json.dumps({
                 "kind": "generation_preflight", "decision": "PENDING", "evaluation_status": "PENDING",
-                "source": {"run_id": run_id, "artifact_sha256": sha},
+                "run_id": run_id, "source": {"run_id": run_id, "artifact_sha256": sha},
             }), encoding="utf-8")
             ed.setdefault("evidence", {})["generation_preflight"] = rel
             ed["generation_enabled"] = False
@@ -137,12 +149,26 @@ class GeneracionPendiente(unittest.TestCase):
         otro = copy.deepcopy(ed)
         otro["preparation_evidence"]["artifact_sha256"] = "f" * 64
         self.assertFalse(generacion_pendiente(otro, self.raiz))
+        # Solo el run_id de nivel superior del preflight difiere (source.run_id y sha256 coinciden).
+        ruta = self.raiz / ed["evidence"]["generation_preflight"]
+        ev = json.loads(ruta.read_text(encoding="utf-8"))
+        ev["run_id"] = 46800000099
+        ruta.write_text(json.dumps(ev), encoding="utf-8")
+        self.assertFalse(generacion_pendiente(ed, self.raiz))
+        ev["run_id"] = int(ed["preparation_evidence"]["run_id"])
+        ruta.write_text(json.dumps(ev), encoding="utf-8")
         habilitada = copy.deepcopy(ed)
         habilitada["generation_enabled"] = True
         self.assertFalse(generacion_pendiente(habilitada, self.raiz))
         sin_fichero = copy.deepcopy(ed)
         sin_fichero["evidence"]["generation_preflight"] = "no/existe.json"
         self.assertFalse(generacion_pendiente(sin_fichero, self.raiz))
+
+    def test_la_exencion_solo_cubre_fuente_a_producto(self):
+        ruta, _ = self._catalogo_temporal({"nac22": self._con_pendiente("nac22", 46800000001, "0" * 64)})
+        otro = ValueError("CONTINUE_DURABLE_BLOCK: DURABLE_LINEAGE_INCOMPATIBLE: territorial_product→certificacion: x")
+        with unittest.mock.patch(f"{__name__}.build_plan", side_effect=otro):
+            self.assertIn("nac22", bloqueos_de_linaje(ruta, territorios=["nac22"], raiz_evidencia=self.raiz))
 
     def test_nac08_de_hoy_es_pendiente_y_nac01_a_11_preparadas_tampoco_bloquean(self):
         real = ROOT / "configuracion/catalogo_preparacion.yaml"
