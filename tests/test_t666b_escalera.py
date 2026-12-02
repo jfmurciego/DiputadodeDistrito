@@ -1,0 +1,143 @@
+# PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ANTERIOR: ninguna (fichero nuevo)
+"""T-666b (Deslinde 1.7, D-268): modelo 2.0 (hasta dos mixtos por municipio partido) y escalera de relajaciones.
+Datos sintéticos.
+
+- Modelo 2.0: la ciudad entre dos pueblos que con un mixto da certificado «reparto global» tiene plan válido con dos
+  (contrato con max_mixed_districts_per_split_municipality = 2); el segundo trozo se llama «:R2».
+- Escalera (formar(..., escalera=True)): ① enclave bajo el suelo; ② indivisible sobre el techo; ③ y ④ encadenados
+  (partir un indivisible y darle un segundo mixto). Cada uso queda en el informe con el certificado que lo justifica;
+  el plan se valida con el núcleo más esas relajaciones, y solo esas. Sin escalera, el certificado de siempre.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "paquetes" / "deslinde" / "src"))
+
+from deslinde import formacion as F  # noqa: E402
+
+try:
+    import ortools  # noqa: F401
+    HAY_ORTOOLS = True
+except ImportError:
+    HAY_ORTOOLS = False
+
+TIEMPOS = {"nivel1": 20.0, "nivel2": 10.0}
+
+
+def _cfg(k, max_mixtos=1, exentos=()):
+    return {"validation": {"expected_districts": k, "population_floor_ratio": 0.85, "population_cap_ratio": 1.15,
+                           "target_tolerance_ratio": 0.15, "require_single_province_per_district": True,
+                           "province_districts": {"28": k}, "require_municipality_discipline": True,
+                           "max_mixed_districts_per_split_municipality": max_mixtos,
+                           "population_floor_exempt_municipalities": list(exentos),
+                           "require_graph_contiguity": True}}
+
+
+def _ciudad_entre_pueblos(pob_pueblo=40, filas=4, cols=5, pob_sec=14):
+    """Pueblo 28001 | ciudad 28002 (rejilla filas×cols) | pueblo 28003, en línea. Total 360 con los valores por
+    defecto: K=4 → objetivo 90, suelo 76,5, techo 103,5; los dos pueblos (40) necesitan un trozo de la ciudad."""
+    secs, aristas = [], []
+    cid = lambda f, c: f"2800200{f}{c:02d}"  # noqa: E731
+    for f in range(filas):
+        for c in range(cols):
+            secs.append(F.Seccion(cid(f, c), pob_sec, "28", "28002"))
+            if c + 1 < cols:
+                aristas.append((cid(f, c), cid(f, c + 1), 100.0))
+            if f + 1 < filas:
+                aristas.append((cid(f, c), cid(f + 1, c), 100.0))
+    secs += [F.Seccion("2800100001", pob_pueblo, "28", "28001"), F.Seccion("2800300001", pob_pueblo, "28", "28003")]
+    for f in range(filas):
+        aristas.append(("2800100001", cid(f, 0), 50.0))
+        aristas.append(("2800300001", cid(f, cols - 1), 50.0))
+    return secs, aristas
+
+
+def _formar(cfg, secs, aristas, escalera=False, atom=1.15):
+    reglas = F.reglas_desde_contrato(cfg, sum(s.poblacion for s in secs), atom)
+    return F.formar(secs, aristas, reglas, tiempos=TIEMPOS, escalera=escalera)
+
+
+def _linea(*pobs):
+    secs = [F.Seccion(f"2800{i}00001", p, "28", f"2800{i}") for i, p in enumerate(pobs, 1)]
+    aristas = [(secs[i].id, secs[i + 1].id, 1.0) for i in range(len(secs) - 1)]
+    return secs, aristas
+
+
+@unittest.skipUnless(HAY_ORTOOLS, "sin OR-Tools")
+class Modelo2(unittest.TestCase):
+    def test_un_mixto_certificado_dos_mixtos_plan(self):
+        secs, aristas = _ciudad_entre_pueblos()
+        self.assertEqual(_formar(_cfg(4, max_mixtos=1), secs, aristas).estado, "CERTIFICADO")
+        cfg = _cfg(4, max_mixtos=2)
+        res = _formar(cfg, secs, aristas)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        unidades = set(res.unidad.values())
+        self.assertIn("28:28002:R", unidades)
+        self.assertIn("28:28002:R2", unidades)
+        self.assertEqual(len(set(res.plan.values())), 4)
+
+    def test_determinista(self):
+        secs, aristas = _ciudad_entre_pueblos()
+        a = _formar(_cfg(4, max_mixtos=2), secs, aristas)
+        b = _formar(_cfg(4, max_mixtos=2), secs, aristas)
+        self.assertEqual((a.plan, a.unidad), (b.plan, b.unidad))
+
+
+
+@unittest.skipUnless(HAY_ORTOOLS, "sin OR-Tools")
+class Escalera(unittest.TestCase):
+    def _peldanos(self, res):
+        return [(u["peldaño"], u["unidad"]) for u in res.informe.get("escalera", [])]
+
+    def test_peldano_1_enclave(self):
+        # A(30)–B(30)–C(80)–D(80), K=3: A no llega al suelo sin pasar del techo → ① en A → {A,B} {C} {D}
+        secs, aristas = _linea(30, 30, 80, 80)
+        cfg = _cfg(3)
+        self.assertEqual(_formar(cfg, secs, aristas).estado, "CERTIFICADO")
+        res = _formar(cfg, secs, aristas, escalera=True)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(self._peldanos(res), [(1, "28001")])
+        self.assertEqual(res.informe["escalera"][0]["certificado_previo"]["clase"], "enclave_bajo_suelo")
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        res.informe.pop("escalera")  # sin la relajación registrada, el núcleo lo da por inválido
+        self.assertTrue(any(v.startswith("R-POB-SUELO") for v in F.validar(res, secs, aristas, cfg)))
+
+    def test_peldano_2_indivisible_sobre_techo(self):
+        # Y(90)–X(120)–Z(90), K=3, límite atómico 1,75: X indivisible sobre el techo (115) → ② en X
+        secs, aristas = _linea(90, 120, 90)
+        cfg = _cfg(3)
+        self.assertEqual(_formar(cfg, secs, aristas, atom=1.75).certificado["clase"], "indivisible_sobre_techo")
+        res = _formar(cfg, secs, aristas, escalera=True, atom=1.75)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(self._peldanos(res), [(2, "28002")])
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+
+    def test_peldanos_3_y_4_en_orden(self):
+        # A(70)–B(70)–C(70), K=2, todos exentos de suelo (sin enclaves): {A,B} y {B,C} pasan del techo. ③ prueba A
+        # (no basta) y parte B; con un solo mixto sigue sin caber → ④ da a B un segundo mixto: {A+B₁} {B₂+C}
+        secs = [F.Seccion("2800100001", 70, "28", "28001"), F.Seccion("2800200001", 35, "28", "28002"),
+                F.Seccion("2800200002", 35, "28", "28002"), F.Seccion("2800300001", 70, "28", "28003")]
+        aristas = [(secs[i].id, secs[i + 1].id, 1.0) for i in range(3)]  # B en dos secciones: A–B₁–B₂–C
+        cfg = _cfg(2, exentos=("28001", "28002", "28003"))
+        sin = _formar(cfg, secs, aristas)
+        self.assertEqual((sin.estado, sin.certificado["clase"]), ("CERTIFICADO", "global"))
+        res = _formar(cfg, secs, aristas, escalera=True)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(self._peldanos(res), [(3, "28002"), (4, "28002")])
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        self.assertEqual({res.plan[s.id] for s in secs if s.municipio == "28002"}, {0, 1})
+
+    def test_escalera_agotada_da_certificado(self):
+        # dos municipios de una sección y K=3: ninguna relajación de la escalera da tres distritos
+        secs, aristas = _linea(10, 10)
+        res = _formar(_cfg(3), secs, aristas, escalera=True)
+        self.assertEqual((res.estado, res.certificado["clase"]), ("CERTIFICADO", "global"))
+        self.assertTrue(res.certificado["escalera_agotada"])
+
+
+if __name__ == "__main__":
+    unittest.main()
