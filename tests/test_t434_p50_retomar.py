@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """T-434: P50 1.2.0 — paquete de Deslinde fuera del lote, «Retomar el depósito en Zenodo» y prueba sin Release pública.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t434_p50_retomar_v1.0.0_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t434_p50_retomar_v1.0.1_20261201.py
+ANTERIOR (1.0.0): legacy/tests/test_t434_p50_retomar_v1.0.0_20261201.py
+CAMBIOS 1.0.2 (T-678): el job `registrar_doi` y el paso «Guardar informe y sumas…» son nuevos de P50 1.5.0; las equivalencias los dejan fuera y solo ellos pueden hacer `git push`.
 CAMBIOS 1.0.1 (T-632): `_arbol` fija la fecha del commit de cada árbol temporal (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE). Los dos
   árboles se comparan miembro a miembro y el hash del commit entra en LINAJE.json: si los commits caían en segundos
   distintos, el hash cambiaba y el test fallaba por reloj (#1184 tras fusionar main). La comparación no cambia.
@@ -405,7 +407,7 @@ class PruebaSinRelease(Congelado):
             for s in job["steps"]:
                 run = s.get("run", "")
                 escribe = re.search(r"gh release (create|upload|edit)|releases\b.*-X\s*(POST|PATCH|PUT)|git (tag|push)", run)
-                if escribe:
+                if escribe and jn != "registrar_doi":  # T-678: solo escribe doi_versiones.json en main
                     self.assertEqual((jn, s.get("name")), ("publicar", "Crear Release"))
 
     def test_prueba_guarda_el_lote_como_artefacto_y_el_deposito_lo_usa(self):
@@ -445,7 +447,9 @@ CAMBIADOS = {("resolver", "Resolver"), ("publicar", "Descargar M06 del visor (sh
              ("publicar", "Empaquetar de forma determinista"), ("publicar", "Crear Release"),
              ("publicar", "Atestación de procedencia (SLSA, Sigstore)"),
              ("zenodo", "Reunir ficheros del depósito (solo mapas, sin código)")}
-NUEVOS = {("publicar", "Guardar el lote de prueba (sin Release)"), ("zenodo", "Lote de prueba de este run (sin Release)")}
+NUEVOS = {("publicar", "Guardar el lote de prueba (sin Release)"), ("zenodo", "Lote de prueba de este run (sin Release)"),
+          ("zenodo", "Guardar informe y sumas del depósito en R2 (para registrar el DOI)")}
+JOBS_NUEVOS = {"registrar_doi"}  # T-678
 
 
 class EquivalenciaResto(Congelado):
@@ -473,7 +477,7 @@ class EquivalenciaResto(Congelado):
                 self.assertEqual(e.get(c), ni[k].get(c), (k, c))
 
     def test_jobs_mismo_entorno_permisos_runner_y_needs(self):
-        self.assertEqual(set(self.v["jobs"]), set(self.n["jobs"]))
+        self.assertEqual(set(self.v["jobs"]), set(self.n["jobs"]) - JOBS_NUEVOS)
         for jn, jv in self.v["jobs"].items():
             jn_ = self.n["jobs"][jn]
             for c in ("runs-on", "environment", "permissions", "needs", "env", "outputs"):

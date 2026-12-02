@@ -3,7 +3,8 @@
 """Calendario de elecciones autonómicas por comunidad (T-121, paso 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-24 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.2.0 (T-676): Ceuta (aut18) y Melilla (aut19) entran con su elección vigente de 2023-05 (la Asamblea se elige el día de las locales: Estatutos, LO 1/1995 y LO 2/1995, arts. 7 y 8.3, texto del BOE en fuentes/estatutos_asambleas/); proveedor: Ministerio del Interior, fichero por mesa (fuentes/infoelectoral_asambleas_2023/). Sustituye a `SIN_PARLAMENTO`. Su `fuente_sha256` es la del texto del BOE ; la del ZIP de Interior.
 CAMBIOS 1.1.0 (T-449, decisión del propietario 24-11): `SUSTITUCIONES` fija, para una elección concreta, el proveedor y la URL de
   resultados cuando la que da el Observatorio ya no sirve: aut08 2023 (el xlsx de datosabiertos.castillalamancha.es da 301 a /system/404)
   → copia archivada en la Wayback del fichero oficial, declarada fuente NO oficial; su huella está en configuracion/espejos_fuentes_oficiales.json.
@@ -11,7 +12,7 @@ CAMBIOS 1.1.0 (T-449, decisión del propietario 24-11): `SUSTITUCIONES` fija, pa
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: orden del propietario (09-11): histórico autonómico desde 2011; cada comunidad tiene legislaturas de duración propia.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/calendario_autonomicas_v1.0.1_20261124.py
+ANTERIOR: legacy/herramientas/calendario_autonomicas_v1.1.0_20261124.py
 QUÉ HACE: lee dos instantáneas con sha256 del Observatorio Electoral de las Naciones (fuentes/observatorio_autonomicas/):
   index.json (calendario por comunidad, código INE 01-17, mes AAAAMM) e iturriak.html (proveedor, URL, granularidad,
   completitud y verificación oficial de cada elección). Escribe configuracion/calendario_autonomicas.csv.
@@ -19,7 +20,8 @@ QUÉ HACE: lee dos instantáneas con sha256 del Observatorio Electoral de las Na
   fuente) y debe coincidir con el mes del Observatorio; el resto queda con precision=mes hasta contrastarlo con el BOE/boletín.
   Duración = meses hasta la siguiente convocatoria de la misma comunidad (la vigente, fin abierto). La disolución
   anticipada se DERIVA (adelanto = 48 - duración; >=2 meses → «si», 1 → «revisar»): no es dato de boletín.
-  Ceuta y Melilla no tienen elecciones autonómicas (asambleas locales, elegidas con las municipales): no figuran en la fuente.
+  Ceuta y Melilla no tienen parlamento autonómico: su Asamblea se elige con las elecciones locales. No figuran en el Observatorio; su fila (solo 2023-05,
+  la vigente) sale de los dos ficheros con sha256 de `ASAMBLEAS` (T-676).
 Uso: python herramientas/calendario_autonomicas.py generar | comprobar
 """
 from __future__ import annotations
@@ -50,7 +52,12 @@ COMUNIDADES = {
     "12": ("aut12", "Galiza"), "13": ("aut13", "Madrid"), "14": ("aut14", "Murcia"),
     "15": ("aut15", "Nafarroa Garaia"), "16": ("aut16", "EAE"), "17": ("aut17", "La Rioja"),
 }
-SIN_PARLAMENTO = ("aut18", "aut19")
+# T-676: Asambleas de Ceuta y Melilla (elegidas con las locales). código → (territory_id, nombre, provincia, artículo del Estatuto en el BOE)
+ASAMBLEAS = {"18": ("aut18", "Ceuta", "BOE-A-1995-6358"), "19": ("aut19", "Melilla", "BOE-A-1995-6359")}
+ASAMBLEAS_ELECCION = "202305"
+ESTATUTOS_DIR = "fuentes/estatutos_asambleas"
+INTERIOR_DIR = "fuentes/infoelectoral_asambleas_2023"
+URL_INTERIOR = "https://github.com/jfmurciego/DiputadodeDistrito/releases/tag/fuente-infoelectoral-municipales-202305"
 # (territorio, AAAAMM) → campos que sustituyen a los de la tabla de fuentes del Observatorio. Cada una con su decisión y su huella fuera.
 SUSTITUCIONES = {
     ("aut08", "202305"): {  # T-449, propietario 24-11; sha256 7591997d… en configuracion/espejos_fuentes_oficiales.json (run 45283716584)
@@ -95,6 +102,26 @@ def parsear_iturriak(texto: str) -> list[dict]:
 
 def dif_meses(a: str, b: str) -> int:
     return (int(b[:4]) - int(a[:4])) * 12 + int(b[4:]) - int(a[4:])
+
+
+def filas_asambleas(raiz: Path, dias: dict) -> list[dict]:
+    """Una fila por Asamblea (Ceuta, Melilla): la elección vigente de 2023-05, con el día de legislatura_vigente.yaml y las huellas de sus dos fuentes."""
+    estat = json.loads((raiz / ESTATUTOS_DIR / "ORIGEN.json").read_text(encoding="utf-8"))["textos"]
+    zip_sha = json.loads((raiz / INTERIOR_DIR / "ORIGEN.json").read_text(encoding="utf-8"))["sha256"]
+    filas = []
+    for cca, (tid, nombre, boe) in ASAMBLEAS.items():
+        dia = dias.get(tid, "")
+        if dia[:7].replace("-", "") != ASAMBLEAS_ELECCION:
+            raise SystemExit(f"{tid}: legislatura_vigente.yaml ({dia or 'sin fila'}) no coincide con {ASAMBLEAS_ELECCION}")
+        texto = next(v for v in estat.values() if v["identificador"] == boe)
+        filas.append({
+            "comunidad": tid, "cod_ine": cca, "mes": f"{ASAMBLEAS_ELECCION[:4]}-{ASAMBLEAS_ELECCION[4:]}", "fecha": dia, "precision": "dia",
+            "en_alcance": "si", "vigente": "si", "fin_legislatura_mes": "", "duracion_meses": "", "adelanto_meses": "", "disolucion_anticipada": "",
+            "proveedor_resultados": "Ministerio del Interior (Infoelectoral): fichero por mesa de las elecciones locales", "url_resultados": URL_INTERIOR,
+            "granularidad": "por mesa", "completitud": "completos", "url_verificacion": f"https://www.boe.es/buscar/act.php?id={boe}",
+            "fuente_calendario": f"Estatuto de Autonomía de {nombre} ({texto['titulo'].split(',')[0]}, arts. 7 y 8.3): la Asamblea se elige con las elecciones locales",
+            "fuente_url": f"https://www.boe.es/buscar/act.php?id={boe} ; {URL_INTERIOR}", "fuente_sha256": f"{texto['sha256']} ; {zip_sha}"})
+    return filas
 
 
 def construir(raiz: Path = ROOT) -> list[dict]:
@@ -149,6 +176,7 @@ def construir(raiz: Path = ROOT) -> list[dict]:
                 "fuente_calendario": "Observatorio Electoral de las Naciones (data/autonomikoak/index.json + iturriak.html)",
                 "fuente_url": f"{URL_INDEX} ; {URL_ITURRIAK}", "fuente_sha256": f"{sha(idx_p)} ; {sha(it_p)}"})
             filas[-1].update(SUSTITUCIONES.get((tid, aaaamm), {}))
+    filas += filas_asambleas(raiz, dias)
     filas.sort(key=lambda r: (r["comunidad"], r["mes"]))
     return filas
 
