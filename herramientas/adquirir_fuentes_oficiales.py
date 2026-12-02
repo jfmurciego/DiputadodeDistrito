@@ -8,10 +8,10 @@ NOMBRE DE VERSIÓN: Espejo de las respuestas OGC del INE con huella (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
-CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) tienen un espejo en
+CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) y el padrón 65034 (zip de un solo miembro; el INE de respaldo se verifica contra `contenido_sha256`) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
   luego el OGC del INE (huella del índice verificada si existe; distinta = para). Una URL que no está en el índice, o una pieza con sha256 null (pendiente de subir), va al
-  INE como antes. El log dice `desde espejo: <tag>/<asset>`. El espejo se genera con `herramientas/espejo_ine_ogc.py` (bajar, indexar, subir). Sin otro cambio.
+  INE como antes SIN verificar huella (estado temporal hasta que se fusione el índice relleno). El log dice `desde espejo: <tag>/<asset>`. El espejo se genera con `herramientas/espejo_ine_ogc.py` (bajar, indexar, subir). Sin otro cambio.
 CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incluso si la adquisición queda bloqueada.
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
@@ -122,23 +122,31 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
     indice = indice if indice is not None else cargar_indice_espejo()
     ficha = indice["piezas"].get(url)
     esperado = (ficha or {}).get("sha256") or ""
+    miembro = (ficha or {}).get("miembro_zip") or ""  # el padrón va en un zip de un solo miembro: los bytes del INE salen de ahí
+    contenido = (ficha or {}).get("contenido_sha256") or ""
     if ficha and esperado:
         base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{indice['release_tag']}"
         try:
             datos = (descargar or _descargar_asset)(f"{base}/{ficha['asset']}")
-        except Exception as exc:  # noqa: BLE001 - sin red al espejo: se intenta el OGC
-            print(f"::warning::espejo OGC inaccesible ({ficha['asset']}): {exc}; se usa el OGC del INE")
+        except Exception as exc:  # noqa: BLE001 - sin red al espejo: se intenta el INE
+            print(f"::warning::espejo del INE inaccesible ({ficha['asset']}): {exc}; se usa el INE")
             datos = None
         if datos is not None:
             real = sha256_bytes(datos)
             if real != esperado:
                 raise RuntimeError(f"ESPEJO_HUELLA_DISTINTA {ficha['asset']}: espejo {real} != índice {esperado}")
+            if miembro:
+                with zipfile.ZipFile(io.BytesIO(datos)) as z:
+                    datos = z.read(miembro)
+                if contenido and sha256_bytes(datos) != contenido:
+                    raise RuntimeError(f"ESPEJO_HUELLA_DISTINTA {ficha['asset']}: contenido {sha256_bytes(datos)} != índice {contenido}")
             print(f"desde espejo: {indice['release_tag']}/{ficha['asset']}")
             return datos
-        print(f"::warning::espejo OGC sin la pieza {ficha['asset']}; se usa el OGC del INE")
+        print(f"::warning::espejo del INE sin la pieza {ficha['asset']}; se usa el INE")
     datos = live_fetch(url)
-    if esperado and sha256_bytes(datos) != esperado:
-        raise RuntimeError(f"OGC_HUELLA_DISTINTA {(ficha or {}).get('asset', url)}: INE {sha256_bytes(datos)} != índice {esperado}")
+    vivo_esperado = contenido if miembro else esperado
+    if vivo_esperado and sha256_bytes(datos) != vivo_esperado:
+        raise RuntimeError(f"OGC_HUELLA_DISTINTA {(ficha or {}).get('asset', url)}: INE {sha256_bytes(datos)} != índice {vivo_esperado}")
     return datos
 
 

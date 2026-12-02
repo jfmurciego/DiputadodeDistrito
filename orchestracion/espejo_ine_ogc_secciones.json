@@ -1,6 +1,6 @@
 {
-  "schema": "ddd-espejo-ine-ogc/1.0",
-  "nota": "T-683: respuestas OGC del INE (secciones censales, una por provincia) en un release público del repositorio. sha256 null = pendiente de subir.",
+  "schema": "ddd-espejo-ine-ogc/1.1",
+  "nota": "T-683: fuentes del INE que cortan la conexión (respuestas OGC de secciones censales, una por provincia, y padrón 65034 vivo) en un release público del repositorio. sha256 null = pendiente de subir.",
   "repositorio": "jfmurciego/DiputadodeDistrito",
   "release_tag": "fuente-ine-ogc-secciones-2025",
   "edicion": 2025,
@@ -368,6 +368,15 @@
       "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2752%27&filter-lang=cql2-text&limit=10000",
       "sha256": null,
       "bytes": null
+    },
+    {
+      "cpro": "padron",
+      "asset": "padron_65034.csv.zip",
+      "url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",
+      "miembro_zip": "65034.csv",
+      "sha256": null,
+      "bytes": null,
+      "contenido_sha256": null
     }
   ]
 }
