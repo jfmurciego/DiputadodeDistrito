@@ -2,14 +2,16 @@
 """Medición de fallos repetidos de las ejecuciones (T-491, «A la primera»).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Fallos repetidos por causa, territorio y run
 FECHA: 2026-12-02
 ESTADO: candidato
 MOTIVO: T-491 (D-214, bloque K de la auditoría): medir cuántos runs de la 00 y de P10-P40 fallan, por qué y cuántas
   veces se repite la misma causa en un territorio, para decidir dónde poner la comprobación previa.
+CAMBIOS 1.0.2: revisor de #1191: el territorio de un run de campaña es el tercer campo de su run-name («P00 Campaña · campaña ·
+  {territorios} · {elección} · {modo}»; varios, separados por comas, se reparten) y no cuentan «Solo comprobar» ni «prueba de humo».
 CAMBIOS 1.0.1: T-633 (D-243): la 00 son solo las ejecuciones de p00-campana.yml; fuera la 00 borrada.
-ANTERIOR: legacy/herramientas/medir_fallos_repetidos_v1.0.0_20261202.py (1.0.0 nuevo en T-491)
+ANTERIOR: legacy/herramientas/medir_fallos_repetidos_v1.0.1_20261202.py (1.0.1 = T-633; antes, 1.0.0 en legacy/herramientas/medir_fallos_repetidos_v1.0.0_20261202.py)
 QUÉ HACE: con la API REST de Actions (`gh api`, con reintentos y caché en disco; GraphQL no funciona) baja los runs
   terminales desde una fecha, y de cada run fallido el job y el paso que fallan y su anotación de error. Identifica
   el territorio de cada run por la evidencia `territorios/*/evidencia/ejecuciones_completas/<run>.json` o por la línea
@@ -40,6 +42,7 @@ WORKFLOWS_00 = ("p00-campana.yml",)
 WORKFLOWS_FASES = ("p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml", "p40-publicacion.yml")
 WORKFLOWS_GESTOR = ("gestor-campanas.yml",)
 TERMINALES = ("success", "failure")
+RUN_NAME_CAMPANA = re.compile(r"^P00 Campaña · campaña · (.+?) · (.+) · (Solo comprobar|Comprobar y lanzar)$")
 LINEA_TERRITORIO = re.compile(r"TERRITORY:\s*(\S+)")
 REINTENTOS = 5
 
@@ -97,6 +100,17 @@ def gh_api(ruta: str, texto: bool = False):
     return None
 
 
+def es_intento_campana(titulo: str | None) -> bool:
+    """Un run de P00 Campaña es un intento si lanza («Comprobar y lanzar»); «Solo comprobar» y la prueba de humo no."""
+    titulo = titulo or ""
+    return not (titulo.endswith(" · Solo comprobar") or "prueba de humo" in titulo)
+
+
+def territorios_de_titulo(titulo: str | None) -> str | None:
+    m = RUN_NAME_CAMPANA.match(titulo or "")
+    return ", ".join(sorted(x.strip() for x in m.group(1).split(",") if x.strip())) if m else None
+
+
 def bajar_runs(workflow: str, desde: str) -> list[dict]:
     runs: list[dict] = []
     for pagina in range(1, 11):
@@ -104,7 +118,7 @@ def bajar_runs(workflow: str, desde: str) -> list[dict]:
                    f"&created=>={desde}&exclude_pull_requests=true")
         lote = (d or {}).get("workflow_runs", [])
         for r in lote:
-            if r.get("conclusion") in TERMINALES:
+            if r.get("conclusion") in TERMINALES and (workflow != "p00-campana.yml" or es_intento_campana(r.get("display_title"))):
                 runs.append({"id": r["id"], "workflow": workflow, "titulo": r.get("display_title"),
                              "concl": r["conclusion"], "creado": r["created_at"], "inicio": r["run_started_at"],
                              "fin": r["updated_at"], "sha": r.get("head_sha"), "actor": (r.get("actor") or {}).get("login")})
@@ -153,8 +167,8 @@ def territorio_de_run(run: dict, jobs_planificar: dict, evidencia: dict, cache: 
         return evidencia[clave]
     if clave in cache.setdefault("territorio", {}):
         return cache["territorio"][clave]
-    t = None
-    if run["workflow"] in WORKFLOWS_00:
+    t = territorios_de_titulo(run.get("titulo"))
+    if t is None and run["workflow"] in WORKFLOWS_00:
         d = gh_api(f"repos/{REPO}/actions/runs/{run['id']}/jobs?per_page=100&filter=latest") or {"jobs": []}
         pl = [j for j in d["jobs"] if j["name"].startswith("Planificar")]
         if pl:
@@ -184,7 +198,8 @@ def resumir(runs: list[dict]) -> dict:
     por_territorio = collections.defaultdict(list)
     for r in sorted(runs, key=lambda r: r["creado"]):
         if r["workflow"] in WORKFLOWS_00 and r.get("territorio"):
-            por_territorio[r["territorio"]].append(r)
+            for t in r["territorio"].split(", "):
+                por_territorio[t].append(r)
     con_exito = a_la_primera = 0
     repetidos = []
     for t, lista in por_territorio.items():

@@ -345,3 +345,30 @@ class P00CampanaT633(unittest.TestCase):
         self.assertEqual(set(por), {"murcia", "huesca"})
         self.assertFalse(por["murcia"]["a_la_primera"])
         self.assertTrue(por["huesca"]["a_la_primera"])
+
+
+class P00CampanaTitulosReales(unittest.TestCase):
+    """Revisor de #1191: display_title reales de p00-campana.yml pasan por RUN_NAME, resolver_territorios y runs_de_00."""
+    CAMP = ".github/workflows/p00-campana.yml"
+    T = "P00 Campaña · campaña · {} · legislatura vigente · {}"
+
+    def runs(self):
+        t = self.T
+        return [run(1, "2026-12-01T10:00:00Z", "2026-12-01T10:30:00Z", "success", path=self.CAMP,
+                    titulo=t.format("nac43", "Comprobar y lanzar")),
+                run(2, "2026-12-01T09:00:00Z", "2026-12-01T09:10:00Z", "success", path=self.CAMP,
+                    titulo=t.format("nac43", "Solo comprobar")),
+                run(3, "2026-12-01T08:00:00Z", "2026-12-01T08:10:00Z", "success", path=self.CAMP,
+                    titulo="P00 Campaña · campaña · prueba de humo"),
+                run(4, "2026-12-01T11:00:00Z", "2026-12-01T11:30:00Z", "failure", path=self.CAMP,
+                    titulo=t.format("soria, huesca", "Comprobar y lanzar"))]
+
+    def test_filtro_territorio_y_reparto(self):
+        elegidos = mp.runs_de_00(self.runs())
+        self.assertEqual([r["id"] for r in elegidos], [1, 4])
+        terr = mp.resolver_territorios(None, elegidos, ({}, {}), {}, 0)
+        self.assertEqual(terr, {"1": "nac43", "4": "huesca, soria"})
+        por = {f["territorio"]: f for f in mp.calcular_00(elegidos, terr)["por_territorio"]}
+        self.assertEqual(set(por), {"nac43", "huesca", "soria"})
+        self.assertTrue(por["nac43"]["a_la_primera"])
+        self.assertFalse(por["soria"]["con_exito"])

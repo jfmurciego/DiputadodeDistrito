@@ -2,13 +2,16 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.3
+VERSIÓN: 1.2.4
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
 FECHA: 2026-12-02
 ESTADO: candidato
 CAMBIOS 1.2.3: T-633 (D-243): «00 a la primera» se mide con las ejecuciones de p00-campana.yml («P00 Campaña»), no con la 00 borrada
   (ejecucion-completa-proyecto.yml). Filtro extraído a `runs_de_00`. El resto, idéntico.
-ANTERIOR (1.2.2): legacy/herramientas/metricas_proceso_v1.2.2_20261202.py
+ANTERIOR (1.2.3): legacy/herramientas/metricas_proceso_v1.2.3_20261202.py
+  (1.2.3 = T-633; antes, 1.2.2: legacy/herramientas/metricas_proceso_v1.2.2_20261202.py)
+  1.2.4 (revisor de #1191): el territorio del run de campaña es el tercer campo del run-name («P00 Campaña · campaña · {territorios} ·
+  {elección} · {modo}»; varios, separados por comas, se reparten); `runs_de_00` excluye «Solo comprobar» y «prueba de humo».
 CAMBIOS 1.2.2: T-614: RUN_NAME acepta también el run-name nuevo de la 00 antigua («_P00 en retirada · 00 antigua · …»). El resto, idéntico.
 ANTERIOR (1.2.1): legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
 CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
@@ -66,6 +69,10 @@ OBJETIVO_PRIMERA = 60.0
 TERMINALES = {"success", "failure", "timed_out", "startup_failure"}
 EVENTOS_NO_00 = {"pull_request", "pull_request_target", "push"}
 RUN_NAME = re.compile(r"^(?:_P00 en retirada · 00 antigua|P00 Campaña|00 Ejecución Completa del Proyecto) · (.+?) · (.+)$")
+# Los runs de p00-campana.yml («P00 Campaña · campaña · …») se tratan antes con RUN_NAME_CAMPANA; el genérico queda para P10/P20/P30.
+# P00 Campaña (p00-campana.yml): «P00 Campaña · campaña · {territorios} · {elección} · {modo}» o «… · prueba de humo».
+RUN_NAME_CAMPANA = re.compile(r"^P00 Campaña · campaña · (.+?) · (.+) · (Solo comprobar|Comprobar y lanzar)$")
+PRUEBA_DE_HUMO = "prueba de humo"
 REINTENTOS = 5
 TOPE_SEMANAL_MIN = 15000  # D-46 (propietario): aviso al 70 % y al 100 %, sin corte automático
 AVISOS_PCT = (70, 100)
@@ -240,8 +247,12 @@ def resolver_territorios(api, runs_00, evidencia, cache, max_logs, limite=None):
     res, descargas = {}, 0
     for r in sorted(runs_00, key=lambda x: x["created_at"], reverse=True):
         rid = str(r["id"])
-        m = RUN_NAME.match(r.get("display_title") or "")
-        if m:
+        titulo = r.get("display_title") or ""
+        mc = RUN_NAME_CAMPANA.match(titulo)
+        m = None if mc else RUN_NAME.match(titulo)
+        if mc:
+            t = ", ".join(sorted(x.strip() for x in mc.group(1).split(",") if x.strip())) or None
+        elif m:
             t = m.group(1)
         elif rid in por_run:
             t = por_run[rid]
@@ -258,14 +269,25 @@ def resolver_territorios(api, runs_00, evidencia, cache, max_logs, limite=None):
                 cache[rid] = t
         else:
             t = None
-        res[rid] = por_nombre.get(t, t) if t else None
+        if t and mc:
+            res[rid] = ", ".join(por_nombre.get(x, x) for x in t.split(", "))
+        else:
+            res[rid] = por_nombre.get(t, t) if t else None
     return res
 
 
 # ---------------------------------------------------------------------- cálculos
 def runs_de_00(runs):
     """Runs de P00 Campaña (T-633): los que miden «00 a la primera»."""
-    return [r for r in runs if (r.get("path") or "").endswith(WF_00) and r.get("event") not in EVENTOS_NO_00]
+    def cuenta(r):
+        titulo = r.get("display_title") or ""
+        return not (titulo.endswith(" · Solo comprobar") or PRUEBA_DE_HUMO in titulo)  # no son intentos de lanzamiento
+
+    return [r for r in runs if (r.get("path") or "").endswith(WF_00) and r.get("event") not in EVENTOS_NO_00 and cuenta(r)]
+
+
+def mc_multi(t):
+    return isinstance(t, str) and ", " in t
 
 
 def calcular_00(runs_00, territorios):
@@ -282,7 +304,8 @@ def calcular_00(runs_00, territorios):
         if not t:
             sin_territorio += 1
             continue
-        por_t[t].append(r)
+        for x in (t.split(", ") if mc_multi(t) else [t]):
+            por_t[x].append(r)
     filas, semanas = [], defaultdict(lambda: {"territorios": 0, "primera": 0, "runs": 0, "runs_ok": 0})
     for t, rs in sorted(por_t.items()):
         ok = next((i for i, r in enumerate(rs) if r["conclusion"] == "success"), None)
