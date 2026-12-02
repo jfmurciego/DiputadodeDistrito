@@ -117,7 +117,7 @@ class Escalera(unittest.TestCase):
         res.informe.pop("escalera")  # sin la relajación registrada, el núcleo lo da por inválido
         self.assertTrue(any(v.startswith("R-POB-SUELO") for v in F.validar(res, secs, aristas, cfg)))
 
-    def test_peldano_1_enclave_conjunto_por_nucleo(self):
+    def test_peldano_1_enclave_conjunto(self):
         # T-666d (caso Murcia: Águilas y Puerto Lumbreras solo lindan con Lorca). A(30) y P(28) solo lindan con
         # L(60); L–B₁–…–B₅ (102-103), K=7: {A,L} y {P,L} llegan al suelo sin pasar del techo (el paso 0 no ve
         # enclave), pero {A,L,P} (118) pasa del techo → «reparto global». La prueba local de enclave conjunto da
