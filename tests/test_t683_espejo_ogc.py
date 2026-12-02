@@ -1,10 +1,12 @@
 # VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en zip, orden de bajar/subir/traer/indexar.
+# CAMBIOS: 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
 # ANTERIOR: ninguna (fichero nuevo)
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
+import gzip
 import hashlib
 import io
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -17,15 +19,6 @@ from herramientas import adquirir_fuentes_oficiales as aq
 from herramientas import espejo_ine_ogc as esp
 
 URL = "https://www.ine.es/geoserver/ogc/features/v1/x/items?CPRO=42"
-
-
-def _zip(miembro: bytes) -> bytes:
-    import io
-    import zipfile
-    b = io.BytesIO()
-    with zipfile.ZipFile(b, "w") as z:
-        z.writestr("65034.csv", miembro)
-    return b.getvalue()
 CUERPO = b'{"type": "FeatureCollection", "features": [{"id": "4200101001"}]}'
 SHA = hashlib.sha256(CUERPO).hexdigest()  # fuente independiente: sha256 del literal de arriba
 
@@ -95,20 +88,20 @@ class FetchConEspejo(unittest.TestCase):
         aq.live_fetch = ine
         self.assertEqual(aq.fetch_con_espejo("https://www.ine.es/otra", indice=indice(), descargar=lambda u: self.fail("no")), CUERPO)
 
-    def test_padron_del_espejo_se_abre_del_zip_y_verifica_el_contenido(self):
+    def test_padron_del_espejo_se_abre_del_gzip_y_verifica_el_contenido(self):
         crudo = b"Secciones;Periodo;Total\n0100101001;2025;5\n"
-        zip_bytes = _zip(crudo)
-        ficha = {"asset": "padron_65034.csv.zip", "sha256": hashlib.sha256(zip_bytes).hexdigest(), "bytes": len(zip_bytes), "url": URL,
-                 "miembro_zip": "65034.csv", "contenido_sha256": hashlib.sha256(crudo).hexdigest()}
+        zip_bytes = gzip.compress(crudo, mtime=0)
+        ficha = {"asset": "padron_65034.csv.gz", "sha256": hashlib.sha256(zip_bytes).hexdigest(), "bytes": len(zip_bytes), "url": URL,
+                 "compresion": "gzip", "contenido_sha256": hashlib.sha256(crudo).hexdigest()}
         ind = {"repositorio": "o/r", "release_tag": "fuente-t", "piezas": {URL: ficha}}
         ine = OGC(b"no se pide")
         self.assertEqual(self._fetch(ine, lambda u: zip_bytes, indice=ind), crudo)
         self.assertEqual(ine.llamadas, 0)
-        # contenido del zip que no es el del índice → para
+        # contenido del gzip que no es el del índice → para
         mala = dict(ficha, contenido_sha256="0" * 64)
         with self.assertRaisesRegex(RuntimeError, "ESPEJO_HUELLA_DISTINTA"):
             self._fetch(ine, lambda u: zip_bytes, indice={"repositorio": "o/r", "release_tag": "t", "piezas": {URL: mala}})
-        # sin la pieza en el espejo: INE, verificado contra el contenido (no contra el zip)
+        # sin la pieza en el espejo: INE, verificado contra el contenido (no contra el gzip)
         self.assertEqual(self._fetch(OGC(crudo), lambda u: None, indice=ind), crudo)
         with self.assertRaisesRegex(RuntimeError, "OGC_HUELLA_DISTINTA"):
             self._fetch(OGC(crudo + b"x"), lambda u: None, indice=ind)
@@ -146,7 +139,7 @@ class IndiceReal(unittest.TestCase):
         self.assertEqual(soria["url"], "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2742%27&filter-lang=cql2-text&limit=10000")
         self.assertEqual(len({p["url"] for p in doc["piezas"]}), 53)
         padron = doc["piezas"][-1]
-        self.assertEqual((padron["url"], padron["miembro_zip"]), ("https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv", "65034.csv"))
+        self.assertEqual((padron["url"], padron["compresion"], padron["asset"]), ("https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv", "gzip", "padron_65034.csv.gz"))
 
     def test_el_indice_fusionado_declara_las_mismas_urls_que_genera_la_adquisicion(self):
         fusionado = json.loads(esp.INDICE.read_text(encoding="utf-8"))
@@ -165,128 +158,296 @@ class IndiceReal(unittest.TestCase):
         self.assertLessEqual(modulos, set(sys.stdlib_module_names))
 
 
-PADRON_CRUDO = b"Secciones;Periodo;Total\n0100101001;2025;5\n"
+SCRIPT = Path(esp.__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "espejo_mac.sh"
+
+CURL = r"""#!/bin/sh
+E="$STUB_ESTADO"
+out=""; data=""; url=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -o) out="$2"; shift 2 ;;
+    --data-binary) data="${2#@}"; shift 2 ;;
+    -X|-H|-A|--max-time) shift 2 ;;
+    -*) shift ;;
+    *) url="$1"; shift ;;
+  esac
+done
+if [ -n "$data" ]; then
+  nombre="${url##*name=}"
+  [ "$nombre" = "$STUB_FALLA_SUBIDA" ] && exit 22
+  id=$(( $(wc -l < "$E/assets.txt") + 100 ))
+  cp "$data" "$E/blob_$id"
+  echo "$nombre $id $(wc -c < "$data" | tr -d ' ') sha256:$(shasum -a 256 "$data" | cut -d' ' -f1)" >> "$E/assets.txt"
+  echo "$nombre" >> "$E/subidas.txt"
+  exit 0
+fi
+cpro=$(echo "$url" | sed -n 's/.*CPRO%3D%27\([0-9]*\)%27.*/\1/p')
+echo x >> "$E/llamadas_${cpro:-padron}"
+n=$(wc -l < "$E/llamadas_${cpro:-padron}" | tr -d ' ')
+[ -n "$cpro" ] && [ "$cpro" = "$STUB_FALLA_CPRO" ] && [ "$n" -le "${STUB_FALLOS:-99}" ] && exit 22
+if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > "$out"; exit 0; fi
+[ "$cpro" = "$STUB_HTML" ] && { printf '<!DOCTYPE html><html>en obras</html>' > "$out"; exit 0; }
+[ "$cpro" = "$STUB_XML" ] && { printf '<?xml version="1.0"?><ServiceExceptionReport><ServiceException>fallo</ServiceException></ServiceExceptionReport>' > "$out"; exit 0; }
+[ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
+[ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
+[ "$cpro" = "$STUB_OTRA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "99"}}]}' > "$out"; exit 0; }
+if [ "$cpro" = "$STUB_NODET" ] && [ "$n" -ge 2 ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "llamada": %s}}]}' "$cpro" "$n" > "$out"; exit 0; fi
+printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"
+"""
+
+GH = r"""#!/bin/sh
+E="$STUB_ESTADO"
+case "$*" in
+  "auth status") exit 0 ;;
+  "auth token") echo token-de-prueba ;;
+  "api repos/jfmurciego/DiputadodeDistrito --jq .permissions.push") echo "${STUB_PUSH:-true}" ;;
+  *"releases/tags/"*) [ -f "$E/release" ] && cat "$E/release" || exit 1 ;;
+  *"-X POST repos/"*"/releases "*) echo 7 > "$E/release"; echo 7 ;;
+  *"releases/assets/"*) id="${*##*/}"; cat "$E/blob_$id" ;;
+  *"releases/7 --jq"*) cat "$E/assets.txt" ;;
+  *) echo "gh simulado: llamada inesperada: $*" >&2; exit 9 ;;
+esac
+"""
 
 
-def _fetch_padron(url, destino):
-    destino.write_bytes(PADRON_CRUDO)
-    return hashlib.sha256(PADRON_CRUDO).hexdigest(), len(PADRON_CRUDO)
+def provincia(cpro: str) -> bytes:
+    return ('{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' % (cpro, cpro)).encode()
 
 
-class Herramienta(unittest.TestCase):
+class GuionDelMac(unittest.TestCase):
+    """Ejecuta el guion real con `curl`, `gh` y `sleep` simulados en ~/.local/bin de un HOME temporal (como en el Mac)."""
+
+    def setUp(self):
+        self.home = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.home, ignore_errors=True))
+        self.estado = self.home / "estado"
+        self.estado.mkdir()
+        (self.estado / "assets.txt").write_text("", encoding="utf-8")
+        (self.estado / "subidas.txt").write_text("", encoding="utf-8")
+        binarios = self.home / ".local" / "bin"
+        binarios.mkdir(parents=True)
+        for nombre, texto in (("curl", CURL), ("gh", GH), ("sleep", "#!/bin/sh\nexit 0\n")):
+            (binarios / nombre).write_text(texto, encoding="utf-8")
+            (binarios / nombre).chmod(0o755)
+
+    def _ejecutar(self, **env):
+        import os
+        import subprocess
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", **env}
+        return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
+
+    def _subidas(self):
+        return [x for x in (self.estado / "subidas.txt").read_text(encoding="utf-8").split("\n") if x]
+
+    def test_primera_pasada_sube_52_provincias_el_padron_y_el_manifiesto(self):
+        r = self._ejecutar()
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        subidas = self._subidas()
+        self.assertEqual(len(subidas), 54)
+        self.assertEqual(subidas[-1], "MANIFIESTO.json")
+        self.assertIn("padron_65034.csv.gz", subidas)
+        man = json.loads((self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["cpro"] for p in man["piezas"]], [f"{n:02d}" for n in range(1, 53)] + ["padron"])
+        soria = next(p for p in man["piezas"] if p["cpro"] == "42")
+        self.assertEqual((soria["sha256"], soria["bytes"]), (hashlib.sha256(provincia("42")).hexdigest(), len(provincia("42"))))
+        indice = json.loads(esp.INDICE.read_text(encoding="utf-8"))
+        self.assertEqual([p["url"] for p in man["piezas"]], [p["url"] for p in indice["piezas"]])  # mismas URL que el índice
+        padron = man["piezas"][-1]
+        crudo = b"Secciones;Periodo;Total\n0100101001;2025;5\n"
+        self.assertEqual((padron["contenido_sha256"], padron["contenido_bytes"], padron["compresion"]), (hashlib.sha256(crudo).hexdigest(), len(crudo), "gzip"))
+        self.assertIn(f"42 secciones_2025_42.geojson {soria['sha256']} {soria['bytes']}", r.stdout)
+        self.assertIn("RESUMEN PARA PEGAR EN EL CHAT", r.stdout)
+        self.assertEqual(len([x for x in (self.estado / "llamadas_42").read_text(encoding="utf-8").split("\n") if x]), 2)  # dos descargas por provincia
+
+    def test_repetirlo_no_sube_ni_baja_nada_y_da_el_mismo_resumen(self):
+        primera = self._ejecutar()
+        self.assertEqual(primera.returncode, 0, primera.stderr)
+        subidas = self._subidas()
+        segunda = self._ejecutar()
+        self.assertEqual(segunda.returncode, 0, segunda.stderr + segunda.stdout)
+        self.assertEqual(self._subidas(), subidas)
+        self.assertIn("ya estaba en el release", segunda.stdout)
+        self.assertEqual(len([x for x in (self.estado / "llamadas_42").read_text(encoding="utf-8").split("\n") if x]), 2)  # no se volvió a bajar del INE
+        resumen = lambda t: [l for l in t.split("\n") if l.startswith("42 secciones_2025_42") or l.startswith("padron ")]  # noqa: E731
+        self.assertEqual(resumen(primera.stdout), resumen(segunda.stdout))
+
+    def test_dos_bajadas_distintas_paran_con_no_determinista_y_no_suben_el_manifiesto(self):
+        r = self._ejecutar(STUB_NODET="07")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertEqual(self._subidas(), [])
+
+    def test_una_pagina_html_para(self):
+        r = self._ejecutar(STUB_HTML="03")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ESPEJO_ES_HTML CPRO=03", r.stderr)
+        self.assertEqual(self._subidas(), [])
+
+    def test_una_respuesta_que_no_es_un_featurecollection_completo_de_la_provincia_para(self):
+        for variable, motivo in (("STUB_XML", "no empieza por"), ("STUB_CORTADO", "no empieza por { y acaba en }"), ("STUB_VACIO", "sin ninguna Feature"), ("STUB_OTRA", "CPRO distintas")):
+            with self.subTest(variable):
+                self.setUp()
+                r = self._ejecutar(**{variable: "04"})
+                self.assertNotEqual(r.returncode, 0, variable)
+                self.assertIn("ESPEJO_NO_VALIDO CPRO=04", r.stderr)
+                self.assertIn(motivo, r.stderr)
+                self.assertEqual(self._subidas(), [])
+
+    def test_un_asset_publicado_que_no_coincide_con_el_manifiesto_publicado_para(self):
+        self.assertEqual(self._ejecutar().returncode, 0)
+        lineas = (self.estado / "assets.txt").read_text(encoding="utf-8").split("\n")
+        manipulado = [re.sub(r"sha256:[0-9a-f]+$", "sha256:" + "0" * 64, l) if l.startswith("secciones_2025_10.geojson ") else l for l in lineas]
+        (self.estado / "assets.txt").write_text("\n".join(manipulado), encoding="utf-8")
+        subidas = self._subidas()
+        r = self._ejecutar()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ASSET_DISTINTO_DEL_MANIFIESTO secciones_2025_10.geojson", r.stderr)
+        self.assertEqual(self._subidas(), subidas)
+
+    def test_reintenta_ante_cortes_y_si_agota_para(self):
+        r = self._ejecutar(STUB_FALLA_CPRO="05", STUB_FALLOS="2")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("intento 1 de 6 fallido", r.stderr)
+
+    def test_si_el_ine_no_contesta_nunca_para_con_la_provincia(self):
+        r = self._ejecutar(STUB_FALLA_CPRO="06", STUB_FALLOS="99")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("CPRO=06: no se pudo bajar del INE", r.stderr)
+        self.assertEqual(self._subidas(), [])
+
+    def test_sin_permiso_de_escritura_para_antes_de_bajar(self):
+        r = self._ejecutar(STUB_PUSH="false")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("permiso de escritura", r.stderr)
+        self.assertFalse(list(self.estado.glob("llamadas_*")))
+
+    def test_una_subida_cortada_se_completa_al_repetir_sin_duplicar(self):
+        r = self._ejecutar(STUB_FALLA_SUBIDA="secciones_2025_20.geojson")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("no pude subir secciones_2025_20.geojson", r.stderr)
+        parcial = self._subidas()
+        self.assertNotIn("MANIFIESTO.json", parcial)
+        r2 = self._ejecutar()
+        self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+        todas = self._subidas()
+        self.assertEqual(len(todas), len(set(todas)))  # nada duplicado
+        self.assertEqual(len(todas), 54)
+
+    def test_url_de_coincide_con_el_indice(self):
+        import subprocess
+        fuente = SCRIPT.read_text(encoding="utf-8")
+        definiciones = "\n".join(l for l in fuente.split("\n") if l.startswith(("OGC=", "url_de()")))
+        indice = json.loads(esp.INDICE.read_text(encoding="utf-8"))
+        for pieza in indice["piezas"][:52]:
+            salida = subprocess.run(["sh", "-c", definiciones + f'\nurl_de {pieza["cpro"]}'], capture_output=True, text=True).stdout
+            self.assertEqual(salida, pieza["url"])
+
+    def test_formato_para_zsh(self):
+        import re
+        import subprocess
+        texto = SCRIPT.read_text(encoding="utf-8")
+        self.assertEqual(subprocess.run(["sh", "-n", str(SCRIPT)]).returncode, 0)
+        self.assertIsNone(re.search(r"(?m)^\s*path=", texto))  # en zsh `path` es PATH
+        self.assertNotIn("!", texto.split("\n", 1)[1])  # `!` da «event not found» en zsh (también `$!` de sed y `<!doctype`)
+        self.assertNotIn("python", texto)  # solo curl, shasum, gzip y gh
+        self.assertNotIn("[[", texto)
+        self.assertIn(".local/bin", texto)
+
+
+class TraerEIndexar(unittest.TestCase):
+    """Con la salida real del guion (hecha con curl y gh simulados) se comprueba lo que hace después la nube."""
+
+    @classmethod
+    def setUpClass(cls):
+        t = GuionDelMac("test_primera_pasada_sube_52_provincias_el_padron_y_el_manifiesto")
+        t.setUp()
+        r = t._ejecutar()
+        assert r.returncode == 0, r.stderr
+        cls.t, cls.salida = t, t.home / "ddd-espejo-ine" / "nuevo"
+
+    @classmethod
+    def tearDownClass(cls):
+        import shutil
+        shutil.rmtree(cls.t.home, ignore_errors=True)
+
     def setUp(self):
         self.td = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(self.td, ignore_errors=True))
         self.ind = self.td / "indice.json"
         self.ind.write_text(json.dumps(esp.generar_indice(2025)), encoding="utf-8")
 
-    def _bajar(self, nombre="s", fetch=lambda url: CUERPO):
+    def test_indexar_rellena_las_53_huellas(self):
+        self.assertEqual(esp.indexar(self.salida, self.ind), 53)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        self.assertTrue(all(p["sha256"] and p["bytes"] for p in doc["piezas"]))
+        self.assertEqual(doc["piezas"][41]["sha256"], hashlib.sha256(provincia("42")).hexdigest())
+        crudo = b"Secciones;Periodo;Total\n0100101001;2025;5\n"
+        self.assertEqual(doc["piezas"][-1]["contenido_sha256"], hashlib.sha256(crudo).hexdigest())
+
+    def test_la_adquisicion_lee_lo_indexado(self):
+        esp.indexar(self.salida, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        indice = {"repositorio": doc["repositorio"], "release_tag": doc["release_tag"], "piezas": {p["url"]: p for p in doc["piezas"]}}
+        orig = aq.live_fetch
+        aq.live_fetch = lambda *a, **k: self.fail("no debe ir al INE")
+        self.addCleanup(lambda: setattr(aq, "live_fetch", orig))
+        # el padrón sale del gzip del release con los bytes que dio el INE
+        padron = indice["piezas"]["https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv"]
         with redirect_stdout(io.StringIO()):
-            return esp.bajar(self.td / nombre, self.ind, fetch=fetch, fetch_padron=_fetch_padron)
+            datos = aq.fetch_con_espejo(padron["url"], indice=indice, descargar=lambda u: (self.salida / u.rsplit("/", 1)[1]).read_bytes())
+            prov = aq.fetch_con_espejo(indice["piezas"][next(iter(indice["piezas"]))]["url"], indice=indice, descargar=lambda u: (self.salida / u.rsplit("/", 1)[1]).read_bytes())
+        self.assertEqual(datos, b"Secciones;Periodo;Total\n0100101001;2025;5\n")
+        self.assertEqual(prov, provincia("01"))
 
-    def test_bajar_exige_bytes_iguales_en_dos_peticiones(self):
-        n = {"i": 0}
-
-        def cambiante(url):
-            n["i"] += 1
-            return CUERPO + str(n["i"]).encode()
-
-        with self.assertRaisesRegex(SystemExit, "NO_DETERMINISTA CPRO=01"):
-            self._bajar(fetch=cambiante)
-
-    def test_bajar_rechaza_una_respuesta_html(self):
-        with self.assertRaisesRegex(SystemExit, "ESPEJO_ES_HTML CPRO=01"):
-            self._bajar(fetch=lambda url: b"<!DOCTYPE html><html>en obras</html>")
-
-    def test_bajar_deja_52_provincias_y_el_padron_en_zip_con_su_contenido(self):
-        man = self._bajar()
-        self.assertEqual(len(man["piezas"]), 53)
-        prov = [p for p in man["piezas"] if p["cpro"] != "padron"]
-        self.assertTrue(all(p["sha256"] == SHA and p["bytes"] == len(CUERPO) for p in prov))
-        padron = man["piezas"][-1]
-        self.assertEqual(padron["contenido_sha256"], hashlib.sha256(PADRON_CRUDO).hexdigest())
-        import zipfile
-        with zipfile.ZipFile(self.td / "s" / "padron_65034.csv.zip") as z:
-            self.assertEqual(z.namelist(), ["65034.csv"])
-            self.assertEqual(z.read("65034.csv"), PADRON_CRUDO)
-        self.assertEqual(padron["sha256"], hashlib.sha256((self.td / "s" / "padron_65034.csv.zip").read_bytes()).hexdigest())
-
-    def test_subir_sin_sobrescribir_y_con_manifiesto(self):
-        self._bajar()
-        llamadas = []
+    def test_traer_baja_todos_los_assets(self):
+        origen = sorted(self.salida.iterdir())
 
         def gh(args, entrada=None):
-            llamadas.append(args)
-            if "releases/tags/fuente-ine-ogc-secciones-2025" in args[0]:
-                return json.dumps({"id": 7, "assets": [{"name": "secciones_2025_01.geojson", "size": len(CUERPO)}]})
-            return "{}"
+            return json.dumps({"id": 7, "assets": [{"id": i, "name": f.name} for i, f in enumerate(origen)]})
 
-        with redirect_stdout(io.StringIO()):
-            n = esp.subir(self.td / "s", indice=self.ind, gh=gh)
-        self.assertEqual(n, 53)  # 52 + padrón + MANIFIESTO - el 01 que ya estaba
-        subidas = [a[2] for a in llamadas if a[0] == "-X" and "uploads.github.com" in a[2]]
-        self.assertEqual(len(subidas), 53)
-        self.assertTrue(any(u.endswith("name=MANIFIESTO.json") for u in subidas))
-        self.assertTrue(all("/releases/7/assets?name=" in u for u in subidas))
+        def gh_fichero(args, destino):
+            destino.write_bytes(origen[int(args[0].rsplit("/", 1)[1])].read_bytes())
 
-        def gh_distinto(args, entrada=None):
-            return json.dumps({"id": 7, "assets": [{"name": "secciones_2025_01.geojson", "size": 1}]})
+        self.assertEqual(esp.traer(self.td / "t", indice=self.ind, gh=gh, gh_fichero=gh_fichero), 54)
+        self.assertEqual(esp.indexar(self.td / "t", indice=self.ind), 53)
 
-        with self.assertRaisesRegex(SystemExit, "ASSET_DISTINTO"):
-            esp.subir(self.td / "s", indice=self.ind, gh=gh_distinto)
+    def test_indexar_no_acepta_un_fichero_corrupto_ni_un_gzip_que_no_es_el_declarado(self):
+        import shutil
+        copia = self.td / "c"
+        shutil.copytree(self.salida, copia)
+        (copia / "secciones_2025_03.geojson").write_bytes(b"corrupto")
+        with self.assertRaisesRegex(SystemExit, "MANIFIESTO_NO_CUADRA secciones_2025_03"):
+            esp.indexar(copia, self.ind)
+        copia2 = self.td / "d"
+        shutil.copytree(self.salida, copia2)
+        man = json.loads((copia2 / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        gz = gzip.compress(b"otro contenido", mtime=0)
+        (copia2 / "padron_65034.csv.gz").write_bytes(gz)
+        man["piezas"][-1].update(sha256=hashlib.sha256(gz).hexdigest(), bytes=len(gz))
+        (copia2 / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "contenido descomprimido"):
+            esp.indexar(copia2, self.ind)
 
-    def test_subir_para_si_un_fichero_no_es_el_del_manifiesto(self):
-        self._bajar()
-        (self.td / "s" / "secciones_2025_02.geojson").write_bytes(CUERPO + b" ")
-        with self.assertRaisesRegex(SystemExit, "MANIFIESTO_NO_CUADRA secciones_2025_02"):
-            esp.subir(self.td / "s", indice=self.ind, gh=lambda a, entrada=None: "{}")
+    def test_indexar_repite_la_validacion_estricta_de_cada_provincia(self):
+        import shutil
+        for nombre, contenido in (("xml", b"<?xml version='1.0'?><ServiceExceptionReport/>"), ("cortado", provincia("03")[:-9]), ("otra", provincia("77"))):
+            with self.subTest(nombre):
+                copia = self.td / nombre
+                shutil.copytree(self.salida, copia)
+                man = json.loads((copia / "MANIFIESTO.json").read_text(encoding="utf-8"))
+                (copia / "secciones_2025_03.geojson").write_bytes(contenido)
+                man["piezas"][2].update(sha256=hashlib.sha256(contenido).hexdigest(), bytes=len(contenido))
+                (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, "ESPEJO_NO_VALIDO secciones_2025_03"):
+                    esp.indexar(copia, self.ind)
 
-    def test_subir_para_si_el_indice_fusionado_tiene_otra_huella(self):
-        self._bajar()
+    def test_indexar_no_cambia_una_huella_ya_fijada(self):
+        esp.indexar(self.salida, self.ind)
         doc = json.loads(self.ind.read_text(encoding="utf-8"))
         doc["piezas"][0]["sha256"] = "0" * 64
         self.ind.write_text(json.dumps(doc), encoding="utf-8")
         with self.assertRaisesRegex(SystemExit, "INDICE_HUELLA_FIJADA_DISTINTA"):
-            esp.subir(self.td / "s", indice=self.ind, gh=lambda a, entrada=None: "{}")
-
-    def test_traer_baja_todos_los_assets_e_indexar_rellena_el_indice(self):
-        self._bajar()
-        origen = self.td / "s"
-
-        def gh(args, entrada=None):
-            return json.dumps({"id": 7, "assets": [{"id": i, "name": f.name} for i, f in enumerate(sorted(origen.iterdir()))]})
-
-        def gh_fichero(args, destino):
-            nombre = sorted(origen.iterdir())[int(args[0].rsplit("/", 1)[1])].name
-            destino.write_bytes((origen / nombre).read_bytes())
-
-        self.assertEqual(esp.traer(self.td / "t", indice=self.ind, gh=gh, gh_fichero=gh_fichero), 54)
-        self.assertEqual(esp.indexar(self.td / "t", indice=self.ind), 53)
-        doc = json.loads(self.ind.read_text(encoding="utf-8"))
-        self.assertTrue(all(p["sha256"] for p in doc["piezas"]))
-        self.assertEqual(doc["piezas"][-1]["contenido_sha256"], hashlib.sha256(PADRON_CRUDO).hexdigest())
-        # una descarga corrupta no se indexa
-        (self.td / "t" / "secciones_2025_03.geojson").write_bytes(b"corrupto")
-        with self.assertRaisesRegex(SystemExit, "MANIFIESTO_NO_CUADRA"):
-            esp.indexar(self.td / "t", indice=self.ind)
-
-    def test_indexar_no_cambia_una_huella_ya_fijada(self):
-        self._bajar("a")
-        esp.indexar(self.td / "a", indice=self.ind)
-        self._bajar("b", fetch=lambda url: CUERPO + b" ")
-        with self.assertRaisesRegex(SystemExit, "INDICE_HUELLA_FIJADA_DISTINTA"):
-            esp.indexar(self.td / "b", indice=self.ind)
-
-    def test_el_script_del_mac_es_sh_valido_y_sin_variable_path(self):
-        import re
-        import subprocess
-        ruta = Path(esp.__file__).with_name("espejo_ine_mac.sh")
-        texto = ruta.read_text(encoding="utf-8")
-        self.assertEqual(subprocess.run(["sh", "-n", str(ruta)]).returncode, 0)
-        self.assertIsNone(re.search(r"(?m)^\s*path=", texto))  # en zsh `path` es PATH
-        self.assertNotIn("!", texto.split("\n", 1)[1])  # `!` da «event not found» en zsh interactivo
-        for requisito in ("gh", "python3", "curl", ".local/bin"):
-            self.assertIn(requisito, texto)
+            esp.indexar(self.salida, self.ind)
 
 
 if __name__ == "__main__":

@@ -371,9 +371,9 @@
     },
     {
       "cpro": "padron",
-      "asset": "padron_65034.csv.zip",
+      "asset": "padron_65034.csv.gz",
       "url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",
-      "miembro_zip": "65034.csv",
+      "compresion": "gzip",
       "sha256": null,
       "bytes": null,
       "contenido_sha256": null
