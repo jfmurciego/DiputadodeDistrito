@@ -12,4 +12,6 @@
 
 **Criterio de aceptación.** (1) el test con `datos.` caído sobre el árbol de R2 pinta 52 provincias; (2) el log registra el recuento; (3) tras fusionar, el Operador lanza P40 «solo el sitio» y confirma «Subida a R2 completa» y ese recuento.
 
+**Fusión solo-web (revisión del Coordinador).** `web_fusion_r2.py` 1.1.0: si el índice del bucket aún no lista `DATOS_MINIMOS_PLAN_B` (anterior a la primera P40 con 1.3.0), avisa con `::warning::`, no monta nada y sale 0; el job `publicar_web` ya sale limpio sin `index.html` en el destino. Así `main` no queda en rojo y nunca se publica un sitio sin plan B. Test nuevo en `test_t430_web_fusion`.
+
 **Riesgos.** Primera subida más larga (los GeoJSON de `datos/`, ~50 MB, y `v2/datos/secciones/`); las siguientes solo suben lo que cambia. «Busca tu distrito» sigue pidiendo `../datos/calles/` por ruta relativa, que sigue sin ir al sitio de R2 (como antes; fuera de esta tarea). No cambia huellas ni motor.

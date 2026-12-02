@@ -1,6 +1,8 @@
 """T-430 paso 3c (D-194, P7): `herramientas/web_fusion_r2.py` monta el sitio de R2 vigente con la V4 de `main` (sin datos ni P40) y
 `publicar_sitio_r2.py` lo publica; el job `publicar_web` de P90 solo corre en push a main de una fusión solo de la web."""
+import contextlib
 import hashlib
+import io
 import json
 import subprocess
 import tempfile
@@ -96,6 +98,14 @@ class Montaje(unittest.TestCase):
     def test_sin_indice_no_monta_nada(self):
         self.assertEqual(w.montar(self.dest, R2Falso({}), self.raiz), 0)
         self.assertFalse(self.dest.exists())
+
+    def test_indice_sin_datos_propios_no_monta_nada_y_sale_limpio(self):  # T-674: bucket anterior a la primera P40 con publicar_sitio_r2 1.3.0
+        sin_datos = {k: b for k, b in SITIO.items() if not k.startswith(("datos/", "v2/datos/"))}
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(w.montar(self.dest, bucket(sin_datos), self.raiz, PREVIOS), 0)
+        self.assertIn("::warning::el bucket aún no lleva datos propios", log.getvalue())
+        self.assertFalse(self.dest.exists())  # nada montado: el job ve que no hay index.html y no publica
+        self.assertEqual(w.main(["--destino", str(self.dest), "--bucket", ""]), 0)
 
     def test_sitio_que_no_casa_con_su_indice_aborta(self):
         r2 = bucket(SITIO)
