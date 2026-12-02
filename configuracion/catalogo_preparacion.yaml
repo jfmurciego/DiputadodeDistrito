@@ -1172,6 +1172,7 @@ territories:
         source_commit: 0cc431e567b783a9da7036f1c71e53342e814510
       evidence:
         territorial_product: territorios/nac12/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac12/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac13
   name: Congreso Ciudad Real
