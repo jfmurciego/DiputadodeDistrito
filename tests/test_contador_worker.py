@@ -48,16 +48,16 @@ class ContadorWorker(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_ruta_del_beacon_del_mapa_esta_en_la_lista_blanca(self):
-        # El mapa V4 envía location.pathname = "/mapa/": debe estar en RUTAS o el Worker la descarta.
+        # El mapa V4 envía location.pathname = "/mapa/": debe estar en RUTAS o el Worker la descarta. (El HTML de la web lo
+        # revisa el job web; este test no lee la web.)
         js = (W / "worker.js").read_text(encoding="utf-8")
         rutas = re.search(r"export const RUTAS = \[(.*?)\];", js).group(1)
         self.assertIn('"/mapa/"', rutas)
-        self.assertIn("sendBeacon", (ROOT / "visor/v4/mapa/index.html").read_text(encoding="utf-8"))
 
     def test_visores_solo_envian_la_ruta(self):
         # Cada <script> en línea que mencione el contador debe ser exactamente un sendBeacon de location.pathname.
         patron = re.compile(r'^navigator\.sendBeacon&&navigator\.sendBeacon\("https://contador\.diputadodedistrito\.es/v",location\.pathname\.replace\(/index\\\.html\$/,""\)\)$')
-        for rel in ("visor/index.html", "visor/v2/index.html", "visor/v3/index.html", "visor/v4/mapa/index.html"):
+        for rel in ("visor/index.html", "visor/v2/index.html", "visor/v3/index.html"):
             html = (ROOT / rel).read_text(encoding="utf-8")
             for cuerpo in re.findall(r"(?s)<script>(.*?)</script>", html):
                 if "contador." in cuerpo:
