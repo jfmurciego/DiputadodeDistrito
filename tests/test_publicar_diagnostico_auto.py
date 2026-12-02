@@ -1,6 +1,7 @@
-"""Versión 1.1.0; 2026-11-02; candidato. T-14/T-16: empaquetado y publicación del diagnóstico automático.
-Cambios: linaje por rutas del contrato, PARTIAL, manifiesto con hashes, rebase y DIAG_PUBLISH_FAILED.
-Anterior: legacy/tests/test_publicar_diagnostico_auto_v1.0.0_20261102.py
+"""Versión 1.2.0; 2026-12-02; candidato. T-14/T-16: empaquetado y publicación del diagnóstico automático.
+Cambios 1.2.0 (T-653): el workflow no empuja a git con un token de solo lectura; el diagnóstico sale como artefacto del job.
+Cambios 1.1.0: linaje por rutas del contrato, PARTIAL, manifiesto con hashes, rebase y DIAG_PUBLISH_FAILED.
+Anterior: legacy/tests/test_publicar_diagnostico_auto_v1.1.0_20261102.py
 """
 from __future__ import annotations
 
@@ -169,6 +170,42 @@ class PublicarDiagnosticoAutoTests(unittest.TestCase):
             head = block.split("run:")[0]
             self.assertIn("if: ${{ failure()", head)
             self.assertIn("--checkpoint-run-id", block[:900])
+
+    def test_push_with_read_only_token_fails_with_403(self):
+        # T-653: reproduce el fallo de la 00 de Madrid (run 46834486074): con el token de solo lectura el push da 403.
+        err = ("remote: Permission to o/r.git denied to github-actions[bot].\n"
+               "fatal: unable to access 'https://github.com/o/r.git/': The requested URL returned error: 403\n")
+        real = pda._git
+
+        def fake_git(args, cwd, token):
+            if args[0] == "push":
+                return subprocess.CompletedProcess(args, 128, "", err)
+            if args[0] == "ls-remote":
+                return subprocess.CompletedProcess(args, 2, "", "")
+            return subprocess.CompletedProcess(args, 1, "", err)
+        with tempfile.TemporaryDirectory() as t:
+            td = Path(t)
+            params, cache = _contract(td)
+            _fill(cache)
+            files = pda.collect(pda.declared_paths(str(params), "9"), td / "out")
+            with mock.patch.object(pda, "_git", fake_git):
+                with self.assertRaisesRegex(RuntimeError, "push fallido: .*denied to github-actions"):
+                    pda.publish(files, "t", "9", "o/r", "diagnostico/auto", "tok")
+        self.assertIs(pda._git, real)
+
+    def test_workflow_diagnostic_steps_do_not_push_with_read_only_token(self):
+        # T-653: el workflow tiene `contents: read`; sus pasos de diagnóstico no pueden empujar a git:
+        # empaquetan con --dry-run y suben el paquete como artefacto del job.
+        text = WF.read_text(encoding="utf-8")
+        self.assertRegex(text, r"(?m)^permissions:\n  contents: read")
+        blocks = text.split("- name: Publicar diagnóstico automático")[1:]
+        self.assertGreaterEqual(len(blocks), 2)
+        for block in blocks:
+            step = block.split("\n      - name:")[0]
+            self.assertIn("--dry-run", step)
+            self.assertIn("--stage-dir", step)
+            self.assertNotIn("GH_TOKEN", step)
+            self.assertIn("actions/upload-artifact", block.split("\n  registrar:")[0].split("\n      - name:")[1])
 
 
 if __name__ == "__main__":
