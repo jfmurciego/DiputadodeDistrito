@@ -3,11 +3,15 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.5.0
-NOMBRE DE VERSIÓN: Espejo de las respuestas OGC del INE con huella (T-683)
+VERSIÓN: 1.6.0
+NOMBRE DE VERSIÓN: Fuente nacional del INE preparada desde R2 (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
+CAMBIOS 1.6.0 (T-683, vía B): `fetch_con_espejo` mira primero `.ddd-fuentes-r2/<nombre>` (el padrón 65034 que `p10_desde_r2.py preparar` baja de R2 en el host, porque el contenedor no
+  tiene credenciales ni aws): si el índice `orchestracion/fuentes_r2.json` tiene una entrada con `origen_url` igual a la URL pedida y el fichero existe, verifica su sha256 (distinto =
+  para, FUENTE_R2_HUELLA_DISTINTA), lo abre (zip de un solo miembro) y escribe `desde R2: <clave>`; si no existe, va al INE como antes. La copia de R2 del padrón va con tabulador y es la del
+  índice (2026-02-16): el filtro de población ya detecta el delimitador y el extracto que entra al motor es el que D-119 vigila.
 CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
   luego el OGC del INE (huella del índice verificada si existe; distinta = para). Una URL que no está en el índice, o una pieza con sha256 null (pendiente de subir), va al
@@ -16,7 +20,7 @@ CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incl
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.3_20261202.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.0_20261202.py
 """
 from __future__ import annotations
 
@@ -84,6 +88,33 @@ def live_fetch(url: str, retries: int = 4, timeout: int = 120) -> bytes:
 
 
 INDICE_ESPEJO = PROJECT_ROOT / "orchestracion" / "espejo_ine_ogc_secciones.json"
+INDICE_FUENTES_R2 = PROJECT_ROOT / "orchestracion" / "fuentes_r2.json"
+CARPETA_R2 = ".ddd-fuentes-r2"  # la deja `p10_desde_r2.py preparar` en el host; el contenedor la ve montada en /app
+
+
+def fuente_preparada(url: str, raiz: Path | None = None, indice: Path | None = None) -> bytes | None:
+    """T-683 (vía B): bytes de la copia de R2 ya bajada y verificada para `url` (entrada del índice con ese `origen_url`), o None si no hay. Huella distinta = RuntimeError."""
+    raiz = raiz or PROJECT_ROOT
+    indice = indice or INDICE_FUENTES_R2
+    if not indice.is_file():
+        return None
+    for nombre, ficha in json.loads(indice.read_text(encoding="utf-8")).get("fuentes", {}).items():
+        if ficha.get("origen_url") != url or not ficha.get("sha256"):
+            continue
+        ruta = raiz / CARPETA_R2 / nombre
+        if not ruta.is_file():
+            return None
+        real = hashlib.sha256(ruta.read_bytes()).hexdigest()
+        if real != ficha["sha256"]:
+            raise RuntimeError(f"FUENTE_R2_HUELLA_DISTINTA {nombre}: {real} != índice {ficha['sha256']}")
+        with zipfile.ZipFile(ruta) as z:
+            miembros = [m for m in z.namelist() if not m.endswith("/")]
+            if len(miembros) != 1:
+                raise RuntimeError(f"FUENTE_R2_ZIP_INESPERADO {nombre}: {len(miembros)} miembros, se esperaba 1")
+            datos = z.read(miembros[0])
+        print(f"desde R2: {ficha.get('clave', nombre)}")
+        return datos
+    return None
 
 
 def cargar_indice_espejo(ruta: Path | None = None) -> dict:
@@ -119,6 +150,9 @@ def _descargar_asset(url: str, retries: int = 3, timeout: int = 120, sleep: Call
 
 def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str = "", descargar: Callable[[str], bytes | None] | None = None) -> bytes:
     """T-683 (ii): espejo (release del repositorio) → OGC del INE, verificando SIEMPRE el sha256 del índice. Distinto, venga de donde venga = para."""
+    preparada = fuente_preparada(url)
+    if preparada is not None:
+        return preparada
     indice = indice if indice is not None else cargar_indice_espejo()
     ficha = indice["piezas"].get(url)
     esperado = (ficha or {}).get("sha256") or ""

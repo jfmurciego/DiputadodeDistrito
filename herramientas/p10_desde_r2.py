@@ -3,11 +3,15 @@
 """P10 desde la copia de R2 con aviso de cambios del INE (T-323, D-112).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0
+VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: P10 lee de R2 y consulta el INE sin descargar
 FECHA: 2026-12-01
 ESTADO: candidato
-CAMBIOS: 1.5.0: (T-610) los años con los que se compara lo pedido son los del PAQUETE que identifica el contrato de generación
+CAMBIOS: 1.6.0: (T-683, vía B) cuando `preparar` termina SIN reutilizar el paquete (`desde_r2=false`: sin paquete, años distintos, id no canónico, sin credenciales…), deja el padrón 65034 de R2 en
+  `.ddd-fuentes-r2/65034.csv.zip` del repositorio (host, con aws y secretos), verificado con el sha256 del índice (`fuente_r2.bajar`), para que la adquisición, que corre en un contenedor sin credenciales,
+  lo lea antes de ir al INE (adquirir_fuentes_oficiales.py 1.6.0, «desde R2: <clave>»). Sin copia en R2 o sin credenciales: aviso P10_PADRON_SIN_R2 y el INE de respaldo; huella distinta: salida 53 (FUENTE_R2_SHA256).
+  Las secciones censales siguen el camino del espejo OGC (1.5.0 de la adquisición).
+  1.5.0: (T-610) los años con los que se compara lo pedido son los del PAQUETE que identifica el contrato de generación
   (`resolved_source_contract` de `<t>_2025.yaml`, el que da `package_sha256`), no los de la declaración `fuentes_oficiales.yaml`. D-236 (T-594) pasó la
   declaración de las 52 provincias a 2025 sin rematerializar el contrato (sigue con el paquete de 2023): P10 tomaba el paquete de 2023 por bueno, lo
   restauraba de `arc-e/` y la validación lo rechazaba con P10_PAQUETE_R2_CORRUPTO (53; Tarragona, run 46624635943). Ahora es P10_R2_ANIOS_DISTINTOS
@@ -26,7 +30,7 @@ CAMBIOS: 1.5.0: (T-610) los años con los que se compara lo pedido son los del P
   1.0.0: fichero nuevo (T-323).
 MOTIVO: D-112: P10 no descarga del INE en cada ejecución; usa el paquete de R2 (clave por package_sha256 del contrato, sha256 verificado) y
   solo consulta el INE con HEAD (Content-Length, Last-Modified) frente a la huella del índice orchestracion/fuentes_r2.json.
-ANTERIOR: legacy/herramientas/p10_desde_r2_v1.4.1_20261201.py
+ANTERIOR: legacy/herramientas/p10_desde_r2_v1.5.0_20261202.py
 QUÉ HACE: `preparar`: 1) restaura el paquete P10 del contrato desde R2 y lo valida (bateria_motor.paquete_p10_desde_r2); sin paquete o sin
   credenciales: aviso y `desde_r2=false` (P10 adquiere como hasta ahora). 2) con paquete, consulta el INE (HEAD, sin descargar): fichero
   cambiado = evidencia positiva (Content-Length de un .zip distinto de `bytes`) → `::error::FUENTE_INE_CAMBIADA`, salida 54, sin sustituir nada (decide el propietario).
@@ -241,7 +245,28 @@ def anios_contrato(territorio: str) -> tuple[str, str, str]:
     return tuple(bm._anios_fuentes(territorio))  # type: ignore[return-value]
 
 
+SALIDAS: dict[str, str] = {}
+
+
+def dejar_padron_en_workspace(destino: Path | None = None, *, nombre: str = "65034.csv.zip", cp=None, indice: Path = INDICE) -> int:
+    """T-683 (vía B): baja de R2 el padrón del índice (sha256 verificado) a `destino/<nombre>`. 0 = dejado o no disponible (INE de respaldo); 53 = huella distinta."""
+    from herramientas import fuente_r2
+    destino = destino or ROOT / ".ddd-fuentes-r2"
+    destino.mkdir(parents=True, exist_ok=True)
+    fichero = destino / nombre
+    rc = fuente_r2.bajar(nombre, fichero, **({"cp": cp} if cp else {}), indice=indice)
+    if rc == 0:
+        print(f"p10_desde_r2: {nombre} de R2 dejado en {fichero} (sha256 verificado); la adquisición lo lee antes del INE.")
+        return 0
+    fichero.unlink(missing_ok=True)
+    if rc == 3:
+        print(f"::warning::P10_PADRON_SIN_R2 {nombre}: sin copia en R2, sin credenciales o sin huella en el índice; la adquisición va al INE.")
+        return 0
+    return rc
+
+
 def _salida(clave: str, valor: str) -> None:
+    SALIDAS[clave] = valor
     ruta = os.environ.get("GITHUB_OUTPUT")
     if ruta:
         with open(ruta, "a", encoding="utf-8") as fh:
@@ -323,7 +348,11 @@ def main(argv=None) -> int:
         p.add_argument("--" + k, required=True)
     p.add_argument("--declaration", default=".ddd-generated-sources/fuentes_territorio.yaml")
     a = ap.parse_args(argv)
-    return preparar(a.territory, a.edition, a.population_year, a.section_year, Path(a.out), declaracion_ruta=Path(a.declaration))
+    SALIDAS.clear()
+    rc = preparar(a.territory, a.edition, a.population_year, a.section_year, Path(a.out), declaracion_ruta=Path(a.declaration))
+    if rc == 0 and SALIDAS.get("desde_r2") != "true":
+        rc = dejar_padron_en_workspace()
+    return rc
 
 
 if __name__ == "__main__":
