@@ -78,7 +78,9 @@ en el orden de D-268: el primero que resuelve. El reparto declarado se respeta; 
 ## Escalera D-268 y modelo 2.0 (Deslinde 1.7, adaptador 1.3.0, T-666b)
 Cuando la formación global da un certificado, sube la escalera D-268. Un peldaño solo con el certificado del
 anterior y solo en su unidad:
-- ①: un enclave bajo el suelo; su distrito queda exento de suelo.
+- ①: un enclave bajo el suelo; su distrito queda exento de suelo. Ante un «reparto global», antes de ③, el enclave
+  conjunto (T-666d): el indivisible bajo el suelo del núcleo de asunciones de CP-SAT cuya exención hace factible el
+  modelo por municipios, el más poblado primero.
 - ②: un indivisible sobre el techo; su distrito queda exento de techo.
 - ③: se parte el indivisible más pequeño junto a la zona del certificado que hace factible el modelo por municipios.
 - ④: un segundo distrito mixto en el municipio partido de la zona.
