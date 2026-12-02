@@ -155,7 +155,30 @@ class Escalera(unittest.TestCase):
         reglas = F.reglas_desde_contrato(_cfg(2), sum(s.poblacion for s in secs), 0.5)
         pv = F._Provincia("28", 2, secs, _adj(aristas), {}, reglas, {})
         self.assertIn("28002", pv.D)
-        self.assertIsNone(pv.enclave_conjunto())
+        self.assertEqual(pv.enclaves_conjuntos(), [])
+
+    def test_nucleo_global_con_unidad_sobre_el_techo_prueba_2_antes_que_3(self):
+        # Criterio del planificador (D-268): A(30) y P(28) solo lindan con L(60, una sección); L–B₁–…–B₄ (95), K=5:
+        # objetivo 99,6, suelo 84,7, techo 114,5. {A,L,P} = 118 pasa del techo → «reparto global» cuyo núcleo
+        # contiene un enclave bajo el suelo (A, P) y una unidad indivisible sobre el techo ({L+A+P}). ① en A o en P
+        # no resuelve (el distrito exento costaría un sexto distrito); ② en L sí: {A,L,P} exento de techo y B₁…B₄.
+        # ③ (partir L) daría factible el nivel 1, pero va después.
+        pobs = {"28001": 30, "28002": 60, "28003": 28, "28004": 95, "28005": 95, "28006": 95, "28007": 95}
+        secs = [F.Seccion(f"{m}00001", p, "28", m) for m, p in pobs.items()]
+        aristas = [("2800100001", "2800200001", 1.0), ("2800300001", "2800200001", 1.0),
+                   ("2800200001", "2800400001", 1.0)] + [(f"2800{i}00001", f"2800{i + 1}00001", 1.0)
+                                                         for i in range(4, 7)]
+        cfg = _cfg(5)
+        sin = _formar(cfg, secs, aristas)
+        self.assertEqual((sin.estado, sin.certificado["clase"]), ("CERTIFICADO", "global"))
+        res = _formar(cfg, secs, aristas, escalera=True)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(self._peldanos(res), [(2, "28002")])
+        paso = res.informe["escalera"][0]
+        self.assertEqual(paso["certificado_previo"]["clase"], "global")
+        self.assertEqual(len(paso["no_resuelven"]["①"]), 2)  # ① probado en A y en P antes
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        self.assertEqual(len({res.plan[s] for s in ("2800100001", "2800200001", "2800300001")}), 1)
 
     def test_peldano_2_indivisible_sobre_techo(self):
         # Y(90)–X(120)–Z(90), K=3, límite atómico 1,75: X indivisible sobre el techo (115) → ② en X
@@ -179,6 +202,10 @@ class Escalera(unittest.TestCase):
         res = _formar(cfg, secs, aristas, escalera=True)
         self.assertEqual(res.estado, "PLAN", res.motivo)
         self.assertEqual(self._peldanos(res), [(3, "28002"), (4, "28002")])
+        # núcleo global sin enclave ni unidad sobre el techo: ③ lleva la evidencia de que ① y ② no se aplican
+        antes = res.informe["escalera"][0]["antes"]
+        self.assertTrue(antes["①"].startswith("no aplicable: no hay enclave bajo el suelo"))
+        self.assertTrue(antes["②"].startswith("no aplicable: no hay unidad indivisible sobre el techo"))
         self.assertEqual(F.validar(res, secs, aristas, cfg), [])
         self.assertEqual({res.plan[s.id] for s in secs if s.municipio == "28002"}, {0, 1})
 

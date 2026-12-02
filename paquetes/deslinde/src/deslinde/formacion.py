@@ -13,8 +13,9 @@ CAMBIOS: 1.2.0 (T-666b, D-268) — modelo 2.0: hasta dos trozos mixtos por munic
   distrito, disciplina j + trozos, cota de tránsito propia) y trozos disjuntos en el nivel 2 (el segundo es «:R2»);
   sin gemelos el modelo es el 1.0 tal cual. Escalera (formar(..., escalera=True)): ① enclave bajo el suelo → su
   distrito exento de suelo; ② indivisible sobre el techo → su distrito exento de techo; ante «reparto global», ①
-  en un enclave conjunto con prueba local (T-666d: indivisibles bajo el suelo que solo lindan con el mismo indivisible
-  y no caben juntos con él bajo el techo; el más poblado), ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
+  y ② según lo que contiene el núcleo (T-666d, criterio del planificador: ① si contiene un enclave bajo el suelo, ②
+  si contiene una unidad indivisible sobre el techo; prueba local de hojas de un mismo indivisible que con él pasan
+  del techo), y si no se aplican o no resuelven, con esa evidencia, ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
   su segundo mixto) y ④ segundo mixto en el partido de la zona. Un peldaño solo con el certificado del anterior y
   solo en su unidad; cada uso queda en el informe (`escalera`) y en el certificado. `validar` acepta esas
   relajaciones, y solo esas. Sin escalera (por defecto), nada cambia.
@@ -330,18 +331,20 @@ class _Provincia:
                             f"{detalle}, indivisibles; ningún conjunto conexo con ellos llega al suelo sin pasar del "
                             f"techo ({_miles(math.floor(techo))}).")}
 
-    def enclave_conjunto(self) -> dict | None:
-        """T-666d. Prueba local de un enclave conjunto (Águilas y Puerto Lumbreras, que solo lindan con Lorca): las
-        «hojas» de un indivisible h (municipios indivisibles bajo el suelo, no exentos, cuyo único vecino es h) no
-        llegan al suelo solas, así que todas van en el distrito de h; si su población con la de h pasa del techo (y
-        ninguno está exento de techo), ese distrito no existe. Da igual que el distrito lleve trozos de un partido:
-        solo puede sumar población. Devuelve el certificado con las hojas ordenadas por población (la primera, la
-        más poblada: su distrito exento es el que menos se aparta del suelo) o None."""
+    def enclaves_conjuntos(self) -> list[dict]:
+        """T-666d (D-268, criterio del planificador). Unidades del núcleo de un «reparto global» que dan ① o ②, con
+        prueba aritmética local. Las «hojas» de un indivisible h (indivisibles bajo el suelo, no exentos, cuyo único
+        vecino es h) no llegan al suelo solas: todas van en el distrito de h (un trozo de un partido en ese distrito
+        solo suma). Si las hojas con h pasan del techo (ninguna exenta de techo), cada hoja es un enclave bajo el suelo
+        (①) y {h + hojas} una unidad indivisible sobre el techo (②, en el distrito de h). Caso: Águilas y Puerto
+        Lumbreras, que solo lindan con Lorca. Hojas por población descendente (la primera, la más poblada: su distrito
+        exento es el que menos se aparta del suelo)."""
         r, D = self.reglas, set(self.D)
         hojas: dict[str, list[str]] = defaultdict(list)
         for m in self.A:
             if self.P[m] < r.suelo and m not in r.exentos_suelo and len(self.adj[m]) == 1:
                 hojas[next(iter(self.adj[m]))].append(m)
+        grupos = []
         for h in sorted(hojas):
             hs = sorted(hojas[h], key=lambda z: (-self.P[z], z))
             if h in D or len(hs) < 2 or ({h, *hs} & r.exentos_techo_mun):
@@ -349,13 +352,15 @@ class _Provincia:
             p = self.P[h] + sum(self.P[a] for a in hs)
             if p <= r.techo:
                 continue
-            return {"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": hs + [h],
-                    "prueba": {"tipo": "aritmetica_local", "comun": h, "poblacion": p, "suelo": str(r.suelo),
-                               "techo": str(r.techo)},
-                    "lectura": (f"{', '.join(self.nombre(a) for a in hs)} están bajo el suelo "
-                                f"({_miles(math.ceil(r.suelo))}) y solo lindan con {self.nombre(h)}, indivisible: "
-                                f"irían todos en su distrito, que pasaría del techo ({_miles(math.floor(r.techo))}).")}
-        return None
+            grupos.append({"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": hs + [h],
+                           "hojas": hs, "comun": h,
+                           "prueba": {"tipo": "aritmetica_local", "comun": h, "poblacion": p, "suelo": str(r.suelo),
+                                      "techo": str(r.techo)},
+                           "lectura": (f"{', '.join(self.nombre(a) for a in hs)} están bajo el suelo "
+                                       f"({_miles(math.ceil(r.suelo))}) y solo lindan con {self.nombre(h)}, "
+                                       f"indivisible: irían todos en su distrito ({_miles(p)}), que pasaría del techo "
+                                       f"({_miles(math.floor(r.techo))}).")})
+        return grupos
 
     # ------------------------------------------------------------------- bloques (restricción para construir)
     def bloques(self, grano: Fraction) -> tuple[dict[str, str], dict[str, list[str]]]:
@@ -1039,7 +1044,9 @@ def _nivel1_factible(pv: _Provincia, tiempos) -> bool:
 def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, crear) -> dict | None:
     """Peldaño de la escalera D-268 que corresponde al certificado, en orden y solo en las unidades del núcleo:
     ① enclave bajo el suelo (su municipio); ② indivisible sobre el techo (su municipio); ante un certificado
-    «reparto global»: ① en el más poblado de un enclave conjunto (prueba local, T-666d); si no lo hay, ③ el indivisible más pequeño (de los que lindan con la zona del certificado) cuya partición
+    «reparto global»: según lo que contiene el núcleo (T-666d), ① en un enclave bajo el suelo y ② en una unidad
+    indivisible sobre el techo (enclaves_conjuntos), el primero que resuelve; si no los hay o no resuelven, ③ (con la
+    evidencia de que ① y ② no se aplican o no resuelven) el indivisible más pequeño (de los que lindan con la zona del certificado) cuya partición
     hace factible el nivel 1 (o, si ninguno, cuya partición con un segundo mixto lo hace) y, si ninguno, ④ el
     partido de la zona con más población cuyo segundo mixto lo hace.
     None si no queda peldaño (escalera agotada)."""
@@ -1053,9 +1060,6 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
         return None if (2, m) in hechos else {"peldaño": 2, "unidad": m}
     if clase != "global":
         return None
-    conjunto = pv.enclave_conjunto()  # T-666d: ① en un enclave conjunto (prueba local), antes de ③
-    if conjunto is not None and (1, conjunto["zona"][0]) not in hechos:
-        return {"peldaño": 1, "unidad": conjunto["zona"][0], "enclave_conjunto": conjunto}
     previo = usados[-1] if usados else None
     if previo and previo["peldaño"] == 3 and previo.get("anticipa_peldaño_4") and (4, previo["unidad"]) not in hechos:
         # ③ se eligió porque basta con el segundo mixto de esa misma unidad: ④ ahí, antes que partir otra
@@ -1063,6 +1067,35 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
         _comprobar_reloj()
         if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
             return {"peldaño": 4, "unidad": m, "probados": 1}
+    # T-666d (D-268, criterio del planificador): si ① y ② se aplican no depende de que el certificado sea local o
+    # global, sino de lo que contiene el núcleo. ① si contiene un enclave bajo el suelo; ② si contiene una unidad
+    # indivisible sobre el techo; se prueban en ese orden (el primero que resuelve) y, si no hay o no resuelven, el
+    # paso a ③ lleva la evidencia (cuenta como certificado del anterior).
+    grupos = pv.enclaves_conjuntos()
+    evidencia = {}
+    for g in grupos:
+        for a in g["hojas"]:
+            if (1, a) in hechos:
+                continue
+            _comprobar_reloj()
+            if _nivel1_factible(crear(_aplicar(r, 1, a)), tiempos):
+                return {"peldaño": 1, "unidad": a, "enclave_conjunto": g}
+            evidencia.setdefault("①", []).append(f"probado en {pv.nombre(a)}: no resuelve")
+    for g in grupos:
+        h = g["comun"]
+        if (2, h) in hechos:
+            continue
+        _comprobar_reloj()
+        if _nivel1_factible(crear(_aplicar(r, 2, h)), tiempos):
+            return {"peldaño": 2, "unidad": h, "unidad_sobre_techo": g, **({"no_resuelven": evidencia} if evidencia
+                                                                            else {})}
+        evidencia.setdefault("②", []).append(f"probado en {pv.nombre(h)} con sus hojas: no resuelve")
+    bajo = sum(1 for m in pv.A if pv.P[m] < r.suelo and m not in r.exentos_suelo)
+    if not grupos:
+        evidencia["①"] = (f"no aplicable: no hay enclave bajo el suelo (paso 0 sin enclave local; {bajo} indivisibles "
+                          "bajo el suelo, ninguno hoja de un indivisible con el que pase del techo)")
+        evidencia["②"] = ("no aplicable: no hay unidad indivisible sobre el techo (paso 0: ningún indivisible pasa del "
+                          "techo; ninguna unidad forzada, indivisible con sus hojas, lo pasa)")
     zona = set(cert.get("zona") or []) or set(pv.D)
     cerca = zona | {b for a in zona for b in pv.adj[a]}
     c3 = sorted((m for m in pv.A if m in cerca or not zona), key=lambda m: (pv.P[m], m))[:MAX_CANDIDATOS]
@@ -1076,13 +1109,14 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
             _comprobar_reloj()
             rg = _aplicar(r, 3, m)
             if _nivel1_factible(crear(_aplicar(rg, 4, m) if anticipa else rg), tiempos):
-                return {"peldaño": 3, "unidad": m, "probados": c3.index(m) + 1, "anticipa_peldaño_4": anticipa}
+                return {"peldaño": 3, "unidad": m, "probados": c3.index(m) + 1, "anticipa_peldaño_4": anticipa,
+                        "antes": evidencia}
     for m in c4:
         if (4, m) in hechos:
             continue
         _comprobar_reloj()
         if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
-            return {"peldaño": 4, "unidad": m, "probados": c4.index(m) + 1}
+            return {"peldaño": 4, "unidad": m, "probados": c4.index(m) + 1, "antes": evidencia}
     return None
 
 
