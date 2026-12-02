@@ -2,8 +2,10 @@
 """T-598a (D-233, D-242): P40, P50, P70 y P80 no suben ni bajan artefactos de Actions; su producto va a R2 con sha256.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t598a_sin_artefactos_r2_v1.0.0_20261201.py
+VERSIÓN: 1.0.2 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t598a_sin_artefactos_r2_v1.0.1_20261202.py
+ANTERIOR (1.0.0): legacy/tests/test_t598a_sin_artefactos_r2_v1.0.0_20261201.py
+CAMBIOS 1.0.2 (T-678b): la exclusión de los pasos `informe-zenodo` se limita a P50 y a los jobs `zenodo` y `registrar_doi`; en otro workflow o job un paso así sigue bajo los controles.
 CAMBIOS: 1.0.1 (T-678): los dos pasos R2 de P50 1.5.0 (`informe-zenodo`: lo sube `zenodo`, lo baja `registrar_doi`) son posteriores a T-598a y no tienen paso de artefacto «de antes»: `pasos_r2` los deja fuera y un test aparte comprueba sus credenciales.
 CAMBIOS 1.0.0: fichero nuevo.
 MOTIVO: falla si alguno de los cuatro workflows vuelve a usar `upload-artifact` (P50 y P80, tampoco `download-artifact`: sus traspasos entre
@@ -71,8 +73,12 @@ else:
 def pasos_r2(doc):
     for jn, job in (doc.get("jobs") or {}).items():
         for p in job.get("steps") or []:
-            if "producto_ci_r2.py" in str(p.get("run", "")) and "informe-zenodo" not in str(p.get("run", "")):  # T-678: ver cabecera
-                yield jn, job, p
+            run = str(p.get("run", ""))
+            if "producto_ci_r2.py" not in run:
+                continue
+            if doc.get("name") == "P50 Publicación académica" and jn in ("zenodo", "registrar_doi") and "--nombre informe-zenodo" in run:
+                continue  # T-678: posteriores a T-598a; los comprueba su test aparte
+            yield jn, job, p
 
 
 def usa_artefactos(doc, prefijo):

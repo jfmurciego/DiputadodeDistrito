@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.829
+Versión: 1.0.831
 Fecha: 2026-12-02
-Alcance: T-676 — Ceuta (aut18) y Melilla (aut19) en el calendario autonómico, con los votos oficiales de su Asamblea 2023
+Alcance: T-678b — acotar la exclusión de pasos R2 en el test de T-598a
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t676-asambleas-ceuta-melilla.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5afb0954afb2a11c764a7ed44d05f93f424565db
+Cambios/motivo: entrada docs/registro/2026-12-02_claude-t678b-acotar-filtro-t598a.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a31dfc69c82ff5be88064fc595f70751cfddab34
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:5afb0954afb2a11c764a7ed44d05f93f424565db
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.831 · [2026-12-02 — T-678b — acotar la exclusión de pasos R2 en el test de T-598a](registro/2026-12-02_claude-t678b-acotar-filtro-t598a.md)
+- 1.0.830 · [2026-12-02 — T-683 (ii) — Espejo del INE (secciones OGC y padrón vivo) con huella](registro/2026-12-02_t683b-espejo-ogc.md)
 - 1.0.829 · [2026-12-02 — T-676 — Ceuta (aut18) y Melilla (aut19) en el calendario autonómico, con los votos oficiales de su Asamblea 2023](registro/2026-12-02_t676-asambleas-ceuta-melilla.md)
 - 1.0.828 · [2026-12-02 — T-678 — DOI por versión publicada por P50 (sandbox)](registro/2026-12-02_claude-t678-doi-por-version.md)
 - 1.0.827 · [2026-12-02 — T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)](registro/2026-12-02_t651-cantabria-cataluna-oficial.md)
