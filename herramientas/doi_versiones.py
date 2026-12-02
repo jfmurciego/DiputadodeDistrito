@@ -26,7 +26,7 @@ from pathlib import Path
 
 RUTA = Path(__file__).resolve().parents[1] / "visor" / "v4" / "doi_versiones.json"
 SERIE = "10.5281/zenodo.24448721"  # DOI de concepto de la serie (README y CITATION.cff)
-DOI = {"Zenodo": re.compile(r"^10\.5281/zenodo\.\d+$"), "prueba": re.compile(r"^10\.(5072|5281)/zenodo\.\d+$")}
+DOI = {"Zenodo": re.compile(r"^10\.5281/zenodo\.\d+$"), "prueba": re.compile(r"^10\.5072/zenodo\.\d+$")}
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 _PAQUETE = re.compile(r"^([0-9a-f]{64})\s+\*?ddd-(.+)-v(\d+\.\d+\.\d+)\.tar\.gz$")
 

@@ -73,3 +73,19 @@ class FicheroDelRepositorio(unittest.TestCase):
         self.assertIn("doi:10.5281/zenodo.24448721", h)  # sin JS ni JSON, la serie se ve
         self.assertIn('<script src="doi.js" defer></script>', h)
         self.assertIn('data-doi-version-valor hidden', h)  # la versión no aparece hasta que haya DOI
+
+
+class Workflow(unittest.TestCase):
+    def test_registrar_doi_solo_sandbox_y_con_la_app_de_registro(self):
+        import yaml
+        w = yaml.safe_load((ROOT / ".github/workflows/p50-publicacion-academica.yml").read_text(encoding="utf-8"))
+        j = w["jobs"]["registrar_doi"]
+        self.assertIn("inputs.destino == 'prueba'", j["if"])  # lo real exige la frase del propietario
+        self.assertEqual(j["environment"], "registro")
+        pasos = "\n".join(s.get("run", "") + str(s.get("env", "")) for s in j["steps"])
+        self.assertIn("DDD_REGISTRO_APP_KEY", pasos)
+        self.assertIn("Solo se registra el sandbox", pasos)
+
+    def test_prueba_no_acepta_doi_real(self):
+        with self.assertRaises(d.ErrorDoi):
+            d.fila_de({**INFORME, "doi": "10.5281/zenodo.1002"}, SUMAS, "2026-12-02")

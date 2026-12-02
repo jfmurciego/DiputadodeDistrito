@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """T-438: P50 1.2.1 — el informe del depósito en Zenodo sale en el log (`| tee`), sin token; el resto no cambia (copia 1.2.0).
 
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t438_p50_informe_log_v1.0.0_20261202.py
+CAMBIOS 1.0.1 (T-678): la equivalencia deja fuera el job `registrar_doi` y el paso «Guardar informe y sumas…», nuevos de P50 1.5.0.
+
 Los pasos de shell se EJECUTAN con un `python3` simulado (no se buscan solo cadenas)."""
 import json
 import os

@@ -1,6 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.5.0
 # ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
+# CAMBIOS 1.5.0 (revisión del Coordinador): `registrar_doi` solo corre con destino `prueba` (lo real exige la frase del propietario) y empuja a main con la app de registro (patrón de P70, exenta en el ruleset `proteger-main`); entorno `registro`.
 # CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
 #   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `visor/v4/doi_versiones.json`
 #   con un commit del bot en main; solo añade. La fila de prueba (sandbox) se registra con entorno `prueba` y la web no la muestra. Sin DOI en el informe no hay fila.
@@ -326,7 +327,9 @@ jobs:
   registrar_doi:
     name: Registrar el DOI de la versión
     needs: [resolver, zenodo]
-    if: ${{ !cancelled() && needs.zenodo.result == 'success' }}
+    # T-678: solo el sandbox. Registrar un depósito real exige la frase del propietario (D-52) y otra tarea.
+    if: ${{ !cancelled() && needs.zenodo.result == 'success' && inputs.destino == 'prueba' }}
+    environment: registro             # secretos de la app de registro (exenta en `proteger-main`)
     runs-on: ubuntu-latest
     permissions:
       contents: write                 # solo para el commit de doi_versiones.json en main
@@ -337,6 +340,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+      - name: Credencial de registro
+        shell: bash
+        env:
+          APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
+          APP_KEY: ${{ secrets.DDD_REGISTRO_APP_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${APP_ID:-}" || -z "${APP_KEY:-}" ]]; then echo "Registro con github.token (sin app propia)."; exit 0; fi
+          b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
+          now="$(date +%s)"; key="$(mktemp)"; printf '%s\n' "$APP_KEY" > "$key"
+          unsigned="$(printf '{"alg":"RS256","typ":"JWT"}' | b64).$(printf '{"iat":%d,"exp":%d,"iss":"%s"}' $((now-60)) $((now+540)) "$APP_ID" | b64)"
+          jwt="$unsigned.$(printf '%s' "$unsigned" | openssl dgst -sha256 -sign "$key" | b64)"; rm -f "$key"
+          auth=(-H "Authorization: Bearer $jwt" -H "Accept: application/vnd.github+json")
+          inst="$(curl -fsS "${auth[@]}" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation" | jq -r .id)"
+          token="$(curl -fsS -X POST "${auth[@]}" "$GITHUB_API_URL/app/installations/$inst/access_tokens" | jq -r .token)"
+          [[ -n "$token" && "$token" != null ]] || { echo "::error::La app de registro no devolvió token."; exit 1; }
+          echo "::add-mask::$token"
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
+          git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
+          echo "Registro con la app propia (exenta en el ruleset proteger-main)."
       - name: Recibir informe y sumas desde R2
         shell: bash
         env:
@@ -351,7 +375,8 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_REF_NAME" == "main" ]] || { echo "::error::El registro de DOI solo se persiste desde main."; exit 45; }
-          entorno=prueba; [[ "$DESTINO" == "Zenodo" ]] && entorno=Zenodo
+          [[ "$DESTINO" == "prueba" ]] || { echo "::error::Solo se registra el sandbox."; exit 46; }
+          entorno=prueba
           python3 herramientas/doi_versiones.py anadir --informe informe_zenodo.json --sumas SHA256SUMS --fecha "$(date -u +%F)"
           python3 herramientas/doi_versiones.py comprobar --version "$V" --entorno "$entorno"
           [[ -z "$(git status --porcelain -- visor/v4/doi_versiones.json)" ]] && { echo "Fila ya registrada."; exit 0; }
