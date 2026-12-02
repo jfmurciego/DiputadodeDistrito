@@ -23,7 +23,7 @@ Pruebas:
   - Cornellà y Cangas: sin solución en el presupuesto;
   - Águilas: «reparto global» → enclave conjunto con Lorca → ① en Águilas, plan (T-666d; antes, escalera agotada).
 - Comunidades montables (aut01, aut02, aut07, aut11): 4 de 4 huellas iguales a `main`, sin certificado.
-- Las 52 (montaje C, T-666d, mismo entorno: GEOS 3.13.1, shapely 2.1.1, numpy 2.5.3, OR-Tools 9.14.6206): 52 de 52 huellas M04 y M05 iguales a `main`, todas pasan y ninguna da certificado (`huellas_rama_pr3.csv`). Madrid y Málaga, que pasan por la formación global, dan las mismas huellas con el código final.
+- Las 52 (montaje C, T-666d, M01-M05 desde cero con la rama final e6591102, que incluye la PR-2 revisada; mismo entorno: GEOS 3.13.1, shapely 2.1.1, numpy 2.5.3, OR-Tools 9.14.6206): 52 de 52 huellas M04 y M05 iguales a `main`, todas pasan y ninguna da certificado ni falla por el reparto declarado (`huellas_rama_pr3.csv`).
 - T-666d, ① por enclave conjunto: Águilas sin parche pasa de «escalera agotada» (2.455 s) a ① en Águilas, plan válido (799 s); Cádiz con techo 1,15 sigue en ③ y ④ en Puerto Real.
 
 Modo de la 00: cambia la formación, así que va «Desde el principio». Los contratos con `physical_components` van con «Generar desde fuente territorial acreditada».

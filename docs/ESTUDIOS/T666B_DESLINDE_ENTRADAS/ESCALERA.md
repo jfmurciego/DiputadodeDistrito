@@ -96,11 +96,14 @@ tiene dos hojas.
 Ningún territorio que hoy pasa puede parar con `FORMACION_GLOBAL_CERTIFICADO`.
 - Comunidades montables (aut01, aut02, aut07 y aut11): M04+M05 con el código de `main` y con la rama. **4 de 4 huellas
   iguales**, sin ningún certificado.
-- Las 52 provincias (montaje C, T-666d): `montaje_c_m01_m05.sh` con `main` (e94e7b63) y la rama (8a527775) en el mismo
-  entorno (Python 3.13.18, GEOS 3.13.1, shapely 2.1.1, numpy 2.5.3, geopandas 1.1.1, pandas 2.3.2, OR-Tools
-  9.14.6206): **52 de 52 huellas M04 y M05 iguales**, todas pasan y ninguna da certificado
-  (`huellas_rama_pr3.csv`). El cambio de T-666d solo entra con un certificado; Madrid y Málaga, que pasan por la
-  formación global, dan con él las mismas huellas.
+- Las 52 provincias (montaje C, T-666d): `montaje_c_m01_m05.sh`, M01-M05 desde cero, con `main` (e94e7b63) y con la
+  rama final (e6591102). La rama incluye la PR-2 con la revisión de #1263 y el criterio de ① y ② del planificador.
+  - Mismo entorno: Python 3.13.18, GEOS 3.13.1, shapely 2.1.1, numpy 2.5.3, geopandas 1.1.1, pandas 2.3.2 y OR-Tools
+    9.14.6206.
+  - Resultado: **52 de 52 huellas M04 y M05 iguales**. Todas pasan y ninguna da certificado ni falla por el reparto
+    declarado (`huellas_rama_pr3.csv`).
+  - Medición previa con la rama en 8a527775: también 52 de 52.
+  - Los cambios de `main` hasta bff54791 no tocan el motor.
 
 ## Tests
 `tests/test_t666b_escalera.py`:
