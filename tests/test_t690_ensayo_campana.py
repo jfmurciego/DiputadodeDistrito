@@ -194,7 +194,8 @@ class Escenario:
                        PYTHONPATH=str(ROOT), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
                        GITHUB_REF_NAME="main", GITHUB_REPOSITORY="propietario/ddd", GITHUB_RUN_ATTEMPT="1",
                        GITHUB_SHA=self.source_ref, GH_FALSO_DIR=str(self.artefactos), GH_TOKEN="x",
-                       ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID, **env)
+                       ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID)
+        entorno.update(env)
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso(workflow, job, nombre, expresiones)], cwd=co,
                            capture_output=True, text=True, env=entorno)
         if r.returncode != 0:
@@ -365,6 +366,31 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             for f in (destino / "territorios").rglob("*.json"):
                 for sha in commits_citados(json.loads(f.read_text(encoding="utf-8"))):
                     self.assertTrue(e.existe_en_github(sha), f"cierre: {f.relative_to(destino)} cita {sha}")
+
+    def _codigo_encima(self, e: Escenario, nombre: str) -> Path:
+        """Checkout de SOURCE_REF con un commit que toca código encima, aunque lleve el asunto del ensayo."""
+        co = e.checkout(nombre)
+        (co / "codigo.txt").write_text("otro motor\n", encoding="utf-8")
+        git(co, "add", "codigo.txt")
+        git(co, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: re-aplicación de {TID} (ensayo)")
+        return co
+
+    def test_p11_pending_en_campana_rechaza_un_commit_de_codigo_encima(self):
+        with tempfile.TemporaryDirectory() as td:
+            e = Escenario(Path(td))
+            co = self._codigo_encima(e, "p11_codigo")
+            with self.assertRaisesRegex(AssertionError, r"rc=58[\s\S]*no es el commit del código"):
+                e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate",
+                           dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main"))
+
+    def test_p11_pending_sin_campana_conserva_el_checkout_de_la_promocion(self):
+        """Sin campaña el checkout es promotion_sha (no GITHUB_SHA) y su HEAD es la identidad, como antes."""
+        with tempfile.TemporaryDirectory() as td:
+            e = Escenario(Path(td))
+            co = self._codigo_encima(e, "p11_promocion")
+            salida = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate",
+                                dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main", CAMPANA=""))
+            self.assertEqual(salida["source_commit"], git(co, "rev-parse", "HEAD"))
 
     def _manifiesto_m06(self, co: Path, original: str, e: Escenario) -> None:
         """Simulado (lo escribe manifest_generacion_territorial con el M06 real): solo los campos que lee el registro,

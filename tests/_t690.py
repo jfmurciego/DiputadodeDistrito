@@ -12,6 +12,10 @@ SUSTITUCIONES = (
     ('"${source_args[@]}" --source-commit "$SOURCE_REF" --output', '"${source_args[@]}" --output'),
     ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
      'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"\n', ""),
+    ("# En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).\n"
+     '[[ -z "${CAMPANA:-}" || "$code_commit" == "$GITHUB_SHA" ]] || {\n'
+     '  echo "::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo."\n'
+     "  exit 58\n}\n", ""),
     ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
      'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"\n', ""),
     ('"$capability" "$reason" "$code_commit" <<\'PY\'', '"$capability" "$reason" <<\'PY\''),
@@ -32,6 +36,10 @@ def deshacer(nombre, doc):
     for job in (d.get("jobs") or {}).values():
         for s in (job or {}).get("steps") or []:
             if isinstance(s.get("run"), str):
+                antes = s["run"]
                 for nuevo, viejo in SUSTITUCIONES:
                     s["run"] = s["run"].replace(nuevo, viejo)
+                # P10: el paso PENDING recibe CAMPANA solo por T-690.
+                if s["run"] != antes and s.get("env") == {"CAMPANA": "${{ inputs.campana }}"} and "exit 58" in antes:
+                    del s["env"]
     return d
