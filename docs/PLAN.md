@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.106
+Versión: 1.0.107
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-260 (tiempos de la regeneración), D-261 (regla de Madrid: dos restos en capitales grandes); filas T-651 a T-657
-Anterior: git:27f91dc6e12e:docs/PLAN.md (v1.0.105)
+Cambios/motivo: D-262 (más frentes en paralelo), D-263 (olas de la regeneración; alcance y umbral de D-261); filas T-541a, T-660, T-521a, T-599a, T-661; T-294 hecha
+Anterior: git:f7249e6768f5:docs/PLAN.md (v1.0.106)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -400,6 +400,8 @@ Fase 4 — producto (en el privado):
 - D-259 (02-12, propietario, en el chat del Planificador: «Tres niveles»). Procedencia de los votos autonómicos por sección: `oficial` (organismo electoral o autonómico directo, o espejo con la misma sha256 que el original; sin aviso), `secundaria` (fuente con `rol: secundaria`, como el Observatorio Electoral de las Naciones; aviso suave) y `archivo` (copia de archivo no oficial, como Castilla-La Mancha; aviso fuerte). Un espejo sin huella igual al original cuenta como secundaria; sin procedencia, la publicación falla cerrado (T-649).
 - D-260 (02-12, propietario, en el chat del Planificador: «si a todo», sobre los tiempos de Tarragona y Madrid). Para acortar la regeneración: (1) preparar las fuentes de 2025 de las provincias que faltan antes de sus olas y en tandas paralelas (P10 por territorio), probado primero con una; (2) perfil y arreglo de «Adquirir y congelar fuentes» (T-656); (3) imagen construida una vez (T-539); (4) un solo job para M01-M06 (T-540). (2) a (4) tocan los ficheros de T-598b: van en serie después de fusionarla, en el orden T-598b → T-656 → T-539 → T-540, con la huella M05 igual y Tarragona en seco con el tiempo medido.
 - D-261 (02-12, propietario, en el chat del Planificador: «Dos restos en capitales grandes»). Madrid no cabe con el padrón de 2025 (Coslada, 80.365, sola bajo el suelo; Pozuelo, 89.474, solo suma con Boadilla o Majadahonda por encima del techo). Un municipio que se divide en muchos distritos puede dejar dos restos abiertos, uno a cada lado, para completar a sus vecinos. Suelo, techo, K y el resto de la atomicidad no cambian. El umbral de «capital grande» queda explícito en el contrato. Si con dos restos sigue sin caber, se para y se informa, sin buscar otra regla (T-652).
+- D-262 (02-12, propietario, en el chat del Planificador: «quiero 1 y 2 ya … y 3, 4 y 5 también … sin que se pisen»). Se abren en paralelo: reanudar por clave (T-541a), vigilancia de fuentes (T-660), repetibilidad del motor con 2025 (T-521a), inventario de fuentes del histórico por época (T-599a) y web tras el corte (T-661: página 404 propia, contador sin cookies, diseño del DOI). Ninguna toca los ficheros reservados a T-598b ni el motor de T-652; lo que necesite esos ficheros se engancha después (T-541b, T-660b, T-265).
+- D-263 (02-12, Planificador, por D-243 y D-261). (1) Olas de la regeneración, tras el barrido en local de T-652 (47 limpias en formación y optimización): ola 0 nac08; ola 1 nac01-07, 09, 10; ola 2 nac11-19; ola 3 nac20-24, 26, 27, 30, 31; ola 4 nac32-34, 36-41; ola 5 nac42, 44-46, 48-52; ola final nac25, nac35 y nac47 (se adelantan si pasan con su paquete real), nac28 tras T-652 y nac29 tras T-657. Una P00 viva a la vez, fuentes preparadas antes y gasto medido por ola; las lanza el Operador. (2) D-261: el umbral de capital grande es N = 20 núcleos (solo Madrid). T-652 tiene turno en las comprobaciones de R012 (optimización, validar_ejecucion, verificar_independiente_m03_m06, certificador_exacto, auditoría y puerta) solo para leer del contrato el máximo de restos mixtos; T-598b se rebasa después.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -419,7 +421,7 @@ Fase 4 — producto (en el privado):
 | T-291 | Equivalencia de seccionados 2026→2023 en M07 7.4.0, adaptador, 03 y votos por partido de 2026 (D-65, D-99) | HECHA (#749 #750 #752 #754) |
 | T-292 | Sin uso (no consta en el traspaso ni en el repositorio) | — |
 | T-293 | Revisor de PR solo con la etiqueta `revisar-ia` | HECHA (#769); activar el robot exige frase del propietario en su chat |
-| T-294 | Analítica sin cookies: propuesta, Worker contador (#780) y contador en los visores (#783); guía de Cloudflare | EN CURSO (#778 y #783 abiertas; despliegue del propietario) |
+| T-294 | Analítica sin cookies: propuesta, Worker contador (#780) y contador en los visores (#783); guía de Cloudflare | HECHA (#778, #780 y #783, fusionadas el 14-11; el beacon de /mapa/, en T-661) |
 | T-295 | Accesibilidad WCAG 2.1 AA del visor V3 | HECHA |
 | T-296 | Óptimo exacto de D8 y hueco del ganador (estudio privado) | HECHA |
 | T-297 | Deslinde 1.1 (D-98) | HECHA (#761) |
@@ -738,7 +740,13 @@ Fase 4 — producto (en el privado):
 | T-655 | La puerta de validación pasa a acción compuesta y sale de la lista de Actions; borrar sus ejecuciones. Tras las 52 (sonnet) | PENDIENTE |
 | T-656 | Perfil en local de «Adquirir y congelar fuentes» (27 min en Tarragona, 50 en Madrid), causa y arreglo sin cambiar la huella del paquete (D-260) (opus) | EN CURSO |
 | T-657 | Málaga con los datos de 2025: un distrito por encima del techo (163.644). Causa antes de su ola (opus) | EN CURSO |
-| T-658 | Actualización del plan (D-260, D-261) | REVISIÓN (esta PR) |
+| T-658 | Actualización del plan (D-260, D-261) | HECHA (#1207) |
+| T-541a | Reanudar por clave y huella: diseño y librería en `herramientas/` (territorio + edición + huella del contrato + etapa); test que salta una etapa hecha y repite una con la huella cambiada; plan en seco de nac43. Enganche a p20 y a la cadena como T-541b tras T-598b (opus) | EN CURSO |
+| T-660 | Vigilancia de fuentes (T-323 + T-347): comparar el paquete nuevo del INE con el de R2 (CUSEC, geometrías, población) y parar con código propio ante un cambio no declarado; tests con un paquete alterado. Enganche a P10 como T-660b tras T-598b (sonnet) | EN CURSO |
+| T-521a | Repetibilidad del motor con los datos de 2025 en las provincias no medidas: 5 repeticiones de M04-M05 en local; informe (sonnet, solo lectura) | EN CURSO |
+| T-599a | Histórico por época: inventario de las fuentes que faltan en R2, guía de subida para el propietario y estado de los diseños T-393 y P43 (sonnet, solo docs) | EN CURSO |
+| T-661 | Web tras el corte: Worker de página 404 propia (con test, sin desplegar), remate del contador sin cookies (T-294) y diseño del DOI por versión (T-532) (sonnet) | EN CURSO |
+| T-662 | Actualización del plan (D-262) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
