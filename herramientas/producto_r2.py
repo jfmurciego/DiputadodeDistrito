@@ -206,12 +206,19 @@ def subir(args) -> int:
                 t.add(base / r, arcname=r, recursive=False)
         lado = Path(tmp) / "p.indice"
         lado.write_text(texto, encoding="utf-8")
-        _aws(["s3", "cp", str(tar), f"s3://{cfg['bucket']}/{k}", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
-        _aws(["s3", "cp", str(lado), f"s3://{cfg['bucket']}/{k}.indice", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
         tam = tar.stat().st_size
-    cab = _cabecera(cfg, k) or {}
-    if cab.get("ContentLength") != tam or (cab.get("Metadata") or {}).get("identidad") != ident:
-        raise ProductoError(DISTINTA, f"PRODUCTO_R2_NO_COINCIDE: {k} en R2 no tiene el tamaño o la identidad subidos.")
+        # Primero el índice y al final el tar: quien lee empieza por la cabecera del tar, así que un tar presente implica un
+        # producto completo. Si algo falla a medias, se borra lo subido (no queda un objeto que dé 45 a otro territorio).
+        try:
+            _aws(["s3", "cp", str(lado), f"s3://{cfg['bucket']}/{k}.indice", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
+            _aws(["s3", "cp", str(tar), f"s3://{cfg['bucket']}/{k}", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
+            cab = _cabecera(cfg, k) or {}
+            if cab.get("ContentLength") != tam or (cab.get("Metadata") or {}).get("identidad") != ident:
+                raise ProductoError(DISTINTA, f"PRODUCTO_R2_NO_COINCIDE: {k} en R2 no tiene el tamaño o la identidad subidos.")
+        except ProductoError:
+            for x in (k, f"{k}.indice"):
+                _aws(["s3", "rm", f"s3://{cfg['bucket']}/{x}", "--only-show-errors"], cfg, check=False)
+            raise
     print(f"PRODUCTO_R2 clave={k} identidad={ident} bytes={tam} ficheros={len(lista)}")
     _resumen(f"- Producto en R2 `{k}` · identidad `{ident}` · {len(lista)} ficheros")
     _salida(identidad=ident, clave=k)

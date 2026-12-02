@@ -42,6 +42,8 @@ def meta_de(args):
     return None
 if a[:2] == ["s3", "cp"]:
     src, dst = a[2], a[3]
+    if os.environ.get("FALLA_TAR") and dst.startswith("s3://") and dst.endswith(".tar.gz"):
+        sys.stderr.write("An error occurred (500) when calling the PutObject operation\n"); sys.exit(1)
     if src.startswith("s3://"):
         ks = src.split("/", 3)[3]
         if not local(ks).exists(): sys.stderr.write("An error occurred (404) when calling: Not Found\n"); sys.exit(1)
@@ -57,6 +59,10 @@ if a[:2] == ["s3", "cp"]:
             if m is not None: Path(str(p) + ".meta").write_text(json.dumps(m))
     else:
         shutil.copyfile(local(ks), dst)
+elif a[:2] == ["s3", "rm"]:
+    k = a[2].split("/", 3)[3]
+    for x in (local(k), Path(str(local(k)) + ".meta")):
+        if x.exists(): x.unlink()
 elif a[:2] == ["s3api", "head-object"]:
     k = a[a.index("--key") + 1]; p = local(k)
     if not p.exists(): sys.stderr.write("An error occurred (404) when calling the HeadObject operation: Not Found\n"); sys.exit(254)
@@ -167,6 +173,12 @@ class R2Simulado(unittest.TestCase):
         p = self.run_("subir", "--nombre", "n", "--base", str(self.d), "b", ".oculto", "no-existe")
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn(IDENTIDAD_LITERAL, p.stdout)
+
+    def test_subida_a_medias_no_deja_nada(self):
+        self.env["FALLA_TAR"] = "1"
+        p = self.run_("subir", "--nombre", "n", "--dir", str(self.d))
+        self.assertNotEqual(p.returncode, 0)
+        self.assertEqual([x for x in self.bucket.rglob("*") if x.is_file()], [])
 
     def test_vacio(self):
         self.assertEqual(self.run_("subir", "--nombre", "n", "--dir", str(self.tmp / "nada")).returncode, 1)
@@ -397,6 +409,18 @@ class CierreSinSilencios(unittest.TestCase):
                     self.assertNotIn("rc=", r.stdout)
                     self.assertIn("CHECKPOINT_R2_NO_UTILIZABLE", r.stdout + r.stderr)
 
+    def test_traer_una_decision_ajena_corrupta_no_para(self):
+        funcion = self._traer()
+        r = self._bash(funcion + '\nartifacts=\'{"artifacts":[]}\'\nr=0; traer 7 ddd-decision-7 d ajeno || r=$?\necho "rc=$r"', {"ddd-decision": 45})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("rc=1", r.stdout)
+        self.assertIn("CHECKPOINT_R2_DESCARTADO", r.stdout)
+        for rc in (1, 2):  # R2 caído o sin claves: para también con la decisión
+            with self.subTest(rc=rc):
+                r = self._bash(funcion + '\nartifacts=\'{"artifacts":[]}\'\ntraer 7 ddd-decision-7 d ajeno || true\necho sigue', {"ddd-decision": rc})
+                self.assertEqual(r.returncode, rc)
+                self.assertNotIn("sigue", r.stdout)
+
     def _p40(self, codigos):
         run = next(p["run"] for j in _doc("p40-publicacion")["jobs"].values() for p in j.get("steps") or []
                    if "descargar_run.sh <<'SH'" in str(p.get("run", "")))
@@ -433,6 +457,12 @@ class CierreSinSilencios(unittest.TestCase):
         r, fallo, llamadas = self._p40({})
         self.assertEqual(r.returncode, 0, r.stderr + fallo)
         self.assertIn("gh run download 9", llamadas)
+
+    def test_p40_r2_caido_al_comprobar_falla(self):
+        r, fallo, llamadas = self._p40({"ddd-state-9-M06": 44, "ddd-decision": 1})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("R2 no responde", fallo)
+        self.assertNotIn("gh run download", llamadas)
 
     def test_p40_campana_incoherente_falla(self):
         r, fallo, llamadas = self._p40({"ddd-decision": 0})

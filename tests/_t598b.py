@@ -72,7 +72,10 @@ def deshacer(nombre, doc):
         antes = _job_anterior(viejo, jn, job)
         if antes is None:
             continue
-        pasos, pasos_antes = job.get("steps") or [], antes.get("steps") or []
+        # Único paso añadido por T-598b (no sustituye a ninguno): la caché de imágenes de P10 para reanudar.
+        pasos = [x for x in job.get("steps") or [] if not str(x.get("name", "")).startswith("Caché para reanudar")]
+        job["steps"] = pasos
+        pasos_antes = antes.get("steps") or []
         if len(pasos) == len(pasos_antes):
             job["steps"] = [copy.deepcopy(pa) if tocado(p) else p for p, pa in zip(pasos, pasos_antes)]
         for k, v in list((job.get("outputs") or {}).items()):

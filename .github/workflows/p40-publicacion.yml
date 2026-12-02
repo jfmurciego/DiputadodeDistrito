@@ -525,9 +525,12 @@ jobs:
               done
             elif [[ "$rc_m06" == 44 ]]; then
               for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
-                if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null 2>&1; then
-                  echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1
-                fi
+                erc=0; GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
+                case "$erc" in
+                  44) ;;  # no está: lo esperado en una campaña anterior a T-598b
+                  0) echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                  *) echo "R2 no responde al comprobar $n (rc $erc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                esac
               done
               rm -rf "$root"; mkdir -p "$root"
               if ! gh run download "$run" "${pats[@]}" --dir "$root"; then

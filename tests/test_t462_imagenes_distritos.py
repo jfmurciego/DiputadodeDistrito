@@ -437,9 +437,12 @@ class Workflow(unittest.TestCase):
         self.assertEqual(self.j["needs"], "entrada")
 
     def test_solo_un_paso_con_secretos_y_condicionado(self):
-        # T-598b: aparte quedan los pasos de R2 de producto_r2.py (guardar la hoja y leer «el último» para reanudar), sin código de terceros
+        # T-598b: aparte quedan los pasos de R2 de producto_r2.py (leer «el último» para reanudar, guardar la hoja y la caché),
+        # sin código de terceros; la caché, solo si el job va bien
         r2 = [s for s in self.j["steps"] if "producto_r2.py" in str(s.get("run", ""))]
-        self.assertEqual(len(r2), 2)
+        self.assertEqual(len(r2), 3)
+        cache = next(s for s in r2 if "--fijo imagenes-distritos-ultimo" in s["run"] and " subir " in s["run"])
+        self.assertEqual(cache["if"], "${{ success() }}")
         con = [s for s in self.j["steps"] if "secrets." in json.dumps(s) and s not in r2]
         self.assertEqual(len(con), 1)
         self.assertEqual(con[0]["if"], "${{ inputs.tipo == 'Imágenes de distritos y subir a R2' }}")

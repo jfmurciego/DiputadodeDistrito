@@ -1550,6 +1550,19 @@ jobs:
         run: |
           set -euo pipefail
           python herramientas/imagenes_distritos.py subir --salida "$RUNNER_TEMP/imagenes"
+      - name: "Caché para reanudar: imágenes de este run como «la última» (T-598b)"
+        # Caché sin certificación: solo ahorra descargas al reanudar (las fichas de otra versión, territorio o configuración se
+        # descartan al leerlas). Solo si el job va bien, para que un run fallido no la pise.
+        if: ${{ success() }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO_RUTA: ${{ runner.temp }}/imagenes
+        run: python3 herramientas/producto_r2.py subir --fijo imagenes-distritos-ultimo --dir "$PRODUCTO_RUTA" --si-vacio ignorar
       - name: "Conservar la hoja de contactos"
         if: "${{ always() }}"
         shell: bash
@@ -1564,5 +1577,3 @@ jobs:
         run: |
           set -euo pipefail
           python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar
-          # T-598b: también «el último», que lee la reanudación (antes el artefacto más reciente de la rama main)
-          python3 herramientas/producto_r2.py subir --fijo imagenes-distritos-ultimo --dir "$PRODUCTO_RUTA" --si-vacio ignorar
