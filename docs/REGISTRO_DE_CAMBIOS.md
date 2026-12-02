@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.840
+Versión: 1.0.841
 Fecha: 2026-12-02
-Alcance: T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo
+Alcance: Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t693-test-linaje-sintetico.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:7b3b154e39f8df5c8682b9640d90ad7d381ca874
+Cambios/motivo: entrada docs/registro/2026-12-02_coord-lecciones-0212.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:268163ebd7d4ca91acc7a1953bdfd9e4d8428374
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:7b3b154e39f8df5c8682b9640d90ad7d381ca874
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.841 · [2026-12-02 — Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`](registro/2026-12-02_coord-lecciones-0212.md)
 - 1.0.840 · [2026-12-02 — T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo](registro/2026-12-02_t693-test-linaje-sintetico.md)
 - 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
 - 1.0.838 · [2026-12-02 — T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo](registro/2026-12-02_t690-acreditar-campana.md)
