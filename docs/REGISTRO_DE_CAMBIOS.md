@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.845
+Versión: 1.0.847
 Fecha: 2026-12-02
-Alcance: T-683 (ii) — Índice del espejo del INE con las huellas reales
+Alcance: T-695 — Workflows: listados de artefactos por nombre (2.ª parte)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t683g-indice.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:cdd1aa2b263ae725e2a69f2558ceac6954bc19cc
+Cambios/motivo: entrada docs/registro/2026-12-02_t-695-workflows.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f45589d98baff92cb7ceb54df900a8c36f6664a0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:cdd1aa2b263ae725e2a69f2558ceac6954bc19cc
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.847 · [2026-12-02 — T-695 — Workflows: listados de artefactos por nombre (2.ª parte)](registro/2026-12-02_t-695-workflows.md)
+- 1.0.846 · [2026-12-02 — T-695 — Listados de artefactos: por nombre o paginación completa](registro/2026-12-02_t-695-listados-artefactos.md)
 - 1.0.845 · [2026-12-02 — T-683 (ii) — Índice del espejo del INE con las huellas reales](registro/2026-12-02_t683g-indice.md)
 - 1.0.844 · [2026-12-02 — T-694 — Nombres de artefacto por territorio en la P00 (ruta «acreditar» y búsquedas por nombre)](registro/2026-12-02_t694-artefacto-territorio.md)
 - 1.0.843 · [2026-12-02 — T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques](registro/2026-12-02_t692-bloques-ceuta-melilla.md)
