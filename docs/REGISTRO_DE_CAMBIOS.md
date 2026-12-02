@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.788
+Versión: 1.0.789
 Fecha: 2026-12-02
-Alcance: T-637 — Tests que daban por hecho nac43 en 2023, tras el cierre de Tarragona
+Alcance: T-633 — «P00 a la primera» se mide con P00 Campaña y se retira la puerta del paquete electoral
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t637-cierre-nac43.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.787_registro_20261202.md
+Cambios/motivo: entrada docs/registro/2026-12-02_t633-metricas-p00-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.788_registro_20261202.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.787_registro_20261202.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.789 · [2026-12-02 — T-633 — «P00 a la primera» se mide con P00 Campaña y se retira la puerta del paquete electoral](registro/2026-12-02_t633-metricas-p00-campana.md)
 - 1.0.788 · [2026-12-02 — T-637 — Tests que daban por hecho nac43 en 2023, tras el cierre de Tarragona](registro/2026-12-02_t637-cierre-nac43.md)
 - 1.0.787 · [2026-12-02 — T-634 — El registro de P26 en campaña no confunde el commit de ensayo con un cambio de código](registro/2026-12-02_t634-ensayo-head.md)
 - 1.0.786 · [2026-12-01 — T-635 — Plan: T-628 a T-632 hechas; T-633 y T-634](registro/2026-12-01_planificador-plan-t634.md)
