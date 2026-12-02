@@ -3,13 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.5.1
+VERSIÓN: 1.5.0
 NOMBRE DE VERSIÓN: Espejo de las respuestas OGC del INE con huella (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
-CAMBIOS 1.5.1 (T-683, condición del planificador): la descarga VIVA del OGC se compara con el índice por la huella NORMALIZADA (`sha256_normalizado`: JSON canónico sin la clave de primer nivel `timeStamp`, con la ÚNICA función compartida
-  `herramientas/espejo_ine_ogc.huella_normalizada`), porque el INE añade un `timeStamp` distinto a cada respuesta y el sha256 de los bytes nunca coincidiría; sin `sha256_normalizado` en la pieza, como antes. El espejo sigue verificándose por el sha256 de los bytes subidos.
 CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) y el padrón 65034 (gzip; el INE de respaldo se verifica contra `contenido_sha256`) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
   luego el OGC del INE (huella del índice verificada si existe; distinta = para). Una URL que no está en el índice, o una pieza con sha256 null (pendiente de subir), va al
@@ -20,7 +18,7 @@ CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incl
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.0_20261202.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.4_20261202.py
 """
 from __future__ import annotations
 
@@ -167,16 +165,6 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
             return datos
         print(f"::warning::espejo del INE sin la pieza {ficha['asset']}; se usa el INE")
     datos = live_fetch(url)
-    normalizada = (ficha or {}).get("sha256_normalizado") or ""
-    if normalizada and not comprimido:
-        from herramientas import espejo_ine_ogc  # una única función compartida para la huella normalizada
-        try:
-            real = espejo_ine_ogc.huella_normalizada(datos)
-        except ValueError as exc:
-            raise RuntimeError(f"OGC_HUELLA_DISTINTA {ficha.get('asset', url)}: la respuesta del INE no es un objeto JSON ({exc})") from exc
-        if real != normalizada:
-            raise RuntimeError(f"OGC_HUELLA_DISTINTA {ficha.get('asset', url)}: INE normalizada {real} != índice {normalizada}")
-        return datos
     vivo_esperado = contenido if comprimido else esperado
     if vivo_esperado and sha256_bytes(datos) != vivo_esperado:
         raise RuntimeError(f"OGC_HUELLA_DISTINTA {(ficha or {}).get('asset', url)}: INE {sha256_bytes(datos)} != índice {vivo_esperado}")

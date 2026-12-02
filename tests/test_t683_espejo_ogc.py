@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.2
-# CAMBIOS: 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar y en la comparación viva, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# CAMBIOS: 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
 # ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
@@ -159,37 +159,6 @@ class HuellaNormalizada(unittest.TestCase):
         for malo in (b"<?xml version='1.0'?><x/>", b"[1, 2]", b'{"cortado": ', b"\xff\xfe"):
             with self.assertRaises(ValueError):
                 esp.huella_normalizada(malo)
-
-
-class ComparacionVivaNormalizada(unittest.TestCase):
-    """La descarga VIVA del INE (con su timeStamp propio) se compara con el índice por la huella normalizada."""
-
-    def setUp(self):
-        self._orig = aq.live_fetch
-
-    def tearDown(self):
-        aq.live_fetch = self._orig
-
-    def _indice(self):
-        base = HuellaNormalizada._resp()
-        return {"repositorio": "o/r", "release_tag": "t", "piezas": {URL: {"asset": "secciones_2025_01.geojson", "sha256": hashlib.sha256(base).hexdigest(),
-                                                                          "sha256_normalizado": esp.huella_normalizada(base), "url": URL}}}
-
-    def _vivo(self, datos):
-        aq.live_fetch = lambda *a, **k: datos
-        return aq.fetch_con_espejo(URL, indice=self._indice(), descargar=lambda u: None)
-
-    def test_la_descarga_viva_con_otro_timestamp_pasa_y_se_devuelve_tal_cual(self):
-        viva = HuellaNormalizada._resp("2026-12-03T08:00:00.000Z")
-        self.assertEqual(self._vivo(viva), viva)
-
-    def test_la_descarga_viva_con_otra_diferencia_para(self):
-        with self.assertRaisesRegex(RuntimeError, "OGC_HUELLA_DISTINTA.*normalizada"):
-            self._vivo(HuellaNormalizada._resp("2026-12-03T08:00:00.000Z").replace(b"0100101001", b"0100101009"))
-
-    def test_una_respuesta_que_no_es_json_para(self):
-        with self.assertRaisesRegex(RuntimeError, "OGC_HUELLA_DISTINTA.*no es un objeto JSON"):
-            self._vivo(b"<!DOCTYPE html><html>en obras</html>")
 
 
 class IndiceReal(unittest.TestCase):
