@@ -57,7 +57,6 @@
   "test_comarcas_local_first": 0.0,
   "test_comparacion_cartografica_nacional": 0.1,
   "test_comprobar_guardian_main": 0.0,
-  "test_comprobar_paquete_electoral_remoto": 0.1,
   "test_comunidades_interes_contract": 0.2,
   "test_congreso_bounded_search": 0.0,
   "test_congreso_bounded_tree_search": 0.0,

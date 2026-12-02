@@ -396,7 +396,7 @@ class ControlesNegativos(unittest.TestCase):
 
 class Herramientas(unittest.TestCase):
     def test_help_rc0(self):
-        for n in ("clave_eleccion", "descargar_artefacto", "comprobar_paquete_electoral_remoto", "generar_provincias_congreso", "generar_provincias_congreso_350"):
+        for n in ("clave_eleccion", "descargar_artefacto", "generar_provincias_congreso", "generar_provincias_congreso_350"):
             r = subprocess.run([sys.executable, "-m", f"herramientas.{n}", "--help"], capture_output=True, text=True, cwd=ROOT)
             self.assertEqual(r.returncode, 0, (n, r.stderr[-300:]))
 

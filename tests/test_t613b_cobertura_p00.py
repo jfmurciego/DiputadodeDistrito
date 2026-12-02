@@ -10,7 +10,7 @@
 #   el trozo llegaba al exit 46 final y ocultaba la mutación del control negativo.
 # MOTIVO: D-251 (Planificador). Al borrar la 00 (`ejecucion-completa-proyecto.yml`) se quedan sin llamador
 #   `herramientas.consumir_par_fuentes_legislatura` («Verificar bytes de la fuente territorial acreditada») y
-#   `herramientas.comprobar_paquete_electoral_remoto` (paso temprano del paquete electoral).
+#   la puerta temprana del paquete electoral (retirada en T-633, copia en legacy/herramientas).
 #   - Bytes de la fuente territorial: HUECO ABIERTO (revisión de #1168). Nada en la cadena compara el sha256 de los
 #     bytes que P20 descarga con el digest acreditado: P20 solo valida el paquete con `seleccionar_paquete_fuentes` y el
 #     job `par` compara el digest de la API con el del recibo. Aquí no se da por cubierto; lo decide el Planificador.
