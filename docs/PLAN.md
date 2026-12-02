@@ -5,7 +5,7 @@ Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
 Cambios/motivo: D-256 (identidad del producto en R2), D-257 (autonómicas); T-640, T-641, T-644, T-645; T-642 pasa a T-545
-Anterior: legacy/docs/PLAN_v1.0.101_20261202.md
+Anterior: legacy/docs/PLAN_v1.0.102_20261202.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
