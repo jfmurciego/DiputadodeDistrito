@@ -1028,6 +1028,7 @@ territories:
         source_commit: 7b0743df5c8ffe55d4ed25f556c2142cb1cc8497
       evidence:
         territorial_product: territorios/nac08/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac08/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac09
   name: Congreso Burgos
