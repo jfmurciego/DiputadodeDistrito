@@ -1,9 +1,11 @@
 # Mapa de almacenamiento: dónde vive cada clase de dato (T-529, D-217; hallazgo E-6 de T-509).
 #
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
-# ANTERIOR: ninguna (fichero nuevo)
-# CAMBIOS: 1.0.0: fichero nuevo; 21 clases con sitio, copias, repetibilidad y regeneración.
+# VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.0.0_20261129.yaml
+# CAMBIOS: 1.1.0 (T-598b): fuera los 24 prefijos de `artefactos` que ya no sube ningún workflow (P00 antigua, Legislatura,
+#   T-598a, T-630); una clase sin artefactos vivos pierde la lista. El test comprueba ahora los dos sentidos.
+#   1.0.0: fichero nuevo; 21 clases con sitio, copias, repetibilidad y regeneración.
 # MOTIVO: las copias únicas se descubrían tarde (T-145, T-302, T-416, T-432, T-435). Lo lee
 #   tests/test_t529_mapa_almacenamiento.py: falla si un `upload-artifact`, un prefijo de R2 escrito por el código o una
 #   clave de los índices y contratos no cae en ninguna clase. Lista (sin fallar) las irrepetibles con menos de dos copias.
@@ -108,7 +110,6 @@ clases:
     repetible: "si"
     regeneracion: "P40 desde git y los blobs del registro; solo se sirve la vigente (D-188)."
     prefijos_r2: ["web/actual/", "publicado/"]
-    artefactos: ["visor-publico-verificado-", "ddd-publication-"]
   - id: video_presentacion
     descripcion: "vídeo de presentación (D-175, D-178); bucket sin nombre ni variable en el repositorio"
     donde: [r2:videos]
@@ -143,44 +144,36 @@ clases:
     repetible: "no"
     regeneracion: "la copia que cuenta es paquetes_p10 o fuentes_oficiales."
     transitoria_de: paquetes_p10
-    artefactos: ["ddd-source-package-", "p70-paquete-p10-", "ddd-fuentes-", "ddd-electoral-package-", "ddd-electoral-official-snapshot-", "ddd-official-inputs-"]
+    artefactos: ["ddd-source-package-", "ddd-fuentes-", "ddd-electoral-package-", "ddd-electoral-official-snapshot-", "ddd-official-inputs-"]
   - id: actions_estados_etapa
     descripcion: "estados por etapa de la 00, checkpoints y unidades internas"
     donde: [actions]
     copias: 1
     repetible: "parcial"
     regeneracion: "relanzar la etapa; la copia duradera es archivo_artefactos (P71)."
-    artefactos: ["ddd-state-", "ddd-pre-m04-persistence-", "ddd-checkpoint-selection-", "ddd-electoral-official-checkpoint-",
-      "ddd-internal-units-", "ddd-historico-", "ddd-decision-", "ddd-cadena-", "ddd-estado-operativo-", "ddd-puerta-",
-      "Aplicar decisión electoral"]
+    artefactos: ["ddd-state-", "ddd-pre-m04-persistence-", "ddd-checkpoint-selection-", "ddd-electoral-official-checkpoint-", "ddd-internal-units-", "ddd-historico-", "ddd-decision-", "ddd-puerta-"]
   - id: actions_auditorias
     descripcion: "auditorías, diagnósticos e informes de aplicación de cada run"
     donde: [actions]
     copias: 1
     repetible: "si"
     regeneracion: "relanzar el run; copia archivada en archivo_artefactos."
-    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-",
-      "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-gerrychain50-diagnostic-",
-      "ddd-electoral-application-report-", "ddd-source-diagnostics-", "validaciones-contratos-"]
+    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-", "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-gerrychain50-diagnostic-", "ddd-electoral-application-report-", "ddd-source-diagnostics-"]
   - id: actions_planes_manifiestos
     descripcion: "planes y manifiestos de campaña y de ejecución completa"
     donde: [actions]
     copias: 1
     repetible: "si"
     regeneracion: "se calculan de nuevo con la herramienta de plan."
-    artefactos: ["ddd-full-run-plan-", "ddd-full-run-manifest-", "ddd-campaign-manifest-", "ddd-campaign-summary-",
-      "ddd-campaign-territory-", "ddd-current-legislature-plan-", "p50-plan", "p50-lote-prueba"]
   - id: actions_inventarios
     descripcion: "inventarios y informes de P74, de poda y de P75"
     donde: [actions]
     copias: 1
     repetible: "si"
     regeneracion: "volver a ejecutar el inventario (solo lectura)."
-    artefactos: ["p74-inventario-", "p74-duplicados-", "poda-r2-informe-", "p75-informe-"]
   - id: actions_ci_y_pruebas
     descripcion: "resultados de CI, baterías del motor, documentación y evidencia N08"
     donde: [actions]
     copias: 1
     repetible: "si"
     regeneracion: "relanzar la CI o la batería."
-    artefactos: ["ci-unittest-", "bateria-motor-", "bateria-motor2-", "ddd-documentacion-", "n08-cinco-provincias-cusec-original"]
