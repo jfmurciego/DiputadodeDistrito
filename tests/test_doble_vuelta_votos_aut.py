@@ -63,10 +63,6 @@ class DatosGenerados(unittest.TestCase):
                 self.assertEqual(sum(int(r["votos"]) for r in csv.DictReader(f)), esperado)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class FueraDeDistritos(unittest.TestCase):
     """El MANIFEST declara lo que queda fuera de los distritos; con ello se llega al total oficial (valores de la fuente)."""
 
@@ -84,3 +80,35 @@ class FueraDeDistritos(unittest.TestCase):
         aus = c["fuera_de_distritos"]["votos_ausentes_no_repartidos"]
         self.assertEqual(c["votos_salida"] + sum(aus.values()), 527500)  # fila ASTURIES de SADEI: votos a candidaturas
         self.assertEqual(aus["PSOE"], 2431)
+
+
+class ManifestComunidadAut03(unittest.TestCase):
+    """T-645: el MANIFEST de comunidad de aut03 declara lo mismo que el de 202305 y se regenera con la herramienta."""
+
+    def test_cuadra_con_el_de_la_eleccion(self):
+        import json
+        com = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
+        ele = json.loads((DV / "aut03/202305/MANIFEST.json").read_text(encoding="utf-8"))["cuadre"]
+        e = com["elecciones"]["202305"]
+        self.assertEqual(e["fuera_de_distritos"], 7034)  # 527 500 (SADEI) − 520 466 repartidos
+        self.assertEqual(e["votos_perdidos"], ele["votos_entrada"] - ele["votos_salida"])
+        self.assertEqual(e["defecto_frente_total"], round(7034 / 527500, 6))
+        self.assertFalse(e["ok"])  # 0,013335 > 0,005 (D-17), como cuadre_autonomico
+        self.assertEqual(com["no_cuadran"], ["202305"])
+
+    def test_ok_nunca_con_defecto_sobre_el_tope(self):
+        import json
+        com = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
+        for ele, e in com["elecciones"].items():
+            if e["defecto_frente_total"] > 0.005 or e["perdida_frente_fuente"] > 0.005:
+                self.assertFalse(e["ok"], ele)
+                self.assertIn(ele, com["no_cuadran"])
+
+    def test_reproducible(self):
+        import json
+        real = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(d.manifest_comunidad(DV / "aut03"), real)
+
+
+if __name__ == "__main__":
+    unittest.main()
