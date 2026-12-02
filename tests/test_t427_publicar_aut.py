@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta con los aut (T-427), con el montaje de test_t419 (R2 simulado)
-VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.0.0_20261120.py
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.1.0_20261202.py
+CAMBIOS: 1.2.0 (T-676): el MANIFEST del montaje lleva `cuadre`; la publicación falla cerrado (`CUADRE_NO_OK`) con `cuadre.ok` falso, sin `cuadre` o con un valor no booleano; `con_aut(cuadre=...)`.
 CAMBIOS: 1.1.0 (T-649): el montaje escribe el MANIFEST de aut01 con `procedencia` (la publicación falla cerrado sin ella); `con_aut(procedencia=...)`.
 FUNCIÓN: con `autonomicas` en el fijado, los aut OK llegan al sitio con su sha256, sin geometría y con `clave_visor`; los declarados sin doble vuelta van a
   `sin_doble_vuelta` con su motivo; un estado no declarado, sin motivo, un informe de otro P75 o ningún OK rechazan todo; sin `autonomicas`, nada cambia.
@@ -29,12 +30,12 @@ CLAVE = f"{LEG}/3001/ddd-doble-vuelta-3001-p75-88-1.zip"
 ZA = zip_de(resultados(ids=(0, 1, 2)), detalle(ids=(0, 1, 2)))
 
 
-def con_aut(filas=None, eleccion="autonomicas", run="88-1", pin_run="88-1", motivo=True, procedencia="oficial"):
+def con_aut(filas=None, eleccion="autonomicas", run="88-1", pin_run="88-1", motivo=True, procedencia="oficial", cuadre=None):
     def mod(m):
         if procedencia is not None:
             f = m.td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json"
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(json.dumps({"procedencia": procedencia}), encoding="utf-8")
+            f.write_text(json.dumps({"procedencia": procedencia, "cuadre": {"ok": True} if cuadre is None else cuadre}), encoding="utf-8")
         m.objetos[CLAVE] = ZA
         fs = filas if filas is not None else [
             {"territorio": "aut01", "run": "3001", "estado": "OK", "eleccion": "2026-05", "sin_casar_pct": 0.0, "aproximado_en_distrito": False,
@@ -107,6 +108,27 @@ class PublicarAut(unittest.TestCase):
             ind, err, s = self.correr(mod)
             self.assertIn(causa, err)
             self.assertEqual(s, {})  # nada escrito
+
+    def test_cuadre_roto_no_se_publica(self):
+        """T-676: una comunidad que la P75 da por OK pero cuyo MANIFEST no cuadra (D-17) no llega al sitio: nada escrito."""
+        for nombre, cu in (("ok falso (aut19 real)", {"ok": False, "motivo": "defecto 0,719 % > D-17"}), ("sin cuadre", False), ("ok no booleano", {"ok": "si"}),
+                           ("cuadre vacío", {})):
+            with self.subTest(nombre):
+                if cu is False:
+                    def mod(m):
+                        con_aut()(m)
+                        f = m.td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json"
+                        f.write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
+                else:
+                    mod = con_aut(cuadre=cu)
+                ind, err, s = self.correr(mod)
+                self.assertIsNone(ind)
+                self.assertIn("CUADRE_NO_OK", err)
+                self.assertEqual(s, {})
+
+    def test_cuadre_exacto_de_t426_publica(self):
+        ind, err, _ = self.correr(con_aut(cuadre={"exacto": True}))
+        self.assertEqual(err, "")
 
 
 class FijadoAut(unittest.TestCase):

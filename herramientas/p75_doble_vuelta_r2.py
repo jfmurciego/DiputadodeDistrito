@@ -3,9 +3,10 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-11-25 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.2.1_20261124.py
-CAMBIOS: 1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómica 2026-11-25 y `bloques_vigente` excluye las `bloques_partidos_autonomicas_*` (por orden alfabético la autonómica ganaba a la nacional).
+VERSIÓN: 1.3.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.3.0_20261125.py
+CAMBIOS: 1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad)». Solo cambia el texto.
+  1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómica 2026-11-25 y `bloques_vigente` excluye las `bloques_partidos_autonomicas_*` (por orden alfabético la autonómica ganaba a la nacional).
   1.2.1 (T-453): cada fila del informe lleva `votos_total` y el log imprime una línea `P75_CIFRAS territorio=… votos_total=… sin_casar_pct=… sin_bloque_pct=…`
   por territorio con cifras (el informe de R2 no se lee desde la nube). Nada más cambia.
   1.2.0 (T-443, D-188/D-198): escribe en el árbol nuevo de R2, en `interno/` (`mapas/` solo lo escribe la publicación, P40). El ZIP va a
@@ -20,7 +21,7 @@ CAMBIOS: 1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómi
   (sus distritos deben ser EXACTAMENTE los del CSV de votos); los votos son los de la autonómica vigente reagregados a la composición del run M08
   vigente (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/, `reagregacion_autonomicas.py --mapa-vigente` o T-426), con su MANIFEST
   (run_m08 y sha256 de la composición, que deben casar; también el formato de T-426: `composicion_sha256` y `cuadre.exacto`, sin ruta). Bloques y alias: los de las autonómicas filtrados por comunidad (`doble_vuelta --comunidad`).
-  Ningún aut se calla: sin autonómicas (aut18, aut19) o fuera por decisión (aut11, D-183) → `NO_APLICA` con motivo (no cuenta como fallo);
+  Ningún aut se calla: fuera por decisión (aut11, D-183) o a propósito hasta T-682 (aut18, aut19) → `NO_APLICA` con motivo (no cuenta como fallo);
   sin votos → `SIN_VOTOS_AUTONOMICOS` (fallo). Informe en `doble_vuelta/autonomicas/<run_p75>/INFORME.json`. nac y aut no se mezclan en una ejecución.
   Lo de los nac, idéntico. 1.0.0: fichero nuevo.
 MOTIVO: D-178/D-179: la V4 sale sin regenerar los territorios publicados. El paquete mínimo M08 de R2 lleva (por construcción, `_m0[678]_`) la
@@ -74,7 +75,8 @@ VOTOS_AUT = Path("datos/resultados/doble_vuelta_autonomicas")
 COMPOSICION_RUNS = Path("datos/composicion/MANIFEST_RUNS.json")
 CALENDARIO = Path("configuracion/calendario_autonomicas.csv")
 NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)",
-             "aut18": "Ceuta no elige parlamento autonómico", "aut19": "Melilla no elige parlamento autonómico"}
+             "aut18": "excluida a propósito hasta T-682 (P75 por comunidad)",
+             "aut19": "excluida a propósito hasta T-682 (P75 por comunidad)"}
 UMBRAL_SIN_CASAR = 5.0  # % de votos sin casar a partir del cual se avisa de elección o alias incorrectos
 _FECHA_ZIP = (2020, 1, 1, 0, 0, 0)
 
