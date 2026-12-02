@@ -13,8 +13,8 @@ CAMBIOS: 1.2.0 (T-666b, D-268) — modelo 2.0: hasta dos trozos mixtos por munic
   distrito, disciplina j + trozos, cota de tránsito propia) y trozos disjuntos en el nivel 2 (el segundo es «:R2»);
   sin gemelos el modelo es el 1.0 tal cual. Escalera (formar(..., escalera=True)): ① enclave bajo el suelo → su
   distrito exento de suelo; ② indivisible sobre el techo → su distrito exento de techo; ante «reparto global», ①
-  en un enclave conjunto con prueba local (T-666d: dos indivisibles bajo el suelo que solo se completan con el mismo
-  vecino y no caben juntos; el más poblado), ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
+  en un enclave conjunto con prueba local (T-666d: indivisibles bajo el suelo que solo lindan con el mismo indivisible
+  y no caben juntos con él bajo el techo; el más poblado), ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
   su segundo mixto) y ④ segundo mixto en el partido de la zona. Un peldaño solo con el certificado del anterior y
   solo en su unidad; cada uso queda en el informe (`escalera`) y en el certificado. `validar` acepta esas
   relajaciones, y solo esas. Sin escalera (por defecto), nada cambia.
@@ -330,57 +330,31 @@ class _Provincia:
                             f"{detalle}, indivisibles; ningún conjunto conexo con ellos llega al suelo sin pasar del "
                             f"techo ({_miles(math.floor(techo))}).")}
 
-    def _completar(self, m: str) -> list[frozenset] | None:
-        """Todos los conjuntos conexos de indivisibles con m de población ≤ techo que llegan al suelo (los distritos
-        posibles de m). None si alguno toca un municipio partido o un exento (un trozo o la exención cambian la
-        cuenta: no hay prueba) o se pasa del tope de enumeración."""
-        r, D = self.reglas, set(self.D)
-        vistos, pila, completos = set(), [frozenset([m])], []
-        while pila:
-            S = pila.pop()
-            if S in vistos:
-                continue
-            vistos.add(S)
-            if len(vistos) > TOPE_ENUMERACION:
-                return None
-            vec = {b for a in S for b in self.adj[a]} - S
-            if (vec & D) or (S & (r.exentos_suelo | r.exentos_techo_mun)):
-                return None
-            p = sum(self.P[a] for a in S)
-            if p >= r.suelo:
-                completos.append(S)
-            for b in sorted(vec):
-                if p + self.P[b] <= r.techo:
-                    pila.append(S | {b})
-        return completos
-
     def enclave_conjunto(self) -> dict | None:
-        """T-666d. Prueba local de un enclave conjunto (Águilas y Puerto Lumbreras con Lorca): dos indivisibles a y b
-        bajo el suelo, sin partido ni exento al alcance, tales que todo distrito posible de a y todo distrito posible
-        de b comparten un municipio (el común a todos, h) y ningún distrito posible de a contiene a b. Entonces a y b
-        irían en el mismo distrito, que no existe: el problema es infactible por esa zona. Devuelve el certificado con
-        la pareja ordenada por población (el más poblado primero: su distrito exento es el que menos se aparta del
-        suelo) o None."""
-        r = self.reglas
-        cands = [m for m in self.A if self.P[m] < r.suelo and m not in r.exentos_suelo]
-        comun: dict[str, tuple] = {}
-        for m in cands:
-            c = self._completar(m)
-            if c:  # sin distritos posibles ya lo certifica el paso 0
-                comun[m] = (frozenset.intersection(*c) - {m}, c)
-        for a in sorted(comun, key=lambda z: (-self.P[z], z)):
-            ha, ca = comun[a]
-            for b in sorted(comun, key=lambda z: (-self.P[z], z)):
-                if b == a or not (ha & comun[b][0]) or any(b in S for S in ca):
-                    continue
-                h = sorted(ha & comun[b][0])
-                return {"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": [a, b] + h,
-                        "prueba": {"tipo": "enumeracion_local", "distritos_posibles": [len(ca), len(comun[b][1])],
-                                   "comun": h, "suelo": str(r.suelo), "techo": str(r.techo)},
-                        "lectura": (f"{self.nombre(a)} y {self.nombre(b)} están bajo el suelo "
-                                    f"({_miles(math.ceil(r.suelo))}) y solo llegan a él con "
-                                    f"{', '.join(self.nombre(x) for x in h)}, indivisible; los tres juntos pasan del "
-                                    f"techo ({_miles(math.floor(r.techo))}).")}
+        """T-666d. Prueba local de un enclave conjunto (Águilas y Puerto Lumbreras, que solo lindan con Lorca): las
+        «hojas» de un indivisible h (municipios indivisibles bajo el suelo, no exentos, cuyo único vecino es h) no
+        llegan al suelo solas, así que todas van en el distrito de h; si su población con la de h pasa del techo (y
+        ninguno está exento de techo), ese distrito no existe. Da igual que el distrito lleve trozos de un partido:
+        solo puede sumar población. Devuelve el certificado con las hojas ordenadas por población (la primera, la
+        más poblada: su distrito exento es el que menos se aparta del suelo) o None."""
+        r, D = self.reglas, set(self.D)
+        hojas: dict[str, list[str]] = defaultdict(list)
+        for m in self.A:
+            if self.P[m] < r.suelo and m not in r.exentos_suelo and len(self.adj[m]) == 1:
+                hojas[next(iter(self.adj[m]))].append(m)
+        for h in sorted(hojas):
+            hs = sorted(hojas[h], key=lambda z: (-self.P[z], z))
+            if h in D or len(hs) < 2 or ({h, *hs} & r.exentos_techo_mun):
+                continue
+            p = self.P[h] + sum(self.P[a] for a in hs)
+            if p <= r.techo:
+                continue
+            return {"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": hs + [h],
+                    "prueba": {"tipo": "aritmetica_local", "comun": h, "poblacion": p, "suelo": str(r.suelo),
+                               "techo": str(r.techo)},
+                    "lectura": (f"{', '.join(self.nombre(a) for a in hs)} están bajo el suelo "
+                                f"({_miles(math.ceil(r.suelo))}) y solo lindan con {self.nombre(h)}, indivisible: "
+                                f"irían todos en su distrito, que pasaría del techo ({_miles(math.floor(r.techo))}).")}
         return None
 
     # ------------------------------------------------------------------- bloques (restricción para construir)

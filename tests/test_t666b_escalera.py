@@ -145,8 +145,8 @@ class Escalera(unittest.TestCase):
         self.assertEqual((otra.plan, otra.informe["escalera"]), (res.plan, res.informe["escalera"]))
 
     def test_enclave_conjunto_no_con_partido_al_alcance(self):
-        # Como el anterior, pero L es un municipio partido (dos secciones, límite atómico 0,5): un trozo puede
-        # completar A o P, no hay prueba local (caso de El Puerto de Santa María, que linda con Jerez)
+        # Como el anterior, pero L es un municipio partido (dos secciones, límite atómico 0,5): sus trozos pueden ir
+        # en distritos distintos, no hay prueba local (El Puerto de Santa María, que linda con Jerez, no es hoja)
         pobs = {"28001": 30, "28003": 28, "28004": 102}
         secs = [F.Seccion(f"{m}00001", p, "28", m) for m, p in pobs.items()]
         secs += [F.Seccion("2800200001", 30, "28", "28002"), F.Seccion("2800200002", 30, "28", "28002")]
