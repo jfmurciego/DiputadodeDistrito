@@ -2,13 +2,17 @@
 """Localiza un artefacto acreditado en GitHub Actions o, si caducó, en su release draft.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.4.0
 NOMBRE DE VERSIÓN: Localización durable de artefactos acreditados (R2 primero)
-FECHA: 2026-11-30
+FECHA: 2026-12-02
 ESTADO: candidato
 QUÉ HACE: dado run, nombre y SHA-256 acreditados, devuelve el artefacto vivo de Actions o su
 copia en la release draft `almacen-m06-<territorio>-<run>` (asset `<nombre>-<id>.zip`), y
 opcionalmente lo descarga y lo extrae. Solo acepta bytes cuyo SHA-256 coincide.
+CAMBIOS: 1.4.0 (T-598b, D-256): con SHA-256 acreditado, R2 configurado y `--out-dir`, prueba antes el producto de R2 con esa
+identidad (herramientas/producto_r2.py: `ci-productos/territorial/<run>/<nombre>.tar.gz` y, si caducó, la copia de `conservar`
+`arc-p/m06/<nombre>_<id12>.tar.gz`); identidad distinta = 45; ausente = lo de siempre (Actions, copia .zip, release). El manifiesto
+de estado del esquema 2.0 lleva las mismas claves que el 1.0, así que `--estado-sha256` sirve para los dos.
 CAMBIOS: 1.3.0 (T-573, PR-1): con SHA-256 acreditado y R2 configurado, si el artefacto de Actions no está vivo se prueba la clave
 determinista `arc-p/m06/<nombre>_<sha12>.zip` (la que deja `almacen_m06_r2.py conservar`) antes de la release; sin índice. Con el
 artefacto vivo, Actions como antes. `--estado-sha256` ata la auditoría al manifiesto del estado en R2: manifiesto que no casa,
@@ -21,7 +25,7 @@ antes («R2 primero» vale dentro de esta herramienta; la puerta solo la invoca 
 caducado o ausente). Un objeto de R2 alterado nunca se acepta. 1.0.0: herramienta nueva.
 MOTIVO: los artefactos de Actions caducan a los 14–30 días y los M06 certificados dejaban de
 ser reutilizables aunque sus bytes estuvieran conservados en releases.
-ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.2.0_20261130.py
+ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.0_20261202.py
 """
 from __future__ import annotations
 
@@ -311,6 +315,23 @@ def fetch(location: dict, out_dir: Path, *, extract: bool, download: Download = 
     return result
 
 
+def _desde_producto(run_id: int, name: str, identidad: str, out_dir: Path) -> dict | None:
+    """T-598b: el producto de R2 (o su copia conservada) con esa identidad, extraído en ``out_dir``; None si no está (44)."""
+    p = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "producto_r2.py"), "bajar", "--run", str(run_id),
+                        "--nombre", name, "--identidad", identidad, "--destino", str(out_dir)],
+                       capture_output=True, text=True, env={**os.environ, "GITHUB_OUTPUT": os.devnull})
+    sys.stderr.write(p.stderr or "")
+    if p.returncode in (EXIT_NOT_FOUND, 2):  # 2 = sin claves de R2 o sin la CLI aws: la ruta de siempre
+        return None
+    if p.returncode == EXIT_DIGEST:
+        raise LocationError(EXIT_DIGEST, f"El producto de R2 {name} no tiene la identidad acreditada {identidad}")
+    if p.returncode != 0:
+        raise LocationError(EXIT_NOT_FOUND, f"R2 no disponible para {name} (rc {p.returncode})")
+    origen = next((t.split("=", 1)[1] for t in (p.stdout or "").split() if t.startswith("origen=")), "r2")
+    return {"schema": SCHEMA, "source": f"producto-{origen}", "run_id": run_id, "artifact_name": name,
+            "artifact_sha256": identidad, "extracted_to": str(out_dir)}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", required=True)
@@ -340,6 +361,11 @@ def main(argv: list[str] | None = None) -> int:
                     if _sha(expected) not in (None, del_manifiesto):
                         raise LocationError(EXIT_DIGEST, f"--sha256 contradice el manifiesto del estado: {ns.name}")
                     expected = del_manifiesto
+        if ns.out_dir and r2_configurado() and _sha(expected):
+            r = _desde_producto(ns.run_id, ns.name, _sha(expected), ns.out_dir)
+            if r is not None:
+                print(json.dumps(r, ensure_ascii=False, sort_keys=True))
+                return 0
         result = locate(ns.repo, ns.run_id, ns.name, expected,
                         api=gh_api, r2_index=cargar_indice() if r2_configurado() else None, r2_head=r2_head)
         if ns.out_dir:

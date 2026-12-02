@@ -333,5 +333,150 @@ class PasosRealesBajoPipefail(R2Simulado):
         self.assertEqual(r.returncode, 1, r.stderr)
 
 
+def _bloque(texto: str, desde: str, hasta: str) -> str:
+    i = texto.index(desde)
+    j = texto.index(hasta, i) + len(hasta)
+    return texto[i:j]
+
+
+STUB_PY = r"""#!PYTHON
+import json, os, sys
+a = sys.argv[1:]
+n = a[a.index("--nombre") + 1] if "--nombre" in a else ""
+with open(os.environ["LLAMADAS"], "a") as f:
+    f.write(" ".join(a) + "\n")
+codes = json.loads(os.environ["CODIGOS"])
+sys.exit(next((v for k, v in codes.items() if k in n), 44))
+"""
+
+
+class CierreSinSilencios(unittest.TestCase):
+    """Revisión del Coordinador (#1205): solo 44 es «no está»; 45, sin claves o R2 caído paran (P20 `traer`, descarga de P40)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        b = self.tmp / "bin"
+        b.mkdir()
+        for nombre, cuerpo in (("python3", STUB_PY.replace("PYTHON", sys.executable)), ("gh", "#!/bin/sh\necho gh \"$@\" >> \"$LLAMADAS\"\nexit 0\n")):
+            f = b / nombre
+            f.write_text(cuerpo)
+            f.chmod(0o755)
+        self.llamadas = self.tmp / "llamadas"
+        self.llamadas.write_text("")
+        self.env = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", LLAMADAS=str(self.llamadas))
+
+    def _bash(self, script, codigos):
+        env = dict(self.env, CODIGOS=json.dumps(codigos))
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", script], env=env, cwd=self.tmp, capture_output=True, text=True)
+
+    def _traer(self):
+        run = next(p["run"] for j in _doc("p20-distritos")["jobs"].values() for p in j.get("steps") or []
+                   if "traer() {" in str(p.get("run", "")))
+        return _bloque(run, "traer() {", "\n}")
+
+    def test_traer_solo_44_es_no_esta(self):
+        funcion = self._traer()
+        for rc, esperado in ((0, 0), (44, 44), (45, 45), (2, 2), (1, 1)):
+            with self.subTest(rc=rc):
+                r = self._bash(funcion + '\nartifacts=\'{"artifacts":[]}\'\nr=0; traer 7 ddd-state-7-M04 d || r=$?\necho "rc=$r"', {"ddd-state": rc})
+                if rc in (0, 44):
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    self.assertIn(f"rc={esperado}", r.stdout)
+                else:  # para el paso, no devuelve al bucle
+                    self.assertEqual(r.returncode, esperado, r.stdout + r.stderr)
+                    self.assertNotIn("rc=", r.stdout)
+                    self.assertIn("CHECKPOINT_R2_NO_UTILIZABLE", r.stdout + r.stderr)
+
+    def _p40(self, codigos):
+        run = next(p["run"] for j in _doc("p40-publicacion")["jobs"].values() for p in j.get("steps") or []
+                   if "descargar_run.sh <<'SH'" in str(p.get("run", "")))
+        bloque = _bloque(run, "desde_r2() {", '"$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1\n  fi')
+        man = self.tmp / "man.json"
+        man.write_text(json.dumps({"phases": [{"artifact": "ddd-state-9-M06-ns", "artifact_digest": "sha256:" + "b" * 64}]}))
+        (self.tmp / ".ddd-publication" / "descargas").mkdir(parents=True, exist_ok=True)
+        pre = f'run=9; ns=ns; k=9-ns; root=r; man={man}; pats=(--pattern x)\n'
+        r = self._bash(pre + bloque, codigos)
+        fallo = self.tmp / ".ddd-publication" / "descargas" / "9-ns.fallo"
+        return r, (fallo.read_text() if fallo.exists() else ""), self.llamadas.read_text()
+
+    def test_p40_todo_en_r2_con_la_identidad_del_manifiesto(self):
+        r, fallo, llamadas = self._p40({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 0, "ddd-decision": 0, "ddd-audit-electoral": 0, "M08": 0})
+        self.assertEqual(r.returncode, 0, r.stderr + fallo)
+        self.assertIn("--identidad sha256:" + "b" * 64, llamadas)
+        self.assertNotIn("gh run download", llamadas)
+
+    def test_p40_sin_parte_electoral(self):
+        r, fallo, _ = self._p40({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 0, "ddd-decision": 0})
+        self.assertEqual(r.returncode, 0, r.stderr + fallo)
+
+    def test_p40_identidad_distinta_o_r2_caido_falla_sin_actions(self):
+        for codigos in ({"ddd-state-9-M06": 45}, {"ddd-state-9-M06": 1}, {"ddd-state-9-M06": 0, "ddd-audit-9-ns": 45},
+                        {"ddd-state-9-M06": 0, "ddd-decision": 44}):
+            with self.subTest(codigos=codigos):
+                self.llamadas.write_text("")
+                r, fallo, llamadas = self._p40(codigos)
+                self.assertEqual(r.returncode, 1)
+                self.assertTrue(fallo)
+                self.assertNotIn("gh run download", llamadas)
+
+    def test_p40_campana_anterior_baja_de_actions(self):
+        r, fallo, llamadas = self._p40({})
+        self.assertEqual(r.returncode, 0, r.stderr + fallo)
+        self.assertIn("gh run download 9", llamadas)
+
+    def test_p40_campana_incoherente_falla(self):
+        r, fallo, llamadas = self._p40({"ddd-decision": 0})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("incoherente", fallo)
+        self.assertNotIn("gh run download", llamadas)
+
+
+class PuenteConLaCopiaConservada(R2Simulado):
+    """Revisión del Coordinador (#1205): el par y localizar_artefacto_durable encuentran la copia de `conservar`."""
+
+    def _conservado(self):
+        self.run_("subir", "--nombre", "ddd-state-123-M06-ns", "--dir", str(self.d))
+        aud = self.tmp / "aud"
+        aud.mkdir()
+        (aud / "production_status.json").write_text('{"decision":"PASS"}')
+        self.run_("subir", "--nombre", "ddd-audit-123-ns", "--dir", str(aud))
+        self.assertEqual(self.run_("conservar", "--estado", "ddd-state-123-M06-ns", "--auditoria", "ddd-audit-123-ns").returncode, 0)
+        shutil.rmtree(self.bucket / "ci-productos")
+        return pr.identidad(aud)
+
+    def test_existe_con_identidad_mira_la_copia(self):
+        self._conservado()
+        self.assertEqual(self.run_("existe", "--nombre", "ddd-state-123-M06-ns").returncode, 44)
+        p = self.run_("existe", "--ficha", "--nombre", "ddd-state-123-M06-ns", "--identidad", IDENTIDAD_LITERAL)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout)["id"], int(IDENTIDAD_LITERAL[:13], 16))
+        self.assertEqual(self.run_("existe", "--nombre", "ddd-state-123-M06-ns", "--identidad", "c" * 64).returncode, 44)
+
+    def test_localizar_lee_la_copia_y_su_auditoria(self):
+        ident_aud = self._conservado()
+        loc = ROOT / "herramientas" / "localizar_artefacto_durable.py"
+        p = subprocess.run([sys.executable, str(loc), "--repo", "o/r", "--run-id", "123", "--name", "ddd-state-123-M06-ns",
+                            "--sha256", IDENTIDAD_LITERAL, "--out-dir", str(self.tmp / "e"), "--extract"],
+                           env=self.env, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual(json.loads(p.stdout)["source"], "producto-conservado")
+        self.assertEqual((self.tmp / "e" / "b" / "c.txt").read_bytes(), b"hola\n")
+        q = subprocess.run([sys.executable, str(loc), "--repo", "o/r", "--run-id", "123", "--name", "ddd-audit-123-ns",
+                            "--estado-sha256", IDENTIDAD_LITERAL, "--estado-nombre", "ddd-state-123-M06-ns",
+                            "--out-dir", str(self.tmp / "a"), "--extract"], env=self.env, capture_output=True, text=True)
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertEqual(json.loads(q.stdout)["artifact_sha256"], ident_aud)
+
+    def test_localizar_identidad_distinta_para_con_45(self):
+        self._conservado()
+        k = next((self.bucket / "arc-p" / "m06").glob("ddd-state-*.tar.gz.indice"))
+        k.write_text(k.read_text().replace("b/c.txt", "b/x.txt"))
+        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "localizar_artefacto_durable.py"), "--repo", "o/r",
+                            "--run-id", "123", "--name", "ddd-state-123-M06-ns", "--sha256", IDENTIDAD_LITERAL,
+                            "--out-dir", str(self.tmp / "e"), "--extract"], env=self.env, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 45, p.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

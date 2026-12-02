@@ -25,11 +25,13 @@ QUÉ HACE:
     (`descargar_artefacto`, solo lectura; su identidad se calcula igual sobre lo extraído). Ausente en todos = 44.
     Escribe `identidad` y `origen` (r2, conservado o actions) en GITHUB_OUTPUT.
   `bajar --prefijo P --destino D [--run R]`: todos los productos del run cuyo nombre empieza por P, cada uno en `D/<nombre>/`.
-  `existe --nombre N [--run R] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--ficha`, un JSON con la forma de un
+  `existe --nombre N [--run R] [--identidad X] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--identidad`, también la
+    copia conservada; con `--ficha`, un JSON con la forma de un
     artefacto de la API de Actions: `id` = los 13 primeros hex de la identidad, `digest` = «sha256:<identidad>», `size_in_bytes`,
     `expired: false`, `workflow_run_id`); 44 si no.
   `conservar --estado N --auditoria M`: copia en R2 (sin bajar) el estado y la auditoría de este run a `arc-p/m06/<N>_<id12>.tar.gz`
-    con su índice y deja el manifiesto `arc-p/m06/<N>_<id12>.json` que ata los dos (sustituye la lectura de Actions del job
+    con su índice y deja el manifiesto `arc-p/m06/<N>_<id12>.json` que ata los dos (con las claves `artifact_name` y `sha256` del
+    manifiesto 1.0, que lee localizar_artefacto_durable) (sustituye la lectura de Actions del job
     `conservar` de la cadena, T-628).
 CÓDIGOS: 0 bien; 2 configuración (sin claves de R2, sin CLI aws, nombre inválido); 44 ausente; 45 identidad distinta; 75 cuota de
   Actions (transitorio, solo en el respaldo); 1 otro fallo.
@@ -309,7 +311,13 @@ def ficha(run: str, nombre: str, cab: dict) -> dict:
 
 def existe(args) -> int:
     run = _run(args)
-    cab = _cabecera(_config(), clave(run, args.nombre))
+    cfg = _config()
+    cab = _cabecera(cfg, clave(run, args.nombre))
+    esperada = normalizar(args.identidad)
+    if cab is None and esperada:  # la copia de `conservar` (arc-p/m06/<N>_<id12>.tar.gz)
+        cab = _cabecera(cfg, clave_conservada(args.nombre, esperada))
+        if cab is not None and normalizar((cab.get("Metadata") or {}).get("identidad")) != esperada:
+            raise ProductoError(DISTINTA, f"PRODUCTO_IDENTIDAD_DISTINTA: copia conservada de {args.nombre}")
     if cab is None:
         print(f"PRODUCTO_AUSENTE: {args.nombre}")
         return AUSENTE
@@ -341,7 +349,8 @@ def conservar(args) -> int:
         cab2 = _cabecera(cfg, destino) or {}
         if normalizar((cab2.get("Metadata") or {}).get("identidad")) != ident or cab2.get("ContentLength") != cab.get("ContentLength"):
             raise ProductoError(DISTINTA, f"CONSERVAR_COPIA_DISTINTA: {destino}")
-        entradas[papel] = {"nombre": nombre, "clave": destino, "origen": k, "identidad": ident}
+        # `artifact_name` y `sha256`: las claves que lee localizar_artefacto_durable (manifiesto 1.0, T-573); aquí sha256 = identidad.
+        entradas[papel] = {"nombre": nombre, "clave": destino, "origen": k, "identidad": ident, "artifact_name": nombre, "sha256": ident}
         print(f"CONSERVADO {papel} clave={destino} identidad={ident}")
     man = {"schema": SCHEMA_CONSERVADO, "run_id": int(run), "territorio": args.territorio, "edicion": args.edicion,
            "commit": args.commit, **entradas}
@@ -382,6 +391,7 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("existe")
     e.add_argument("--nombre", required=True)
     e.add_argument("--run", default="")
+    e.add_argument("--identidad", default="", help="si no está en ci-productos/, mira la copia conservada con esta identidad")
     e.add_argument("--ficha", action="store_true", help="imprime el producto como un artefacto de la API de Actions (JSON)")
     e.set_defaults(fn=existe)
     c = sub.add_parser("conservar")

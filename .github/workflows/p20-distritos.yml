@@ -304,11 +304,13 @@ jobs:
           }
 
           # T-598b: cada producto se trae de R2 (identidad verificada); un run anterior a T-598b, de Actions como antes.
-          traer() {  # $1 run, $2 nombre, $3 directorio → 0 lo trae; 44 no existe; 1 existe pero no se pudo traer
+          traer() {  # $1 run, $2 nombre, $3 directorio → 0 lo trae; 44 no existe; 1 existe en Actions pero no se pudo traer
             local r=0
-            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null 2>&1 || r=$?
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null || r=$?
             [[ "$r" != 0 ]] || return 0
-            [[ "$r" == 44 ]] || return 1
+            # Solo 44 es «no está en R2». Identidad distinta (45), sin claves (2) o R2 caído (tras los reintentos de la CLI): se
+            # para aquí; reanudar en silencio desde un checkpoint anterior escondería el fallo.
+            [[ "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
             jq -e --arg n "$2" '.artifacts[] | select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null || return 44
             gh run download "$1" --repo "$GITHUB_REPOSITORY" --name "$2" --dir "$3" >/dev/null 2>&1 || return 1
           }

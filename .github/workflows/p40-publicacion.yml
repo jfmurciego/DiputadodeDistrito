@@ -502,15 +502,39 @@ jobs:
             [[ -f "$man" ]] || { echo "sin manifiesto de la campaña $man" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
             # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
             # una campaña anterior a T-598b, de Actions como antes.
-            r2_ok=true
-            for n in "ddd-audit-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-decision-$run-$ns" "ddd-state-$run-M06-$ns" "ddd-state-$run-M08-$ns"; do
-              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$n" --destino "$root/$n" >/dev/null || { r2_ok=false; break; }
-            done
-            if [[ "$r2_ok" != true ]]; then
+            # Identidad acreditada (artifact_digest de la fase en el manifiesto de la campaña) para el M06 y el M08; el resto, la de R2.
+            # Solo 44 es «no está»: con el M06 en R2 todo lo obligatorio debe estar y no hay respaldo; sin el M06 en R2 (campaña
+            # anterior a T-598b, sin identidad) nada puede estar en R2 y se baja de Actions. 45, R2 caído o una mezcla: falla.
+            desde_r2() {  # $1 nombre → código de producto_r2.py bajar
+              local ident r=0
+              ident="$(jq -r --arg a "$1" '[.phases[]? | select(.artifact == $a) | .artifact_digest // empty][0] // empty' "$man")"
+              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
+                --destino "$root/$1" >/dev/null || r=$?
+              return "$r"
+            }
+            m06="ddd-state-$run-M06-$ns"; rc_m06=0
+            desde_r2 "$m06" || rc_m06=$?
+            if [[ "$rc_m06" == 0 ]]; then
+              for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+                rc=0; desde_r2 "$n" || rc=$?
+                case "$n:$rc" in
+                  *:0) ;;
+                  ddd-audit-electoral-*:44|ddd-state-*-M08-*:44) ;;  # sin parte electoral (solo el mapa)
+                  *) echo "$n en R2 no utilizable (rc $rc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                esac
+              done
+            elif [[ "$rc_m06" == 44 ]]; then
+              for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+                if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null 2>&1; then
+                  echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                fi
+              done
               rm -rf "$root"; mkdir -p "$root"
               if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-                echo "el run $run no se pudo descargar para $ns (ni de R2 ni de Actions)" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                echo "el run $run no se pudo descargar para $ns (anterior a T-598b: solo Actions)" > ".ddd-publication/descargas/$k.fallo"; exit 1
               fi
+            else
+              echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
             fi
             mkdir -p "$root/ddd-full-run-manifest-$run-$ns" && cp "$man" "$root/ddd-full-run-manifest-$run-$ns/manifest.json"
             lista_completa || { echo "el run $run no trae estado, decisión, auditoría y producto de $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1; }

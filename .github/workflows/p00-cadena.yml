@@ -338,7 +338,7 @@ jobs:
             artifact="$(jq -r '.artifact_name' <<<"$candidate")"
             expected="$(jq -r '.artifact_sha256' <<<"$candidate" | sed 's/^sha256://')"
             erc=0
-            live="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$run_id" --nombre "$artifact")" || erc=$?
+            live="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$run_id" --nombre "$artifact" --identidad "$expected")" || erc=$?
             if [[ "$erc" == 0 ]]; then
               ident="$(jq -r '.digest' <<<"$live" | sed 's/^sha256://')"
               [[ "$ident" == "$expected" ]] || { echo "::error::Identidad en R2 contradictoria para $kind"; exit 65; }
@@ -348,6 +348,7 @@ jobs:
                 .ddd-pair-verification.json > .tmp && mv .tmp .ddd-pair-verification.json
               return 0
             fi
+            [[ "$erc" != 45 ]] || { echo "::error::Identidad en R2 contradictoria para $kind"; exit 65; }
             [[ "$erc" == 44 ]] || { echo "::error::R2 no responde para $kind (rc $erc)"; exit 62; }
             pages="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
             merged="$(jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' <<<"$pages")"
