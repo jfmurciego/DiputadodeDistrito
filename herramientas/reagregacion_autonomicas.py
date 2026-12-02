@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: con `--mapa-vigente`, una comunidad cuyo MANIFEST vigente ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`.
+CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: una comunidad cuyo MANIFEST en el DESTINO (`<salida>/<aut>/`) ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`. La guarda está en `procesar` (la función que escribe: vale llamándola directamente o con cualquier `--salida`, también con otra ruta que apunte a la vigente) y, antes de descargar nada, en `main` con `--mapa-vigente`.
 CAMBIOS: 1.3.0 (T-649, D-259): el MANIFEST lleva `procedencia: "secundaria"` (los votos por sección salen del Observatorio Electoral de las Naciones, `rol: secundaria` en orchestracion/fuente_nazioenbehatokia.json); P40 (publicar_doble_vuelta) falla cerrado sin ese campo.
 CAMBIOS: 1.2.0 (T-427, D-179): `--mapa-vigente`: solo la elección vigente del calendario (columna `vigente`) y la composición del run
   M08 VIGENTE del visor (datos/composicion/runs/<aut>_<run>.csv, MANIFEST_RUNS.json; el run debe ser el canonical_m08 vigente de
@@ -216,6 +216,9 @@ def escribir_rotacion(path: Path, ganadores: dict) -> None:
 
 def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: dict, todos: dict, hom: dict,
              sin: set, mapa: tuple[Path, str] | None = None) -> tuple[dict, dict, list]:
+    if comunidades_oficiales([com], a.salida):  # T-651: nunca se reescribe como `secundaria` lo que ya viene de su fuente oficial
+        print(f"OMITIDA {com}: procedencia oficial (la regenera su adaptador de fuente oficial, no el Observatorio)", flush=True)
+        return {}, {}, []
     if mapa:
         with open(mapa[0], encoding="utf-8", newline="") as f:
             comp = {r["seccion"]: r["distrito"] for r in csv.DictReader(f)}

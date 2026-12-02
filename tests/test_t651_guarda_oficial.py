@@ -45,9 +45,34 @@ class Guarda(unittest.TestCase):
             self.assertEqual(f.read_bytes(), antes)  # sigue «oficial», sin descargas ni reescritura
             self.assertFalse((raiz / "trabajo").exists())
 
+    def test_procesar_omite_la_oficial_aunque_se_llame_directamente(self):
+        """La guarda está en la función que escribe: sin pasar por main, con una salida que pueda apuntar a la ruta vigente."""
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            f = manifest(raiz, "aut12", "202402", "oficial")
+            antes = f.read_bytes()
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida):
+                r = ra.procesar("aut12", [], SimpleNamespace(salida=raiz), None, None, None, None, None, set())
+            self.assertEqual(r, ({}, {}, []))
+            self.assertIn("OMITIDA aut12", salida.getvalue())
+            self.assertEqual(sorted(p.name for p in raiz.rglob("*") if p.is_file()), ["MANIFEST.json"])  # nada escrito
+            self.assertEqual(f.read_bytes(), antes)
+
+    def test_procesar_no_omite_una_secundaria(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t)
+            manifest(raiz, "aut13", "202305", "secundaria")
+            # sin la guarda sigue por el camino normal; con `filas` vacío y composición real inexistente falla al leerla, no se omite
+            with self.assertRaises(FileNotFoundError):
+                ra.procesar("aut13", [], SimpleNamespace(salida=raiz), None, {}, {}, {}, {}, set(), mapa=(raiz / "no_existe.csv", "1"))
+
     def test_los_manifest_reales_de_las_oficiales_estan_protegidos(self):
         reales = ra.comunidades_oficiales(["aut09", "aut12", "aut13"], ROOT / ra.SALIDA_VIGENTE)
-        self.assertEqual([c for c in reales if c in ("aut09", "aut12")], ["aut09", "aut12"])
+        self.assertIn("aut09", reales)
+        self.assertIn("aut12", reales)
         self.assertNotIn("aut13", reales)  # 13 comunidades siguen en secundaria
 
 
