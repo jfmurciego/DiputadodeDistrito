@@ -4,7 +4,7 @@
   "country_code": "ES",
   "country_name": "España",
   "country_display_name": "ES · España",
-  "generated_at": "2026-12-02T09:30:45.263484+00:00",
+  "generated_at": "2026-12-02T15:38:57.483058+00:00",
   "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
   "source_readiness": {
     "schema": "ddd-source-readiness/1.0",
@@ -28,16 +28,16 @@
       "unavailable": 0,
       "activated": 22,
       "activable": 0,
-      "territorial_pending": 97,
+      "territorial_pending": 81,
       "electoral_pending": 98,
-      "temporal_substitution": 4,
+      "temporal_substitution": 20,
       "recent_activity": 0
     },
     "activation_chain": {
       "total": 120,
       "legislature_resolved": 120,
       "years_resolved": 120,
-      "territorial_source": 23,
+      "territorial_source": 39,
       "electoral_source": 22,
       "durable_pair": 22
     },
@@ -1020,9 +1020,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1032,10 +1032,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871673028,
+            "receipt_path": "territorios/nac01/evidencia/fuentes_territoriales/2025/8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9/46871673028/receipt.json"
           }
         },
         "electoral": {
@@ -1045,9 +1045,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1061,11 +1061,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1082,9 +1077,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1094,10 +1089,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871682876,
+            "receipt_path": "territorios/nac02/evidencia/fuentes_territoriales/2025/ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2/46871682876/receipt.json"
           }
         },
         "electoral": {
@@ -1107,9 +1102,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1123,11 +1118,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1144,9 +1134,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1156,10 +1146,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871692006,
+            "receipt_path": "territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/46871692006/receipt.json"
           }
         },
         "electoral": {
@@ -1169,9 +1159,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1185,11 +1175,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1206,9 +1191,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1218,10 +1203,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871700727,
+            "receipt_path": "territorios/nac04/evidencia/fuentes_territoriales/2025/5292b79f43c2ae2e028c021712aa95718a86c38cc4b1e42181ef57169afaf7c7/46871700727/receipt.json"
           }
         },
         "electoral": {
@@ -1231,9 +1216,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1247,11 +1232,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1268,9 +1248,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1280,10 +1260,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871711014,
+            "receipt_path": "territorios/nac05/evidencia/fuentes_territoriales/2025/7ef275419148b012eb14cf8ac95c92382eb027afdbd03a69c7bdded9fffdbb1f/46871711014/receipt.json"
           }
         },
         "electoral": {
@@ -1293,9 +1273,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1309,11 +1289,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1330,9 +1305,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1342,10 +1317,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871721118,
+            "receipt_path": "territorios/nac06/evidencia/fuentes_territoriales/2025/64cbb566df2396c56c0edbd214b7504f25f83bc7880ce68e34056388477a1e10/46871721118/receipt.json"
           }
         },
         "electoral": {
@@ -1355,9 +1330,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1371,11 +1346,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1392,9 +1362,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1404,10 +1374,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871731120,
+            "receipt_path": "territorios/nac07/evidencia/fuentes_territoriales/2025/aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299/46871731120/receipt.json"
           }
         },
         "electoral": {
@@ -1417,9 +1387,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1433,11 +1403,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1454,9 +1419,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1466,10 +1431,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46866153616,
+            "receipt_path": "territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46866153616/receipt.json"
           }
         },
         "electoral": {
@@ -1479,9 +1444,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1495,11 +1460,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1516,9 +1476,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1528,10 +1488,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871740938,
+            "receipt_path": "territorios/nac09/evidencia/fuentes_territoriales/2025/2cbda4f789ba54865ba4f62695479eaff9299b852d4920937bcf9bd768a6f40f/46871740938/receipt.json"
           }
         },
         "electoral": {
@@ -1541,9 +1501,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1557,11 +1517,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1578,9 +1533,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1590,10 +1545,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871749990,
+            "receipt_path": "territorios/nac10/evidencia/fuentes_territoriales/2025/12e9ee7968f5f3aa59422a40571a547dfa672893f832fc448496e24ca78f1f95/46871749990/receipt.json"
           }
         },
         "electoral": {
@@ -1603,9 +1558,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1619,11 +1574,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1640,9 +1590,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1652,10 +1602,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46871759761,
+            "receipt_path": "territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/46871759761/receipt.json"
           }
         },
         "electoral": {
@@ -1665,9 +1615,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1681,11 +1631,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1764,9 +1709,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1776,10 +1721,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46878842127,
+            "receipt_path": "territorios/nac13/evidencia/fuentes_territoriales/2025/3e745d0ebb3c86537bf8779f657aa052322ebd9df5d79e6916122125716d18b6/46878842127/receipt.json"
           }
         },
         "electoral": {
@@ -1789,9 +1734,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1805,11 +1750,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1826,9 +1766,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1838,10 +1778,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46878851917,
+            "receipt_path": "territorios/nac14/evidencia/fuentes_territoriales/2025/488a806e20019761246072ec4d58166589c6a36a7f641d386a437ccdcececc41/46878851917/receipt.json"
           }
         },
         "electoral": {
@@ -1851,9 +1791,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1867,11 +1807,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1888,9 +1823,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1900,10 +1835,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46878861386,
+            "receipt_path": "territorios/nac15/evidencia/fuentes_territoriales/2025/00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e/46878861386/receipt.json"
           }
         },
         "electoral": {
@@ -1913,9 +1848,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1929,11 +1864,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -1950,9 +1880,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -1962,10 +1892,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46878871400,
+            "receipt_path": "territorios/nac16/evidencia/fuentes_territoriales/2025/46247be89464aeaaf1e1485269f16a7a28ab6ee61e28eac7e795eafd2e5b553f/46878871400/receipt.json"
           }
         },
         "electoral": {
@@ -1975,9 +1905,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -1991,11 +1921,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -2136,9 +2061,9 @@
           "election_date": "2026-11-29"
         },
         "territorial": {
-          "status": "INCOMPATIBLE",
-          "action": "ACQUIRE",
-          "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY",
+          "status": "ADMISSIBLE_TEMPORAL_SUBSTITUTION",
+          "action": "REUSE_TEMPORAL_SUBSTITUTION",
+          "reason": "TERRITORIAL_DURABLE_CANDIDATE",
           "required": {
             "population_year": 2026,
             "section_year": 2026
@@ -2148,10 +2073,10 @@
             "section_year": 2025
           },
           "accredited": {
-            "population_year": null,
-            "section_year": null,
-            "run_id": null,
-            "receipt_path": null
+            "population_year": 2025,
+            "section_year": 2025,
+            "run_id": 46882891667,
+            "receipt_path": "territorios/nac19/evidencia/fuentes_territoriales/2025/427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b/46882891667/receipt.json"
           }
         },
         "electoral": {
@@ -2161,9 +2086,9 @@
           "source": "Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026",
           "granularity": "section_party"
         },
-        "status": "ACTION_REQUIRED",
+        "status": "ELECTORAL_ACTION_REQUIRED",
         "activation": {
-          "state": "ACTION_REQUIRED",
+          "state": "NOT_ACCREDITED",
           "pair": {
             "current": false,
             "receipt_path": null,
@@ -2177,11 +2102,6 @@
           "source": "repository_durable_state"
         },
         "next_steps": [
-          {
-            "domain": "territorial",
-            "planner_action": "ACQUIRE",
-            "reason": "TERRITORIAL_RECEIPT_CONTRADICTORY"
-          },
           {
             "domain": "electoral",
             "planner_action": "ACQUIRE",
@@ -8432,9 +8352,9 @@
         "territorial_source": {
           "territory_id": "nac01",
           "edition": "2025",
-          "run_id": 43750441261,
-          "artifact_name": "ddd-source-package-nac01-2025-43750441261",
-          "artifact_sha256": "ea3fc9ac4ebe954acabec829dd506a1d482d28d85f60c70926812cc6dd4053d8",
+          "run_id": 46871673028,
+          "artifact_name": "ddd-source-package-nac01-2025-46871673028",
+          "artifact_sha256": "d24291c78e5041baf96539e464a502699936481454a3c517a9e225289b808aca",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8482,9 +8402,9 @@
         "territorial_source": {
           "territory_id": "nac02",
           "edition": "2025",
-          "run_id": 43754629627,
-          "artifact_name": "ddd-source-package-nac02-2025-43754629627",
-          "artifact_sha256": "28b6c2d003ca64ee8bc0f3557110a3c6446c068b7fbfe5c9c5e6dce9d67e69f3",
+          "run_id": 46871682876,
+          "artifact_name": "ddd-source-package-nac02-2025-46871682876",
+          "artifact_sha256": "99abb88bceb423331ea1f3ff4d98f83edd442a2149d2bc14bea7d66a0d9777f5",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8532,9 +8452,9 @@
         "territorial_source": {
           "territory_id": "nac03",
           "edition": "2025",
-          "run_id": 43754642510,
-          "artifact_name": "ddd-source-package-nac03-2025-43754642510",
-          "artifact_sha256": "36f465483a4aa7963e885fd8eeb262a060cbaa5eb1de45a04cd427747d787442",
+          "run_id": 46871692006,
+          "artifact_name": "ddd-source-package-nac03-2025-46871692006",
+          "artifact_sha256": "015722144ef51dc57e451d441b528de684fa58a5adf0506c3435f750542e6f73",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8582,9 +8502,9 @@
         "territorial_source": {
           "territory_id": "nac04",
           "edition": "2025",
-          "run_id": 43754886944,
-          "artifact_name": "ddd-source-package-nac04-2025-43754886944",
-          "artifact_sha256": "f36eafcae946cd328e89035d845b75a0322c533ad7c7a52ac9539921da902b4d",
+          "run_id": 46871700727,
+          "artifact_name": "ddd-source-package-nac04-2025-46871700727",
+          "artifact_sha256": "561af8d605b4eacfe440d7652bdaf6ef769eb7119ccef4e858aba3bc48c4db56",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8632,9 +8552,9 @@
         "territorial_source": {
           "territory_id": "nac05",
           "edition": "2025",
-          "run_id": 43755691825,
-          "artifact_name": "ddd-source-package-nac05-2025-43755691825",
-          "artifact_sha256": "3f2d329d6796ed08293994ab7d024c507cce2f27859035a16333fadc01295246",
+          "run_id": 46871711014,
+          "artifact_name": "ddd-source-package-nac05-2025-46871711014",
+          "artifact_sha256": "22c02cf8dbfc8d3c4a8d770a90518380919558386709190b2a3805e50ca2ff0b",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8682,9 +8602,9 @@
         "territorial_source": {
           "territory_id": "nac06",
           "edition": "2025",
-          "run_id": 43755921825,
-          "artifact_name": "ddd-source-package-nac06-2025-43755921825",
-          "artifact_sha256": "1ea49b9dd7b7ea1c80c0908e463b8db973c4fe9f2e4ea8a7c10790eb7cfbd6bc",
+          "run_id": 46871721118,
+          "artifact_name": "ddd-source-package-nac06-2025-46871721118",
+          "artifact_sha256": "5fa872b8a3c897040ebe63bfe916460aecba927ef4a282651da04ea35106ff96",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8732,9 +8652,9 @@
         "territorial_source": {
           "territory_id": "nac07",
           "edition": "2025",
-          "run_id": 43757976344,
-          "artifact_name": "ddd-source-package-nac07-2025-43757976344",
-          "artifact_sha256": "a79ed0dd1e75688cde28bd1c94590128a4c3a1c1bf87f5316be3a7846c9bba7e",
+          "run_id": 46871731120,
+          "artifact_name": "ddd-source-package-nac07-2025-46871731120",
+          "artifact_sha256": "790edc58ea1bb989f8dd21f09ae7c83b29a9aa35e4217841527751d8e994b294",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8782,9 +8702,9 @@
         "territorial_source": {
           "territory_id": "nac08",
           "edition": "2025",
-          "run_id": 43757988864,
-          "artifact_name": "ddd-source-package-nac08-2025-43757988864",
-          "artifact_sha256": "ca90b878ad89de420f40ead98cbde4b8a598cd4f9de60ab36329fb9bc5e77625",
+          "run_id": 46866153616,
+          "artifact_name": "ddd-source-package-nac08-2025-46866153616",
+          "artifact_sha256": "5be095038d15dd368820f6bcce1ce8b8ef8237d00215a35140ed13572e6e45b6",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8832,9 +8752,9 @@
         "territorial_source": {
           "territory_id": "nac09",
           "edition": "2025",
-          "run_id": 43758000236,
-          "artifact_name": "ddd-source-package-nac09-2025-43758000236",
-          "artifact_sha256": "e858eb9be988b0f8ca7ce6a4faad63e0832b7b0765dc5bd3ae2ff4c17e13d860",
+          "run_id": 46871740938,
+          "artifact_name": "ddd-source-package-nac09-2025-46871740938",
+          "artifact_sha256": "41a34335a93886513d5185d5390bd6e00ab7f0cbc1b7e5fdf81933307771d2e3",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8882,9 +8802,9 @@
         "territorial_source": {
           "territory_id": "nac10",
           "edition": "2025",
-          "run_id": 43761310403,
-          "artifact_name": "ddd-source-package-nac10-2025-43761310403",
-          "artifact_sha256": "5c40ef27c8dade26ceb0c0117304f3ab0cf1668139f869e241a172e27822e709",
+          "run_id": 46871749990,
+          "artifact_name": "ddd-source-package-nac10-2025-46871749990",
+          "artifact_sha256": "bb2c5bd1429744aabefd397a387a2e1154e8310581496d0436225a286eafeeab",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8932,9 +8852,9 @@
         "territorial_source": {
           "territory_id": "nac11",
           "edition": "2025",
-          "run_id": 43761322715,
-          "artifact_name": "ddd-source-package-nac11-2025-43761322715",
-          "artifact_sha256": "b97f487a3ce270eb63e459a39e72c79ae752ea2795c4e5ecaf50fb6ea8c89c5b",
+          "run_id": 46871759761,
+          "artifact_name": "ddd-source-package-nac11-2025-46871759761",
+          "artifact_sha256": "98350b15b3e75175d3f60bb37bbd64ffbef7a268e8255982bfee2270e2284312",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -9032,9 +8952,9 @@
         "territorial_source": {
           "territory_id": "nac13",
           "edition": "2025",
-          "run_id": 43762018176,
-          "artifact_name": "ddd-source-package-nac13-2025-43762018176",
-          "artifact_sha256": "60b4810ac1aa3d140b631ec6a657b51e055c27f09ad7e6804569eeec2cb77607",
+          "run_id": 46878842127,
+          "artifact_name": "ddd-source-package-nac13-2025-46878842127",
+          "artifact_sha256": "39d7140d817a1ecf82c0f72280a4cc93dded7ce6934c42bc540248238620cb86",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -9082,9 +9002,9 @@
         "territorial_source": {
           "territory_id": "nac14",
           "edition": "2025",
-          "run_id": 43763992154,
-          "artifact_name": "ddd-source-package-nac14-2025-43763992154",
-          "artifact_sha256": "05831e9199b12750c4272a86790643e8d6ee73d7d4084877b25ff6ccd4a3467a",
+          "run_id": 46878851917,
+          "artifact_name": "ddd-source-package-nac14-2025-46878851917",
+          "artifact_sha256": "6ff65a48f7bcee9107fb6b6c4aaec47b869635159473d23284df642a5c541ddf",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -9132,9 +9052,9 @@
         "territorial_source": {
           "territory_id": "nac15",
           "edition": "2025",
-          "run_id": 43764621629,
-          "artifact_name": "ddd-source-package-nac15-2025-43764621629",
-          "artifact_sha256": "1c7fe87cab6327738fbb14cbb60d6fbcef1a2fa54910925add841a62bc6f2147",
+          "run_id": 46878861386,
+          "artifact_name": "ddd-source-package-nac15-2025-46878861386",
+          "artifact_sha256": "0ad01f637cb17088538c1a4850b2435f9d1e13f3852ae4a15466b281b8a585b1",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -9182,9 +9102,9 @@
         "territorial_source": {
           "territory_id": "nac16",
           "edition": "2025",
-          "run_id": 43764632170,
-          "artifact_name": "ddd-source-package-nac16-2025-43764632170",
-          "artifact_sha256": "fb349cd0aaab6937c99e6e0b485a68334e2097c00d9b04d8048fa7c4855ebd10",
+          "run_id": 46878871400,
+          "artifact_name": "ddd-source-package-nac16-2025-46878871400",
+          "artifact_sha256": "a1f7855352ed3f35c9e114aa23020f504643d451137c2ac729083d7309d2dda1",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -9332,9 +9252,9 @@
         "territorial_source": {
           "territory_id": "nac19",
           "edition": "2025",
-          "run_id": 43764666420,
-          "artifact_name": "ddd-source-package-nac19-2025-43764666420",
-          "artifact_sha256": "de11a80261ff5d899f9326489165ff099e94cb873dd67bf647bc8d91121adaae",
+          "run_id": 46882891667,
+          "artifact_name": "ddd-source-package-nac19-2025-46882891667",
+          "artifact_sha256": "c46ef2d6e587b3b4f7e24febb76d6c708fbb91487d87c80d82e68ff828b937b0",
           "decision": "VALIDADO"
         },
         "territorial_product": {
