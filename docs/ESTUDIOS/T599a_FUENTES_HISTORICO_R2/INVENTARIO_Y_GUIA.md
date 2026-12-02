@@ -1,6 +1,7 @@
 # T-599a · Fuentes del histórico por época que faltan en R2, guía de subida y estado de T-393 y P43
 
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ANTERIOR: ninguna (fichero nuevo) · ESTADO: informe (solo documentación; D-262, orden del Planificador)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ANTERIOR: legacy/docs/T599a_INVENTARIO_Y_GUIA_v1.0.0.md · ESTADO: informe (solo documentación; D-262, orden del Planificador)
+CAMBIOS 1.0.1: paso 4 de §2: desde #1214 (T-664) el script sube también la cartografía del Censo 2011.
 
 Todo sale de ficheros de `origin/main` (f7249e67): `orchestracion/fuentes_r2.json`, `configuracion/historico_epoca/*`,
 `docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/`, `docs/ESTUDIOS/T399_2011_SIN_POBLACION/`, los diseños de T-393 y T-395 y
@@ -57,11 +58,11 @@ ninguna clave en el chat.
 1. **Bajar los dos ficheros** de las URL de §1.1 (el navegador sirve; son 4,6 MB y 64 MB).
 2. **Medir cada uno:** `Get-FileHash -Algorithm SHA256 .\<fichero>` debe dar exactamente el sha256 de la tabla.
    Si no coincide, **no subir**: el INE ha cambiado el fichero; avisar al Coordinador con el valor medido.
-3. **Subida.** El Censo por sección (pieza 1) lo sube el script de T-356 con el grupo `padron`:
-   `.\espejo_ine_observatorio_r2.ps1 -Grupo padron` (baja, verifica el sha256 del índice y sube; salta lo que ya está, como la 30832).
-   Antes, prueba `-Limite 1 -SoloBajar`.
-4. **La cartografía (pieza 2) no está en el script**: no la subas a mano a una clave inventada. Avisa al Coordinador de que está bajada
-   y medida; hace falta una tarea para darla de alta en el índice y en el script y fijar su clave.
+3. **Subida.** El script de T-356 (`herramientas/espejo_ine_observatorio_r2.ps1` 1.2.0, #1214) sube las dos piezas con el grupo `padron`
+   (3 piezas: tabla INE 30832, Censo 2011 por sección y su cartografía): `.\espejo_ine_observatorio_r2.ps1 -Grupo padron`
+   (baja, verifica el sha256 del índice y sube; salta lo que ya está, como la 30832). Antes, prueba `-Limite 1 -SoloBajar`.
+4. **La cartografía (pieza 2) ya está en el script** (clave `fuentes/ine/2011/cartografia_censo2011_nacional.zip`, sha256 y bytes del índice,
+   comprobados al bajar y tras subir): el mismo comando del paso 3 la sube; no hace falta subirla a mano ni avisar para darla de alta.
 5. **Pegar el resultado.** Se pega al Coordinador el contenido de `espejo_ine_observatorio_r2_resultado.json` (`resumen` y `fallidas`).
 
 Nada más hay que subir para T-599: las otras ocho piezas ya están (§1.2).
