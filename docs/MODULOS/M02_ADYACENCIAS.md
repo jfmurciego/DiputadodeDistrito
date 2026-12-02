@@ -20,3 +20,11 @@ CUSEC de ambos extremos debe existir en M01; no se permiten auto-aristas; la par
 
 ## Reutilización
 Solo debe recalcularse si cambia la geometría, el conjunto de secciones o el criterio de adyacencia. No depende del algoritmo de distritación ni de las elecciones.
+
+## Normalización de huecos cartográficos (7.5.0, T-666b, P31)
+Si, tras las aristas geométricas y las pasarelas declaradas, una provincia de un territorio continental sigue partida,
+M02 la une por los huecos más cortos que no superen la tolerancia única de Deslinde
+(`deslinde.entradas.TOLERANCIA_HUECO_M`), con aristas `cartographic_gap` que llevan su distancia (`gap_m`). Nunca se
+aplica a territorios con particiones físicas (islas). Una provincia conexa no recibe ninguna arista. La tolerancia
+está sin activar (None): se activa solo si, medida en las 52 provincias y las 19 comunidades, crea exactamente los
+huecos declarados hoy. Sin activar, la salida es la de 7.4.0 byte a byte.

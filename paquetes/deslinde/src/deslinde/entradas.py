@@ -53,6 +53,10 @@ TRATAMIENTO = {
     HUECO: "se repara en la normalización geométrica con una única tolerancia en metros (P31)",
 }
 EJEMPLOS = 10
+# P31: tolerancia ÚNICA (metros) de la normalización de huecos cartográficos en M02. None = sin activar. Se activa solo
+# si, medida en las 52 provincias y las 19 comunidades, las adyacencias nuevas que crea son exactamente los huecos
+# declarados hoy (criterio del planificador, D-268). Nunca por contrato ni por territorio.
+TOLERANCIA_HUECO_M: float | None = None
 
 
 class ErrorEntrada(ValueError):
@@ -83,6 +87,11 @@ def _poblacion_valida(v) -> bool:
     if isinstance(v, float):
         return math.isfinite(v) and v >= 0 and v == int(v)
     return isinstance(v, int) and v >= 0
+
+
+def componentes(nodos: Iterable[str], adj: Mapping[str, set]) -> list[list[str]]:
+    """Componentes conexos de `nodos` con las aristas `adj`, ordenados (mayor primero; desempate por id)."""
+    return _componentes(set(nodos), adj)
 
 
 def _componentes(nodos: set, adj: Mapping[str, set]) -> list[list[str]]:

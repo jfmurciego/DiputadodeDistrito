@@ -7,7 +7,8 @@ control positivo (entrada sana: sin código y sin cambios) y negativo (el defect
 - ENTRADA_MUNICIPIO_NO_CONEXO: municipio en dos trozos; el enlace declarado lo repara.
 - ENTRADA_CODIGO_CAMBIADO: fila 1:1 de la tabla con sha256 → renombra; sin fila, sha256 distinto, destino sin
   geometría o choque → para.
-- ENTRADA_HUECO: bosque mínimo de huecos ≤ tolerancia; un ámbito conexo no recibe aristas.
+- ENTRADA_HUECO: bosque mínimo de huecos ≤ tolerancia; un ámbito conexo no recibe aristas; M02 7.5.0 une solo la
+  provincia partida y dentro de la tolerancia; la tolerancia única sigue sin activar.
 - Adaptador M04: validar_entradas para con «M04 ENTRADA_…» y deja pasar lo sano.
 """
 import hashlib
@@ -144,6 +145,42 @@ class Hueco(unittest.TestCase):
         self.assertEqual(E.enlaces_hueco([["a"], ["b"]], [("a", "b", 1001.0)], 1000), [])
         with self.assertRaises(ValueError):
             E.enlaces_hueco([["a"]], [], 0)
+
+
+@unittest.skipUnless(HAY_GEO, "sin geopandas")
+class HuecoM02(unittest.TestCase):
+    """M02 7.5.0: normalizar_huecos sobre geometría sintética en metros (EPSG:25830)."""
+
+    def _m02(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("m02_t666b", ROOT / "modulos/02_construir_adyacencias.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        return m
+
+    def _geo(self):
+        import geopandas as gpd
+        cuadro = lambda x0, x1: Polygon([(x0, 0), (x1, 0), (x1, 100), (x0, 100)])
+        # A y B se tocan; C está a 758 m de B; D, a 1.500 m de C (otra provincia, sola)
+        ids = ["0900101001", "0900101002", "0900201001", "3400101001"]
+        geoms = [cuadro(0, 100), cuadro(100, 200), cuadro(958, 1058), cuadro(2558, 2658)]
+        g = gpd.GeoDataFrame({"CUSEC": ids, "CPRO": ["09", "09", "09", "34"]}, geometry=geoms, crs="EPSG:25830")
+        units = {i: {"province": pv, "municipality": i[:5]} for i, pv in zip(ids, g["CPRO"])}
+        return g, units
+
+    def test_une_solo_lo_partido_y_dentro_de_la_tolerancia(self):
+        m, (g, units) = self._m02(), self._geo()
+        out = m.normalizar_huecos(g, "CUSEC", units, [("0900101001", "0900101002")], "EPSG:25830", 1000)
+        self.assertEqual([(e["u"], e["v"], e["gap_m"], e["admin_scope"]) for e in out],
+                         [("0900101002", "0900201001", 758.0, "province:09")])
+        self.assertEqual(m.normalizar_huecos(g, "CUSEC", units, [("0900101001", "0900101002")], "EPSG:25830", 700),
+                         [])
+        conexo = [("0900101001", "0900101002"), ("0900101002", "0900201001")]
+        self.assertEqual(m.normalizar_huecos(g, "CUSEC", units, conexo, "EPSG:25830", 1000), [])
+
+    def test_sin_activar_hoy(self):
+        # la tolerancia única está sin activar hasta medirla en las 52 y las 19 (criterio del planificador)
+        self.assertIsNone(E.TOLERANCIA_HUECO_M)
 
 
 @unittest.skipUnless(HAY_GEO, "sin geopandas")
