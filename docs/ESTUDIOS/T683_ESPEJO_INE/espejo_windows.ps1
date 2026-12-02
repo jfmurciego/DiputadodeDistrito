@@ -1,0 +1,274 @@
+<#
+PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
+CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
+cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
+MOTIVO: el INE corta la conexion a los runners y a la nube; el espejo con huella lo lee la adquisicion (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
+Necesita: curl.exe (viene con Windows 10 1803+; se llama explicitamente, nunca el alias de Invoke-WebRequest) y gh (GitHub CLI) con sesion iniciada y permiso de escritura en el repositorio. No usa WSL, no usa el
+repositorio local, no instala nada. El token de gh no se imprime, no se guarda en disco ni queda en el historial: pasa a curl.exe por la entrada estandar (-H @-), no por los argumentos.
+Se puede repetir sin estropear nada: lo que ya esta en el release se salta (y se compara con el MANIFIESTO.json publicado: si no es lo mismo, para); nunca sobrescribe.
+Espacio: ~2 GB libres en la carpeta de trabajo (C:\ddd-espejo-ine; se puede borrar al terminar).
+USO (PowerShell del propietario, con su frase que autoriza crear el release y subir):
+  1) Bajar el guion:   irm https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows.ps1 -OutFile espejo_windows.ps1
+  2) Prueba sin subir: powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1 -Limite 1 -SoloBajar     (baja y valida la primera provincia; no toca el release)
+  3) Lote completo:    powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1                          (20-40 min; el padron son ~1,6 GB)
+  4) Pega en el chat el bloque entre "RESUMEN PARA PEGAR EN EL CHAT" y "FIN" (una linea por pieza: cpro, asset, sha256, bytes; y la del padron con contenido_sha256).
+Si falla, el mensaje empieza por ERROR y se puede repetir el mismo comando. Sale con codigo 1 si algo falla.
+NOTA de version: la validacion de cada provincia es heuristica (llaves, corchetes, FeatureCollection, CPRO); la estricta (json.loads) la repite `espejo_ine_ogc.py indexar` antes de fijar el indice.
+Ficheros ASCII (PowerShell 5.1 sin BOM los lee como ANSI).
+#>
+[CmdletBinding()]
+param(
+    [string]$Trabajo = 'C:\ddd-espejo-ine',
+    [switch]$SoloBajar,   # baja y valida, escribe MANIFIESTO.json, NO toca el release
+    [int]$Limite = 0      # procesa solo las N primeras provincias y no el padron (0 = todo); solo con -SoloBajar
+)
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$REPO = 'jfmurciego/DiputadodeDistrito'
+$TAG = 'fuente-ine-ogc-secciones-2025'
+$OGC = 'https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items'
+$URL_PADRON = 'https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv'
+$ASSET_PADRON = 'padron_65034.csv.gz'
+$UA = 'DiputadoDeDistrito/2.1 (+espejo INE)'
+
+function Url-De([string]$cpro) {
+    "${OGC}?f=application%2Fgeo%2Bjson&filter=CPRO%3D%27${cpro}%27&filter-lang=cql2-text&limit=10000"
+}
+
+function Sha256Hex([string]$ruta) { (Get-FileHash -Algorithm SHA256 -LiteralPath $ruta).Hash.ToLower() }
+
+# Los comandos nativos no se ejecutan con $ErrorActionPreference='Stop' (en PS 5.1 el stderr de un nativo seria una excepcion): se envuelven, se captura codigo y salida.
+function Invoke-Nativo([string]$Exe, [string[]]$Argumentos, $Entrada = $null) {
+    $ErrorActionPreference = 'Continue'
+    if ($null -ne $Entrada) { $salida = $Entrada | & $Exe @Argumentos 2>&1 } else { $salida = & $Exe @Argumentos 2>&1 }
+    $codigo = $LASTEXITCODE
+    [pscustomobject]@{ Codigo = $codigo; Salida = (($salida | ForEach-Object { "$_" }) -join "`n") }
+}
+
+# curl.exe con reintentos y espera creciente; $true si baja
+function Bajar-Url([string]$url, [string]$destino, [int]$maxSeg) {
+    for ($i = 1; $i -le 6; $i++) {
+        Remove-Item -LiteralPath $destino -Force -ErrorAction SilentlyContinue
+        $r = Invoke-Nativo 'curl.exe' @('-fsS', '--max-time', "$maxSeg", '-A', $UA, '-o', $destino, $url)
+        if ($r.Codigo -eq 0) { return $true }
+        Write-Host "  intento $i de 6 fallido (curl.exe $($r.Codigo)); espero $($i * 10) s"
+        Start-Sleep -Seconds ($i * 10)
+    }
+    return $false
+}
+
+# Respuesta OGC valida (heuristica, igual que el guion del Mac): un solo objeto JSON completo, FeatureCollection con al menos una Feature y todas las CPRO iguales a la pedida.
+# Devuelve $null si vale o el motivo si no.
+function Valida-Provincia([string]$ruta, [string]$cpro) {
+    $t = [IO.File]::ReadAllText($ruta, [Text.Encoding]::UTF8).Trim()
+    if ($t.Length -eq 0 -or $t[0] -ne '{' -or $t[$t.Length - 1] -ne '}') { return 'no empieza por { y acaba en } (XML, texto o cortado)' }
+    $a = $t.Length - $t.Replace('{', '').Length; $b = $t.Length - $t.Replace('}', '').Length
+    if ($a -ne $b) { return "llaves sin cerrar ($a abiertas, $b cerradas): JSON cortado" }
+    $a = $t.Length - $t.Replace('[', '').Length; $b = $t.Length - $t.Replace(']', '').Length
+    if ($a -ne $b) { return "corchetes sin cerrar ($a abiertos, $b cerrados): JSON cortado" }
+    if (-not [regex]::IsMatch($t, '"type"\s*:\s*"FeatureCollection"')) { return 'no es un FeatureCollection' }
+    if (-not [regex]::IsMatch($t, '"type"\s*:\s*"Feature"')) { return 'FeatureCollection sin ninguna Feature' }
+    $cps = @([regex]::Matches($t, '"CPRO"\s*:\s*"?(\d+)') | ForEach-Object { $_.Groups[1].Value.TrimStart('0') } | Sort-Object -Unique)
+    if ($cps.Count -ne 1 -or $cps[0] -ne $cpro.TrimStart('0')) { return "las features traen CPRO distintas de $cpro (halladas: $($cps -join ','))" }
+    return $null
+}
+
+function Gzip-Fichero([string]$origen, [string]$destino) {
+    $in = [IO.File]::OpenRead($origen); $out = [IO.File]::Create($destino)
+    try {
+        $g = New-Object IO.Compression.GzipStream($out, [IO.Compression.CompressionLevel]::Optimal)
+        try { $in.CopyTo($g, 1048576) } finally { $g.Dispose() }
+    } finally { $out.Dispose(); $in.Dispose() }
+}
+
+# sha256 y bytes del contenido de un gzip (sin dejarlo descomprimido en disco)
+function Sha256-Gunzip([string]$gz) {
+    $sha = [Security.Cryptography.SHA256]::Create(); $fs = [IO.File]::OpenRead($gz)
+    try {
+        $g = New-Object IO.Compression.GzipStream($fs, [IO.Compression.CompressionMode]::Decompress)
+        $buf = New-Object byte[] 1048576; $n = 0L
+        while (($k = $g.Read($buf, 0, $buf.Length)) -gt 0) { [void]$sha.TransformBlock($buf, 0, $k, $null, 0); $n += $k }
+        [void]$sha.TransformFinalBlock($buf, 0, 0); $g.Dispose()
+        [pscustomobject]@{ Sha = (($sha.Hash | ForEach-Object { $_.ToString('x2') }) -join ''); Bytes = $n }
+    } finally { $fs.Dispose() }
+}
+
+function Contra-Manifiesto([string]$asset, [string]$sha) {
+    if ($null -eq $script:Publicado) { return }
+    if ($script:Publicado[$asset] -ne $sha) {
+        throw "ASSET_DISTINTO_DEL_MANIFIESTO ${asset}: la huella $sha no es la que declara el MANIFIESTO.json publicado; no se toca nada"
+    }
+}
+
+function Subir([string]$fichero, [string]$nombre, [string]$tipo) {
+    # el token va por la entrada estandar (-H @-): ni en los argumentos de curl.exe ni en el historial
+    $cab = "Authorization: Bearer $($script:Token)"
+    $r = Invoke-Nativo 'curl.exe' @('-fsS', '-X', 'POST', '-H', '@-', '-H', 'Accept: application/vnd.github+json', '-H', "Content-Type: $tipo",
+        '--data-binary', ('@' + $fichero), "https://uploads.github.com/repos/$REPO/releases/$($script:Rel)/assets?name=$nombre") $cab
+    if ($r.Codigo -ne 0) { throw "no pude subir $nombre (curl.exe $($r.Codigo)); repetir el guion lo completa" }
+    Write-Host "subido $nombre"
+}
+
+function Buscar-Gh {
+    $c = Get-Command gh -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($c) { return $c.Source }
+    foreach ($p in @("$env:ProgramFiles\GitHub CLI\gh.exe", "$env:LOCALAPPDATA\Programs\GitHub CLI\gh.exe", "$env:USERPROFILE\.local\bin\gh.exe")) {
+        if (Test-Path -LiteralPath $p) { return $p }
+    }
+    return $null
+}
+
+try {
+    if ($Limite -gt 0 -and -not $SoloBajar) { throw 'ERROR: -Limite solo se usa con -SoloBajar (una subida parcial dejaria el release incompleto).' }
+    if (-not (Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue)) { throw 'ERROR: no encuentro curl.exe (Windows 10 1803 o posterior).' }
+    $Trabajo = [IO.Path]::GetFullPath($Trabajo)
+    $nuevo = Join-Path $Trabajo 'nuevo'
+    New-Item -ItemType Directory -Force -Path $nuevo | Out-Null
+
+    $script:Rel = $null; $script:Token = $null; $script:Publicado = $null
+    $existentes = @{}      # nombre -> objeto asset del release
+    $gh = $null
+    if (-not $SoloBajar) {
+        $gh = Buscar-Gh
+        if (-not $gh) { throw 'ERROR: no encuentro gh (GitHub CLI).' }
+        if ((Invoke-Nativo $gh @('auth', 'status')).Codigo -ne 0) { throw "ERROR: gh no tiene sesion: ejecuta 'gh auth login'." }
+        $push = (Invoke-Nativo $gh @('api', "repos/$REPO", '--jq', '.permissions.push')).Salida.Trim()
+        if ($push -ne 'true') { throw "ERROR: gh no tiene permiso de escritura en $REPO (permissions.push=$push)." }
+        $script:Token = (Invoke-Nativo $gh @('auth', 'token')).Salida.Trim()
+        if (-not $script:Token) { throw 'ERROR: gh no devolvio token.' }
+
+        $r = Invoke-Nativo $gh @('api', "repos/$REPO/releases/tags/$TAG")
+        if ($r.Codigo -ne 0) {
+            Write-Host "Creando el release $TAG"
+            $r = Invoke-Nativo $gh @('api', '-X', 'POST', "repos/$REPO/releases", '-f', "tag_name=$TAG", '-f', "name=$TAG", '-f', 'target_commitish=main',
+                '-f', 'body=Espejo de fuentes del INE (secciones censales 2025 por provincia y padron 65034); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683).')
+            if ($r.Codigo -ne 0) { throw "ERROR: no pude crear el release: $($r.Salida)" }
+        }
+        $release = $r.Salida | ConvertFrom-Json
+        $script:Rel = $release.id
+        # lista fresca de assets (sin --jq: en PS 5.1 las comillas dentro de un argumento nativo se pierden)
+        $r = Invoke-Nativo $gh @('api', "repos/$REPO/releases/$($script:Rel)")
+        if ($r.Codigo -ne 0) { throw "ERROR: no pude leer los assets del release $TAG; no sigo con una lista vacia (repetir el guion)." }
+        foreach ($a in @(($r.Salida | ConvertFrom-Json).assets)) { $existentes[[string]$a.name] = $a }
+
+        # si el release ya tiene MANIFIESTO.json (pasada anterior completa), cada asset publicado o nuevo debe tener la huella que declara
+        if ($existentes.ContainsKey('MANIFIESTO.json')) {
+            $pub = Join-Path $nuevo 'publicado.json'
+            if (-not (Bajar-Url ($existentes['MANIFIESTO.json'].browser_download_url) $pub 300)) { throw 'ERROR: no pude leer MANIFIESTO.json del release.' }
+            $script:Publicado = @{}
+            foreach ($p in @((Get-Content -LiteralPath $pub -Raw -Encoding UTF8 | ConvertFrom-Json).piezas)) { $script:Publicado[[string]$p.asset] = [string]$p.sha256 }
+        }
+    }
+
+    # huella y bytes de un asset que ya esta en el release (si la API no da digest, se baja y se mide)
+    function Del-Release([string]$nombre) {
+        $a = $existentes[$nombre]
+        $dig = if ($a.PSObject.Properties['digest'] -and $a.digest) { ([string]$a.digest) -replace '^sha256:', '' } else { '' }
+        if (-not $dig) {
+            $tmp = Join-Path $nuevo '_comprobar'
+            if (-not (Bajar-Url ($a.browser_download_url) $tmp 600)) { throw "ERROR: no pude leer $nombre del release" }
+            $dig = Sha256Hex $tmp
+            Remove-Item -LiteralPath $tmp -Force
+        }
+        Contra-Manifiesto $nombre $dig
+        [pscustomobject]@{ Sha = $dig; Bytes = [long]$a.size }
+    }
+
+    $piezas = New-Object System.Collections.ArrayList
+    $pendientes = New-Object System.Collections.ArrayList
+
+    # ---- 1/3 provincias: dos descargas iguales
+    $hasta = if ($Limite -gt 0) { $Limite } else { 52 }
+    for ($n = 1; $n -le $hasta; $n++) {
+        $cpro = '{0:D2}' -f $n
+        $asset = "secciones_2025_${cpro}.geojson"
+        $url = Url-De $cpro
+        $f = Join-Path $nuevo $asset
+        if ($existentes.ContainsKey($asset)) {
+            $d = Del-Release $asset
+            Write-Host "${cpro} ya estaba en el release"
+            $sha = $d.Sha; $bytes = $d.Bytes
+        } else {
+            if (-not (Bajar-Url $url $f 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE" }
+            if (-not (Bajar-Url $url "${f}.2" 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE (2.a vez)" }
+            $a1 = Sha256Hex $f; $a2 = Sha256Hex "${f}.2"
+            if ($a1 -ne $a2) { throw "ERROR: NO_DETERMINISTA CPRO=${cpro}: dos peticiones seguidas dan bytes distintos ($a1 / $a2); no se sube nada de esa pieza" }
+            $motivo = Valida-Provincia $f $cpro
+            if ($motivo) { throw "ERROR: ESPEJO_NO_VALIDO CPRO=${cpro}: $motivo; no se sube nada" }
+            Contra-Manifiesto $asset $a1
+            Remove-Item -LiteralPath "${f}.2" -Force
+            $sha = $a1; $bytes = (Get-Item -LiteralPath $f).Length
+            [void]$pendientes.Add($asset)
+            Write-Host "${cpro} $sha"
+        }
+        [void]$piezas.Add([ordered]@{ cpro = $cpro; asset = $asset; url = $url; sha256 = $sha; bytes = [long]$bytes })
+    }
+
+    # ---- 2/3 padron vivo (una sola bajada: dinamico y de ~1,6 GB; se guarda en gzip)
+    $padronPieza = $null
+    if ($Limite -le 0) {
+        $gz = Join-Path $nuevo $ASSET_PADRON
+        if ($existentes.ContainsKey($ASSET_PADRON)) {
+            $d = Del-Release $ASSET_PADRON
+            if (-not (Bajar-Url ($existentes[$ASSET_PADRON].browser_download_url) $gz 3600)) { throw 'ERROR: no pude leer el padron del release' }
+            $c = Sha256-Gunzip $gz
+            Write-Host 'padron ya estaba en el release'
+            $shaGz = $d.Sha; $bytesGz = $d.Bytes
+        } else {
+            $crudo = Join-Path $nuevo '_crudo'
+            Write-Host 'Bajando el padron 65034 (~1,6 GB; tarda)'
+            if (-not (Bajar-Url $URL_PADRON $crudo 7200)) { throw 'ERROR: no se pudo bajar el padron del INE' }
+            $fs = [IO.File]::OpenRead($crudo)
+            try { $buf = New-Object byte[] 200; $k = $fs.Read($buf, 0, 200) } finally { $fs.Dispose() }
+            $cabecera = [Text.Encoding]::UTF8.GetString($buf, 0, $k).ToLower()
+            if ($cabecera -match 'doctype|<html') { throw 'ERROR: ESPEJO_ES_HTML padron: el INE devolvio una pagina, no datos' }
+            Gzip-Fichero $crudo $gz
+            Remove-Item -LiteralPath $crudo -Force
+            $c = Sha256-Gunzip $gz
+            $shaGz = Sha256Hex $gz; $bytesGz = (Get-Item -LiteralPath $gz).Length
+            Contra-Manifiesto $ASSET_PADRON $shaGz
+            [void]$pendientes.Add($ASSET_PADRON)
+        }
+        $padronPieza = [ordered]@{ cpro = 'padron'; asset = $ASSET_PADRON; url = $URL_PADRON; compresion = 'gzip'; sha256 = $shaGz; bytes = [long]$bytesGz; contenido_sha256 = $c.Sha; contenido_bytes = [long]$c.Bytes }
+        [void]$piezas.Add($padronPieza)
+    }
+
+    # ---- MANIFIESTO
+    $manifiesto = [ordered]@{ edicion = 2025; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
+    $json = $manifiesto | ConvertTo-Json -Depth 5
+    $fm = Join-Path $nuevo 'MANIFIESTO.json'
+    [IO.File]::WriteAllText($fm, $json + "`n", (New-Object Text.UTF8Encoding($false)))
+
+    # ---- 3/3 subida (sin sobrescribir)
+    if ($SoloBajar) {
+        Write-Host "SoloBajar: no se toca el release. Ficheros y MANIFIESTO.json en $nuevo"
+    } else {
+        foreach ($asset in $pendientes) {
+            $tipo = if ($asset.EndsWith('.gz')) { 'application/gzip' } else { 'application/geo+json' }
+            Subir (Join-Path $nuevo $asset) $asset $tipo
+        }
+        if ($existentes.ContainsKey('MANIFIESTO.json')) {
+            Write-Host "MANIFIESTO.json ya estaba en el release: no se sobrescribe (el de esta pasada queda en $fm)"
+        } else {
+            Subir $fm 'MANIFIESTO.json' 'application/json'
+        }
+    }
+
+    # ---- resumen para pegar en el chat
+    Write-Host ''
+    Write-Host "== RESUMEN PARA PEGAR EN EL CHAT: release $TAG (cpro asset sha256 bytes) =="
+    foreach ($p in $piezas) { Write-Host "$($p.cpro) $($p.asset) $($p.sha256) $($p.bytes)" }
+    if ($padronPieza) { Write-Host "padron contenido_sha256=$($padronPieza.contenido_sha256) contenido_bytes=$($padronPieza.contenido_bytes)" }
+    Write-Host "ficheros subidos en esta pasada: $($pendientes.Count)"
+    Write-Host '== FIN =='
+    exit 0
+} catch {
+    # tipo, mensaje, linea y pila: nunca vacio
+    Write-Host ''
+    Write-Host "ERROR ($($_.Exception.GetType().FullName)): $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "En: $($_.InvocationInfo.PositionMessage)"
+    Write-Host $_.ScriptStackTrace
+    exit 1
+}

@@ -1,0 +1,88 @@
+# VERSIÓN: 1.0.0
+# CAMBIOS: 1.0.0: fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
+# ANTERIOR: ninguna (fichero nuevo)
+"""T-683: espejo_windows.ps1 declara lo mismo que espejo_mac.sh (release, URL, assets, esquema del manifiesto) y respeta las reglas de Windows del propietario."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+DIR = Path(__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE"
+PS1 = (DIR / "espejo_windows.ps1").read_text(encoding="utf-8")
+SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
+CODIGO = re.sub(r"(?m)(^|\s)#[^\n]*", "", re.sub(r"(?s)<#.*?#>", "", PS1))  # sin la cabecera ni los comentarios
+INDICE = json.loads((Path(__file__).resolve().parents[1] / "orchestracion" / "espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
+
+
+def constante_ps(nombre):
+    return re.search(r"(?m)^\$" + nombre + r" = '([^']*)'", PS1).group(1)
+
+
+def constante_sh(nombre):
+    return re.search(r'(?m)^' + nombre + r'="([^"]*)"', SH).group(1)
+
+
+class GuionWindows(unittest.TestCase):
+    def test_mismas_constantes_que_el_del_mac_y_el_indice(self):
+        for ps, sh in (("REPO", "REPO"), ("TAG", "TAG"), ("OGC", "OGC"), ("URL_PADRON", "URL_PADRON"), ("ASSET_PADRON", "ASSET_PADRON")):
+            self.assertEqual(constante_ps(ps), constante_sh(sh), ps)
+        self.assertEqual(constante_ps("TAG"), INDICE["release_tag"])
+        self.assertEqual(constante_ps("ASSET_PADRON"), INDICE["piezas"][-1]["asset"])
+
+    def test_url_de_reproduce_las_52_url_del_indice(self):
+        plantilla = re.search(r'function Url-De\(\[string\]\$cpro\) \{\s*"([^"]*)"', PS1).group(1)
+        for pieza in INDICE["piezas"][:52]:
+            url = plantilla.replace("${OGC}", constante_ps("OGC")).replace("${cpro}", pieza["cpro"])
+            self.assertEqual(url, pieza["url"])
+
+    def test_assets_y_manifiesto_como_el_del_mac(self):
+        self.assertIn('"secciones_2025_${cpro}.geojson"', PS1)
+        self.assertIn("secciones_2025_$cpro.geojson", SH)
+        for campo in ("cpro", "asset", "url", "sha256", "bytes", "compresion", "contenido_sha256", "contenido_bytes"):
+            self.assertIn(campo + " =", PS1)
+            self.assertIn('"' + campo + '"', SH)
+        self.assertIn("MANIFIESTO.json", PS1)
+        for codigo in ("NO_DETERMINISTA", "ESPEJO_NO_VALIDO", "ESPEJO_ES_HTML", "ASSET_DISTINTO_DEL_MANIFIESTO"):
+            self.assertIn(codigo, PS1)
+            self.assertIn(codigo, SH)
+
+    def test_reglas_de_windows(self):
+        self.assertTrue(PS1.isascii(), "PowerShell 5.1 sin BOM lee como ANSI: solo ASCII")
+        self.assertNotRegex(CODIGO, r"(?mi)^\s*(&\s*)?curl\s")  # nunca el alias de Invoke-WebRequest
+        self.assertNotRegex(CODIGO, r"(?i)'curl'|\"curl\"")
+        self.assertIn("curl.exe", CODIGO)
+        self.assertIn("Get-FileHash", CODIGO)
+        self.assertNotRegex(CODIGO, r"(?i)\bwsl\b")
+        self.assertNotRegex(CODIGO, r"(?i)Invoke-WebRequest|Invoke-RestMethod|\biwr\b|\birm\b")  # las descargas van por curl.exe
+        self.assertIn("Buscar-Gh", CODIGO)
+
+    def test_el_token_no_se_imprime_ni_va_en_argumentos(self):
+        self.assertNotRegex(PS1, r"Write-(Host|Output|Verbose|Debug).*Token")
+        self.assertIn("'-H', '@-'", PS1)
+        self.assertNotRegex(PS1, r"Bearer \$\(\$script:Token\)'")
+        for linea in PS1.splitlines():
+            if "Bearer" in linea and "@(" in linea:
+                self.fail("el token no puede ir en la lista de argumentos: " + linea)
+        self.assertNotRegex(PS1, r"Set-Content|Out-File|\$env:GH_TOKEN|Start-Transcript")
+
+    def test_comandos_nativos_envueltos_y_sin_comillas_dentro_de_argumentos(self):
+        self.assertIn("function Invoke-Nativo", PS1)
+        self.assertIn("$LASTEXITCODE", PS1)
+        self.assertNotIn("--jq '", PS1)  # en PS 5.1 las comillas dentro de un argumento nativo se pierden
+        self.assertNotRegex(PS1, r"\$ErrorActionPreference\s*=\s*'Stop'\s*\n\s*&\s*gh")
+
+    def test_sintaxis_equilibrada_y_try_catch_con_pila(self):
+        sin_texto = re.sub(r"'[^'\n]*'|\"[^\"\n]*\"", "", CODIGO)
+        for a, b in (("{", "}"), ("(", ")"), ("[", "]")):
+            self.assertEqual(sin_texto.count(a), sin_texto.count(b), a + b)
+        self.assertIn("ScriptStackTrace", PS1)
+        self.assertIn("GetType().FullName", PS1)
+        self.assertIn("exit 1", PS1)
+
+    def test_solo_bajar_no_toca_el_release_y_limite_exige_solo_bajar(self):
+        self.assertIn("-Limite solo se usa con -SoloBajar", PS1)
+        self.assertRegex(PS1, r"if \(-not \$SoloBajar\) \{\s*\$gh = Buscar-Gh")
+
+
+if __name__ == "__main__":
+    unittest.main()
