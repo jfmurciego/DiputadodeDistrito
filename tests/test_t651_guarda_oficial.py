@@ -47,7 +47,7 @@ class Guarda(unittest.TestCase):
 
     def test_los_manifest_reales_de_las_oficiales_estan_protegidos(self):
         reales = ra.comunidades_oficiales(["aut09", "aut12", "aut13"], ROOT / ra.SALIDA_VIGENTE)
-        self.assertIn("aut09", reales)
+        self.assertEqual([c for c in reales if c in ("aut09", "aut12")], ["aut09", "aut12"])
         self.assertNotIn("aut13", reales)  # 13 comunidades siguen en secundaria
 
 
