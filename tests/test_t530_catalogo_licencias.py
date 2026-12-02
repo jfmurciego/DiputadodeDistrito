@@ -56,7 +56,7 @@ class LicenciasFuentes(unittest.TestCase):
 
     def test_651_con_licencia_y_conteo_por_estado(self):
         r = lf.resumen({"fuentes": self.FUENTES})
-        self.assertEqual(r, {"fuentes": 652, "acreditadas": 23, "sin_acreditar": 629, "sin_campo": 0})
+        self.assertEqual(r, {"fuentes": 653, "acreditadas": 23, "sin_acreditar": 630, "sin_campo": 0})
 
     def test_acreditada_cita_fuente_y_sin_acreditar_no_inventa_texto(self):
         for nombre, f in self.FUENTES.items():
