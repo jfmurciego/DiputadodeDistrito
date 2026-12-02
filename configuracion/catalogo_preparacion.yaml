@@ -1244,6 +1244,7 @@ territories:
         source_commit: 8b2dc48b3dd97f563f4042f8d7ee6ada6424491b
       evidence:
         territorial_product: territorios/nac14/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac14/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac15
   name: Congreso La Coruña
