@@ -3,11 +3,15 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Formación global condicional · entradas con código
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes
 FECHA: 2026-12-02
 ESTADO: candidato (T-666b)
-CAMBIOS: 1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
+CAMBIOS: 1.2.0 (T-666b, PR-2) — las islas ya entran (Deslinde 1.6): el informe de la formación global lleva
+  `componentes` (deslinde.componentes): componentes físicos por partición, reparto exacto de K frente al declarado
+  y los certificados de clase («isla menor que un distrito», «entre suelo y techo», «indivisible mayor que el
+  techo»), con qué exenciones declaradas quedan probadas. FORMACION_GLOBAL_NO_APLICA ya no sale por las islas.
+  1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
   deslinde.entradas (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO); un defecto para con
   su código. _cargar ya no da población 0 a un nodo sin `pop` (lo para la validación). Lo que hoy pasa no cambia.
   1.0.0 — fichero nuevo.
@@ -15,7 +19,7 @@ MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código
   1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.0.0_20261202.py
+ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.1.0_20261202.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -49,7 +53,7 @@ if str(_DESLINDE) not in sys.path:
 
 from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
@@ -231,6 +235,26 @@ def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
     return rep
 
 
+def informe_componentes(secs, aristas, reglas, cfg) -> dict:
+    """1.2.0: componentes físicos de cada provincia o partición de la formación, reparto exacto de K frente al
+    declarado (province_districts) y certificados de clase; qué exenciones por partición declaradas quedan probadas."""
+    from deslinde import componentes as C  # noqa: PLC0415
+
+    fis = C.componentes_fisicos([(s.id, s.poblacion, s.provincia, s.municipio) for s in secs], aristas)
+    comps = [C.Componente(p, tuple(m for c in cs for m in c.municipios)) for p, cs in sorted(fis.items())]
+    k = sum(c for _, c in reglas.cuotas)
+    inf = C.repartir(comps, k, reglas.objetivo, reglas.suelo, reglas.techo, reglas.limite_atomico,
+                     declarado=dict(reglas.cuotas))
+    inf["no_conexas"] = {p: [c.poblacion for c in cs] for p, cs in sorted(fis.items()) if len(cs) > 1}
+    if inf.get("reparto"):
+        probadas = set(inf["exentos_suelo"]) | set(inf["exentos_techo"])
+        declaradas = set(reglas.exentas_suelo_particion) | set(reglas.exentas_techo_particion)
+        inf["exenciones_por_particion"] = {"declaradas": sorted(declaradas), "con_certificado": sorted(
+            declaradas & probadas), "sin_certificado": sorted(declaradas - probadas),
+            "necesarias_no_declaradas": sorted(probadas - declaradas)}
+    return inf
+
+
 def particionador(reglas):
     """Reparto del resto de un municipio partido con el particionador de la formación de hoy (crecimiento +
     reequilibrio de m04_seed_engine_v7410); CP-SAT de Deslinde si falla y el resto es pequeño (≤ 400 secciones)."""
@@ -275,15 +299,22 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
 
     particionar = particionador(reglas)
     territorio = str((cfg.get("meta") or {}).get("territory_id") or "")
+    componentes = informe_componentes(secs, aristas, reglas, cfg)
+    exp = componentes.get("exenciones_por_particion") or {}
+    print(f"[Módulo 4] componentes (Deslinde componentes): reparto exacto={componentes.get('reparto')} "
+          f"coincide con el declarado={(componentes.get('declarado') or {}).get('coincide_con_exacto')} "
+          f"exenciones sin certificado={exp.get('sin_certificado')}", flush=True)
     res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionar, territorio=territorio,
                    log=lambda x: print(x, flush=True))
+    res.informe["componentes"] = componentes
     report_path = s4.get("out_report", "")
     if res.estado == "CERTIFICADO":
         if report_path:
             dest = Path(str(report_path).replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
             if dest == Path(report_path):
                 dest = Path(report_path).with_name(Path(report_path).stem + "_certificado.json")
-            dest.write_text(json.dumps({**res.certificado, "entrada": entrada}, ensure_ascii=False, indent=2),
+            dest.write_text(json.dumps({**res.certificado, "entrada": entrada, "componentes": componentes},
+                                       ensure_ascii=False, indent=2),
                             encoding="utf-8")
         raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: {res.certificado['lectura']}")
     viol = F.validar(res, secs, aristas, cfg) if res.estado == "PLAN" else []
