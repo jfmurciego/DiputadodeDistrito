@@ -59,6 +59,11 @@ if a[:2] == ["s3", "cp"]:
             if m is not None: Path(str(p) + ".meta").write_text(json.dumps(m))
     else:
         shutil.copyfile(local(ks), dst)
+elif a[:2] == ["s3api", "list-objects-v2"]:
+    pre = a[a.index("--prefix") + 1]
+    ks = sorted(str(q.relative_to(b)) for q in b.rglob("*") if q.is_file() and not q.name.endswith(".meta")
+                and str(q.relative_to(b)).startswith(pre))
+    print(json.dumps(ks or None))
 elif a[:2] == ["s3", "rm"]:
     k = a[2].split("/", 3)[3]
     for x in (local(k), Path(str(local(k)) + ".meta")):
@@ -193,6 +198,22 @@ class R2Simulado(unittest.TestCase):
         self.assertEqual(q.returncode, 0, q.stderr)
         self.assertEqual((self.tmp / "dest" / "b" / "c.txt").read_bytes(), b"otro\n")
         self.assertEqual(self.run_("bajar", "--fijo", "nada", "--destino", str(self.tmp / "x")).returncode, 44)
+
+    def test_fijo_poda_y_deja_dos(self):
+        idents = []
+        for i in range(4):
+            (self.d / "b" / "c.txt").write_bytes(f"v{i}\n".encode())
+            self.assertEqual(self.run_("subir", "--fijo", "f", "--dir", str(self.d)).returncode, 0)
+            idents.append(pr.identidad(self.d))
+        quedan = sorted(x.name for x in (self.bucket / "ci-productos/fijos/f").iterdir() if x.name.endswith(".tar.gz"))
+        self.assertEqual(quedan, sorted(f"{i}.tar.gz" for i in idents[-2:]))
+        self.assertEqual(len([x for x in (self.bucket / "ci-productos/fijos/f").iterdir() if x.name.endswith(".indice")]), 2)
+        q = self.run_("bajar", "--fijo", "f", "--destino", str(self.tmp / "dest"))
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertEqual((self.tmp / "dest" / "b" / "c.txt").read_bytes(), b"v3\n")
+        # la misma identidad otra vez: no poda la anterior
+        self.run_("subir", "--fijo", "f", "--dir", str(self.d))
+        self.assertEqual(len([x for x in (self.bucket / "ci-productos/fijos/f").iterdir() if x.name.endswith(".tar.gz")]), 2)
 
     def test_fallo_borra_solo_lo_suyo(self):
         otro = self.tmp / "otro"
@@ -398,6 +419,8 @@ def _bloque(texto: str, desde: str, hasta: str) -> str:
 STUB_PY = r"""#!PYTHON
 import json, os, sys
 a = sys.argv[1:]
+if not (a and a[0].endswith("producto_r2.py")):
+    os.execv(sys.executable, [sys.executable, *a])
 n = a[a.index("--nombre") + 1] if "--nombre" in a else ""
 with open(os.environ["LLAMADAS"], "a") as f:
     f.write(" ".join(a) + "\n")
@@ -466,6 +489,29 @@ class CierreSinSilencios(unittest.TestCase):
         env_propio = dict(env_otro, TERRITORIO_FICHA="nac43")
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_propio, cwd=self.tmp, capture_output=True, text=True)
         self.assertIn("baja", r.stdout)
+
+    def test_ajena_compara_ids_canonicos(self):
+        """Un id viejo o alias del MISMO territorio no es «ajeno»; el de otro territorio sí (ddd_core.territorio_ids.resolver_id)."""
+        from ddd_core import territorio_ids as ti
+        guion = self._ajena() + '\nif ajena 7 ddd-decision-7; then echo salta; else echo baja; fi'
+        for meta, actual, esperado in ((ti.id_legacy("nac43"), "nac43", "baja"), ("nac43", ti.id_legacy("nac43"), "baja"),
+                                       (ti.id_legacy("nac08"), "nac43", "salta"), ("nac08", "nac43", "salta")):
+            with self.subTest(meta=meta, actual=actual):
+                env = dict(self.env, TERRITORIO_FICHA=meta, TERRITORY_ID=actual, CODIGOS=json.dumps({"ddd-decision": 0}))
+                r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertIn(esperado, r.stdout)
+
+    def test_el_resolutor_de_p20_da_el_id_canonico(self):
+        """El `territory_id` que P20 compara sale de la tabla maestra: para cada id viejo de la tabla, resolver_id da el canónico."""
+        from ddd_core import territorio_ids as ti
+        canonicos = ti.ids_nuevos()
+        self.assertGreaterEqual(len([c for c in canonicos if c.startswith("nac")]), 52)
+        for canon in canonicos:
+            with self.subTest(id=canon):
+                self.assertRegex(canon, r"^(nac|aut)\d{2}$")
+                self.assertEqual(ti.resolver_id(canon), canon)
+                self.assertEqual(ti.resolver_id(ti.id_legacy(canon)), canon)
 
     def test_decision_propia_corrupta_para(self):
         f = self._traer() + "\n" + self._ajena()

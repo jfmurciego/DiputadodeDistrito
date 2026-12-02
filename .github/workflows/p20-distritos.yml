@@ -321,7 +321,12 @@ jobs:
             [[ "$r" == 0 || "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
             [[ "$r" == 0 ]] || return 1
             t="$(jq -r '.metadatos.territorio // empty' <<<"$f")"
-            [[ -n "$t" && "$t" != "$TERRITORY_ID" ]]
+            [[ -n "$t" ]] || return 1
+            # Los dos lados, al id canónico de la tabla maestra (un alias o id viejo del mismo territorio no es «ajeno»).
+            local a="" c=""
+            a="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$t" 2>/dev/null)" || a="$t"
+            c="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$TERRITORY_ID" 2>/dev/null)" || c="$TERRITORY_ID"
+            [[ "$a" != "$c" ]]
           }
           for run_id in "${run_ids[@]}"; do
             artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"

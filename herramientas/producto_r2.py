@@ -27,7 +27,8 @@ QUÉ HACE:
   `bajar --prefijo P --destino D [--run R]`: todos los productos del run cuyo nombre empieza por P, cada uno en `D/<nombre>/`.
   `subir --fijo F` / `bajar --fijo F`: lo que se lee «el último» sin saber el run (snapshot de EleccionesDB, hoja de imágenes para
     reanudar): el producto, inmutable, en `ci-productos/fijos/<F>/<identidad>.tar.gz` y el puntero `ci-productos/fijos/<F>.json`
-    (un solo objeto, escrito al final); misma identidad y comprobaciones.
+    (un solo objeto, escrito al final); misma identidad y comprobaciones. Tras mover el puntero quedan como mucho dos copias (la
+    nueva y la anterior): el resto de `fijos/<F>/` se borra (tope de R2).
   `subir` no reescribe una clave que ya tiene esa identidad; `--meta clave=valor` añade metadatos (p. ej. el territorio).
   `existe --nombre N [--run R] [--identidad X] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--identidad`, también la
     copia conservada; con `--ficha`, un JSON con la forma de un
@@ -236,15 +237,37 @@ def subir(args) -> int:
                 raise
         print(f"PRODUCTO_R2 clave={k} identidad={ident} bytes={tam} ficheros={len(lista)}")
     if args.fijo:
+        kp = clave_fija(args.fijo)
+        cab_ant = _cabecera(cfg, kp)
+        anterior = normalizar((cab_ant.get("Metadata") or {}).get("identidad")) if cab_ant else ""
         with tempfile.TemporaryDirectory() as tmp:
             puntero = Path(tmp) / "p.json"
             puntero.write_text(json.dumps({"identidad": ident, "clave": k}) + "\n", encoding="utf-8")
-            _aws(["s3", "cp", str(puntero), f"s3://{cfg['bucket']}/{clave_fija(args.fijo)}", "--metadata", f"identidad={ident}",
+            _aws(["s3", "cp", str(puntero), f"s3://{cfg['bucket']}/{kp}", "--metadata", f"identidad={ident}",
                   "--content-type", "application/json", "--only-show-errors"], cfg)
-        print(f"PRODUCTO_R2_PUNTERO {clave_fija(args.fijo)} -> {k}")
+        print(f"PRODUCTO_R2_PUNTERO {kp} -> {k}")
+        if anterior != ident:  # el puntero ya apuntaba aquí: nada cambia, no se poda (la anterior sigue siendo la que era)
+            _podar_fijo(cfg, args.fijo, {ident, anterior})
     _resumen(f"- Producto en R2 `{k}` · identidad `{ident}` · {len(lista)} ficheros")
     _salida(identidad=ident, clave=k)
     return 0
+
+
+def _podar_fijo(cfg: dict, fijo: str, conservar: set[str]) -> None:
+    """Tras mover el puntero, en `fijos/<F>/` quedan como mucho dos copias: la nueva y la anterior (tope de R2, ≤ 8 GB).
+    Un fallo al borrar solo avisa: ocupa sitio pero no rompe nada."""
+    pre = f"{RAIZ_FIJOS}/{fijo}/"
+    p = _aws(["s3api", "list-objects-v2", "--bucket", cfg["bucket"], "--prefix", pre, "--query", "Contents[].Key", "--output", "json"],
+             cfg, check=False)
+    if p.returncode != 0:
+        print(f"::warning::PRODUCTO_PODA_FIJO: no se pudo listar {pre}; no se poda.")
+        return
+    for k in sorted(json.loads(p.stdout or "null") or []):
+        ident = k[len(pre):].split(".", 1)[0]
+        if ident in conservar:
+            continue
+        r = _aws(["s3", "rm", f"s3://{cfg['bucket']}/{k}", "--only-show-errors"], cfg, check=False)
+        print(f"PRODUCTO_R2_PODADO {k}" if r.returncode == 0 else f"::warning::PRODUCTO_PODA_FIJO: no se pudo borrar {k}")
 
 
 def _bajar_r2(cfg: dict, k: str, destino: Path, esperada: str) -> str | None:
