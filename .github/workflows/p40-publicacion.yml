@@ -6,8 +6,7 @@
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
-#   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo) y «Resolver y comprobar» mira el M08 en
-#   R2. El resto, idéntico.
+#   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). El resto, idéntico.
 # ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261202.yml
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
 # ANTERIOR (1.10.0): legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
@@ -168,11 +167,6 @@ jobs:
           TERRITORIOS: ${{ inputs.territorios }}
           SIMULAR: ${{ inputs.simular }}
           RUN_IDS: ${{ inputs.production_run_id }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # T-598b: comprobar el M08 en R2
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           ids="$RUN_IDS"
@@ -192,11 +186,6 @@ jobs:
             vivo() { gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" \
               --jq "[.artifacts[] | select(.expired == false and .name == \"$2\")] | length" 2>/dev/null || echo 0; }
             while IFS=$'\t' read -r pub m08; do
-              # T-598b: un producto de la cadena nueva está en R2 (identidad del índice canónico), no en Actions.
-              if ident="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$pub" --nombre "$m08" 2>/dev/null)"; then
-                echo "M08_EN_R2=$m08 (run $pub) identidad=$ident"
-                continue
-              fi
               [[ "$(vivo "$pub" "$m08")" != 0 ]] || echo "::warning::M08_ARTEFACTO_CADUCADO=$m08 (run $pub): el publicador lo recupera de R2 o falla cerrado"
             done < <(jq -r '.territorios[] | [.publish_run_id, .m08_artifact] | @tsv' <<<"$out")
           elif [[ "$QUE" == "Solo el sitio" ]]; then
