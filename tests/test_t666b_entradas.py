@@ -203,6 +203,36 @@ class AdaptadorM04(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_MUNICIPIO_NO_CONEXO"):
                 G.validar_entradas(cfg, lg)
 
+    def test_composicion_certificada_sin_geometria_pasa_con_aviso(self):
+        # ruta de test_m04_default_certified_regression: tabla sin tipo geográfico ni columna de geometría
+        import contextlib
+        import io
+
+        import pandas as pd
+        from ddd_core import m04_formacion_global as G
+        nodos = {"0100101001": 10, "0100101002": 12, "0100201001": 7}
+        tabla = pd.DataFrame({"CUSEC": list(nodos), "CUMUN": ["01001", "01001", "01002"]})
+        with tempfile.TemporaryDirectory() as td:
+            _, cfg, _ = self._cfg(td, nodos, [("0100101001", "0100101002"), ("0100101002", "0100201001")], [])
+            salida = io.StringIO()
+            with contextlib.redirect_stdout(salida):
+                self.assertEqual(G.validar_entradas(cfg, lambda _ruta: tabla)["codigos"], [])
+            self.assertIn("no se comprueba ENTRADA_SIN_GEOMETRIA", salida.getvalue())
+            # en esa ruta, ids, población y municipios se siguen comprobando
+            _, cfg, _ = self._cfg(td, dict(nodos, **{"0100101002": None}), [], [])
+            with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_POBLACION_FALTA"):
+                G.validar_entradas(cfg, lambda _ruta: tabla)
+
+    def test_m01_sin_columna_de_geometria_para(self):
+        import geopandas as gpd
+        from ddd_core import m04_formacion_global as G
+        nodos = {"0100101001": 10, "0100201001": 7}
+        m01 = gpd.GeoDataFrame({"CUSEC": list(nodos), "CUMUN": ["01001", "01002"]})  # geográfica, sin geometría
+        with tempfile.TemporaryDirectory() as td:
+            _, cfg, _ = self._cfg(td, nodos, [("0100101001", "0100201001")], [])
+            with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_SIN_GEOMETRIA"):
+                G.validar_entradas(cfg, lambda _ruta: m01)
+
 
 if __name__ == "__main__":
     unittest.main()
