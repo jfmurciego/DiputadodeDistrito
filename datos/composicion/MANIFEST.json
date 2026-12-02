@@ -2288,6 +2288,13 @@
    "secciones": 1223,
    "sha256_csv": "1b7d6d122fac0a4a9e4f061855be25bf1d4d3ebe0e94e2367ee87b67b79064db",
    "ruta": "datos/composicion/runs/region_de_murcia_43045426513.csv"
+  },
+  "nac43/46776024414": {
+   "run_id": "46776024414",
+   "ruta": "datos/composicion/runs/nac43_46776024414.csv",
+   "secciones": 568,
+   "sha256_csv": "51404d0404ff6633a62c2788f2645cd0e635f8aa4f7083bbff1efe092a79a68a",
+   "territorio": "nac43"
   }
  }
 }

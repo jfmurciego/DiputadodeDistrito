@@ -2271,25 +2271,25 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43794008411
-        stage: M08
+        run_id: 46776024414
+        stage: M06
       preparation_evidence:
-        run_id: 43788811870
-        artifact_name: ddd-source-package-nac43-2025-43788811870
-        artifact_sha256: 5174b3168e13504c903fcc4af736ed624fb2a068965fd699f8518ff6126620b8
-        package_sha256: 39e68085a35ac7c4462d05d8c5960eb8dcaf0ab4cd36350153237f5954ee0608
-        receipt_path: territorios/nac43/evidencia/fuentes_territoriales/2025/d12abc836856bbc046e1f255d710db720329aa8cc465edb0e6983bdd75ca7cae/43788811870/receipt.json
-        territorial_identity_sha256: d12abc836856bbc046e1f255d710db720329aa8cc465edb0e6983bdd75ca7cae
-        compatibility_report_sha256: 88d633ac2f9eea7b0eb6448693dbde959499453e46382d4bdcb48b2fd2151236
-        compatibility_identity_sha256: a1f22be080fa0b3e66cd9138e5bdd58d6c8d60d0dead1ec9c7356d7df3282bb9
+        run_id: 46776024414
+        artifact_name: ddd-source-package-nac43-2025-46776024414
+        artifact_sha256: 44fdbc2293f4191c8fce61f8b34da53a1ee22f738137d5945b191fbcfe468c5d
+        package_sha256: 7fcdb192d629e71966b03e27a19a9b4361072313246a788b77f8e2bd1b9a8696
+        receipt_path: territorios/nac43/evidencia/fuentes_territoriales/2025/de69337edccc3d325d01e1899dcc245eb2ec50595171910fa50cd48100202965/46776024414/receipt.json
+        territorial_identity_sha256: de69337edccc3d325d01e1899dcc245eb2ec50595171910fa50cd48100202965
+        compatibility_report_sha256: 864f861e7d9bc83eabfcb1c73850feee28a3c6d725387acdab1a0ceedeee5a6a
+        compatibility_identity_sha256: dded3db14a602b1ad670fcc33b865df1590696f94cc7a3bd4a335678b423f985
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: acb3c4d0e217da69699c72125693e359c0c882db
+        population_year: 2025
+        section_year: 2025
+        source_commit: 626275af67e3c01fba90c6557d8e8bd612175b06
       evidence:
         territorial_product: territorios/nac43/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac43/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac44
   name: Congreso Teruel
   editions:

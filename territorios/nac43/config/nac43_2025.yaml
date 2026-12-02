@@ -6,9 +6,9 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: generation_ready
-  source_population_year: 2023
-  source_section_year: 2023
+  status: source_prepared_pending_pre_m04
+  source_population_year: 2025
+  source_section_year: 2025
   schema_family: ddd-territory
   contract_level: production_m01_m06
   contract_schema_version: 1.0.0
@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2023.zip
+      path: inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -38,7 +38,7 @@ io:
         - Total
         edad_total_values:
         - Todas las edades
-        year_value: 2023
+        year_value: 2025
       container: zip
       materialized_format: csv
       archive_member: 65034.csv
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: generation_ready
+  status: source_prepared_pending_pre_m04
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -190,13 +190,13 @@ validation:
   source_baseline:
     schema: ddd.source-baseline/1.0
     edition: '2025'
-    population_year: 2023
-    section_year: 2023
-    population_total: 848592
-    target_section_count: 542
-    package_sha256: 39e68085a35ac7c4462d05d8c5960eb8dcaf0ab4cd36350153237f5954ee0608
-    compatibility_report_sha256: 88d633ac2f9eea7b0eb6448693dbde959499453e46382d4bdcb48b2fd2151236
-    compatibility_identity_sha256: a1f22be080fa0b3e66cd9138e5bdd58d6c8d60d0dead1ec9c7356d7df3282bb9
+    population_year: 2025
+    section_year: 2025
+    population_total: 875530
+    target_section_count: 568
+    package_sha256: 7fcdb192d629e71966b03e27a19a9b4361072313246a788b77f8e2bd1b9a8696
+    compatibility_report_sha256: 864f861e7d9bc83eabfcb1c73850feee28a3c6d725387acdab1a0ceedeee5a6a
+    compatibility_identity_sha256: dded3db14a602b1ad670fcc33b865df1590696f94cc7a3bd4a335678b423f985
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -204,15 +204,15 @@ resolved_source_contract:
     territory_name: Congreso Tarragona
     project_edition: '2025'
   temporal:
-    population_year: 2023
-    section_year: 2023
+    population_year: 2025
+    section_year: 2025
   sources:
     population:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -227,21 +227,21 @@ resolved_source_contract:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
       artifact:
         path: inputs/65034.csv.zip
-        sha256: f74547dacba94285d07d3c60336e2da72e3d0fe0a68f77560ffc55075e4b4b75
-        bytes: 7553
+        sha256: 7846c97bd04e7da24bfd528f2f5e6cca9970ee957760bed031ba735cda90ed07
+        bytes: 7803
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -252,9 +252,9 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2023.zip
-        sha256: 25b796803190224b0803f453f1d1cf72e309aff4b0f9bb21999a45c9dddfbcf8
-        bytes: 1405657
+        path: inputs/seccionado_2025.zip
+        sha256: 645fae4248c4bfa104a825d6dc3f5509605a9040d92f103239dff06f96f883bb
+        bytes: 1417398
   runtime:
     section_id_field: CUSEC_KEY
     population_field: POP_2023
@@ -267,15 +267,15 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: d72503f2204c703eaeb0897cc7713d76945c4ae31a8979a244af5124081d818f
+  contract_sha256: 2162c52f16e24d22b22d727f96ae74c843f91c9e15645c9608ea35fbb7aa63b2
 generation_state:
   source_prepared: true
-  generation_enabled: true
-  package_sha256: 39e68085a35ac7c4462d05d8c5960eb8dcaf0ab4cd36350153237f5954ee0608
-  compatibility_identity_sha256: a1f22be080fa0b3e66cd9138e5bdd58d6c8d60d0dead1ec9c7356d7df3282bb9
+  generation_enabled: false
+  package_sha256: 7fcdb192d629e71966b03e27a19a9b4361072313246a788b77f8e2bd1b9a8696
+  compatibility_identity_sha256: dded3db14a602b1ad670fcc33b865df1590696f94cc7a3bd4a335678b423f985
   source_inputs:
   - path: inputs/65034.csv.zip
-    sha256: f74547dacba94285d07d3c60336e2da72e3d0fe0a68f77560ffc55075e4b4b75
+    sha256: 7846c97bd04e7da24bfd528f2f5e6cca9970ee957760bed031ba735cda90ed07
     role: population
     source_id: poblacion_por_sexo_y_edad
     consumer_contract:
@@ -283,7 +283,7 @@ generation_state:
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -298,21 +298,21 @@ generation_state:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2023.zip
-    sha256: 25b796803190224b0803f453f1d1cf72e309aff4b0f9bb21999a45c9dddfbcf8
+  - path: inputs/seccionado_2025.zip
+    sha256: 645fae4248c4bfa104a825d6dc3f5509605a9040d92f103239dff06f96f883bb
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -322,6 +322,3 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43788811870
-  pre_m04_source_commit: 7ed7bf3c3df6e00cd16e01863e8f106ca1ce3273
-  pre_m04_artifact_sha256: 71eaad17fcc7432c873b3da6493905be346bed7f7163810ca31073f62f2502aa
