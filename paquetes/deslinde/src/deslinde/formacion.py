@@ -13,8 +13,8 @@ CAMBIOS: 1.2.0 (T-666b, D-268) — modelo 2.0: hasta dos trozos mixtos por munic
   distrito, disciplina j + trozos, cota de tránsito propia) y trozos disjuntos en el nivel 2 (el segundo es «:R2»);
   sin gemelos el modelo es el 1.0 tal cual. Escalera (formar(..., escalera=True)): ① enclave bajo el suelo → su
   distrito exento de suelo; ② indivisible sobre el techo → su distrito exento de techo; ante «reparto global», ①
-  en el indivisible bajo el suelo del núcleo de asunciones de CP-SAT cuya exención hace factible el nivel 1 (enclave
-  conjunto, T-666d), ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
+  en un enclave conjunto con prueba local (T-666d: dos indivisibles bajo el suelo que solo se completan con el mismo
+  vecino y no caben juntos; el más poblado), ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
   su segundo mixto) y ④ segundo mixto en el partido de la zona. Un peldaño solo con el certificado del anterior y
   solo en su unidad; cada uso queda en el informe (`escalera`) y en el certificado. `validar` acepta esas
   relajaciones, y solo esas. Sin escalera (por defecto), nada cambia.
@@ -83,6 +83,7 @@ ESQUEMA_CERTIFICADO = "deslinde-certificado-infactibilidad/1"
 CLASES = {
     "enclave_bajo_suelo": "enclave bajo el suelo",
     "indivisible_sobre_techo": "unidad indivisible sobre el techo",
+    "enclave_conjunto": "enclave conjunto bajo el suelo",  # T-666d: solo dentro de la escalera
     "global": "reparto global",
     # 1.1.0: clases aritméticas de un componente de un distrito (deslinde.componentes)
     "isla_menor_que_distrito": "isla menor que un distrito",
@@ -329,6 +330,59 @@ class _Provincia:
                             f"{detalle}, indivisibles; ningún conjunto conexo con ellos llega al suelo sin pasar del "
                             f"techo ({_miles(math.floor(techo))}).")}
 
+    def _completar(self, m: str) -> list[frozenset] | None:
+        """Todos los conjuntos conexos de indivisibles con m de población ≤ techo que llegan al suelo (los distritos
+        posibles de m). None si alguno toca un municipio partido o un exento (un trozo o la exención cambian la
+        cuenta: no hay prueba) o se pasa del tope de enumeración."""
+        r, D = self.reglas, set(self.D)
+        vistos, pila, completos = set(), [frozenset([m])], []
+        while pila:
+            S = pila.pop()
+            if S in vistos:
+                continue
+            vistos.add(S)
+            if len(vistos) > TOPE_ENUMERACION:
+                return None
+            vec = {b for a in S for b in self.adj[a]} - S
+            if (vec & D) or (S & (r.exentos_suelo | r.exentos_techo_mun)):
+                return None
+            p = sum(self.P[a] for a in S)
+            if p >= r.suelo:
+                completos.append(S)
+            for b in sorted(vec):
+                if p + self.P[b] <= r.techo:
+                    pila.append(S | {b})
+        return completos
+
+    def enclave_conjunto(self) -> dict | None:
+        """T-666d. Prueba local de un enclave conjunto (Águilas y Puerto Lumbreras con Lorca): dos indivisibles a y b
+        bajo el suelo, sin partido ni exento al alcance, tales que todo distrito posible de a y todo distrito posible
+        de b comparten un municipio (el común a todos, h) y ningún distrito posible de a contiene a b. Entonces a y b
+        irían en el mismo distrito, que no existe: el problema es infactible por esa zona. Devuelve el certificado con
+        la pareja ordenada por población (el más poblado primero: su distrito exento es el que menos se aparta del
+        suelo) o None."""
+        r = self.reglas
+        cands = [m for m in self.A if self.P[m] < r.suelo and m not in r.exentos_suelo]
+        comun: dict[str, tuple] = {}
+        for m in cands:
+            c = self._completar(m)
+            if c:  # sin distritos posibles ya lo certifica el paso 0
+                comun[m] = (frozenset.intersection(*c) - {m}, c)
+        for a in sorted(comun, key=lambda z: (-self.P[z], z)):
+            ha, ca = comun[a]
+            for b in sorted(comun, key=lambda z: (-self.P[z], z)):
+                if b == a or not (ha & comun[b][0]) or any(b in S for S in ca):
+                    continue
+                h = sorted(ha & comun[b][0])
+                return {"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": [a, b] + h,
+                        "prueba": {"tipo": "enumeracion_local", "distritos_posibles": [len(ca), len(comun[b][1])],
+                                   "comun": h, "suelo": str(r.suelo), "techo": str(r.techo)},
+                        "lectura": (f"{self.nombre(a)} y {self.nombre(b)} están bajo el suelo "
+                                    f"({_miles(math.ceil(r.suelo))}) y solo llegan a él con "
+                                    f"{', '.join(self.nombre(x) for x in h)}, indivisible; los tres juntos pasan del "
+                                    f"techo ({_miles(math.floor(r.techo))}).")}
+        return None
+
     # ------------------------------------------------------------------- bloques (restricción para construir)
     def bloques(self, grano: Fraction) -> tuple[dict[str, str], dict[str, list[str]]]:
         """Agrupa municipios indivisibles pequeños contiguos en bloques de población ≤ grano·media (determinista)."""
@@ -363,7 +417,7 @@ class _Nivel1:
     """Modelo por municipios (o bloques). Variables: etiqueta de distrito abierto por nodo (los partidos pueden no
     tener trozo: etiqueta L), j por municipio partido y población del trozo."""
 
-    def __init__(self, pv: _Provincia, grano: Fraction, familias: bool = False, suelo_asumido: Iterable[str] = ()):
+    def __init__(self, pv: _Provincia, grano: Fraction, familias: bool = False):
         from ortools.sat.python import cp_model  # noqa: PLC0415
 
         self.cp, self.pv = cp_model, pv
@@ -383,9 +437,6 @@ class _Nivel1:
         self.D, self.A = D, [g for g in nodos if g not in pv.rng]
         EX = {g for g in nodos if set(self.miembros[g]) & r.exentos_suelo}
         EXT = {g for g in nodos if set(self.miembros[g]) & r.exentos_techo_mun}  # peldaño ②
-        # peldaño ① por núcleo: exención de suelo de cada candidato como literal (asunción «no exento»), para que
-        # CP-SAT diga qué candidatos están en el núcleo de la infactibilidad (solo con grano 0)
-        asumidos = sorted(set(suelo_asumido) & set(self.A) - EX)
         # modelo 2.0: gemelo «m#2» de cada partido que admite un segundo trozo mixto (solo si lo admite: sin gemelos,
         # el modelo es el 1.0 tal cual)
         self.gemelo = {f"{m}#2": m for m in D if r.mixtos_de(m) >= 2}
@@ -415,7 +466,6 @@ class _Nivel1:
         N = len(nodos)
         fl, cp_ = math.ceil(r.suelo), math.floor(r.techo)
         M = self.m = cp_model.CpModel()
-        self.asu = {a: M.NewBoolVar(f"asu_{a}") for a in asumidos}
         self.fam = {}
         if familias:  # interruptores por familia de reglas, para el núcleo del certificado
             for f in ("cuota", "suelo", "techo", "disciplina", "contiguidad", "mixtos"):
@@ -469,11 +519,6 @@ class _Nivel1:
                 pk = pk + sum(rr[t, k] for t in T)
             self.pob.append(pk)
             ex = [x[a, k] for a in nodos if a in EX]
-            for a, e_a in self.asu.items():  # exento solo si el literal de su exención está activo
-                y = M.NewBoolVar("")
-                M.AddImplication(y, x[a, k])
-                M.AddImplication(y, e_a)
-                ex.append(y)
             if ex:
                 e_ = M.NewBoolVar("")
                 M.AddMaxEquality(e_, ex)
@@ -1017,37 +1062,10 @@ def _nivel1_factible(pv: _Provincia, tiempos) -> bool:
     return st in ("OPTIMAL", "FEASIBLE")
 
 
-def _nucleo_suelo(pv: _Provincia, tiempos) -> list[str] | None:
-    """Peldaño ① ante un «reparto global» (enclave conjunto, que el paso 0 no ve: Águilas y Puerto Lumbreras
-    necesitan los dos a Lorca). Nivel 1 sin agrupar con la exención de suelo de cada indivisible bajo el suelo como
-    literal y la asunción «no exento»: el núcleo de asunciones de CP-SAT son los candidatos sin cuya regla de suelo
-    el modelo deja de ser infactible por esa prueba. [] si es infactible aun con todos exentos (① no ayuda); None si
-    no hay candidatos o no se decide en el presupuesto. Resolutor propio sin interleave_search (con él, CP-SAT ignora
-    las asunciones): 1 hilo y semilla 0, determinista igual."""
-    r = pv.reglas
-    cands = [m for m in pv.A if pv.P[m] < r.suelo and m not in r.exentos_suelo]
-    if not cands:
-        return None
-    n1 = _Nivel1(pv, Fraction(0), suelo_asumido=cands)
-    if not n1.asu:
-        return None
-    n1.m.AddAssumptions([e.Not() for _, e in sorted(n1.asu.items())])
-    _comprobar_reloj()
-    s = _resolutor(tiempos["nivel1"])
-    s.parameters.interleave_search = False
-    st = s.StatusName(s.Solve(n1.m))
-    _CONSUMO["det"] += float(s.ResponseProto().deterministic_time)
-    if st != "INFEASIBLE":
-        return None
-    de = {-e.Index() - 1: a for a, e in n1.asu.items()}
-    return sorted({de[i] for i in s.SufficientAssumptionsForInfeasibility() if i in de})
-
-
 def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, crear) -> dict | None:
     """Peldaño de la escalera D-268 que corresponde al certificado, en orden y solo en las unidades del núcleo:
     ① enclave bajo el suelo (su municipio); ② indivisible sobre el techo (su municipio); ante un certificado
-    «reparto global»: ① en el indivisible bajo el suelo del núcleo de asunciones (_nucleo_suelo) cuya exención hace
-    factible el nivel 1 (enclave conjunto); si ninguno, ③ el indivisible más pequeño (de los que lindan con la zona del certificado) cuya partición
+    «reparto global»: ① en el más poblado de un enclave conjunto (prueba local, T-666d); si no lo hay, ③ el indivisible más pequeño (de los que lindan con la zona del certificado) cuya partición
     hace factible el nivel 1 (o, si ninguno, cuya partición con un segundo mixto lo hace) y, si ninguno, ④ el
     partido de la zona con más población cuyo segundo mixto lo hace.
     None si no queda peldaño (escalera agotada)."""
@@ -1061,6 +1079,9 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
         return None if (2, m) in hechos else {"peldaño": 2, "unidad": m}
     if clase != "global":
         return None
+    conjunto = pv.enclave_conjunto()  # T-666d: ① en un enclave conjunto (prueba local), antes de ③
+    if conjunto is not None and (1, conjunto["zona"][0]) not in hechos:
+        return {"peldaño": 1, "unidad": conjunto["zona"][0], "enclave_conjunto": conjunto}
     previo = usados[-1] if usados else None
     if previo and previo["peldaño"] == 3 and previo.get("anticipa_peldaño_4") and (4, previo["unidad"]) not in hechos:
         # ③ se eligió porque basta con el segundo mixto de esa misma unidad: ④ ahí, antes que partir otra
@@ -1068,15 +1089,6 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
         _comprobar_reloj()
         if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
             return {"peldaño": 4, "unidad": m, "probados": 1}
-    # ① por núcleo: el indivisible bajo el suelo del núcleo de asunciones que, exento, hace factible el nivel 1 (el
-    # más poblado primero: el distrito exento que menos se aparta del suelo)
-    nucleo = _nucleo_suelo(pv, tiempos)
-    for i, m in enumerate(sorted(nucleo or [], key=lambda z: (-pv.P[z], z))[:MAX_CANDIDATOS], 1):
-        if (1, m) in hechos:
-            continue
-        _comprobar_reloj()
-        if _nivel1_factible(crear(_aplicar(r, 1, m)), tiempos):
-            return {"peldaño": 1, "unidad": m, "probados": i, "nucleo_suelo": nucleo}
     zona = set(cert.get("zona") or []) or set(pv.D)
     cerca = zona | {b for a in zona for b in pv.adj[a]}
     c3 = sorted((m for m in pv.A if m in cerca or not zona), key=lambda m: (pv.P[m], m))[:MAX_CANDIDATOS]
