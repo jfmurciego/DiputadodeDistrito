@@ -7,15 +7,18 @@ Fecha: 2026-12-02. Base: la PR-1 (#1245). No se ha lanzado ningún workflow. Med
 - `paquetes/deslinde/src/deslinde/componentes.py`:
   - componentes físicos (grafo terrestre más enlaces declarados) por provincia o partición;
   - distritos posibles de cada componente, de ⌈P/techo⌉ a ⌊P/suelo⌋;
-  - reparto exacto de K. Primero la menor desviación máxima, después la menor suma de desviaciones y, como desempate,
-    Hamilton. El reparto declarado (P09) se comprueba y se respeta.
+  - reparto exacto de K entre los distritos permitidos: primero la menor desviación máxima, después la menor suma de
+    desviaciones y, como desempate, Hamilton. El reparto declarado (P09) se comprueba y se respeta.
 - Si el intervalo está vacío, cada clase trae su certificado aritmético:
 
   | clase | condición | distritos | exención |
   |---|---|---|---|
   | isla menor que un distrito | P < suelo | 1 | suelo |
-  | isla entre suelo y techo (peldaño ①) | suelo ≤ P y ⌈P/techo⌉ = n > ⌊P/suelo⌋, y ① se desvía menos | n | suelo, en los n |
-  | isla indivisible mayor que el techo (peldaño ②) | igual, con n = 2 y ② se desvía menos | 1 | techo (D-83: solo un distrito) |
+  | isla indivisible mayor que el techo (peldaño ②) | P > techo y un solo municipio indivisible: ① no la puede partir | 1 | techo (solo un distrito) |
+  | isla entre suelo y techo (peldaño ①) | suelo ≤ P, ⌈P/techo⌉ = n > ⌊P/suelo⌋ y divisible | n | suelo, en los n |
+
+  Orden de D-268 (planificador, 02-12): el primer peldaño que resuelve, no la menor desviación. D-268 deroga la elección
+  por territorio de D-83. El certificado informa de la desviación de las dos opciones.
   | reparto de K imposible | ninguna combinación de distritos permitidos suma K | — | para |
 
 - `formacion.py` 1.1.0:
@@ -28,20 +31,21 @@ Fecha: 2026-12-02. Base: la PR-1 (#1245). No se ha lanzado ningún workflow. Med
 ## Baleares y Las Palmas medidas (formación global forzada sobre una copia temporal del contrato)
 | caso | reparto exacto | ¿coincide con el declarado? | exenciones | formación global | M04 |
 |---|---|---|---|---|---|
-| Baleares (nac07), contrato de hoy (techo 1,28) | 7 / 1 / 2 | sí | Menorca: isla menor (suelo); Ibiza y Formentera: entre suelo y techo, ① 2 exentos de suelo (0,296 frente a 0,408). Las dos declaradas quedan probadas | PLAN, 20 s | 10 distritos, 78.935–152.963, `hard=0` |
-| Las Palmas (nac35), contrato de hoy (techo 1,40) | 7 / 1 / 2 | no: declarado 8 / 1 / 1 (D-83) | Lanzarote y La Graciosa: entre suelo y techo; la regla elige ① (2 exentos de suelo, 0,288) frente a ② (1 exento de techo, 0,424). La exención de techo declarada (D-83) no la prueba el certificado: es otra opción de la escalera | PLAN con lo declarado, 88 s | 76.328–166.878; 2 exentos (Mogán y Lanzarote), declarados |
+| Baleares (nac07), contrato de hoy (techo 1,28) | 7 / 1 / 2 | sí | Menorca: isla menor (suelo); Ibiza y Formentera: entre suelo y techo, ① 2 exentos de suelo (0,296; ② daría 0,408). Las dos declaradas quedan probadas | PLAN, 20 s | 10 distritos, 78.935–152.963, `hard=0` |
+| Las Palmas (nac35), contrato de hoy (techo 1,40) | 7 / 1 / 2 | no: declarado 8 / 1 / 1 (D-83) | Lanzarote y La Graciosa: entre suelo y techo, divisible → ① (2 exentos de suelo, 0,288; ② daría 0,424). La exención de techo declarada (D-83) no la prueba el certificado: D-268 la deroga | PLAN con lo declarado, 88 s | 76.328–166.878; 2 exentos (Mogán y Lanzarote), declarados |
 | Las Palmas, techo nominal 1,15 y reparto declarado | 7 / 1 / 2 | no | igual | PLAN, 72 s | 76.328–166.878; 2 exentos, declarados |
 | Las Palmas, techo nominal 1,15 y reparto exacto (Lanzarote exenta de suelo) | 7 / 1 / 2 | sí | igual | PLAN, 21 s | 70.265–129.080, `hard=0` |
 
 Lectura: en Las Palmas, el techo de 1,40 no hace falta para formar un mapa válido, ni con el reparto de D-83 ni con el
 exacto. El reparto exacto (Lanzarote con 2 distritos exentos de suelo) cumple el techo nominal en todos los distritos.
-Pasar de uno a otro es decisión del propietario (D-83 y P09). Esta PR no cambia ningún contrato.
+El planificador (02-12) fija ① para Lanzarote y La Graciosa, con certificado: D-268 deroga D-83. El cambio de contrato
+(8/1/1 → 7/1/2) va en T-666c; esta PR no cambia ningún contrato.
 
 ## Tabla parche → parte de la versión → test (inventario T-667, P08-P20 y P31)
 | parche | clase T-667 | parte que lo cubre | test o medición | estado |
 |---|---|---|---|---|
-| P08 techo 1,40 Las Palmas | c | formación global con islas | medición de arriba: con 1,15, PLAN con los dos repartos | retirable con la frase del propietario |
-| P09 reparto fijo por isla | b | `componentes.repartir` (comprueba lo declarado) | `test_declarado_se_comprueba`; Baleares coincide; Las Palmas no (7/1/2 frente a 8/1/1) | se respeta; Las Palmas, a decidir |
+| P08 techo 1,40 Las Palmas | c | formación global con islas | medición de arriba: con 1,15, PLAN con los dos repartos | retirable (T-666c) |
+| P09 reparto fijo por isla | b | `componentes.repartir` (comprueba lo declarado) | `test_declarado_se_comprueba`; Baleares coincide; Las Palmas no (7/1/2 frente a 8/1/1) | se respeta; Las Palmas pasa a 7/1/2 en T-666c |
 | P10 aristas marítimas | b | `componentes_fisicos` (enlaces declarados) | `test_islas_y_enlace_declarado`; nac07 y nac35: ninguna partición no conexa | se queda |
 | P11 isla bajo el suelo → 1 distrito exento | b | clase «isla menor que un distrito» | `test_isla_menor`, `test_isla_pequena_sin_exencion_da_certificado_de_su_clase` | probada |
 | P12 Menorca (aut04) | b | ídem | no medido: aut04 usa el seccionado INE 2023 (ver PR-1) | pendiente de medir |
@@ -52,7 +56,7 @@ Pasar de uno a otro es decisión del propietario (D-83 y P09). Esta PR no cambia
 | P17 islas pequeñas de Canarias (aut05) | b | clase «isla menor» | no medido (ídem) | pendiente de medir |
 | P18 Menorca (nac07) | b | clase «isla menor» | Baleares: certificado | probada |
 | P19 Ibiza y Formentera, 2 distritos (nac07) | b | clase «entre suelo y techo», ① | Baleares: certificado (0,296 frente a 0,408) | probada |
-| P20 Lanzarote y La Graciosa, techo exento (nac35) | b | clase «entre suelo y techo»: ② es una opción | Las Palmas: la regla de D-268 elige ① (0,288 frente a 0,424) | en conflicto con D-83: decide el propietario |
+| P20 Lanzarote y La Graciosa, techo exento (nac35) | b | clase «entre suelo y techo», ① (orden de D-268) | Las Palmas: certificado ① (2 exentos de suelo) | D-268 deroga D-83: contrato a 7/1/2 en T-666c |
 | P31 huecos cartográficos de Burgos | c | `entradas.enlaces_hueco` + M02 7.5.0 (PR-1) | `HuecoM02`; 56 de 71 territorios medidos | sin activar (T-666c) |
 
 ## Igual que `main` en las 52

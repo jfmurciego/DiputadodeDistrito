@@ -17,10 +17,11 @@ QUÉ HACE (funciones puras, aritmética exacta con fracciones):
   - clasificar(componente, objetivo, suelo, techo, limite_atomico): distritos posibles entre ⌈P/techo⌉ y ⌊P/suelo⌋.
     Si el intervalo está vacío (o la isla es una sola unidad indivisible sobre el techo), una clase:
       «isla menor que un distrito» (P < suelo): 1 distrito exento de suelo;
-      si suelo ≤ P y ⌈P/techo⌉ = n > ⌊P/suelo⌋, peldaño ① (n distritos exentos de suelo: «isla entre suelo y techo»)
-      o ② (1 distrito exento de techo: «isla indivisible mayor que el techo», la isla no admite dos distritos sobre
-      el suelo), el de menor desviación máxima; empate → ① (planificador, D-268). ② solo si n = 2: la exención de
-      techo solo vale para un distrito (D-83). Las dos opciones y la elección quedan escritas en el certificado.
+      en el orden de D-268, el primer peldaño que resuelve (planificador; D-268 deroga la elección de D-83):
+      «isla indivisible mayor que el techo» (P > techo y un solo municipio indivisible: ① no puede partirla) →
+      peldaño ②, 1 distrito exento de techo; si suelo ≤ P y ⌈P/techo⌉ = n > ⌊P/suelo⌋ y la isla es divisible →
+      «isla entre suelo y techo», peldaño ①, n distritos exentos de suelo. El certificado lleva las dos opciones con
+      su desviación y la elección.
   - repartir(componentes, K, …, declarado): reparto exacto de K entre componentes que suma K, por orden
     lexicográfico: desviación máxima |P/k − objetivo|/objetivo, después la suma de desviaciones y, como desempate,
     la distancia a Hamilton (cuota K·P/Ptotal). Si no existe: certificado «reparto de K imposible». Un reparto
@@ -118,29 +119,37 @@ def clasificar(c: Componente, objetivo: Fraction, suelo: Fraction, techo: Fracti
             c, MENOR, base, {"tipo": "aritmetica", "regla": "R-POB-SUELO", "desigualdad": f"{p} < {suelo}"},
             f"{c.id} tiene {_miles(p)} habitantes, menos que el suelo ({_miles(math.ceil(suelo))}): forma 1 distrito "
             f"exento de suelo.")}
+    if p > techo and len(c.municipios) == 1 and c.municipios[0][1] <= limite_atomico:
+        # ① no resuelve: la isla es un solo municipio indivisible y no se puede partir → ② (D-268, en orden)
+        d2 = desviacion(p, 1, objetivo)
+        prueba = {"tipo": "aritmetica", "regla": "R-POB-TECHO+R-ATOM",
+                  "desigualdad": f"{techo} < {p} ≤ límite atómico {limite_atomico}",
+                  "opciones": {"peldaño_1": {"resuelve": False, "motivo": "un solo municipio indivisible"},
+                               "peldaño_2": {"distritos": 1, "exencion": "techo", "desviacion_maxima": str(d2)}},
+                  "eleccion": "peldaño_2", "criterio": "orden D-268: el primero que resuelve"}
+        return {**base, "permitidos": [1], "exencion": {1: "techo"}, "clase": INDIVISIBLE, "certificado": _cert(
+            c, INDIVISIBLE, base, prueba,
+            f"{c.id} es un solo municipio indivisible de {_miles(p)} habitantes, por encima del techo "
+            f"({_miles(math.floor(techo))}): forma 1 distrito exento de techo.")}
     if lo <= hi:
         return {**base, "permitidos": list(range(lo, hi + 1)), "exencion": {}, "clase": None, "certificado": None}
+    # intervalo vacío y divisible: ① resuelve (n = ⌈P/techo⌉ distritos, cada uno ≤ techo, exentos de suelo) y es el
+    # primero en el orden de D-268 (que deroga la elección por territorio de D-83). La desviación de ② se informa.
     n = lo
     d1 = desviacion(p, n, objetivo)
-    d2 = desviacion(p, n - 1, objetivo) if n == 2 else None  # ② solo con un distrito: techo exento solo si K=1 (D-83)
-    elige = 2 if d2 is not None and d2 < d1 else 1
-    k, exc, clase = (n, "suelo", ENTRE) if elige == 1 else (1, "techo", INDIVISIBLE)
+    d2 = desviacion(p, n - 1, objetivo)
     prueba = {"tipo": "aritmetica", "regla": "R-POB-SUELO+R-POB-TECHO",
               "desigualdad": f"⌈{p}/{techo}⌉ = {n} > ⌊{p}/{suelo}⌋ = {hi}",
               "opciones": {"peldaño_1": {"distritos": n, "exencion": "suelo", "desviacion_maxima": str(d1)},
-                           **({"peldaño_2": {"distritos": 1, "exencion": "techo", "desviacion_maxima": str(d2)}}
-                              if d2 is not None else {})},
-              "eleccion": f"peldaño_{elige}",
-              "criterio": "menor desviación máxima; empate → peldaño 1 (D-268); el 2 solo con un distrito (D-83)"}
-    if clase == INDIVISIBLE:
-        lectura = (f"{c.id} tiene {_miles(p)} habitantes: no admite dos distritos sobre el suelo "
-                   f"({_miles(math.ceil(suelo))}) y uno solo supera el techo ({_miles(math.floor(techo))}); forma 1 "
-                   f"distrito exento de techo (desviación {float(d2):.3f} frente a {float(d1):.3f} con {n}).")
-    else:
-        lectura = (f"{c.id} tiene {_miles(p)} habitantes: con {n} distritos quedan bajo el suelo y con {n - 1} sobre "
-                   f"el techo; forma {n} distritos exentos de suelo (desviación máxima {float(d1):.3f}).")
-    return {**base, "permitidos": [k], "exencion": {k: exc}, "clase": clase,
-            "certificado": _cert(c, clase, base, prueba, lectura)}
+                           "peldaño_2": {"distritos": n - 1, "exencion": "techo", "desviacion_maxima": str(d2),
+                                         **({} if n == 2 else {"admisible": False,
+                                                               "motivo": "techo exento solo con un distrito"})}},
+              "eleccion": "peldaño_1", "criterio": "orden D-268: el primero que resuelve (deroga D-83)"}
+    lectura = (f"{c.id} tiene {_miles(p)} habitantes: con {n} distritos quedan bajo el suelo y con {n - 1} sobre el "
+               f"techo; forma {n} distritos exentos de suelo (peldaño ①, desviación máxima {float(d1):.3f}; ② daría "
+               f"{float(d2):.3f}).")
+    return {**base, "permitidos": [n], "exencion": {n: "suelo"}, "clase": ENTRE,
+            "certificado": _cert(c, ENTRE, base, prueba, lectura)}
 
 
 def _cert(c: Componente, clase: str, base: dict, prueba: dict, lectura: str) -> dict:
