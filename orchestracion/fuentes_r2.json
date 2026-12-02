@@ -137,9 +137,9 @@
     "seccionado_2021.zip": {
       "clave": "arc-e/fuentes/ine/seccionado_2021_03e1b38b8ad6.zip",
       "sha256": "03e1b38b8ad6c48157783b34a7d7a52ae1af1ee25c6b7e95e1c9dbfffbac1bcd",
-      "bytes": null,
+      "bytes": 64354891,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2021.zip",
-      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json (donante 2011-11); bytes sin medir; pendiente de comprobar en R2 (T-356)",
+      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json; en R2 con esa clave y bytes según el listado del Operador (P70 P74, run 46858707193, 02-12-2026)",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
@@ -149,9 +149,9 @@
     "seccionado_2022.zip": {
       "clave": "arc-e/fuentes/ine/seccionado_2022_0545f25c60a1.zip",
       "sha256": "0545f25c60a146fc4d6c15b53f9de03dcc91a5894305f802ce5d8464c60e8e28",
-      "bytes": null,
+      "bytes": 64698953,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2022.zip",
-      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json (donante 2011-11); bytes sin medir; pendiente de comprobar en R2 (T-356)",
+      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json; en R2 con esa clave y bytes según el listado del Operador (P70 P74, run 46858707193, 02-12-2026)",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
