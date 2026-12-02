@@ -16,3 +16,18 @@ Resultado (`huellas_main_frente_a_rama.csv`): 48 de 48 iguales entre las provinc
 
 Frente a las huellas de T-521a, que usaron otro montaje (seccionado sintético y CSV 65034 normalizado), coinciden 22 y difieren 22. En esas 22, `main` y la rama son iguales entre sí, así que la diferencia es del montaje, no del código.
 El tiempo de formación de la rama incluye el juicio con el núcleo de Deslinde (de 1 a 3 s) y, en Álava (nac01) y Murcia (nac30), la sonda de la optimización.
+
+## Montaje C (estilo T-521a) y conciliación con T-521a
+Pasos:
+- `normalizar_65034.py`: CSV 65034 normalizado como dice el informe de T-521a (36.554 filas y 338 vacías omitidas, el mismo recuento).
+- El seccionado nacional `inputs/seccionado_2025.zip` (sha256 `55c9da7e…`) sin normalizar.
+- `montaje_c_m01_m05.sh`: M01-M05 desde cero con el contrato `_2026`, en dos `git worktree`: `main@f7249e67` (el commit de T-521a) y la rama.
+
+Resultado (`huellas_montaje_c.csv`): **50 de 52 iguales** entre `main` y la rama, incluidas La Rioja (nac26) y Toledo (nac45). Solo cambian Madrid y Málaga, con las mismas huellas que en el montaje A. Los montajes A y C dan la misma huella en todas las provincias que miden los dos.
+
+Las huellas de T-521a no salen con ninguno de los tres montajes probados:
+- montaje A;
+- montaje C;
+- contrato `_2025` rematerializado con `contrato_m01_desde_paquete.py` y el paquete de la adquisición (nac01: `afef44563fd0958c`/`6c41f69a72578c6d` frente a `c330a20a…`/`d326719f…`).
+
+T-521a se hizo con un paquete sintético que no está guardado y con un contrato `_2025` rematerializado. Con ese montaje fallaban nac25, nac35 y nac47, que con los montajes A y C pasan. La diferencia es del montaje, no del código: con las mismas entradas, `main` y la rama son idénticos.
