@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 
@@ -10,33 +10,33 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 
 | # | Tema | Semáforo | En una línea |
 |---|---|---|---|
-| 1 | Regeneración de los mapas de 2026 | 🟡 | Tarragona se paró por usar fuentes de 2023; el arreglo está hecho y espera la orden |
-| 2 | Motor de mapas | 🟡 | Repetible y rápido en local; falta una ejecución real buena |
+| 1 | Regeneración de los mapas de 2026 | 🟡 | Tarragona en verde; ola 0 (Barcelona) con fuentes preparadas, a la espera de que la batería de `main` vuelva a verde; Madrid y Málaga esperan al motor general |
+| 2 | Motor de mapas | 🟡 | Tarragona salió bien en real y el mapa se repite igual en 46 de 46 provincias; Madrid y Málaga no caben con el método de hoy: se diseña un motor general sin parches |
 | 3 | Resultados del 29-11-2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
-| 4 | Web pública | 🟡 | Publicada desde GitHub; faltan Cloudflare y «Busca tu distrito» |
+| 4 | Web pública | 🟡 | Publicada; el 02-12 el mapa no cargaba por un permiso del almacén de datos (arreglado por el propietario); falta que el mapa siga si ese almacén falla, Cloudflare y «Busca tu distrito» |
 | 5 | Workflows: uno por número y PAUT | 🟡 | Quitado «Elección» y limpios los formularios; faltan la P00 antigua, el Gestor, la Legislatura, PAUT y dos pasos internos |
 | 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha; los artefactos siguen subiendo a GitHub |
-| 7 | Borrado de ejecuciones antiguas | 🟡 | Primera ola en curso (unas 12.500) |
-| 8 | Histórico: votos sobre los distritos actuales | 🟡 | Calculados en 52 × 6; sin prueba real ni publicación comprobada |
+| 7 | Borrado de ejecuciones antiguas | 🟡 | Hecho salvo 2 ejecuciones de la «Activación por elección»: el propietario ya dio la frase; falta que el Operador confirme el borrado |
+| 8 | Histórico: votos sobre los distritos actuales | 🟢 | Las seis generales de 2011 a 2023 se ven en la web sobre los distritos actuales (comprobado por el propietario el 02-12) |
 | 9 | Histórico: mapas por época | 🔴 | Solo el diseño y una prueba de 2019; parado desde el 17-11 |
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
 | 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la segunda espera una ejecución del Operador |
-| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; faltan Ceuta, Melilla y comprobar Castilla-La Mancha y Extremadura |
+| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; el aviso de fuente no oficial de Castilla-La Mancha ya se ve en la web; faltan Ceuta, Melilla, Asturias y Extremadura |
 | 14 | Licencia del proyecto | 🟢 | PolyForm Strict 1.0.0 en `LICENSE` |
 | 15 | Plan de mejora de la investigación del 28-11 | 🟡 | 18 de 44 acciones hechas; el resto, por ventanas |
 
 ## Detalle
 
 ### 1. Regeneración de los mapas de 2026 · 🟡
-- **Estado.** Las 52 provincias se dibujan con la población y el seccionado del INE de 2025 y se registran como «datos oficiales pendientes»: solo se rehacen los mapas y no se publican hasta tener también los resultados. La ficha de autorización está lista. La prueba de Tarragona del 01-12 se paró a los 6 minutos porque el catálogo le daba un paquete de fuentes de 2023; la comprobación previa no lo vio.
-- **Acciones.** (1) Propietario: orden de fusión del arreglo, que ya está revisado y con las pruebas en verde. (2) Operador: frase nueva y repetir Tarragona. (3) Madrid y Barcelona como pruebas propias, y después las olas, cada una con su frase.
+- **Estado.** Tarragona salió en verde en una ejecución real (02-12). El propietario autorizó la campaña por olas: las fuentes de Barcelona (ola 0) ya están preparadas y se preparan las del resto en tandas de 10. La campaña está parada porque, tras preparar las fuentes de una provincia, una prueba de la batería de `main` daba por error el estado normal «fuentes nuevas, mapa pendiente»; el arreglo de esa prueba está encargado con prioridad 0.
+- **Acciones.** (1) Arreglar la prueba y volver a verde. (2) Operador: comprobar y lanzar Barcelona, y después las olas 1 a 5. (3) Madrid y Málaga esperan al motor general (tema 2).
 - **Verde cuando.** Las 52 regeneradas con 2025, con su copia en R2.
 
 ### 2. Motor de mapas · 🟡
-- **Estado.** El mismo mapa en 50 de 50 repeticiones en 20 territorios, repetible en 33 medidos; la mejora local iguala al laboratorio (Zaragoza, de 8 a 3 demarcaciones partidas); como mucho 19 min por provincia (Valencia) y 23 min en Barcelona. Todo medido en local.
-- **Acciones.** Ninguna propia: pasa a verde con la primera ejecución real buena de la regeneración.
-- **Verde cuando.** Tarragona termina en una ejecución real con la composición medida en local.
+- **Estado.** Tarragona salió bien en una ejecución real. Con datos de 2025, el mapa se repite idéntico en 5 ejecuciones en 46 de 46 provincias medidas (Lérida, Las Palmas y Valladolid fallan antes y se comprobarán con las fuentes reales). Madrid y Málaga no caben con el método de hoy; en Málaga, el cálculo exacto ya demuestra que es imposible con las reglas actuales. El propietario decidió no poner más parches por provincia: se diseña un motor general que resuelve de forma exacta o certifica que no hay solución, y hay un inventario de los 60 parches actuales.
+- **Acciones.** (1) Propietario: aprobar el diseño de una página del motor general. (2) Implementarlo y medirlo en las 52.
+- **Verde cuando.** Madrid y Málaga salen con mapa válido o con certificado de imposibilidad, y las provincias que hoy pasan dan el mismo mapa.
 
 ### 3. Resultados del 29-11-2026 · ⚪
 - **Estado.** La cadena para cargarlos sobre los distritos vigentes está preparada; el fichero oficial por mesa de Interior aún no existe.
@@ -44,8 +44,8 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 - **Verde cuando.** Los resultados de las 52 provincias, cargados y publicados.
 
 ### 4. Web pública · 🟡
-- **Estado.** Publicada desde GitHub con lo fusionado; la web se copia a R2 y la publicación tiene vuelta atrás. El paso a Cloudflare tiene su lista y su ficha en borrador. Falta: una segunda publicación completa (llegará con la regeneración), un arreglo del visor (el fichero de la versión vigente del mapa está vacío y nada lo detecta) y unas comprobaciones de los dominios que solo puede hacer el propietario. «Busca tu distrito» está construido y apagado; el propietario dijo sí, con la condición de verlo antes en imagen.
-- **Acciones.** (1) Arreglo del visor, encargado. (2) Capturas de «Busca tu distrito» en escritorio y móvil para el propietario. (3) Propietario: comprobaciones de los dominios y frase del corte.
+- **Estado.** Publicada desde GitHub con lo fusionado; la web se copia a R2 y la publicación tiene vuelta atrás. El 02-12 el mapa no cargaba: lee un índice del almacén de datos y ese almacén no tenía el permiso de lectura desde la web; el propietario lo configuró y el mapa volvió. Regla nueva: ningún cambio de la web puede depender de un paso manual pendiente o de un servicio externo sin plan B, y se prueba con la dependencia caída. El paso a Cloudflare tiene su lista y su ficha en borrador. «Busca tu distrito» está construido y apagado; el propietario dijo sí, con la condición de verlo antes en imagen.
+- **Acciones.** (1) Plan B del mapa si el almacén de datos falla, con su prueba (encargado). (2) Capturas de «Busca tu distrito» en escritorio y móvil para el propietario. (3) Propietario: comprobaciones de los dominios y frase del corte.
 - **Verde cuando.** La web servida desde Cloudflare y «Busca tu distrito» encendido y comprobado.
 
 ### 5. Workflows: uno por número y PAUT · 🟡
@@ -55,18 +55,18 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 
 ### 6. R2 y almacenamiento · 🟡
 - **Estado.** La copia duradera de los mapas al generarse y la copia de la web, hechas. Hoy 12 workflows suben artefactos a GitHub, cuyo almacenamiento está al límite (0,5 de 0,5 GB). Las credenciales de R2 están en el repositorio; no hacen falta secretos nuevos.
-- **Acciones.** (1) Ya: publicación, publicación académica, archivo y verificación del motor guardan en R2, comprobado con una ejecución real de la verificación del motor (frase del propietario). (2) Tras la regeneración: fuentes, distritos, resultados, la cadena y PAUT. (3) Propietario: subir las fuentes del histórico que faltan (diez piezas, Censo 2011 y la tabla 30832), cuando toque el tema 9.
+- **Acciones.** (1) Ya: publicación, publicación académica, archivo y verificación del motor guardan en R2, comprobado con una ejecución real de la verificación del motor (frase del propietario). (2) Tras la regeneración: fuentes, distritos, resultados, la cadena y PAUT. (3) Fuentes del histórico: de diez piezas solo faltan dos del Censo 2011 (por sección y su cartografía); se subirán desde GitHub con una opción nueva del archivo, sin claves en el ordenador del propietario.
 - **Verde cuando.** Ningún workflow guarda en GitHub y una ejecución real de cada familia deja su producto en R2.
 
 ### 7. Borrado de ejecuciones antiguas · 🟡
-- **Estado.** Primera ola con su frase: 12.514 ejecuciones de 103 procesos. Se paró por un error de GitHub y se reanudó.
-- **Acciones.** El Operador la termina; la segunda ola, con lo que se retire en el tema 5.
-- **Verde cuando.** El inventario no tiene ninguna ejecución de la lista.
+- **Estado.** Hecho, salvo 2 ejecuciones de la «Activación por elección»; el propietario ya dio la frase al Operador.
+- **Acciones.** El Operador las borra y lo confirma.
+- **Verde cuando.** El Operador confirma el borrado de esas 2 ejecuciones.
 
-### 8. Histórico: votos sobre los distritos actuales · 🟡
-- **Estado.** Las seis generales de 2011 a 2023, recalculadas sobre los distritos actuales en las 52 provincias, están en el repositorio con su huella. Sin prueba real de la conexión con la campaña y sin comprobar cómo se ven en la web publicada.
-- **Acciones.** Comprobarlo en la web publicada y, si falta, una prueba real con una provincia.
-- **Verde cuando.** Se ven en la web y la prueba real sale bien.
+### 8. Histórico: votos sobre los distritos actuales · 🟢
+- **Estado.** Las seis generales de 2011 a 2023, recalculadas sobre los distritos actuales en las 52 provincias, están en el repositorio con su huella y se ven en la web publicada (comprobado por el propietario el 02-12).
+- **Acciones.** Ninguna.
+- **Verde cuando.** Hecho.
 
 ### 9. Histórico: mapas por época · 🔴
 - **Estado.** Cada elección con los distritos de su año: diseño hecho y una prueba de 2019. 2011 quedó parado el 17-11. Faltan fuentes en R2.
