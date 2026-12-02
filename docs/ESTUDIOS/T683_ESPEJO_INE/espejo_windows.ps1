@@ -1,11 +1,11 @@
 <#
 PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS 1.0.0 (incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
+CAMBIOS 1.0.0 (el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
 cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
 MOTIVO: el INE corta la conexion a los runners y a la nube; el espejo con huella lo lee la adquisicion (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
 Necesita: curl.exe (viene con Windows 10 1803+; se llama explicitamente, nunca el alias de Invoke-WebRequest) y gh (GitHub CLI) con sesion iniciada y permiso de escritura en el repositorio. No usa WSL, no usa el
-repositorio local, no instala nada. El token de gh no se imprime, no se guarda en disco ni queda en el historial: pasa a curl.exe por la entrada estandar (-H @-), no por los argumentos.
+repositorio local, no instala nada. El token de gh no se imprime, no se guarda en disco ni queda en el historial: pasa a curl.exe por la entrada estandar (-H @-), sin salto de linea final, no por los argumentos; antes de bajar nada se comprueba contra api.github.com/user.
 Se puede repetir sin estropear nada: lo que ya esta en el release se salta (y se compara con el MANIFIESTO.json publicado: si no es lo mismo, para); nunca sobrescribe.
 Espacio: ~2 GB libres en la carpeta de trabajo (C:\ddd-espejo-ine; se puede borrar al terminar).
 USO (PowerShell del propietario, con su frase que autoriza crear el release y subir):
@@ -111,12 +111,28 @@ function Contra-Manifiesto([string]$asset, [string]$sha) {
     }
 }
 
+# curl.exe con el token por la entrada estandar (-H @-) SIN salto de linea final: se usa System.Diagnostics.Process y un StreamWriter ASCII (sin BOM), porque el pipe de PowerShell 5.1
+# anade CRLF y .NET anade BOM con UTF-8. El token no va en los argumentos (visibles en la lista de procesos) ni en disco.
+function Curl-Autenticado([string]$argumentos) {
+    $psi = New-Object Diagnostics.ProcessStartInfo
+    $psi.FileName = (Get-Command curl.exe -CommandType Application | Select-Object -First 1).Source
+    $psi.Arguments = $argumentos
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardInput = $true; $psi.RedirectStandardError = $true; $psi.RedirectStandardOutput = $true
+    $psi.CreateNoWindow = $true
+    $p = [Diagnostics.Process]::Start($psi)
+    $sw = New-Object IO.StreamWriter($p.StandardInput.BaseStream, (New-Object Text.ASCIIEncoding))
+    $sw.Write("Authorization: Bearer $($script:Token)")
+    $sw.Flush(); $sw.Close()
+    $err = $p.StandardError.ReadToEnd()
+    $null = $p.StandardOutput.ReadToEnd()
+    $p.WaitForExit()
+    [pscustomobject]@{ Codigo = $p.ExitCode; Salida = $err }
+}
+
 function Subir([string]$fichero, [string]$nombre, [string]$tipo) {
-    # el token va por la entrada estandar (-H @-): ni en los argumentos de curl.exe ni en el historial
-    $cab = "Authorization: Bearer $($script:Token)"
-    $r = Invoke-Nativo 'curl.exe' @('-fsS', '-X', 'POST', '-H', '@-', '-H', 'Accept: application/vnd.github+json', '-H', "Content-Type: $tipo",
-        '--data-binary', ('@' + $fichero), "https://uploads.github.com/repos/$REPO/releases/$($script:Rel)/assets?name=$nombre") $cab
-    if ($r.Codigo -ne 0) { throw "no pude subir $nombre (curl.exe $($r.Codigo)); repetir el guion lo completa" }
+    $r = Curl-Autenticado ('-fsS -X POST -o NUL -H @- -H "Accept: application/vnd.github+json" -H "Content-Type: ' + $tipo + '" --data-binary "@' + $fichero + '" "https://uploads.github.com/repos/' + $REPO + '/releases/' + $script:Rel + '/assets?name=' + $nombre + '"')
+    if ($r.Codigo -ne 0) { throw "no pude subir $nombre (curl.exe $($r.Codigo)): $($r.Salida)" }
     Write-Host "subido $nombre"
 }
 
@@ -147,6 +163,10 @@ try {
         if ($push -ne 'true') { throw "ERROR: gh no tiene permiso de escritura en $REPO (permissions.push=$push)." }
         $script:Token = (Invoke-Nativo $gh @('auth', 'token')).Salida.Trim()
         if (-not $script:Token) { throw 'ERROR: gh no devolvio token.' }
+        # prueba de la cabecera de autenticacion ANTES de bajar nada: GET /user da 401 si curl.exe no acepta la cabecera leida de la entrada estandar
+        $r = Curl-Autenticado '-fsS -o NUL -H @- -H "Accept: application/vnd.github+json" https://api.github.com/user'
+        if ($r.Codigo -ne 0) { throw "ERROR: curl.exe no logra autenticarse con el token de gh contra api.github.com/user (codigo $($r.Codigo)): $($r.Salida)" }
+        Write-Host 'Cabecera de autenticacion comprobada (api.github.com/user).'
 
         $r = Invoke-Nativo $gh @('api', "repos/$REPO/releases/tags/$TAG")
         if ($r.Codigo -ne 0) {

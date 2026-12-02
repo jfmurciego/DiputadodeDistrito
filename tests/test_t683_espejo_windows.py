@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0: fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
+# CAMBIOS: 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
 # ANTERIOR: ninguna (fichero nuevo)
 """T-683: espejo_windows.ps1 declara lo mismo que espejo_mac.sh (release, URL, assets, esquema del manifiesto) y respeta las reglas de Windows del propietario."""
 import json
@@ -56,14 +56,26 @@ class GuionWindows(unittest.TestCase):
         self.assertNotRegex(CODIGO, r"(?i)Invoke-WebRequest|Invoke-RestMethod|\biwr\b|\birm\b")  # las descargas van por curl.exe
         self.assertIn("Buscar-Gh", CODIGO)
 
-    def test_el_token_no_se_imprime_ni_va_en_argumentos(self):
-        self.assertNotRegex(PS1, r"Write-(Host|Output|Verbose|Debug).*Token")
-        self.assertIn("'-H', '@-'", PS1)
-        self.assertNotRegex(PS1, r"Bearer \$\(\$script:Token\)'")
-        for linea in PS1.splitlines():
-            if "Bearer" in linea and "@(" in linea:
-                self.fail("el token no puede ir en la lista de argumentos: " + linea)
-        self.assertNotRegex(PS1, r"Set-Content|Out-File|\$env:GH_TOKEN|Start-Transcript")
+    def test_el_token_no_se_imprime_ni_va_en_argumentos_ni_lleva_salto_de_linea(self):
+        self.assertNotRegex(CODIGO, r"Write-(Host|Output|Verbose|Debug).*Token")
+        self.assertRegex(CODIGO, r"function Curl-Autenticado")
+        # el token solo entra por la entrada estandar de curl.exe, con un StreamWriter ASCII (sin BOM) y sin WriteLine (el pipe de PowerShell añadiría CRLF)
+        self.assertEqual(len(re.findall(r"Bearer", CODIGO)), 1)
+        self.assertIn('$sw.Write("Authorization: Bearer $($script:Token)")', CODIGO)
+        self.assertIn("Text.ASCIIEncoding", CODIGO)
+        self.assertNotIn(".WriteLine(", CODIGO)
+        self.assertNotRegex(CODIGO, r"\|\s*&\s*\$?['\"]?curl")  # nada de «$cab | curl.exe»
+        for linea in CODIGO.splitlines():
+            if "-H @-" in linea:
+                self.assertNotIn("Token", linea, "el token no puede ir en los argumentos")
+        self.assertNotRegex(CODIGO, r"Set-Content|Out-File|\$env:GH_TOKEN|Start-Transcript")
+
+    def test_la_cabecera_se_prueba_antes_de_bajar_nada(self):
+        cuerpo = CODIGO[CODIGO.index("\ntry {"):]
+        sonda = cuerpo.index("api.github.com/user")
+        self.assertLess(sonda, cuerpo.index("Bajar-Url $url"))
+        self.assertLess(sonda, cuerpo.index("Bajar-Url $URL_PADRON"))
+        self.assertIn("-fsS -o NUL -H @-", cuerpo)
 
     def test_comandos_nativos_envueltos_y_sin_comillas_dentro_de_argumentos(self):
         self.assertIn("function Invoke-Nativo", PS1)
@@ -83,6 +95,79 @@ class GuionWindows(unittest.TestCase):
         # tras la prueba de nac08 (18.568 bytes): paginada o con numberMatched/numberReturned distintos de lo recibido = no se espeja
         for pieza in ("rel\"\\s*:\\s*\"next", "numberMatched", "numberReturned", "ESPEJO_INCOMPLETO"):
             self.assertIn(pieza, PS1)
+
+    # --- respuestas simuladas contra los patrones EXTRAÍDOS del guion (PowerShell no corre en la nube: se ejercitan las expresiones regulares y la lógica de decisión) ---
+    def _patrones(self):
+        cuerpo = re.search(r"function Valida-Provincia.*?\nfunction Gzip-Fichero", CODIGO, re.S).group(0)
+        pat = {}
+        for nombre, clave in (("fc", "FeatureCollection"), ("next", "next"), ("matched", "numberMatched"), ("returned", "numberReturned"), ("cpro", "CPRO")):
+            pat[nombre] = re.search(r"'(\"[^']*" + clave + r"[^']*)'", cuerpo).group(1)
+        pat["feature"] = re.search(r"'(\"type\"\\s\*:\\s\*\"Feature\")'", cuerpo).group(1)
+        return pat, cuerpo
+
+    def _valida(self, texto, cpro):
+        pat, _ = self._patrones()
+        t = texto.strip()
+        if not t or t[0] != "{" or t[-1] != "}":
+            return "no empieza por {"
+        if t.count("{") != t.count("}") or t.count("[") != t.count("]"):
+            return "JSON cortado"
+        if not re.search(pat["fc"], t):
+            return "no es un FeatureCollection"
+        feats = len(re.findall(pat["feature"], t))
+        if feats == 0:
+            return "sin ninguna Feature"
+        if re.search(pat["next"], t):
+            return "ESPEJO_INCOMPLETO paginada"
+        mm = re.search(pat["matched"], t)
+        if mm and int(mm.group(1)) != feats:
+            return "ESPEJO_INCOMPLETO numberMatched"
+        mr = re.search(pat["returned"], t)
+        if mr and int(mr.group(1)) != feats:
+            return "ESPEJO_INCOMPLETO numberReturned"
+        cps = {m.lstrip("0") for m in re.findall(pat["cpro"], t)}
+        if cps != {cpro.lstrip("0")}:
+            return "CPRO distintas"
+        return None
+
+    @staticmethod
+    def _geojson(cpro, n, puntos=60, **extra):
+        # polígono de relleno para dar tamaño realista a cada sección
+        ring = [[2.0 + i * 0.0001, 41.0 + (i % 7) * 0.0001] for i in range(puntos)]
+        feats = [{"type": "Feature", "properties": {"CPRO": cpro, "CUSEC": f"{cpro}0010{i:04d}"}, "geometry": {"type": "Polygon", "coordinates": [ring]}} for i in range(n)]
+        return json.dumps({"type": "FeatureCollection", **extra, "features": feats})
+
+    def test_las_regex_extraidas_del_guion_distinguen_una_respuesta_completa_de_una_parcial(self):
+        completa = self._geojson("08", 5, numberMatched=5, numberReturned=5)
+        self.assertIsNone(self._valida(completa, "08"))
+        self.assertIsNone(self._valida(self._geojson("08", 5), "08"))  # sin numberMatched: pasa (el guion avisa)
+        # con rel=next (paginada)
+        self.assertEqual(self._valida(self._geojson("08", 10, links=[{"rel": "next", "href": "x?startIndex=10"}]), "08"), "ESPEJO_INCOMPLETO paginada")
+        # numberMatched distinto de lo recibido, sin enlace next
+        self.assertEqual(self._valida(self._geojson("08", 10, numberMatched=3660, numberReturned=10), "08"), "ESPEJO_INCOMPLETO numberMatched")
+        self.assertEqual(self._valida(self._geojson("08", 3, numberReturned=10), "08"), "ESPEJO_INCOMPLETO numberReturned")
+
+    def test_forma_plausible_de_los_18568_bytes_de_nac08(self):
+        # RECONSTRUCCIÓN (no es la respuesta real): 10 secciones de la primera página, numberMatched del padrón de Barcelona (3660) y enlace rel=next
+        texto = self._geojson("08", 10, puntos=90, numberMatched=3660, numberReturned=10, links=[{"rel": "next", "href": "x"}])
+        self.assertTrue(17500 < len(texto) < 19500, len(texto))
+        self.assertEqual(self._valida(texto, "08"), "ESPEJO_INCOMPLETO paginada")
+        sin_next = self._geojson("08", 10, puntos=90, numberMatched=3660, numberReturned=10)
+        self.assertEqual(self._valida(sin_next, "08"), "ESPEJO_INCOMPLETO numberMatched")
+
+    def test_xml_de_excepcion_json_cortado_y_provincia_equivocada_paran(self):
+        self.assertEqual(self._valida("<?xml version='1.0'?><ServiceExceptionReport/>", "08"), "no empieza por {")
+        self.assertEqual(self._valida(self._geojson("08", 5)[:-20], "08"), "no empieza por {")
+        self.assertEqual(self._valida(self._geojson("08", 5)[:-1] + "  ", "08"), "no empieza por {")
+        self.assertEqual(self._valida(self._geojson("77", 5, numberMatched=5), "08"), "CPRO distintas")
+
+    def test_la_logica_de_decision_del_guion_es_la_emulada(self):
+        _, cuerpo = self._patrones()
+        orden = [cuerpo.index(x) for x in ("FeatureCollection", "$feats -eq 0", "rel", "numberMatched", "numberReturned", "CPRO")]
+        self.assertEqual(orden, sorted(orden))
+        self.assertIn("[long]$mm.Groups[1].Value -ne $feats", cuerpo)
+        self.assertIn("[long]$mr.Groups[1].Value -ne $feats", cuerpo)
+        self.assertIn("ESPEJO_INCOMPLETO", cuerpo)
 
     def test_solo_bajar_no_toca_el_release_y_limite_exige_solo_bajar(self):
         self.assertIn("-Limite solo se usa con -SoloBajar", PS1)
