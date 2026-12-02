@@ -21,6 +21,7 @@ import yaml
 
 from tests._t379_2b import deshacer as sin_2b
 from tests._t612 import deshacer as sin_t612  # T-612: P10 1.0.10
+from tests._t690 import deshacer as sin_t690  # T-690: P10 1.0.11
 from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,7 @@ def on(d):
 
 
 def cargar(ruta):
-    return sin_2b(Path(ruta).stem, sin_2a(Path(ruta).stem, sin_t612(Path(ruta).stem, yaml.safe_load(Path(ruta).read_text(encoding="utf-8")))))  # T-612: sin el aviso de registro fallido  # T-379 2b: sin la entrada `campana` ni `contents: read`
+    return sin_2b(Path(ruta).stem, sin_2a(Path(ruta).stem, sin_t612(Path(ruta).stem, sin_t690(Path(ruta).stem, yaml.safe_load(Path(ruta).read_text(encoding="utf-8"))))))  # T-612: sin el aviso de registro fallido  # T-379 2b: sin la entrada `campana` ni `contents: read`
 
 
 def viejo(nombre):
@@ -60,7 +61,7 @@ def viejo(nombre):
 
 
 def vista(tipo, texto=None):
-    return sin_2b("vista", sin_2a("vista", sin_t612("vista", yaml.safe_load(vistas.vista(tipo, texto)))))  # T-379 2b
+    return sin_2b("vista", sin_2a("vista", sin_t612("vista", sin_t690("vista", yaml.safe_load(vistas.vista(tipo, texto))))))  # T-379 2b
 
 
 def paso(job, id_=None, nombre=None):
