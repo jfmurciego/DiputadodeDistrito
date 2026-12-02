@@ -50,3 +50,19 @@ registró el suyo. Con este entorno, `main` reproduce `LINEA_BASE.json` en 50 de
 provincias. Badajoz (nac06) y Pontevedra (nac36) dan otra huella ya en `main`, con el mismo código y el mismo contrato
 2026, y de forma determinista. Es un efecto del entorno geométrico, no del código. Por eso la rama se compara con `main`
 en el mismo entorno.
+
+## Validación de entradas fuera de las 52 (revisión de #1245)
+`validar_entradas` para M04 ante cualquier defecto, así que se ha pasado también por las comunidades que se pueden
+montar en la nube (M01-M03 con el código de `main` y el contrato `_2025`; en Extremadura, más
+`herramientas/preparar_unidades_internas.py`):
+
+| territorio | secciones | municipios (o unidades) | resultado |
+|---|---|---|---|
+| aut01 Andalucía | 6.029 | 785 | entradas válidas |
+| aut02 Aragón | 1.463 | 731 | entradas válidas |
+| aut07 Castilla y León | 3.506 | 2.248 | entradas válidas |
+| aut11 Extremadura (unidades internas) | 964 | 521 | entradas válidas |
+
+Las otras 15 comunidades y los 49 contratos `congreso350_*` usan el seccionado INE 2023 o 2024, que no se puede bajar
+desde la nube (ver P31). Quedan para T-666c, con el espejo del Mac del propietario.
+
