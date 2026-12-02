@@ -23,6 +23,9 @@ ORIGINAL = "https://www.gencat.cat/eleccions/resultatsparlament2024/descarregues
 OFICIAL_SIN_CERA = {"PSC": 877156, "JUNTS+": 676704, "ERC": 428713, "PP": 344769, "VOX": 249916, "COMUNS SUMAR": 182764, "CUP - DT": 128209,
                     "ALIANÇA.CAT": 118810, "PACMA": 34177, "Cs": 22630, "ALHORA": 13764, "FO": 10037, "PCTC": 4168, "RECORTES CERO": 3134,
                     "PUM+J": 2702, "IZQP - UNIDOS - DEf": 1833, "F.N.C.": 267, "CNV": 260}
+# voto CERA (4 filas de municipio 998) por candidatura; Σ = 20 490
+CERA = {"PSC": 5433, "JUNTS+": 4766, "ERC": 2415, "PP": 2401, "VOX": 1180, "COMUNS SUMAR": 1533, "CUP - DT": 850, "ALIANÇA.CAT": 339, "PACMA": 316,
+        "Cs": 317, "ALHORA": 340, "FO": 81, "PCTC": 44, "RECORTES CERO": 353, "PUM+J": 58, "IZQP - UNIDOS - DEf": 59, "F.N.C.": 2, "CNV": 3}
 CABECERA = "Nivell;Codi circumscripció;Codi municipi;Nom municipi;Codi comarca;Nom comarca;Districte;Secció;Mesa;Cens electoral;Votants;Vots nuls;Vots en blanc;Vots a candidatures;Vots vàlids; Vots PSC ; % PSC ; Vots CAT-JUNTS+ "
 
 
@@ -63,6 +66,13 @@ class HuellaDelOriginal(unittest.TestCase):
 
 
 class DatosPublicados(unittest.TestCase):
+    def test_literales_igual_a_la_declaracion_menos_cera(self):
+        """OFICIAL_SIN_CERA no es un valor propio del test: = verification.official_party_totals de la declaración − CERA."""
+        oficial = rg.declaracion("aut09")["verification"]["official_party_totals"]
+        self.assertEqual(sum(CERA.values()), 20490)
+        self.assertEqual(sum(oficial.values()), 3120503)
+        self.assertEqual({rg.SIGLAS.get(p, p): n - CERA[rg.SIGLAS.get(p, p)] for p, n in oficial.items()}, OFICIAL_SIN_CERA)
+
     def test_votos_por_partido_igual_al_total_oficial_sin_cera(self):
         suma: dict = {}
         with (DV / "202405/aut09_partidos.csv").open(encoding="utf-8") as f:
