@@ -1,0 +1,68 @@
+/* PROYECTO: Diputado de Distrito
+ * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
+ * VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+ * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha con `oficial:false`,
+ * Andalucía con `oficial:true` y Castilla y León sin el campo. En ámbito Autonómico el aviso sale solo en la primera. Salida: un JSON por ancho.
+ * CAPTURAS_DIR (opcional) guarda una captura de escritorio (1366) y una de móvil (390), deviceScaleFactor 2. */
+"use strict";
+const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
+const { chromium } = require("playwright");
+const ROOT = path.resolve(__dirname, "..");
+const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
+// ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT08 Castilla-La Mancha
+const TABLA = fs.readFileSync(path.join(ROOT, "configuracion/notacion_territorial.csv"), "utf8").split("\n");
+const leg = c => TABLA.find(l => l.startsWith(c + ",")).trim().split(",").at(-1);
+const AND = leg("AUT01"), CYL = leg("AUT07"), CLM = leg("AUT08");
+const hex = "a".repeat(64);
+const ent = (id, clave, oficial) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
+  aproximado_en_distrito: false, nivel: "seccion", resultados: { ruta: id + "/r.csv", sha256: hex }, detalle: { ruta: id + "/d.csv", sha256: hex },
+  ...(oficial === undefined ? {} : { oficial }) });
+const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
+  territorios: [ent("aut01", AND, true), ent("aut07", CYL), ent("aut08", CLM, false)], sin_doble_vuelta: [] });
+const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos_abiertos/INDEX.json") };
+function ruta(u) {
+  if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
+  if (u === "/mapa/datos.json") return { cuerpo: "{}", tipo: "application/json" }; // sin origen remoto: rutas relativas al sitio
+  if (u === "/data/viewer-results.json") return { cuerpo: JSON.stringify({ results: [] }), tipo: "application/json" };
+  let f = FUENTES[u];
+  if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "visor/v4", u);
+  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "visor", u);
+  if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "visor/v4", u);
+  if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
+  return { cuerpo: fs.readFileSync(f), tipo: TIPOS[path.extname(f)] || "application/octet-stream" };
+}
+const servidor = () => http.createServer((req, res) => {
+  let u = decodeURIComponent(req.url.split("?")[0]); if (u === "/mapa/") u = "/mapa/index.html";
+  const r = ruta(u);
+  if (!r) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": r.tipo }); res.end(r.cuerpo);
+});
+
+async function leer(pag, region) {
+  await pag.selectOption("#election-region", region);
+  await pag.waitForTimeout(400);
+  return pag.evaluate(() => { const a = document.getElementById("fuente-aviso"), r = a.getBoundingClientRect(), cs = getComputedStyle(a);
+    return { texto: a.textContent, visible: !a.hidden && cs.display !== "none" && r.width > 0 && r.height > 0, dentro: r.left >= 0 && r.right <= innerWidth }; });
+}
+
+(async () => {
+  const srv = servidor(); await new Promise(ok => srv.listen(0, "127.0.0.1", ok));
+  const url = "http://127.0.0.1:" + srv.address().port + "/mapa/";
+  const b = await chromium.launch({ args: ["--no-sandbox"] });
+  const salida = [];
+  for (const [nombre, w, h] of [["escritorio", 1366, 800], ["movil", 390, 844]]) {
+    const pag = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    await pag.goto(url, { waitUntil: "load" });
+    await pag.waitForFunction(() => document.querySelector("#map canvas, #map .maplibregl-canvas"), null, { timeout: 30000 });
+    await pag.waitForTimeout(1500);
+    await pag.click('#scope button[data-value="autonomico"]');
+    const r = { nombre, ancho: w };
+    r.archivo = await leer(pag, CLM);
+    if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-clm-" + nombre + ".png") }); }
+    r.oficial = await leer(pag, AND);
+    r.sin_campo = await leer(pag, CYL);
+    salida.push(r); await pag.close();
+  }
+  await b.close(); srv.close();
+  console.log(JSON.stringify(salida));
+})().catch(e => { console.error(e); process.exit(1); });
