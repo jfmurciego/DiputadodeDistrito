@@ -87,3 +87,22 @@ class Resumir(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CampanaTitulosReales(unittest.TestCase):
+    """Revisor de #1191: territorio e intentos de P00 Campaña salen del run-name real."""
+
+    def test_territorio_del_run_name(self):
+        t = "P00 Campaña · campaña · {} · legislatura vigente · Comprobar y lanzar"
+        self.assertEqual(m.territorios_de_titulo(t.format("nac43")), "nac43")
+        self.assertEqual(m.territorios_de_titulo(t.format("soria, huesca")), "huesca, soria")
+        self.assertIsNone(m.territorios_de_titulo("P00 Campaña · campaña · prueba de humo"))
+
+    def test_solo_cuentan_los_lanzamientos(self):
+        self.assertTrue(m.es_intento_campana("P00 Campaña · campaña · nac43 · legislatura vigente · Comprobar y lanzar"))
+        self.assertFalse(m.es_intento_campana("P00 Campaña · campaña · nac43 · legislatura vigente · Solo comprobar"))
+        self.assertFalse(m.es_intento_campana("P00 Campaña · campaña · prueba de humo"))
+
+    def test_resumir_reparte_varios_territorios(self):
+        r = m.resumir([run(1, "huesca, soria", "success", 1), run(2, "soria", "success", 2)])
+        self.assertEqual((r["con_exito"], r["a_la_primera"]), (2, 2))
