@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.818
+Versión: 1.0.819
 Fecha: 2026-12-02
-Alcance: T-671 — el mapa no cae si falla el servidor de datos
+Alcance: T-675 — Plan de la tarde: D-268 a D-270
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t671-visor-resiliente.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:dd630ddc50da5f3435ec4066d8821267a38ddcc3
+Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-tarde.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:088e0571b69db11fc06644d743e6a96679a2c77a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:dd630ddc50da5f3435ec4066d8821267a38ddcc3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.819 · [2026-12-02 — T-675 — Plan de la tarde: D-268 a D-270](registro/2026-12-02_planificador-plan-tarde.md)
 - 1.0.818 · [2026-12-02 — T-671 — el mapa no cae si falla el servidor de datos](registro/2026-12-02_t671-visor-resiliente.md)
 - 1.0.817 · [2026-12-02 — T-672b — Afinado de la exención de linaje del test T-570](registro/2026-12-02_t672b-afinar-exencion-linaje.md)
 - 1.0.816 · [2026-12-02 — T-672 — El test de linaje no cuenta como bloqueo la «evaluación de generación pendiente»](registro/2026-12-02_t672-test-linaje-pregeneracion.md)
