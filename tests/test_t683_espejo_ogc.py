@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: ninguna (fichero nuevo)
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.0_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -163,11 +163,13 @@ SCRIPT = Path(esp.__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_E
 CURL = r"""#!/bin/sh
 E="$STUB_ESTADO"
 out=""; data=""; url=""
+echo "$*" >> "$E/argumentos_curl"
 while [ $# -gt 0 ]; do
   case "$1" in
     -o) out="$2"; shift 2 ;;
     --data-binary) data="${2#@}"; shift 2 ;;
-    -X|-H|-A|--max-time) shift 2 ;;
+    -H) [ "$2" = "@-" ] && cat > "$E/cabecera_stdin"; shift 2 ;;
+    -X|-A|--max-time) shift 2 ;;
     -*) shift ;;
     *) url="$1"; shift ;;
   esac
@@ -189,6 +191,7 @@ if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > 
 [ "$cpro" = "$STUB_HTML" ] && { printf '<!DOCTYPE html><html>en obras</html>' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_XML" ] && { printf '<?xml version="1.0"?><ServiceExceptionReport><ServiceException>fallo</ServiceException></ServiceExceptionReport>' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
+[ "$cpro" = "$STUB_DISTINTA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "revision": "nueva"}}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_OTRA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "99"}}]}' > "$out"; exit 0; }
 if [ "$cpro" = "$STUB_NODET" ] && [ "$n" -ge 2 ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "llamada": %s}}]}' "$cpro" "$n" > "$out"; exit 0; fi
@@ -204,7 +207,7 @@ case "$*" in
   *"releases/tags/"*) [ -f "$E/release" ] && cat "$E/release" || exit 1 ;;
   *"-X POST repos/"*"/releases "*) echo 7 > "$E/release"; echo 7 ;;
   *"releases/assets/"*) id="${*##*/}"; cat "$E/blob_$id" ;;
-  *"releases/7 --jq"*) cat "$E/assets.txt" ;;
+  *"releases/7 --jq"*) [ -n "$STUB_FALLA_LISTA" ] && exit 1; cat "$E/assets.txt" ;;
   *) echo "gh simulado: llamada inesperada: $*" >&2; exit 9 ;;
 esac
 """
@@ -233,7 +236,7 @@ class GuionDelMac(unittest.TestCase):
     def _ejecutar(self, **env):
         import os
         import subprocess
-        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", **env}
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", **env}
         return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
 
     def _subidas(self):
@@ -303,6 +306,36 @@ class GuionDelMac(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ASSET_DISTINTO_DEL_MANIFIESTO secciones_2025_10.geojson", r.stderr)
         self.assertEqual(self._subidas(), subidas)
+
+    def test_si_falla_el_listado_de_assets_del_release_para(self):
+        r = self._ejecutar(STUB_FALLA_LISTA="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("no pude leer los assets del release", r.stderr)
+        self.assertFalse(list(self.estado.glob("llamadas_*")))
+        self.assertEqual(self._subidas(), [])
+
+    def test_un_asset_que_falta_se_compara_con_el_manifiesto_publicado_antes_de_subirlo(self):
+        self.assertEqual(self._ejecutar().returncode, 0)
+        assets = (self.estado / "assets.txt").read_text(encoding="utf-8").split("\n")
+        sin_20 = [l for l in assets if not l.startswith("secciones_2025_20.geojson ")]
+        # el INE devuelve ahora otra cosa para la provincia 20: no se sube
+        (self.estado / "assets.txt").write_text("\n".join(sin_20), encoding="utf-8")
+        subidas = self._subidas()
+        r = self._ejecutar(STUB_DISTINTA="20")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ASSET_DISTINTO_DEL_MANIFIESTO secciones_2025_20.geojson", r.stderr)
+        self.assertEqual(self._subidas(), subidas)
+        # con los mismos bytes que declara el manifiesto sí se completa el release
+        r2 = self._ejecutar()
+        self.assertEqual(r2.returncode, 0, r2.stderr + r2.stdout)
+        self.assertEqual(self._subidas(), subidas + ["secciones_2025_20.geojson"])
+
+    def test_el_token_no_va_en_los_argumentos_de_curl(self):
+        self.assertEqual(self._ejecutar().returncode, 0)
+        argumentos = (self.estado / "argumentos_curl").read_text(encoding="utf-8")
+        self.assertNotIn("token-de-prueba", argumentos)
+        self.assertIn("-H @-", argumentos)
+        self.assertIn("Authorization: Bearer token-de-prueba", (self.estado / "cabecera_stdin").read_text(encoding="utf-8"))
 
     def test_reintenta_ante_cortes_y_si_agota_para(self):
         r = self._ejecutar(STUB_FALLA_CPRO="05", STUB_FALLOS="2")
