@@ -14,6 +14,7 @@ import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -59,17 +60,80 @@ class Apartadas(unittest.TestCase):
         self.assertEqual((inf["publicables"], inf["apartadas"]), (1, 1))
         self.assertEqual("\n".join(p75.lineas_para_log(inf, "x", "k")).count("P75_APARTADA territorio=aut02"), 1)
 
-    def test_una_excepcion_no_corta_el_bucle(self):
+    def _con_fallo(self, exc):
         orig = p75.procesar_aut
 
         def roto(root, aut, run, trabajo, cp=None):
             if aut == "aut02":
-                raise ValueError("votos ilegibles")
+                raise exc
             return orig(root, aut, run, trabajo, cp)
         with mock.patch.object(p75, "procesar_aut", roto):
-            inf, f = self.correr(aut02_cuadre_roto)
+            return self.correr(aut02_cuadre_roto)
+
+    def test_datos_ilegibles_de_una_comunidad_se_apartan(self):
+        _, f = self._con_fallo(ValueError("votos ilegibles"))
         self.assertEqual(f["aut01"]["clase"], "publicable")
-        self.assertEqual((f["aut02"]["clase"], f["aut02"]["estado"][:11]), ("fallo", "ERROR: Valu"))
+        self.assertEqual((f["aut02"]["estado"], f["aut02"]["clase"]), ("DATOS_ILEGIBLES", "apartada"))
+        self.assertIn("votos ilegibles", f["aut02"]["motivo"])
+
+    def test_fallo_de_red_o_r2_es_fallo_y_no_corta_el_bucle(self):
+        _, f = self._con_fallo(OSError("red caída"))
+        self.assertEqual(f["aut01"]["clase"], "publicable")
+        self.assertEqual((f["aut02"]["clase"], f["aut02"]["estado"][:12]), ("fallo", "ERROR: OSErr"))
+
+    # ---- main de extremo a extremo, con R2 simulado
+    def _main(self, subir_falla=False, previo=None, ajuste=aut02_cuadre_roto, pedidos="aut01,aut02"):
+        paq = t427.paquete()
+        orig = p75.procesar_aut
+        subidas, almacen = [], {}
+
+        def subir(k, ruta, h, run=None, *a, **kw):
+            if subir_falla and k.endswith("doble-vuelta.zip"):
+                raise OSError("R2 no responde")
+            subidas.append(k)
+            almacen[k] = h
+
+        def cab(k):  # el informe previo, si lo hay, ya está en R2
+            return {} if previo is not None and k.endswith("informe-doble-vuelta.json") else None
+
+        def cp(origen, destino, extra=None):
+            Path(destino).write_text(json.dumps(previo), encoding="utf-8") if previo is not None and str(origen).endswith("informe-doble-vuelta.json") \
+                else Path(destino).write_bytes(paq)
+        with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as w, mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}), \
+                mock.patch.object(p75, "ROOT", t427.montar(Path(t), paq)), mock.patch.object(p75.ar, "r2_cliente", lambda b, c: (almacen.get, subir)), \
+                mock.patch.object(p75.ar, "r2_cabecera", lambda b, c: cab), mock.patch.object(p75, "r2_existe", lambda b, c: (lambda k: False)), \
+                mock.patch.object(p75.fuente_r2, "_cp", cp), \
+                mock.patch.object(p75, "procesar_aut", lambda root, aut, run, trabajo, cp_=None: orig(root, aut, run, trabajo, cp)):
+            ajuste(Path(t))
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = p75.main(["--territorios", pedidos])
+            return rc, buf.getvalue(), subidas
+
+    def test_main_apartada_no_llega_a_subir_y_run_verde(self):
+        rc, out, subidas = self._main()
+        self.assertEqual(rc, 0)
+        self.assertTrue(any("aut01" in k or "andalucia" in k for k in subidas if k.endswith("doble-vuelta.zip")), subidas)
+        self.assertEqual([k for k in subidas if k.endswith("doble-vuelta.zip")].__len__(), 1)  # solo aut01; aut02 (apartada) no sube nada
+        self.assertFalse(any("aragon" in k for k in subidas), subidas)
+        self.assertIn("P75_RESUMEN publicables=1 apartadas=1 fallos=0", out)
+        self.assertIn("::warning title=P75_APARTADA_CUADRE_NO_OK::aut02", out)
+
+    def test_main_fallo_de_subida_da_salida_distinta_de_cero(self):
+        rc, out, _ = self._main(subir_falla=True)
+        self.assertEqual(rc, 1)
+        self.assertIn("ERROR_SUBIDA", out)
+        self.assertIn("fallos=1", out)
+
+    def test_main_regresion_es_error(self):
+        previo = {"schema": "ddd.p75-informe/1.0", "eleccion": "autonomicas", "entradas": None,
+                  "territorios": [{"territorio": "aut02", "estado": "OK"}]}
+        # mismas entradas: se calculan igual que las del run para que la fusión no empiece de nuevo (no afecta a la regresión)
+        rc, out, _ = self._main(previo=previo)
+        self.assertEqual(rc, 1)
+        self.assertIn("::error title=P75_APARTADA_CUADRE_NO_OK::aut02", out)
+        self.assertIn("REGRESIÓN", out)
+        self.assertEqual([f["territorio"] for f in p75.regresiones(previo, [{"territorio": "aut02", "estado": "CUADRE_NO_OK"}, {"territorio": "aut03", "estado": "CUADRE_NO_OK"}])], ["aut02"])
 
     def test_veredicto_de_salida(self):
         _, f = self.correr(aut02_cuadre_roto)
