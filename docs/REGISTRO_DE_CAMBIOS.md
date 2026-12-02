@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.841
+Versión: 1.0.843
 Fecha: 2026-12-02
-Alcance: Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`
+Alcance: T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_coord-lecciones-0212.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:268163ebd7d4ca91acc7a1953bdfd9e4d8428374
+Cambios/motivo: entrada docs/registro/2026-12-02_t692-bloques-ceuta-melilla.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:60d7cc4f3781d6ae533d2035dcfffac8aa9454cf
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:268163ebd7d4ca91acc7a1953bdfd9e4d8428374
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.843 · [2026-12-02 — T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques](registro/2026-12-02_t692-bloques-ceuta-melilla.md)
+- 1.0.842 · [2026-12-02 — T-683 (ii) — Cada provincia del espejo debe llegar completa (guion del Mac 1.0.2 e `indexar` 1.2.0)](registro/2026-12-02_t683f-completitud.md)
 - 1.0.841 · [2026-12-02 — Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`](registro/2026-12-02_coord-lecciones-0212.md)
 - 1.0.840 · [2026-12-02 — T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo](registro/2026-12-02_t693-test-linaje-sintetico.md)
 - 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
