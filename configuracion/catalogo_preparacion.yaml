@@ -1604,6 +1604,7 @@ territories:
         source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac24/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac24/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac25
   name: Congreso Lérida
