@@ -4,7 +4,7 @@
  * FECHA: 2026-12-02
  * ESTADO: candidato
  * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.11.0_20261202.js
- * CAMBIOS: 1.12.0 (T-644, D-254): las cinco generales anteriores a 2023 (2011, 2015, 2016, abr. 2019, nov. 2019) se pintan por distrito DDD actual con el ganador de ../v2/datos/rotacion.json (P40 lo genera de datos/resultados/historico/rotacion, ganador homologado por distrito y elección, numeración pública 1..K); sin ese fichero sigue el aviso de antes. Sistema «Mayoritario DDD» al elegir una de ellas. «UPN y coaliciones» toma el color de UPN.
+ * CAMBIOS: 1.12.0 (T-644, D-254): las cinco generales anteriores a 2023 (2011, 2015, 2016, abr. 2019, nov. 2019) se pintan por distrito DDD actual con el ganador de ../v2/datos/rotacion.json (P40 lo genera de datos/resultados/historico/rotacion, ganador homologado por distrito y elección, numeración pública 1..K); sin ese fichero sigue el aviso de antes. Sistema «Mayoritario DDD» al elegir una de ellas. «UPN y coaliciones» toma el color de UPN; Cs (naranja) y Teruel Existe (marrón) tienen color y fila de leyenda propios, no el gris de «Otros»; la leyenda histórica lista solo los partidos que ganan algún distrito mostrado.
  * CAMBIOS: 1.11.0 (T-605, D-243): «Busca tu distrito» encendido (BUSCA_TU_DISTRITO=true); la P40 sube los datos de calles (herramientas/preparar_busca_distrito.py) y el panel cita al INE con la fórmula de su aviso legal.
  * CAMBIOS: 1.10.0 (T-579): gancho de «Busca tu distrito» detrás de BUSCA_TU_DISTRITO (false: no crea nada ni pide nada); encendido, un desplegable que carga mapa/buscar.js al abrirse y deja ?t=…&d=… con abrirEnlace() (T-536).
  * CAMBIOS: 1.9.0 (T-536): enlace por distrito, ?t=nac28&d=7&regla=dos: abre el visor en ese distrito y regla; la dirección se actualiza al elegir distrito (un código inexistente abre la vista general). 1.8.0 (T-537, F-7 de T-509): un fallo de red ya no se muestra como «sin distrito certificado»: toda petición tiene límite de 20 s y los fallos de red o servidor se avisan aparte, con el botón «Reintentar» (provincias y doble vuelta). 1.7.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.6.0_20261126.js): 1.7.0 (T-506): vuelve la foto de la provincia al panel (DDDGaleria.render con sinCreditos y soloProvincia; los créditos, en la página enlazada desde el pie). 1.6.0 (anterior ANTERIOR: legacy/visor/v4/mapa/explorar_v1.5.1_20261125.js): 1.6.0 (T-500, diseño T-499 1.0.1): capa «Situación actual · puntos», activa por defecto en Congreso · 2023 · Provincia: un punto por diputado en un racimo
@@ -46,6 +46,7 @@
   const PALETA={PP:"#1d6fb8",PSOE:"#d32b2b",VOX:"#5fa335",SUMAR:"#cf2a7b",PODEMOS:"#8750b5",
     "EAJ-PNV":"#2c5e36","EH BILDU":"#0f7a52",ERC:"#f0ac00",JUNTS:"#18a99b",BNG:"#7cb2d8",CC:"#e8c400",
     UPN:"#3a55a2",OTROS:"#9aa3ad"};
+  PALETA.CS="#e8650f";PALETA.TERUEL="#8c5a2b"; // T-644: el literal de arriba es el de V3 (test_visor_v4_mapa lo exige idéntico); estos dos solo los usa el histórico
   /* Encuadre nacional (T-500, orden del propietario 26-11), común a todas las capas (arranque, cambio de ámbito, «Volver a España» y botón P): la cámara se calcula con el tamaño del marco
    * y la península llena el ancho. GIRO_NAC: grados que se gira el mapa; el propietario eligió 0 (sin giro, variante b de docs/ESTUDIOS/T500_v5/giro_variante_*). Otros valores siguen funcionando
    * (cámara, racimos, placas y recolocación de Canarias se calculan con él): +10,65 deja Galicia y Cataluña a la misma altura (Estaca de Bares frente al punto más al norte de Gerona;
@@ -110,8 +111,11 @@
     if (/BNG/.test(s))return "BNG";
     if (/COALICION CANARIA|^CCA$|^CC$/.test(s))return "CC";
     if (/^UPN( |$)/.test(s))return "UPN";
+    if (/^CS$|CIUDADANOS/.test(s))return "CS";
+    if (/TERUEL|^EXISTE/.test(s))return "TERUEL";
     return "OTROS";
   }
+  const NOM_LEYENDA={CS:"Cs",TERUEL:"Teruel Existe"};
   const LOCALE_ES={"NavigationControl.ZoomIn":"Acercar","NavigationControl.ZoomOut":"Alejar","NavigationControl.ResetBearing":"Orientar al norte"};
   // T-423 (D-165): el texto visible usa la nomenclatura P; los ids de datos (M06, M08…) no cambian (T-313).
   const NOMBRE_P={M01:"P21",M02:"P22",M03:"P23",M04:"P24",M05:"P25",M06:"P26",M07:"P31",M08:"P32"};
@@ -395,13 +399,16 @@
   function paintWith(layer,fill){if(map?.getLayer(layer))map.setPaintProperty(layer,"fill-color",fill);}
   function showLayer(id,show){if(map?.getLayer(id))map.setLayoutProperty(id,"visibility",show?"visible":"none");}
   function rows(partyColorsAvailable){
-    const parties=["PP","PSOE","VOX","SUMAR","PODEMOS","EAJ-PNV","EH BILDU","ERC","JUNTS","BNG","CC","UPN","OTROS"];
+    let parties=["PP","PSOE","VOX","SUMAR","PODEMOS","EAJ-PNV","EH BILDU","ERC","JUNTS","BNG","CC","OTROS"];
+    if(histActiva()){ // histórico: solo los partidos que ganan algún distrito mostrado (la leyenda de móvil es corta), con UPN, Cs y Teruel Existe
+      const hay=new Set(shownDistricts.features.map(f=>f.properties.party));
+      parties=[...parties.slice(0,11),"UPN","CS","TERUEL","OTROS"].filter(p=>hay.has(p));}
     if(S.view==="electoral"&&!partyColorsAvailable){
       legend("<h3>Resultados no disponibles</h3><ul><li><i style='background:#a8bac7'></i>Sin color partidista acreditado</li></ul><small>La geometría es real. No se atribuyen ganadores de otra elección o sistema.</small>");
       return;
     }
     legend("<h3>"+(S.view==="electoral"?"Partido más votado":"Unidades territoriales")+"</h3><ul>"+
-      (S.view==="electoral"?parties.map(p=>"<li><i style='background:"+PALETA[p]+"'></i>"+esc(p)+"</li>").join(""):
+      (S.view==="electoral"?parties.map(p=>"<li><i style='background:"+PALETA[p]+"'></i>"+esc(NOM_LEYENDA[p]||p)+"</li>").join(""):
       "<li><i style='background:#9caebc'></i>Territorio</li><li><i style='background:#9c2733'></i>Seleccionado</li>")+"</ul>"+
       "<small>"+(S.view==="electoral"?"PP azul · PSOE rojo · VOX verde · Sumar rosa.":"Colores territoriales sin significado partidista.")+"</small>");
   }

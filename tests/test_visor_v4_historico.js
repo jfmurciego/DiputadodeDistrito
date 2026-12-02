@@ -4,7 +4,7 @@
  * Monta el sitio como lo hace P40 (visor/v4 en la raíz, visor/v2/ en /v2/, datos/ de datos_abiertos/INDEX.json, rotacion.json generado por
  * herramientas/generar_rotacion_visor.py de datos/resultados/historico/rotacion) y abre /mapa/ en Chromium (Playwright). Los GeoJSON de distritos
  * (M06, 50 MB, no versionados) se sustituyen por K franjas del recuadro de cada provincia: lo que se prueba es la lectura y el color del histórico, no la geometría.
- * Para cada elección (2011, 2015, 2016, 2019-04, 2019-11, 2023) y en dos vistas (España entera y Álava): la capa de distritos existe, todos sus distritos llevan ganador
+ * Para cada elección (2011, 2015, 2016, 2019-04, 2019-11, 2023) y en cuatro vistas (España entera, Álava, Madrid y Teruel): la capa de distritos existe, todos sus distritos llevan ganador
  * y color, y no sale «no está materializada». Salida: un JSON por elección. CAPTURAS_DIR (opcional): capturas de escritorio y de móvil (deviceScaleFactor 2). */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), os = require("node:os"), path = require("node:path");
@@ -51,7 +51,7 @@ function servidor(tmp) {
 }
 
 const leer = () => ({ e: document.body.dataset.eleccion, n: Number(document.body.dataset.distritos), c: Number(document.body.dataset.coloreados),
-  colores: document.body.dataset.colores || "", aviso: document.getElementById("map-notice").textContent, pie: document.getElementById("map-caption").textContent,
+  colores: document.body.dataset.colores || "", aviso: document.getElementById("map-notice").textContent, pie: document.getElementById("map-caption").textContent, leyenda: document.getElementById("legend").textContent,
   boton: [...document.querySelectorAll("#elections button")].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.textContent) });
 
 async function esperar(pag, id, n) {
@@ -80,20 +80,23 @@ async function esperar(pag, id, n) {
         await esperar(pag, id, 407);
         salida.push({ vista: "espana", ancho: opc.viewport.width, eleccion: id, ...(await pag.evaluate(leer)) });
       }
-      // una provincia (Álava: 3 distritos), con cada elección
-      await pag.fill("#search", "Álava"); await pag.press("#search", "Enter");
-      for (const [id, etq] of ELECCIONES) {
-        await pag.locator("#elections button", { hasText: etq }).click();
-        await esperar(pag, id, 3);
-        salida.push({ vista: "alava", ancho: opc.viewport.width, eleccion: id, ...(await pag.evaluate(leer)) });
+      // tres provincias, con cada elección: Álava (3 distritos), Madrid (59; Cs en abr. 2019) y Teruel (1; Teruel Existe en nov. 2019)
+      for (const [prov, n, vista] of [["Álava", 3, "alava"], ["Madrid", 59, "madrid"], ["Teruel", 1, "teruel"]]) {
+        await pag.fill("#search", prov); await pag.press("#search", "Enter");
+        for (const [id, etq] of ELECCIONES) {
+          await pag.locator("#elections button", { hasText: etq }).click();
+          await esperar(pag, id, n);
+          salida.push({ vista, ancho: opc.viewport.width, eleccion: id, ...(await pag.evaluate(leer)) });
+        }
       }
     }
-    if (process.env.CAPTURAS_DIR) {
-      for (const [id, etq] of [["201111", "nov. 2011"], ["201911", "nov. 2019"]]) {
+    if (process.env.CAPTURAS_DIR) { // nov. 2011 en España entera y abr. 2019 en Madrid (7 distritos de Cs)
+      for (const [id, etq, prov, n] of [["201111", "nov. 2011", "", 407], ["201904", "abr. 2019", "Madrid", 59]]) {
         await pag.evaluate(() => { document.getElementById("reset-map").click(); });
+        if (prov) { await pag.fill("#search", prov); await pag.press("#search", "Enter"); }
         await pag.locator("#elections button", { hasText: etq }).click();
-        await esperar(pag, id, 407);
-        await pag.locator("#map").scrollIntoViewIfNeeded(); await pag.waitForTimeout(800);
+        await esperar(pag, id, n);
+        await pag.locator("#map").scrollIntoViewIfNeeded(); await pag.waitForTimeout(1200);
         await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, `historico-${id}-${nombre}.png`) });
       }
     }

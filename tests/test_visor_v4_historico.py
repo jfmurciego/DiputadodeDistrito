@@ -2,8 +2,8 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 Lanza tests/test_visor_v4_historico.js (Chromium de Playwright; con DDD_EXIGE_PLAYWRIGHT=1, el job `web` de P90, su falta FALLA; si no, se omite).
-Esperados literales, de datos/resultados/historico/rotacion/congreso_alava.csv (Álava, distritos 1..3) y de los colores de la paleta del visor:
-PP #1d6fb8, PSOE #d32b2b, EAJ-PNV #2c5e36, EH Bildu #0f7a52, Podemos–Sumar (familia Sumar) #cf2a7b. 2023 sale de datos_abiertos/INDEX.json.
+Esperados literales, de datos/resultados/historico/rotacion/congreso_alava.csv (Álava, distritos 1..3), congreso_madrid.csv (Cs en 7 distritos, abr. 2019) y congreso_teruel.csv (EXISTE, nov. 2019) y de los colores de la paleta del visor:
+PP #1d6fb8, PSOE #d32b2b, EAJ-PNV #2c5e36, EH Bildu #0f7a52, Podemos–Sumar (familia Sumar) #cf2a7b, Cs #e8650f, Teruel Existe #8c5a2b. 2023 sale de datos_abiertos/INDEX.json.
 """
 import json
 import os
@@ -60,6 +60,18 @@ class SeisGenerales(unittest.TestCase):
         for e, d in v.items():
             self.assertEqual((d["n"], d["c"], d["colores"]), (3, 3, ALAVA[e]), e)
             self.assertNotIn("materializada", d["aviso"], e)
+
+    def test_cs_y_teruel_existe_con_color_propio_y_en_la_leyenda(self):
+        # Madrid, abr. 2019: 7 distritos de Cs (rotacion/congreso_madrid.csv) más PP y PSOE; Teruel, nov. 2019: su único distrito es EXISTE.
+        m, t = self._vista("madrid"), self._vista("teruel")
+        self.assertEqual((m["201904"]["n"], m["201904"]["c"], m["201904"]["colores"]), (59, 59, "#1d6fb8,#d32b2b,#e8650f"))
+        self.assertEqual((t["201911"]["n"], t["201911"]["c"], t["201911"]["colores"]), (1, 1, "#8c5a2b"))
+        self.assertIn("Cs", m["201904"]["leyenda"])
+        self.assertIn("Teruel Existe", t["201911"]["leyenda"])
+        self.assertNotIn("Teruel Existe", m["201904"]["leyenda"])  # la leyenda histórica solo lista lo que gana algún distrito mostrado
+        for e in ELECCIONES:
+            self.assertNotIn("#9aa3ad", m[e]["colores"], e)  # ningún distrito de Madrid cae en el gris de «Otros»
+            self.assertEqual((m[e]["n"], m[e]["c"], t[e]["n"], t[e]["c"]), (59, 59, 1, 1), e)
 
     def test_sin_errores_de_pagina(self):
         for d in self.res:
