@@ -59,6 +59,12 @@ def _ls(*prefijos):
     return salida
 
 
+INDICE = ROOT / "legacy/INDICE_RETIRADOS.tsv"
+# La imagen de la suite (.dockerignore) deja fuera casi todo legacy/ y su índice: esas comprobaciones no tienen qué mirar allí.
+COMPLETO = INDICE.is_file()
+
+
+@unittest.skipUnless(COMPLETO, "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio")
 class LegacyLigero(unittest.TestCase):
     def test_indice_de_retirados_no_contiene_ficheros_presentes(self):
         presentes = set(_ls("legacy"))
