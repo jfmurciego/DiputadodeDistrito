@@ -15,14 +15,15 @@ QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartograf�
   1. Lee el índice y exige que la ficha de cada pieza traiga clave, sha256 y bytes (lo que no se puede verificar no se sube).
   2. Mira en R2 (head-object, sin bajar nada) el estado de cada clave del índice:
      - igual (metadato sha256 y bytes iguales a los del índice): se SALTA.
-     - sin metadato sha256 pero con los bytes iguales: se salta comparando por bytes (no se descarga) y se avisa.
      - distinta (otro sha256 o otros bytes): PARA TODO antes de bajar o subir nada (D-198, fuentes inmutables); no se resube.
+     - sin metadato sha256 (aunque los bytes coincidan): PARA TODO igual: no hay huella que comparar y un objeto del mismo tamaño
+       podría ser otro contenido; se verifica a mano.
      - falta: se sube.
   3. Para cada pieza que falta: baja del INE, mide sha256 y bytes y los compara con el índice; si no coinciden NO sube y falla
      con la huella medida. Si coinciden, sube con la clave del índice y `--metadata sha256=<sha>` y comprueba en R2 que la
      huella y los bytes son los del índice.
   4. Imprime una línea `FUENTE_R2` por pieza y el resumen (subidas, saltadas, fallidas) en el log y en el resumen del job.
-SALIDA: 0 = todo en R2; 1 = alguna pieza fallida; 2 = faltan claves o la CLI aws; 3 = D-198 (una clave existe con otra huella).
+SALIDA: 0 = todo en R2; 1 = alguna pieza fallida; 2 = faltan claves o la CLI aws; 3 = D-198 (una clave existe con otra huella o sin huella verificable).
 CLAVES DE ENTORNO: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET (como los demás jobs de P70).
 USO: python herramientas/subir_fuentes_r2.py [--indice orchestracion/fuentes_r2.json] [--grupo padron] [--trabajo DIR]
 """
@@ -76,7 +77,7 @@ class Pieza:
 class Resultado:
     pieza: str
     clave: str
-    estado: str  # subida | saltada | saltada_por_bytes | fallida | no_procesada
+    estado: str  # subida | saltada | fallida | no_procesada
     detalle: str = ""
     sha256: str = ""
     bytes: int = 0
@@ -182,13 +183,12 @@ def descargar_http(url: str, destino: Path, reintentos: int = 5) -> tuple[str, i
 
 # --- lógica ---------------------------------------------------------------------------------------------------------------
 def estado_en_r2(r2, p: Pieza) -> str:
-    """falta | igual | igual_por_bytes | distinta (la comparación que manda es la del índice)."""
+    """falta | igual | distinta | sin_huella (la comparación que manda es la del índice; sin metadato sha256 no se salta)."""
     h = r2.head(p.clave)
     if h is None:
         return "falta"
     if h["sha256"] is None:
-        # Sin metadato no se puede verificar la huella: se compara por bytes y no se descarga.
-        return "igual_por_bytes" if h["bytes"] == p.bytes else "distinta"
+        return "sin_huella"  # no hay huella que comparar: mismos bytes no prueban mismo contenido
     return "igual" if (h["sha256"] == p.sha256 and h["bytes"] == p.bytes) else "distinta"
 
 
@@ -196,11 +196,14 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
     inf = Informe()
     # Fase 1: solo head-object. Una clave con otra huella para todo antes de bajar o subir nada (D-198).
     estados = {p.nombre: estado_en_r2(r2, p) for p in piezas}
-    distintas = [p for p in piezas if estados[p.nombre] == "distinta"]
+    distintas = [p for p in piezas if estados[p.nombre] in ("distinta", "sin_huella")]
     if distintas:
         for p in piezas:
             if p in distintas:
-                det = f"D-198: la clave ya existe en R2 con otro sha256 o bytes (índice: {p.sha256}, {p.bytes} bytes); fuentes inmutables, no se resube"
+                if estados[p.nombre] == "sin_huella":
+                    det = "objeto en R2 sin huella verificable: verificar a mano (D-198: no se salta ni se resube)"
+                else:
+                    det = f"D-198: la clave ya existe en R2 con otro sha256 o bytes (índice: {p.sha256}, {p.bytes} bytes); fuentes inmutables, no se resube"
                 inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", det, p.sha256, p.bytes))
             else:
                 inf.resultados.append(Resultado(p.nombre, p.clave, "no_procesada", "PARADA por D-198 en otra pieza", p.sha256, p.bytes))
@@ -211,9 +214,6 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
         e = estados[p.nombre]
         if e == "igual":
             inf.resultados.append(Resultado(p.nombre, p.clave, "saltada", "ya en R2 con la misma huella", p.sha256, p.bytes))
-            continue
-        if e == "igual_por_bytes":
-            inf.resultados.append(Resultado(p.nombre, p.clave, "saltada_por_bytes", "ya en R2 con los mismos bytes; sin metadato sha256 (no se descarga)", p.sha256, p.bytes))
             continue
         destino = trabajo / (p.nombre.replace("/", "_") + ".part")
         try:
@@ -235,13 +235,13 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
 
 def resumen(inf: Informe) -> str:
     lineas = ["### P76 · subir a R2 las fuentes del índice que faltan", ""]
-    lineas.append(f"Subidas: {inf.cuenta('subida')} · saltadas: {inf.cuenta('saltada', 'saltada_por_bytes')} · fallidas: {inf.cuenta('fallida')}"
+    lineas.append(f"Subidas: {inf.cuenta('subida')} · saltadas: {inf.cuenta('saltada')} · fallidas: {inf.cuenta('fallida')}"
                   + (f" · sin procesar: {inf.cuenta('no_procesada')}" if inf.cuenta("no_procesada") else ""))
     lineas += ["", "| Pieza | Estado | Bytes | sha256 | Clave |", "|---|---|---:|---|---|"]
     for r in inf.resultados:
         lineas.append(f"| {r.pieza} | {r.estado} | {r.bytes} | `{r.sha256}` | `{r.clave}` |")
     for r in inf.resultados:
-        if r.estado in ("fallida", "no_procesada", "saltada_por_bytes"):
+        if r.estado in ("fallida", "no_procesada"):
             lineas.append(f"\n- {r.pieza}: {r.detalle}")
     return "\n".join(lineas) + "\n"
 
@@ -249,7 +249,7 @@ def resumen(inf: Informe) -> str:
 def imprimir(inf: Informe) -> None:
     for r in inf.resultados:
         print(f"FUENTE_R2 pieza={r.pieza} estado={r.estado} bytes={r.bytes} sha256={r.sha256} clave={r.clave}" + (f" detalle={r.detalle}" if r.detalle else ""))
-    print(f"FUENTES_R2_RESUMEN subidas={inf.cuenta('subida')} saltadas={inf.cuenta('saltada', 'saltada_por_bytes')} fallidas={inf.cuenta('fallida')} sin_procesar={inf.cuenta('no_procesada')}")
+    print(f"FUENTES_R2_RESUMEN subidas={inf.cuenta('subida')} saltadas={inf.cuenta('saltada')} fallidas={inf.cuenta('fallida')} sin_procesar={inf.cuenta('no_procesada')}")
     for r in inf.resultados:
         if r.estado == "fallida":
             print(f"::error::FUENTES_R2_FALLIDA {r.pieza}: {r.detalle}")

@@ -123,11 +123,15 @@ class SubirFuentes(unittest.TestCase):
         self.assertEqual(set(self.estados(inf).values()), {"saltada"})
         self.assertEqual((r2.puestos, self.web.pedidas, inf.codigo), ([], [], 0))
 
-    def test_sin_metadato_sha256_compara_por_bytes_y_no_descarga(self):
-        r2 = R2Falso({p.clave: (p.bytes, None) for p in self.piezas})
+    def test_sin_metadato_sha256_para_aunque_los_bytes_coincidan(self):
+        # mismos bytes sin huella que comparar no prueban mismo contenido (D-198): PARA como «distinta», sin bajar ni subir
+        r2 = R2Falso({"fuentes/ine/2011/b.zip": (len(CONT_B), None)})
         inf = self.correr(r2)
-        self.assertEqual(set(self.estados(inf).values()), {"saltada_por_bytes"})
-        self.assertEqual((r2.puestos, self.web.pedidas, inf.codigo), ([], [], 0))
+        self.assertEqual(inf.codigo, S.SALIDA_INMUTABLE)
+        self.assertEqual(self.estados(inf), {"a.zip": "no_procesada", "b.zip": "fallida", "c.csv": "no_procesada"})
+        self.assertIn("objeto en R2 sin huella verificable: verificar a mano", next(r.detalle for r in inf.resultados if r.estado == "fallida"))
+        self.assertEqual((r2.puestos, self.web.pedidas), ([], []))
+        self.assertEqual(r2.objetos["fuentes/ine/2011/b.zip"], (len(CONT_B), None), "no se pisa")
 
     # --- si es distinto, para (D-198)
     def test_si_hay_otra_huella_para_todo_antes_de_bajar_o_subir(self):
@@ -148,7 +152,8 @@ class SubirFuentes(unittest.TestCase):
         inf = self.correr(r2, web)
         self.assertEqual(inf.codigo, S.SALIDA_FALLO)
         self.assertEqual(self.estados(inf)["b.zip"], "fallida")
-        self.assertNotIn("fuentes/ine/2011/b.zip", r2.puestos)
+        self.assertNotIn("fuentes/ine/2011/b.zip", r2.puestos)  # put nunca se llama con la huella descargada distinta
+        self.assertNotIn("fuentes/ine/2011/b.zip", r2.objetos)
         det = next(r.detalle for r in inf.resultados if r.pieza == "b.zip")
         self.assertIn(sha(CONT_B + b"x"), det)  # la huella medida
         self.assertIn(f"bytes={len(CONT_B) + 1}", det)
