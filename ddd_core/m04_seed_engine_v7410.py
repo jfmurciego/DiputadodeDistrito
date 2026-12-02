@@ -3,16 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 04 — Generar distritos iniciales
-VERSIÓN: 7.4.18
-NOMBRE DE VERSIÓN: Cardinalidad residual de unidades indivisibles
-FECHA: 2026-10-26
+VERSIÓN: 7.4.19
+NOMBRE DE VERSIÓN: Dos restos abiertos en capitales grandes
+FECHA: 2026-12-02
 FUNCIÓN: construir exactamente K distritos dentro de sus provincias, preservando municipios completos mientras sean compatibles con el contrato territorial y dividiendo municipios sobredimensionados sin aislar el residuo municipal abierto.
 ENTRADAS: grafo M03, geometría M01, configuración territorial y topology_bridges declarados en M02.
 SALIDAS: GeoJSON M04 con district_id, ddd_unit_id y ddd_closed_urban; informe M04.
 ESTADO: candidato CYL-03.
 CAMBIOS: mantiene la búsqueda de núcleo cerrado y el fallback residual-first, pero separa las cotas duras de población (suelo/techo contractuales) de la banda ±tolerancia, que queda exclusivamente como objetivo de calidad.
 MOTIVO: CYL-03 v7.4.4 identificó correctamente dos puertas reales de Aranda de Duero, pero el BFS orientado al núcleo no encontró una solución aunque el problema natural es pequeño: reservar un residuo de borde y cerrar el complemento urbano.
-ANTERIOR: legacy/ddd_core/m04_seed_engine_v7.4.17_pre_ideal_count_order.py
+ANTERIOR: legacy/ddd_core/m04_seed_engine_v7.4.18_pre_dos_restos.py
+CAMBIO 7.4.19 (D-261): el particionador puede devolver una lista de restos; el primero es <prov>:<mun>:R y el segundo <prov>:<mun>:2:R (abiertos, terminan en :R). Con un solo resto (conjunto) nada cambia.
 CAMBIO 7.4.18: el residuo primero (7.4.17) se intenta antes que el crecimiento conexo, porque reparte en piezas cercanas al objetivo; y los reintentos equilibrado y de crecimiento prueban primero el número de núcleos más cercano al reparto ideal (round(pop/target)-1) en vez del mínimo; la búsqueda primaria no cambia. Motivo: Cartagena salía en 3 núcleos de ~52k + residuo de 60k y dejaba distritos encajonados bajo el suelo (Aledo, Pliego, Beniel, La Unión).
 CAMBIO 7.4.17: si también se agota el crecimiento conexo, construye primero el residuo (árbol mínimo que une las unidades protegidas y las bolsas que aísla) y reparte el resto con hybrid_partition+rebalance; las particiones que hoy tienen éxito no cambian. Motivo: municipio de Murcia (run 40853664303), 4 protegidas que la búsqueda secuencial nunca reunía en el residuo.
 CAMBIO 7.4.16: solo si las búsquedas secuencial y equilibrada se agotan, reintenta con núcleos que crecen añadiendo únicamente unidades que dejan el resto conexo; las particiones que hoy tienen éxito no cambian. Motivo: Cartagena (Murcia, run 40850405847, 'no connected core' con banda amplia).
@@ -401,8 +402,10 @@ def main():
                 pp=sum(pop[n] for n in p)
                 if not(floor<=pp<=cap):raise SystemExit(f'M04: núcleo {label}/U{i} fuera de suelo/techo: {pp}')
                 units.append((f'{prov}:{mun}:U{i}',set(p),True,mun))
-            if residual:units.append((f'{prov}:{mun}:R',set(residual),False,mun))
-            oversized_report.append({'municipality':mun,'municipality_name':mname,'population':mp,'partition_mode':mode,'protected_gateway_nodes':sorted(protected),'municipal_boundary_gateways':sorted(residual_gateways),'residual_boundary_gateways':sorted(set(residual)&set(residual_gateways)),'closed_cores':len(cores),'closed_core_populations':[sum(pop[n] for n in p) for p in cores],'residual_population':sum(pop[n] for n in residual),'atomic_limit':atomic_limit})
+            residual_parts=[set(r) for r in residual if r] if isinstance(residual,list) else ([set(residual)] if residual else [])
+            for j,rp in enumerate(residual_parts):units.append((f'{prov}:{mun}:R' if j==0 else f'{prov}:{mun}:{j+1}:R',rp,False,mun))
+            residual=set().union(*residual_parts) if residual_parts else set()
+            oversized_report.append({'residual_units':len(residual_parts),'municipality':mun,'municipality_name':mname,'population':mp,'partition_mode':mode,'protected_gateway_nodes':sorted(protected),'municipal_boundary_gateways':sorted(residual_gateways),'residual_boundary_gateways':sorted(set(residual)&set(residual_gateways)),'closed_cores':len(cores),'closed_core_populations':[sum(pop[n] for n in p) for p in cores],'residual_population':sum(pop[n] for n in residual),'atomic_limit':atomic_limit})
         node_to_u={n:i for i,(_,ns,_,_) in enumerate(units) for n in ns};uadj={i:set() for i in range(len(units))};upop={i:sum(pop[n] for n in units[i][1]) for i in range(len(units))}
         for n in prov_nodes:
             i=node_to_u[n]

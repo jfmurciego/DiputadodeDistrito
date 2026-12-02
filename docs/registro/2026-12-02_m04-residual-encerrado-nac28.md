@@ -14,3 +14,9 @@
   suelo: el único residual de Madrid se va al oeste para dar servicio a Pozuelo (89.474, encerrado) y deja el este.
 - **Pruebas.** `tests/test_m04_residual_encerrado.py` (10); tests de M04, huellas y R015 en verde.
 - **Modo de la 00/P00.** Cambia M04: «Desde el principio».
+- **D-261 (en curso, sin cerrar).** `m04_seed_engine_v7410.py` 7.4.19 admite una lista de restos (`<prov>:<mun>:R` y
+  `<prov>:<mun>:2:R`). La fachada, con `validation.large_capital_min_full_districts` (N) y una unidad abierta
+  infactible, convierte en segundo resto el núcleo que más linda con ella. Madrid local con N=10: Pozuelo + segundo
+  resto = 138.202 (cabe), pero M05 deja 4 distritos fuera: Tres Cantos 54.506, Majadahonda 73.662, sierra 74.332 y
+  sur 219.243. Sin demostrar si es infactible o falta de búsqueda. Faltan validadores R012 (M05, validar_ejecucion,
+  verificador independiente, certificador, motor2) con el umbral.

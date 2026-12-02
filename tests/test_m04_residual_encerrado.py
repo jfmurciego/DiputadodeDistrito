@@ -120,6 +120,28 @@ class UnidadAbiertaInfactible(unittest.TestCase):
             self.assertEqual(canonical._infeasible_open_units(cfg, step), {})
 
 
+class DosRestosD261(unittest.TestCase):
+    """Pozuelo en miniatura: el resto de Madrid sirve al este; un núcleo del oeste pasa a segundo resto."""
+
+    def test_capital_grande_por_distritos_completos(self):
+        w = {"a": 50, "b": 50}
+        self.assertTrue(canonical._is_large_capital({"a", "b"}, w, 10, 10))
+        self.assertFalse(canonical._is_large_capital({"a", "b"}, w, 10.1, 10))
+        self.assertFalse(canonical._is_large_capital({"a", "b"}, w, 10, None))
+
+    def test_nucleo_que_linda_con_la_unidad_pasa_a_segundo_resto(self):
+        adj = _adj([("r1", "este"), ("u1", "u2"), ("u2", "p1"), ("u1", "r1"), ("u3", "p1"), ("u3", "u2")])
+        result = ([{"u1"}, {"u2"}, {"u3"}], {"r1"}, "global_q_partition", set())
+        closed, residuals, mode, _ = canonical._second_residual_partition(result, {"p1"}, adj)
+        self.assertEqual(residuals, [{"r1"}, {"u2"}])  # u2 y u3 lindan una vez; gana el de menor id
+        self.assertEqual(closed, [{"u1"}, {"u3"}])
+        self.assertIn("second_residual_d261", mode)
+
+    def test_si_el_resto_ya_linda_no_abre_otro(self):
+        adj = _adj([("r1", "p1"), ("u1", "p1")])
+        self.assertIsNone(canonical._second_residual_partition(([{"u1"}], {"r1"}, "m", set()), {"p1"}, adj))
+
+
 class VersionDelMotor(unittest.TestCase):
     def test_registro_y_fachada_en_7_6_9(self):
         root = Path(__file__).resolve().parents[1]

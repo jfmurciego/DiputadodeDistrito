@@ -577,6 +577,35 @@ def _record_open_gateway_retry(report_path, events):
     Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _is_large_capital(nodes, weights, target, min_full_districts):
+    """D-261: el municipio da al menos `min_full_districts` distritos completos. Sin umbral, nunca."""
+    if not min_full_districts or not target:
+        return False
+    return int(sum(weights[n] for n in nodes) // target) >= int(min_full_districts)
+
+
+def _second_residual_partition(result, zone, adjacency):
+    """D-261: convierte en segundo resto abierto el núcleo cerrado que más linda con `zone`.
+
+    Conserva el resto original (sirve a sus vecinos) y abre otro hacia la unidad encerrada. Si el resto
+    original ya linda con la zona o ningún núcleo la toca, devuelve None.
+    """
+    closed, residual, mode, gws = result
+    zone = set(zone)
+    if any(nb in zone for n in residual for nb in adjacency.get(n, ())):
+        return None
+    scored = []
+    for i, core_nodes in enumerate(closed):
+        hits = sum(1 for n in core_nodes for nb in adjacency.get(n, ()) if nb in zone)
+        if hits:
+            scored.append((-hits, min(core_nodes), i))
+    if not scored:
+        return None
+    pick = sorted(scored)[0][2]
+    kept = [set(c) for i, c in enumerate(closed) if i != pick]
+    return kept, [set(residual), set(closed[pick])], f"{mode}+second_residual_d261", gws
+
+
 def _gateways_towards(nodes, zone, adjacency):
     """Secciones de `nodes` que lindan con `zone`; más contactos primero, después id."""
     zone = set(zone)
@@ -804,6 +833,8 @@ def main():
     protected_component_nodes = set()
     # 7.6.9: estado de la pasada (núcleos cerrados por municipio) y pasarelas forzadas para los encerrados.
     pass_closed = {}
+    # D-261: capital grande = municipio con al menos N distritos completos (floor(pob/media) >= N).
+    large_capital_min = (cfg.get("validation") or {}).get("large_capital_min_full_districts")
     enclosed = {}  # municipio dividido -> zona a la que debe abrirse su residual (None: zona abierta mayor)
     forced_gateway_nodes = set()
     open_gateway_events = []
@@ -824,6 +855,19 @@ def main():
             closed_elsewhere = set().union(*(v for k, v in gateway_graph["closed"].items() if k != key)) \
                 if gateway_graph["closed"] else set()
             zone = enclosed[key]
+            if zone is not None and _is_large_capital(nodes, weights, target, large_capital_min):
+                second = _second_residual_partition(
+                    selected_partitioner(nodes, target, floor, cap, tolerance, adjacency_arg, weights,
+                                         label=label, protected=protected),
+                    zone, adjacency_arg)
+                if second is not None:
+                    closed, residuals, mode, gws = second
+                    forced_gateway_nodes.update(_gateways_towards(residuals[1], zone, adjacency_arg)[:1])
+                    open_gateway_events.append({"municipality": key, "reason": "second_residual_d261",
+                                                "residual_populations": [int(sum(weights[n] for n in r))
+                                                                         for r in residuals]})
+                    pass_closed[key] = set().union(*(set(c) for c in closed)) if closed else set()
+                    return closed, residuals, mode, gws
             if zone is None:
                 exclude = set().union(*(gateway_graph["municipality_nodes"].get(k, set())
                                         for k, z in enclosed.items() if k != key and z is None))
@@ -927,6 +971,8 @@ def main():
     try:
         for attempt in range(_MAX_OPEN_GATEWAY_RETRIES + 1):
             pass_closed.clear()
+            open_gateway_events.clear()
+            forced_gateway_nodes.clear()
             try:
                 core.main()
             except SystemExit as exc:
