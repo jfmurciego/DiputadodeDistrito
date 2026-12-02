@@ -90,7 +90,7 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 
 ### 13. Autonómicas (19) · 🟡
 - **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
-- **Acciones.** MANIFEST de aut03 (hecho) y filas de Ceuta y Melilla (pendiente de fuente oficial). Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
+- **Acciones.** aut03 Asturias sigue 🟡: MANIFEST de comunidad generado; no cuadra (defecto 1,3 % > tope 0,5 %, SADEI solo municipio). Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
 - **Estado.** PolyForm Strict 1.0.0 en `LICENSE`.
