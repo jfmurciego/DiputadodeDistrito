@@ -1,10 +1,11 @@
 <#
-PROYECTO: Diputado de Distrito - T-356 - VERSION 1.1.0 - 2026-11-23 - ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.0.0_20261123.ps1
+PROYECTO: Diputado de Distrito - T-356 - VERSION 1.2.0 - 2026-12-02 - ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1
+CAMBIOS 1.2.0 (T-664): grupo padron de 2 a 3 piezas (todo 645): se anade la cartografia del Censo 2011 (cartografia_censo2011_nacional.zip, INE), que exige contrato_2011_11.json; clave fuentes/ine/2011/ y sha256 del indice verificado al bajar.
 CAMBIOS 1.1.0 (T-443, D-188): una pieza SIN clave en el indice se sube al arbol nuevo de R2, sin sha12 en el nombre:
 fuentes/ine/<ano>/<nombre> (ano del nombre o del campo anio de la ficha; sin ano, falla la pieza) y fuentes/gobierno-vasco/<ruta>.
 Una pieza CON clave en el indice sigue usando esa clave (lo ya subido no se mueve: lo copia la regeneracion posterior al 29-11).
 D-198: fuentes inmutables en el arbol nuevo: una clave fuentes/... que ya existe con otro sha256 o bytes falla la pieza (no se resube).
-Baja los 17 seccionados del INE (2010-2026), la tabla INE 30832 y el Censo 2011 por seccion (grupo padron, 2 piezas; D-126) y las 625 piezas del Observatorio Electoral de las Naciones, verifica el sha256 del
+Baja los 17 seccionados del INE (2010-2026), la tabla INE 30832 y el Censo 2011 por seccion (grupo padron, 3 piezas; D-126, T-664) y las 625 piezas del Observatorio Electoral de las Naciones, verifica el sha256 del
 indice orchestracion/fuentes_r2.json (donde exista; donde no, lo mide y lo registra), las sube a R2 (ARC-E) en
 arc-e/fuentes/ine/seccionado_<ano>_<sha12>.zip y arc-e/fuentes/nazioenbehatokia/<ruta>_<sha12>.json y escribe el JSON de resultado
 (clave, sha256, bytes, origen_url, descargado_en, subido). Se ejecuta en el Windows del propietario (PowerShell 5.1+); no necesita checkout:
@@ -67,13 +68,14 @@ foreach ($p in $fuentes.PSObject.Properties) {
     $esObs = $u -match '^https://nazioenbehatokia\.eus/(data|geo)/.+\.json$'
     $esCsv = $u -eq 'https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv'
     $esCen = $u -eq 'https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip'
-    $esPad = $esCsv -or $esCen
+    $esCar = $u -eq 'https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip'
+    $esPad = $esCsv -or $esCen -or $esCar
     if (($esIne -and $Grupo -in 'todo', 'ine') -or ($esPad -and $Grupo -in 'todo', 'padron') -or ($esObs -and $Grupo -in 'todo', 'observatorio')) {
         # tipo = carpeta de trabajo; valida = comprobacion del contenido (zip | csv | json)
         $piezas += [pscustomobject]@{ nombre = $p.Name; ficha = $p.Value; tipo = $(if ($esObs) { 'obs' } else { 'ine' }); valida = $(if ($esCsv) { 'csv' } elseif ($esObs) { 'json' } else { 'zip' }) }
     }
 }
-$esperadas = @{ todo = 644; ine = 17; observatorio = 625; padron = 2 }[$Grupo]
+$esperadas = @{ todo = 645; ine = 17; observatorio = 625; padron = 3 }[$Grupo]
 if ($piezas.Count -lt $esperadas) { throw "El indice trae solo $($piezas.Count) de $esperadas piezas: es el de main anterior a la PR #829? Pasa -Indice con la raw de la rama (ver cabecera)." }
 if ($piezas.Count -ne $esperadas) { throw "Se esperaban $esperadas piezas y el indice trae $($piezas.Count): no se continua." }
 if ($Limite -gt 0) { $piezas = @($piezas | Select-Object -First $Limite) }
