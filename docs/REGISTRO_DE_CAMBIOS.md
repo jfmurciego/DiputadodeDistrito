@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.844
+Versión: 1.0.845
 Fecha: 2026-12-02
-Alcance: T-694 — Nombres de artefacto por territorio en la P00 (ruta «acreditar» y búsquedas por nombre)
+Alcance: T-683 (ii) — Índice del espejo del INE con las huellas reales
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t694-artefacto-territorio.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:66f15c14004193dc32e32700c30539a053b6d3e2
+Cambios/motivo: entrada docs/registro/2026-12-02_t683g-indice.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cdd1aa2b263ae725e2a69f2558ceac6954bc19cc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:66f15c14004193dc32e32700c30539a053b6d3e2
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.845 · [2026-12-02 — T-683 (ii) — Índice del espejo del INE con las huellas reales](registro/2026-12-02_t683g-indice.md)
 - 1.0.844 · [2026-12-02 — T-694 — Nombres de artefacto por territorio en la P00 (ruta «acreditar» y búsquedas por nombre)](registro/2026-12-02_t694-artefacto-territorio.md)
 - 1.0.843 · [2026-12-02 — T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques](registro/2026-12-02_t692-bloques-ceuta-melilla.md)
 - 1.0.842 · [2026-12-02 — T-683 (ii) — Cada provincia del espejo debe llegar completa (guion del Mac 1.0.2 e `indexar` 1.2.0)](registro/2026-12-02_t683f-completitud.md)
