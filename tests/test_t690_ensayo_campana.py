@@ -10,15 +10,23 @@ MOTIVO: run 46930295861 (nac08). En campaña, cada job de registro empieza con e
   trazabilidad (`campaign_state_base`); el commit del ensayo se acepta solo con `checkout_inmovil.commit_de_codigo`.
 QUÉ HACE: repositorios git locales reales (un «GitHub» bare con SOURCE_REF, un almacén de campaña en disco y un
   checkout por job, desacoplado en SOURCE_REF como actions/checkout) y los bloques `run:` REALES de cada paso, leídos de
-  los YAML y ejecutados con `bash -eo pipefail` (como `shell: bash`), en el orden de la cadena:
-    P11 registrar (orden 10) → P11 PENDING (orden 11) → P24 acreditar (orden 20) → puerta de generación de P20 →
-    P30 «Acreditar SHA efectivo…» → re-aplicación del cierre (`campana_registro.py componer`) sobre main.
-  En cada tramo comprueba que la identidad que queda escrita es SOURCE_REF y que todo commit citado existe en «GitHub».
-  Con el código de main falla en el primer punto roto (P11 PENDING guarda el commit del ensayo); con el arreglo, entero.
-TRAMOS SIMULADOS (necesitan Actions o R2):
-  - P11 registrar: exige el paquete de fuentes del INE; su captura (orden 10) se escribe a mano con una ruta de registro.
-  - Artefactos de Actions (`gh api …/artifacts`, `gh run download`, upload-artifact): un `gh` de prueba que lee una carpeta.
-  - Cierre: `cerrar` exige R2 y los manifiestos de P20/P30; se ejecuta `componer`, la misma re-aplicación sobre main.
+  los YAML y ejecutados con `bash -eo pipefail` (como `shell: bash`; solo se sustituyen las expresiones `${{ }}`
+  declaradas), en el orden de la cadena:
+    P10 (P11 registrar, P11 PENDING) → acreditar (P24) → puerta de generación de P20 → P26 registrar → puerta 02 →
+    P30 (SHA de cálculo y registro en `persistidor/`) → cierre en main.
+  Entre jobs main avanza en GitHub (un robot y un cambio ajeno), para no confundir «main se movió» con «HEAD local».
+  En cada tramo comprueba que la identidad escrita es SOURCE_REF y que todo commit citado existe en «GitHub»; al final,
+  que el cierre conserva los avances de main. Con el código de main falla en el primer punto roto (P11 PENDING guarda el
+  commit del ensayo); con el arreglo pasa entero.
+TRAMOS SIMULADOS (necesitan Actions, R2 o el motor; una línea cada uno):
+  - P11 registrar: exige el paquete de fuentes del INE; se escribe su captura (orden 10) con una ruta de registro.
+  - M04-M06 (motor) y el manifiesto M06: artefactos mínimos (auditoría PASS, un M06) y un manifiesto con los campos que
+    lee el registro y el checkout_sha de `checkout_inmovil`.
+  - Artefactos de Actions (`gh api …/artifacts`, `gh run download`, upload-artifact): un `gh` de prueba sobre una carpeta.
+  - «Archivo en origen» de P26 y P30: exige R2 y no lee identidad de git; no se ejecuta.
+  - Puerta 02: exige el runtime geoespacial y el M06 real; se comprueba en su YAML que no hace ensayo ni lee git.
+  - Cierre: `cerrar` exige el estado de campaña en R2 (semáforo, pasos y huellas); se ejecuta `componer`, su
+    re-aplicación, sobre el main avanzado, y el commit se empuja.
 """
 from __future__ import annotations
 
@@ -60,14 +68,16 @@ def git(root: Path, *args: str) -> str:
     return r.stdout.strip()
 
 
-def paso(workflow: str, job: str, nombre: str) -> str:
-    """El bloque `run:` real de un paso (por `name` o `id`)."""
+def paso(workflow: str, job: str, nombre: str, expresiones: dict | None = None) -> str:
+    """El bloque `run:` real de un paso (por `name` o `id`); solo se sustituyen las expresiones `${{ … }}` declaradas."""
     doc = yaml.safe_load((WF / workflow).read_text(encoding="utf-8"))
     for s in doc["jobs"][job]["steps"]:
         if nombre in (s.get("name"), s.get("id")):
             run = s["run"]
+            for expr, valor in (expresiones or {}).items():
+                run = run.replace("${{ " + expr + " }}", valor)
             if "${{" in run:
-                raise AssertionError(f"{workflow}/{job}/{nombre}: el paso usa expresiones de GitHub; no se puede ejecutar tal cual")
+                raise AssertionError(f"{workflow}/{job}/{nombre}: expresión de GitHub sin valor declarado")
             return run
     raise AssertionError(f"{workflow}/{job}: no existe el paso {nombre!r}")
 
@@ -93,7 +103,12 @@ GH_FALSO = textwrap.dedent('''\
     base = Path(os.environ["GH_FALSO_DIR"])
     a = sys.argv[1:]
     if a[:1] == ["api"] and "/artifacts" in a[1]:
-        print((base / "artifacts.json").read_text())
+        texto = (base / "artifacts.json").read_text()
+        if "--jq" in a:  # como `gh --jq`: cadenas sin comillas
+            import subprocess
+            texto = subprocess.run(["jq", "-r", a[a.index("--jq") + 1]], input=texto, capture_output=True,
+                                   text=True, check=True).stdout
+        print(texto, end="")
     elif a[:2] == ["run", "download"]:
         nombre, destino = a[a.index("--name") + 1], a[a.index("--dir") + 1]
         shutil.copytree(base / nombre, destino, dirs_exist_ok=True)
@@ -143,6 +158,20 @@ class Escenario:
         self.github = self.base / "github.git"
         git(self.base, "clone", "-q", "--bare", str(seed), str(self.github))
 
+    def avanzar_main(self, n: int) -> str:
+        """Otro commit llega a main en GitHub entre dos jobs (un robot de registro y un cambio ajeno)."""
+        tmp = self.base / f"avance-{n}"
+        git(self.base, "clone", "-q", "--branch", "main", str(self.github), str(tmp))
+        (tmp / "orchestracion").mkdir(exist_ok=True)
+        (tmp / f"orchestracion/robot_{n}.json").write_text(json.dumps({"avance": n}) + "\n", encoding="utf-8")
+        (tmp / f"ajeno_{n}.txt").write_text(f"{n}\n", encoding="utf-8")
+        git(tmp, "add", ".")
+        git(tmp, "commit", "-q", "-m", f"main avanza {n}")
+        git(tmp, "push", "-q", "origin", "HEAD:main")
+        sha = git(tmp, "rev-parse", "HEAD")
+        shutil.rmtree(tmp)
+        return sha
+
     def checkout(self, nombre: str) -> Path:
         """actions/checkout de SOURCE_REF; el código del repositorio (herramientas, ddd_core) se enlaza sin versionarlo."""
         co = self.base / nombre
@@ -154,7 +183,8 @@ class Escenario:
             f.write("/herramientas\n/ddd_core\n/.ddd-*\n")
         return co
 
-    def ejecutar(self, co: Path, workflow: str, job: str, nombre: str, env: dict, salidas: dict | None = None) -> dict:
+    def ejecutar(self, co: Path, workflow: str, job: str, nombre: str, env: dict,
+                 expresiones: dict | None = None) -> dict:
         """Ejecuta el `run:` real con `bash -eo pipefail` y devuelve sus salidas ($GITHUB_OUTPUT)."""
         out = self.base / f"output-{job}-{abs(hash(nombre))}"
         out.write_text("", encoding="utf-8")
@@ -165,7 +195,7 @@ class Escenario:
                        GITHUB_REF_NAME="main", GITHUB_REPOSITORY="propietario/ddd", GITHUB_RUN_ATTEMPT="1",
                        GITHUB_SHA=self.source_ref, GH_FALSO_DIR=str(self.artefactos), GH_TOKEN="x",
                        ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID, **env)
-        r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso(workflow, job, nombre)], cwd=co,
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso(workflow, job, nombre, expresiones)], cwd=co,
                            capture_output=True, text=True, env=entorno)
         if r.returncode != 0:
             raise AssertionError(f"{workflow} / {job} / {nombre}: rc={r.returncode}\n{r.stdout[-3000:]}\n{r.stderr[-4000:]}")
@@ -200,6 +230,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             e = Escenario(Path(td))
             evidencia = f"territorios/{TID}/evidencia/catalogo/generation_preflight_{EDICION}.json"
+            avances = []
 
             # P11 registrar (orden 10), simulado: su captura, con una ruta de registro.
             captura = e.almacen / f"campanas/{CAMPANA}/registro/{TID}/10-p11_registrar/1.json"
@@ -210,7 +241,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
 
             # P11 PENDING (orden 11): ensayo, evaluación PENDING, persistencia y captura.
             co = e.checkout("p11_generation_pending")
-            job = dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN_P10, TARGET_BRANCH="main")
+            job = dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main")
             base = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "ensayo_campana", job)["base"]
             self.assertNotEqual(base, e.source_ref, "el ensayo debe dejar un commit local, como en el run real")
             cand = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate", job)
@@ -219,20 +250,21 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             self.assertIdentidad("P11 PENDING", json.loads((co / evidencia).read_text(encoding="utf-8")), e)
             e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "Capturar el registro (campaña)",
                        dict(job, BASE=base))
+            avances.append(e.avanzar_main(1))
 
-            # P24 acreditar (orden 20): ensayo con las capturas 10 y 11, artefactos del run y los tres comandos reales.
+            # Acreditar, P24 (orden 20): ensayo con las capturas 10 y 11, artefactos del run y los tres comandos reales.
             co = e.checkout("pre_m04_evidence")
-            job = dict(PARAMS=CONTRATO, TERRITORY_ID=TID, SOURCE_REF=e.source_ref, GITHUB_RUN_ID=RUN_P20,
+            job = dict(PARAMS=CONTRATO, TERRITORY_ID=TID, SOURCE_REF=e.source_ref, GITHUB_RUN_ID=RUN,
                        SOURCE_EVIDENCE_RUN_ID="", SOURCE_EVIDENCE_ARTIFACT_NAME="",
                        SOURCE_EVIDENCE_ARTIFACT_SHA256="", SOURCE_EVIDENCE_PACKAGE_SHA256="")
-            e.subir_artefacto(f"ddd-state-{RUN_P20}-M03", {"report.json": e.base / "m03" / "report.json"})
-            e.subir_artefacto(f"ddd-state-{RUN_P20}-M03U", {})
-            e.subir_artefacto(f"ddd-internal-units-{RUN_P20}", {"job.json": e.base / "job.json"})
+            e.subir_artefacto(f"ddd-state-{RUN}-M03", {"report.json": e.base / "m03" / "report.json"})
+            e.subir_artefacto(f"ddd-state-{RUN}-M03U", {})
+            e.subir_artefacto(f"ddd-internal-units-{RUN}", {"job.json": e.base / "job.json"})
             base = e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "ensayo_campana", job)["base"]
             self.assertEqual(git(co, "rev-parse", "HEAD^"), e.source_ref)
             e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "Recuperar artefactos reales pre-M04", job)
             habilitado = e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "persist", job)["enabled_source_ref"]
-            handoff = e.base / "runner_temp-pre_m04_evidence" / f"ddd-pre-m04-evidence-{RUN_P20}.json"
+            handoff = e.base / "runner_temp-pre_m04_evidence" / f"ddd-pre-m04-evidence-{RUN}.json"
             entregada = json.loads(handoff.read_text(encoding="utf-8"))
             self.assertIdentidad("P24 evidencia", entregada, e)
             self.assertEqual(entregada.get("campaign_state_base"), base)
@@ -241,25 +273,71 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             self.assertEqual(contrato["generation_state"]["pre_m04_source_commit"], e.source_ref)
             e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "Capturar el registro (campaña)",
                        dict(job, BASE=base))
-            preflight = f"ddd-generation-preflight-{TID}-{RUN_P20}"
+            preflight = f"ddd-generation-preflight-{TID}-{RUN}"
             e.subir_artefacto(preflight, {handoff.name: handoff})
+            avances.append(e.avanzar_main(2))
 
-            # Puerta de generación de P20 (resolver_interfaz, sin ensayo): recibe la evidencia de P24.
+            # P20, puerta de generación (resolver_interfaz, sin ensayo): recibe la evidencia de P24.
             co = e.checkout("resolver_interfaz")
             shutil.copytree(e.artefactos / preflight, co / ".ddd-generation-preflight")
             e.ejecutar(co, "p20-distritos.yml", "resolver_interfaz", "Validar puerta efectiva antes de Formación inicial",
                        dict(TERRITORY_ID=TID, EDITION=EDICION, GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight,
                             SOURCE_PACKAGE_RUN_ID=RUN, SOURCE_PACKAGE_ARTIFACT_NAME=PAQUETE,
                             SOURCE_PACKAGE_ARTIFACT_SHA256=f"sha256:{SHA_A}"))
+            # M04-M06 (motor) son demasiado pesados para la CI: sus artefactos son mínimos (auditoría PASS y un M06).
 
-            # P30: el SHA de cálculo sale del checkout de incorporación (sin ensayo).
+            # P26 registrar (orden 22): ensayo con 10, 11 y 20; registro real del producto con su manifiesto M06.
+            co = e.checkout("registrar")
+            job = dict(PARAMS=CONTRATO, TERRITORY_ID=TID, ARTIFACT_NAMESPACE="", GH_REPO="propietario/ddd",
+                       GITHUB_RUN_ID=RUN, FROM_STAGE="M01", M04_RESULT="success", M05_RESULT="success")
+            e.subir_artefacto(f"ddd-state-{RUN}-M06", {"m06.geojson": e.base / "job.json"})
+            auditoria = e.base / "production_status.json"
+            auditoria.write_text(json.dumps({"decision": "PASS"}), encoding="utf-8")
+            e.subir_artefacto(f"ddd-audit-{RUN}", {"production_status.json": auditoria})
+            salida = e.ejecutar(co, "p20-distritos.yml", "registrar", "ensayo_campana", job)
+            self.assertEqual(salida["checkout_original"], e.source_ref)
+            e.ejecutar(co, "p20-distritos.yml", "registrar", "Recuperar los bytes M06 y auditoría ya empaquetados", job)
+            self._manifiesto_m06(co, salida["checkout_original"], e)
+            e.ejecutar(co, "p20-distritos.yml", "registrar", "Registrar producto territorial certificado",
+                       dict(job, CHECKOUT_ORIGINAL=salida["checkout_original"]),
+                       {"needs.entrada.outputs.source_ref || github.sha": e.source_ref})
+            recibo = f"territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json"
+            self.assertIdentidad("P26 producto territorial", json.loads((co / recibo).read_text(encoding="utf-8")), e)
+            # «Archivo en origen» (M06 a R2) no lee identidad de git y exige R2: no se ejecuta.
+            e.ejecutar(co, "p20-distritos.yml", "registrar", "Capturar el registro (campaña)",
+                       dict(job, BASE=salida["base"]))
+            avances.append(e.avanzar_main(3))
+
+            # Puerta 02 (_reutilizable-puerta-validacion): checkout de SOURCE_REF, sin ensayo ni identidad de git;
+            # exige el runtime geoespacial y el M06 real. Se comprueba en el YAML que no toca git.
+            puerta = yaml.safe_load((WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))
+            for s in puerta["jobs"]["validar"]["steps"]:
+                if s.get("uses", "").startswith("actions/checkout"):
+                    self.assertEqual(s["with"]["ref"], "${{ inputs.source_ref || github.sha }}")
+                self.assertNotRegex(str(s.get("run", "")), r"campana_registro|rev-parse|git (commit|push)")
+
+            # P30 incorporar (orden 30): SHA de cálculo del checkout raíz; registro en `persistidor/` con ensayo.
             co = e.checkout("incorporar")
-            sha_p30 = e.ejecutar(co, "p30-resultados-electorales.yml", "incorporar",
-                                 "Acreditar SHA efectivo del checkout de incorporación M08",
-                                 dict(GITHUB_RUN_ID=RUN_P30))["source_commit"]
+            sha_p30 = e.ejecutar(co, "p30-resultados-electorales.yml", "incorporar", "capture_source",
+                                 dict(GITHUB_RUN_ID=RUN))["source_commit"]
             self.assertEqual(sha_p30, e.source_ref)
+            per = e.checkout("incorporar/persistidor")
+            job = dict(TERRITORY_ID=TID, EDITION=EDICION, GITHUB_RUN_ID=RUN, ARTIFACT_NAMESPACE="")
+            base = e.ejecutar(per, "p30-resultados-electorales.yml", "incorporar", "Registro en ensayo (campaña)",
+                              job)["base"]
+            self.assertNotEqual(base, e.source_ref)
+            e.ejecutar(per, "p30-resultados-electorales.yml", "incorporar",
+                       "Registrar disponibilidad del producto electoral",
+                       dict(job, PRODUCT_DIGEST=f"sha256:{'e' * 64}"),
+                       {"steps.capture_source.outputs.source_commit": sha_p30})
+            recibo = f"territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"
+            self.assertIdentidad("P30 producto electoral", json.loads((per / recibo).read_text(encoding="utf-8")), e)
+            e.ejecutar(per, "p30-resultados-electorales.yml", "incorporar", "Capturar el registro (campaña)",
+                       dict(job, BASE=base))
+            avances.append(e.avanzar_main(4))
 
-            # Cierre: re-aplica sobre main las capturas de la campaña; nada de lo que entra cita un commit del ensayo.
+            # Cierre en main: `cerrar` exige el estado de campaña en R2 (semáforo, pasos y huellas); se ejecuta
+            # `componer`, su re-aplicación, sobre el main que ha avanzado, y el commit se empuja a GitHub.
             destino = e.base / "destino"
             git(e.base, "clone", "-q", "--branch", "main", str(e.github), str(destino))
             r = subprocess.run([sys.executable, str(ROOT / "herramientas/campana_registro.py"), "componer",
@@ -267,14 +345,46 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
                                 "--root-dir", str(destino)], capture_output=True, text=True,
                                env=dict(os.environ, PYTHONPATH=str(ROOT)))
             self.assertEqual(r.returncode, 0, r.stderr)
-            self.assertIdentidad("cierre (evidencia en main)",
+            git(destino, "add", "-A")
+            git(destino, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: cierre")
+            git(destino, "push", "-q", "origin", "HEAD:main")
+            for n, sha in enumerate(avances, 1):
+                self.assertTrue((destino / f"ajeno_{n}.txt").is_file(), f"el cierre perdió el avance {n} de main")
+                self.assertEqual(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "main"], cwd=e.github)
+                                 .returncode, 0, f"el avance {n} de main no está en la historia del cierre")
+            self.assertIdentidad("cierre (evidencia pre-M04)",
                                  json.loads((destino / evidencia).read_text(encoding="utf-8")), e)
+            for rel in (f"territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json",
+                        f"territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"):
+                self.assertIdentidad(f"cierre ({rel})", json.loads((destino / rel).read_text(encoding="utf-8")), e)
             contrato = yaml.safe_load((destino / CONTRATO).read_text(encoding="utf-8"))
             self.assertEqual(contrato["generation_state"]["pre_m04_source_commit"], e.source_ref)
-            for sha in commits_citados(contrato) + commits_citados(
-                    yaml.safe_load((destino / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))):
-                self.assertTrue(e.existe_en_github(sha), f"cierre: cita {sha}, que no existe en GitHub")
+            for rel in ("configuracion/catalogo_preparacion.yaml", CONTRATO):
+                for sha in commits_citados(yaml.safe_load((destino / rel).read_text(encoding="utf-8"))):
+                    self.assertTrue(e.existe_en_github(sha), f"cierre: {rel} cita {sha}, que no existe en GitHub")
+            for f in (destino / "territorios").rglob("*.json"):
+                for sha in commits_citados(json.loads(f.read_text(encoding="utf-8"))):
+                    self.assertTrue(e.existe_en_github(sha), f"cierre: {f.relative_to(destino)} cita {sha}")
 
+    def _manifiesto_m06(self, co: Path, original: str, e: Escenario) -> None:
+        """Simulado (lo escribe manifest_generacion_territorial con el M06 real): solo los campos que lee el registro,
+        con el checkout_sha que da `checkout_inmovil`, como el paso «Construir y materializar manifiesto M06 durable»."""
+        from herramientas.checkout_inmovil import commit_de_codigo
+        from herramientas.manifest_generacion_territorial import manifest_sha256
+
+        lista = json.loads((e.artefactos / "artifacts.json").read_text(encoding="utf-8"))["artifacts"]
+        digest = next(a["digest"] for a in lista if a["name"] == f"ddd-state-{RUN}-M06")
+        manifiesto = {
+            "schema": "ddd.territorial-generation-manifest/1.0",
+            "identity": {"territory_id": TID, "edition": EDICION, "workflow_run_id": int(RUN),
+                         "checkout_sha": commit_de_codigo(co, e.source_ref, original)},
+            "artifacts": {"m06": {"artifact_name": f"ddd-state-{RUN}-M06", "artifact_sha256": digest}},
+            "certification": {"decision": "PASS"},
+        }
+        manifiesto["manifest_sha256"] = manifest_sha256(manifiesto)
+        ruta = co / f"territorios/{TID}/evidencia/generaciones_m06/{RUN}.json"
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(manifiesto, indent=2) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
     unittest.main()
