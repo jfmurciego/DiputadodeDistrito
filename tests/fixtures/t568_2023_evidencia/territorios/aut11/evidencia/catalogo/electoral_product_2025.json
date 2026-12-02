@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut11",
+  "territory_name": "Extremadura",
+  "edition": "2025",
+  "run_id": 43746572251,
+  "artifact_name": "ddd-state-43746572251-M08",
+  "artifact_sha256": "ee38adca91778afe4bc1f6017d1de1049bfab00eac3de9db1d82c10feb933cdf",
+  "source_commit": "a52e2ecf18acdb78e81c44faee294ba102c750ee",
+  "stage": "M08"
+}

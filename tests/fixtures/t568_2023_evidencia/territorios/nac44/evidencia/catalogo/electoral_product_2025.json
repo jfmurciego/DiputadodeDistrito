@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac44",
+  "territory_name": "Congreso Teruel",
+  "edition": "2025",
+  "run_id": 43795542897,
+  "artifact_name": "ddd-state-43795542897-M08",
+  "artifact_sha256": "3a93ddf23fac2a01ac90435e607575fb73153e239433013a5cc89e00ce3437e4",
+  "source_commit": "d82aecfd726ece51517530d929e7c179fb45274f",
+  "stage": "M08"
+}

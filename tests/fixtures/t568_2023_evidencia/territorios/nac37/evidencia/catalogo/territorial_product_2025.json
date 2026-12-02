@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac37",
+  "territory_name": "Congreso Salamanca",
+  "edition": "2025",
+  "run_id": 43785351956,
+  "artifact_name": "ddd-state-43785351956-M06",
+  "artifact_sha256": "9d4f98feeaeedecf16b515ddf4c5100cb41a3124513a464a80df91d0b605c478",
+  "source_commit": "4dc85ea7c0b8fea4bb3cc266db3faf22ee568ad2",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac37/evidencia/generaciones_m06/43785351956.json"
+}

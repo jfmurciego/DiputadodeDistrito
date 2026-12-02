@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac43",
+  "territory_name": "Congreso Tarragona",
+  "edition": "2025",
+  "run_id": 43788811870,
+  "artifact_name": "ddd-state-43788811870-M06",
+  "artifact_sha256": "fc2f36229b0b115a95a93ef9ced22e492d5b94b4a0d32767057064e4ad673c1e",
+  "source_commit": "f5579c35a9495a3653c3949357c949ede76572b7",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac43/evidencia/generaciones_m06/43788811870.json"
+}

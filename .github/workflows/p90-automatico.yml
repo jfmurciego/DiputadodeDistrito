@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.3
+# VERSIÓN: 1.7.4
+# CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
+#   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
+#   la captura de «P00 Campaña» las admita). Solo restringe: RUTAS_ROBOT y la captura no cambian.
+# MOTIVO 1.7.4: cierre de Tarragona (592d78b3): un cierre que solo tocara contrato y declaración entraría en main con el guardián.
+# ANTERIOR (1.7.3): legacy/workflows/p90-automatico_v1.7.3_20261202.yml
 # ANTERIOR: legacy/workflows/p90-automatico_v1.7.2_20261201.yml
 # CAMBIOS 1.7.3: T-630 (D-233, D-242; frente R2): PAUT deja de subir artefactos a GitHub. Los cinco que subía (`n08-cinco-provincias-cusec-original`,
 #   `ci-unittest-<run>-<intento>-grupo-<n>`, `validaciones-contratos-<run>`, `ddd-documentacion-<sha>`, `visor-publico-verificado-<run>`) eran
@@ -174,6 +179,7 @@ jobs:
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
           RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos_abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
+          RUTAS_ROBOT_CON_PRUEBAS: '^territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'
@@ -201,6 +207,10 @@ jobs:
           if [[ "$EVENTO" == "push" && "$files" != "todo" && "$ACTOR" == *"[bot]" && -n "$files" ]]; then
             ajeno="$(grep -vE "$RUTAS_ROBOT" <<<"$files" || true)"
             if [[ -z "$ajeno" ]]; then robot=true; else echo "::notice::Push de robot con rutas fuera de la lista: suite completa. Ajenas: $ajeno"; fi
+            # T-637: un contrato territorial o una declaración de fuentes (p. ej. el cierre de una campaña) cambian lo que leen los
+            # tests: aunque estén en RUTAS_ROBOT (D-249, para la captura), el push corre la batería completa (como D-147).
+            con_pruebas="$(grep -E "$RUTAS_ROBOT_CON_PRUEBAS" <<<"$files" || true)"
+            if [[ "$robot" == true && -n "$con_pruebas" ]]; then robot=false; echo "::notice::Push de robot con contrato o declaración de fuentes: suite completa. Rutas: $con_pruebas"; fi
           fi
           # T-583 (D-232): nivel 1 · documentación. Diff entero en RUTAS_DOC; cualquier duda (rc de grep > 1, sin módulos, reparto
           # fallido o un grupo vacío) -> batería completa. Push a main (opción M): solo guardián, como un robot. PR: job `documentacion`.

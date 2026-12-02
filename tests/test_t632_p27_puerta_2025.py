@@ -1,8 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-632, P27 audita con el contrato alineado y la puerta de generación avisa de evidencia de otro año.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-02
+ANTERIOR: legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
+CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
+  (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
+  de reproducir la incoherencia. Lo que se comprueba no cambia.
 MOTIVO: ensayo local de la cadena nac43 (T-629): P27 auditaba con el contrato de 2023 (contract_sha256 de 2023 en el
   informe geométrico) y la puerta de generación acreditaba con la evidencia pre-M04 de 2023 (run 43788811870).
 Todo en directorios temporales, salvo la lectura (solo lectura) del catálogo y la declaración reales de nac43.
@@ -23,6 +26,7 @@ from tests.test_t629_contrato_m01_paquete import DOCKER_FALSO
 
 ROOT = Path(__file__).resolve().parents[1]
 REL = "territorios/nac43/config/nac43_2025.yaml"
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
 WF = ROOT / ".github/workflows/p20-distritos.yml"
 
 
@@ -37,7 +41,7 @@ class P27AuditaConContratoAlineado(unittest.TestCase):
     def _raiz(self, td: str, con_fuentes: bool = True) -> Path:
         root = Path(td)
         (root / REL).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / REL, root / REL)
+        shutil.copy2(CONTRATO_2023, root / REL)
         state = root / ".ddd-state/in"
         (state / "cache").mkdir(parents=True)
         (state / "run").mkdir(parents=True)

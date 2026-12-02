@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut12",
+  "territory_name": "Galicia",
+  "edition": "2025",
+  "run_id": 43830877204,
+  "artifact_name": "ddd-state-43830877204-M08",
+  "artifact_sha256": "4cc472b10dfd400d132dbe27f52eb86c5efa7866671a8449b51207c6060dc14d",
+  "source_commit": "740b4e4029f155bac243f8b97c5e46c17da0dc5f",
+  "stage": "M08"
+}

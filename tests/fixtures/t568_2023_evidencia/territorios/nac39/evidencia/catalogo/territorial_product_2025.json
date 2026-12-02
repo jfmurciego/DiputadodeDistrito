@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac39",
+  "territory_name": "Congreso Cantabria",
+  "edition": "2025",
+  "run_id": 43786502149,
+  "artifact_name": "ddd-state-43786502149-M06",
+  "artifact_sha256": "7269f3278676d40f3298072c49294d8a87cabcb80ea3e0b6ed72ed4cc9f77f5e",
+  "source_commit": "a94b84518ad0d0ac339afe4638ac177ca2a2e63a",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac39/evidencia/generaciones_m06/43786502149.json"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac21",
+  "territory_name": "Congreso Huelva",
+  "edition": "2025",
+  "run_id": 43765769898,
+  "artifact_name": "ddd-state-43765769898-M06",
+  "artifact_sha256": "bdae3aae7c825e63c7956078f89c9b1351e30cb1490c63830b4501d85f73beb1",
+  "source_commit": "9592a5f6d9633cab282d2523bb1f2af7fa15d3d4",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac21/evidencia/generaciones_m06/43765769898.json"
+}

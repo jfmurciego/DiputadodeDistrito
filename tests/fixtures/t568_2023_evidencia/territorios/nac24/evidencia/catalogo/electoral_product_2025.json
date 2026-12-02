@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac24",
+  "territory_name": "Congreso León",
+  "edition": "2025",
+  "run_id": 43779319643,
+  "artifact_name": "ddd-state-43779319643-M08",
+  "artifact_sha256": "632eaa212f889aae26006be4c2f1a1e5872c2859e7f7577476d78fe6e893d272",
+  "source_commit": "633b12a4f1bd0bfb9389de872c10d0247157f68b",
+  "stage": "M08"
+}

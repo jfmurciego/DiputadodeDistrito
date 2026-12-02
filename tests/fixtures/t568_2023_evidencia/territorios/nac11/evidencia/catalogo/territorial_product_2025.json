@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac11",
+  "territory_name": "Congreso Cádiz",
+  "edition": "2025",
+  "run_id": 43761322715,
+  "artifact_name": "ddd-state-43761322715-M06",
+  "artifact_sha256": "3dfe9a3079c9aad49f67f98510e0398173407f06fce12c3cec8e7052ec29fadb",
+  "source_commit": "1432353ea733f07554958158c1dcee7e2a843ca2",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac11/evidencia/generaciones_m06/43761322715.json"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac14",
+  "territory_name": "Congreso Córdoba",
+  "edition": "2025",
+  "run_id": 43763992154,
+  "artifact_name": "ddd-state-43763992154-M06",
+  "artifact_sha256": "70b498f9738cb2dcc6e43c5a324e315f1818e539f2b30e822be6000e2ed18703",
+  "source_commit": "70735b2b2361fb7fe293d871cf2fac316bd60136",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac14/evidencia/generaciones_m06/43763992154.json"
+}

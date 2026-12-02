@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac11",
+  "territory_name": "Congreso Cádiz",
+  "edition": "2025",
+  "run_id": 43769041417,
+  "artifact_name": "ddd-state-43769041417-M08",
+  "artifact_sha256": "b027ab5f948e59ab686a5a401cdf9bfd8a5ac415b79647e1dc261849140a5aa9",
+  "source_commit": "cb98acf552535468383e70b109dd98af52c452b1",
+  "stage": "M08"
+}
