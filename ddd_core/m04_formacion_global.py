@@ -247,11 +247,14 @@ def informe_componentes(secs, aristas, reglas, cfg) -> dict:
                      declarado=dict(reglas.cuotas))
     inf["no_conexas"] = {p: [c.poblacion for c in cs] for p, cs in sorted(fis.items()) if len(cs) > 1}
     if inf.get("reparto"):
-        probadas = set(inf["exentos_suelo"]) | set(inf["exentos_techo"])
-        declaradas = set(reglas.exentas_suelo_particion) | set(reglas.exentas_techo_particion)
-        inf["exenciones_por_particion"] = {"declaradas": sorted(declaradas), "con_certificado": sorted(
-            declaradas & probadas), "sin_certificado": sorted(declaradas - probadas),
-            "necesarias_no_declaradas": sorted(probadas - declaradas)}
+        # por tipo: una exención de suelo solo la prueba un certificado de suelo, y una de techo uno de techo
+        probadas = {(p, "suelo") for p in inf["exentos_suelo"]} | {(p, "techo") for p in inf["exentos_techo"]}
+        declaradas = ({(p, "suelo") for p in reglas.exentas_suelo_particion}
+                      | {(p, "techo") for p in reglas.exentas_techo_particion})
+        fmt = lambda xs: [f"{p}:{t}" for p, t in sorted(xs)]  # noqa: E731
+        inf["exenciones_por_particion"] = {"declaradas": fmt(declaradas), "con_certificado": fmt(declaradas & probadas),
+                                           "sin_certificado": fmt(declaradas - probadas),
+                                           "necesarias_no_declaradas": fmt(probadas - declaradas)}
     return inf
 
 
