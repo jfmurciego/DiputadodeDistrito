@@ -7,7 +7,8 @@ VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Espejo del INE (secciones OGC y padrón) para ejecutar fuera de la nube (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
+CAMBIOS: 1.2.0: `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
+  1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
   1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
   respuestas OGC (dos veces cada una) y el padrón 65034 vivo, escribe `MANIFIESTO.json` y lo sube al release sin sobrescribir. Esta herramienta queda del lado del repositorio y de la nube, solo con la
   biblioteca estándar: `traer` (baja el release), `indexar` (rellena el índice desde lo traído tras recomprobar cada sha256 contra el MANIFIESTO) y `generar-indice`. Entra el padrón como pieza 53
@@ -117,7 +118,7 @@ def indexar(salida: Path, indice: Path = INDICE) -> int:
         if destino["sha256"] and destino["sha256"] != pieza["sha256"]:
             raise SystemExit(f"INDICE_HUELLA_FIJADA_DISTINTA {pieza['asset']}: {destino['sha256']} != {pieza['sha256']}")
         destino["sha256"], destino["bytes"] = pieza["sha256"], pieza["bytes"]
-        for campo in ("contenido_sha256", "contenido_bytes"):
+        for campo in ("contenido_sha256", "contenido_bytes", "comparacion_excluye"):
             if pieza.get(campo):
                 destino[campo] = pieza[campo]
     doc["descargado_en"] = manifiesto["descargado_en"]

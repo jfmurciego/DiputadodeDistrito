@@ -3,7 +3,9 @@
 # VERSIÓN: 1.0.2
 # FECHA: 2026-12-02
 # ESTADO: candidato
-# CAMBIOS 1.0.2 (también: NO_DETERMINISTA conserva los dos ficheros y escribe un diagnóstico corto sin datos personales: nº de features de cada descarga, timeStamp/numberMatched/numberReturned si difieren y si el resto del contenido, como
+# CAMBIOS 1.0.2 (regla de determinismo, decidida con el diagnóstico real de CPRO=01 en Windows: 296/296 features iguales, solo cambia el timeStamp de primer nivel): dos descargas que difieren SOLO en el VALOR del campo de primer nivel timeStamp
+#   (una única aparición por fichero, fuera de toda feature) se dan por iguales si el resto, byte a byte, tiene el mismo sha256; se sube y se indexa la PRIMERA descarga tal cual, con su sha256 real, y el MANIFIESTO anota comparacion_excluye = timeStamp;
+#   cualquier otra diferencia sigue siendo NO_DETERMINISTA, sin normalización general) (también: NO_DETERMINISTA conserva los dos ficheros y escribe un diagnóstico corto sin datos personales: nº de features de cada descarga, timeStamp/numberMatched/numberReturned si difieren y si el resto del contenido, como
 #   conjunto ordenado de trozos, es idéntico; `SOLO_PROVINCIA=01` repite solo esa provincia sin subir nada) (prueba del propietario con nac08: 18.568 bytes, demasiado poco para Barcelona): cada provincia debe llegar COMPLETA: si la respuesta está paginada (enlace rel=next) o numberMatched/numberReturned no coinciden con las
 #   features recibidas, para con ESPEJO_NO_VALIDO / ESPEJO_INCOMPLETO y no sube nada; si el servidor no da numberMatched, avisa con el nº de features y los bytes. Lo demás, idéntico a la 1.0.1.
 # CAMBIOS 1.0.1 (revisión de #1237; no cambia lo que hace la 1.0.0, solo lo endurece): (1) si falla el listado de assets del release, para en vez de seguir con una lista vacía; (2) si el release ya tiene
@@ -92,6 +94,32 @@ diagnostico_no_determinista() {
   } > "$d_sal"
   echo >&2; cat "$d_sal" >&2; echo "  (también en $d_sal; los dos ficheros quedan en $TRABAJO/nuevo)" >&2; echo >&2
 }
+# Regla de determinismo (estricta): dos descargas son iguales si difieren SOLO en el valor del campo de primer nivel timeStamp. Una única aparición de "timeStamp" por fichero y a profundidad de llaves 1 y de corchetes 0
+# (fuera de toda feature); los bytes anteriores y posteriores a ese valor deben dar el mismo sha256 en las dos descargas, con el valor en el mismo desplazamiento. Cualquier otra diferencia: devuelve 1 (NO_DETERMINISTA).
+igual_salvo_timestamp() {
+  i_1="$1"; i_2="$2"
+  [ "$(grep -o '"timeStamp"' "$i_1" | wc -l | tr -d ' ')" = "1" ] || return 1
+  [ "$(grep -o '"timeStamp"' "$i_2" | wc -l | tr -d ' ')" = "1" ] || return 1
+  i_m1="$(grep -ob '"timeStamp" *: *"[^"]*"' "$i_1")"; i_m2="$(grep -ob '"timeStamp" *: *"[^"]*"' "$i_2")"
+  [ -n "$i_m1" ] && [ -n "$i_m2" ] || return 1
+  i_o1="${i_m1%%:*}"; i_o2="${i_m2%%:*}"
+  i_s1="${i_m1#*:}"; i_s2="${i_m2#*:}"
+  i_s1="${i_s1%?}"; i_s2="${i_s2%?}"
+  i_w1="${i_s1##*\"}"; i_w2="${i_s2##*\"}"
+  i_vs1=$((i_o1 + ${#i_s1} - ${#i_w1})); i_vs2=$((i_o2 + ${#i_s2} - ${#i_w2}))
+  i_e1=$((i_o1 + ${#i_s1})); i_e2=$((i_o2 + ${#i_s2}))
+  [ "$i_vs1" = "$i_vs2" ] || return 1
+  for i_par in "$i_1:$i_vs1" "$i_2:$i_vs2"; do
+    i_pre="${i_par%:*}"; i_n="${i_par##*:}"
+    i_ab="$(head -c "$i_n" "$i_pre" | tr -cd '{' | wc -c | tr -d ' ')"; i_ce="$(head -c "$i_n" "$i_pre" | tr -cd '}' | wc -c | tr -d ' ')"
+    [ $((i_ab - i_ce)) -eq 1 ] || return 1
+    i_ab="$(head -c "$i_n" "$i_pre" | tr -cd '[' | wc -c | tr -d ' ')"; i_ce="$(head -c "$i_n" "$i_pre" | tr -cd ']' | wc -c | tr -d ' ')"
+    [ $((i_ab - i_ce)) -eq 0 ] || return 1
+  done
+  i_h1="$( { head -c "$i_vs1" "$i_1"; tail -c +$((i_e1 + 1)) "$i_1"; } | shasum -a 256 | cut -d' ' -f1)"
+  i_h2="$( { head -c "$i_vs2" "$i_2"; tail -c +$((i_e2 + 1)) "$i_2"; } | shasum -a 256 | cut -d' ' -f1)"
+  [ "$i_h1" = "$i_h2" ]
+}
 bajar_url() {
   i=1
   while [ "$i" -le 6 ]; do
@@ -172,6 +200,7 @@ while [ "$n" -le 52 ]; do
     if [ "$(printf '%02d' "$n")" = "$SOLO_PROVINCIA" ]; then :; else n=$((n + 1)); continue; fi
   fi
   cpro="$(printf '%02d' "$n")"
+  ts_excl=""
   asset="secciones_2025_$cpro.geojson"
   url="$(url_de "$cpro")"
   if grep -q "^$asset " existentes.txt; then
@@ -182,7 +211,10 @@ while [ "$n" -le 52 ]; do
     bajar_url "$url" "nuevo/$asset.2" 600 || fallo "CPRO=$cpro: no se pudo bajar del INE (2.ª vez)"
     a="$(sha "nuevo/$asset")"
     b="$(sha "nuevo/$asset.2")"
-    if [ "$a" = "$b" ]; then :; else
+    if [ "$a" = "$b" ]; then :; elif igual_salvo_timestamp "nuevo/$asset" "nuevo/$asset.2"; then
+      ts_excl="timeStamp"
+      echo "  $cpro: las dos descargas difieren SOLO en el valor de timeStamp (comprobado byte a byte); se usa la primera tal cual"
+    else
       diagnostico_no_determinista "nuevo/$asset" "nuevo/$asset.2" "$cpro" "$a" "$b"
       fallo "NO_DETERMINISTA CPRO=$cpro: dos peticiones seguidas dan bytes distintos ($a / $b); no se sube nada de esa pieza. Ficheros conservados: $TRABAJO/nuevo/$asset y $TRABAJO/nuevo/$asset.2"
     fi
@@ -194,7 +226,9 @@ while [ "$n" -le 52 ]; do
     echo "$asset" >> pendientes.txt
     echo "$cpro $a"
   fi
-  printf '{"cpro": "%s", "asset": "%s", "url": "%s", "sha256": "%s", "bytes": %s}\n' "$cpro" "$asset" "$url" "${r% *}" "${r#* }" >> piezas.txt
+  ts_extra=""
+  [ -z "$ts_excl" ] || ts_extra=', "comparacion_excluye": "timeStamp"'
+  printf '{"cpro": "%s", "asset": "%s", "url": "%s", "sha256": "%s", "bytes": %s%s}\n' "$cpro" "$asset" "$url" "${r% *}" "${r#* }" "$ts_extra" >> piezas.txt
   n=$((n + 1))
 done
 
@@ -230,6 +264,7 @@ printf '{"cpro": "padron", "asset": "%s", "url": "%s", "compresion": "gzip", "sh
 {
   echo '{'
   echo '  "edicion": 2025,'
+  echo '  "regla_determinismo": "sha256 igual en dos descargas, o difieren SOLO en el valor del campo de primer nivel timeStamp (resto identico byte a byte); se sube la primera descarga tal cual",'
   echo "  \"descargado_en\": \"$(date -u '+%Y-%m-%dT%H:%M:%SZ')\","
   echo '  "piezas": ['
   sed 's/^/    /; s/$/,/' piezas.txt | sed '$s/,$//'

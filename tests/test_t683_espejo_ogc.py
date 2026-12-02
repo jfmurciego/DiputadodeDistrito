@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.2
-# CAMBIOS: 1.0.2 (también: diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# CAMBIOS: 1.0.2 (también: regla de determinismo por timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
 # ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
@@ -193,6 +193,8 @@ if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > 
 [ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_DISTINTA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "revision": "nueva"}}]}' "$cpro" > "$out"; exit 0; }
 if [ "$cpro" = "$STUB_TIMESTAMP" ]; then printf '{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:%02dZ", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$n" "$cpro" "$cpro" > "$out"; exit 0; fi
+if [ "$cpro" = "$STUB_TS_MAS" ]; then printf '{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:%02dZ", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001", "revision": %s}}]}' "$n" "$cpro" "$cpro" "$n" > "$out"; exit 0; fi
+if [ "$cpro" = "$STUB_TS_ANIDADO" ]; then printf '{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001", "timeStamp": "2026-12-02T10:00:%02dZ"}}]}' "$cpro" "$cpro" "$n" > "$out"; exit 0; fi
 [ "$cpro" = "$STUB_PAGINADA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}], "links": [{"rel": "next", "href": "x"}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_TRUNCADO" ] && { printf '{"type": "FeatureCollection", "numberMatched": 4700, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
@@ -240,7 +242,7 @@ class GuionDelMac(unittest.TestCase):
     def _ejecutar(self, **env):
         import os
         import subprocess
-        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", "STUB_TIMESTAMP": "", **env}
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", "STUB_TIMESTAMP": "", "STUB_TS_MAS": "", "STUB_TS_ANIDADO": "", **env}
         return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
 
     def _subidas(self):
@@ -296,12 +298,35 @@ class GuionDelMac(unittest.TestCase):
         self.assertTrue((nuevo / "diagnostico_NO_DETERMINISTA_07.txt").is_file())
         self.assertEqual(self._subidas(), [])
 
-    def test_no_determinista_solo_por_timestamp_se_ve_como_tal(self):
+    def test_solo_cambia_el_valor_de_timestamp_se_acepta_y_se_sube_la_primera_descarga_tal_cual(self):
         r = self._ejecutar(STUB_TIMESTAMP="07")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertIn("las dos descargas difieren SOLO en el valor de timeStamp", r.stdout)
+        # primera descarga (n=1) tal como la sirve el INE simulado: literal independiente del guion
+        primera = ('{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:01Z", "numberMatched": 1, "numberReturned": 1, '
+                   '"features": [{"type": "Feature", "properties": {"CPRO": "07", "CUSEC": "0700101001"}}]}').encode()
+        linea = [l for l in (self.estado / "assets.txt").read_text(encoding="utf-8").split("\n") if l.startswith("secciones_2025_07.geojson ")][0]
+        self.assertEqual((self.estado / ("blob_" + linea.split(" ")[1])).read_bytes(), primera)  # lo subido es la primera descarga, sin tocar
+        man = json.loads((self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        pieza = next(p for p in man["piezas"] if p["cpro"] == "07")
+        self.assertEqual((pieza["sha256"], pieza["bytes"], pieza["comparacion_excluye"]), (hashlib.sha256(primera).hexdigest(), len(primera), "timeStamp"))
+        self.assertNotIn("comparacion_excluye", next(p for p in man["piezas"] if p["cpro"] == "08"))
+        self.assertIn("timeStamp", man["regla_determinismo"])
+        self.assertEqual(len(self._subidas()), 54)
+
+    def test_timestamp_y_un_byte_mas_de_diferencia_sigue_siendo_no_determinista(self):
+        r = self._ejecutar(STUB_TS_MAS="07")
         self.assertNotEqual(r.returncode, 0)
-        self.assertRegex(r.stderr, r'timeStamp : "timeStamp": "2026-12-02T10:00:0\d+Z" / "timeStamp": "2026-12-02T10:00:0\d+Z"')
-        self.assertIn("(a) campos de primer nivel que difieren (timeStamp, numberMatched, numberReturned; sin features): timeStamp", r.stderr)
-        self.assertIn("(b) el resto del contenido (sin esos campos), como conjunto ordenado de trozos, es IDENTICO", r.stderr)
+        self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertIn("DIAGNOSTICO NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertIn("timeStamp :", r.stderr)  # el diagnóstico sigue mostrando el timeStamp que cambió
+        self.assertIn("NO es identico", r.stderr)
+        self.assertEqual(self._subidas(), [])
+
+    def test_un_timestamp_dentro_de_una_feature_no_cuenta_como_de_primer_nivel(self):
+        r = self._ejecutar(STUB_TS_ANIDADO="07")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
         self.assertEqual(self._subidas(), [])
 
     def test_solo_provincia_baja_y_valida_una_sola_sin_tocar_el_release(self):
@@ -543,6 +568,18 @@ class TraerEIndexar(unittest.TestCase):
                 (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
                 with self.assertRaisesRegex(SystemExit, "ESPEJO_INCOMPLETO secciones_2025_03.*" + motivo):
                     esp.indexar(copia, self.ind)
+
+    def test_indexar_copia_comparacion_excluye_si_el_manifiesto_la_anota(self):
+        import shutil
+        copia = self.td / "ts"
+        shutil.copytree(self.salida, copia)
+        man = json.loads((copia / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        man["piezas"][6]["comparacion_excluye"] = "timeStamp"
+        (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+        esp.indexar(copia, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        self.assertEqual(doc["piezas"][6].get("comparacion_excluye"), "timeStamp")
+        self.assertNotIn("comparacion_excluye", doc["piezas"][7])
 
     def test_indexar_no_cambia_una_huella_ya_fijada(self):
         esp.indexar(self.salida, self.ind)
