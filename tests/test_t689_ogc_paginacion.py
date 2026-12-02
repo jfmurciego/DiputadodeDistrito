@@ -17,7 +17,7 @@ import unittest
 import yaml
 from pathlib import Path
 
-from herramientas.adquirir_fuentes_oficiales import _collect_live_sections
+from herramientas.adquirir_fuentes_oficiales import _collect_live_sections, _leer_paginas_ogc
 from herramientas.resolver_fuentes_territorio import build_declaration
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,23 +53,63 @@ class PaginacionOgc(unittest.TestCase):
 
     def test_dos_paginas_dan_el_conjunto_completo(self):
         pedidas = []
-        p2 = "https://ine.test/p2"
-        paginas = {p2: _pagina([_feat(3)], matched=3)}
 
         def fetcher(url):
             pedidas.append(url)
-            return paginas.get(url) or _pagina([_feat(1), _feat(2)], matched=3, siguiente=p2)
+            if url.endswith("/p2"):
+                return _pagina([_feat(3)], matched=3)
+            return _pagina([_feat(1), _feat(2)], matched=3, siguiente="/p2")
 
         features, _, checks, _ = self._recoger(fetcher)
         self.assertEqual([f["properties"]["CUSEC"] for f in features], ["2600100001", "2600100002", "2600100003"])
         self.assertEqual(checks["sections"], 3)
-        self.assertEqual(pedidas[1], p2)
+        self.assertTrue(pedidas[1].endswith("/p2"))
+
+    def test_next_a_otro_host_o_http_falla(self):
+        for destino in ("https://otro.test/p2", "http://ine.test/p2"):
+            with self.subTest(destino=destino):
+                url0 = {}
+
+                def fetcher(u, destino=destino):
+                    url0.setdefault("u", u)
+                    return _pagina([_feat(1)], matched=2, siguiente=destino)
+
+                # el host base real es el del catálogo; el next apunta a otro host o a http
+                with self.assertRaisesRegex(ValueError, "OGC_RESPUESTA_INCOMPLETA.*https del mismo host"):
+                    self._recoger(fetcher)
+
+    def test_paginas_siguientes_van_a_official_urls(self):
+        base = {}
+
+        def fetcher(u):
+            if not base:
+                base["u"] = u
+                return _pagina([_feat(1)], matched=2, siguiente="/p2")
+            return _pagina([_feat(2)], matched=2)
+
+        _, urls, _, _ = self._recoger(fetcher)
+        self.assertEqual(len(urls), 2)
+        self.assertEqual(urls[1].split("/p2")[0], base["u"].split("/", 3)[0] + "//" + base["u"].split("/")[2])
+        self.assertTrue(urls[1].endswith("/p2"))
+
+    def test_presupuesto_de_paginacion_agotado_falla(self):
+        t = iter([0, 0, 1000, 1000, 1000])
+        base = "https://ine.test/p1"
+
+        def fetcher(u):
+            return _pagina([_feat(1)], matched=9, siguiente="https://ine.test/p2")
+
+        with self.assertRaisesRegex(ValueError, "OGC_RESPUESTA_INCOMPLETA.*presupuesto"):
+            _leer_paginas_ogc(base, fetcher, "26", reloj=lambda: next(t), presupuesto=900)
 
     def test_siguiente_que_no_cierra_el_total_falla(self):
-        p2 = "https://ine.test/p2"
-        paginas = {p2: _pagina([_feat(3)], matched=9)}
+        def fetcher(u):
+            if u.endswith("/p2"):
+                return _pagina([_feat(3)], matched=9)
+            return _pagina([_feat(1)], matched=9, siguiente="/p2")
+
         with self.assertRaisesRegex(ValueError, "OGC_RESPUESTA_INCOMPLETA"):
-            self._recoger(lambda u: paginas.get(u) or _pagina([_feat(1)], matched=9, siguiente=p2))
+            self._recoger(fetcher)
 
     def test_enlace_next_en_bucle_falla(self):
         with self.assertRaisesRegex(ValueError, "OGC_RESPUESTA_INCOMPLETA"):

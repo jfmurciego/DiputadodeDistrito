@@ -8,7 +8,7 @@ NOMBRE DE VERSIÓN: Paginación OGC con fallo cerrado (T-689)
 FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
-CAMBIOS 1.5.1 (T-689): `_collect_live_sections` sigue `links rel=next` hasta la última página y une las features; falla cerrada con `OGC_RESPUESTA_INCOMPLETA` si `numberMatched` ≠ features recibidas, o si el enlace siguiente se repite o pasa de 200 páginas (queda una sin leer). Sin `numberMatched` no falla: aviso en el log y en `ogc_avisos` de los checks. Evidencia cruda: la primera página como siempre (`<CPRO>.geojson`), las siguientes como `<CPRO>_pN.geojson`. Reintentos intactos (`live_fetch`, `_es_transitorio`, PRESUPUESTO_PIEZA_S = 300). Sin otro cambio.
+CAMBIOS 1.5.1 (T-689): el next solo se sigue si es https y del mismo host que la fuente; tope de 900 s para toda la paginación de una provincia (además de los 300 s por petición); las URL de las páginas 2..n van a `official_urls`. `_collect_live_sections` sigue `links rel=next` hasta la última página y une las features; falla cerrada con `OGC_RESPUESTA_INCOMPLETA` si `numberMatched` ≠ features recibidas, o si el enlace siguiente se repite o pasa de 200 páginas (queda una sin leer). Sin `numberMatched` no falla: aviso en el log y en `ogc_avisos` de los checks. Evidencia cruda: la primera página como siempre (`<CPRO>.geojson`), las siguientes como `<CPRO>_pN.geojson`. Reintentos intactos (`live_fetch`, `_es_transitorio`, PRESUPUESTO_PIEZA_S = 300). Sin otro cambio.
 CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) y el padrón 65034 (gzip; el INE de respaldo se verifica contra `contenido_sha256`) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
   luego el OGC del INE (huella del índice verificada si existe; distinta = para). Una URL que no está en el índice, o una pieza con sha256 null (pendiente de subir), va al
@@ -37,7 +37,7 @@ from http.client import HTTPException
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
-from urllib.parse import urlencode, urljoin
+from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -804,17 +804,27 @@ def _read_sections_from_snapshot(payload: bytes, filter_field: str, section_id_f
 
 
 MAX_PAGINAS_OGC = 200  # T-689: tope duro de páginas por provincia (corta bucles de `rel=next`)
+PRESUPUESTO_PAGINACION_S = 900  # T-689: tope de tiempo de toda la paginación de una provincia, además de los 300 s de reintentos de cada petición
 _LOG = logging.getLogger(__name__)
 
 
-def _enlace_siguiente(data: dict, url_base: str) -> str | None:
+def _enlace_siguiente(data: dict, url_base: str, code: str = "") -> str | None:
+    """`rel=next` resuelto contra la URL base; solo https y del mismo host (si no, OGC_RESPUESTA_INCOMPLETA)."""
     for link in data.get("links") or []:
         if isinstance(link, dict) and link.get("rel") == "next" and link.get("href"):
-            return urljoin(url_base, str(link["href"]))
+            destino = urljoin(url_base, str(link["href"]))
+            u, b = urlsplit(destino), urlsplit(url_base)
+            if u.scheme != "https" or not u.hostname or u.hostname.lower() != (b.hostname or "").lower():
+                raise ValueError(
+                    f"OGC_RESPUESTA_INCOMPLETA: CPRO={code}: el enlace rel=next no es https del mismo host que la fuente "
+                    f"({u.scheme}://{u.hostname}); quedan páginas sin leer"
+                )
+            return destino
     return None
 
 
-def _leer_paginas_ogc(url: str, fetcher: "FetchBytes", code: str) -> tuple[list[dict], list[tuple[str, bytes]], list[str]]:
+def _leer_paginas_ogc(url: str, fetcher: "FetchBytes", code: str, *, reloj: Callable[[], float] = time.monotonic,
+                      presupuesto: float = PRESUPUESTO_PAGINACION_S) -> tuple[list[dict], list[tuple[str, bytes]], list[str]]:
     """T-689: sigue `rel=next` hasta la última página y une las features. Falla cerrada (OGC_RESPUESTA_INCOMPLETA) si
     `numberMatched` no coincide con las features recibidas o si el enlace siguiente se repite o supera MAX_PAGINAS_OGC.
     Sin `numberMatched` no falla: devuelve un aviso. Devuelve (features, [(url, bytes)], avisos)."""
@@ -823,7 +833,13 @@ def _leer_paginas_ogc(url: str, fetcher: "FetchBytes", code: str) -> tuple[list[
     vistas: set[str] = set()
     matched = None
     actual: str | None = url
+    inicio = reloj()
     while actual is not None:
+        if paginas and reloj() - inicio > presupuesto:
+            raise ValueError(
+                f"OGC_RESPUESTA_INCOMPLETA: CPRO={code}: presupuesto de paginación agotado ({presupuesto:.0f} s); "
+                f"quedan páginas sin leer ({len(rows)} features recibidas)"
+            )
         if actual in vistas or len(paginas) >= MAX_PAGINAS_OGC:
             raise ValueError(
                 f"OGC_RESPUESTA_INCOMPLETA: CPRO={code}: el enlace rel=next se repite o supera {MAX_PAGINAS_OGC} páginas; "
@@ -838,7 +854,7 @@ def _leer_paginas_ogc(url: str, fetcher: "FetchBytes", code: str) -> tuple[list[
         rows.extend(data.get("features") or [])
         if matched is None and data.get("numberMatched") is not None:
             matched = data.get("numberMatched")
-        actual = _enlace_siguiente(data, actual)
+        actual = _enlace_siguiente(data, actual, code)
     avisos: list[str] = []
     if matched is None:
         aviso = f"CPRO={code}: el servidor no da numberMatched; no se puede comprobar la integridad ({len(rows)} features recibidas)"
@@ -874,6 +890,7 @@ def _collect_live_sections(
     coverage: dict[str, int] = {}
     raw_responses: list[dict] = []
     avisos: list[str] = []
+    extra_urls: list[str] = []
     declared_crs = str(source.get("crs") or "").strip()
     if not declared_crs:
         raise ValueError("CRS_MISSING: fuente OGC sin CRS declarado en catálogo")
@@ -881,6 +898,7 @@ def _collect_live_sections(
         code = province["code"]
         rows, paginas, avisos_prov = _leer_paginas_ogc(url, fetcher, code)
         avisos.extend(avisos_prov)
+        extra_urls.extend(u for u, _ in paginas[1:])
         if evidence_dir is not None:
             for n, (url_pag, payload) in enumerate(paginas):
                 raw_responses.append(
@@ -930,7 +948,7 @@ def _collect_live_sections(
         for feature in all_features
         for key in ((feature.get("properties") or {}).keys())
     })
-    return all_features, urls, {
+    return all_features, [*urls, *extra_urls], {
         "provinces": sorted(coverage),
         "sections_by_province": coverage,
         "sections": len(all_features),
