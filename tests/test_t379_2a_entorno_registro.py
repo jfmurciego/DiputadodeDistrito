@@ -100,7 +100,8 @@ class Huellas(Base):
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
                     from tests import _t443
-                    ahora = _t443.deshacer(ahora)
+                    from tests import _t670  # T-670 (p70 1.3.0): sin la acción P76
+                    ahora = _t443.deshacer(_t670.deshacer(ahora))
                 if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
                     from tests import _t582
                     ahora = _t582.deshacer_p40(ahora)
@@ -240,7 +241,7 @@ class SinPartir(Base):
 
     def test_p40_y_p70_sin_jobs_nuevos(self):
         antes = {n: yaml.safe_load((FIX / f"{n}_{HUELLAS[n][0]}.yml").read_text(encoding="utf-8")) for n in ("p40-publicacion", "p70-archivo")}
-        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": set()}  # T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push
+        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": {"subir_fuentes_r2"}}  # T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push; T-670 (P70 1.3.0): P76 sube fuentes a R2, sin app ni push
         for n, d in antes.items():
             self.assertEqual(set(self.docs[f"{n}.yml"]["jobs"]), set(d["jobs"]) | nuevos[n], n)
         j = self.docs["p40-publicacion.yml"]["jobs"]
