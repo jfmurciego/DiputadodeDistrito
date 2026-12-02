@@ -1,7 +1,7 @@
 """PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 T-541a (D-262): reanudar por clave y huella. Relanzar sin cambios ejecuta 0 etapas; cambiar un byte de M02 deja M01
 saltada y repite M02-M06; fuentes (mismo camino, otro contenido), algoritmo, semilla, GerryChain dinámico y
-requirements.lock invalidan la clave; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
+requirements.lock invalidan la clave; parámetros con esquema cerrado y --fuentes obligatorio; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
 import io
 import json
 import shutil
@@ -15,6 +15,8 @@ from herramientas import reanudacion as R
 RAIZ = Path(__file__).resolve().parents[1]
 FUENTE_A = "a" * 64
 FUENTE_B = "b" * 64
+# package_sha256 del contrato nac43_2026 (líneas 204 y 281): solo como valor de ejemplo para el plan en seco.
+FUENTE_NAC43 = "f36561673844a23192795d1f39b836286a20191131c12bec2a18412c3901ea42"
 
 
 def _arbol(base: Path) -> Path:
@@ -45,30 +47,34 @@ class Reanudacion(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def _plan(self, almacen, **kw):
+        kw.setdefault("fuentes", FUENTE_A)
+        return R.plan(self.root, "tx", "2026", almacen, **kw)
+
     def _hacer_todo(self, almacen, **kw):
-        for e in R.plan(self.root, "tx", "2026", almacen, **kw)["etapas"]:
+        for e in self._plan(almacen, **kw)["etapas"]:
             if e["accion"] == R.EJECUTAR:
                 almacen.registrar(e["clave"], "0" * 64)
 
     def test_sin_nada_hecho_ejecuta_las_seis(self):
-        p = R.plan(self.root, "tx", "2026", R.AlmacenMemoria())
+        p = self._plan(R.AlmacenMemoria())
         self.assertEqual(_acciones(p), ["ejecutar"] * 6)
         self.assertEqual(p["a_ejecutar"], 6)
 
     def test_relanzar_sin_cambios_salta_todas(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        p = R.plan(self.root, "tx", "2026", almacen)
+        p = self._plan(almacen)
         self.assertEqual(_acciones(p), ["saltar"] * 6)
         self.assertEqual(p["a_ejecutar"], 0)
 
     def test_un_byte_en_m02_repite_m02_en_adelante_y_no_m01(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        antes = R.plan(self.root, "tx", "2026", almacen)
+        antes = self._plan(almacen)
         with (self.root / R.ETAPAS["M02"]).open("a", encoding="utf-8") as f:
             f.write("#")
-        despues = R.plan(self.root, "tx", "2026", almacen)
+        despues = self._plan(almacen)
         self.assertEqual(_acciones(despues), ["saltar"] + ["ejecutar"] * 5)
         self.assertEqual(despues["etapas"][0]["clave"], antes["etapas"][0]["clave"])
         for a, d in zip(antes["etapas"][1:], despues["etapas"][1:]):
@@ -78,64 +84,90 @@ class Reanudacion(unittest.TestCase):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
         (self.root / "ddd_core" / "comun.py").write_text("X = 2\n", encoding="utf-8")
-        p = R.plan(self.root, "tx", "2026", almacen)
+        p = self._plan(almacen)
         self.assertEqual(_acciones(p), ["saltar"] * 3 + ["ejecutar"] * 3)
 
     def test_etapa_ausente_en_medio_arrastra_las_siguientes(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        m03 = R.plan(self.root, "tx", "2026", almacen)["etapas"][2]["clave"]
+        m03 = self._plan(almacen)["etapas"][2]["clave"]
         del almacen.hechas[m03]
-        self.assertEqual(_acciones(R.plan(self.root, "tx", "2026", almacen)), ["saltar"] * 2 + ["ejecutar"] * 4)
+        self.assertEqual(_acciones(self._plan(almacen)), ["saltar"] * 2 + ["ejecutar"] * 4)
 
     def test_cambiar_el_contrato_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
         with (self.root / "territorios/tx/config/tx_2026.yaml").open("a", encoding="utf-8") as f:
             f.write("# x\n")
-        self.assertEqual(_acciones(R.plan(self.root, "tx", "2026", almacen)), ["ejecutar"] * 6)
+        self.assertEqual(_acciones(self._plan(almacen)), ["ejecutar"] * 6)
 
     def test_fuente_con_otro_contenido_y_misma_ruta_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen, fuentes=FUENTE_A)
-        self.assertEqual(R.plan(self.root, "tx", "2026", almacen, fuentes=FUENTE_A)["a_ejecutar"], 0)
-        self.assertEqual(_acciones(R.plan(self.root, "tx", "2026", almacen, fuentes=FUENTE_B)), ["ejecutar"] * 6)
+        self.assertEqual(self._plan(almacen, fuentes=FUENTE_A)["a_ejecutar"], 0)
+        self.assertEqual(_acciones(self._plan(almacen, fuentes=FUENTE_B)), ["ejecutar"] * 6)
 
-    def test_sin_fuentes_toma_las_del_contrato_y_falla_si_no_son_sha(self):
-        self.assertEqual(R.plan(self.root, "tx", "2026", R.AlmacenMemoria())["fuentes"], FUENTE_A)
-        with self.assertRaises(ValueError):
-            R.plan(self.root, "tx", "2026", R.AlmacenMemoria(), fuentes="inputs/seccionado_2025.zip")
+    def test_sin_fuentes_falla_y_no_cae_al_contrato(self):
+        for malas in ("", None, "inputs/seccionado_2025.zip"):
+            with self.assertRaises(ValueError, msg=repr(malas)):
+                self._plan(R.AlmacenMemoria(), fuentes=malas)
+        with self.assertRaises(TypeError):
+            R.plan(self.root, "tx", "2026", R.AlmacenMemoria())
 
     def test_cambiar_el_algoritmo_de_m05_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
-        self._hacer_todo(almacen, parametros={"M05": {"algoritmo": "canonico"}})
-        p = R.plan(self.root, "tx", "2026", almacen, parametros={"M05": {"algoritmo": "gerrychain"}})
+        self._hacer_todo(almacen, parametros={"M05": {"algoritmo": "Canónico"}})
+        p = self._plan(almacen, parametros={"M05": {"algoritmo": "GerryChain 50"}})
         self.assertEqual(_acciones(p), ["saltar"] * 4 + ["ejecutar"] * 2)
 
-    def test_cambiar_la_semilla_de_m04_repite_m04_en_adelante(self):
+    def test_cambiar_el_motor_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
-        self._hacer_todo(almacen, parametros={"M04": {"semilla": "12345"}})
-        p = R.plan(self.root, "tx", "2026", almacen, parametros={"M04": {"semilla": "12346"}})
-        self.assertEqual(_acciones(p), ["saltar"] * 3 + ["ejecutar"] * 3)
+        self._hacer_todo(almacen)
+        p = self._plan(almacen, parametros={"M05": {"motor": "motor2"}})
+        self.assertEqual(_acciones(p), ["saltar"] * 4 + ["ejecutar"] * 2)
 
-    def test_parametro_de_etapa_desconocida_falla(self):
-        with self.assertRaises(ValueError):
-            R.plan(self.root, "tx", "2026", R.AlmacenMemoria(), parametros={"M09": {"x": 1}})
+    def test_sin_parametros_distinto_de_parametros_no_por_defecto(self):
+        sin = self._plan(R.AlmacenMemoria())
+        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"algoritmo": "GerryChain 50"}})
+        self.assertNotEqual(sin["etapas"][4]["clave"], con["etapas"][4]["clave"])
+
+    def test_omitido_igual_que_por_defecto_declarado(self):
+        # Valores por defecto de p20-distritos.yml (job `entrada`): «Canónico», motor m05.
+        sin = self._plan(R.AlmacenMemoria())
+        con = self._plan(R.AlmacenMemoria(), parametros={"M05": {"algoritmo": "Canónico", "motor": "m05"}})
+        self.assertEqual([e["clave"] for e in sin["etapas"]], [e["clave"] for e in con["etapas"]])
+        self.assertEqual(sin["parametros"]["M05"]["algoritmo"], "Canónico")
+
+    def test_parametro_desconocido_falla(self):
+        for malos in ({"M09": {"x": 1}}, {"M04": {"semilla": "1"}}, {"M05": {"algoritmoo": "x"}}):
+            with self.assertRaises(ValueError, msg=repr(malos)):
+                self._plan(R.AlmacenMemoria(), parametros=malos)
+
+    def test_parametro_sin_defecto_es_obligatorio(self):
+        esquema = dict(R.PARAMETROS)
+        try:
+            R.PARAMETROS["M04"] = {"x": R.OBLIGATORIO}
+            with self.assertRaises(ValueError):
+                self._plan(R.AlmacenMemoria())
+            self.assertEqual(self._plan(R.AlmacenMemoria(), parametros={"M04": {"x": "1"}})["parametros"]["M04"], {"x": "1"})
+        finally:
+            R.PARAMETROS.clear()
+            R.PARAMETROS.update(esquema)
 
     def test_gerrychain_dinamico_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
         (self.root / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 2\n", encoding="utf-8")
-        self.assertEqual(_acciones(R.plan(self.root, "tx", "2026", almacen)), ["saltar"] * 4 + ["ejecutar"] * 2)
+        self.assertEqual(_acciones(self._plan(almacen)), ["saltar"] * 4 + ["ejecutar"] * 2)
 
     def test_cambiar_requirements_lock_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
         (self.root / "requirements.lock").write_text("ortools==9.15\n", encoding="utf-8")
-        self.assertEqual(_acciones(R.plan(self.root, "tx", "2026", almacen)), ["ejecutar"] * 6)
+        self.assertEqual(_acciones(self._plan(almacen)), ["ejecutar"] * 6)
 
     def test_clave_con_territorio_edicion_contrato_y_etapa(self):
-        p = R.plan(self.root, "tx", "2026", R.AlmacenMemoria())
+        p = self._plan(R.AlmacenMemoria())
         e = p["etapas"][3]
         self.assertEqual(e["clave"], f"ci-productos/reanudacion/tx/2026/{p['huella_contrato'][:12]}/M04/{e['huella']}.json")
         with self.assertRaises(ValueError):
@@ -171,25 +203,30 @@ class PlanEnSecoNac43(unittest.TestCase):
     def test_plan_nac43_2026(self):
         out = io.StringIO()
         with redirect_stdout(out):
-            self.assertEqual(R.main(["plan", "--territorio", "nac43", "--edicion", "2026", "--json"]), 0)
+            self.assertEqual(R.main(["plan", "--territorio", "nac43", "--edicion", "2026", "--fuentes", FUENTE_NAC43, "--json"]), 0)
         p = json.loads(out.getvalue())
         self.assertEqual([e["etapa"] for e in p["etapas"]], ["M01", "M02", "M03", "M04", "M05", "M06"])
         pre = f"ci-productos/reanudacion/nac43/2026/{p['huella_contrato'][:12]}/"
         for e in p["etapas"]:
             self.assertTrue(e["clave"].startswith(pre + e["etapa"] + "/"), e["clave"])
         self.assertEqual(p["a_ejecutar"], 6)
-        # package_sha256 del contrato nac43_2026 (líneas 204 y 281 del YAML).
-        self.assertEqual(p["fuentes"], "f36561673844a23192795d1f39b836286a20191131c12bec2a18412c3901ea42")
+        self.assertEqual(p["fuentes"], FUENTE_NAC43)
+
+    def test_plan_nac43_sin_fuentes_falla(self):
+        with redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            R.main(["plan", "--territorio", "nac43", "--edicion", "2026"])
 
     def test_plan_nac43_con_hechas(self):
         out = io.StringIO()
         with redirect_stdout(out):
-            R.main(["plan", "--territorio", "nac43", "--edicion", "2026", "--parametro", "M05.algoritmo=canonico", "--json"])
+            R.main(["plan", "--territorio", "nac43", "--edicion", "2026", "--fuentes", FUENTE_NAC43,
+                    "--parametro", "M05.algoritmo=GerryChain 50", "--json"])
         p = json.loads(out.getvalue())
         with tempfile.TemporaryDirectory() as d:
             hechas = Path(d) / "hechas.json"
             hechas.write_text(json.dumps({e["clave"]: "0" * 64 for e in p["etapas"][:3]}), encoding="utf-8")
-            r = R.plan(RAIZ, "nac43", "2026", R.AlmacenFichero(hechas), parametros={"M05": {"algoritmo": "canonico"}})
+            r = R.plan(RAIZ, "nac43", "2026", R.AlmacenFichero(hechas), fuentes=FUENTE_NAC43,
+                       parametros={"M05": {"algoritmo": "GerryChain 50"}})
         self.assertEqual(_acciones(r), ["saltar"] * 3 + ["ejecutar"] * 3)
 
 
