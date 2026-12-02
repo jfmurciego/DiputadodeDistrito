@@ -205,7 +205,7 @@ class PublicarDiagnosticoAutoTests(unittest.TestCase):
             self.assertIn("--dry-run", step)
             self.assertIn("--stage-dir", step)
             self.assertNotIn("GH_TOKEN", step)
-            self.assertIn("actions/upload-artifact", block.split("\n  registrar:")[0].split("\n      - name:")[1])
+            self.assertIn("actions/upload-artifact", block.split("\n      - name: Publicar", 1)[0].split("\n  registrar:")[0])
 
 
 if __name__ == "__main__":

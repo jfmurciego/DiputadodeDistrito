@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.9
+# VERSIÓN: 1.0.10
+# CAMBIOS 1.0.10: T-653: los dos pasos «Publicar diagnóstico automático» (M04/M05 y certificación) ya no empujan a
+#   `diagnostico/auto` con `github.token` (el fichero tiene `contents: read` y GitHub devolvía 403): empaquetan con
+#   `--dry-run --stage-dir` y suben el paquete como artefacto `ddd-diagnostico-auto-<run>-<etapa>`. Sin ampliar permisos.
+# MOTIVO 1.0.10: run 46834486074 (Madrid), job 143337962518: «push fallido: Permission to … denied to github-actions[bot]».
+# ANTERIOR (1.0.9): legacy/workflows/p20-distritos_v1.0.9_20261202.yml
 # CAMBIOS 1.0.9: T-690: P24 «Acreditar evidencia durable…» pasa `--source-commit "$SOURCE_REF"` a
 #   materializar_evidencia_pre_m04 (la evidencia guardaba HEAD, el commit local del «Registro en ensayo», y el handoff lo
 #   compara con SOURCE_REF); la base del ensayo queda en `campaign_state_base`, fuera de la identidad. persistir acepta
@@ -1265,9 +1270,16 @@ jobs:
       - name: Publicar diagnóstico automático (M01, grafo M03 e informe M05)
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID"
+        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage $STAGE --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+      - name: Subir diagnóstico automático (M04/M05)
+        if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
+          path: .ddd-diagnostico-auto
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
       - name: Conservar fallo explícito de GerryChain 50
         if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
         shell: bash
@@ -2172,9 +2184,16 @@ jobs:
       - name: Publicar diagnóstico automático (certificación)
         if: ${{ failure() }}
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID"
+        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+      - name: Subir diagnóstico automático (certificación)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
+          path: .ddd-diagnostico-auto
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
 
   registrar:
     name: P26 Registrar producto territorial
