@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.804
+Versión: 1.0.827
 Fecha: 2026-12-02
-Alcance: T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)
+Alcance: T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t599a-inventario-fuentes-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b7513e4e6358458db38031b8420b8ca435d6076a
+Cambios/motivo: entrada docs/registro/2026-12-02_t651-cantabria-cataluna-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0c9079f53d12dc2b5757ac04cf7dfd43931f30cb
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,29 @@ Anterior: git:b7513e4e6358458db38031b8420b8ca435d6076a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.827 · [2026-12-02 — T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)](registro/2026-12-02_t651-cantabria-cataluna-oficial.md)
+- 1.0.826 · [2026-12-02 — T-683 (i) — Reintentos con espera creciente en la adquisición del INE](registro/2026-12-02_t683a-reintentos-ogc.md)
+- 1.0.825 · [2026-12-02 — T-681 — Informe: de dónde salen los 211 votos de Melilla sin mesa](registro/2026-12-02_t681-melilla-211.md)
+- 1.0.824 · [2026-12-02 — T-651 — Votos autonómicos de Galicia desde la fuente oficial de la Xunta (D-259)](registro/2026-12-02_t651-galicia-oficial.md)
+- 1.0.823 · [2026-12-02 — T-680 — Plan: D-271 y D-272](registro/2026-12-02_planificador-plan-d272.md)
+- 1.0.822 · [2026-12-02 — T-674 — El sitio de R2 lleva los datos propios que el mapa necesita en su plan B](registro/2026-12-02_t674-sitio-r2-datos-plan-b.md)
+- 1.0.821 · [2026-12-02 — Coordinador — Estado del corte a Cloudflare (E1-E5)](registro/2026-12-02_coord-corte-0212.md)
+- 1.0.820 · [2026-12-02 — T-670 — P70: subir a R2 las fuentes del índice que faltan](registro/2026-12-02_t670-p76-subir-fuentes-r2.md)
+- 1.0.819 · [2026-12-02 — T-675 — Plan de la tarde: D-268 a D-270](registro/2026-12-02_planificador-plan-tarde.md)
+- 1.0.818 · [2026-12-02 — T-671 — el mapa no cae si falla el servidor de datos](registro/2026-12-02_t671-visor-resiliente.md)
+- 1.0.817 · [2026-12-02 — T-672b — Afinado de la exención de linaje del test T-570](registro/2026-12-02_t672b-afinar-exencion-linaje.md)
+- 1.0.816 · [2026-12-02 — T-672 — El test de linaje no cuenta como bloqueo la «evaluación de generación pendiente»](registro/2026-12-02_t672-test-linaje-pregeneracion.md)
+- 1.0.815 · [2026-12-02 — Coordinador — Tablero de estado del 02-12](registro/2026-12-02_coord-estado-0212.md)
+- 1.0.814 · [2026-12-02 — T-665 — Test Playwright del beacon de visitas del mapa V4 en el job `web` de la CI](registro/2026-12-02_t665-beacon-v4-playwright.md)
+- 1.0.813 · [2026-12-02 — T-669 — Plan: D-266 y D-267 (motor general y resiliente)](registro/2026-12-02_planificador-plan-d267.md)
+- 1.0.812 · [2026-12-02 — T-599a — Corrección del paso 4 de la guía de subida: la cartografía del Censo 2011 ya está en el script](registro/2026-12-02_t599a-guia-paso4-cartografia.md)
+- 1.0.811 · [2026-12-02 — T-667 — Inventario de parches del motor (D-265)](registro/2026-12-02_t667-inventario-parches.md)
+- 1.0.810 · [2026-12-02 — T-521a — Línea base de repetibilidad de M04-M05 con datos de 2025 (46 provincias)](registro/2026-12-02_t521a-repetibilidad.md)
+- 1.0.809 · [2026-12-02 — T-661 — Worker de página 404, estado de #778/#783 y diseño de T-532](registro/2026-12-02_t661-worker-404-doi.md)
+- 1.0.808 · [2026-12-02 — T-541a — Reanudar por clave y huella: diseño y librería (D-262)](registro/2026-12-02_t541a-reanudacion.md)
+- 1.0.807 · [2026-12-02 — T-668 — Plan: D-264 y D-265 (formación global, sin parches)](registro/2026-12-02_planificador-plan-d265.md)
+- 1.0.806 · [2026-12-02 — T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice](registro/2026-12-02_t664-cartografia-censo2011-r2.md)
+- 1.0.805 · [2026-12-02 — T-660 — Vigilancia de fuentes del INE: compara el paquete nuevo con el de R2 (T-323 + T-347, D-262)](registro/2026-12-02_t660-vigilancia-fuentes.md)
 - 1.0.804 · [2026-12-02 — T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)](registro/2026-12-02_t599a-inventario-fuentes-r2.md)
 - 1.0.803 · [2026-12-02 — T-662 (2) — Plan: D-263 (olas de la regeneración)](registro/2026-12-02_planificador-plan-d263.md)
 - 1.0.802 · [2026-12-02 — T-662 — Plan: D-262 (más frentes en paralelo)](registro/2026-12-02_planificador-plan-d262.md)

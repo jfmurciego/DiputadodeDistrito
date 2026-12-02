@@ -1,8 +1,14 @@
-"""Sube la web (sin los datos) al bucket público del sitio en R2 y reescribe su índice (T-430, D-193/D-194, paso 2 de REDISENO_R2 §9).
+"""Sube la web y sus datos propios (plan B del mapa) al bucket público del sitio en R2 y reescribe su índice (T-430, D-193/D-194, paso 2 de REDISENO_R2 §9).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1 · FECHA: 2026-12-01 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.2.0_20261201.py
+VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.2.1_20261201.py
+CAMBIOS 1.3.0 (T-674, E6 de la lista de corte a Cloudflare): el sitio de R2 lleva también los datos propios que el visor lee en su plan B (T-671, `explorar.js`
+  1.15.0: si falla `datos.diputadodedistrito.es`, vuelve a rutas relativas del sitio, `ACT=null`): los árboles `datos/`, `data/`, `v2/datos/` y `mapa/datos/` del
+  sitio candidato, con su sha256 en el índice `_sitio/actual.json` como el resto, salvo `datos/calles/` (Busca tu distrito, `DATOS_NO_PLAN_B`, aparte).
+  Antes se excluían todos y, tras el corte, un fallo de `datos.` dejaba el mapa sin datos a los que volver. Sin `v2/datos/provincias.json`, `v2/datos/comunidades.json`
+  o `datos/INDEX.json` (lo que el mapa necesita para arrancar) aborta con `DATOS_PLAN_B_INCOMPLETO` antes de subir nada. El log registra el recuento
+  («datos propios del sitio (plan B): N ficheros incluidos»; el índice lo repite en `datos_propios`). `clave_valida` ya no veta esos árboles (sí `datos/calles/`).
 CAMBIOS 1.2.1 (T-620): `plan` salta `_sitio/ficheros.sha256` (`FICHEROS_DE_P40`), la lista de huellas que P40 deja en el sitio con
   `version_sitio.py escribir` (desde #1132) para comprobar el tar de Pages y la vuelta atrás; es de P40, no de la web pública, y el índice
   `_sitio/actual.json` ya lleva el sha256 de todo lo subido. Antes `clave_valida` la rechazaba y el job abortaba con RUTA_NO_VALIDA.
@@ -16,15 +22,14 @@ CAMBIOS 1.1.0 (T-533, F-2 de T-509): `mapa/datos.json` de lo que sube a R2 ya no
   (misma regla que `explorar.js`) aborta antes de subir nada. El índice `_sitio/actual.json` lleva el sha256 de lo subido.
 MOTIVO: D-193: la web se sirve desde R2 (bucket `ddd-web-sitio`), no desde GitHub Pages; los datos ya van a `ddd-web-datos` (#957).
   Mientras dure el ensayo, P40 sube a los dos sitios (Pages y R2) a la vez.
-QUÉ HACE: del sitio candidato que ya monta P40 toma TODO salvo los árboles de datos (`datos/`, `data/`, `mapa/datos/`, `v2/datos/`, que
-  sirve `datos.diputadodedistrito.es`) y lo deja en la raíz del bucket con su ruta de hoy, solo la versión vigente (D-188):
+QUÉ HACE: del sitio candidato que ya monta P40 toma TODO (también los árboles de datos, que desde 1.3.0 son el plan B del mapa; los sirve además
+  `datos.diputadodedistrito.es`, que es su origen normal) salvo `datos/calles/`, y lo deja en la raíz del bucket con su ruta de hoy, solo la versión vigente (D-188):
   (1) sube los ficheros cuyo sha256 difiere del índice `_sitio/actual.json`, primero imágenes, estilos y código y las páginas HTML al
   final (una página nueva nunca apunta a un fichero que aún no está); (2) los vuelve a bajar y exige su sha256; (3) borra lo que salió
   del índice; (4) escribe el índice (lo lee solo P40: si el borrado falla a medias, el índice viejo los sigue listando y se reintentan).
   Son «datos» solo los cuatro árboles que sirve `datos.`; lo demás es web, también los ficheros propios de páginas opcionales como
   `congreso/data/` (piloto analítico, opt-in), que no están en el índice de datos. Caché de 60 s en todo (la marca de caché larga para estilos y código es de T-441, aparte).
-  GUARDA DEL BORRADO (antes de escribir nada, como #957): solo claves relativas sin «..», vacías, absolutas ni dentro de los árboles de
-  datos o del índice; sin `--permitir-borrado` aborta si sobran más de `TOPE_BORRAR_FICHEROS` o, a partir de `TOPE_BORRAR_MINIMO`, más del
+  GUARDA DEL BORRADO (antes de escribir nada, como #957): solo claves relativas sin «..», vacías, absolutas ni dentro de `datos/calles/` o del índice; sin `--permitir-borrado` aborta si sobran más de `TOPE_BORRAR_FICHEROS` o, a partir de `TOPE_BORRAR_MINIMO`, más del
   `TOPE_BORRAR_PCT` % del índice previo; un sitio sin `index.html` en la raíz no se publica. El bucket del sitio no puede ser el de trabajo
   (`R2_BUCKET`) ni el de datos (`R2_WEB_BUCKET`). Sin `R2_SITIO_BUCKET` no hace nada y sale 0.
 USO: python herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate [--bucket B] [--p40-run N] [--simular] [--permitir-borrado]
@@ -46,6 +51,8 @@ INDICE = "_sitio/actual.json"
 CACHE = "public, max-age=60"
 DATOS_ACTUAL = "https://datos.diputadodedistrito.es/web/actual/actual.json"
 FICHERO_DATOS_ACTUAL = "mapa/datos.json"
+DATOS_NO_PLAN_B = ("datos/calles",)  # T-674: Busca tu distrito (cientos de ficheros, otra bandera): no es plan B del mapa y no va al sitio
+DATOS_MINIMOS_PLAN_B = ("v2/datos/provincias.json", "v2/datos/comunidades.json", "datos/INDEX.json")  # sin ellos el mapa no arranca (explorar.js 1.15.0)
 FICHEROS_DE_P40 = frozenset({"_sitio/ficheros.sha256"})  # T-620: huella del sitio de P40 (version_sitio.LISTA); no se sube a la web
 TOPE_BORRAR_FICHEROS = 50
 TOPE_BORRAR_PCT = 10
@@ -61,10 +68,14 @@ def es_dato(ruta: str) -> bool:
     return any(ruta == a or ruta.startswith(a + "/") for a in ARBOLES_COMUNES)
 
 
+def es_no_plan_b(ruta: str) -> bool:
+    return any(ruta == a or ruta.startswith(a + "/") for a in DATOS_NO_PLAN_B)
+
+
 def clave_valida(ruta: str) -> bool:
     partes = ruta.split("/")
     return (bool(ruta) and not ruta.startswith("/") and "\\" not in ruta and ".." not in partes and "" not in partes
-            and not es_dato(ruta) and not ruta.startswith("_sitio/"))
+            and not es_no_plan_b(ruta) and not ruta.startswith("_sitio/"))
 
 
 def valida_datos_actual(url: str) -> str:
@@ -101,15 +112,24 @@ def plan(sitio: Path, datos_actual: str = "", tmp: Path | None = None) -> dict[s
             ruta = p.relative_to(sitio).as_posix()
             if ruta in FICHEROS_DE_P40:
                 continue
-            if not es_dato(ruta):
-                if not clave_valida(ruta):
-                    raise DatosWebError(f"RUTA_NO_VALIDA: {ruta!r}")
-                out[ruta] = (sha256(p.read_bytes()), p)
+            if es_no_plan_b(ruta):
+                continue
+            if not clave_valida(ruta):
+                raise DatosWebError(f"RUTA_NO_VALIDA: {ruta!r}")
+            out[ruta] = (sha256(p.read_bytes()), p)
     if tmp is not None:
         f = tmp / "datos.json"
         f.write_bytes((json.dumps({"actual": valida_datos_actual(datos_actual or DATOS_ACTUAL)}) + "\n").encode("utf-8"))
         out[FICHERO_DATOS_ACTUAL] = (sha256(f.read_bytes()), f)
     return out
+
+
+def comprobar_datos_plan_b(locales: dict) -> int:
+    """T-674: el sitio que se sube lleva lo mínimo del plan B del mapa; devuelve cuántos ficheros de datos propios incluye."""
+    faltan = [r for r in DATOS_MINIMOS_PLAN_B if r not in locales]
+    if faltan:
+        raise DatosWebError(f"DATOS_PLAN_B_INCOMPLETO: el sitio candidato no trae {', '.join(faltan)}; tras el corte el mapa no tendría datos propios a los que volver")
+    return sum(1 for r in locales if es_dato(r))
 
 
 def comprobar_borrado(previo: dict[str, str], sobran: list[str], permitir: bool) -> None:
@@ -141,13 +161,15 @@ def publicar(sitio: Path, r2, p40_run: str = "", simular: bool = False, ahora: s
 
 def _publicar(sitio, r2, p40_run, simular, ahora, permitir_borrado, datos_actual, tmp) -> dict:
     locales = plan(sitio, datos_actual, tmp)
+    n_datos = comprobar_datos_plan_b(locales)  # antes de subir nada
     nuevo = {"version_formato": 1, "publicado": ahora or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "p40_run": p40_run,
-             "ficheros": {r: h for r, (h, _) in locales.items()}}
+             "datos_propios": n_datos, "ficheros": {r: h for r, (h, _) in locales.items()}}
     previo_b = r2.leer(INDICE)
     previo = (json.loads(previo_b).get("ficheros") or {}) if previo_b else {}
     subir = [(r, h, p) for r, (h, p) in locales.items() if previo.get(r) != h]
     subir.sort(key=lambda x: (x[0].endswith(".html"), x[0]))  # páginas al final
     sobran = sorted(set(previo) - set(locales))
+    print(f"[sitio_r2] datos propios del sitio (plan B): {n_datos} ficheros incluidos")
     print(f"[sitio_r2] {len(locales)} ficheros; {len(subir)} a subir; {len(sobran)} a borrar; simular={simular}")
     comprobar_borrado(previo, sobran, permitir_borrado)
     if simular:
