@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.804
+Versión: 1.0.808
 Fecha: 2026-12-02
-Alcance: T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)
+Alcance: T-541a — Reanudar por clave y huella: diseño y librería (D-262)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t599a-inventario-fuentes-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b7513e4e6358458db38031b8420b8ca435d6076a
+Cambios/motivo: entrada docs/registro/2026-12-02_t541a-reanudacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d86f7c467782a4a25b9138174a0b5e4653aa08f8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:b7513e4e6358458db38031b8420b8ca435d6076a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.808 · [2026-12-02 — T-541a — Reanudar por clave y huella: diseño y librería (D-262)](registro/2026-12-02_t541a-reanudacion.md)
+- 1.0.807 · [2026-12-02 — T-668 — Plan: D-264 y D-265 (formación global, sin parches)](registro/2026-12-02_planificador-plan-d265.md)
+- 1.0.806 · [2026-12-02 — T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice](registro/2026-12-02_t664-cartografia-censo2011-r2.md)
+- 1.0.805 · [2026-12-02 — T-660 — Vigilancia de fuentes del INE: compara el paquete nuevo con el de R2 (T-323 + T-347, D-262)](registro/2026-12-02_t660-vigilancia-fuentes.md)
 - 1.0.804 · [2026-12-02 — T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)](registro/2026-12-02_t599a-inventario-fuentes-r2.md)
 - 1.0.803 · [2026-12-02 — T-662 (2) — Plan: D-263 (olas de la regeneración)](registro/2026-12-02_planificador-plan-d263.md)
 - 1.0.802 · [2026-12-02 — T-662 — Plan: D-262 (más frentes en paralelo)](registro/2026-12-02_planificador-plan-d262.md)

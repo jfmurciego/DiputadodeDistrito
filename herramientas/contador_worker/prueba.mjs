@@ -51,3 +51,8 @@ test("el origen de github.io (con subruta) no se acepta", async () => {
   await manejar(pedir("/v2/", "https://jfmurciego.github.io"), e, AHORA);
   assert.equal(e.llamadas.length, 0);
 });
+test("el beacon de /mapa/ cuenta", async () => {
+  const e = entorno();
+  assert.equal((await manejar(pedir("/mapa/"), e, AHORA)).status, 204);
+  assert.deepEqual(e.llamadas[1].a, ["2026-11-20", "/mapa/", TOPE_DIARIO_POR_RUTA]);
+});
