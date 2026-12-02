@@ -11,7 +11,7 @@ Cambio:
 - Copias de las versiones anteriores en `legacy/`. Documentación en `docs/MODULOS/M04_*`. Estudio en `docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/`.
 
 Pruebas:
-- `tests/test_t666b_entradas.py` (15 tests): un caso por código, el adaptador M04 y la normalización de huecos.
+- `tests/test_t666b_entradas.py` (17 tests): un caso por código, el adaptador M04 y la normalización de huecos. T-666d, por el rojo de `test_m04_default_certified_regression` (aut02 y aut07) en la CI de #1263: la composición certificada (tabla sin tipo geográfico ni columna de geometría) pasa con aviso, sin comprobar la geometría; una entrada M01 sin columna de geometría para con `ENTRADA_SIN_GEOMETRIA`. Un test para cada caso; los dos tests de regresión vuelven a pasar.
 - Además, en verde: `test_t666_formacion_global`, M02 (CRS, candidatos, contactos), topología, pre-M04, huellas, N08 y R015.
 - `validar_entradas`, además de en las 52 provincias: entradas válidas en aut01, aut02, aut07 y aut11 (Extremadura, con unidades internas). Las otras 15 comunidades y los `congreso350_*` necesitan el seccionado INE 2023 o 2024: quedan para T-666c.
 - La clave de preparación (`calcular_clave_preparacion`) y el binding pre-M04 (`m01_git_blob_sha1`…) no cambian: M01-M03 quedan como en `main`.
