@@ -1,5 +1,7 @@
-"""Version: 1.0.1; candidate durable M06 manifest, source lineage, and M08 isolation.
-Previous: legacy/tests/m06-durable-manifest_20261026/test_m06_durable_manifest_pre_source_inputs.py.
+"""Version: 1.0.2; candidate durable M06 manifest, source lineage, and M08 isolation.
+Previous: legacy/tests/test_m06_durable_manifest_v1.0.1_20261202.py.
+Changes 1.0.2 (T-634): the real checkout SHA now comes from herramientas/checkout_inmovil.py (HEAD, or the authorized
+commit under exactly one campaign-rehearsal data commit); the comparison with the authorized commit is still required.
 """
 from __future__ import annotations
 
@@ -143,7 +145,8 @@ class DurableM06ManifestTests(unittest.TestCase):
     def test_workflow_records_real_checkout_sha_and_requires_source_lineage(self):
         root = Path(__file__).resolve().parents[1]
         workflow = (root / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
-        self.assertIn('checkout_sha="$(git rev-parse HEAD)"', workflow)
+        orden = 'checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"'
+        self.assertEqual(workflow.count(orden), 2)
         self.assertIn('--checkout-sha "$checkout_sha"', workflow)
         self.assertIn("--source-commit '$checkout_sha'", workflow)  # T-360: dentro de la orden re-derivada
         self.assertNotIn('--checkout-sha "$GITHUB_SHA"', workflow)
