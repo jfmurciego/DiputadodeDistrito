@@ -4,7 +4,8 @@ Datos sintéticos.
 
 - Modelo 2.0: la ciudad entre dos pueblos que con un mixto da certificado «reparto global» tiene plan válido con dos
   (contrato con max_mixed_districts_per_split_municipality = 2); el segundo trozo se llama «:R2».
-- Escalera (formar(..., escalera=True)): ① enclave bajo el suelo; ② indivisible sobre el techo; ③ y ④ encadenados
+- Escalera (formar(..., escalera=True)): ① enclave bajo el suelo (local, o conjunto por el núcleo de asunciones de
+  CP-SAT ante un «reparto global», T-666d); ② indivisible sobre el techo; ③ y ④ encadenados
   (partir un indivisible y darle un segundo mixto). Cada uso queda en el informe con el certificado que lo justifica;
   el plan se valida con el núcleo más esas relajaciones, y solo esas. Sin escalera, el certificado de siempre.
 - Adaptador M04 (opción A): un plan con peldaños no es la salida de M04; se guarda aparte y M04 para con el
@@ -107,6 +108,32 @@ class Escalera(unittest.TestCase):
         self.assertEqual(F.validar(res, secs, aristas, cfg), [])
         res.informe.pop("escalera")  # sin la relajación registrada, el núcleo lo da por inválido
         self.assertTrue(any(v.startswith("R-POB-SUELO") for v in F.validar(res, secs, aristas, cfg)))
+
+    def test_peldano_1_enclave_conjunto_por_nucleo(self):
+        # T-666d (caso Murcia: Águilas y Puerto Lumbreras solo lindan con Lorca). A(30) y P(28) solo lindan con
+        # L(60); L–B₁–…–B₅ (102-103), K=7: {A,L} y {P,L} llegan al suelo sin pasar del techo (el paso 0 no ve
+        # enclave), pero {A,L,P} (118) pasa del techo → «reparto global». El núcleo de asunciones da {A, P}; ① en
+        # el más poblado (A) → {A} {L,P} {B₁}…{B₅}. Antes de T-666d, escalera agotada.
+        pobs = {"28001": 30, "28002": 60, "28003": 28, "28004": 102, "28005": 102, "28006": 102, "28007": 103,
+                "28008": 103}
+        secs = [F.Seccion(f"{m}00001", p, "28", m) for m, p in pobs.items()]
+        aristas = [("2800100001", "2800200001", 1.0), ("2800300001", "2800200001", 1.0),
+                   ("2800200001", "2800400001", 1.0)] + [(f"2800{i}00001", f"2800{i + 1}00001", 1.0)
+                                                         for i in range(4, 8)]
+        cfg = _cfg(7)
+        sin = _formar(cfg, secs, aristas)
+        self.assertEqual((sin.estado, sin.certificado["clase"]), ("CERTIFICADO", "global"))
+        res = _formar(cfg, secs, aristas, escalera=True)
+        self.assertEqual(res.estado, "PLAN", res.motivo)
+        self.assertEqual(self._peldanos(res), [(1, "28001")])
+        paso = res.informe["escalera"][0]
+        self.assertEqual(paso["nucleo_suelo"], ["28001", "28003"])
+        self.assertEqual(paso["certificado_previo"]["clase"], "global")
+        self.assertEqual(F.validar(res, secs, aristas, cfg), [])
+        self.assertEqual({res.plan["2800200001"]}, {res.plan["2800300001"]})
+        self.assertNotEqual(res.plan["2800100001"], res.plan["2800200001"])
+        otra = _formar(cfg, secs, aristas, escalera=True)  # determinista
+        self.assertEqual((otra.plan, otra.informe["escalera"]), (res.plan, res.informe["escalera"]))
 
     def test_peldano_2_indivisible_sobre_techo(self):
         # Y(90)–X(120)–Z(90), K=3, límite atómico 1,75: X indivisible sobre el techo (115) → ② en X
