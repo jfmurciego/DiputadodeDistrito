@@ -22,7 +22,7 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
 | 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la segunda espera una ejecución del Operador |
-| 13 | Autonómicas (19) | ⚪ | Sin revisar en estas dos semanas |
+| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; faltan Ceuta, Melilla y comprobar Castilla-La Mancha y Extremadura |
 | 14 | Licencia del proyecto | 🟢 | PolyForm Strict 1.0.0 en `LICENSE` |
 | 15 | Plan de mejora de la investigación del 28-11 | 🟡 | 18 de 44 acciones hechas; el resto, por ventanas |
 
@@ -88,9 +88,9 @@ Fecha: 2026-12-01 · Sustituye al tablero anterior, del 28-11 (copia en `legacy/
 - **Acciones.** Después de la regeneración, porque los distritos cambian.
 - **Verde cuando.** Todos los distritos publicados con nombre e imagen.
 
-### 13. Autonómicas (19) · ⚪
-- **Estado.** Sin revisar en estas dos semanas; lo último registrado es del 23-11 (Castilla-La Mancha cambió de portal y su fichero de 2023 desapareció).
-- **Acciones.** Revisarlo contra `main` y la web antes de darle color.
+### 13. Autonómicas (19) · 🟡
+- **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
+- **Acciones.** aut03 Asturias sigue 🟡: MANIFEST de comunidad generado; no cuadra (defecto 1,3 % > tope 0,5 %, SADEI solo municipio). Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
 - **Estado.** PolyForm Strict 1.0.0 en `LICENSE`.
