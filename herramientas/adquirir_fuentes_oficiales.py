@@ -3,16 +3,20 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.4.3
-NOMBRE DE VERSIÓN: Evidencia poblacional antes del filtro (id canónico, T-307)
-FECHA: 2026-11-14
+VERSIÓN: 1.5.0
+NOMBRE DE VERSIÓN: Espejo de las respuestas OGC del INE con huella (T-683)
+FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
+CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) tienen un espejo en
+  un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
+  luego el OGC del INE (huella del índice verificada si existe; distinta = para). Una URL que no está en el índice, o una pieza con sha256 null (pendiente de subir), va al
+  INE como antes. El log dice `desde espejo: <tag>/<asset>`. El espejo se genera con `herramientas/espejo_ine_ogc.py` (bajar, indexar, subir). Sin otro cambio.
 CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incluso si la adquisición queda bloqueada.
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.2.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.3_20261202.py
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import yaml
@@ -76,6 +81,65 @@ def live_fetch(url: str, retries: int = 4, timeout: int = 120) -> bytes:
             if attempt + 1 < retries:
                 time.sleep(2**attempt)
     raise RuntimeError(f"No se pudo descargar la fuente oficial: {last}")
+
+
+INDICE_ESPEJO = PROJECT_ROOT / "orchestracion" / "espejo_ine_ogc_secciones.json"
+
+
+def cargar_indice_espejo(ruta: Path | None = None) -> dict:
+    """Índice del espejo: {url_ogc: {asset, sha256, bytes, ...}} más `repositorio` y `release_tag`. Sin fichero, vacío (todo va al INE)."""
+    ruta = ruta or INDICE_ESPEJO
+    if not ruta.is_file():
+        return {"repositorio": "", "release_tag": "", "piezas": {}}
+    doc = json.loads(ruta.read_text(encoding="utf-8"))
+    return {
+        "repositorio": doc.get("repositorio", ""),
+        "release_tag": doc.get("release_tag", ""),
+        "piezas": {pieza["url"]: pieza for pieza in doc.get("piezas", [])},
+    }
+
+
+def _descargar_asset(url: str, retries: int = 3, timeout: int = 120, sleep: Callable[[float], None] = time.sleep) -> bytes | None:
+    """Bytes de un asset de release público, o None si no existe (404). Otro fallo se reintenta y, agotado, relanza."""
+    for attempt in range(retries):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "DiputadoDeDistrito/2.1 (+espejo)"}), timeout=timeout) as response:
+                return response.read()
+        except HTTPError as exc:
+            if exc.code == 404:
+                return None
+            if attempt + 1 >= retries:
+                raise
+        except Exception:  # noqa: BLE001 - red caída o cortada: se reintenta
+            if attempt + 1 >= retries:
+                raise
+        sleep(2 ** attempt)
+    return None
+
+
+def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str = "", descargar: Callable[[str], bytes | None] | None = None) -> bytes:
+    """T-683 (ii): espejo (release del repositorio) → OGC del INE, verificando SIEMPRE el sha256 del índice. Distinto, venga de donde venga = para."""
+    indice = indice if indice is not None else cargar_indice_espejo()
+    ficha = indice["piezas"].get(url)
+    esperado = (ficha or {}).get("sha256") or ""
+    if ficha and esperado:
+        base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{indice['release_tag']}"
+        try:
+            datos = (descargar or _descargar_asset)(f"{base}/{ficha['asset']}")
+        except Exception as exc:  # noqa: BLE001 - sin red al espejo: se intenta el OGC
+            print(f"::warning::espejo OGC inaccesible ({ficha['asset']}): {exc}; se usa el OGC del INE")
+            datos = None
+        if datos is not None:
+            real = sha256_bytes(datos)
+            if real != esperado:
+                raise RuntimeError(f"ESPEJO_HUELLA_DISTINTA {ficha['asset']}: espejo {real} != índice {esperado}")
+            print(f"desde espejo: {indice['release_tag']}/{ficha['asset']}")
+            return datos
+        print(f"::warning::espejo OGC sin la pieza {ficha['asset']}; se usa el OGC del INE")
+    datos = live_fetch(url)
+    if esperado and sha256_bytes(datos) != esperado:
+        raise RuntimeError(f"OGC_HUELLA_DISTINTA {(ficha or {}).get('asset', url)}: INE {sha256_bytes(datos)} != índice {esperado}")
+    return datos
 
 
 def _territory(declaration: dict) -> tuple[str, str, int, int, int, list[dict]]:
@@ -1500,7 +1564,7 @@ def acquire(*, catalog: dict, declaration: dict, evidence_dir: Path, environment
     mode = _select_mode(declaration, environment, acquisition_mode)
     if mode == "simulated" and fetcher is None:
         raise ValueError("La simulación exige un fetcher inyectado por pruebas")
-    fetch = fetcher or live_fetch
+    fetch = fetcher or fetch_con_espejo
     required = _required_sources(catalog, declaration)
     header = {
         "territory_id": territory_id,
