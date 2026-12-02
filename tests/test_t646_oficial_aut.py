@@ -1,6 +1,7 @@
 """T-646/T-649 (D-257, D-259): cada entrada AUT del INDEX de la doble vuelta lleva `procedencia` del MANIFEST de la comunidad; sin ella, la publicación falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.0.0_20261202.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.1.0_20261202.py
+CAMBIOS: 1.2.0 (T-651): aut09 (Cataluña) pasa a `oficial` en la tabla (CSV de resultados definitivos de la Generalitat; test_t651_cataluna_oficial).
 CAMBIOS: 1.1.0 (T-649): de `oficial` bool a `procedencia` ∈ {oficial, secundaria, archivo}; un MANIFEST sin el campo, con otro valor o ausente PARA (PROCEDENCIA_AUSENTE).
 Montaje de test_t427 (R2 simulado). Esperados literales; los MANIFEST reales, contra la tabla de la PR (evidencia: fuentes.observatorio, rol secundaria, URL del MANIFEST).
 """
@@ -18,7 +19,7 @@ import publicar_doble_vuelta as pdv  # noqa: E402
 from test_t419_publicar_doble_vuelta import Montaje, zips_buenos  # noqa: E402
 from test_t427_publicar_aut import con_aut  # noqa: E402
 
-TABLA = {"aut08": "archivo", "aut03": "oficial", "aut14": "oficial", **{f"aut{n:02d}": "secundaria" for n in (1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16, 17)}}
+TABLA = {"aut08": "archivo", "aut03": "oficial", "aut09": "oficial", "aut14": "oficial", **{f"aut{n:02d}": "secundaria" for n in (1, 2, 4, 5, 6, 7, 10, 12, 13, 15, 16, 17)}}
 
 
 def publicar(procedencia):

@@ -1,0 +1,18 @@
+## 2026-12-02 — T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)
+
+**Qué pasa hoy.** aut09 (Cataluña) y aut06 (Cantabria) salían del Observatorio (`secundaria`); sus declaraciones fijan un espejo verificado. Con la red ya abierta a `www.gencat.cat` se puede comparar con el original (el propietario pidió seguir con las dos; Galicia va en #1228).
+
+**Resultado por comunidad.**
+- **Cataluña → `oficial`.** El original lo publica la Generalitat como «Resultados definitivos» (ruta del `getConfig.json` de su página de descargas): `https://www.gencat.cat/eleccions/resultatsparlament2024/descarregues/epc_2024.csv`, 2 560 757 bytes, sha256 `511ed5cf4f7afa31063355614a7982e95943fe8fe67f707a3b4dbb810357a96a`. El espejo declarado (raw.githubusercontent.com, fijado a commit) y el `expected_sha256` de la declaración tienen la misma huella (comparado también con `cmp`: idénticos byte a byte). Cumple D-259.
+- **Cantabria → sigue `secundaria` (PARADA).** El espejo declarado, `https://pub-36ce9aa148a348ae8d9b6686b7edf0c4.r2.dev/eleccionesdb-etl/data-raw/hechos/06-cantabria/gipeyop/Cantabria2023_mesas.xlsx`, responde **404** hoy (reintentado tras 30 s; el mismo host sirve el espejo de Asturias con 200), y `https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=390459` (referencia oficial) corta la conexión («Connection reset by peer»). Sin el fichero no hay huella del espejo que comparar ni votos que regenerar; la declaración tampoco trae `expected_sha256`. Hace falta que alguien restituya el fichero en esa ruta (o declare la nueva) y publique la huella del original.
+
+**Cambio (Cataluña).**
+- `herramientas/reagregacion_autonomicas_gencat.py` 1.0.0 (fichero nuevo): baja el original y el espejo, exige las dos huellas iguales y a `expected_sha256` (si no, `HUELLA_ORIGINAL_DISTINTA`), comprueba los controles oficiales de la declaración (votantes 3 183 137, 3 120 503 votos a candidaturas, 8 940 mesas, 5 117 secciones, 4 filas CERA con 20 490 votos y los 18 totales por candidatura) y reagrega como `reagregacion_autonomicas.py --mapa-vigente`. Siglas de T-421 intactas: «CAT-JUNTS+» → «JUNTS+» y «F.N.C» → «F.N.C.» (declarado en el MANIFEST, `fuentes.siglas`).
+- `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json`: `procedencia: "oficial"`, `fuentes.oficial` y `fuentes.espejo` con las huellas, `cuadre.oficial` con el total oficial (3 120 503 con CERA − 20 490 = 3 100 013). `aut09_partidos.csv` idéntico al anterior; `aut09.csv` cambia en 2 celdas de `votantes` (distritos 122 y 131: ±1, el fichero oficial difiere en un votante del Observatorio); los votos no cambian.
+- Tabla de T-649: fila aut09 → `oficial` con esta evidencia.
+
+**Criterios D-216.** Hoy: aut09 sale de fuente secundaria. Por qué: la fuente declarada estaba verificada, pero no se había comprobado contra el original. Qué recibe el visor: sin aviso de fuente secundaria en Cataluña cuando P40 publique. Si no se hace: el aviso suave sigue. Aceptación: (1) cuadre con el total oficial: defecto 0,0 ≤ TOPE_D17 0,005, pérdida 0, diferencia máxima por partido 0; (2) `procedencia: "oficial"` con evidencia en la tabla de T-649; (3) `tests/test_t651_cataluna_oficial.py`.
+
+**Pruebas.** `test_t651_cataluna_oficial` 1.0.0 (nuevo), `test_t646_oficial_aut` 1.2.0 (aut09 `oficial`).
+
+**Riesgos.** Sin 00 ni publicación. Este PR parte de `main` sin #1228 (Galicia): al fusionar el segundo, `tests/test_t646_oficial_aut.py` (cabecera y TABLA) y la tabla de T-649 chocan en líneas contiguas; se resuelve fusionando `main` y dejando aut09 y aut12 como `oficial`. Regenerar el MANIFEST con `reagregacion_autonomicas.py` volvería a escribir `secundaria`.
