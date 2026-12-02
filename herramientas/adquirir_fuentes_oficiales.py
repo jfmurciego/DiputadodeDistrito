@@ -8,7 +8,7 @@ NOMBRE DE VERSIÓN: Reintentos con espera creciente ante cortes del INE (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
-CAMBIOS 1.4.4 (T-683): `live_fetch` reintenta hasta 6 veces con espera creciente (5, 10, 20, 40, 60 s; antes 4 intentos con 1, 2, 4 s) y recibe `sleep` para las pruebas. El geoserver del INE
+CAMBIOS 1.4.4 (T-683): `live_fetch` reintenta hasta 6 veces con espera creciente (5, 10, 20, 40, 60 s; antes 4 intentos con 1, 2, 4 s) y solo ante conexión cortada, timeout, red o HTTP 5xx (un 4xx falla al momento); tope de 300 s de reintentos por pieza (peor caso ≈ 300 s + un intento de 120 s); recibe `sleep`, `reloj` y `presupuesto` para las pruebas. El geoserver del INE
   cierra la conexión desde los runners (nac22, run 46885089168: «Remote end closed connection without response» en secciones_censales). Sin otro cambio: mismas URL, mismos bytes, misma huella.
 CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incluso si la adquisición queda bloqueada.
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
@@ -26,10 +26,12 @@ import json
 import tempfile
 import time
 import zipfile
+from http.client import HTTPException
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import yaml
@@ -67,10 +69,20 @@ def sha256_bytes(data: bytes) -> str:
 
 
 ESPERAS_REINTENTO = (5, 10, 20, 40, 60)  # T-683: segundos entre intentos; el geoserver del INE corta la conexión a ráfagas
+PRESUPUESTO_PIEZA_S = 300  # T-683: tope de tiempo de reintentos por pieza (no se espera si ya se gastó); peor caso ≈ 300 s + un intento de `timeout`
 
 
-def live_fetch(url: str, retries: int = 6, timeout: int = 120, sleep: Callable[[float], None] = time.sleep) -> bytes:
+def _es_transitorio(exc: BaseException) -> bool:
+    """Conexión cortada, timeout, red (URLError, OSError, RemoteDisconnected, lectura incompleta) o HTTP 5xx. Un 4xx no se reintenta."""
+    if isinstance(exc, HTTPError):
+        return exc.code >= 500
+    return isinstance(exc, (URLError, OSError, HTTPException))
+
+
+def live_fetch(url: str, retries: int = 6, timeout: int = 120, sleep: Callable[[float], None] = time.sleep,
+               reloj: Callable[[], float] = time.monotonic, presupuesto: float = PRESUPUESTO_PIEZA_S) -> bytes:
     last = None
+    inicio = reloj()
     for attempt in range(retries):
         try:
             request = Request(url, headers={"User-Agent": "DiputadoDeDistrito/2.1 (+GitHub Actions; fuente oficial)"})
@@ -78,8 +90,13 @@ def live_fetch(url: str, retries: int = 6, timeout: int = 120, sleep: Callable[[
                 return response.read()
         except Exception as exc:  # pragma: no cover - depende de red real
             last = exc
-            if attempt + 1 < retries:
-                sleep(ESPERAS_REINTENTO[min(attempt, len(ESPERAS_REINTENTO) - 1)])
+            if not _es_transitorio(exc):
+                break
+            espera = ESPERAS_REINTENTO[min(attempt, len(ESPERAS_REINTENTO) - 1)]
+            if attempt + 1 < retries and reloj() - inicio + espera <= presupuesto:
+                sleep(espera)
+            else:
+                break
     raise RuntimeError(f"No se pudo descargar la fuente oficial: {last}")
 
 
