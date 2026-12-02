@@ -3,11 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: contrato del contador de visitas sin datos personales (T-294, opción A)
-VERSIÓN: 1.0.1
-FECHA: 2026-11-14
+VERSIÓN: 1.0.2
+FECHA: 2026-12-02
 ESTADO: candidato
-ANTERIOR: legacy/tests/test_contador_worker_v1.0.0_20261114.py
-CAMBIOS: el beacon normaliza `index.html` de la ruta (T-294, parte 2).
+ANTERIOR: legacy/tests/test_contador_worker_v1.0.1_20261114.py
+CAMBIOS: 1.0.2 (T-661) la ruta /mapa/ del beacon de V4 está en la lista blanca; 1.0.1: el beacon normaliza `index.html` de la ruta (T-294, parte 2).
 FUNCIÓN: el Worker solo guarda (día, ruta, n); sin logs, cookies ni almacenamiento; los visores solo envían location.pathname.
 """
 from __future__ import annotations
@@ -47,10 +47,17 @@ class ContadorWorker(unittest.TestCase):
         r = subprocess.run(["node", "--test", "prueba.mjs"], cwd=W, capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_ruta_del_beacon_del_mapa_esta_en_la_lista_blanca(self):
+        # El mapa V4 envía location.pathname = "/mapa/": debe estar en RUTAS o el Worker la descarta.
+        js = (W / "worker.js").read_text(encoding="utf-8")
+        rutas = re.search(r"export const RUTAS = \[(.*?)\];", js).group(1)
+        self.assertIn('"/mapa/"', rutas)
+        self.assertIn("sendBeacon", (ROOT / "visor/v4/mapa/index.html").read_text(encoding="utf-8"))
+
     def test_visores_solo_envian_la_ruta(self):
         # Cada <script> en línea que mencione el contador debe ser exactamente un sendBeacon de location.pathname.
         patron = re.compile(r'^navigator\.sendBeacon&&navigator\.sendBeacon\("https://contador\.diputadodedistrito\.es/v",location\.pathname\.replace\(/index\\\.html\$/,""\)\)$')
-        for rel in ("visor/index.html", "visor/v2/index.html", "visor/v3/index.html"):
+        for rel in ("visor/index.html", "visor/v2/index.html", "visor/v3/index.html", "visor/v4/mapa/index.html"):
             html = (ROOT / rel).read_text(encoding="utf-8")
             for cuerpo in re.findall(r"(?s)<script>(.*?)</script>", html):
                 if "contador." in cuerpo:
