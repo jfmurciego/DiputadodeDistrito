@@ -5,10 +5,16 @@ Fecha: 2026-12-02. Base: la PR-1 (#1245). No se ha lanzado ningún workflow. Med
 
 ## Qué hace
 - `paquetes/deslinde/src/deslinde/componentes.py`:
-  - componentes físicos (grafo terrestre más enlaces declarados) por provincia o partición;
+  - componentes físicos (grafo terrestre más enlaces declarados) dentro de cada provincia o partición, aunque no esté
+    partida: M04 clasifica cada componente por separado (T-666d, revisión de #1263);
   - distritos posibles de cada componente, de ⌈P/techo⌉ a ⌊P/suelo⌋;
   - reparto exacto de K entre los distritos permitidos: primero la menor desviación máxima, después la menor suma de
-    desviaciones y, como desempate, Hamilton. El reparto declarado (P09) se comprueba y se respeta.
+    desviaciones y, como desempate, Hamilton. Se calcula con programación dinámica exacta sobre la suma, no con
+    CP-SAT: es una suma de enteros con pocos valores por componente.
+  - el reparto declarado (P09, o el K de cada provincia o partición del contrato) se respeta si suma K y si el K de
+    cada partición se alcanza sumando los distritos permitidos de sus componentes. Los permitidos son el intervalo; si
+    está vacío, el valor de su clase. Una exención de suelo declarada quita el límite superior y una de techo admite 1.
+    Si no se cumple, **falla cerrado** con `COMPONENTES_DECLARADO_SUMA_K` o `COMPONENTES_DECLARADO_FUERA` (T-666d).
 - Si el intervalo está vacío, cada clase trae su certificado aritmético:
 
   | clase | condición | distritos | exención |
@@ -45,7 +51,7 @@ El planificador (02-12) fija ① para Lanzarote y La Graciosa, con certificado: 
 | parche | clase T-667 | parte que lo cubre | test o medición | estado |
 |---|---|---|---|---|
 | P08 techo 1,40 Las Palmas | c | formación global con islas | medición de arriba: con 1,15, PLAN con los dos repartos | retirable (T-666c) |
-| P09 reparto fijo por isla | b | `componentes.repartir` (comprueba lo declarado) | `test_declarado_se_comprueba`; Baleares coincide; Las Palmas no (7/1/2 frente a 8/1/1) | se respeta; Las Palmas pasa a 7/1/2 en T-666c |
+| P09 reparto fijo por isla | b | `componentes.comprobar_declarado` (falla cerrado si no cabe) | `test_declarado_*`, `RutaM04`; Baleares coincide; Las Palmas no (7/1/2 frente a 8/1/1) | se respeta; Las Palmas pasa a 7/1/2 en T-666c |
 | P10 aristas marítimas | b | `componentes_fisicos` (enlaces declarados) | `test_islas_y_enlace_declarado`; nac07 y nac35: ninguna partición no conexa | se queda |
 | P11 isla bajo el suelo → 1 distrito exento | b | clase «isla menor que un distrito» | `test_isla_menor`, `test_isla_pequena_sin_exencion_da_certificado_de_su_clase` | probada |
 | P12 Menorca (aut04) | b | ídem | no medido: aut04 usa el seccionado INE 2023 (ver PR-1) | pendiente de medir |
@@ -65,7 +71,9 @@ y optimización, Madrid y Málaga incluidas (`huellas_rama_pr2.csv`). En las pro
 no cambia (sin exenciones por partición, el modelo es el mismo).
 
 ## Tests
-- `tests/test_t666b_componentes.py`: clases, reparto exacto, reparto declarado, K imposible, componentes con enlace
-  declarado, archipiélago sintético con plan válido, isla pequeña sin exención (certificado), isla indivisible sobre el
+- `tests/test_t666b_componentes.py` (22 tests): clases, bordes P = suelo y P = techo, reparto exacto, reparto declarado
+  (dentro se respeta; fuera del intervalo o sin sumar K falla cerrado; por partición con varios componentes y con
+  exenciones), K imposible, componentes con enlace declarado, ruta real de M04 sobre una provincia con isla sin
+  partición previa (componentes aparte, y lo declarado que no cabe falla cerrado), archipiélago sintético con plan válido, isla pequeña sin exención (certificado), isla indivisible sobre el
   techo con y sin exención, y exención de techo con más de un distrito (falla cerrado).
 - `tests/test_t666_formacion_global.py` 1.1.0: las islas ya no fallan cerrado; sus exenciones llegan a las reglas.
