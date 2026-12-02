@@ -798,22 +798,21 @@ territories:
         run_id: 43759317191
         stage: M08
       preparation_evidence:
-        run_id: 43754629627
-        artifact_name: ddd-source-package-nac02-2025-43754629627
-        artifact_sha256: 28b6c2d003ca64ee8bc0f3557110a3c6446c068b7fbfe5c9c5e6dce9d67e69f3
-        package_sha256: f1bd7472c2bffe08e0d345480dcb7d136aba6bab2c72ab8e879ce4c06b128d83
-        receipt_path: territorios/nac02/evidencia/fuentes_territoriales/2025/0abc7370b821ed38e11cf7c26c8f425aedf1e4c625a00cbf4c50ba2f41f54b42/43754629627/receipt.json
-        territorial_identity_sha256: 0abc7370b821ed38e11cf7c26c8f425aedf1e4c625a00cbf4c50ba2f41f54b42
-        compatibility_report_sha256: 8567df1a0996034f1f440f915ce49af42bba4583b6db52cc64951adcb0fb6f48
-        compatibility_identity_sha256: 8157575afb8fc6ad59cbf79415a0f50205181c5768d71d233830c9037a6abb99
+        run_id: 46871682876
+        artifact_name: ddd-source-package-nac02-2025-46871682876
+        artifact_sha256: 99abb88bceb423331ea1f3ff4d98f83edd442a2149d2bc14bea7d66a0d9777f5
+        package_sha256: c2297e59338106cd94d5d5e18dfb61f570eb83fd1974c0fb518fabb510350ef5
+        receipt_path: territorios/nac02/evidencia/fuentes_territoriales/2025/ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2/46871682876/receipt.json
+        territorial_identity_sha256: ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2
+        compatibility_report_sha256: df063f168257b27daeed4733e542d0a16b7df465467c946385f236e4949d5ef3
+        compatibility_identity_sha256: 53e194efe7885f343997c6dd0b02a1f4dd5141a861f5c8d59e13dbe404005f5c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 2db7445e9d266c37b20d8ee122454bb13e2c75bf
+        population_year: 2025
+        section_year: 2025
+        source_commit: 08aa908e20230ef93ef014ff269e1ae2f68b0756
       evidence:
         territorial_product: territorios/nac02/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac02/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac03
   name: Congreso Alicante
   editions:
