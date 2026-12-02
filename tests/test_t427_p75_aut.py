@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 de los aut (T-427): autonómica vigente sobre el mapa del run M08 vigente, con R2 simulado y repositorio sintético
-VERSIÓN: 1.0.0 · FECHA: 2026-11-20 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.0.1 (T-676): `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023): aut18 casa; aut19 está en CUADRE_NO_OK (0,72 % > D-17) y los dos siguen en `NO_APLICA` de P75 hasta decidir aut19.
+ANTERIOR: legacy/tests/test_t427_p75_aut_v1.0.0_20261120.py
 FUNCIÓN: valores a mano: un aut OK con tabla y alias de SU comunidad; ningún aut en silencio (NO_APLICA con motivo, SIN_VOTOS_AUTONOMICOS,
   VOTOS_DE_OTRO_MAPA, DISTRITOS_NO_CASAN); nac y aut no se mezclan; los datos reales del repo cubren los 13 aut con votos y su MANIFEST casa
   con la composición del run vigente; las descripciones del botón de P70.
@@ -172,12 +173,15 @@ class DatosReales(unittest.TestCase):
 
     def test_trece_aut_con_votos_del_mapa_vigente(self):
         con = sorted(p.name for p in (ROOT / p75.VOTOS_AUT).iterdir() if p.is_dir())
-        self.assertEqual(con, sorted(["aut01", "aut02", "aut04", "aut05", "aut06", "aut07", "aut09", "aut10", "aut12", "aut13", "aut15", "aut16", "aut17"]
-                         + [t for t in ("aut03", "aut08", "aut14") if t in con]))  # T-426 añade aut03, aut08 y aut14
+        self.assertEqual(con, sorted(["aut01", "aut02", "aut04", "aut05", "aut06", "aut07", "aut09", "aut10", "aut12", "aut13", "aut15", "aut16", "aut17", "aut18", "aut19"]
+                         + [t for t in ("aut03", "aut08", "aut14") if t in con]))  # T-426 añade aut03, aut08 y aut14; T-676, aut18 y aut19
         vig = dict(p75.territorios_aut(ROOT))
         for t in con:
             ele = p75.eleccion_vigente_aut(ROOT, t)
             csvp, man, estado = p75.votos_aut(ROOT, t, vig[t], ele)
+            if t == "aut19":  # T-676: el total oficial trae 211 votos sin mesa (0,719 % > D-17); a decidir por el propietario
+                self.assertEqual(estado, "CUADRE_NO_OK", t)
+                continue
             self.assertEqual(estado, "", t)
             self.assertEqual(man["territorio"], t)
             self.assertTrue(man["cuadre"].get("ok") or man["cuadre"].get("exacto"), t)  # reagregación u T-426
@@ -192,6 +196,8 @@ class DatosReales(unittest.TestCase):
 
     def test_no_aplica_no_tiene_votos(self):
         for t in p75.NO_APLICA:
+            if t in ("aut18", "aut19"):  # T-676: ya tienen votos oficiales; siguen NO_APLICA hasta decidir aut19 (CUADRE_NO_OK)
+                continue
             self.assertFalse((ROOT / p75.VOTOS_AUT / t).exists(), t)
 
 

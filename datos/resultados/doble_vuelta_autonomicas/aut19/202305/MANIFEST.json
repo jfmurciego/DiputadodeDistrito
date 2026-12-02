@@ -1,0 +1,45 @@
+{
+ "aproximado_en_distrito": false,
+ "composicion_ruta": "datos/composicion/runs/aut19_43755885850.csv",
+ "composicion_sha256": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560",
+ "cuadre": {
+  "defecto_frente_total": 0.007187,
+  "dentro_tope_d17": false,
+  "dif_max_partido": 75,
+  "distritos": 25,
+  "fuera_de_distritos": {
+   "votos_no_desglosados_por_mesa": 211
+  },
+  "motivo": "el total oficial de la comunidad trae votos que el fichero por mesa no desglosa; superan el tope D-17 de votos fuera de distritos",
+  "ok": false,
+  "tope_d17": 0.005,
+  "total_oficial": 29359,
+  "votos_entrada": 29148,
+  "votos_salida": 29148
+ },
+ "eleccion": "202305",
+ "entrada_sha256": "8533908bb0c7bc860f6a4105b4a6bed9e21b32439663f3564e37ed174f9e77d8",
+ "fuentes": {
+  "composicion": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560",
+  "fuente": {
+   "asset_id": 822311342,
+   "organismo": "Ministerio del Interior (Infoelectoral)",
+   "proceso": "04 Municipales 2023-05 (fichero por mesa)",
+   "recortes": {
+    "03042305_18_19.DAT": "0ed5267b31bd33de32beeddf97179231367fba3632f8d4d337c150b43c55e18e",
+    "07042305_18_19.DAT": "3a30787e0dd4e97c96835f84adcd1eea277eacb0ac1f8b03836ab342d8129b08",
+    "08042305_18_19.DAT": "afb70cb77b895d4a552776c43bb6d8533c13ef98e63512f90ccf1bc6dd28b8c7",
+    "09042305_18_19.DAT": "ad9c9b51151edacde82f7a703fda0037efe6d24ff3960fe843e1c5efdb8554d4",
+    "10042305_18_19.DAT": "e0d4f4310aac746c51762cc7233a5b6607b6d2777c04b2bda9cf92e3736a94d8"
+   },
+   "release": "fuente-infoelectoral-municipales-202305",
+   "zip_bytes": 8503878,
+   "zip_sha256": "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
+  }
+ },
+ "nivel": "seccion",
+ "procedencia": "oficial",
+ "run_m08": "43755885850",
+ "schema": "ddd.doble-vuelta-votos-aut/1.0",
+ "territorio": "aut19"
+}
