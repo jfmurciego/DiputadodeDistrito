@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.11.0
+# VERSIÓN: 1.11.1
+# ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
+# CAMBIOS 1.11.1: T-695: la comprobación de M08 vivo (`vivo()`) y la espera de `github-pages-<intento>` piden el artefacto por nombre (`artifacts?name=`) y no las 100 primeras del run; con más de 100 artefactos daban «caducado»/«no visible» falsos. Sin otros cambios.
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
 # ANTERIOR (1.10.0): legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
 # CAMBIOS 1.10.0: T-598a (D-233, D-242): sin subir artefactos de Actions: la evidencia de la publicación (`.ddd-publication`) se guarda en R2. La descarga del sitio de Pages en `subir_r2` no cambia. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
@@ -176,7 +178,7 @@ jobs:
               echo "|---|---|---|---|"
               jq -r '.territorios[] | "| \(.territory_id) | \(.run_00) | \(.publish_run_id) | \([.descartadas[] | "\(.run): \(.motivo)"] | if length == 0 then "—" else join("; ") end) |"' <<<"$out"
             } >> "$GITHUB_STEP_SUMMARY"
-            vivo() { gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?per_page=100" \
+            vivo() { gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?name=$2&per_page=100" \
               --jq "[.artifacts[] | select(.expired == false and .name == \"$2\")] | length" 2>/dev/null || echo 0; }
             while IFS=$'\t' read -r pub m08; do
               [[ "$(vivo "$pub" "$m08")" != 0 ]] || echo "::warning::M08_ARTEFACTO_CADUCADO=$m08 (run $pub): el publicador lo recupera de R2 o falla cerrado"
@@ -900,7 +902,7 @@ jobs:
           for espera in 0 3 6 12 24 45; do
             sleep $(( espera * ${DDD_REINTENTO_BASE:-1} ))
             n=0
-            n="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" 2>/dev/null \
+            n="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$nombre&per_page=100" 2>/dev/null \
               | jq --arg nombre "$nombre" '[.artifacts[] | select(.name == $nombre and .expired == false)] | length' 2>/dev/null)" || n=0
             if [[ "$n" =~ ^[0-9]+$ ]] && (( n > 0 )); then visible=true; break; fi
             echo "El artefacto $nombre aún no es visible (espera $espera s)."
