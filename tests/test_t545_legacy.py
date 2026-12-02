@@ -1,6 +1,6 @@
 """T-545: gobernanza ligera de legacy/. La regla no cuesta árbol por semana y ninguna cita viva apunta a un hueco."""
+import os
 import re
-import subprocess
 import unittest
 from pathlib import Path
 
@@ -47,8 +47,16 @@ ROTAS_PREVIAS = {
 }
 
 
-def _ls(*args):
-    return [x for x in subprocess.check_output(["git", "ls-files", "-z", *args], cwd=ROOT, text=True).split("\0") if x]
+def _ls(*prefijos):
+    """Ficheros del árbol por el sistema de ficheros (el contenedor de la suite no tiene .git utilizable)."""
+    salida = []
+    for dirpath, dirnames, nombres in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", "node_modules")]
+        for n in nombres:
+            rel = (Path(dirpath) / n).relative_to(ROOT).as_posix()
+            if not prefijos or rel.startswith(tuple(p if p.endswith("/") else p + "/" for p in prefijos)):
+                salida.append(rel)
+    return salida
 
 
 class LegacyLigero(unittest.TestCase):
