@@ -3,9 +3,10 @@
 """Votos por distrito de una autonómica vigente para la doble vuelta (P75), desde los adaptadores de T-426.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-20 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-645): `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.0.0_20261202.py
 MOTIVO: T-426/T-427 (D-183). aut03 (Asturias) solo publica por municipio; aut14 (Murcia), por sección.
 QUÉ HACE: lleva `secciones.csv` (section_id, party, votes; Murcia, nivel sección) o `municipios.csv` (municipio, partido, votos;
   Asturias, nivel municipio) al formato de T-427: `<aut>_partidos.csv` (distrito, partido, votos; distrito = el de la composición
@@ -98,16 +99,45 @@ def construir(aut: str, eleccion: str, run: str, entrada: Path, nivel: str, sali
     return man
 
 
+def manifest_comunidad(carpeta: Path) -> dict:
+    """MANIFEST de comunidad (schema ddd.reagregacion-autonomicas/1.0) derivado de `<carpeta>/<AAAAMM>/MANIFEST.json`.
+    votos_perdidos = entrada − salida; el voto fuera de distritos (ausentes, otros) del total oficial va en `fuera_de_distritos`
+    y en defecto_frente_total = fuera / (entrada + fuera)."""
+    elecciones, no_cuadran = {}, []
+    for f in sorted(carpeta.glob("[0-9]*/MANIFEST.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        c = m["cuadre"]
+        fuera = c.get("fuera_de_distritos") or {}
+        n_fuera = sum(v if isinstance(v, (int, float)) else sum(v.values()) for v in fuera.values())
+        perd = c["votos_entrada"] - c["votos_salida"]
+        total = c["votos_entrada"] + n_fuera
+        elecciones[m["eleccion"]] = {
+            "aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
+            "defecto_frente_total": round(n_fuera / total, 6) if total else 0.0, "fuera_de_distritos": n_fuera,
+            "nivel": m["nivel"], "ok": c["ok"], "perdida_frente_fuente": round(perd / c["votos_entrada"], 6) if c["votos_entrada"] else 0.0,
+            "perdidos_por_causa": {}, "votos_perdidos": perd}
+        if not c["ok"]:
+            no_cuadran.append(m["eleccion"])
+    return {"comunidad": carpeta.name, "elecciones": elecciones, "huecos": [], "no_cuadran": no_cuadran,
+            "schema": "ddd.reagregacion-autonomicas/1.0"}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--aut", required=True)
-    ap.add_argument("--eleccion", required=True)
-    ap.add_argument("--run", required=True)
-    ap.add_argument("--entrada", type=Path, required=True)
-    ap.add_argument("--nivel", choices=["seccion", "municipio"], required=True)
-    ap.add_argument("--salida", type=Path, required=True)
+    ap.add_argument("--comunidad-manifest", type=Path, help="deriva <DIR>/MANIFEST.json de los MANIFEST por elección y termina")
+    ap.add_argument("--aut")
+    ap.add_argument("--eleccion")
+    ap.add_argument("--run")
+    ap.add_argument("--entrada", type=Path)
+    ap.add_argument("--nivel", choices=["seccion", "municipio"])
+    ap.add_argument("--salida", type=Path)
     ap.add_argument("--fuentes", type=Path, help="JSON con las huellas de las fuentes (MANIFEST del adaptador)")
     a = ap.parse_args(argv)
+    if a.comunidad_manifest:
+        (a.comunidad_manifest / "MANIFEST.json").write_text(json.dumps(manifest_comunidad(a.comunidad_manifest), ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        return 0
+    if not all((a.aut, a.eleccion, a.run, a.entrada, a.nivel, a.salida)):
+        ap.error("faltan --aut --eleccion --run --entrada --nivel --salida")
     j = json.loads(a.fuentes.read_text(encoding="utf-8")) if a.fuentes else {}
     fu = j.get("fuentes") or ({"fuente": j["fuente"]} if "fuente" in j else None)
     # votos del total oficial que no llegan a ningún distrito, declarados (C.E.R.A./ausentes y candidaturas sin desglosar)
