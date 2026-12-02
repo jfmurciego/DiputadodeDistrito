@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.103
+Versión: 1.0.104
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-256 (identidad del producto en R2), D-257 (autonómicas); T-640, T-641, T-644, T-645; T-642 pasa a T-545
-Anterior: legacy/docs/PLAN_v1.0.102_20261202.md
+Cambios/motivo: D-258 (se deroga la copia en legacy/; criterio de T-545)
+Anterior: legacy/docs/PLAN_v1.0.103_20261202.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -396,6 +396,7 @@ Fase 4 — producto (en el privado):
 - D-255 (02-12, propietario, en el chat del Planificador, opción «Coste CI: seguir público»). El repositorio sigue público. Si algún día se privatiza: solo CI por niveles y tope semanal de gasto. Cierra el tema 11.
 - D-256 (02-12, propietario, en el chat del Planificador: «Sí; fusionar tras las 52»). T-598b: la identidad del producto pasa a ser el sha256 de un índice canónico (ruta y sha256 de cada fichero, ordenado), independiente de la compresión y escrito en R2 al generarse; turno exclusivo en la puerta reutilizable, sus herramientas y el paso de descarga de P40. Se implementa ya y se fusiona al terminar las 52 provincias.
 - D-257 (02-12, propietario, en el chat del Planificador: «el 2 y 3 sí»). Autonómicas: (a) Castilla-La Mancha 2023 se acepta con la copia de archivo, marcada en la web como fuente no oficial; (b) Extremadura: el propietario solicita las credenciales de prensa para el CSV granular; mientras tanto, publicada sin votos; (c) Ceuta y Melilla: el propietario sube el fichero de municipales de mayo de 2023 de Interior a un release `fuente-infoelectoral-<código>` (como el de 2023-07); hasta entonces, aparcadas.
+- D-258 (02-12, propietario, en el chat del Planificador: «Sí, derogar»; D-217 pide su sí expreso). Se deroga la copia en `legacy/`: el registro y el plan dejan de copiarse; la versión anterior se cita como `git:<sha>` en `ANTERIOR`; se retiran de `legacy/` los ficheros sin cita viva (siguen en el historial, recuperables desde 43bd52e, con índice de retirados). Criterio de T-545 (D-216): hoy cada numeración copia el registro entero (271 copias, 76 % del crecimiento); recibe un repositorio que no crece por copias; aceptación: numerar no crea ficheros en `legacy/`, `legacy/` en unos 777 ficheros, huella M05 igual y un test que falla si una cita viva (incluido `ANTERIOR`) apunta a un fichero retirado. Esta es la última versión del plan con copia en `legacy/`.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
