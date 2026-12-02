@@ -1,4 +1,11 @@
-"""T-664: toda fuente que exige un contrato de época está en el índice de R2 con la misma huella; la cartografía del Censo 2011 tiene alta."""
+"""
+PROYECTO: Diputado de Distrito
+COMPONENTE: prueba de que toda fuente que exige un contrato de época está en el índice de R2 con la misma huella (T-664)
+VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: ninguna (fichero nuevo)
+FUNCIÓN: los contratos de configuracion/historico_epoca/ citan ficheros con sha256 y URL; si falta alguno en orchestracion/fuentes_r2.json
+  (o con otra huella o sin ruta en R2) el test falla. La cartografía del Censo 2011 tiene alta con huella de T-357.
+"""
 import json
 import unittest
 from pathlib import Path
@@ -29,23 +36,39 @@ def piezas_de_contratos():
             yield c.name, ruta, e
 
 
+def problemas(indice):
+    """Lista de incumplimientos de las piezas de los contratos contra un índice dado (vacía = todo en regla)."""
+    out = []
+    for c, ruta, e in piezas_de_contratos():
+        f = indice.get(e["fichero"])
+        if f is None:
+            out.append(f"{c} {ruta}: {e['fichero']} falta en el índice")
+        elif f.get("sha256") != e["sha256"] or f.get("origen_url") != e["origen_url"]:
+            out.append(f"{c} {ruta}: {e['fichero']} con otra huella o URL")
+        elif not f.get("clave"):
+            out.append(f"{c} {ruta}: {e['fichero']} sin ruta en R2")
+    return out
+
+
 class ContratosEnIndice(unittest.TestCase):
     def test_hay_contratos_y_piezas(self):
         self.assertEqual(len(CONTRATOS), 5)
         self.assertEqual(sum(1 for _ in piezas_de_contratos()), 12)
 
     def test_toda_pieza_exigida_esta_en_el_indice_con_su_huella(self):
-        for c, ruta, e in piezas_de_contratos():
-            with self.subTest(contrato=c, ruta=ruta, fichero=e["fichero"]):
-                self.assertIn(e["fichero"], IDX, "falta en orchestracion/fuentes_r2.json")
-                f = IDX[e["fichero"]]
-                self.assertEqual(f["sha256"], e["sha256"])
-                self.assertEqual(f["origen_url"], e["origen_url"])
-                self.assertTrue(f.get("clave"), "sin ruta en R2")
+        self.assertEqual(problemas(IDX), [])
 
-    def test_negativo_una_pieza_ausente_se_detecta(self):
-        # el control del test anterior: un fichero inexistente no está en el índice
-        self.assertNotIn("cartografia_inexistente.zip", IDX)
+    def test_negativo_quitar_una_pieza_del_indice_hace_fallar(self):
+        sin = {k: v for k, v in IDX.items() if k != "cartografia_censo2011_nacional.zip"}
+        self.assertEqual(len(problemas(sin)), 1)
+        self.assertIn("cartografia_censo2011_nacional.zip falta", problemas(sin)[0])
+
+    def test_negativo_huella_distinta_o_sin_clave_hace_fallar(self):
+        otra = {k: dict(v) for k, v in IDX.items()}
+        otra["seccionado_2012.zip"]["sha256"] = "0" * 64
+        otra["seccionado_2015.zip"]["clave"] = None
+        self.assertTrue(any("seccionado_2012.zip con otra huella" in x for x in problemas(otra)))
+        self.assertTrue(any("seccionado_2015.zip sin ruta" in x for x in problemas(otra)))
 
 
 class CartografiaCenso2011(unittest.TestCase):
