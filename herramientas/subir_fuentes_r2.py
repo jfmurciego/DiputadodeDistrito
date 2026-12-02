@@ -3,12 +3,13 @@
 """Sube a R2 las fuentes del índice que faltan (T-670; D-126, D-198): el equivalente en Python del .ps1 del espejo, para P70.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Subir a R2 las fuentes del índice que faltan
 FECHA: 2026-12-02
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo (T-670).
+ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.0.0_20261202.py
+CAMBIOS: 1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
+  del release, o el fichero bajado de él, no tiene el sha256 y los bytes del índice, PARA TODO con código 3 (D-198) antes de subir nada; si el release no tiene la pieza, vuelve al INE como antes. 1.0.0: fichero nuevo (T-670).
 MOTIVO: subir fuentes del índice (`orchestracion/fuentes_r2.json`) solo se podía desde un ordenador con las claves de R2
   (`herramientas/espejo_ine_observatorio_r2.ps1`, PowerShell). Ahora lo hace P70 con los secretos de R2 que ya usan sus jobs.
 QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartografía del Censo 2011; mismo filtro de URL que el .ps1):
@@ -25,6 +26,7 @@ QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartograf�
   4. Imprime una línea `FUENTE_R2` por pieza y el resumen (subidas, saltadas, fallidas) en el log y en el resumen del job.
 SALIDA: 0 = todo en R2; 1 = alguna pieza fallida; 2 = faltan claves o la CLI aws; 3 = D-198 (una clave existe con otra huella o sin huella verificable).
 CLAVES DE ENTORNO: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET (como los demás jobs de P70).
+SALIDA ADICIONAL 3 (T-691): también cuando el release de espejo declara para una pieza otra huella que el índice.
 USO: python herramientas/subir_fuentes_r2.py [--indice orchestracion/fuentes_r2.json] [--grupo padron] [--trabajo DIR]
 """
 from __future__ import annotations
@@ -56,6 +58,8 @@ URLS_PADRON = (
     "https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip",
 )
 GRUPOS = {"padron": URLS_PADRON}
+REPOSITORIO = "jfmurciego/DiputadodeDistrito"
+RELEASE_TAG = "fuente-ine-censo2011-2011"  # espejo de las dos piezas del Censo 2011 (T-691); sus assets se llaman como el último tramo de la URL de origen
 
 
 class FuentesError(Exception):
@@ -181,6 +185,70 @@ def descargar_http(url: str, destino: Path, reintentos: int = 5) -> tuple[str, i
     raise FuentesError(SALIDA_FALLO, f"FUENTES_DESCARGA_AGOTADA: {url}")  # inalcanzable
 
 
+class ReleaseEspejo:
+    """Espejo de las piezas del INE en un release público del repositorio (T-691). Interfaz: manifiesto() y bajar(asset, destino)."""
+
+    def __init__(self, repo: str = REPOSITORIO, tag: str = RELEASE_TAG, abrir: Callable | None = None):
+        self.repo, self.tag = repo, tag
+        self._abrir = abrir or self._abrir_http
+        self._assets: dict | None = None
+        self._manifiesto: dict | None = None
+
+    @staticmethod
+    def _abrir_http(url: str, cabeceras: dict | None = None):
+        h = {"User-Agent": "DiputadoDeDistrito-P76"}
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token and url.startswith("https://api.github.com/"):
+            h["Authorization"] = f"Bearer {token}"
+        h.update(cabeceras or {})
+        return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=600)
+
+    def _cargar(self) -> None:
+        if self._assets is not None:
+            return
+        try:
+            with self._abrir(f"https://api.github.com/repos/{self.repo}/releases/tags/{self.tag}") as r:
+                rel = json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                self._assets, self._manifiesto = {}, None
+                return
+            raise FuentesError(SALIDA_FALLO, f"FUENTES_RELEASE_ILEGIBLE: HTTP {e.code} al leer el release {self.tag}") from None
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            raise FuentesError(SALIDA_FALLO, f"FUENTES_RELEASE_ILEGIBLE: {type(e).__name__}: {str(e)[:200]}") from None
+        self._assets = {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])}
+        self._manifiesto = None
+        if "MANIFIESTO.json" in self._assets:
+            try:
+                with self._abrir(self._assets["MANIFIESTO.json"]) as r:
+                    self._manifiesto = json.loads(r.read())
+            except (urllib.error.URLError, OSError, ValueError) as e:
+                raise FuentesError(SALIDA_FALLO, f"FUENTES_RELEASE_MANIFIESTO_ILEGIBLE: {type(e).__name__}: {str(e)[:200]}") from None
+
+    def declara(self, asset: str) -> dict | None:
+        """{'sha256','bytes'} que el MANIFIESTO declara para el asset; None si el release no lo tiene (o no tiene manifiesto)."""
+        self._cargar()
+        if asset not in self._assets or self._manifiesto is None:
+            return None
+        for pz in self._manifiesto.get("piezas", []):
+            if pz.get("asset") == asset:
+                return {"sha256": pz.get("sha256"), "bytes": pz.get("bytes")}
+        return None
+
+    def bajar(self, asset: str, destino: Path) -> tuple[str, int]:
+        self._cargar()
+        h, n = hashlib.sha256(), 0
+        try:
+            with self._abrir(self._assets[asset]) as r, destino.open("wb") as f:
+                for bloque in iter(lambda: r.read(1 << 20), b""):
+                    f.write(bloque)
+                    h.update(bloque)
+                    n += len(bloque)
+        except (urllib.error.URLError, OSError) as e:
+            raise FuentesError(SALIDA_FALLO, f"FUENTES_RELEASE_DESCARGA: {asset}: {type(e).__name__}: {str(e)[:200]}") from None
+        return h.hexdigest(), n
+
+
 # --- lógica ---------------------------------------------------------------------------------------------------------------
 def estado_en_r2(r2, p: Pieza) -> str:
     """falta | igual | distinta | sin_huella (la comparación que manda es la del índice; sin metadato sha256 no se salta)."""
@@ -192,15 +260,28 @@ def estado_en_r2(r2, p: Pieza) -> str:
     return "igual" if (h["sha256"] == p.sha256 and h["bytes"] == p.bytes) else "distinta"
 
 
-def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str, Path], tuple[str, int]] = descargar_http, log: Callable[[str], None] = print) -> Informe:
+def _asset(p: Pieza) -> str:
+    return p.url.rsplit("/", 1)[-1]
+
+
+def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str, Path], tuple[str, int]] = descargar_http, log: Callable[[str], None] = print, release=None) -> Informe:
     inf = Informe()
     # Fase 1: solo head-object. Una clave con otra huella para todo antes de bajar o subir nada (D-198).
     estados = {p.nombre: estado_en_r2(r2, p) for p in piezas}
-    distintas = [p for p in piezas if estados[p.nombre] in ("distinta", "sin_huella")]
+    # T-691: el release de espejo, si declara para una pieza que falta otra huella que el índice, también PARA (D-198), sin leer R2 ni bajar nada más.
+    release_distinto: dict[str, str] = {}
+    if release is not None:
+        for p in piezas:
+            d = release.declara(_asset(p)) if estados[p.nombre] == "falta" else None
+            if d is not None and (d["sha256"] != p.sha256 or d["bytes"] != p.bytes):
+                release_distinto[p.nombre] = f"D-198: el MANIFIESTO.json del release {RELEASE_TAG} declara sha256={d['sha256']} bytes={d['bytes']} y el índice sha256={p.sha256} bytes={p.bytes}; no se sube nada"
+    distintas = [p for p in piezas if estados[p.nombre] in ("distinta", "sin_huella") or p.nombre in release_distinto]
     if distintas:
         for p in piezas:
             if p in distintas:
-                if estados[p.nombre] == "sin_huella":
+                if p.nombre in release_distinto:
+                    det = release_distinto[p.nombre]
+                elif estados[p.nombre] == "sin_huella":
                     det = "objeto en R2 sin huella verificable: verificar a mano (D-198: no se salta ni se resube)"
                 else:
                     det = f"D-198: la clave ya existe en R2 con otro sha256 o bytes (índice: {p.sha256}, {p.bytes} bytes); fuentes inmutables, no se resube"
@@ -210,6 +291,7 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
         inf.codigo = SALIDA_INMUTABLE
         return inf
     trabajo.mkdir(parents=True, exist_ok=True)
+    inmutable = False
     for p in piezas:
         e = estados[p.nombre]
         if e == "igual":
@@ -217,7 +299,15 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
             continue
         destino = trabajo / (p.nombre.replace("/", "_") + ".part")
         try:
-            sha, n = bajar(p.url, destino)
+            del_release = release is not None and release.declara(_asset(p)) is not None
+            if del_release:
+                log(f"{p.nombre}: se toma del release {RELEASE_TAG}")
+                sha, n = release.bajar(_asset(p), destino)
+                if sha != p.sha256 or n != p.bytes:
+                    inmutable = True
+                    raise FuentesError(SALIDA_INMUTABLE, f"FUENTES_RELEASE_HUELLA_DISTINTA (D-198): el fichero del release no coincide con el índice; NO se sube. medido sha256={sha} bytes={n}; índice sha256={p.sha256} bytes={p.bytes}")
+            else:
+                sha, n = bajar(p.url, destino)
             if sha != p.sha256 or n != p.bytes:
                 raise FuentesError(SALIDA_FALLO, f"FUENTES_HUELLA_DISTINTA: lo bajado de {p.url} no coincide con el índice; NO se sube. medido sha256={sha} bytes={n}; índice sha256={p.sha256} bytes={p.bytes}")
             r2.put(destino, p.clave, p.sha256)
@@ -229,7 +319,7 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
             inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", str(ex), p.sha256, p.bytes))
         finally:
             destino.unlink(missing_ok=True)
-    inf.codigo = SALIDA_FALLO if inf.cuenta("fallida") else 0
+    inf.codigo = SALIDA_INMUTABLE if inmutable else (SALIDA_FALLO if inf.cuenta("fallida") else 0)
     return inf
 
 
@@ -267,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         piezas = seleccionar_piezas(json.loads(Path(a.indice).read_text(encoding="utf-8")), a.grupo)
-        inf = subir_faltantes(piezas, R2Aws.desde_entorno(), Path(a.trabajo))
+        inf = subir_faltantes(piezas, R2Aws.desde_entorno(), Path(a.trabajo), release=ReleaseEspejo())
     except FuentesError as ex:
         print(f"::error::{ex}")
         return ex.codigo
