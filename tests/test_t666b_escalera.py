@@ -7,6 +7,8 @@ Datos sintéticos.
 - Escalera (formar(..., escalera=True)): ① enclave bajo el suelo; ② indivisible sobre el techo; ③ y ④ encadenados
   (partir un indivisible y darle un segundo mixto). Cada uso queda en el informe con el certificado que lo justifica;
   el plan se valida con el núcleo más esas relajaciones, y solo esas. Sin escalera, el certificado de siempre.
+- Adaptador M04 (opción A): un plan con peldaños no es la salida de M04; se guarda aparte y M04 para con el
+  certificado y los peldaños usados.
 """
 import sys
 import unittest
@@ -137,6 +139,41 @@ class Escalera(unittest.TestCase):
         res = _formar(_cfg(3), secs, aristas, escalera=True)
         self.assertEqual((res.estado, res.certificado["clase"]), ("CERTIFICADO", "global"))
         self.assertTrue(res.certificado["escalera_agotada"])
+
+
+
+@unittest.skipUnless(HAY_ORTOOLS, "sin OR-Tools")
+class AdaptadorM04(unittest.TestCase):
+    def test_plan_con_escalera_no_es_la_salida(self):
+        import json
+        import tempfile
+        try:
+            import geopandas as gpd
+            from shapely.geometry import box
+        except ImportError:
+            self.skipTest("sin geopandas")
+        from ddd_core import m04_formacion_global as G
+        secs, aristas = _linea(30, 30, 80, 80)
+        res = _formar(_cfg(3), secs, aristas, escalera=True)
+        self.assertEqual(res.estado, "PLAN")
+        with tempfile.TemporaryDirectory() as td:
+            g = gpd.GeoDataFrame({"CUSEC": [s.id for s in secs], "CPRO": ["28"] * 4},
+                                 geometry=[box(i, 0, i + 1, 1) for i in range(4)], crs="EPSG:25830")
+            grafo = Path(td) / "g.json"
+            grafo.write_text(json.dumps({"nodes": [{"id": s.id, "pop": s.poblacion} for s in secs],
+                                         "edges": [{"u": u, "v": v} for u, v, _ in aristas]}), encoding="utf-8")
+            out, rp = Path(td) / "x_m04_semillas.geojson.zip", Path(td) / "x_m04_informe.json"
+            cfg = {**_cfg(3), "modulos": {"modulo_04_generar_semillas": {
+                "out_geojson": str(out), "out_report": str(rp), "in_graph_json": str(grafo), "id_field": "CUSEC"}}}
+            s4 = cfg["modulos"]["modulo_04_generar_semillas"]
+            with self.assertRaisesRegex(SystemExit, "FORMACION_GLOBAL_CERTIFICADO.*escalera"):
+                G._plan_con_escalera(cfg, s4, g, "CUSEC", res, secs, aristas, {"entrada": "test"}, {},
+                                     res.informe["escalera"])
+            self.assertFalse(out.exists())  # la salida de M04 no se escribe
+            self.assertTrue((Path(td) / "x_m04_plan_escalera.geojson.zip").exists())
+            cert = json.loads((Path(td) / "x_m04_certificado_infactibilidad.json").read_text(encoding="utf-8"))
+            self.assertEqual([(u["peldaño"], u["unidad"]) for u in cert["escalera"]], [(1, "28001")])
+            self.assertEqual(cert["violaciones_plan"], [])
 
 
 if __name__ == "__main__":

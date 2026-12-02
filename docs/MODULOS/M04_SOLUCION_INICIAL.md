@@ -74,3 +74,16 @@ declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilto
 los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
 suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo), el de menor desviación
 máxima. El reparto declarado por el propietario se respeta; el informe dice si coincide.
+
+## Escalera D-268 y modelo 2.0 (Deslinde 1.7, adaptador 1.3.0, T-666b)
+Cuando la formación global da un certificado, sube la escalera D-268. Un peldaño solo con el certificado del
+anterior y solo en su unidad:
+- ①: un enclave bajo el suelo; su distrito queda exento de suelo.
+- ②: un indivisible sobre el techo; su distrito queda exento de techo.
+- ③: se parte el indivisible más pequeño junto a la zona del certificado que hace factible el modelo por municipios.
+- ④: un segundo distrito mixto en el municipio partido de la zona.
+
+El modelo 2.0 admite dos trozos mixtos por municipio partido (contrato con `max_mixed_districts_per_split_municipality: 2`
+o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan, **no es la salida de M04**, porque M05, M06 y
+el validador aún no aceptan esas relajaciones. Se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con
+`FORMACION_GLOBAL_CERTIFICADO`, el certificado y los peldaños usados.

@@ -4,11 +4,20 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: Deslinde — formación global exacta (OR-Tools CP-SAT): reparto de los municipios partidos y agrupación de
   sus vecinos a la vez, o certificado de infactibilidad
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Formación global con componentes · Deslinde 1.6
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Formación global con escalera D-268 y modelo 2.0 · Deslinde 1.7
 FECHA: 2026-12-02
 ESTADO: candidato (Deslinde 1.4, T-666)
-CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por partición (suelo: todos los distritos de la
+CAMBIOS: 1.2.0 (T-666b, D-268) — modelo 2.0: hasta dos trozos mixtos por municipio partido (contrato con
+  max_mixed_districts_per_split_municipality = 2, o peldaño ④): un nodo gemelo «m#2» opcional en el nivel 1 (otro
+  distrito, disciplina j + trozos, cota de tránsito propia) y trozos disjuntos en el nivel 2 (el segundo es «:R2»);
+  sin gemelos el modelo es el 1.0 tal cual. Escalera (formar(..., escalera=True)): ① enclave bajo el suelo → su
+  distrito exento de suelo; ② indivisible sobre el techo → su distrito exento de techo; ante «reparto global», ③
+  partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
+  su segundo mixto) y ④ segundo mixto en el partido de la zona. Un peldaño solo con el certificado del anterior y
+  solo en su unidad; cada uso queda en el informe (`escalera`) y en el certificado. `validar` acepta esas
+  relajaciones, y solo esas. Sin escalera (por defecto), nada cambia.
+  1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por partición (suelo: todos los distritos de la
   partición; techo: solo con un distrito, D-83) en lugar de dar FormacionError; un componente de un distrito se
   resuelve sin modelo (el distrito es el componente entero) o da el certificado aritmético de su clase
   (deslinde.componentes); las exenciones municipales se comparan por el código INE de 5 cifras también cuando el
@@ -17,7 +26,7 @@ CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por part
 MOTIVO: T-666 (D-265, D-266, D-267): la formación por etapas fija los núcleos de cada municipio partido sin mirar a
   los vecinos y se atasca (Madrid 2025: resto de Leganés encerrado; Málaga 2025: Fuengirola con Benalmádena sobre el
   techo). Cada atasco se resolvía con un parche por territorio; esta versión los sustituye por un modelo exacto.
-ANTERIOR: legacy/paquetes/deslinde/formacion_v1.0.0_20261202.py
+ANTERIOR: legacy/paquetes/deslinde/formacion_v1.1.0_20261202.py
 QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con las reglas de hoy, sin relajar nada:
   K y cuota de la provincia, suelo y techo, exenciones de suelo declaradas, atomicidad (municipio entero hasta el
   límite de atomicidad), disciplina municipal (entre ⌈P/techo⌉ y ⌈P/media⌉ distritos, máximo de mixtos del contrato),
@@ -42,7 +51,7 @@ QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con 
   PRESUPUESTO determinista total por provincia y TOPE_RELOJ de seguridad (incluye el reparto de restos y el núcleo
   mínimo del certificado); agotar cualquiera da SIN_SOLUCION (nunca certificado ni otro plan). TOPE_RELOJ depende de
   la máquina (runner lento → SIN_SOLUCION donde otro da plan); el plan, cuando sale, no depende de ella.
-  ALCANCE: disciplina municipal activa y un mixto por municipio partido (las reglas de hoy); si no, FormacionError
+  ALCANCE: disciplina municipal activa y uno o dos mixtos por municipio partido; si no, FormacionError
   («modelo no aplicable»): fuera de ellas un INFEASIBLE no sería un certificado válido.
 """
 from __future__ import annotations
@@ -55,8 +64,8 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Callable, Iterable, Mapping
 
-VERSION = "1.1.0"
-MODELO = "1.0.0"  # entra en el informe y en el certificado; sube si cambia la solución de una instancia
+VERSION = "1.2.0"
+MODELO = "2.0.0"  # entra en el informe y en el certificado; sube si cambia la solución de una instancia
 GRANOS = (Fraction(1, 2), Fraction(1, 4), Fraction(0))  # bloques de municipios pequeños (fracción de la media)
 TIEMPO_NIVEL1 = 120.0  # tiempo determinista por resolución del nivel 1
 TIEMPO_NIVEL2 = 30.0  # por distrito abierto con trozos
