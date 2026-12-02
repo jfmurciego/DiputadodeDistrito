@@ -1,8 +1,12 @@
 """Web sola al fusionar: monta el sitio de R2 vigente con la V4 de `main` y lo deja listo para `publicar_sitio_r2.py` (T-430, D-194 P7, paso 3c).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/web_fusion_r2_v1.0.0_20261123.py
+CAMBIOS 1.1.0 (T-674): desde `publicar_sitio_r2.py` 1.3.0 el bucket del sitio lleva los datos propios del plan B del mapa (`datos/`, `data/`, `v2/datos/`,
+  `mapa/datos/`, salvo `datos/calles/`), y el montaje los baja con el resto del índice. Si el índice aún no lista lo mínimo (`DATOS_MINIMOS_PLAN_B`: el bucket es anterior a la
+  primera P40 con 1.3.0) avisa con `::warning::`, no monta nada y sale 0 (el job `publicar_web` ya sale limpio sin `index.html` en el destino): la web sola espera a esa P40
+  y nunca se publica un sitio sin plan B (fallo cerrado), sin dejar `main` en rojo.
 MOTIVO: D-194 (pregunta 7 de REDISENO_R2): al fusionar una PR que solo toca la web (`visor/v4/`), publicarla sin datos y sin P40 completa.
 QUÉ HACE (sin calcular nada ni tocar datos):
   (1) lee el índice del sitio `_sitio/actual.json` del bucket del sitio (lo escribe P40); sin índice no monta nada y sale 0 (la primera
@@ -14,8 +18,8 @@ QUÉ HACE (sin calcular nada ni tocar datos):
   (5) comprueba lo mismo que P40 de la V4 y que siguen la V1, la V2, la V3 y la documentación.
   Abortan sin montar (como la guarda de choques de `preparar_portada_v4.py`): un nombre de la V4 en `RESERVADOS`, un nombre NUEVO de
   primer nivel (no está en `--previos`) que ya existe en el sitio (salvo `index.html` y los recursos de la V1, que la V4 ya ocupa), y
-  un enlace simbólico en `visor/v4/`. Sin `--previos` todo nombre es nuevo: no se publica (fallo cerrado). Los árboles de datos ni se bajan ni se suben
-  (no están en el bucket del sitio). El borrado y su tope son los de `publicar_sitio_r2.py`, que publica después el montaje.
+  un enlace simbólico en `visor/v4/`. Sin `--previos` todo nombre es nuevo: no se publica (fallo cerrado). Los árboles de datos propios (plan B del mapa, desde `publicar_sitio_r2.py` 1.3.0)
+  van en el índice del sitio y se bajan con él; `datos/calles/` no está en el bucket. El borrado y su tope son los de `publicar_sitio_r2.py`, que publica después el montaje.
 USO: python herramientas/web_fusion_r2.py --destino D [--previos n1,n2,…] [--raiz .] [--bucket B]
 """
 from __future__ import annotations
@@ -29,7 +33,7 @@ from pathlib import Path
 
 from herramientas.preparar_portada_v4 import MARCA_V4, REDIRECCION, V1_RECURSOS, destino_en_raiz
 from herramientas.publicar_datos_web import R2, DatosWebError, _aws, sha256
-from herramientas.publicar_sitio_r2 import INDICE, clave_valida
+from herramientas.publicar_sitio_r2 import DATOS_MINIMOS_PLAN_B, INDICE, clave_valida
 
 RAIZ = Path(__file__).resolve().parents[1]
 RESERVADOS = {"v1", "v2", "v3", "v4", "docs", "dashboard", "nacional", "congreso", "datos", "data", "_sitio"}
@@ -76,6 +80,9 @@ def montar(destino: Path, r2, raiz: Path = RAIZ, previos: set[str] = frozenset()
     indice = json.loads(indice_b).get("ficheros") or {}
     if not indice:
         raise DatosWebError("INDICE_VACIO: el índice del sitio no lista ficheros; no se monta nada")
+    if any(r not in indice for r in DATOS_MINIMOS_PLAN_B):  # T-674: bucket anterior a la primera P40 con publicar_sitio_r2 1.3.0
+        print("::warning::el bucket aún no lleva datos propios; la web sola espera a la primera P40 con publicar_sitio_r2 1.3.0")
+        return 0
     v4 = raiz / "visor" / "v4"
     nuevos = ficheros_v4(v4)
     nombres = {r.split("/", 1)[0] for r in nuevos} | set(previos)

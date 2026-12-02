@@ -1,6 +1,8 @@
 """T-430 paso 3c (D-194, P7): `herramientas/web_fusion_r2.py` monta el sitio de R2 vigente con la V4 de `main` (sin datos ni P40) y
 `publicar_sitio_r2.py` lo publica; el job `publicar_web` de P90 solo corre en push a main de una fusión solo de la web."""
+import contextlib
 import hashlib
+import io
 import json
 import subprocess
 import tempfile
@@ -21,7 +23,8 @@ PORTADA = b"<html><head><title>Diputado de Distrito | Portada</title></head>"
 SITIO = {"index.html": PORTADA + b"vieja", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "viejo.html": b"<html>v",
          "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "v4/index.html": b"r", "v4/viejo.html": b"r",
          "v1/index.html": b'<html><base href="../"><script src="v1/app.js">', "v1/app.js": b"v1", "v2/index.html": b"<html>v2", "v2/vendor/maplibre.js": b"m",
-         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "dashboard/index.html": b"<html>db", "robots.txt": b"x"}
+         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "dashboard/index.html": b"<html>db", "robots.txt": b"x",
+         "datos/INDEX.json": b"{}", "v2/datos/provincias.json": b"[]", "v2/datos/comunidades.json": b"[]"}  # T-674: datos propios (plan B) que ya lleva el bucket tras P40
 # V4 de main tras la fusion: cambia la portada, quita viejo.html, anade nueva.html; lo de NO_PUBLICAR no sale.
 V4 = {"index.html": PORTADA + b"nueva", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "nueva.html": b"<html>n",
       "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "cabecera.html": b"interno",
@@ -81,7 +84,7 @@ class Montaje(unittest.TestCase):
         self.assertEqual(hay, {"index.html", "comprender.html", "app.js", "styles.css", "nueva.html", "mapa/index.html", "mapa/explorar.js", "mapa/datos.json",
                                "v4/index.html", "v4/comprender.html", "v4/nueva.html", "v4/mapa/index.html",
                                "v1/index.html", "v1/app.js", "v2/index.html", "v2/vendor/maplibre.js", "v3/index.html", "docs/index.html",
-                               "dashboard/index.html", "robots.txt"})
+                               "dashboard/index.html", "robots.txt", "datos/INDEX.json", "v2/datos/provincias.json", "v2/datos/comunidades.json"})
         self.assertEqual((self.dest / "index.html").read_bytes(), PORTADA + b"nueva")
         self.assertIn('url=../../mapa/"', (self.dest / "v4/mapa/index.html").read_text())
         # y el publicador sube solo lo cambiado y borra lo que salio, con su indice al final
@@ -95,6 +98,14 @@ class Montaje(unittest.TestCase):
     def test_sin_indice_no_monta_nada(self):
         self.assertEqual(w.montar(self.dest, R2Falso({}), self.raiz), 0)
         self.assertFalse(self.dest.exists())
+
+    def test_indice_sin_datos_propios_no_monta_nada_y_sale_limpio(self):  # T-674: bucket anterior a la primera P40 con publicar_sitio_r2 1.3.0
+        sin_datos = {k: b for k, b in SITIO.items() if not k.startswith(("datos/", "v2/datos/"))}
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(w.montar(self.dest, bucket(sin_datos), self.raiz, PREVIOS), 0)
+        self.assertIn("::warning::el bucket aún no lleva datos propios", log.getvalue())
+        self.assertFalse(self.dest.exists())  # nada montado: el job ve que no hay index.html y no publica
+        self.assertEqual(w.main(["--destino", str(self.dest), "--bucket", ""]), 0)
 
     def test_sitio_que_no_casa_con_su_indice_aborta(self):
         r2 = bucket(SITIO)
