@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.2
-# CAMBIOS: 1.0.2: completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# CAMBIOS: 1.0.2 (también: diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
 # ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
@@ -192,6 +192,7 @@ if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > 
 [ "$cpro" = "$STUB_XML" ] && { printf '<?xml version="1.0"?><ServiceExceptionReport><ServiceException>fallo</ServiceException></ServiceExceptionReport>' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_DISTINTA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "revision": "nueva"}}]}' "$cpro" > "$out"; exit 0; }
+if [ "$cpro" = "$STUB_TIMESTAMP" ]; then printf '{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:%02dZ", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$n" "$cpro" "$cpro" > "$out"; exit 0; fi
 [ "$cpro" = "$STUB_PAGINADA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}], "links": [{"rel": "next", "href": "x"}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_TRUNCADO" ] && { printf '{"type": "FeatureCollection", "numberMatched": 4700, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
@@ -239,7 +240,7 @@ class GuionDelMac(unittest.TestCase):
     def _ejecutar(self, **env):
         import os
         import subprocess
-        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", **env}
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", "STUB_TIMESTAMP": "", **env}
         return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
 
     def _subidas(self):
@@ -282,6 +283,37 @@ class GuionDelMac(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
         self.assertEqual(self._subidas(), [])
+
+    def test_no_determinista_conserva_los_ficheros_y_diagnostica(self):
+        r = self._ejecutar(STUB_NODET="07")
+        self.assertNotEqual(r.returncode, 0)
+        nuevo = self.home / "ddd-espejo-ine" / "nuevo"
+        self.assertTrue((nuevo / "secciones_2025_07.geojson").is_file() and (nuevo / "secciones_2025_07.geojson.2").is_file())
+        self.assertIn("DIAGNOSTICO NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertIn("(c) features: descarga1=1 descarga2=1", r.stderr)
+        self.assertIn("(b) el resto del contenido NO es identico", r.stderr)
+        self.assertIn('"llamada": 2', r.stderr)  # primeros trozos distintos, recortados
+        self.assertTrue((nuevo / "diagnostico_NO_DETERMINISTA_07.txt").is_file())
+        self.assertEqual(self._subidas(), [])
+
+    def test_no_determinista_solo_por_timestamp_se_ve_como_tal(self):
+        r = self._ejecutar(STUB_TIMESTAMP="07")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertRegex(r.stderr, r'timeStamp : "timeStamp": "2026-12-02T10:00:0\d+Z" / "timeStamp": "2026-12-02T10:00:0\d+Z"')
+        self.assertIn("(a) campos de primer nivel que difieren (timeStamp, numberMatched, numberReturned; sin features): timeStamp", r.stderr)
+        self.assertIn("(b) el resto del contenido (sin esos campos), como conjunto ordenado de trozos, es IDENTICO", r.stderr)
+        self.assertEqual(self._subidas(), [])
+
+    def test_solo_provincia_baja_y_valida_una_sola_sin_tocar_el_release(self):
+        r = self._ejecutar(SOLO_PROVINCIA="01")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(self._subidas(), [])
+        self.assertFalse((self.estado / "release").exists())  # no se creó el release
+        self.assertTrue((self.estado / "llamadas_01").exists())
+        self.assertFalse((self.estado / "llamadas_02").exists())
+        self.assertFalse((self.estado / "llamadas_padron").exists())
+        self.assertIn("SOLO_PROVINCIA=01", r.stdout)
+        self.assertIn("01 secciones_2025_01.geojson", r.stdout)
 
     def test_una_pagina_html_para(self):
         r = self._ejecutar(STUB_HTML="03")

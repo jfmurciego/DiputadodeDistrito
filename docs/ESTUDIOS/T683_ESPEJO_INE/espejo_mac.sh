@@ -3,7 +3,8 @@
 # VERSIÓN: 1.0.2
 # FECHA: 2026-12-02
 # ESTADO: candidato
-# CAMBIOS 1.0.2 (prueba del propietario con nac08: 18.568 bytes, demasiado poco para Barcelona): cada provincia debe llegar COMPLETA: si la respuesta está paginada (enlace rel=next) o numberMatched/numberReturned no coinciden con las
+# CAMBIOS 1.0.2 (también: NO_DETERMINISTA conserva los dos ficheros y escribe un diagnóstico corto sin datos personales: nº de features de cada descarga, timeStamp/numberMatched/numberReturned si difieren y si el resto del contenido, como
+#   conjunto ordenado de trozos, es idéntico; `SOLO_PROVINCIA=01` repite solo esa provincia sin subir nada) (prueba del propietario con nac08: 18.568 bytes, demasiado poco para Barcelona): cada provincia debe llegar COMPLETA: si la respuesta está paginada (enlace rel=next) o numberMatched/numberReturned no coinciden con las
 #   features recibidas, para con ESPEJO_NO_VALIDO / ESPEJO_INCOMPLETO y no sube nada; si el servidor no da numberMatched, avisa con el nº de features y los bytes. Lo demás, idéntico a la 1.0.1.
 # CAMBIOS 1.0.1 (revisión de #1237; no cambia lo que hace la 1.0.0, solo lo endurece): (1) si falla el listado de assets del release, para en vez de seguir con una lista vacía; (2) si el release ya tiene
 #   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
@@ -63,6 +64,34 @@ valida_provincia() {
   v_esp="$(echo "$v_cp" | sed 's/^0*//') "
   [ "$v_cps" = "$v_esp" ] || { echo "las features traen CPRO distintas de $v_cp (halladas: ${v_cps:-ninguna})" >&2; return 1; }
 }
+# NO_DETERMINISTA: se conservan los dos ficheros y se explica en qué difieren (sin jq ni intérpretes: grep/tr/sort/diff; aproximado: los «campos de primer nivel» son los tres que el INE suele cambiar y el resto
+# se compara como conjunto ordenado de trozos separados por comas). Sin geometrías completas ni datos personales: solo recuentos y los primeros trozos distintos, recortados.
+diagnostico_no_determinista() {
+  d_1="$1"; d_2="$2"; d_cp="$3"; d_sal="$TRABAJO/nuevo/diagnostico_NO_DETERMINISTA_$d_cp.txt"
+  d_f1="$(grep -Eo '"type" *: *"Feature"' "$d_1" | wc -l | tr -d ' ')"; d_f2="$(grep -Eo '"type" *: *"Feature"' "$d_2" | wc -l | tr -d ' ')"
+  {
+    echo "DIAGNOSTICO NO_DETERMINISTA CPRO=$d_cp"
+    echo "  sha256: $4 / $5"
+    echo "  bytes: $(tam "$d_1") / $(tam "$d_2")"
+    echo "  (c) features: descarga1=$d_f1 descarga2=$d_f2"
+    d_dif=""
+    for d_campo in timeStamp numberMatched numberReturned; do
+      d_v1="$(grep -Eo "\"$d_campo\" *: *(\"[^\"]*\"|[0-9]+)" "$d_1" | head -1)"; d_v2="$(grep -Eo "\"$d_campo\" *: *(\"[^\"]*\"|[0-9]+)" "$d_2" | head -1)"
+      if [ "$d_v1" = "$d_v2" ]; then :; else d_dif="$d_dif $d_campo"; echo "      $d_campo : ${d_v1:-(no existe)} / ${d_v2:-(no existe)}"; fi
+    done
+    echo "  (a) campos de primer nivel que difieren (timeStamp, numberMatched, numberReturned; sin features):${d_dif:- ninguno}"
+    tr ',' '\n' < "$d_1" | grep -Ev '"(timeStamp|numberMatched|numberReturned)"' | sort > "$TRABAJO/nuevo/_t1.txt"
+    tr ',' '\n' < "$d_2" | grep -Ev '"(timeStamp|numberMatched|numberReturned)"' | sort > "$TRABAJO/nuevo/_t2.txt"
+    if cmp -s "$TRABAJO/nuevo/_t1.txt" "$TRABAJO/nuevo/_t2.txt"; then
+      echo "  (b) el resto del contenido (sin esos campos), como conjunto ordenado de trozos, es IDENTICO: solo cambian esos campos o el orden de las features"
+    else
+      echo "  (b) el resto del contenido NO es identico: $(diff "$TRABAJO/nuevo/_t1.txt" "$TRABAJO/nuevo/_t2.txt" | grep -c '^[<>]') trozos distintos; los primeros:"
+      diff "$TRABAJO/nuevo/_t1.txt" "$TRABAJO/nuevo/_t2.txt" | grep '^[<>]' | head -6 | cut -c1-110 | sed 's/^/      /'
+    fi
+    rm -f "$TRABAJO/nuevo/_t1.txt" "$TRABAJO/nuevo/_t2.txt"
+  } > "$d_sal"
+  echo >&2; cat "$d_sal" >&2; echo "  (también en $d_sal; los dos ficheros quedan en $TRABAJO/nuevo)" >&2; echo >&2
+}
 bajar_url() {
   i=1
   while [ "$i" -le 6 ]; do
@@ -81,26 +110,32 @@ subir() {
 }
 
 # ---- comprobaciones
-command -v gh > /dev/null 2>&1 || fallo "no encuentro gh (esperado en ~/.local/bin)"
+if [ -z "${SOLO_PROVINCIA:-}" ]; then command -v gh > /dev/null 2>&1 || fallo "no encuentro gh (esperado en ~/.local/bin)"; fi
 command -v curl > /dev/null 2>&1 || fallo "no encuentro curl"
 command -v shasum > /dev/null 2>&1 || fallo "no encuentro shasum"
 command -v gzip > /dev/null 2>&1 || fallo "no encuentro gzip"
-gh auth status > /dev/null 2>&1 || fallo "gh no tiene sesión: ejecuta 'gh auth login'"
-PUSH="$(gh api "repos/$REPO" --jq '.permissions.push' 2> /dev/null)"
-[ "$PUSH" = "true" ] || fallo "gh no tiene permiso de escritura en $REPO (permissions.push=$PUSH)"
+if [ -z "${SOLO_PROVINCIA:-}" ]; then
+  gh auth status > /dev/null 2>&1 || fallo "gh no tiene sesión: ejecuta 'gh auth login'"
+  PUSH="$(gh api "repos/$REPO" --jq '.permissions.push' 2> /dev/null)"
+  [ "$PUSH" = "true" ] || fallo "gh no tiene permiso de escritura en $REPO (permissions.push=$PUSH)"
+fi
 mkdir -p "$TRABAJO/nuevo" || fallo "no puedo crear $TRABAJO"
 cd "$TRABAJO" || fallo "no puedo entrar en $TRABAJO"
 
-# ---- release y lo que ya hay
-REL="$(gh api "repos/$REPO/releases/tags/$TAG" --jq '.id' 2> /dev/null)"
-if [ -z "$REL" ]; then
-  echo "Creando el release $TAG"
-  REL="$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f name="$TAG" -f target_commitish=main \
-    -f body="Espejo de fuentes del INE (secciones censales 2025 por provincia y padron 65034); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683)." --jq '.id')"
-  [ -n "$REL" ] || fallo "no pude crear el release"
+# ---- release y lo que ya hay (con SOLO_PROVINCIA no se toca el release: solo se baja y valida esa provincia)
+if [ -n "${SOLO_PROVINCIA:-}" ]; then
+  : > existentes.txt
+else
+  REL="$(gh api "repos/$REPO/releases/tags/$TAG" --jq '.id' 2> /dev/null)"
+  if [ -z "$REL" ]; then
+    echo "Creando el release $TAG"
+    REL="$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f name="$TAG" -f target_commitish=main \
+      -f body="Espejo de fuentes del INE (secciones censales 2025 por provincia y padron 65034); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683)." --jq '.id')"
+    [ -n "$REL" ] || fallo "no pude crear el release"
+  fi
+  gh api "repos/$REPO/releases/$REL" --jq '.assets[] | (.name + " " + (.id|tostring) + " " + (.size|tostring) + " " + (.digest // "-"))' > existentes.txt \
+    || fallo "no pude leer los assets del release $TAG; no sigo con una lista vacía (repetir el guion)"
 fi
-gh api "repos/$REPO/releases/$REL" --jq '.assets[] | (.name + " " + (.id|tostring) + " " + (.size|tostring) + " " + (.digest // "-"))' > existentes.txt \
-  || fallo "no pude leer los assets del release $TAG; no sigo con una lista vacía (repetir el guion)"
 : > piezas.txt
 : > pendientes.txt
 
@@ -133,6 +168,9 @@ del_release() {
 # ---- 1/3 provincias: dos descargas iguales
 n=1
 while [ "$n" -le 52 ]; do
+  if [ -n "${SOLO_PROVINCIA:-}" ]; then
+    if [ "$(printf '%02d' "$n")" = "$SOLO_PROVINCIA" ]; then :; else n=$((n + 1)); continue; fi
+  fi
   cpro="$(printf '%02d' "$n")"
   asset="secciones_2025_$cpro.geojson"
   url="$(url_de "$cpro")"
@@ -144,7 +182,10 @@ while [ "$n" -le 52 ]; do
     bajar_url "$url" "nuevo/$asset.2" 600 || fallo "CPRO=$cpro: no se pudo bajar del INE (2.ª vez)"
     a="$(sha "nuevo/$asset")"
     b="$(sha "nuevo/$asset.2")"
-    [ "$a" = "$b" ] || fallo "NO_DETERMINISTA CPRO=$cpro: dos peticiones seguidas dan bytes distintos ($a / $b); no se sube nada de esa pieza"
+    if [ "$a" = "$b" ]; then :; else
+      diagnostico_no_determinista "nuevo/$asset" "nuevo/$asset.2" "$cpro" "$a" "$b"
+      fallo "NO_DETERMINISTA CPRO=$cpro: dos peticiones seguidas dan bytes distintos ($a / $b); no se sube nada de esa pieza. Ficheros conservados: $TRABAJO/nuevo/$asset y $TRABAJO/nuevo/$asset.2"
+    fi
     es_html "nuevo/$asset" && fallo "ESPEJO_ES_HTML CPRO=$cpro: el INE devolvió una página, no datos"
     valida_provincia "nuevo/$asset" "$cpro" || fallo "ESPEJO_NO_VALIDO CPRO=$cpro: la respuesta del INE no es un FeatureCollection completo de esa provincia; no se sube nada"
     contra_manifiesto "$asset" "$a"
@@ -156,6 +197,13 @@ while [ "$n" -le 52 ]; do
   printf '{"cpro": "%s", "asset": "%s", "url": "%s", "sha256": "%s", "bytes": %s}\n' "$cpro" "$asset" "$url" "${r% *}" "${r#* }" >> piezas.txt
   n=$((n + 1))
 done
+
+if [ -n "${SOLO_PROVINCIA:-}" ]; then
+  echo
+  echo "SOLO_PROVINCIA=$SOLO_PROVINCIA: no se baja el padrón ni se sube nada; el fichero queda en $TRABAJO/nuevo/"
+  sed 's/^{"cpro": "\([^"]*\)", "asset": "\([^"]*\)", "url": "[^"]*", .*"sha256": "\([0-9a-f]*\)", "bytes": \([0-9]*\).*$/\1 \2 \3 \4/' piezas.txt
+  exit 0
+fi
 
 # ---- 2/3 padrón vivo (una sola bajada: dinámico y de 1,6 GB; se guarda comprimido con gzip -n, sin nombre ni fecha)
 if grep -q "^$ASSET_PADRON " existentes.txt; then
