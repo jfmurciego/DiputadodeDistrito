@@ -55,7 +55,7 @@ class SeisGenerales(unittest.TestCase):
             self.assertIn(ETIQUETAS[e], d["boton"][0], e)
 
     def test_una_provincia_con_sus_colores(self):
-        v = self._vista("alava")
+        v = self._vista("cod01")
         self.assertEqual(list(v), ELECCIONES)
         for e, d in v.items():
             self.assertEqual((d["n"], d["c"], d["colores"]), (3, 3, ALAVA[e]), e)
@@ -63,7 +63,7 @@ class SeisGenerales(unittest.TestCase):
 
     def test_cs_y_teruel_existe_con_color_propio_y_en_la_leyenda(self):
         # Madrid, abr. 2019: 7 distritos de Cs (rotacion/congreso_madrid.csv) más PP y PSOE; Teruel, nov. 2019: su único distrito es EXISTE.
-        m, t = self._vista("madrid"), self._vista("teruel")
+        m, t = self._vista("cod28"), self._vista("cod44")
         self.assertEqual((m["201904"]["n"], m["201904"]["c"], m["201904"]["colores"]), (59, 59, "#1d6fb8,#d32b2b,#e8650f"))
         self.assertEqual((t["201911"]["n"], t["201911"]["c"], t["201911"]["colores"]), (1, 1, "#8c5a2b"))
         self.assertIn("Cs", m["201904"]["leyenda"])

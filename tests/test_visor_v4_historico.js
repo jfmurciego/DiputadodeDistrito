@@ -81,7 +81,7 @@ async function esperar(pag, id, n) {
         salida.push({ vista: "espana", ancho: opc.viewport.width, eleccion: id, ...(await pag.evaluate(leer)) });
       }
       // tres provincias, con cada elección: Álava (3 distritos), Madrid (59; Cs en abr. 2019) y Teruel (1; Teruel Existe en nov. 2019)
-      for (const [prov, n, vista] of [["Álava", 3, "alava"], ["Madrid", 59, "madrid"], ["Teruel", 1, "teruel"]]) {
+      for (const [prov, n, vista] of [["Álava", 3, "cod01"], ["Madrid", 59, "cod28"], ["Teruel", 1, "cod44"]]) {
         await pag.fill("#search", prov); await pag.press("#search", "Enter");
         for (const [id, etq] of ELECCIONES) {
           await pag.locator("#elections button", { hasText: etq }).click();
