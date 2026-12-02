@@ -1,6 +1,6 @@
 <#
 PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS 1.0.0 (el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
+CAMBIOS 1.0.0 (NO_DETERMINISTA conserva los dos ficheros y escribe un diagnostico corto sin datos personales: numero de features de cada descarga, campos de primer nivel que difieren (sin features) y si las features ordenadas por CUSEC son identicas; -Provincia 01 repite solo esa provincia; el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
 cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
 MOTIVO: el INE corta la conexion a los runners y a la nube; el espejo con huella lo lee la adquisicion (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -11,6 +11,8 @@ Espacio: ~2 GB libres en la carpeta de trabajo (C:\ddd-espejo-ine; se puede borr
 USO (PowerShell del propietario, con su frase que autoriza crear el release y subir):
   1) Bajar el guion:   irm https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows.ps1 -OutFile espejo_windows.ps1
   2) Prueba sin subir: powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1 -Limite 1 -SoloBajar     (baja y valida la primera provincia; no toca el release)
+     Repetir solo una provincia: powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1 -Provincia 01 -SoloBajar
+     Si da NO_DETERMINISTA, pega en el chat el bloque DIAGNOSTICO (tambien queda en C:\ddd-espejo-ine\nuevo\diagnostico_NO_DETERMINISTA_01.txt) y NO borres los dos ficheros de esa carpeta.
   3) Lote completo:    powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1                          (20-40 min; el padron son ~1,6 GB)
   4) Pega en el chat el bloque entre "RESUMEN PARA PEGAR EN EL CHAT" y "FIN" (una linea por pieza: cpro, asset, sha256, bytes; y la del padron con contenido_sha256).
 Si falla, el mensaje empieza por ERROR y se puede repetir el mismo comando. Sale con codigo 1 si algo falla.
@@ -21,7 +23,8 @@ Ficheros ASCII (PowerShell 5.1 sin BOM los lee como ANSI).
 param(
     [string]$Trabajo = 'C:\ddd-espejo-ine',
     [switch]$SoloBajar,   # baja y valida, escribe MANIFIESTO.json, NO toca el release
-    [int]$Limite = 0      # procesa solo las N primeras provincias y no el padron (0 = todo); solo con -SoloBajar
+    [int]$Limite = 0,     # procesa solo las N primeras provincias y no el padron (0 = todo); solo con -SoloBajar
+    [string[]]$Provincia = @()   # procesa solo esas provincias (p. ej. -Provincia 01 o -Provincia 01,08) y no el padron; solo con -SoloBajar
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -136,6 +139,64 @@ function Subir([string]$fichero, [string]$nombre, [string]$tipo) {
     Write-Host "subido $nombre"
 }
 
+# NO_DETERMINISTA: diagnostico corto (sin geometrias ni datos personales). Si no se puede interpretar el JSON, lo dice y sigue: los dos ficheros quedan en disco.
+function Corto([string]$t) { if ($t.Length -gt 110) { $t.Substring(0, 107) + '...' } else { $t } }
+function Diagnostico-NoDeterminista([string]$f1, [string]$f2, [string]$cpro, [string]$sha1, [string]$sha2, [string]$carpeta) {
+    $l = New-Object System.Collections.ArrayList
+    [void]$l.Add("DIAGNOSTICO NO_DETERMINISTA CPRO=${cpro}")
+    [void]$l.Add("  sha256: $sha1 / $sha2")
+    [void]$l.Add("  bytes: $((Get-Item -LiteralPath $f1).Length) / $((Get-Item -LiteralPath $f2).Length)")
+    try {
+        Add-Type -AssemblyName System.Web.Extensions
+        $js = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+        $js.MaxJsonLength = [int]::MaxValue; $js.RecursionLimit = 1000
+        $d1 = $js.DeserializeObject([IO.File]::ReadAllText($f1, [Text.Encoding]::UTF8))
+        $d2 = $js.DeserializeObject([IO.File]::ReadAllText($f2, [Text.Encoding]::UTF8))
+        $x1 = @($d1['features']); $x2 = @($d2['features'])
+        # (c) numero de features de cada descarga
+        [void]$l.Add("  (c) features: descarga1=$($x1.Count) descarga2=$($x2.Count)")
+        # (a) campos de primer nivel que difieren, excluyendo features
+        $claves = @(@($d1.Keys) + @($d2.Keys) | Where-Object { $_ -ne 'features' } | Sort-Object -Unique)
+        $difieren = @()
+        foreach ($k in $claves) {
+            $t1 = if ($d1.ContainsKey($k)) { $js.Serialize($d1[$k]) } else { '(no existe)' }
+            $t2 = if ($d2.ContainsKey($k)) { $js.Serialize($d2[$k]) } else { '(no existe)' }
+            if ($t1 -ne $t2) { $difieren += $k; [void]$l.Add("      $k : $(Corto $t1) / $(Corto $t2)") }
+        }
+        [void]$l.Add("  (a) campos de primer nivel que difieren (sin features): $(if ($difieren.Count) { $difieren -join ', ' } else { 'ninguno' })")
+        # (b) features ordenadas por CUSEC (o id): identicas?
+        $idDe = { param($f) $p = $f['properties']; if ($p -and $p.ContainsKey('CUSEC')) { [string]$p['CUSEC'] } elseif ($f.ContainsKey('id')) { [string]$f['id'] } else { '' } }
+        $o1 = @($x1 | Sort-Object -Property @{ Expression = { & $idDe $_ } })
+        $o2 = @($x2 | Sort-Object -Property @{ Expression = { & $idDe $_ } })
+        $ids1 = @($o1 | ForEach-Object { & $idDe $_ }); $ids2 = @($o2 | ForEach-Object { & $idDe $_ })
+        if (($ids1 -join ',') -ne ($ids2 -join ',')) {
+            [void]$l.Add("  (b) las features NO tienen los mismos identificadores (descarga1 solo: $(@($ids1 | Where-Object { $ids2 -notcontains $_ }).Count); descarga2 solo: $(@($ids2 | Where-Object { $ids1 -notcontains $_ }).Count))")
+        } else {
+            $malas = @()
+            for ($i = 0; $i -lt $o1.Count; $i++) { if ($js.Serialize($o1[$i]) -ne $js.Serialize($o2[$i])) { $malas += $i } }
+            if ($malas.Count -eq 0) {
+                [void]$l.Add("  (b) las features, ordenadas por CUSEC, son IDENTICAS: solo cambia el orden o los campos de primer nivel")
+            } else {
+                [void]$l.Add("  (b) las features ordenadas por CUSEC NO son identicas: difieren $($malas.Count) de $($o1.Count)")
+                foreach ($i in ($malas | Select-Object -First 3)) {
+                    $nombres = @()
+                    foreach ($k in @(@($o1[$i].Keys) + @($o2[$i].Keys) | Sort-Object -Unique)) {
+                        if ($js.Serialize($o1[$i][$k]) -ne $js.Serialize($o2[$i][$k])) { $nombres += $k }
+                    }
+                    [void]$l.Add("      ejemplo CUSEC=$($ids1[$i]): difieren los campos $($nombres -join ', ')")
+                }
+            }
+        }
+    } catch {
+        [void]$l.Add("  diagnostico detallado no disponible: $($_.Exception.GetType().Name): $($_.Exception.Message)")
+    }
+    $texto = $l -join "`n"
+    [IO.File]::WriteAllText((Join-Path $carpeta "diagnostico_NO_DETERMINISTA_${cpro}.txt"), $texto + "`n", (New-Object Text.UTF8Encoding($false)))
+    Write-Host ''
+    Write-Host $texto
+    Write-Host ''
+}
+
 function Buscar-Gh {
     $c = Get-Command gh -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($c) { return $c.Source }
@@ -146,7 +207,7 @@ function Buscar-Gh {
 }
 
 try {
-    if ($Limite -gt 0 -and -not $SoloBajar) { throw 'ERROR: -Limite solo se usa con -SoloBajar (una subida parcial dejaria el release incompleto).' }
+    if (($Limite -gt 0 -or $Provincia.Count -gt 0) -and -not $SoloBajar) { throw 'ERROR: -Limite y -Provincia solo se usan con -SoloBajar (una subida parcial dejaria el release incompleto).' }
     if (-not (Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue)) { throw 'ERROR: no encuentro curl.exe (Windows 10 1803 o posterior).' }
     $Trabajo = [IO.Path]::GetFullPath($Trabajo)
     $nuevo = Join-Path $Trabajo 'nuevo'
@@ -209,9 +270,9 @@ try {
     $pendientes = New-Object System.Collections.ArrayList
 
     # ---- 1/3 provincias: dos descargas iguales
-    $hasta = if ($Limite -gt 0) { $Limite } else { 52 }
-    for ($n = 1; $n -le $hasta; $n++) {
-        $cpro = '{0:D2}' -f $n
+    $lista = if ($Provincia.Count -gt 0) { @($Provincia | ForEach-Object { '{0:D2}' -f [int]$_ }) } elseif ($Limite -gt 0) { @(1..$Limite | ForEach-Object { '{0:D2}' -f $_ }) } else { @(1..52 | ForEach-Object { '{0:D2}' -f $_ }) }
+    $parcial = ($Limite -gt 0 -or $Provincia.Count -gt 0)
+    foreach ($cpro in $lista) {
         $asset = "secciones_2025_${cpro}.geojson"
         $url = Url-De $cpro
         $f = Join-Path $nuevo $asset
@@ -223,7 +284,11 @@ try {
             if (-not (Bajar-Url $url $f 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE" }
             if (-not (Bajar-Url $url "${f}.2" 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE (2.a vez)" }
             $a1 = Sha256Hex $f; $a2 = Sha256Hex "${f}.2"
-            if ($a1 -ne $a2) { throw "ERROR: NO_DETERMINISTA CPRO=${cpro}: dos peticiones seguidas dan bytes distintos ($a1 / $a2); no se sube nada de esa pieza" }
+            if ($a1 -ne $a2) {
+                # se CONSERVAN los dos ficheros y se explica en que difieren (sin features completas ni datos personales)
+                Diagnostico-NoDeterminista $f "${f}.2" $cpro $a1 $a2 $nuevo
+                throw "ERROR: NO_DETERMINISTA CPRO=${cpro}: dos peticiones seguidas dan bytes distintos ($a1 / $a2); no se sube nada de esa pieza. Ficheros conservados: $f y ${f}.2"
+            }
             $motivo = Valida-Provincia $f $cpro
             if ($motivo) { throw "ERROR: ESPEJO_NO_VALIDO CPRO=${cpro}: $motivo; no se sube nada" }
             Contra-Manifiesto $asset $a1
@@ -237,7 +302,7 @@ try {
 
     # ---- 2/3 padron vivo (una sola bajada: dinamico y de ~1,6 GB; se guarda en gzip)
     $padronPieza = $null
-    if ($Limite -le 0) {
+    if (-not $parcial) {
         $gz = Join-Path $nuevo $ASSET_PADRON
         if ($existentes.ContainsKey($ASSET_PADRON)) {
             $d = Del-Release $ASSET_PADRON

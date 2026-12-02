@@ -169,8 +169,28 @@ class GuionWindows(unittest.TestCase):
         self.assertIn("[long]$mr.Groups[1].Value -ne $feats", cuerpo)
         self.assertIn("ESPEJO_INCOMPLETO", cuerpo)
 
+    def test_no_determinista_conserva_los_ficheros_y_diagnostica(self):
+        cuerpo = CODIGO[CODIGO.index("\ntry {"):]
+        llamada = cuerpo.index("Diagnostico-NoDeterminista $f")
+        lanzar = cuerpo.index("throw \"ERROR: NO_DETERMINISTA")
+        borrar = cuerpo.index('Remove-Item -LiteralPath "${f}.2"')
+        self.assertLess(llamada, lanzar)
+        self.assertLess(lanzar, borrar)  # los dos ficheros se conservan: el .2 solo se borra tras superar la comprobación
+        fn = re.search(r"function Diagnostico-NoDeterminista.*?\n}\n", CODIGO, re.S).group(0)
+        for pieza in ("(c) features:", "(a) campos de primer nivel que difieren (sin features)", "(b) las features", "CUSEC", "diagnostico_NO_DETERMINISTA_", "Where-Object { $_ -ne 'features' }"):
+            self.assertIn(pieza, fn)
+        self.assertNotIn("Write-Host $js.Serialize($d1", fn)  # nunca se vuelcan features ni geometrías completas
+        self.assertIn("Corto $t1", fn)
+
+    def test_provincia_repite_solo_esa_provincia_y_exige_solo_bajar(self):
+        self.assertIn("[string[]]$Provincia", CODIGO)
+        self.assertIn("-Limite y -Provincia solo se usan con -SoloBajar", CODIGO)
+        self.assertIn("-Provincia 01 -SoloBajar", PS1)
+        self.assertRegex(CODIGO, r"\$parcial = \(\$Limite -gt 0 -or \$Provincia\.Count -gt 0\)")
+        self.assertRegex(CODIGO, r"if \(-not \$parcial\) \{\s*\$gz")  # el padrón no se baja en una pasada parcial
+
     def test_solo_bajar_no_toca_el_release_y_limite_exige_solo_bajar(self):
-        self.assertIn("-Limite solo se usa con -SoloBajar", PS1)
+        self.assertIn("-Limite y -Provincia solo se usan con -SoloBajar", PS1)
         self.assertRegex(PS1, r"if \(-not \$SoloBajar\) \{\s*\$gh = Buscar-Gh")
 
 
