@@ -3,9 +3,10 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.0_20261202.py
-CAMBIOS: 1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
+VERSIÓN: 1.4.2 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.1_20261202.py
+CAMBIOS: 1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
+  1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
   1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
   cuadre, votos de otro mapa, sin votos, distritos que no casan, cobertura baja, sin CSV M07; con `motivo` siempre; nunca se sube ni se publica), `no_aplica` o
   `fallo` (infraestructura: R2, sha256, ERROR). Una excepción en un territorio es una fila ERROR, no corta el bucle. El informe cuenta `publicables` y
@@ -200,7 +201,7 @@ class DatosIlegibles(Exception):
 
 def clasificar(f: dict) -> str:
     """T-682: `publicable` | `apartada` | `no_aplica` | `fallo`. Una apartada nunca se publica y siempre dice por qué."""
-    e = f["estado"]
+    e = f.get("estado")  # una fila sin `estado` (informe antiguo o mal formado) no es publicable: `fallo`, sin KeyError
     if e == "OK":
         return "publicable"
     if e == "NO_APLICA":
@@ -578,7 +579,7 @@ def lineas_para_log(inf: dict, sha_informe: str, clave_informe: str) -> list[str
     out += [f"P75_ZIP territorio={f['territorio']} run={f['run']} sha256={f.get('sha256_salida')} clave={f.get('clave_r2')}" for f in inf["territorios"]]
     out += [f"P75_CIFRAS territorio={f['territorio']} votos_total={f['votos_total']} sin_casar_pct={f.get('sin_casar_pct')} sin_bloque_pct={f.get('sin_bloque_pct')}"
             for f in inf["territorios"] if f.get("votos_total") is not None]
-    out += [f"P75_APARTADA territorio={f['territorio']} estado={f['estado']} motivo={f.get('motivo')}" for f in inf["territorios"] if clasificar(f) == "apartada"]
+    out += [f"P75_APARTADA territorio={f['territorio']} estado={f.get('estado')} motivo={f.get('motivo')}" for f in inf["territorios"] if clasificar(f) == "apartada"]
     return out
 
 

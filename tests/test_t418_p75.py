@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 Doble vuelta desde R2 (T-418) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.0.0 · FECHA: 2026-11-19 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t418_p75_v1.0.0_20261119.py
+CAMBIOS: 1.0.1 (T-682b): el fixture de fusión usa SIN_PAQUETE_EN_R2 como fallo de infraestructura (SIN_CSV_M07 es apartada desde T-682 y sustituye a la OK anterior, con `antes_ok`); se prueba también la apartada.
 FUNCIÓN: valores esperados a mano (distrito de DISENO T-409 §7 adaptado): éxito con salida determinista, sha256 distinto, paquete sin el CSV de M07,
   sin paquete, cobertura baja (elección distinta), selección de territorios y subida a R2 de los ZIP.
 """
@@ -192,8 +193,12 @@ class P75(unittest.TestCase):
         f = p75.fusionar_informe(ant, nue)
         self.assertEqual([(x["territorio"], x["run_p75"]) for x in f["territorios"]], [("nac01", "2-1"), ("nac02", "1-1"), ("nac03", "2-1")])
         self.assertEqual((f["ok"], f["total"], f["run_p75"]), (2, 3, "2-1"))
-        mal = dict(nue, territorios=[{"territorio": "nac02", "estado": "SIN_CSV_M07", "run_p75": "2-1"}])
-        self.assertEqual(p75.fusionar_informe(ant, mal)["territorios"][1]["run_p75"], "1-1")  # un fallo no sustituye a una fila OK
+        mal = dict(nue, territorios=[{"territorio": "nac02", "estado": "SIN_PAQUETE_EN_R2", "run_p75": "2-1"}])
+        self.assertEqual(p75.fusionar_informe(ant, mal)["territorios"][1]["run_p75"], "1-1")  # un fallo de infraestructura no sustituye a una fila OK
+        # T-682b: una apartada (SIN_CSV_M07 ya lo es desde T-682) SÍ sustituye a la OK anterior: nunca se conserva una fila publicable de un territorio apartado
+        apartada = dict(nue, territorios=[{"territorio": "nac02", "estado": "SIN_CSV_M07", "run_p75": "2-1"}])
+        x = p75.fusionar_informe(ant, apartada)["territorios"][1]
+        self.assertEqual((x["estado"], x["run_p75"], x["antes_ok"]), ("SIN_CSV_M07", "2-1", "1-1"))
         otro = dict(nue, entradas={"bloques": {"sha256": "x"}, "alias": {"sha256": "a"}})
         self.assertEqual([x["territorio"] for x in p75.fusionar_informe(ant, otro)["territorios"]], ["nac01", "nac03"])  # otros bloques: de nuevo
 
