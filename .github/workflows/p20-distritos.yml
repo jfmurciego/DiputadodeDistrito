@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.7
+# VERSIÓN: 1.0.8
+# CAMBIOS 1.0.8: T-684 (D-273): ruta «acreditar» (la 00 llama con `params` y sin `territory_id`): `resolve` lleva
+#   `if: !cancelled() && needs.entrada.result == 'success'` y `official_sources` y `m01` anteponen `!cancelled() &&`.
+#   En esa ruta `interfaz` y `resolver_interfaz` se saltan, y GitHub salta en cadena todo job sin función de estado
+#   cuyo antecesor (aunque sea indirecto) se saltó: `entrada` corría y `resolve`, P21 y pre_m04_evidence salían saltados.
+# MOTIVO 1.0.8: run 46907855327 (nac08), job 143560636474: la P20 no recibió evidencia M03U y la puerta rechazó la PENDING.
+# ANTERIOR (1.0.7): legacy/workflows/p20-distritos_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
 #   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
 #   obtienen el commit de código con herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
@@ -740,6 +746,7 @@ jobs:
   resolve:
     name: P20 Resolver contrato y tramo
     needs: entrada
+    if: ${{ !cancelled() && needs.entrada.result == 'success' }}  # T-684: sin función de estado heredaba el saltado de resolver_interfaz
     runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.range.outputs.mode }}
@@ -840,7 +847,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -1040,7 +1047,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
