@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.8.2 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.1_20261202.py
-CAMBIOS: 1.8.2 (T-682c): `_promover_ambito` (P40) aplica también `_sin_publicar_si_apartada`: una fila con `apartada_en` no se copia a `mapas/` aunque diga OK y traiga `clave_r2` (simetría con `publicar_aut`; informe antiguo o editado a mano).
+VERSIÓN: 1.8.3 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.2_20261202.py
+CAMBIOS: 1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
+  1.8.2 (T-682c): `_promover_ambito` (P40) aplica también `_sin_publicar_si_apartada`: una fila con `apartada_en` no se copia a `mapas/` aunque diga OK y traiga `clave_r2` (simetría con `publicar_aut`; informe antiguo o editado a mano).
   1.8.1 (T-682b): defensa en profundidad: una fila con `apartada_en` se trata como apartada (no publicable: se salta con `::warning` y va a `sin_doble_vuelta`) aunque diga OK y traiga `clave_r2`; si su `apartada_en` no es un estado apartado o no trae motivo, INFORME_INCOMPLETO.
   1.8.0 (T-682, D-266/D-270): una comunidad APARTADA por la P75 (`CUADRE_NO_OK`, `DATOS_ILEGIBLES`, `SIN_ELECCION_VIGENTE`, `COBERTURA_BAJA`, `DISTRITOS_NO_CASAN`,
   `SIN_CSV_M07`, `VARIOS_CSV_M07`, `VOTOS_DE_OTRO_MAPA`; con motivo y sin ZIP) ya no rechaza todo el informe: se salta con `::warning` y su motivo en `sin_doble_vuelta`, y se publican
@@ -82,7 +83,7 @@ ESPERADOS = 52  # territorios del Congreso (nac): el informe fijado debe traerlo
 TERRITORIO = re.compile(r"^nac\d{2}$")
 TERRITORIO_AUT = re.compile(r"^aut\d{2}$")
 ESTADOS_APARTADA = ("CUADRE_NO_OK", "DATOS_ILEGIBLES", "SIN_ELECCION_VIGENTE", "COBERTURA_BAJA", "DISTRITOS_NO_CASAN", "SIN_CSV_M07", "VARIOS_CSV_M07",
-                    "VOTOS_DE_OTRO_MAPA")  # T-682: apartadas por la P75 (p75_doble_vuelta_r2.APARTADAS menos SIN_VOTOS_AUTONOMICOS, que ya era declarada)
+                    "VOTOS_DE_OTRO_MAPA", "SIN_BLOQUES")  # T-682: apartadas por la P75 (p75_doble_vuelta_r2.APARTADAS menos SIN_VOTOS_AUTONOMICOS, que ya era declarada)
 ESTADOS_SIN_DV = ("NO_APLICA", "SIN_VOTOS_AUTONOMICOS", *ESTADOS_APARTADA)  # declarados con motivo: se publican como «sin doble vuelta», nunca en silencio
 TOLERANCIA_GRADOS = 0.0005  # Douglas-Peucker; ≈ 55 m en latitudes españolas
 DECIMALES = 5  # ≈ 1 m

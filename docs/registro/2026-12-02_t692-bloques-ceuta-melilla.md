@@ -5,6 +5,7 @@
 **Cambio.**
 - `bloques_autonomicas.py` 1.5.0: aut18 y aut19 entran en `VIGENTES` con sus votos oficiales (T-676; ZIP de Interior sha256 20dac696…0de3, release `fuente-infoelectoral-municipales-202305`, municipios 51001 y 52001, candidaturas del fichero 03 verificadas). Regla nueva `PODEMOS` → Izquierdas (familia Podemos–Sumar de la tabla aprobada) y `CS` → sin bloque (como Cs). Las dos tablas (`bloques_partidos_autonomicas_2026-11-25.csv`, `alias_partidos_autonomicas.csv`) las regenera el generador, no se tocan a mano. Único efecto colateral: el motivo de aut08/CS pasa de «resto de menores» a «D-168: Cs» (mismo bloque, vacío).
 - `doble_vuelta.py` 1.6.0 y `doble_vuelta_cobertura.py` 1.2.1: `SinFilasBloques(ValueError)`.
+- `publicar_doble_vuelta.py` 1.8.3: `SIN_BLOQUES` en ESTADOS_APARTADA (si no, el publicador la tomaba por estado desconocido y rechazaba todo; test de extremo a extremo).
 - `p75_doble_vuelta_r2.py` 1.4.3: `SIN_BLOQUES` es apartada (con motivo) en nacional y aut, como CUADRE_NO_OK; las demás siguen.
 
 **Tabla de asignaciones (D-182).**

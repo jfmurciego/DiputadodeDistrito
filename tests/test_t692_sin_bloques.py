@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: P75, comunidad sin filas de bloques (T-692) y bloques de Ceuta y Melilla 2023-05
 VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-FUNCIÓN: una comunidad sin filas de bloques de su elección sale `SIN_BLOQUES` (apartada con motivo, no excepción ni fallo) y las demás siguen;
+FUNCIÓN: (también hasta el publicador: se salta con aviso y las demás se publican) una comunidad sin filas de bloques de su elección sale `SIN_BLOQUES` (apartada con motivo, no excepción ni fallo) y las demás siguen;
   la tabla real trae las candidaturas oficiales de aut18 y aut19 (votos de los MANIFEST de T-676, cifras literales de Interior).
 """
 import csv
@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import doble_vuelta as dv  # noqa: E402
 import p75_doble_vuelta_r2 as p75  # noqa: E402
+import publicar_doble_vuelta as pdv  # noqa: E402
+import test_t682_p75_apartadas as t682  # noqa: E402
 import test_t427_p75_aut as t427  # noqa: E402
 
 BLOQUES = ROOT / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
@@ -41,6 +43,20 @@ class SinBloques(unittest.TestCase):
         self.assertTrue(issubclass(dv.SinFilasBloques, ValueError))
         with self.assertRaises(dv.SinFilasBloques):
             dv.cargar_tabla(BLOQUES, "1999-01", "aut18")
+
+
+class HastaElPublicador(unittest.TestCase):
+    def test_todo_estado_apartado_por_la_p75_lo_acepta_el_publicador(self):
+        self.assertEqual(sorted(p75.APARTADAS - {"SIN_VOTOS_AUTONOMICOS"} - set(pdv.ESTADOS_APARTADA)), [])
+
+    def test_publica_las_ok_y_aparta_la_sin_bloques(self):
+        ap = {"territorio": "aut19", "run": "3019", "estado": "SIN_BLOQUES", "motivo": "Sin filas de la elección 2023-05 y comunidad aut19 en x.csv"}
+        ind, err, out, ficheros = t682.PublicadorAcepta("test_se_publica_la_ok_y_la_apartada_no").correr([ap])
+        self.assertEqual(err, "")
+        self.assertIn("aut01/resultados_doble_vuelta.csv", ficheros)
+        self.assertFalse(any(f.startswith("aut19/") for f in ficheros))
+        self.assertEqual([(x["id"], x["estado"]) for x in ind["sin_doble_vuelta"]], [("aut19", "SIN_BLOQUES")])
+        self.assertIn("::warning title=DOBLE_VUELTA_APARTADA_SIN_BLOQUES::aut19", out)
 
 
 class TablaReal(unittest.TestCase):
