@@ -7,6 +7,17 @@
   "main": "f7249e67",
   "rama": "e254a4b7 (PR #1238)"
  },
+ "entorno": {
+  "python": "3.11.13",
+  "numpy": "2.4.6",
+  "shapely": "2.1.1",
+  "geos": "3.13.1",
+  "pandas": "2.3.2",
+  "geopandas": "1.1.1",
+  "pyogrio": "0.11.1",
+  "pyproj": "3.7.2",
+  "fuente": "requirements.lock 1.2.0 (T-685); la imagen de CI y los runners lo instalan igual; main y rama se comparan siempre en este entorno"
+ },
  "entradas": {
   "seccionado_2025.zip": {
    "sha256": "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4",

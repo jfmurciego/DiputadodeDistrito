@@ -41,3 +41,6 @@ T-521a se hizo con un paquete sintético que no está guardado y con un contrato
   - sha256 de los 52 contratos `_2026`, que son los mismos en `main@f7249e67` y en la rama.
 - **Código:** `main@f7249e67` y la rama.
 - **Resultado:** las huellas de formación y de optimización de cada provincia en los dos códigos (50 de 52 iguales).
+
+## Entorno (T-685)
+Las huellas dependen de GEOS, shapely y numpy. `LINEA_BASE.json` anota en `entorno` las versiones (Python 3.11.13, numpy 2.4.6, shapely 2.1.1 con GEOS 3.13.1, pandas, geopandas, pyogrio, pyproj) y `requirements.lock` 1.2.0 las fija; la imagen de CI y los runners lo instalan igual. Main y rama se miden siempre en ese mismo entorno: `python -m pip install -r requirements.lock` y, antes de medir, `python -m unittest tests.test_t685_entorno_fijo` (falla si el entorno instalado difiere). La huella de P30 (`P30.json`, `entorno`) ya guarda numpy, shapely y GEOS.
