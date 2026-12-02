@@ -32,7 +32,7 @@ Contratos `nac*_2026`, montados en local por la ruta de la batería (`entradas_u
 | criterio | resultado |
 |---|---|
 | (a) Madrid y Málaga sin reglas añadidas | **Madrid: mapa válido** (59 distritos, de 103.243 a 138.012, 0 violaciones del núcleo; tras la optimización, `hard=0` y 0 violaciones). **Málaga: mapa válido** tras la optimización (0 violaciones, `hard=0`). Ninguna regla nueva: Málaga solo usa su exención declarada de Fuengirola (clase b, D-6). |
-| (b) las que hoy pasan, misma huella | **48 de 48** provincias medibles dan el mismo sha256 en la salida de formación y en la de optimización que `main` con el mismo montaje. Las otras 4: Madrid y Málaga cambian (ver a); La Rioja y Toledo fallan antes de la formación, en `main` y aquí. |
+| (b) las que hoy pasan, misma huella | Montaje C, estilo T-521a, desde cero frente a `main@f7249e67`: **50 de 52** iguales, La Rioja y Toledo incluidas; solo cambian Madrid y Málaga (`comparacion/`). Montaje A: **48 de 48** provincias medibles dan el mismo sha256 en la salida de formación y en la de optimización que `main` con el mismo montaje. Las otras 4: Madrid y Málaga cambian (ver a); La Rioja y Toledo fallan antes de la formación, en `main` y aquí. |
 | (c) caso imposible a propósito | `tests/test_t666_formacion_global.py`: «enclave bajo el suelo» (certificado local) y «reparto global» (ciudad entre dos pueblos con un solo mixto: núcleo R-POB-SUELO + R-POB-TECHO + R-CONTIG). |
 | (d) tiempos | tabla siguiente |
 
