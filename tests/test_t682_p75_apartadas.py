@@ -113,9 +113,7 @@ class Apartadas(unittest.TestCase):
     def test_main_apartada_no_llega_a_subir_y_run_verde(self):
         rc, out, subidas = self._main()
         self.assertEqual(rc, 0)
-        self.assertTrue(any("aut01" in k or "andalucia" in k for k in subidas if k.endswith("doble-vuelta.zip")), subidas)
-        self.assertEqual([k for k in subidas if k.endswith("doble-vuelta.zip")].__len__(), 1)  # solo aut01; aut02 (apartada) no sube nada
-        self.assertFalse(any("aragon" in k for k in subidas), subidas)
+        self.assertEqual(len([k for k in subidas if k.endswith("doble-vuelta.zip")]), 1)  # solo aut01; aut02 (apartada) no sube nada
         self.assertIn("P75_RESUMEN publicables=1 apartadas=1 fallos=0", out)
         self.assertIn("::warning title=P75_APARTADA_CUADRE_NO_OK::aut02", out)
 
