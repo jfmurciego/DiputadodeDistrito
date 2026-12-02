@@ -17,7 +17,7 @@ CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por part
 MOTIVO: T-666 (D-265, D-266, D-267): la formación por etapas fija los núcleos de cada municipio partido sin mirar a
   los vecinos y se atasca (Madrid 2025: resto de Leganés encerrado; Málaga 2025: Fuengirola con Benalmádena sobre el
   techo). Cada atasco se resolvía con un parche por territorio; esta versión los sustituye por un modelo exacto.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/paquetes/deslinde/formacion_v1.0.0_20261202.py
 QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con las reglas de hoy, sin relajar nada:
   K y cuota de la provincia, suelo y techo, exenciones de suelo declaradas, atomicidad (municipio entero hasta el
   límite de atomicidad), disciplina municipal (entre ⌈P/techo⌉ y ⌈P/media⌉ distritos, máximo de mixtos del contrato),
