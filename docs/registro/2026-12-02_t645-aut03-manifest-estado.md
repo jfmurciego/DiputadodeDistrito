@@ -1,0 +1,7 @@
+## 2026-12-02 — T-645 — MANIFEST de comunidad de aut03 y corrección del tema 13 del tablero
+
+- Causa: aut03 (Asturias) solo tenía el MANIFEST por elección (`202305/`, nivel municipio), sin el de comunidad que tienen las demás en verde. El tablero decía que el fichero de Castilla-La Mancha 2023 había desaparecido.
+- Cambio: `datos/resultados/doble_vuelta_autonomicas/aut03/MANIFEST.json` con la forma de aut04 (cuadre de entrada = salida, 520 466 votos, sin pérdidas). `docs/ESTADO.md` tema 13: el fichero de Castilla-La Mancha sí está en `main` (sha256 `6d44efc5…`; lo que desapareció es la fuente oficial del portal); semáforo 🟡, 14 de 19 en verde.
+- No hecho: filas de Ceuta y Melilla en `configuracion/calendario_autonomicas.csv` (sin fuente oficial con sha256 localizada; el calendario lo genera `calendario_autonomicas.py` y `test_calendario_autonomicas` exige 17 comunidades sin ellas).
+- Pruebas: tests de contrato y de calendario.
+- Riesgos: ninguno para la regeneración; no toca p10, p20, p30 ni p00-cadena.
