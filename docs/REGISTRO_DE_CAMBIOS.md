@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.801
+Versión: 1.0.804
 Fecha: 2026-12-02
-Alcance: T-658 — Plan: D-260 y D-261
+Alcance: T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d261.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b4e674e150808283237c89a369132b0d7d43aab9
+Cambios/motivo: entrada docs/registro/2026-12-02_t599a-inventario-fuentes-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b7513e4e6358458db38031b8420b8ca435d6076a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:b4e674e150808283237c89a369132b0d7d43aab9
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.804 · [2026-12-02 — T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)](registro/2026-12-02_t599a-inventario-fuentes-r2.md)
+- 1.0.803 · [2026-12-02 — T-662 (2) — Plan: D-263 (olas de la regeneración)](registro/2026-12-02_planificador-plan-d263.md)
+- 1.0.802 · [2026-12-02 — T-662 — Plan: D-262 (más frentes en paralelo)](registro/2026-12-02_planificador-plan-d262.md)
 - 1.0.801 · [2026-12-02 — T-658 — Plan: D-260 y D-261](registro/2026-12-02_planificador-plan-d261.md)
 - 1.0.800 · [2026-12-02 — T-649 — Procedencia en tres niveles (oficial · secundaria · archivo) y aviso suave (D-259)](registro/2026-12-02_t649-procedencia-tres-niveles.md)
 - 1.0.799 · [2026-12-02 — T-545 — Gobernanza ligera de legacy/](registro/2026-12-02_t642-t545-legacy-ligero.md)
