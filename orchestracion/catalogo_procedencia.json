@@ -6213,13 +6213,13 @@
   },
   "congreso_la_coruna": {
    "fuente_territorial": {
-    "run_id": "43764621629",
-    "package_sha256": "867774a6dc44106e590cf586110de9ac763a9ef387fb84e47f76aff0436d7bf9",
-    "artifact_sha256": "1c7fe87cab6327738fbb14cbb60d6fbcef1a2fa54910925add841a62bc6f2147",
-    "territorial_identity_sha256": "fb304315c15e9e7b2d9070266813026807cdcc3c32521d39a095097f280b87d1",
-    "receipt_path": "territorios/nac15/evidencia/fuentes_territoriales/2025/fb304315c15e9e7b2d9070266813026807cdcc3c32521d39a095097f280b87d1/43764621629/receipt.json",
-    "population_year": 2023,
-    "section_year": 2023
+    "run_id": "46878861386",
+    "package_sha256": "98d7936e853249d62cc29ec27d0656387227205c54e4e01100e715eedeb003ea",
+    "artifact_sha256": "0ad01f637cb17088538c1a4850b2435f9d1e13f3852ae4a15466b281b8a585b1",
+    "territorial_identity_sha256": "00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e",
+    "receipt_path": "territorios/nac15/evidencia/fuentes_territoriales/2025/00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e/46878861386/receipt.json",
+    "population_year": 2025,
+    "section_year": 2025
    },
    "fuente_electoral": null,
    "doi": null,
@@ -11775,13 +11775,13 @@
   },
   "nac15": {
    "fuente_territorial": {
-    "run_id": "43764621629",
-    "package_sha256": "867774a6dc44106e590cf586110de9ac763a9ef387fb84e47f76aff0436d7bf9",
-    "artifact_sha256": "1c7fe87cab6327738fbb14cbb60d6fbcef1a2fa54910925add841a62bc6f2147",
-    "territorial_identity_sha256": "fb304315c15e9e7b2d9070266813026807cdcc3c32521d39a095097f280b87d1",
-    "receipt_path": "territorios/nac15/evidencia/fuentes_territoriales/2025/fb304315c15e9e7b2d9070266813026807cdcc3c32521d39a095097f280b87d1/43764621629/receipt.json",
-    "population_year": 2023,
-    "section_year": 2023
+    "run_id": "46878861386",
+    "package_sha256": "98d7936e853249d62cc29ec27d0656387227205c54e4e01100e715eedeb003ea",
+    "artifact_sha256": "0ad01f637cb17088538c1a4850b2435f9d1e13f3852ae4a15466b281b8a585b1",
+    "territorial_identity_sha256": "00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e",
+    "receipt_path": "territorios/nac15/evidencia/fuentes_territoriales/2025/00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e/46878861386/receipt.json",
+    "population_year": 2025,
+    "section_year": 2025
    },
    "fuente_electoral": null,
    "doi": null,
