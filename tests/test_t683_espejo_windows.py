@@ -189,6 +189,54 @@ class GuionWindows(unittest.TestCase):
         self.assertRegex(CODIGO, r"\$parcial = \(\$Limite -gt 0 -or \$Provincia\.Count -gt 0\)")
         self.assertRegex(CODIGO, r"if \(-not \$parcial\) \{\s*\$gz")  # el padrón no se baja en una pasada parcial
 
+    # --- regla de determinismo: solo el VALOR de timeStamp de primer nivel puede cambiar (lógica emulada en Python con la misma expresión regular extraída del guion) ---
+    def _igual_salvo_ts(self, a: str, b: str) -> bool:
+        fn = re.search(r"function Igual-Salvo-TimeStamp.*?\n}\n", CODIGO, re.S).group(0)
+        regex = re.search(r"\$re = '([^']*)'", fn).group(1)
+        t = [a.encode("latin-1").decode("latin-1"), b.encode("latin-1").decode("latin-1")]
+        n = []
+        for x in t:
+            if x.count('"timeStamp"') != 1:
+                return False
+            m = re.search(regex, x)
+            if not m:
+                return False
+            pre = x[:m.start(2)]
+            if pre.count("{") - pre.count("}") != 1 or pre.count("[") - pre.count("]") != 0:
+                return False
+            n.append(x[:m.start(2)] + "TIMESTAMP_NORMALIZADO" + x[m.end(2):])
+        return n[0] == n[1]
+
+    def test_solo_cambia_el_valor_de_timestamp_pasa_y_cualquier_otra_cosa_para(self):
+        base = lambda ts, **kw: self._geojson("01", 3, timeStamp=ts, numberMatched=3, numberReturned=3, **kw)  # noqa: E731
+        a, b = base("2026-12-02T17:31:15.699Z"), base("2026-12-02T17:31:20.032Z")
+        self.assertNotEqual(a, b)
+        self.assertTrue(self._igual_salvo_ts(a, b))                       # solo el valor de timeStamp (el caso real de CPRO=01)
+        self.assertFalse(self._igual_salvo_ts(a, b + " "))                # timeStamp y un byte más
+        self.assertIn("0100100001", b)
+        self.assertFalse(self._igual_salvo_ts(a, b.replace("0100100001", "0100100009", 1)))  # timeStamp y un dato de una feature
+        self.assertTrue(self._igual_salvo_ts(a.replace("2026-12-02T17:31:15.699Z", "x"), b))  # longitudes de valor distintas: sigue siendo solo el valor
+        self.assertFalse(self._igual_salvo_ts(a, b.replace('"timeStamp"', '"TimeStamp"')))     # otro nombre de campo
+        self.assertFalse(self._igual_salvo_ts(a, b.replace('"timeStamp": "', '"timeStamp":  "')))  # otro espaciado: el resto no es idéntico
+
+    def test_timestamp_solo_vale_si_es_unico_y_de_primer_nivel(self):
+        doble = lambda t1, t2: self._geojson("01", 2, timeStamp=t1, otro={"timeStamp": t2})  # noqa: E731
+        self.assertFalse(self._igual_salvo_ts(doble("a", "x"), doble("b", "x")))  # dos apariciones: no es elegible
+        anidado = lambda ts: json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "01", "timeStamp": ts}}]})  # noqa: E731
+        self.assertFalse(self._igual_salvo_ts(anidado("a"), anidado("b")))        # timeStamp dentro de una feature: NO es de primer nivel
+        al_final = lambda ts: '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "01"}}], "timeStamp": "' + ts + '"}'  # noqa: E731
+        self.assertTrue(self._igual_salvo_ts(al_final("a"), al_final("b")))       # tras las features también es de primer nivel
+
+    def test_se_sube_la_primera_descarga_tal_cual_y_el_manifiesto_lo_anota(self):
+        self.assertIn("Igual-Salvo-TimeStamp $f", CODIGO)
+        self.assertIn("$sha = $a1", CODIGO)                                 # sha256 real de la primera descarga
+        self.assertIn("comparacion_excluye", CODIGO)
+        self.assertIn("regla_determinismo", CODIGO)
+        self.assertIn("[string]::Equals($n[0], $n[1], [StringComparison]::Ordinal)", CODIGO)
+        self.assertIn("Sha256-Texto $n[0]", CODIGO)
+        self.assertNotIn("WriteAllBytes", CODIGO)                           # ningún fichero descargado se reescribe
+        self.assertNotRegex(CODIGO, r"Set-Content|\bOut-File\b")
+
     def test_solo_bajar_no_toca_el_release_y_limite_exige_solo_bajar(self):
         self.assertIn("-Limite y -Provincia solo se usan con -SoloBajar", PS1)
         self.assertRegex(PS1, r"if \(-not \$SoloBajar\) \{\s*\$gh = Buscar-Gh")
