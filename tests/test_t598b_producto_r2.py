@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -61,9 +62,16 @@ if a[:2] == ["s3", "cp"]:
         shutil.copyfile(local(ks), dst)
 elif a[:2] == ["s3api", "list-objects-v2"]:
     pre = a[a.index("--prefix") + 1]
-    ks = sorted(str(q.relative_to(b)) for q in b.rglob("*") if q.is_file() and not q.name.endswith(".meta")
-                and str(q.relative_to(b)).startswith(pre))
-    print(json.dumps(ks or None))
+    import datetime as dt
+    qs = sorted(q for q in b.rglob("*") if q.is_file() and not q.name.endswith(".meta") and str(q.relative_to(b)).startswith(pre))
+    if "[Key,LastModified]" in a[a.index("--query") + 1]:
+        print(json.dumps([[str(q.relative_to(b)), dt.datetime.fromtimestamp(q.stat().st_mtime, dt.timezone.utc).isoformat()] for q in qs] or None))
+    else:
+        print(json.dumps([str(q.relative_to(b)) for q in qs] or None))
+    gancho = os.environ.get("GANCHO_TRAS_LISTAR")  # «otro escritor» mueve el puntero justo después de listar
+    if gancho:
+        destino, contenido, meta = gancho.split("|", 2)
+        Path(destino).write_text(contenido); Path(destino + ".meta").write_text(meta)
 elif a[:2] == ["s3", "rm"]:
     k = a[2].split("/", 3)[3]
     for x in (local(k), Path(str(local(k)) + ".meta")):
@@ -199,10 +207,16 @@ class R2Simulado(unittest.TestCase):
         self.assertEqual((self.tmp / "dest" / "b" / "c.txt").read_bytes(), b"otro\n")
         self.assertEqual(self.run_("bajar", "--fijo", "nada", "--destino", str(self.tmp / "x")).returncode, 44)
 
+    def _envejecer(self, carpeta):
+        for x in carpeta.iterdir():
+            os.utime(x, (time.time() - 7200, time.time() - 7200))
+
     def test_fijo_poda_y_deja_dos(self):
         idents = []
         for i in range(4):
             (self.d / "b" / "c.txt").write_bytes(f"v{i}\n".encode())
+            if (self.bucket / "ci-productos/fijos/f").exists():
+                self._envejecer(self.bucket / "ci-productos/fijos/f")
             self.assertEqual(self.run_("subir", "--fijo", "f", "--dir", str(self.d)).returncode, 0)
             idents.append(pr.identidad(self.d))
         quedan = sorted(x.name for x in (self.bucket / "ci-productos/fijos/f").iterdir() if x.name.endswith(".tar.gz"))
@@ -214,6 +228,32 @@ class R2Simulado(unittest.TestCase):
         # la misma identidad otra vez: no poda la anterior
         self.run_("subir", "--fijo", "f", "--dir", str(self.d))
         self.assertEqual(len([x for x in (self.bucket / "ci-productos/fijos/f").iterdir() if x.name.endswith(".tar.gz")]), 2)
+
+    def test_fijo_no_poda_lo_reciente(self):
+        for i in range(3):
+            (self.d / "b" / "c.txt").write_bytes(f"r{i}\n".encode())
+            self.run_("subir", "--fijo", "g", "--dir", str(self.d))
+        self.assertEqual(len([x for x in (self.bucket / "ci-productos/fijos/g").iterdir() if x.name.endswith(".tar.gz")]), 3)
+
+    def test_fijo_concurrente_conserva_el_destino_del_otro(self):
+        """Otro escritor mueve el puntero a su copia (vieja) justo después de nuestra lista: no se borra."""
+        idents = []
+        for i in range(3):
+            (self.d / "b" / "c.txt").write_bytes(f"c{i}\n".encode())
+            self.run_("subir", "--fijo", "h", "--dir", str(self.d))
+            idents.append(pr.identidad(self.d))
+        carpeta = self.bucket / "ci-productos/fijos/h"
+        self._envejecer(carpeta)
+        otro = idents[0]  # la más vieja: la que el «otro» acaba de dejar como vigente
+        puntero = self.bucket / "ci-productos/fijos/h.json"
+        self.env["GANCHO_TRAS_LISTAR"] = "|".join([str(puntero), json.dumps({"identidad": otro, "clave": f"ci-productos/fijos/h/{otro}.tar.gz"}),
+                                                  json.dumps({"identidad": otro})])
+        (self.d / "b" / "c.txt").write_bytes(b"c3\n")
+        self.assertEqual(self.run_("subir", "--fijo", "h", "--dir", str(self.d)).returncode, 0)
+        self.assertTrue((carpeta / f"{otro}.tar.gz").exists(), "se borró el destino del puntero del otro escritor")
+        del self.env["GANCHO_TRAS_LISTAR"]
+        q = self.run_("bajar", "--fijo", "h", "--destino", str(self.tmp / "dh"))
+        self.assertEqual(q.returncode, 0, q.stderr)
 
     def test_fallo_borra_solo_lo_suyo(self):
         otro = self.tmp / "otro"
@@ -483,11 +523,11 @@ class CierreSinSilencios(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("baja", r.stdout)  # sin metadato: no se puede descartar
         env_otro = dict(self.env, TERRITORIO_FICHA="nac08", CODIGOS=json.dumps({"ddd-decision": 0}))
-        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_otro, cwd=self.tmp, capture_output=True, text=True)
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_otro, cwd=ROOT, capture_output=True, text=True)
         self.assertIn("salta", r.stdout)
         self.assertNotIn(" bajar ", self.llamadas.read_text())
         env_propio = dict(env_otro, TERRITORIO_FICHA="nac43")
-        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_propio, cwd=self.tmp, capture_output=True, text=True)
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_propio, cwd=ROOT, capture_output=True, text=True)
         self.assertIn("baja", r.stdout)
 
     def test_ajena_compara_ids_canonicos(self):
@@ -512,6 +552,20 @@ class CierreSinSilencios(unittest.TestCase):
                 self.assertRegex(canon, r"^(nac|aut)\d{2}$")
                 self.assertEqual(ti.resolver_id(canon), canon)
                 self.assertEqual(ti.resolver_id(ti.id_legacy(canon)), canon)
+
+    def test_ajena_para_si_no_puede_normalizar(self):
+        guion = self._ajena() + '\nif ajena 7 ddd-decision-7; then echo salta; else echo baja; fi\necho sigue'
+        for meta, actual in (("territorio_que_no_existe", "nac43"), ("nac08", "tampoco_existe")):
+            with self.subTest(meta=meta, actual=actual):
+                env = dict(self.env, TERRITORIO_FICHA=meta, TERRITORY_ID=actual, CODIGOS=json.dumps({"ddd-decision": 0}))
+                r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+                self.assertIn("CHECKPOINT_TERRITORIO_NO_RESOLUBLE", r.stdout)
+                self.assertNotIn("sigue", r.stdout)
+        # sin ddd_core importable (otro directorio): también para
+        env = dict(self.env, TERRITORIO_FICHA="nac08", TERRITORY_ID="nac43", CODIGOS=json.dumps({"ddd-decision": 0}))
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
 
     def test_decision_propia_corrupta_para(self):
         f = self._traer() + "\n" + self._ajena()

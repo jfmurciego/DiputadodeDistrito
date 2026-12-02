@@ -28,7 +28,7 @@ QUÉ HACE:
   `subir --fijo F` / `bajar --fijo F`: lo que se lee «el último» sin saber el run (snapshot de EleccionesDB, hoja de imágenes para
     reanudar): el producto, inmutable, en `ci-productos/fijos/<F>/<identidad>.tar.gz` y el puntero `ci-productos/fijos/<F>.json`
     (un solo objeto, escrito al final); misma identidad y comprobaciones. Tras mover el puntero quedan como mucho dos copias (la
-    nueva y la anterior): el resto de `fijos/<F>/` se borra (tope de R2).
+    nueva y la anterior): el resto de `fijos/<F>/` de más de 60 minutos se borra (tope de R2), releyendo antes el puntero.
   `subir` no reescribe una clave que ya tiene esa identidad; `--meta clave=valor` añade metadatos (p. ej. el territorio).
   `existe --nombre N [--run R] [--identidad X] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--identidad`, también la
     copia conservada; con `--ficha`, un JSON con la forma de un
@@ -253,18 +253,31 @@ def subir(args) -> int:
     return 0
 
 
+PODA_MINUTOS = 60
+
+
 def _podar_fijo(cfg: dict, fijo: str, conservar: set[str]) -> None:
-    """Tras mover el puntero, en `fijos/<F>/` quedan como mucho dos copias: la nueva y la anterior (tope de R2, ≤ 8 GB).
-    Un fallo al borrar solo avisa: ocupa sitio pero no rompe nada."""
+    """Tras mover el puntero, en `fijos/<F>/` quedan la nueva y la anterior (tope de R2, ≤ 8 GB). Con otra escritura del mismo
+    `--fijo` a la vez, el puntero puede haber cambiado: se relee justo antes de cada borrado y su destino se conserva; además
+    solo se borran copias de más de PODA_MINUTOS (una subida en curso de otro nunca tiene esa edad). Un fallo solo avisa."""
+    import datetime as dt
     pre = f"{RAIZ_FIJOS}/{fijo}/"
-    p = _aws(["s3api", "list-objects-v2", "--bucket", cfg["bucket"], "--prefix", pre, "--query", "Contents[].Key", "--output", "json"],
-             cfg, check=False)
+    p = _aws(["s3api", "list-objects-v2", "--bucket", cfg["bucket"], "--prefix", pre, "--query", "Contents[].[Key,LastModified]",
+              "--output", "json"], cfg, check=False)
     if p.returncode != 0:
         print(f"::warning::PRODUCTO_PODA_FIJO: no se pudo listar {pre}; no se poda.")
         return
-    for k in sorted(json.loads(p.stdout or "null") or []):
+    limite = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=PODA_MINUTOS)
+    for k, modificado in sorted(json.loads(p.stdout or "null") or []):
         ident = k[len(pre):].split(".", 1)[0]
-        if ident in conservar:
+        try:
+            viejo = dt.datetime.fromisoformat(str(modificado).replace("Z", "+00:00")) < limite
+        except ValueError:
+            viejo = False
+        if ident in conservar or not viejo:
+            continue
+        actual = _cabecera(cfg, clave_fija(fijo))  # releer: otra escritura pudo mover el puntero tras la nuestra
+        if actual is None or normalizar((actual.get("Metadata") or {}).get("identidad")) == ident:
             continue
         r = _aws(["s3", "rm", f"s3://{cfg['bucket']}/{k}", "--only-show-errors"], cfg, check=False)
         print(f"PRODUCTO_R2_PODADO {k}" if r.returncode == 0 else f"::warning::PRODUCTO_PODA_FIJO: no se pudo borrar {k}")

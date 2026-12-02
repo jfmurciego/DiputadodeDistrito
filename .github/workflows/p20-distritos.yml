@@ -323,9 +323,13 @@ jobs:
             t="$(jq -r '.metadatos.territorio // empty' <<<"$f")"
             [[ -n "$t" ]] || return 1
             # Los dos lados, al id canónico de la tabla maestra (un alias o id viejo del mismo territorio no es «ajeno»).
+            # Si no se puede normalizar (id desconocido, fallo de importación), se para: comparar los textos en bruto podría
+            # tomar por ajena una decisión propia.
             local a="" c=""
-            a="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$t" 2>/dev/null)" || a="$t"
-            c="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$TERRITORY_ID" 2>/dev/null)" || c="$TERRITORY_ID"
+            a="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$t")" \
+              || { echo "::error::CHECKPOINT_TERRITORIO_NO_RESOLUBLE: $t ($2, run $1)"; exit 2; }
+            c="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$TERRITORY_ID")" \
+              || { echo "::error::CHECKPOINT_TERRITORIO_NO_RESOLUBLE: $TERRITORY_ID"; exit 2; }
             [[ "$a" != "$c" ]]
           }
           for run_id in "${run_ids[@]}"; do
