@@ -1409,22 +1409,21 @@ territories:
         run_id: 43778101275
         stage: M08
       preparation_evidence:
-        run_id: 43764666420
-        artifact_name: ddd-source-package-nac19-2025-43764666420
-        artifact_sha256: de11a80261ff5d899f9326489165ff099e94cb873dd67bf647bc8d91121adaae
-        package_sha256: 208f35fcfb116970b6a9d653a1e1fca09abe064f729ca4f60517235ae80a2502
-        receipt_path: territorios/nac19/evidencia/fuentes_territoriales/2025/0eafa1c4a0ffe119f7b75272e967154e1ba0072482b6f73f746d29497ffa6312/43764666420/receipt.json
-        territorial_identity_sha256: 0eafa1c4a0ffe119f7b75272e967154e1ba0072482b6f73f746d29497ffa6312
-        compatibility_report_sha256: 53d8a0b4ce8c98ca2d50eee4c90e6eaf582d989ce098963bc865fba6ddd0f8c7
-        compatibility_identity_sha256: d722d8cd824403313f84b882e0a032ec6c5cef7496938cc610ddde70575fe599
+        run_id: 46882891667
+        artifact_name: ddd-source-package-nac19-2025-46882891667
+        artifact_sha256: c46ef2d6e587b3b4f7e24febb76d6c708fbb91487d87c80d82e68ff828b937b0
+        package_sha256: a2a3090e9c08469ab7157272d580dfd25fe0bd2748c790222b2d2cefe9dff267
+        receipt_path: territorios/nac19/evidencia/fuentes_territoriales/2025/427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b/46882891667/receipt.json
+        territorial_identity_sha256: 427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b
+        compatibility_report_sha256: 1d1bb6025482a761bcd5f0caee530d2ab1f00d4c775ca9d61c087f6a7bce1b71
+        compatibility_identity_sha256: 32240ac4457804a07d95d4be03c1e4344da00a2997580e5a2a55a75203c902b3
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 75c151eaca9b0dda7aeae077b08aa8a16dcbdda3
+        population_year: 2025
+        section_year: 2025
+        source_commit: 65483f389202c58cd8667aec067c2b135cf883f6
       evidence:
         territorial_product: territorios/nac19/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac19/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac20
   name: Congreso Guipúzcoa
   editions:
