@@ -65,11 +65,12 @@ class Log(unittest.TestCase):
         # T-590 (D-235): la casilla `concepto_nuevo` sale del formulario; su valor por defecto (false) queda fijo en el paso real
         self.assertIs(ea["workflow_dispatch"]["inputs"].pop("concepto_nuevo")["default"], False)
         self.assertEqual(ea, ew)
-        self.assertEqual(set(a["jobs"]), set(w["jobs"]))
+        self.assertEqual(set(a["jobs"]), set(w["jobs"]) - {"registrar_doi"})  # T-678
         for n in a["jobs"]:
             if n != "zenodo":
                 self.assertEqual(a["jobs"][n], w["jobs"][n], n)
         sa, sw = a["jobs"]["zenodo"]["steps"], w["jobs"]["zenodo"]["steps"]
+        sw = [s for s in sw if not s.get("name", "").startswith("Guardar informe y sumas")]  # T-678: paso nuevo de P50 1.5.0
         self.assertEqual(len(sa), len(sw))
         cambiados = [x["name"] for x, y in zip(sa, sw) if x != y]
         self.assertEqual(["Depositar en Zenodo (prueba)", "Depositar en Zenodo (real)"], cambiados)

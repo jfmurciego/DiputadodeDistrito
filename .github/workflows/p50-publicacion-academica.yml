@@ -1,8 +1,14 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.4.0
-# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml
+# VERSIÓN: 1.5.0
+# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
+# CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
+#   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `visor/v4/doi_versiones.json`
+#   con un commit del bot en main; solo añade. La fila de prueba (sandbox) se registra con entorno `prueba` y la web no la muestra. Sin DOI en el informe no hay fila.
+#   El resto, idéntico; ningún depósito cambia.
+# ANTERIOR (1.4.0): legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
+# ANTERIOR (1.3.0): legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml
 # CAMBIOS 1.4.0: T-598a (D-233, D-242): sin subir artefactos de Actions: el plan (resolutor → publicación) y el lote de prueba (publicación → Zenodo) viajan por R2 con sha256 verificado al recibirlos. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
-# FECHA: 2026-12-01
+# FECHA: 2026-12-02
 # ESTADO: candidato
 # CAMBIOS: 1.3.0 (T-590, D-235): fuera del formulario la casilla `concepto_nuevo` (serie de DOI): el paso «Depositar en Zenodo» recibe
 #   siempre `CONCEPTO_NUEVO: 'false'` (su valor por defecto de antes), así que ninguna ejecución cambia. Si Zenodo no admite seguir la
@@ -302,3 +308,61 @@ jobs:
             echo "- Versión: $V · concepto nuevo: $(jq -r .concepto_nuevo informe_zenodo.json)"
             echo "- DOI: $(jq -r '.doi // "sin publicar"' informe_zenodo.json) · $(jq -r '.url // .url_borrador // ""' informe_zenodo.json)"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar informe y sumas del depósito en R2 (para registrar el DOI)
+        if: ${{ success() }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          cp zen/SHA256SUMS SHA256SUMS
+          python3 herramientas/producto_ci_r2.py subir --flujo p50 --nombre informe-zenodo --si-vacio error informe_zenodo.json SHA256SUMS
+
+  registrar_doi:
+    name: Registrar el DOI de la versión
+    needs: [resolver, zenodo]
+    if: ${{ !cancelled() && needs.zenodo.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write                 # solo para el commit de doi_versiones.json en main
+    env:
+      V: ${{ needs.resolver.outputs.version }}
+      DESTINO: ${{ inputs.destino }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Recibir informe y sumas desde R2
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 herramientas/producto_ci_r2.py bajar --flujo p50 --nombre informe-zenodo
+      - name: Añadir la fila y registrarla en main
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" == "main" ]] || { echo "::error::El registro de DOI solo se persiste desde main."; exit 45; }
+          entorno=prueba; [[ "$DESTINO" == "Zenodo" ]] && entorno=Zenodo
+          python3 herramientas/doi_versiones.py anadir --informe informe_zenodo.json --sumas SHA256SUMS --fecha "$(date -u +%F)"
+          python3 herramientas/doi_versiones.py comprobar --version "$V" --entorno "$entorno"
+          [[ -z "$(git status --porcelain -- visor/v4/doi_versiones.json)" ]] && { echo "Fila ya registrada."; exit 0; }
+          git config user.name "ddd-registro"
+          git config user.email "ddd-registro@users.noreply.github.com"
+          git add visor/v4/doi_versiones.json
+          git commit -m "chore(doi): DOI de la versión $V ($entorno)"
+          for i in 1 2 3 4; do
+            git fetch origin main
+            git rebase origin/main && git push origin HEAD:main && exit 0
+            git rebase --abort || true
+            sleep $((i*3))
+          done
+          echo "::error::No se pudo registrar el DOI en main."; exit 1
