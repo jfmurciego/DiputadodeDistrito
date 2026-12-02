@@ -17,14 +17,21 @@ DISEÑO:
     test con un literal) para no depender de #1205 ni modificarlo.
   - Huella del contrato: identidad del índice del fichero `territorios/<t>/config/<t>_<edición>.yaml`.
   - Huella de la etapa Mxx (encadenada): identidad del índice de su código (`modulos/0x_*.py` y su cierre de imports
-    `ddd_core`, como `huella_checkpoint_m05.engine_files`) más dos líneas virtuales: `@contrato` (huella del contrato) y
-    `@previa` (huella de la etapa anterior; vacía en M01). Cambiar M02 cambia la huella de M02 a M06 y no la de M01.
+    `ddd_core`, como `huella_checkpoint_m05.engine_files`, más lo que se carga de forma dinámica: `ddd_core/m04_*.py` y
+    `configuracion/m04_engine.json` en M04, `ddd_core/m05_gerrychain_*.py` en M05) más líneas virtuales: `@contrato`
+    (huella del contrato), `@previa` (huella de la etapa anterior; vacía en M01), `@parametros` (sha256 del JSON canónico
+    de los parámetros de ejecución de esa etapa que pasa la 00: algoritmo de M05, semilla…) y, solo en M01, `@fuentes`
+    (package_sha256 del paquete P11 que sustituye la 01) y `@entorno` (sha256 de requirements.lock). Por la cadena, lo
+    que entra en una etapa invalida esa y las siguientes: cambiar M02 cambia la huella de M02 a M06 y no la de M01.
   - Clave: `ci-productos/reanudacion/<territorio>/<edición>/<huella_contrato[:12]>/<etapa>/<huella_etapa>.json`.
   - Regla: una etapa se salta si su clave está en el almacén; la primera que falta y todas las siguientes se ejecutan.
+  - Para T-541b: saltar exige que el almacén devuelva una identidad VERIFICADA (la del producto en R2, comprobada al
+    bajarlo como en producto_r2) y que el run que la escribió acabara en success; registrar solo tras success. Que la clave
+    exista no basta.
   - Almacén: cualquier objeto con `existe(clave) -> str | None` (identidad del producto o None). Aquí, en memoria y en un
     fichero JSON {clave: identidad}; el de R2 y el enganche a P20 / P00-cadena son T-541b (tras T-598b).
-QUÉ HACE: `plan --territorio T --edicion E [--hechas F.json] [--json]`: plan en seco (sin red): cada etapa con su clave,
-  su huella y «saltar» o «ejecutar».
+QUÉ HACE: `plan --territorio T --edicion E [--fuentes SHA] [--parametro M05.algoritmo=canonico …] [--hechas F.json] [--json]`: plan en seco (sin red): cada etapa con su clave,
+  su huella y «saltar» o «ejecutar». Sin `--fuentes`, el package_sha256 único del contrato (si hay varios, falla).
 NO HACE: ejecutar etapas, leer ni escribir R2, ni decidir el modo de la 00 actual.
 """
 from __future__ import annotations
@@ -32,6 +39,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,7 +58,10 @@ ETAPAS = {
     "M05": "modulos/05_optimizar_distritos.py",
     "M06": "modulos/06_consolidar_distritos.py",
 }
+DINAMICOS = {"M04": ("ddd_core/m04_*.py", "configuracion/m04_engine.json"), "M05": ("ddd_core/m05_gerrychain_*.py",)}
+ENTORNO = "requirements.lock"
 SALTAR, EJECUTAR = "saltar", "ejecutar"
+_HEX = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _sha_fichero(ruta: Path) -> str:
@@ -83,14 +94,56 @@ def huella_contrato(root: Path, territorio: str, edicion: str) -> str:
 
 
 def ficheros_etapa(root: Path, etapa: str) -> tuple[str, ...]:
-    return engine_files(Path(root), ETAPAS[etapa])
+    root = Path(root)
+    fs = set(engine_files(root, ETAPAS[etapa]))
+    for patron in DINAMICOS.get(etapa, ()):
+        fs.update(p.relative_to(root).as_posix() for p in root.glob(patron) if p.is_file())
+    return tuple(sorted(fs))
 
 
-def huella_etapa(root: Path, etapa: str, contrato: str, previa: str) -> str:
+def _canon(data) -> bytes:
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def huella_entorno(root: Path) -> str:
+    ruta = Path(root) / ENTORNO
+    if not ruta.is_file():
+        raise ValueError(f"REANUDACION_SIN_ENTORNO: falta {ENTORNO}")
+    return _sha_fichero(ruta)
+
+
+def fuentes_del_contrato(root: Path, territorio: str, edicion: str) -> str:
+    """package_sha256 del contrato: debe haber exactamente un valor distinto."""
+    import yaml
+    valores: set[str] = set()
+
+    def recorrer(n):
+        if isinstance(n, dict):
+            for k, v in n.items():
+                if k == "package_sha256" and isinstance(v, str):
+                    valores.add(v.strip().lower())
+                recorrer(v)
+        elif isinstance(n, list):
+            for v in n:
+                recorrer(v)
+    recorrer(yaml.safe_load((Path(root) / ruta_contrato(territorio, edicion)).read_text(encoding="utf-8")))
+    if len(valores) != 1:
+        raise ValueError(f"REANUDACION_FUENTES_AMBIGUAS: package_sha256 en el contrato = {sorted(valores)}")
+    return valores.pop()
+
+
+def huella_etapa(root: Path, etapa: str, contrato: str, previa: str, *, parametros: dict | None = None,
+                 fuentes: str = "", entorno: str = "") -> str:
     root = Path(root)
     lineas = {rel: _sha_fichero(root / rel) for rel in ficheros_etapa(root, etapa)}
     lineas["@contrato"] = contrato
     lineas["@previa"] = previa
+    lineas["@parametros"] = hashlib.sha256(_canon(parametros or {})).hexdigest()
+    if etapa == "M01":
+        if not _HEX.match(fuentes or ""):
+            raise ValueError(f"REANUDACION_FUENTES_INVALIDAS: {fuentes!r} (package_sha256 del paquete P11)")
+        lineas["@fuentes"] = fuentes
+        lineas["@entorno"] = entorno
     return identidad(lineas)
 
 
@@ -122,12 +175,20 @@ class AlmacenFichero(AlmacenMemoria):
         super().__init__(json.loads(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {})
 
 
-def plan(root: Path, territorio: str, edicion: str, almacen) -> dict:
+def plan(root: Path, territorio: str, edicion: str, almacen, *, fuentes: str | None = None,
+         parametros: dict | None = None) -> dict:
+    """`parametros`: {etapa: {nombre: valor}} con lo que pasa la 00 (p. ej. {"M05": {"algoritmo": "canonico"}})."""
     root = Path(root)
+    parametros = parametros or {}
+    desconocidas = set(parametros) - set(ETAPAS)
+    if desconocidas:
+        raise ValueError(f"REANUDACION_ETAPA_INVALIDA: {sorted(desconocidas)}")
     contrato = huella_contrato(root, territorio, edicion)
+    fuentes = (fuentes or fuentes_del_contrato(root, territorio, edicion)).strip().lower()
+    entorno = huella_entorno(root)
     previa, pendiente, etapas = "", False, []
     for etapa in ETAPAS:
-        h = huella_etapa(root, etapa, contrato, previa)
+        h = huella_etapa(root, etapa, contrato, previa, parametros=parametros.get(etapa), fuentes=fuentes, entorno=entorno)
         k = clave(territorio, edicion, contrato, etapa, h)
         ident = None if pendiente else almacen.existe(k)
         pendiente = pendiente or ident is None
@@ -135,7 +196,8 @@ def plan(root: Path, territorio: str, edicion: str, almacen) -> dict:
                        "identidad_producto": ident})
         previa = h
     return {"schema": ESQUEMA, "territorio": territorio, "edicion": edicion,
-            "contrato": ruta_contrato(territorio, edicion), "huella_contrato": contrato, "etapas": etapas,
+            "contrato": ruta_contrato(territorio, edicion), "huella_contrato": contrato, "fuentes": fuentes,
+            "entorno": entorno, "parametros": parametros, "etapas": etapas,
             "a_ejecutar": sum(e["accion"] == EJECUTAR for e in etapas)}
 
 
@@ -145,16 +207,26 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("plan", help="plan en seco (sin red)")
     p.add_argument("--territorio", required=True)
     p.add_argument("--edicion", required=True)
+    p.add_argument("--fuentes", help="package_sha256 del paquete P11 (por defecto, el del contrato)")
+    p.add_argument("--parametro", action="append", default=[], help="ETAPA.nombre=valor (p. ej. M05.algoritmo=canonico)")
     p.add_argument("--hechas", help="JSON {clave: identidad} con lo que ya está hecho")
     p.add_argument("--root", default=str(ROOT))
     p.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     almacen = AlmacenFichero(Path(a.hechas)) if a.hechas else AlmacenMemoria()
-    r = plan(Path(a.root), a.territorio, a.edicion, almacen)
+    parametros: dict = {}
+    for item in a.parametro:
+        izq, sep, valor = item.partition("=")
+        etapa, punto, nombre = izq.partition(".")
+        if not (sep and punto and nombre):
+            ap.error(f"--parametro sin forma ETAPA.nombre=valor: {item!r}")
+        parametros.setdefault(etapa, {})[nombre] = valor
+    r = plan(Path(a.root), a.territorio, a.edicion, almacen, fuentes=a.fuentes, parametros=parametros)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=2))
     else:
-        print(f"REANUDACION {r['territorio']} {r['edicion']} contrato={r['huella_contrato']} a_ejecutar={r['a_ejecutar']}")
+        print(f"REANUDACION {r['territorio']} {r['edicion']} contrato={r['huella_contrato']} fuentes={r['fuentes']} "
+              f"entorno={r['entorno']} a_ejecutar={r['a_ejecutar']}")
         for e in r["etapas"]:
             print(f"  {e['etapa']}  {e['accion']:<8}  {e['clave']}")
     return 0
