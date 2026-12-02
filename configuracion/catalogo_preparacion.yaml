@@ -978,22 +978,21 @@ territories:
         run_id: 43763327156
         stage: M08
       preparation_evidence:
-        run_id: 43757976344
-        artifact_name: ddd-source-package-nac07-2025-43757976344
-        artifact_sha256: a79ed0dd1e75688cde28bd1c94590128a4c3a1c1bf87f5316be3a7846c9bba7e
-        package_sha256: 94eade196e28f4b6dcb1eced068ac1e88e65dc9028d3ec276e39668c23087492
-        receipt_path: territorios/nac07/evidencia/fuentes_territoriales/2025/af035100aa2a52191379f07421f57e77e9d00785b3781bcaeb53795a2f8b4b82/43757976344/receipt.json
-        territorial_identity_sha256: af035100aa2a52191379f07421f57e77e9d00785b3781bcaeb53795a2f8b4b82
-        compatibility_report_sha256: 64a9ca2b4ef0b0028fa7922457e15307643fc724d60260063d7ffe3200c3f9f1
-        compatibility_identity_sha256: 0f5201822d2da0b22c1d2e827bc0c3322b1ed24e685b608c1aab295c60332f27
+        run_id: 46871731120
+        artifact_name: ddd-source-package-nac07-2025-46871731120
+        artifact_sha256: 790edc58ea1bb989f8dd21f09ae7c83b29a9aa35e4217841527751d8e994b294
+        package_sha256: 325ea9318eafd942458c649af2b46cd4aae9cb9a87a51e6408f7991f2f879c40
+        receipt_path: territorios/nac07/evidencia/fuentes_territoriales/2025/aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299/46871731120/receipt.json
+        territorial_identity_sha256: aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299
+        compatibility_report_sha256: 76bc06b920b6f75fdadadc049159d3f268b36e1b3a20531943c6ae6ca28e5ceb
+        compatibility_identity_sha256: 7cc396aaea12e8cf612e284c53c227c70791db5764624e5a02770f75f3d23cf4
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 200ce388adbc357161a606a5d2fc8be54de160c0
+        population_year: 2025
+        section_year: 2025
+        source_commit: 08aa908e20230ef93ef014ff269e1ae2f68b0756
       evidence:
         territorial_product: territorios/nac07/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac07/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac08
   name: Congreso Barcelona
   editions:
