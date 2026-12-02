@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.801
+Versión: 1.0.807
 Fecha: 2026-12-02
-Alcance: T-658 — Plan: D-260 y D-261
+Alcance: T-668 — Plan: D-264 y D-265 (formación global, sin parches)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d261.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b4e674e150808283237c89a369132b0d7d43aab9
+Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d265.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:02668c6ae3b2e8b656570e4e7d986c94a6addcf3
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,12 @@ Anterior: git:b4e674e150808283237c89a369132b0d7d43aab9
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.807 · [2026-12-02 — T-668 — Plan: D-264 y D-265 (formación global, sin parches)](registro/2026-12-02_planificador-plan-d265.md)
+- 1.0.806 · [2026-12-02 — T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice](registro/2026-12-02_t664-cartografia-censo2011-r2.md)
+- 1.0.805 · [2026-12-02 — T-660 — Vigilancia de fuentes del INE: compara el paquete nuevo con el de R2 (T-323 + T-347, D-262)](registro/2026-12-02_t660-vigilancia-fuentes.md)
+- 1.0.804 · [2026-12-02 — T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)](registro/2026-12-02_t599a-inventario-fuentes-r2.md)
+- 1.0.803 · [2026-12-02 — T-662 (2) — Plan: D-263 (olas de la regeneración)](registro/2026-12-02_planificador-plan-d263.md)
+- 1.0.802 · [2026-12-02 — T-662 — Plan: D-262 (más frentes en paralelo)](registro/2026-12-02_planificador-plan-d262.md)
 - 1.0.801 · [2026-12-02 — T-658 — Plan: D-260 y D-261](registro/2026-12-02_planificador-plan-d261.md)
 - 1.0.800 · [2026-12-02 — T-649 — Procedencia en tres niveles (oficial · secundaria · archivo) y aviso suave (D-259)](registro/2026-12-02_t649-procedencia-tres-niveles.md)
 - 1.0.799 · [2026-12-02 — T-545 — Gobernanza ligera de legacy/](registro/2026-12-02_t642-t545-legacy-ligero.md)
