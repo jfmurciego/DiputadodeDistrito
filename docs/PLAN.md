@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.101
-Fecha: 2026-12-01
+Versión: 1.0.102
+Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: T-628 a T-632 hechas; filas T-632 a T-635
-Anterior: legacy/docs/PLAN_v1.0.100_20261201.md
+Cambios/motivo: D-254 (avance en todos los frentes), D-255 (coste de la CI); T-633, T-634, T-637, T-638 hechas; filas T-636 a T-642
+Anterior: legacy/docs/PLAN_v1.0.101_20261202.md
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -392,6 +392,8 @@ Fase 4 — producto (en el privado):
 - D-251 (01-12, Planificador, por D-243). T-591a-3c: (1) antes de borrar la 00 antigua, T-613b cubre sus dos funciones sin otro llamador (verificar bytes de la fuente territorial acreditada, `consumir_par_fuentes_legislatura`; paso temprano del paquete electoral, `comprobar_paquete_electoral_remoto`): si P20 o P21/P10 ya comprueban el mismo invariante, se retiran con el motivo escrito y sus tests apuntan allí; si no, pasan a la cadena con plan en seco de nac43. (2) El anclaje `source_sha` frente al ref preparado cambia por diseño (la cadena usa `github.sha`): sus 5 aserciones se retiran listadas con ese motivo. (3) 3c en tres PR: listas de workflows, gemelos existentes y huecos; el borrado de ficheros, en la última.
 - D-252 (01-12, Planificador, por D-243). Huecos sin gemelo de T-591a-3c: (a) el interruptor del motor m05 de la 00 se retira por diseño (D-82: la P00 fija motor2). (b) y (c) la cadena trata «fuente electoral no apta» y «par incompatible» como «mapa sano, electoral pendiente», no como fallo (coherente con 2026 sin datos oficiales). (d) la cadena pasa a P30 el digest de la puerta 02 para leer la copia durable de R2 cuando el artefacto caduca (T-573). (b), (c) y (d) van en T-591b, cada uno con un test que reproduce el hueco; la PR 3/3 de T-591a-3c (borrado) no se fusiona antes que T-591b.
 - D-253 (01-12, Planificador, por D-243). Se acepta la excepción de T-628 (#1179) a D-233: el job `conservar` de la cadena aún lee ddd-state y ddd-audit de Actions para llevarlos a R2; corre en la misma ejecución, minutos después de la puerta 02, y la caducidad de 14 días solo afecta al repetir ejecuciones antiguas. Se cierra en T-598b (escritura directa en R2 en origen). Además (propietario, 01-12, «Si»): PAUT pasa a R2 ya (T-630), sin esperar a la regeneración.
+- D-254 (02-12, Planificador, por D-243; el propietario: «quiero avance en todos los frentes»). Tarragona en verde (run 46776024414). Encargos en paralelo: T-598b ya, con fusión entre olas (después de Barcelona) y el primer territorio de la ola siguiente como prueba real (corrige D-242 en el momento); T-640 (votos históricos en la web), T-641 (autonómicas), T-642 (plan de mejora, seguridad); #1096 se fusiona tras Madrid y Barcelona y desde entonces solo lanza el Operador; la segunda parte de nombres e imágenes, por olas desde Tarragona.
+- D-255 (02-12, propietario, en el chat del Planificador, opción «Coste CI: seguir público»). El repositorio sigue público. Si algún día se privatiza: solo CI por niveles y tope semanal de gasto. Cierra el tema 11.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -705,9 +707,17 @@ Fase 4 — producto (en el privado):
 | T-630 | PAUT sin artefactos en GitHub: los 5 `upload-artifact` de `p90-automatico.yml` pasan a R2 si alguien los consume o se quitan con motivo; test de gobernanza; ejecución real en la PR. Turno exclusivo en `p90-automatico.yml` (sonnet) | HECHA (#1182) |
 | T-631 | Actualización del plan (D-253, T-628 a T-630) | HECHA (#1180) |
 | T-632 | Tarragona antes de lanzar: P27 audita con el contrato rematerializado (contract_sha256 de 2025) y la puerta de generación acredita con la evidencia de 2025; tests y tabla nac43 en local repetida (opus) | HECHA (#1184) |
-| T-633 | Flecos de T-591a-3c: `metricas_proceso` mide «P00 a la primera» con «P00 Campaña»; se borran `comprobar_paquete_electoral_remoto.py` y `consumir_par_fuentes_legislatura.py` con sus tests (cubiertos en P20, D-251/T-625); `tests/legacy` se queda. Tras Tarragona (sonnet) | PENDIENTE |
-| T-634 | Tarragona, sexto fallo (run 46759275496, P26 exit 48, «SHA de checkout distinto»): el ensayo de `campana_registro.py` (T-379 3b) cambia el HEAD en el mismo job. P26 compara con el SHA del checkout original o el ensayo restaura el HEAD; test que falla si algún paso entre checkout y P26 cambia el HEAD; grep de otros jobs; P26 repetido en local con el ensayo (opus). Prioridad 1 de la regeneración | EN CURSO |
-| T-635 | Actualización del plan (T-632 a T-634) | REVISIÓN (esta PR) |
+| T-633 | Flecos de T-591a-3c: `metricas_proceso` mide «P00 a la primera» con «P00 Campaña»; se borran `comprobar_paquete_electoral_remoto.py` y `consumir_par_fuentes_legislatura.py` con sus tests (cubiertos en P20, D-251/T-625); `tests/legacy` se queda. Tras Tarragona (sonnet) | HECHA (#1191) |
+| T-634 | Tarragona, sexto fallo (run 46759275496, P26 exit 48, «SHA de checkout distinto»): el ensayo de `campana_registro.py` (T-379 3b) cambia el HEAD en el mismo job. P26 compara con el SHA del checkout original o el ensayo restaura el HEAD; test que falla si algún paso entre checkout y P26 cambia el HEAD; grep de otros jobs; P26 repetido en local con el ensayo (opus). Prioridad 1 de la regeneración | HECHA (#1188) |
+| T-635 | Actualización del plan (T-632 a T-634) | HECHA (#1187) |
+| T-636 | El ensayo del registro corre en un worktree aparte (o P26 compara con el HEAD guardado antes); se retira la excusa por asunto del commit; test que falla si cualquier paso entre el checkout y P26 cambia HEAD (sonnet). Tras las 52 | PENDIENTE |
+| T-637 | Tests rojos en main tras el cierre de Tarragona: separar tests a actualizar de incoherencias reales (nac43 coherente, paquete 7fcdb192) | HECHA (#1192) |
+| T-638 | La P00 no lanza con `pruebas` de main en rojo (espera con tope si está en curso); test de gobernanza: un commit del robot en territorios/*/config/ dispara `pruebas` | HECHA (#1193) |
+| T-598b | P10, P20, P30 y la cadena escriben en R2 en origen, sin artefactos de GitHub; ddd-state y ddd-audit directos (cierra D-253); resto de `mapa_almacenamiento.yaml` y t529 en los dos sentidos. `no-automerge`; se fusiona entre olas. Turno exclusivo en p10/p20/p30/p00-cadena (opus) | EN CURSO |
+| T-640 | Tema 8: comprobar en la web publicada los votos históricos sobre los distritos actuales (6 × 52), con capturas; si falta, qué paso lo rompe (sonnet, solo lectura) | EN CURSO |
+| T-641 | Tema 13: estado de las 19 autonómicas contra main y la web, una línea y semáforo por comunidad (sonnet, solo lectura) | EN CURSO |
+| T-642 | Tema 15: siguiente acción de la ventana «seguridad» del plan de mejora que no toque el camino de la regeneración (sonnet) | EN CURSO |
+| T-643 | Actualización del plan (D-254) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
