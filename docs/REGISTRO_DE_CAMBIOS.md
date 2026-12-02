@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.806
+Versión: 1.0.807
 Fecha: 2026-12-02
-Alcance: T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice
+Alcance: T-668 — Plan: D-264 y D-265 (formación global, sin parches)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t664-cartografia-censo2011-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c06fb4825cc427d9bdb60313587dee651a95075d
+Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d265.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:02668c6ae3b2e8b656570e4e7d986c94a6addcf3
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c06fb4825cc427d9bdb60313587dee651a95075d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.807 · [2026-12-02 — T-668 — Plan: D-264 y D-265 (formación global, sin parches)](registro/2026-12-02_planificador-plan-d265.md)
 - 1.0.806 · [2026-12-02 — T-664 — Alta de la cartografía del Censo 2011 en el índice de fuentes y en el script de subida; test de contratos contra el índice](registro/2026-12-02_t664-cartografia-censo2011-r2.md)
 - 1.0.805 · [2026-12-02 — T-660 — Vigilancia de fuentes del INE: compara el paquete nuevo con el de R2 (T-323 + T-347, D-262)](registro/2026-12-02_t660-vigilancia-fuentes.md)
 - 1.0.804 · [2026-12-02 — T-599a — Inventario de fuentes del histórico que faltan en R2, guía de subida y estado de T-393 y P43 (solo documento)](registro/2026-12-02_t599a-inventario-fuentes-r2.md)
