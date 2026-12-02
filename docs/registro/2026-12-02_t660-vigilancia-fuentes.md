@@ -1,0 +1,9 @@
+## 2026-12-02 — T-660 — Vigilancia de fuentes del INE: compara el paquete nuevo con el de R2 (T-323 + T-347, D-262)
+
+**Causa.** Hoy P10 solo vigila el tamaño de los .zip del seccionado y el sha256 del extracto del padrón (D-112, D-117, D-119). Las secciones censales de la API OGC del INE (T-347) no se copian ni se comparan: si el INE añade, quita o recodifica un CUSEC, mueve una geometría o cambia la población, nadie para.
+
+**Cambio.** `herramientas/vigilancia_fuentes.py` 1.0.0 (nuevo, aislado: no toca P10, P20, P30, la puerta, el motor ni T-598b). Compara `--referencia` (copia de R2) y `--nuevo` (directorio o ZIP) y detecta, con código propio: `CUSEC_ANADIDO`, `CUSEC_QUITADO`, `CUSEC_RECODIFICADO` (misma geometría, otro código), `GEOMETRIA_CAMBIADA` (diferencia simétrica de áreas / área de la referencia > `--umbral-area`, 0,01 por defecto) y `POBLACION_CAMBIADA`. Lo no declarado en `--declaracion` (JSON) para con salida 55 `CAMBIO_FUENTE_NO_DECLARADO` y un informe legible (`--informe-json` guarda el estructurado). Paquete ilegible o ambiguo: 56. Solo lee; no descarga ni escribe en R2. El enganche a P10 va como T-660b tras T-598b.
+
+**Pruebas.** `tests/test_t660_vigilancia_fuentes.py` 1.0.0 (12 casos): paquete idéntico pasa (directorio y ZIP); un CUSEC añadido, uno quitado, uno recodificado, una geometría movida y un cambio de población paran cada uno con su código y, a la vez, los cinco; declarados pasan y una declaración parcial para en lo que falta; umbral configurable; paquete sin población o con dos GeoJSON sale 56; informe legible y JSON.
+
+**Riesgos.** Sin 00, sin huellas ni M04/M05. Supuesto por confirmar en T-660b: el nombre de los ficheros dentro del paquete de R2 (`secciones_censales_*.geojson`, `65034.csv`; no he podido leer un paquete real de R2 desde la sesión). Depende de shapely (ya en `requirements.lock`).
