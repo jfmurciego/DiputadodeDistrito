@@ -73,6 +73,19 @@ class SeisGenerales(unittest.TestCase):
             self.assertNotIn("#9aa3ad", m[e]["colores"], e)  # ningún distrito de Madrid cae en el gris de «Otros»
             self.assertEqual((m[e]["n"], m[e]["c"], t[e]["n"], t[e]["c"]), (59, 59, 1, 1), e)
 
+    def test_el_texto_publico_dice_la_fecha_y_no_el_codigo_interno(self):
+        # «Resultados de 201904» salía en la ficha de la provincia: ningún texto del panel, la leyenda ni el pie lleva AAAAMM.
+        for d in self.res:
+            if d["vista"] == "errores":
+                continue
+            for campo in ("ficha", "leyenda", "pie", "aviso"):
+                self.assertNotRegex(d[campo], r"(?<!\d)(2011|2015|2016|2019|2023)(0[1-9]|1[0-2])(?!\d)", f"{d['vista']} {d['eleccion']} {campo}")
+        m = self._vista("cod28")
+        self.assertIn("Resultados de abr. 2019", m["201904"]["ficha"])
+        self.assertIn("Ganador de cada distrito DDD actual, en el mapa", m["201904"]["ficha"])
+        self.assertNotIn("elige «Mayoritario DDD»", m["201904"]["ficha"])  # ya está en Mayoritario DDD
+        self.assertIn("Resultados de nov. 2011", m["201111"]["ficha"])
+
     def test_sin_errores_de_pagina(self):
         for d in self.res:
             if d["vista"] == "errores":

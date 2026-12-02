@@ -865,7 +865,7 @@
     if(kind==="provincia"){
       const pr=selectedProvince()?.properties||obj;
       records.push(...(puntosActiva()&&puntosDisp()&&D.puntos.provincias[pr.cod]?puntosCifras(pr.cod):S.scope==="nacional"?territorioCifras("provincia",pr):[["Escaños proporcionales 2023",fmt(pr.escanos)],["Distritos propuestos DDD",fmt(pr.k407)]]));
-      if(!validElection())records.push(["Resultados de "+S.election,histDisp(S.election)?"Ganador por distrito DDD actual (elige «Mayoritario DDD»)":"Sin capa electoral certificada para esta fecha"]);
+      if(!validElection())records.push(["Resultados de "+etiquetaEleccion(S.election),histDisp(S.election)?(S.system==="mayoritario"?"Ganador de cada distrito DDD actual, en el mapa":"Solo por distrito DDD actual: elige «Mayoritario DDD»"):"Sin capa electoral certificada para esta fecha"]);
     }else if(kind==="distrito"){
       records.push(...distritoCifras(obj));
     }else if(kind==="comunidad"){
@@ -874,7 +874,7 @@
     else records.push(["Ámbito","Parlamentos autonómicos"],["Escaños actuales",SEATS[S.region]??"—"],["Sistema",S.system==="mayoritario"?"Mayoritario DDD":"Proporcional actual"],["Vista",S.view]);
     $("context").innerHTML="<dl>"+records.map(([a,b])=>"<div><dt>"+esc(a)+"</dt><dd>"+esc(b)+"</dd></div>").join("")+"</dl>";
     const source=kind==="distrito"?"Producto certificado P26 publicado; resultado P32 solo para elección acreditada · "+(obj.run_id||"sin identidad de producto"):
-      kind==="provincia"?(validElection()?"Resultados oficiales generales 2023 / catálogo DDD":"Cartografía DDD · capa electoral histórica no disponible"):
+      kind==="provincia"?(validElection()?"Resultados oficiales generales 2023 / catálogo DDD":(histDisp(S.election)?"Cartografía DDD · ganadores por distrito de la serie histórica (rotación)":"Cartografía DDD · capa electoral histórica no disponible")):
         "Productos del registro durable de DDD";
     $("source-label").textContent=source;
     if(window.DDDGaleria)window.DDDGaleria.render(kind,obj,selectedProvince()?.properties||null,{sinCreditos:true,soloProvincia:true});

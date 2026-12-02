@@ -51,7 +51,7 @@ function servidor(tmp) {
 }
 
 const leer = () => ({ e: document.body.dataset.eleccion, n: Number(document.body.dataset.distritos), c: Number(document.body.dataset.coloreados),
-  colores: document.body.dataset.colores || "", aviso: document.getElementById("map-notice").textContent, pie: document.getElementById("map-caption").textContent, leyenda: document.getElementById("legend").textContent,
+  colores: document.body.dataset.colores || "", aviso: document.getElementById("map-notice").textContent, pie: document.getElementById("map-caption").textContent, leyenda: document.getElementById("legend").textContent, ficha: document.querySelector(".insights").textContent,
   boton: [...document.querySelectorAll("#elections button")].filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.textContent) });
 
 async function esperar(pag, id, n) {
