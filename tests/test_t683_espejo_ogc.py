@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.2
-# CAMBIOS: 1.0.2 (también: regla de determinismo por timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# CAMBIOS: 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar y en la comparación viva, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
 # ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
@@ -127,6 +127,69 @@ class FetchConEspejo(unittest.TestCase):
         aq.live_fetch = ine
         self.assertEqual(aq.fetch_con_espejo(URL, indice=indice(), base_assets=base), CUERPO)
         self.assertEqual(ine.llamadas, 0)
+
+
+class HuellaNormalizada(unittest.TestCase):
+    """UNA función compartida (espejo_ine_ogc.huella_normalizada): sin la clave de primer nivel timeStamp, nada más."""
+
+    @staticmethod
+    def _resp(ts="2026-12-02T17:31:15.699Z", **extra):
+        doc = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "01", "CUSEC": "0100101001", "timeStamp": "interno"}}],
+               "numberMatched": 1, "numberReturned": 1, "timeStamp": ts}
+        doc.update(extra)
+        return json.dumps(doc).encode()
+
+    def test_dos_respuestas_que_solo_difieren_en_el_timestamp_de_primer_nivel_dan_la_misma_huella(self):
+        a, b = self._resp("2026-12-02T17:31:15.699Z"), self._resp("2026-12-02T17:31:20.032Z")
+        self.assertNotEqual(hashlib.sha256(a).hexdigest(), hashlib.sha256(b).hexdigest())
+        self.assertEqual(esp.huella_normalizada(a), esp.huella_normalizada(b))
+
+    def test_cualquier_otra_diferencia_cambia_la_huella(self):
+        base = esp.huella_normalizada(self._resp())
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp(links=[{"rel": "next"}])))   # timeStamp y un campo más
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b"0100101001", b"0100101009")))  # un dato de una feature
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b'"interno"', b'"otro"')))  # timeStamp ANIDADO: no se ignora
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b'"numberMatched": 1', b'"numberMatched": 1.0')))  # el número tal como viene
+        d = json.loads(self._resp()); d["features"].append(d["features"][0])
+        self.assertNotEqual(base, esp.huella_normalizada(json.dumps(d).encode()))
+        sin = json.loads(self._resp()); sin.pop("timeStamp")
+        self.assertEqual(base, esp.huella_normalizada(json.dumps(sin).encode()))  # sin timeStamp: la misma huella (solo se quita esa clave)
+
+    def test_no_es_json_o_no_es_un_objeto_lanza_valueerror(self):
+        for malo in (b"<?xml version='1.0'?><x/>", b"[1, 2]", b'{"cortado": ', b"\xff\xfe"):
+            with self.assertRaises(ValueError):
+                esp.huella_normalizada(malo)
+
+
+class ComparacionVivaNormalizada(unittest.TestCase):
+    """La descarga VIVA del INE (con su timeStamp propio) se compara con el índice por la huella normalizada."""
+
+    def setUp(self):
+        self._orig = aq.live_fetch
+
+    def tearDown(self):
+        aq.live_fetch = self._orig
+
+    def _indice(self):
+        base = HuellaNormalizada._resp()
+        return {"repositorio": "o/r", "release_tag": "t", "piezas": {URL: {"asset": "secciones_2025_01.geojson", "sha256": hashlib.sha256(base).hexdigest(),
+                                                                          "sha256_normalizado": esp.huella_normalizada(base), "url": URL}}}
+
+    def _vivo(self, datos):
+        aq.live_fetch = lambda *a, **k: datos
+        return aq.fetch_con_espejo(URL, indice=self._indice(), descargar=lambda u: None)
+
+    def test_la_descarga_viva_con_otro_timestamp_pasa_y_se_devuelve_tal_cual(self):
+        viva = HuellaNormalizada._resp("2026-12-03T08:00:00.000Z")
+        self.assertEqual(self._vivo(viva), viva)
+
+    def test_la_descarga_viva_con_otra_diferencia_para(self):
+        with self.assertRaisesRegex(RuntimeError, "OGC_HUELLA_DISTINTA.*normalizada"):
+            self._vivo(HuellaNormalizada._resp("2026-12-03T08:00:00.000Z").replace(b"0100101001", b"0100101009"))
+
+    def test_una_respuesta_que_no_es_json_para(self):
+        with self.assertRaisesRegex(RuntimeError, "OGC_HUELLA_DISTINTA.*no es un objeto JSON"):
+            self._vivo(b"<!DOCTYPE html><html>en obras</html>")
 
 
 class IndiceReal(unittest.TestCase):
@@ -298,36 +361,22 @@ class GuionDelMac(unittest.TestCase):
         self.assertTrue((nuevo / "diagnostico_NO_DETERMINISTA_07.txt").is_file())
         self.assertEqual(self._subidas(), [])
 
-    def test_solo_cambia_el_valor_de_timestamp_se_acepta_y_se_sube_la_primera_descarga_tal_cual(self):
+    def test_el_guion_del_mac_no_acepta_que_solo_cambie_el_timestamp(self):
+        # la regla del timeStamp exige comparar JSON parseado: no está soportada en el Mac (el propietario usa Windows)
         r = self._ejecutar(STUB_TIMESTAMP="07")
-        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
-        self.assertIn("las dos descargas difieren SOLO en el valor de timeStamp", r.stdout)
-        # primera descarga (n=1) tal como la sirve el INE simulado: literal independiente del guion
-        primera = ('{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:01Z", "numberMatched": 1, "numberReturned": 1, '
-                   '"features": [{"type": "Feature", "properties": {"CPRO": "07", "CUSEC": "0700101001"}}]}').encode()
-        linea = [l for l in (self.estado / "assets.txt").read_text(encoding="utf-8").split("\n") if l.startswith("secciones_2025_07.geojson ")][0]
-        self.assertEqual((self.estado / ("blob_" + linea.split(" ")[1])).read_bytes(), primera)  # lo subido es la primera descarga, sin tocar
-        man = json.loads((self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8"))
-        pieza = next(p for p in man["piezas"] if p["cpro"] == "07")
-        self.assertEqual((pieza["sha256"], pieza["bytes"], pieza["comparacion_excluye"]), (hashlib.sha256(primera).hexdigest(), len(primera), "timeStamp"))
-        self.assertNotIn("comparacion_excluye", next(p for p in man["piezas"] if p["cpro"] == "08"))
-        self.assertIn("timeStamp", man["regla_determinismo"])
-        self.assertEqual(len(self._subidas()), 54)
-
-    def test_timestamp_y_un_byte_mas_de_diferencia_sigue_siendo_no_determinista(self):
-        r = self._ejecutar(STUB_TS_MAS="07")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
-        self.assertIn("DIAGNOSTICO NO_DETERMINISTA CPRO=07", r.stderr)
-        self.assertIn("timeStamp :", r.stderr)  # el diagnóstico sigue mostrando el timeStamp que cambió
-        self.assertIn("NO es identico", r.stderr)
+        self.assertIn("NO acepta que solo difiera el timeStamp: usa espejo_windows.ps1", r.stderr)
+        self.assertRegex(r.stderr, r'timeStamp : "timeStamp": "2026-12-02T10:00:0\d+Z" / "timeStamp": "2026-12-02T10:00:0\d+Z"')
         self.assertEqual(self._subidas(), [])
+        nuevo = self.home / "ddd-espejo-ine" / "nuevo"
+        self.assertTrue((nuevo / "secciones_2025_07.geojson").is_file() and (nuevo / "secciones_2025_07.geojson.2").is_file())
 
-    def test_un_timestamp_dentro_de_una_feature_no_cuenta_como_de_primer_nivel(self):
-        r = self._ejecutar(STUB_TS_ANIDADO="07")
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
-        self.assertEqual(self._subidas(), [])
+    def test_el_manifiesto_del_mac_no_declara_reglas_de_timestamp(self):
+        self.assertEqual(self._ejecutar().returncode, 0)
+        texto = (self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8")
+        self.assertNotIn("comparacion_excluye", texto)
+        self.assertNotIn("regla_determinismo", texto)
 
     def test_solo_provincia_baja_y_valida_una_sola_sin_tocar_el_release(self):
         r = self._ejecutar(SOLO_PROVINCIA="01")
@@ -568,6 +617,23 @@ class TraerEIndexar(unittest.TestCase):
                 (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
                 with self.assertRaisesRegex(SystemExit, "ESPEJO_INCOMPLETO secciones_2025_03.*" + motivo):
                     esp.indexar(copia, self.ind)
+
+    def test_indexar_escribe_la_huella_normalizada_de_cada_provincia_a_partir_de_los_assets(self):
+        esp.indexar(self.salida, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        # JSON canónico literal e independiente (claves ordenadas, sin espacios) de la respuesta simulada de Soria
+        canonico = '{"features":[{"properties":{"CPRO":"42","CUSEC":"4200101001"},"type":"Feature"}],"numberMatched":1,"numberReturned":1,"type":"FeatureCollection"}'
+        self.assertEqual(doc["piezas"][41]["sha256_normalizado"], hashlib.sha256(canonico.encode()).hexdigest())
+        self.assertTrue(all(p["sha256_normalizado"] for p in doc["piezas"][:52]))
+        self.assertNotIn("sha256_normalizado", doc["piezas"][52])  # el padrón no lleva huella normalizada
+
+    def test_indexar_no_cambia_una_huella_normalizada_ya_fijada(self):
+        esp.indexar(self.salida, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        doc["piezas"][0]["sha256_normalizado"] = "0" * 64
+        self.ind.write_text(json.dumps(doc), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "INDICE_HUELLA_FIJADA_DISTINTA.*sha256_normalizado"):
+            esp.indexar(self.salida, self.ind)
 
     def test_indexar_copia_comparacion_excluye_si_el_manifiesto_la_anota(self):
         import shutil

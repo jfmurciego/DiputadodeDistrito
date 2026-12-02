@@ -7,7 +7,8 @@ VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Espejo del INE (secciones OGC y padrón) para ejecutar fuera de la nube (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.2.0: `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
+CAMBIOS: 1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE
+  añade un `timeStamp` distinto a cada respuesta. `indexar` la escribe en el índice (`sha256_normalizado`) a partir de los assets del release, sin depender de la serialización de PowerShell (el .ps1 solo anota una huella normalizada informativa). `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
   1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
   1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
   respuestas OGC (dos veces cada una) y el padrón 65034 vivo, escribe `MANIFIESTO.json` y lo sube al release sin sobrescribir. Esta herramienta queda del lado del repositorio y de la nube, solo con la
@@ -24,6 +25,7 @@ QUÉ HACE (el índice solo cambia por PR; el release lo rellena el guion del Mac
 from __future__ import annotations
 
 import argparse
+import decimal
 import gzip
 import hashlib
 import json
@@ -51,6 +53,29 @@ def sha256_fichero(ruta: Path) -> str:
     return h.hexdigest()
 
 
+def _canonico(valor) -> str:
+    if isinstance(valor, dict):
+        return "{" + ",".join(json.dumps(k, ensure_ascii=False) + ":" + _canonico(valor[k]) for k in sorted(valor)) + "}"
+    if isinstance(valor, list):
+        return "[" + ",".join(_canonico(v) for v in valor) + "]"
+    if isinstance(valor, decimal.Decimal):
+        return str(valor)  # el número tal como viene en el texto (ceros finales y exponente incluidos)
+    return json.dumps(valor, ensure_ascii=False)
+
+
+def huella_normalizada(datos: bytes) -> str:
+    """ÚNICA función compartida: sha256 del JSON canónico de una respuesta OGC sin la clave de primer nivel `timeStamp` (lo único que el INE cambia entre dos descargas iguales).
+    La comparación de una descarga viva con el espejo (P10, T-689) usa esta huella contra `sha256_normalizado` del índice. ValueError si no es un objeto JSON."""
+    try:
+        doc = json.loads(datos.decode("utf-8-sig"), parse_float=decimal.Decimal)
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise ValueError(f"no es JSON: {exc}") from exc
+    if not isinstance(doc, dict):
+        raise ValueError("no es un objeto JSON")
+    doc.pop("timeStamp", None)
+    return hashlib.sha256(_canonico(doc).encode("utf-8")).hexdigest()
+
+
 def cargar_indice(ruta: Path = INDICE) -> dict:
     return json.loads(ruta.read_text(encoding="utf-8"))
 
@@ -62,10 +87,11 @@ def generar_indice(edicion: int) -> dict:
     from herramientas import adquirir_fuentes_oficiales as aq
     catalogo = aq.load_yaml(ROOT / "fuentes" / "catalogo_oficial.yaml")
     urls = aq._source_urls(catalogo["sources"]["secciones_censales"], edicion, [{"code": c} for c in PROVINCIAS])
-    piezas = [{"cpro": c, "asset": f"secciones_{edicion}_{c}.geojson", "url": u, "sha256": None, "bytes": None} for c, u in zip(PROVINCIAS, urls)]
+    piezas = [{"cpro": c, "asset": f"secciones_{edicion}_{c}.geojson", "url": u, "sha256": None, "sha256_normalizado": None, "bytes": None} for c, u in zip(PROVINCIAS, urls)]
     piezas.append({"cpro": "padron", "asset": ASSET_PADRON, "url": URL_PADRON, "compresion": "gzip", "sha256": None, "bytes": None, "contenido_sha256": None})
     return {
-        "schema": "ddd-espejo-ine-ogc/1.1",
+        "schema": "ddd-espejo-ine-ogc/1.2",
+        "normalizacion": "sha256_normalizado = herramientas/espejo_ine_ogc.py huella_normalizada: JSON canonico (claves ordenadas, numeros como en el texto) sin la clave de primer nivel timeStamp; la usan las comparaciones con una descarga viva",
         "nota": "T-683: fuentes del INE que cortan la conexión (respuestas OGC de secciones censales, una por provincia, y padrón 65034 vivo) en un release público del repositorio. sha256 null = pendiente de subir.",
         "repositorio": REPOSITORIO,
         "release_tag": f"fuente-ine-ogc-secciones-{edicion}",
@@ -118,6 +144,11 @@ def indexar(salida: Path, indice: Path = INDICE) -> int:
         if destino["sha256"] and destino["sha256"] != pieza["sha256"]:
             raise SystemExit(f"INDICE_HUELLA_FIJADA_DISTINTA {pieza['asset']}: {destino['sha256']} != {pieza['sha256']}")
         destino["sha256"], destino["bytes"] = pieza["sha256"], pieza["bytes"]
+        if pieza["cpro"] != "padron":
+            normalizada = huella_normalizada((salida / pieza["asset"]).read_bytes())
+            if destino.get("sha256_normalizado") and destino["sha256_normalizado"] != normalizada:
+                raise SystemExit(f"INDICE_HUELLA_FIJADA_DISTINTA {pieza['asset']}: sha256_normalizado {destino['sha256_normalizado']} != {normalizada}")
+            destino["sha256_normalizado"] = normalizada
         for campo in ("contenido_sha256", "contenido_bytes", "comparacion_excluye"):
             if pieza.get(campo):
                 destino[campo] = pieza[campo]
