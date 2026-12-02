@@ -1,0 +1,18 @@
+# Comparación main frente a la rama (criterio b de T-666)
+
+Huella = sha256[:16] del GeoJSON descomprimido de la formación (`*_m04_semillas`) y de la optimización (`*_m05_distritos_optimizados`). Las dos se ejecutan con `PYTHONHASHSEED=0`.
+
+Montaje de las entradas:
+1. `bash inputs/partes/reconstruir_fuentes.sh`.
+2. Se bajan `seccionado_2023.zip` y `seccionado_2024.zip` del INE a una carpeta. Su sha256 se comprueba contra `orchestracion/fuentes_r2.json`.
+3. Se ejecuta `DDD_ESPEJO_DIR=<carpeta> python entradas2026.py <salida> nac01 … nac52`. Es la ruta `entradas_uno` de la batería, con el contrato `_2026`.
+4. Al final se vuelve a ejecutar `reconstruir_fuentes.sh`, porque la batería deja en `inputs/` el recorte del último territorio.
+
+Ejecución: `formacion_y_optimizacion.sh <raíz> <salida> <territorio>`, primero en `main` (05a24410) y después en la rama, con las mismas entradas. `juzgar_con_deslinde.py` juzga cada salida con el núcleo de reglas.
+
+Resultado (`huellas_main_frente_a_rama.csv`): 48 de 48 iguales entre las provincias medibles.
+- Madrid (nac28) y Málaga (nac29) cambian: en `main` fallan o son inválidas.
+- La Rioja (nac26) y Toledo (nac45) fallan antes de la formación, en `main` y en la rama.
+
+Frente a las huellas de T-521a, que usaron otro montaje (seccionado sintético y CSV 65034 normalizado), coinciden 22 y difieren 22. En esas 22, `main` y la rama son iguales entre sí, así que la diferencia es del montaje, no del código.
+El tiempo de formación de la rama incluye el juicio con el núcleo de Deslinde (de 1 a 3 s) y, en Álava (nac01) y Murcia (nac30), la sonda de la optimización.
