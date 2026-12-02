@@ -2,10 +2,13 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.2
+VERSIÓN: 1.2.3
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
-FECHA: 2026-12-01
+FECHA: 2026-12-02
 ESTADO: candidato
+CAMBIOS 1.2.3: T-633 (D-243): «00 a la primera» se mide con las ejecuciones de p00-campana.yml («P00 Campaña»), no con la 00 borrada
+  (ejecucion-completa-proyecto.yml). Filtro extraído a `runs_de_00`. El resto, idéntico.
+ANTERIOR (1.2.2): legacy/herramientas/metricas_proceso_v1.2.2_20261202.py
 CAMBIOS 1.2.2: T-614: RUN_NAME acepta también el run-name nuevo de la 00 antigua («_P00 en retirada · 00 antigua · …»). El resto, idéntico.
 ANTERIOR (1.2.1): legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
 CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
@@ -56,7 +59,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = "ddd.metricas-proceso/1"
 SALIDA = "orchestracion/metricas_proceso.json"
-WF_00 = "ejecucion-completa-proyecto.yml"
+WF_00 = "p00-campana.yml"
 NOMBRE_PRUEBAS = "Pruebas de la Plataforma"  # nombre anterior a T-366
 NOMBRES_PRUEBAS = (NOMBRE_PRUEBAS, "P90 Automático", "PAUT Automáticos")  # T-366; el tercero desde T-596
 OBJETIVO_PRIMERA = 60.0
@@ -260,6 +263,11 @@ def resolver_territorios(api, runs_00, evidencia, cache, max_logs, limite=None):
 
 
 # ---------------------------------------------------------------------- cálculos
+def runs_de_00(runs):
+    """Runs de P00 Campaña (T-633): los que miden «00 a la primera»."""
+    return [r for r in runs if (r.get("path") or "").endswith(WF_00) and r.get("event") not in EVENTOS_NO_00]
+
+
 def calcular_00(runs_00, territorios):
     """Intentos hasta el primer éxito por territorio y % a la primera por semana."""
     por_t = defaultdict(list)
@@ -518,7 +526,7 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
     c_terr, c_min, c_causas, c_desg = (dict(cache.get(k, {})) for k in
                                        ("territorio_por_run", "minutos_por_run", "causa_por_run", "desglose_por_run"))
     runs = runs_por_ventanas(api, desde, ahora, ventana_horas, {"status": "completed"})
-    runs_00 = [r for r in runs if (r.get("path") or "").endswith(WF_00) and r.get("event") not in EVENTOS_NO_00]
+    runs_00 = runs_de_00(runs)
     runs_tub = [r for r in runs if (r.get("path") or "").endswith(WF_TUBERIA) and r.get("event") not in EVENTOS_NO_00
                 and r.get("conclusion") != "skipped"]
     terr = resolver_territorios(api, runs_tub, cargar_evidencia(raiz), c_terr, max_logs, limite)

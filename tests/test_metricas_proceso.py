@@ -16,7 +16,7 @@ from herramientas import metricas_proceso as mp
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(i, ini, fin, concl, titulo="00 Ejecución Completa del Proyecto", path=".github/workflows/ejecucion-completa-proyecto.yml",
+def run(i, ini, fin, concl, titulo="00 Ejecución Completa del Proyecto", path=".github/workflows/p00-campana.yml",
         actor="jfmurciego", event="workflow_dispatch", name="00 Ejecución Completa del Proyecto"):
     return {"id": i, "created_at": ini, "run_started_at": ini, "updated_at": fin, "conclusion": concl, "display_title": titulo,
             "path": path, "event": event, "name": name, "actor": {"login": actor}}
@@ -325,3 +325,23 @@ class MotorPorTerritorio(unittest.TestCase):
         r = mp.generar(api, ROOT / "tests", 5, 0, 100, ahora=datetime(2026, 11, 30, tzinfo=timezone.utc))
         self.assertFalse([x for x in api.llamadas if x.endswith("/jobs")])
         self.assertEqual(r["minutos_actions"]["total"], 0.0)
+
+
+class P00CampanaT633(unittest.TestCase):
+    """T-633 (D-243): «00 a la primera» se mide con p00-campana.yml, no con la 00 borrada."""
+
+    def test_historico_simulado_solo_cuenta_p00_campana(self):
+        camp = ".github/workflows/p00-campana.yml"
+        vieja = ".github/workflows/ejecucion-completa-proyecto.yml"
+        runs = [run(1, "2026-12-01T10:00:00Z", "2026-12-01T10:30:00Z", "failure", path=camp),
+                run(2, "2026-12-01T11:00:00Z", "2026-12-01T11:30:00Z", "success", path=camp),
+                run(3, "2026-12-01T10:00:00Z", "2026-12-01T10:20:00Z", "success", path=camp),
+                run(4, "2026-11-01T10:00:00Z", "2026-11-01T10:20:00Z", "success", path=vieja),
+                run(5, "2026-12-01T12:00:00Z", "2026-12-01T12:20:00Z", "success", path=camp, event="push")]
+        elegidos = mp.runs_de_00(runs)
+        self.assertEqual([r["id"] for r in elegidos], [1, 2, 3])
+        r = mp.calcular_00(elegidos, {"1": "murcia", "2": "murcia", "3": "huesca", "4": "soria"})
+        por = {f["territorio"]: f for f in r["por_territorio"]}
+        self.assertEqual(set(por), {"murcia", "huesca"})
+        self.assertFalse(por["murcia"]["a_la_primera"])
+        self.assertTrue(por["huesca"]["a_la_primera"])

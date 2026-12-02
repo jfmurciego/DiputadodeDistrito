@@ -2,13 +2,14 @@
 """Medición de fallos repetidos de las ejecuciones (T-491, «A la primera»).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Fallos repetidos por causa, territorio y run
-FECHA: 2026-11-29
+FECHA: 2026-12-02
 ESTADO: candidato
 MOTIVO: T-491 (D-214, bloque K de la auditoría): medir cuántos runs de la 00 y de P10-P40 fallan, por qué y cuántas
   veces se repite la misma causa en un territorio, para decidir dónde poner la comprobación previa.
-ANTERIOR: ninguna (fichero nuevo)
+CAMBIOS 1.0.1: T-633 (D-243): la 00 son solo las ejecuciones de p00-campana.yml; fuera la 00 borrada.
+ANTERIOR: legacy/herramientas/medir_fallos_repetidos_v1.0.0_20261202.py (1.0.0 nuevo en T-491)
 QUÉ HACE: con la API REST de Actions (`gh api`, con reintentos y caché en disco; GraphQL no funciona) baja los runs
   terminales desde una fecha, y de cada run fallido el job y el paso que fallan y su anotación de error. Identifica
   el territorio de cada run por la evidencia `territorios/*/evidencia/ejecuciones_completas/<run>.json` o por la línea
@@ -35,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "jfmurciego/DiputadodeDistrito"
 # La 00 (con su nombre actual y el anterior) y las fases P10-P40; P20 y P30 también salen de la 00 encadenada.
-WORKFLOWS_00 = ("p00-campana.yml", "ejecucion-completa-proyecto.yml")
+WORKFLOWS_00 = ("p00-campana.yml",)
 WORKFLOWS_FASES = ("p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml", "p40-publicacion.yml")
 WORKFLOWS_GESTOR = ("gestor-campanas.yml",)
 TERMINALES = ("success", "failure")
