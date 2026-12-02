@@ -46,7 +46,7 @@ Los nombres de municipio salen de `datos/distritos/municipios_ine_2025.csv` o de
 | P18 | Exención de suelo: Menorca, 1 distrito (0,82) | nac07 07-C02 | POL:846; `T/nac07/nac07_2026.yaml:231` | Propietario 31-10 | b | Isla de un distrito bajo el suelo | — |
 | P19 | Exención de suelo: Ibiza y Formentera, 2 distritos (0,70) | nac07 07-G01 | POL:850; `T/nac07/nac07_2026.yaml:237` | Propietario 31-10 | b | Con 1 distrito quedaría en 1,41, por encima del techo | Depende de P07 y P09 |
 | P20 | Exención de techo: Lanzarote y La Graciosa (1,424) | nac35 35-G01 | `ddd_core/population_cap_exemptions.py`; `T/nac35/nac35_2026.yaml:230` | D-83 (T-235) | b | Unidad insular atómica de K=1 | — |
-| P53 | Asignación manual de una sección a una isla (`section_overrides`): la sección 3502401010 de Teguise va a La Graciosa (35-C04). Las otras 4 entradas están vacías | Canarias (aut05) | ISL:274; vacías en ISL:93, 415, 555, 658; `modulos/04_generar_semillas.py:296`; `herramientas/materializar_contrato_generacion.py:722`; `herramientas/_resolver_ejecucion_completa_core.py:338` | Inventario insular (#369, #370) | b | Geográfica: La Graciosa pertenece al municipio de Teguise y es otra isla | La Graciosa sin población |
+| P53 | Asignación manual de una sección a una isla (`section_overrides`): la sección 3502401010 de Teguise va a La Graciosa (35-C04). Las otras 4 entradas están vacías | Canarias (aut05) | ISL:275; vacías en ISL:93, 415, 555, 658; `modulos/04_generar_semillas.py:296`; `herramientas/materializar_contrato_generacion.py:722`; `herramientas/_resolver_ejecucion_completa_core.py:338` | Inventario insular (#369, #370) | b | Geográfica: La Graciosa pertenece al municipio de Teguise y es otra isla | La Graciosa sin población |
 | P54 | Ceuta y Melilla: un único distrito cada una en el Congreso (K=1) y 25 en su asamblea. Melilla lleva además P05; Ceuta, los umbrales generales | nac51, nac52, congreso350_ceuta, congreso350_melilla, aut18, aut19 | POL:802, POL:816, POL:1772, POL:1791, POL:129-136 | N06, D-19 | b | Ley electoral y tamaño de la cámara. Con K=1 el distrito es el territorio entero y no hay formación que decidir | — |
 | P48 | La época histórica deriva la exención de partición (p. ej. Fuerteventura 2011) | 07, 35, 38 histórico | `herramientas/contrato_historico_epoca.py:884` | D-180 (T-400) | b | Aplica P11 | — |
 | P55 | Exención del tope del 1 % de población estimada (D-126) para provincias de un diputado; hoy solo Ceuta en 2011-11 (1,69 %) | Ceuta (histórico 2011-11) | `herramientas/contrato_historico_epoca.py:96-97,528`; `configuracion/historico_epoca/exenciones_relleno_epoca.json` | D-197 (T-448), D-126 | b | Con K=1 el reparto interno de la población no cambia el mapa. Atada al sha256 del seccionado; falla cerrado | — |
@@ -98,9 +98,9 @@ Los nombres de municipio salen de `datos/distritos/municipios_ine_2025.csv` o de
 | P44 | Copia de la exención de techo dentro de Deslinde | genérico | `paquetes/deslinde/src/deslinde/exenciones.py:10-13` | T-257 | c | Duplicado de `ddd_core/population_cap_exemptions.py`, vigilado por un test; debe haber una sola fuente | Bajo; mover la regla invalida la huella de la fase 5 |
 | P45 | Opciones de criterio y perfil de compatibilidad (tolerancia métrica o dura; mixtos «contrato» o «1 fijo»; provincia por defecto; exención de partición «todas/alguna/primera»; municipio tomado de CUSEC[:5]) | genérico | `paquetes/deslinde/src/deslinde/reglas/modelo.py:158-196`; `adaptadores.py:229-250` | D-44 | c | Cada opción es una variante de regla; con D-265 debe quedar una sola regla declarada | Se pierde la comparación con lo ya publicado (validador 1.3.5) |
 | P46 | El validador exime por la **primera** partición y Deslinde exige **todas** | genérico | `herramientas/validar_ejecucion.py:68-70` (`parts[0] in exempt_parts`); `modelo.py:165` | — | c | Incoherencia: dos reglas para lo mismo | Pueden cambiar veredictos de mapas publicados |
-| P58 | Reglas de número mínimo y máximo de distritos por municipio (`municipality_min/max_districts_rule`), solo en Aragón | Aragón (aut02) | `T/aut02/aut02_2025.yaml:208-209` | — | c | Ningún código de `ddd_core`, `modulos` ni `herramientas` las lee: es configuración muerta | Ninguno en el motor. Si se quieren, como regla general |
-| P59 | `require_closed_core_province_residual_feasibility`, solo en tres territorios | Castilla y León, Galicia, La Rioja (aut07, aut12, aut17) | `T/aut07/aut07_2025.yaml:88` (también en aut12 y aut17) | — | c | Ningún código la lee: configuración muerta | Ninguno |
-| P60 | Recargo por comarca 0,3 en el ensemble de Aragón (Galicia 0,0; el resto sin clave) | Aragón (aut02) | `T/aut02/aut02_2025.yaml:140`; `ddd_core/m05_gerrychain_strategy.py:307` | — | c | Preferencia blanda en un solo territorio y sin decisión registrada: o pasa a criterio general de comunidades de interés o se retira | Cambian los ensembles de Aragón |
+| P58 | Reglas de número mínimo y máximo de distritos por municipio (`municipality_min/max_districts_rule`), solo en Aragón | Aragón (aut02) | `T/aut02/aut02_2025.yaml:208-209` | — | c | Ningún código de `ddd_core`, `modulos` ni `herramientas` las lee: es configuración muerta | Ninguno en el motor. Cambia la huella del contrato y los fixtures de los tests. Si se quieren, como regla general |
+| P59 | `require_closed_core_province_residual_feasibility`, solo en tres territorios | Castilla y León, Galicia, La Rioja (aut07, aut12, aut17) | `T/aut07/aut07_2025.yaml:88` (también en aut12 y aut17) | — | c | Ningún código la lee: configuración muerta | Ninguno en el motor. Cambia la huella de los contratos y los fixtures de los tests |
+| P60 | Recargo por comarca 0,3 en el ensemble de Aragón (Galicia 0,0; el resto sin clave) | Aragón (aut02) | `T/aut02/aut02_2025.yaml:140`; lo leen `ddd_core/m05_gerrychain_strategy.py:307`, `ddd_core/m05_gerrychain_engine.py:687-721` y `herramientas/barrer_comarca_surcharge_aragon.py` | — | c | No es configuración muerta: es una preferencia blanda activa en un solo territorio, sin decisión registrada. O pasa a criterio general de comunidades de interés o se retira | Cambian los mapas candidatos de Aragón |
 
 ## 7. Infraestructura que declara reglas (se queda)
 
@@ -144,8 +144,10 @@ Los nombres de municipio salen de `datos/distritos/municipios_ine_2025.csv` o de
   - La incoherencia «primera partición / todas» entre el validador y Deslinde.
   - Los dos huecos cartográficos de Burgos, repetidos en cuatro contratos: deben arreglarse en la geometría y no en
     el contrato.
-  - Dos claves de contrato que ningún código lee (Aragón; Castilla y León, Galicia y La Rioja).
-  - El recargo por comarca solo en Aragón.
+  - Dos claves de contrato que ningún código lee (Aragón; Castilla y León, Galicia y La Rioja): quitarlas no cambia
+    los mapas.
+  - Aparte, el recargo por comarca solo en Aragón: el motor sí lo usa. Quitarlo cambia los mapas candidatos de
+    Aragón; es una preferencia de un solo territorio que hay que generalizar o retirar.
 
 **Qué conviene decidir primero:**
 1. **Las Palmas, techo 1,40 (P08):** retirarlo es barato y comprobable en cuanto T-666 resuelva Las Palmas.
@@ -153,7 +155,7 @@ Los nombres de municipio salen de `datos/distritos/municipios_ine_2025.csv` o de
    recomendable: mixtos = 1, exención por todas las particiones y retirar el canal de excepción.
 3. **Aristas marítimas (P10):** la política dice que nunca se crean, pero el Congreso las usa en tres provincias.
    Hay que declararlas como regla insular del Congreso o quitarlas.
-4. **Configuración muerta (P58, P59):** se retira sin efecto en los mapas.
+4. **Configuración muerta (P58, P59):** se retira sin efecto en los mapas (solo cambia la huella del contrato y los fixtures).
 5. **Orden para las de clase a cuando exista T-666:** primero las que cambian umbrales (P01-P07), porque afectan a
    territorios enteros; después las exenciones municipales.
 
