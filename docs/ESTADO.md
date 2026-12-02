@@ -36,7 +36,7 @@ Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anter
 ### 2. Motor de mapas · 🟡
 - **Estado.** Tarragona salió bien en una ejecución real. Con datos de 2025, el mapa se repite idéntico en 5 ejecuciones en 46 de 46 provincias medidas (Lérida, Las Palmas y Valladolid fallan antes y se comprobarán con las fuentes reales). Madrid y Málaga no caben con el método de hoy; en Málaga, el cálculo exacto ya demuestra que es imposible con las reglas actuales. El propietario decidió no poner más parches por provincia: se diseña un motor general que resuelve de forma exacta o certifica que no hay solución, y hay un inventario de los 60 parches actuales.
 - **Acciones.** (1) Propietario: aprobar el diseño de una página del motor general. (2) Implementarlo y medirlo en las 52.
-- **Verde cuando.** Madrid y Málaga salen con mapa válido o con certificado de imposibilidad, y las provincias que hoy pasan dan el mismo mapa.
+- **Verde cuando.** Madrid y Málaga salen con mapa válido o con certificado de imposibilidad, las provincias que hoy pasan dan el mismo mapa, y no quedan en el motor parches de los que absorbe el motor general pendientes de retirar.
 
 ### 3. Resultados del 29-11-2026 · ⚪
 - **Estado.** La cadena para cargarlos sobre los distritos vigentes está preparada; el fichero oficial por mesa de Interior aún no existe.
