@@ -104,7 +104,7 @@ def _sha_registro(raiz: Path) -> str:
         sha = r.stdout.strip()
     except (OSError, subprocess.SubprocessError):
         sha = ""
-    return f"git:{sha}" if re.fullmatch(r"[0-9a-f]{40}", sha) else "git:sin-commit-previo"
+    return f"git:{sha}" if re.fullmatch(r"[0-9a-f]{40}", sha) else "git:sin-commit-previo"  # el guardián lo rechaza: el registro debe estar en un commit
 
 
 def numerar(raiz: Path, fecha: str | None = None, escribir: bool = True) -> list[tuple[str, str]]:
