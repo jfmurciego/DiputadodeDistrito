@@ -3,7 +3,7 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
 # ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.1.0_20261202.yaml
-# CAMBIOS: 1.2.0 (T-598b, D-256): P10, P20, P30, la cadena de P00 y la puerta ya no suben artefactos: fuera sus 21 prefijos;
+# CAMBIOS: 1.2.0 (T-598b, D-256): P10, P20, P30, la cadena de P00 y la puerta ya no suben artefactos: fuera sus 23 prefijos (también espejo e imágenes de P10);
 #   clase nueva `productos_ci_r2` (ci-productos/, con la identidad del índice canónico; también los de T-598a).
 # CAMBIOS: 1.1.0 (T-598b): fuera los 24 prefijos de `artefactos` que ya no sube ningún workflow (P00 antigua, Legislatura,
 #   T-598a, T-630); una clase sin artefactos vivos pierde la lista. El test comprueba ahora los dos sentidos.
@@ -102,7 +102,6 @@ clases:
     copias: 1
     repetible: "si"
     regeneracion: "T-462 (herramienta de imágenes), con red a Wikidata y Commons."
-    artefactos: ["imagenes-distritos-"]
     prefijos_r2: ["interno/imagenes-distritos"]
   # ---- web ----
   - id: web_publicada
@@ -131,7 +130,6 @@ clases:
     copias: 2
     repetible: "no"
     regeneracion: "desde el portal de Interior con el ordenador del propietario."
-    artefactos: ["espejo-fuente-"]
   - id: fuentes_solo_ordenador
     descripcion: "diez piezas de fuentes aún solo en el ordenador del propietario o sin bajar (T-356)"
     donde: [ordenador-propietario]

@@ -233,9 +233,7 @@ class R2Simulado(unittest.TestCase):
 WF = ROOT / ".github" / "workflows"
 CADENA = ("p00-cadena", "p10-fuentes", "p20-distritos", "p30-resultados-electorales", "_reutilizable-puerta-validacion")
 ENV_R2 = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET")
-# Fuera de la regeneración (botón de P10, nunca en campaña): el espejo de una fuente oficial y la hoja de contactos de imágenes
-# siguen dejando su diagnóstico en Actions para que el propietario lo baje a mano; sus pasos con secretos están acotados (T-449, T-462).
-FUERA = {("p10-fuentes", "p13_espejo"), ("p10-fuentes", "p14_imagenes")}
+
 
 
 def _doc(nombre):
@@ -253,12 +251,17 @@ class WorkflowsSinArtefactos(unittest.TestCase):
     """D-256: cero upload-artifact (y download-artifact) en la regeneración; el producto va a R2 desde el paso que lo genera."""
 
     def test_ningun_paso_de_artefactos_en_la_cadena(self):
-        for w in CADENA:
-            usos = [(jn, p.get("name")) for jn, _, p in _pasos(_doc(w)) if (w, jn) not in FUERA
-                    and str(p.get("uses", "")).startswith(("actions/upload-artifact", "actions/download-artifact"))]
+        for w in CADENA:  # sin excepciones (Planificador, 02-12): tampoco el espejo ni las imágenes de P10
+            usos = [(jn, p.get("name")) for jn, _, p in _pasos(_doc(w))
+                    if str(p.get("uses", "")).startswith(("actions/upload-artifact", "actions/download-artifact"))]
             self.assertEqual(usos, [], w)
-        for w, jn in FUERA:  # ningún job de la cadena de P00 los alcanza
-            self.assertIn("!inputs.campana", _doc(w)["jobs"][jn]["if"])
+
+    def test_gobernanza_cero_upload_artifact_en_p10_p20_p30_y_cadena(self):
+        """Criterio del propietario: ningún paso de la regeneración guarda en GitHub (texto del fichero, no solo los pasos)."""
+        for w in ("p10-fuentes", "p20-distritos", "p30-resultados-electorales", "p00-cadena"):
+            texto = (WF / f"{w}.yml").read_text(encoding="utf-8")
+            usos = [l for l in texto.splitlines() if "uses:" in l and "upload-artifact" in l and not l.lstrip().startswith("#")]
+            self.assertEqual(usos, [], w)
 
     def test_cada_paso_de_r2_lleva_sus_credenciales_en_el_paso(self):
         n = 0
@@ -285,6 +288,12 @@ class WorkflowsSinArtefactos(unittest.TestCase):
         self.assertIn("producto_r2.py conservar", runs)
         self.assertNotIn("almacen_m06_r2 conservar", runs)
         self.assertNotIn("GH_TOKEN", str([p.get("env") for p in job["steps"]]))
+
+    def test_lecturas_sin_run_van_primero_a_r2(self):
+        texto = (WF / "p10-fuentes.yml").read_text(encoding="utf-8")
+        for fijo in ("ddd-eleccionesdb-snapshot", "imagenes-distritos-ultimo"):
+            self.assertIn(f"producto_r2.py bajar --fijo {fijo}", texto)
+        self.assertIn("producto_r2.py subir --fijo imagenes-distritos-ultimo", texto)
 
     def test_control_negativo_detecta_un_upload(self):
         doc = _doc("p20-distritos")

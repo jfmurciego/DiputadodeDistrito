@@ -3,11 +3,11 @@
 """T-449 (D-183, D-188): espejo de solo lectura de una fuente oficial desde el runner.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.4
-FECHA: 2026-11-26
-CAMBIOS: 1.0.4: T-462: las opciones de `tipo` de P10 incluyen las dos «Imágenes de distritos». 1.0.3: aut08 en modo URL directa con la copia archivada (propietario 24-11), raíz fuentes-archivadas; el modo catálogo se prueba con `_decl_catalogo`. 1.0.2: `descubrir` (solo lectura) y su paso en P10 1.0.5 (run 45170670366, portal de la Junta movido). 1.0.1: candidatas en orden (`downloadURL` antes que `accessURL`) y salto de la portada a la siguiente (run 45158272014). 1.0.0: fichero nuevo.
+VERSIÓN: 1.0.5
+FECHA: 2026-12-02
+CAMBIOS: 1.0.5: T-598b: el diagnóstico del espejo va a R2 con producto_r2.py (paso propio, sin código de la fuente). 1.0.4: T-462: las opciones de `tipo` de P10 incluyen las dos «Imágenes de distritos». 1.0.3: aut08 en modo URL directa con la copia archivada (propietario 24-11), raíz fuentes-archivadas; el modo catálogo se prueba con `_decl_catalogo`. 1.0.2: `descubrir` (solo lectura) y su paso en P10 1.0.5 (run 45170670366, portal de la Junta movido). 1.0.1: candidatas en orden (`downloadURL` antes que `accessURL`) y salto de la portada a la siguiente (run 45158272014). 1.0.0: fichero nuevo.
 MOTIVO: fija la elección de la distribución del año, el rechazo de la portada HTML, la clave de D-188 y que nunca sobrescribe.
-ANTERIOR: legacy/tests/test_t449_espejo_fuente_oficial_v1.0.3_20261126.py
+ANTERIOR: legacy/tests/test_t449_espejo_fuente_oficial_v1.0.4_20261202.py
 """
 from __future__ import annotations
 
@@ -777,7 +777,11 @@ class JobP10(unittest.TestCase):
         self.assertEqual(subir["env"]["AWS_SECRET_ACCESS_KEY"], "${{ secrets.R2_SECRET_ACCESS_KEY }}")
         self.assertIn('herramientas/espejo_fuente_oficial.py subir --territorio "$TERRITORIO"', subir["run"])
         self.assertLess(self.j["steps"].index(bajar), self.j["steps"].index(subir))
-        self.assertEqual(sum("secrets." in json.dumps(s) for s in self.j["steps"]), 1)
+        # T-598b: además, el paso que guarda el diagnóstico en R2 (solo producto_r2.py, sin código de la fuente)
+        r2 = [s for s in self.j["steps"] if "producto_r2.py" in str(s.get("run", ""))]
+        self.assertEqual(len(r2), 1)
+        self.assertEqual(r2[0]["run"].split()[:3], ["python3", "herramientas/producto_r2.py", "subir"])
+        self.assertEqual(sum("secrets." in json.dumps(s) for s in self.j["steps"] if s not in r2), 1)
         texto = json.dumps(self.j)
         for prohibido in ("git push", "DDD_REGISTRO_APP", "contents: write"):
             self.assertNotIn(prohibido, texto)

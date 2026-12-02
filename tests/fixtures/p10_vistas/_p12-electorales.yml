@@ -8,7 +8,8 @@
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
 #   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
-#   Fuera de la regeneración, el espejo (p13) y las imágenes (p14) siguen subiendo su diagnóstico a Actions.
+#   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
+#   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b).
 # ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
@@ -330,13 +331,25 @@ jobs:
         run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Recuperar snapshot EleccionesDB durable y verificar huella
         if: ${{ steps.mode.outputs.adapter == 'eleccionesdb' && steps.previous.outputs.run_id == '' }}
+        env:  # T-598b: R2 primero (ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz); Actions solo si no está en R2
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
-          art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
-          [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente"; exit 51; }
-          aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
-          mkdir snapshot; unzip -q snapshot.zip -d snapshot
+          mkdir snapshot
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino snapshot || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Snapshot EleccionesDB en R2 no utilizable (rc $rrc)"; exit "$rrc"; }
+          if [[ "$rrc" == 44 ]]; then
+            meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
+            art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
+            [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente (ni en R2 ni en Actions)"; exit 51; }
+            aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
+            unzip -q snapshot.zip -d snapshot
+          fi
           test -s snapshot/ddd-eleccionesdb-snapshot.sqlite; test -s snapshot/ddd-eleccionesdb-snapshot.json
           declared="$(jq -r .snapshot_sha256 snapshot/ddd-eleccionesdb-snapshot.json)"; actual="$(sha256sum snapshot/ddd-eleccionesdb-snapshot.sqlite|awk '{print $1}')"
           retrieved_at="$(jq -r '.retrieved_at // empty' snapshot/ddd-eleccionesdb-snapshot.json)"

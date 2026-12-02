@@ -7,7 +7,8 @@
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
 #   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
-#   Fuera de la regeneración, el espejo (p13) y las imágenes (p14) siguen subiendo su diagnóstico a Actions.
+#   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
+#   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b).
 # ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
@@ -941,13 +942,25 @@ jobs:
         run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Recuperar snapshot EleccionesDB durable y verificar huella
         if: ${{ steps.mode.outputs.adapter == 'eleccionesdb' && steps.previous.outputs.run_id == '' }}
+        env:  # T-598b: R2 primero (ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz); Actions solo si no está en R2
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
-          art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
-          [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente"; exit 51; }
-          aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
-          mkdir snapshot; unzip -q snapshot.zip -d snapshot
+          mkdir snapshot
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino snapshot || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Snapshot EleccionesDB en R2 no utilizable (rc $rrc)"; exit "$rrc"; }
+          if [[ "$rrc" == 44 ]]; then
+            meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
+            art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
+            [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente (ni en R2 ni en Actions)"; exit 51; }
+            aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
+            unzip -q snapshot.zip -d snapshot
+          fi
           test -s snapshot/ddd-eleccionesdb-snapshot.sqlite; test -s snapshot/ddd-eleccionesdb-snapshot.json
           declared="$(jq -r .snapshot_sha256 snapshot/ddd-eleccionesdb-snapshot.json)"; actual="$(sha256sum snapshot/ddd-eleccionesdb-snapshot.sqlite|awk '{print $1}')"
           retrieved_at="$(jq -r '.retrieved_at // empty' snapshot/ddd-eleccionesdb-snapshot.json)"
@@ -1453,14 +1466,18 @@ jobs:
           python herramientas/espejo_fuente_oficial.py descubrir --territorio "$TERRITORIO" --salida "$salida"
           jq -r '.candidatas[] | "| \(.final) | \(.estado) | \(.es_html) | \(.bytes) | \(.sha256) |"' "$salida/descubrimiento.json" \
             | { echo "### Candidatas $TERRITORIO (solo lectura)"; echo "| URL final | estado | HTML | bytes | sha256 |"; echo "|---|---|---|---|---|"; cat; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Conservar el espejo
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: espejo-fuente-${{ inputs.territorio }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/espejo
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: "Conservar el espejo"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "espejo-fuente-${{ inputs.territorio }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/espejo"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar
 
   p14_imagenes:
     name: Imágenes de distritos (hoja de contactos y R2)
@@ -1479,10 +1496,24 @@ jobs:
       - name: Recuperar lo ya bajado (reanudar)
         env:
           GH_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # T-598b: leer «el último» de R2
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           salida="$RUNNER_TEMP/imagenes"
           mkdir -p "$salida/img"
+          # T-598b: R2 primero («el último», identidad verificada); solo si no está, el artefacto de Actions de antes.
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --fijo imagenes-distritos-ultimo --destino "$RUNNER_TEMP/previo-r2" || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Imágenes previas en R2 no utilizables (rc $rrc)"; exit "$rrc"; }
+          if [[ "$rrc" == 0 ]]; then
+            if [[ -d "$RUNNER_TEMP/previo-r2/img" ]]; then cp -a "$RUNNER_TEMP/previo-r2/img/." "$salida/img/"; fi
+            echo "IMAGENES_REANUDAR desde R2 (identidad verificada): $(ls "$salida/img" | grep -c '\.json$' || true) fichas previas"
+            exit 0
+          fi
           # Todas las páginas del listado; el artefacto se elige por nombre, rama main, no caducado y con digest.
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]' > "$RUNNER_TEMP/artefactos.jsonl"
           elegido=$(python herramientas/imagenes_distritos.py elegir-previo < "$RUNNER_TEMP/artefactos.jsonl")
@@ -1519,11 +1550,19 @@ jobs:
         run: |
           set -euo pipefail
           python herramientas/imagenes_distritos.py subir --salida "$RUNNER_TEMP/imagenes"
-      - name: Conservar la hoja de contactos
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: imagenes-distritos-${{ github.run_id }}
-          path: ${{ runner.temp }}/imagenes
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: "Conservar la hoja de contactos"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "imagenes-distritos-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/imagenes"
+        run: |
+          set -euo pipefail
+          python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar
+          # T-598b: también «el último», que lee la reanudación (antes el artefacto más reciente de la rama main)
+          python3 herramientas/producto_r2.py subir --fijo imagenes-distritos-ultimo --dir "$PRODUCTO_RUTA" --si-vacio ignorar

@@ -79,3 +79,36 @@ def deshacer(nombre, doc):
             if tocado(v):
                 job["outputs"][k] = copy.deepcopy(antes["outputs"][k])
     return d
+
+
+# ---- R2 simulado para los tests que ejecutan pasos reales (una CLI `aws` falsa; un directorio hace de bucket) ----
+HERR = ROOT / "herramientas" / "producto_r2.py"
+
+
+def con_ruta_absoluta(run: str) -> str:
+    """El bloque `run` con la herramienta por ruta absoluta (los tests lo ejecutan fuera del repositorio)."""
+    return run.replace("herramientas/producto_r2.py", str(HERR))
+
+
+def r2_simulado(d: Path) -> dict:
+    """Crea `aws` falsa y bucket en `d`; devuelve las variables de entorno que hay que añadir."""
+    from tests.test_t598b_producto_r2 import FAKE_AWS
+    b = d / "bin-r2"
+    b.mkdir(exist_ok=True)
+    (b / "aws").write_text(FAKE_AWS, encoding="utf-8")
+    (b / "aws").chmod(0o755)
+    (d / "bucket").mkdir(exist_ok=True)
+    return {"PATH_R2": str(b), "FAKE_BUCKET": str(d / "bucket"), "AWS_ACCESS_KEY_ID": "k", "AWS_SECRET_ACCESS_KEY": "s",
+            "R2_ACCOUNT_ID": "a", "R2_BUCKET": "b"}
+
+
+def subir_producto(env: dict, run: str, nombre: str, directorio: Path) -> str:
+    """Sube `directorio` como producto con producto_r2.py y devuelve su identidad."""
+    import os
+    import subprocess
+    import sys
+    e = {**os.environ, **env, "PATH": f"{env['PATH_R2']}:{os.environ['PATH']}", "GITHUB_RUN_ID": str(run), "GITHUB_OUTPUT": os.devnull}
+    p = subprocess.run([sys.executable, str(HERR), "subir", "--nombre", nombre, "--dir", str(directorio)], env=e, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(p.stderr)
+    return next(t.split("=", 1)[1] for t in p.stdout.split() if t.startswith("identidad="))

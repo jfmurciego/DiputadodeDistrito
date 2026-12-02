@@ -2,9 +2,9 @@
 """T-462: imagen de cada distrito (P18 de Wikidata del municipio, licencia comprobada en Commons, WebP 800 px, R2).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.1.0_20261126.py
-CAMBIOS: 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
+VERSIÓN: 1.2.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.2.0_20261202.py
+CAMBIOS: 1.2.1: T-598b: la hoja va a R2 (por run y «el último»); reanudar lee primero de R2. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
 MOTIVO: sin red; la red se simula con respuestas sintéticas con la forma de las de Wikidata y Commons. Cifras de los distritos: T-458 §3.1.
 """
 from __future__ import annotations
@@ -437,7 +437,10 @@ class Workflow(unittest.TestCase):
         self.assertEqual(self.j["needs"], "entrada")
 
     def test_solo_un_paso_con_secretos_y_condicionado(self):
-        con = [s for s in self.j["steps"] if "secrets." in json.dumps(s)]
+        # T-598b: aparte quedan los pasos de R2 de producto_r2.py (guardar la hoja y leer «el último» para reanudar), sin código de terceros
+        r2 = [s for s in self.j["steps"] if "producto_r2.py" in str(s.get("run", ""))]
+        self.assertEqual(len(r2), 2)
+        con = [s for s in self.j["steps"] if "secrets." in json.dumps(s) and s not in r2]
         self.assertEqual(len(con), 1)
         self.assertEqual(con[0]["if"], "${{ inputs.tipo == 'Imágenes de distritos y subir a R2' }}")
         self.assertIn("imagenes_distritos.py subir", con[0]["run"])
@@ -453,7 +456,11 @@ class Workflow(unittest.TestCase):
         nombres = [s.get("name") for s in self.j["steps"]]
         rec = self.j["steps"][nombres.index("Recuperar lo ya bajado (reanudar)")]
         self.assertLess(nombres.index("Recuperar lo ya bajado (reanudar)"), nombres.index("Bajar y preparar (sin secretos)"))
-        self.assertNotIn("secrets.", json.dumps(rec))
+        # T-598b: solo las claves de R2 para leer «el último» (producto_r2.py); ningún otro secreto, ni en el bloque `run`
+        self.assertNotIn("secrets.", rec["run"])
+        self.assertEqual({k for k, v in rec["env"].items() if "secrets." in str(v)},
+                         {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID"})
+        self.assertIn("producto_r2.py bajar --fijo imagenes-distritos-ultimo", rec["run"])
         self.assertIn("--paginate", rec["run"])
         self.assertIn("elegir-previo", rec["run"])
         self.assertIn("sha256sum", rec["run"])  # digest del zip verificado antes de extraer

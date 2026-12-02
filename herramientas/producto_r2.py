@@ -25,6 +25,8 @@ QUÉ HACE:
     (`descargar_artefacto`, solo lectura; su identidad se calcula igual sobre lo extraído). Ausente en todos = 44.
     Escribe `identidad` y `origen` (r2, conservado o actions) en GITHUB_OUTPUT.
   `bajar --prefijo P --destino D [--run R]`: todos los productos del run cuyo nombre empieza por P, cada uno en `D/<nombre>/`.
+  `subir --fijo F` / `bajar --fijo F`: clave fija `ci-productos/fijos/<F>.tar.gz` para lo que se lee «el último» sin saber el run
+    (snapshot de EleccionesDB, hoja de imágenes para reanudar); misma identidad y comprobaciones.
   `existe --nombre N [--run R] [--identidad X] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--identidad`, también la
     copia conservada; con `--ficha`, un JSON con la forma de un
     artefacto de la API de Actions: `id` = los 13 primeros hex de la identidad, `digest` = «sha256:<identidad>», `size_in_bytes`,
@@ -57,6 +59,7 @@ if str(ROOT) not in sys.path:
 from herramientas.producto_ci_r2 import ProductoError, _aws, _config, _extraer, _resumen, sha256_de  # noqa: E402
 
 RAIZ = "ci-productos/territorial"
+RAIZ_FIJOS = "ci-productos/fijos"
 PREFIJO_CONSERVADO = "arc-p/m06/"
 SCHEMA_CONSERVADO = "ddd.producto-conservado/2.0"
 AUSENTE, DISTINTA, CONFIG, CUOTA = 44, 45, 2, 75
@@ -129,6 +132,16 @@ def clave(run: str, nombre: str) -> str:
     return f"{RAIZ}/{run}/{nombre}.tar.gz"
 
 
+def clave_fija(nombre: str) -> str:
+    """Productos sin run propio que se leen «el último» (snapshot de EleccionesDB, hoja de imágenes para reanudar)."""
+    clave("0", nombre)  # valida el nombre
+    return f"{RAIZ_FIJOS}/{nombre}.tar.gz"
+
+
+def _clave_de(args) -> str:
+    return clave_fija(args.fijo) if getattr(args, "fijo", None) else clave(_run(args), args.nombre)
+
+
 def clave_conservada(nombre: str, ident: str) -> str:
     clave("0", nombre)  # valida el nombre
     return f"{PREFIJO_CONSERVADO}{nombre}_{ident[:12]}.tar.gz"
@@ -163,7 +176,8 @@ def _cabecera(cfg: dict, k: str) -> dict | None:
 
 
 def subir(args) -> int:
-    run = _run(args)
+    if not args.fijo:
+        _run(args)
     base = Path(args.base or args.dir or ".")
     rutas = [r for r in (args.rutas or []) if (base / r).exists()] if args.base else None
     if args.dir and base.is_file():  # `path:` de un solo fichero: queda en la raíz del producto, como en upload-artifact
@@ -182,7 +196,7 @@ def subir(args) -> int:
         _salida(identidad="", clave="")
         return 0
     cfg = _config()
-    k = clave(run, args.nombre)
+    k = _clave_de(args)
     texto = indice(base, rutas)
     ident = identidad_de_indice(texto)
     with tempfile.TemporaryDirectory() as tmp:
@@ -271,6 +285,14 @@ def bajar_prefijo(args) -> int:
 def bajar(args) -> int:
     if args.prefijo:
         return bajar_prefijo(args)
+    if args.fijo:
+        cfg = _config()
+        ident = _bajar_r2(cfg, clave_fija(args.fijo), Path(args.destino), normalizar(args.identidad))
+        if ident is None:
+            raise ProductoError(AUSENTE, f"PRODUCTO_AUSENTE: {args.fijo} no está en R2 ({clave_fija(args.fijo)}).")
+        print(f"PRODUCTO_R2_RECIBIDO nombre={args.fijo} origen=r2 identidad={ident}")
+        _salida(identidad=ident, origen="r2")
+        return 0
     run = _run(args)
     destino = Path(args.destino)
     esperada = normalizar(args.identidad)
@@ -371,7 +393,9 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("dir")
     i.set_defaults(fn=lambda a: (print(identidad(Path(a.dir))), 0)[1])
     s = sub.add_parser("subir")
-    s.add_argument("--nombre", required=True)
+    gs = s.add_mutually_exclusive_group(required=True)
+    gs.add_argument("--nombre")
+    gs.add_argument("--fijo", help="clave fija ci-productos/fijos/<FIJO>.tar.gz (se pisa: «el último»)")
     s.add_argument("--run", default="")
     g = s.add_mutually_exclusive_group(required=True)
     g.add_argument("--dir", help="directorio cuyo contenido es el producto (como `path:` de upload-artifact)")
@@ -383,6 +407,7 @@ def main(argv: list[str] | None = None) -> int:
     gb = b.add_mutually_exclusive_group(required=True)
     gb.add_argument("--nombre")
     gb.add_argument("--prefijo", help="todos los productos del run con ese prefijo, cada uno en su carpeta")
+    gb.add_argument("--fijo", help="la clave fija ci-productos/fijos/<FIJO>.tar.gz")
     b.add_argument("--run", default="")
     b.add_argument("--destino", required=True)
     b.add_argument("--identidad", default="")
@@ -403,6 +428,9 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--commit", default="")
     c.set_defaults(fn=conservar)
     args = ap.parse_args(argv)
+    for k in ("fijo", "prefijo"):
+        if not hasattr(args, k):
+            setattr(args, k, None)
     if args.orden == "subir" and args.base is None and args.rutas:
         ap.error("RUTAS solo con --base")
     try:
