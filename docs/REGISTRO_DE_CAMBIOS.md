@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.838
+Versión: 1.0.839
 Fecha: 2026-12-02
-Alcance: T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo
+Alcance: T-683 (ii) — Guion del espejo del INE para Windows
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t690-acreditar-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ccd902232f6249ff847493c272ec85ac6f273c38
+Cambios/motivo: entrada docs/registro/2026-12-02_t683e-guion-windows.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:98e1a87cad9ccdebb070fab818a47db05a0a45ab
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ccd902232f6249ff847493c272ec85ac6f273c38
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
 - 1.0.838 · [2026-12-02 — T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo](registro/2026-12-02_t690-acreditar-campana.md)
 - 1.0.837 · [2026-12-02 — T-688 — Plan: D-273 a D-276](registro/2026-12-02_planificador-plan-d273-d276.md)
 - 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
