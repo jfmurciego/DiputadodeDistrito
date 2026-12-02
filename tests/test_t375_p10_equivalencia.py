@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.1 · FECHA: 2026-11-17 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.0_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.2 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.1_20261202.py
+CAMBIOS 2.0.2: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
 CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t375_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el test
 FALLA (no se salta). P10 lleva los jobs de P11 (`p11_*`) y P12 (`p12_*`); la «vista» de cada tipo (`tests/generar_vistas_p10.py`) les devuelve la forma vieja y se compara

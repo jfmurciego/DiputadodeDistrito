@@ -1,6 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: test (T-613b / T-591a-3c: lo que la cadena de P00 Campaña hace donde la 00 antigua tenía pasos propios)
-# VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+# VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
+# CAMBIOS 1.0.3: T-598b: el paso de P10 baja el paquete registrado con producto_r2.py (sin R2, de Actions); la guarda del
+#   caducado es `[[ "$brc" == 0 ]] ||`.
+# ANTERIOR (1.0.2): legacy/tests/test_t613b_cobertura_p00_v1.0.2_20261202.py
 # CAMBIOS 1.0.2: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
 #   electoral el territorio se aparta en el cierre de P10 y P20 no corre (gemelo de `WorkflowPlanificar`); el paquete
 #   caducado se prueba ejecutando el paso real de P10 con `gh` simulado (revisión de #1168: la frase estaba en un comentario).

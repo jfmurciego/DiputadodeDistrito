@@ -1,8 +1,10 @@
 # Mapa de almacenamiento: dónde vive cada clase de dato (T-529, D-217; hallazgo E-6 de T-509).
 #
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.0.0_20261129.yaml
+# VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.1.0_20261202.yaml
+# CAMBIOS: 1.2.0 (T-598b, D-256): P10, P20, P30, la cadena de P00 y la puerta ya no suben artefactos: fuera sus 21 prefijos;
+#   clase nueva `productos_ci_r2` (ci-productos/, con la identidad del índice canónico; también los de T-598a).
 # CAMBIOS: 1.1.0 (T-598b): fuera los 24 prefijos de `artefactos` que ya no sube ningún workflow (P00 antigua, Legislatura,
 #   T-598a, T-630); una clase sin artefactos vivos pierde la lista. El test comprueba ahora los dos sentidos.
 #   1.0.0: fichero nuevo; 21 clases con sitio, copias, repetibilidad y regeneración.
@@ -136,6 +138,13 @@ clases:
     copias: 1
     repetible: "no"
     regeneracion: "ninguna hasta subirlas a R2."
+  - id: productos_ci_r2
+    descripcion: "productos de cada job de P10, P20, P30, la cadena de P00 y la puerta (T-598b, identidad = sha256 del índice canónico) y de P40, P50, P70 y P80 (T-598a, sha256)"
+    donde: [r2:ddd-research-archive]
+    copias: 1
+    repetible: "parcial"
+    regeneracion: "relanzar la campaña o el workflow; el estado M06 y su auditoría se copian además a arc-p/m06/ (conservar de la cadena)."
+    prefijos_r2: ["ci-productos/"]
   # ---- Artefactos de Actions (plazo de 1 a 90 días; P71 archiva en R2) ----
   - id: actions_paquetes_fuente
     descripcion: "paquetes de fuentes y snapshots oficiales que pasan por Actions antes de llegar a R2"
@@ -144,21 +153,19 @@ clases:
     repetible: "no"
     regeneracion: "la copia que cuenta es paquetes_p10 o fuentes_oficiales."
     transitoria_de: paquetes_p10
-    artefactos: ["ddd-source-package-", "ddd-fuentes-", "ddd-electoral-package-", "ddd-electoral-official-snapshot-", "ddd-official-inputs-"]
   - id: actions_estados_etapa
     descripcion: "estados por etapa de la 00, checkpoints y unidades internas"
     donde: [actions]
     copias: 1
     repetible: "parcial"
     regeneracion: "relanzar la etapa; la copia duradera es archivo_artefactos (P71)."
-    artefactos: ["ddd-state-", "ddd-pre-m04-persistence-", "ddd-checkpoint-selection-", "ddd-electoral-official-checkpoint-", "ddd-internal-units-", "ddd-historico-", "ddd-decision-", "ddd-puerta-"]
+    artefactos: ["ddd-historico-"]
   - id: actions_auditorias
     descripcion: "auditorías, diagnósticos e informes de aplicación de cada run"
     donde: [actions]
     copias: 1
     repetible: "si"
     regeneracion: "relanzar el run; copia archivada en archivo_artefactos."
-    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-", "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-gerrychain50-diagnostic-", "ddd-electoral-application-report-", "ddd-source-diagnostics-"]
   - id: actions_planes_manifiestos
     descripcion: "planes y manifiestos de campaña y de ejecución completa"
     donde: [actions]
