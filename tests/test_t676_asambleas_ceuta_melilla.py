@@ -62,7 +62,9 @@ class Fuentes(unittest.TestCase):
         for n, r in o["recortes"].items():
             self.assertEqual(sha(ORIGEN / n), r["sha256"], n)
         self.assertEqual((o["documento_formatos"]["sha256"], sha(ORIGEN / "FICHEROS.doc")), (DOC_SHA, DOC_SHA))
-        self.assertIn("no contienen datos del C.E.R.A.", o["documento_formatos"]["dice"])
+        # cita literal de FICHEROS.doc (texto en cp1252, dos veces: ficheros 09 y 10)
+        self.assertEqual(o["documento_formatos"]["dice"], "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes")
+        self.assertEqual((ORIGEN / "FICHEROS.doc").read_bytes().count(o["documento_formatos"]["dice"].encode("cp1252")), 2)
 
     def test_boe_estatutos(self):
         o = json.loads((ESTAT / "ORIGEN.json").read_text(encoding="utf-8"))["textos"]
@@ -101,6 +103,7 @@ class Votos(unittest.TestCase):
             self.assertEqual(c["fuera_de_distritos"], {"cera_votos_a_candidaturas_excluidos": cera["votos_candidaturas"]})
             self.assertEqual(c["defecto_frente_total_bruto"], round(cera["votos_candidaturas"] / d["of"]["cand"], 6))
             self.assertIn("derivado", cera["nota"])
+            self.assertEqual((c["cera_origen"], cera["origen"]), ("derivado", "derivado"))  # no confundir con aut14, donde el CERA es oficial
 
     def test_cera_derivado_es_coherente_y_el_cuadre_vale(self):
         """Coherente: nada negativo, censo de escrutinio de más y participación menor que la de las mesas. Entonces D-17 se cumple y `ok` es verdadero."""
@@ -117,6 +120,20 @@ class Votos(unittest.TestCase):
         # el bruto de Melilla superaba D-17 (211 de 29.359): sin la derivación el cuadre no valdría
         self.assertGreater(self.man("aut19")["cuadre"]["defecto_frente_total_bruto"], 0.005)
         self.assertLessEqual(self.man("aut18")["cuadre"]["defecto_frente_total_bruto"], 0.005)
+
+    def test_solo_la_participacion_rompe_el_cuadre(self):
+        """CERA con votos y censo positivos y sin negativos: lo único que cambia es la participación (mayor que la de las mesas) y `ok` pasa a falso."""
+        def caso(censo_oficial):
+            d = {"oficial_08": {"A": 160}, "oficial_07": {"cand": 160, "blancos": 0, "nulos": 0, "censo": censo_oficial}, "por_partido": {"A": 100},
+                 "mesas": {"cand": 100, "blancos": 0, "nulos": 0, "censo": 200}}  # mesas: participación 50 %; CERA: 60 votos
+            return a.cuadre(d)
+        bien, mal = caso(1000), caso(260)  # censo CERA 800 (7,5 %) frente a 60 (100 %)
+        for c in (bien, mal):
+            cera = c["cera_derivado"]
+            self.assertTrue(cera["votos_candidaturas"] > 0 and cera["blancos"] >= 0 and cera["nulos"] >= 0 and cera["censo"] > 0)
+        self.assertTrue(bien["dentro_tope_d17"])
+        self.assertGreater(mal["cera_derivado"]["participacion"], mal["cera_derivado"]["participacion_mesas"])
+        self.assertFalse(mal["dentro_tope_d17"])  # `cuadre.ok` del MANIFEST = ok de la construcción Y dentro_tope_d17
 
     def test_derivacion_incoherente_no_cuadra(self):
         """Si la fuente trajera MÁS votos en mesas que en el total (CERA negativo), el cuadre no vale."""

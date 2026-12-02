@@ -92,7 +92,7 @@ def extraer(zip_path: Path, destino: Path) -> dict:
               "proceso": "04 Municipales 2023-05 (fichero por mesa)", "release": RELEASE, "bytes": ZIP_BYTES, "sha256": ZIP_SHA256,
               "obtenida": "2026-12-02", "formato": "ficheros de posiciones fijas de Infoelectoral (latin-1), filas tal cual de las comunidades 18 y 19",
               "documento_formatos": {"nombre": "FICHEROS.doc", "bytes": len(doc), "sha256": FICHEROS_DOC_SHA256,
-                                     "dice": "en elecciones Municipales los ficheros 09 y 10 no contienen datos del C.E.R.A. ni de municipios de menos de 250 habitantes"},
+                                     "dice": "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes"},
               "recortes": huellas}
     (destino / "ORIGEN.json").write_text(json.dumps(origen, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return origen
@@ -148,8 +148,9 @@ def cuadre(d: dict) -> dict:
                  and cera["participacion"] is not None and cera["participacion"] < cera["participacion_mesas"])
     bruto = round(cera["votos_candidaturas"] / of08, 6) if of08 else 0.0
     defecto = 0.0 if coherente else bruto  # con CERA derivado coherente, la fuente por mesa cubre el total oficial sin CERA
+    cera["origen"] = "derivado"  # a diferencia de aut14, donde `cera_votos_a_candidaturas_excluidos` es una cifra oficial
     cera["nota"] = "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA"
-    return {"total_oficial": of08, "votos_mesas": me["cand"], "cera_derivado": cera, "defecto_frente_total_bruto": bruto,
+    return {"total_oficial": of08, "votos_mesas": me["cand"], "cera_origen": "derivado", "cera_derivado": cera, "defecto_frente_total_bruto": bruto,
             "defecto_frente_total": defecto, "tope_d17": TOPE_D17, "dentro_tope_d17": defecto <= TOPE_D17 and coherente,
             "dif_max_partido": max(abs(o - d["por_partido"].get(s, 0)) for s, o in d["oficial_08"].items())}
 
@@ -176,7 +177,7 @@ def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = RO
     man_p = salida / "MANIFEST.json"
     man = json.loads(man_p.read_text(encoding="utf-8"))
     man["procedencia"] = "oficial"  # D-259: organismo electoral directo (Ministerio del Interior)
-    man["cuadre"].update({k: c[k] for k in ("total_oficial", "cera_derivado", "defecto_frente_total_bruto", "defecto_frente_total", "tope_d17",
+    man["cuadre"].update({k: c[k] for k in ("total_oficial", "cera_origen", "cera_derivado", "defecto_frente_total_bruto", "defecto_frente_total", "tope_d17",
                                             "dentro_tope_d17", "dif_max_partido")})
     man["cuadre"]["ok"] = bool(man["cuadre"]["ok"]) and c["dentro_tope_d17"]
     man["cuadre"]["motivo"] = (f"CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 {FICHEROS_DOC_SHA256[:8]}…: "

@@ -8,11 +8,13 @@
    "censo": 2959,
    "nota": "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA",
    "nulos": 18,
+   "origen": "derivado",
    "participacion": 0.052,
    "participacion_mesas": 0.5723,
    "votantes": 154,
    "votos_candidaturas": 135
   },
+  "cera_origen": "derivado",
   "defecto_frente_total": 0.0,
   "defecto_frente_total_bruto": 0.003984,
   "dentro_tope_d17": true,
