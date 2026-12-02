@@ -3,10 +3,16 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.1
+VERSIÓN: 1.4.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
-FECHA: 2026-12-01
+FECHA: 2026-12-02
 ESTADO: candidato
+CAMBIOS 1.4.0 (T-638): nueva acción `ci-main`: antes de lanzar, la comprobación previa consulta la batería (`pruebas` de
+  «P90 Automático», rama main) y se para si está en rojo (CI_MAIN_ROJO, rc 3) o sigue en curso al agotar el tope de espera
+  (CI_MAIN_EN_CURSO, rc 3); en verde sigue. Solo cuenta un run donde la batería se ejecutó (los pushes de robot, que solo
+  pasan el guardián, no tapan un rojo anterior) y los runs cancelados no son evidencia. Una lectura fallida o sin evidencia
+  degrada a aviso (lección T-246). `hechos --ci-main` toma de ese resultado el `ci_verde` (verde → true; rojo → false).
+ANTERIOR (1.3.1): legacy/herramientas/campana_estado_v1.3.1_20261201.py
 CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territoriales registrado de cada territorio con el
   mismo preflight que usa P10. Si es de otra referencia temporal (2023 frente a 2025), ámbar PAQUETE_FUENTES_OTRA_REFERENCIA:
   P10 lo prepara de nuevo. Si el preflight lo ofreciera para reutilizar con años distintos de los del paquete, rojo
@@ -40,9 +46,10 @@ QUÉ HACE (sin red, salvo el almacén R2; determinista; fallo cerrado; errores `
   informe     markdown para el issue de la campaña.
   concurrencia lista de ejecuciones de P00 (API) → rc 3 si otra campaña de run_id menor sigue viva (D-147).
   hechos      ejecuciones de P90 de la versión + R2 + métricas → hechos de campaña para `comprobar --hechos`.
+  ci-main     estado de la batería de main (T-638): rc 3 si está en rojo o sigue en curso tras el tope; espera si está en curso.
   cerrar-paso resultados de los jobs de un paso de la cadena (`needs.<job>.result`) → registrar ok | apartado; imprime
               {"sano": bool}. Un job en rojo = FALLO_NO_CONTROLADO; un obligatorio saltado o cancelado = PASO_INCOMPLETO.
-NO HACE: lanzar, hacer commits, push ni llamar a la API de GitHub (eso es la PR 3).
+NO HACE: lanzar ni hacer commits o push. Solo `ci-main` llama a la API de GitHub (`gh api`, solo lectura).
 ALMACÉN: `--almacen r2` (R2_BUCKET, R2_ACCOUNT_ID y AWS_*; aws s3/s3api como fuente_r2.py y listar_r2.py) o
   `--almacen dir:<ruta>` (directorio local, para pruebas y simulación). Claves bajo `campanas/<campaña>/`.
 PARADA PEGAJOSA: al detectarse se fija en `campanas/<campaña>/parada.json` y ya no se levanta en esa campaña: `empezar`
@@ -60,6 +67,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -738,7 +746,138 @@ def segunda_campana(runs: list[dict], run_id: int) -> tuple[int, str]:
     return 0, "sin otra campaña en curso"
 
 
-def hechos_campana(runs_p90: list[dict], sha: str, r2_responde: bool | None, metricas: dict | None = None) -> dict:
+# ───────────────────── CI de main antes de lanzar (T-638) ─────────────────────
+
+EVENTOS_CI = ("push", "schedule")  # los `workflow_run` (IA de cierre) y las PR no son la batería de main
+MAX_RUNS_CI = 12
+TOPE_ESPERA_CI_S = 900
+INTERVALO_CI_S = 30
+
+
+class LecturaCI(Exception):
+    """No se pudo leer la API de Actions (red, 403, 5xx persistente): se degrada a aviso."""
+
+
+def _gh_json(ruta: str, reintentos: int = 3, dormir=time.sleep):
+    """`gh api <ruta>` → JSON, con reintentos y backoff ante errores transitorios."""
+    ultimo = ""
+    for i in range(reintentos):
+        r = subprocess.run(["gh", "api", ruta], capture_output=True, text=True)
+        if r.returncode == 0:
+            try:
+                return json.loads(r.stdout)
+            except ValueError as exc:
+                raise LecturaCI(f"respuesta no JSON de {ruta}: {exc}") from exc
+        ultimo = (r.stderr or r.stdout).strip()[:200]
+        if i + 1 < reintentos:
+            dormir(2 ** (i + 1))
+    raise LecturaCI(f"gh api {ruta} falló: {ultimo}")
+
+
+def _nombre_job(j: dict) -> str:
+    return str(j.get("name") or "")
+
+
+def _es_bateria(j: dict) -> bool:
+    n = _nombre_job(j)
+    return n == "web" or n.startswith("suite")
+
+
+def estado_pruebas_main(runs: list[dict], jobs_de, maximo: int = MAX_RUNS_CI) -> dict:
+    """Estado de la batería de main (T-638, regla «main en verde»): mira los runs de P90 sobre main del más nuevo al más
+    viejo y decide con el primero donde la batería se ejecutó (job `suite`/`web` no saltado). Un push de robot o de solo
+    documentación pasa el guardián con `pruebas` en success y la suite saltada: no tapa un rojo anterior.
+    Devuelve {"estado": verde | rojo | en_curso | sin_evidencia, "run", "sha", "motivo"}. `jobs_de(run_id)` → lista de jobs."""
+    candidatos = []
+    for r in runs:
+        if not isinstance(r, dict) or not isinstance(r.get("id"), int):
+            raise EstadoError(f"ejecución no válida en la lista: {r!r}")
+        if r.get("event") in EVENTOS_CI and r.get("head_branch", "main") == "main":
+            candidatos.append(r)
+    candidatos.sort(key=lambda r: (str(r.get("created_at") or ""), r["id"]), reverse=True)
+
+    def res(estado, r, motivo):
+        return {"estado": estado, "run": r["id"], "sha": r.get("head_sha"), "motivo": motivo}
+
+    for r in candidatos[:maximo]:
+        jobs = [j for j in jobs_de(r["id"]) if isinstance(j, dict)]
+        pj = next((j for j in jobs if _nombre_job(j) == "pruebas"), None)
+        bateria = [j for j in jobs if _es_bateria(j)]
+        sin_bateria = all(j.get("conclusion") == "skipped" for j in bateria)  # también vacío
+        if r.get("status") != "completed":
+            if pj is not None and pj.get("status") == "completed":
+                pass  # `pruebas` ya terminó: se decide por él aunque otros jobs sigan
+            else:
+                cambios = next((j for j in jobs if _nombre_job(j) == "cambios"), None)
+                if cambios is not None and cambios.get("status") == "completed" and sin_bateria and bateria:
+                    continue  # robot o documentación: nada que esperar
+                return res("en_curso", r, "la batería de este run no ha terminado")
+        elif r.get("conclusion") == "cancelled":
+            if bateria and not sin_bateria:
+                return res("sin_evidencia", r, "run cancelado con la batería empezada: no es verde ni rojo")
+            continue
+        if pj is None:
+            return res("sin_evidencia", r, "el run no tiene el job `pruebas`")
+        c = pj.get("conclusion")
+        if c in ("failure", "timed_out"):
+            return res("rojo", r, f"`pruebas` en {c}")
+        if c == "success":
+            if sin_bateria:
+                continue
+            return res("verde", r, "`pruebas` en success con la batería ejecutada")
+        if not sin_bateria:
+            return res("sin_evidencia", r, f"`pruebas` en {c}")
+    return {"estado": "sin_evidencia", "run": None, "sha": None,
+            "motivo": f"ningún run de P90 en main con la batería ejecutada entre los {maximo} últimos"}
+
+
+def leer_pruebas_main(repo: str, gh=_gh_json, maximo: int = MAX_RUNS_CI) -> dict:
+    """Lee de la API los últimos runs de P90 sobre main (y los jobs de los que hagan falta) y los clasifica."""
+    wf = P90.name
+    datos = gh(f"repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=30")
+    runs = datos.get("workflow_runs") if isinstance(datos, dict) else None
+    if not isinstance(runs, list):
+        raise LecturaCI("la lista de runs de P90 no trae `workflow_runs`")
+
+    def jobs_de(run_id):
+        d = gh(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
+        js = d.get("jobs") if isinstance(d, dict) else None
+        if not isinstance(js, list):
+            raise LecturaCI(f"los jobs del run {run_id} no vienen en `jobs`")
+        return js
+    return estado_pruebas_main(runs, jobs_de, maximo)
+
+
+def esperar_pruebas_main(leer, dormir=time.sleep, reloj=time.monotonic, tope_s: float = TOPE_ESPERA_CI_S,
+                         intervalo_s: float = INTERVALO_CI_S) -> dict:
+    """Repite `leer()` mientras la batería esté en curso, hasta el tope; devuelve el último estado (con `agotado`)."""
+    t0 = reloj()
+    while True:
+        e = leer()
+        if e["estado"] != "en_curso":
+            return {**e, "agotado": False}
+        if reloj() - t0 + intervalo_s > tope_s:
+            return {**e, "agotado": True}
+        dormir(intervalo_s)
+
+
+def decidir_ci_main(e: dict) -> tuple[int, str]:
+    """rc 3 con evidencia positiva de rojo o con la batería aún en curso tras el tope; el resto sigue (T-246)."""
+    run = f" (run {e.get('run')}, {str(e.get('sha') or '')[:7]})" if e.get("run") else ""
+    if e["estado"] == "rojo":
+        return RC_NO_LANZABLE, (f"CI_MAIN_ROJO: la batería de main está en rojo{run}: {e['motivo']}. No se lanza nada "
+                                "hasta que main vuelva a verde.")
+    if e["estado"] == "en_curso":
+        return RC_NO_LANZABLE, (f"CI_MAIN_EN_CURSO: la batería de main sigue en curso tras esperar el tope{run}. No se lanza "
+                                "nada hasta que termine en verde.")
+    if e["estado"] == "verde":
+        return 0, f"CI de main en verde{run}"
+    return 0, f"CI_MAIN_SIN_EVIDENCIA: {e.get('motivo')}; se sigue sin acreditarla (solo bloquea la evidencia positiva)."
+
+
+
+def hechos_campana(runs_p90: list[dict], sha: str, r2_responde: bool | None, metricas: dict | None = None,
+                   ci_main: dict | None = None) -> dict:
     """Hechos de campaña (§3): CI de ESTA versión (ejecuciones de P90 con su head_sha; un rojo bloquea, un verde sin rojo
     acredita, nada concluyente → None = aviso), R2 y gasto de la semana actual (D-46, de orchestracion/metricas_proceso.json)."""
     if not re.fullmatch(r"[0-9a-f]{40}", str(sha)):
@@ -747,6 +886,8 @@ def hechos_campana(runs_p90: list[dict], sha: str, r2_responde: bool | None, met
                     if isinstance(r, dict) and r.get("head_sha") == sha and r.get("status") == "completed"
                     and r.get("event") in ("push", "schedule", "pull_request")}
     ci = False if "failure" in conclusiones else (True if "success" in conclusiones else None)
+    if ci_main and ci_main.get("estado") in ("verde", "rojo"):  # T-638: la batería de main manda si dio veredicto
+        ci = False if (ci_main["estado"] == "rojo" or ci is False) else True
     semanas = (((metricas or {}).get("minutos_actions") or {}).get("gasto_semanal") or {}).get("por_semana") or []
     gasto = semanas[-1].get("minutos") if semanas and isinstance(semanas[-1], dict) else None
     return {"campana": {"ci_verde": ci, "r2_responde": r2_responde, "gasto_semanal_min": gasto}}
@@ -834,6 +975,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sha", required=True)
     p.add_argument("--r2", choices=("ok", "fallo", "desconocido"), default="desconocido")
     p.add_argument("--metricas", help="orchestracion/metricas_proceso.json")
+    p.add_argument("--ci-main", help="JSON de `ci-main` (T-638): su veredicto verde/rojo fija ci_verde")
+    p = sub.add_parser("ci-main", help="batería de main en rojo o en curso → rc 3; en curso espera hasta el tope (T-638)")
+    p.add_argument("--repo", required=True, help="propietario/repositorio")
+    p.add_argument("--tope", type=float, default=TOPE_ESPERA_CI_S, help="segundos máximos de espera si está en curso")
+    p.add_argument("--intervalo", type=float, default=INTERVALO_CI_S, help="segundos entre lecturas")
+    p.add_argument("--salida", help="escribe aquí el JSON del estado")
     ns = ap.parse_args(argv)
     try:
         if ns.accion == "comprobar":
@@ -852,8 +999,21 @@ def main(argv: list[str] | None = None) -> int:
         if ns.accion == "hechos":
             met = _cargar(ns.metricas) if ns.metricas and Path(ns.metricas).exists() else {}
             r2 = {"ok": True, "fallo": False}.get(ns.r2)
-            _imprimir(hechos_campana(_lista(_cargar(ns.runs_p90), "workflow_runs"), ns.sha, r2, met))
+            _imprimir(hechos_campana(_lista(_cargar(ns.runs_p90), "workflow_runs"), ns.sha, r2, met,
+                                     _cargar(ns.ci_main) if ns.ci_main else None))
             return 0
+        if ns.accion == "ci-main":
+            try:
+                e = esperar_pruebas_main(lambda: leer_pruebas_main(ns.repo), tope_s=ns.tope, intervalo_s=ns.intervalo)
+            except LecturaCI as exc:  # lección T-246: sin lectura no hay evidencia positiva
+                print(f"::warning::CI_MAIN_SIN_LECTURA: no pude leer las ejecuciones de P90 en main ({exc}); se sigue.")
+                e = {"estado": "sin_lectura", "run": None, "sha": None, "motivo": str(exc), "agotado": False}
+            if ns.salida:
+                Path(ns.salida).write_text(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+            _imprimir(e)
+            rc, msg = decidir_ci_main(e) if e["estado"] != "sin_lectura" else (0, "sin lectura de la API")
+            (print if rc == 0 else _error)(msg)
+            return rc
         alm = almacen(ns.almacen)
         if ns.accion == "empezar":
             rc, msg = empezar(alm, ns.campana, ns.territorio, ns.paso, ns.intento)

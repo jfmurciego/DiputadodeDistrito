@@ -1,7 +1,15 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.3.0 · FECHA: 2026-12-01 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.2.1_20261201.yml
+# VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.3.0_20261201.yml
+# CAMBIOS 1.4.0: T-638: la comprobación previa (en «Solo comprobar» y en «Comprobar y lanzar», desde main) consulta la batería de
+#   main antes de nada: paso «CI de main (T-638)» → `campana_estado.py ci-main` (solo lectura; `actions: read`, ya declarado). Si el último
+#   `pruebas` de «P90 Automático» donde la batería se ejecutó está en rojo, la campaña se para con CI_MAIN_ROJO (código 3); si está en
+#   curso espera hasta 15 min (el tope del job sube a 25) y, si sigue en curso, se para con CI_MAIN_EN_CURSO (código 3); en verde sigue.
+#   Una lectura fallida o sin evidencia solo avisa (lección T-246). El `ci_verde` de los hechos toma ese veredicto (`hechos --ci-main`).
+#   Causa: el cierre de Tarragona (592d78b3) entró en main con la batería en rojo (run 46786086384) y la siguiente campaña habría
+#   partido de ahí. La prueba de humo (pull_request) y las ejecuciones desde otra rama no consultan nada. El resto, idéntico.
+# ANTERIOR (1.3.0): legacy/workflows/p00-campana_v1.3.0_20261201.yml
 # CAMBIOS 1.3.0: T-613 (D-245): funciones de la 00 que pasan a P00 antes de retirarla.
 #   - «Qué producir» (nueva, por defecto «Mapa y resultados» = como la 1.2.1): «Solo el mapa» es el `territorial_only` de
 #     la 00 (la cadena recibe `alcance: territorial`); la `cadena_electoral` de la 00 es «Mapa y resultados» (P30 tras
@@ -112,7 +120,7 @@ jobs:
   comprobar:
     name: Comprobación previa
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     permissions:
       contents: read
       actions: read
@@ -145,6 +153,15 @@ jobs:
           done
           jq -s '{workflow_runs: .}' .ddd-p00/runs.jsonl > .ddd-p00/runs.json
           python3 herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
+      - name: CI de main (T-638)
+        if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ddd-p00
+          # rc 3 (CI_MAIN_ROJO / CI_MAIN_EN_CURSO) para la campaña; en curso espera hasta 900 s; sin lectura solo avisa (T-246).
+          python3 herramientas/campana_estado.py ci-main --repo "$GITHUB_REPOSITORY" --tope 900 --intervalo 30 \
+            --salida .ddd-p00/ci_main.json
       - name: Hechos de campaña (CI de esta versión, R2, gasto semanal)
         if: ${{ github.event_name != 'pull_request' }}
         shell: bash
@@ -167,8 +184,10 @@ jobs:
             if aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \
                 --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
           fi
+          ci_main=()
+          if [[ -s .ddd-p00/ci_main.json ]]; then ci_main=(--ci-main .ddd-p00/ci_main.json); fi
           python3 herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
-            --metricas orchestracion/metricas_proceso.json > .ddd-p00/hechos.json
+            --metricas orchestracion/metricas_proceso.json "${ci_main[@]}" > .ddd-p00/hechos.json
           cat .ddd-p00/hechos.json
       - name: Hechos sintéticos (prueba de humo)
         if: ${{ github.event_name == 'pull_request' }}
