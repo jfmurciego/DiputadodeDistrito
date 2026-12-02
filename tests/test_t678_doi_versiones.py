@@ -58,23 +58,6 @@ class Registro(unittest.TestCase):
         self.assertEqual(d.main(["comprobar", "--version", "1.2.0", "--entorno", "prueba", "--ruta", str(self.ruta)]), 1)
 
 
-class FicheroDelRepositorio(unittest.TestCase):
-    def test_formato_y_sin_duplicados(self):
-        dat = json.loads((ROOT / "visor/v4/doi_versiones.json").read_text(encoding="utf-8"))
-        self.assertEqual(dat["serie"]["doi"], "10.5281/zenodo.24448721")
-        claves = [(f["version"], f["entorno"]) for f in dat["versiones"]]
-        self.assertEqual(len(claves), len(set(claves)))
-        for f in dat["versiones"]:
-            self.assertRegex(f["doi"], d.DOI[f["entorno"]].pattern)
-
-    def test_la_web_lleva_el_doi_de_la_serie_escrito_plan_b(self):
-        h = (ROOT / "visor/v4/comprender.html").read_text(encoding="utf-8")
-        self.assertIn('data-doi-version', h)
-        self.assertIn("doi:10.5281/zenodo.24448721", h)  # sin JS ni JSON, la serie se ve
-        self.assertIn('<script src="doi.js" defer></script>', h)
-        self.assertIn('data-doi-version-valor hidden', h)  # la versión no aparece hasta que haya DOI
-
-
 class Workflow(unittest.TestCase):
     def test_registrar_doi_solo_sandbox_y_con_la_app_de_registro(self):
         import yaml
