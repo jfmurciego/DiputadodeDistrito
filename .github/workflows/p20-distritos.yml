@@ -304,26 +304,30 @@ jobs:
           }
 
           # T-598b: cada producto se trae de R2 (identidad verificada); un run anterior a T-598b, de Actions como antes.
-          traer() {  # $1 run, $2 nombre, $3 directorio, $4 «ajeno» si aún no se sabe el territorio → 0 lo trae; 44 no existe; 1 no se pudo
+          traer() {  # $1 run, $2 nombre, $3 directorio → 0 lo trae; 44 no existe; 1 existe en Actions pero no se pudo traer
             local r=0
             GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null || r=$?
             [[ "$r" != 0 ]] || return 0
-            # Solo 44 es «no está en R2». Una identidad distinta (45) de un run que aún puede ser de OTRO territorio (la decisión,
-            # que es la que dice el territorio) se aparta con aviso: no debe parar los P20 de los demás. Del propio territorio
-            # (checkpoints, ya filtrados por la decisión), sin claves (2) o R2 caído (tras los reintentos de la CLI): se para;
-            # reanudar en silencio desde un checkpoint anterior escondería el fallo.
-            if [[ "$r" == 45 && "${4:-}" == ajeno ]]; then
-              echo "::warning::CHECKPOINT_R2_DESCARTADO: $2 (run $1) no casa con su identidad; se aparta (aún sin territorio)."
-              return 1
-            fi
+            # Solo 44 es «no está en R2». Identidad distinta (45), sin claves (2) o R2 caído (tras los reintentos de la CLI): se
+            # para; reanudar en silencio desde un checkpoint anterior escondería el fallo. Las decisiones de OTRO territorio se
+            # descartan antes, por el metadato `territorio`, sin bajarlas (`ajena`).
             [[ "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
             jq -e --arg n "$2" '.artifacts[] | select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null || return 44
             gh run download "$1" --repo "$GITHUB_REPOSITORY" --name "$2" --dir "$3" >/dev/null 2>&1 || return 1
           }
+          ajena() {  # $1 run, $2 nombre → 0 si R2 dice que la decisión es de otro territorio (no se baja); 1 si es la nuestra o no se sabe
+            local f="" r=0 t=""
+            f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$2")" || r=$?
+            [[ "$r" == 0 || "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
+            [[ "$r" == 0 ]] || return 1
+            t="$(jq -r '.metadatos.territorio // empty' <<<"$f")"
+            [[ -n "$t" && "$t" != "$TERRITORY_ID" ]]
+          }
           for run_id in "${run_ids[@]}"; do
             artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
+            ajena "$run_id" "ddd-decision-$run_id" && continue
             tmp_decision="$(mktemp -d)"
-            if ! traer "$run_id" "ddd-decision-$run_id" "$tmp_decision" ajeno; then  # ausente o ilegible: se salta, como antes
+            if ! traer "$run_id" "ddd-decision-$run_id" "$tmp_decision"; then  # ausente: se salta, como antes
               rm -rf "$tmp_decision"; continue
             fi
             decision="$(find "$tmp_decision" -name decision.json -type f -print -quit)"
@@ -885,7 +889,9 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-decision-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: "decision.json"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+          TERRITORIO_DECISION: ${{ steps.resolve.outputs.territory_id }}
+        # El territorio va como metadato: la búsqueda de checkpoints descarta decisiones ajenas sin bajarlas (revisión de #1205).
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error --meta "territorio=$TERRITORIO_DECISION"
 
   official_sources:
     name: P21 Verificar datos territoriales preparados

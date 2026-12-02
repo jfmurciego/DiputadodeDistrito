@@ -174,6 +174,41 @@ class R2Simulado(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn(IDENTIDAD_LITERAL, p.stdout)
 
+    def test_no_reescribe_la_misma_identidad(self):
+        self.run_("subir", "--nombre", "n", "--dir", str(self.d))
+        k = self.bucket / "ci-productos/territorial/123/n.tar.gz"
+        os.utime(k, (1, 1))
+        p = self.run_("subir", "--nombre", "n", "--dir", str(self.d))
+        self.assertIn("ya estaba", p.stdout)
+        self.assertEqual(k.stat().st_mtime, 1)
+
+    def test_fijo_inmutable_con_puntero(self):
+        self.assertEqual(self.run_("subir", "--fijo", "f", "--dir", str(self.d)).returncode, 0)
+        puntero = json.loads((self.bucket / "ci-productos/fijos/f.json").read_text())
+        self.assertEqual(puntero, {"identidad": IDENTIDAD_LITERAL, "clave": f"ci-productos/fijos/f/{IDENTIDAD_LITERAL}.tar.gz"})
+        (self.d / "b" / "c.txt").write_bytes(b"otro\n")
+        self.run_("subir", "--fijo", "f", "--dir", str(self.d))
+        self.assertTrue((self.bucket / f"ci-productos/fijos/f/{IDENTIDAD_LITERAL}.tar.gz").exists())  # la anterior no se toca
+        q = self.run_("bajar", "--fijo", "f", "--destino", str(self.tmp / "dest"))
+        self.assertEqual(q.returncode, 0, q.stderr)
+        self.assertEqual((self.tmp / "dest" / "b" / "c.txt").read_bytes(), b"otro\n")
+        self.assertEqual(self.run_("bajar", "--fijo", "nada", "--destino", str(self.tmp / "x")).returncode, 44)
+
+    def test_fallo_borra_solo_lo_suyo(self):
+        otro = self.tmp / "otro"
+        otro.mkdir()
+        (otro / "a").write_text("a")
+        self.run_("subir", "--nombre", "otro", "--dir", str(otro))
+        self.env["FALLA_TAR"] = "1"
+        self.run_("subir", "--nombre", "n", "--dir", str(self.d))
+        self.assertTrue((self.bucket / "ci-productos/territorial/123/otro.tar.gz").exists())
+        self.assertFalse((self.bucket / "ci-productos/territorial/123/n.tar.gz.indice").exists())
+
+    def test_meta_en_la_ficha(self):
+        self.run_("subir", "--nombre", "ddd-decision-123", "--dir", str(self.d), "--meta", "territorio=nac43")
+        p = self.run_("existe", "--ficha", "--nombre", "ddd-decision-123")
+        self.assertEqual(json.loads(p.stdout)["metadatos"]["territorio"], "nac43")
+
     def test_subida_a_medias_no_deja_nada(self):
         self.env["FALLA_TAR"] = "1"
         p = self.run_("subir", "--nombre", "n", "--dir", str(self.d))
@@ -367,7 +402,11 @@ n = a[a.index("--nombre") + 1] if "--nombre" in a else ""
 with open(os.environ["LLAMADAS"], "a") as f:
     f.write(" ".join(a) + "\n")
 codes = json.loads(os.environ["CODIGOS"])
-sys.exit(next((v for k, v in codes.items() if k in n), 44))
+rc = next((v for k, v in codes.items() if k in n), 44)
+if rc == 0 and "existe" in a and "--ficha" in a:
+    t = os.environ.get("TERRITORIO_FICHA")
+    print(json.dumps({"metadatos": {"territorio": t} if t else {}}))
+sys.exit(rc)
 """
 
 
@@ -409,17 +448,40 @@ class CierreSinSilencios(unittest.TestCase):
                     self.assertNotIn("rc=", r.stdout)
                     self.assertIn("CHECKPOINT_R2_NO_UTILIZABLE", r.stdout + r.stderr)
 
-    def test_traer_una_decision_ajena_corrupta_no_para(self):
-        funcion = self._traer()
-        r = self._bash(funcion + '\nartifacts=\'{"artifacts":[]}\'\nr=0; traer 7 ddd-decision-7 d ajeno || r=$?\necho "rc=$r"', {"ddd-decision": 45})
+    def _ajena(self):
+        run = next(p["run"] for j in _doc("p20-distritos")["jobs"].values() for p in j.get("steps") or []
+                   if "ajena() {" in str(p.get("run", "")))
+        return _bloque(run, "ajena() {", "\n}")
+
+    def test_decision_de_otro_territorio_se_salta_sin_bajarla(self):
+        f = self._traer() + "\n" + self._ajena()
+        guion = f + '\nTERRITORY_ID=nac43\nif ajena 7 ddd-decision-7; then echo salta; else echo baja; fi'
+        r = self._bash(guion, {"ddd-decision": 0})
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("rc=1", r.stdout)
-        self.assertIn("CHECKPOINT_R2_DESCARTADO", r.stdout)
-        for rc in (1, 2):  # R2 caído o sin claves: para también con la decisión
-            with self.subTest(rc=rc):
-                r = self._bash(funcion + '\nartifacts=\'{"artifacts":[]}\'\ntraer 7 ddd-decision-7 d ajeno || true\necho sigue', {"ddd-decision": rc})
-                self.assertEqual(r.returncode, rc)
-                self.assertNotIn("sigue", r.stdout)
+        self.assertIn("baja", r.stdout)  # sin metadato: no se puede descartar
+        env_otro = dict(self.env, TERRITORIO_FICHA="nac08", CODIGOS=json.dumps({"ddd-decision": 0}))
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_otro, cwd=self.tmp, capture_output=True, text=True)
+        self.assertIn("salta", r.stdout)
+        self.assertNotIn(" bajar ", self.llamadas.read_text())
+        env_propio = dict(env_otro, TERRITORIO_FICHA="nac43")
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env_propio, cwd=self.tmp, capture_output=True, text=True)
+        self.assertIn("baja", r.stdout)
+
+    def test_decision_propia_corrupta_para(self):
+        f = self._traer() + "\n" + self._ajena()
+        guion = f + '\nTERRITORY_ID=nac43\nartifacts=\'{"artifacts":[]}\'\najena 7 ddd-decision-7 || traer 7 ddd-decision-7 d || true\necho sigue'
+        env = dict(self.env, TERRITORIO_FICHA="nac43", CODIGOS=json.dumps({"ddd-decision": 0}))
+        # existe dice que está (0) y es nuestra; bajar da 45: el stub responde por nombre, así que se simula con un 45 en la bajada
+        env["CODIGOS"] = json.dumps({"ddd-decision": 45})
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 45, r.stdout + r.stderr)
+        self.assertNotIn("sigue", r.stdout)
+
+    def test_r2_caido_al_mirar_la_decision_para(self):
+        guion = self._ajena() + '\nTERRITORY_ID=nac43\najena 7 ddd-decision-7 || true\necho sigue'
+        r = self._bash(guion, {"ddd-decision": 1})
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("sigue", r.stdout)
 
     def _p40(self, codigos):
         run = next(p["run"] for j in _doc("p40-publicacion")["jobs"].values() for p in j.get("steps") or []
@@ -563,7 +625,7 @@ fi
                               capture_output=True, text=True)
 
     def _en_r2(self):
-        return (Path(self.r2["FAKE_BUCKET"]) / "ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz").exists()
+        return (Path(self.r2["FAKE_BUCKET"]) / "ci-productos/fijos/ddd-eleccionesdb-snapshot.json").exists()
 
     def test_1_en_r2_no_mira_actions(self):
         e = {**os.environ, **self.r2, "PATH": f"{self.r2['PATH_R2']}:{os.environ['PATH']}", "GITHUB_OUTPUT": os.devnull}
@@ -587,6 +649,19 @@ fi
         r = self._paso(HAY_ARTEFACTO="1", ELECCIONESDB_SNAPSHOT_SHA256="0" * 64)
         self.assertEqual(r.returncode, 52)
         self.assertFalse(self._en_r2())
+
+    def test_4_en_r2_con_otra_huella_se_vuelve_a_sembrar(self):
+        malo = self.tmp / "malo"
+        shutil.copytree(self.fuente, malo)
+        (malo / "ddd-eleccionesdb-snapshot.sqlite").write_bytes(b"otro")
+        e = {**os.environ, **self.r2, "PATH": f"{self.r2['PATH_R2']}:{os.environ['PATH']}", "GITHUB_OUTPUT": os.devnull}
+        subprocess.run([sys.executable, str(HERR), "subir", "--fijo", "ddd-eleccionesdb-snapshot", "--dir", str(malo)], env=e, check=True,
+                       capture_output=True)
+        r = self._paso(HAY_ARTEFACTO="1")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("se vuelve a sembrar", r.stdout)
+        puntero = json.loads((Path(self.r2["FAKE_BUCKET"]) / "ci-productos/fijos/ddd-eleccionesdb-snapshot.json").read_text())
+        self.assertEqual(puntero["identidad"], pr.identidad(self.fuente))
 
     def test_3_en_ninguno_sale_con_51(self):
         r = self._paso()

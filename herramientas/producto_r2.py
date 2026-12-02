@@ -25,8 +25,10 @@ QUÉ HACE:
     (`descargar_artefacto`, solo lectura; su identidad se calcula igual sobre lo extraído). Ausente en todos = 44.
     Escribe `identidad` y `origen` (r2, conservado o actions) en GITHUB_OUTPUT.
   `bajar --prefijo P --destino D [--run R]`: todos los productos del run cuyo nombre empieza por P, cada uno en `D/<nombre>/`.
-  `subir --fijo F` / `bajar --fijo F`: clave fija `ci-productos/fijos/<F>.tar.gz` para lo que se lee «el último» sin saber el run
-    (snapshot de EleccionesDB, hoja de imágenes para reanudar); misma identidad y comprobaciones.
+  `subir --fijo F` / `bajar --fijo F`: lo que se lee «el último» sin saber el run (snapshot de EleccionesDB, hoja de imágenes para
+    reanudar): el producto, inmutable, en `ci-productos/fijos/<F>/<identidad>.tar.gz` y el puntero `ci-productos/fijos/<F>.json`
+    (un solo objeto, escrito al final); misma identidad y comprobaciones.
+  `subir` no reescribe una clave que ya tiene esa identidad; `--meta clave=valor` añade metadatos (p. ej. el territorio).
   `existe --nombre N [--run R] [--identidad X] [--ficha]`: 0 e imprime la identidad si está en R2 (con `--identidad`, también la
     copia conservada; con `--ficha`, un JSON con la forma de un
     artefacto de la API de Actions: `id` = los 13 primeros hex de la identidad, `digest` = «sha256:<identidad>», `size_in_bytes`,
@@ -133,9 +135,10 @@ def clave(run: str, nombre: str) -> str:
 
 
 def clave_fija(nombre: str) -> str:
-    """Productos sin run propio que se leen «el último» (snapshot de EleccionesDB, hoja de imágenes para reanudar)."""
+    """Puntero de un producto sin run propio que se lee «el último» (snapshot de EleccionesDB, hoja de imágenes para reanudar):
+    `fijos/<F>.json` = {"identidad", "clave"}; el producto está en `fijos/<F>/<identidad>.tar.gz`, que no se reescribe."""
     clave("0", nombre)  # valida el nombre
-    return f"{RAIZ_FIJOS}/{nombre}.tar.gz"
+    return f"{RAIZ_FIJOS}/{nombre}.json"
 
 
 def _clave_de(args) -> str:
@@ -196,30 +199,49 @@ def subir(args) -> int:
         _salida(identidad="", clave="")
         return 0
     cfg = _config()
-    k = _clave_de(args)
     texto = indice(base, rutas)
     ident = identidad_de_indice(texto)
-    with tempfile.TemporaryDirectory() as tmp:
-        tar = Path(tmp) / "p.tar.gz"
-        with tarfile.open(tar, "w:gz") as t:
-            for r in lista:
-                t.add(base / r, arcname=r, recursive=False)
-        lado = Path(tmp) / "p.indice"
-        lado.write_text(texto, encoding="utf-8")
-        tam = tar.stat().st_size
-        # Primero el índice y al final el tar: quien lee empieza por la cabecera del tar, así que un tar presente implica un
-        # producto completo. Si algo falla a medias, se borra lo subido (no queda un objeto que dé 45 a otro territorio).
-        try:
-            _aws(["s3", "cp", str(lado), f"s3://{cfg['bucket']}/{k}.indice", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
-            _aws(["s3", "cp", str(tar), f"s3://{cfg['bucket']}/{k}", "--metadata", f"identidad={ident}", "--only-show-errors"], cfg)
-            cab = _cabecera(cfg, k) or {}
-            if cab.get("ContentLength") != tam or (cab.get("Metadata") or {}).get("identidad") != ident:
-                raise ProductoError(DISTINTA, f"PRODUCTO_R2_NO_COINCIDE: {k} en R2 no tiene el tamaño o la identidad subidos.")
-        except ProductoError:
-            for x in (k, f"{k}.indice"):
-                _aws(["s3", "rm", f"s3://{cfg['bucket']}/{x}", "--only-show-errors"], cfg, check=False)
-            raise
-    print(f"PRODUCTO_R2 clave={k} identidad={ident} bytes={tam} ficheros={len(lista)}")
+    # Claves fijas: inmutables por identidad (`fijos/<F>/<identidad>.tar.gz`) y un puntero de un solo objeto (`fijos/<F>.json`)
+    # que se escribe al final: quien lee nunca ve un índice nuevo con un tar viejo.
+    k = f"{RAIZ_FIJOS}/{args.fijo}/{ident}.tar.gz" if args.fijo else _clave_de(args)
+    meta = ",".join([f"identidad={ident}", *[m for m in (args.meta or []) if m]])
+    previo = _cabecera(cfg, k)
+    if previo is not None and normalizar((previo.get("Metadata") or {}).get("identidad")) == ident:
+        print(f"PRODUCTO_R2 clave={k} identidad={ident} ya estaba (no se reescribe)")
+        tam = int(previo.get("ContentLength") or 0)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            tar = Path(tmp) / "p.tar.gz"
+            with tarfile.open(tar, "w:gz") as t:
+                for r in lista:
+                    t.add(base / r, arcname=r, recursive=False)
+            lado = Path(tmp) / "p.indice"
+            lado.write_text(texto, encoding="utf-8")
+            tam = tar.stat().st_size
+            # Primero el índice y al final el tar: quien lee empieza por la cabecera del tar, así que un tar presente implica
+            # un producto completo. Si algo falla, se borra solo lo que subió este intento (un tar o un índice que ya estuvieran
+            # y no se llegaron a tocar se quedan).
+            subidos: list[str] = []
+            try:
+                _aws(["s3", "cp", str(lado), f"s3://{cfg['bucket']}/{k}.indice", "--metadata", meta, "--only-show-errors"], cfg)
+                subidos.append(f"{k}.indice")
+                _aws(["s3", "cp", str(tar), f"s3://{cfg['bucket']}/{k}", "--metadata", meta, "--only-show-errors"], cfg)
+                subidos.append(k)
+                cab = _cabecera(cfg, k) or {}
+                if cab.get("ContentLength") != tam or (cab.get("Metadata") or {}).get("identidad") != ident:
+                    raise ProductoError(DISTINTA, f"PRODUCTO_R2_NO_COINCIDE: {k} en R2 no tiene el tamaño o la identidad subidos.")
+            except ProductoError:
+                for x in subidos:
+                    _aws(["s3", "rm", f"s3://{cfg['bucket']}/{x}", "--only-show-errors"], cfg, check=False)
+                raise
+        print(f"PRODUCTO_R2 clave={k} identidad={ident} bytes={tam} ficheros={len(lista)}")
+    if args.fijo:
+        with tempfile.TemporaryDirectory() as tmp:
+            puntero = Path(tmp) / "p.json"
+            puntero.write_text(json.dumps({"identidad": ident, "clave": k}) + "\n", encoding="utf-8")
+            _aws(["s3", "cp", str(puntero), f"s3://{cfg['bucket']}/{clave_fija(args.fijo)}", "--metadata", f"identidad={ident}",
+                  "--content-type", "application/json", "--only-show-errors"], cfg)
+        print(f"PRODUCTO_R2_PUNTERO {clave_fija(args.fijo)} -> {k}")
     _resumen(f"- Producto en R2 `{k}` · identidad `{ident}` · {len(lista)} ficheros")
     _salida(identidad=ident, clave=k)
     return 0
@@ -294,9 +316,24 @@ def bajar(args) -> int:
         return bajar_prefijo(args)
     if args.fijo:
         cfg = _config()
-        ident = _bajar_r2(cfg, clave_fija(args.fijo), Path(args.destino), normalizar(args.identidad))
+        kp = clave_fija(args.fijo)
+        if _cabecera(cfg, kp) is None:
+            raise ProductoError(AUSENTE, f"PRODUCTO_AUSENTE: {args.fijo} no está en R2 ({kp}).")
+        with tempfile.TemporaryDirectory() as tmp:
+            _aws(["s3", "cp", f"s3://{cfg['bucket']}/{kp}", str(Path(tmp) / "p.json"), "--only-show-errors"], cfg)
+            try:
+                puntero = json.loads((Path(tmp) / "p.json").read_text(encoding="utf-8"))
+                kd, ip = str(puntero["clave"]), normalizar(puntero["identidad"])
+            except (ValueError, KeyError) as exc:
+                raise ProductoError(DISTINTA, f"PRODUCTO_PUNTERO_ILEGIBLE: {kp}: {exc}") from None
+        if not kd.startswith(f"{RAIZ_FIJOS}/{args.fijo}/") or ".." in kd:
+            raise ProductoError(DISTINTA, f"PRODUCTO_PUNTERO_INVALIDO: {kp} -> {kd}")
+        esperada = normalizar(args.identidad)
+        if esperada and ip != esperada:
+            raise ProductoError(DISTINTA, f"PRODUCTO_IDENTIDAD_DISTINTA: {args.fijo}: puntero {ip}, esperada {esperada}")
+        ident = _bajar_r2(cfg, kd, Path(args.destino), ip)
         if ident is None:
-            raise ProductoError(AUSENTE, f"PRODUCTO_AUSENTE: {args.fijo} no está en R2 ({clave_fija(args.fijo)}).")
+            raise ProductoError(DISTINTA, f"PRODUCTO_PUNTERO_ROTO: {kp} apunta a {kd}, que no está.")
         print(f"PRODUCTO_R2_RECIBIDO nombre={args.fijo} origen=r2 identidad={ident}")
         _salida(identidad=ident, origen="r2")
         return 0
@@ -335,7 +372,8 @@ def ficha(run: str, nombre: str, cab: dict) -> dict:
     if not ident:
         raise ProductoError(DISTINTA, f"PRODUCTO_SIN_IDENTIDAD: {clave(run, nombre)}")
     return {"id": id_producto(ident), "name": nombre, "digest": f"sha256:{ident}", "size_in_bytes": int(cab.get("ContentLength") or 0),
-            "expired": False, "workflow_run_id": int(run), "workflow_run": {"id": int(run)}, "origen": "r2", "clave": clave(run, nombre)}
+            "expired": False, "workflow_run_id": int(run), "workflow_run": {"id": int(run)}, "origen": "r2", "clave": clave(run, nombre),
+            "metadatos": dict(cab.get("Metadata") or {})}
 
 
 def existe(args) -> int:
@@ -408,6 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--dir", help="directorio cuyo contenido es el producto (como `path:` de upload-artifact)")
     g.add_argument("--base", help="raíz común de RUTAS (como el antecesor común de varias `path:`)")
     s.add_argument("--si-vacio", choices=("error", "aviso", "ignorar"), default="error")
+    s.add_argument("--meta", action="append", default=[], help="metadato extra clave=valor del objeto (p. ej. territorio=nac43)")
     s.add_argument("rutas", nargs="*")
     s.set_defaults(fn=subir)
     b = sub.add_parser("bajar")
