@@ -1,9 +1,13 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.14.0
+ * VERSIÓN: 1.15.0
  * FECHA: 2026-12-02
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.14.0_20261202.js (1.14.0: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js)
+ * CAMBIOS: 1.15.0 (T-671): si al arrancar falla el servidor de datos (`actual` de mapa/datos.json) por red, CORS o formato del índice, o la cartografía base
+ *   (provincias y comunidades) no llega o no casa con su huella, el visor no se cae: vuelve entero a los datos del propio sitio (ACT=null, rutas relativas),
+ *   lo avisa en el mapa («El servidor de datos no responde; se muestran los datos publicados en este sitio.») y en la consola. Con el índice remoto sano, cada dato
+ *   sigue como en 1.3.0 (D-188: huella mala tras recargar el índice, rechazo). Deja body[data-origen-datos] («remoto» o «sitio») y body[data-provincias] para las pruebas.
  * CAMBIOS: 1.14.0 (T-649, D-259): el aviso lee `procedencia` de la entrada de la comunidad en el INDEX de P40: `archivo` → «Fuente no oficial: copia de archivo» (fuerte); `secundaria` → «Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)» (suave); `oficial` o sin campo → nada. Sustituye al `oficial` bool de la 1.13.0.
  * CAMBIOS: 1.13.0 (T-646, D-257): aviso «Fuente no oficial: copia de archivo» (#fuente-aviso) sobre el mapa en el ámbito Autonómico cuando la entrada de la comunidad en el INDEX de P40 trae `oficial` explícitamente false; sin el campo (o true) no sale. Lo lee del dato, sin texto por comunidad. Escritorio y móvil.
  * CAMBIOS: 1.12.0 (T-644, D-254): las cinco generales anteriores a 2023 (2011, 2015, 2016, abr. 2019, nov. 2019) se pintan por distrito DDD actual con el ganador de ../v2/datos/rotacion.json (P40 lo genera de datos/resultados/historico/rotacion, ganador homologado por distrito y elección, numeración pública 1..K); sin ese fichero sigue el aviso de antes. Sistema «Mayoritario DDD» al elegir una de ellas. «UPN y coaliciones» toma el color de UPN; Cs (naranja) y Teruel Existe (marrón) tienen color y fila de leyenda propios, no el gris de «Otros»; la leyenda histórica lista solo los partidos que ganan algún distrito mostrado.
@@ -206,6 +210,13 @@
   }
   /* T-430: origen de los datos (mapa/datos.json). ACT = {base, fich: {ruta de hoy en el sitio: sha256}} o null (rutas relativas). */
   let ACT=null;
+  /* T-671: un fallo del servidor de datos al arrancar (red, CORS, formato, huella de la cartografía base) deja ACT=null y el visor sigue con los datos del sitio, avisando sin bloquear. */
+  const AVISO_SITIO="El servidor de datos no responde; se muestran los datos publicados en este sitio.";
+  let avisoSitio="";
+  function alSitio(e){
+    if(!avisoSitio){avisoSitio=AVISO_SITIO;console.warn("Servidor de datos no disponible; datos del sitio:",e);}
+    ACT=null;document.body.dataset.origenDatos="sitio";
+  }
   /* T-537: toda petición lleva límite de 20 s (también al leer el cuerpo). Un fallo de red, de tiempo o de servidor (5xx, 408, 429) lleva e.red=true. */
   const T_RED=20000;
   async function pedir(url,opt,modo,etq){
@@ -222,6 +233,10 @@
   }
   function claveSitio(p){return p.startsWith("../")?p.slice(3):"mapa/"+p;}
   async function cargarActual(){
+    try{await leerIndice();}catch(e){alSitio(e);}
+    if(ACT)document.body.dataset.origenDatos="remoto";else if(!document.body.dataset.origenDatos)document.body.dataset.origenDatos="sitio";
+  }
+  async function leerIndice(){
     let cfg=null;
     try{cfg=await pedir("datos.json",{cache:"no-cache"},"json","datos.json");}catch(e){cfg=null;}
     const url=cfg&&typeof cfg.actual==="string"?cfg.actual.trim():"";
@@ -235,9 +250,10 @@
   async function datoBytes(p){
     const k=claveSitio(p);
     for(let intento=0;intento<2;intento++){
+      if(!ACT)throw Error("sin índice de datos");
       const h=ACT.fich[k];if(!h)throw Error(k+": no está en el índice de datos");
       const b=await pedir(ACT.base+k,{cache:intento?"no-cache":"default"},"bytes",k);if(await dvHuella(b)===h)return b;
-      if(!intento)await cargarActual();  // ventana de «solo la vigente» (D-188): índice nuevo, una vez
+      if(!intento)await leerIndice();  // ventana de «solo la vigente» (D-188): índice nuevo, una vez
     }
     throw Error("la huella de "+k+" no coincide con el índice de datos");
   }
@@ -470,7 +486,7 @@
   function installSource(id,g){if(map.getSource(id))map.getSource(id).setData(g);else map.addSource(id,{type:"geojson",data:g});}
   function install(){
     installSource("ccaa",D.communities);
-    installSource("prov",{type:"FeatureCollection",features:overviewProps()});
+    installSource("prov",{type:"FeatureCollection",features:overviewProps()});document.body.dataset.provincias=String(D.prov.features.length);
     installSource("distritos",empty());installSource("secciones",empty());
     map.addLayer({id:"ccaa-fill",type:"fill",source:"ccaa",paint:{"fill-color":"#b8c5d0","fill-opacity":.8}});
     map.addLayer({id:"ccaa-line",type:"line",source:"ccaa",paint:{"line-color":"#687b8a","line-width":1.3}});
@@ -502,7 +518,7 @@
     if(typeof document.addEventListener==="function")document.addEventListener("keydown",e=>{if(e.key==="Escape")closePopup();});
     document.body.dataset.ready="1";
     refresh();abrirEnlace();
-    if(D.puntosError)note(D.puntosError);
+    if(D.puntosError||avisoSitio)note([avisoSitio,D.puntosError].filter(Boolean).join(" "));
   }
   // Capas de la situación actual: puntos (racimo nacional y, al acercar, el de cerca), placas, líneas guía, marco de Canarias y rótulos.
   const V5CAPAS=["v5-placa-fill","v5-placa-line","v5-guia","v5-guia-pt","v5-marco","v5-n","v5-c"];
@@ -1023,14 +1039,16 @@
     controls();
     try{
       await cargarActual();
-      const [pr,cc,idx,sec,terr,products,calendar,prov,puntos,rot]=await Promise.all([
+      const cargar=()=>Promise.all([
         getJson(BASE.provincias),getJson(BASE.comunidades),
         getJson(BASE.indices).catch(()=>null),getJson(BASE.secciones+"INDEX.json").catch(()=>null),
         getJson(BASE.territorial).catch(()=>null),getJson(BASE.productos).catch(()=>null),
         getLocal(BASE.calendario).catch(()=>({})),getJson(BASE.procedencia).catch(()=>null),getLocal(BASE.puntos).catch(()=>null),
         getJson(BASE.rotacion).catch(()=>null)
-      ]);
-      if(pr.type!=="FeatureCollection"||cc.type!=="FeatureCollection")throw Error("Fuentes base cartográficas inválidas");
+      ]).then(r=>{if(r[0].type!=="FeatureCollection"||r[1].type!=="FeatureCollection")throw Error("Fuentes base cartográficas inválidas");return r;});
+      let todo;
+      try{todo=await cargar();}catch(e){if(!ACT)throw e;alSitio(e);todo=await cargar();}  // T-671: con el remoto roto, todo del sitio
+      const [pr,cc,idx,sec,terr,products,calendar,prov,puntos,rot]=todo;
       if(window.DV)await loadDVIndex();else DVD.error="No se pudo cargar el lector de la doble vuelta.";
       updateSegments("regla",S.regla);$("regla-ayuda").textContent=regla()?.ayuda||"";
       D.prov=window.PUNTOS?window.PUNTOS.recolocarCanarias(pr,GIRO_NAC):pr;D.communities=window.PUNTOS?window.PUNTOS.recolocarCanarias(cc,GIRO_NAC,null,f=>f.properties.nombre==="Canarias",pr):cc;D.index=idx;D.sectionsIndex=sec;D.territorial=terr;D.products=products;
