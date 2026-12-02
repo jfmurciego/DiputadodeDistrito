@@ -16,7 +16,7 @@ Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 4 | Web pública | 🟡 | Publicada; el 02-12 el mapa no cargaba por un permiso del almacén de datos (arreglado por el propietario); falta que el mapa siga si ese almacén falla, Cloudflare y «Busca tu distrito» |
 | 5 | Workflows: uno por número y PAUT | 🟡 | Quitado «Elección» y limpios los formularios; faltan la P00 antigua, el Gestor, la Legislatura, PAUT y dos pasos internos |
 | 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha; los artefactos siguen subiendo a GitHub |
-| 7 | Borrado de ejecuciones antiguas | 🟡 | Hecho salvo 2 ejecuciones de la «Activación por elección»: el propietario ya dio la frase; falta que el Operador confirme el borrado |
+| 7 | Borrado de ejecuciones antiguas | 🟢 | A cero todo lo retirado cuyo fichero ya salió de `main` (confirmado por el Operador el 02-12) |
 | 8 | Histórico: votos sobre los distritos actuales | 🟢 | Las seis generales de 2011 a 2023 se ven en la web sobre los distritos actuales (comprobado por el propietario el 02-12) |
 | 9 | Histórico: mapas por época | 🔴 | Solo el diseño y una prueba de 2019; parado desde el 17-11 |
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
@@ -58,10 +58,10 @@ Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Acciones.** (1) Ya: publicación, publicación académica, archivo y verificación del motor guardan en R2, comprobado con una ejecución real de la verificación del motor (frase del propietario). (2) Tras la regeneración: fuentes, distritos, resultados, la cadena y PAUT. (3) Fuentes del histórico: de diez piezas solo faltan dos del Censo 2011 (por sección y su cartografía); se subirán desde GitHub con una opción nueva del archivo, sin claves en el ordenador del propietario.
 - **Verde cuando.** Ningún workflow guarda en GitHub y una ejecución real de cada familia deja su producto en R2.
 
-### 7. Borrado de ejecuciones antiguas · 🟡
-- **Estado.** Hecho, salvo 2 ejecuciones de la «Activación por elección»; el propietario ya dio la frase al Operador.
-- **Acciones.** El Operador las borra y lo confirma.
-- **Verde cuando.** El Operador confirma el borrado de esas 2 ejecuciones.
+### 7. Borrado de ejecuciones antiguas · 🟢
+- **Estado.** A cero todas las ejecuciones de los procesos retirados cuyo fichero ya salió de `main`; las 2 últimas, de la «Activación por elección», las borró el Operador el 02-12 con la frase del propietario. Quedan las 26 de la puerta de validación interna, cuyo fichero sigue en `main`: se borrarán cuando se retire, después de las 52.
+- **Acciones.** Ninguna ahora.
+- **Verde cuando.** Hecho.
 
 ### 8. Histórico: votos sobre los distritos actuales · 🟢
 - **Estado.** Las seis generales de 2011 a 2023, recalculadas sobre los distritos actuales en las 52 provincias, están en el repositorio con su huella y se ven en la web publicada (comprobado por el propietario el 02-12).
