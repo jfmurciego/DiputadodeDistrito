@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-02T01:13:39Z",
+  "actualizado_en": "2026-12-02T19:38:36Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -11617,16 +11617,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/barcelona/ultimo/audit.zip"
     },
     "interno/estados/nacionales/barcelona/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:27:04Z",
-      "artefacto": "ddd-minimo-43757988864-M06",
-      "artefacto_origen": "ddd-state-43757988864-M06",
-      "artifact_id": 14180508531,
-      "caducidad_original": "2026-11-29T21:12:20Z",
-      "run_id": "43757988864",
-      "sha256": "8418c1982e7880ac071717289e8813e91d8e43182c2c518e5778ac490424edc1",
-      "sha256_estado_original": "c38f12d9df0551e5fdabef9e238041ead27ccbb4774e29fa432d430b7f8d3c5e",
-      "tamano_bytes": 883593,
-      "tamano_estado_original": 93370425,
+      "archivado_en": "2026-12-02T19:38:32Z",
+      "artefacto": "ddd-minimo-46941228328-M06-campaign-46941228328-1--01--nac08",
+      "artefacto_origen": "ddd-state-46941228328-M06-campaign-46941228328-1--01--nac08",
+      "artifact_id": 15644807260,
+      "caducidad_original": "2026-12-16T19:35:12Z",
+      "run_id": "46941228328",
+      "sha256": "54018df7c467d03fc1226751cd428c3882e138577cff09fc9c3539e6010220a7",
+      "sha256_estado_original": "8fc6cfc368a0715fa806d191d34f19f3b031196bf3f5c7e43b79abef0c3a6ed3",
+      "tamano_bytes": 869017,
+      "tamano_estado_original": 107759788,
       "territorio": "nac08",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/barcelona/ultimo/minimo-m06.zip"
     },

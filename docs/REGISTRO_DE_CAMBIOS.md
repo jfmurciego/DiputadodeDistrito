@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.835
+Versión: 1.0.845
 Fecha: 2026-12-02
-Alcance: T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`
+Alcance: T-683 (ii) — Índice del espejo del INE con las huellas reales
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t682c-promover-apartadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b903eae785d0ffe265b3699a63a3b32d57d69d83
+Cambios/motivo: entrada docs/registro/2026-12-02_t683g-indice.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cdd1aa2b263ae725e2a69f2558ceac6954bc19cc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,16 @@ Anterior: git:b903eae785d0ffe265b3699a63a3b32d57d69d83
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.845 · [2026-12-02 — T-683 (ii) — Índice del espejo del INE con las huellas reales](registro/2026-12-02_t683g-indice.md)
+- 1.0.844 · [2026-12-02 — T-694 — Nombres de artefacto por territorio en la P00 (ruta «acreditar» y búsquedas por nombre)](registro/2026-12-02_t694-artefacto-territorio.md)
+- 1.0.843 · [2026-12-02 — T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques](registro/2026-12-02_t692-bloques-ceuta-melilla.md)
+- 1.0.842 · [2026-12-02 — T-683 (ii) — Cada provincia del espejo debe llegar completa (guion del Mac 1.0.2 e `indexar` 1.2.0)](registro/2026-12-02_t683f-completitud.md)
+- 1.0.841 · [2026-12-02 — Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`](registro/2026-12-02_coord-lecciones-0212.md)
+- 1.0.840 · [2026-12-02 — T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo](registro/2026-12-02_t693-test-linaje-sintetico.md)
+- 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
+- 1.0.838 · [2026-12-02 — T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo](registro/2026-12-02_t690-acreditar-campana.md)
+- 1.0.837 · [2026-12-02 — T-688 — Plan: D-273 a D-276](registro/2026-12-02_planificador-plan-d273-d276.md)
+- 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
 - 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
 - 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)
 - 1.0.833 · [2026-12-02 — T-682 — La P75 aparta la comunidad que no cuadra y publica las demás](registro/2026-12-02_t682-p75-aparta-comunidades.md)

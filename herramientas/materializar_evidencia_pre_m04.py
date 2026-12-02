@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Materializador de evidencia pre-M04
-VERSIÓN: 1.0.3
+VERSIÓN: 1.0.4
 NOMBRE DE VERSIÓN: Acreditación fuente-vinculada con contadores verificables
-FECHA: 2026-12-01
+FECHA: 2026-12-02
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: materializa evidencia durable para la puerta pre-M04.
 CAMBIOS: conserva contadores municipales y solo normaliza a cero los subcontadores ausentes cuando M03 acredita exactamente cero desconexiones.
@@ -12,7 +12,14 @@ CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac
 CAMBIOS 1.0.3 (T-612): registrar la evaluación (PENDING, BLOCKED o ENABLED) ya no escribe el `status` del catálogo
   territorial maestro: es dato de referencia (solo cambia por PR) y el estado vive por edición en catalogo_preparacion.yaml
   y en el contrato. Motivo: run 46637207433, CAPTURA_RUTA_NO_ROBOT (D-147).
-ANTERIOR: legacy/herramientas/materializar_evidencia_pre_m04_v1.0.2_20261201.py
+CAMBIOS 1.0.4 (T-690): `--source-commit` (el SOURCE_REF del workflow): la evidencia liga `source_commit` al commit del
+  código y no a HEAD. Si HEAD es el único commit del «Registro en ensayo» de una campaña encima de ese commit (mismo
+  criterio que herramientas/checkout_inmovil.py, T-634), HEAD se guarda aparte como `campaign_state_base`, solo
+  trazabilidad y fuera de la identidad; cualquier otro HEAD distinto sale con PRE_M04_SOURCE_CHECKOUT_MISMATCH. Sin
+  `--source-commit`, como antes (HEAD).
+MOTIVO 1.0.4: run 46930295861 (nac08), job 143646195905, exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide».
+ANTERIOR: legacy/herramientas/materializar_evidencia_pre_m04_v1.0.3_20261202.py
+ANTERIOR (1.0.2): legacy/herramientas/materializar_evidencia_pre_m04_v1.0.2_20261201.py
 ANTERIOR (1.0.1): legacy/herramientas/materializar_evidencia_pre_m04_v1.0.1_20261112.py
 PREDECESOR: copia exacta del archivo de main antes de la primera versión integrada.
 """
@@ -20,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -45,6 +53,9 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 CATALOG = Path("configuracion/catalogo_preparacion.yaml")
+
+
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
 
 
 def _yaml(path: Path) -> dict:
@@ -84,6 +95,26 @@ def _git_head(root: Path) -> str:
     return value
 
 
+def _source_identity(root: Path, source_commit: str | None) -> tuple[str, str | None]:
+    """(commit de código, base del ensayo de campaña o None). Sin `source_commit`, HEAD como hasta 1.0.3."""
+    if source_commit is None:
+        return _git_head(root), None
+    expected = str(source_commit).lower()
+    if not HEX40.fullmatch(expected):
+        raise ValueError(f"SOURCE_COMMIT_INVALID: {source_commit!r}")
+    head = _git_head(root).lower()
+    if head == expected:
+        return expected, None
+    from herramientas.checkout_inmovil import commit_de_codigo
+
+    if commit_de_codigo(root, expected) == expected:
+        return expected, head
+    raise ValueError(
+        "PRE_M04_SOURCE_CHECKOUT_MISMATCH: el checkout "
+        f"({head}) no es el source_commit del run ({expected}) ni un ensayo de campaña sobre él"
+    )
+
+
 def _resolved(path_template: str | None, contract: dict, run_id: int) -> str | None:
     if not path_template:
         return None
@@ -110,8 +141,10 @@ def build_evidence(
     m03u_artifact_sha256: str,
     partition_artifact_sha256: str,
     preparation_evidence: dict | None = None,
+    source_commit: str | None = None,
 ) -> dict:
     root = root_dir.resolve()
+    code_commit, campaign_state_base = _source_identity(root, source_commit)
     contract_file = root / contract_path
     contract = _yaml(contract_file)
     if not mismo_territorio(str((contract.get("meta") or {}).get("territory_id") or ""), str(territory_id)):
@@ -203,7 +236,7 @@ def build_evidence(
         "territory_name": row.get("name") or territory_id,
         "edition": str(edition),
         "run_id": run_id,
-        "source_commit": _git_head(root),
+        "source_commit": code_commit,
         "artifact_name": f"ddd-state-{run_id}-M03U",
         "artifact_sha256": m03u_artifact_sha256.removeprefix("sha256:"),
         "decision": "READY_FOR_FIRST_GENERATION",
@@ -266,6 +299,8 @@ def build_evidence(
     if not gate.get("allowed"):
         raise ValueError(gate.get("reason") or "CAP_PRE_M04_EVIDENCE")
     evidence["effective_gate"] = gate
+    if campaign_state_base is not None:
+        evidence["campaign_state_base"] = campaign_state_base
     return evidence
 
 
@@ -284,12 +319,14 @@ def build_generation_evaluation(
     reason: str,
     capability: str = "CAP_PRE_M04_EVIDENCE",
     preparation_evidence: dict | None = None,
+    source_commit: str | None = None,
 ) -> dict:
     """Materializa una evaluación no habilitante ligada a la fuente acreditada."""
     normalized = str(status or "").upper()
     if normalized not in GENERATION_EVALUATION_STATUSES - {"ENABLED"}:
         raise ValueError(f"GENERATION_EVALUATION_STATUS_INVALID: {status!r}")
     root = root_dir.resolve()
+    code_commit, campaign_state_base = _source_identity(root, source_commit)
     row = lookup(territory_id, str(edition), root / CATALOG)
     prep = preparation_evidence or row.get("preparation_evidence") or {}
     for key in (
@@ -303,14 +340,14 @@ def build_generation_evaluation(
     ):
         if prep.get(key) in (None, ""):
             raise ValueError(f"SOURCE_EVIDENCE_INCOMPLETE: {key}")
-    return {
+    evaluation = {
         "schema": "ddd.catalog-evidence/1.0",
         "kind": "generation_preflight",
         "territory_id": territory_id,
         "territory_name": row.get("name") or territory_id,
         "edition": str(edition),
         "run_id": int(run_id),
-        "source_commit": _git_head(root),
+        "source_commit": code_commit,
         "decision": normalized,
         "evaluation_status": normalized,
         "stage": str(stage or "PRE_GENERATION"),
@@ -331,6 +368,9 @@ def build_generation_evaluation(
             "reason": str(reason or normalized),
         },
     }
+    if campaign_state_base is not None:
+        evaluation["campaign_state_base"] = campaign_state_base
+    return evaluation
 
 
 def _assert_evaluation_source_matches_contract(
@@ -465,6 +505,7 @@ def main() -> int:
     ap.add_argument("--m03u-artifact-sha256", required=True)
     ap.add_argument("--partition-artifact-sha256", required=True)
     ap.add_argument("--preparation-evidence-json", type=Path)
+    ap.add_argument("--source-commit", help="commit del código del run (SOURCE_REF); sin él, HEAD")
     ap.add_argument("--output", type=Path)
     ap.add_argument("--persist", action="store_true")
     args = ap.parse_args()
@@ -487,6 +528,7 @@ def main() -> int:
         m03u_artifact_sha256=args.m03u_artifact_sha256,
         partition_artifact_sha256=args.partition_artifact_sha256,
         preparation_evidence=preparation_evidence,
+        source_commit=args.source_commit,
     )
     out = args.output or (
         root
