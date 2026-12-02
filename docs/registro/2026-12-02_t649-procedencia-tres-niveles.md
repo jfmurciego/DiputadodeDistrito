@@ -32,3 +32,22 @@
 | aut15 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut15/202305/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
 | aut16 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut16/202404/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
 | aut17 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut17/202305/MANIFEST.json:40` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+
+### Comprobación de aut12, aut09 y aut06 (pedida por el Planificador)
+
+Pregunta: ¿de qué fichero salen de verdad los votos publicados? Respuesta: los CSV de `datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/` los escribe `herramientas/reagregacion_autonomicas.py` (esquema `ddd.reagregacion-autonomicas/1.0` en cada MANIFEST), que SOLO lee del Observatorio (`reagregacion_autonomicas.py` «descarga del Observatorio data/autonomikoak/sekzioa/… y hauteskundea/…»). Las declaraciones oficiales de `territorios/<aut>/config/elecciones/` rigen el paquete electoral de la 00, no estos CSV, y el propio MANIFEST dice `cuadre.oficial: «sin fuente oficial local: AVISO»` (no se contrastó con ningún fichero oficial). Siguen `secundaria`; no hay nada que regenerar.
+
+| Comunidad | procedencia | Fichero del que salen los votos (MANIFEST:línea) | sha256 declarado |
+|---|---|---|---|
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:36` → `hauteskundea/12-202402.json` (nazioenbehatokia.eus) | `e6616886f5680491b33c366c2f2d1d54f0b42c96d5755e7b8e936de110f2bb07` |
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:37` → `sekzioa/12-202402/15.json` (nazioenbehatokia.eus) | `5f846d58842efd379492a0a4f973d4bbdfd4d466bbca6a1e7bcc28b45aa936f1` |
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:38` → `sekzioa/12-202402/27.json` (nazioenbehatokia.eus) | `1ecb6772f0932bd14bd94347a61d87e85583f135b8a1837760b7d384b1724e35` |
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:39` → `sekzioa/12-202402/32.json` (nazioenbehatokia.eus) | `af0b1c009120906d6aed383e3ce6d987f6c6a24e3f8268368a1c1da02a7f0a56` |
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:40` → `sekzioa/12-202402/36.json` (nazioenbehatokia.eus) | `eb26de9da27c201dc9ff5e4258d0f3f5e1fb3c56bcb4f78bfd7989c3a8f77f89` |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:36` → `hauteskundea/09-202405.json` (nazioenbehatokia.eus) | `7f811a27b74bdf33fae5d5bdc7afd1149b3ac6ea27c1f0dfe75246d75edf844c` |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:37` → `sekzioa/09-202405/08.json` (nazioenbehatokia.eus) | `f647de0aec4e77ebdbdbff92c7985952d8d7abfc47554db1abbf6e1881596811` |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:38` → `sekzioa/09-202405/17.json` (nazioenbehatokia.eus) | `3719882360c1f385fd5b20011126d6c0f0ee6b96d0f4c5c2102d7870bfbb5afe` |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:39` → `sekzioa/09-202405/25.json` (nazioenbehatokia.eus) | `27f2bb9227beddc5c30ce4bb40b00f18562d3a334b7078bc340a999a08f192e0` |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:40` → `sekzioa/09-202405/43.json` (nazioenbehatokia.eus) | `f876691805f3c9212a1aa2f8588432a1c87aa7d0b1292265cd6ba9663445d7b4` |
+| aut06 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut06/202305/MANIFEST.json:36` → `hauteskundea/06-202305.json` (nazioenbehatokia.eus) | `2b5ea5d2e3ae2c43e3efd7dda2616966499e170a6fca5f14f80684ab743f5269` |
+| aut06 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut06/202305/MANIFEST.json:37` → `sekzioa/06-202305/39.json` (nazioenbehatokia.eus) | `ebd0a2ec4f870fcc00b21d6834aa3fed5852ee22c272e98febddd8840bc2e03c` |
