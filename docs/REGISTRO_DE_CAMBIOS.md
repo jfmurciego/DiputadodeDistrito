@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.812
+Versión: 1.0.814
 Fecha: 2026-12-02
-Alcance: T-599a — Corrección del paso 4 de la guía de subida: la cartografía del Censo 2011 ya está en el script
+Alcance: T-665 — Test Playwright del beacon de visitas del mapa V4 en el job `web` de la CI
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t599a-guia-paso4-cartografia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:31c255393d90064fe360e48c0bb52069e3f35ff2
+Cambios/motivo: entrada docs/registro/2026-12-02_t665-beacon-v4-playwright.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b9711118e03365f2c26e472f3baeed3791f3183a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:31c255393d90064fe360e48c0bb52069e3f35ff2
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.814 · [2026-12-02 — T-665 — Test Playwright del beacon de visitas del mapa V4 en el job `web` de la CI](registro/2026-12-02_t665-beacon-v4-playwright.md)
+- 1.0.813 · [2026-12-02 — T-669 — Plan: D-266 y D-267 (motor general y resiliente)](registro/2026-12-02_planificador-plan-d267.md)
 - 1.0.812 · [2026-12-02 — T-599a — Corrección del paso 4 de la guía de subida: la cartografía del Censo 2011 ya está en el script](registro/2026-12-02_t599a-guia-paso4-cartografia.md)
 - 1.0.811 · [2026-12-02 — T-667 — Inventario de parches del motor (D-265)](registro/2026-12-02_t667-inventario-parches.md)
 - 1.0.810 · [2026-12-02 — T-521a — Línea base de repetibilidad de M04-M05 con datos de 2025 (46 provincias)](registro/2026-12-02_t521a-repetibilidad.md)
