@@ -1050,22 +1050,21 @@ territories:
         run_id: 43763483520
         stage: M08
       preparation_evidence:
-        run_id: 43758000236
-        artifact_name: ddd-source-package-nac09-2025-43758000236
-        artifact_sha256: e858eb9be988b0f8ca7ce6a4faad63e0832b7b0765dc5bd3ae2ff4c17e13d860
-        package_sha256: 267060a0034170ec89f89eaa6dedf6620e0ee2f9082c5326db5c051e31b0f804
-        receipt_path: territorios/nac09/evidencia/fuentes_territoriales/2025/2b6f377798fb70a1ad76fafff042eb5066244fd0d9eb8a8c6402f8ace5053e08/43758000236/receipt.json
-        territorial_identity_sha256: 2b6f377798fb70a1ad76fafff042eb5066244fd0d9eb8a8c6402f8ace5053e08
-        compatibility_report_sha256: 788c785cf87677d75ddc2f1b95fbed0b9a822ea69b9dc42925d42a2904439ef3
-        compatibility_identity_sha256: cdf33a5dc78670d677d514a8cba274b289eae7194c77da8fbfabf67a05b79635
+        run_id: 46871740938
+        artifact_name: ddd-source-package-nac09-2025-46871740938
+        artifact_sha256: 41a34335a93886513d5185d5390bd6e00ab7f0cbc1b7e5fdf81933307771d2e3
+        package_sha256: f936dacacd6d982f911768bdc28a8b7584b9e7b4b7e927ea2e69eeb6fe79ccec
+        receipt_path: territorios/nac09/evidencia/fuentes_territoriales/2025/2cbda4f789ba54865ba4f62695479eaff9299b852d4920937bcf9bd768a6f40f/46871740938/receipt.json
+        territorial_identity_sha256: 2cbda4f789ba54865ba4f62695479eaff9299b852d4920937bcf9bd768a6f40f
+        compatibility_report_sha256: 1884a43d0103f724d6ca6ec932aa721b5a1a6c3c3d9ed475df24325579420272
+        compatibility_identity_sha256: 9a10cb8df40f8e252b3acb23a0651eaaa1ab0b8b550caffaf27078777b4f965f
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 200ce388adbc357161a606a5d2fc8be54de160c0
+        population_year: 2025
+        section_year: 2025
+        source_commit: 08aa908e20230ef93ef014ff269e1ae2f68b0756
       evidence:
         territorial_product: territorios/nac09/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac09/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac10
   name: Congreso Cáceres
   editions:
