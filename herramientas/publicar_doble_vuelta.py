@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.4.0_20261130.py
-CAMBIOS: 1.5.0 (T-646): cada entrada AUT del INDEX lleva `oficial` (bool) copiado de `fuentes.fuente.oficial` del MANIFEST de la comunidad
+VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.5.0_20261202.py
+CAMBIOS: 1.6.0 (T-649, D-259): el INDEX lleva `procedencia` (oficial | secundaria | archivo) en cada entrada AUT, leída del MANIFEST, y sustituye al `oficial` bool de la 1.5.0; FALLA CERRADO (`PROCEDENCIA_AUSENTE`) si un AUT no la trae válida.
+  1.5.0 (T-646): cada entrada AUT del INDEX lleva `oficial` (bool) copiado de `fuentes.fuente.oficial` del MANIFEST de la comunidad
   (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json); sin MANIFEST único o sin bool, la clave se omite (el visor avisa solo con `oficial` explícitamente false).
   1.4.0 (T-582, diseño T-535): `promover --comprobar` hace toda la validación de `promover` (informe fijado y su sha256, run, ZIP OK
   con su sha256) sin escribir nada en R2; P40 lo corre ANTES de desplegar, para que un `INFORME_SHA256_DISTINTO` (caso del 26-11) pare
@@ -328,21 +329,26 @@ def _id_visor(t: str) -> str:
     return territorio_ids.id_legacy(t)
 
 
-def _oficial(root: Path | None, t: str, eleccion: str | None) -> bool | None:
-    """T-646: `fuentes.fuente.oficial` del MANIFEST de la comunidad (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json).
-    Devuelve el bool tal cual y None si no hay MANIFEST (o no es uno solo) o no trae un bool: el visor solo avisa con `oficial` explícitamente false."""
-    if root is None:
-        return None
-    base = root / "datos" / "resultados" / "doble_vuelta_autonomicas" / t
+PROCEDENCIAS = ("oficial", "secundaria", "archivo")
+
+
+def _procedencia(root: Path | None, t: str, eleccion: str | None) -> str:
+    """T-649 (D-259): `procedencia` del MANIFEST de la comunidad (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json), una de
+    oficial | secundaria | archivo. FALLA CERRADO: sin MANIFEST único, sin el campo o con otro valor para la publicación (`PROCEDENCIA_AUSENTE`)."""
+    base = None if root is None else root / "datos" / "resultados" / "doble_vuelta_autonomicas" / t
+    if base is None:
+        raise DobleVueltaError(f"PROCEDENCIA_AUSENTE: {t} sin raíz del repositorio para leer su MANIFEST")
     exacto = base / str(eleccion or "").replace("-", "") / "MANIFEST.json"
     cand = [exacto] if exacto.is_file() else sorted(base.glob("*/MANIFEST.json"))
     if len(cand) != 1:
-        return None
+        raise DobleVueltaError(f"PROCEDENCIA_AUSENTE: {t} sin un MANIFEST único en {base} ({len(cand)} encontrados)")
     try:
-        v = ((json.loads(cand[0].read_text(encoding="utf-8")).get("fuentes") or {}).get("fuente") or {}).get("oficial")
-    except (OSError, ValueError, AttributeError):
-        return None
-    return v if isinstance(v, bool) else None
+        v = json.loads(cand[0].read_text(encoding="utf-8")).get("procedencia")
+    except (OSError, ValueError, AttributeError) as exc:
+        raise DobleVueltaError(f"PROCEDENCIA_AUSENTE: {t}: MANIFEST ilegible ({exc!r})") from exc
+    if v not in PROCEDENCIAS:
+        raise DobleVueltaError(f"PROCEDENCIA_AUSENTE: {t}: `procedencia` es {v!r} en {cand[0]}; debe ser una de {PROCEDENCIAS}")
+    return v
 
 
 def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None) -> tuple[dict[str, bytes], list[dict], list[dict], dict]:
@@ -381,14 +387,14 @@ def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None
         res, det, k = procesar_territorio(x, _bajar(cp, bucket, fuente_r2.claves(x, "clave_r2"), x["sha256_salida"], "ZIP_SHA256_DISTINTO",
                                                    _clave_mapa(t, None)))
         ficheros[f"{t}/resultados_doble_vuelta.csv"], ficheros[f"{t}/detalle.csv"] = res, det
-        oficial = _oficial(root, t, x["eleccion"])
+        procedencia = _procedencia(root, t, x["eleccion"])
         entradas.append({"id": t, "ambito": "AUT", "nombre": nombre, "etiqueta": etiqueta, "clave_visor": _id_visor(t), "eleccion": x["eleccion"],
                          "distritos": k, "run_m08": x["run"], "sin_casar_pct": x.get("sin_casar_pct"),
                          "aproximado_en_distrito": bool(x.get("aproximado_en_distrito")), "nivel": x.get("nivel"),
                          "sha256_paquete_p75": x["sha256_salida"],
                          "resultados": {"ruta": f"{t}/resultados_doble_vuelta.csv", "sha256": sha256_bytes(res)},
                          "detalle": {"ruta": f"{t}/detalle.csv", "sha256": sha256_bytes(det)},
-                         **({"oficial": oficial} if oficial is not None else {})})
+                         "procedencia": procedencia})
     return ficheros, entradas, sin, cab
 
 

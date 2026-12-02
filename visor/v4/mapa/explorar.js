@@ -1,9 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.13.0
+ * VERSIÓN: 1.14.0
  * FECHA: 2026-12-02
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.12.0_20261202.js
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js
+ * CAMBIOS: 1.14.0 (T-649, D-259): el aviso lee `procedencia` de la entrada de la comunidad en el INDEX de P40: `archivo` → «Fuente no oficial: copia de archivo» (fuerte); `secundaria` → «Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)» (suave); `oficial` o sin campo → nada. Sustituye al `oficial` bool de la 1.13.0.
  * CAMBIOS: 1.13.0 (T-646, D-257): aviso «Fuente no oficial: copia de archivo» (#fuente-aviso) sobre el mapa en el ámbito Autonómico cuando la entrada de la comunidad en el INDEX de P40 trae `oficial` explícitamente false; sin el campo (o true) no sale. Lo lee del dato, sin texto por comunidad. Escritorio y móvil.
  * CAMBIOS: 1.12.0 (T-644, D-254): las cinco generales anteriores a 2023 (2011, 2015, 2016, abr. 2019, nov. 2019) se pintan por distrito DDD actual con el ganador de ../v2/datos/rotacion.json (P40 lo genera de datos/resultados/historico/rotacion, ganador homologado por distrito y elección, numeración pública 1..K); sin ese fichero sigue el aviso de antes. Sistema «Mayoritario DDD» al elegir una de ellas. «UPN y coaliciones» toma el color de UPN; Cs (naranja) y Teruel Existe (marrón) tienen color y fila de leyenda propios, no el gris de «Otros»; la leyenda histórica lista solo los partidos que ganan algún distrito mostrado.
  * CAMBIOS: 1.11.0 (T-605, D-243): «Busca tu distrito» encendido (BUSCA_TU_DISTRITO=true); la P40 sube los datos de calles (herramientas/preparar_busca_distrito.py) y el panel cita al INE con la fórmula de su aviso legal.
@@ -943,11 +944,12 @@
       "Ámbito autonómico: distritos certificados (P26) publicados; la capa autonómica provincial aún no está publicada.":
       "El color de cada distrito es el del bloque que gana con la regla elegida; la ventaja ajustada se indica solo en el texto.";
   }
+  const AVISO_FUENTE={archivo:"Fuente no oficial: copia de archivo",secundaria:"Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)"};
   function renderFuenteAviso(){
     const a=$("fuente-aviso");if(!a)return;
     const t=S.scope==="autonomico"&&S.region&&DVD.indice&&window.DV?DV.entrada(DVD.indice,S.region):null;
-    const no=!!t&&t.oficial===false;
-    a.textContent=no?"Fuente no oficial: copia de archivo":"";a.hidden=!no;
+    const txt=t?AVISO_FUENTE[t.procedencia]:null;
+    a.textContent=txt||"";a.hidden=!txt;a.classList?.toggle("fuente-aviso--suave",t?.procedencia==="secundaria");
   }
   function refresh(){
     if(!bootstrap)return;renderTimeline();renderFuenteAviso();

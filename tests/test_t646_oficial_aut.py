@@ -1,7 +1,8 @@
-"""T-646 (D-257): cada entrada AUT del INDEX de la doble vuelta lleva `oficial` copiado del MANIFEST de la comunidad.
+"""T-646/T-649 (D-257, D-259): cada entrada AUT del INDEX de la doble vuelta lleva `procedencia` del MANIFEST de la comunidad; sin ella, la publicación falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-Montaje de test_t427 (R2 simulado). Esperados literales: false se copia; sin MANIFEST, sin campo o con un valor que no es bool, la clave se omite (el visor avisa solo con false).
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.0.0_20261202.py
+CAMBIOS: 1.1.0 (T-649): de `oficial` bool a `procedencia` ∈ {oficial, secundaria, archivo}; un MANIFEST sin el campo, con otro valor o ausente PARA (PROCEDENCIA_AUSENTE).
+Montaje de test_t427 (R2 simulado). Esperados literales; los MANIFEST reales, contra la tabla de la PR (evidencia: fuentes.observatorio, rol secundaria, URL del MANIFEST).
 """
 import json
 import sys
@@ -17,37 +18,51 @@ import publicar_doble_vuelta as pdv  # noqa: E402
 from test_t419_publicar_doble_vuelta import Montaje, zips_buenos  # noqa: E402
 from test_t427_publicar_aut import con_aut  # noqa: E402
 
+TABLA = {"aut08": "archivo", "aut03": "oficial", "aut14": "oficial", **{f"aut{n:02d}": "secundaria" for n in (1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16, 17)}}
 
-def entrada_aut01(manifest):
-    """INDEX publicado con un MANIFEST (o ninguno) para aut01, cuya elección en el informe es 2026-05."""
+
+def publicar(procedencia):
+    """(INDEX o None, error): aut01 con `procedencia` en su MANIFEST (None = sin MANIFEST)."""
     with mock.patch.object(pdv, "ESPERADOS", 2), tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
         m = Montaje(Path(t), zips_buenos())
-        con_aut()(m)
-        if manifest is not None:
-            f = Path(t) / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json"
-            f.parent.mkdir(parents=True)
-            f.write_text(json.dumps(manifest), encoding="utf-8")
-        ind = pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-12-02", sitio=Path(t) / "sitio")
-    return next(x for x in ind["territorios"] if x["id"] == "aut01")
+        con_aut(procedencia=procedencia)(m)
+        try:
+            return pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-12-02", sitio=Path(t) / "sitio"), ""
+        except pdv.DobleVueltaError as exc:
+            return None, str(exc)
 
 
-class OficialEnElIndice(unittest.TestCase):
-    def test_false_del_manifest_llega_al_indice(self):
-        self.assertIs(entrada_aut01({"fuentes": {"fuente": {"oficial": False, "tipo": "copia_archivada"}}})["oficial"], False)
+class ProcedenciaEnElIndice(unittest.TestCase):
+    def test_los_tres_niveles_llegan_al_indice(self):
+        for p in ("oficial", "secundaria", "archivo"):
+            with self.subTest(p):
+                ind, err = publicar(p)
+                self.assertEqual(err, "")
+                self.assertEqual(next(x for x in ind["territorios"] if x["id"] == "aut01")["procedencia"], p)
 
-    def test_true_del_manifest_llega_al_indice(self):
-        self.assertIs(entrada_aut01({"fuentes": {"fuente": {"oficial": True}}})["oficial"], True)
+    def test_sin_manifest_falla_cerrado(self):
+        ind, err = publicar(None)
+        self.assertIsNone(ind)
+        self.assertIn("PROCEDENCIA_AUSENTE: aut01", err)
 
-    def test_sin_manifest_sin_campo_o_no_bool_no_hay_clave(self):
-        for nombre, mf in (("sin MANIFEST", None), ("sin fuente.oficial", {"fuentes": {"fuente": {}}}), ("sin fuente", {"fuentes": {}}), ("no bool", {"fuentes": {"fuente": {"oficial": "false"}}})):
-            with self.subTest(nombre):
-                self.assertNotIn("oficial", entrada_aut01(mf))
+    def test_manifest_sin_campo_o_con_otro_valor_falla_cerrado(self):
+        for nombre, mf in (("sin campo", {"fuentes": {"fuente": {"oficial": False}}}), ("valor inválido", {"procedencia": "dudosa"}), ("bool", {"procedencia": True})):
+            with self.subTest(nombre), tempfile.TemporaryDirectory() as t:
+                f = Path(t) / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json"
+                f.parent.mkdir(parents=True)
+                f.write_text(json.dumps(mf), encoding="utf-8")
+                with self.assertRaisesRegex(pdv.DobleVueltaError, "PROCEDENCIA_AUSENTE: aut01"):
+                    pdv._procedencia(Path(t), "aut01", "2026-05")
 
-    def test_manifest_real_de_castilla_la_mancha_dice_false(self):
-        self.assertIs(pdv._oficial(ROOT, "aut08", "2023-05"), False)
+    def test_manifests_reales_dan_la_tabla(self):
+        for aut, esperado in TABLA.items():
+            with self.subTest(aut):
+                (mf,) = (ROOT / "datos/resultados/doble_vuelta_autonomicas" / aut).glob("*/MANIFEST.json")
+                self.assertEqual(pdv._procedencia(ROOT, aut, mf.parent.name), esperado)
 
-    def test_otra_comunidad_sin_campo_en_su_manifest_da_none(self):
-        self.assertIsNone(pdv._oficial(ROOT, "aut06", "2023-05"))
+    def test_todos_los_manifests_reales_estan_en_la_tabla(self):
+        reales = {p.parts[-3] for p in (ROOT / "datos/resultados/doble_vuelta_autonomicas").glob("*/*/MANIFEST.json")}
+        self.assertEqual(reales, set(TABLA))
 
 
 if __name__ == "__main__":

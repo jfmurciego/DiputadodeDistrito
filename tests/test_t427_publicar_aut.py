@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta con los aut (T-427), con el montaje de test_t419 (R2 simulado)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-20 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.0.0_20261120.py
+CAMBIOS: 1.1.0 (T-649): el montaje escribe el MANIFEST de aut01 con `procedencia` (la publicación falla cerrado sin ella); `con_aut(procedencia=...)`.
 FUNCIÓN: con `autonomicas` en el fijado, los aut OK llegan al sitio con su sha256, sin geometría y con `clave_visor`; los declarados sin doble vuelta van a
   `sin_doble_vuelta` con su motivo; un estado no declarado, sin motivo, un informe de otro P75 o ningún OK rechazan todo; sin `autonomicas`, nada cambia.
 """
@@ -28,8 +29,12 @@ CLAVE = f"{LEG}/3001/ddd-doble-vuelta-3001-p75-88-1.zip"
 ZA = zip_de(resultados(ids=(0, 1, 2)), detalle(ids=(0, 1, 2)))
 
 
-def con_aut(filas=None, eleccion="autonomicas", run="88-1", pin_run="88-1", motivo=True):
+def con_aut(filas=None, eleccion="autonomicas", run="88-1", pin_run="88-1", motivo=True, procedencia="oficial"):
     def mod(m):
+        if procedencia is not None:
+            f = m.td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps({"procedencia": procedencia}), encoding="utf-8")
         m.objetos[CLAVE] = ZA
         fs = filas if filas is not None else [
             {"territorio": "aut01", "run": "3001", "estado": "OK", "eleccion": "2026-05", "sin_casar_pct": 0.0, "aproximado_en_distrito": False,

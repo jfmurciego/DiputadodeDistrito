@@ -1,0 +1,34 @@
+## 2026-12-02 — T-649 — Procedencia en tres niveles (oficial · secundaria · archivo) y aviso suave (D-259)
+
+**Causa.** Criterio del propietario (D-259): «oficial» = organismo electoral o autonómico directo, o espejo con la misma huella sha256 que el original; «secundaria» = fuente con `rol: secundaria` en el catálogo (Observatorio Electoral de las Naciones); «archivo» = copia de archivo no oficial. T-646 solo distinguía `oficial=false` en aut08 y, sin el campo, no avisaba. Hallazgo: los votos por sección de 13 comunidades salen del Observatorio, no de un organismo oficial. La cadena «sin fuente oficial local: AVISO» de `cuadre.oficial` habla del cuadre de totales (no hubo fichero oficial local con que contrastar), no de la fuente de los votos.
+
+**Cambio.**
+- Los 16 MANIFEST de `datos/resultados/doble_vuelta_autonomicas/` llevan `procedencia` (tabla abajo).
+- `herramientas/publicar_doble_vuelta.py` 1.5.0 → 1.6.0: cada entrada AUT del INDEX lleva `procedencia` (sustituye al `oficial` bool); si falta o no es válida, la publicación PARA con `PROCEDENCIA_AUSENTE`.
+- `herramientas/reagregacion_autonomicas.py` 1.2.0 → 1.3.0: su MANIFEST escribe `procedencia: "secundaria"` (no se pudo regenerar: descarga del Observatorio; los 13 MANIFEST se editaron con una sola línea).
+- Visor: `explorar.js` 1.14.0, `explorar.css` 1.6.0. `archivo` → «Fuente no oficial: copia de archivo» (fuerte); `secundaria` → «Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)» (suave); `oficial` o sin campo → nada.
+
+**Pruebas.** `test_t646_oficial_aut` 1.1.0 (tres niveles, sin MANIFEST, sin campo, valor inválido y bool paran; los 16 MANIFEST reales contra la tabla y sin comunidades fuera de ella), `test_t427_publicar_aut` 1.1.0 (montaje con MANIFEST), `test_visor_v4_fuente_no_oficial` 1.1.0 (Playwright, job `web`: aviso fuerte en Castilla-La Mancha, suave en Castilla y León, ninguno en Andalucía `oficial` ni en Canarias sin campo; 1366 y 390 px).
+
+**Riesgos.** Sin 00. Con los datos de hoy el aviso suave sale en 13 comunidades y el fuerte en 1, cuando P40 publique (permiso del propietario). aut03 y aut14 como `oficial` por organismo autonómico directo (SADEI, CREM): criterio a confirmar. Una regeneración de MANIFEST con una versión anterior de las herramientas perdería el campo y P40 pararía (fallo cerrado, a propósito).
+
+### Tabla comunidad → procedencia → evidencia
+
+| Comunidad | procedencia | Evidencia (ruta:línea) |
+|---|---|---|
+| aut01 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut01/202605/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut02 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut02/202602/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut03 | oficial | `datos/resultados/doble_vuelta_autonomicas/aut03/202305/MANIFEST.json:35` (`fuentes.fuente.url` = www.sadei.es · SADEI, instituto estadístico del Principado) |
+| aut04 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut04/202305/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut05 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut05/202305/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut06 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut06/202305/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut07 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut07/202603/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut08 | archivo | `datos/resultados/doble_vuelta_autonomicas/aut08/202305/MANIFEST.json:69` (`tipo: copia_archivada`, `oficial: false`, Wayback 20261023040608, decisión del propietario 24-11, nota en `:61`) |
+| aut09 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut09/202405/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut10 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut10/202305/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut12 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut12/202402/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut13 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut13/202305/MANIFEST.json:35` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut14 | oficial | `datos/resultados/doble_vuelta_autonomicas/aut14/202305/MANIFEST.json:20` (`fuentes.sec54.csv.url` = econet.carm.es · CREM, Centro Regional de Estadística de Murcia, Región de Murcia) |
+| aut15 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut15/202305/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut16 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut16/202404/MANIFEST.json:37` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |
+| aut17 | secundaria | `datos/resultados/doble_vuelta_autonomicas/aut17/202305/MANIFEST.json:40` (`fuentes.observatorio`: hauteskundea/sekzioa de nazioenbehatokia.eus); generador `herramientas/reagregacion_autonomicas.py:19`; `orchestracion/fuente_nazioenbehatokia.json:6` (`rol: secundaria`) |

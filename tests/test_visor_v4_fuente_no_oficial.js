@@ -1,8 +1,9 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
- * VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
- * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha con `oficial:false`,
- * Andalucía con `oficial:true` y Castilla y León sin el campo. En ámbito Autonómico el aviso sale solo en la primera. Salida: un JSON por ancho.
+ * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.0.0_20261202.js
+ * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
+ * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
+ * Castilla y León `secundaria` (aviso suave), Andalucía `oficial` y Canarias sin el campo (sin aviso). Salida: un JSON por ancho.
  * CAPTURAS_DIR (opcional) guarda una captura de escritorio (1366) y una de móvil (390), deviceScaleFactor 2. */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
@@ -12,13 +13,13 @@ const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 // ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT08 Castilla-La Mancha
 const TABLA = fs.readFileSync(path.join(ROOT, "configuracion/notacion_territorial.csv"), "utf8").split("\n");
 const leg = c => TABLA.find(l => l.startsWith(c + ",")).trim().split(",").at(-1);
-const AND = leg("AUT01"), CYL = leg("AUT07"), CLM = leg("AUT08");
+const AND = leg("AUT01"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
 const hex = "a".repeat(64);
-const ent = (id, clave, oficial) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
+const ent = (id, clave, procedencia) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
   aproximado_en_distrito: false, nivel: "seccion", resultados: { ruta: id + "/r.csv", sha256: hex }, detalle: { ruta: id + "/d.csv", sha256: hex },
-  ...(oficial === undefined ? {} : { oficial }) });
+  ...(procedencia === undefined ? {} : { procedencia }) });
 const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
-  territorios: [ent("aut01", AND, true), ent("aut07", CYL), ent("aut08", CLM, false)], sin_doble_vuelta: [] });
+  territorios: [ent("aut01", AND, "oficial"), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
 const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos_abiertos/INDEX.json") };
 function ruta(u) {
   if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
@@ -57,10 +58,12 @@ async function leer(pag, region) {
     await pag.waitForTimeout(1500);
     await pag.click('#scope button[data-value="autonomico"]');
     const r = { nombre, ancho: w };
-    r.clm = await leer(pag, CLM);
-    if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-clm-" + nombre + ".png") }); }
-    r.andalucia = await leer(pag, AND);
-    r.cyl = await leer(pag, CYL);
+    r.archivo = await leer(pag, CLM);
+    if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-fuerte-clm-" + nombre + ".png") }); }
+    r.secundaria = await leer(pag, CYL);
+    if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-suave-cyl-" + nombre + ".png") }); }
+    r.oficial = await leer(pag, AND);
+    r.sin_campo = await leer(pag, CAN);
     salida.push(r); await pag.close();
   }
   await b.close(); srv.close();
