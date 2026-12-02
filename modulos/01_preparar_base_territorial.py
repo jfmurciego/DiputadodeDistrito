@@ -3,15 +3,21 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 01 — Preparar base territorial
-VERSIÓN: 7.2.0
-NOMBRE DE VERSIÓN: Fronteras territoriales fail-closed
-FECHA: 2026-10-01
+VERSIÓN: 7.3.0
+NOMBRE DE VERSIÓN: Fronteras territoriales fail-closed · código cambiado con tabla oficial
+FECHA: 2026-12-02
 QUÉ HACE: integra cartografía y población oficial bloqueando ausencias, duplicados normalizados, valores inválidos y geometría/CRS no acreditados.
 POR QUÉ ES SEPARADO: es la base estable, costosa y cacheable de todos los módulos posteriores.
 ESTADO: candidato multi-territorio — frontera territorial estricta.
-CAMBIOS: hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
-MOTIVO: impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
-ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.0.4.py
+CAMBIOS: 7.3.0 (T-666b) — una sección de la población sin geometría es ENTRADA_CODIGO_CAMBIADO (Deslinde
+  entradas): se renombra solo con una fila 1:1 de la tabla oficial de equivalencias que declare el contrato
+  (`io.input.population_cip.code_equivalence`: `table`, `source_column`, `target_column`; sha256 comprobado) y el
+  renombrado queda en el informe (`code_reconciliation`); sin tabla o sin fila, para como hoy, ahora con el código.
+  Sin la clave, la salida es la de 7.2.0.
+  7.2.0 — hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
+MOTIVO: 7.3.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código y una sola regla que lo repara.
+  7.2.0 — impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
+ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.2.0.py
 """
 from __future__ import annotations
 
@@ -33,6 +39,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+_DESLINDE = PROJECT_ROOT / "paquetes" / "deslinde" / "src"
+if str(_DESLINDE) not in sys.path:
+    sys.path.insert(0, str(_DESLINDE))
+from deslinde import entradas as entradas_deslinde  # noqa: E402
 from ddd_core.comarcas import attach_comarcas as attach_comarcas_by_municipality
 from ddd_core.config import load_params_yaml, module_cfg, require
 from ddd_core.territorial_validation import (
@@ -401,11 +411,25 @@ def main():
     geometry_keys = set(gdf[internal_section_field])
     population_keys = set(cip[internal_section_field])
     population_without_geometry = sorted(population_keys - geometry_keys)
+    code_reconciliation = {}
     if population_without_geometry:
-        raise SystemExit(
-            "[Módulo 1] POPULATION_WITHOUT_GEOMETRY: "
-            + str(population_without_geometry[:10])
-        )
+        # 7.3.0 (T-666b): ENTRADA_CODIGO_CAMBIADO; solo la tabla oficial declarada (filas 1:1) renombra.
+        eq_cfg = cip_cfg.get("code_equivalence") or {}
+        try:
+            tabla = None
+            if eq_cfg:
+                tabla = entradas_deslinde.cargar_tabla_equivalencias(
+                    require(eq_cfg.get("table"), "Falta code_equivalence.table"), PROJECT_ROOT,
+                    columna_origen=require(eq_cfg.get("source_column"), "Falta code_equivalence.source_column"),
+                    columna_destino=require(eq_cfg.get("target_column"), "Falta code_equivalence.target_column"))
+            code_reconciliation = entradas_deslinde.reconciliar_codigos(population_keys, geometry_keys, tabla)
+        except entradas_deslinde.ErrorEntrada as exc:
+            raise SystemExit(
+                "[Módulo 1] POPULATION_WITHOUT_GEOMETRY: " + str(population_without_geometry[:10]) + f" | {exc}"
+            ) from exc
+        cip[internal_section_field] = cip[internal_section_field].map(lambda k: code_reconciliation.get(k, k))
+        print(f"[Módulo 1] {entradas_deslinde.CODIGO_CAMBIADO}: {len(code_reconciliation)} secciones renombradas "
+              f"con la tabla {tabla.ruta} (sha256 {tabla.sha256[:12]}…)")
 
     pop_field = runtime_population_field
     gdf = gdf.merge(
@@ -459,7 +483,7 @@ def main():
             json.dumps(
                 {
                     "module": "01",
-                    "version": "7.2.0",
+                    "version": "7.3.0",
                     "rows_out": len(gdf),
                     "missing_population_rows": missing,
                     "require_non_null_population": require_non_null_population,
@@ -470,6 +494,7 @@ def main():
                     "section_id_field": runtime_section_field,
                     "population_field": pop_field,
                     "comarcas": comarcas_report,
+                    **({"code_reconciliation": code_reconciliation} if code_reconciliation else {}),
                 },
                 ensure_ascii=False,
                 indent=2,

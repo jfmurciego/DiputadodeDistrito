@@ -20,3 +20,11 @@ CUSEC no nulo y único; población asociada; provincias declaradas; hash de fuen
 
 ## Reutilización
 M01 pertenece a la preparación M01-M03. En ejecución iterativa no se recalcula si la clave de preparación coincide; la ejecución debe referenciar explícitamente la preparación reutilizada y hacer accesible su producto.
+
+## Código cambiado entre ediciones (7.3.0, T-666b)
+Una sección de la población sin geometría es `ENTRADA_CODIGO_CAMBIADO` (`paquetes/deslinde/src/deslinde/entradas.py`).
+Solo la repara la tabla oficial de equivalencias que declare el contrato en `io.input.population_cip.code_equivalence`
+(`table`: JSON con `csv.ruta`, `csv.sha256` y `fuentes`; `source_column`, `target_column`): se usan únicamente sus
+filas 1:1 y el renombrado queda en el informe (`code_reconciliation`). Sin tabla, sin fila 1:1, con el sha256 alterado,
+con destino sin geometría o con dos poblaciones en la misma sección, M01 para como antes (`POPULATION_WITHOUT_GEOMETRY`),
+ahora con el código. Sin la clave, la salida es la de 7.2.0.

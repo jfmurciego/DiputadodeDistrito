@@ -58,3 +58,10 @@ las reglas de hoy (K y cuota, suelo y techo, exenciones declaradas, atomicidad, 
 Escribe el mismo formato (`U<i>` cerrados, `R` mixto, `M` enteros) o para con `FORMACION_GLOBAL_CERTIFICADO` y un
 certificado de infactibilidad (`*_m04_certificado_infactibilidad.json`). Agotar el presupuesto
 (`FORMACION_GLOBAL_SIN_SOLUCION`) no es un certificado. Lo que hoy pasa no cambia: la formación global no se ejecuta.
+
+## Entradas con código (entrada 7.8.0, Deslinde 1.5, T-666b)
+Antes de cualquier formación, M04 valida la geometría M01 y el grafo M03 (con los enlaces declarados) con
+`paquetes/deslinde/src/deslinde/entradas.py`. Cada defecto para con su código, nunca se rellena:
+`ENTRADA_POBLACION_FALTA` (sección sin nodo o nodo sin población entera ≥ 0), `ENTRADA_SIN_GEOMETRIA` (nodo sin
+sección o geometría nula o vacía) y `ENTRADA_MUNICIPIO_NO_CONEXO` (un municipio en varios trozos que ningún enlace
+declarado une). Las provincias que hoy pasan no tienen ningún defecto: su salida no cambia.

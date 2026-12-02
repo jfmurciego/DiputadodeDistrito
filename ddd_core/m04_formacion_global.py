@@ -3,15 +3,19 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Formación global condicional
+VERSIÓN: 1.1.0
+NOMBRE DE VERSIÓN: Formación global condicional · entradas con código
 FECHA: 2026-12-02
-ESTADO: candidato (T-666)
-CAMBIOS: 1.0.0 — fichero nuevo.
-MOTIVO: T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
+ESTADO: candidato (T-666b)
+CAMBIOS: 1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
+  deslinde.entradas (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO); un defecto para con
+  su código. _cargar ya no da población 0 a un nodo sin `pop` (lo para la validación). Lo que hoy pasa no cambia.
+  1.0.0 — fichero nuevo.
+MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código, nunca un relleno silencioso.
+  1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.0.0_20261202.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -45,7 +49,7 @@ if str(_DESLINDE) not in sys.path:
 
 from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
@@ -87,7 +91,7 @@ def _cargar(cfg, load_geo=None):
     idf = require(s4.get("id_field"), "Falta id")
     provf, munf, nomf = s4.get("province_field", "CPRO"), s4.get("municipality_field", "CUMUN"), s4.get(
         "municipality_name_field", "NMUN")
-    pop = {str(n["id"]): int(n.get("pop", 0)) for n in grafo["nodes"]}
+    pop = {str(n["id"]): int(n["pop"]) for n in grafo["nodes"]}  # validada antes (validar_entradas)
     secs, nombres = [], {}
     for r in g.drop(columns=[c for c in ("geometry",) if c in g.columns]).to_dict("records"):
         sid = str(r[idf])
@@ -100,6 +104,33 @@ def _cargar(cfg, load_geo=None):
     aristas = [(str(e["u"]), str(e["v"]), e.get("shared_border_m")) for e in grafo["edges"]
                if str(e["u"]) in pop and str(e["v"]) in pop]
     return g, idf, secs, aristas, nombres
+
+
+def validar_entradas(cfg, load_geo=None) -> dict:
+    """1.1.0 (T-666b): valida lo que recibe la formación (geometría M01 y grafo M03, con los enlaces declarados) con
+    los códigos de Deslinde (deslinde.entradas) ANTES de la formación rápida. Un defecto para con su código; nunca se
+    rellena. En las provincias que hoy pasan no hay ningún defecto: no cambia nada."""
+    from deslinde import entradas as E  # noqa: PLC0415
+
+    load_geo = _cargador(load_geo)
+    s4 = _paso4(cfg)
+    grafo = json.loads(Path(require(s4.get("in_graph_json"), "Falta M04 grafo")).read_text(encoding="utf-8"))
+    g = load_geo(require(s4.get("in_geojson"), "Falta M04 geojson"))
+    idf = require(s4.get("id_field"), "Falta id")
+    munf = s4.get("municipality_field", "CUMUN")
+    if munf not in g.columns:
+        raise SystemExit(f"M04 {E.MUNICIPIO_NO_CONEXO}: la geometría no trae el campo de municipio {munf!r}")
+    llena = ~(g.geometry.isna() | g.geometry.is_empty)
+    secs = [E.SeccionEntrada(str(i), str(m), bool(ok)) for i, m, ok in zip(g[idf], g[munf], llena)]
+    nodos = {str(n["id"]): n.get("pop") for n in grafo["nodes"]}
+    aristas = [(str(e["u"]), str(e["v"])) for e in grafo["edges"]]
+    try:
+        informe = E.validar(secs, nodos, aristas)
+    except E.ErrorEntrada as exc:
+        raise SystemExit(f"M04 {exc}") from exc
+    print(f"[Módulo 4] entradas válidas (Deslinde entradas {E.VERSION}): secciones={informe['secciones']} "
+          f"municipios={informe['municipios']}")
+    return informe
 
 
 def violaciones_salida(cfg, ruta_geo, load_geo=None) -> list[str]:

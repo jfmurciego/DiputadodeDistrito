@@ -1,14 +1,16 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.4.6
+# VERSIÓN: 1.4.7
 # NOMBRE: Imagen sin datos con snapshots contractuales y M02 histórico de regresión
-# FECHA: 2026-11-30
+# FECHA: 2026-12-02
+# CAMBIOS 1.4.7 (T-666b): incluye legacy/modulo01/01_preparar_base_territorial_v7.2.0.py (la evidencia N08 de Cáceres
+#   acredita M01 7.2.0; el activo pasa a 7.3.0).
 # CAMBIOS 1.4.6 (T-585): incluye los .yml de la raíz de legacy/workflows/ (el test de poda cuenta copias y comprueba los ANTERIOR de los vigentes también en CI).
 # CAMBIOS 1.4.5 (T-297): incluye legacy/modulo02/02_construir_adyacencias_v7.3.3.py y legacy/modulo03/03_construir_grafo_v7.5.0.py:
 #   la raíz congelada de los tests (aee8215e) y la evidencia N08 de Cáceres se juzgan con ellos (Deslinde 1.1 lleva los
 #   activos a M02 7.4.0 / M03 7.6.0).
 # CAMBIOS 1.4.4: incluye legacy/workflows/retirados_20261031/ (tests de los workflows retirados del menú).
 # QUÉ HACE: excluye datasets y resultados, pero incorpora únicamente los snapshots históricos mínimos requeridos por las regresiones.
-# ANTERIOR: legacy/dockerignore_v1.4.5
+# ANTERIOR: legacy/dockerignore_v1.4.6
 # Evita duplicar datos y resultados dentro de cada imagen Docker.
 .git
 inputs/*
@@ -34,6 +36,9 @@ siel-andalucia-2026.zip
 legacy/modulo02/*
 !legacy/modulo02/02_construir_adyacencias_v7.3.2.py
 !legacy/modulo02/02_construir_adyacencias_v7.3.3.py
+!legacy/modulo01/
+legacy/modulo01/*
+!legacy/modulo01/01_preparar_base_territorial_v7.2.0.py
 !legacy/modulo03/
 legacy/modulo03/*
 !legacy/modulo03/03_construir_grafo_v7.5.0.py
