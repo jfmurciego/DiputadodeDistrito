@@ -178,10 +178,15 @@ def _cert(c: Componente, clase: str, base: dict, prueba: dict, lectura: str) -> 
 
 
 def repartir(comps: list[Componente], k_total: int, objetivo: Fraction, suelo: Fraction, techo: Fraction,
-             limite_atomico: Fraction, declarado: Mapping[str, int] | None = None) -> dict:
+             limite_atomico: Fraction, declarado: Mapping[str, int] | None = None,
+             permitidos: Mapping[str, list[int]] | None = None) -> dict:
     """Reparto exacto de K entre componentes (ver cabecera). Devuelve el informe; `certificado` no nulo si es
-    imposible repartir K con los distritos permitidos."""
+    imposible repartir K con los distritos permitidos. `permitidos`: los de cada componente con las exenciones
+    declaradas (permitidos_declarados), si se dan; si no, los de su clase."""
     cl = {c.id: clasificar(c, objetivo, suelo, techo, limite_atomico) for c in comps}
+    for cid, ks in (permitidos or {}).items():
+        if cid in cl:
+            cl[cid] = {**cl[cid], "permitidos": sorted(ks)}
     ptot = sum(c.poblacion for c in comps)
     ham = {c.id: Fraction(k_total * c.poblacion, ptot) for c in comps}
     dev = {(c.id, k): desviacion(c.poblacion, k, objetivo) for c in comps for k in cl[c.id]["permitidos"]}
