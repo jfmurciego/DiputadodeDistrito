@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.786
-Fecha: 2026-12-01
-Alcance: T-635 — Plan: T-628 a T-632 hechas; T-633 y T-634
+Versión: 1.0.787
+Fecha: 2026-12-02
+Alcance: T-634 — El registro de P26 en campaña no confunde el commit de ensayo con un cambio de código
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-01_planificador-plan-t634.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.785_registro_20261201.md
+Cambios/motivo: entrada docs/registro/2026-12-02_t634-ensayo-head.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.786_registro_20261202.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.785_registro_20261201.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.787 · [2026-12-02 — T-634 — El registro de P26 en campaña no confunde el commit de ensayo con un cambio de código](registro/2026-12-02_t634-ensayo-head.md)
 - 1.0.786 · [2026-12-01 — T-635 — Plan: T-628 a T-632 hechas; T-633 y T-634](registro/2026-12-01_planificador-plan-t634.md)
 - 1.0.785 · [2026-12-01 — T-632 — P27 audita con el contrato de 2025 y la puerta de generación avisa de evidencia de otro año](registro/2026-12-01_t632-p27-puerta-2025.md)
 - 1.0.784 · [2026-12-01 — T-591a-3c — Borrado de la 00 antigua y la Legislatura (PR 3 de 3)](registro/2026-12-01_t591a-3c-3-borrado.md)
