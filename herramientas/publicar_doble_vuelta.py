@@ -3,9 +3,12 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.6.0_20261202.py
-CAMBIOS: 1.7.0 (T-676): FALLA CERRADO también si el MANIFEST de la comunidad no trae `cuadre.ok` (o `cuadre.exacto`) verdadero (`CUADRE_NO_OK`): ninguna comunidad con el cuadre D-17 roto se publica, aunque la P75 la dé por OK. Mismo criterio que `p75_doble_vuelta_r2.votos_aut`.
+VERSIÓN: 1.8.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.7.0_20261202.py
+CAMBIOS: 1.8.0 (T-682, D-266/D-270): una comunidad APARTADA por la P75 (`CUADRE_NO_OK`, `DATOS_ILEGIBLES`, `SIN_ELECCION_VIGENTE`, `COBERTURA_BAJA`, `DISTRITOS_NO_CASAN`,
+  `SIN_CSV_M07`, `VARIOS_CSV_M07`, `VOTOS_DE_OTRO_MAPA`; con motivo y sin ZIP) ya no rechaza todo el informe: se salta con `::warning` y su motivo en `sin_doble_vuelta`, y se publican
+  las OK. Un fallo de infraestructura, un estado desconocido o una apartada sin motivo siguen rechazando todo.
+  1.7.0 (T-676): FALLA CERRADO también si el MANIFEST de la comunidad no trae `cuadre.ok` (o `cuadre.exacto`) verdadero (`CUADRE_NO_OK`): ninguna comunidad con el cuadre D-17 roto se publica, aunque la P75 la dé por OK. Mismo criterio que `p75_doble_vuelta_r2.votos_aut`.
   1.6.0 (T-649, D-259): el INDEX lleva `procedencia` (oficial | secundaria | archivo) en cada entrada AUT, leída del MANIFEST, y sustituye al `oficial` bool de la 1.5.0; FALLA CERRADO (`PROCEDENCIA_AUSENTE`) si un AUT no la trae válida.
   1.5.0 (T-646): cada entrada AUT del INDEX lleva `oficial` (bool) copiado de `fuentes.fuente.oficial` del MANIFEST de la comunidad
   (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json); sin MANIFEST único o sin bool, la clave se omite (el visor avisa solo con `oficial` explícitamente false).
@@ -22,7 +25,7 @@ CAMBIOS: 1.7.0 (T-676): FALLA CERRADO también si el MANIFEST de la comunidad no
   (ruta vieja): se prueba solo si falta el objeto de la clave principal; sha256 distinto sigue rechazando. Sin ellos, todo igual que en 1.1.0.
   1.1.0 (T-427): los `aut` con su autonómica vigente. El fijado admite `autonomicas` (run_p75, informe_clave, informe_sha256 del P75 de los aut,
   `doble_vuelta/autonomicas/<run>/INFORME.json`); sin él, todo igual que en 1.0.1. Con él: informe con su sha256 y `eleccion = autonomicas`; cada fila
-  `autNN` una vez; OK (ZIP con su sha256, mismas comprobaciones que un nac), o declarada sin doble vuelta (`NO_APLICA`, `SIN_VOTOS_AUTONOMICOS`) con
+  `autNN` una vez; OK (ZIP con su sha256, mismas comprobaciones que un nac), o declarada sin doble vuelta (`NO_APLICA`, `SIN_VOTOS_AUTONOMICOS` o apartada por la P75, T-682) con
   su motivo en `sin_doble_vuelta` del INDEX; cualquier otro estado, o ningún OK, rechaza todo (nada se escribe). Las entradas aut llevan `ambito`
   AUT, `eleccion`, `clave_visor` (id del visor), `aproximado_en_distrito` y `nivel`, sin geometría (el visor pinta el M08 del registro). Esquema 1.1
   (`ambito` en todas las entradas; los nac, idénticos).
@@ -76,7 +79,9 @@ MAX_DESCOMPRIMIDO = 64 * 1024 * 1024  # un CSV de un territorio pesa ≈ 0,5 MB:
 ESPERADOS = 52  # territorios del Congreso (nac): el informe fijado debe traerlos todos
 TERRITORIO = re.compile(r"^nac\d{2}$")
 TERRITORIO_AUT = re.compile(r"^aut\d{2}$")
-ESTADOS_SIN_DV = ("NO_APLICA", "SIN_VOTOS_AUTONOMICOS")  # declarados con motivo: se publican como «sin doble vuelta», nunca en silencio
+ESTADOS_APARTADA = ("CUADRE_NO_OK", "DATOS_ILEGIBLES", "SIN_ELECCION_VIGENTE", "COBERTURA_BAJA", "DISTRITOS_NO_CASAN", "SIN_CSV_M07", "VARIOS_CSV_M07",
+                    "VOTOS_DE_OTRO_MAPA")  # T-682: apartadas por la P75 (p75_doble_vuelta_r2.APARTADAS menos SIN_VOTOS_AUTONOMICOS, que ya era declarada)
+ESTADOS_SIN_DV = ("NO_APLICA", "SIN_VOTOS_AUTONOMICOS", *ESTADOS_APARTADA)  # declarados con motivo: se publican como «sin doble vuelta», nunca en silencio
 TOLERANCIA_GRADOS = 0.0005  # Douglas-Peucker; ≈ 55 m en latitudes españolas
 DECIMALES = 5  # ≈ 1 m
 PREFIJO_ETIQUETA = "Congreso "
@@ -398,6 +403,8 @@ def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None
         t = x["territorio"]
         nombre, etiqueta = nom.get(t) or nom.get(_id_visor(t)) or (t, t)
         if x["estado"] != "OK":
+            if x["estado"] in ESTADOS_APARTADA:
+                print(f"::warning title=DOBLE_VUELTA_APARTADA_{x['estado']}::{t} apartada por la P75, no se publica: {x['motivo']}")
             sin.append({"id": t, "nombre": nombre, "clave_visor": _id_visor(t), "estado": x["estado"], "motivo": x["motivo"]})
             continue
         if not x.get("clave_r2") or not x.get("sha256_salida") or not x.get("eleccion"):

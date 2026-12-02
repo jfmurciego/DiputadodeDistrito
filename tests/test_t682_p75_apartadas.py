@@ -71,10 +71,19 @@ class Apartadas(unittest.TestCase):
             return self.correr(aut02_cuadre_roto)
 
     def test_datos_ilegibles_de_una_comunidad_se_apartan(self):
-        _, f = self._con_fallo(ValueError("votos ilegibles"))
+        def votos_rotos(td):  # los votos de aut01 con un distrito no numérico: lectura de SUS datos
+            aut02_cuadre_roto(td)
+            f = td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605/aut01_partidos.csv"
+            f.write_text(f.read_text(encoding="utf-8").replace("\n0,PP", "\nx,PP", 1), encoding="utf-8")
+        _, f = self.correr(votos_rotos)
+        self.assertEqual((f["aut01"]["estado"], f["aut01"]["clase"]), ("DATOS_ILEGIBLES", "apartada"))
+        self.assertIn("CSV de votos", f["aut01"]["motivo"])
+        self.assertEqual(f["aut02"]["clase"], "apartada")  # la otra sigue su camino (también apartada por su cuadre)
+
+    def test_valueerror_de_r2_no_es_datos_ilegibles(self):
+        _, f = self._con_fallo(ValueError("archivo_r2.json sin clave"))
         self.assertEqual(f["aut01"]["clase"], "publicable")
-        self.assertEqual((f["aut02"]["estado"], f["aut02"]["clase"]), ("DATOS_ILEGIBLES", "apartada"))
-        self.assertIn("votos ilegibles", f["aut02"]["motivo"])
+        self.assertEqual((f["aut02"]["clase"], f["aut02"]["estado"][:17]), ("fallo", "ERROR: ValueError"))
 
     def test_fallo_de_red_o_r2_es_fallo_y_no_corta_el_bucle(self):
         _, f = self._con_fallo(OSError("red caída"))
@@ -141,6 +150,62 @@ class Apartadas(unittest.TestCase):
         roto = dict(f["aut01"], estado="SHA_DISTINTO")
         self.assertEqual(p75.veredicto([roto, f["aut02"]])[0], 1)  # fallo de infraestructura: rojo, no apartada
         self.assertEqual(p75.veredicto([f["aut01"]])[0], 0)
+
+    def test_informe_fusionado_deja_rastro_de_la_regresion(self):
+        entradas = {"bloques": {"sha256": "1"}, "alias": {"sha256": "2"}}
+        previo = {"eleccion": "autonomicas", "entradas": entradas, "run_p75": "7-1", "territorios": [
+            {"territorio": "aut01", "estado": "OK", "run": "3001", "run_p75": "7-1", "clave_r2": "k", "sha256_salida": "h"}]}
+        nuevo = lambda ent: {"eleccion": "autonomicas", "entradas": ent, "run_p75": "8-1", "territorios": [
+            {"territorio": "aut01", "estado": "CUADRE_NO_OK", "run": "3001", "run_p75": "8-1", "motivo": "cuadre"}]}
+        # el ZIP anterior sigue en R2: se conserva la fila OK con la constancia
+        out = p75.fusionar_informe(previo, nuevo(entradas), lambda k: "h")
+        f = out["territorios"][0]
+        self.assertEqual((f["estado"], f["apartada_en"]["estado"], f["apartada_en"]["run_p75"]), ("OK", "CUADRE_NO_OK", "8-1"))
+        # el ZIP ya no está: gana la apartada, con `antes_ok`
+        out = p75.fusionar_informe(previo, nuevo(entradas), lambda k: None)
+        self.assertEqual((out["territorios"][0]["estado"], out["territorios"][0]["antes_ok"]), ("CUADRE_NO_OK", "7-1"))
+        # cambian bloques o alias: el informe empieza de nuevo y el rastro sigue
+        out = p75.fusionar_informe(previo, nuevo({"bloques": {"sha256": "9"}, "alias": {"sha256": "2"}}), lambda k: "h")
+        self.assertEqual((out["territorios"][0]["estado"], out["territorios"][0]["antes_ok"]), ("CUADRE_NO_OK", "7-1"))
+
+
+class PublicadorAcepta(unittest.TestCase):
+    """El publicador salta la comunidad apartada (con aviso y su motivo) y publica solo las OK."""
+
+    def correr(self, filas_extra, ok=True):
+        import test_t427_publicar_aut as tp
+        import publicar_doble_vuelta as pdv
+        from test_t419_publicar_doble_vuelta import Montaje, zips_buenos
+        base = [{"territorio": "aut01", "run": "3001", "estado": "OK", "eleccion": "2026-05", "sin_casar_pct": 0.0, "aproximado_en_distrito": False,
+                 "nivel": "seccion", "sha256_salida": tp.sha(tp.ZA), "clave_r2": tp.CLAVE}] if ok else []
+        with mock.patch.object(pdv, "ESPERADOS", 2), tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
+            m = Montaje(Path(t), zips_buenos())
+            tp.con_aut(filas=base + filas_extra)(m)
+            buf = io.StringIO()
+            try:
+                with redirect_stdout(buf):
+                    ind = pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-12-02", sitio=Path(t) / "sitio")
+            except pdv.DobleVueltaError as exc:
+                return None, str(exc), buf.getvalue(), set()
+            return ind, "", buf.getvalue(), {str(p.relative_to(d)) for p in Path(d).rglob("*") if p.is_file()}
+
+    def test_se_publica_la_ok_y_la_apartada_no(self):
+        ap = {"territorio": "aut19", "run": "3019", "estado": "CUADRE_NO_OK", "motivo": "el cuadre de votos no es correcto"}
+        ind, err, out, ficheros = self.correr([ap])
+        self.assertEqual(err, "")
+        self.assertIn("aut01/resultados_doble_vuelta.csv", ficheros)
+        self.assertFalse(any(f.startswith("aut19/") for f in ficheros))
+        self.assertEqual([(x["id"], x["estado"]) for x in ind["sin_doble_vuelta"]], [("aut19", "CUADRE_NO_OK")])
+        self.assertIn("::warning title=DOBLE_VUELTA_APARTADA_CUADRE_NO_OK::aut19", out)
+
+    def test_apartada_sin_motivo_estado_desconocido_o_sin_ok_siguen_rechazando(self):
+        for fila, ok, causa in (({"territorio": "aut19", "run": "1", "estado": "CUADRE_NO_OK"}, True, "INFORME_INCOMPLETO"),
+                                ({"territorio": "aut19", "run": "1", "estado": "SHA_R2_DISTINTO", "motivo": "x"}, True, "INFORME_INCOMPLETO"),
+                                ({"territorio": "aut19", "run": "1", "estado": "ERROR: OSError", "motivo": "x"}, True, "INFORME_INCOMPLETO"),
+                                ({"territorio": "aut19", "run": "1", "estado": "CUADRE_NO_OK", "motivo": "x"}, False, "ningún aut OK")):
+            _, err, _, ficheros = self.correr([fila], ok)
+            self.assertIn(causa, err)
+            self.assertEqual(ficheros, set())
 
 if __name__ == "__main__":
     unittest.main()
