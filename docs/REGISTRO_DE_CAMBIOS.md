@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.790
+Versión: 1.0.794
 Fecha: 2026-12-02
-Alcance: T-638 — La comprobación previa de P00 se para si la batería de main está en rojo
+Alcance: T-644 — El visor pinta las cinco generales anteriores a 2023 por distrito (D-254)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t638-p00-pruebas-main.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.789_registro_20261202.md
+Cambios/motivo: entrada docs/registro/2026-12-02_t644-visor-historico.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.793_registro_20261202.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.789_registro_20261202.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.794 · [2026-12-02 — T-644 — El visor pinta las cinco generales anteriores a 2023 por distrito (D-254)](registro/2026-12-02_t644-visor-historico.md)
+- 1.0.793 · [2026-12-02 — T-645 — MANIFEST de comunidad de aut03 y corrección del tema 13 del tablero](registro/2026-12-02_t645-aut03-manifest-estado.md)
+- 1.0.792 · [2026-12-02 — T-598b — mapa de almacenamiento en los dos sentidos (parte 1; la escritura en R2 en origen queda bloqueada)](registro/2026-12-02_t598b-r2-origen.md)
+- 1.0.791 · [2026-12-02 — T-643 — Plan: D-254 (avance en todos los frentes)](registro/2026-12-02_planificador-plan-d254.md)
 - 1.0.790 · [2026-12-02 — T-638 — La comprobación previa de P00 se para si la batería de main está en rojo](registro/2026-12-02_t638-p00-pruebas-main.md)
 - 1.0.789 · [2026-12-02 — T-633 — «P00 a la primera» se mide con P00 Campaña y se retira la puerta del paquete electoral](registro/2026-12-02_t633-metricas-p00-campana.md)
 - 1.0.788 · [2026-12-02 — T-637 — Tests que daban por hecho nac43 en 2023, tras el cierre de Tarragona](registro/2026-12-02_t637-cierre-nac43.md)
