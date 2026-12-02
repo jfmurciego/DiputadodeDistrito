@@ -93,6 +93,9 @@ class Huellas(Base):
                 texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
+                if n in ("p40-publicacion", "p70-archivo"):  # T-695 (P40 1.11.1, P70 1.3.1), posterior a la 2a: listados por nombre
+                    from tests import _t695
+                    texto = _t695.texto(texto)
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
                     from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
