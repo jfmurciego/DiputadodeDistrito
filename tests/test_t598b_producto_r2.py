@@ -517,5 +517,82 @@ class PuenteConLaCopiaConservada(R2Simulado):
         self.assertEqual(p.returncode, 45, p.stderr)
 
 
+class SnapshotEleccionesDB(unittest.TestCase):
+    """Planificador (02-12), opción (a): R2 primero; si no, Actions validado y sembrado en R2; si no está en ninguno, 51."""
+
+    def setUp(self):
+        from tests import _t598b
+        self._t = _t598b
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.r2 = _t598b.r2_simulado(self.tmp)
+        self.fuente = self.tmp / "fuente"
+        self.fuente.mkdir()
+        sqlite = b"SQLite format 3\x00 prueba"
+        import hashlib
+        self.sha = hashlib.sha256(sqlite).hexdigest()
+        (self.fuente / "ddd-eleccionesdb-snapshot.sqlite").write_bytes(sqlite)
+        (self.fuente / "ddd-eleccionesdb-snapshot.json").write_text(json.dumps({"snapshot_sha256": self.sha, "retrieved_at": "2026-11-01T00:00:00Z"}))
+        self.trabajo = self.tmp / "w"
+        self.trabajo.mkdir()
+        self.log = self.tmp / "gh.log"
+        b = self.tmp / "bin-gh"
+        b.mkdir()
+        (b / "gh").write_text(f"""#!/bin/bash
+echo "$*" >> {self.log}
+if [[ "$*" == *"artifacts?name=ddd-eleccionesdb-snapshot"* ]]; then
+  if [[ -n "${{HAY_ARTEFACTO:-}}" ]]; then echo '{{"artifacts":[{{"id":7,"expired":false,"created_at":"2026-11-27T00:00:00Z"}}]}}'; else echo '{{"artifacts":[]}}'; fi
+else
+  cat {self.tmp / "artefacto.zip"}
+fi
+""")
+        (b / "gh").chmod(0o755)
+        import zipfile
+        with zipfile.ZipFile(self.tmp / "artefacto.zip", "w") as z:
+            for f in self.fuente.iterdir():
+                z.write(f, f.name)
+        self.path = f"{b}:{self.r2['PATH_R2']}:{os.environ['PATH']}"
+
+    def _paso(self, **extra):
+        run = next(p["run"] for p in _doc("p10-fuentes")["jobs"]["p12_electorales"]["steps"]
+                   if p.get("name") == "Recuperar snapshot EleccionesDB durable y verificar huella")
+        env = dict(os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, PATH=self.path,
+                   ELECCIONESDB_SNAPSHOT_SHA256=self.sha, GITHUB_REPOSITORY="o/r", GITHUB_OUTPUT=os.devnull)
+        env.update(extra)
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", self._t.con_ruta_absoluta(run)], cwd=self.trabajo, env=env,
+                              capture_output=True, text=True)
+
+    def _en_r2(self):
+        return (Path(self.r2["FAKE_BUCKET"]) / "ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz").exists()
+
+    def test_1_en_r2_no_mira_actions(self):
+        e = {**os.environ, **self.r2, "PATH": f"{self.r2['PATH_R2']}:{os.environ['PATH']}", "GITHUB_OUTPUT": os.devnull}
+        r = subprocess.run([sys.executable, str(HERR), "subir", "--fijo", "ddd-eleccionesdb-snapshot", "--dir", str(self.fuente)],
+                           env=e, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = self._paso()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertFalse(self.log.exists(), "no debe consultar Actions")
+        self.assertTrue((self.trabajo / "snapshot" / "ddd-eleccionesdb-snapshot.sqlite").is_file())
+
+    def test_2_de_actions_se_valida_y_se_siembra_en_r2(self):
+        self.assertFalse(self._en_r2())
+        r = self._paso(HAY_ARTEFACTO="1")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(self._en_r2(), "debe sembrarse en R2")
+        self.assertIn("artifacts?name=ddd-eleccionesdb-snapshot", self.log.read_text())
+        # con otra huella esperada, no se siembra
+        shutil.rmtree(Path(self.r2["FAKE_BUCKET"]) / "ci-productos")
+        shutil.rmtree(self.trabajo / "snapshot")
+        r = self._paso(HAY_ARTEFACTO="1", ELECCIONESDB_SNAPSHOT_SHA256="0" * 64)
+        self.assertEqual(r.returncode, 52)
+        self.assertFalse(self._en_r2())
+
+    def test_3_en_ninguno_sale_con_51(self):
+        r = self._paso()
+        self.assertEqual(r.returncode, 51, r.stdout + r.stderr)
+        self.assertFalse(self._en_r2())
+
+
 if __name__ == "__main__":
     unittest.main()

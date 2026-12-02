@@ -9,7 +9,8 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
 #   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
 #   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
-#   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b).
+#   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
+#   baja de Actions se valida y se siembra en R2 (autosiembra).
 # ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
