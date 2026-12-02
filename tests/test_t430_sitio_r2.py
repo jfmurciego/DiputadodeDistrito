@@ -1,5 +1,7 @@
-"""T-430 paso 2 (D-193/D-194): `herramientas/publicar_sitio_r2.py` sube la web (sin datos) al bucket del sitio, páginas al final, índice
-al final y borrado con guarda."""
+"""T-430 paso 2 (D-193/D-194): `herramientas/publicar_sitio_r2.py` sube la web y sus datos propios (plan B del mapa, T-674; no `datos/calles/`) al bucket
+del sitio, páginas al final, índice al final y borrado con guarda."""
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -34,9 +36,12 @@ class R2Falso:
 FICHEROS = {"index.html": b"<html>portada", "comprender.html": b"<html>c", "styles.css": b"body{}", "app.js": b"1",
             "assets/congreso.webp": b"img", "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "mapa/datos.json": b'{"actual":"https://datos.diputadodedistrito.es/web/actual/actual.json"}',
             "docs/metodo.html": b"<html>d", "v4/index.html": b"<html>r", "congreso/data/24.geojson": b"{}",  # piloto opt-in: web
-            # datos: no van al sitio (los sirve datos.)
+            # datos propios (T-674): plan B del mapa si falla datos.diputadodedistrito.es; van al sitio con su sha256
             "datos/INDEX.json": b"{}", "datos/nac01/distritos.geojson": b"{}", "mapa/datos/INDEX.json": b"{}", "v2/datos/provincias.json": b"[]",
-            "data/viewer-results.json": b"{}"}
+            "v2/datos/comunidades.json": b"[]", "data/viewer-results.json": b"{}",
+            "datos/calles/municipios.json": b"{}"}  # Busca tu distrito: no es plan B, no va al sitio
+PLAN_B = {"datos/INDEX.json", "datos/nac01/distritos.geojson", "mapa/datos/INDEX.json", "v2/datos/provincias.json", "v2/datos/comunidades.json",
+          "data/viewer-results.json"}  # literal: lo que debe llevar el sitio de R2 como datos propios
 
 
 class SitioR2(unittest.TestCase):
@@ -50,16 +55,30 @@ class SitioR2(unittest.TestCase):
     def tearDown(self):
         self.d.cleanup()
 
-    def test_sin_datos_paginas_al_final_e_indice_ultimo(self):
+    def test_datos_propios_en_el_sitio_paginas_al_final_e_indice_ultimo(self):  # T-674 (E6)
         r2 = R2Falso()
-        idx = s.publicar(self.s, r2, "7")
-        self.assertEqual(set(idx["ficheros"]), {r for r in FICHEROS if not s.es_dato(r)})
-        self.assertNotIn("mapa/datos.json", [r for r in FICHEROS if s.es_dato(r)])  # el fichero de configuración sí es de la web
+        with contextlib.redirect_stdout(io.StringIO()) as log:
+            idx = s.publicar(self.s, r2, "7")
+        self.assertEqual(set(idx["ficheros"]), {r for r in FICHEROS if r != "datos/calles/municipios.json"})
+        self.assertTrue(PLAN_B <= set(r2.obj))
+        self.assertEqual(idx["ficheros"]["v2/datos/provincias.json"], s.sha256(b"[]"))  # su sha256 va en el índice
+        self.assertEqual(idx["datos_propios"], 6)
+        self.assertIn("datos propios del sitio (plan B): 6 ficheros incluidos", log.getvalue())  # el recuento, en el log (criterio 2)
+        self.assertNotIn("datos/calles/municipios.json", r2.obj)
         self.assertEqual(r2.escritos[-1], "_sitio/actual.json")
         html = [i for i, k in enumerate(r2.escritos[:-1]) if k.endswith(".html")]
         otros = [i for i, k in enumerate(r2.escritos[:-1]) if not k.endswith(".html")]
         self.assertLess(max(otros), min(html), "las páginas HTML se suben al final")
-        self.assertFalse(any(s.es_dato(k) for k in r2.obj))
+        self.assertFalse(any(s.es_no_plan_b(k) for k in r2.obj))
+
+    def test_sin_lo_minimo_del_mapa_aborta_antes_de_subir(self):  # T-674: sin provincias, comunidades o INDEX el plan B no existe
+        for falta in ("v2/datos/provincias.json", "v2/datos/comunidades.json", "datos/INDEX.json"):
+            (self.s / falta).rename(self.s / (falta + ".x"))
+            r2 = R2Falso()
+            with self.assertRaisesRegex(DatosWebError, "DATOS_PLAN_B_INCOMPLETO"):
+                s.publicar(self.s, r2, "1")
+            self.assertEqual(r2.escritos, [])
+            (self.s / (falta + ".x")).rename(self.s / falta)
 
     def test_datos_json_de_r2_no_va_vacio_y_el_del_sitio_no_se_toca(self):  # T-533 (R3 de la lista de corte, F-2 de T-509)
         r2 = R2Falso()
@@ -126,7 +145,7 @@ class SitioR2(unittest.TestCase):
         with self.assertRaises(DatosWebError):
             s.publicar(self.s, r2, "2")
         self.assertEqual(r2.obj, previo)
-        for mala in ("../x", "/x", "", "datos/INDEX.json", "v2/datos/x.json", "_sitio/actual.json", "a//b"):
+        for mala in ("../x", "/x", "", "datos/calles/x.json", "_sitio/actual.json", "a//b"):
             self.assertFalse(s.clave_valida(mala), mala)
 
     def test_borrado_a_medias_se_reintenta(self):

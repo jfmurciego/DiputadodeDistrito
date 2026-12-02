@@ -58,8 +58,9 @@ class Arbol(unittest.TestCase):
         self.assertEqual(r.ruta_mapa("nac22", "composicion.csv", "2011-11"), "mapas/historicos/congreso-2011/huesca/composicion.csv")
         self.assertEqual(r.ruta_informe_doble_vuelta("nac"), "mapas/nacionales/congreso-2023/informe-doble-vuelta.json")
         self.assertEqual(r.ruta_informe_doble_vuelta("aut"), "mapas/autonomicas/informe-doble-vuelta.json")
-        with self.assertRaises(r.RutaInvalida):
-            r.ruta_mapa("aut18", "mapa.geojson")  # Ceuta: sin autonómica vigente (CRUCE.md, hallazgo 5)
+        # T-676: Ceuta y Melilla tienen ya su Asamblea 2023 en el calendario (antes: RutaInvalida, CRUCE.md, hallazgo 5)
+        self.assertEqual(r.ruta_mapa("aut18", "mapa.geojson"), "mapas/autonomicas/ceuta-2023/mapa.geojson")
+        self.assertEqual(r.ruta_mapa("aut19", "mapa.geojson"), "mapas/autonomicas/melilla-2023/mapa.geojson")
         with self.assertRaises(r.RutaInvalida):
             r.ruta_mapa("nac01", "otro.zip")
 

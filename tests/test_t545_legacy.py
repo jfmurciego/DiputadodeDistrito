@@ -1,0 +1,111 @@
+"""T-545: gobernanza ligera de legacy/. La regla no cuesta árbol por semana y ninguna cita viva apunta a un hueco."""
+import os
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RX = re.compile(r"legacy/[\w./\-]+\.(?:py|md|yml|yaml|json|csv|cff|txt|sh|html|js|css)\b")
+SALTAR = ("legacy/", "docs/registro/", "docs/AUDITORIAS/", "docs/REGISTRO_DE_CAMBIOS.md", "tests/fixtures/")
+
+
+# Rutas ya ausentes en origin/main antes de T-545 (informe T-509, D-2): ninguna sale de esta retirada. Corregirlas exige
+# subir la VERSIÓN del fichero citante. La lista no debe crecer.
+ROTAS_PREVIAS = {
+    "legacy/1.0.0/ddd.py",
+    "legacy/1.1.0/AUTO.md",
+    "legacy/1.1.0/ENTREGA.json",
+    "legacy/1.1.0/auto-policy.json",
+    "legacy/1.1.0/ddd.py",
+    "legacy/1.1.0/ddd_auto.py",
+    "legacy/1.1.0/instalar_actualizacion.py",
+    "legacy/1.1.0/test_ddd_auto.py",
+    "legacy/1.2.0/AUTO.md",
+    "legacy/1.2.0/ENTREGA.json",
+    "legacy/1.2.0/auto-policy.json",
+    "legacy/1.2.0/codex_simulado.py",
+    "legacy/1.2.0/ddd_auto.py",
+    "legacy/1.2.0/evidencias/revision-1.2.0.json",
+    "legacy/1.2.0/evidencias/validacion-1.2.0.json",
+    "legacy/1.2.0/test_ddd_auto.py",
+    "legacy/1.3.0/codex_simulado.py",
+    "legacy/1.3.1/codex_simulado.py",
+    "legacy/2026-09-11_modulo01_v7.0.2/01_preparar_base_territorial.py",
+    "legacy/2026-09-11_modulo08_v7.0.0/08_integrar_resultados.py",
+    "legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py",
+    "legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py",
+    "legacy/ci_followup_20261026/test_gestor_campana_nacional_cff5d3c.py",
+    "legacy/ci_followup_20261026/test_materializacion_contratos_nacionales_cff5d3c.py",
+    "legacy/docs/a.md",
+    "legacy/docs/a.py",
+    "legacy/docs/otro.md",
+    "legacy/herramientas/evaluar_preparacion_territorial_v1.1.0.py",
+    "legacy/recuperado_2026-09-11_v6/scripts/ddd_step7_aggregate_election_results_v6_1_params.py",
+    "legacy/workflows/a_v1.0.0.yml",
+    "legacy/workflows/a_v1.3.4.yml",
+    "legacy/x.yaml",
+}
+
+
+def _ls(*prefijos):
+    """Ficheros del árbol por el sistema de ficheros (el contenedor de la suite no tiene .git utilizable)."""
+    salida = []
+    for dirpath, dirnames, nombres in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", "node_modules")]
+        for n in nombres:
+            rel = (Path(dirpath) / n).relative_to(ROOT).as_posix()
+            if not prefijos or rel.startswith(tuple(p if p.endswith("/") else p + "/" for p in prefijos)):
+                salida.append(rel)
+    return salida
+
+
+INDICE = ROOT / "legacy/INDICE_RETIRADOS.tsv"
+# La imagen de la suite (.dockerignore) deja fuera casi todo legacy/ y su índice: esas comprobaciones no tienen qué mirar allí.
+COMPLETO = INDICE.is_file()
+
+
+@unittest.skipUnless(COMPLETO, "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio")
+class LegacyLigero(unittest.TestCase):
+    def test_indice_de_retirados_no_contiene_ficheros_presentes(self):
+        presentes = set(_ls("legacy"))
+        filas = [l.split("\t") for l in (ROOT / "legacy/INDICE_RETIRADOS.tsv").read_text(encoding="utf-8").splitlines()
+                 if l and not l.startswith("#")]
+        self.assertGreater(len(filas), 1000)
+        for sha, tam, ruta in filas:
+            self.assertRegex(sha, r"^[0-9a-f]{64}$")
+            self.assertNotIn(ruta, presentes, ruta)
+
+    def test_citas_vivas_a_legacy_apuntan_a_ficheros_existentes(self):
+        """Cabeceras (ANTERIOR, Previous, Predecesor, CAMBIOS) de todo fichero vivo y rutas literales en código y tests."""
+        presentes = set(_ls("legacy"))
+        codigo = ("tests/", "herramientas/", "modulos/", "ddd_core/", "ddd_motor2/", ".github/", "configuracion/", "orquestacion/")
+        malas = []
+        for f in _ls():
+            if f.startswith(SALTAR):
+                continue
+            try:
+                texto = (ROOT / f).read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            citas = set(RX.findall(texto[:5000]))
+            if f.startswith(codigo):
+                citas |= set(RX.findall(texto))
+            for ruta in citas:
+                if ruta not in presentes and ruta not in ROTAS_PREVIAS:
+                    malas.append(f"{f} -> {ruta}")
+        self.assertEqual(sorted(malas), [], "cita viva a un fichero ausente de legacy")
+
+    def test_legacy_no_vuelve_a_crecer_con_copias_del_registro(self):
+        """Las copias hechas con la herramienta vieja (hasta 1.0.796 al abrir la PR, mientras seguía abierta) se toleran;
+        desde la 1.1.0 de numerar_registro.py ninguna numeración crea una nueva."""
+        import re
+        nuevas = []
+        for p in _ls("legacy/docs"):
+            m = re.search(r"REGISTRO_DE_CAMBIOS_v1\.0\.(\d+)_registro_", p)
+            if m and int(m.group(1)) > 820:
+                nuevas.append(p)
+        self.assertEqual(nuevas, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

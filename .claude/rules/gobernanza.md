@@ -14,6 +14,7 @@ paths:
 - Cada cambio de un fichero versionado sube su cabecera VERSIÓN (con FECHA, CAMBIOS, MOTIVO) y deja la copia
   anterior en `legacy/` con ANTERIOR apuntando a ella. Lo comprueba `tests.test_r015_invariantes.GovernanceHeaders`.
 - Los documentos `docs/MODULOS/*.md` declaran la versión activa del código (test de gobernanza R015).
+- T-545 (02-12): el registro ya no se copia a `legacy/docs`; su `Anterior:` es `git:<sha>` del último commit (el guardián comprueba que el commit existe). Solo rige para el registro: `GovernanceHeaders` y el resto de ficheros versionados siguen con copia en `legacy/`. Lo retirado de legacy (nadie lo citaba) está en `legacy/INDICE_RETIRADOS.tsv` con sha256 y se recupera con `git show <commit>:<ruta>`; `tests/test_t545_legacy.py` vigila que no se cite un retirado.
 - El registro de cambios no se edita a mano: la entrada de cada PR va en `docs/registro/` y la numera un job de `main`
   (`.claude/rules/registro.md`).
 - Fichero nuevo: cabecera con VERSIÓN 1.0.0 y `ANTERIOR: ninguna (fichero nuevo)`.

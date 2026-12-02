@@ -48,3 +48,13 @@ En 7.6.7 el alivio de residuos (módulo 1.1.0) admite además una cadena de dos 
 
 ## Exención de techo de una partición atómica (entrada 7.6.8)
 El preflight de población usa el techo efectivo de cada partición con `ddd_core/population_cap_exemptions.py`, la misma regla que M05, M06, el validador y motor2. Solo una partición de `validation.population_cap_exempt_partitions` con K=1 y decisión del propietario queda sin techo: su distrito es la partición entera. Sin la clave nada cambia (composiciones idénticas bit a bit en Huesca, La Rioja, Congreso La Rioja, Santa Cruz de Tenerife y Las Palmas 2025). Caso (T-235, D-83): Lanzarote y La Graciosa (35-G01) con el padrón 2025, 166.878 hab. = 1,424 de la media frente al techo 1,40.
+
+## Formación global de Deslinde 1.4 (entrada 7.7.0, T-666)
+Si la formación por etapas se para, o su salida no cumple el núcleo de reglas de Deslinde y la optimización canónica
+(sondeada sobre una copia temporal) tampoco la repara, entra la formación global exacta de Deslinde 1.4
+(`paquetes/deslinde/src/deslinde/formacion.py`, adaptador `ddd_core/m04_formacion_global.py`). Decide a la vez cuántos
+distritos propios tiene cada municipio partido, su único trozo mixto y la agrupación de los municipios enteros, con
+las reglas de hoy (K y cuota, suelo y techo, exenciones declaradas, atomicidad, disciplina municipal, contigüidad).
+Escribe el mismo formato (`U<i>` cerrados, `R` mixto, `M` enteros) o para con `FORMACION_GLOBAL_CERTIFICADO` y un
+certificado de infactibilidad (`*_m04_certificado_infactibilidad.json`). Agotar el presupuesto
+(`FORMACION_GLOBAL_SIN_SOLUCION`) no es un certificado. Lo que hoy pasa no cambia: la formación global no se ejecuta.

@@ -10,7 +10,7 @@ import medir_historico_autonomico as m  # noqa: E402
 class Cobertura(unittest.TestCase):
     def test_cifras(self):
         f = m.medir()
-        self.assertEqual(len(f), 75)  # calendario #568: 79 elecciones, 4 previas a 2011 fuera de alcance
+        self.assertEqual(len(f), 77)  # calendario: 81 elecciones, 4 previas a 2011 fuera de alcance (T-676: +aut18 y aut19, 2023-05)
         cuadran = [x for x in f if x["estado"] == "COMPLETA_Y_CUADRA"]
         self.assertGreaterEqual(len(cuadran), 42)
         self.assertEqual([x for x in f if x["estado"] == "EN_REPO_NO_CUADRA"], [])

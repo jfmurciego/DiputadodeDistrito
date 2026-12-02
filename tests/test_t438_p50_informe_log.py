@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """T-438: P50 1.2.1 — el informe del depósito en Zenodo sale en el log (`| tee`), sin token; el resto no cambia (copia 1.2.0).
 
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t438_p50_informe_log_v1.0.0_20261202.py
+CAMBIOS 1.0.1 (T-678): la equivalencia deja fuera el job `registrar_doi` y el paso «Guardar informe y sumas…», nuevos de P50 1.5.0.
+
 Los pasos de shell se EJECUTAN con un `python3` simulado (no se buscan solo cadenas)."""
 import json
 import os
@@ -65,11 +69,12 @@ class Log(unittest.TestCase):
         # T-590 (D-235): la casilla `concepto_nuevo` sale del formulario; su valor por defecto (false) queda fijo en el paso real
         self.assertIs(ea["workflow_dispatch"]["inputs"].pop("concepto_nuevo")["default"], False)
         self.assertEqual(ea, ew)
-        self.assertEqual(set(a["jobs"]), set(w["jobs"]))
+        self.assertEqual(set(a["jobs"]), set(w["jobs"]) - {"registrar_doi"})  # T-678
         for n in a["jobs"]:
             if n != "zenodo":
                 self.assertEqual(a["jobs"][n], w["jobs"][n], n)
         sa, sw = a["jobs"]["zenodo"]["steps"], w["jobs"]["zenodo"]["steps"]
+        sw = [s for s in sw if not s.get("name", "").startswith("Guardar informe y sumas")]  # T-678: paso nuevo de P50 1.5.0
         self.assertEqual(len(sa), len(sw))
         cambiados = [x["name"] for x, y in zip(sa, sw) if x != y]
         self.assertEqual(["Depositar en Zenodo (prueba)", "Depositar en Zenodo (real)"], cambiados)

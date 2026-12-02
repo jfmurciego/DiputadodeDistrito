@@ -2,16 +2,24 @@
 """Huella del motor para checkpoints reutilizables (T-51).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Huella de motor, contrato y política · capa P30 del motor 2
-FECHA: 2026-11-10
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Huella de motor, contrato y política · formación global en la capa M04
+FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.1.0 (T-216) — capa `motor2` solo con `--motor motor2` (o DDD_MOTOR=motor2): huella de ddd_motor2
+CAMBIOS: 1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 1.4: deslinde/__init__.py,
+  deslinde/formacion.py, todo deslinde/reglas/*.py (el núcleo que juzga la formación rápida y valida el plan),
+  deslinde/exenciones.py y ddd_core/population_cap_exemptions.py (exenciones de techo que lee el núcleo). La sonda
+  de la optimización NO entra: su código ya es la capa M05, y meterlo aquí invalidaría todos los checkpoints de
+  formación con cada cambio de la optimización aunque la formación no cambie (solo decide en las provincias cuya
+  formación rápida es inválida, y la optimización que se reutiliza encima se rehace igualmente al cambiar la M05).
+  Sin cambios en el resto de capas.
+  1.1.0 (T-216) — capa `motor2` solo con `--motor motor2` (o DDD_MOTOR=motor2): huella de ddd_motor2
   (ddd_motor2/produccion.huella_motor: código, tablas de naturalidad, función y N) y `motor: motor2`; la huella total la
   incluye. Con `m05` (por defecto) la salida es byte a byte la de 1.0.0. `comparar` en la etapa 6: si la capa motor2
   difiere (o una está y la otra no), CHECKPOINT_ENGINE_MISMATCH desde M05: un M06 de un modo no se reutiliza en el otro;
   los checkpoints M04/M05 valen en los dos modos (el canónico es el mismo).
   1.0.0 — versión inicial.
+MOTIVO 1.2.0: T-666: la formación (modulos/04) llama a Deslinde; sin esto un M04 de otra formación se reutilizaría.
 MOTIVO 1.1.0: T-216, corte 5.0.0 paso 3: el motor 2 como P30 detrás del interruptor `motor: m05|motor2`.
 MOTIVO: «Reutilizar progreso existente» restauraba checkpoints M04/M05/M06 hechos con otro motor, otro contrato u
   otra política (causa raíz nº 1 del catálogo: Las Palmas, run 41432561787; Murcia, CHECKPOINT_RUN_ID antiguo).
@@ -23,7 +31,7 @@ QUÉ HACE: calcula una huella por capas y la compara con la guardada en el check
   `comparar` devuelve MATCH, CHECKPOINT_ENGINE_MISMATCH (con la etapa desde la que hay que rehacer: M04 o M05 y qué
   componente cambió) o CHECKPOINT_ENGINE_UNVERIFIED (checkpoint anterior a esta huella).
 NO HACE: decidir qué checkpoint se usa (lo hace seleccionar_checkpoint_productivo.py).
-ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.0.0_20261107.py
+ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.1.0_20261202.py
 
 Uso: python herramientas/huella_checkpoint_motor.py --params CONTRATO [--root-dir .] [--output compatibility/motor.json]
      [--motor m05|motor2]
@@ -42,7 +50,13 @@ from herramientas.huella_checkpoint_m05 import build_fingerprint as build_m05_fi
 
 ESQUEMA = "ddd.checkpoint-engine/1.0"
 POLITICA = "configuracion/politica_generacion_territorial_2025.yaml"
-M04_FICHEROS_FIJOS = ("modulos/04_generar_semillas.py", "configuracion/m04_engine.json")
+M04_FICHEROS_FIJOS = ("modulos/04_generar_semillas.py", "configuracion/m04_engine.json",
+                      "paquetes/deslinde/src/deslinde/__init__.py",
+                      "paquetes/deslinde/src/deslinde/formacion.py",
+                      "paquetes/deslinde/src/deslinde/exenciones.py",
+                      "ddd_core/population_cap_exemptions.py")
+# T-666: todo el núcleo de reglas que importa la formación global (modelo, evaluar, criterios, __init__…)
+M04_GLOB_DESLINDE = "paquetes/deslinde/src/deslinde/reglas/*.py"
 M04_GLOB = "ddd_core/m04_*.py"
 MATCH = "MATCH"
 MISMATCH = "CHECKPOINT_ENGINE_MISMATCH"
@@ -69,6 +83,7 @@ def _canon(data) -> bytes:
 def ficheros_motor_m04(root_dir: Path) -> list[str]:
     rels = [r for r in M04_FICHEROS_FIJOS if (root_dir / r).is_file()]
     rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB) if p.is_file())
+    rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB_DESLINDE) if p.is_file())
     return rels
 
 

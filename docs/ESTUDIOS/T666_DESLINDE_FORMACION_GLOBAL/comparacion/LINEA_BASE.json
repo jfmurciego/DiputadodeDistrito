@@ -1,0 +1,864 @@
+{
+ "esquema": "ddd-linea-base-motor/1",
+ "tarea": "T-666",
+ "fecha": "2026-12-02",
+ "criterio": "main frente a la rama con las mismas entradas (confirmado por el Planificador)",
+ "codigo": {
+  "main": "f7249e67",
+  "rama": "e254a4b7 (PR #1238)"
+ },
+ "entradas": {
+  "seccionado_2025.zip": {
+   "sha256": "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4",
+   "ubicacion": "inputs/partes (bash inputs/partes/reconstruir_fuentes.sh); R2/INE según orchestracion/fuentes_r2.json",
+   "normalizado": false
+  },
+  "65034.csv.zip (INE original)": {
+   "sha256": "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3",
+   "ubicacion": "inputs/partes"
+  },
+  "65034 normalizado": {
+   "zip": "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/entradas/65034_normalizado_2025.csv.zip",
+   "zip_sha256": "697ca7744c57801a951f35b736b26ffa57ea2d37239e5600b0390ecf288c5d34",
+   "csv_sha256": "278ccb16e7041ed449bd3c7dbad73c136b330f40c3f5c61de03e645a9971ec28",
+   "receta": "python normalizar_65034.py inputs/65034.csv.zip <salida> (36.554 filas, 338 vacías omitidas; zip byte a byte)"
+  },
+  "contratos": {
+   "nac01": {
+    "ruta": "territorios/nac01/config/nac01_2026.yaml",
+    "sha256": "d061b4d45e486cff6a74c556765d655d672c1221712b950cba0346993a45c62a",
+    "igual_en_rama": true
+   },
+   "nac02": {
+    "ruta": "territorios/nac02/config/nac02_2026.yaml",
+    "sha256": "9c859a0af224657b2be7a2aac1048c736f0bbb444ac369be58a3f63b363d8102",
+    "igual_en_rama": true
+   },
+   "nac03": {
+    "ruta": "territorios/nac03/config/nac03_2026.yaml",
+    "sha256": "66a67f0fa16b32f52db733d4ef93267e31e6539dea27b35e8dab318ca667851a",
+    "igual_en_rama": true
+   },
+   "nac04": {
+    "ruta": "territorios/nac04/config/nac04_2026.yaml",
+    "sha256": "b2db7662873716acf7361fade5b64e620f35b25236490df62aa4515efbc44cc8",
+    "igual_en_rama": true
+   },
+   "nac05": {
+    "ruta": "territorios/nac05/config/nac05_2026.yaml",
+    "sha256": "9fccef3e9edb6a05f75047d5566d85b1ae3f56ce7fa4668afad20afebb3f9b9b",
+    "igual_en_rama": true
+   },
+   "nac06": {
+    "ruta": "territorios/nac06/config/nac06_2026.yaml",
+    "sha256": "066010e9380fcd063f48dc6c2b1a1cc044ee0a393a4b8b6e57ffc35f10ec0e87",
+    "igual_en_rama": true
+   },
+   "nac07": {
+    "ruta": "territorios/nac07/config/nac07_2026.yaml",
+    "sha256": "c39d84f8e46ff9ca05bc907ea23d2306dea7642c8b0b1976a6f8d371ff76a7e3",
+    "igual_en_rama": true
+   },
+   "nac08": {
+    "ruta": "territorios/nac08/config/nac08_2026.yaml",
+    "sha256": "c41359217246639928390b20446e9adebe44b9dc70370c141c8b76ae5b842381",
+    "igual_en_rama": true
+   },
+   "nac09": {
+    "ruta": "territorios/nac09/config/nac09_2026.yaml",
+    "sha256": "ac5c4c8c8f5a360a4d9a4e6a579508622fb870003036f66e8895e94132345002",
+    "igual_en_rama": true
+   },
+   "nac10": {
+    "ruta": "territorios/nac10/config/nac10_2026.yaml",
+    "sha256": "ad69ee6ece1e6bbfd1681d5b860a38a81c85ff1871070a881af3e7a9963ed6be",
+    "igual_en_rama": true
+   },
+   "nac11": {
+    "ruta": "territorios/nac11/config/nac11_2026.yaml",
+    "sha256": "bdd6f72faa041f4e5f8f3d68d16d7d349e260df362d0ef8fae1fb3b0e3245317",
+    "igual_en_rama": true
+   },
+   "nac12": {
+    "ruta": "territorios/nac12/config/nac12_2026.yaml",
+    "sha256": "a9457497e84194defa0b144dff2094d14b7428d5b4416a6a484654241979d4aa",
+    "igual_en_rama": true
+   },
+   "nac13": {
+    "ruta": "territorios/nac13/config/nac13_2026.yaml",
+    "sha256": "a3a65ec10843905e0cf929f6d26e089ee1da2551393f6cfea048c7fd025d6902",
+    "igual_en_rama": true
+   },
+   "nac14": {
+    "ruta": "territorios/nac14/config/nac14_2026.yaml",
+    "sha256": "c2fa84304529a90042b24b7148386ee0c2c3d1bcd25b1082067594a99c208731",
+    "igual_en_rama": true
+   },
+   "nac15": {
+    "ruta": "territorios/nac15/config/nac15_2026.yaml",
+    "sha256": "72533c54416462eb383649aa4eb66f1b975b0c47fba8a737b8bfb777c32f3e12",
+    "igual_en_rama": true
+   },
+   "nac16": {
+    "ruta": "territorios/nac16/config/nac16_2026.yaml",
+    "sha256": "bbbb6e37ccb4e908fcb20944beae0942b44a1961d0a3316f2e468957d3ce50cb",
+    "igual_en_rama": true
+   },
+   "nac17": {
+    "ruta": "territorios/nac17/config/nac17_2026.yaml",
+    "sha256": "2e60bf435522f083c095e0a870345eb010b900ffe6ace30402df7e7aabba2221",
+    "igual_en_rama": true
+   },
+   "nac18": {
+    "ruta": "territorios/nac18/config/nac18_2026.yaml",
+    "sha256": "e25f05ebe25af865b50fafb75fd09c5a09ba73eafdb8336af04f5bdd75e199ea",
+    "igual_en_rama": true
+   },
+   "nac19": {
+    "ruta": "territorios/nac19/config/nac19_2026.yaml",
+    "sha256": "96d02dd63716ba2108c56f0052dba993e20525a8d4c6142702f53acd20cc2c45",
+    "igual_en_rama": true
+   },
+   "nac20": {
+    "ruta": "territorios/nac20/config/nac20_2026.yaml",
+    "sha256": "6a8a560d2e90b63d3cbb7b51d86d3b83c2f8e540a8d871d805e0f8788e72e808",
+    "igual_en_rama": true
+   },
+   "nac21": {
+    "ruta": "territorios/nac21/config/nac21_2026.yaml",
+    "sha256": "ba8489cd245de705c7bb9a805c08e468e07b369c846f47193daf1589cb73e535",
+    "igual_en_rama": true
+   },
+   "nac22": {
+    "ruta": "territorios/nac22/config/nac22_2026.yaml",
+    "sha256": "b3a88e8192b2aaf67e2b36afd20646f5216ef32539ea750505b0e5853764cabb",
+    "igual_en_rama": true
+   },
+   "nac23": {
+    "ruta": "territorios/nac23/config/nac23_2026.yaml",
+    "sha256": "9994f7abd4e0307492362f7f0b2ee5f84ecc2a8f974d41a296721f091cdba9c7",
+    "igual_en_rama": true
+   },
+   "nac24": {
+    "ruta": "territorios/nac24/config/nac24_2026.yaml",
+    "sha256": "36397a725f1371e9adea0aa794289ed8beb48b282edaaea2e50e74c88c6ce907",
+    "igual_en_rama": true
+   },
+   "nac25": {
+    "ruta": "territorios/nac25/config/nac25_2026.yaml",
+    "sha256": "88c9cedc24c69f339d89fb2c28f0cecf21f3bf85d18eab7dc7c85d913a359a48",
+    "igual_en_rama": true
+   },
+   "nac26": {
+    "ruta": "territorios/nac26/config/nac26_2026.yaml",
+    "sha256": "b72852e003dda0a7de0f0b32faa9cdf39c9c78936afdeebd13ed255c15c0340a",
+    "igual_en_rama": true
+   },
+   "nac27": {
+    "ruta": "territorios/nac27/config/nac27_2026.yaml",
+    "sha256": "691cb0c62169655af07d35a9518dbf7ba767262d3fac249e384ca3e40ceee92d",
+    "igual_en_rama": true
+   },
+   "nac28": {
+    "ruta": "territorios/nac28/config/nac28_2026.yaml",
+    "sha256": "8a6b329a1e8b75cbe81f350efc3afb8d9b94f249792d8c145485f87b53ad92aa",
+    "igual_en_rama": true
+   },
+   "nac29": {
+    "ruta": "territorios/nac29/config/nac29_2026.yaml",
+    "sha256": "376e03d0efd3744c0f70620298a222b8d2981d0f6aae4253b0a825198f8d27d5",
+    "igual_en_rama": true
+   },
+   "nac30": {
+    "ruta": "territorios/nac30/config/nac30_2026.yaml",
+    "sha256": "8435a8c7a2208abe30a8d1d9e285c353ed46ea0a8d224696a93e20c8b5a9f0d4",
+    "igual_en_rama": true
+   },
+   "nac31": {
+    "ruta": "territorios/nac31/config/nac31_2026.yaml",
+    "sha256": "a7bd379f24af7a6453e457df853b7cb9d82dea987b185b7e137b00a4a307d16a",
+    "igual_en_rama": true
+   },
+   "nac32": {
+    "ruta": "territorios/nac32/config/nac32_2026.yaml",
+    "sha256": "06070c3fece6c7f9134258938879debb3d9fafcaf31e42b2694897e924934f13",
+    "igual_en_rama": true
+   },
+   "nac33": {
+    "ruta": "territorios/nac33/config/nac33_2026.yaml",
+    "sha256": "12eb9d75b1fb4e0694efacca929926264c3087e2c2fc7231813e04065a5e7fa1",
+    "igual_en_rama": true
+   },
+   "nac34": {
+    "ruta": "territorios/nac34/config/nac34_2026.yaml",
+    "sha256": "006898ab2569bd0d9245cb6df79bac8ee7ee09bb61389531bc72b9b396333cd2",
+    "igual_en_rama": true
+   },
+   "nac35": {
+    "ruta": "territorios/nac35/config/nac35_2026.yaml",
+    "sha256": "038a62f034e3d76af2c69fbd66f99764f80e10ffae604743342fbde339627035",
+    "igual_en_rama": true
+   },
+   "nac36": {
+    "ruta": "territorios/nac36/config/nac36_2026.yaml",
+    "sha256": "43951f3cc89d35c8dc70d241fcff1663eb21cb2cc588c9679843b91ad780fcd5",
+    "igual_en_rama": true
+   },
+   "nac37": {
+    "ruta": "territorios/nac37/config/nac37_2026.yaml",
+    "sha256": "d550ae4978de788e57eb42cb6db2e22984bfe4a314a1080a14c692dcdfe3a85a",
+    "igual_en_rama": true
+   },
+   "nac38": {
+    "ruta": "territorios/nac38/config/nac38_2026.yaml",
+    "sha256": "1a3a5955246ac06d496dff0f471ff5353aed11326c222bb9ea4b472f64696f52",
+    "igual_en_rama": true
+   },
+   "nac39": {
+    "ruta": "territorios/nac39/config/nac39_2026.yaml",
+    "sha256": "8061607ba09ff9736c85fb3c3276813fd1efde0687faa210d4ab0ca978257f8d",
+    "igual_en_rama": true
+   },
+   "nac40": {
+    "ruta": "territorios/nac40/config/nac40_2026.yaml",
+    "sha256": "2d89b690607fb2207aeccbf218e2c2148a822b8c530e2722f5c13894287eea74",
+    "igual_en_rama": true
+   },
+   "nac41": {
+    "ruta": "territorios/nac41/config/nac41_2026.yaml",
+    "sha256": "ba6c447478a9be1543872bd64973a9bfe66ff5567955c2c7bf04ef1908fa4eb4",
+    "igual_en_rama": true
+   },
+   "nac42": {
+    "ruta": "territorios/nac42/config/nac42_2026.yaml",
+    "sha256": "150af448136259df8561a5454093298f2b010da928bc36ae1006befd6dd22f90",
+    "igual_en_rama": true
+   },
+   "nac43": {
+    "ruta": "territorios/nac43/config/nac43_2026.yaml",
+    "sha256": "db5050d990af4c3fc445bf1bf508d6e9a735735b4fe9b8f9eab5819c02a56246",
+    "igual_en_rama": true
+   },
+   "nac44": {
+    "ruta": "territorios/nac44/config/nac44_2026.yaml",
+    "sha256": "e50a5a01905ddd71c07b026698299f09d6a0fdf747c5498e5e00f5455dba1a1f",
+    "igual_en_rama": true
+   },
+   "nac45": {
+    "ruta": "territorios/nac45/config/nac45_2026.yaml",
+    "sha256": "1dac603cb0b4921718916d24f93393dc8e3c8200db0745cba499a80cb3a07a74",
+    "igual_en_rama": true
+   },
+   "nac46": {
+    "ruta": "territorios/nac46/config/nac46_2026.yaml",
+    "sha256": "e86afbd91fda3b2801728c2ebdd75653de3ff3ba458be6717860239d5c6cb5f5",
+    "igual_en_rama": true
+   },
+   "nac47": {
+    "ruta": "territorios/nac47/config/nac47_2026.yaml",
+    "sha256": "708717ecb5cb06171b7a311b850a9098685b5d83404569cd076568667de3a94d",
+    "igual_en_rama": true
+   },
+   "nac48": {
+    "ruta": "territorios/nac48/config/nac48_2026.yaml",
+    "sha256": "80e809bb2d5fc704119a93f1c5b04c657bfad20e4404e8a0183daae03275a949",
+    "igual_en_rama": true
+   },
+   "nac49": {
+    "ruta": "territorios/nac49/config/nac49_2026.yaml",
+    "sha256": "557776834f64ceb9fc01bb8f2bf3ac4bbb616512380483bfc43a19cd6a68b376",
+    "igual_en_rama": true
+   },
+   "nac50": {
+    "ruta": "territorios/nac50/config/nac50_2026.yaml",
+    "sha256": "0f98d2fc40586ae713350106d4a737ea8b1d90bbd82abd8fdd5659e347b42702",
+    "igual_en_rama": true
+   },
+   "nac51": {
+    "ruta": "territorios/nac51/config/nac51_2026.yaml",
+    "sha256": "9693512bf2aec22733199001b2710fc1e15c80ddd4ee9901ac68f4fa3ded985a",
+    "igual_en_rama": true
+   },
+   "nac52": {
+    "ruta": "territorios/nac52/config/nac52_2026.yaml",
+    "sha256": "73794befbb15823b6038d5e94eb384e46eb12070a4f5dff223fb07a334a4a2cb",
+    "igual_en_rama": true
+   }
+  }
+ },
+ "ejecucion": "montaje_c_m01_m05.sh <worktree> <salida> <territorio>: M01-M05 desde cero, contrato _2026, PYTHONHASHSEED=0; huella = sha256[:16] del GeoJSON descomprimido",
+ "huellas": {
+  "nac01": {
+   "main": {
+    "formacion": "d4ec30e0638ae4f1",
+    "optimizacion": "d326719f93b36049"
+   },
+   "rama": {
+    "formacion": "d4ec30e0638ae4f1",
+    "optimizacion": "d326719f93b36049"
+   },
+   "igual": true
+  },
+  "nac02": {
+   "main": {
+    "formacion": "fdbd175096b5ac2d",
+    "optimizacion": "5f83c010eba95e3c"
+   },
+   "rama": {
+    "formacion": "fdbd175096b5ac2d",
+    "optimizacion": "5f83c010eba95e3c"
+   },
+   "igual": true
+  },
+  "nac03": {
+   "main": {
+    "formacion": "7ba74dadb87faae8",
+    "optimizacion": "32e1a6e219640340"
+   },
+   "rama": {
+    "formacion": "7ba74dadb87faae8",
+    "optimizacion": "32e1a6e219640340"
+   },
+   "igual": true
+  },
+  "nac04": {
+   "main": {
+    "formacion": "7708f31cf99efc56",
+    "optimizacion": "5bd18f4f7bb8fe6e"
+   },
+   "rama": {
+    "formacion": "7708f31cf99efc56",
+    "optimizacion": "5bd18f4f7bb8fe6e"
+   },
+   "igual": true
+  },
+  "nac05": {
+   "main": {
+    "formacion": "c8dc817ce2d6f6b8",
+    "optimizacion": "afdd015d192e800b"
+   },
+   "rama": {
+    "formacion": "c8dc817ce2d6f6b8",
+    "optimizacion": "afdd015d192e800b"
+   },
+   "igual": true
+  },
+  "nac06": {
+   "main": {
+    "formacion": "439c448ae66fbd3e",
+    "optimizacion": "9932d0c72e8ee8bb"
+   },
+   "rama": {
+    "formacion": "439c448ae66fbd3e",
+    "optimizacion": "9932d0c72e8ee8bb"
+   },
+   "igual": true
+  },
+  "nac07": {
+   "main": {
+    "formacion": "21a533606abb736c",
+    "optimizacion": "f3b5ef30f15e6b79"
+   },
+   "rama": {
+    "formacion": "21a533606abb736c",
+    "optimizacion": "f3b5ef30f15e6b79"
+   },
+   "igual": true
+  },
+  "nac08": {
+   "main": {
+    "formacion": "b537cf219bed9efe",
+    "optimizacion": "51ade9195fb45c60"
+   },
+   "rama": {
+    "formacion": "b537cf219bed9efe",
+    "optimizacion": "51ade9195fb45c60"
+   },
+   "igual": true
+  },
+  "nac09": {
+   "main": {
+    "formacion": "2fad75c30608d1a2",
+    "optimizacion": "fca8792e32cdbc9a"
+   },
+   "rama": {
+    "formacion": "2fad75c30608d1a2",
+    "optimizacion": "fca8792e32cdbc9a"
+   },
+   "igual": true
+  },
+  "nac10": {
+   "main": {
+    "formacion": "f3d03bb439eff33d",
+    "optimizacion": "90bd0925e7e42f15"
+   },
+   "rama": {
+    "formacion": "f3d03bb439eff33d",
+    "optimizacion": "90bd0925e7e42f15"
+   },
+   "igual": true
+  },
+  "nac11": {
+   "main": {
+    "formacion": "64f88a81e2be1458",
+    "optimizacion": "6c03029178dfa637"
+   },
+   "rama": {
+    "formacion": "64f88a81e2be1458",
+    "optimizacion": "6c03029178dfa637"
+   },
+   "igual": true
+  },
+  "nac12": {
+   "main": {
+    "formacion": "fc92603431ee1996",
+    "optimizacion": "083c5deb3a6f3731"
+   },
+   "rama": {
+    "formacion": "fc92603431ee1996",
+    "optimizacion": "083c5deb3a6f3731"
+   },
+   "igual": true
+  },
+  "nac13": {
+   "main": {
+    "formacion": "9e03ced461b694c0",
+    "optimizacion": "46ee4e9c6331ef4b"
+   },
+   "rama": {
+    "formacion": "9e03ced461b694c0",
+    "optimizacion": "46ee4e9c6331ef4b"
+   },
+   "igual": true
+  },
+  "nac14": {
+   "main": {
+    "formacion": "3a4b77ddc60abe10",
+    "optimizacion": "647c6c140d485b24"
+   },
+   "rama": {
+    "formacion": "3a4b77ddc60abe10",
+    "optimizacion": "647c6c140d485b24"
+   },
+   "igual": true
+  },
+  "nac15": {
+   "main": {
+    "formacion": "a62002e24fcbfe39",
+    "optimizacion": "d3807f5d5def7dc6"
+   },
+   "rama": {
+    "formacion": "a62002e24fcbfe39",
+    "optimizacion": "d3807f5d5def7dc6"
+   },
+   "igual": true
+  },
+  "nac16": {
+   "main": {
+    "formacion": "0eeddf09f7ab4012",
+    "optimizacion": "21eb0a7c9375a5e6"
+   },
+   "rama": {
+    "formacion": "0eeddf09f7ab4012",
+    "optimizacion": "21eb0a7c9375a5e6"
+   },
+   "igual": true
+  },
+  "nac17": {
+   "main": {
+    "formacion": "cf9f1137a14e037e",
+    "optimizacion": "3d1a657f2d5608e5"
+   },
+   "rama": {
+    "formacion": "cf9f1137a14e037e",
+    "optimizacion": "3d1a657f2d5608e5"
+   },
+   "igual": true
+  },
+  "nac18": {
+   "main": {
+    "formacion": "be2e3deb380c3414",
+    "optimizacion": "5e8d8815d75e1af0"
+   },
+   "rama": {
+    "formacion": "be2e3deb380c3414",
+    "optimizacion": "5e8d8815d75e1af0"
+   },
+   "igual": true
+  },
+  "nac19": {
+   "main": {
+    "formacion": "4ebf5da8ee13d352",
+    "optimizacion": "de647718072edbfd"
+   },
+   "rama": {
+    "formacion": "4ebf5da8ee13d352",
+    "optimizacion": "de647718072edbfd"
+   },
+   "igual": true
+  },
+  "nac20": {
+   "main": {
+    "formacion": "5de51d7c212278fd",
+    "optimizacion": "0976474cd1b1b02d"
+   },
+   "rama": {
+    "formacion": "5de51d7c212278fd",
+    "optimizacion": "0976474cd1b1b02d"
+   },
+   "igual": true
+  },
+  "nac21": {
+   "main": {
+    "formacion": "c546f2be75cfa728",
+    "optimizacion": "08fb0c24f2a52d5a"
+   },
+   "rama": {
+    "formacion": "c546f2be75cfa728",
+    "optimizacion": "08fb0c24f2a52d5a"
+   },
+   "igual": true
+  },
+  "nac22": {
+   "main": {
+    "formacion": "d1cccede27de3f07",
+    "optimizacion": "75a52378b0736882"
+   },
+   "rama": {
+    "formacion": "d1cccede27de3f07",
+    "optimizacion": "75a52378b0736882"
+   },
+   "igual": true
+  },
+  "nac23": {
+   "main": {
+    "formacion": "7eecf05bcf603fb6",
+    "optimizacion": "0b6a3518f076e50c"
+   },
+   "rama": {
+    "formacion": "7eecf05bcf603fb6",
+    "optimizacion": "0b6a3518f076e50c"
+   },
+   "igual": true
+  },
+  "nac24": {
+   "main": {
+    "formacion": "f79bf889dafc401a",
+    "optimizacion": "044893b0e256b9fc"
+   },
+   "rama": {
+    "formacion": "f79bf889dafc401a",
+    "optimizacion": "044893b0e256b9fc"
+   },
+   "igual": true
+  },
+  "nac25": {
+   "main": {
+    "formacion": "54cb7e2d759e8180",
+    "optimizacion": "b35b8ea3d7ed373d"
+   },
+   "rama": {
+    "formacion": "54cb7e2d759e8180",
+    "optimizacion": "b35b8ea3d7ed373d"
+   },
+   "igual": true
+  },
+  "nac26": {
+   "main": {
+    "formacion": "fc6e2acadcea3956",
+    "optimizacion": "04b9f5bfa589c3ad"
+   },
+   "rama": {
+    "formacion": "fc6e2acadcea3956",
+    "optimizacion": "04b9f5bfa589c3ad"
+   },
+   "igual": true
+  },
+  "nac27": {
+   "main": {
+    "formacion": "10ab8734b36d7050",
+    "optimizacion": "980cf8ba2cbd07a7"
+   },
+   "rama": {
+    "formacion": "10ab8734b36d7050",
+    "optimizacion": "980cf8ba2cbd07a7"
+   },
+   "igual": true
+  },
+  "nac28": {
+   "main": {
+    "formacion": null,
+    "optimizacion": null
+   },
+   "rama": {
+    "formacion": "dccd127001796255",
+    "optimizacion": "75c6bb1a4e42ee67"
+   },
+   "igual": false
+  },
+  "nac29": {
+   "main": {
+    "formacion": "3901ddee31dc24a3",
+    "optimizacion": "a73be272806e684a"
+   },
+   "rama": {
+    "formacion": "a2c4ef764521d497",
+    "optimizacion": "2b49aae6070d9c05"
+   },
+   "igual": false
+  },
+  "nac30": {
+   "main": {
+    "formacion": "bad0e7cc43a98296",
+    "optimizacion": "0f7cae1992fcdca9"
+   },
+   "rama": {
+    "formacion": "bad0e7cc43a98296",
+    "optimizacion": "0f7cae1992fcdca9"
+   },
+   "igual": true
+  },
+  "nac31": {
+   "main": {
+    "formacion": "8dd301389984b7ed",
+    "optimizacion": "7f7207cb3c4d8d41"
+   },
+   "rama": {
+    "formacion": "8dd301389984b7ed",
+    "optimizacion": "7f7207cb3c4d8d41"
+   },
+   "igual": true
+  },
+  "nac32": {
+   "main": {
+    "formacion": "e3990da734e0b15b",
+    "optimizacion": "24fafdb0b377537e"
+   },
+   "rama": {
+    "formacion": "e3990da734e0b15b",
+    "optimizacion": "24fafdb0b377537e"
+   },
+   "igual": true
+  },
+  "nac33": {
+   "main": {
+    "formacion": "668b94e7052715fa",
+    "optimizacion": "06efc91b28d57b46"
+   },
+   "rama": {
+    "formacion": "668b94e7052715fa",
+    "optimizacion": "06efc91b28d57b46"
+   },
+   "igual": true
+  },
+  "nac34": {
+   "main": {
+    "formacion": "f890cf72d8eeb123",
+    "optimizacion": "e92b527fbcfabffb"
+   },
+   "rama": {
+    "formacion": "f890cf72d8eeb123",
+    "optimizacion": "e92b527fbcfabffb"
+   },
+   "igual": true
+  },
+  "nac35": {
+   "main": {
+    "formacion": "7c7b91d8b5d2192c",
+    "optimizacion": "a99c34b40a9bb065"
+   },
+   "rama": {
+    "formacion": "7c7b91d8b5d2192c",
+    "optimizacion": "a99c34b40a9bb065"
+   },
+   "igual": true
+  },
+  "nac36": {
+   "main": {
+    "formacion": "bffedd2bcb96aace",
+    "optimizacion": "458d3a93b8074fad"
+   },
+   "rama": {
+    "formacion": "bffedd2bcb96aace",
+    "optimizacion": "458d3a93b8074fad"
+   },
+   "igual": true
+  },
+  "nac37": {
+   "main": {
+    "formacion": "e7f9de0bfe6c4ead",
+    "optimizacion": "62b55ec166dbcf71"
+   },
+   "rama": {
+    "formacion": "e7f9de0bfe6c4ead",
+    "optimizacion": "62b55ec166dbcf71"
+   },
+   "igual": true
+  },
+  "nac38": {
+   "main": {
+    "formacion": "5758798f44dc881c",
+    "optimizacion": "78ae453f48d17395"
+   },
+   "rama": {
+    "formacion": "5758798f44dc881c",
+    "optimizacion": "78ae453f48d17395"
+   },
+   "igual": true
+  },
+  "nac39": {
+   "main": {
+    "formacion": "3f35984191041f7e",
+    "optimizacion": "654010c24c0db85c"
+   },
+   "rama": {
+    "formacion": "3f35984191041f7e",
+    "optimizacion": "654010c24c0db85c"
+   },
+   "igual": true
+  },
+  "nac40": {
+   "main": {
+    "formacion": "b225f4f1cd846280",
+    "optimizacion": "4aa2afa2db613486"
+   },
+   "rama": {
+    "formacion": "b225f4f1cd846280",
+    "optimizacion": "4aa2afa2db613486"
+   },
+   "igual": true
+  },
+  "nac41": {
+   "main": {
+    "formacion": "57838c56bb85ad98",
+    "optimizacion": "e4e2ed61c3e0bb10"
+   },
+   "rama": {
+    "formacion": "57838c56bb85ad98",
+    "optimizacion": "e4e2ed61c3e0bb10"
+   },
+   "igual": true
+  },
+  "nac42": {
+   "main": {
+    "formacion": "dd92e874d0a24251",
+    "optimizacion": "7956d3231268a527"
+   },
+   "rama": {
+    "formacion": "dd92e874d0a24251",
+    "optimizacion": "7956d3231268a527"
+   },
+   "igual": true
+  },
+  "nac43": {
+   "main": {
+    "formacion": "c839678c15cd2549",
+    "optimizacion": "37aa7426fd007935"
+   },
+   "rama": {
+    "formacion": "c839678c15cd2549",
+    "optimizacion": "37aa7426fd007935"
+   },
+   "igual": true
+  },
+  "nac44": {
+   "main": {
+    "formacion": "15581f3aec00b371",
+    "optimizacion": "fc3d92424b32ff11"
+   },
+   "rama": {
+    "formacion": "15581f3aec00b371",
+    "optimizacion": "fc3d92424b32ff11"
+   },
+   "igual": true
+  },
+  "nac45": {
+   "main": {
+    "formacion": "cb74220234b82e1d",
+    "optimizacion": "7f1c105a13520fbd"
+   },
+   "rama": {
+    "formacion": "cb74220234b82e1d",
+    "optimizacion": "7f1c105a13520fbd"
+   },
+   "igual": true
+  },
+  "nac46": {
+   "main": {
+    "formacion": "7f42e8f22272578a",
+    "optimizacion": "628a5aa58e84f9a4"
+   },
+   "rama": {
+    "formacion": "7f42e8f22272578a",
+    "optimizacion": "628a5aa58e84f9a4"
+   },
+   "igual": true
+  },
+  "nac47": {
+   "main": {
+    "formacion": "21deb7cf0c6998de",
+    "optimizacion": "5b41a0ea661cfa9c"
+   },
+   "rama": {
+    "formacion": "21deb7cf0c6998de",
+    "optimizacion": "5b41a0ea661cfa9c"
+   },
+   "igual": true
+  },
+  "nac48": {
+   "main": {
+    "formacion": "4f5cb7859b4d5ccd",
+    "optimizacion": "52a3afc62533a4d2"
+   },
+   "rama": {
+    "formacion": "4f5cb7859b4d5ccd",
+    "optimizacion": "52a3afc62533a4d2"
+   },
+   "igual": true
+  },
+  "nac49": {
+   "main": {
+    "formacion": "d147f4b8551fd3d2",
+    "optimizacion": "657c74c12bf51936"
+   },
+   "rama": {
+    "formacion": "d147f4b8551fd3d2",
+    "optimizacion": "657c74c12bf51936"
+   },
+   "igual": true
+  },
+  "nac50": {
+   "main": {
+    "formacion": "f5abcb7c5ad2a8d6",
+    "optimizacion": "968b5a1b332778fc"
+   },
+   "rama": {
+    "formacion": "f5abcb7c5ad2a8d6",
+    "optimizacion": "968b5a1b332778fc"
+   },
+   "igual": true
+  },
+  "nac51": {
+   "main": {
+    "formacion": "50f13e99d17e5f7a",
+    "optimizacion": "721eca004a93555f"
+   },
+   "rama": {
+    "formacion": "50f13e99d17e5f7a",
+    "optimizacion": "721eca004a93555f"
+   },
+   "igual": true
+  },
+  "nac52": {
+   "main": {
+    "formacion": "e89fa3f15f49d141",
+    "optimizacion": "8e8c7981a11ed061"
+   },
+   "rama": {
+    "formacion": "e89fa3f15f49d141",
+    "optimizacion": "8e8c7981a11ed061"
+   },
+   "igual": true
+  }
+ }
+}
