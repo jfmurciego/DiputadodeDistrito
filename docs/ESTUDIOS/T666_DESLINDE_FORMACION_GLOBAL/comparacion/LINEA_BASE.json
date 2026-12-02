@@ -862,7 +862,7 @@
   }
  },
  "entorno": {
-  "nota": "T-666 no registró las versiones de su entorno: GEOS, shapely y numpy desconocidos (T-666b, 02-12)."
+  "nota": "T-666 no guardó las versiones de su entorno. Las versiones de la medición reproducible (Python, GEOS, shapely, numpy, pandas, geopandas, pyogrio, GDAL y OR-Tools) están en medicion_t666b.entorno; con ellas main reproduce estas huellas en 50 de 52 provincias (nac06 y nac36 difieren por el entorno geométrico)."
  },
  "medicion_t666b": {
   "tarea": "T-666b (PR-1)",
