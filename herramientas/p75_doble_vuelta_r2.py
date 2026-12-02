@@ -3,9 +3,10 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.2 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.1_20261202.py
-CAMBIOS: 1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
+VERSIÓN: 1.4.3 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.2_20261202.py
+CAMBIOS: 1.4.3 (T-692): una comunidad (o territorio) sin filas de bloques de su elección es `SIN_BLOQUES`: apartada con motivo, como CUADRE_NO_OK, y las demás siguen (antes ValueError → `ERROR`, fallo que rompía la P75: aut18 y aut19, run 46954291671).
+  1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
   1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
   1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
   cuadre, votos de otro mapa, sin votos, distritos que no casan, cobertura baja, sin CSV M07; con `motivo` siempre; nunca se sube ni se publica), `no_aplica` o
@@ -88,8 +89,9 @@ COMPOSICION_RUNS = Path("datos/composicion/MANIFEST_RUNS.json")
 CALENDARIO = Path("configuracion/calendario_autonomicas.csv")
 NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)"}
 APARTADAS = {"SIN_VOTOS_AUTONOMICOS", "VOTOS_DE_OTRO_MAPA", "CUADRE_NO_OK", "DISTRITOS_NO_CASAN", "COBERTURA_BAJA", "SIN_ELECCION_VIGENTE",
-             "SIN_CSV_M07", "VARIOS_CSV_M07", "DATOS_ILEGIBLES"}  # T-682: el dato de ese territorio no vale; el resto sigue
+             "SIN_CSV_M07", "VARIOS_CSV_M07", "DATOS_ILEGIBLES", "SIN_BLOQUES"}  # T-682: el dato de ese territorio no vale; el resto sigue
 MOTIVO_APARTADA = {"SIN_CSV_M07": "el paquete M08 no trae el CSV de votos M07", "VARIOS_CSV_M07": "el paquete M08 trae varios CSV de votos M07",
+                   "SIN_BLOQUES": "la tabla de bloques no trae filas de la elección de este territorio",
                    "COBERTURA_BAJA": "demasiados votos sin casar con el alias (elección distinta de la pedida o alias incompleto)"}
 UMBRAL_SIN_CASAR = 5.0  # % de votos sin casar a partir del cual se avisa de elección o alias incorrectos
 _FECHA_ZIP = (2020, 1, 1, 0, 0, 0)
@@ -442,6 +444,9 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         c = _cobertura_aut("votos_autonomica.csv", bl.name, ele, al.name, aut)
         Path("cobertura.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         dv.generar("votos_autonomica.csv", bl.name, ele, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name, aut)
+    except dv.SinFilasBloques as exc:  # T-692: sin filas de bloques de la elección: apartada con motivo, no fallo
+        fila.update(estado="SIN_BLOQUES", motivo=str(exc)[:200])
+        return fila
     except Exception as exc:  # noqa: BLE001 - una causa por territorio, el resto sigue
         fila["estado"] = f"ERROR: {type(exc).__name__}: {str(exc)[:200]}"
         return fila
@@ -506,6 +511,9 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
         c = cob.cobertura("m07_resultados_partido.csv", bl.name, eleccion, al.name)
         Path("cobertura.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         dv.generar("m07_resultados_partido.csv", bl.name, eleccion, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name)
+    except dv.SinFilasBloques as exc:  # T-692: sin filas de bloques de la elección: apartada con motivo, no fallo
+        fila.update(estado="SIN_BLOQUES", motivo=str(exc)[:200])
+        return fila
     except Exception as exc:  # noqa: BLE001 - una causa por territorio, el resto sigue
         fila["estado"] = f"ERROR: {type(exc).__name__}: {str(exc)[:200]}"
         return fila

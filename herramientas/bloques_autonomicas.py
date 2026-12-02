@@ -3,8 +3,9 @@
 """Tabla APROBADA de bloques y alias de la doble vuelta para las elecciones autonómicas vigentes (T-421, D-167, D-168, D-170).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-11-25 · ESTADO: candidato
-CAMBIOS: 1.4.0 (T-460, propietario 25-11): PAT = «Derecha nacional» (antes «Patriotas»); lee la tabla nacional configuracion/bloques_partidos_2026-11-25.csv y escribe configuracion/bloques_partidos_autonomicas_2026-11-25.csv; ningún partido cambia de bloque.
+VERSIÓN: 1.5.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.5.0 (T-692): aut18 (Ceuta) y aut19 (Melilla) entran en VIGENTES con sus votos oficiales de 2023-05 (T-676, datos/resultados/doble_vuelta_autonomicas/<aut>/202305/); sus candidaturas llevan bloque por las mismas reglas (siglas ya aprobadas conservan el suyo; PODEMOS → Izquierdas como familia Podemos–Sumar; CS sin bloque como Cs; locales sin bloque). La P75 no los encontraba («Sin filas de la elección 2023-05»).
+  1.4.0 (T-460, propietario 25-11): PAT = «Derecha nacional» (antes «Patriotas»); lee la tabla nacional configuracion/bloques_partidos_2026-11-25.csv y escribe configuracion/bloques_partidos_autonomicas_2026-11-25.csv; ningún partido cambia de bloque.
   1.3.0 (T-449, D-183, propietario 24-11): aut08 (Castilla-La Mancha) entra con sus votos por distrito de
   datos/resultados/doble_vuelta_autonomicas/aut08/202305/aut08_partidos.csv (copia archivada del fichero oficial, fuente no oficial);
   «UNIDAS PODEMOS CLM» entra en el criterio ya aprobado de coaliciones con Podemos/IU/Sumar (CPS, como «UNIDAS SÍ PODEMOS»).
@@ -12,7 +13,7 @@ CAMBIOS: 1.2.0 (T-426): aut03 (Asturias) y aut14 (Murcia) entran con sus votos p
 CAMBIOS: 1.1.0 (T-421, lista cerrada del propietario 19-11): ALIANÇA.CAT, UXGC, ANDALUCISTAS y ALHORA → Nacionalistas; SALF → Patriotas; DVC → Izquierdas; el resto de menores, sin bloque; la tabla pasa a configuracion/bloques_partidos_autonomicas_2026-11-19.csv (aprobada, sin PROPUESTA).
 CAMBIOS: 1.0.1 (T-421, Planificador y revisor): CONTIGO-ZUREKIN, DO y 100x100 → Nacionalistas (propietario, 19-11); JUNTS+ → Nacionalistas (no es el JXC de D-170); la tabla va por partido tras el alias (como en el nacional) y el alias lleva una fila por sigla; una regla sin socio aprobado conserva la sigla como id.
 CAMBIOS: 1.0.0 (T-421): fichero nuevo.
-ANTERIOR: legacy/herramientas/bloques_autonomicas_v1.3.0_20261124.py
+ANTERIOR: legacy/herramientas/bloques_autonomicas_v1.4.0_20261125.py
 MOTIVO: la segunda tanda de la V4 (D-179) lleva los territorios `aut`; sus partidos deben tener bloque con las mismas reglas que las generales.
 QUÉ HACE: lee los votos por partido de la elección vigente de cada comunidad (datos/resultados/historico/autonomicas/<c>/<AAAAMM>/<c>_partidos.csv,
   sha256 en la tabla) y escribe configuracion/bloques_partidos_autonomicas_2026-11-25.csv y configuracion/alias_partidos_autonomicas.csv.
@@ -41,7 +42,7 @@ SAL_ALIAS = "configuracion/alias_partidos_autonomicas.csv"
 HIST = "datos/resultados/historico/autonomicas"
 
 # territorio → (carpeta de resultados, elección AAAAMM[, ruta propia del CSV]). Extremadura (aut11, D-183) no tiene votos por partido de su
-# elección vigente en el repositorio; Ceuta y Melilla (aut18, aut19) no tienen autonómicas.
+# elección vigente en el repositorio; Ceuta y Melilla (aut18, aut19, T-692) votan su Asamblea con las locales de 2023-05.
 DV = "datos/resultados/doble_vuelta_autonomicas/{0}/{1}/{0}_partidos.csv"  # T-426/T-427: votos por distrito (distrito, partido, votos)
 VIGENTES = {
     "aut01": ("andalucia", "202605"), "aut03": ("asturias", "202305", DV.format("aut03", "202305")),
@@ -50,6 +51,7 @@ VIGENTES = {
     "aut09": ("cataluna", "202405"), "aut10": ("comunidad_valenciana", "202305"), "aut12": ("galicia", "202402"),
     "aut13": ("madrid", "202305"), "aut15": ("comunidad_foral_de_navarra", "202305"), "aut16": ("pais_vasco", "202404"),
     "aut17": ("la_rioja", "202305"), "aut08": ("castilla_la_mancha", "202305", DV.format("aut08", "202305")),
+    "aut18": ("ceuta", "202305", DV.format("aut18", "202305")), "aut19": ("melilla", "202305", DV.format("aut19", "202305")),
 }
 IZQ, NAC, PAT = "Izquierdas", "Nacionalistas", "Derecha nacional"
 # sigla de la fuente → (partido aprobado al que se suma o None, bloque, motivo). Variantes federadas y coaliciones; criterio: mismo partido, mismo bloque (D-168).
@@ -72,7 +74,8 @@ REGLAS = {
     "PODEMOS ASTURIES": (None, IZQ, "variante regional de Podemos (Podemos–Sumar) → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)"),
     "V-Q": ("EQUO", IZQ, "Verdes-Equo = EQUO → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)"),
     "MR-VE": (None, IZQ, "Más Región (rama de Más País) con Verdes Equo → Izquierdas (Planificador, D-168/D-182: marca de partido ya aprobado)"), "EB-AZ": (None, IZQ, "Ezker Batua-Berdeak (IU) con Alianza Verde → Izquierdas (IU, D-168)"),
-    "PAR-ES.C.": (None, "", "sin bloque (D-168: PAR)"), "Cs": (None, "", "sin bloque (D-168: Cs)"), "PACMA": (None, "", "sin bloque (D-168: PACMA)"),
+    "PODEMOS": (None, IZQ, "Podemos, sigla de la familia Podemos–Sumar de la tabla aprobada → Izquierdas (D-168/D-182; T-692)"),
+    "PAR-ES.C.": (None, "", "sin bloque (D-168: PAR)"), "Cs": (None, "", "sin bloque (D-168: Cs)"), "CS": (None, "", "sin bloque (D-168: Cs)"), "PACMA": (None, "", "sin bloque (D-168: PACMA)"),
     "CONTIGO-ZUREKIN": (None, NAC, "decisión del propietario (19-11, vía Planificador): nacionalistas antes que izquierdistas → Nacionalistas"),
     "DO": (None, NAC, "decisión del propietario (19-11, vía Planificador): → Nacionalistas"), "100x100": (None, NAC, "decisión del propietario (19-11, vía Planificador): → Nacionalistas"),
     "JUNTS+": (None, NAC, "Junts = CiU–Junts de la tabla aprobada → Nacionalistas (no es el JXC de 2016 de D-170)"), "SALF": (None, PAT, PROP + "→ Derecha nacional"),

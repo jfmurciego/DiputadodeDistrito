@@ -245,7 +245,7 @@ aut08,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-
 aut08,2023-05,PP,PP,Derecha nacional,misma sigla «PP» en la tabla aprobada (D-168/D-170),365705,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,VOX,VOX,Derecha nacional,misma sigla «VOX» en la tabla aprobada (D-168/D-170),139278,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,UNIDAS PODEMOS CLM,UNIDAS PODEMOS CLM,Izquierdas,"coalición con Podemos/IU/Sumar → Izquierdas (criterio Podemos–Sumar e IU, D-168)",44914,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
-aut08,2023-05,CS,CS,,sin bloque (propietario 19-11: resto de menores sin bloque),10814,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut08,2023-05,CS,CS,,sin bloque (D-168: Cs),10814,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,PACMA,PACMA,,sin bloque (D-168: PACMA),10645,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,PAIS CON GESTORES,PAIS CON GESTORES,,sin bloque (propietario 19-11: resto de menores sin bloque),2134,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,+CU-EV,+CU-EV,,sin bloque (propietario 19-11: resto de menores sin bloque),1963,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
@@ -255,3 +255,19 @@ aut08,2023-05,PCPE,P.C.P.E.,Izquierdas,misma sigla «PCPE» en la tabla aprobada
 aut08,2023-05,AQUI AHORA,AQUI AHORA,,sin bloque (propietario 19-11: resto de menores sin bloque),719,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,TÚPATRIA,TÚPATRIA,,sin bloque (propietario 19-11: resto de menores sin bloque),585,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
 aut08,2023-05,FE de las JONS,FE DE LAS JONS,Derecha nacional,grafía de FE de las JONS → Derecha nacional (D-168),296,93cf5fc514e5240ba4172696f0f55192997781ef9f780a902e2fa64932633923
+aut18,2023-05,PP,PP,Derecha nacional,misma sigla «PP» en la tabla aprobada (D-168/D-170),11738,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),7158,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,VOX,VOX,Derecha nacional,misma sigla «VOX» en la tabla aprobada (D-168/D-170),7047,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,MDYC,MDYC,,sin bloque (propietario 19-11: resto de menores sin bloque),3839,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,CEUTA YA!,CEUTA YA!,,sin bloque (propietario 19-11: resto de menores sin bloque),3428,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,CS,CS,,sin bloque (D-168: Cs),236,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,PODEMOS,PODEMOS,Izquierdas,"Podemos, sigla de la familia Podemos–Sumar de la tabla aprobada → Izquierdas (D-168/D-182; T-692)",186,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut18,2023-05,LB,LB,,sin bloque en la tabla aprobada («LB»),121,e7d6604b1a78483367d61c44711efce6a9a0bfc3cc5d5f58f78ea60bac9872f5
+aut19,2023-05,PP,PP,Derecha nacional,misma sigla «PP» en la tabla aprobada (D-168/D-170),15565,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,CPM,CPM,,sin bloque (propietario 19-11: resto de menores sin bloque),5557,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,PSOE,PSOE,Izquierdas,misma sigla «PSOE» en la tabla aprobada (D-168/D-170),3150,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,VOX,VOX,Derecha nacional,misma sigla «VOX» en la tabla aprobada (D-168/D-170),2937,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,SML,SML,,sin bloque (propietario 19-11: resto de menores sin bloque),1508,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,PODEMOS,PODEMOS,Izquierdas,"Podemos, sigla de la familia Podemos–Sumar de la tabla aprobada → Izquierdas (D-168/D-182; T-692)",285,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,ADEME,ADEME,,sin bloque (propietario 19-11: resto de menores sin bloque),74,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
+aut19,2023-05,CREAME,CREAME,,sin bloque (propietario 19-11: resto de menores sin bloque),72,955c438cd915b390606391f348420c47d8002bb382f06b46d99391dd17798f54
