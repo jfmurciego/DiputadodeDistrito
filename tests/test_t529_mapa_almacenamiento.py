@@ -2,9 +2,11 @@
 """T-529: el mapa de almacenamiento declara dónde vive cada clase de dato y el repositorio no escribe nada fuera de él.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.0.0_20261129.py
+CAMBIOS: 1.1.0 (T-598b): los dos sentidos: además de «lo que se sube está en el mapa», «lo que lista el mapa se sube»
+  (un prefijo de `artefactos` sin ningún `upload-artifact` que empiece por él falla), con su control negativo.
+  1.0.0: fichero nuevo.
 MOTIVO: hallazgo E-6 de T-509. Falla si un `upload-artifact`, un prefijo de R2 escrito por el código o una clave de los
 índices y contratos no está en `orchestracion/mapa_almacenamiento.yaml`. Lista, sin fallar todavía, las clases
 irrepetibles con menos de dos copias (el fallo duro y la poda condicionada entran al cerrar T-528). No lee el bucket.
@@ -58,6 +60,10 @@ def nombres_upload_artifact() -> dict[str, str]:
                     nombre = str((paso.get("with") or {}).get("name", "")).strip()
                     salida[re.split(r"\$\{\{", nombre)[0]] = f.name
     return salida
+
+
+def prefijos_sin_upload(mapa: dict, subidos: dict[str, str]) -> list[str]:
+    return sorted({p for p in _prefijos_artefactos(mapa) if not any(n.startswith(p) for n in subidos)})
 
 
 def literales_r2_del_codigo() -> dict[str, str]:
@@ -124,6 +130,16 @@ class MapaAlmacenamiento(unittest.TestCase):
         prefijos = _prefijos_artefactos(self.mapa)
         sin = {n: w for n, w in nombres_upload_artifact().items() if not any(n.startswith(p) for p in prefijos)}
         self.assertEqual(sin, {}, f"upload-artifact sin clase en {MAPA.name}: {sin}")
+
+    def test_cada_prefijo_del_mapa_se_sube(self):
+        """El otro sentido (T-598b): un prefijo de `artefactos` que ningún workflow sube es un sitio que ya no existe."""
+        self.assertEqual(prefijos_sin_upload(self.mapa, nombres_upload_artifact()), [],
+                         f"prefijos de `artefactos` en {MAPA.name} que ningún upload-artifact sube")
+
+    def test_el_detector_ve_un_prefijo_muerto(self):
+        mapa = cargar()
+        mapa["clases"][0].setdefault("artefactos", []).append("ci-unittest-")
+        self.assertEqual(prefijos_sin_upload(mapa, nombres_upload_artifact()), ["ci-unittest-"])
 
     def test_cada_prefijo_r2_del_codigo_tiene_clase(self):
         sin = {p: f for p, f in literales_r2_del_codigo().items() if not _cubre_r2(self.mapa, p)}
