@@ -1388,6 +1388,7 @@ territories:
         source_commit: f45589d98baff92cb7ceb54df900a8c36f6664a0
       evidence:
         territorial_product: territorios/nac18/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac18/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac19
   name: Congreso Guadalajara
