@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.833
+Versión: 1.0.834
 Fecha: 2026-12-02
-Alcance: T-682 — La P75 aparta la comunidad que no cuadra y publica las demás
+Alcance: T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t682-p75-aparta-comunidades.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e40cdb94da3383dbfc5f6917db0f04f10e6530d8
+Cambios/motivo: entrada docs/registro/2026-12-02_t666-deslinde-formacion-global.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ed87a09c3c3300638d8c35f8bb26b49bbeb24835
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:e40cdb94da3383dbfc5f6917db0f04f10e6530d8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)
 - 1.0.833 · [2026-12-02 — T-682 — La P75 aparta la comunidad que no cuadra y publica las demás](registro/2026-12-02_t682-p75-aparta-comunidades.md)
 - 1.0.832 · [2026-12-02 — T-683 (ii) — Guion del Mac 1.0.1: cinco menores de la revisión de #1237](registro/2026-12-02_t683d-guion-menores.md)
 - 1.0.831 · [2026-12-02 — T-678b — acotar la exclusión de pasos R2 en el test de T-598a](registro/2026-12-02_claude-t678b-acotar-filtro-t598a.md)
