@@ -1,14 +1,19 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# CAMBIOS 1.6.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+# VERSIÓN: 1.7.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# CAMBIOS 1.7.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). `conservar` copia en R2 (arc-p/m06/) lo que P20
 #   ya escribió en R2, sin leer Actions; «Cerrar P20» lee el M06 de R2; el par verifica en R2.
-# ANTERIOR (1.5.0): legacy/workflows/p00-cadena_v1.5.0_20261202.yml
-# ANTERIOR (1.4.0): legacy/workflows/p00-cadena_v1.4.0_20261201.yml
+# ANTERIOR (1.6.0): legacy/workflows/p00-cadena_v1.6.0_20261202.yml
+# CAMBIOS 1.6.0: T-684 (D-273): con `acreditar` del plan en true, el job `p20` recibe `generation_preflight_artifact_name`
+#   = `ddd-generation-preflight-<territory_id>-<run>`, la evidencia M03U que sube el job `acreditar` (P24 «Publicar evidencia
+#   pre-M04 inmutable»); sin ella la puerta de P20 volvía a leer la evidencia PENDING del catálogo. Sin acreditar, vacío.
+# MOTIVO 1.6.0: run 46907855327 (nac08): GENERATION_CONTRACT_BLOCK tras una P10 previa (evidencia PENDING en el catálogo).
+# ANTERIOR (1.5.0): legacy/workflows/p00-cadena_v1.5.0_20261201.yml
+# ANTERIOR de la 1.5.0: legacy/workflows/p00-cadena_v1.4.0_20261201.yml
 # CAMBIOS 1.5.0: T-628 (decisión 5 del Planificador; T-573 y lección T-67, archivar en origen): job nuevo `conservar`
 #   («Conservar copia durable del producto territorial»), el mismo que `conservar_producto_territorial` de la 00 antigua:
 #   tras P20 y la puerta 02 con decisión VALIDADO, en el entorno `publicacion`, `almacen_m06_r2.py conservar` guarda en R2
@@ -527,6 +532,8 @@ jobs:
       source_package_run_id: ${{ github.run_id }}
       source_package_artifact_name: ${{ needs.puerta_01.outputs.artifact_name }}
       source_package_artifact_sha256: ${{ needs.puerta_01.outputs.artifact_digest }}
+      # T-684: la evidencia M03U del job `acreditar` (mismo run); sin acreditar, la puerta lee el catálogo.
+      generation_preflight_artifact_name: ${{ needs.plan.outputs.acreditar == 'true' && format('ddd-generation-preflight-{0}-{1}', needs.plan.outputs.territory_id, github.run_id) || '' }}
       source_ref: ${{ github.sha }}
       persist_state: true  # T-379 3b: el registro corre en ensayo (campana_registro.py) y lo re-aplica el cierre
       require_generation_gate: true

@@ -1,0 +1,44 @@
+{
+ "bytes": 8503878,
+ "documento_formatos": {
+  "bytes": 284672,
+  "dice": "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes",
+  "nombre": "FICHEROS.doc",
+  "sha256": "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5"
+ },
+ "eleccion": "Asambleas de Ceuta y Melilla 2023-05-28",
+ "formato": "ficheros de posiciones fijas de Infoelectoral (latin-1), filas tal cual de las comunidades 18 y 19",
+ "obtenida": "2026-12-02",
+ "organismo": "Ministerio del Interior (Infoelectoral)",
+ "proceso": "04 Municipales 2023-05 (fichero por mesa)",
+ "recortes": {
+  "03042305_18_19.DAT": {
+   "filas": 12,
+   "sha256": "0ed5267b31bd33de32beeddf97179231367fba3632f8d4d337c150b43c55e18e"
+  },
+  "07042305_18_19.DAT": {
+   "filas": 4,
+   "sha256": "3a30787e0dd4e97c96835f84adcd1eea277eacb0ac1f8b03836ab342d8129b08"
+  },
+  "08042305_18_19.DAT": {
+   "filas": 32,
+   "sha256": "afb70cb77b895d4a552776c43bb6d8533c13ef98e63512f90ccf1bc6dd28b8c7"
+  },
+  "09042305_18_19.DAT": {
+   "filas": 183,
+   "sha256": "ad9c9b51151edacde82f7a703fda0037efe6d24ff3960fe843e1c5efdb8554d4"
+  },
+  "10042305_18_19.DAT": {
+   "filas": 1464,
+   "sha256": "e0d4f4310aac746c51762cc7233a5b6607b6d2777c04b2bda9cf92e3736a94d8"
+  }
+ },
+ "release": {
+  "asset": "04202305_MESA.zip",
+  "asset_id": 822311342,
+  "repositorio": "jfmurciego/DiputadodeDistrito",
+  "tag": "fuente-infoelectoral-municipales-202305"
+ },
+ "schema": "ddd.fuente-recortada/1.0",
+ "sha256": "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
+}

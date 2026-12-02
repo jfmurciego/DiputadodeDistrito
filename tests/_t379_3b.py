@@ -56,8 +56,9 @@ def deshacer(nombre, doc):
     from tests import _t629  # T-629 (P20 1.0.5), posterior a T-625: se deshace antes
     from tests import _t632  # T-632 (P20 1.0.6), posterior a T-629: se deshace antes
     from tests import _t634  # T-634 (P20 1.0.7), posterior a T-632: se deshace antes
-    from tests import _t598b  # T-598b (P10, P20, P30 1.1.0; P00 cadena 1.6.0), la más reciente: se deshace la primera
-    d = copy.deepcopy(_t573.deshacer(nombre, _t612.deshacer(nombre, _t625.deshacer(nombre, _t629.deshacer(nombre, _t632.deshacer(nombre, _t634.deshacer(nombre, _t598b.deshacer(nombre, doc))))))))
+    from tests import _t684  # T-684 (P20 1.0.8), posterior a T-634: se deshace antes
+    from tests import _t598b  # T-598b (P10, P20, P30 1.1.0; P00 cadena 1.7.0), la más reciente: se deshace la primera
+    d = copy.deepcopy(_t573.deshacer(nombre, _t612.deshacer(nombre, _t625.deshacer(nombre, _t629.deshacer(nombre, _t632.deshacer(nombre, _t634.deshacer(nombre, _t684.deshacer(nombre, _t598b.deshacer(nombre, doc)))))))))
     if nombre.startswith("p40"):  # G4: `preparar` pide `produccion` también desde P00 Campaña nueva
         job = d["jobs"]["preparar"]
         job["environment"] = sin_p00_en_p40(job["environment"])

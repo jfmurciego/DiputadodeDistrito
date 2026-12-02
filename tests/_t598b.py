@@ -1,4 +1,4 @@
-"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.6.0, puerta 1.6.0, P40 1.12.0): deshace los pasos de R2 para
+"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.7.0, puerta 1.6.0, P40 1.12.0): deshace los pasos de R2 para
 comparar con las copias congeladas.
 
 Cada paso que toca T-598b (lleva `producto_r2.py` o lee una salida `identidad`) vuelve a ser el paso de la versión anterior en la
@@ -15,9 +15,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ANTERIOR = {
-    "p00-cadena": "p00-cadena_v1.5.0_20261202.yml",
+    "p00-cadena": "p00-cadena_v1.6.0_20261202.yml",
     "p10-fuentes": "p10-fuentes_v1.0.10_20261202.yml",
-    "p20-distritos": "p20-distritos_v1.0.7_20261202.yml",
+    "p20-distritos": "p20-distritos_v1.0.8_20261202.yml",
     "p30-resultados-electorales": "p30-resultados-electorales_v1.0.7_20261202.yml",
     "p40-publicacion": "p40-publicacion_v1.11.0_20261202.yml",
     "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.0_20261202.yml",

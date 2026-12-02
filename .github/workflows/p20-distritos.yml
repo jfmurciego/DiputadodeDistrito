@@ -8,6 +8,12 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
 #   pre-M04, diagnósticos y registro leen de R2; el registro usa la ficha del producto (id = 13 primeros hex de la identidad).
 #   Archivo en origen desde el estado bajado de R2 (archivo_origen 1.0.7 `--estado-dir`).
+# ANTERIOR (1.0.8): legacy/workflows/p20-distritos_v1.0.8_20261202.yml
+# CAMBIOS 1.0.8: T-684 (D-273): ruta «acreditar» (la 00 llama con `params` y sin `territory_id`): `resolve` lleva
+#   `if: !cancelled() && needs.entrada.result == 'success'` y `official_sources` y `m01` anteponen `!cancelled() &&`.
+#   En esa ruta `interfaz` y `resolver_interfaz` se saltan, y GitHub salta en cadena todo job sin función de estado
+#   cuyo antecesor (aunque sea indirecto) se saltó: `entrada` corría y `resolve`, P21 y pre_m04_evidence salían saltados.
+# MOTIVO 1.0.8: run 46907855327 (nac08), job 143560636474: la P20 no recibió evidencia M03U y la puerta rechazó la PENDING.
 # ANTERIOR (1.0.7): legacy/workflows/p20-distritos_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
 #   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
@@ -28,7 +34,7 @@
 #   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
 #   Con contrato y paquete del mismo año, el contrato no cambia.
 # MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2023.zip».
-# ANTERIOR (1.0.4): legacy/workflows/p20-distritos_v1.0.4_20261201.yml
+# ANTERIOR (1.0.4): p20-distritos_v1.0.4_20261201.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
 #   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
 #   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
@@ -802,6 +808,7 @@ jobs:
   resolve:
     name: P20 Resolver contrato y tramo
     needs: entrada
+    if: ${{ !cancelled() && needs.entrada.result == 'success' }}  # T-684: sin función de estado heredaba el saltado de resolver_interfaz
     runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.range.outputs.mode }}
@@ -909,7 +916,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -1130,7 +1137,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:

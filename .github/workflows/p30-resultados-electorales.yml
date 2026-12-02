@@ -19,7 +19,7 @@
 #   tras la credencial, que sigue saltada; `origin` local) y «Capturar el registro (campaña)» sube el cambio a R2 para el cierre.
 #   El persistidor es la versión de la campaña (`github.sha`) y la retirada del M06 no se hace aquí con campaña (la hace el cierre
 #   por territorio: en una campaña todos comparten run). Sin campaña, idéntico a la 1.0.5 (tests/_t379_3b.deshacer).
-# ANTERIOR (1.0.5): legacy/workflows/p30-resultados-electorales_v1.0.5_20261129.yml
+# ANTERIOR (1.0.5): p30-resultados-electorales_v1.0.5_20261129.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.5: T-460 (propietario 25-11): la tabla de bloques nacional se elige entre `bloques_partidos_2*.csv` (la autonómica `bloques_partidos_autonomicas_*` ganaba por orden alfabético); la vigente pasa a ser bloques_partidos_2026-11-25.csv («Derecha nacional»).
 # ANTERIOR (1.0.4): legacy/workflows/p30-resultados-electorales_v1.0.4_20261125.yml
 # CAMBIOS 1.0.4: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.

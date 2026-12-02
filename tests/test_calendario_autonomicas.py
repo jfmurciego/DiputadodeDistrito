@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del calendario de autonómicas (T-121)
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-676): 19 comunidades (Ceuta y Melilla con su Asamblea 2023-05, de Interior); `fuente_sha256` de sus filas = texto del BOE ; ZIP de Interior.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_calendario_autonomicas_v1.0.0_20261112.py
+ANTERIOR: legacy/tests/test_calendario_autonomicas_v1.0.1_20261112.py
 FUNCIÓN: valores escritos a mano desde la tabla pública del Observatorio (iturriak.html); el CSV real debe estar al día.
 """
 import csv
@@ -42,6 +43,8 @@ class CalendarioReal(unittest.TestCase):
 
     def test_sha256_de_las_fuentes(self):
         for f in filas():
+            if f["comunidad"] in ("aut18", "aut19"):
+                continue  # su huella es la del BOE y la del ZIP de Interior: test_t676_asambleas_ceuta_melilla
             h = [hashlib.sha256((ROOT / cal.FUENTE_DIR / n).read_bytes()).hexdigest() for n in ("index.json", "iturriak.html")]
             self.assertEqual(f["fuente_sha256"], " ; ".join(h))
 
@@ -61,11 +64,12 @@ class CalendarioReal(unittest.TestCase):
         c = {f["mes"]: f for f in filas() if f["comunidad"] == "aut06"}
         self.assertEqual(c["2011-05"]["completitud"], "sin datos")
 
-    def test_17_comunidades_sin_ceuta_ni_melilla(self):
+    def test_19_comunidades_con_ceuta_y_melilla(self):
         ids = {f["comunidad"] for f in filas()}
-        self.assertEqual(len(ids), 17)
-        for c in cal.SIN_PARLAMENTO:
-            self.assertNotIn(c, ids)
+        self.assertEqual(len(ids), 19)
+        for c in ("aut18", "aut19"):
+            self.assertEqual(self.meses(c), ["2023-05"])
+            self.assertEqual([f["fecha"] for f in filas() if f["comunidad"] == c], ["2023-05-28"])
 
     def test_una_vigente_por_comunidad_y_orden(self):
         for c in {f["comunidad"] for f in filas()}:

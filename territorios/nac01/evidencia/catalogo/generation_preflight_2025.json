@@ -4,110 +4,25 @@
   "territory_id": "nac01",
   "territory_name": "Congreso Álava",
   "edition": "2025",
-  "run_id": 43750441261,
-  "source_commit": "7257b10bf5ab8ce72258d9ac093bb2f51a249935",
-  "artifact_name": "ddd-state-43750441261-M03U",
-  "artifact_sha256": "46d7b625050a4ab6e01fb1dcaa088ba61cade1e2a0ed5707f6087f57f4e2595c",
-  "decision": "READY_FOR_FIRST_GENERATION",
-  "evaluation_status": "ENABLED",
-  "stage": "M03U",
+  "run_id": 46871673028,
+  "source_commit": "5ad9438135791a24742c933bd0acaa2f3c92311b",
+  "decision": "PENDING",
+  "evaluation_status": "PENDING",
+  "stage": "SOURCE_PREPARED",
   "source": {
-    "run_id": 43750441261,
-    "artifact_name": "ddd-source-package-nac01-2025-43750441261",
-    "artifact_sha256": "ea3fc9ac4ebe954acabec829dd506a1d482d28d85f60c70926812cc6dd4053d8",
-    "package_sha256": "790631ca0fff88f16e05262ff511a9032782a0f18b98b8c036bae1a5e1391ba2",
-    "compatibility_identity_sha256": "7b965d965ee3ab9a43ccf675e0f8890801efe789209172744ee5cb4aaa3c5a12",
-    "territorial_identity_sha256": "c912f35813c1976ee85ad69b46150046dd9a884f6a42eb28327f379b546be133",
-    "population_year": 2023,
-    "section_year": 2023
-  },
-  "implementation": {
-    "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
-    "m02_git_blob_sha1": "bed5df93e4e423198810676344c23b2171c94f19",
-    "m03_git_blob_sha1": "7bb009eae5e7eae90b489ce4f6dbc4203e7c26f5",
-    "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f",
-    "partition_builder_git_blob_sha1": "7375713c412c633b7489b691c93b8a3c09885ecb"
-  },
-  "adjacency": {
-    "predicate": "contact",
-    "working_crs": "EPSG:3035",
-    "min_shared_border_m": 1.0,
-    "max_precision_overlap_area_m2": 1.0,
-    "buffer_m": 0.0,
-    "simplify_m": 0.0,
-    "topology_bridges": []
-  },
-  "graph": {
-    "artifact_name": "ddd-state-43750441261-M03",
-    "artifact_sha256": "3da040e73dc0b334f11e3d4b60b074971c90f476d848f644ff232bbb5dfa46dc",
-    "module_version": "7.6.0",
-    "nodes": 240,
-    "edges": 625,
-    "population": 336308,
-    "isolated": 0,
-    "global_components": 1,
-    "province_disconnected": 0,
-    "municipality_disconnected": 0,
-    "municipality_admitted_disconnected": 0,
-    "municipality_unresolved": 0,
-    "topology_accreditation": {
-      "valid": true,
-      "administrative_components": {
-        "accepted": [],
-        "rejected": []
-      }
-    }
-  },
-  "partitioning": {
-    "job_artifact_name": "ddd-internal-units-43750441261",
-    "job_artifact_sha256": "6c6acec265ad5cd3ee89eab776dcd68afb8eaf9410f922f38d467a26ce39f4c6",
-    "status": "NOOP",
-    "strategy": null,
-    "contract_output_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m01_secciones_poblacion.geojson.zip",
-    "resolved_output_geojson": "territorios/nac01/.cache/ddd/preparacion/nac01_2025/nac01_2025_m01_secciones_poblacion.geojson.zip"
-  },
-  "contract_binding": {
-    "contract_level": "production_m01_m06",
-    "edition": 2025,
-    "population_year": 2023,
-    "section_year": 2023,
-    "source_baseline": {
-      "schema": "ddd.source-baseline/1.0",
-      "edition": "2025",
-      "population_year": 2023,
-      "section_year": 2023,
-      "population_total": 336308,
-      "target_section_count": 240,
-      "package_sha256": "790631ca0fff88f16e05262ff511a9032782a0f18b98b8c036bae1a5e1391ba2",
-      "compatibility_report_sha256": "1072b6c3ebf14f8508cc9e8b84c5514bf6845e4e661f2af09d6fd55c0292d2d7",
-      "compatibility_identity_sha256": "7b965d965ee3ab9a43ccf675e0f8890801efe789209172744ee5cb4aaa3c5a12"
-    },
-    "topology_accreditation": null,
-    "k_districts": 3,
-    "population_floor_ratio": 0.85,
-    "population_cap_ratio": 1.15,
-    "target_tolerance_ratio": 0.15,
-    "oversized_municipality_rule": "split_only_above_hard_cap",
-    "municipality_atomicity_limit_ratio": 1.15,
-    "m01_output_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m01_secciones_poblacion.geojson.zip",
-    "m03_output_graph_json": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m03_grafo.json",
-    "m04_input_graph_json": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m03_grafo.json",
-    "m04_input_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m01_secciones_poblacion.geojson.zip",
-    "m04_output_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m04_semillas.geojson.zip",
-    "m05_input_graph_json": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m03_grafo.json",
-    "m05_input_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m04_semillas.geojson.zip",
-    "m05_output_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m05_distritos_optimizados.geojson.zip",
-    "m06_input_geojson": "territorios/nac01/.cache/ddd/preparacion/{run_name}/nac01_2025_m05_distritos_optimizados.geojson.zip",
-    "m04_municipality_field": "CUMUN",
-    "m05_municipality_field": "CUMUN",
-    "m06_municipality_field": "CUMUN",
-    "validation_municipality_field": "CUMUN",
-    "expected_districts": 3,
-    "require_graph_contiguity": true,
-    "require_municipality_discipline": true
+    "run_id": 46871673028,
+    "artifact_name": "ddd-source-package-nac01-2025-46871673028",
+    "artifact_sha256": "d24291c78e5041baf96539e464a502699936481454a3c517a9e225289b808aca",
+    "package_sha256": "f4f8d0953c1b11b7ceabe5a098ad5b7019f0faa491d9d9bb2173d46dc1ed4122",
+    "compatibility_identity_sha256": "24d40b4bba504d2cd189a9b2b3a6ee2800ca40a8843871927288bd0b19a5d10a",
+    "territorial_identity_sha256": "8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9",
+    "population_year": 2025,
+    "section_year": 2025
   },
   "effective_gate": {
-    "allowed": true,
-    "route": "validated_pre_m04_topology"
+    "allowed": false,
+    "status": "PENDING",
+    "capability": "CAP_PRE_M04_EVIDENCE",
+    "reason": "Fuente territorial acreditada; habilitación de generación todavía no evaluada."
   }
 }

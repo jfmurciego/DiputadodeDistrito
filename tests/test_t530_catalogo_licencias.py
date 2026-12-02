@@ -3,12 +3,12 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del catálogo veraz y de las licencias de fuentes (T-530, E-7 y E-8)
-VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato
-CAMBIOS: 1.1.0 (T-605): 652 fuentes, 23 acreditadas (callejero del INE). 1.0.0: fichero nuevo.
-ANTERIOR: legacy/tests/test_t530_catalogo_licencias_v1.0.0_20261201.py
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.2.0 (T-664): 653 fuentes, 630 sin acreditar (cartografía del Censo 2011). 1.1.0 (T-605): 652 fuentes, 23 acreditadas (callejero del INE). 1.0.0: fichero nuevo.
+ANTERIOR: legacy/tests/test_t530_catalogo_licencias_v1.1.0_20261202.py
 FUNCIÓN: E-7: el catálogo del repositorio no da avisos SIN_COPIA_R2 y avisa si se quita del índice de R2 la copia de un producto.
-  E-8: las 652 fuentes llevan licencia; los totales (23 acreditadas, 629 sin acreditar) son literales contados a mano por proveedor
-  (Interior 1, seccionado INE 17, Xunta 4, callejero INE 1; Observatorio 625 y 4 tablas estadísticas del INE, sin acreditar).
+  E-8: las 653 fuentes llevan licencia; los totales (23 acreditadas, 630 sin acreditar) son literales contados a mano por proveedor
+  (Interior 1, seccionado INE 17, Xunta 4, callejero INE 1; Observatorio 625, 4 tablas estadísticas y la cartografía del Censo 2011 del INE, sin acreditar).
 """
 import json
 import shutil
@@ -56,7 +56,7 @@ class LicenciasFuentes(unittest.TestCase):
 
     def test_651_con_licencia_y_conteo_por_estado(self):
         r = lf.resumen({"fuentes": self.FUENTES})
-        self.assertEqual(r, {"fuentes": 652, "acreditadas": 23, "sin_acreditar": 629, "sin_campo": 0})
+        self.assertEqual(r, {"fuentes": 653, "acreditadas": 23, "sin_acreditar": 630, "sin_campo": 0})
 
     def test_acreditada_cita_fuente_y_sin_acreditar_no_inventa_texto(self):
         for nombre, f in self.FUENTES.items():

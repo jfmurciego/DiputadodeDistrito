@@ -1,8 +1,9 @@
 // PROYECTO: Diputado de Distrito · COMPONENTE: contador de visitas sin datos personales (T-294, opción A)
-// VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+// VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/herramientas/contador_worker/worker_v1.0.0_20261114.js
+// CAMBIOS 1.0.1 (T-661): la lista blanca admite "/mapa/" (el beacon de visor/v4/mapa la envía y se descartaba).
 // FUNCIÓN: suma 1 a (día UTC, ruta de la lista blanca). No lee ni guarda IP, user-agent, referente ni cabeceras
 // (salvo Origin, solo para descartar orígenes ajenos); no usa cookies ni almacenamiento; no registra nada en logs.
-export const RUTAS = ["/", "/v1/", "/v2/", "/v3/", "/tecnico/"];
+export const RUTAS = ["/", "/v1/", "/v2/", "/v3/", "/mapa/", "/tecnico/"];
 export const ORIGENES = [
   "https://diputadodedistrito.es",
   "https://www.diputadodedistrito.es",

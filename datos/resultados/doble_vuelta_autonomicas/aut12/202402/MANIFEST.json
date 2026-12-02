@@ -10,7 +10,13 @@
   "dif_max_partido": 0,
   "distritos": 75,
   "nivel": "seccion",
-  "oficial": "sin fuente oficial local: AVISO",
+  "oficial": {
+   "fuente": "fila «Total» de cada provincia de los CSV de la Xunta (Σ mesas = Total, exacto) menos las mesas «Residentes ausentes» (voto CERA)",
+   "tolerancia": 0.005,
+   "votos_cera_excluidos": 22504,
+   "votos_total_oficial_con_cera": 1488705,
+   "votos_total_oficial_sin_cera": 1466201
+  },
   "ok": true,
   "perdida_dentro_tope": true,
   "perdida_frente_fuente": 0.0,
@@ -27,22 +33,54 @@
    "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto",
    "secciones": 0
   },
-  "calendario": "5c866ec5fc13c48f08e7b7e27bca0b8af91b4914c3695fbf55df855298e05cd5",
+  "calendario": "f6c1176ad69fd865dff3ba284c475b2080f47aa69b2761ea5ba8ab64f04a4cc8",
   "composicion": "536e5eea5f2ea418347954f17f0c40912280fffe407e26f90a738b3ea45776ae",
+  "declaracion": {
+   "ruta": "territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
+   "sha256": "310507daea35d26934300b1a6b3f351b9c036bb66d5b8a7388edead5ccae4555"
+  },
   "historicos": {
    "2024": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"
   },
-  "observatorio": {
-   "hauteskundea/12-202402.json": "e6616886f5680491b33c366c2f2d1d54f0b42c96d5755e7b8e936de110f2bb07",
-   "sekzioa/12-202402/15.json": "5f846d58842efd379492a0a4f973d4bbdfd4d466bbca6a1e7bcc28b45aa936f1",
-   "sekzioa/12-202402/27.json": "1ecb6772f0932bd14bd94347a61d87e85583f135b8a1837760b7d384b1724e35",
-   "sekzioa/12-202402/32.json": "af0b1c009120906d6aed383e3ce6d987f6c6a24e3f8268368a1c1da02a7f0a56",
-   "sekzioa/12-202402/36.json": "eb26de9da27c201dc9ff5e4258d0f3f5e1fb3c56bcb4f78bfd7989c3a8f77f89"
+  "huellas_de_descarga": {
+   "ruta": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/manifest.json",
+   "sha256": "8b86808f533b907f0ee701932e7474e5916b6c06a01ce94ee589039fdf1dced7"
+  },
+  "oficial": {
+   "a_coruna_mesas": {
+    "bytes": 126382,
+    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/000_a_coruna_mesas.csv",
+    "publisher": "Xunta de Galicia",
+    "sha256": "b763e5648136b80d805378532bd03dfe49025b063c9c17a1b6b1f365148735d1",
+    "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/003/descarga-directa-del-fichero.csv"
+   },
+   "lugo_mesas": {
+    "bytes": 42842,
+    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/001_lugo_mesas.csv",
+    "publisher": "Xunta de Galicia",
+    "sha256": "89afa88e7e9e7c7fee09402e98c4abddbfec635c80ea2dc56d37f63e515931b0",
+    "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/007/descarga-directa-del-fichero.csv"
+   },
+   "ourense_mesas": {
+    "bytes": 45226,
+    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/002_ourense_mesas.csv",
+    "publisher": "Xunta de Galicia",
+    "sha256": "9e7992fc0665cf485aff13f621470b6cfe73ed814dfcd0627622c197fc1a050d",
+    "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/011/descarga-directa-del-fichero.csv"
+   },
+   "pontevedra_mesas": {
+    "bytes": 109012,
+    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/003_pontevedra_mesas.csv",
+    "publisher": "Xunta de Galicia",
+    "sha256": "aa5be16cb0702ca2315dc0c08c437e296b8dcbf35efe45610818daf01eb8233d",
+    "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/015/descarga-directa-del-fichero.csv"
+   }
   },
   "padron_65034": "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3",
   "seccionado_2025": "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4"
  },
  "peso": "poblacion (D-13)",
+ "procedencia": "oficial",
  "run_m08": "43830877204",
  "schema": "ddd.reagregacion-autonomicas/1.0",
  "seccionado_historico": 2024,
