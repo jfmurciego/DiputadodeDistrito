@@ -135,11 +135,11 @@
       }
     },
     "seccionado_2021.zip": {
-      "clave": null,
-      "sha256": null,
+      "clave": "arc-e/fuentes/ine/seccionado_2021_03e1b38b8ad6.zip",
+      "sha256": "03e1b38b8ad6c48157783b34a7d7a52ae1af1ee25c6b7e95e1c9dbfffbac1bcd",
       "bytes": null,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2021.zip",
-      "estado": "pendiente de bajar y subir a R2 (T-356); sha256 se registra al medirlo",
+      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json (donante 2011-11); bytes sin medir; pendiente de comprobar en R2 (T-356)",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
@@ -147,11 +147,11 @@
       }
     },
     "seccionado_2022.zip": {
-      "clave": null,
-      "sha256": null,
+      "clave": "arc-e/fuentes/ine/seccionado_2022_0545f25c60a1.zip",
+      "sha256": "0545f25c60a146fc4d6c15b53f9de03dcc91a5894305f802ce5d8464c60e8e28",
       "bytes": null,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2022.zip",
-      "estado": "pendiente de bajar y subir a R2 (T-356); sha256 se registra al medirlo",
+      "estado": "T-664: sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json (donante 2011-11); bytes sin medir; pendiente de comprobar en R2 (T-356)",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
@@ -313,6 +313,18 @@
       "bytes": 4575186,
       "origen_url": "https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip",
       "estado": "sha256 y bytes medidos por T-357 (#831, D-126); el script los verifica al bajar; pendiente de subir a R2 (T-356)",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "cartografia_censo2011_nacional.zip": {
+      "organismo": "INE (Instituto Nacional de Estadística)",
+      "clave": "fuentes/ine/2011/cartografia_censo2011_nacional.zip",
+      "sha256": "d0151e0cc126695933bc30a922c803ab09af03fdfb622238b22f769c7a883acc",
+      "bytes": 64103930,
+      "origen_url": "https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip",
+      "estado": "T-664: sha256 y bytes medidos por T-357 (docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/INFORME.md) y exigidos por contrato_2011_11.json (donante 2011); el script los verifica al bajar; pendiente de subir a R2 (propietario, docs/ESTUDIOS/T599a_FUENTES_HISTORICO_R2/INVENTARIO_Y_GUIA.md)",
       "licencia": {
         "estado": "sin acreditar",
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"

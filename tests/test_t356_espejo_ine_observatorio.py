@@ -191,12 +191,12 @@ class Script(unittest.TestCase):
             self.assertIn(frag, PS1)
 
     def test_filtro_del_script_ignora_interior_galicia_y_65034(self):
-        # el filtro de origen_url del .ps1, aplicado al indice real: solo 642 + padron (2); lo demas (Interior, Galicia, 65034) fuera
+        # el filtro de origen_url del .ps1, aplicado al indice real: solo 642 + padron (3); lo demas (Interior, Galicia, 65034) fuera
         ine = re.search(r"\$esIne = \$u -match '([^']+)'", PS1).group(1)
         obs = re.search(r"\$esObs = \$u -match '([^']+)'", PS1).group(1)
         pad = set(re.findall(r"-eq '(https://www\.ine\.es/[^']+)'", PS1))
         sel = [k for k, v in IDX.items() if re.search(ine, v.get("origen_url", "")) or re.search(obs, v.get("origen_url", "")) or v.get("origen_url") in pad]
-        self.assertEqual(len(sel), 644)
+        self.assertEqual(len(sel), 645)
         for k in ("02202307_MESA.zip", "65034.csv.zip", "galicia_parlamento_2024_lugo_mesas.csv"):
             self.assertIn(k, IDX)
             self.assertNotIn(k, sel)
@@ -220,7 +220,7 @@ class Script(unittest.TestCase):
 
     def test_grupo_padron_644_y_descarga_reanudable(self):
         self.assertIn("'padron'", PS1)
-        self.assertIn("todo = 644; ine = 17; observatorio = 625; padron = 2", PS1)
+        self.assertIn("todo = 645; ine = 17; observatorio = 625; padron = 3", PS1)
         self.assertNotIn("642", PS1)
         self.assertIn("function Bajar-Reanudable", PS1)
         cuerpo = re.search(r"function Bajar-Reanudable.*?\n\}\n", PS1, re.S).group(0)
@@ -234,8 +234,8 @@ class Script(unittest.TestCase):
         self.assertIn("[Math]::Min(512, $n)", PS1)
 
     def test_cabecera_y_sin_ids_viejos(self):
-        self.assertIn("VERSION 1.1.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
-        self.assertIn("ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.0.0_20261123.ps1", PS1)
+        self.assertIn("VERSION 1.2.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
+        self.assertIn("ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
         self.assertNotRegex(PS1, r"territorios/(?!aut|nac)[a-z_]+/")
 
 
