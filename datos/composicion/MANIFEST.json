@@ -2295,6 +2295,13 @@
    "secciones": 568,
    "sha256_csv": "51404d0404ff6633a62c2788f2645cd0e635f8aa4f7083bbff1efe092a79a68a",
    "territorio": "nac43"
+  },
+  "nac08/46941228328": {
+   "run_id": "46941228328",
+   "ruta": "datos/composicion/runs/nac08_46941228328.csv",
+   "secciones": 3652,
+   "sha256_csv": "96c0479ddb3e20837f9a973ef727fbf823153d652594b82c2759f1304459ba8c",
+   "territorio": "nac08"
   }
  }
 }

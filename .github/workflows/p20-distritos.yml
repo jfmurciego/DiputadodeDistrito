@@ -1,6 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.8
+# VERSIÓN: 1.0.9
+# CAMBIOS 1.0.9: T-690: P24 «Acreditar evidencia durable…» pasa `--source-commit "$SOURCE_REF"` a
+#   materializar_evidencia_pre_m04 (la evidencia guardaba HEAD, el commit local del «Registro en ensayo», y el handoff lo
+#   compara con SOURCE_REF); la base del ensayo queda en `campaign_state_base`, fuera de la identidad. persistir acepta
+#   el único commit del ensayo encima de SOURCE_REF (criterio de checkout_inmovil.py, T-634). La evaluación no
+#   habilitante (`pre_m04_diagnostic`) toma también el commit de código con checkout_inmovil.py y no HEAD.
+# MOTIVO 1.0.9: run 46930295861 (nac08), job 143646195905: exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide».
+# ANTERIOR (1.0.8): legacy/workflows/p20-distritos_v1.0.8_20261202.yml
 # CAMBIOS 1.0.8: T-684 (D-273): ruta «acreditar» (la 00 llama con `params` y sin `territory_id`): `resolve` lleva
 #   `if: !cancelled() && needs.entrada.result == 'success'` y `official_sources` y `m01` anteponen `!cancelled() &&`.
 #   En esa ruta `interfaz` y `resolver_interfaz` se saltan, y GitHub salta en cadena todo job sin función de estado
@@ -1661,7 +1668,7 @@ jobs:
             --m03-artifact-sha256 "$m03_digest" \
             --m03u-artifact-sha256 "$m03u_digest" \
             --partition-artifact-sha256 "$part_digest" \
-            "${source_args[@]}" --output "$candidate_path"
+            "${source_args[@]}" --source-commit "$SOURCE_REF" --output "$candidate_path"
           python -m herramientas.handoff_evidencia_pre_m04 stage \
             --persisted-evidence "$candidate_path" --handoff "$handoff" --metadata "$handoff_meta" \
             --territory-id "$TERRITORY_ID" --edition "$edition" --run-id "$GITHUB_RUN_ID" \
@@ -1846,11 +1853,13 @@ jobs:
           )"
           [[ "$edition" =~ ^20[0-9]{2}$ ]] || { echo "::error::Edición no resoluble para diagnóstico pre-generación."; exit 60; }
 
-          python - "$TERRITORY_ID" "$edition" "$GITHUB_RUN_ID" "$status" "$stage" "$capability" "$reason" <<'PY'
+          # T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.
+          code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"
+          python - "$TERRITORY_ID" "$edition" "$GITHUB_RUN_ID" "$status" "$stage" "$capability" "$reason" "$code_commit" <<'PY'
           import json,sys
           from pathlib import Path
           from herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation
-          territory,edition,run_id,status,stage,capability,reason=sys.argv[1:]
+          territory,edition,run_id,status,stage,capability,reason,code_commit=sys.argv[1:]
           payload=build_generation_evaluation(
               root_dir=Path("."),
               territory_id=territory,
@@ -1860,6 +1869,7 @@ jobs:
               stage=stage,
               capability=capability,
               reason=reason,
+              source_commit=code_commit,
           )
           Path(".ddd-generation-evaluation.json").write_text(
               json.dumps(payload,ensure_ascii=False,indent=2)+"\n",
@@ -1869,7 +1879,7 @@ jobs:
           {
             echo "evaluation_status=$status"
             echo "edition=$edition"
-            echo "source_commit=$(git rev-parse HEAD)"
+            echo "source_commit=$code_commit"
           } >> "$GITHUB_OUTPUT"
 
       - id: persist
