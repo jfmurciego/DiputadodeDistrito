@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.834
+Versión: 1.0.835
 Fecha: 2026-12-02
-Alcance: T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)
+Alcance: T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t666-deslinde-formacion-global.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ed87a09c3c3300638d8c35f8bb26b49bbeb24835
+Cambios/motivo: entrada docs/registro/2026-12-02_t682c-promover-apartadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b903eae785d0ffe265b3699a63a3b32d57d69d83
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ed87a09c3c3300638d8c35f8bb26b49bbeb24835
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
 - 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)
 - 1.0.833 · [2026-12-02 — T-682 — La P75 aparta la comunidad que no cuadra y publica las demás](registro/2026-12-02_t682-p75-aparta-comunidades.md)
 - 1.0.832 · [2026-12-02 — T-683 (ii) — Guion del Mac 1.0.1: cinco menores de la revisión de #1237](registro/2026-12-02_t683d-guion-menores.md)
