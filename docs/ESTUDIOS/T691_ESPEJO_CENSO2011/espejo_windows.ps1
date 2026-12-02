@@ -29,7 +29,7 @@ $REPO = 'jfmurciego/DiputadodeDistrito'
 $TAG = 'fuente-ine-censo2011-2011'
 $UA = 'DiputadoDeDistrito/2.1 (+espejo INE)'
 # nombre, asset, url, sha256 y bytes del indice
-$PIEZAS = @(
+$LISTA = @(
     @{ nombre = 'indicadores'; asset = 'indicadores_seccion_censal_csv.zip'; url = 'https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip'; sha = '305a19f11b87d4e13d2ea4267774b9b0e3a69a3b7b1ff8e483aad90867628fe7'; bytes = 4575186 },
     @{ nombre = 'cartografia'; asset = 'cartografia_censo2011_nacional.zip'; url = 'https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip'; sha = 'd0151e0cc126695933bc30a922c803ab09af03fdfb622238b22f769c7a883acc'; bytes = 64103930 }
 )
@@ -57,10 +57,10 @@ function Bajar-Url([string]$url, [string]$destino, [int]$maxSeg) {
 }
 
 # curl.exe con el token por la entrada estandar (-H @-) SIN salto de linea final: System.Diagnostics.Process y un StreamWriter ASCII (sin BOM), porque el pipe de PowerShell 5.1 anade CRLF.
-function Curl-Autenticado([string]$argumentos) {
+function Curl-Autenticado([string]$lineaCurl) {
     $psi = New-Object Diagnostics.ProcessStartInfo
     $psi.FileName = (Get-Command curl.exe -CommandType Application | Select-Object -First 1).Source
-    $psi.Arguments = $argumentos
+    $psi.Arguments = $lineaCurl
     $psi.UseShellExecute = $false
     $psi.RedirectStandardInput = $true; $psi.RedirectStandardError = $true; $psi.RedirectStandardOutput = $true
     $psi.CreateNoWindow = $true
@@ -131,7 +131,7 @@ function Buscar-Gh {
 
 try {
     if (-not (Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue)) { throw 'ERROR: no encuentro curl.exe (Windows 10 1803 o posterior).' }
-    $nombres = @($PIEZAS | ForEach-Object { $_.nombre })
+    $nombres = @($LISTA | ForEach-Object { $_.nombre })
     foreach ($s in $Pieza) { if ($nombres -notcontains $s) { throw "ERROR: pieza desconocida: $s (indicadores o cartografia)" } }
     $Trabajo = [IO.Path]::GetFullPath($Trabajo)
     $script:Nuevo = Join-Path $Trabajo 'nuevo'
@@ -146,7 +146,8 @@ try {
         if ((Invoke-Nativo $gh @('auth', 'status')).Codigo -ne 0) { throw "ERROR: gh no tiene sesion: ejecuta 'gh auth login'." }
         $push = (Invoke-Nativo $gh @('api', "repos/$REPO", '--jq', '.permissions.push')).Salida.Trim()
         if ($push -ne 'true') { throw "ERROR: gh no tiene permiso de escritura en $REPO (permissions.push=$push)." }
-        $script:Token = (Invoke-Nativo $gh @('auth', 'token')).Salida.Trim()
+        $script:Token = @((Invoke-Nativo $gh @('auth', 'token')).Salida -split "`n" | Where-Object { $_.Trim() })[-1]
+        if ($script:Token) { $script:Token = $script:Token.Trim() }
         if (-not $script:Token) { throw 'ERROR: gh no devolvio token.' }
         # prueba de la cabecera ANTES de bajar nada: GET /user da 401 si curl.exe no acepta la cabecera leida de la entrada estandar
         $r = Curl-Autenticado '-fsS -o NUL -H @- -H "Accept: application/vnd.github+json" https://api.github.com/user'
@@ -171,10 +172,10 @@ try {
         }
     }
 
-    $piezas = New-Object System.Collections.ArrayList
+    $acumuladas = New-Object System.Collections.ArrayList
     $pendientes = New-Object System.Collections.ArrayList
     $resumen = New-Object System.Collections.ArrayList
-    foreach ($p in $PIEZAS) {
+    foreach ($p in $LISTA) {
         $asset = $p.asset; $f = Join-Path $script:Nuevo $asset
         if ($existentes.ContainsKey($asset)) {
             $a = $existentes[$asset]
@@ -195,7 +196,9 @@ try {
                 Diagnostico 'NO_DETERMINISTA' $p.nombre $f "${f}.2" $p.sha $p.bytes
                 throw "ERROR: NO_DETERMINISTA $($p.nombre): dos peticiones seguidas dan bytes distintos ($a1 / $a2); no se sube nada de esa pieza (no se ha normalizado nada). Ficheros conservados: $f y ${f}.2"
             }
-            $cab = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($f)[0..199]).ToLower()
+            $fs = [IO.File]::OpenRead($f)
+            try { $buf = New-Object byte[] 200; $k = $fs.Read($buf, 0, 200) } finally { $fs.Dispose() }
+            $cab = [Text.Encoding]::ASCII.GetString($buf, 0, $k).ToLower()
             if ($cab -match 'doctype|<html') {
                 Diagnostico 'ESPEJO_ES_HTML' $p.nombre $f '' $p.sha $p.bytes
                 throw "ERROR: ESPEJO_ES_HTML $($p.nombre): el INE devolvio una pagina, no datos"
@@ -214,14 +217,14 @@ try {
             [void]$resumen.Add("$($p.nombre) $asset - - falta")
             continue
         }
-        [void]$piezas.Add([ordered]@{ nombre = $p.nombre; asset = $asset; url = $p.url; sha256 = $p.sha; bytes = [long]$p.bytes })
+        [void]$acumuladas.Add([ordered]@{ nombre = $p.nombre; asset = $asset; url = $p.url; sha256 = $p.sha; bytes = [long]$p.bytes })
     }
-    $completo = ($piezas.Count -eq $PIEZAS.Count)
+    $completo = ($acumuladas.Count -eq $LISTA.Count)
 
     # ---- MANIFIESTO (solo con las dos piezas)
     $fm = Join-Path $script:Nuevo 'MANIFIESTO.json'
     if ($completo) {
-        $manifiesto = [ordered]@{ edicion = 2011; regla = 'dos descargas con el mismo sha256, igual al del indice; sin normalizacion'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
+        $manifiesto = [ordered]@{ edicion = 2011; regla = 'dos descargas con el mismo sha256, igual al del indice; sin normalizacion'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($acumuladas) }
         [IO.File]::WriteAllText($fm, ($manifiesto | ConvertTo-Json -Depth 5) + "`n", (New-Object Text.UTF8Encoding($false)))
     }
 
@@ -233,7 +236,7 @@ try {
         if (-not $completo) {
             Write-Host 'Faltan piezas: no se sube MANIFIESTO.json (repite el guion sin -Pieza)'
         } elseif ($existentes.ContainsKey('MANIFIESTO.json')) {
-            foreach ($p in $PIEZAS) { if ($publicado -notmatch [regex]::Escape($p.sha)) { throw "ERROR: ASSET_DISTINTO_DEL_MANIFIESTO: el MANIFIESTO.json publicado no declara la huella $($p.sha) del indice; no se toca nada" } }
+            foreach ($p in $LISTA) { if ($publicado -notmatch [regex]::Escape($p.sha)) { throw "ERROR: ASSET_DISTINTO_DEL_MANIFIESTO: el MANIFIESTO.json publicado no declara la huella $($p.sha) del indice; no se toca nada" } }
             Write-Host "MANIFIESTO.json ya estaba en el release: no se sobrescribe (el de esta pasada queda en $fm)"
         } else {
             Subir $fm 'MANIFIESTO.json' 'application/json'

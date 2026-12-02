@@ -1,5 +1,5 @@
 # VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0: fichero nuevo (T-691): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
+# CAMBIOS: 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
 # ANTERIOR: ninguna (fichero nuevo)
 """T-691: espejo_mac.sh / espejo_windows.ps1 de docs/ESTUDIOS/T691_ESPEJO_CENSO2011 y la lectura del release en herramientas/subir_fuentes_r2.py 1.1.0.
 
@@ -71,6 +71,18 @@ class GuionesContraElIndice(unittest.TestCase):
         self.assertRegex(PS1, r'Bajar-Url \$p\.url "\$\{f\}\.2"')
         self.assertIn('bajar_url "$url" "$f.2"', SH)
 
+    def test_powershell_no_distingue_mayusculas_ninguna_variable_se_repite_con_otra_grafia(self):
+        # revisión de T-691: $piezas pisaba a $PIEZAS y al parámetro $Pieza
+        grafias = {}
+        for nombre in re.findall(r"\$([A-Za-z_]\w*)", CODIGO_PS):
+            grafias.setdefault(nombre.lower(), set()).add(nombre)
+        repetidas = {k: v for k, v in grafias.items() if len(v) > 1}
+        self.assertEqual(repetidas, {})
+
+    def test_el_guion_del_mac_no_depende_del_word_splitting_de_sh(self):
+        # zsh no divide `$VAR` sin comillas: ningún `for x in $VAR` (sí vale `$(...)`)
+        self.assertNotRegex(SH, r"(?m)\bfor \w+ in \$[A-Za-z_{]")
+
     def test_los_dos_guiones_tienen_cabecera_de_gobernanza(self):
         self.assertIn("VERSIÓN: 1.0.0", SH)
         self.assertIn("ANTERIOR: ninguna (fichero nuevo)", SH)
@@ -131,9 +143,11 @@ class GuionMac(unittest.TestCase):
         (self.fake / "publicado").write_text("")
         self.nuevo = self.home / "ddd-espejo-censo2011" / "nuevo"
 
+    SHELL = "sh"
+
     def correr(self, *args):
         env = {"PATH": f"{self.bin}:/usr/bin:/bin", "HOME": str(self.home), "FAKE": str(self.fake)}
-        return subprocess.run(["sh", str(self.script), *args], capture_output=True, text=True, env=env, timeout=60)
+        return subprocess.run([self.SHELL, str(self.script), *args], capture_output=True, text=True, env=env, timeout=60)
 
     def posts(self):
         p = self.fake / "posts"
@@ -202,10 +216,21 @@ class GuionMac(unittest.TestCase):
         self.assertEqual((self.bajadas(BASE_A), self.bajadas(BASE_B)), (0, 2))
         self.assertEqual([u.rsplit("name=", 1)[-1] for u in self.posts()], [BASE_B])
 
+    def test_repetir_con_manifiesto_de_windows_con_dos_espacios_tras_los_dos_puntos(self):
+        (self.fake / "existentes").write_text(f"{BASE_A} 1 {len(DATO_A)} sha256:{sha(DATO_A)}\n{BASE_B} 2 {len(DATO_B)} sha256:{sha(DATO_B)}\nMANIFIESTO.json 3 10 -\n")
+        (self.fake / "publicado").write_text('{\n  "piezas": [\n    {\n      "sha256":  "%s"\n    },\n    {\n      "sha256":  "%s"\n    }\n  ]\n}' % (sha(DATO_A), sha(DATO_B)))
+        r = self.correr()
+        self.assertEqual(r.returncode, 0, r.stderr)
+
     def test_pieza_desconocida_o_argumento_raro_falla(self):
         for args in (("--pieza", "otra"), ("--borrar",)):
             r = self.correr(*args)
             self.assertEqual(r.returncode, 1)
+
+
+@unittest.skipUnless(shutil.which("zsh"), "zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)")
+class GuionMacEnZsh(GuionMac):
+    SHELL = "zsh"
 
 
 # --- P76 lee el release (ensayo en seco: release y R2 simulados) ---
@@ -266,6 +291,12 @@ class P76DesdeElRelease(unittest.TestCase):
         self.assertEqual(inf.codigo, 3)
         self.assertNotIn(self.piezas[0].clave, self.r2.puestos)
         self.assertEqual(self.ine.pedidas, [])
+
+    def test_al_detectar_un_fichero_del_release_distinto_las_piezas_siguientes_no_se_procesan(self):
+        inf = self.correr(Release({BASE_A: CONT_A + b"x", BASE_B: CONT_B}, manifiesto()))
+        est = {r.pieza: r.estado for r in inf.resultados}
+        self.assertEqual((est["a.zip"], est["b.zip"]), ("fallida", "no_procesada"))
+        self.assertEqual(self.r2.puestos, [])
 
     def test_sin_release_o_sin_manifiesto_vuelve_al_ine_como_antes(self):
         for rel in (Release({}, existe=False), Release({BASE_A: CONT_A, BASE_B: CONT_B}, None)):

@@ -9,7 +9,7 @@ FECHA: 2026-12-02
 ESTADO: candidato
 ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.0.0_20261202.py
 CAMBIOS: 1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
-  del release, o el fichero bajado de él, no tiene el sha256 y los bytes del índice, PARA TODO con código 3 (D-198) antes de subir nada; si el release no tiene la pieza, vuelve al INE como antes. 1.0.0: fichero nuevo (T-670).
+  del release, o el fichero bajado de él, no tiene el sha256 y los bytes del índice, PARA con código 3 (D-198): antes de subir nada si el manifiesto no cuadra, y en cuanto un fichero bajado del release no cuadra (las piezas siguientes quedan sin procesar); si el release no tiene la pieza, vuelve al INE como antes. 1.0.0: fichero nuevo (T-670).
 MOTIVO: subir fuentes del índice (`orchestracion/fuentes_r2.json`) solo se podía desde un ordenador con las claves de R2
   (`herramientas/espejo_ine_observatorio_r2.ps1`, PowerShell). Ahora lo hace P70 con los secretos de R2 que ya usan sus jobs.
 QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartografía del Censo 2011; mismo filtro de URL que el .ps1):
@@ -293,6 +293,9 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
     trabajo.mkdir(parents=True, exist_ok=True)
     inmutable = False
     for p in piezas:
+        if inmutable:  # un fichero del release no cuadra con el índice: no se toca nada más
+            inf.resultados.append(Resultado(p.nombre, p.clave, "no_procesada", "PARADA por D-198 en otra pieza", p.sha256, p.bytes))
+            continue
         e = estados[p.nombre]
         if e == "igual":
             inf.resultados.append(Resultado(p.nombre, p.clave, "saltada", "ya en R2 con la misma huella", p.sha256, p.bytes))

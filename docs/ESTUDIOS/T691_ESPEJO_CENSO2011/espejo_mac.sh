@@ -77,7 +77,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-for s in $SEL; do
+for s in $(printf '%s' "$SEL"); do  # la sustitución de comandos se divide igual en sh y en zsh (una variable sin comillas, no)
   echo "$PIEZAS" | grep -q "^$s|" || fallo "pieza desconocida: $s (indicadores o cartografia)"
 done
 seleccionada() { [ -z "$SEL" ] || case "$SEL" in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
@@ -194,7 +194,7 @@ else
     echo "Faltan piezas: no se sube MANIFIESTO.json (repite el guion sin --pieza)"
   elif grep -q '^MANIFIESTO.json ' existentes.txt; then
     for s in $(echo "$PIEZAS" | cut -d'|' -f4); do
-      grep -qF "\"sha256\": \"$s\"" publicado.json || fallo "ASSET_DISTINTO_DEL_MANIFIESTO: el MANIFIESTO.json publicado no declara la huella $s del índice; no se toca nada"
+      grep -qF "$s" publicado.json || fallo "ASSET_DISTINTO_DEL_MANIFIESTO: el MANIFIESTO.json publicado no declara la huella $s del índice; no se toca nada"
     done
     echo "MANIFIESTO.json ya estaba en el release: no se sobrescribe (el de esta pasada queda en $TRABAJO/nuevo/MANIFIESTO.json)"
   else
