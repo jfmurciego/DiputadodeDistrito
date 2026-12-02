@@ -49,6 +49,17 @@ VERSION = "1.0.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
+TOPE_SONDA = 1800  # segundos de reloj para la sonda de la optimización; agotarlo = sonda fallida (como hoy)
+# Paradas de la formación rápida que son ATASCO de la búsqueda (la global puede decidir). Las de datos o contrato
+# (columnas, vínculos administrativos, particiones, municipio no conexo en el grafo…) salen como hoy.
+ATASCO = ("crecimiento conexo", "SEQUENTIAL_PARTITION_SEARCH_EXHAUSTED", "INSUFFICIENT_ATOMIC_UNITS",
+          "INVALID_PARTITION_CARDINALITY", "sin cardinalidad factible", "no admiten need=", "need=",
+          "no quedan distritos abiertos", "núcleos cerrados=", "fuera de suelo/techo",
+          "conjunto a particionar no conexo", "desconectado antes de exportar")
+
+
+def es_atasco(mensaje: str | None) -> bool:
+    return bool(mensaje) and any(p in str(mensaje) for p in ATASCO)
 
 
 def _paso4(cfg):
@@ -110,8 +121,9 @@ def violaciones_salida(cfg, ruta_geo, load_geo=None) -> list[str]:
     return [f"{v.regla}:{v.ambito} {v.detalle}".strip() for v in inf.violaciones]
 
 
-def sondear_optimizacion(params_path: str, cfg) -> list[str]:
-    """Ejecuta la optimización canónica sobre una copia temporal y devuelve las violaciones de su salida (o la causa)."""
+def sondear_optimizacion(params_path: str, cfg, load_geo=None) -> list[str] | None:
+    """Ejecuta la optimización canónica sobre una copia temporal y devuelve las violaciones de su salida. None si la
+    sonda falla o agota su tope: entonces no se activa la global (se conserva el comportamiento de hoy)."""
     with tempfile.TemporaryDirectory(prefix="ddd_m04_sonda_") as td:
         td = Path(td)
         cfg2 = copy.deepcopy(load_params_yaml(params_path))
@@ -121,11 +133,16 @@ def sondear_optimizacion(params_path: str, cfg) -> list[str]:
         tp = td / "params.yaml"
         tp.write_text(yaml.safe_dump(cfg2, sort_keys=False, allow_unicode=True), encoding="utf-8")
         env = dict(os.environ, PYTHONHASHSEED=os.environ.get("PYTHONHASHSEED", "0"))
-        rc = subprocess.run([sys.executable, str(ROOT / "modulos" / "05_optimizar_distritos.py"), "--params", str(tp)],
-                            cwd=str(ROOT), env=env, capture_output=True, text=True)
+        try:
+            rc = subprocess.run([sys.executable, str(ROOT / "modulos" / "05_optimizar_distritos.py"), "--params",
+                                 str(tp)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=TOPE_SONDA)
+        except subprocess.TimeoutExpired:
+            print(f"[Módulo 4] sonda de la optimización sin respuesta en {TOPE_SONDA} s")
+            return None
         salida = td / "sonda_m05.geojson.zip"
         if rc.returncode != 0 or not salida.exists():
-            return [f"SONDA_OPTIMIZACION_FALLA rc={rc.returncode}"]
+            print(f"[Módulo 4] sonda de la optimización fallida (rc={rc.returncode})")
+            return None
         return violaciones_salida(cfg, salida)
 
 
@@ -193,11 +210,11 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
         g, idf, secs, aristas, nombres = _cargar(cfg)
         reglas = F.reglas_desde_contrato(cfg, sum(s.poblacion for s in secs), s4.get(
             "municipality_atomicity_limit_ratio", (cfg.get("validation") or {}).get("population_cap_ratio")))
-    except F.FormacionError as exc:
+    except Exception as exc:  # no aplica o no se puede cargar: como hoy (la causa original manda)
         if rapida_ok:
             print(f"[Módulo 4] {CODIGO_NO_APLICA}: {exc}; se conserva la formación rápida")
             return "rapida_sin_global"
-        raise SystemExit(f"M04 {CODIGO_NO_APLICA}: {exc}; formación rápida: {entrada.get('causa', '')}") from exc
+        raise SystemExit(str(entrada.get("causa") or f"M04 {CODIGO_NO_APLICA}: {exc}")) from exc
 
     def particionar(nodos, j, adj, pesos, suelo, techo, exento):
         """El particionador de la formación de hoy (crecimiento + reequilibrio); CP-SAT si falla y es pequeño."""
@@ -232,7 +249,7 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
         if rapida_ok:
             print(f"[Módulo 4] {CODIGO_SIN_SOLUCION}: {motivo}; se conserva la formación rápida")
             return "rapida_sin_global"
-        raise SystemExit(f"M04 {CODIGO_SIN_SOLUCION}: {motivo}; formación rápida: {entrada.get('causa', '')}")
+        raise SystemExit(f"{entrada.get('causa', '')} | M04 {CODIGO_SIN_SOLUCION}: {motivo}")
     _escribir(cfg, g, idf, res, secs, entrada)
     print(f"[Módulo 4] formación global Deslinde {F.VERSION} (modelo {F.MODELO}) PLAN K={len(set(res.plan.values()))} "
           f"entrada={entrada.get('entrada')}")
@@ -241,7 +258,8 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
 
 def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=None, load_geo=None) -> str:
     """Punto de entrada condicional. Devuelve la vía: rapida | rapida_sondeada | rapida_no_evaluable |
-    rapida_sin_global (no aplica o sin solución en el presupuesto: se conserva la rápida, como hoy) | global.
+    rapida_sonda_fallida | rapida_sin_global (no aplica o sin solución en el presupuesto: se conserva la rápida, como
+  hoy) | global.
     `cfg` y `load_geo`: los del punto de entrada (el juicio lee lo mismo que la formación)."""
     cfg = cfg if cfg is not None else load_params_yaml(params_path)
     s4 = _paso4(cfg)
@@ -256,6 +274,8 @@ def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=
         if not viol:
             return "rapida"
         sonda = sondear_optimizacion(params_path, cfg)
+        if sonda is None:
+            return "rapida_sonda_fallida"
         if not sonda:
             print(f"[Módulo 4] formación rápida con {len(viol)} violaciones que la optimización repara: se conserva")
             return "rapida_sondeada"

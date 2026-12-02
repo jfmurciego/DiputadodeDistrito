@@ -34,7 +34,10 @@ QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con 
   El plan final se comprueba con el núcleo de reglas (deslinde.reglas.evaluar) antes de devolverlo.
   DETERMINISTA: 1 hilo, interleave_search, random_seed 0 y tope en tiempo DETERMINISTA de CP-SAT (nunca de reloj):
   misma entrada, mismo resultado. Presupuesto: tope por resolución (nivel 1, nivel 2, restos), iteraciones por grano y
-  PRESUPUESTO determinista total por provincia; agotarlo da SIN_SOLUCION (nunca certificado).
+  PRESUPUESTO determinista total por provincia y TOPE_RELOJ de seguridad (incluye el reparto de restos y el núcleo
+  mínimo del certificado); agotar cualquiera da SIN_SOLUCION (nunca certificado ni otro plan).
+  ALCANCE: disciplina municipal activa y un mixto por municipio partido (las reglas de hoy); si no, FormacionError
+  («modelo no aplicable»): fuera de ellas un INFEASIBLE no sería un certificado válido.
 """
 from __future__ import annotations
 
@@ -54,6 +57,7 @@ TIEMPO_NIVEL2 = 30.0  # por distrito abierto con trozos
 TIEMPO_RESTO = 60.0  # reparto por defecto del resto de un municipio partido
 MAX_ITERACIONES = 12  # por grano
 PRESUPUESTO = 3600.0  # tiempo determinista total de CP-SAT por provincia; agotarlo da SIN_SOLUCION (no certificado)
+TOPE_RELOJ = 5400.0  # segundos de reloj por llamada a formar (seguridad: corta y da SIN_SOLUCION, nunca otro plan)
 TOPE_ENUMERACION = 20000  # conjuntos explorados por municipio en la prueba local
 HILOS = 1
 
@@ -91,9 +95,9 @@ class ReglasFormacion:
 
     def rango(self, p: int) -> tuple[int, int]:
         """Distritos que puede tocar un municipio partido de población p (R012)."""
-        lo = max(1, math.ceil(Fraction(p) / self.techo))
-        hi = max(1, math.ceil(Fraction(p) / self.objetivo)) if self.disciplina else max(lo, int(Fraction(p) / self.suelo))
-        return lo, hi
+        if not self.disciplina or self.max_mixtos != 1:
+            raise FormacionError("modelo no aplicable: solo con disciplina municipal y un mixto por municipio")
+        return max(1, math.ceil(Fraction(p) / self.techo)), max(1, math.ceil(Fraction(p) / self.objetivo))
 
 
 @dataclass
@@ -118,6 +122,12 @@ def reglas_desde_contrato(cfg: Mapping, poblacion_total: int, limite_atomico_rat
         raise FormacionError("sin provincia única con cuotas por provincia")
     if r.campo_r012 != "municipio":
         raise FormacionError("unidades internas de partición (connected_internal_units)")
+    # El modelo da a cada municipio partido UNA etiqueta (a lo sumo un trozo mixto) y acota sus distritos con la
+    # disciplina municipal: fuera de esas reglas un INFEASIBLE no sería un certificado válido (fail-closed).
+    if int(r.max_mixtos) != 1:
+        raise FormacionError(f"modelo no aplicable: max_mixed_districts_per_split_municipality={r.max_mixtos} ≠ 1")
+    if not r.disciplina_municipal:
+        raise FormacionError("modelo no aplicable: require_municipality_discipline desactivada")
     objetivo, suelo, techo, _tol = r.limites(poblacion_total)
     return ReglasFormacion(objetivo=objetivo, suelo=suelo, techo=techo,
                            limite_atomico=objetivo * Fraction(str(limite_atomico_ratio)),
@@ -149,11 +159,23 @@ def _conexo(nodos: Iterable, adj: Mapping) -> bool:
     return len(nodos) <= 1 or len(_componentes(nodos, {u: [v for v in adj.get(u, ()) if v in nodos] for u in nodos})) == 1
 
 
-_CONSUMO = {"det": 0.0}  # tiempo determinista consumido en la provincia en curso
+_CONSUMO = {"det": 0.0, "limite_reloj": None}  # tiempo determinista de la provincia y hora límite de reloj
+
+
+class _TopeReloj(Exception):
+    """Se agotó el tope de reloj: SIN_SOLUCION, nunca certificado."""
+
+
+def _comprobar_reloj() -> None:
+    import time  # noqa: PLC0415
+
+    if _CONSUMO["limite_reloj"] is not None and time.monotonic() > _CONSUMO["limite_reloj"]:
+        raise _TopeReloj()
 
 
 def _resolver(modelo, tiempo: float):
     """Resuelve con la configuración reproducible y suma su tiempo determinista al consumo de la provincia."""
+    _comprobar_reloj()
     s = _resolutor(tiempo)
     st = s.StatusName(s.Solve(modelo))
     _CONSUMO["det"] += float(s.ResponseProto().deterministic_time)
@@ -683,6 +705,7 @@ def _repartir_resto(pv: _Provincia, m: str, resto: set, j: int, particionar) -> 
     adj = pv.adj_sec
     pesos = {s: pv.secs[s].poblacion for s in resto}
     for comp, c in zip(comps, estados[j]):
+        _comprobar_reloj()
         out = particionar(set(comp), c, adj, pesos, r.suelo, r.techo, exento)
         if out is None or len(out) != c:
             return None
@@ -819,7 +842,10 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
         import ortools  # noqa: PLC0415
     except ImportError as exc:
         raise RuntimeError("FORMACION_SIN_ORTOOLS: instala requirements-exacto.lock (--no-deps --require-hashes)") from exc
-    tiempos = {"nivel1": TIEMPO_NIVEL1, "nivel2": TIEMPO_NIVEL2, "presupuesto": PRESUPUESTO, **(tiempos or {})}
+    tiempos = {"nivel1": TIEMPO_NIVEL1, "nivel2": TIEMPO_NIVEL2, "presupuesto": PRESUPUESTO, "reloj": TOPE_RELOJ,
+               **(tiempos or {})}
+    import time  # noqa: PLC0415
+    _CONSUMO["limite_reloj"] = time.monotonic() + float(tiempos["reloj"])
     particionar = particionar or _particionar_cpsat
     secciones = sorted(secciones, key=lambda s: s.id)
     adj, metros = defaultdict(set), {}
@@ -850,7 +876,10 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
     offset = 0
     for prov in sorted(cuotas):
         pv = _Provincia(prov, cuotas[prov], por_prov[prov], adj, metros, reglas, nombres or {})
-        estado, asig, inf = _formar_provincia(pv, particionar, tiempos, log)
+        try:
+            estado, asig, inf = _formar_provincia(pv, particionar, tiempos, log)
+        except _TopeReloj:
+            estado, asig, inf = "SIN_SOLUCION", {}, {"provincia": prov, "tope_reloj": tiempos["reloj"]}
         res.informe["provincias"].append(inf)
         if estado != "PLAN":
             res.estado = estado

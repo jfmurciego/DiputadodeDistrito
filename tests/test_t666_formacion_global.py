@@ -5,7 +5,10 @@
 - Imposible por la regla de un solo mixto (clase «reparto global»): los dos pueblos necesitan trozo de la ciudad.
 - Imposible local (clase «enclave bajo el suelo»): pueblo bajo el suelo entre dos indivisibles que suman de más.
 - Determinismo: misma entrada, mismo plan.
-- Entrada condicional: lo que hoy pasa (formación válida, o reparada por la optimización) no llama a Deslinde.
+- Entrada condicional: lo que hoy pasa (formación válida, o reparada por la optimización) no llama a Deslinde; una
+  sonda fallida o una parada por datos tampoco.
+- Málaga 2025 (fixture con procedencia): sin la exención de Fuengirola, certificado local; con ella, nivel 1 factible.
+- Fuera de alcance (más de un mixto o sin disciplina municipal): falla cerrado.
 """
 import sys
 import unittest
@@ -132,7 +135,59 @@ class Presupuesto(unittest.TestCase):
         self.assertIsNone(res.certificado)
 
 
+FIXTURE_MALAGA = ROOT / "tests" / "fixtures" / "t666_malaga_2025" / "malaga_2025.json"
+
+
+def _malaga(exento: bool):
+    import json
+    d = json.loads(FIXTURE_MALAGA.read_text(encoding="utf-8"))
+    secs = [F.Seccion(s, p, "29", m) for s, p, m in d["secciones"]]
+    cfg = _cfg(15, exentos=("29054",) if exento else ())
+    cfg["validation"]["province_districts"] = {"29": 15}
+    return secs, [tuple(a) for a in d["aristas"]], d["nombres"], cfg
+
+
+@unittest.skipUnless(HAY_ORTOOLS, "ortools no instalado")
+class MalagaReal(unittest.TestCase):
+    """Málaga 2025 (datos oficiales del fixture, con su procedencia y sha256)."""
+
+    def test_sin_la_exencion_de_fuengirola_certificado_local(self):
+        secs, aristas, nombres, cfg = _malaga(exento=False)
+        res = F.formar(secs, aristas, _reglas(cfg, sum(s.poblacion for s in secs)), nombres=nombres,
+                       tiempos={"nivel1": 5.0})
+        self.assertEqual(res.estado, "CERTIFICADO")
+        self.assertEqual(res.certificado["clase"], "enclave_bajo_suelo")
+        self.assertEqual(res.certificado["zona"][0], "29054")
+        self.assertIn("Fuengirola (84.857)", res.certificado["lectura"])
+        self.assertIn("Mijas", res.certificado["lectura"])
+        self.assertIn("Benalmádena", res.certificado["lectura"])
+
+    def test_con_la_exencion_declarada_el_nivel_1_es_factible(self):
+        from collections import defaultdict
+        secs, aristas, nombres, cfg = _malaga(exento=True)
+        reglas = _reglas(cfg, sum(s.poblacion for s in secs))
+        adj = defaultdict(set)
+        for u, v, _ in aristas:
+            adj[u].add(v)
+            adj[v].add(u)
+        pv = F._Provincia("29", 15, secs, adj, {}, reglas, nombres)
+        self.assertIsNone(pv.prueba_local())
+        self.assertEqual(sorted(pv.D), ["29067", "29069"])  # Málaga y Marbella se parten
+        n1 = F._Nivel1(pv, Fraction(1, 4))
+        _, st = n1.resolver(20.0)
+        self.assertIn(st, ("OPTIMAL", "FEASIBLE"))
+
+
 class ReglasDeFormacion(unittest.TestCase):
+    def test_fuera_de_alcance_falla_cerrado(self):
+        # el modelo da un trozo por municipio y acota con la disciplina: fuera de eso no habría certificado sano
+        with self.assertRaises(F.FormacionError):
+            _reglas(_cfg(4, max_mixtos=2), 360)
+        cfg = _cfg(4)
+        cfg["validation"]["require_municipality_discipline"] = False
+        with self.assertRaises(F.FormacionError):
+            _reglas(cfg, 360)
+
     def test_rango_municipal_es_el_del_nucleo(self):
         r = _reglas(_cfg(4), 360)
         self.assertEqual(r.objetivo, Fraction(90))
@@ -179,6 +234,20 @@ class EntradaCondicional(unittest.TestCase):
                 mock.patch.object(G, "formar_global") as fg:
             self.assertEqual(G.decidir("contrato.yaml", True, None, cfg=self.cfg), "rapida_no_evaluable")
         fg.assert_not_called()
+
+    def test_sonda_fallida_conserva_la_rapida(self):
+        via, _, fg = self._decidir(True, ["R-POB-TECHO:10 163644 > 137324.0"], None)
+        self.assertEqual(via, "rapida_sonda_fallida")
+        fg.assert_not_called()
+
+    def test_solo_los_atascos_derivan_a_la_global(self):
+        G = self.G
+        self.assertTrue(G.es_atasco("M04: componente abierto sin cardinalidad factible provincia 28: {...}"))
+        self.assertTrue(G.es_atasco("M04: SEQUENTIAL_PARTITION_SEARCH_EXHAUSTED 28/28079/Madrid; attempts=3"))
+        for datos in ("M04: falta columna CUMUN", "M04: municipio 28/28079 no conexo en M03",
+                      "M04: invalid administrative component source binding: {}",
+                      "M04: lookup de particiones inexistente: x", None, ""):
+            self.assertFalse(G.es_atasco(datos), datos)
 
     def test_atasco_entra(self):
         via, _, fg = self._decidir(True, ["R-POB-TECHO:10 163644 > 137324.0"], ["R-POB-TECHO:10"])

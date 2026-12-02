@@ -6,9 +6,13 @@ VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Huella de motor, contrato y política · formación global en la capa M04
 FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 1.4 (deslinde/formacion.py y las
-  reglas que la validan, reglas/modelo.py y reglas/evaluar.py): cambiarlas cambia la formación de las provincias
-  que la usan. Sin cambios en el resto de capas.
+CAMBIOS: 1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 1.4: deslinde/__init__.py,
+  deslinde/formacion.py, todo deslinde/reglas/*.py (el núcleo que juzga la formación rápida y valida el plan),
+  deslinde/exenciones.py y ddd_core/population_cap_exemptions.py (exenciones de techo que lee el núcleo). La sonda
+  de la optimización NO entra: su código ya es la capa M05, y meterlo aquí invalidaría todos los checkpoints de
+  formación con cada cambio de la optimización aunque la formación no cambie (solo decide en las provincias cuya
+  formación rápida es inválida, y la optimización que se reutiliza encima se rehace igualmente al cambiar la M05).
+  Sin cambios en el resto de capas.
   1.1.0 (T-216) — capa `motor2` solo con `--motor motor2` (o DDD_MOTOR=motor2): huella de ddd_motor2
   (ddd_motor2/produccion.huella_motor: código, tablas de naturalidad, función y N) y `motor: motor2`; la huella total la
   incluye. Con `m05` (por defecto) la salida es byte a byte la de 1.0.0. `comparar` en la etapa 6: si la capa motor2
@@ -47,9 +51,12 @@ from herramientas.huella_checkpoint_m05 import build_fingerprint as build_m05_fi
 ESQUEMA = "ddd.checkpoint-engine/1.0"
 POLITICA = "configuracion/politica_generacion_territorial_2025.yaml"
 M04_FICHEROS_FIJOS = ("modulos/04_generar_semillas.py", "configuracion/m04_engine.json",
+                      "paquetes/deslinde/src/deslinde/__init__.py",
                       "paquetes/deslinde/src/deslinde/formacion.py",
-                      "paquetes/deslinde/src/deslinde/reglas/modelo.py",
-                      "paquetes/deslinde/src/deslinde/reglas/evaluar.py")
+                      "paquetes/deslinde/src/deslinde/exenciones.py",
+                      "ddd_core/population_cap_exemptions.py")
+# T-666: todo el núcleo de reglas que importa la formación global (modelo, evaluar, criterios, __init__…)
+M04_GLOB_DESLINDE = "paquetes/deslinde/src/deslinde/reglas/*.py"
 M04_GLOB = "ddd_core/m04_*.py"
 MATCH = "MATCH"
 MISMATCH = "CHECKPOINT_ENGINE_MISMATCH"
@@ -76,6 +83,7 @@ def _canon(data) -> bytes:
 def ficheros_motor_m04(root_dir: Path) -> list[str]:
     rels = [r for r in M04_FICHEROS_FIJOS if (root_dir / r).is_file()]
     rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB) if p.is_file())
+    rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB_DESLINDE) if p.is_file())
     return rels
 
 

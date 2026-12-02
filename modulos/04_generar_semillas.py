@@ -331,10 +331,10 @@ def main():
             print(f"[Módulo 4] normalizados ddd_unit_id OGR-safe={changed}")
         expose_flexible_residual_units(args.params)
     except SystemExit as exc:
-        if exc.code in (0, None):
-            raise
+        if exc.code in (0, None) or not m04_formacion_global.es_atasco(str(exc.code)):
+            raise  # fallos de datos o de contrato: como hoy
         rapida_ok, error_rapida = False, str(exc.code)
-        print(f"[Módulo 4] formación rápida parada: {error_rapida}")
+        print(f"[Módulo 4] formación rápida atascada: {error_rapida}")
     # 7.7.0 (T-666): entrada condicional de la formación global de Deslinde; lo que hoy pasa no cambia.
     via = m04_formacion_global.decidir(args.params, rapida_ok, error_rapida, cfg=cfg, load_geo=load_geo)
     changed_after = normalize_unit_property_for_ogr(require(s4.get("out_geojson"), "Falta salida M04"))
