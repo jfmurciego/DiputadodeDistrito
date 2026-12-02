@@ -79,6 +79,11 @@ class GuionWindows(unittest.TestCase):
         self.assertIn("GetType().FullName", PS1)
         self.assertIn("exit 1", PS1)
 
+    def test_completitud_de_la_respuesta(self):
+        # tras la prueba de nac08 (18.568 bytes): paginada o con numberMatched/numberReturned distintos de lo recibido = no se espeja
+        for pieza in ("rel\"\\s*:\\s*\"next", "numberMatched", "numberReturned", "ESPEJO_INCOMPLETO"):
+            self.assertIn(pieza, PS1)
+
     def test_solo_bajar_no_toca_el_release_y_limite_exige_solo_bajar(self):
         self.assertIn("-Limite solo se usa con -SoloBajar", PS1)
         self.assertRegex(PS1, r"if \(-not \$SoloBajar\) \{\s*\$gh = Buscar-Gh")

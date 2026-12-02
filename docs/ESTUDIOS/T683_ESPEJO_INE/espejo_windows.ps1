@@ -1,5 +1,6 @@
 <#
 PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
+CAMBIOS 1.0.0 (incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
 cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
 MOTIVO: el INE corta la conexion a los runners y a la nube; el espejo con huella lo lee la adquisicion (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -69,7 +70,15 @@ function Valida-Provincia([string]$ruta, [string]$cpro) {
     $a = $t.Length - $t.Replace('[', '').Length; $b = $t.Length - $t.Replace(']', '').Length
     if ($a -ne $b) { return "corchetes sin cerrar ($a abiertos, $b cerrados): JSON cortado" }
     if (-not [regex]::IsMatch($t, '"type"\s*:\s*"FeatureCollection"')) { return 'no es un FeatureCollection' }
-    if (-not [regex]::IsMatch($t, '"type"\s*:\s*"Feature"')) { return 'FeatureCollection sin ninguna Feature' }
+    $feats = [regex]::Matches($t, '"type"\s*:\s*"Feature"').Count
+    if ($feats -eq 0) { return 'FeatureCollection sin ninguna Feature' }
+    # completitud (ESPEJO_INCOMPLETO): la adquisicion pide limit=10000 y lee una sola pagina; una respuesta paginada o cortada por el servidor dejaria secciones fuera sin avisar
+    if ([regex]::IsMatch($t, '"rel"\s*:\s*"next"')) { return "ESPEJO_INCOMPLETO: la respuesta esta paginada (enlace rel=next) y solo trae $feats features" }
+    $mm = [regex]::Match($t, '"numberMatched"\s*:\s*(\d+)')
+    if ($mm.Success -and [long]$mm.Groups[1].Value -ne $feats) { return "ESPEJO_INCOMPLETO: numberMatched=$($mm.Groups[1].Value) y llegaron $feats features" }
+    $mr = [regex]::Match($t, '"numberReturned"\s*:\s*(\d+)')
+    if ($mr.Success -and [long]$mr.Groups[1].Value -ne $feats) { return "ESPEJO_INCOMPLETO: numberReturned=$($mr.Groups[1].Value) y llegaron $feats features" }
+    if (-not $mm.Success) { Write-Host "  AVISO CPRO=${cpro}: el servidor no da numberMatched; no se puede comprobar que esten todas las features ($feats recibidas, $([IO.FileInfo]::new($ruta).Length) bytes)" }
     $cps = @([regex]::Matches($t, '"CPRO"\s*:\s*"?(\d+)') | ForEach-Object { $_.Groups[1].Value.TrimStart('0') } | Sort-Object -Unique)
     if ($cps.Count -ne 1 -or $cps[0] -ne $cpro.TrimStart('0')) { return "las features traen CPRO distintas de $cpro (halladas: $($cps -join ','))" }
     return $null
