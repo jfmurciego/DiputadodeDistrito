@@ -1,5 +1,11 @@
 {
  "bytes": 8503878,
+ "documento_formatos": {
+  "bytes": 284672,
+  "dice": "en elecciones Municipales los ficheros 09 y 10 no contienen datos del C.E.R.A. ni de municipios de menos de 250 habitantes",
+  "nombre": "FICHEROS.doc",
+  "sha256": "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5"
+ },
  "eleccion": "Asambleas de Ceuta y Melilla 2023-05-28",
  "formato": "ficheros de posiciones fijas de Infoelectoral (latin-1), filas tal cual de las comunidades 18 y 19",
  "obtenida": "2026-12-02",

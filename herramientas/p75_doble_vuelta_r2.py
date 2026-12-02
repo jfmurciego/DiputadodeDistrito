@@ -5,7 +5,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.3.1 · FECHA: 2026-12-02 · ESTADO: candidato
 ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.3.0_20261125.py
-CAMBIOS: 1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad); aut19 con cuadre.ok=false». Solo cambia el texto.
+CAMBIOS: 1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad)». Solo cambia el texto.
   1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómica 2026-11-25 y `bloques_vigente` excluye las `bloques_partidos_autonomicas_*` (por orden alfabético la autonómica ganaba a la nacional).
   1.2.1 (T-453): cada fila del informe lleva `votos_total` y el log imprime una línea `P75_CIFRAS territorio=… votos_total=… sin_casar_pct=… sin_bloque_pct=…`
   por territorio con cifras (el informe de R2 no se lee desde la nube). Nada más cambia.
@@ -75,8 +75,8 @@ VOTOS_AUT = Path("datos/resultados/doble_vuelta_autonomicas")
 COMPOSICION_RUNS = Path("datos/composicion/MANIFEST_RUNS.json")
 CALENDARIO = Path("configuracion/calendario_autonomicas.csv")
 NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)",
-             "aut18": "excluida a propósito hasta T-682 (P75 por comunidad); aut19 con cuadre.ok=false",
-             "aut19": "excluida a propósito hasta T-682 (P75 por comunidad); aut19 con cuadre.ok=false"}
+             "aut18": "excluida a propósito hasta T-682 (P75 por comunidad)",
+             "aut19": "excluida a propósito hasta T-682 (P75 por comunidad)"}
 UMBRAL_SIN_CASAR = 5.0  # % de votos sin casar a partir del cual se avisa de elección o alias incorrectos
 _FECHA_ZIP = (2020, 1, 1, 0, 0, 0)
 

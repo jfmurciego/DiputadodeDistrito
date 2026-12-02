@@ -14,7 +14,10 @@ QUÉ HACE: `extraer` recorta del ZIP (verificado por sha256) las filas de las co
   `construir` suma los votos de las mesas por sección y partido (sigla de la fuente tal cual), los lleva al distrito del mapa vigente con
   `doble_vuelta_votos_aut.construir` (nivel sección) y escribe `datos/resultados/doble_vuelta_autonomicas/<aut>/202305/` con `procedencia: oficial` (D-259).
   Cuadre D-17 (TOPE_D17 0,005): el total oficial de la comunidad (fichero 08, sin mirar las mesas; contrastado con el 07) frente a la suma de mesas.
-  Lo que el total oficial trae y las mesas no (votos sin mesa en el fichero) va a `fuera_de_distritos`, no se reparte.
+  Lo que el total oficial trae y las mesas no es el CERA DERIVADO (decisión del Planificador, T-676/T-681): total oficial − suma de mesas, porque en
+  municipales los ficheros de mesas no incluyen el CERA (FICHEROS.doc de Interior, guardado con su sha256). No es una cifra oficial de CERA: el MANIFEST
+  la declara derivada (votos, votantes, blancos, nulos y censo) y va a `fuera_de_distritos`; no se reparte. Es válida solo si es coherente (ningún
+  componente negativo, censo de escrutinio de más y participación menor que la de las mesas); si no, `cuadre.ok` es falso.
 NO HACE: descargar, lanzar ni publicar.
 Uso: python herramientas/adaptador_infoelectoral_asambleas_2023.py extraer --zip 04202305_MESA.zip
      python herramientas/adaptador_infoelectoral_asambleas_2023.py construir [--aut aut18 aut19]
@@ -41,6 +44,7 @@ ELECCION = "202305"
 TOPE_D17 = dv.TOPE_D17
 ZIP_SHA256 = "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
 ZIP_BYTES = 8503878
+FICHEROS_DOC_SHA256 = "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5"  # FICHEROS.doc del ZIP: formatos de Interior
 RELEASE = {"repositorio": "jfmurciego/DiputadodeDistrito", "tag": "fuente-infoelectoral-municipales-202305",
            "asset": "04202305_MESA.zip", "asset_id": 822311342}
 ORGANISMO = "Ministerio del Interior (Infoelectoral)"
@@ -71,6 +75,10 @@ def extraer(zip_path: Path, destino: Path) -> dict:
     con = {}
     with zipfile.ZipFile(zip_path) as z:
         crudo = {k: _lineas(z.read(n)) for k, n in FICHEROS.items()}
+        doc = z.read("FICHEROS.doc")
+    if sha256(doc) != FICHEROS_DOC_SHA256:
+        raise ValueError(f"FICHEROS.doc no es el fijado: {sha256(doc)}")
+    (destino / "FICHEROS.doc").write_bytes(doc)
     for k in ("07", "08", "09", "10"):  # tipo(2) año(4) mes(2) vuelta(1) comunidad(2) …
         con[k] = [l for l in crudo[k] if l[9:11] in COMUNIDADES]
     usadas = {l[23:29] for l in con["10"]}
@@ -83,6 +91,8 @@ def extraer(zip_path: Path, destino: Path) -> dict:
     origen = {"schema": "ddd.fuente-recortada/1.0", "organismo": ORGANISMO, "eleccion": f"Asambleas de Ceuta y Melilla {FECHA_ELECCION}",
               "proceso": "04 Municipales 2023-05 (fichero por mesa)", "release": RELEASE, "bytes": ZIP_BYTES, "sha256": ZIP_SHA256,
               "obtenida": "2026-12-02", "formato": "ficheros de posiciones fijas de Infoelectoral (latin-1), filas tal cual de las comunidades 18 y 19",
+              "documento_formatos": {"nombre": "FICHEROS.doc", "bytes": len(doc), "sha256": FICHEROS_DOC_SHA256,
+                                     "dice": "en elecciones Municipales los ficheros 09 y 10 no contienen datos del C.E.R.A. ni de municipios de menos de 250 habitantes"},
               "recortes": huellas}
     (destino / "ORIGEN.json").write_text(json.dumps(origen, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return origen
@@ -103,31 +113,45 @@ def leer(origen: Path, com: str) -> dict:
         s = siglas[l[23:29]]
         por_seccion[(sec, s)] += int(l[29:36])
         por_partido[s] += int(l[29:36])
-    mesas = sum(int(l[79:86]) for l in L["09"] if l[9:11] == com)
+    m09 = [l for l in L["09"] if l[9:11] == com]
+    mesas = {"cand": sum(int(l[79:86]) for l in m09), "blancos": sum(int(l[65:72]) for l in m09), "nulos": sum(int(l[72:79]) for l in m09),
+             "censo": sum(int(l[30:37]) for l in m09)}
     ofi08: dict[str, int] = {}
     for l in L["08"]:
         if l[9:11] == com and l[11:13] == "99":  # total de comunidad (provincia 99)
             ofi08[siglas[l[14:20]] if l[14:20] in siglas else l[14:20]] = int(l[20:28])
-    # el total oficial «a candidaturas» del fichero 07 (fila de comunidad: provincia 99)
-    ofi07 = [int(l[141:149]) for l in L["07"] if l[9:11] == com and l[11:13] == "99"]
-    if len(ofi07) != 1:
-        raise ValueError(f"fichero 07: {len(ofi07)} filas de comunidad {com}")
-    return {"por_seccion": dict(por_seccion), "por_partido": dict(por_partido), "votos_mesas": mesas,
-            "oficial_08": ofi08, "oficial_07": ofi07[0]}
+    # fila oficial de la comunidad del fichero 07 (provincia 99): censo de escrutinio, blancos, nulos y votos a candidaturas
+    f07 = [l for l in L["07"] if l[9:11] == com and l[11:13] == "99"]
+    if len(f07) != 1:
+        raise ValueError(f"fichero 07: {len(f07)} filas de comunidad {com}")
+    o = f07[0]
+    return {"por_seccion": dict(por_seccion), "por_partido": dict(por_partido), "mesas": mesas,
+            "oficial_08": ofi08, "oficial_07": {"cand": int(o[141:149]), "blancos": int(o[125:133]), "nulos": int(o[133:141]), "censo": int(o[85:93])}}
 
 
 def cuadre(d: dict) -> dict:
-    """D-17: el total oficial de la comunidad frente a la suma de mesas. Sin cifras a mano: todo sale del fichero."""
+    """D-17 con CERA derivado: el total oficial de la comunidad (08, contrastado con el 07) frente a la suma de mesas; la diferencia (votos, blancos,
+    nulos, votantes y censo) es el CERA DERIVADO. Sin cifras a mano: todo sale del fichero. `ok` solo si la derivación es coherente."""
+    of, me = d["oficial_07"], d["mesas"]
     of08 = sum(d["oficial_08"].values())
-    if of08 != d["oficial_07"]:
-        raise ValueError(f"el total oficial no cuadra entre los ficheros 08 ({of08}) y 07 ({d['oficial_07']})")
-    fuera = of08 - d["votos_mesas"]
-    defecto = round(fuera / of08, 6) if of08 else 0.0
-    if sum(d["por_partido"].values()) != d["votos_mesas"]:
+    if of08 != of["cand"]:
+        raise ValueError(f"el total oficial no cuadra entre los ficheros 08 ({of08}) y 07 ({of['cand']})")
+    if sum(d["por_partido"].values()) != me["cand"]:
         raise ValueError("los ficheros 09 y 10 no suman lo mismo")
-    return {"total_oficial": of08, "votos_mesas": d["votos_mesas"], "votos_no_desglosados_por_mesa": fuera,
-            "defecto_frente_total": defecto, "tope_d17": TOPE_D17, "dentro_tope_d17": defecto <= TOPE_D17,
-            "dif_max_partido": max(abs(of - d["por_partido"].get(s, 0)) for s, of in d["oficial_08"].items())}
+    cera = {"votos_candidaturas": of["cand"] - me["cand"], "blancos": of["blancos"] - me["blancos"], "nulos": of["nulos"] - me["nulos"],
+            "censo": of["censo"] - me["censo"]}
+    cera["votantes"] = cera["votos_candidaturas"] + cera["blancos"] + cera["nulos"]
+    votantes_mesas = me["cand"] + me["blancos"] + me["nulos"]
+    cera["participacion"] = round(cera["votantes"] / cera["censo"], 4) if cera["censo"] > 0 else None
+    cera["participacion_mesas"] = round(votantes_mesas / me["censo"], 4)
+    coherente = (all(cera[k] >= 0 for k in ("votos_candidaturas", "blancos", "nulos")) and cera["censo"] > 0
+                 and cera["participacion"] is not None and cera["participacion"] < cera["participacion_mesas"])
+    bruto = round(cera["votos_candidaturas"] / of08, 6) if of08 else 0.0
+    defecto = 0.0 if coherente else bruto  # con CERA derivado coherente, la fuente por mesa cubre el total oficial sin CERA
+    cera["nota"] = "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA"
+    return {"total_oficial": of08, "votos_mesas": me["cand"], "cera_derivado": cera, "defecto_frente_total_bruto": bruto,
+            "defecto_frente_total": defecto, "tope_d17": TOPE_D17, "dentro_tope_d17": defecto <= TOPE_D17 and coherente,
+            "dif_max_partido": max(abs(o - d["por_partido"].get(s, 0)) for s, o in d["oficial_08"].items())}
 
 
 def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = ROOT / SALIDA_DIR, raiz: Path = ROOT) -> dict:
@@ -145,18 +169,19 @@ def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = RO
             w.writerow([sec, p, v])
     info = json.loads((origen / "ORIGEN.json").read_text(encoding="utf-8"))
     fu = {"fuente": {"organismo": ORGANISMO, "proceso": info["proceso"], "release": RELEASE["tag"], "asset_id": RELEASE["asset_id"],
-                     "zip_sha256": info["sha256"], "zip_bytes": info["bytes"],
+                     "zip_sha256": info["sha256"], "zip_bytes": info["bytes"], "formatos_sha256": info["documento_formatos"]["sha256"],
                      "recortes": {k: v["sha256"] for k, v in info["recortes"].items()}}}
-    fuera = {"votos_no_desglosados_por_mesa": c["votos_no_desglosados_por_mesa"]}
+    fuera = {"cera_votos_a_candidaturas_excluidos": c["cera_derivado"]["votos_candidaturas"]}  # clave de aut14; aquí derivado
     m = dv.construir(aut, ELECCION, run, entrada, "seccion", salida, fu, fuera, raiz)
     man_p = salida / "MANIFEST.json"
     man = json.loads(man_p.read_text(encoding="utf-8"))
     man["procedencia"] = "oficial"  # D-259: organismo electoral directo (Ministerio del Interior)
-    man["cuadre"].update({k: c[k] for k in ("total_oficial", "defecto_frente_total", "tope_d17", "dentro_tope_d17", "dif_max_partido")})
+    man["cuadre"].update({k: c[k] for k in ("total_oficial", "cera_derivado", "defecto_frente_total_bruto", "defecto_frente_total", "tope_d17",
+                                            "dentro_tope_d17", "dif_max_partido")})
     man["cuadre"]["ok"] = bool(man["cuadre"]["ok"]) and c["dentro_tope_d17"]
-    if not man["cuadre"]["ok"]:
-        man["cuadre"]["motivo"] = ("el total oficial de la comunidad trae votos que el fichero por mesa no desglosa; "
-                                   "superan el tope D-17 de votos fuera de distritos")
+    man["cuadre"]["motivo"] = (f"CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 {FICHEROS_DOC_SHA256[:8]}…: "
+                               "en municipales los ficheros de mesas no incluyen el CERA)"
+                               + ("" if man["cuadre"]["ok"] else "; la derivación NO es coherente: cuadre no válido"))
     man_p.write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     entrada.unlink()  # el CSV de entrada se reconstruye de los recortes; en el MANIFEST queda su sha256
     return man

@@ -5,8 +5,9 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de las Asambleas de Ceuta (aut18) y Melilla (aut19) 2023 (T-676)
 VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-FUNCIÓN: los valores esperados son literales de los ficheros oficiales (Interior, fichero 08 de totales de comunidad y 09/10 por mesa; BOE),
-  contados fuera del código del adaptador; nunca recalculados con él.
+FUNCIÓN: el cuadre se comprueba LEYENDO los ficheros oficiales de Interior (07 y 08 de totales de comunidad, 09 de mesas) con un lector propio del test
+  (posiciones del documento FICHEROS.doc), no con el código del adaptador ni con literales sueltos. El CERA derivado (total oficial − suma de mesas) lo decidió
+  el Planificador (T-676/T-681); el MANIFEST lo declara derivado, no oficial.
 """
 import csv
 import hashlib
@@ -26,9 +27,25 @@ ORIGEN = ROOT / "fuentes/infoelectoral_asambleas_2023"
 ESTAT = ROOT / "fuentes/estatutos_asambleas"
 SALIDA = ROOT / "datos/resultados/doble_vuelta_autonomicas"
 ZIP_SHA = "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"  # 04202305_MESA.zip, 8.503.878 bytes
-# literales del fichero oficial: total de comunidad (08/07) y suma de las mesas (09/10), votos a candidaturas
-OFICIAL = {"aut18": {"total": 33888, "mesas": 33753, "mesas_n": 96, "distritos": 25},
-           "aut19": {"total": 29359, "mesas": 29148, "mesas_n": 87, "distritos": 25}}
+COMUNIDAD = {"aut18": "18", "aut19": "19"}
+OFICIAL = {"aut18": {"mesas_n": 96, "distritos": 25}, "aut19": {"mesas_n": 87, "distritos": 25}}  # nº de mesas y de distritos del mapa vigente
+DOC_SHA = "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5"  # FICHEROS.doc de Interior
+
+
+def filas(n: str) -> list[str]:
+    return (ORIGEN / f"{n}042305_18_19.DAT").read_bytes().decode("latin-1").splitlines()
+
+
+def del_fichero(com: str) -> dict:
+    """Total oficial (07, fila de comunidad: provincia 99; 08 por candidatura) y suma de mesas (09), con posiciones del documento de formatos."""
+    f07 = [l for l in filas("07") if l[9:11] == com and l[11:13] == "99"]
+    assert len(f07) == 1
+    o = f07[0]
+    m = [l for l in filas("09") if l[9:11] == com]
+    t08 = sum(int(l[20:28]) for l in filas("08") if l[9:11] == com and l[11:13] == "99")
+    return {"of": {"cand": int(o[141:149]), "blancos": int(o[125:133]), "nulos": int(o[133:141]), "censo": int(o[85:93])}, "t08": t08, "mesas_n": len(m),
+            "me": {"cand": sum(int(l[79:86]) for l in m), "blancos": sum(int(l[65:72]) for l in m), "nulos": sum(int(l[72:79]) for l in m),
+                   "censo": sum(int(l[30:37]) for l in m)}}
 
 
 def sha(p: Path) -> str:
@@ -44,6 +61,8 @@ class Fuentes(unittest.TestCase):
         self.assertEqual(sorted(o["recortes"]), [f"{n}042305_18_19.DAT" for n in ("03", "07", "08", "09", "10")])
         for n, r in o["recortes"].items():
             self.assertEqual(sha(ORIGEN / n), r["sha256"], n)
+        self.assertEqual((o["documento_formatos"]["sha256"], sha(ORIGEN / "FICHEROS.doc")), (DOC_SHA, DOC_SHA))
+        self.assertIn("no contienen datos del C.E.R.A.", o["documento_formatos"]["dice"])
 
     def test_boe_estatutos(self):
         o = json.loads((ESTAT / "ORIGEN.json").read_text(encoding="utf-8"))["textos"]
@@ -67,26 +86,50 @@ class Votos(unittest.TestCase):
             self.assertEqual(m["nivel"], "seccion")
             self.assertEqual(m["cuadre"]["distritos"], OFICIAL[aut]["distritos"])
 
-    def test_cuadre_d17_contra_el_total_oficial(self):
-        for aut, v in OFICIAL.items():
+    def test_cera_derivado_sale_de_los_ficheros(self):
+        """Total oficial (07/08) − suma de mesas (09) = CERA derivado: votos, blancos, nulos, votantes y censo, leídos aquí del fichero."""
+        for aut, com in COMUNIDAD.items():
+            d = del_fichero(com)
+            self.assertEqual(d["t08"], d["of"]["cand"], aut)  # 08 y 07 dicen lo mismo
+            self.assertEqual(d["mesas_n"], OFICIAL[aut]["mesas_n"], aut)
             c = self.man(aut)["cuadre"]
-            self.assertEqual((c["total_oficial"], c["votos_entrada"], c["votos_salida"]), (v["total"], v["mesas"], v["mesas"]))
-            self.assertEqual(c["fuera_de_distritos"], {"votos_no_desglosados_por_mesa": v["total"] - v["mesas"]})
-            self.assertEqual(c["defecto_frente_total"], round((v["total"] - v["mesas"]) / v["total"], 6))
-            self.assertEqual(c["tope_d17"], 0.005)
+            cera = c["cera_derivado"]
+            self.assertEqual((c["total_oficial"], c["votos_entrada"], c["votos_salida"]), (d["of"]["cand"], d["me"]["cand"], d["me"]["cand"]))
+            for k_m, k_f in (("votos_candidaturas", "cand"), ("blancos", "blancos"), ("nulos", "nulos"), ("censo", "censo")):
+                self.assertEqual(cera[k_m], d["of"][k_f] - d["me"][k_f], f"{aut} {k_m}")
+            self.assertEqual(cera["votantes"], cera["votos_candidaturas"] + cera["blancos"] + cera["nulos"])
+            self.assertEqual(c["fuera_de_distritos"], {"cera_votos_a_candidaturas_excluidos": cera["votos_candidaturas"]})
+            self.assertEqual(c["defecto_frente_total_bruto"], round(cera["votos_candidaturas"] / d["of"]["cand"], 6))
+            self.assertIn("derivado", cera["nota"])
 
-    def test_ceuta_dentro_de_d17_y_melilla_fuera(self):
-        """Hallazgo de T-676: 135 votos (0,398 %) en Ceuta caben en D-17; 211 (0,719 %) en Melilla no."""
-        self.assertTrue(self.man("aut18")["cuadre"]["ok"])
-        self.assertTrue(self.man("aut18")["cuadre"]["dentro_tope_d17"])
-        self.assertFalse(self.man("aut19")["cuadre"]["ok"])
-        self.assertFalse(self.man("aut19")["cuadre"]["dentro_tope_d17"])
-        self.assertIn("motivo", self.man("aut19")["cuadre"])
+    def test_cera_derivado_es_coherente_y_el_cuadre_vale(self):
+        """Coherente: nada negativo, censo de escrutinio de más y participación menor que la de las mesas. Entonces D-17 se cumple y `ok` es verdadero."""
+        for aut, com in COMUNIDAD.items():
+            d = del_fichero(com)
+            c = self.man(aut)["cuadre"]
+            cera = c["cera_derivado"]
+            self.assertTrue(cera["votos_candidaturas"] > 0 and cera["blancos"] >= 0 and cera["nulos"] >= 0 and cera["censo"] > 0, aut)
+            votantes_mesas = d["me"]["cand"] + d["me"]["blancos"] + d["me"]["nulos"]
+            self.assertLess(cera["votantes"] / cera["censo"], votantes_mesas / d["me"]["censo"], aut)
+            self.assertEqual((c["defecto_frente_total"], c["dentro_tope_d17"], c["ok"]), (0.0, True, True), aut)
+            self.assertEqual(c["tope_d17"], 0.005)
+            self.assertIn("CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 b441f5f5", c["motivo"])
+        # el bruto de Melilla superaba D-17 (211 de 29.359): sin la derivación el cuadre no valdría
+        self.assertGreater(self.man("aut19")["cuadre"]["defecto_frente_total_bruto"], 0.005)
+        self.assertLessEqual(self.man("aut18")["cuadre"]["defecto_frente_total_bruto"], 0.005)
+
+    def test_derivacion_incoherente_no_cuadra(self):
+        """Si la fuente trajera MÁS votos en mesas que en el total (CERA negativo), el cuadre no vale."""
+        d = {"oficial_08": {"A": 90}, "oficial_07": {"cand": 90, "blancos": 1, "nulos": 1, "censo": 100}, "por_partido": {"A": 100},
+             "mesas": {"cand": 100, "blancos": 1, "nulos": 1, "censo": 100}}
+        c = a.cuadre(d)
+        self.assertFalse(c["dentro_tope_d17"])
+        self.assertEqual(c["defecto_frente_total"], c["defecto_frente_total_bruto"])
 
     def test_csv_suma_las_mesas(self):
         for aut, v in OFICIAL.items():
             with (SALIDA / aut / "202305" / f"{aut}_partidos.csv").open(encoding="utf-8") as f:
-                self.assertEqual(sum(int(r["votos"]) for r in csv.DictReader(f)), v["mesas"], aut)
+                self.assertEqual(sum(int(r["votos"]) for r in csv.DictReader(f)), del_fichero(COMUNIDAD[aut])["me"]["cand"], aut)
 
     def test_se_reconstruye_de_los_recortes(self):
         with tempfile.TemporaryDirectory() as td:

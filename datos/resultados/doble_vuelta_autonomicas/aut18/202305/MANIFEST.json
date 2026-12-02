@@ -3,13 +3,25 @@
  "composicion_ruta": "datos/composicion/runs/aut18_43755466122.csv",
  "composicion_sha256": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795",
  "cuadre": {
-  "defecto_frente_total": 0.003984,
+  "cera_derivado": {
+   "blancos": 1,
+   "censo": 2959,
+   "nota": "derivado (total oficial − suma de mesas); no es una cifra oficial de CERA",
+   "nulos": 18,
+   "participacion": 0.052,
+   "participacion_mesas": 0.5723,
+   "votantes": 154,
+   "votos_candidaturas": 135
+  },
+  "defecto_frente_total": 0.0,
+  "defecto_frente_total_bruto": 0.003984,
   "dentro_tope_d17": true,
   "dif_max_partido": 40,
   "distritos": 25,
   "fuera_de_distritos": {
-   "votos_no_desglosados_por_mesa": 135
+   "cera_votos_a_candidaturas_excluidos": 135
   },
+  "motivo": "CERA derivado = total oficial − suma de mesas (FICHEROS.doc de Interior, sha256 b441f5f5…: en municipales los ficheros de mesas no incluyen el CERA)",
   "ok": true,
   "tope_d17": 0.005,
   "total_oficial": 33888,
@@ -22,6 +34,7 @@
   "composicion": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795",
   "fuente": {
    "asset_id": 822311342,
+   "formatos_sha256": "b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5",
    "organismo": "Ministerio del Interior (Infoelectoral)",
    "proceso": "04 Municipales 2023-05 (fichero por mesa)",
    "recortes": {

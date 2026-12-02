@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 de los aut (T-427): autonómica vigente sobre el mapa del run M08 vigente, con R2 simulado y repositorio sintético
 VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS 1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `procesar_aut` no da OK a aut19 mientras su cuadre sea falso; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023): aut18 casa; aut19 está en CUADRE_NO_OK (0,72 % > D-17) y los dos siguen en `NO_APLICA` de P75 hasta decidir aut19.
+CAMBIOS 1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023, con CERA derivado, cuadre ok) y los dos siguen en `NO_APLICA` de P75 hasta T-682; un MANIFEST con `cuadre.ok` falso da CUADRE_NO_OK.
 ANTERIOR: legacy/tests/test_t427_p75_aut_v1.0.0_20261120.py
 FUNCIÓN: valores a mano: un aut OK con tabla y alias de SU comunidad; ningún aut en silencio (NO_APLICA con motivo, SIN_VOTOS_AUTONOMICOS,
   VOTOS_DE_OTRO_MAPA, DISTRITOS_NO_CASAN); nac y aut no se mezclan; los datos reales del repo cubren los 13 aut con votos y su MANIFEST casa
@@ -179,9 +179,6 @@ class DatosReales(unittest.TestCase):
         for t in con:
             ele = p75.eleccion_vigente_aut(ROOT, t)
             csvp, man, estado = p75.votos_aut(ROOT, t, vig[t], ele)
-            if t == "aut19":  # T-676: el total oficial trae 211 votos sin mesa (0,719 % > D-17); a decidir por el propietario
-                self.assertEqual(estado, "CUADRE_NO_OK", t)
-                continue
             self.assertEqual(estado, "", t)
             self.assertEqual(man["territorio"], t)
             self.assertTrue(man["cuadre"].get("ok") or man["cuadre"].get("exacto"), t)  # reagregación u T-426
@@ -196,21 +193,28 @@ class DatosReales(unittest.TestCase):
 
     def test_no_aplica_no_tiene_votos(self):
         for t in p75.NO_APLICA:
-            if t in ("aut18", "aut19"):  # T-676: ya tienen votos oficiales; siguen NO_APLICA hasta decidir aut19 (CUADRE_NO_OK)
+            if t in ("aut18", "aut19"):  # T-676: ya tienen votos oficiales; siguen NO_APLICA hasta T-682 (P75 por comunidad)
                 continue
             self.assertFalse((ROOT / p75.VOTOS_AUT / t).exists(), t)
 
-    def test_aut19_no_sale_ok_con_cuadre_roto(self):
-        """T-676: mientras el MANIFEST de aut19 tenga `cuadre.ok` falso, `procesar_aut` no la da por OK, ni con la exclusión de NO_APLICA ni sin ella."""
-        run = dict(p75.territorios_aut(ROOT))["aut19"]
-        man = json.loads((ROOT / p75.VOTOS_AUT / "aut19/202305/MANIFEST.json").read_text(encoding="utf-8"))
-        self.assertIs(man["cuadre"]["ok"], False)
+    def test_aut18_y_aut19_siguen_excluidas_y_un_cuadre_roto_no_pasa(self):
+        """T-676: hasta T-682 `procesar_aut` da NO_APLICA a aut18 y aut19 (no OK); y un MANIFEST suyo con `cuadre.ok` falso no vale (CUADRE_NO_OK)."""
         with tempfile.TemporaryDirectory() as td:
-            self.assertEqual(p75.procesar_aut(ROOT, "aut19", run, Path(td))["estado"], "NO_APLICA")
-            with mock.patch.dict(p75.NO_APLICA, clear=True):  # como si T-682 ya la hubiera retirado de la lista
-                f = p75.procesar_aut(ROOT, "aut19", run, Path(td))
-        self.assertEqual((f["estado"], f["eleccion"]), ("CUADRE_NO_OK", "2023-05"))
-        self.assertIsNone(f["sha256_salida"])
+            for t in ("aut18", "aut19"):
+                f = p75.procesar_aut(ROOT, t, dict(p75.territorios_aut(ROOT))[t], Path(td))
+                self.assertEqual(f["estado"], "NO_APLICA", t)
+                self.assertIn("T-682", f["motivo"])
+            run = dict(p75.territorios_aut(ROOT))["aut19"]
+            origen = ROOT / p75.VOTOS_AUT / "aut19/202305"
+            roto = Path(td) / "votos/aut19/202305"
+            roto.mkdir(parents=True)
+            (roto / "aut19_partidos.csv").write_bytes((origen / "aut19_partidos.csv").read_bytes())
+            man = json.loads((origen / "MANIFEST.json").read_text(encoding="utf-8"))
+            self.assertIs(man["cuadre"]["ok"], True)
+            man["cuadre"]["ok"] = False
+            (roto / "MANIFEST.json").write_text(json.dumps(man), encoding="utf-8")
+            with mock.patch.object(p75, "VOTOS_AUT", Path(td) / "votos"):
+                self.assertEqual(p75.votos_aut(ROOT, "aut19", run, "2023-05")[2], "CUADRE_NO_OK")
 
 
 class Boton(unittest.TestCase):
