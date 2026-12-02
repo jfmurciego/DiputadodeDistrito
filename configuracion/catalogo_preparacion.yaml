@@ -848,6 +848,7 @@ territories:
         source_commit: 08aa908e20230ef93ef014ff269e1ae2f68b0756
       evidence:
         territorial_product: territorios/nac03/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac03/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac04
   name: Congreso Almería
