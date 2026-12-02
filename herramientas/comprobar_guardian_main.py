@@ -3,8 +3,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (salvo clon
-  superficial) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
+CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
 CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de docs/registro/ (nombre, título con
@@ -117,16 +116,23 @@ def comprobar_registro(raiz: Path) -> list[str]:
         try:
             existe = subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=raiz,
                                     capture_output=True, text=True, timeout=60)
-            somero = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=raiz,
-                                    capture_output=True, text=True, timeout=60).stdout.strip() == "true"
             r = subprocess.run(["git", "show", f"{sha}:{REGISTRO}"], cwd=raiz, capture_output=True,
                                text=True, timeout=60)
         except (OSError, subprocess.SubprocessError) as e:
             return [f"::error file={REGISTRO}::git no responde al comprobar Anterior {anterior_rel}: {e}"]
         if existe.returncode != 0:
-            if somero:  # clon superficial (CI): el commit puede no estar descargado
-                return []
-            return [f"::error file={REGISTRO}::Anterior {anterior_rel}: el commit no existe en este repositorio"]
+            # clon superficial (CI): el commit puede no estar descargado; se pide a origin y, si no aparece, falla
+            try:
+                subprocess.run(["git", "fetch", "--depth=1", "-q", "origin", sha], cwd=raiz, capture_output=True,
+                               text=True, timeout=120)
+                existe = subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=raiz,
+                                        capture_output=True, text=True, timeout=60)
+                r = subprocess.run(["git", "show", f"{sha}:{REGISTRO}"], cwd=raiz, capture_output=True,
+                                   text=True, timeout=60)
+            except (OSError, subprocess.SubprocessError) as e:
+                return [f"::error file={REGISTRO}::git no responde al pedir {anterior_rel} a origin: {e}"]
+            if existe.returncode != 0:
+                return [f"::error file={REGISTRO}::Anterior {anterior_rel}: el commit no existe ni en origin"]
         previa = _version(r.stdout) if r.returncode == 0 else None
         if not previa:
             return [f"::error file={REGISTRO}::el commit {sha[:7]} no contiene un registro con «Versión:» parseable"]

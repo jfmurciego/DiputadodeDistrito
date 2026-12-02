@@ -154,3 +154,26 @@ class AnteriorGit(Base):
         for malo in ("git:abc", "git:sin-commit-previo"):
             self._con_anterior(malo)
             self.assertTrue(any("40 hex" in e for e in g.comprobar_registro(self.raiz)), malo)
+
+    def test_clon_superficial_pide_el_sha_a_origin_y_pasa(self):
+        origen = self.raiz / "origen"
+        origen.mkdir()
+        (origen / "docs").mkdir()
+        (origen / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
+        def git(cwd, *a):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        git(origen, "init", "-q")
+        git(origen, "add", "-A")
+        git(origen, "commit", "-q", "-m", "a")
+        sha = git(origen, "rev-parse", "HEAD")
+        (origen / "otro.txt").write_text("x", encoding="utf-8")
+        git(origen, "add", "-A")
+        git(origen, "commit", "-q", "-m", "b")
+        clon = self.raiz / "clon"
+        git(self.raiz, "clone", "-q", "--depth=1", f"file://{origen}", str(clon))
+        self.assertNotEqual(subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=clon, capture_output=True).returncode, 0)
+        texto = CABECERA.replace("Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md", f"Anterior: git:{sha}") \
+            .replace("Versión: 1.0.105", "Versión: 1.0.106")
+        (clon / nr.REGISTRO).write_text(texto, encoding="utf-8")
+        self.assertEqual(g.comprobar_registro(clon), [])
