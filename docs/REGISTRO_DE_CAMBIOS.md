@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.817
+Versión: 1.0.818
 Fecha: 2026-12-02
-Alcance: T-672b — Afinado de la exención de linaje del test T-570
+Alcance: T-671 — el mapa no cae si falla el servidor de datos
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t672b-afinar-exencion-linaje.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0caa3d2eb98a16547c856a58dcbde066f9537dab
+Cambios/motivo: entrada docs/registro/2026-12-02_t671-visor-resiliente.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:dd630ddc50da5f3435ec4066d8821267a38ddcc3
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0caa3d2eb98a16547c856a58dcbde066f9537dab
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.818 · [2026-12-02 — T-671 — el mapa no cae si falla el servidor de datos](registro/2026-12-02_t671-visor-resiliente.md)
 - 1.0.817 · [2026-12-02 — T-672b — Afinado de la exención de linaje del test T-570](registro/2026-12-02_t672b-afinar-exencion-linaje.md)
 - 1.0.816 · [2026-12-02 — T-672 — El test de linaje no cuenta como bloqueo la «evaluación de generación pendiente»](registro/2026-12-02_t672-test-linaje-pregeneracion.md)
 - 1.0.815 · [2026-12-02 — Coordinador — Tablero de estado del 02-12](registro/2026-12-02_coord-estado-0212.md)
