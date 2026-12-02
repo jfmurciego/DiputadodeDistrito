@@ -1496,6 +1496,7 @@ territories:
         source_commit: f45589d98baff92cb7ceb54df900a8c36f6664a0
       evidence:
         territorial_product: territorios/nac21/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac21/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac22
   name: Congreso Huesca
