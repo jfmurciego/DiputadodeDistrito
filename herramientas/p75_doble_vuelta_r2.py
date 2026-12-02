@@ -3,9 +3,10 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.3.1_20261202.py
-CAMBIOS: 1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
+VERSIÓN: 1.4.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.0_20261202.py
+CAMBIOS: 1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
+  1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
   cuadre, votos de otro mapa, sin votos, distritos que no casan, cobertura baja, sin CSV M07; con `motivo` siempre; nunca se sube ni se publica), `no_aplica` o
   `fallo` (infraestructura: R2, sha256, ERROR). Una excepción en un territorio es una fila ERROR, no corta el bucle. El informe cuenta `publicables` y
   `apartadas`; el log imprime `P75_APARTADA …` y `P75_RESUMEN publicables=N apartadas=M fallos=K`. Salida: 1 si hay algún `fallo` o si no queda ningún
@@ -13,8 +14,8 @@ CAMBIOS: 1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada 
   (CSV o MANIFEST ilegible: ValueError/KeyError) es `DATOS_ILEGIBLES`, apartada con motivo; uno de subida a R2 es `ERROR_SUBIDA`, fallo. REGRESIÓN: una comunidad que el
   informe previo de R2 daba OK y ahora queda apartada sale como `::error`, sale 1 y va al resumen del job (`$GITHUB_STEP_SUMMARY`); si nunca estuvo OK, `::warning`.
   Acotado: `DATOS_ILEGIBLES` solo sale de LEER los datos de la comunidad (calendario, votos, MANIFEST, CSV M07: `DatosIlegibles`); un ValueError/KeyError de R2 o del archivo es `ERROR` (fallo).
-  Rastro de regresión en el informe fusionado: la fila apartada lleva `antes_ok` (run_p75 del OK anterior, también si cambian bloques o alias) o, si el ZIP anterior sigue en R2,
-  se conserva la fila OK con `apartada_en` {run_p75, estado, motivo}.
+  Rastro de regresión en el informe fusionado: la fila apartada lleva `antes_ok` (run_p75 del OK anterior, también si cambian bloques o alias) ; la apartada
+  gana siempre a la OK anterior aunque su ZIP siga en R2 (1.4.1).
   1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad)». Solo cambia el texto.
   1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómica 2026-11-25 y `bloques_vigente` excluye las `bloques_partidos_autonomicas_*` (por orden alfabético la autonómica ganaba a la nacional).
   1.2.1 (T-453): cada fila del informe lleva `votos_total` y el log imprime una línea `P75_CIFRAS territorio=… votos_total=… sin_casar_pct=… sin_bloque_pct=…`
@@ -181,10 +182,9 @@ def fusionar_informe(anterior: dict | None, nuevo: dict, sha_en_r2=None) -> dict
             if vale_previa and previa.get("estado") == "OK" and sha_en_r2 is not None and previa.get("clave_r2") \
                     and sha_en_r2(previa["clave_r2"]) != previa.get("sha256_salida"):
                 vale_previa = False
-            if f["estado"] in ("OK", "NO_APLICA") or not vale_previa:
+            # T-682b: la apartada de ESTE run gana siempre (no publicable, con `antes_ok` si había un OK): nunca se conserva una fila OK de una comunidad apartada
+            if f["estado"] in ("OK", "NO_APLICA") or not vale_previa or clasificar(f) == "apartada":
                 filas[f["territorio"]] = f
-            elif "antes_ok" in f:  # la fila OK anterior sigue (su ZIP está en R2) pero deja constancia de que este run la apartó
-                filas[f["territorio"]] = dict(previa, apartada_en={"run_p75": f.get("run_p75"), "estado": f["estado"], "motivo": f.get("motivo")})
         out = dict(nuevo, territorios=[filas[t] for t in sorted(filas)])
     out["ok"] = sum(f["estado"] == "OK" for f in out["territorios"])
     out["total"] = len(out["territorios"])

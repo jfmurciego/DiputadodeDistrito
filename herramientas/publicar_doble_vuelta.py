@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.8.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.7.0_20261202.py
-CAMBIOS: 1.8.0 (T-682, D-266/D-270): una comunidad APARTADA por la P75 (`CUADRE_NO_OK`, `DATOS_ILEGIBLES`, `SIN_ELECCION_VIGENTE`, `COBERTURA_BAJA`, `DISTRITOS_NO_CASAN`,
+VERSIÓN: 1.8.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.0_20261202.py
+CAMBIOS: 1.8.1 (T-682b): defensa en profundidad: una fila con `apartada_en` se trata como apartada (no publicable: se salta con `::warning` y va a `sin_doble_vuelta`) aunque diga OK y traiga `clave_r2`; si su `apartada_en` no es un estado apartado o no trae motivo, INFORME_INCOMPLETO.
+  1.8.0 (T-682, D-266/D-270): una comunidad APARTADA por la P75 (`CUADRE_NO_OK`, `DATOS_ILEGIBLES`, `SIN_ELECCION_VIGENTE`, `COBERTURA_BAJA`, `DISTRITOS_NO_CASAN`,
   `SIN_CSV_M07`, `VARIOS_CSV_M07`, `VOTOS_DE_OTRO_MAPA`; con motivo y sin ZIP) ya no rechaza todo el informe: se salta con `::warning` y su motivo en `sin_doble_vuelta`, y se publican
   las OK. Un fallo de infraestructura, un estado desconocido o una apartada sin motivo siguen rechazando todo.
   1.7.0 (T-676): FALLA CERRADO también si el MANIFEST de la comunidad no trae `cuadre.ok` (o `cuadre.exacto`) verdadero (`CUADRE_NO_OK`): ninguna comunidad con el cuadre D-17 roto se publica, aunque la P75 la dé por OK. Mismo criterio que `p75_doble_vuelta_r2.votos_aut`.
@@ -374,6 +375,18 @@ def _exigir_cuadre(root: Path | None, t: str, eleccion: str | None) -> None:
         raise DobleVueltaError(f"CUADRE_NO_OK: {t}: el cuadre del MANIFEST {ruta} no es correcto ({cu.get('motivo') if isinstance(cu, dict) else 'sin cuadre'}); no se publica")
 
 
+def _sin_publicar_si_apartada(x: dict) -> dict:
+    """T-682b: una fila con `apartada_en` es de una comunidad que el último run de la P75 apartó: nunca se publica, diga lo que diga su `estado`."""
+    a = x.get("apartada_en")
+    if not a:
+        return x
+    a = a if isinstance(a, dict) else {}
+    y = {k: v for k, v in x.items() if k not in ("clave_r2", "sha256_salida", "apartada_en")}
+    y["estado"] = a.get("estado") if a.get("estado") in ESTADOS_APARTADA else "APARTADA_EN_ESTADO_DESCONOCIDO"  # este último rechaza todo, como cualquier estado desconocido
+    y["motivo"] = a.get("motivo") or None
+    return y
+
+
 def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None) -> tuple[dict[str, bytes], list[dict], list[dict], dict]:
     """(ficheros, entradas, sin_doble_vuelta, cabecera) de los aut del P75 fijado; todo validado en memoria."""
     for k in ("run_p75", "informe_clave", "informe_sha256"):
@@ -383,7 +396,7 @@ def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None
                            _clave_informe("aut", None)))
     if inf.get("eleccion") != "autonomicas" or str(inf.get("run_p75")) != str(pin["run_p75"]):
         raise DobleVueltaError(f"INFORME_NO_ES_EL_FIJADO: {inf.get('eleccion')}/{inf.get('run_p75')} != autonomicas/{pin['run_p75']}")
-    filas = inf.get("territorios") or []
+    filas = [_sin_publicar_si_apartada(x) for x in inf.get("territorios") or []]
     ids = [x.get("territorio") for x in filas]
     malos_ids = [i for i in ids if not isinstance(i, str) or not TERRITORIO_AUT.match(i)]
     if malos_ids:

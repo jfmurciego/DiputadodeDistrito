@@ -3,8 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 trata cada comunidad por separado (T-682, D-266/D-270)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t682_p75_apartadas_v1.0.0_20261202.py
 FUNCIÓN: con una comunidad que no cuadra (aut02, cuadre.ok=false) y otra que sí (aut01), la buena sale publicable, la mala apartada con su motivo
   y el run no falla entero; sin ningún publicable, o con un fallo de infraestructura, el run sale rojo.
 """
@@ -157,11 +157,14 @@ class Apartadas(unittest.TestCase):
             {"territorio": "aut01", "estado": "OK", "run": "3001", "run_p75": "7-1", "clave_r2": "k", "sha256_salida": "h"}]}
         nuevo = lambda ent: {"eleccion": "autonomicas", "entradas": ent, "run_p75": "8-1", "territorios": [
             {"territorio": "aut01", "estado": "CUADRE_NO_OK", "run": "3001", "run_p75": "8-1", "motivo": "cuadre"}]}
-        # el ZIP anterior sigue en R2: se conserva la fila OK con la constancia
+        # T-682b: aunque el ZIP anterior siga en R2, gana la apartada (no publicable), con `antes_ok`; nunca una fila OK con `apartada_en`
         out = p75.fusionar_informe(previo, nuevo(entradas), lambda k: "h")
         f = out["territorios"][0]
-        self.assertEqual((f["estado"], f["apartada_en"]["estado"], f["apartada_en"]["run_p75"]), ("OK", "CUADRE_NO_OK", "8-1"))
-        # el ZIP ya no está: gana la apartada, con `antes_ok`
+        self.assertEqual((f["estado"], f["antes_ok"], f["motivo"]), ("CUADRE_NO_OK", "7-1", "cuadre"))
+        self.assertNotIn("apartada_en", f)
+        self.assertNotIn("clave_r2", f)
+        self.assertEqual((out["ok"], out["apartadas"], out["publicables"]), (0, 1, 0))
+        # el ZIP ya no está: igual
         out = p75.fusionar_informe(previo, nuevo(entradas), lambda k: None)
         self.assertEqual((out["territorios"][0]["estado"], out["territorios"][0]["antes_ok"]), ("CUADRE_NO_OK", "7-1"))
         # cambian bloques o alias: el informe empieza de nuevo y el rastro sigue
@@ -197,6 +200,54 @@ class PublicadorAcepta(unittest.TestCase):
         self.assertFalse(any(f.startswith("aut19/") for f in ficheros))
         self.assertEqual([(x["id"], x["estado"]) for x in ind["sin_doble_vuelta"]], [("aut19", "CUADRE_NO_OK")])
         self.assertIn("::warning title=DOBLE_VUELTA_APARTADA_CUADRE_NO_OK::aut19", out)
+
+    def test_de_extremo_a_extremo_la_apartada_del_run_no_publica_el_zip_viejo(self):
+        """T-682b: informe previo con la comunidad OK y su ZIP aún en R2; el run actual la aparta (DATOS_ILEGIBLES); tras fusionar, el publicador no la publica."""
+        import test_t427_publicar_aut as tp
+        import publicar_doble_vuelta as pdv
+        from test_t419_publicar_doble_vuelta import Montaje, zips_buenos
+        ok = lambda t, run_p75: {"territorio": t, "run": "3001", "estado": "OK", "eleccion": "2026-05", "sin_casar_pct": 0.0, "aproximado_en_distrito": False,
+                                 "nivel": "seccion", "sha256_salida": tp.sha(tp.ZA), "clave_r2": tp.CLAVE, "run_p75": run_p75}
+        entradas = {"bloques": {"sha256": "c" * 64}, "alias": {"sha256": "d" * 64}}
+        previo = {"eleccion": "autonomicas", "entradas": entradas, "run_p75": "7-1", "territorios": [ok("aut01", "7-1"), ok("aut19", "7-1")]}
+        nuevo = {"eleccion": "autonomicas", "entradas": entradas, "run_p75": "8-1", "territorios": [
+            ok("aut01", "8-1"), {"territorio": "aut19", "run": "3001", "estado": "DATOS_ILEGIBLES", "run_p75": "8-1", "motivo": "MANIFEST ilegible"}]}
+        out = p75.fusionar_informe(previo, nuevo, lambda k: tp.sha(tp.ZA))  # el ZIP viejo de aut19 sigue en R2 con su sha256
+        f19 = next(f for f in out["territorios"] if f["territorio"] == "aut19")
+        self.assertEqual((f19["estado"], f19["antes_ok"]), ("DATOS_ILEGIBLES", "7-1"))
+        with mock.patch.object(pdv, "ESPERADOS", 2), tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
+            m = Montaje(Path(t), zips_buenos())
+            tp.con_aut(filas=out["territorios"])(m)
+            man = Path(t) / "datos/resultados/doble_vuelta_autonomicas"
+            (man / "aut19/202605").mkdir(parents=True)  # con su MANIFEST válido, para que publicar el ZIP viejo no pudiera fallar por otra causa
+            (man / "aut19/202605/MANIFEST.json").write_bytes((man / "aut01/202605/MANIFEST.json").read_bytes())
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                ind = pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-12-02", sitio=Path(t) / "sitio")
+            ficheros = {str(p.relative_to(d)) for p in Path(d).rglob("*") if p.is_file()}
+        self.assertIn("aut01/resultados_doble_vuelta.csv", ficheros)
+        self.assertFalse(any(f.startswith("aut19/") for f in ficheros))
+        self.assertEqual([(x["id"], x["estado"]) for x in ind["sin_doble_vuelta"]], [("aut19", "DATOS_ILEGIBLES")])
+        self.assertIn("::warning title=DOBLE_VUELTA_APARTADA_DATOS_ILEGIBLES::aut19", buf.getvalue())
+
+    def test_fila_ok_con_apartada_en_no_se_publica(self):
+        """T-682b, defensa en profundidad: una fila OK (con ZIP) que lleve `apartada_en` se trata como apartada."""
+        import test_t427_publicar_aut as tp
+        ok19 = {"territorio": "aut19", "run": "3001", "estado": "OK", "eleccion": "2026-05", "sin_casar_pct": 0.0, "aproximado_en_distrito": False,
+                "nivel": "seccion", "sha256_salida": tp.sha(tp.ZA), "clave_r2": tp.CLAVE,
+                "apartada_en": {"run_p75": "8-1", "estado": "CUADRE_NO_OK", "motivo": "el cuadre de votos no es correcto"}}
+        ind, err, out, ficheros = self.correr([ok19])
+        self.assertEqual(err, "")
+        self.assertIn("aut01/resultados_doble_vuelta.csv", ficheros)
+        self.assertFalse(any(f.startswith("aut19/") for f in ficheros))
+        self.assertEqual([(x["id"], x["estado"], x["motivo"]) for x in ind["sin_doble_vuelta"]],
+                         [("aut19", "CUADRE_NO_OK", "el cuadre de votos no es correcto")])
+        self.assertIn("DOBLE_VUELTA_APARTADA_CUADRE_NO_OK::aut19", out)
+        # `apartada_en` ilegible o sin estado apartado: rechaza todo, no publica nada
+        for a in ({"run_p75": "8-1"}, "x", {"estado": "OK", "motivo": "m"}, {"estado": "CUADRE_NO_OK"}):
+            _, err, _, ficheros = self.correr([dict(ok19, apartada_en=a)])
+            self.assertIn("INFORME_INCOMPLETO", err)
+            self.assertEqual(ficheros, set())
 
     def test_apartada_sin_motivo_estado_desconocido_o_sin_ok_siguen_rechazando(self):
         for fila, ok, causa in (({"territorio": "aut19", "run": "1", "estado": "CUADRE_NO_OK"}, True, "INFORME_INCOMPLETO"),
