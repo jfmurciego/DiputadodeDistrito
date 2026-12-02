@@ -3,9 +3,21 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.3.0_20261125.py
-CAMBIOS: 1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad)». Solo cambia el texto.
+VERSIÓN: 1.4.2 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.1_20261202.py
+CAMBIOS: 1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
+  1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
+  1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
+  cuadre, votos de otro mapa, sin votos, distritos que no casan, cobertura baja, sin CSV M07; con `motivo` siempre; nunca se sube ni se publica), `no_aplica` o
+  `fallo` (infraestructura: R2, sha256, ERROR). Una excepción en un territorio es una fila ERROR, no corta el bucle. El informe cuenta `publicables` y
+  `apartadas`; el log imprime `P75_APARTADA …` y `P75_RESUMEN publicables=N apartadas=M fallos=K`. Salida: 1 si hay algún `fallo` o si no queda ningún
+  publicable; 0 (verde, con `::warning` por apartada) si hay apartadas pero también publicables. Un fallo de LECTURA de los datos de una comunidad
+  (CSV o MANIFEST ilegible: ValueError/KeyError) es `DATOS_ILEGIBLES`, apartada con motivo; uno de subida a R2 es `ERROR_SUBIDA`, fallo. REGRESIÓN: una comunidad que el
+  informe previo de R2 daba OK y ahora queda apartada sale como `::error`, sale 1 y va al resumen del job (`$GITHUB_STEP_SUMMARY`); si nunca estuvo OK, `::warning`.
+  Acotado: `DATOS_ILEGIBLES` solo sale de LEER los datos de la comunidad (calendario, votos, MANIFEST, CSV M07: `DatosIlegibles`); un ValueError/KeyError de R2 o del archivo es `ERROR` (fallo).
+  Rastro de regresión en el informe fusionado: la fila apartada lleva `antes_ok` (run_p75 del OK anterior, también si cambian bloques o alias) ; la apartada
+  gana siempre a la OK anterior aunque su ZIP siga en R2 (1.4.1).
+  1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «no elige parlamento autonómico» (tienen Asamblea 2023 y votos oficiales): «excluida a propósito hasta T-682 (P75 por comunidad)». Solo cambia el texto.
   1.3.0 (T-460, propietario 25-11): BLOQUES_AUT pasa a la tabla autonómica 2026-11-25 y `bloques_vigente` excluye las `bloques_partidos_autonomicas_*` (por orden alfabético la autonómica ganaba a la nacional).
   1.2.1 (T-453): cada fila del informe lleva `votos_total` y el log imprime una línea `P75_CIFRAS territorio=… votos_total=… sin_casar_pct=… sin_bloque_pct=…`
   por territorio con cifras (el informe de R2 no se lee desde la nube). Nada más cambia.
@@ -21,7 +33,7 @@ CAMBIOS: 1.3.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 deja de decir «
   (sus distritos deben ser EXACTAMENTE los del CSV de votos); los votos son los de la autonómica vigente reagregados a la composición del run M08
   vigente (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/, `reagregacion_autonomicas.py --mapa-vigente` o T-426), con su MANIFEST
   (run_m08 y sha256 de la composición, que deben casar; también el formato de T-426: `composicion_sha256` y `cuadre.exacto`, sin ruta). Bloques y alias: los de las autonómicas filtrados por comunidad (`doble_vuelta --comunidad`).
-  Ningún aut se calla: fuera por decisión (aut11, D-183) o a propósito hasta T-682 (aut18, aut19) → `NO_APLICA` con motivo (no cuenta como fallo);
+  Ningún aut se calla: fuera por decisión (aut11, D-183) (aut18 y aut19 ya no: desde T-682 se procesan; un cuadre malo las aparta) → `NO_APLICA` con motivo (no cuenta como fallo);
   sin votos → `SIN_VOTOS_AUTONOMICOS` (fallo). Informe en `doble_vuelta/autonomicas/<run_p75>/INFORME.json`. nac y aut no se mezclan en una ejecución.
   Lo de los nac, idéntico. 1.0.0: fichero nuevo.
 MOTIVO: D-178/D-179: la V4 sale sin regenerar los territorios publicados. El paquete mínimo M08 de R2 lleva (por construcción, `_m0[678]_`) la
@@ -32,7 +44,7 @@ QUÉ HACE: por territorio (por defecto los del Congreso, ámbito NAC, con M08 vi
   casar = elección distinta de la pedida o alias incompleto) y calcula `doble_vuelta.csv`, `detalle.csv`, `cobertura.json` y `manifiesto.json`;
   (4) sube el ZIP determinista a `interno/doble-vuelta/…/doble-vuelta.zip` y, al final, fusiona su fila en `interno/doble-vuelta/…/informe-doble-vuelta.json`
   (1.2.0; antes `<carpeta>/<run>/ddd-doble-vuelta-<run>-p75-<run_p75>.zip` y `doble_vuelta/<AAAA-MM>/<run_p75>/INFORME.json`, sin sobrescribir).
-  Sale 0 si todos los territorios quedan OK; 1 si alguno no (el informe se sube igualmente). Sin `--sin-subir` necesita R2_BUCKET, R2_ACCOUNT_ID y AWS_*.
+  Sale 0 si no hay fallos y queda algún publicable (T-682: las apartadas avisan, no tumban); 1 si hay un fallo o ningún publicable (el informe se sube igualmente). Sin `--sin-subir` necesita R2_BUCKET, R2_ACCOUNT_ID y AWS_*.
   `district_id` va tal como lo escribe M07 (0..K-1); la numeración pública la aplica el publicador (T-135).
 USO: python herramientas/p75_doble_vuelta_r2.py [--territorios nac01,nac02 | aut | aut01,aut02] [--eleccion 2023-07] [--salida DIR] [--sin-subir]
 """
@@ -74,9 +86,11 @@ ALIAS_AUT = Path("configuracion/alias_partidos_autonomicas.csv")
 VOTOS_AUT = Path("datos/resultados/doble_vuelta_autonomicas")
 COMPOSICION_RUNS = Path("datos/composicion/MANIFEST_RUNS.json")
 CALENDARIO = Path("configuracion/calendario_autonomicas.csv")
-NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)",
-             "aut18": "excluida a propósito hasta T-682 (P75 por comunidad)",
-             "aut19": "excluida a propósito hasta T-682 (P75 por comunidad)"}
+NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)"}
+APARTADAS = {"SIN_VOTOS_AUTONOMICOS", "VOTOS_DE_OTRO_MAPA", "CUADRE_NO_OK", "DISTRITOS_NO_CASAN", "COBERTURA_BAJA", "SIN_ELECCION_VIGENTE",
+             "SIN_CSV_M07", "VARIOS_CSV_M07", "DATOS_ILEGIBLES"}  # T-682: el dato de ese territorio no vale; el resto sigue
+MOTIVO_APARTADA = {"SIN_CSV_M07": "el paquete M08 no trae el CSV de votos M07", "VARIOS_CSV_M07": "el paquete M08 trae varios CSV de votos M07",
+                   "COBERTURA_BAJA": "demasiados votos sin casar con el alias (elección distinta de la pedida o alias incompleto)"}
 UMBRAL_SIN_CASAR = 5.0  # % de votos sin casar a partir del cual se avisa de elección o alias incorrectos
 _FECHA_ZIP = (2020, 1, 1, 0, 0, 0)
 
@@ -150,6 +164,11 @@ def fusionar_informe(anterior: dict | None, nuevo: dict, sha_en_r2=None) -> dict
     fila que falla no sustituye a una OK anterior SI su ZIP sigue en R2 con su sha256 (`sha_en_r2(clave)`; si no, la fila anterior pasa a
     `ZIP_R2_DISTINTO` y gana la nueva). Si cambian bloques o alias (`entradas`), o la elección, se empieza de nuevo y los ZIP de las filas que
     se caen quedan en `huerfanos` (los sustituye la siguiente ejecución completa)."""
+    previas_ok = {f["territorio"]: f for f in (anterior or {}).get("territorios") or [] if f.get("estado") == "OK"} \
+        if anterior and anterior.get("eleccion") == nuevo.get("eleccion") else {}  # T-682: también si cambian las `entradas`
+    for f in nuevo["territorios"]:
+        if clasificar(f) == "apartada" and f["territorio"] in previas_ok:
+            f["antes_ok"] = previas_ok[f["territorio"]].get("run_p75") or previas_ok[f["territorio"]].get("run")
     if not anterior or anterior.get("entradas") != nuevo.get("entradas") or anterior.get("eleccion") != nuevo.get("eleccion"):
         out = dict(nuevo)
         nuevos = {f["territorio"] for f in nuevo["territorios"]}
@@ -164,14 +183,53 @@ def fusionar_informe(anterior: dict | None, nuevo: dict, sha_en_r2=None) -> dict
             if vale_previa and previa.get("estado") == "OK" and sha_en_r2 is not None and previa.get("clave_r2") \
                     and sha_en_r2(previa["clave_r2"]) != previa.get("sha256_salida"):
                 vale_previa = False
-            if f["estado"] in ("OK", "NO_APLICA") or not vale_previa:
+            # T-682b: la apartada de ESTE run gana siempre (no publicable, con `antes_ok` si había un OK): nunca se conserva una fila OK de una comunidad apartada
+            if f["estado"] in ("OK", "NO_APLICA") or not vale_previa or clasificar(f) == "apartada":
                 filas[f["territorio"]] = f
         out = dict(nuevo, territorios=[filas[t] for t in sorted(filas)])
     out["ok"] = sum(f["estado"] == "OK" for f in out["territorios"])
     out["total"] = len(out["territorios"])
+    contar_clases(out)
     if "no_aplica" in nuevo or out.get("eleccion") == "autonomicas":
         out["no_aplica"] = sum(f["estado"] == "NO_APLICA" for f in out["territorios"])
     return out
+
+
+class DatosIlegibles(Exception):
+    """T-682: los datos de ESA comunidad (calendario, votos, MANIFEST, CSV M07) no se pueden leer; un error de R2 o del archivo no es esto."""
+
+
+def clasificar(f: dict) -> str:
+    """T-682: `publicable` | `apartada` | `no_aplica` | `fallo`. Una apartada nunca se publica y siempre dice por qué."""
+    e = f.get("estado")  # una fila sin `estado` (informe antiguo o mal formado) no es publicable: `fallo`, sin KeyError
+    if e == "OK":
+        return "publicable"
+    if e == "NO_APLICA":
+        return "no_aplica"
+    if e in APARTADAS:
+        f["motivo"] = f.get("motivo") or MOTIVO_APARTADA.get(e, e)
+        return "apartada"
+    return "fallo"
+
+
+def veredicto(filas: list[dict]) -> tuple[int, str]:
+    """T-682: (código de salida, resumen). Verde con aviso si hay apartadas pero también publicables; rojo si hay un fallo o no queda ninguno."""
+    n = {c: sum(clasificar(f) == c for f in filas) for c in ("publicable", "apartada", "fallo")}
+    rc = 1 if n["fallo"] or (n["apartada"] and not n["publicable"]) else 0
+    return rc, f"P75_RESUMEN publicables={n['publicable']} apartadas={n['apartada']} fallos={n['fallo']}"
+
+
+def regresiones(anterior: dict | None, filas: list[dict], eleccion: str | None = None) -> list[dict]:
+    """T-682: apartadas ahora que el informe previo de R2 daba OK para la misma elección (aunque hayan cambiado bloques o alias: una OK que se rompe es regresión)."""
+    if not anterior or anterior.get("eleccion") is None or (eleccion is not None and anterior["eleccion"] != eleccion):
+        return []
+    ok = {f["territorio"] for f in anterior.get("territorios") or [] if f.get("estado") == "OK"}
+    return [f for f in filas if clasificar(f) == "apartada" and f["territorio"] in ok]
+
+
+def contar_clases(out: dict) -> None:
+    for k, c in (("publicables", "publicable"), ("apartadas", "apartada")):
+        out[k] = sum(clasificar(f) == c for f in out["territorios"])
 
 
 def run_p75_de_entorno(env=None) -> str:
@@ -315,12 +373,18 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     if aut in NO_APLICA:
         fila.update(estado="NO_APLICA", motivo=NO_APLICA[aut])
         return fila
-    ele = eleccion_vigente_aut(root, aut)
+    try:
+        ele = eleccion_vigente_aut(root, aut)
+    except (ValueError, KeyError, OSError) as exc:
+        raise DatosIlegibles(f"{type(exc).__name__}: {str(exc)[:200]}") from exc
     if not ele:
         fila.update(estado="SIN_ELECCION_VIGENTE", motivo="sin elección autonómica vigente en configuracion/calendario_autonomicas.csv")
         return fila
     fila["eleccion"] = ele
-    csvp, man, estado = votos_aut(root, aut, run, ele)
+    try:
+        csvp, man, estado = votos_aut(root, aut, run, ele)
+    except (ValueError, KeyError, OSError, TypeError) as exc:  # JSON roto, claves que faltan en MANIFEST o MANIFEST_RUNS
+        raise DatosIlegibles(f"{type(exc).__name__}: {str(exc)[:200]}") from exc
     if estado:
         fila.update(estado=estado, motivo={"SIN_VOTOS_AUTONOMICOS": f"sin {VOTOS_AUT}/{aut}/{ele.replace('-', '')}/ (votos por distrito del mapa vigente)",
                                            "VOTOS_DE_OTRO_MAPA": "los votos no son del mapa del run M08 vigente (run o sha256 de la composición)",
@@ -349,17 +413,23 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     if len(m07) != 1:
         fila["estado"] = "SIN_CSV_M07" if not m07 else "VARIOS_CSV_M07"
         return fila
-    with open(m07[0], encoding="utf-8", newline="") as f:
-        ids_mapa = {str(int(float(r["district_id"]))) for r in csv.DictReader(f)}
+    try:
+        with open(m07[0], encoding="utf-8", newline="") as f:
+            ids_mapa = {str(int(float(r["district_id"]))) for r in csv.DictReader(f)}
+    except (ValueError, KeyError, OSError, csv.Error) as exc:
+        raise DatosIlegibles(f"CSV M07 del paquete: {type(exc).__name__}: {str(exc)[:200]}") from exc
     salida = trabajo / aut / "salida"
     salida.mkdir(parents=True, exist_ok=True)
     with open(csvp, encoding="utf-8", newline="") as f, open(salida / "votos_autonomica.csv", "w", encoding="utf-8", newline="") as g:
         w = csv.writer(g, lineterminator="\n")
         w.writerow(["district_id", "party", "votes"])
         ids_votos = set()
-        for r in csv.DictReader(f):
-            ids_votos.add(str(int(r["distrito"])))
-            w.writerow([int(r["distrito"]), r["partido"], int(r["votos"])])
+        try:
+            for r in csv.DictReader(f):
+                ids_votos.add(str(int(r["distrito"])))
+                w.writerow([int(r["distrito"]), r["partido"], int(r["votos"])])
+        except (ValueError, KeyError, TypeError, csv.Error) as exc:
+            raise DatosIlegibles(f"CSV de votos: {type(exc).__name__}: {str(exc)[:200]}") from exc
     if ids_votos != ids_mapa:
         fila.update(estado="DISTRITOS_NO_CASAN", motivo=f"distritos del M08 {len(ids_mapa)} y de los votos {len(ids_votos)} distintos")
         return fila
@@ -461,7 +531,13 @@ def ejecutar(root: Path, pedidos: str, eleccion: str, trabajo: Path, cp=fuente_r
     eleccion = "autonomicas" if aut else cob.normalizar_eleccion(eleccion or ELECCION_DEFECTO)
     filas = []
     for t, run in (territorios_aut(root, pedidos) if aut else territorios_con_m08(root, pedidos, eleccion)):
-        f = procesar_aut(root, t, run, trabajo, cp) if aut else procesar(root, t, run, eleccion, trabajo, cp)
+        try:
+            f = procesar_aut(root, t, run, trabajo, cp) if aut else procesar(root, t, run, eleccion, trabajo, cp)
+        except DatosIlegibles as exc:  # T-682: datos de ESA comunidad ilegibles (CSV, MANIFEST): apartada con motivo
+            f = {"territorio": t, "run": run, "estado": "DATOS_ILEGIBLES", "sin_casar_pct": None,
+                 "motivo": f"no se pueden leer los datos de la comunidad: {exc}"}
+        except Exception as exc:  # noqa: BLE001 - T-682: una causa por territorio, el resto sigue (R2, red: fallo)
+            f = {"territorio": t, "run": run, "estado": f"ERROR: {type(exc).__name__}: {str(exc)[:200]}", "sin_casar_pct": None}
         if f["estado"] == "OK" and subir:
             clave = clave_doble_vuelta(t, aut, eleccion, f["carpeta_r2"], run, run_p75)
             zip_ = trabajo / t / "salida" / f"ddd-doble-vuelta-{run}.zip"
@@ -480,7 +556,10 @@ def ejecutar(root: Path, pedidos: str, eleccion: str, trabajo: Path, cp=fuente_r
                 f["estado"] = "SUPERADO" if "P75_SUPERADO" in str(exc) else "CLAVE_YA_EXISTE"
             except RuntimeError as exc:
                 f["estado"], f["motivo"] = "SHA_R2_DISTINTO", str(exc)
+            except Exception as exc:  # noqa: BLE001 - T-682: la subida de una comunidad falla (fallo), las demás siguen
+                f["estado"], f["motivo"] = f"ERROR_SUBIDA: {type(exc).__name__}", str(exc)[:200]
         f["run_p75"] = run_p75
+        f["clase"] = clasificar(f)
         filas.append(f)
         print(f"[p75] {t} run {run}: {f['estado']}" + (f" (sin casar {f['sin_casar_pct']} %)" if f["sin_casar_pct"] is not None else ""), flush=True)
     bl, al = (root / BLOQUES_AUT, root / ALIAS_AUT) if aut else (bloques_vigente(root), root / ALIAS)
@@ -488,6 +567,7 @@ def ejecutar(root: Path, pedidos: str, eleccion: str, trabajo: Path, cp=fuente_r
                "entradas": {"bloques": {"ruta": str(bl.relative_to(root)), "sha256": dv.sha256(bl)},
                             "alias": {"ruta": str(al.relative_to(root)), "sha256": dv.sha256(al)}},
                "territorios": filas, "ok": sum(f["estado"] == "OK" for f in filas), "total": len(filas)}
+    contar_clases(informe)
     if aut:
         informe["no_aplica"] = sum(f["estado"] == "NO_APLICA" for f in filas)
     return informe
@@ -499,6 +579,7 @@ def lineas_para_log(inf: dict, sha_informe: str, clave_informe: str) -> list[str
     out += [f"P75_ZIP territorio={f['territorio']} run={f['run']} sha256={f.get('sha256_salida')} clave={f.get('clave_r2')}" for f in inf["territorios"]]
     out += [f"P75_CIFRAS territorio={f['territorio']} votos_total={f['votos_total']} sin_casar_pct={f.get('sin_casar_pct')} sin_bloque_pct={f.get('sin_bloque_pct')}"
             for f in inf["territorios"] if f.get("votos_total") is not None]
+    out += [f"P75_APARTADA territorio={f['territorio']} estado={f.get('estado')} motivo={f.get('motivo')}" for f in inf["territorios"] if clasificar(f) == "apartada"]
     return out
 
 
@@ -510,7 +591,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sin-subir", action="store_true")
     a = ap.parse_args(argv)
     subir = existe = sha_r2 = r2_cab = None
-    bucket = ""
+    bucket, informe_previo = "", None
     if not a.sin_subir:
         bucket, cuenta = os.environ.get("R2_BUCKET", ""), os.environ.get("R2_ACCOUNT_ID", "")
         if not bucket or not cuenta:
@@ -526,12 +607,15 @@ def main(argv=None) -> int:
         inf = ejecutar(ROOT, a.territorios, a.eleccion, trabajo, subir=subir, run_p75=run_p75, existe=existe, sha_r2=sha_r2, bucket=bucket, r2_cab=r2_cab)
         k_inf = clave_informe(inf, run_p75)
         # el resultado de ESTA ejecución (filas nuevas, antes de fusionar): un fallo nunca se esconde tras una fila OK anterior
-        malos = [f for f in inf["territorios"] if f["estado"] not in ("OK", "NO_APLICA")]
+        filas_ahora = inf["territorios"]
+        apartadas = [f for f in filas_ahora if clasificar(f) == "apartada"]
+        malos = [f for f in filas_ahora if clasificar(f) == "fallo"]
         if subir and rutas_r2.es_nueva(k_inf) and r2_cab(k_inf) is not None:
             with tempfile.TemporaryDirectory() as td2:  # fusión por territorio (D-198); P70 serializa sus jobs (concurrency)
                 previo = Path(td2) / "informe.json"
                 fuente_r2._cp(f"s3://{bucket}/{k_inf}", str(previo))  # si existe y no se lee, falla: nunca se reescribe a ciegas
-                inf = fusionar_informe(json.loads(previo.read_text(encoding="utf-8")), inf, sha_r2)
+                informe_previo = json.loads(previo.read_text(encoding="utf-8"))
+                inf = fusionar_informe(informe_previo, inf, sha_r2)
         ruta = trabajo / "INFORME.json"
         ruta.write_text(json.dumps(inf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if subir:
@@ -548,9 +632,19 @@ def main(argv=None) -> int:
                 return 1
         print("\n".join(lineas_para_log(inf, dv.sha256(ruta), k_inf if subir else "(sin subir)")))
         for f in malos:
-            print(f"::warning title=P75_{f['estado'].split(':')[0]}::{f['territorio']} run {f['run']}")
+            print(f"::error title=P75_{f['estado'].split(':')[0]}::{f['territorio']} run {f['run']}")
+        regr = {f["territorio"] for f in regresiones(informe_previo, filas_ahora, inf.get("eleccion"))}
+        for f in apartadas:
+            nivel = "error" if f["territorio"] in regr else "warning"
+            txt = f"{f['territorio']} run {f['run']} apartada, no se publica: {f.get('motivo')}" + (" · REGRESIÓN: estaba OK en el informe previo" if nivel == "error" else "")
+            print(f"::{nivel} title=P75_APARTADA_{f['estado']}::{txt}")
+            if nivel == "error" and os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as g:
+                    g.write(f"**P75 · REGRESIÓN** · {txt}\n\n")
         print(f"[p75] {inf['ok']}/{inf['total']} OK")
-        return 0 if not malos else 1
+        rc, resumen = veredicto(filas_ahora)
+        print(resumen)
+        return 1 if regr else rc
 
 
 if __name__ == "__main__":
