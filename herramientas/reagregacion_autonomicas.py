@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: una comunidad cuyo MANIFEST en el DESTINO (`<salida>/<aut>/`) ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`. La guarda está en `procesar` (la función que escribe: vale llamándola directamente o con cualquier `--salida`, también con otra ruta que apunte a la vigente) y, antes de descargar nada, en `main` con `--mapa-vigente`.
 CAMBIOS: 1.3.0 (T-649, D-259): el MANIFEST lleva `procedencia: "secundaria"` (los votos por sección salen del Observatorio Electoral de las Naciones, `rol: secundaria` en orchestracion/fuente_nazioenbehatokia.json); P40 (publicar_doble_vuelta) falla cerrado sin ese campo.
 CAMBIOS: 1.2.0 (T-427, D-179): `--mapa-vigente`: solo la elección vigente del calendario (columna `vigente`) y la composición del run
   M08 VIGENTE del visor (datos/composicion/runs/<aut>_<run>.csv, MANIFEST_RUNS.json; el run debe ser el canonical_m08 vigente de
@@ -14,7 +15,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.2.0_20261120.py
+ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.3.0_20261202.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -85,6 +86,17 @@ def bajar(url: str, destino: Path) -> bytes:
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(datos)
     return datos
+
+
+def comunidades_oficiales(comunidades: list[str], salida: Path) -> list[str]:
+    """T-651 (D-259): las `comunidades` cuyos MANIFEST por elección bajo `salida/<aut>/` declaran `procedencia: "oficial"`."""
+    out = []
+    for c in comunidades:
+        for f in sorted((salida / c).glob("[0-9]*/MANIFEST.json")):
+            if json.loads(f.read_text(encoding="utf-8")).get("procedencia") == "oficial":
+                out.append(c)
+                break
+    return out
 
 
 def leer_calendario(raiz: Path = ROOT) -> dict[str, list[dict]]:
@@ -204,6 +216,9 @@ def escribir_rotacion(path: Path, ganadores: dict) -> None:
 
 def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: dict, todos: dict, hom: dict,
              sin: set, mapa: tuple[Path, str] | None = None) -> tuple[dict, dict, list]:
+    if comunidades_oficiales([com], a.salida):  # T-651: nunca se reescribe como `secundaria` lo que ya viene de su fuente oficial
+        print(f"OMITIDA {com}: procedencia oficial (la regenera su adaptador de fuente oficial, no el Observatorio)", flush=True)
+        return {}, {}, []
     if mapa:
         with open(mapa[0], encoding="utf-8", newline="") as f:
             comp = {r["seccion"]: r["distrito"] for r in csv.DictReader(f)}
@@ -304,6 +319,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.salida is None:
         a.salida = ROOT / (SALIDA_VIGENTE if a.mapa_vigente else "datos/resultados/historico/autonomicas")
+    if a.mapa_vigente:  # T-651: no reescribir como `secundaria` lo que ya viene de su fuente oficial
+        oficiales = comunidades_oficiales(a.comunidad, a.salida)
+        for c in oficiales:
+            print(f"OMITIDA {c}: procedencia oficial (la regenera su adaptador de fuente oficial, no el Observatorio)", flush=True)
+        a.comunidad = [c for c in a.comunidad if c not in oficiales]
+        if not a.comunidad:
+            return 0
     cal = leer_calendario()
     if a.mapa_vigente:
         cal = {c: [f for f in fs if f.get("vigente") == "si"] for c, fs in cal.items()}
