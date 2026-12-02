@@ -31,9 +31,13 @@ del entorno. Hasta medirlas, la tolerancia queda sin activar y M02 da la salida 
 ## Igual que `main` (criterio de aceptación)
 Montaje C, M01-M05 desde cero en dos `git worktree` (`main` e102ee15 y la rama), mismas entradas
 (`LINEA_BASE.json`: seccionado `55c9da7e…`, 65034 normalizado `697ca774…`, contratos con su sha256), `PYTHONHASHSEED=0`.
-Resultado en `huellas_rama.csv`.
+**Resultado: 52 de 52 iguales** (huellas de formación y de optimización), Madrid incluida
+(`huellas_rama.csv`; la validación de entradas imprime «entradas válidas» en las 52). Tiempo de M04: la validación añade de 0 a 5 s
+(Barcelona, la mayor diferencia); las diferencias negativas, de hasta −29 s en Madrid, son ruido de carga de la máquina.
 
-Entorno (versiones de `requirements.lock`, más numpy 2.4.6 y GEOS 3.13.1): `main` reproduce `LINEA_BASE.json` en 50 de 52
+Entorno de esta medición (guardado en `LINEA_BASE.json`, clave `medicion_t666b`): Python 3.11, GEOS 3.13.1,
+shapely 2.1.1, numpy 2.4.6, pandas 2.3.2, geopandas 1.1.1, pyogrio 0.11.1, GDAL 3.10.3, OR-Tools 9.14.6206. T-666 no
+registró el suyo. Con este entorno, `main` reproduce `LINEA_BASE.json` en 50 de 52
 provincias. Badajoz (nac06) y Pontevedra (nac36) dan otra huella ya en `main`, con el mismo código y el mismo contrato
 2026, y de forma determinista. Es un efecto del entorno geométrico, no del código. Por eso la rama se compara con `main`
 en el mismo entorno.

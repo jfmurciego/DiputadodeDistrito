@@ -16,8 +16,8 @@ Pruebas:
 - `tests/test_t666b_entradas.py` (15 tests): un caso por código, el adaptador M04 y la normalización de M02.
 - Además, en verde: `test_t666_formacion_global`, M02 (CRS, candidatos, contactos), topología, pre-M04, huellas, N08 y R015.
 - P31 con 1.000 m: medido en 56 de 71 territorios, crea exactamente los huecos declarados (Burgos: nac09 y aut07) y ninguno más. Las otras 15 comunidades necesitan los seccionados INE 2023 y 2024, que no se pueden bajar desde la nube: falta el certificado intermedio de la FNMT y su host está bloqueado. Por eso la tolerancia queda sin activar.
-- Huellas de la rama frente a `main`, montaje C desde cero en el mismo entorno: ver `docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/`.
+- Huellas de la rama frente a `main`, montaje C desde cero en el mismo entorno: **52 de 52 iguales**, Madrid incluida. `LINEA_BASE.json` guarda ahora las versiones del entorno de la medición (GEOS 3.13.1, shapely 2.1.1, numpy 2.4.6). Con ese entorno, `main` difiere de las huellas de T-666 en Badajoz y Pontevedra con el mismo código: es efecto del entorno.
 
 Modo de la 00: cambian M01, M02 y M04, así que va «Desde el principio». Los contratos con `physical_components` van con «Generar desde fuente territorial acreditada».
 
-Riesgos: ninguno en lo que hoy pasa, porque ninguna de las 52 tiene defectos de entrada. Activar P31 queda pendiente de medir las 15 comunidades.
+Riesgos: ninguno en lo que hoy pasa, porque ninguna de las 52 tiene defectos de entrada. Activar P31 queda pendiente de medir las 15 comunidades (T-666c).
