@@ -205,7 +205,11 @@ class PublicarDiagnosticoAutoTests(unittest.TestCase):
             self.assertIn("--dry-run", step)
             self.assertIn("--stage-dir", step)
             self.assertNotIn("GH_TOKEN", step)
-            self.assertIn("actions/upload-artifact", block.split("\n      - name: Publicar", 1)[0].split("\n  registrar:")[0])
+            subir = block.split("\n      - name: Subir diagnóstico automático", 1)[1].split("\n      - name:")[0].split("\n\n")[0]
+            self.assertIn("actions/upload-artifact", subir)
+            self.assertIn("if: ${{ failure()", subir)
+            self.assertIn("retention-days:", subir)
+            self.assertNotIn("continue-on-error", step + subir)
 
 
 if __name__ == "__main__":
