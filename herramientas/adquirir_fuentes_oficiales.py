@@ -3,16 +3,18 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.4.3
-NOMBRE DE VERSIÓN: Evidencia poblacional antes del filtro (id canónico, T-307)
-FECHA: 2026-11-14
+VERSIÓN: 1.4.4
+NOMBRE DE VERSIÓN: Reintentos con espera creciente ante cortes del INE (T-683)
+FECHA: 2026-12-02
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
+CAMBIOS 1.4.4 (T-683): `live_fetch` reintenta hasta 6 veces con espera creciente (5, 10, 20, 40, 60 s; antes 4 intentos con 1, 2, 4 s) y recibe `sleep` para las pruebas. El geoserver del INE
+  cierra la conexión desde los runners (nac22, run 46885089168: «Remote end closed connection without response» en secciones_censales). Sin otro cambio: mismas URL, mismos bytes, misma huella.
 CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incluso si la adquisición queda bloqueada.
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.2.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.4.3_20261202.py
 """
 from __future__ import annotations
 
@@ -64,7 +66,10 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def live_fetch(url: str, retries: int = 4, timeout: int = 120) -> bytes:
+ESPERAS_REINTENTO = (5, 10, 20, 40, 60)  # T-683: segundos entre intentos; el geoserver del INE corta la conexión a ráfagas
+
+
+def live_fetch(url: str, retries: int = 6, timeout: int = 120, sleep: Callable[[float], None] = time.sleep) -> bytes:
     last = None
     for attempt in range(retries):
         try:
@@ -74,7 +79,7 @@ def live_fetch(url: str, retries: int = 4, timeout: int = 120) -> bytes:
         except Exception as exc:  # pragma: no cover - depende de red real
             last = exc
             if attempt + 1 < retries:
-                time.sleep(2**attempt)
+                sleep(ESPERAS_REINTENTO[min(attempt, len(ESPERAS_REINTENTO) - 1)])
     raise RuntimeError(f"No se pudo descargar la fuente oficial: {last}")
 
 
