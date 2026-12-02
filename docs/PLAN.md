@@ -1,10 +1,10 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.102
+Versión: 1.0.103
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-254 (avance en todos los frentes), D-255 (coste de la CI); T-633, T-634, T-637, T-638 hechas; filas T-636 a T-642
+Cambios/motivo: D-256 (identidad del producto en R2), D-257 (autonómicas); T-640, T-641, T-644, T-645; T-642 pasa a T-545
 Anterior: legacy/docs/PLAN_v1.0.101_20261202.md
 -->
 
@@ -394,6 +394,8 @@ Fase 4 — producto (en el privado):
 - D-253 (01-12, Planificador, por D-243). Se acepta la excepción de T-628 (#1179) a D-233: el job `conservar` de la cadena aún lee ddd-state y ddd-audit de Actions para llevarlos a R2; corre en la misma ejecución, minutos después de la puerta 02, y la caducidad de 14 días solo afecta al repetir ejecuciones antiguas. Se cierra en T-598b (escritura directa en R2 en origen). Además (propietario, 01-12, «Si»): PAUT pasa a R2 ya (T-630), sin esperar a la regeneración.
 - D-254 (02-12, Planificador, por D-243; el propietario: «quiero avance en todos los frentes»). Tarragona en verde (run 46776024414). Encargos en paralelo: T-598b ya, con fusión entre olas (después de Barcelona) y el primer territorio de la ola siguiente como prueba real (corrige D-242 en el momento); T-640 (votos históricos en la web), T-641 (autonómicas), T-642 (plan de mejora, seguridad); #1096 se fusiona tras Madrid y Barcelona y desde entonces solo lanza el Operador; la segunda parte de nombres e imágenes, por olas desde Tarragona.
 - D-255 (02-12, propietario, en el chat del Planificador, opción «Coste CI: seguir público»). El repositorio sigue público. Si algún día se privatiza: solo CI por niveles y tope semanal de gasto. Cierra el tema 11.
+- D-256 (02-12, propietario, en el chat del Planificador: «Sí; fusionar tras las 52»). T-598b: la identidad del producto pasa a ser el sha256 de un índice canónico (ruta y sha256 de cada fichero, ordenado), independiente de la compresión y escrito en R2 al generarse; turno exclusivo en la puerta reutilizable, sus herramientas y el paso de descarga de P40. Se implementa ya y se fusiona al terminar las 52 provincias.
+- D-257 (02-12, propietario, en el chat del Planificador: «el 2 y 3 sí»). Autonómicas: (a) Castilla-La Mancha 2023 se acepta con la copia de archivo, marcada en la web como fuente no oficial; (b) Extremadura: el propietario solicita las credenciales de prensa para el CSV granular; mientras tanto, publicada sin votos; (c) Ceuta y Melilla: el propietario sube el fichero de municipales de mayo de 2023 de Interior a un release `fuente-infoelectoral-<código>` (como el de 2023-07); hasta entonces, aparcadas.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -714,10 +716,14 @@ Fase 4 — producto (en el privado):
 | T-637 | Tests rojos en main tras el cierre de Tarragona: separar tests a actualizar de incoherencias reales (nac43 coherente, paquete 7fcdb192) | HECHA (#1192) |
 | T-638 | La P00 no lanza con `pruebas` de main en rojo (espera con tope si está en curso); test de gobernanza: un commit del robot en territorios/*/config/ dispara `pruebas` | HECHA (#1193) |
 | T-598b | P10, P20, P30 y la cadena escriben en R2 en origen, sin artefactos de GitHub; ddd-state y ddd-audit directos (cierra D-253); resto de `mapa_almacenamiento.yaml` y t529 en los dos sentidos. `no-automerge`; se fusiona entre olas. Turno exclusivo en p10/p20/p30/p00-cadena (opus) | EN CURSO |
-| T-640 | Tema 8: comprobar en la web publicada los votos históricos sobre los distritos actuales (6 × 52), con capturas; si falta, qué paso lo rompe (sonnet, solo lectura) | EN CURSO |
-| T-641 | Tema 13: estado de las 19 autonómicas contra main y la web, una línea y semáforo por comunidad (sonnet, solo lectura) | EN CURSO |
-| T-642 | Tema 15: siguiente acción de la ventana «seguridad» del plan de mejora que no toque el camino de la regeneración (sonnet) | EN CURSO |
-| T-643 | Actualización del plan (D-254) | REVISIÓN (esta PR) |
+| T-640 | Tema 8: comprobar en la web publicada los votos históricos sobre los distritos actuales (6 × 52), con capturas; si falta, qué paso lo rompe (sonnet, solo lectura) | HECHA (informe: el visor no pintaba 5 de 6 elecciones; sigue T-644) |
+| T-641 | Tema 13: estado de las 19 autonómicas contra main y la web, una línea y semáforo por comunidad (sonnet, solo lectura) | HECHA (14 de 19 en verde) |
+| T-642 | Tema 15: siguiente acción de la ventana «seguridad» del plan de mejora que no toque el camino de la regeneración (sonnet) | CAMBIADA a T-545 (los criterios de seguridad están en el informe privado) |
+| T-643 | Actualización del plan (D-254) | HECHA (#1195) |
+| T-644 | El visor pinta los resultados históricos de 2011, 2015, 2016, 2019-04 y 2019-11 sobre los distritos actuales; test Playwright por elección; capturas aprobadas por el propietario | HECHA (#1199) |
+| T-645 | Autonómicas: MANIFEST de comunidad de Asturias (ok=false, no cuadra por 0,0133); Ceuta y Melilla aparcadas sin fuente oficial (D-257 c) | HECHA EN PARTE (#1198) |
+| T-646 | Castilla-La Mancha 2023 en la web con el aviso «fuente no oficial: copia de archivo» en su capa electoral (D-257 a); test Playwright del aviso (sonnet) | LISTA |
+| T-647 | Actualización del plan (D-256, D-257) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
