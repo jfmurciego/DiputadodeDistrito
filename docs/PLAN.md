@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.110
+Versión: 1.0.111
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-268 (escalera de relajaciones aprobada), D-269 (corte a Cloudflare esta noche), D-270 (reglas de trabajo y de la web tras la caída del mapa); filas T-670 a T-674
-Anterior: git:688f3adb729a:docs/PLAN.md (v1.0.109)
+Cambios/motivo: D-271 (DOI por versión, sandbox), D-272 (recomendaciones del análisis de dirección del 26-11); filas T-676 a T-680
+Anterior: git:8c056d1f2117:docs/PLAN.md (v1.0.110)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -409,6 +409,8 @@ Fase 4 — producto (en el privado):
 - D-268 (02-12, propietario, en el chat del Planificador; aprueba la página de D-266 de T-666 y los cuatro escalones). Escalera genérica de la nueva versión de Deslinde: ① enclave bajo el suelo, exento de suelo; ② unidad indivisible sobre el techo, exenta de techo; ③ partir el municipio indivisible más pequeño del núcleo infactible; ④ segundo mixto en ese municipio. Cada escalón solo se aplica con certificado de infactibilidad del anterior, solo a las unidades del núcleo y en orden (el primero que resuelve); cada uso queda en el certificado y en el informe, por clase. Nunca umbrales por territorio. Orden de trabajo: núcleo → validación y componentes → escalera → calidad → resiliencia y ReCom; cada PR con su tabla parche → parte → test.
 - D-269 (02-12, propietario, en el chat del Planificador: «Esta noche»). El corte a Cloudflare es el 02-12 a partir de las 23:00 Europe/Madrid, con los pasos C0-C6 de la lista de corte, que hace el propietario. Condiciones: T-674 en main antes de las 21:00 y la P40 «solo el sitio» con «Subida a R2 completa» antes de las 22:00; si no, se aplaza 24 h. Ensayo: E1, E3, E4 y E5 hechos (vuelta atrás en 5 s); E2 no bloquea (nueva. se desconecta en C6).
 - D-270 (02-12, propietario, en el chat del Planificador: «sí, aplica esas mejoras desde ya» y «no vuelvas a joderla así»). (1) El camino principal no se para por estudios paralelos: lo que funciona se lanza; el Operador sigue solo, ola tras ola, y avisa por ola o por fallo. (2) Una actualización del plan por la mañana y otra por la tarde. (3) Al propietario solo se le pregunta lo suyo (criterio, gasto y permisos) y cada informe acaba con sus pendientes en una lista corta. (4) Ningún cambio de la web o de la publicación puede depender de un paso manual pendiente ni de un servicio externo sin plan B; su aceptación incluye una prueba con esa dependencia caída, y el revisor lo exige (lección de la caída del mapa del 02-12 por el CORS de ddd-web-datos). (5) Campaña: primero todas las fuentes (P10) en tandas seguidas, después los mapas (P00) uno tras otro con main en verde.
+- D-271 (02-12, Planificador, por D-243; el propietario: «vamos con 3, 4 y 5»). DOI por versión (diseño T-532), con las recomendaciones del diseño: DOI solo para las versiones de P50; `doi_versiones.json` en el repositorio; la web muestra el DOI de versión y el de la serie, con plan B si falta. Solo en el sandbox de Zenodo (T-678); pasar a Zenodo real exige la frase del propietario.
+- D-272 (02-12, propietario, en el chat del Planificador: «sí, archívalo y pásalo al plan, y pasa de 1»). Del análisis de dirección del 26-11 (sesión archivada el 02-12) quedan en el plan, para después de las 52 y de la nueva versión de Deslinde: estado en el repositorio en lugar de la cadena de chats (T-513, T-514); `CLAUDE.md` por debajo de 50 líneas, convirtiendo reglas en pruebas, guardas o hooks (T-679); y sacar los binarios del árbol (T-546). La recomendación de limitar los frentes a 2 o 3 se descarta por decisión del propietario. Ya estaban aplicadas: criterios de aceptación en lugar de detalles (D-216, D-243), CI por niveles, `legacy/` (D-258) y la línea de objeción por tarea.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -598,8 +600,8 @@ Fase 4 — producto (en el privado):
 | T-510 | P40: la subida a R2 en un job propio con el entorno `publicacion` | HECHA (#1042) |
 | T-511 | Presupuesto de ventana (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1040) |
 | T-512 | Libro de costes (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1041) |
-| T-513 | Coordinación efímera (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 4) |
-| T-514 | Plan en fichas y tablero generado (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 8) |
+| T-513 | Coordinación efímera (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
+| T-514 | Plan en fichas y tablero generado (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
 | T-515 | Skills coherentes y reglas con límite (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1050) |
 | T-516 | Guion de lanzar (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1097) |
 | T-517 | Evaluaciones por rol (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
@@ -631,7 +633,7 @@ Fase 4 — producto (en el privado):
 | T-543 | Diseño del ejecutor único (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-544 | Higiene inmediata del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (#1051) |
 | T-545 | Gobernanza ligera de `legacy/` (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
-| T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
 | T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | EN CURSO (diseño aprobado, D-232; implementación T-583) |
 | T-548 | Tests clasificados y código sin uso (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA la parte de inventario (#1089) |
 | T-549 | Workflows sin bloques repetidos (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
@@ -765,7 +767,12 @@ Fase 4 — producto (en el privado):
 | T-672 | El test de linaje (t570) reconoce el estado explícito «evaluación de generación pendiente» de la P11 y no lo cuenta como bloqueo; sigue fallando con el caso nac22 (sonnet) | HECHA (#1224, #1225) |
 | T-673 | La P10 registra la preparación y la evaluación en un solo commit atómico (evita el parpadeo de main). En la serie posterior a las 52, después de T-598b (sonnet) | PENDIENTE |
 | T-674 | El sitio de R2 (ddd-web-sitio) lleva sus propios datos para el plan B del visor, con sha256; test con datos.* caído sobre el sitio de R2; P40 «solo el sitio» con «Subida a R2 completa». Condición del corte (D-269) (sonnet) | EN CURSO |
-| T-675 | Actualización del plan (D-268 a D-270) | REVISIÓN (esta PR) |
+| T-675 | Actualización del plan (D-268 a D-270) | HECHA (#1226) |
+| T-676 | Ceuta y Melilla: votos de sus asambleas desde el fichero municipal de Interior (release fuente-infoelectoral-municipales-202305), con la cita del BOE de sus Estatutos; procedencia «oficial» y cuadre D-17 contra la fila agregada (sonnet) | EN CURSO |
+| T-677 | Seguridad: T-550, T-552 y T-554, con el criterio del informe privado de T-509 que pega el propietario en el chat; guía de T-551 para el propietario (opus) | EN CURSO (espera al propietario) |
+| T-678 | DOI por versión en el sandbox de Zenodo (D-271) (sonnet) | EN CURSO |
+| T-679 | `CLAUDE.md` por debajo de 50 líneas: cada regla pasa a prueba, guarda o hook, o se borra (D-272) | PENDIENTE (tras las 52 y la nueva versión de Deslinde) |
+| T-680 | Actualización del plan (D-271, D-272) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
