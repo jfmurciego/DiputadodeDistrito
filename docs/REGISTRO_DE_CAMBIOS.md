@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.836
+Versión: 1.0.837
 Fecha: 2026-12-02
-Alcance: T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa
+Alcance: T-688 — Plan: D-273 a D-276
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t684-ruta-acreditar.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e55eb5faa5f975c296579ef7e8d86f0883224ef8
+Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d273-d276.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2f1cad7cb2e0a24fb4c825d7e089f00a8c2878d7
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:e55eb5faa5f975c296579ef7e8d86f0883224ef8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.837 · [2026-12-02 — T-688 — Plan: D-273 a D-276](registro/2026-12-02_planificador-plan-d273-d276.md)
 - 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
 - 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
 - 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)
