@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.795
+Versión: 1.0.796
 Fecha: 2026-12-02
-Alcance: T-647 — Plan: D-256 y D-257
+Alcance: T-648 — Plan: D-258 (se deroga la copia en legacy/)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d257.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.794_registro_20261202.md
+Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d258.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.795_registro_20261202.md
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.794_registro_20261202.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.796 · [2026-12-02 — T-648 — Plan: D-258 (se deroga la copia en legacy/)](registro/2026-12-02_planificador-plan-d258.md)
 - 1.0.795 · [2026-12-02 — T-647 — Plan: D-256 y D-257](registro/2026-12-02_planificador-plan-d257.md)
 - 1.0.794 · [2026-12-02 — T-644 — El visor pinta las cinco generales anteriores a 2023 por distrito (D-254)](registro/2026-12-02_t644-visor-historico.md)
 - 1.0.793 · [2026-12-02 — T-645 — MANIFEST de comunidad de aut03 y corrección del tema 13 del tablero](registro/2026-12-02_t645-aut03-manifest-estado.md)
