@@ -6,74 +6,65 @@ Todo sale de ficheros de `origin/main` (f7249e67): `orchestracion/fuentes_r2.jso
 `docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/`, `docs/ESTUDIOS/T399_2011_SIN_POBLACION/`, los diseños de T-393 y T-395 y
 `docs/PLAN.md`. Ningún sha256 es de memoria.
 
-## 0. Límite de esta medición: R2 no se ha podido leer
+## 0. Cómo se ha medido
 
-Esta sesión no tiene `aws` ni `R2_ACCOUNT_ID` (solo claves de acceso sin la dirección de la cuenta), así que **no se ha comprobado
-qué hay de verdad en R2**. El inventario es el del índice del repositorio, y ese índice se quedó atrás: T-356 subió
-632 de 642 piezas el 16-11 y el campo `estado` de las 625 del Observatorio y de los seccionados sigue diciendo
-«pendiente de subir». Por eso la lista de §1 es lo que **el repositorio dice que falta**; la lista exacta de lo que falta en R2
-la da, sin tocar nada, el paso 3 de la guía (§2): `-Reanudar` con `-SoloBajar` no sube, y el reanudar normal salta lo que ya está.
+Desde la sesión de implementación R2 no se puede leer (sin `aws` ni `R2_ACCOUNT_ID`). El Operador listó R2 (P70 P74, run 46858707193) y
+comunicó el resultado al Coordinador el 02-12: **de las 10 piezas, 8 ya están en R2**; el estado «pendiente de subir» de
+`orchestracion/fuentes_r2.json` está desfasado. Faltan solo **dos: el Censo 2011 por sección y su cartografía.**
 
 ## 1. Inventario de piezas
 
-### 1.1 Las que exige un contrato de época (bloquean T-599)
+### 1.1 Faltan en R2 (lo único que sube el propietario)
 
-| # | Pieza | Para qué elección | URL oficial | sha256 (del repositorio) | Bytes | Por qué falta |
+| # | Pieza | Para qué | URL oficial | sha256 (del repositorio) | Bytes | Por qué falta |
 |---|---|---|---|---|---|---|
-| 1 | `seccionado_2012.zip` | 2011-11 | https://www.ine.es/prodyser/cartografia/seccionado_2012.zip | `772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c4a` | 63.966.805 | Índice: «pendiente de subir (T-356)»; clave prevista `arc-e/fuentes/ine/seccionado_2012_772ad76b84e1.zip` |
-| 2 | `seccionado_2015.zip` | 2015-12 | https://www.ine.es/prodyser/cartografia/seccionado_2015.zip | `50dda58ed4afb57c7f1f38e6b6b8150768efaa225bfc3a523b9c210a2a218c03` | 63.901.341 | ídem |
-| 3 | `seccionado_2016.zip` | 2016-06 | https://www.ine.es/prodyser/cartografia/seccionado_2016.zip | `3410af763bfe58d1b0f9c0d0038cbdd6417e0f3f6d0fce6a3e70bef64c84b3e1` | 64.043.263 | ídem |
-| 4 | `seccionado_2019.zip` | 2019-04 | https://www.ine.es/prodyser/cartografia/seccionado_2019.zip | `656119dadadb57ef3fa9d20a8ba33399fe606e553c9fef3fc338786e52fae967` | 72.059.641 | ídem |
-| 5 | `seccionado_2020.zip` | 2019-11 | https://www.ine.es/prodyser/cartografia/seccionado_2020.zip | `07544bb49256e9e9f290b6f459a0a833e69c97900eb840c3f5bbe863914ede6e` | 65.901.199 | ídem |
-| 6 | `30832.csv` (Atlas de Renta, tabla 30832) | población 2015-12 a 2019-11 | https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv | `37716cba8cda50a492f52e2bae91a1c543bafb4263110e5aa5da18107ef68311` | 445.592.835 | Índice: «pendiente de subir (T-356)»; es el único de ~445 MB, la subida se corta con facilidad |
-| 7 | `indicadores_seccion_censal_csv.zip` (Censo 2011 por sección) | población 2011-11 | https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip | `305a19f11b87d4e13d2ea4267774b9b0e3a69a3b7b1ff8e483aad90867628fe7` | 4.575.186 | ídem |
-| 8 | `cartografia_censo2011_nacional.zip` | 2011-11 (donante de las secciones, `contrato_2011_11.json`) | https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip | `d0151e0cc126695933bc30a922c803ab09af03fdfb622238b22f769c7a883acc` | 64.103.930 | **No está ni en el índice ni en el script de T-356**: nadie la ha puesto nunca en la lista de subida |
-| 9 | `1mun00.csv` (total municipal del Censo 2011) | 2011-11 (ajuste municipal, D-185) | https://www.ine.es/jaxi/files/_px/es/csv_bdsc/t20/e244/avance/p02/l0/1mun00.csv_bdsc?nocab=1 | `ad95479c07ce4ae37ed03732025d7039b1338f43ead181bb2c450fcac64f8267` | 105.319.154 | Índice: pendiente; clave `fuentes/ine/2011/1mun00.csv`; se sube con P10 «Espejo de fuente oficial» (territorio `ine-censo2011-1mun00`, T-448), no con el script |
-| 10 | `caj_esp_072023.zip` (callejero) | referencia 2025 (T-605) | https://www.ine.es/prodyser/callejero/caj_esp/caj_esp_072023.zip | `1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3` | 42.701.280 | Índice: «pendiente de subir» con `herramientas/fuente_r2.py subir` y credenciales; no es del histórico, se lista por estar en el mismo estado |
+| 1 | `indicadores_seccion_censal_csv.zip` (Censo 2011, indicadores por sección) | población 2011-11 | https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip | `305a19f11b87d4e13d2ea4267774b9b0e3a69a3b7b1ff8e483aad90867628fe7` | 4.575.186 | Índice: «pendiente de subir (T-356)»; no aparece en el listado de R2 del Operador |
+| 2 | `cartografia_censo2011_nacional.zip` | 2011-11 (donante de secciones, `contrato_2011_11.json`) | https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip | `d0151e0cc126695933bc30a922c803ab09af03fdfb622238b22f769c7a883acc` | 64.103.930 | No está ni en el índice ni en el script de T-356: nunca se puso en la lista de subida |
 
-Bytes de las filas 1-8: tabla de `T357_PADRON_SECCION_2011_2020/INFORME.md` (medidos en la nube el 15-11, sin contraste externo);
-9 y 10: índice. Los tres seccionados 2023, 2024 y 2025 y `65034.csv.zip` sí constan como subidos (sin «pendiente»).
+Bytes de T-357 (`INFORME.md`, medidos en la nube el 15-11, sin contraste externo).
 
-**Total: 8 piezas que exige el histórico (1-8), 10 con las dos sueltas (9-10).** Si las ya subidas el 16-11 incluyen alguna de 1-7,
-serán menos; solo R2 lo dice (§0).
+**¿Sirve `1mun00` en lugar del Censo por sección?** No. `1mun00` es otra tabla del Censo 2011: población por **municipio**, sexo y edad
+(`total_municipal_censo_2011.json`, D-185), usada para el ajuste municipal. No trae secciones ni geometría, así que no sustituye ni a la
+tabla de indicadores por sección (1) ni a la cartografía (2). Las dos siguen haciendo falta.
 
-### 1.2 Las del lote de T-356 con estado «pendiente» que no bloquean
+### 1.2 Ya están en R2 (confirmado por el Operador, run 46858707193)
 
-- **Observatorio, 625 piezas JSON** (`arc-e/fuentes/nazioenbehatokia/<ruta>_<sha12>.json`, huellas en
-  `orchestracion/fuente_nazioenbehatokia.json`, URL base `https://nazioenbehatokia.eus/data/<AAAAMM>/sekzioa/<NN>.json`): son los
-  votos por sección de las cinco elecciones. T-356 y el PLAN dicen que 632 de 642 piezas (INE + Observatorio) estaban subidas el 16-11
-  y «faltan 10»: **no consta cuáles**, el reanudar del script las encuentra solo. Licencia en el índice: «sin acreditar» (no hay
-  licencia en el repositorio; el proveedor no ha respondido en ningún fichero).
-- **Seccionados 2010, 2011, 2013, 2014, 2017, 2018, 2021, 2022, 2026** (9, sha256 `null`): ningún contrato los usa. No bloquean.
-  Con `null` el sistema falla cerrado y no los usa; el script los mide al bajarlos y habría que anotar su sha256 después.
+| Pieza | Clave en R2 | sha256 del repositorio |
+|---|---|---|
+| `seccionado_2012.zip` (2011-11) | `arc-e/fuentes/ine/seccionado_2012_772ad76b84e1.zip` | `772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c4a` |
+| `seccionado_2015.zip` (2015-12) | `arc-e/fuentes/ine/seccionado_2015_50dda58ed4af.zip` | `50dda58ed4afb57c7f1f38e6b6b8150768efaa225bfc3a523b9c210a2a218c03` |
+| `seccionado_2016.zip` (2016-06) | `arc-e/fuentes/ine/seccionado_2016_3410af763bfe.zip` | `3410af763bfe58d1b0f9c0d0038cbdd6417e0f3f6d0fce6a3e70bef64c84b3e1` |
+| `seccionado_2019.zip` (2019-04) | `arc-e/fuentes/ine/seccionado_2019_656119dadadb.zip` | `656119dadadb57ef3fa9d20a8ba33399fe606e553c9fef3fc338786e52fae967` |
+| `seccionado_2020.zip` (2019-11) | `arc-e/fuentes/ine/seccionado_2020_07544bb49256.zip` | `07544bb49256e9e9f290b6f459a0a833e69c97900eb840c3f5bbe863914ede6e` |
+| `30832.csv` (Atlas de Renta) | `arc-e/fuentes/ine/30832_37716cba8cda.csv` | `37716cba8cda50a492f52e2bae91a1c543bafb4263110e5aa5da18107ef68311` |
+| `1mun00.csv` (total municipal Censo 2011) | `fuentes/ine/2011/1mun00.csv` (con `fuentes/ine/2011/manifiesto.json`; **sin el prefijo `arc-e/`**) | `ad95479c07ce4ae37ed03732025d7039b1338f43ead181bb2c450fcac64f8267` |
+| `caj_esp_072023.zip` (callejero, T-605) | `arc-e/fuentes/ine/caj_esp_072023_1f17e473ae5b.zip` | `1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3` |
+
+Deuda de índice (tarea aparte, no del propietario): `fuentes_r2.json` sigue con «pendiente de subir» en estas ocho; el sha256 y los
+bytes de los seccionados no constan en el índice (bytes `null`).
+
+### 1.3 Sin relación con el bloqueo de T-599
+
+Observatorio (625 JSON de votos por sección, huellas en `orchestracion/fuente_nazioenbehatokia.json`; licencia en el índice «sin acreditar»)
+y los seccionados 2010, 2011, 2013, 2014, 2017, 2018, 2021, 2022 y 2026 (sha256 `null`; ningún contrato los usa). El listado del Operador
+que se me ha transmitido no los menciona: si hay que confirmarlos, basta mirar R2 por `arc-e/fuentes/nazioenbehatokia/`.
 
 ## 2. Guía de subida para el propietario (Windows, PowerShell 5.1)
 
-Lo que hace falta: el ordenador de siempre con `C:\ddd`, `aws` configurado con las credenciales de R2 y conexión. No se pega
+Se suben **dos ficheros**. Hace falta el ordenador de siempre con `aws` configurado con las credenciales de R2 y conexión. No se pega
 ninguna clave en el chat.
 
-1. **Bajar el script.** Del repositorio, `herramientas/espejo_ine_observatorio_r2.ps1` (versión de `main`); se guarda en `C:\ddd`.
-   El script lleva solo ASCII: no abrirlo y guardarlo con un editor que le cambie la codificación.
-2. **Probar con una pieza, sin subir:**
-   `.\espejo_ine_observatorio_r2.ps1 -Limite 1 -SoloBajar`. Debe terminar en verde y dejar un fichero en `C:\ddd`.
-3. **Ver qué falta de verdad (sin tocar R2):** el script, con `-SoloBajar`, no sube. Para saber qué hay ya en R2 se arranca el lote real
-   y se mira el mensaje inicial «Reanudando: N piezas ya en R2»: el resto es lo que sube.
-4. **Subir lo que falta:** `.\espejo_ine_observatorio_r2.ps1 -Grupo ine` (los seccionados), luego `-Grupo padron`
-   (30832 y Censo 2011, ~445 MB: si se corta, se repite el mismo comando, reanuda por bloques) y por último `-Grupo observatorio`.
-   Cada pieza se baja, se comprueba (no es HTML, el ZIP abre, el sha256 coincide con el de §1 cuando consta) y se sube con su sha256.
-   Si el sha256 bajado no coincide con el del repositorio, **la pieza falla y no se sube**: no es un error del ordenador, es que el INE
-   cambió el fichero; se avisa al Coordinador con el JSON de resultado.
-5. **Pegar el resultado.** Al acabar, se pega al Coordinador el contenido de `espejo_ine_observatorio_r2_resultado.json`
-   (lleva `resumen` y `fallidas`). Con eso un implementador actualiza `fuentes_r2.json` (sha256 y bytes de los seccionados sin medir y
-   el `estado`).
-6. **La pieza 8 (cartografía del Censo 2011):** no está en el script. Se baja del enlace de §1, se mide con
-   `Get-FileHash -Algorithm SHA256 .\cartografia_censo2011_nacional.zip` y **debe dar** `d0151e0c…883acc`; si coincide, se
-   avisa al Coordinador (hace falta una tarea para darla de alta en el índice y en el script). No se sube a mano a una clave inventada.
-7. **Piezas 9 y 10:** no se suben con el script. La 9 la sube el Operador con P10 «Espejo de fuente oficial»
-   (`ine-censo2011-1mun00`) con frase del propietario; la 10 con `fuente_r2.py subir caj_esp_072023.zip <fichero>`.
+1. **Bajar los dos ficheros** de las URL de §1.1 (el navegador sirve; son 4,6 MB y 64 MB).
+2. **Medir cada uno:** `Get-FileHash -Algorithm SHA256 .\<fichero>` debe dar exactamente el sha256 de la tabla.
+   Si no coincide, **no subir**: el INE ha cambiado el fichero; avisar al Coordinador con el valor medido.
+3. **Subida.** El Censo por sección (pieza 1) lo sube el script de T-356 con el grupo `padron`:
+   `.\espejo_ine_observatorio_r2.ps1 -Grupo padron` (baja, verifica el sha256 del índice y sube; salta lo que ya está, como la 30832).
+   Antes, prueba `-Limite 1 -SoloBajar`.
+4. **La cartografía (pieza 2) no está en el script**: no la subas a mano a una clave inventada. Avisa al Coordinador de que está bajada
+   y medida; hace falta una tarea para darla de alta en el índice y en el script y fijar su clave.
+5. **Pegar el resultado.** Se pega al Coordinador el contenido de `espejo_ine_observatorio_r2_resultado.json` (`resumen` y `fallidas`).
 
-Qué no hay que hacer: subir a otra clave, subir ficheros con otro sha256, o ejecutar el script con el trabajo en una carpeta
-sincronizada (OneDrive) que lo bloquee.
+Nada más hay que subir para T-599: las otras ocho piezas ya están (§1.2).
 
 ## 3. Estado de los diseños T-393 y P43
 
@@ -106,5 +97,5 @@ Estado en `PLAN.md`: T-393 y T-395 «HECHA (diseño)»; la implementación está
 
 ### Dependencia común
 
-T-599 también incluye reanudar 2011-11 (T-399, PR #883 con D-158 y D-161) y necesita las piezas 1-8 de §1 en R2 antes de
-cualquier ejecución del histórico desde la nube.
+T-599 también incluye reanudar 2011-11 (T-399, PR #883 con D-158 y D-161) y necesita en R2 el Censo 2011 por sección y su
+cartografía (§1.1) antes de cualquier ejecución del histórico de 2011 desde la nube.
