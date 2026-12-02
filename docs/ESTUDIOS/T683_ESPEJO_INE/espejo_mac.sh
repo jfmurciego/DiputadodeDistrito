@@ -1,13 +1,15 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.2
 # FECHA: 2026-12-02
 # ESTADO: candidato
+# CAMBIOS 1.0.2 (prueba del propietario con nac08: 18.568 bytes, demasiado poco para Barcelona): cada provincia debe llegar COMPLETA: si la respuesta está paginada (enlace rel=next) o numberMatched/numberReturned no coinciden con las
+#   features recibidas, para con ESPEJO_NO_VALIDO / ESPEJO_INCOMPLETO y no sube nada; si el servidor no da numberMatched, avisa con el nº de features y los bytes. Lo demás, idéntico a la 1.0.1.
 # CAMBIOS 1.0.1 (revisión de #1237; no cambia lo que hace la 1.0.0, solo lo endurece): (1) si falla el listado de assets del release, para en vez de seguir con una lista vacía; (2) si el release ya tiene
 #   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
 #   (visibles en `ps`): va por `-H @-` desde la entrada estándar; (4) el padrón se baja UNA sola vez (dinámico, 1,6 GB): no hay doble comprobación, solo la del contenido al leerlo (`contenido_sha256`);
 #   (5) la validación de cada provincia en shell es heurística (llaves, corchetes, FeatureCollection, CPRO): la estricta, con json.loads, la repite `espejo_ine_ogc.py indexar` antes de fijar el índice.
-# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.0.0_20261202.sh
+# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.0.1_20261202.sh
 # CAMBIOS: fichero nuevo (T-683 (ii)): un solo paso en el Mac del propietario: baja del INE las 52 respuestas OGC de secciones censales (dos veces cada una) y el padrón 65034 vivo,
 #   calcula sus sha256, escribe MANIFIESTO.json y lo sube todo al release `fuente-ine-ogc-secciones-2025` sin sobrescribir.
 # MOTIVO: el INE corta la conexión a los runners y a la nube; el espejo con huella lo leerá la adquisición (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -48,7 +50,15 @@ valida_provincia() {
   v_a="$(tr -cd '[' < "$v_f" | wc -c | tr -d ' ')"; v_b="$(tr -cd ']' < "$v_f" | wc -c | tr -d ' ')"
   [ "$v_a" = "$v_b" ] || { echo "corchetes sin cerrar ($v_a abiertos, $v_b cerrados): JSON cortado" >&2; return 1; }
   grep -Eq '"type" *: *"FeatureCollection"' "$v_f" || { echo "no es un FeatureCollection" >&2; return 1; }
-  grep -Eq '"type" *: *"Feature"' "$v_f" || { echo "FeatureCollection sin ninguna Feature" >&2; return 1; }
+  v_n="$(grep -Eo '"type" *: *"Feature"' "$v_f" | wc -l | tr -d ' ')"
+  [ "$v_n" -gt 0 ] || { echo "FeatureCollection sin ninguna Feature" >&2; return 1; }
+  # completitud: la adquisición pide limit=10000 y lee UNA página; una respuesta paginada o cortada por el servidor dejaría secciones fuera sin avisar
+  grep -Eq '"rel" *: *"next"' "$v_f" && { echo "ESPEJO_INCOMPLETO: la respuesta está paginada (enlace rel=next) y solo trae $v_n features" >&2; return 1; }
+  v_m="$(grep -Eo '"numberMatched" *: *[0-9]+' "$v_f" | grep -Eo '[0-9]+$' | head -1)"
+  v_r="$(grep -Eo '"numberReturned" *: *[0-9]+' "$v_f" | grep -Eo '[0-9]+$' | head -1)"
+  [ -z "$v_m" ] || [ "$v_m" = "$v_n" ] || { echo "ESPEJO_INCOMPLETO: numberMatched=$v_m y llegaron $v_n features" >&2; return 1; }
+  [ -z "$v_r" ] || [ "$v_r" = "$v_n" ] || { echo "ESPEJO_INCOMPLETO: numberReturned=$v_r y llegaron $v_n features" >&2; return 1; }
+  [ -n "$v_m" ] || echo "  AVISO CPRO=$v_cp: el servidor no da numberMatched; no se puede comprobar que estén todas las features ($v_n recibidas, $(tam "$v_f") bytes)" >&2
   v_cps="$(grep -Eo '"CPRO" *: *"?[0-9]+' "$v_f" | grep -Eo '[0-9]+$' | sed 's/^0*//' | sort -u | tr '\n' ' ')"
   v_esp="$(echo "$v_cp" | sed 's/^0*//') "
   [ "$v_cps" = "$v_esp" ] || { echo "las features traen CPRO distintas de $v_cp (halladas: ${v_cps:-ninguna})" >&2; return 1; }

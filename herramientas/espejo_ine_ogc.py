@@ -3,17 +3,18 @@
 """Espejo en un release del repositorio de las fuentes del INE que cortan la conexión: secciones OGC (una por provincia) y padrón 65034.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Espejo del INE (secciones OGC y padrón) para ejecutar fuera de la nube (T-683)
 FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
+CAMBIOS: 1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
+  1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
   respuestas OGC (dos veces cada una) y el padrón 65034 vivo, escribe `MANIFIESTO.json` y lo sube al release sin sobrescribir. Esta herramienta queda del lado del repositorio y de la nube, solo con la
   biblioteca estándar: `traer` (baja el release), `indexar` (rellena el índice desde lo traído tras recomprobar cada sha256 contra el MANIFIESTO) y `generar-indice`. Entra el padrón como pieza 53
   (`cpro: padron`, gzip -n de los bytes tal como los sirve el INE, `compresion: gzip`, `contenido_sha256` = sha256 de esos bytes). Se retiran `bajar` y `subir` de la 1.0.0 (solo existió en la PR #1237). 1.0.0: fichero nuevo.
 MOTIVO: el geoserver del INE y el padrón dinámico cortan la conexión desde los runners y la nube (nac22, run 46885089168); la adquisición lee primero este espejo con sha256
   (`orchestracion/espejo_ine_ogc_secciones.json`) y solo después el INE (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
-ANTERIOR: ninguna (fichero nuevo; la 1.0.0 solo existió en la PR #1237 antes de fusionar)
+ANTERIOR: legacy/herramientas/espejo_ine_ogc_v1.1.0_20261202.py
 QUÉ HACE (el índice solo cambia por PR; el release lo rellena el guion del Mac):
   `traer --salida DIR [--repositorio R]`: baja a DIR todos los assets del release (`gh api`, sin GraphQL).
   `indexar --salida DIR [--indice F]`: comprueba cada fichero de DIR contra `MANIFIESTO.json` y copia sha256, bytes y contenido_sha256 al índice; una huella ya fijada y distinta falla.
@@ -80,6 +81,11 @@ def validar_provincia(datos: bytes, cpro: str, asset: str) -> None:
         raise SystemExit(f"ESPEJO_NO_VALIDO {asset}: no es JSON completo ({exc})")
     if not isinstance(doc, dict) or doc.get("type") != "FeatureCollection" or not doc.get("features"):
         raise SystemExit(f"ESPEJO_NO_VALIDO {asset}: no es un FeatureCollection con features")
+    if any(isinstance(link, dict) and link.get("rel") == "next" for link in (doc.get("links") or [])):
+        raise SystemExit(f"ESPEJO_INCOMPLETO {asset}: la respuesta está paginada (enlace rel=next) y solo trae {len(doc['features'])} features")
+    for campo in ("numberMatched", "numberReturned"):
+        if doc.get(campo) is not None and doc[campo] != len(doc["features"]):
+            raise SystemExit(f"ESPEJO_INCOMPLETO {asset}: {campo}={doc[campo]} y llegaron {len(doc['features'])} features")
     cps = {str((f.get("properties") or {}).get("CPRO", "")).zfill(2) for f in doc["features"]}
     if cps != {cpro}:
         raise SystemExit(f"ESPEJO_NO_VALIDO {asset}: las features traen CPRO {sorted(cps)} y se pedía {cpro}")

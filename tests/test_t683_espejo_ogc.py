@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.1
-# CAMBIOS: 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.0_20261202.py
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2: completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -192,10 +192,13 @@ if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > 
 [ "$cpro" = "$STUB_XML" ] && { printf '<?xml version="1.0"?><ServiceExceptionReport><ServiceException>fallo</ServiceException></ServiceExceptionReport>' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_DISTINTA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "revision": "nueva"}}]}' "$cpro" > "$out"; exit 0; }
+[ "$cpro" = "$STUB_PAGINADA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}], "links": [{"rel": "next", "href": "x"}]}' "$cpro" > "$out"; exit 0; }
+[ "$cpro" = "$STUB_TRUNCADO" ] && { printf '{"type": "FeatureCollection", "numberMatched": 4700, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_OTRA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "99"}}]}' > "$out"; exit 0; }
 if [ "$cpro" = "$STUB_NODET" ] && [ "$n" -ge 2 ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "llamada": %s}}]}' "$cpro" "$n" > "$out"; exit 0; fi
-printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"
+if [ "$cpro" = "$STUB_SINCONTEO" ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"; exit 0; fi
+printf '{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"
 """
 
 GH = r"""#!/bin/sh
@@ -214,7 +217,7 @@ esac
 
 
 def provincia(cpro: str) -> bytes:
-    return ('{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' % (cpro, cpro)).encode()
+    return ('{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' % (cpro, cpro)).encode()
 
 
 class GuionDelMac(unittest.TestCase):
@@ -236,7 +239,7 @@ class GuionDelMac(unittest.TestCase):
     def _ejecutar(self, **env):
         import os
         import subprocess
-        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", **env}
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", **env}
         return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
 
     def _subidas(self):
@@ -295,6 +298,22 @@ class GuionDelMac(unittest.TestCase):
                 self.assertIn("ESPEJO_NO_VALIDO CPRO=04", r.stderr)
                 self.assertIn(motivo, r.stderr)
                 self.assertEqual(self._subidas(), [])
+
+    def test_una_respuesta_paginada_o_incompleta_para_con_espejo_incompleto(self):
+        for variable, motivo in (("STUB_PAGINADA", "paginada (enlace rel=next)"), ("STUB_TRUNCADO", "numberMatched=4700 y llegaron 1 features")):
+            with self.subTest(variable):
+                self.setUp()
+                r = self._ejecutar(**{variable: "08"})
+                self.assertNotEqual(r.returncode, 0, variable)
+                self.assertIn("ESPEJO_NO_VALIDO CPRO=08", r.stderr)
+                self.assertIn("ESPEJO_INCOMPLETO", r.stderr)
+                self.assertIn(motivo, r.stderr)
+                self.assertEqual(self._subidas(), [])
+
+    def test_sin_numbermatched_avisa_con_features_y_bytes_pero_sigue(self):
+        r = self._ejecutar(STUB_SINCONTEO="08")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(r.stderr, r"AVISO CPRO=08: el servidor no da numberMatched.*\(1 recibidas, [0-9]+ bytes\)")
 
     def test_un_asset_publicado_que_no_coincide_con_el_manifiesto_publicado_para(self):
         self.assertEqual(self._ejecutar().returncode, 0)
@@ -472,6 +491,25 @@ class TraerEIndexar(unittest.TestCase):
                 man["piezas"][2].update(sha256=hashlib.sha256(contenido).hexdigest(), bytes=len(contenido))
                 (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
                 with self.assertRaisesRegex(SystemExit, "ESPEJO_NO_VALIDO secciones_2025_03"):
+                    esp.indexar(copia, self.ind)
+
+    def test_indexar_exige_la_provincia_completa(self):
+        import shutil
+        variantes = {
+            "paginada": ('{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "03"}}], "links": [{"rel": "next", "href": "x"}]}', "rel=next"),
+            "matched": ('{"type": "FeatureCollection", "numberMatched": 4700, "features": [{"type": "Feature", "properties": {"CPRO": "03"}}]}', "numberMatched=4700"),
+            "returned": ('{"type": "FeatureCollection", "numberReturned": 10, "features": [{"type": "Feature", "properties": {"CPRO": "03"}}]}', "numberReturned=10"),
+        }
+        for nombre, (texto, motivo) in variantes.items():
+            with self.subTest(nombre):
+                copia = self.td / ("i" + nombre)
+                shutil.copytree(self.salida, copia)
+                datos = texto.encode()
+                man = json.loads((copia / "MANIFIESTO.json").read_text(encoding="utf-8"))
+                (copia / "secciones_2025_03.geojson").write_bytes(datos)
+                man["piezas"][2].update(sha256=hashlib.sha256(datos).hexdigest(), bytes=len(datos))
+                (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, "ESPEJO_INCOMPLETO secciones_2025_03.*" + motivo):
                     esp.indexar(copia, self.ind)
 
     def test_indexar_no_cambia_una_huella_ya_fijada(self):
