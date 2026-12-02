@@ -259,7 +259,12 @@ def informe_componentes(secs, aristas, reglas, cfg) -> dict:
                                        exentas_techo=reglas.exentas_techo_particion,
                                        municipios_exentos_suelo=reglas.exentos_suelo)
     comps = [c for _, cs in sorted(fis.items()) for c in cs]
-    inf = C.repartir(comps, k, *rg)
+    exs, ext = set(reglas.exentas_suelo_particion), set(reglas.exentas_techo_particion)
+    mex = {str(m)[:5] for m in reglas.exentos_suelo}
+    permitidos = {c.id: C.permitidos_declarados(  # con las exenciones declaradas: lo declarado válido puede coincidir
+        c, *rg, tope=k, exento_techo=p in ext,
+        exento_suelo=p in exs or any(str(m)[:5] in mex for m, _ in c.municipios)) for p, cs in fis.items() for c in cs}
+    inf = C.repartir(comps, k, *rg, permitidos=permitidos)
     particion = {c.id: p for p, cs in fis.items() for c in cs}
     agregado = defaultdict(int)
     for cid, kc in (inf.get("reparto") or {}).items():

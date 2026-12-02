@@ -106,6 +106,16 @@ class Repartir(unittest.TestCase):
         self.assertFalse(inf["declarado"]["coincide_con_exacto"])
         self.assertEqual(inf["declarado"]["reparto"], al_reves)
 
+    def test_exenciones_declaradas_entran_en_el_exacto(self):
+        # L (140) es «entre suelo y techo»: su clase admite 2; con la exención de techo declarada (D-83) también 1.
+        # Con K=2 y Q (100) en 1, solo 1 + 1 cabe: el exacto lo halla si recibe los permitidos con la exención
+        comps = [_c("L", 70, 70), _c("Q", 100)]
+        self.assertIsNone(C.repartir(comps, 2, OBJ, SUELO, TECHO, ATOM)["reparto"])
+        per = {"L": C.permitidos_declarados(comps[0], OBJ, SUELO, TECHO, ATOM, exento_techo=True, tope=2), "Q": [1]}
+        inf = C.repartir(comps, 2, OBJ, SUELO, TECHO, ATOM, declarado={"L": 1, "Q": 1}, permitidos=per)
+        self.assertEqual(inf["reparto"], {"L": 1, "Q": 1})
+        self.assertTrue(inf["declarado"]["coincide_con_exacto"])
+
     def test_declarado_fuera_del_intervalo_falla_cerrado(self):
         comps = [_c("A", 100, 100, 100, 90), _c("M", 70), _c("E", 80, 80)]
         with self.assertRaises(C.RepartoDeclaradoError) as e:  # A=5 (admite 4) y E=1 (admite 2): suma 7
