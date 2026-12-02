@@ -4,23 +4,33 @@
 
 PROYECTO: Diputado de Distrito
 Módulo 04 — Motor canónico de semillas
-VERSIÓN: 7.6.8
-NOMBRE DE VERSIÓN: Exención de techo de una partición atómica de un distrito
-FECHA: 2026-11-12
+VERSIÓN: 7.6.9
+NOMBRE DE VERSIÓN: Residual encerrado: reintento con pasarela abierta
+FECHA: 2026-12-02
 FUNCIÓN: ejecutar el núcleo 7.4.13 con preflight atómico fail-closed, puertas de componentes y reparación genérica de closed target cores.
 CAMBIOS: para closed_target_cores_plus_open_residual exige que todo core inmutable quede dentro de la tolerancia objetivo; permite residual provisional bajo floor, conserva cap/gateways y bloquea explícitamente si no encuentra una partición conforme.
 MOTIVO: evitar que M04 congele outliers que M05 no puede reparar, sin relajar K, provincia, contigüidad, disciplina municipal, tolerancia ni límites duros.
-ANTERIOR: legacy/ddd_core/m04_seed_engine_v7.6.7.py
+ANTERIOR: legacy/ddd_core/m04_seed_engine_v7.6.8.py
 CAMBIO 7.6.5: reutiliza la solución conexa hard demostrada en preflight para Formación inicial monomunicipal y preserva cardinalidad residual.
 CAMBIO 7.6.6: si el residuo R de un municipio dividido deja su distrito sobre el techo (enclaves que solo lindan con él), cede secciones fronterizas de R a los núcleos U del mismo municipio con margen; M05 no puede hacerlo porque mueve unidades enteras (T-22, Murcia).
 CAMBIO 7.6.7: si el residual de un municipio dividido más los municipios vecinos que solo lindan con él (enclaves dependientes) supera el techo, reintenta la partición con un núcleo cerrado más; solo fuera de closed_target_cores (T-44, Elche + Santa Pola). El alivio de residuos (1.1.0) añade la cadena de dos saltos (T-44, Málaga).
 CAMBIO 7.6.8 (T-235, D-83): el preflight usa el techo efectivo de cada partición (ddd_core.population_cap_exemptions):
   sin validation.population_cap_exempt_partitions nada cambia; con ella, solo una partición con K=1 queda sin techo.
+CAMBIO 7.6.9 (Madrid 2025, run 46834486074): los núcleos de cada municipio dividido se colocan sin mirar a los
+  vecinos; si los núcleos propios y los de los vecinos rodean el residual :R, queda como componente abierto aislado
+  bajo el suelo («sin cardinalidad factible»; Leganés 28074:R, 75.363 hab., entre su U1, Alcorcón U1 y Madrid U25).
+  Solo tras ese fallo, reintenta la formación exigiendo que el residual de cada municipio encerrado contenga una
+  sección fronteriza que linde con la zona abierta mayor de la provincia (secciones fuera de núcleos cerrados en la
+  pasada fallida; los demás municipios se parten igual porque su partición no depende del encerrado). No cambia
+  suelo, techo, K, atomicidad ni las formaciones que hoy tienen éxito; si ninguna pasarela sirve, falla como antes.
 """
 from __future__ import annotations
 
 import argparse
+import ast
+import collections
 import json
+import re
 import zipfile
 from pathlib import Path
 
@@ -32,7 +42,7 @@ from ddd_core.m04_closed_target_cores import repair_closed_target_cores
 from ddd_core.m04_overcap_residual_relief import relieve_overcap_residuals
 
 ENGINE_ID = "ddd_core.m04_seed_engine"
-ENGINE_VERSION = "7.6.8"
+ENGINE_VERSION = "7.6.9"
 partition_oversized_municipality = core.partition_oversized_municipality
 _BASE_PARTITION_OVERSIZED_MUNICIPALITY = partition_oversized_municipality
 
@@ -559,6 +569,87 @@ def _record_overcap_relief(report_path, moves):
     Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _record_open_gateway_retry(report_path, events):
+    if not events or not report_path or not Path(report_path).exists():
+        return
+    report = json.loads(Path(report_path).read_text(encoding="utf-8"))
+    report["enclosed_residual_open_gateway_retry"] = events
+    Path(report_path).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _gateways_towards(nodes, zone, adjacency):
+    """Secciones de `nodes` que lindan con `zone`; más contactos primero, después id."""
+    zone = set(zone)
+    scored = [(-sum(1 for nb in adjacency.get(n, ()) if nb in zone), n) for n in set(nodes)]
+    return [n for hits, n in sorted(scored) if hits < 0]
+
+
+def _infeasible_open_units(cfg, step):
+    """Unidades abiertas bajo el suelo que superan el techo con cualquier unidad vecina (M04 ya escrito).
+
+    No pueden formar distrito: ni solas ni con ninguna vecina, y M05 no rompe unidades. Devuelve
+    {municipio dividido cuyos núcleos más la rodean: secciones de la unidad}. Fuera de particiones
+    exentas de suelo o de techo.
+    """
+    out_path = step.get("out_geojson")
+    graph_path = step.get("in_graph_json")
+    if not out_path or not graph_path or not Path(out_path).exists():
+        return {}
+    val = cfg.get("validation", {}) or {}
+    exempt = {str(x) for x in (val.get("population_floor_exempt_partitions") or [])}
+    exempt |= {str(x) for x in (val.get("population_cap_exempt_partitions") or [])}
+    graph = json.loads(Path(graph_path).read_text(encoding="utf-8"))
+    weights = {str(n["id"]): int(n.get("pop", 0)) for n in graph["nodes"]}
+    k = int(step.get("k_districts", 67))
+    _target, floor, cap, _tol = hard_limits(cfg, k=k, total_pop=sum(weights.values()))
+    geo = postprocess_engine.load_geo(out_path)  # lee ddd_unit_id aunque OGR no le dé tipo
+    id_field = require(step.get("id_field"), "Falta id")
+    if "ddd_unit_id" not in geo.columns or "ddd_closed_urban" not in geo.columns:
+        return {}
+    unit_of = dict(zip(geo[id_field].astype(str), geo["ddd_unit_id"].astype(str)))
+    closed_flag = {}
+    for uid, flag in zip(geo["ddd_unit_id"].astype(str), geo["ddd_closed_urban"]):
+        closed_flag[uid] = bool(flag) and str(flag).lower() not in {"false", "0"}
+    unit_pop = collections.Counter()
+    unit_nodes = collections.defaultdict(set)
+    for node, uid in unit_of.items():
+        unit_pop[uid] += weights.get(node, 0)
+        unit_nodes[uid].add(node)
+    contacts = collections.defaultdict(collections.Counter)
+    for edge in graph["edges"]:
+        a, b = unit_of.get(str(edge["u"])), unit_of.get(str(edge["v"]))
+        if a and b and a != b:
+            contacts[a][b] += 1
+            contacts[b][a] += 1
+    found = {}
+    for uid in sorted(unit_pop):
+        province = uid.split(":", 1)[0]
+        if closed_flag.get(uid) or province in exempt or unit_pop[uid] >= floor:
+            continue
+        # Ningún vecino (abierto, o núcleo cerrado si M05 le añadiera la unidad) cabe con ella bajo el techo.
+        if any(unit_pop[uid] + unit_pop[v] <= cap for v in contacts[uid]):
+            continue
+        walls = collections.Counter()
+        for v, n in contacts[uid].items():
+            if closed_flag.get(v):
+                walls[v.rsplit(":", 1)[0]] += n
+        if walls:
+            owner = sorted(walls.items(), key=lambda item: (-item[1], item[0]))[0][0]
+            found.setdefault(owner, set()).update(unit_nodes[uid])
+    return found
+
+
+def _graph_province_nodes(step):
+    """Provincia → secciones (para la zona abierta del reintento 7.6.9)."""
+    geo = core.load_geo(require(step.get("in_geojson"), "Falta M04 geojson"))
+    id_field = require(step.get("id_field"), "Falta id")
+    province_field = step.get("province_field", "CPRO")
+    out = {}
+    for node, province in zip(geo[id_field].astype(str), geo[province_field].astype(str).str.zfill(2)):
+        out.setdefault(province, set()).add(node)
+    return out
+
+
 def _municipality_index(step):
     """Sección → municipio y municipio → secciones, para medir enclaves dependientes."""
     geo = core.load_geo(require(step.get("in_geojson"), "Falta M04 geojson"))
@@ -610,6 +701,59 @@ def _with_dependent_enclaves(result, nodes, target, floor, cap, adjacency, weigh
     return result
 
 
+_ENCLOSED_RESIDUAL_PREFIX = "M04: componente abierto sin cardinalidad factible provincia "
+_MAX_OPEN_GATEWAY_RETRIES = 4
+_MAX_OPEN_GATEWAY_CANDIDATES = 24
+
+
+def _enclosed_residual_municipalities(message):
+    """Municipios cuyo :R quedó en un componente abierto infactible (mensaje de v7.4.10)."""
+    text = str(message or "")
+    if not text.startswith(_ENCLOSED_RESIDUAL_PREFIX):
+        return set()
+    match = re.search(r"'ids': (\[[^\]]*\])", text)
+    if not match:
+        return set()
+    try:
+        ids = ast.literal_eval(match.group(1))
+    except (ValueError, SyntaxError):
+        return set()
+    return {str(uid).rsplit(":", 1)[0] for uid in ids if str(uid).endswith(":R")}
+
+
+def _open_gateway_candidates(nodes, province_nodes, closed_nodes, adjacency, weights, exclude):
+    """Secciones de `nodes` que lindan con la zona abierta de mayor población de su provincia.
+
+    Zona abierta: secciones de la provincia fuera de `nodes`, de `exclude` (municipios encerrados) y de los
+    núcleos cerrados de la pasada fallida. Orden: más vecinos en esa zona, después id (determinista).
+    """
+    nodes = set(nodes)
+    open_nodes = set(province_nodes) - nodes - set(exclude) - set(closed_nodes)
+    seen, best = set(), (None, -1)
+    for start in sorted(open_nodes):
+        if start in seen:
+            continue
+        comp, queue = {start}, collections.deque([start])
+        seen.add(start)
+        while queue:
+            current = queue.popleft()
+            for nb in adjacency.get(current, ()):
+                if nb in open_nodes and nb not in seen:
+                    seen.add(nb)
+                    comp.add(nb)
+                    queue.append(nb)
+        pop = sum(weights.get(n, 0) for n in comp)
+        if pop > best[1]:
+            best = (comp, pop)
+    zone = best[0] or set()
+    scored = []
+    for node in nodes:
+        hits = sum(1 for nb in adjacency.get(node, ()) if nb in zone)
+        if hits:
+            scored.append((-hits, node))
+    return [node for _, node in sorted(scored)]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--params", required=True)
@@ -658,6 +802,58 @@ def main():
                                         weights, protected, municipality_index)
     original = core.partition_oversized_municipality
     protected_component_nodes = set()
+    # 7.6.9: estado de la pasada (núcleos cerrados por municipio) y pasarelas forzadas para los encerrados.
+    pass_closed = {}
+    enclosed = {}  # municipio dividido -> zona a la que debe abrirse su residual (None: zona abierta mayor)
+    forced_gateway_nodes = set()
+    open_gateway_events = []
+    gateway_graph = {}
+
+    def _municipality_key(label, nodes):
+        parts = str(label or "").split("/")
+        if len(parts) >= 2 and parts[0] and parts[1]:
+            return f"{parts[0]}:{parts[1]}"
+        return None
+
+    def _open_gateway_partition(nodes, target, floor, cap, tolerance, adjacency_arg, weights,
+                                label="", protected=None):
+        key = _municipality_key(label, nodes)
+        if key in enclosed and gateway_graph:
+            province = key.split(":", 1)[0]
+            province_set = gateway_graph["province_nodes"].get(province, set())
+            closed_elsewhere = set().union(*(v for k, v in gateway_graph["closed"].items() if k != key)) \
+                if gateway_graph["closed"] else set()
+            zone = enclosed[key]
+            if zone is None:
+                exclude = set().union(*(gateway_graph["municipality_nodes"].get(k, set())
+                                        for k, z in enclosed.items() if k != key and z is None))
+                candidates = _open_gateway_candidates(nodes, province_set, closed_elsewhere,
+                                                      adjacency_arg, weights, exclude)
+            else:
+                candidates = _gateways_towards(nodes, zone, adjacency_arg)
+            for gateway in candidates[:_MAX_OPEN_GATEWAY_CANDIDATES]:
+                try:
+                    result = selected_partitioner(nodes, target, floor, cap, tolerance, adjacency_arg,
+                                                  weights, label=label,
+                                                  protected=set(protected or ()) | {gateway})
+                except SystemExit:
+                    continue
+                if gateway not in result[1]:
+                    continue
+                forced_gateway_nodes.add(gateway)
+                open_gateway_events.append({"municipality": key, "gateway": gateway,
+                                            "reason": "enclosed_residual" if zone is None
+                                            else "infeasible_open_unit",
+                                            "residual_population": int(sum(weights[n] for n in result[1]))})
+                pass_closed[key] = set().union(*(set(p) for p in result[0])) if result[0] else set()
+                closed, residual, mode, gws = result
+                return closed, residual, f"{mode}+open_gateway_retry:{gateway}", gws
+        result = selected_partitioner(nodes, target, floor, cap, tolerance, adjacency_arg, weights,
+                                      label=label, protected=protected)
+        if key:
+            pass_closed[key] = set().union(*(set(p) for p in result[0])) if result[0] else set()
+            gateway_graph.setdefault("municipality_nodes", {})[key] = set(nodes)
+        return result
 
     if policy in {
         "preserve_all_external_gateways",
@@ -710,7 +906,7 @@ def main():
 
         def patched(nodes, target, floor, cap, tolerance, adjacency_arg, weights, label="", protected=None):
             expanded = set(protected or ()) | protected_gateways(nodes)
-            return selected_partitioner(
+            return _open_gateway_partition(
                 nodes,
                 target,
                 floor,
@@ -724,14 +920,37 @@ def main():
 
         core.partition_oversized_municipality = patched
     elif policy == "legacy":
-        core.partition_oversized_municipality = selected_partitioner
+        core.partition_oversized_municipality = _open_gateway_partition
     else:
         raise SystemExit(f"M04 {ENGINE_VERSION}: gateway_policy desconocida: {policy}")
 
     try:
-        core.main()
+        for attempt in range(_MAX_OPEN_GATEWAY_RETRIES + 1):
+            pass_closed.clear()
+            try:
+                core.main()
+            except SystemExit as exc:
+                newly = {k: None for k in
+                         _enclosed_residual_municipalities(exc.code if isinstance(exc.code, str) else str(exc))}
+                if not newly or set(newly) <= set(enclosed) or attempt == _MAX_OPEN_GATEWAY_RETRIES:
+                    raise
+                reason = "residual encerrado"
+            else:
+                # Éxito: solo se reintenta ante una unidad abierta demostrablemente infactible (bajo el suelo y
+                # sobre el techo con cualquier vecino abierto) que encierran núcleos de un municipio dividido.
+                newly = {k: z for k, z in _infeasible_open_units(cfg, step).items() if k not in enclosed}
+                if not newly or attempt == _MAX_OPEN_GATEWAY_RETRIES:
+                    break
+                reason = "unidad abierta infactible junto a núcleos de"
+            if "province_nodes" not in gateway_graph:
+                gateway_graph["province_nodes"] = _graph_province_nodes(step)
+            gateway_graph["closed"] = {k: set(v) for k, v in pass_closed.items()}
+            enclosed.update(newly)
+            print(f"[Módulo 4] {ENGINE_VERSION}: {reason} {sorted(newly)}; "
+                  f"reintento con pasarela abierta (intento {attempt + 1})")
     finally:
         core.partition_oversized_municipality = original
+    protected_component_nodes.update(forced_gateway_nodes)
 
     output = require(step.get("out_geojson"), "Falta salida M04")
     changed = _normalize_unit_property_for_ogr(output)
@@ -743,6 +962,7 @@ def main():
         additional_protected_nodes=protected_component_nodes,
     )
     _record_overcap_relief(step.get("out_report", ""), relief)
+    _record_open_gateway_retry(step.get("out_report", ""), open_gateway_events)
     if strict_closed_target:
         _assert_closed_target_report(step.get("out_report", ""))
     print(
