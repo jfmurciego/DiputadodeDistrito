@@ -1,8 +1,13 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
 # FECHA: 2026-12-02
 # ESTADO: candidato
+# CAMBIOS 1.0.1 (revisión de #1237; no cambia lo que hace la 1.0.0, solo lo endurece): (1) si falla el listado de assets del release, para en vez de seguir con una lista vacía; (2) si el release ya tiene
+#   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
+#   (visibles en `ps`): va por `-H @-` desde la entrada estándar; (4) el padrón se baja UNA sola vez (dinámico, 1,6 GB): no hay doble comprobación, solo la del contenido al leerlo (`contenido_sha256`);
+#   (5) la validación de cada provincia en shell es heurística (llaves, corchetes, FeatureCollection, CPRO): la estricta, con json.loads, la repite `espejo_ine_ogc.py indexar` antes de fijar el índice.
+# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.0.0_20261202.sh
 # CAMBIOS: fichero nuevo (T-683 (ii)): un solo paso en el Mac del propietario: baja del INE las 52 respuestas OGC de secciones censales (dos veces cada una) y el padrón 65034 vivo,
 #   calcula sus sha256, escribe MANIFIESTO.json y lo sube todo al release `fuente-ine-ogc-secciones-2025` sin sobrescribir.
 # MOTIVO: el INE corta la conexión a los runners y a la nube; el espejo con huella lo leerá la adquisición (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -59,7 +64,8 @@ bajar_url() {
   return 1
 }
 subir() {
-  curl -fsS -X POST -H "Authorization: Bearer $(gh auth token)" -H "Accept: application/vnd.github+json" -H "Content-Type: $3" \
+  # el token va por la entrada estándar (`-H @-`): ni en los argumentos de curl ni en `ps`
+  printf 'Authorization: Bearer %s\n' "$(gh auth token)" | curl -fsS -X POST -H @- -H "Accept: application/vnd.github+json" -H "Content-Type: $3" \
     --data-binary @"$1" "https://uploads.github.com/repos/$REPO/releases/$REL/assets?name=$2" > /dev/null || fallo "no pude subir $2 (repetir el guion lo completa)"
   echo "subido $2"
 }
@@ -83,7 +89,8 @@ if [ -z "$REL" ]; then
     -f body="Espejo de fuentes del INE (secciones censales 2025 por provincia y padron 65034); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683)." --jq '.id')"
   [ -n "$REL" ] || fallo "no pude crear el release"
 fi
-gh api "repos/$REPO/releases/$REL" --jq '.assets[] | (.name + " " + (.id|tostring) + " " + (.size|tostring) + " " + (.digest // "-"))' > existentes.txt 2> /dev/null
+gh api "repos/$REPO/releases/$REL" --jq '.assets[] | (.name + " " + (.id|tostring) + " " + (.size|tostring) + " " + (.digest // "-"))' > existentes.txt \
+  || fallo "no pude leer los assets del release $TAG; no sigo con una lista vacía (repetir el guion)"
 : > piezas.txt
 : > pendientes.txt
 
@@ -94,7 +101,7 @@ if grep -q '^MANIFIESTO.json ' existentes.txt; then
 fi
 contra_manifiesto() {
   [ -s publicado.json ] || return 0
-  grep -F "\"asset\": \"$1\"" publicado.json | grep -qF "\"sha256\": \"$2\"" || fallo "ASSET_DISTINTO_DEL_MANIFIESTO $1: el release tiene $2 y MANIFIESTO.json declara otra huella; no se toca nada"
+  grep -F "\"asset\": \"$1\"" publicado.json | grep -qF "\"sha256\": \"$2\"" || fallo "ASSET_DISTINTO_DEL_MANIFIESTO $1: la huella $2 no es la que declara el MANIFIESTO.json publicado; no se toca nada"
 }
 
 # huella y tamaño de un asset que ya está en el release: línea «sha256 bytes» (si la API no da digest, se baja y se mide)
@@ -130,6 +137,7 @@ while [ "$n" -le 52 ]; do
     [ "$a" = "$b" ] || fallo "NO_DETERMINISTA CPRO=$cpro: dos peticiones seguidas dan bytes distintos ($a / $b); no se sube nada de esa pieza"
     es_html "nuevo/$asset" && fallo "ESPEJO_ES_HTML CPRO=$cpro: el INE devolvió una página, no datos"
     valida_provincia "nuevo/$asset" "$cpro" || fallo "ESPEJO_NO_VALIDO CPRO=$cpro: la respuesta del INE no es un FeatureCollection completo de esa provincia; no se sube nada"
+    contra_manifiesto "$asset" "$a"
     rm -f "nuevo/$asset.2"
     r="$a $(tam "nuevo/$asset")"
     echo "$asset" >> pendientes.txt
@@ -150,6 +158,7 @@ else
   bajar_url "$URL_PADRON" nuevo/_crudo 7200 || fallo "no se pudo bajar el padrón del INE"
   es_html nuevo/_crudo && fallo "ESPEJO_ES_HTML padron: el INE devolvió una página, no datos"
   gzip -n -9 -c nuevo/_crudo > "nuevo/$ASSET_PADRON" || fallo "no pude comprimir el padrón"
+  contra_manifiesto "$ASSET_PADRON" "$(sha "nuevo/$ASSET_PADRON")"
   r="$(sha "nuevo/$ASSET_PADRON") $(tam "nuevo/$ASSET_PADRON")"
   echo "$ASSET_PADRON" >> pendientes.txt
 fi
