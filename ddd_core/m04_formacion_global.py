@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+PROYECTO: Diputado de Distrito
+COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
+VERSIÓN: 1.0.0
+NOMBRE DE VERSIÓN: Formación global condicional
+FECHA: 2026-12-02
+ESTADO: candidato (T-666)
+CAMBIOS: 1.0.0 — fichero nuevo.
+MOTIVO: T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
+  partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
+  o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
+ANTERIOR: ninguna (fichero nuevo)
+QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
+  1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
+  2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
+     tocar las salidas del run). Si la sonda llega a un mapa que cumple → nada cambia (Álava, Murcia).
+  3. Si la formación rápida se para, o la sonda tampoco cumple → formación global. Con plan, escribe la salida de la
+     formación con el formato de hoy (district_id, ddd_unit_id <prov>:<mun>:M|U<i>|R, ddd_closed_urban) y el informe
+     con `formation.method = "deslinde_global"`. Con certificado, lo escribe junto al informe
+     (`*_m04_certificado_infactibilidad.json`) y para con FORMACION_GLOBAL_CERTIFICADO y su lectura en una línea. Sin
+     solución en el presupuesto (FORMACION_GLOBAL_SIN_SOLUCION, no es un certificado) o si no aplica (islas con
+     exenciones por partición: FORMACION_GLOBAL_NO_APLICA): si la rápida terminó, se conserva como hoy; si se paró,
+     para con su causa. Si la salida no es evaluable con el núcleo, se conserva la rápida.
+  El contrato puede pedirla siempre con `modulos.modulo_04_generar_semillas.formation: global` (ninguno la pide).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+_DESLINDE = ROOT / "paquetes" / "deslinde" / "src"
+if str(_DESLINDE) not in sys.path:
+    sys.path.insert(0, str(_DESLINDE))
+
+from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
+
+VERSION = "1.0.0"
+CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
+CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
+CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
+
+
+def _paso4(cfg):
+    return module_cfg(cfg, "modulo_04_generar_semillas", "step4_seed_districts")
+
+
+def _cargador(load_geo=None):
+    if load_geo is not None:
+        return load_geo
+    from ddd_core.m04_seed_engine_v7411 import load_geo as lg  # noqa: PLC0415
+    return lg
+
+
+def _cargar(cfg, load_geo=None):
+    """Secciones, aristas y nombres desde la geometría M01 y el grafo M03 que lee la formación."""
+    from deslinde.formacion import Seccion  # noqa: PLC0415
+
+    load_geo = _cargador(load_geo)
+
+    s4 = _paso4(cfg)
+    grafo = json.loads(Path(require(s4.get("in_graph_json"), "Falta M04 grafo")).read_text(encoding="utf-8"))
+    g = load_geo(require(s4.get("in_geojson"), "Falta M04 geojson"))
+    idf = require(s4.get("id_field"), "Falta id")
+    provf, munf, nomf = s4.get("province_field", "CPRO"), s4.get("municipality_field", "CUMUN"), s4.get(
+        "municipality_name_field", "NMUN")
+    pop = {str(n["id"]): int(n.get("pop", 0)) for n in grafo["nodes"]}
+    secs, nombres = [], {}
+    for r in g.drop(columns=[c for c in ("geometry",) if c in g.columns]).to_dict("records"):
+        sid = str(r[idf])
+        if sid not in pop:
+            continue
+        mun = str(r[munf])
+        secs.append(Seccion(sid, pop[sid], str(r[provf]).zfill(2), mun))
+        if nomf in r and r[nomf] is not None:
+            nombres.setdefault(mun, str(r[nomf]))
+    aristas = [(str(e["u"]), str(e["v"]), e.get("shared_border_m")) for e in grafo["edges"]
+               if str(e["u"]) in pop and str(e["v"]) in pop]
+    return g, idf, secs, aristas, nombres
+
+
+def violaciones_salida(cfg, ruta_geo, load_geo=None) -> list[str]:
+    """Violaciones del núcleo de Deslinde (población, contigüidad, provincia, cuotas, disciplina municipal) de una
+    salida de formación u optimización. Sin núcleos cerrados (los define la propia formación)."""
+    from deslinde.reglas import Criterio, Problema, Reglas, Unidad, evaluar  # noqa: PLC0415
+
+    load_geo = _cargador(load_geo)
+    _, idf, secs, aristas, _ = _cargar(cfg, load_geo)
+    g = load_geo(ruta_geo)
+    asig = dict(zip(g[idf].astype(str), g["district_id"].astype(str)))
+    # partición (isla) de cada sección: la necesitan las exenciones por partición (suelo y techo insulares)
+    part = {}
+    if "DDD_PARTITION" in g.columns:
+        part = {str(k): (None if v is None or str(v).strip() in ("", "nan", "None") else str(v))
+                for k, v in zip(g[idf].astype(str), g["DDD_PARTITION"])}
+    us = tuple(Unidad(id=s.id, poblacion=s.poblacion, municipio=s.municipio, provincia=s.provincia,
+                      particion=part.get(s.id)) for s in secs)
+    pr = Problema(us, tuple((a, b) for a, b, _ in aristas))
+    inf = evaluar(pr, Reglas.desde_contrato(cfg, Criterio()), asig)
+    return [f"{v.regla}:{v.ambito} {v.detalle}".strip() for v in inf.violaciones]
+
+
+def sondear_optimizacion(params_path: str, cfg) -> list[str]:
+    """Ejecuta la optimización canónica sobre una copia temporal y devuelve las violaciones de su salida (o la causa)."""
+    with tempfile.TemporaryDirectory(prefix="ddd_m04_sonda_") as td:
+        td = Path(td)
+        cfg2 = copy.deepcopy(load_params_yaml(params_path))
+        s52 = module_cfg(cfg2, "modulo_05_optimizar_distritos", "step5_optimize_swaps")
+        s52.update(out_geojson=str(td / "sonda_m05.geojson.zip"), out_report=str(td / "sonda_m05_informe.json"))
+        cfg2.setdefault("modulos", {})["modulo_05_optimizar_distritos"] = s52
+        tp = td / "params.yaml"
+        tp.write_text(yaml.safe_dump(cfg2, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        env = dict(os.environ, PYTHONHASHSEED=os.environ.get("PYTHONHASHSEED", "0"))
+        rc = subprocess.run([sys.executable, str(ROOT / "modulos" / "05_optimizar_distritos.py"), "--params", str(tp)],
+                            cwd=str(ROOT), env=env, capture_output=True, text=True)
+        salida = td / "sonda_m05.geojson.zip"
+        if rc.returncode != 0 or not salida.exists():
+            return [f"SONDA_OPTIMIZACION_FALLA rc={rc.returncode}"]
+        return violaciones_salida(cfg, salida)
+
+
+def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
+    """Salida de formación con el formato de hoy y su informe."""
+    from ddd_core.m04_seed_engine_v7411 import write_geo  # noqa: PLC0415
+    from ddd_core.m04_partition_contract import validate_and_annotate_partition  # noqa: PLC0415
+
+    s4 = _paso4(cfg)
+    out = require(s4.get("out_geojson"), "Falta salida M04")
+    provf = s4.get("province_field", "CPRO")
+    pop = {s.id: s.poblacion for s in secs}
+    g = g.copy()
+    g[idf] = g[idf].astype(str)
+    g[provf] = g[provf].astype(str).str.zfill(2)
+    g["district_id"] = g[idf].map(res.plan).astype("int64")
+    g["ddd_unit_id"] = g[idf].map(res.unidad)
+    g["ddd_closed_urban"] = g[idf].map(res.cerrada).fillna(False).astype(bool)
+    g["district_pop_section"] = g[idf].map(pop).fillna(0).astype("int64")
+    adj = defaultdict(set)
+    grafo = json.loads(Path(require(s4.get("in_graph_json"), "Falta M04 grafo")).read_text(encoding="utf-8"))
+    for e in grafo["edges"]:
+        adj[str(e["u"])].add(str(e["v"]))
+        adj[str(e["v"])].add(str(e["u"]))
+    val = cfg.get("validation", {}) or {}
+    quota = {str(k).zfill(2): int(v) for k, v in (val.get("province_districts") or {}).items()}
+    rq = res.informe["reglas"]
+    from fractions import Fraction  # noqa: PLC0415
+    floor, cap, target = float(Fraction(rq["suelo"])), float(Fraction(rq["techo"])), float(Fraction(rq["objetivo"]))
+    diag = validate_and_annotate_partition(g, id_field=idf, district_field="district_id", province_field=provf,
+                                           expected_k=sum(quota.values()), province_quota=quota, adjacency=adj,
+                                           floor=floor, cap=cap,
+                                           floor_exempt_partitions={str(x) for x in (val.get(
+                                               "population_floor_exempt_partitions") or [])})
+    write_geo(g, out)
+    pops = g.groupby("district_id")["district_pop_section"].sum()
+    hard = diag["hard_population_violations"]
+    from deslinde.formacion import VERSION as VF  # noqa: PLC0415
+    rep = {"module": "04", "version": f"deslinde-formacion-{VF}", "K": int(sum(quota.values())),
+           "total_pop": int(sum(pop.values())), "target": target, "floor": floor, "cap": cap,
+           "municipality_atomicity_limit_ratio": float(s4.get("municipality_atomicity_limit_ratio",
+                                                              val.get("population_cap_ratio"))),
+           "municipality_atomicity_limit": float(Fraction(rq["limite_atomico"])),
+           "min_pop": int(pops.min()), "max_pop": int(pops.max()),
+           "hard_population_violations": hard, "districts_below_floor": diag["districts_below_floor"],
+           "districts_above_ceiling": diag["districts_above_ceiling"],
+           "population_districts": diag["population_districts"], "province_counts": diag["province_counts"],
+           "assigned_missing": 0, "population_baseline_status": "PASS" if hard == 0 else "PASS_WITH_EXCEPTIONS",
+           "formation": {"method": "deslinde_global", "entry": informe_rapida, "deslinde": res.informe}}
+    report_path = s4.get("out_report", "")
+    if report_path:
+        Path(report_path).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rep
+
+
+def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> str:
+    """Ejecuta la formación global: escribe la salida («global») o para con el certificado (SystemExit). Si no aplica
+    o agota el presupuesto y la formación rápida terminó, conserva la rápida como hoy («rapida_sin_global»)."""
+    from deslinde import formacion as F  # noqa: PLC0415
+    from ddd_core import m04_seed_engine_v7410 as base  # noqa: PLC0415
+
+    cfg = load_params_yaml(params_path)
+    s4 = _paso4(cfg)
+    try:
+        g, idf, secs, aristas, nombres = _cargar(cfg)
+        reglas = F.reglas_desde_contrato(cfg, sum(s.poblacion for s in secs), s4.get(
+            "municipality_atomicity_limit_ratio", (cfg.get("validation") or {}).get("population_cap_ratio")))
+    except F.FormacionError as exc:
+        if rapida_ok:
+            print(f"[Módulo 4] {CODIGO_NO_APLICA}: {exc}; se conserva la formación rápida")
+            return "rapida_sin_global"
+        raise SystemExit(f"M04 {CODIGO_NO_APLICA}: {exc}; formación rápida: {entrada.get('causa', '')}") from exc
+
+    def particionar(nodos, j, adj, pesos, suelo, techo, exento):
+        """El particionador de la formación de hoy (crecimiento + reequilibrio); CP-SAT si falla y es pequeño."""
+        sub = {n: {v for v in adj[n] if v in nodos} for n in nodos}
+        partes = None
+        try:
+            partes = base.hybrid_partition(set(nodos), j, sub, pesos, label="formacion_global")
+            partes, _, _ = base.rebalance(partes, sub, pesos, float(reglas.objetivo), 0.0 if exento else float(suelo),
+                                          float(techo), float(techo - reglas.objetivo), 30000)
+        except SystemExit:
+            partes = None
+        if partes and all((exento or sum(pesos[n] for n in p) >= suelo) and sum(pesos[n] for n in p) <= techo
+                          and F._conexo(p, sub) for p in partes):
+            return [set(p) for p in partes]
+        return F._particionar_cpsat(nodos, j, adj, pesos, suelo, techo, exento) if len(nodos) <= 400 else None
+
+    territorio = str((cfg.get("meta") or {}).get("territory_id") or "")
+    res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionar, territorio=territorio,
+                   log=lambda x: print(x, flush=True))
+    report_path = s4.get("out_report", "")
+    if res.estado == "CERTIFICADO":
+        if report_path:
+            dest = Path(str(report_path).replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
+            if dest == Path(report_path):
+                dest = Path(report_path).with_name(Path(report_path).stem + "_certificado.json")
+            dest.write_text(json.dumps({**res.certificado, "entrada": entrada}, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
+        raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: {res.certificado['lectura']}")
+    viol = F.validar(res, secs, aristas, cfg) if res.estado == "PLAN" else []
+    if res.estado != "PLAN" or viol:
+        motivo = res.motivo if res.estado != "PLAN" else f"el plan no cumple el núcleo: {viol[:5]}"
+        if rapida_ok:
+            print(f"[Módulo 4] {CODIGO_SIN_SOLUCION}: {motivo}; se conserva la formación rápida")
+            return "rapida_sin_global"
+        raise SystemExit(f"M04 {CODIGO_SIN_SOLUCION}: {motivo}; formación rápida: {entrada.get('causa', '')}")
+    _escribir(cfg, g, idf, res, secs, entrada)
+    print(f"[Módulo 4] formación global Deslinde {F.VERSION} (modelo {F.MODELO}) PLAN K={len(set(res.plan.values()))} "
+          f"entrada={entrada.get('entrada')}")
+    return "global"
+
+
+def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=None, load_geo=None) -> str:
+    """Punto de entrada condicional. Devuelve la vía: rapida | rapida_sondeada | rapida_no_evaluable |
+    rapida_sin_global (no aplica o sin solución en el presupuesto: se conserva la rápida, como hoy) | global.
+    `cfg` y `load_geo`: los del punto de entrada (el juicio lee lo mismo que la formación)."""
+    cfg = cfg if cfg is not None else load_params_yaml(params_path)
+    s4 = _paso4(cfg)
+    pedida = str(s4.get("formation") or "").strip().lower() == "global"
+    if rapida_ok and not pedida:
+        out = require(s4.get("out_geojson"), "Falta salida M04")
+        try:
+            viol = violaciones_salida(cfg, out, load_geo)
+        except (ValueError, KeyError) as exc:  # ErrorDatos/ErrorContrato: no evaluable → como hoy
+            print(f"[Módulo 4] formación rápida no evaluable con el núcleo de Deslinde ({exc}); se conserva")
+            return "rapida_no_evaluable"
+        if not viol:
+            return "rapida"
+        sonda = sondear_optimizacion(params_path, cfg)
+        if not sonda:
+            print(f"[Módulo 4] formación rápida con {len(viol)} violaciones que la optimización repara: se conserva")
+            return "rapida_sondeada"
+        entrada = {"entrada": "optimizacion_no_repara", "causa": viol[:5], "sonda": sonda[:5]}
+    elif pedida:
+        entrada = {"entrada": "contrato", "causa": "formation: global"}
+    else:
+        entrada = {"entrada": "formacion_rapida_parada", "causa": str(error_rapida or "")[:500]}
+    informe_previo = {}
+    rp = s4.get("out_report", "")
+    if rp and Path(rp).exists() and rapida_ok:
+        try:
+            informe_previo = json.loads(Path(rp).read_text(encoding="utf-8"))
+        except ValueError:
+            informe_previo = {}
+    entrada["version_formacion_rapida"] = informe_previo.get("version")
+    return formar_global(params_path, entrada, rapida_ok)

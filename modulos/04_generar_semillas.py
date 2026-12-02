@@ -3,18 +3,20 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 04 — Generar distritos iniciales
-VERSIÓN: 7.6.0
-NOMBRE DE VERSIÓN: Frontera flexible multisección para residuales monolíticos
-FECHA: 2026-11-01
+VERSIÓN: 7.7.0
+NOMBRE DE VERSIÓN: Formación global condicional (Deslinde 1.4)
+FECHA: 2026-12-02
 ESTADO: activo; default nacional y regresiones certificadas sobre Aragón y Castilla y León.
 FUNCIÓN: ejecutar el motor M04 canónico con preflight atómico, política de puertas dependientes y closed target cores conformes antes de exponer una unidad residual flexible para M05.
 ENTRADAS: grafo M03, geometría M01 y configuración territorial.
 SALIDAS: K distritos iniciales, unidades DDD y diagnóstico M04.
 REGLAS DURAS: provincia, K, cuotas, población y contigüidad invariantes; no se crean pasarelas; la política de componentes conserva el mínimo de puertas que mantiene conectada cada componente provincial exterior; la unidad :F no cambia asignación M04.
 COMPATIBILIDAD: sin `gateway_policy`, el motor preserva puertas sólo para componentes exteriores realmente dependientes; `preserve_component_gateways` y `legacy` siguen disponibles si se declaran explícitamente. Si existe una sección fronteriza individual que cubre el déficit, el resultado es idéntico a 7.5.9.
-CAMBIOS: cuando ninguna sección fronteriza individual cubre el déficit del residual, la unidad :F puede ser un conjunto conexo de secciones fronterizas del residual, adyacente al receptor, que cubra el déficit sin desconectar al donante ni superar el slack del donante ni el techo del receptor.
-MOTIVO: Congreso Álava (T-02): el residual de Vitoria (01059:R) debía ceder 14.402 habitantes y ninguna sección individual llega a esa población, por lo que M04 abortaba antes de M05.
-ANTERIOR: legacy/modulo04/04_generar_semillas_v7.5.9.py
+CAMBIOS: 7.7.0 (T-666): si la formación rápida se para, o su salida no cumple el núcleo de Deslinde y la optimización canónica (sondeada en copia temporal) tampoco lo repara, entra la formación global exacta de Deslinde 1.4 (ddd_core/m04_formacion_global.py): plan con el formato de hoy o certificado de infactibilidad. Lo que hoy pasa no cambia.
+  7.6.0: cuando ninguna sección fronteriza individual cubre el déficit del residual, la unidad :F puede ser un conjunto conexo de secciones fronterizas del residual, adyacente al receptor, que cubra el déficit sin desconectar al donante ni superar el slack del donante ni el techo del receptor.
+MOTIVO: 7.7.0 — T-666 (D-265, D-267): Madrid y Málaga 2025 se atascaban y se resolvían con parches por territorio.
+  7.6.0 — Congreso Álava (T-02): el residual de Vitoria (01059:R) debía ceder 14.402 habitantes y ninguna sección individual llega a esa población, por lo que M04 abortaba antes de M05.
+ANTERIOR: legacy/modulo04/04_generar_semillas_v7.6.0.py
 """
 from __future__ import annotations
 
@@ -32,8 +34,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ddd_core.config import load_params_yaml, module_cfg, require, hard_limits
 from ddd_core import m04_seed_engine
+from ddd_core import m04_formacion_global
 
-ENTRYPOINT_VERSION = "7.6.0"
+ENTRYPOINT_VERSION = "7.7.0"
 
 
 def load_geo(path):
@@ -318,16 +321,27 @@ def main():
     ap.add_argument("--params", required=True)
     args = ap.parse_args()
     prepare_hard_partitions(args.params)
-    m04_seed_engine.main()
     cfg = load_params_yaml(args.params)
     s4 = module_cfg(cfg, "modulo_04_generar_semillas", "step4_seed_districts")
-    changed = normalize_unit_property_for_ogr(require(s4.get("out_geojson"), "Falta salida M04"))
-    if changed:
-        print(f"[Módulo 4] normalizados ddd_unit_id OGR-safe={changed}")
-    expose_flexible_residual_units(args.params)
+    rapida_ok, error_rapida = True, None
+    try:
+        m04_seed_engine.main()
+        changed = normalize_unit_property_for_ogr(require(s4.get("out_geojson"), "Falta salida M04"))
+        if changed:
+            print(f"[Módulo 4] normalizados ddd_unit_id OGR-safe={changed}")
+        expose_flexible_residual_units(args.params)
+    except SystemExit as exc:
+        if exc.code in (0, None):
+            raise
+        rapida_ok, error_rapida = False, str(exc.code)
+        print(f"[Módulo 4] formación rápida parada: {error_rapida}")
+    # 7.7.0 (T-666): entrada condicional de la formación global de Deslinde; lo que hoy pasa no cambia.
+    via = m04_formacion_global.decidir(args.params, rapida_ok, error_rapida, cfg=cfg, load_geo=load_geo)
     changed_after = normalize_unit_property_for_ogr(require(s4.get("out_geojson"), "Falta salida M04"))
     if changed_after:
         print(f"[Módulo 4] normalización final OGR-safe={changed_after}")
+    if via == "global":
+        print(f"[Módulo 4] OK entrypoint={ENTRYPOINT_VERSION} formación=deslinde_global")
 
 
 if __name__ == "__main__":
