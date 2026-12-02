@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.827
+Versión: 1.0.829
 Fecha: 2026-12-02
-Alcance: T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)
+Alcance: T-676 — Ceuta (aut18) y Melilla (aut19) en el calendario autonómico, con los votos oficiales de su Asamblea 2023
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t651-cantabria-cataluna-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0c9079f53d12dc2b5757ac04cf7dfd43931f30cb
+Cambios/motivo: entrada docs/registro/2026-12-02_t676-asambleas-ceuta-melilla.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5afb0954afb2a11c764a7ed44d05f93f424565db
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:0c9079f53d12dc2b5757ac04cf7dfd43931f30cb
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.829 · [2026-12-02 — T-676 — Ceuta (aut18) y Melilla (aut19) en el calendario autonómico, con los votos oficiales de su Asamblea 2023](registro/2026-12-02_t676-asambleas-ceuta-melilla.md)
+- 1.0.828 · [2026-12-02 — T-678 — DOI por versión publicada por P50 (sandbox)](registro/2026-12-02_claude-t678-doi-por-version.md)
 - 1.0.827 · [2026-12-02 — T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)](registro/2026-12-02_t651-cantabria-cataluna-oficial.md)
 - 1.0.826 · [2026-12-02 — T-683 (i) — Reintentos con espera creciente en la adquisición del INE](registro/2026-12-02_t683a-reintentos-ogc.md)
 - 1.0.825 · [2026-12-02 — T-681 — Informe: de dónde salen los 211 votos de Melilla sin mesa](registro/2026-12-02_t681-melilla-211.md)
