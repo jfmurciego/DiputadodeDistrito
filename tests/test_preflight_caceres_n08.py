@@ -1,9 +1,8 @@
-"""Versión 1.2.0; puerta N08 Congreso; 2026-12-02; candidato.
+"""Versión 1.1.0; puerta N08 Congreso; 2026-11-30; candidato.
 Pruebas de checkpoint, políticas fail-closed y contratos sintéticos.
-CAMBIOS 1.2.0: T-666b, el manifiesto de Cáceres se compara con el M01 v7.2.0 archivado (M01 activo 7.3.0).
 CAMBIOS 1.1.0: T-253/T-322, los seis tests que leían territorios/congreso/contrato_congreso_2026.json vivo leen una
   copia congelada (tests/fixtures/preflight_caceres_n08, sha256 fijado); las aserciones no cambian.
-ANTERIOR: legacy/tests/test_preflight_caceres_n08_v1.1.0.py
+ANTERIOR: legacy/tests/test_preflight_caceres_n08_v1.0.0.py
 """
 import hashlib
 import importlib.util
@@ -154,8 +153,6 @@ class CaceresN08PreflightTests(unittest.TestCase):
                 'legacy/ddd_core/m04_seed_engine_v7.6.4.py',
             'modulos/06_consolidar_distritos.py':
                 'legacy/modulo06/06_consolidar_distritos_v7.2.2.py',
-            'modulos/01_preparar_base_territorial.py':
-                'legacy/modulo01/01_preparar_base_territorial_v7.2.0.py',
         }
         for rel, record in manifest['files'].items():
             data = (ROOT / original.get(rel, rel)).read_bytes()

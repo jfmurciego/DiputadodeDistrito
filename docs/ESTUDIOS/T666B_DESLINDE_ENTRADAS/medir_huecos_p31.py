@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""T-666b · P31: mide la normalización de huecos de M02 7.5.0 sobre las cachés M01/M02 de un árbol ya montado.
+"""T-666b · P31: mide la normalización de huecos (deslinde.entradas.normalizar_huecos) sobre las cachés M01/M02 de un
+árbol ya montado.
 uso: medir_huecos_p31.py <raíz_código> <raíz_cachés> <tolerancia_m> <territorio>...
 Para cada territorio quita del grafo M02 las aristas `cartographic_gap` declaradas, aplica normalizar_huecos con la
-tolerancia dada y compara las aristas nuevas con las declaradas. Imprime una línea CSV por territorio:
+tolerancia dada (en el CRS métrico de M02) y compara las aristas nuevas con las declaradas. Imprime una línea CSV por territorio:
 territorio,aplica,declaradas,nuevas,iguales,detalle. `aplica` = territorio continental sin particiones físicas."""
 import importlib.util
 import json
@@ -13,6 +14,8 @@ from pathlib import Path
 
 codigo, cache, tol = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), float(sys.argv[3])
 sys.path.insert(0, str(codigo))
+sys.path.insert(0, str(codigo / "paquetes/deslinde/src"))
+from deslinde import entradas as E  # noqa: E402
 spec = importlib.util.spec_from_file_location("m02", codigo / "modulos/02_construir_adyacencias.py")
 m02 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m02)
@@ -44,7 +47,8 @@ for t in sys.argv[4:]:
              for i, pv, m in zip(gdf[idf], gdf[provf], gdf[munf])}
     decl = sorted((min(e["u"], e["v"]), max(e["u"], e["v"])) for e in aristas if e.get("edge_type") == "cartographic_gap")
     base = [(e["u"], e["v"]) for e in aristas if e.get("edge_type") != "cartographic_gap"]
-    nuevas = m02.normalizar_huecos(gdf, idf, units, base, str(s2.get("working_crs", "EPSG:25830")), tol)
+    g = gdf.to_crs(str(s2.get("working_crs", "EPSG:25830")))
+    nuevas = E.normalizar_huecos(dict(zip(g[idf], g.geometry)), {i: u["province"] for i, u in units.items()}, base, tol)
     nv = sorted((e["u"], e["v"]) for e in nuevas)
     det = " ".join(f"{e['u']}-{e['v']}:{e['gap_m']:.0f}m" for e in nuevas)
     print(f"{t},{'si' if continental and not islas else 'no'},{len(decl)},{len(nv)},{'si' if nv == decl else 'no'},{det}")

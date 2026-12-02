@@ -1,4 +1,4 @@
-"""Versión 1.1.4; 2026-12-02; reproducción aislada y read-only de evidencias N08.
+"""Versión 1.1.3; 2026-11-14; reproducción aislada y read-only de evidencias N08.
 
 Nombre: verificador read-only de la evidencia nacional y Cáceres.
 Alcance: verificar 74/74 y 26/26, y reproducir la matriz de cierre sin escribir
@@ -11,9 +11,8 @@ Cambios/motivo: ejecuta el verificador histórico en un root temporal aislado,
                 expediente de Cáceres, porque el rescate M04 del 26-10 cambia el activo.
                 1.1.2: monta también el M06 v7.2.2 archivado (la exención de suelo por municipio cambia el activo).
                 1.1.3 (T-297): monta también el M03 v7.5.0 archivado (Deslinde 1.1 lleva M03 a 7.6.0, shared_border_m).
-                1.1.4 (T-666b): monta también el M01 v7.2.0 archivado (M01 7.3.0: ENTRADA_CODIGO_CAMBIADO).
 Origen: nuevo; no sustituye ni modifica el verificador histórico.
-Anterior: legacy/herramientas/verificar_evidencia_n08_readonly_v1.1.3_20261202.py
+Anterior: legacy/herramientas/verificar_evidencia_n08_readonly_v1.1.2_20261029.py
 """
 from __future__ import annotations
 
@@ -117,11 +116,7 @@ def verify(root: Path | str) -> dict[str, Any]:
         historical_m03 = root / "legacy/modulo03/03_construir_grafo_v7.5.0.py"
         if not historical_m03.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M03_SNAPSHOT")
-        historical_m01 = root / "legacy/modulo01/01_preparar_base_territorial_v7.2.0.py"
-        if not historical_m01.is_file():
-            raise EvidenceMismatch("MISSING_HISTORICAL_M01_SNAPSHOT")
-        historical_modules = {"01_preparar_base_territorial.py": historical_m01,
-                              "02_construir_adyacencias.py": historical_m02, "03_construir_grafo.py": historical_m03,
+        historical_modules = {"02_construir_adyacencias.py": historical_m02, "03_construir_grafo.py": historical_m03,
                               "06_consolidar_distritos.py": historical_m06}
         for item in source_modules.iterdir():
             target = historical_modules.get(item.name, item)

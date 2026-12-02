@@ -21,9 +21,12 @@ QUÉ HACE (funciones puras, sin geometría ni E/S salvo `cargar_tabla_equivalenc
   - reconciliar_codigos(ids_poblacion, ids_geometria, tabla): ENTRADA_CODIGO_CAMBIADO. Una sección de la población
     sin geometría se renombra solo con una fila 1:1 de la tabla oficial de equivalencias (con su sha256 comprobado);
     si no está, o el destino ya tiene población, para.
-  - enlaces_hueco(componentes, candidatos, tolerancia_m): ENTRADA_HUECO (P31). Normalización geométrica con una
-    tolerancia única: une los componentes de un ámbito por los huecos más cortos ≤ tolerancia (bosque mínimo,
-    desempate por ids). Un ámbito conexo no recibe ninguna arista: lo que hoy pasa no cambia.
+  - enlaces_hueco(componentes, candidatos, tolerancia_m) y normalizar_huecos(geometrías, provincia, aristas,
+    tolerancia_m): ENTRADA_HUECO (P31). Normalización geométrica con una tolerancia única: une los componentes de una
+    provincia por los huecos más cortos ≤ tolerancia (bosque mínimo, desempate por ids). Una provincia conexa no
+    recibe ninguna arista. TOLERANCIA_HUECO_M sin activar; la llamada desde M02 va con su activación (T-666c).
+  - reconciliar_codigos: la llamada desde M01 va también aparte (cambiar M01 o M02 invalida la evidencia pre-M04 de
+    todos los territorios, `_pre_m04_implementation_binding`): hoy ningún contrato declara tabla de equivalencias.
 """
 from __future__ import annotations
 
@@ -251,4 +254,38 @@ def enlaces_hueco(componentes: Iterable[Iterable[str]], candidatos: Iterable[tup
         out.append({"u": u, "v": v, "edge_type": "cartographic_gap", "gap_m": round(d, 3),
                     "reason": f"normalización geométrica: hueco de {d:.0f} m ≤ tolerancia {tolerancia_m:g} m",
                     "source": f"deslinde.entradas {VERSION} ({HUECO})"})
+    return out
+
+
+def normalizar_huecos(geometrias: Mapping[str, object], provincia: Mapping[str, str], aristas: Iterable[tuple],
+                      tolerancia_m: float) -> list[dict]:
+    """P31 (para M02, sin conectar todavía: T-666c). Por provincia, une los componentes del grafo (aristas
+    geométricas + pasarelas aceptadas) por los huecos más cortos ≤ tolerancia_m entre geometrías en un CRS métrico
+    (enlaces_hueco). Una provincia conexa no recibe ninguna arista. `geometrias`: id -> geometría shapely."""
+    from shapely import STRtree  # noqa: PLC0415  (solo quien normaliza necesita shapely)
+
+    adj = defaultdict(set)
+    for a in aristas:
+        u, v = str(a[0]), str(a[1])
+        adj[u].add(v)
+        adj[v].add(u)
+    por_prov = defaultdict(set)
+    for uid, pv in provincia.items():
+        por_prov[str(pv)].add(str(uid))
+    out: list[dict] = []
+    for prov in sorted(por_prov):
+        comps = componentes(por_prov[prov], adj)
+        if len(comps) < 2:
+            continue
+        ids = sorted(por_prov[prov])
+        comp_de = {n: i for i, c in enumerate(comps) for n in c}
+        arbol = STRtree([geometrias[i] for i in ids])
+        candidatos = []
+        for a in ids:
+            for j in arbol.query(geometrias[a], predicate="dwithin", distance=float(tolerancia_m)):
+                b = ids[int(j)]
+                if a < b and comp_de[a] != comp_de[b]:
+                    candidatos.append((a, b, float(geometrias[a].distance(geometrias[b]))))
+        for e in enlaces_hueco(comps, candidatos, float(tolerancia_m)):
+            out.append({**e, "admin_scope": f"province:{prov}"})
     return out
