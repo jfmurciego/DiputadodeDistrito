@@ -3,9 +3,11 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.3.0_20261123.py
-CAMBIOS: 1.4.0 (T-582, diseño T-535): `promover --comprobar` hace toda la validación de `promover` (informe fijado y su sha256, run, ZIP OK
+VERSIÓN: 1.5.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.4.0_20261130.py
+CAMBIOS: 1.5.0 (T-646): cada entrada AUT del INDEX lleva `oficial` (bool) copiado de `fuentes.fuente.oficial` del MANIFEST de la comunidad
+  (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json); sin MANIFEST único o sin bool, la clave se omite (el visor avisa solo con `oficial` explícitamente false).
+  1.4.0 (T-582, diseño T-535): `promover --comprobar` hace toda la validación de `promover` (informe fijado y su sha256, run, ZIP OK
   con su sha256) sin escribir nada en R2; P40 lo corre ANTES de desplegar, para que un `INFORME_SHA256_DISTINTO` (caso del 26-11) pare
   antes de tocar lo público. Sin `--comprobar`, idéntico a la 1.3.0.
   1.3.0 (T-443, D-198: `mapas/` solo lo escribe la publicación): (a) subcomando `promover` (P40, tras el despliegue): del fijado (nac y
@@ -326,7 +328,24 @@ def _id_visor(t: str) -> str:
     return territorio_ids.id_legacy(t)
 
 
-def publicar_aut(pin: dict, cp, bucket: str, nom: dict) -> tuple[dict[str, bytes], list[dict], list[dict], dict]:
+def _oficial(root: Path | None, t: str, eleccion: str | None) -> bool | None:
+    """T-646: `fuentes.fuente.oficial` del MANIFEST de la comunidad (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json).
+    Devuelve el bool tal cual y None si no hay MANIFEST (o no es uno solo) o no trae un bool: el visor solo avisa con `oficial` explícitamente false."""
+    if root is None:
+        return None
+    base = root / "datos" / "resultados" / "doble_vuelta_autonomicas" / t
+    exacto = base / str(eleccion or "").replace("-", "") / "MANIFEST.json"
+    cand = [exacto] if exacto.is_file() else sorted(base.glob("*/MANIFEST.json"))
+    if len(cand) != 1:
+        return None
+    try:
+        v = ((json.loads(cand[0].read_text(encoding="utf-8")).get("fuentes") or {}).get("fuente") or {}).get("oficial")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return v if isinstance(v, bool) else None
+
+
+def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None) -> tuple[dict[str, bytes], list[dict], list[dict], dict]:
     """(ficheros, entradas, sin_doble_vuelta, cabecera) de los aut del P75 fijado; todo validado en memoria."""
     for k in ("run_p75", "informe_clave", "informe_sha256"):
         if not pin.get(k):
@@ -362,12 +381,14 @@ def publicar_aut(pin: dict, cp, bucket: str, nom: dict) -> tuple[dict[str, bytes
         res, det, k = procesar_territorio(x, _bajar(cp, bucket, fuente_r2.claves(x, "clave_r2"), x["sha256_salida"], "ZIP_SHA256_DISTINTO",
                                                    _clave_mapa(t, None)))
         ficheros[f"{t}/resultados_doble_vuelta.csv"], ficheros[f"{t}/detalle.csv"] = res, det
+        oficial = _oficial(root, t, x["eleccion"])
         entradas.append({"id": t, "ambito": "AUT", "nombre": nombre, "etiqueta": etiqueta, "clave_visor": _id_visor(t), "eleccion": x["eleccion"],
                          "distritos": k, "run_m08": x["run"], "sin_casar_pct": x.get("sin_casar_pct"),
                          "aproximado_en_distrito": bool(x.get("aproximado_en_distrito")), "nivel": x.get("nivel"),
                          "sha256_paquete_p75": x["sha256_salida"],
                          "resultados": {"ruta": f"{t}/resultados_doble_vuelta.csv", "sha256": sha256_bytes(res)},
-                         "detalle": {"ruta": f"{t}/detalle.csv", "sha256": sha256_bytes(det)}})
+                         "detalle": {"ruta": f"{t}/detalle.csv", "sha256": sha256_bytes(det)},
+                         **({"oficial": oficial} if oficial is not None else {})})
     return ficheros, entradas, sin, cab
 
 
@@ -444,7 +465,7 @@ def publicar(root: Path, destino: Path, cp=fuente_r2._cp, bucket: str = "", fech
         raise DobleVueltaError(f"{len(fallos_id)} territorios con ids de distrito inválidos: " + " | ".join(fallos_id))
     sin_dv, cab_aut = [], None
     if pin.get("autonomicas"):
-        f_aut, e_aut, sin_dv, cab_aut = publicar_aut(pin["autonomicas"], cp, bucket, nom)
+        f_aut, e_aut, sin_dv, cab_aut = publicar_aut(pin["autonomicas"], cp, bucket, nom, root)
         ficheros.update(f_aut)
         entradas += e_aut
     indice = {"schema": "ddd.v4-doble-vuelta/1.1", "eleccion": pin["eleccion"], "aviso": AVISO, "p75_run": pin["run_p75"],
