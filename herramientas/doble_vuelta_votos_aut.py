@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS 1.1.0 (T-645): `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
+CAMBIOS 1.1.0 (T-645): `ok` sigue cuadre_autonomico (defecto y pérdida ≤ TOPE_D17); `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
 CAMBIOS: 1.0.0: fichero nuevo.
 ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.0.0_20261202.py
 MOTIVO: T-426/T-427 (D-183). aut03 (Asturias) solo publica por municipio; aut14 (Murcia), por sección.
@@ -26,6 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+TOPE_D17 = 0.005  # el de reagregacion_autonomicas.TOPE_D17 (D-17)
 
 
 def sha256(p: Path) -> str:
@@ -114,9 +115,14 @@ def manifest_comunidad(carpeta: Path) -> dict:
         elecciones[m["eleccion"]] = {
             "aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
             "defecto_frente_total": round(n_fuera / total, 6) if total else 0.0, "fuera_de_distritos": n_fuera,
-            "nivel": m["nivel"], "ok": c["ok"], "perdida_frente_fuente": round(perd / c["votos_entrada"], 6) if c["votos_entrada"] else 0.0,
+            "nivel": m["nivel"], "ok": False, "perdida_frente_fuente": round(perd / c["votos_entrada"], 6) if c["votos_entrada"] else 0.0,
             "perdidos_por_causa": {}, "votos_perdidos": perd}
-        if not c["ok"]:
+        defecto = elecciones[m["eleccion"]]["defecto_frente_total"]
+        perdida = elecciones[m["eleccion"]]["perdida_frente_fuente"]
+        ok = bool(c["ok"]) and defecto <= TOPE_D17 and perdida <= TOPE_D17  # misma regla que cuadre_autonomico
+        elecciones[m["eleccion"]]["ok"] = ok
+        if not ok:
+            elecciones[m["eleccion"]]["motivo"] = "votos oficiales que la fuente no da por sección ni municipio (fuera de distritos)"
             no_cuadran.append(m["eleccion"])
     return {"comunidad": carpeta.name, "elecciones": elecciones, "huecos": [], "no_cuadran": no_cuadran,
             "schema": "ddd.reagregacion-autonomicas/1.0"}

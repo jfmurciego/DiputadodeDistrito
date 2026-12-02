@@ -93,8 +93,16 @@ class ManifestComunidadAut03(unittest.TestCase):
         self.assertEqual(e["fuera_de_distritos"], 7034)  # 527 500 (SADEI) − 520 466 repartidos
         self.assertEqual(e["votos_perdidos"], ele["votos_entrada"] - ele["votos_salida"])
         self.assertEqual(e["defecto_frente_total"], round(7034 / 527500, 6))
-        self.assertTrue(e["ok"])
-        self.assertEqual(com["no_cuadran"], [])
+        self.assertFalse(e["ok"])  # 0,013335 > 0,005 (D-17), como cuadre_autonomico
+        self.assertEqual(com["no_cuadran"], ["202305"])
+
+    def test_ok_nunca_con_defecto_sobre_el_tope(self):
+        import json
+        com = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
+        for ele, e in com["elecciones"].items():
+            if e["defecto_frente_total"] > 0.005 or e["perdida_frente_fuente"] > 0.005:
+                self.assertFalse(e["ok"], ele)
+                self.assertIn(ele, com["no_cuadran"])
 
     def test_reproducible(self):
         import json

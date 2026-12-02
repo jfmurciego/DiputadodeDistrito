@@ -7,14 +7,17 @@
    "cera_excluido": [],
    "defecto_frente_total": 0.013335,
    "fuera_de_distritos": 7034,
+   "motivo": "votos oficiales que la fuente no da por sección ni municipio (fuera de distritos)",
    "nivel": "municipio",
-   "ok": true,
+   "ok": false,
    "perdida_frente_fuente": 0.0,
    "perdidos_por_causa": {},
    "votos_perdidos": 0
   }
  },
  "huecos": [],
- "no_cuadran": [],
+ "no_cuadran": [
+  "202305"
+ ],
  "schema": "ddd.reagregacion-autonomicas/1.0"
 }
