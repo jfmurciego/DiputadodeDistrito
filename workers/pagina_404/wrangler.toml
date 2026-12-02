@@ -1,0 +1,12 @@
+# T-661 · SIN DESPLEGAR. El despliegue y el cambio de ruta del dominio son del propietario (lista de corte, D-250).
+name = "ddd-pagina-404"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[[r2_buckets]]
+binding = "SITIO"
+bucket_name = "ddd-web-sitio"
+
+[observability]
+enabled = false
