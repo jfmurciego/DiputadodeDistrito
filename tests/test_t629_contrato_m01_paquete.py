@@ -1,8 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-629, P21 alinea el contrato del runner con el paquete de fuentes antes de M01.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-02
+ANTERIOR: legacy/tests/test_t629_contrato_m01_paquete_v1.0.0_20261202.py
+CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
+  (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
+  de reproducir la incoherencia. Lo que se comprueba no cambia.
 MOTIVO: run 46695828840, job 142861387643 (nac43, campaña): «Fuentes aprobadas no llegaron a rutas M01:
   inputs/seccionado_2023.zip». El contrato de `main` sigue en 2023 y el paquete es de 2025.
 Todo en directorios temporales; el contrato real de nac43 solo se lee.
@@ -19,6 +22,7 @@ from tests.test_materializacion_contratos_nacionales import population_package, 
 
 ROOT = Path(__file__).resolve().parents[1]
 REL = "territorios/nac43/config/nac43_2025.yaml"
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
 
 
 class ContratoM01DesdePaquete(unittest.TestCase):
@@ -26,7 +30,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         root = Path(td)
         params = root / REL
         params.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / REL, params)
+        shutil.copy2(CONTRATO_2023, params)
         # Lo que P21 instala desde ddd-official-inputs con la declaración de 2025.
         for rel in ("inputs/seccionado_2025.zip", "inputs/65034.csv.zip"):
             (root / rel).write_bytes(b"x")
@@ -142,7 +146,7 @@ class PasoDelWorkflow(unittest.TestCase):
     def _raiz(self, td: str) -> Path:
         root = Path(td)
         (root / REL).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / REL, root / REL)
+        shutil.copy2(CONTRATO_2023, root / REL)
         mat = root / ".ddd-sources/materialized/inputs"
         mat.mkdir(parents=True)
         (mat / "seccionado_2025.zip").write_bytes(b"x")

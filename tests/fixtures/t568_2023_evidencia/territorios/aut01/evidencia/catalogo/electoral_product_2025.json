@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "aut01",
+  "territory_name": "Andalucía",
+  "edition": "2025",
+  "run_id": 43736363274,
+  "artifact_name": "ddd-state-43736363274-M08",
+  "artifact_sha256": "00c271fcc3afb7dcd98bbb47222f9c5078b6ab8535e42e006eda925ad6887ad9",
+  "source_commit": "4375cb7756aad9c2ba0fedeeae9dfed4a1c73467",
+  "stage": "M08"
+}

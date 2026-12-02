@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut18",
+  "territory_name": "Ceuta",
+  "edition": "2025",
+  "run_id": 43749637927,
+  "artifact_name": "ddd-state-43749637927-M06",
+  "artifact_sha256": "8ca902d7825ab5b2b15ec84b2f78dcd765fbc86eadcf0820bceb00deaf165bb7",
+  "source_commit": "d3e081f223bc9af35b02fff21cfb45d1e9170063",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/aut18/evidencia/generaciones_m06/43749637927.json"
+}

@@ -1,4 +1,7 @@
-"""Versión 1.0.1; 2026-12-01; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.0_20261108.py.
+"""Versión 1.0.2; 2026-12-02; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.1_20261202.py.
+Cambio 1.0.2 (T-637): el gemelo se compara con su 407 solo mientras los dos están en la misma referencia temporal. Cuando la
+  campaña regenera el 407 con 2025 (D-236; nac43, P00 46776024414), el gemelo (K de los escaños de 2023, D-19) conserva su
+  referencia y se comprueba que es coherente con ella (rutas y filtro de año).
 Cambio 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 Origen 1.0.0: nuevo, sin predecesor (T-102, decisión D-19).
 Coherencia del producto paralelo «Congreso 350»: cada gemelo `congreso350_<prov>` toma K de los escaños reales
@@ -104,6 +107,13 @@ class Congreso350Tests(unittest.TestCase):
                 self.assertEqual(k, twin["validation"]["expected_districts"])
                 self.assertEqual({p["code"]: k}, twin["validation"]["province_districts"])
                 self.assertIn(self.csv_sha, twin["territory_contract"]["k_reference_source"])
+                anios_ref = (ref["meta"]["source_population_year"], ref["meta"]["source_section_year"])
+                anios_twin = (twin["meta"]["source_population_year"], twin["meta"]["source_section_year"])
+                if anios_ref != anios_twin:  # T-637: el 407 ya se regeneró con otra referencia; el gemelo conserva la suya
+                    self.assertEqual(anios_twin, (2023, 2023))
+                    self.assertEqual(twin["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2023.zip")
+                    self.assertEqual(twin["io"]["input"]["population_cip"]["filters"]["year_value"], 2023)
+                    continue
                 # Lo que gobierna M01–M03 es idéntico al 407: mismo grafo (prueba local de Soria: sha igual).
                 for mod in M01_M03:
                     self.assertEqual(ref["modulos"][mod], twin["modulos"][mod], mod)

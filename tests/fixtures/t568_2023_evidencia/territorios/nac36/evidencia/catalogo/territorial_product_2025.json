@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac36",
+  "territory_name": "Congreso Pontevedra",
+  "edition": "2025",
+  "run_id": 43782609578,
+  "artifact_name": "ddd-state-43782609578-M06",
+  "artifact_sha256": "baf0aefa6b562f887c234bbc75d78bdca7a2f28d6b3fbbb290f3f815aec32dd8",
+  "source_commit": "b652980c889de2faf1dd3f510b115694b601a928",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac36/evidencia/generaciones_m06/43782609578.json"
+}

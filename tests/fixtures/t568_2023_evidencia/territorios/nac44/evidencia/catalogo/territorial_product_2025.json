@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac44",
+  "territory_name": "Congreso Teruel",
+  "edition": "2025",
+  "run_id": 43790237705,
+  "artifact_name": "ddd-state-43790237705-M06",
+  "artifact_sha256": "b6f4ddbe8eee336f696001e860ae608250ca134e7953d676a4bb3a267c35e8a3",
+  "source_commit": "73c2fc7cbcebf85854323f75c885c57f1dda69b2",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac44/evidencia/generaciones_m06/43790237705.json"
+}

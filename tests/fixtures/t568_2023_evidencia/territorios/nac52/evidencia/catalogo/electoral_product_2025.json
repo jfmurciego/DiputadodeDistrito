@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac52",
+  "territory_name": "Congreso Melilla",
+  "edition": "2025",
+  "run_id": 43807441438,
+  "artifact_name": "ddd-state-43807441438-M08",
+  "artifact_sha256": "30c103f9bde27630c0474595aadcfa716ce9df02f3013c8ca7bc55f7d135f19b",
+  "source_commit": "8155266a4b62520bfd1df7fa3d14b1844b0e4151",
+  "stage": "M08"
+}

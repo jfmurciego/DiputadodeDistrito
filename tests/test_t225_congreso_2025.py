@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ANTERIOR: legacy/tests/test_t225_congreso_2025_v1.0.1_20261130.py
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t225_congreso_2025_v1.0.2_20261202.py
+CAMBIOS 1.0.3 (T-637): `test_legislatura_vigente_sigue_en_2023` daba por hecho que los contratos de la edición 2025 seguían en
+  2023 (D-80 con la vigente de 2023). Con la vigente en 2026 (T-568) y la regeneración autorizada (D-236), cada campaña
+  cerrada los lleva a 2025 (nac43, P00 46776024414). Pasa a `test_contratos_2025_coherentes_con_su_preparacion`: cada
+  contrato está en 2023 (pendiente) o en 2025 (regenerado), con rutas, filtro de año, años y paquete iguales a los de su
+  `preparation_evidence` del catálogo. Es la comprobación de después de cada cierre.
 CAMBIOS 1.0.2 (T-586): la decisión del Congreso pasa a OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY (D-231 y D-236, plan 1.0.88).
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 Tests de T-225 (D-65, D-80): contratos de la edición 2026 de las 52 circunscripciones del Congreso con el par INE
@@ -47,11 +52,22 @@ class Contratos2026(unittest.TestCase):
                 r = validate_production_contract(ROOT / f"territorios/{t}/config/{t}_2026.yaml", expected_territory=t)
                 self.assertEqual(r.get("status"), "ADMITTED", r.get("errors"))
 
-    def test_legislatura_vigente_sigue_en_2023(self):
-        # D-80: los mapas van por legislatura; la vigente (elección de 2023) conserva sus contratos 2025 en 2023.
+    def test_contratos_2025_coherentes_con_su_preparacion(self):
+        cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        prep = {r["territory_id"]: ((r.get("editions") or {}).get("2025") or {}).get("preparation_evidence") or {}
+                for r in cat["territories"]}
         for t in IDS:
             with self.subTest(territorio=t):
-                self.assertEqual(_c(t, "2025")["meta"]["source_population_year"], 2023)
+                c = _c(t, "2025")
+                anios = (c["meta"]["source_population_year"], c["meta"]["source_section_year"])
+                self.assertIn(anios, {(2023, 2023), (2025, 2025)})  # pendiente de regenerar, o regenerado (D-236)
+                self.assertEqual(c["io"]["input"]["seccionado"]["path"], f"inputs/seccionado_{anios[1]}.zip")
+                self.assertEqual(c["io"]["input"]["population_cip"]["filters"]["year_value"], anios[0])
+                pe = prep[t]
+                self.assertEqual((pe.get("population_year"), pe.get("section_year")), anios)
+                paquete = (c.get("generation_state") or {}).get("package_sha256")
+                if paquete:
+                    self.assertEqual(paquete, pe.get("package_sha256"))
 
     def test_puentes_del_seccionado_2025(self):
         # Tremp: la sección 2523403001 no existe en el seccionado INE 2025; Herrera de Duero (Tudela, 47175) sí.

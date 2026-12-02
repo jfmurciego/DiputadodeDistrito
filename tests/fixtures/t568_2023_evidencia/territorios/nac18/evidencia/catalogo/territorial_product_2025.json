@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac18",
+  "territory_name": "Congreso Granada",
+  "edition": "2025",
+  "run_id": 43764654875,
+  "artifact_name": "ddd-state-43764654875-M06",
+  "artifact_sha256": "ae4052b6bd31bbdc35a452259f56eeb248b51a56f328a85b7d5fac28cc2f0537",
+  "source_commit": "8e4b7bb81fc9575477ac7e14232e593a65819a6c",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac18/evidencia/generaciones_m06/43764654875.json"
+}
