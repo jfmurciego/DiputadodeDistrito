@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.826
+Versión: 1.0.827
 Fecha: 2026-12-02
-Alcance: T-683 (i) — Reintentos con espera creciente en la adquisición del INE
+Alcance: T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t683a-reintentos-ogc.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c9de607700cc1c69812357933307b7c71f9bf30b
+Cambios/motivo: entrada docs/registro/2026-12-02_t651-cantabria-cataluna-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0c9079f53d12dc2b5757ac04cf7dfd43931f30cb
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c9de607700cc1c69812357933307b7c71f9bf30b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.827 · [2026-12-02 — T-651 — Cataluña a «oficial» (huella del original = espejo); Cantabria sigue «secundaria» (D-259)](registro/2026-12-02_t651-cantabria-cataluna-oficial.md)
 - 1.0.826 · [2026-12-02 — T-683 (i) — Reintentos con espera creciente en la adquisición del INE](registro/2026-12-02_t683a-reintentos-ogc.md)
 - 1.0.825 · [2026-12-02 — T-681 — Informe: de dónde salen los 211 votos de Melilla sin mesa](registro/2026-12-02_t681-melilla-211.md)
 - 1.0.824 · [2026-12-02 — T-651 — Votos autonómicos de Galicia desde la fuente oficial de la Xunta (D-259)](registro/2026-12-02_t651-galicia-oficial.md)
