@@ -8,14 +8,14 @@ Cambio:
   - un gemelo opcional `m#2` por municipio partido que admite un segundo mixto (contrato o peldaño ④);
   - trozos disjuntos en el nivel 2; el segundo trozo es `:R2`;
   - la escalera en `formar(..., escalera=True)`. Tras un ③ elegido porque basta con su segundo mixto, viene ④ en la misma unidad;
-  - T-666d: ante un «reparto global», antes de ③, ① en el enclave conjunto con prueba local (`_Provincia.enclave_conjunto`: indivisibles bajo el suelo cuyo único vecino es el mismo indivisible y que con él pasan del techo; el más poblado);
+  - T-666d, criterio del planificador sobre D-268: ① y ② se aplican según lo que contiene el núcleo, no según que el certificado sea local o global. Ante un «reparto global», prueba local (`_Provincia.enclaves_conjuntos`): indivisibles bajo el suelo cuyo único vecino es el mismo indivisible y que con él pasan del techo. ① en cada hoja (la más poblada primero) y ② en el indivisible con sus hojas, en ese orden y el primero que resuelve; si no los hay o no resuelven, ③ lleva esa evidencia («① no aplicable: no hay enclave bajo el suelo», …);
   - `validar` acepta las relajaciones registradas, y solo esas.
   - Sin gemelos ni escalera, nada cambia.
 - `ddd_core/m04_formacion_global.py` 1.3.0 (opción A): un plan con peldaños se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con el certificado y los peldaños. Que M05, M06 y el validador los acepten es T-687.
 - Deslinde 1.7.0. `tests/test_t666_formacion_global.py` 1.2.0 (fuera de alcance: más de 2 mixtos). Copias de las versiones anteriores en `legacy/`; `docs/MODULOS/M04_SOLUCION_INICIAL.md`; estudio en `docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/ESCALERA.md`.
 
 Pruebas:
-- `tests/test_t666b_escalera.py` (9 tests): modelo 2.0 (certificado con un mixto, plan con dos), ①, ① por enclave conjunto y su caso negativo, ②, ③ seguido de ④, escalera agotada, el adaptador M04 no escribe la salida, determinismo.
+- `tests/test_t666b_escalera.py` (10 tests): modelo 2.0 (certificado con un mixto, plan con dos), ①, ① por enclave conjunto y su caso negativo, ② antes que ③ en un núcleo global con una unidad sobre el techo, ③ con la evidencia de que ① y ② no se aplican, ②, ③ seguido de ④, escalera agotada, el adaptador M04 no escribe la salida, determinismo.
 - Sin parche, con la formación global forzada:
   - Fuengirola y San Fernando: ①, plan;
   - Cádiz con techo 1,15: ③ y ④ en Puerto Real, plan;

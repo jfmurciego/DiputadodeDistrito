@@ -18,7 +18,8 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
   |---|---|---|---|
   | enclave bajo el suelo | ① | el municipio del enclave | su distrito, exento de suelo |
   | indivisible sobre el techo | ② | ese municipio | su distrito, exento de techo y de R-MUN-MIN |
-  | reparto global con enclave conjunto (prueba local, T-666d) | ① | el más poblado de los indivisibles bajo el suelo que solo lindan con el mismo indivisible y con él pasan del techo | su distrito, exento de suelo |
+  | reparto global cuyo núcleo contiene un enclave bajo el suelo (prueba local, T-666d) | ① | el más poblado de los indivisibles bajo el suelo que solo lindan con el mismo indivisible y con él pasan del techo, si resuelve | su distrito, exento de suelo |
+| reparto global cuyo núcleo contiene una unidad indivisible sobre el techo (T-666d) | ② | ese indivisible con sus hojas, si ① no resuelve | su distrito, exento de techo |
 | reparto global | ③ | el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con su segundo mixto) | se puede partir (R-MUN-MAX) |
   | reparto global, ③ agotado | ④ | el partido de la zona con más población cuyo segundo mixto lo hace factible | dos mixtos (R-MUN-MIXTOS) |
 
@@ -74,12 +75,17 @@ Arreglo de T-666d. Se probó primero el núcleo de asunciones de CP-SAT. Hubo qu
 - Probarlos por población eximía a municipios que no son enclaves: en Cádiz con techo 1,15, El Puerto de Santa María,
   que linda con Jerez, partido. Además, con `interleave_search` CP-SAT ignora las asunciones.
 
-Queda una prueba local exacta (`_Provincia.enclave_conjunto`). Ante un «reparto global» y antes de ③, se buscan las
+Queda una prueba local exacta (`_Provincia.enclaves_conjuntos`). Criterio del planificador sobre D-268: ① y ② se
+aplican según lo que contiene el núcleo, no según que el certificado sea local o global. Ante un «reparto global» y antes de ③, se buscan las
 «hojas» de un mismo indivisible h: los indivisibles bajo el suelo, no exentos, cuyo único vecino es h.
 - Como no llegan al suelo solas, todas van en el distrito de h.
 - Si su población con la de h pasa del techo, ese distrito no existe, aunque lleve trozos de un partido (solo
   sumarían población).
-- Entonces ① se aplica en la hoja más poblada.
+- Entonces cada hoja es un enclave bajo el suelo (①, la más poblada primero) y h con sus hojas, una unidad
+  indivisible sobre el techo (②, el distrito de h exento de techo). Se prueban en ese orden, el primero que resuelve.
+- Si no hay ninguna, o no resuelven, el paso a ③ lleva la evidencia: «① no aplicable: no hay enclave bajo el suelo» y
+  «② no aplicable: no hay unidad indivisible sobre el techo», o «probado en X: no resuelve». Eso cuenta como
+  certificado del anterior.
 
 En Murcia solo se cumple con Lorca (Murcia y Cartagena, partidos, no cuentan), y en Cádiz ninguna vez: Cádiz con techo
 1,15 sigue en ③ y ④ en Puerto Real. Se midió de nuevo con 57b05dc8, la variante anterior de la prueba: mismo resultado,
@@ -101,6 +107,7 @@ Ningún territorio que hoy pasa puede parar con `FORMACION_GLOBAL_CERTIFICADO`.
 - el modelo 2.0 con un mixto da certificado y con dos da plan;
 - la escalera: ①, ②, y ③ seguido de ④;
 - ① por enclave conjunto (T-666d), y sin prueba cuando el vecino es un partido;
+- un núcleo global con una unidad indivisible sobre el techo prueba ② antes que ③; sin ellas, ③ lleva la evidencia;
 - escalera agotada;
 - el adaptador M04 no escribe la salida;
 - determinismo.

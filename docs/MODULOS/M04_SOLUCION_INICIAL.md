@@ -78,10 +78,15 @@ en el orden de D-268: el primero que resuelve. El reparto declarado se respeta; 
 ## Escalera D-268 y modelo 2.0 (Deslinde 1.7, adaptador 1.3.0, T-666b)
 Cuando la formación global da un certificado, sube la escalera D-268. Un peldaño solo con el certificado del
 anterior y solo en su unidad:
-- ①: un enclave bajo el suelo; su distrito queda exento de suelo. Ante un «reparto global», antes de ③, el enclave
-  conjunto (T-666d), con prueba local: indivisibles bajo el suelo cuyo único vecino es el mismo indivisible y que con
-  él pasan del techo (Águilas y Puerto Lumbreras con Lorca); ① en el más poblado.
+- ①: un enclave bajo el suelo; su distrito queda exento de suelo.
 - ②: un indivisible sobre el techo; su distrito queda exento de techo.
+- Ante un «reparto global» (T-666d, criterio del planificador sobre D-268), ① y ② se aplican según lo que contiene el
+  núcleo, no según que el certificado sea local o global. La prueba es local: indivisibles bajo el suelo cuyo único
+  vecino es el mismo indivisible y que con él pasan del techo (Águilas y Puerto Lumbreras con Lorca).
+  - Cada uno es un enclave bajo el suelo (①, el más poblado primero).
+  - El indivisible con ellos es una unidad sobre el techo (②, en su distrito).
+  - Se prueban en ese orden, el primero que resuelve.
+  - Si no hay o no resuelven, ③ lleva esa evidencia («① no aplicable: no hay enclave bajo el suelo», …).
 - ③: se parte el indivisible más pequeño junto a la zona del certificado que hace factible el modelo por municipios.
 - ④: un segundo distrito mixto en el municipio partido de la zona.
 
