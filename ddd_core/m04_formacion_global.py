@@ -13,9 +13,11 @@ CAMBIOS: 1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (D
   FORMACION_GLOBAL_CERTIFICADO, el certificado y los peldaños usados (clase, unidad, certificado previo). Sin
   peldaños, como 1.2.0.
   1.2.0 (T-666b, PR-2) — las islas ya entran (Deslinde 1.6): el informe de la formación global lleva
-  `componentes` (deslinde.componentes): componentes físicos por partición, reparto exacto de K frente al declarado
-  y los certificados de clase («isla menor que un distrito», «entre suelo y techo», «indivisible mayor que el
-  techo»), con qué exenciones declaradas quedan probadas. FORMACION_GLOBAL_NO_APLICA ya no sale por las islas.
+  `componentes` (deslinde.componentes): componentes físicos (grafo terrestre + enlaces declarados, aunque la
+  provincia no esté partida), cada uno con su clase y certificado («isla menor que un distrito», «entre suelo y
+  techo», «indivisible mayor que el techo»), reparto exacto de K entre ellos y qué exenciones declaradas quedan
+  probadas. Lo declarado (province_districts) que no suma K o no cabe en los componentes de su partición para con
+  COMPONENTES_DECLARADO_SUMA_K o COMPONENTES_DECLARADO_FUERA. FORMACION_GLOBAL_NO_APLICA ya no sale por las islas.
   1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
   deslinde.entradas (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO); un defecto para con
   su código. _cargar ya no da población 0 a un nodo sin `pop` (lo para la validación). Lo que hoy pasa no cambia.
@@ -242,19 +244,34 @@ def _escribir(cfg, g, idf, res, secs, informe_rapida: dict, out: str | None = No
 
 
 def informe_componentes(secs, aristas, reglas, cfg) -> dict:
-    """1.2.0: componentes físicos de cada provincia o partición de la formación, reparto exacto de K frente al
-    declarado (province_districts) y certificados de clase; qué exenciones por partición declaradas quedan probadas."""
+    """1.2.0: componentes FÍSICOS (grafo terrestre + enlaces declarados) de cada provincia o partición, cada uno con
+    su clase y su certificado; reparto exacto de K entre ellos; lo declarado (province_districts) comprobado por
+    partición: si no suma K o el K de una partición no se alcanza con los distritos permitidos de sus componentes (con
+    las exenciones declaradas), falla cerrado con RepartoDeclaradoError. Qué exenciones por partición declaradas
+    quedan probadas."""
     from deslinde import componentes as C  # noqa: PLC0415
 
     fis = C.componentes_fisicos([(s.id, s.poblacion, s.provincia, s.municipio) for s in secs], aristas)
-    comps = [C.Componente(p, tuple(m for c in cs for m in c.municipios)) for p, cs in sorted(fis.items())]
     k = sum(c for _, c in reglas.cuotas)
-    inf = C.repartir(comps, k, reglas.objetivo, reglas.suelo, reglas.techo, reglas.limite_atomico,
-                     declarado=dict(reglas.cuotas))
+    rg = (reglas.objetivo, reglas.suelo, reglas.techo, reglas.limite_atomico)
+    comprobado = C.comprobar_declarado(fis, dict(reglas.cuotas), k, *rg,
+                                       exentas_suelo=reglas.exentas_suelo_particion,
+                                       exentas_techo=reglas.exentas_techo_particion,
+                                       municipios_exentos_suelo=reglas.exentos_suelo)
+    comps = [c for _, cs in sorted(fis.items()) for c in cs]
+    inf = C.repartir(comps, k, *rg)
+    particion = {c.id: p for p, cs in fis.items() for c in cs}
+    agregado = defaultdict(int)
+    for cid, kc in (inf.get("reparto") or {}).items():
+        agregado[particion[cid]] += kc
+    inf["declarado"] = {"reparto": dict(reglas.cuotas), "comprobado": comprobado["particiones"],
+                        "coincide_con_exacto": bool(inf.get("reparto")) and dict(agregado) == dict(reglas.cuotas)}
     inf["no_conexas"] = {p: [c.poblacion for c in cs] for p, cs in sorted(fis.items()) if len(cs) > 1}
     if inf.get("reparto"):
-        # por tipo: una exención de suelo solo la prueba un certificado de suelo, y una de techo uno de techo
-        probadas = {(p, "suelo") for p in inf["exentos_suelo"]} | {(p, "techo") for p in inf["exentos_techo"]}
+        # por tipo: una exención de suelo solo la prueba un certificado de suelo, y una de techo uno de techo; la de
+        # una partición, si la necesita alguno de sus componentes
+        probadas = ({(particion[c], "suelo") for c in inf["exentos_suelo"]}
+                    | {(particion[c], "techo") for c in inf["exentos_techo"]})
         declaradas = ({(p, "suelo") for p in reglas.exentas_suelo_particion}
                       | {(p, "techo") for p in reglas.exentas_techo_particion})
         fmt = lambda xs: [f"{p}:{t}" for p, t in sorted(xs)]  # noqa: E731
@@ -308,7 +325,11 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
 
     particionar = particionador(reglas)
     territorio = str((cfg.get("meta") or {}).get("territory_id") or "")
-    componentes = informe_componentes(secs, aristas, reglas, cfg)
+    from deslinde.componentes import RepartoDeclaradoError  # noqa: PLC0415
+    try:
+        componentes = informe_componentes(secs, aristas, reglas, cfg)
+    except RepartoDeclaradoError as exc:  # lo declarado no cabe: falla cerrado con su código, nunca se rellena
+        raise SystemExit(f"M04 {exc.codigo}: {exc.lectura}") from exc
     exp = componentes.get("exenciones_por_particion") or {}
     print(f"[Módulo 4] componentes (Deslinde componentes): reparto exacto={componentes.get('reparto')} "
           f"coincide con el declarado={(componentes.get('declarado') or {}).get('coincide_con_exacto')} "

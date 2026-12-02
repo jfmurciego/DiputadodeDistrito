@@ -5,7 +5,10 @@ Datos sintéticos (objetivo 100, suelo 85, techo 115 salvo que se diga): ninguna
 - clasificar: intervalo normal; «isla menor que un distrito»; intervalo vacío en el orden de D-268 (el primero que
   resuelve): ① «isla entre suelo y techo» (n exentos de suelo) aunque ② se desvíe menos; ② «isla indivisible mayor
   que el techo» solo si es un único municipio indivisible.
-- repartir: suma K con desviación máxima mínima; reparto declarado comprobado; K imposible → certificado.
+- repartir: suma K con desviación máxima mínima; reparto declarado dentro del intervalo respetado y fuera (o sin sumar
+  K) falla cerrado con su código; K imposible → certificado; bordes P = suelo y P = techo.
+- comprobar_declarado: K por partición con varios componentes y con exenciones declaradas.
+- ruta real de M04: provincia con isla sin partición previa (componentes físicos aparte) y declarado que no cabe.
 - componentes_fisicos: islas separadas y unidas por un enlace declarado.
 - formar (OR-Tools): archipiélago con exenciones por partición → plan válido; sin la exención de la isla pequeña →
   certificado de su clase; isla indivisible sobre el techo con exención → plan, sin ella → certificado.
@@ -89,13 +92,59 @@ class Repartir(unittest.TestCase):
         self.assertEqual(C.repartir(comps, 5, OBJ, SUELO, TECHO, ATOM)["reparto"], {"A": 4, "E": 1})
         self.assertEqual(C.repartir(comps, 4, OBJ, SUELO, TECHO, ATOM)["reparto"], {"A": 3, "E": 1})
 
-    def test_declarado_se_comprueba(self):
+    def test_declarado_dentro_se_respeta(self):
         comps = [_c("A", 100, 100, 100, 90), _c("M", 70), _c("E", 80, 80)]
         inf = C.repartir(comps, 7, OBJ, SUELO, TECHO, ATOM, declarado={"A": 4, "M": 1, "E": 2})
         self.assertTrue(inf["declarado"]["coincide_con_exacto"])
-        inf = C.repartir(comps, 7, OBJ, SUELO, TECHO, ATOM, declarado={"A": 5, "M": 1, "E": 1})
+        # B y D (600) admiten 6 o 7 (⌈600/115⌉ = 6, ⌊600/85⌋ = 7); con K=13 el exacto da 6 a uno y 7 al otro: el
+        # declarado al revés está dentro del intervalo, se respeta y el informe dice que no coincide
+        comps = [_c("B", *[100] * 6), _c("D", *[100] * 6)]
+        exacto = C.repartir(comps, 13, OBJ, SUELO, TECHO, ATOM)["reparto"]
+        al_reves = {"B": exacto["D"], "D": exacto["B"]}
+        self.assertNotEqual(al_reves, exacto)
+        inf = C.repartir(comps, 13, OBJ, SUELO, TECHO, ATOM, declarado=al_reves)
         self.assertFalse(inf["declarado"]["coincide_con_exacto"])
-        self.assertEqual(inf["declarado"]["fuera_de_lo_permitido"], ["A", "E"])
+        self.assertEqual(inf["declarado"]["reparto"], al_reves)
+
+    def test_declarado_fuera_del_intervalo_falla_cerrado(self):
+        comps = [_c("A", 100, 100, 100, 90), _c("M", 70), _c("E", 80, 80)]
+        with self.assertRaises(C.RepartoDeclaradoError) as e:  # A=5 (admite 4) y E=1 (admite 2): suma 7
+            C.repartir(comps, 7, OBJ, SUELO, TECHO, ATOM, declarado={"A": 5, "M": 1, "E": 1})
+        self.assertEqual(e.exception.codigo, C.DECLARADO_FUERA)
+        self.assertEqual(sorted(e.exception.detalle["fuera"]), ["A", "E"])
+
+    def test_declarado_que_no_suma_k_falla_cerrado(self):
+        comps = [_c("A", 100, 100, 100, 90), _c("M", 70), _c("E", 80, 80)]
+        with self.assertRaises(C.RepartoDeclaradoError) as e:
+            C.repartir(comps, 7, OBJ, SUELO, TECHO, ATOM, declarado={"A": 4, "M": 1, "E": 1})
+        self.assertEqual(e.exception.codigo, C.DECLARADO_SUMA)
+
+    def test_declarado_por_particion_con_exenciones(self):
+        # partición P con dos componentes (tierra 200 → [2]; isla 70 → clase menor, [1]); Q: 100 → [1]
+        fis = {"P": [_c("P#1", 100, 100), _c("P#2", 70)], "Q": [_c("Q#1", 100)]}
+        r = C.comprobar_declarado(fis, {"P": 3, "Q": 1}, 4, OBJ, SUELO, TECHO, ATOM)
+        self.assertEqual(r["particiones"]["P"]["alcanzables"], [3])
+        with self.assertRaises(C.RepartoDeclaradoError) as e:
+            C.comprobar_declarado(fis, {"P": 4, "Q": 0}, 4, OBJ, SUELO, TECHO, ATOM)
+        self.assertEqual(e.exception.codigo, C.DECLARADO_FUERA)
+        # una exención de suelo declarada quita el límite superior; una de techo admite 1 distrito (D-83)
+        r = C.comprobar_declarado(fis, {"P": 4, "Q": 1}, 5, OBJ, SUELO, TECHO, ATOM, exentas_suelo=["P"])
+        self.assertIn(4, r["particiones"]["P"]["alcanzables"])
+        fis2 = {"L": [_c("L#1", 70, 70)], "Q": [_c("Q#1", 100)]}  # L: 140 → clase entre suelo y techo, [2]
+        with self.assertRaises(C.RepartoDeclaradoError):
+            C.comprobar_declarado(fis2, {"L": 1, "Q": 1}, 2, OBJ, SUELO, TECHO, ATOM)
+        r = C.comprobar_declarado(fis2, {"L": 1, "Q": 1}, 2, OBJ, SUELO, TECHO, ATOM, exentas_techo=["L"])
+        self.assertEqual(r["particiones"]["L"]["alcanzables"], [1])
+
+    def test_bordes_suelo_y_techo(self):
+        # P = suelo (85): 1 distrito, sin clase; P = techo (115): 1 distrito, sin clase; 2·suelo y 2·techo: 2
+        for p in (85, 115):
+            c = C.clasificar(_c("X", p), OBJ, SUELO, TECHO, ATOM)
+            self.assertEqual((c["permitidos"], c["clase"]), ([1], None), p)
+        self.assertEqual(C.clasificar(_c("X", 170), OBJ, SUELO, TECHO, ATOM)["permitidos"], [2])
+        self.assertEqual(C.clasificar(_c("X", 230), OBJ, SUELO, TECHO, ATOM)["permitidos"], [2])
+        self.assertEqual(C.clasificar(_c("X", 84), OBJ, SUELO, TECHO, ATOM)["clase"], C.MENOR)
+        self.assertEqual(C.clasificar(_c("X", 116), OBJ, SUELO, TECHO, Fraction(175))["clase"], C.INDIVISIBLE)
 
     def test_k_imposible_certificado(self):
         inf = C.repartir([_c("A", 100), _c("M", 70)], 5, OBJ, SUELO, TECHO, ATOM)
@@ -198,6 +247,61 @@ class FormarIslas(unittest.TestCase):
         from dataclasses import replace
         with self.assertRaises(F.FormacionError):
             F.formar(secs, aristas, replace(reglas, exentas_techo_particion=frozenset({"07-G01"})))
+
+@unittest.skipUnless(HAY_ORTOOLS, "sin OR-Tools")
+class RutaM04(unittest.TestCase):
+    """Ruta real de M04 (ddd_core.m04_formacion_global.formar_global) sobre una provincia con una isla y SIN
+    partición previa: los componentes físicos salen del grafo y se clasifican por separado; lo declarado que no cabe
+    para con su código."""
+
+    def _montar(self, td, k):
+        import json
+        try:
+            import geopandas as gpd
+            import yaml
+            from shapely.geometry import box
+        except ImportError:
+            self.skipTest("sin geopandas")
+        ids = ["3600100001", "3600100002", "3600200001"]  # 36001 en tierra (2 secciones); 36002, isla
+        g = gpd.GeoDataFrame({"CUSEC": ids, "CPRO": ["36"] * 3, "CUMUN": ["36001", "36001", "36002"],
+                              "NMUN": ["Tierra", "Tierra", "Isla"]},
+                             geometry=[box(0, 0, 1, 1), box(1, 0, 2, 1), box(5, 5, 6, 6)], crs="EPSG:25829")
+        geo, grafo = Path(td) / "m01.geojson", Path(td) / "m03.json"
+        g.to_file(geo, driver="GeoJSON")
+        grafo.write_text(json.dumps({"nodes": [{"id": i, "pop": 100} for i in ids],
+                                     "edges": [{"u": ids[0], "v": ids[1], "shared_border_m": 1.0}]}), encoding="utf-8")
+        cfg = _cfg_islas({"36": k})
+        cfg["modulos"] = {"modulo_04_generar_semillas": {
+            "in_geojson": str(geo), "in_graph_json": str(grafo), "id_field": "CUSEC", "province_field": "CPRO",
+            "municipality_field": "CUMUN", "out_geojson": str(Path(td) / "x_m04_semillas.geojson.zip"),
+            "out_report": str(Path(td) / "x_m04_informe.json"), "formation": "global"}}
+        contrato = Path(td) / "contrato.yaml"
+        contrato.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        return contrato
+
+    def test_isla_sin_particion_se_clasifica_aparte(self):
+        import json
+        import tempfile
+        from ddd_core import m04_formacion_global as G
+        with tempfile.TemporaryDirectory() as td:
+            via = G.formar_global(str(self._montar(td, 3)), {"entrada": "test", "causa": "test"})
+            self.assertEqual(via, "global")
+            inf = json.loads((Path(td) / "x_m04_informe.json").read_text(encoding="utf-8"))
+            comp = inf["formation"]["deslinde"]["componentes"]
+            self.assertEqual([c["componente"] for c in comp["componentes"]], ["36#1", "36#2"])
+            self.assertEqual(comp["reparto"], {"36#1": 2, "36#2": 1})
+            self.assertEqual(comp["no_conexas"], {"36": [200, 100]})
+            self.assertTrue(comp["declarado"]["coincide_con_exacto"])
+
+    def test_declarado_que_no_cabe_falla_cerrado(self):
+        # K=4: objetivo 75, techo 86,25 → la isla (100) admite 2 y la tierra (200) 3: la provincia solo admite 5
+        import tempfile
+        from ddd_core import m04_formacion_global as G
+        with tempfile.TemporaryDirectory() as td:
+            with self.assertRaisesRegex(SystemExit, "COMPONENTES_DECLARADO_FUERA"):
+                G.formar_global(str(self._montar(td, 4)), {"entrada": "test", "causa": "test"})
+            self.assertFalse((Path(td) / "x_m04_semillas.geojson.zip").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

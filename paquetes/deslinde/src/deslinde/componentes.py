@@ -25,8 +25,16 @@ QUÉ HACE (funciones puras, aritmética exacta con fracciones):
   - repartir(componentes, K, …, declarado): reparto exacto de K entre componentes que suma K, por orden
     lexicográfico: desviación máxima |P/k − objetivo|/objetivo, después la suma de desviaciones y, como desempate,
     la distancia a Hamilton (cuota K·P/Ptotal). Si no existe: certificado «reparto de K imposible». Un reparto
-    declarado por el propietario (P09, clase b) se comprueba contra los distritos permitidos y se respeta; el informe
-    dice si coincide con el exacto.
+    declarado por el propietario (P09, clase b) se respeta si suma K y cada componente está en sus distritos
+    permitidos; si no, FALLA CERRADO con RepartoDeclaradoError y su código (COMPONENTES_DECLARADO_SUMA_K o
+    COMPONENTES_DECLARADO_FUERA). El informe dice si coincide con el exacto.
+  - comprobar_declarado(componentes por partición, declarado por partición, …): lo mismo para lo que declara un
+    contrato (province_districts por provincia o partición, que puede tener varios componentes físicos): K de la
+    partición alcanzable sumando los distritos permitidos de sus componentes, con las exenciones declaradas.
+  Distritos permitidos de un componente: el intervalo [⌈P/techo⌉, ⌊P/suelo⌋]; si está vacío, solo el valor de su
+  clase (la relajación que justifica su certificado). Una exención declarada de suelo (de la partición o de un
+  municipio del componente) quita el límite superior; una de techo (D-83) admite 1 distrito. Cálculo exacto por
+  programación dinámica sobre la suma (no CP-SAT: el problema es una suma de enteros con pocos valores por componente).
 """
 from __future__ import annotations
 
@@ -42,8 +50,18 @@ MENOR = "isla_menor_que_distrito"
 INDIVISIBLE = "isla_indivisible_sobre_techo"
 ENTRE = "isla_entre_suelo_y_techo"
 IMPOSIBLE = "reparto_k_imposible"
+DECLARADO_SUMA = "COMPONENTES_DECLARADO_SUMA_K"
+DECLARADO_FUERA = "COMPONENTES_DECLARADO_FUERA"
 CLASES = {MENOR: "isla menor que un distrito", INDIVISIBLE: "isla indivisible mayor que el techo",
           ENTRE: "isla entre suelo y techo", IMPOSIBLE: "reparto de K imposible"}
+
+
+class RepartoDeclaradoError(ValueError):
+    """Reparto declarado imposible (falla cerrado): `codigo` y `detalle`."""
+
+    def __init__(self, codigo: str, lectura: str, detalle: dict):
+        super().__init__(f"{codigo}: {lectura}")
+        self.codigo, self.lectura, self.detalle = codigo, lectura, detalle
 
 
 @dataclass(frozen=True)
@@ -203,7 +221,61 @@ def repartir(comps: list[Componente], k_total: int, objetivo: Fraction, suelo: F
                certificados=[cl[c.id]["certificado"] for c in comps if cl[c.id]["certificado"]])
     if declarado:
         dec = {str(a): int(b) for a, b in declarado.items()}
-        fuera = sorted(c for c in reparto if dec.get(c) not in cl[c]["permitidos"])
-        inf["declarado"] = {"reparto": dec, "coincide_con_exacto": dec == reparto,
-                            "suma_k": sum(dec.values()) == k_total, "fuera_de_lo_permitido": fuera}
+        _exigir_declarado(dec, k_total, {c.id: cl[c.id]["permitidos"] for c in comps})
+        inf["declarado"] = {"reparto": dec, "coincide_con_exacto": dec == reparto}
     return inf
+
+
+def _exigir_declarado(dec: Mapping[str, int], k_total: int, permitidos: Mapping[str, list[int]]) -> None:
+    """Falla cerrado si el reparto declarado no suma K o deja una unidad fuera de sus distritos permitidos."""
+    if set(dec) != set(permitidos):
+        raise RepartoDeclaradoError(DECLARADO_FUERA, f"el reparto declarado nombra {sorted(dec)} y las unidades son "
+                                                     f"{sorted(permitidos)}", {"declarado": dict(dec)})
+    if sum(dec.values()) != k_total:
+        raise RepartoDeclaradoError(DECLARADO_SUMA, f"el reparto declarado suma {sum(dec.values())} y K es {k_total}",
+                                    {"declarado": dict(dec), "k": k_total})
+    fuera = {u: {"declarado": dec[u], "permitidos": list(permitidos[u])} for u in sorted(dec)
+             if dec[u] not in permitidos[u]}
+    if fuera:
+        raise RepartoDeclaradoError(DECLARADO_FUERA, "; ".join(
+            f"{u} declara {v['declarado']} distritos y admite {v['permitidos'] or 'ninguno'}" for u, v in fuera.items()),
+            {"declarado": dict(dec), "fuera": fuera})
+
+
+def permitidos_declarados(c: Componente, objetivo: Fraction, suelo: Fraction, techo: Fraction,
+                          limite_atomico: Fraction, *, exento_suelo: bool = False, exento_techo: bool = False,
+                          tope: int = 0) -> list[int]:
+    """Distritos que un componente admite con las exenciones DECLARADAS: el intervalo (o el valor de su clase si está
+    vacío); sin límite superior (hasta `tope`) si está exento de suelo; 1 si está exento de techo (D-83)."""
+    perm = set(clasificar(c, objetivo, suelo, techo, limite_atomico)["permitidos"])
+    if exento_suelo:
+        perm |= set(range(max(1, math.ceil(Fraction(c.poblacion) / techo)), tope + 1))
+    if exento_techo:
+        perm.add(1)
+    return sorted(perm)
+
+
+def comprobar_declarado(por_particion: Mapping[str, list[Componente]], declarado: Mapping[str, int], k_total: int,
+                        objetivo: Fraction, suelo: Fraction, techo: Fraction, limite_atomico: Fraction, *,
+                        exentas_suelo: Iterable[str] = (), exentas_techo: Iterable[str] = (),
+                        municipios_exentos_suelo: Iterable[str] = ()) -> dict:
+    """Comprueba lo que declara el contrato (K por provincia o partición) contra los componentes físicos de cada una.
+    Falla cerrado (RepartoDeclaradoError) si no suma K o si el K de una partición no se alcanza sumando los distritos
+    permitidos de sus componentes (con las exenciones declaradas). Devuelve, por partición, los permitidos de cada
+    componente y los K alcanzables."""
+    dec = {str(a): int(b) for a, b in declarado.items()}
+    exs, ext = set(map(str, exentas_suelo)), set(map(str, exentas_techo))
+    mex = {str(m)[:5] for m in municipios_exentos_suelo}
+    alcanzables, detalle = {}, {}
+    for p, cs in sorted(por_particion.items()):
+        tope = max(dec.get(p, 0), 1)
+        per = {c.id: permitidos_declarados(
+            c, objetivo, suelo, techo, limite_atomico, tope=tope, exento_techo=p in ext,
+            exento_suelo=p in exs or any(str(m)[:5] in mex for m, _ in c.municipios)) for c in cs}
+        sumas = {0}
+        for c in cs:
+            sumas = {a + k for a in sumas for k in per[c.id] if a + k <= tope}
+        alcanzables[p] = sorted(sumas - {0}) if cs else []
+        detalle[p] = {"declarado": dec.get(p), "componentes": per, "alcanzables": alcanzables[p]}
+    _exigir_declarado(dec, k_total, alcanzables)
+    return {"particiones": detalle}
