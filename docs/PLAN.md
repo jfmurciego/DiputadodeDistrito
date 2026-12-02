@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.105
+Versión: 1.0.106
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-259 (procedencia de las autonómicas en tres niveles); T-646, T-649
-Anterior: git:5f9ffa6f763b:docs/PLAN.md (v1.0.104; D-258, sin copia en legacy)
+Cambios/motivo: D-260 (tiempos de la regeneración), D-261 (regla de Madrid: dos restos en capitales grandes); filas T-651 a T-657
+Anterior: git:27f91dc6e12e:docs/PLAN.md (v1.0.105)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -398,6 +398,8 @@ Fase 4 — producto (en el privado):
 - D-257 (02-12, propietario, en el chat del Planificador: «el 2 y 3 sí»). Autonómicas: (a) Castilla-La Mancha 2023 se acepta con la copia de archivo, marcada en la web como fuente no oficial; (b) Extremadura: el propietario solicita las credenciales de prensa para el CSV granular; mientras tanto, publicada sin votos; (c) Ceuta y Melilla: el propietario sube el fichero de municipales de mayo de 2023 de Interior a un release `fuente-infoelectoral-<código>` (como el de 2023-07); hasta entonces, aparcadas.
 - D-258 (02-12, propietario, en el chat del Planificador: «Sí, derogar»; D-217 pide su sí expreso). Se deroga la copia en `legacy/`: el registro y el plan dejan de copiarse; la versión anterior se cita como `git:<sha>` en `ANTERIOR`; se retiran de `legacy/` los ficheros sin cita viva (siguen en el historial, recuperables desde 43bd52e, con índice de retirados). Criterio de T-545 (D-216): hoy cada numeración copia el registro entero (271 copias, 76 % del crecimiento); recibe un repositorio que no crece por copias; aceptación: numerar no crea ficheros en `legacy/`, `legacy/` en unos 777 ficheros, huella M05 igual y un test que falla si una cita viva (incluido `ANTERIOR`) apunta a un fichero retirado. Esta es la última versión del plan con copia en `legacy/`.
 - D-259 (02-12, propietario, en el chat del Planificador: «Tres niveles»). Procedencia de los votos autonómicos por sección: `oficial` (organismo electoral o autonómico directo, o espejo con la misma sha256 que el original; sin aviso), `secundaria` (fuente con `rol: secundaria`, como el Observatorio Electoral de las Naciones; aviso suave) y `archivo` (copia de archivo no oficial, como Castilla-La Mancha; aviso fuerte). Un espejo sin huella igual al original cuenta como secundaria; sin procedencia, la publicación falla cerrado (T-649).
+- D-260 (02-12, propietario, en el chat del Planificador: «si a todo», sobre los tiempos de Tarragona y Madrid). Para acortar la regeneración: (1) preparar las fuentes de 2025 de las provincias que faltan antes de sus olas y en tandas paralelas (P10 por territorio), probado primero con una; (2) perfil y arreglo de «Adquirir y congelar fuentes» (T-656); (3) imagen construida una vez (T-539); (4) un solo job para M01-M06 (T-540). (2) a (4) tocan los ficheros de T-598b: van en serie después de fusionarla, en el orden T-598b → T-656 → T-539 → T-540, con la huella M05 igual y Tarragona en seco con el tiempo medido.
+- D-261 (02-12, propietario, en el chat del Planificador: «Dos restos en capitales grandes»). Madrid no cabe con el padrón de 2025 (Coslada, 80.365, sola bajo el suelo; Pozuelo, 89.474, solo suma con Boadilla o Majadahonda por encima del techo). Un municipio que se divide en muchos distritos puede dejar dos restos abiertos, uno a cada lado, para completar a sus vecinos. Suelo, techo, K y el resto de la atomicidad no cambian. El umbral de «capital grande» queda explícito en el contrato. Si con dos restos sigue sin caber, se para y se informa, sin buscar otra regla (T-652).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -727,8 +729,16 @@ Fase 4 — producto (en el privado):
 | T-646 | Castilla-La Mancha 2023 en la web con el aviso «fuente no oficial: copia de archivo» en su capa electoral (D-257 a); test Playwright del aviso (sonnet) | HECHA (#1203; excepción: el resto, en T-649) |
 | T-647 | Actualización del plan (D-256, D-257) | HECHA (#1201) |
 | T-648 | Actualización del plan (D-258) | HECHA (#1202) |
-| T-649 | Procedencia de las autonómicas en tres niveles (D-259) en los 16 MANIFEST, con tabla comunidad → procedencia → evidencia; publicar_doble_vuelta falla cerrado si falta; tests Playwright de los dos avisos y de una oficial; capturas del aviso suave (sonnet) | EN CURSO |
-| T-650 | Actualización del plan (D-259) | REVISIÓN (esta PR) |
+| T-649 | Procedencia de las autonómicas en tres niveles (D-259) en los 16 MANIFEST, con tabla comunidad → procedencia → evidencia; publicar_doble_vuelta falla cerrado si falta; tests Playwright de los dos avisos y de una oficial; capturas del aviso suave (sonnet) | HECHA (#1206) |
+| T-650 | Actualización del plan (D-259) | HECHA (#1204) |
+| T-651 | Regenerar desde su fuente oficial los votos autonómicos de Galicia, Cataluña y Cantabria, que hoy salen del Observatorio (D-259). Tras la regeneración (sonnet) | PENDIENTE |
+| T-652 | Madrid (nac28), fallo en P24: el resto de Leganés queda encerrado. Pasarela 7.6.9 y regla D-261 en una PR (no-automerge); nac28 completa en local sin distritos fuera de suelo ni de techo; huella M05 igual en Tarragona; barrido en local de las 52 (opus) | EN CURSO |
+| T-653 | El diagnóstico automático no puede hacer push (Permission denied); arreglo con test. Espera a T-598b por el turno de p20 (sonnet) | PENDIENTE |
+| T-654 | `tests.test_t545_legacy` corre en el paso de p90 que lanza GovernanceHeaders (no se salta en CI). Necesita la orden del propietario en el chat del implementador (sonnet) | PENDIENTE |
+| T-655 | La puerta de validación pasa a acción compuesta y sale de la lista de Actions; borrar sus ejecuciones. Tras las 52 (sonnet) | PENDIENTE |
+| T-656 | Perfil en local de «Adquirir y congelar fuentes» (27 min en Tarragona, 50 en Madrid), causa y arreglo sin cambiar la huella del paquete (D-260) (opus) | EN CURSO |
+| T-657 | Málaga con los datos de 2025: un distrito por encima del techo (163.644). Causa antes de su ola (opus) | EN CURSO |
+| T-658 | Actualización del plan (D-260, D-261) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
