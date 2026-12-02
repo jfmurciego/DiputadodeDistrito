@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.814
+Versión: 1.0.817
 Fecha: 2026-12-02
-Alcance: T-665 — Test Playwright del beacon de visitas del mapa V4 en el job `web` de la CI
+Alcance: T-672b — Afinado de la exención de linaje del test T-570
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t665-beacon-v4-playwright.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b9711118e03365f2c26e472f3baeed3791f3183a
+Cambios/motivo: entrada docs/registro/2026-12-02_t672b-afinar-exencion-linaje.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0caa3d2eb98a16547c856a58dcbde066f9537dab
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:b9711118e03365f2c26e472f3baeed3791f3183a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.817 · [2026-12-02 — T-672b — Afinado de la exención de linaje del test T-570](registro/2026-12-02_t672b-afinar-exencion-linaje.md)
+- 1.0.816 · [2026-12-02 — T-672 — El test de linaje no cuenta como bloqueo la «evaluación de generación pendiente»](registro/2026-12-02_t672-test-linaje-pregeneracion.md)
+- 1.0.815 · [2026-12-02 — Coordinador — Tablero de estado del 02-12](registro/2026-12-02_coord-estado-0212.md)
 - 1.0.814 · [2026-12-02 — T-665 — Test Playwright del beacon de visitas del mapa V4 en el job `web` de la CI](registro/2026-12-02_t665-beacon-v4-playwright.md)
 - 1.0.813 · [2026-12-02 — T-669 — Plan: D-266 y D-267 (motor general y resiliente)](registro/2026-12-02_planificador-plan-d267.md)
 - 1.0.812 · [2026-12-02 — T-599a — Corrección del paso 4 de la guía de subida: la cartografía del Censo 2011 ya está en el script](registro/2026-12-02_t599a-guia-paso4-cartografia.md)
