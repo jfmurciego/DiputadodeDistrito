@@ -42,7 +42,7 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 | P07 techo 1,28 | Baleares (nac07) | techo 1,15 | **plan válido sin escalera**: el techo de 1,28 no hace falta | 59 s |
 | P25 Cornellà | Barcelona (nac08) | sin exención | sin solución en el presupuesto (el nivel 1 por municipios no cierra en 120 s deterministas): no es certificado; se conserva la formación rápida | 1.369 s |
 | P27 Cangas | Pontevedra (nac36) | sin exención | sin solución en el presupuesto (ídem): no es certificado | 141 s |
-| P24 Águilas | Murcia (nac30) | sin exención | «reparto global» → enclave conjunto (Águilas 37.761 y Puerto Lumbreras 18.240 solo lindan con Lorca 98.613; juntos, 154.614 sobre el techo de 140.387) → ① en Águilas → **plan válido** (T-666d). Antes, escalera agotada en 2.455 s | 799 s |
+| P24 Águilas | Murcia (nac30) | sin exención | «reparto global» → enclave conjunto (Águilas 37.761 y Puerto Lumbreras 18.240 solo lindan con Lorca 98.613; juntos, 154.614 sobre el techo de 140.387) → ① en Águilas → **plan válido** (T-666d; con el código final, 902 s). Antes, escalera agotada en 2.455 s | 799 s |
 
 ## Tabla parche → parte de la versión → test (inventario T-667: P01-P07, P21-P29 y P43)
 | parche | clase T-667 | parte que lo cubre | test o medición | estado |
@@ -88,9 +88,9 @@ aplican según lo que contiene el núcleo, no según que el certificado sea loca
   certificado del anterior.
 
 En Murcia solo se cumple con Lorca (Murcia y Cartagena, partidos, no cuentan), y en Cádiz ninguna vez: Cádiz con techo
-1,15 sigue en ③ y ④ en Puerto Real. Se midió de nuevo con 57b05dc8, la variante anterior de la prueba: mismo resultado,
-2.201 s. Con el código final, la prueba no se cumple en Cádiz: comprobado sobre su grafo M03, donde ningún indivisible
-tiene dos hojas.
+1,15 sigue en ③ y ④ en Puerto Real. Medido con el código final (e6591102): mismo plan, 2.357 s. ③ lleva la evidencia:
+«① no aplicable: no hay enclave bajo el suelo (41 indivisibles bajo el suelo, ninguno hoja de un indivisible con el
+que pase del techo)» y «② no aplicable: no hay unidad indivisible sobre el techo».
 
 ## Criterio de aceptación del planificador
 Ningún territorio que hoy pasa puede parar con `FORMACION_GLOBAL_CERTIFICADO`.
