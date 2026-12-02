@@ -1,6 +1,7 @@
 # T-534 · Lista de corte a Cloudflare (la web de GitHub Pages a R2)
 
-VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: puesta al día con ensayo en seco (T-601, D-241); a la espera del propietario (D1-D4 y la frase de la ficha) · ANTERIOR: `legacy/docs/ESTUDIOS/T430_WEB_EDITABLE/LISTA_DE_CORTE_v1.1.0_20261201.md` (1.0.0: `legacy/`)
+VERSIÓN: 1.2.1 · FECHA: 2026-12-02 · ESTADO: puesta al día con ensayo en seco (T-601, D-241); a la espera del propietario (D1-D4 y la frase de la ficha) · ANTERIOR: `legacy/docs/ESTUDIOS/T430_WEB_EDITABLE/LISTA_DE_CORTE_v1.2.0_20261202.md` (1.1.0 y 1.0.0: `legacy/`)
+CAMBIOS 1.2.1 (Coordinador, 02-12): estado de E1-E3 comprobado por el propietario (§ «Estado de los pasos E»).
 CAMBIOS 1.2.0 (T-671, #1222): precondición E6 del corte: el plan B de `explorar.js` 1.15.0 (si `datos.` falla al arrancar, el mapa usa los datos del propio sitio) no sirve en `ddd-web-sitio`, que no lleva datos propios.
 CAMBIOS 1.1.0: estado real de R1-R5 contra `main` de hoy (§6), ensayo en seco sin cambiar nada, y ficha D-52 `docs/autorizaciones/2026-12-01_corte-cloudflare-preparacion.md`. La web antigua (Pages) no se apaga el día del corte (§3, §4 V3).
 
@@ -44,6 +45,8 @@ R3 y R5 son los únicos pasos de código; no los hace el propietario ni el Opera
 | E4 | P (con C) | Recorrer a mano la lista de `REDISENO_R2.md:83-84` (portada, Comprender, Explorar con datos de `datos.`, Metodología, `/docs/`, V3 congelada, redirecciones de `/v4/`, direcciones ya compartidas, móvil) | 20 de 20 direcciones con 200; el mapa pinta distritos de una provincia (F-2); la consola sin errores de huella | — |
 | E5 | P (con C) | Simulacro de vuelta atrás: desconectar `nueva.` del bucket y volver a conectarlo, cronometrado | Tiempo anotado en esta lista (objetivo del informe: < 2 min; la cifra real solo sale aquí) | — |
 | E6 | I (y P) | **Precondición del corte** (T-671): el sitio de R2 no lleva datos propios (`publicar_sitio_r2.py` excluye `datos/`, `data/`, `mapa/datos/`, `v2/datos/`), así que el plan B de `explorar.js` 1.15.0 (volver a los datos del sitio si `datos.` falla) allí no sirve y el mapa depende solo de E3. Antes de cortar, una de dos: (a) el sitio de R2 lleva los datos propios (cambio en `publicar_sitio_r2.py`), o (b) una prueba con `datos.` caído sobre el sitio de R2 (`nueva.`) deja constancia de qué ve el público | (a) el `_sitio/actual.json` de `nueva.` lista `v2/datos/provincias.json`; o (b) evidencia de la prueba enlazada en esta lista, con captura del mapa o del aviso | No cortar |
+
+**Estado de los pasos E (02-12, comprobado por el propietario).** E1 hecho: `nueva./mapa/` da 200, `/mapa` da 301 a `/mapa/` y `/docs/citar.html` da 200. E3 hecho: CORS de `ddd-web-datos` configurado con los orígenes del dominio, `www.` y `nueva.` (el 02-12 su falta dejó el mapa sin cargar). E2 pendiente: la cabecera `X-Robots-Tag` todavía no aparece en `nueva.`. E4, E5 y E6 pendientes.
 
 **Listo para cortar** (D4): R1-R5 hechos, E1-E6 en verde, dos P40 seguidas completas, D1-D4 contestadas. El guion
 `herramientas/comprobar_corte.py` (informe F-5, aceptación) no existe: hasta que se haga (tarea aparte), E4 es manual.
