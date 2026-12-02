@@ -57,10 +57,10 @@ async function leer(pag, region) {
     await pag.waitForTimeout(1500);
     await pag.click('#scope button[data-value="autonomico"]');
     const r = { nombre, ancho: w };
-    r.clm = await leer(pag, CLM);
+    r.archivo = await leer(pag, CLM);
     if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-clm-" + nombre + ".png") }); }
-    r.andalucia = await leer(pag, AND);
-    r.cyl = await leer(pag, CYL);
+    r.oficial = await leer(pag, AND);
+    r.sin_campo = await leer(pag, CYL);
     salida.push(r); await pag.close();
   }
   await b.close(); srv.close();

@@ -37,9 +37,9 @@ class AvisoFuenteNoOficial(unittest.TestCase):
         self.assertEqual([d["nombre"] for d in res], ["escritorio", "movil"])
         for d in res:
             with self.subTest(d["nombre"]):
-                self.assertEqual((d["clm"]["visible"], d["clm"]["texto"], d["clm"]["dentro"]), (True, TEXTO, True))
-                self.assertEqual((d["andalucia"]["visible"], d["andalucia"]["texto"]), (False, ""))
-                self.assertEqual((d["cyl"]["visible"], d["cyl"]["texto"]), (False, ""))
+                self.assertEqual((d["archivo"]["visible"], d["archivo"]["texto"], d["archivo"]["dentro"]), (True, TEXTO, True))
+                self.assertEqual((d["oficial"]["visible"], d["oficial"]["texto"]), (False, ""))
+                self.assertEqual((d["sin_campo"]["visible"], d["sin_campo"]["texto"]), (False, ""))
 
 
 if __name__ == "__main__":
