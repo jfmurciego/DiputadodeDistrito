@@ -40,7 +40,7 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 | P07 techo 1,28 | Baleares (nac07) | techo 1,15 | **plan válido sin escalera**: el techo de 1,28 no hace falta | 59 s |
 | P25 Cornellà | Barcelona (nac08) | sin exención | sin solución en el presupuesto (el nivel 1 por municipios no cierra en 120 s deterministas): no es certificado; se conserva la formación rápida | 1.369 s |
 | P27 Cangas | Pontevedra (nac36) | sin exención | sin solución en el presupuesto (ídem): no es certificado | 141 s |
-| P24 Águilas | Murcia (nac30) | sin exención | PENDIENTE | |
+| P24 Águilas | Murcia (nac30) | sin exención | certificado «reparto global» (R-POB-SUELO + R-POB-TECHO + R-CONTIG), escalera agotada: ningún ③ ni ④ resuelve. Sin la exención no hay mapa con las reglas nominales | 2.455 s |
 
 ## Tabla parche → parte de la versión → test (inventario T-667: P01-P07, P21-P29 y P43)
 | parche | clase T-667 | parte que lo cubre | test o medición | estado |
@@ -52,7 +52,7 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 | P21 cuatro municipios de Andalucía | a | peldaño ① | `test_peldano_1_enclave` | sin medir (aut01, para T-666c) |
 | P22 Beniel (aut14) | a | ① / formación global | — | sin medir (seccionado INE 2023) |
 | P23 Fuengirola | b | peldaño ① con certificado | medición: certificado «enclave bajo el suelo» | se queda, ahora con certificado (D-6 probado) |
-| P24 Águilas | b | peldaño ① | PENDIENTE | |
+| P24 Águilas | b | certificado «reparto global» | medición de arriba | se queda, ahora con certificado de que hace falta (ver límite) |
 | P25 Cornellà | a | formación global | sin solución en el presupuesto | se queda hasta la escala por descomposición (D-266 punto 4) |
 | P26 San Fernando | a | peldaño ① con certificado | medición: «enclave bajo el suelo» | pasa a b con certificado |
 | P27 Cangas | a | formación global | sin solución en el presupuesto | se queda hasta D-266 punto 4 |
@@ -60,8 +60,21 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 | P29 copias en `congreso350_*` | a | siguen a su original | sin medir (seccionado INE 2023) | se retiran o certifican a la vez |
 | P43 canal D-66 | c | peldaño ④ y modelo 2.0 | `test_un_mixto_certificado_dos_mixtos_plan`, `test_peldanos_3_y_4_en_orden` | el canal queda sustituido; retirar `excepcion_d66.py` va aparte |
 
+## Límite conocido (objeción D-216)
+① solo se aplica tras un certificado **local** de enclave (paso 0). En Murcia el enclave es conjunto: {Águilas, Lorca}
+llega al suelo sin pasar del techo y {Puerto Lumbreras, Lorca} también, pero no las dos cosas a la vez. El paso 0 no lo
+ve, el certificado sale «reparto global» y la escalera pasa a ③ y ④, que no resuelven. ① sobre Águilas, que es lo que
+declara el contrato, sí resolvería. Arreglo propuesto para la sucesora: ante un «reparto global», probar antes ① en los
+indivisibles bajo el suelo del núcleo. El núcleo por unidades se obtiene con asunciones por municipio en el nivel 1
+(`sufficient_assumptions_for_infeasibility` de CP-SAT), no probando uno a uno. ③ cuesta mucho en Murcia (24 pruebas).
+
 ## Criterio de aceptación del planificador
-Ningún territorio que hoy pasa puede parar con `FORMACION_GLOBAL_CERTIFICADO`: ver «Igual que `main`».
+Ningún territorio que hoy pasa puede parar con `FORMACION_GLOBAL_CERTIFICADO`.
+- Comunidades montables (aut01, aut02, aut07 y aut11): M04+M05 con el código de `main` y con la rama. **4 de 4 huellas
+  iguales**, sin ningún certificado.
+- Las 52 provincias (montaje C): medición lanzada con la rama en 0231bae8; quedó sin terminar al relevar la sesión. **La
+  repite la sucesora** con `montaje_c_m01_m05.sh` (las PR-1 y PR-2 dieron 52 de 52 iguales). La escalera solo entra
+  cuando hay certificado, y hoy ninguna de las 52 lo da.
 
 ## Tests
 `tests/test_t666b_escalera.py`:
