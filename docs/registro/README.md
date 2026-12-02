@@ -10,5 +10,5 @@ Cada PR deja aquí su entrada, en un fichero propio y **sin número**:
 
 No se edita `docs/REGISTRO_DE_CAMBIOS.md` a mano. Al fusionar en `main`, el workflow «Numeración del Registro»
 (`.github/workflows/numerar-registro.yml`, con la app de registro) asigna el número consecutivo, actualiza la cabecera
-y el índice del registro y deja la copia anterior en `legacy/docs/`. La CI (`comprobar_guardian_main.py registro`)
+y el índice del registro y cita el commit anterior como `git:<sha>` (T-545; ya no copia a `legacy/docs/`). La CI (`comprobar_guardian_main.py registro`)
 comprueba el formato de las entradas y del índice. Para ver lo pendiente: `python herramientas/numerar_registro.py --comprobar`.

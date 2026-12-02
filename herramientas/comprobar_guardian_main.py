@@ -2,13 +2,16 @@
 """Guardián de main: comprobaciones mecánicas que antes rompieron main.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; con git y el sha presente, la Versión
+  actual debe ser mayor que la del predecesor. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
 CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de docs/registro/ (nombre, título con
   la fecha del nombre, sin número ni cabecera, con cuerpo) y que el índice del registro solo apunte a entradas
   existentes, con números únicos y no mayores que la Versión de la cabecera.
-ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.1.0_20261126.py
+ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
+ANTERIOR (1.2.0): legacy/herramientas/comprobar_guardian_main_v1.1.0_20261126.py
 ANTERIOR (1.1.0): legacy/herramientas/comprobar_guardian_main_v1.0.0_20261107.py
 QUÉ HACE: dos comprobaciones deterministas, sin modelo y solo con la biblioteca estándar:
   - marcas: ningún fichero versionado (git ls-files) contiene marcas de conflicto de Git
@@ -107,6 +110,21 @@ def comprobar_registro(raiz: Path) -> list[str]:
     if not m:
         return [f"::error file={REGISTRO}::cabecera sin «Anterior:» parseable"]
     anterior_rel = m.group(1)
+    if anterior_rel.startswith("git:"):
+        sha = anterior_rel[4:]
+        if sha == "sin-commit-previo":
+            return []
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            return [f"::error file={REGISTRO}::Anterior git: sin sha de 40 hex: {anterior_rel}"]
+        try:
+            r = subprocess.run(["git", "show", f"{sha}:{REGISTRO}"], cwd=raiz, capture_output=True,
+                               text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return []
+        previa = _version(r.stdout) if r.returncode == 0 else None
+        if previa and tuple(map(int, actual.split("."))) <= tuple(map(int, previa.split("."))):
+            return [f"::error file={REGISTRO}::Versión {actual} no es posterior a la del predecesor {previa}"]
+        return []
     if not anterior_rel.startswith("legacy/"):
         return [f"::error file={REGISTRO}::Anterior debe apuntar a legacy/: {anterior_rel}"]
     anterior = raiz / anterior_rel

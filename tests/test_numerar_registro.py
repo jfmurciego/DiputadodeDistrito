@@ -60,8 +60,10 @@ class Numeracion(Base):
         self.assertIn("Alcance: T-48 — Revisor en CI", texto)
         self.assertIn("Texto histórico.", texto)
         self.assertEqual([v for v, _ in nr.indice(texto)], ["1.0.107", "1.0.106"])
-        for v in ("1.0.105", "1.0.106"):
-            self.assertTrue((self.raiz / f"legacy/docs/REGISTRO_DE_CAMBIOS_v{v}_registro_20261109.md").is_file())
+        # T-545: ni una copia nueva en legacy/docs; el predecesor se cita por git:
+        self.assertEqual(sorted(p.name for p in (self.raiz / "legacy/docs").iterdir()),
+                         ["REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md"])
+        self.assertRegex(texto, r"(?m)^Anterior: git:\S+$")
         self.assertEqual(g.comprobar_registro(self.raiz), [])
         self.assertEqual(g.comprobar_fragmentos(self.raiz), [])
         self.assertEqual(nr.numerar(self.raiz, "2026-11-09"), [])
@@ -110,3 +112,19 @@ class Guardian(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnteriorGit(Base):
+    def _con_anterior(self, anterior):
+        t = (self.raiz / nr.REGISTRO).read_text(encoding="utf-8")
+        import re
+        t = re.sub(r"(?m)^Anterior:.*$", f"Anterior: {anterior}", t, count=1)
+        (self.raiz / nr.REGISTRO).write_text(t, encoding="utf-8")
+
+    def test_acepta_sha_de_git(self):
+        self._con_anterior("git:" + "a" * 40)
+        self.assertEqual(g.comprobar_registro(self.raiz), [])
+
+    def test_rechaza_sha_mal_formado(self):
+        self._con_anterior("git:abc")
+        self.assertTrue(any("40 hex" in e for e in g.comprobar_registro(self.raiz)))
