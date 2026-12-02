@@ -1,8 +1,8 @@
-"""T-690 (P20 1.0.9): deshace en memoria el `--source-commit` de la acreditación P24 para las equivalencias.
+"""T-690 (P20 1.0.9, P10 1.0.11): deshace en memoria la identidad del código en la ruta de campaña, para las equivalencias.
 
-pre_m04_evidence: quita `--source-commit "$SOURCE_REF"` de la orden de materializar. pre_m04_diagnostic: vuelve a
-`git rev-parse HEAD` como identidad de la evaluación no habilitante. Solo se deshace un texto si es exactamente el de
-T-690.
+P20 pre_m04_evidence: quita `--source-commit "$SOURCE_REF"` de la orden de materializar. P20 pre_m04_diagnostic y P10
+p11_generation_pending (y sus vistas): vuelven a `git rev-parse HEAD` como identidad de la evaluación no habilitante.
+Solo se deshace un texto si es exactamente el de T-690 (ninguno existía antes), en cualquier job.
 """
 from __future__ import annotations
 
@@ -12,20 +12,25 @@ SUSTITUCIONES = (
     ('"${source_args[@]}" --source-commit "$SOURCE_REF" --output', '"${source_args[@]}" --output'),
     ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
      'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"\n', ""),
+    ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
+     'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"\n', ""),
     ('"$capability" "$reason" "$code_commit" <<\'PY\'', '"$capability" "$reason" <<\'PY\''),
+    ('"$contract_path" "$code_commit" <<\'PY\'', '"$contract_path" <<\'PY\''),
     ("territory,edition,run_id,status,stage,capability,reason,code_commit=sys.argv[1:]",
      "territory,edition,run_id,status,stage,capability,reason=sys.argv[1:]"),
-    ("    reason=reason,\n    source_commit=code_commit,\n)", "    reason=reason,\n)"),
+    ("territory_id,edition,run_id,contract_path,code_commit=sys.argv[1:]",
+     "territory_id,edition,run_id,contract_path=sys.argv[1:]"),
+    ("\n    source_commit=code_commit,", ""),
     ('echo "source_commit=$code_commit"', 'echo "source_commit=$(git rev-parse HEAD)"'),
 )
 
 
 def deshacer(nombre, doc):
-    if not str(nombre).startswith("p20-distritos"):
+    if not isinstance(doc, dict):
         return doc
     d = copy.deepcopy(doc)
-    for j in ("pre_m04_evidence", "pre_m04_diagnostic"):
-        for s in ((d.get("jobs") or {}).get(j) or {}).get("steps") or []:
+    for job in (d.get("jobs") or {}).values():
+        for s in (job or {}).get("steps") or []:
             if isinstance(s.get("run"), str):
                 for nuevo, viejo in SUSTITUCIONES:
                     s["run"] = s["run"].replace(nuevo, viejo)
