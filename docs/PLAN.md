@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.104
+Versión: 1.0.105
 Fecha: 2026-12-02
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-258 (se deroga la copia en legacy/; criterio de T-545)
-Anterior: legacy/docs/PLAN_v1.0.103_20261202.md
+Cambios/motivo: D-259 (procedencia de las autonómicas en tres niveles); T-646, T-649
+Anterior: git:5f9ffa6f763b:docs/PLAN.md (v1.0.104; D-258, sin copia en legacy)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -397,6 +397,7 @@ Fase 4 — producto (en el privado):
 - D-256 (02-12, propietario, en el chat del Planificador: «Sí; fusionar tras las 52»). T-598b: la identidad del producto pasa a ser el sha256 de un índice canónico (ruta y sha256 de cada fichero, ordenado), independiente de la compresión y escrito en R2 al generarse; turno exclusivo en la puerta reutilizable, sus herramientas y el paso de descarga de P40. Se implementa ya y se fusiona al terminar las 52 provincias.
 - D-257 (02-12, propietario, en el chat del Planificador: «el 2 y 3 sí»). Autonómicas: (a) Castilla-La Mancha 2023 se acepta con la copia de archivo, marcada en la web como fuente no oficial; (b) Extremadura: el propietario solicita las credenciales de prensa para el CSV granular; mientras tanto, publicada sin votos; (c) Ceuta y Melilla: el propietario sube el fichero de municipales de mayo de 2023 de Interior a un release `fuente-infoelectoral-<código>` (como el de 2023-07); hasta entonces, aparcadas.
 - D-258 (02-12, propietario, en el chat del Planificador: «Sí, derogar»; D-217 pide su sí expreso). Se deroga la copia en `legacy/`: el registro y el plan dejan de copiarse; la versión anterior se cita como `git:<sha>` en `ANTERIOR`; se retiran de `legacy/` los ficheros sin cita viva (siguen en el historial, recuperables desde 43bd52e, con índice de retirados). Criterio de T-545 (D-216): hoy cada numeración copia el registro entero (271 copias, 76 % del crecimiento); recibe un repositorio que no crece por copias; aceptación: numerar no crea ficheros en `legacy/`, `legacy/` en unos 777 ficheros, huella M05 igual y un test que falla si una cita viva (incluido `ANTERIOR`) apunta a un fichero retirado. Esta es la última versión del plan con copia en `legacy/`.
+- D-259 (02-12, propietario, en el chat del Planificador: «Tres niveles»). Procedencia de los votos autonómicos por sección: `oficial` (organismo electoral o autonómico directo, o espejo con la misma sha256 que el original; sin aviso), `secundaria` (fuente con `rol: secundaria`, como el Observatorio Electoral de las Naciones; aviso suave) y `archivo` (copia de archivo no oficial, como Castilla-La Mancha; aviso fuerte). Un espejo sin huella igual al original cuenta como secundaria; sin procedencia, la publicación falla cerrado (T-649).
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -723,8 +724,11 @@ Fase 4 — producto (en el privado):
 | T-643 | Actualización del plan (D-254) | HECHA (#1195) |
 | T-644 | El visor pinta los resultados históricos de 2011, 2015, 2016, 2019-04 y 2019-11 sobre los distritos actuales; test Playwright por elección; capturas aprobadas por el propietario | HECHA (#1199) |
 | T-645 | Autonómicas: MANIFEST de comunidad de Asturias (ok=false, no cuadra por 0,0133); Ceuta y Melilla aparcadas sin fuente oficial (D-257 c) | HECHA EN PARTE (#1198) |
-| T-646 | Castilla-La Mancha 2023 en la web con el aviso «fuente no oficial: copia de archivo» en su capa electoral (D-257 a); test Playwright del aviso (sonnet) | LISTA |
-| T-647 | Actualización del plan (D-256, D-257) | REVISIÓN (esta PR) |
+| T-646 | Castilla-La Mancha 2023 en la web con el aviso «fuente no oficial: copia de archivo» en su capa electoral (D-257 a); test Playwright del aviso (sonnet) | HECHA (#1203; excepción: el resto, en T-649) |
+| T-647 | Actualización del plan (D-256, D-257) | HECHA (#1201) |
+| T-648 | Actualización del plan (D-258) | HECHA (#1202) |
+| T-649 | Procedencia de las autonómicas en tres niveles (D-259) en los 16 MANIFEST, con tabla comunidad → procedencia → evidencia; publicar_doble_vuelta falla cerrado si falta; tests Playwright de los dos avisos y de una oficial; capturas del aviso suave (sonnet) | EN CURSO |
+| T-650 | Actualización del plan (D-259) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
