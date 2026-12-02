@@ -32,7 +32,7 @@ def fijo(nombre):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
-from tests import _t591a, _t591b, _t613, _t628, _t638  # noqa: E402
+from tests import _t591a, _t591b, _t613, _t628, _t638, _t684  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -191,7 +191,7 @@ class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
     def test_cadena(self):
-        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(leer(WF / "p00-cadena.yml"))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628
+        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(leer(WF / "p00-cadena.yml")))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628
         d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]
