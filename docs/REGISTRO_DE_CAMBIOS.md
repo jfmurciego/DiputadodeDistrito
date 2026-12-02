@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.799
+Versión: 1.0.800
 Fecha: 2026-12-02
-Alcance: T-545 — Gobernanza ligera de legacy/
+Alcance: T-649 — Procedencia en tres niveles (oficial · secundaria · archivo) y aviso suave (D-259)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t642-t545-legacy-ligero.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:78601007fdb299151b23510c6d4eecf8680e9064
+Cambios/motivo: entrada docs/registro/2026-12-02_t649-procedencia-tres-niveles.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:43875f216992e39e898ae1c560bc70714ef8ddc1
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:78601007fdb299151b23510c6d4eecf8680e9064
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.800 · [2026-12-02 — T-649 — Procedencia en tres niveles (oficial · secundaria · archivo) y aviso suave (D-259)](registro/2026-12-02_t649-procedencia-tres-niveles.md)
 - 1.0.799 · [2026-12-02 — T-545 — Gobernanza ligera de legacy/](registro/2026-12-02_t642-t545-legacy-ligero.md)
 - 1.0.798 · [2026-12-02 — T-646 — Aviso «Fuente no oficial: copia de archivo» en el visor (D-257)](registro/2026-12-02_t646-aviso-fuente-no-oficial.md)
 - 1.0.797 · [2026-12-02 — T-650 — Plan: D-259 (procedencia de las autonómicas)](registro/2026-12-02_planificador-plan-d259.md)
