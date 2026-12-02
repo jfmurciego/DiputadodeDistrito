@@ -1,0 +1,71 @@
+"""T-644 (D-254): el Explorar de la V4 pinta las seis generales (2011, 2015, 2016, abr. 2019, nov. 2019 y 2023) por distrito DDD actual.
+
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+Lanza tests/test_visor_v4_historico.js (Chromium de Playwright; con DDD_EXIGE_PLAYWRIGHT=1, el job `web` de P90, su falta FALLA; si no, se omite).
+Esperados literales, de datos/resultados/historico/rotacion/congreso_alava.csv (Álava, distritos 1..3) y de los colores de la paleta del visor:
+PP #1d6fb8, PSOE #d32b2b, EAJ-PNV #2c5e36, EH Bildu #0f7a52, Podemos–Sumar (familia Sumar) #cf2a7b. 2023 sale de datos_abiertos/INDEX.json.
+"""
+import json
+import os
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ELECCIONES = ["201111", "201512", "201606", "201904", "201911", "202307"]
+ETIQUETAS = {"201111": "nov. 2011", "201512": "dic. 2015", "201606": "jun. 2016", "201904": "abr. 2019", "201911": "nov. 2019", "202307": "2023"}
+ALAVA = {"201111": "#1d6fb8,#2c5e36", "201512": "#cf2a7b", "201606": "#cf2a7b", "201904": "#2c5e36,#d32b2b", "201911": "#2c5e36,#d32b2b",
+         "202307": "#0f7a52,#d32b2b"}
+
+
+def _medir():
+    node = shutil.which("node")
+    if not node:
+        return None
+    r = subprocess.run([node, str(ROOT / "tests/test_visor_v4_historico.js")], capture_output=True, text=True, timeout=420)
+    if "Cannot find module 'playwright'" in r.stderr:
+        return None
+    if r.returncode != 0:
+        raise AssertionError(r.stderr[-2000:])
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+class SeisGenerales(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.res = _medir()
+        if cls.res is None:
+            if os.environ.get("DDD_EXIGE_PLAYWRIGHT") == "1":
+                raise AssertionError("DDD_EXIGE_PLAYWRIGHT=1 y no hay node o playwright: el test no puede omitirse en la CI")
+            raise unittest.SkipTest("sin node o playwright")
+
+    def _vista(self, vista):
+        return {d["eleccion"]: d for d in self.res if d["vista"] == vista}
+
+    def test_espana_todos_los_distritos_con_ganador_y_color(self):
+        v = self._vista("espana")
+        self.assertEqual(list(v), ELECCIONES)
+        for e, d in v.items():
+            self.assertEqual((d["e"], d["n"], d["c"]), (e, 407, 407), e)
+            self.assertTrue(d["colores"], e)
+            self.assertNotIn("materializada", d["aviso"], e)
+            self.assertIn(ETIQUETAS[e], d["pie"], e)
+            self.assertEqual(len(d["boton"]), 1, e)
+            self.assertIn(ETIQUETAS[e], d["boton"][0], e)
+
+    def test_una_provincia_con_sus_colores(self):
+        v = self._vista("alava")
+        self.assertEqual(list(v), ELECCIONES)
+        for e, d in v.items():
+            self.assertEqual((d["n"], d["c"], d["colores"]), (3, 3, ALAVA[e]), e)
+            self.assertNotIn("materializada", d["aviso"], e)
+
+    def test_sin_errores_de_pagina(self):
+        for d in self.res:
+            if d["vista"] == "errores":
+                self.assertEqual(d["errores"], [], d["ancho"])
+
+
+if __name__ == "__main__":
+    unittest.main()
