@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.797
+Versión: 1.0.799
 Fecha: 2026-12-02
-Alcance: T-650 — Plan: D-259 (procedencia de las autonómicas)
+Alcance: T-545 — Gobernanza ligera de legacy/
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_planificador-plan-d259.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.796_registro_20261202.md
+Cambios/motivo: entrada docs/registro/2026-12-02_t642-t545-legacy-ligero.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:78601007fdb299151b23510c6d4eecf8680e9064
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.796_registro_20261202.md
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.799 · [2026-12-02 — T-545 — Gobernanza ligera de legacy/](registro/2026-12-02_t642-t545-legacy-ligero.md)
+- 1.0.798 · [2026-12-02 — T-646 — Aviso «Fuente no oficial: copia de archivo» en el visor (D-257)](registro/2026-12-02_t646-aviso-fuente-no-oficial.md)
 - 1.0.797 · [2026-12-02 — T-650 — Plan: D-259 (procedencia de las autonómicas)](registro/2026-12-02_planificador-plan-d259.md)
 - 1.0.796 · [2026-12-02 — T-648 — Plan: D-258 (se deroga la copia en legacy/)](registro/2026-12-02_planificador-plan-d258.md)
 - 1.0.795 · [2026-12-02 — T-647 — Plan: D-256 y D-257](registro/2026-12-02_planificador-plan-d257.md)

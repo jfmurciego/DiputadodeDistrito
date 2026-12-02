@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-12-01T16:51:36.885514+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-12-02T09:30:45.263484+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
@@ -97,7 +97,7 @@ FT = **fuentes territoriales (01)** · G = **generación territorial (02)** · F
 | **Nacional Segovia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793248399 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Sevilla** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793379653 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Soria** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793874826 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Tarragona** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43794008411 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Tarragona** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 46776024414 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Teruel** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43795542897 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Toledo** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43796175523 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Valencia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43798079539 · SUCCESS | — | — | preparar fuentes electorales |
