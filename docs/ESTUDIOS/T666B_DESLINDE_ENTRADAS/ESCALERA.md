@@ -35,7 +35,7 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 |---|---|---|---|---|
 | P23 Fuengirola | Málaga (nac29) | sin exención | certificado «enclave bajo el suelo» → ① en Fuengirola → **plan válido** (guardado aparte) | 134 s |
 | P26 San Fernando | Cádiz (nac11) | sin exención | «enclave bajo el suelo» → ① en San Fernando → **plan válido** | 8 s |
-| P06 techo 1,16 | Cádiz (nac11) | techo 1,15 | «reparto global» → ③ en Puerto Real, Sanlúcar de Barrameda, Rota y El Puerto de Santa María, y ④ en El Puerto de Santa María → **plan válido** con relajaciones | 209 s |
+| P06 techo 1,16 | Cádiz (nac11) | techo 1,15 | «reparto global» → ③ en Puerto Real (elegido porque basta con su segundo mixto) → ④ en Puerto Real → **plan válido** con 2 relajaciones. Antes de la corrección del orden ③→④ en la misma unidad, la escalera partía 4 municipios (209 s) | 1.650 s |
 | P28 Mogán | Las Palmas (nac35) | sin exención | **plan válido sin escalera**: la exención no hace falta | 79 s |
 | P07 techo 1,28 | Baleares (nac07) | techo 1,15 | **plan válido sin escalera**: el techo de 1,28 no hace falta | 59 s |
 | P25 Cornellà | Barcelona (nac08) | sin exención | sin solución en el presupuesto (el nivel 1 por municipios no cierra en 120 s deterministas): no es certificado; se conserva la formación rápida | 1.369 s |
@@ -47,7 +47,7 @@ Fecha: 2026-12-02. Base: la PR-2. No se ha lanzado ningún workflow. Entradas y 
 |---|---|---|---|---|
 | P01-P04 atomicidad 1,25 / 1,5 (aut01, aut09, aut16, aut10) | a | peldaño ③ por unidad, en lugar de bajar la atomicidad de toda la comunidad | `test_peldanos_3_y_4_en_orden` | sin medir: el seccionado de aut09, aut10 y aut16 no se puede bajar desde la nube; aut01, para T-666c |
 | P05 suelo 0,50 de Melilla (aut19) | a | la escalera no fija umbrales: hace falta el certificado de suelo mínimo | — | sin medir (seccionado INE 2023) |
-| P06 techo 1,16 de Cádiz | a | escalera ③ y ④ | medición de arriba | con 1,15 solo hay plan con 5 peldaños: P06 no se retira sin T-687 |
+| P06 techo 1,16 de Cádiz | a | escalera ③ y ④ | medición de arriba | con 1,15 solo hay plan con ③ y ④ en Puerto Real: P06 no se retira sin T-687 |
 | P07 techo 1,28 de Baleares | a | formación global con islas | medición de arriba: plan con 1,15 | retirable (frase del propietario) |
 | P21 cuatro municipios de Andalucía | a | peldaño ① | `test_peldano_1_enclave` | sin medir (aut01, para T-666c) |
 | P22 Beniel (aut14) | a | ① / formación global | — | sin medir (seccionado INE 2023) |
