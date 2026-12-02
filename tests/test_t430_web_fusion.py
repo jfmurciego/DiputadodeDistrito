@@ -21,7 +21,8 @@ PORTADA = b"<html><head><title>Diputado de Distrito | Portada</title></head>"
 SITIO = {"index.html": PORTADA + b"vieja", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "viejo.html": b"<html>v",
          "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "v4/index.html": b"r", "v4/viejo.html": b"r",
          "v1/index.html": b'<html><base href="../"><script src="v1/app.js">', "v1/app.js": b"v1", "v2/index.html": b"<html>v2", "v2/vendor/maplibre.js": b"m",
-         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "dashboard/index.html": b"<html>db", "robots.txt": b"x"}
+         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "dashboard/index.html": b"<html>db", "robots.txt": b"x",
+         "datos/INDEX.json": b"{}", "v2/datos/provincias.json": b"[]", "v2/datos/comunidades.json": b"[]"}  # T-674: datos propios (plan B) que ya lleva el bucket tras P40
 # V4 de main tras la fusion: cambia la portada, quita viejo.html, anade nueva.html; lo de NO_PUBLICAR no sale.
 V4 = {"index.html": PORTADA + b"nueva", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "nueva.html": b"<html>n",
       "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "cabecera.html": b"interno",
@@ -81,7 +82,7 @@ class Montaje(unittest.TestCase):
         self.assertEqual(hay, {"index.html", "comprender.html", "app.js", "styles.css", "nueva.html", "mapa/index.html", "mapa/explorar.js", "mapa/datos.json",
                                "v4/index.html", "v4/comprender.html", "v4/nueva.html", "v4/mapa/index.html",
                                "v1/index.html", "v1/app.js", "v2/index.html", "v2/vendor/maplibre.js", "v3/index.html", "docs/index.html",
-                               "dashboard/index.html", "robots.txt"})
+                               "dashboard/index.html", "robots.txt", "datos/INDEX.json", "v2/datos/provincias.json", "v2/datos/comunidades.json"})
         self.assertEqual((self.dest / "index.html").read_bytes(), PORTADA + b"nueva")
         self.assertIn('url=../../mapa/"', (self.dest / "v4/mapa/index.html").read_text())
         # y el publicador sube solo lo cambiado y borra lo que salio, con su indice al final
