@@ -76,6 +76,7 @@
   }
  },
  "nivel": "municipio",
+ "procedencia": "archivo",
  "run_m08": "43745006294",
  "schema": "ddd.doble-vuelta-votos-aut/1.0",
  "territorio": "aut08"

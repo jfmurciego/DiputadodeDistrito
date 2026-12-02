@@ -1,8 +1,8 @@
-"""T-646 (D-257): el Explorar de la V4 avisa «Fuente no oficial: copia de archivo» solo cuando el INDEX de P40 trae `oficial: false` para la comunidad.
+"""T-646/T-649 (D-257, D-259): el Explorar de la V4 avisa según la `procedencia` de la comunidad en el INDEX de P40: archivo → aviso fuerte, secundaria → aviso suave, oficial o sin campo → nada.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.0.0_20261202.py
 Lanza tests/test_visor_v4_fuente_no_oficial.js (Chromium de Playwright). Con DDD_EXIGE_PLAYWRIGHT=1 (job `web` de P90) la falta de node o playwright FALLA.
-Esperado literal: Castilla-La Mancha (oficial false) con aviso en escritorio y móvil; Andalucía (oficial true) y Castilla y León (sin campo), sin aviso.
+Esperado literal, en escritorio y móvil: Castilla-La Mancha (archivo) con el aviso fuerte; Castilla y León (secundaria) con el suave; Andalucía (oficial) y Canarias (sin campo), sin aviso.
 """
 import json
 import os
@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXTO = "Fuente no oficial: copia de archivo"
+SUAVE = "Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)"
 
 
 def _medir():
@@ -38,6 +39,7 @@ class AvisoFuenteNoOficial(unittest.TestCase):
         for d in res:
             with self.subTest(d["nombre"]):
                 self.assertEqual((d["archivo"]["visible"], d["archivo"]["texto"], d["archivo"]["dentro"]), (True, TEXTO, True))
+                self.assertEqual((d["secundaria"]["visible"], d["secundaria"]["texto"], d["secundaria"]["dentro"]), (True, SUAVE, True))
                 self.assertEqual((d["oficial"]["visible"], d["oficial"]["texto"]), (False, ""))
                 self.assertEqual((d["sin_campo"]["visible"], d["sin_campo"]["texto"]), (False, ""))
 

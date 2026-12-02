@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-20 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.3.0 (T-649, D-259): el MANIFEST lleva `procedencia: "secundaria"` (los votos por sección salen del Observatorio Electoral de las Naciones, `rol: secundaria` en orchestracion/fuente_nazioenbehatokia.json); P40 (publicar_doble_vuelta) falla cerrado sin ese campo.
 CAMBIOS: 1.2.0 (T-427, D-179): `--mapa-vigente`: solo la elección vigente del calendario (columna `vigente`) y la composición del run
   M08 VIGENTE del visor (datos/composicion/runs/<aut>_<run>.csv, MANIFEST_RUNS.json; el run debe ser el canonical_m08 vigente de
   orchestracion/publicaciones_visor.json) en vez de datos/composicion/<comunidad>.csv (mapa anterior); salida por defecto
@@ -13,7 +14,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.1.1_20261120.py
+ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.2.0_20261120.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -265,7 +266,7 @@ def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: d
         rh.escribir(salida_c / ele, com, red)
         extra = {"territorio": com, "run_m08": mapa[1], "composicion_ruta": str(ruta_comp.relative_to(ROOT))} if mapa else {}
         (salida_c / ele / "MANIFEST.json").write_text(json.dumps({
-            "schema": SCHEMA, "comunidad": com, "eleccion": ele, **extra, "seccionado_historico": año, "peso": "poblacion (D-13)",
+            "schema": SCHEMA, "comunidad": com, "eleccion": ele, **extra, "seccionado_historico": año, "peso": "poblacion (D-13)", "procedencia": "secundaria",
             "fuentes": {"observatorio": huellas, "seccionado_2025": eqs.sha256(a.seccionado), "padron_65034": eqs.sha256(a.padron),
                         "composicion": eqs.sha256(ruta_comp),
                         "asignacion_por_geometria": {
