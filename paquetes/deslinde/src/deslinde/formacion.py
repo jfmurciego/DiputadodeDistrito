@@ -1024,6 +1024,13 @@ def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, 
         return None if (2, m) in hechos else {"peldaño": 2, "unidad": m}
     if clase != "global":
         return None
+    previo = usados[-1] if usados else None
+    if previo and previo["peldaño"] == 3 and previo.get("anticipa_peldaño_4") and (4, previo["unidad"]) not in hechos:
+        # ③ se eligió porque basta con el segundo mixto de esa misma unidad: ④ ahí, antes que partir otra
+        m = previo["unidad"]
+        _comprobar_reloj()
+        if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
+            return {"peldaño": 4, "unidad": m, "probados": 1}
     zona = set(cert.get("zona") or []) or set(pv.D)
     cerca = zona | {b for a in zona for b in pv.adj[a]}
     c3 = sorted((m for m in pv.A if m in cerca or not zona), key=lambda m: (pv.P[m], m))[:MAX_CANDIDATOS]
