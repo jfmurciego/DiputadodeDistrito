@@ -9,15 +9,24 @@ No se ha lanzado ningún workflow.
 | `ENTRADA_POBLACION_FALTA` | M04 7.8.0, antes de formar | para (sección sin nodo, o nodo sin población entera ≥ 0); antes la formación global daba 0 a un nodo sin `pop` y descartaba en silencio una sección sin nodo |
 | `ENTRADA_SIN_GEOMETRIA` | M04 7.8.0 | para (nodo sin sección, o geometría nula o vacía) |
 | `ENTRADA_MUNICIPIO_NO_CONEXO` | M04 7.8.0 | se repara solo con los enlaces declarados (P30), que ya son aristas del grafo; si sigue partido, para |
-| `ENTRADA_CODIGO_CAMBIADO` | M01 7.3.0 | sección de la población sin geometría: solo la renombra una fila 1:1 de la tabla oficial declarada (`io.input.population_cip.code_equivalence`, sha256 comprobado); si no, para como antes (`POPULATION_WITHOUT_GEOMETRY`), ahora con el código |
-| `ENTRADA_HUECO` (P31) | M02 7.5.0 | normalización geométrica con una tolerancia única (`deslinde.entradas.TOLERANCIA_HUECO_M`); **sin activar** (ver abajo) |
+| `ENTRADA_CODIGO_CAMBIADO` | regla en Deslinde (`reconciliar_codigos`) | sección de la población sin geometría: solo la renombra una fila 1:1 de una tabla oficial con fuente y sha256; si no, para. **Sin conectar a M01** (ver abajo) |
+| `ENTRADA_HUECO` (P31) | regla en Deslinde (`normalizar_huecos`) | normalización geométrica con una tolerancia única (`TOLERANCIA_HUECO_M`); **sin activar ni conectar a M02** (T-666c) |
 
-Las reglas están en `paquetes/deslinde/src/deslinde/entradas.py` (funciones puras). M01, M02 y M04 solo las llaman.
+Las reglas están en `paquetes/deslinde/src/deslinde/entradas.py`. M04 llama a `validar`.
+
+Por qué M01 y M02 no cambian en esta PR: la identidad de la preparación pre-M04 incluye el blob de M01, M02 y M03
+(`herramientas/_resolver_ejecucion_completa_core.py`, `_pre_m04_implementation_binding`). Tocarlos invalida la
+preparación territorial de todos los territorios, como mostró `test_reanudacion_m08_huerfano` (Ceuta). Hoy ningún contrato
+declara tabla de equivalencias y la tolerancia de P31 no está activada, así que conectar las dos reglas costaría una
+re-preparación general sin efecto en ningún mapa. La conexión va con la activación de P31 (T-666c), en una sola
+invalidación.
 
 ## P31: medición de la tolerancia de 1.000 m
 Criterio (planificador, D-268): se activa solo si, medida en las 52 provincias y las 19 comunidades, las adyacencias
-nuevas que crea son exactamente los huecos declarados hoy. Método (`medir_huecos_p31.py`): se quitan del grafo M02 las
-aristas `cartographic_gap` declaradas, se aplica `normalizar_huecos` y se comparan las aristas nuevas con las declaradas.
+nuevas que crea son exactamente los huecos declarados hoy. Método (`medir_huecos_p31.py`, resultado en
+`p31_tolerancia_1000.csv`): se quitan del grafo M02 las aristas `cartographic_gap` declaradas, se aplica
+`normalizar_huecos` (solo en territorios continentales sin particiones físicas) y se comparan las aristas nuevas con
+las declaradas.
 
 | ámbito | medidos | resultado con 1.000 m |
 |---|---|---|
@@ -26,7 +35,7 @@ aristas `cartographic_gap` declaradas, se aplica `normalizar_huecos` y se compar
 
 Las otras 15 comunidades usan los seccionados INE 2023 y 2024. Desde la sesión cloud no se pueden bajar: el INE sirve
 su certificado sin el intermedio de la FNMT, y el host que lo publica (`www.cert.fnmt.es`) está bloqueado por la red
-del entorno. Hasta medirlas, la tolerancia queda sin activar y M02 da la salida de 7.4.0 byte a byte.
+del entorno. Hasta medirlas, la tolerancia queda sin activar (T-666c).
 
 ## Igual que `main` (criterio de aceptación)
 Montaje C, M01-M05 desde cero en dos `git worktree` (`main` e102ee15 y la rama), mismas entradas
