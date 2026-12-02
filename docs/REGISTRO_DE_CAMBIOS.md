@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.824
+Versión: 1.0.825
 Fecha: 2026-12-02
-Alcance: T-651 — Votos autonómicos de Galicia desde la fuente oficial de la Xunta (D-259)
+Alcance: T-681 — Informe: de dónde salen los 211 votos de Melilla sin mesa
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t651-galicia-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:717dc0baac52d54e736d9565f0ea1b8eb402d3e1
+Cambios/motivo: entrada docs/registro/2026-12-02_t681-melilla-211.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:656341bd50e3db43104b4adbfeda793691cad055
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:717dc0baac52d54e736d9565f0ea1b8eb402d3e1
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.825 · [2026-12-02 — T-681 — Informe: de dónde salen los 211 votos de Melilla sin mesa](registro/2026-12-02_t681-melilla-211.md)
 - 1.0.824 · [2026-12-02 — T-651 — Votos autonómicos de Galicia desde la fuente oficial de la Xunta (D-259)](registro/2026-12-02_t651-galicia-oficial.md)
 - 1.0.823 · [2026-12-02 — T-680 — Plan: D-271 y D-272](registro/2026-12-02_planificador-plan-d272.md)
 - 1.0.822 · [2026-12-02 — T-674 — El sitio de R2 lleva los datos propios que el mapa necesita en su plan B](registro/2026-12-02_t674-sitio-r2-datos-plan-b.md)
