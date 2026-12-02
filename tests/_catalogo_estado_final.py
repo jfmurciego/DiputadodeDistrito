@@ -141,6 +141,10 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
 def construir(destino: Path) -> Path:
     _enlazar(ROOT, destino)
     aplicar_estado_final(destino)
+    prov = destino / "orchestracion/catalogo_procedencia.json"
+    datos = prov.read_bytes()
+    prov.unlink()  # rompe el enlace antes de que el generador lo reescriba en el sitio
+    prov.write_bytes(datos)
     subprocess.run([sys.executable, "herramientas/catalogo_procedencia.py", "--raiz", str(destino)],
                    cwd=destino, check=True, capture_output=True)
     return destino
