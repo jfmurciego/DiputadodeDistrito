@@ -1626,22 +1626,21 @@ territories:
         run_id: 43784056720
         stage: M08
       preparation_evidence:
-        run_id: 43773580960
-        artifact_name: ddd-source-package-nac25-2025-43773580960
-        artifact_sha256: a768373b131618ddd32ed3195d0760026f9a68020d769702b6468a7400b0404a
-        package_sha256: ea31d474d92b25ee747b1e90b5e7a1fdf55c7c2c147de4468590ebd99db8a59b
-        receipt_path: territorios/nac25/evidencia/fuentes_territoriales/2025/4ba6e4d70370002202a3e5d92d91aabddbf98312532d4a64f835019fabbc4dbe/43773580960/receipt.json
-        territorial_identity_sha256: 4ba6e4d70370002202a3e5d92d91aabddbf98312532d4a64f835019fabbc4dbe
-        compatibility_report_sha256: f510789ffa4f364cb99c04e2331537f1a673d809e450397d4bbd5a3ca727797f
-        compatibility_identity_sha256: 243be68d95282a78ea4324b4e2283b0cd399d4832f53bfd42a492b473a151a7e
+        run_id: 46983313491
+        artifact_name: ddd-source-package-nac25-2025-46983313491
+        artifact_sha256: 0ac8b43caf50dc07ff6f6f25118145337a6114cf68fc59887f7dcd691d83a981
+        package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
+        receipt_path: territorios/nac25/evidencia/fuentes_territoriales/2025/5711efedf55971dfb0855fa0a71f374103cb05324dd95bdf4996a8c3974c6c88/46983313491/receipt.json
+        territorial_identity_sha256: 5711efedf55971dfb0855fa0a71f374103cb05324dd95bdf4996a8c3974c6c88
+        compatibility_report_sha256: 27cb060875be1d9cdd4aad61b75a529b718060b7830ebd97a08a47c8d4e146f1
+        compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 91505a1d1e59eab38b70d59e8920c917f86db636
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac25/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac25/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac26
   name: Congreso La Rioja
   editions:
