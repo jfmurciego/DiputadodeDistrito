@@ -762,22 +762,21 @@ territories:
         run_id: 43756171657
         stage: M08
       preparation_evidence:
-        run_id: 43750441261
-        artifact_name: ddd-source-package-nac01-2025-43750441261
-        artifact_sha256: ea3fc9ac4ebe954acabec829dd506a1d482d28d85f60c70926812cc6dd4053d8
-        package_sha256: 790631ca0fff88f16e05262ff511a9032782a0f18b98b8c036bae1a5e1391ba2
-        receipt_path: territorios/nac01/evidencia/fuentes_territoriales/2025/c912f35813c1976ee85ad69b46150046dd9a884f6a42eb28327f379b546be133/43750441261/receipt.json
-        territorial_identity_sha256: c912f35813c1976ee85ad69b46150046dd9a884f6a42eb28327f379b546be133
-        compatibility_report_sha256: 1072b6c3ebf14f8508cc9e8b84c5514bf6845e4e661f2af09d6fd55c0292d2d7
-        compatibility_identity_sha256: 7b965d965ee3ab9a43ccf675e0f8890801efe789209172744ee5cb4aaa3c5a12
+        run_id: 46871673028
+        artifact_name: ddd-source-package-nac01-2025-46871673028
+        artifact_sha256: d24291c78e5041baf96539e464a502699936481454a3c517a9e225289b808aca
+        package_sha256: f4f8d0953c1b11b7ceabe5a098ad5b7019f0faa491d9d9bb2173d46dc1ed4122
+        receipt_path: territorios/nac01/evidencia/fuentes_territoriales/2025/8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9/46871673028/receipt.json
+        territorial_identity_sha256: 8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9
+        compatibility_report_sha256: c179c24c812bd84563c4b4b95bc195a718dd27ba3c05849e7f213da591a46497
+        compatibility_identity_sha256: 24d40b4bba504d2cd189a9b2b3a6ee2800ca40a8843871927288bd0b19a5d10a
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: d6d251164e9cd39e78d033db1bc62df697fa1bc6
+        population_year: 2025
+        section_year: 2025
+        source_commit: 08aa908e20230ef93ef014ff269e1ae2f68b0756
       evidence:
         territorial_product: territorios/nac01/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac01/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac02
   name: Congreso Albacete
   editions:
