@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.820
+Versión: 1.0.822
 Fecha: 2026-12-02
-Alcance: T-670 — P70: subir a R2 las fuentes del índice que faltan
+Alcance: T-674 — El sitio de R2 lleva los datos propios que el mapa necesita en su plan B
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t670-p76-subir-fuentes-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a68165b604d43bf0349629af90b0980182e25003
+Cambios/motivo: entrada docs/registro/2026-12-02_t674-sitio-r2-datos-plan-b.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:570e9a30acd68b9beebbfd1c6e0ed57095452c22
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:a68165b604d43bf0349629af90b0980182e25003
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.822 · [2026-12-02 — T-674 — El sitio de R2 lleva los datos propios que el mapa necesita en su plan B](registro/2026-12-02_t674-sitio-r2-datos-plan-b.md)
+- 1.0.821 · [2026-12-02 — Coordinador — Estado del corte a Cloudflare (E1-E5)](registro/2026-12-02_coord-corte-0212.md)
 - 1.0.820 · [2026-12-02 — T-670 — P70: subir a R2 las fuentes del índice que faltan](registro/2026-12-02_t670-p76-subir-fuentes-r2.md)
 - 1.0.819 · [2026-12-02 — T-675 — Plan de la tarde: D-268 a D-270](registro/2026-12-02_planificador-plan-tarde.md)
 - 1.0.818 · [2026-12-02 — T-671 — el mapa no cae si falla el servidor de datos](registro/2026-12-02_t671-visor-resiliente.md)
