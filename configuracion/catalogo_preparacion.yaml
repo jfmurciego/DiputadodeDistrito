@@ -1424,6 +1424,7 @@ territories:
         source_commit: 65483f389202c58cd8667aec067c2b135cf883f6
       evidence:
         territorial_product: territorios/nac19/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac19/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac20
   name: Congreso Guipúzcoa
