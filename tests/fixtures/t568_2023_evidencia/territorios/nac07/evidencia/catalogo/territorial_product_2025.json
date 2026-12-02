@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac07",
+  "territory_name": "Congreso Baleares",
+  "edition": "2025",
+  "run_id": 43757976344,
+  "artifact_name": "ddd-state-43757976344-M06",
+  "artifact_sha256": "328819d105772e87626b4c905f48161ed53326dc7f5596b5b16959b2d4ec7a99",
+  "source_commit": "aee7456f969a1e3d9f0381f03a76b784f68fee64",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac07/evidencia/generaciones_m06/43757976344.json"
+}

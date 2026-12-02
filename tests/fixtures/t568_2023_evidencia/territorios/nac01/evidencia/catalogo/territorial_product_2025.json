@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac01",
+  "territory_name": "Congreso Álava",
+  "edition": "2025",
+  "run_id": 43750441261,
+  "artifact_name": "ddd-state-43750441261-M06",
+  "artifact_sha256": "035bb705d99bc1c5ee2765ba99a6d5712bb0da3f0e2314598c094a61b95571d9",
+  "source_commit": "36fdbb65da9d892ed2439c267f09f1a6775381b8",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac01/evidencia/generaciones_m06/43750441261.json"
+}

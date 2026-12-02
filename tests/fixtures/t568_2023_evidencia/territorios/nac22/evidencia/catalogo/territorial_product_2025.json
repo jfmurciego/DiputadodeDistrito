@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac22",
+  "territory_name": "Congreso Huesca",
+  "edition": "2025",
+  "run_id": 43772965482,
+  "artifact_name": "ddd-state-43772965482-M06",
+  "artifact_sha256": "e327dda7f100c875c8f53dfdf2c879d3e1dffc6cab5bf688abb27a1aa3074129",
+  "source_commit": "a09c0965206d6c0335a8daf95e06ef94febe246e",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac22/evidencia/generaciones_m06/43772965482.json"
+}

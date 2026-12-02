@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac35",
+  "territory_name": "Congreso Las Palmas",
+  "edition": "2025",
+  "run_id": 43790313521,
+  "artifact_name": "ddd-state-43790313521-M08",
+  "artifact_sha256": "eb47619bbdf84c24039760d5818b3b7fb470cfd33a1df559b9b42dde2e446b17",
+  "source_commit": "e9ac6c16eac5f1f99b38a21cd275a992fea96bf0",
+  "stage": "M08"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac21",
+  "territory_name": "Congreso Huelva",
+  "edition": "2025",
+  "run_id": 43779363183,
+  "artifact_name": "ddd-state-43779363183-M08",
+  "artifact_sha256": "54a896cb46db59f54d5f9a74c25dbd9b0258918cf7532dade9e10e1fe2093a3c",
+  "source_commit": "ac50f5431d63629b17eae9a3bbf6ba56b4232e0e",
+  "stage": "M08"
+}

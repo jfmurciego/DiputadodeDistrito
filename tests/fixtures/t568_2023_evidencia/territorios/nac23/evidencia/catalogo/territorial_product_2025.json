@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac23",
+  "territory_name": "Congreso Jaén",
+  "edition": "2025",
+  "run_id": 43765782167,
+  "artifact_name": "ddd-state-43765782167-M06",
+  "artifact_sha256": "69ccebcd9b5b930994ffad656cb9984b617a5fd502cdb8ca65d47015df6d95b0",
+  "source_commit": "451db073727f70523fe5888e0f8886be5b23dd66",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac23/evidencia/generaciones_m06/43765782167.json"
+}

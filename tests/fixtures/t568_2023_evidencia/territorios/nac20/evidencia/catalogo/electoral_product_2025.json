@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac20",
+  "territory_name": "Congreso Guipúzcoa",
+  "edition": "2025",
+  "run_id": 43778046777,
+  "artifact_name": "ddd-state-43778046777-M08",
+  "artifact_sha256": "29726ddd1f8b5f9328182a5184ee282a58e78b277289cf93803ba6b5a69876bb",
+  "source_commit": "bf3960e993276ab6f0116bd0ee6a30d6d3501605",
+  "stage": "M08"
+}

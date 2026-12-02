@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac42",
+  "territory_name": "Congreso Soria",
+  "edition": "2025",
+  "run_id": 43793874826,
+  "artifact_name": "ddd-state-43793874826-M08",
+  "artifact_sha256": "913fba5cdd1df74716949cc46b674e400b4eb4f6378feefee62cff90aecd7950",
+  "source_commit": "2667b4a56716d4277dc0742802d0dbbe5a19a3ca",
+  "stage": "M08"
+}

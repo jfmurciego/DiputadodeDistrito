@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac04",
+  "territory_name": "Congreso Almería",
+  "edition": "2025",
+  "run_id": 43760565695,
+  "artifact_name": "ddd-state-43760565695-M08",
+  "artifact_sha256": "b6061e35cd6007918fae5c4fe7202c3e656725f16106d06b6b72477b3d7b3314",
+  "source_commit": "1d8858e4eecdcdb6f0da8a71812b785ac39b4d96",
+  "stage": "M08"
+}

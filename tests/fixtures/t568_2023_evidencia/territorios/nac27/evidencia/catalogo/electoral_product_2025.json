@@ -1,0 +1,12 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_product",
+  "territory_id": "nac27",
+  "territory_name": "Congreso Lugo",
+  "edition": "2025",
+  "run_id": 43784516230,
+  "artifact_name": "ddd-state-43784516230-M08",
+  "artifact_sha256": "4a5a94f4c795d12b482a466025ac0ffd30976f51b23765f57a6b064fa71e55e2",
+  "source_commit": "639c3ff2ff3a274cef4e96457ba106f0f12e2ce8",
+  "stage": "M08"
+}

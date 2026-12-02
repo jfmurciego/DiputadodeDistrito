@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac46",
+  "territory_name": "Congreso Valencia",
+  "edition": "2025",
+  "run_id": 43792317538,
+  "artifact_name": "ddd-state-43792317538-M06",
+  "artifact_sha256": "c6262f8f108714975f28ba52cb0bf34cae94229c680bfa7d867aa07570124658",
+  "source_commit": "036045fc64a2f468df6fdd3cb80d75a5d85f4748",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac46/evidencia/generaciones_m06/43792317538.json"
+}
