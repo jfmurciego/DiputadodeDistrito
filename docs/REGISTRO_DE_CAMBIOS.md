@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.850
+Versión: 1.0.851
 Fecha: 2026-12-03
-Alcance: T-691 — Espejo del Censo 2011 (dos piezas) para P76
+Alcance: T-666b — Deslinde 1.5: entradas de la formación con código (PR-1 de la fase 2)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t691-espejo-censo2011.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:34e8269ff6d7503201383e9bd0e84303d9a7ba35
+Cambios/motivo: entrada docs/registro/2026-12-02_t666b-deslinde-entradas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:58d7dbcec0ee2b6913052a49c8fb45088903052d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:34e8269ff6d7503201383e9bd0e84303d9a7ba35
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.851 · [2026-12-02 — T-666b — Deslinde 1.5: entradas de la formación con código (PR-1 de la fase 2)](registro/2026-12-02_t666b-deslinde-entradas.md)
 - 1.0.850 · [2026-12-02 — T-691 — Espejo del Censo 2011 (dos piezas) para P76](registro/2026-12-02_t691-espejo-censo2011.md)
 - 1.0.849 · [2026-12-02 — T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final](registro/2026-12-02_t696b-estado-final-catalogo.md)
 - 1.0.848 · [2026-12-02 — T-696 — Tests que fijaban el estado vivo de nac22/nac52 (main en rojo tras las P10 de hoy)](registro/2026-12-02_t696-tests-estado-vivo.md)
