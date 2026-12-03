@@ -15,13 +15,14 @@ from pathlib import Path
 import yaml
 
 from herramientas import entorno_imagen as e
+from herramientas import p80_linea_base as lb_
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 P80 = yaml.safe_load((WF / "p80-verificacion-motor.yml").read_text(encoding="utf-8"))
 SHA = "0123456789abcdef0123456789abcdef01234567"
 IMAGEN = f"ddd-production:{SHA}"
-JOBS_MOTOR = ("bateria", "competicion", "aceptacion")
+JOBS_MOTOR = ("bateria", "competicion", "aceptacion", "linea_base")
 MOTOR = re.compile(r"modulos/0[1-5]|ddd_motor2|deslinde|procedimiento\.sh|gerrychain|"
                    r"bateria_motor\.py\s+(entradas|motor|competir|huella|indicadores|aceptacion|matriz)")
 # Pasos de OTROS workflows que llaman al motor fuera de la imagen: hallazgo documentado en la tabla B, no corregido aquí (T-697).
@@ -99,9 +100,63 @@ class LineaBase(unittest.TestCase):
         lb = json.loads(e.LINEA_BASE.read_text(encoding="utf-8"))
         h = lb["huellas"]
         self.assertEqual(h["nac06"], {"formacion": "6e3ad35d933eb0e3", "optimizacion": "7d720b1527ce02de"})
+        self.assertEqual(h["nac36"], {"formacion": "6a56b6b874734d6e", "optimizacion": "246e8e0e8992959b"})
         con_313 = {"nac06": ("439c448ae66fbd3e", "9932d0c72e8ee8bb"), "nac36": ("bffedd2bcb96aace", "458d3a93b8074fad")}
         for t, (f, o) in con_313.items():
             self.assertNotEqual((h[t]["formacion"], h[t]["optimizacion"]), (f, o), t)
+
+
+# Huellas de producción (CPython 3.11.13, T-685) y las de 3.13.18 (T-666), como literales del informe de T-685.
+H311 = {"nac06": {"formacion": "6e3ad35d933eb0e3", "optimizacion": "7d720b1527ce02de"},
+        "nac36": {"formacion": "6a56b6b874734d6e", "optimizacion": "246e8e0e8992959b"}}
+RESUMEN_311 = ("nac06 r4=0 r5=0 h4=6e3ad35d933eb0e3 h5=7d720b1527ce02de hard=hard=0 t4=1.0 t5=2.0\n"
+               "nac36 r4=0 r5=0 h4=6a56b6b874734d6e h5=246e8e0e8992959b hard=hard=0 t4=1.0 t5=2.0\n")
+RESUMEN_313 = ("nac06 r4=0 r5=0 h4=439c448ae66fbd3e h5=9932d0c72e8ee8bb\n"
+               "nac36 r4=0 r5=0 h4=bffedd2bcb96aace h5=458d3a93b8074fad\n")
+
+
+class HuellasDeLaLineaBase(unittest.TestCase):
+    def test_la_linea_base_real_tiene_las_huellas_de_311(self):
+        h = lb_.huellas_esperadas()
+        for t, v in H311.items():
+            self.assertEqual(h[t], v)
+
+    def test_huellas_de_311_pasan(self):
+        self.assertEqual(lb_.comparar(lb_.leer_resumen(RESUMEN_311), H311), [])
+
+    def test_huellas_de_313_paran_cerrado_con_su_motivo(self):
+        errores = lb_.comparar(lb_.leer_resumen(RESUMEN_313), H311)
+        self.assertEqual(len(errores), 4)
+        self.assertTrue(all(x.startswith("P80_HUELLA_DISTINTA_DE_LINEA_BASE") for x in errores))
+
+    def test_una_sola_huella_distinta_basta(self):
+        r = lb_.leer_resumen(RESUMEN_311.replace("246e8e0e8992959b", "0000000000000000"))
+        errores = lb_.comparar(r, H311)
+        self.assertEqual(len(errores), 1)
+        self.assertIn("nac36 optimizacion", errores[0])
+
+    def test_sin_medir_o_con_modulo_fallido_o_lista_vacia_falla(self):
+        self.assertTrue(lb_.comparar({}, H311))
+        r = lb_.leer_resumen(RESUMEN_311.replace("nac36 r4=0 r5=0", "nac36 r4=0 r5=1"))
+        self.assertTrue(any("P80_LINEA_BASE_NO_CALCULADA: nac36" in x for x in lb_.comparar(r, H311)))
+        self.assertTrue(lb_.comparar(lb_.leer_resumen(RESUMEN_311), H311, territorios=()))
+
+    def test_cli_comparar_codigos_de_salida(self):
+        for texto, rc in ((RESUMEN_311, 0), (RESUMEN_313, 5)):
+            f = _tmp(texto)
+            r = subprocess.run([sys.executable, "herramientas/p80_linea_base.py", "comparar", str(f)], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(r.returncode, rc, r.stdout)
+        self.assertEqual(subprocess.run([sys.executable, "herramientas/p80_linea_base.py", "comparar", "/no/existe"], cwd=ROOT,
+                                        capture_output=True, text=True).returncode, 5)
+
+    def test_el_job_linea_base_de_p80(self):
+        job = P80["jobs"]["linea_base"]
+        self.assertEqual(job["if"], "${{ inputs.alcance == 'motor vigente' }}")
+        self.assertEqual(job["env"]["PYTHONHASHSEED"], "0")
+        runs = " ".join(s.get("run", "") for s in job["steps"])
+        for sub in ("preparar", "formar", "comparar"):
+            self.assertIn(f"p80_linea_base.py {sub}", runs)
+        self.assertEqual(lb_.TERRITORIOS, ("nac06", "nac36"))
 
 
 class WorkflowP80(unittest.TestCase):

@@ -27,6 +27,7 @@ def deshacer(doc):
     if not any("(T-697)" in str(s.get("name", "")) for j in JOBS for s in doc["jobs"][j]["steps"]):
         return doc
     nuevo, viejo = copy.deepcopy(doc), antes()
+    nuevo["jobs"].pop("linea_base", None)  # job añadido en 1.3.0: las huellas de nac06 y nac36 frente a LINEA_BASE
     for j in JOBS:
         nuevo["jobs"][j]["steps"] = copy.deepcopy(viejo["jobs"][j]["steps"])
     return nuevo

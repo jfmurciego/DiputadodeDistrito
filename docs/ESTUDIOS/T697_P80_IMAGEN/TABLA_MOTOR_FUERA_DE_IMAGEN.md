@@ -17,6 +17,9 @@ y falla si alguno de P80 corre fuera de la imagen o si aparece uno fuera de la i
 | competicion | Indicadores frente al vigente (T-212) | runner, Python 3.13 | imagen |
 | competicion | Huella real (Soria, Álava y Melilla) | runner, Python 3.13 | imagen |
 | aceptacion | Criterio de aceptación (T-194) | runner, Python 3.13 | imagen |
+| linea_base | Entradas de la línea base | no existía | imagen (`p80_linea_base.py preparar`) |
+| linea_base | M04 y M05 de nac06 y nac36 | no existía | imagen (`p80_linea_base.py formar`) |
+| linea_base | Comparar con LINEA_BASE.json | no existía | imagen (`p80_linea_base.py comparar`; para con `P80_HUELLA_DISTINTA_DE_LINEA_BASE`) |
 
 Fuera de la imagen en P80, sin ejecutar el motor: job `plan` (`bateria_motor.py lista`, solo PyYAML: reparte territorios) y `producto_ci_r2.py subir/bajar` (aws, sha256; copia ficheros).
 
