@@ -561,6 +561,7 @@
   "test_t696_estado_final_catalogo": 13.8,
   "test_t698_habilitacion_campana": 200.0,
   "test_t702_lecturas_r2_campana": 0.1,
+  "test_t703_puentes_2025": 2.0,
   "test_t706_estado_final_1": 201.7,
   "test_t706_estado_final_2": 116.2,
   "test_t706_estado_final_3": 119.3,
@@ -622,6 +623,7 @@
   "test_workflow_safety": 0.1,
   "test_workflow_shell_syntax": 0.9,
   "test_workflows_principales_ligeros": 0.3,
-  "test_workflows_regresion_manual": 0.0
+  "test_workflows_regresion_manual": 0.0,
+  "test_t704_p26_python_fijo": 1
  }
 }
