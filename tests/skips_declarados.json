@@ -1,4 +1,8 @@
 {
+ "_t696_fragmentos.py": {
+  "motivo": "ya estamos dentro de la copia en estado final",
+  "n": 1
+ },
  "test_almacen_fuentes_local.py": {
   "motivo": "requiere almacén explícito",
   "n": 1
