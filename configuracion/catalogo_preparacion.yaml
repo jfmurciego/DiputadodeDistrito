@@ -2396,6 +2396,7 @@ territories:
         source_commit: 28ce189e096cc569d7cf22e0b7cb0179813b5927
       evidence:
         territorial_product: territorios/nac46/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac46/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac47
   name: Congreso Valladolid
