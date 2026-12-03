@@ -7,6 +7,8 @@
 - `herramientas/espejo_ine_ogc.py` 1.3.1: `tabla_markdown(filas, fecha)` escribe «Foto del estado a <fecha>: ningún test la compara con el catálogo vivo»; `cobertura --escribir` pone la fecha de hoy. Tabla regenerada (`2023: 12, 2024: 3, 2025: 56`).
 - Copias en `legacy/` de ambos ficheros; peso y catálogo vivo de tests al día.
 
+**Reproducción (revisión del Coordinador).** `test_reproduce_dafcd190_…` parte de un catálogo sintético con el reparto anterior (14/3/54), pasa nac28 y nac29 a 2025 (12/3/56): la cifra fija antigua falla y los invariantes pasan, sin leer el estado vivo. `test_control_negativo_…`: un territorio que cambia de edición hace fallar la cuenta esperada. Peso de `test_t683_espejo_ogc` sin cambio apreciable (la duración la dominan los guiones del Mac).
+
 **Barrido de tests/ (mismo patrón).**
 
 | Fichero | Hallazgo | Acción |

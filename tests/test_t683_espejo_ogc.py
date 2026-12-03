@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.3
-# CAMBIOS: 1.1.3 (T-722): `Ediciones` ya no fija cuentas por edición ni compara la tabla .md con el catálogo vivo (cada cierre de lote las rompía): solo invariantes vivos (71 territorios, sin hueco, ediciones usadas declaradas, suma 71) y el recuento y la tabla sobre un catálogo sintético. 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.2_20261203.py
+# VERSIÓN: 1.1.4
+# CAMBIOS: 1.1.4 (T-722, revisión): reproducción sintética de dafcd190 (nac28 y nac29 pasan a 2025: la cifra fija antigua falla y los invariantes pasan) y control negativo. 1.1.3 (T-722): `Ediciones` ya no fija cuentas por edición ni compara la tabla .md con el catálogo vivo (cada cierre de lote las rompía): solo invariantes vivos (71 territorios, sin hueco, ediciones usadas declaradas, suma 71) y el recuento y la tabla sobre un catálogo sintético. 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.3_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -833,6 +833,56 @@ class Ediciones(unittest.TestCase):
         self.assertEqual(len(sint), 71)
         self.assertEqual({f["edicion"] for f in sint}, {2024})
         self.assertTrue(all(f["declarada"] for f in sint))
+
+    def _catalogo_por_territorio(self, anios):
+        """Catálogo de prueba: `anios` = {id canónico: edición}; no lee el estado vivo para decidir ediciones."""
+        from ddd_core import territorio_ids as ti
+        td = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(td, ignore_errors=True))
+        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
+        for tid, ficha in cat["territorios"].items():
+            ficha["fuente_territorial"]["section_year"] = anios[ti.resolver_id(tid)]
+        (td / "c.json").write_text(json.dumps(cat), encoding="utf-8")
+        return td / "c.json"
+
+    @staticmethod
+    def _antes_de_dafcd190():
+        # reparto literal anterior al cierre del lote 3b: 14 en 2023, 3 en 2024, 54 en 2025
+        a = {f"nac{n:02d}": 2025 for n in range(1, 53)}
+        a.update({f"aut{n:02d}": 2025 for n in range(1, 20)})
+        a.update({t: 2023 for t in ("aut03", "aut04", "aut05", "aut06", "aut08", "aut10", "aut13", "aut14", "aut15", "aut17", "aut18", "aut19", "nac28", "nac29")})
+        a.update({t: 2024 for t in ("aut09", "aut12", "aut16")})
+        return a
+
+    @staticmethod
+    def _cuentas(filas):
+        c = {}
+        for f in filas:
+            c[f["edicion"]] = c.get(f["edicion"], 0) + 1
+        return c
+
+    def test_reproduce_dafcd190_con_nac28_y_nac29_en_2025_sin_leer_el_estado_vivo(self):
+        antes = self._antes_de_dafcd190()
+        c_antes = self._cuentas(esp.cobertura(catalogo=self._catalogo_por_territorio(antes)))
+        self.assertEqual(c_antes, {2023: 14, 2024: 3, 2025: 54})  # el test viejo pasaba con este reparto
+        despues = dict(antes, nac28=2025, nac29=2025)
+        filas = esp.cobertura(catalogo=self._catalogo_por_territorio(despues))
+        c = self._cuentas(filas)
+        self.assertEqual(c, {2023: 12, 2024: 3, 2025: 56})
+        # el test viejo (cifra fija) falla con el cierre...
+        with self.assertRaises(AssertionError):
+            self.assertEqual(c, {2023: 14, 2024: 3, 2025: 54})
+        # ...y los invariantes nuevos pasan
+        self.assertEqual((len(filas), sum(c.values())), (71, 71))
+        self.assertTrue(all(f["declarada"] for f in filas))
+
+    def test_control_negativo_un_territorio_que_cambia_de_edicion_se_nota_en_la_cuenta(self):
+        antes = self._antes_de_dafcd190()
+        esperado = self._cuentas(esp.cobertura(catalogo=self._catalogo_por_territorio(antes)))
+        cambiado = self._cuentas(esp.cobertura(catalogo=self._catalogo_por_territorio(dict(antes, nac01=2023))))
+        with self.assertRaises(AssertionError):
+            self.assertEqual(cambiado, esperado)
+        self.assertEqual(sum(cambiado.values()), 71)  # el invariante de suma sigue valiendo
 
     def test_la_tabla_es_una_foto_y_su_generador_es_determinista(self):
         # la tabla .md publicada es una foto con fecha: ningún test la compara con el estado vivo
