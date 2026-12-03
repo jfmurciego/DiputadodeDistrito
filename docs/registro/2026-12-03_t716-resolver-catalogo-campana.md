@@ -15,6 +15,9 @@ capturas del territorio, 26 `P20_VISTA_CAMPANA_VACIA`. Sin lógica nueva: mismas
 paso de la 1.0.12 cae en pendiente y sin preparar (rojo) y el nuevo pasa y llega a la puerta de T-698 (verde); las 52
 provincias en una P00; sin campaña idéntico a la 1.0.12; vista vacía. Peso 70 s en `tiempos_ci.json`.
 
+**Regla 2, pendiente.** `_reutilizable-puerta-validacion` (lee `contract_path` de main): pendiente: T-655, después de las 52
+(Toledo y Las Palmas tienen contrato en main). Decisión del Planificador.
+
 **Riesgos.** En campaña el `validate` del catálogo de main sigue igual (el de la vista no se valida: sus ficheros no están
 completos en la carpeta de la vista). Cambia el YAML de P20, no la huella de implementación. Choca en versión con #1305
 (T-704A) y T-715: se fusiona `origin/main` y se sube la siguiente versión cuando entre alguno.
