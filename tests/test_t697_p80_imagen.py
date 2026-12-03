@@ -159,6 +159,98 @@ class HuellasDeLaLineaBase(unittest.TestCase):
         self.assertEqual(lb_.TERRITORIOS, ("nac06", "nac36"))
 
 
+ESCRITOR = """
+import zipfile, pathlib
+t = {t!r}
+c = pathlib.Path("territorios") / t / ".cache/ddd/preparacion" / f"{{t}}_2026"
+c.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(c / f"{{t}}_2026_{nombre}.geojson.zip", "w") as z:
+    z.writestr("x.geojson", {contenido!r})
+"""
+
+
+def _raiz_falsa(t="nac06", cuerpo4="formacion", cuerpo5="optimizacion"):
+    """Árbol mínimo con los dos módulos como scripts que escriben un zip real pequeño en la caché del territorio."""
+    raiz = Path(tempfile.mkdtemp())
+    (raiz / "modulos").mkdir()
+    (raiz / "modulos/04_generar_semillas.py").write_text(ESCRITOR.format(t=t, nombre="m04_semillas", contenido=cuerpo4), encoding="utf-8")
+    (raiz / "modulos/05_optimizar_distritos.py").write_text(ESCRITOR.format(t=t, nombre="m05_distritos_optimizados", contenido=cuerpo5), encoding="utf-8")
+    (raiz / "territorios" / t / "config").mkdir(parents=True)
+    return raiz
+
+
+class FormarYPreparar(unittest.TestCase):
+    def setUp(self):
+        from unittest import mock
+        p = mock.patch.object(lb_, "carpeta_de", lambda raiz, t: t)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def _resumen(self, out):
+        return lb_.leer_resumen((out / "formacion/resumen.txt").read_text(encoding="utf-8"))
+
+    def test_formar_calcula_la_huella_con_zipfile_sin_unzip_ni_bc(self):
+        import hashlib
+        out = Path(tempfile.mkdtemp())
+        self.assertEqual(lb_.formar(out, raiz=_raiz_falsa(), territorios=("nac06",)), 0)
+        r = self._resumen(out)["nac06"]
+        self.assertEqual((r["r4"], r["r5"]), ("0", "0"))
+        self.assertEqual(r["formacion"], hashlib.sha256(b"formacion").hexdigest()[:16])
+        self.assertEqual(r["optimizacion"], hashlib.sha256(b"optimizacion").hexdigest()[:16])
+
+    def test_geojson_vacio_da_p80_huella_vacia(self):
+        out = Path(tempfile.mkdtemp())
+        lb_.formar(out, raiz=_raiz_falsa(cuerpo4="", cuerpo5=""), territorios=("nac06",))
+        r = self._resumen(out)
+        self.assertEqual(r["nac06"]["formacion"], "e3b0c44298fc1c14")
+        errores = lb_.comparar(r, {"nac06": H311["nac06"]}, territorios=("nac06",))
+        self.assertEqual(len(errores), 2)
+        self.assertTrue(all(x.startswith("P80_HUELLA_VACIA") for x in errores))
+
+    def test_modulo_que_falla_no_deja_huella(self):
+        raiz = _raiz_falsa()
+        (raiz / "modulos/04_generar_semillas.py").write_text("import sys; sys.exit(3)\n", encoding="utf-8")
+        out = Path(tempfile.mkdtemp())
+        lb_.formar(out, raiz=raiz, territorios=("nac06",))
+        r = self._resumen(out)
+        self.assertEqual((r["nac06"]["r4"], r["nac06"]["r5"], r["nac06"]["formacion"]), ("3", "NA", ""))
+        self.assertTrue(any("P80_LINEA_BASE_NO_CALCULADA" in x for x in lb_.comparar(r, H311, territorios=("nac06",))))
+
+    def test_herramienta_ausente_para_con_su_codigo(self):
+        raiz = _raiz_falsa()
+        (raiz / "modulos/05_optimizar_distritos.py").unlink()
+        self.assertEqual(lb_.formar(Path(tempfile.mkdtemp()), raiz=raiz, territorios=("nac06",)), lb_.SALIDA_HERRAMIENTA)
+
+    def test_huella_zip_de_un_zip_real_y_ausente(self):
+        import hashlib
+        import zipfile
+        d = Path(tempfile.mkdtemp())
+        with zipfile.ZipFile(d / "a.zip", "w") as z:
+            z.writestr("a", b"uno")
+            z.writestr("b", b"dos")
+        self.assertEqual(lb_.huella_zip(d / "a.zip"), hashlib.sha256(b"unodos").hexdigest()[:16])
+        self.assertEqual(lb_.huella_zip(d / "no.zip"), "")
+
+    def test_preparar_usa_el_contrato_2026_y_falla_si_una_entrada_no_esta_ok(self):
+        import types
+        nac_dir = Path(tempfile.mkdtemp())
+        (nac_dir / "NACIONALES.json").write_text(json.dumps({"ficheros": {"seccionado_2025.zip": {"sha256": "s"}}}), encoding="utf-8")
+        vistos = []
+
+        def fabrica(estados):
+            def entradas_uno(t, out, nac):
+                vistos.append((t, nac, str(b.contrato(t))))
+                return {"estado": estados[t], "tiempos": {}}
+            b = types.SimpleNamespace(ROOT=Path("/r"), NACIONAL=nac_dir, carpeta_de=lambda raiz, t: t, contrato=None,
+                                      nacionales=lambda a: None, entradas_uno=entradas_uno)
+            return b
+        self.assertEqual(lb_.preparar(Path("o"), b=fabrica({"nac06": "OK", "nac36": "OK"})), 0)
+        self.assertEqual([v[0] for v in vistos], ["nac06", "nac36"])
+        self.assertTrue(all(v[2].endswith(f"{v[0]}_2026.yaml") for v in vistos))
+        self.assertEqual(vistos[0][1], {"seccionado_2025.zip": {"sha256": "s"}})
+        self.assertEqual(lb_.preparar(Path("o"), b=fabrica({"nac06": "OK", "nac36": "FALLO_X"})), 1)
+
+
 class WorkflowP80(unittest.TestCase):
     def pasos(self, job):
         return P80["jobs"][job]["steps"]
