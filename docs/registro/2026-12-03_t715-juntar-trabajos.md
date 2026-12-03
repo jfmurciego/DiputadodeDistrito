@@ -15,6 +15,14 @@
 - Pruebas: `tests/test_t715_cabecera_p20.py` (equivalencia exacta con la 1.0.12 congelada y controles negativos; rutas
   «generar», botón, «acreditar» y ninguna; fallo provocado en un paso interno con su código y el de «Motivo del fallo»);
   `tests/_t715.deshacer` encadenado en `tests/_t379_3b` para las equivalencias anteriores; tests que leen P20.
+  Ensayo en CI (`tests/test_t715_ensayo_cabecera.py`): el trabajo combinado corre entero paso a paso (`tests/_t715.ejecutar_trabajo`)
+  en las dos llamadas de la cadena con su `with:` real, para tres territorios de la misma P00 en los tres estados de T-698
+  (habilitado, pendiente, sin preparar), con P11 y P24 reales entre medias; el mismo recorrido con los cuatro trabajos de la
+  1.0.12 da los mismos pasos, resultados, errores, salidas y artefactos. Sustituidos en las dos versiones: instalar/verificar
+  el entorno geoespacial, bajar el ZIP del paquete por REST y la admisión de contrato de producción.
+- Hallazgo (sin cambiar, igual en la 1.0.12): en la ruta «generar» el paso «Resolver territorio, edición y recorrido
+  necesario» lee el catálogo de main y no el de la campaña; un territorio no habilitado en main y sin producto previo
+  (pendiente o sin preparar) se para ahí. El ensayo lo fija.
 - Riesgos: cambia la cadena; no se fusiona hasta después de las 52 (`no-automerge`). Un consumidor externo de los nombres de
   los trabajos viejos dejaría de encontrarlos (`metricas_proceso.JOBS_PLANIFICAR` sigue casando por «P20 Preparar contrato»).
   Las opciones B (P11/P12) y C (p00-cadena) esperan a #1309 y #1305. La D (que `p20` reanude desde el M03 de `acreditar`)

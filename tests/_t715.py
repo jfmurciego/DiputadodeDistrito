@@ -192,3 +192,223 @@ def deshacer(nombre, doc):
 def paso(doc, id_):
     """Un paso del trabajo combinado `resolve` por su `id` (p. ej. `entrada`, antes el único paso del job `entrada`)."""
     return next(s for s in doc["jobs"]["resolve"]["steps"] if s.get("id") == id_)
+
+
+# ── Ejecutor de un trabajo de GitHub Actions para los ensayos (T-715, condición del Planificador) ─────────────────────
+# Corre los pasos de un job en orden, como el runner: `if` con `success()` implícito, `${{ … }}` sustituidas en `run`,
+# `env` y `with`, salidas por $GITHUB_OUTPUT y `steps.<id>.outcome`. Solo las formas de expresión que usa P20; cualquier
+# otra es un error (no se inventa un valor).
+_TOKEN = re.compile(r"\s*(?:(?P<str>'(?:[^']|'')*')|(?P<num>\d+)|(?P<op>==|!=|&&|\|\||!|\(|\)|,)|(?P<id>[A-Za-z_][\w-]*(?:\.[\w-]+)*))")
+
+
+def _tokens(expr):
+    pos, out = 0, []
+    expr = expr.strip()
+    while pos < len(expr):
+        m = _TOKEN.match(expr, pos)
+        if not m or m.end() == pos:
+            raise ValueError(f"expresión no admitida: {expr!r} en {pos}")
+        pos = m.end()
+        out.append((m.lastgroup, m.group(m.lastgroup)))
+    return out
+
+
+def _verdad(v):
+    return v not in ("", None, False, 0)
+
+
+class _Expr:
+    def __init__(self, expr, ctx):
+        self.t, self.i, self.ctx = _tokens(expr), 0, ctx
+
+    def _ver(self):
+        return self.t[self.i] if self.i < len(self.t) else (None, None)
+
+    def _tomar(self, valor=None):
+        k, v = self._ver()
+        if valor is not None and v != valor:
+            raise ValueError(f"se esperaba {valor!r} y llega {v!r}")
+        self.i += 1
+        return k, v
+
+    def valor(self):
+        v = self._o()
+        if self.i != len(self.t):
+            raise ValueError(f"sobra {self.t[self.i:]}")
+        return v
+
+    def _o(self):
+        v = self._y()
+        while self._ver()[1] == "||":
+            self._tomar()
+            d = self._y()
+            v = v if _verdad(v) else d
+        return v
+
+    def _y(self):
+        v = self._cmp()
+        while self._ver()[1] == "&&":
+            self._tomar()
+            d = self._cmp()
+            v = d if _verdad(v) else v
+        return v
+
+    def _cmp(self):
+        v = self._un()
+        while self._ver()[1] in ("==", "!="):
+            op = self._tomar()[1]
+            d = self._un()
+            a, b = (str(x).lower() if isinstance(x, (str, bool)) else x for x in (v, d))
+            v = (a == b) if op == "==" else (a != b)
+        return v
+
+    def _un(self):
+        if self._ver()[1] == "!":
+            self._tomar()
+            return not _verdad(self._un())
+        if self._ver()[1] == "(":
+            self._tomar()
+            v = self._o()
+            self._tomar(")")
+            return v
+        k, v = self._tomar()
+        if k == "str":
+            return v[1:-1].replace("''", "'")
+        if k == "num":
+            return int(v)
+        if self._ver()[1] == "(":
+            self._tomar()
+            args = []
+            while self._ver()[1] != ")":
+                args.append(self._o())
+                if self._ver()[1] == ",":
+                    self._tomar()
+            self._tomar(")")
+            return self.ctx.funcion(v, args)
+        return self.ctx.leer(v)
+
+
+class Contexto:
+    """inputs, github, secrets/vars (vacíos), steps (salidas y outcome) y el estado del job para las funciones de estado."""
+
+    def __init__(self, inputs, github, otros=None):
+        self.inputs, self.github, self.steps, self.fallo = dict(inputs), dict(github), {}, False
+        self.otros = dict(otros or {})  # p. ej. `needs.plan.outputs.ns` al evaluar el `with:` de la cadena
+
+    def leer(self, ruta):
+        partes = ruta.split(".")
+        if ruta in self.otros:
+            return self.otros[ruta]
+        if len(partes) == 4 and partes[0] == "needs" and partes[2] == "outputs" and f"needs.{partes[1]}.result" in self.otros:
+            return ""  # salida no escrita (o job saltado): GitHub da cadena vacía
+        if ruta == "steps":
+            return self.steps
+        if partes[0] == "inputs" and len(partes) == 2:
+            return self.inputs.get(partes[1], "")
+        if partes[0] == "github" and len(partes) == 2:
+            if partes[1] not in self.github:
+                raise ValueError(f"github.{partes[1]} sin valor en el ensayo")
+            return self.github[partes[1]]
+        if partes[0] in ("secrets", "vars") and len(partes) == 2:
+            return ""
+        if partes[0] == "steps" and len(partes) >= 3:
+            s = self.steps.get(partes[1]) or {}
+            if partes[2] == "outcome":
+                return s.get("outcome", "")
+            if partes[2] == "outputs" and len(partes) == 4:
+                return (s.get("outputs") or {}).get(partes[3], "")
+        raise ValueError(f"referencia no admitida: {ruta}")
+
+    def funcion(self, nombre, args):
+        if nombre == "format":
+            plantilla = args[0]
+            for n, a in enumerate(args[1:]):
+                plantilla = plantilla.replace("{%d}" % n, "" if a is None else str(a))
+            return plantilla
+        if nombre == "always":
+            return True
+        if nombre == "success":
+            return not self.fallo
+        if nombre == "failure":
+            return self.fallo
+        if nombre == "cancelled":
+            return False
+        if nombre == "toJSON" and len(args) == 1:
+            return json.dumps(args[0])
+        raise ValueError(f"función no admitida: {nombre}")
+
+    def evaluar(self, expr):
+        return _Expr(expr, self).valor()
+
+    def sustituir(self, texto):
+        def uno(m):
+            v = self.evaluar(m.group(1))
+            return json.dumps(v) if isinstance(v, (dict, list)) else ("true" if v is True else "false" if v is False else str(v))
+        return re.sub(r"\$\{\{\s*(.*?)\s*\}\}", uno, str(texto))
+
+    def condicion(self, si):
+        if si is None:
+            return not self.fallo
+        e = re.fullmatch(r"\s*\$\{\{\s*(.*?)\s*\}\}\s*", str(si))
+        e = e.group(1) if e else str(si)
+        v = _verdad(self.evaluar(e))
+        return v if re.search(r"\b(always|failure|success|cancelled)\(\)", e) else (v and not self.fallo)
+
+
+def clave_de_paso(paso_):
+    """Nombre estable de un paso en las dos versiones: su `name`, o la acción y su `with.name`, o la primera línea del `run`."""
+    if paso_.get("name"):
+        return paso_["name"]
+    if "uses" in paso_:  # la plantilla del nombre, con las salidas de `entrada` iguales en las dos versiones
+        nombre = str((paso_.get("with") or {}).get("name", ""))
+        nombre = nombre.replace("needs.entrada.outputs.", "entrada.").replace("steps.entrada.outputs.", "entrada.")
+        return paso_["uses"].split("@", 1)[0] + ":" + nombre
+    return str(paso_.get("run", "")).strip().splitlines()[0]
+
+
+def ejecutar_trabajo(job, ctx, co, entorno, acciones, sustitutos=None, salida_dir=None):
+    """Corre los pasos de `job` en `co` como el runner: `env` de job y de paso, `if` con `success()` implícito, `${{ … }}`
+    sustituidas en `run`, `env` y `with`, salidas por $GITHUB_OUTPUT y `steps.<id>.outcome`. `acciones[uses-sin-versión]
+    (paso, with_sustituido)` hace los `uses:`; `sustitutos[clave_de_paso]` sustituye un paso que necesita la red o un
+    servicio externo y devuelve sus salidas. Devuelve [(id, clave, outcome, stdout+stderr)]."""
+    import subprocess
+    from pathlib import Path
+    salida_dir = Path(salida_dir or co)
+    sustitutos = sustitutos or {}
+    env_job = {k: ctx.sustituir(v) for k, v in (job.get("env") or {}).items()}
+    registro = []
+    for n, paso_ in enumerate(job["steps"]):
+        id_, clave = paso_.get("id") or f"__{n}", clave_de_paso(paso_)
+        if not ctx.condicion(paso_.get("if")):
+            ctx.steps[id_] = {"outcome": "skipped", "conclusion": "skipped", "outputs": {}}
+            registro.append((id_, clave, "skipped", ""))
+            continue
+        texto, ok, salidas = "", True, {}
+        try:
+            if clave in sustitutos:
+                salidas = sustitutos[clave](ctx) or {}
+            elif "uses" in paso_:
+                accion = paso_["uses"].split("@", 1)[0]
+                con = {k: ctx.sustituir(v) for k, v in (paso_.get("with") or {}).items()}
+                acciones[accion](paso_, con)
+            else:
+                out = salida_dir / f".gh-output-{id_}"
+                out.write_text("", encoding="utf-8")
+                env = dict(entorno, **env_job, GITHUB_OUTPUT=str(out))
+                env.update({k: ctx.sustituir(v) for k, v in (paso_.get("env") or {}).items()})
+                shell = ["bash", "-eo", "pipefail", "-c"] if paso_.get("shell") == "bash" else ["bash", "-e", "-c"]
+                r = subprocess.run(shell + [ctx.sustituir(paso_["run"])], cwd=co, env=env, capture_output=True, text=True)
+                texto, ok = r.stdout + r.stderr, r.returncode == 0
+                salidas = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines() if "=" in l)
+        except Exception as exc:  # noqa: BLE001 (un `uses` que falla es un paso fallido, como en el runner)
+            texto, ok = f"{type(exc).__name__}: {exc}", False
+        estado = "success" if ok else "failure"
+        ctx.steps[id_] = {"outcome": estado, "conclusion": estado, "outputs": salidas}
+        ctx.fallo = ctx.fallo or not ok
+        registro.append((id_, clave, estado, texto))
+    return registro
+
+
+def salidas_de_trabajo(job, ctx):
+    """Las `outputs:` del job, evaluadas tras correrlo (lo que verían los `needs.<job>.outputs.*`)."""
+    return {k: ctx.sustituir(v) for k, v in (job.get("outputs") or {}).items()}
