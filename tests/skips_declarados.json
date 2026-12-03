@@ -295,6 +295,10 @@
   "motivo": "ya estamos dentro de la copia en estado final",
   "n": 1
  },
+ "test_t698_habilitacion_campana.py": {
+  "motivo": "git, bash y jq necesarios",
+  "n": 5
+ },
  "test_t83a_historico_m07.py": {
   "motivo": "faltan geopandas/shapely",
   "n": 1
