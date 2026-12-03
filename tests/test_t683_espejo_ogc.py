@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.2
-# CAMBIOS: 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.1_20261203.py
+# VERSIÓN: 1.1.3
+# CAMBIOS: 1.1.3 (T-711b): `IndexarEdicion` parte de una copia del índice con las ediciones 2023 y 2024 PENDIENTES (huellas `null`), no del índice vivo: ahora que 2023 y 2024 están indexadas con sus huellas reales, el índice vivo ya no sirve de base para probar que `indexar` rellena una edición pendiente. 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.2_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -912,7 +912,13 @@ class IndexarEdicion(unittest.TestCase):
         self.td = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(self.td, ignore_errors=True))
         self.ind = self.td / "indice.json"
-        self.ind.write_text(esp.INDICE.read_text(encoding="utf-8"), encoding="utf-8")
+        base = json.loads(esp.INDICE.read_text(encoding="utf-8"))
+        for e in base["ediciones_adicionales"]:  # 2023 y 2024 pendientes de indexar, como antes de que el propietario las subiera
+            e.pop("descargado_en", None)
+            for pz in e["piezas"]:
+                pz.update({"sha256": None, "sha256_normalizado": None, "bytes": None})
+                pz.pop("comparacion_excluye", None)
+        self.ind.write_text(json.dumps(base, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         self.antes = json.loads(self.ind.read_text(encoding="utf-8"))
 
     def test_indexar_rellena_solo_la_edicion_del_manifiesto(self):
