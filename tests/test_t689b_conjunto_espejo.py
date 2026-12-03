@@ -14,8 +14,10 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import io
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from herramientas import adquirir_fuentes_oficiales as aq
@@ -156,6 +158,62 @@ class AdquisicionRealConEspejo(unittest.TestCase):
         self.assertNotEqual(decision["decision"], "READY")
         self.assertIn("OGC_PROVINCIA_SIN_ESPEJO", motivos)
         self.assertIn("Secciones_2024", motivos)
+
+
+class HerramientasManuales(unittest.TestCase):
+    """Las dos rutas «pendientes» de la tabla: recuperar_composicion_ine (OGC) y reagregacion_autonomicas (ZIP de seccionado)."""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = Path(self.td.name)
+        self._indice = aq.INDICE_ESPEJO
+
+    def tearDown(self):
+        aq.INDICE_ESPEJO = self._indice
+        self.td.cleanup()
+
+    def _con_indice(self, datos, cpro="06", normalizado=None):
+        doc = esp.generar_indice(2025)
+        for pieza in doc["piezas"]:
+            if pieza["cpro"] == cpro:
+                pieza["sha256"] = hashlib.sha256(datos).hexdigest()
+                pieza["sha256_normalizado"] = normalizado or _canonico_independiente(datos)
+        (self.root / "i.json").write_text(json.dumps(doc), encoding="utf-8")
+        aq.INDICE_ESPEJO = self.root / "i.json"
+
+    def test_recuperar_acepta_la_respuesta_con_huella_y_rechaza_la_alterada_o_sin_espejo(self):
+        import herramientas.recuperar_composicion_ine as rec
+        datos = json.dumps({"type": "FeatureCollection", "timeStamp": "T", "features": [_f(1)]}).encode()
+        self._con_indice(datos)
+        with mock.patch.object(rec.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(datos)):
+            self.assertEqual(rec.bajar_secciones("06", 2025, None), datos)
+            alterada = datos.replace(b"2600100001", b"2600100777")
+            with mock.patch.object(rec.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(alterada)):
+                with self.assertRaisesRegex(ValueError, "OGC_CONJUNTO_HUELLA_DISTINTA"):
+                    rec.bajar_secciones("06", 2025, None)
+            with self.assertRaisesRegex(ValueError, "OGC_PROVINCIA_SIN_ESPEJO"):
+                rec.bajar_secciones("06", 2023, None)  # el índice no tiene la edición 2023
+
+    def test_recuperar_tampoco_acepta_una_cache_alterada(self):
+        import herramientas.recuperar_composicion_ine as rec
+        datos = json.dumps({"type": "FeatureCollection", "features": [_f(1)]}).encode()
+        self._con_indice(datos)
+        (self.root / "secciones_2025_06.geojson").write_bytes(datos.replace(b"2600100001", b"2600100777"))
+        with self.assertRaisesRegex(ValueError, "OGC_CONJUNTO_HUELLA_DISTINTA"):
+            rec.bajar_secciones("06", 2025, self.root)
+
+    def test_reagregacion_exige_el_sha256_medido_del_seccionado(self):
+        import herramientas.reagregacion_autonomicas as rea
+        z = self.root / "seccionado_2023.zip"
+        z.write_bytes(b"zip de prueba")
+        bueno = hashlib.sha256(b"zip de prueba").hexdigest()  # fuente independiente: sha256 del literal
+        rea.verificar_seccionado_ine(2023, z, {"seccionado_2023.zip": {"sha256": bueno}})
+        with self.assertRaisesRegex(SystemExit, "SECCIONADO_HUELLA_DISTINTA"):
+            rea.verificar_seccionado_ine(2023, z, {"seccionado_2023.zip": {"sha256": "0" * 64}})
+        with self.assertRaisesRegex(SystemExit, "SECCIONADO_SIN_HUELLA"):
+            rea.verificar_seccionado_ine(2023, z, {"seccionado_2023.zip": {"sha256": None}})
+        with self.assertRaisesRegex(SystemExit, "SECCIONADO_SIN_HUELLA"):
+            rea.verificar_seccionado_ine(2023, z, {})
 
 
 if __name__ == "__main__":
