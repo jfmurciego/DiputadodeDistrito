@@ -102,6 +102,12 @@ class Shell(unittest.TestCase):
                     self.assertIn("rc=0", r.stdout, r.stdout + r.stderr)
                     self.assertNotIn("illegal byte count", r.stderr)
 
+    def test_dos_ficheros_identicos_dan_0(self):
+        for sh in self.shells:
+            with self.subTest(shell=sh):
+                r = self.ejecutar(MAC_683, ["solo_cambia_timestamp"], "solo_cambia_timestamp '%s' '%s'; echo rc=$?" % (self.a, self.a), sh)
+                self.assertIn("rc=0", r.stdout, r.stdout + r.stderr)
+
     def test_cualquier_otra_diferencia_sigue_siendo_no_determinista(self):
         casos = {"una feature distinta": ogc("2026-12-03T10:00:07.123Z", cambio_feature=100),
                  "numberMatched distinto": ogc("2026-12-03T10:00:07.123Z", matched=295)}
