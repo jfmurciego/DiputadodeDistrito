@@ -307,6 +307,10 @@
   "motivo": "git, bash y jq necesarios",
   "n": 5
  },
+ "test_t703_puentes_2025.py": {
+  "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
+  "n": 1
+ },
  "test_t718b_nac47_puente_tudela.py": {
   "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",
   "n": 4

@@ -13,3 +13,5 @@
 **Riesgos.** El cambio de workflow puede fusionarse más tarde que el de tests si el propietario no lo aprueba antes. No toca la cadena ni invalida huellas.
 
 **Hallazgo.** En el árbol completo `test_t585` ya falla en `main`: `legacy/workflows/` tenía 238 ficheros (límite 225; 221 tras #1289, que lo resolvió). En la imagen solo ve 201 y pasaba. Resuelto al fusionar #1289; el guardián con t585 queda en verde.
+
+**Regla para todo PR.** Todo test nuevo con skip, skipTest o expectedFailure debe declararlo en `tests/skips_declarados.json` (fichero, número y motivo legible) en la misma PR; si no, `test_t707_skips_declarados` falla.
