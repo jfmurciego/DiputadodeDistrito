@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.12
+# VERSIÓN: 1.0.13
+# CAMBIOS 1.0.13: T-686: «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz), sin artefacto de
+#   evidencia explícito, compara la fuente del catálogo con SOURCE_PACKAGE_RUN_ID/ARTIFACT_NAME/ARTIFACT_SHA256
+#   (herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
+#   GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE. Con artefacto explícito, como la 1.0.12.
+# MOTIVO 1.0.13: nac43 (catálogo con evidencia 2023 frente a paquete 2025): la puerta validaba el catálogo contra sí mismo.
+# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
 #   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
@@ -534,6 +540,13 @@ jobs:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
                   evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+              # T-686: sin artefacto explícito la fuente es la del catálogo; se compara con el paquete del run, no consigo misma.
+              from herramientas.puerta_paquete_p20 import motivo_paquete
+              motivo = motivo_paquete(preparation_evidence, run_id=env.get("SOURCE_PACKAGE_RUN_ID", ""),
+                                      artifact_name=env.get("SOURCE_PACKAGE_ARTIFACT_NAME", ""),
+                                      artifact_sha256=env.get("SOURCE_PACKAGE_ARTIFACT_SHA256", ""))
+              if motivo:
+                  raise SystemExit("GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE: " + motivo)
           contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,
