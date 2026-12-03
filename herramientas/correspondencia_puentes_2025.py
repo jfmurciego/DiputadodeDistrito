@@ -66,12 +66,25 @@ def sha256_fichero(ruta: Path) -> str:
     return hashlib.sha256(ruta.read_bytes()).hexdigest()
 
 
+EDICION = 2025
+
+
+def piezas_de_edicion(man: dict, edicion: int = EDICION) -> tuple[str, list[dict]]:
+    """(release, piezas) de una edición del manifiesto del espejo (T-683c: la 2025 va arriba, las demás en `ediciones_adicionales`)."""
+    if int(man.get("edicion", 0)) == edicion:
+        return man["release_tag"], man["piezas"]
+    for e in man.get("ediciones_adicionales") or []:
+        if int(e["edicion"]) == edicion:
+            return e["release_tag"], e["piezas"]
+    raise KeyError(f"el manifiesto no tiene la edición {edicion}")
+
+
 def cargar_edicion(espejo_dir: Path, manifiesto: Path = MANIFIESTO_ESPEJO) -> tuple[dict[str, str], list[dict]]:
     """{CUSEC: CUMUN} de la edición del espejo, con cada pieza verificada contra su sha256; y las piezas usadas."""
     man = json.loads(manifiesto.read_text(encoding="utf-8"))
     secciones: dict[str, str] = {}
     piezas = []
-    for pieza in man["piezas"]:
+    for pieza in piezas_de_edicion(man)[1]:
         if pieza["cpro"] == "padron":
             continue
         ruta = espejo_dir / pieza["asset"]
@@ -274,8 +287,9 @@ def informe_md(filas: list[dict], fuentes: dict, n_contratos: int) -> str:
            "administrativa con código ausente (contrato apartado).", "",
            "Fuentes (cada una con su sha256):", "",
            f"- Espejo INE OGC, edición {fuentes['espejo']['edicion']}, release `{fuentes['espejo']['release']}`; "
-           f"manifiesto `orchestracion/espejo_ine_ogc_secciones.json` sha256 `{fuentes['espejo']['manifiesto_sha256']}` "
-           f"({fuentes['espejo']['n_piezas']} piezas verificadas una a una, {fuentes['espejo']['n_secciones']} secciones).",
+           f"{fuentes['espejo']['n_piezas']} piezas, cada una verificada con su sha256 del manifiesto "
+           f"`orchestracion/espejo_ine_ogc_secciones.json` (sha256 del manifiesto al generar: `{fuentes['espejo']['manifiesto_sha256_al_generar']}`; "
+           f"los sha256 de las piezas están en TABLA.json), {fuentes['espejo']['n_secciones']} secciones.",
            f"- Tabla de equivalencia INE 2023→2026: `{fuentes['tabla']['csv']}` sha256 `{fuentes['tabla']['sha256']}`; "
            f"umbral de peso de área {fuentes['tabla']['umbral']} (declarado en su JSON).", "",
            "| territorio | puente (u – v) | tipo | estado | extremos 2025 | acción | clase T-667 | naturaleza |",
@@ -315,8 +329,12 @@ def main(argv: list[str] | None = None) -> int:
                         f["solape_geometrico"] = {"seccion_antigua": antiguo, "destino": destino,
                                                   **parte_coincide(a.espejo_dir, destino, ev)}
     man = json.loads(MANIFIESTO_ESPEJO.read_text(encoding="utf-8"))
-    fuentes = {"espejo": {"edicion": man["edicion"], "release": man["release_tag"], "n_piezas": len(piezas),
-                          "n_secciones": len(secciones), "manifiesto_sha256": sha256_fichero(MANIFIESTO_ESPEJO)},
+    release, _ = piezas_de_edicion(man)
+    # `piezas` (sha256 de cada respuesta del INE, inmutables) es lo que fija la edición; `manifiesto_sha256` solo
+    # deja constancia del manifiesto con el que se generó la tabla (T-683c lo reescribe al añadir ediciones).
+    fuentes = {"espejo": {"edicion": EDICION, "release": release, "n_piezas": len(piezas),
+                          "n_secciones": len(secciones), "piezas": {p["cpro"]: p["sha256"] for p in piezas},
+                          "manifiesto_sha256_al_generar": sha256_fichero(MANIFIESTO_ESPEJO)},
                "tabla": {"csv": TABLA_CSV.relative_to(ROOT).as_posix(), "sha256": meta["csv"]["sha256"], "umbral": umbral}}
     acred = [f for f in filas if f["tipo"].startswith("administrative_components")]
     puentes = [f for f in filas if f not in acred]

@@ -131,9 +131,14 @@ class ContratosRepositorio(unittest.TestCase):
         self.assertIn("2523403001", (ROOT / "territorios/aut09/config/aut09_2025.yaml").read_text(encoding="utf-8"))
 
     def test_las_fuentes_de_la_tabla_son_las_versionadas(self):
+        # Estable frente a cambios del manifiesto del espejo (T-683c lo reescribe al añadir ediciones): lo que fija la
+        # edición son los sha256 de sus 52 piezas, inmutables, que la tabla congela; el sha256 del manifiesto entero
+        # solo es la constancia de con cuál se generó y no se compara con el fichero vivo.
         f = self.tabla["fuentes"]
-        man = ROOT / "orchestracion/espejo_ine_ogc_secciones.json"
-        self.assertEqual(f["espejo"]["manifiesto_sha256"], hashlib.sha256(man.read_bytes()).hexdigest())
+        release, piezas = cp.piezas_de_edicion(json.loads((ROOT / "orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8")))
+        self.assertEqual(f["espejo"]["release"], release)
+        self.assertEqual(f["espejo"]["piezas"], {p["cpro"]: p["sha256"] for p in piezas if p["cpro"] != "padron"})
+        self.assertEqual(len(f["espejo"]["piezas"]), 52)
         self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / f["tabla"]["csv"]).read_bytes()).hexdigest())
 
     def test_tremp_retirado_con_contacto_y_solape_geometrico_comprobados(self):

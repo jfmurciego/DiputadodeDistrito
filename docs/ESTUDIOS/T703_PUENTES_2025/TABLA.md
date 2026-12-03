@@ -4,7 +4,7 @@
 
 Fuentes (cada una con su sha256):
 
-- Espejo INE OGC, edición 2025, release `fuente-ine-ogc-secciones-2025`; manifiesto `orchestracion/espejo_ine_ogc_secciones.json` sha256 `613b44a48dfaa5ec29f2956b9a7432214a31efb1fc8dd1ccf105094bb5432dd6` (52 piezas verificadas una a una, 36554 secciones).
+- Espejo INE OGC, edición 2025, release `fuente-ine-ogc-secciones-2025`; 52 piezas, cada una verificada con su sha256 del manifiesto `orchestracion/espejo_ine_ogc_secciones.json` (sha256 del manifiesto al generar: `da2a9f3c34bf232ac4a2e721e352ae3e5511bcd421b6507c8148bcb4d56f984e`; los sha256 de las piezas están en TABLA.json), 36554 secciones.
 - Tabla de equivalencia INE 2023→2026: `configuracion/equivalencia_seccionado_ine_2026_a_2023.csv` sha256 `d57d5fcfd80372b4842edc914bd43f89a655c91f996d4bd8bbceb5fd6fbfb35e`; umbral de peso de área 0.95 (declarado en su JSON).
 
 | territorio | puente (u – v) | tipo | estado | extremos 2025 | acción | clase T-667 | naturaleza |
