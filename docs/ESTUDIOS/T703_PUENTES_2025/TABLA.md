@@ -1,6 +1,6 @@
 # T-703 · Puentes de los contratos nac*_2025 frente al seccionado 2025
 
-120 contratos _2025 (nac, aut y congreso350); 48 declaran puentes (76 en total): 74 casan, 2 corregidos, 0 sin correspondencia; además 1 acreditación administrativa con código ausente (contrato apartado).
+120 contratos _2025 (nac, aut y congreso350); 48 declaran puentes (77 en total): 75 casan, 2 corregidos, 0 sin correspondencia; además 1 acreditación administrativa con código ausente (contrato apartado).
 
 Fuentes (cada una con su sha256):
 
@@ -60,6 +60,7 @@ Fuentes (cada una con su sha256):
 | nac39 Congreso Cantabria | 3910101001 – 3903001001 | administrative_exclave | casa | 3910101001 – 3903001001 | ninguna | P30 · b | hecho geográfico |
 | nac46 Congreso Valencia | 4620101001 – 4604101001 | administrative_enclave | casa | 4620101001 – 4604101001 | ninguna | P30 · b | hecho geográfico |
 | nac47 Congreso Valladolid | 4713401001 – 4718301001 | administrative_exclave | casa | 4713401001 – 4718301001 | ninguna | P30 · b | hecho geográfico |
+| nac47 Congreso Valladolid | 4717501004 – 4717501003 | municipal_exclave | casa | 4717501004 – 4717501003 | ninguna | P30 · b | hecho geográfico |
 | nac48 Congreso Vizcaya | 4807401002 – 4807501001 | administrative_exclave | casa | 4807401002 – 4807501001 | ninguna | P30 · b | hecho geográfico |
 | congreso350_alicante Congreso 350 Alicante | 0309907006 – 0309907004 | municipal_discontinuity | casa | 0309907006 – 0309907004 | ninguna | P30 · b | hecho geográfico |
 | congreso350_badajoz Congreso 350 Badajoz | 0604405005 – 0604405003 | same_municipality_exclave | casa | 0604405005 – 0604405003 | ninguna | P30 · b | hecho geográfico |
