@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.857
+Versión: 1.0.858
 Fecha: 2026-12-03
-Alcance: T-701 — Plan: D-277 a D-285
+Alcance: T-699 — Por qué el MANIFEST de comunidad de Asturias no cuadra con el tope (análisis)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_planificador-plan-d277-d285.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:91779cf9dd6339d93dc073f56b8478ede32794fc
+Cambios/motivo: entrada docs/registro/2026-12-03_t699-asturias-manifest.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:751b423f32d0c1f48014e1bdb9910160c09e7719
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:91779cf9dd6339d93dc073f56b8478ede32794fc
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.858 · [2026-12-03 — T-699 — Por qué el MANIFEST de comunidad de Asturias no cuadra con el tope (análisis)](registro/2026-12-03_t699-asturias-manifest.md)
 - 1.0.857 · [2026-12-03 — T-701 — Plan: D-277 a D-285](registro/2026-12-03_planificador-plan-d277-d285.md)
 - 1.0.856 · [2026-12-02 — T-685 — Entorno del motor fijado (numpy, shapely, GEOS)](registro/2026-12-02_t685-entorno-fijo.md)
 - 1.0.855 · [2026-12-02 — T-653 — El diagnóstico automático de una 00 fallida ya no depende de un push sin permiso](registro/2026-12-02_t653-diagnostico-sin-push.md)
