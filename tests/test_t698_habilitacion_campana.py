@@ -42,7 +42,7 @@ from pathlib import Path
 
 import yaml
 
-from herramientas.campana_registro import RegistroError, ruta_en_vista, vista
+from herramientas.campana_registro import CATALOGO, RegistroError, ruta_en_vista, vista
 from herramientas import campana_estado as ce
 from tests import _t698
 from tests.test_pre_m04_evidence_pipeline import SHA_A, SHA_B, SHA_C, SHA_D, contract, write_fixture
@@ -51,7 +51,8 @@ from tests.test_t690_ensayo_campana import CAMPANA, EDICION, RUN, WF, Escenario,
 PUERTA = _t698.PUERTA
 VIEJO = "e" * 64  # paquete de una P10 anterior
 ESTADOS = ("habilitado_anterior", "pendiente", "sin_preparar")
-CATALOGO = "configuracion/catalogo_preparacion.yaml"
+# La ruta del catálogo sale de campana_registro (la misma que captura el registro): este test solo escribe un catálogo
+# sintético en su repositorio temporal y nunca lee el de main, así que test_t696 no tiene que repetirlo (~200 s en CI).
 
 
 def contrato_de(t: str) -> str:
