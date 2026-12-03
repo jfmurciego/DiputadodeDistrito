@@ -10,7 +10,7 @@ D-266, D-268, D-275 y D-276; inventario de parches en `docs/ESTUDIOS/T667_INVENT
 | `modulos/01_preparar_base_territorial.py` | 7.2.0 → 7.3.0 | Una sección de la población sin geometría pasa por `deslinde.entradas.reconciliar_codigos` (`ENTRADA_CODIGO_CAMBIADO`): solo se renombra con una fila 1:1 de la tabla oficial que declare el contrato (`tabla_equivalencias_secciones`); si no, para con el código |
 | `modulos/02_construir_adyacencias.py` | 7.4.0 → 7.5.0 | Llama a `deslinde.entradas.normalizar_huecos` (`ENTRADA_HUECO`, P31) en territorios continentales sin particiones físicas, con la tolerancia única de Deslinde. Hoy `TOLERANCIA_HUECO_M = None`: no añade nada |
 | `herramientas/_resolver_ejecucion_completa_core.py` | 1.0.5 → 1.0.6 | La identidad pre-M04 incluye `deslinde_entradas_git_blob_sha1`; compatibilidad con caducidad para la evidencia de M01 7.2.0 y M02 7.4.0 (opción A del Planificador) |
-| `territorios/nac35/config/nac35_2025.yaml`, `nac35_2026.yaml`, política 1.7.6 | — | Las Palmas 7/1/2 (D-268, D-275); fuera la exención de techo de D-83 y la de suelo de 35-C02 |
+| `territorios/nac35/config/nac35_2025.yaml`, `nac35_2026.yaml`, política 1.7.6 | — | Las Palmas 7/1/2 (D-268, D-275) y techo general del Congreso 1,15 (P08); fuera la exención de techo de D-83 y la de suelo de 35-C02 |
 
 `paquetes/deslinde/src/deslinde/entradas.py` no cambia: su blob está en la huella M04 (`huella_checkpoint_motor`) y
 en la nueva clave de la identidad pre-M04.
@@ -48,9 +48,12 @@ entorno, `PYTHONHASHSEED=0`, entradas con `entradas2026.py` (contrato `_2026`, p
 - **Las 52 provincias: 52 de 52 iguales entre los dos entornos.** Frente a `LINEA_BASE.json` (main `f013a295`; el
   motor y los contratos no cambian en `main` desde entonces), **51 de 52 iguales**. nac26 y nac45 fallan al montar las
   entradas, igual que en la línea base.
-- **La única diferencia es nac35 (Las Palmas)**, por el contrato 7/1/2: formación `476ec2ff296b65f4` y optimización
-  `5b77abe868e2cf8a`, frente a `7c7b91d8…` y `a99c34b4…`. `hard=0`. Gran Canaria queda con 7 distritos (0,968 a
-  1,176), Fuerteventura con 1 (1,102), y Lanzarote y La Graciosa con 2 (0,768 y 0,656, exentos de suelo).
+- **La única diferencia es nac35 (Las Palmas)**, por el contrato: reparto 7/1/2 y techo general 1,15 (P08 retirado,
+  D-268). Formación `439a268d707caef3` y optimización `56163a22699a9ffa`, frente a `7c7b91d8…` y `a99c34b4…`; iguales en
+  los dos entornos, `hard=0`, sin formación global ni escalera. Gran Canaria queda con 7 distritos (0,968 a 1,095),
+  Fuerteventura con 1 (1,102), y Lanzarote y La Graciosa con 2, exentos de suelo (0,953 y 0,471). Con el techo de 1,40
+  la medición intermedia daba `476ec2ff…`/`5b77abe8…` (Gran Canaria hasta 1,176; Lanzarote 0,768 y 0,656).
+  Observación: dentro de 35-G01 la optimización no equilibra los dos distritos exentos de suelo (0,471).
 - **Comunidades montables** (aut01, aut02, aut07 y aut11, con su paso de unidades internas): 4 de 4 iguales entre los
   dos entornos y con `main` en el mismo entorno.
 
