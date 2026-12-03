@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.11.1
+# VERSIÓN: 1.12.0
+# ANTERIOR (1.11.1): legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
+# CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
 # ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
 # CAMBIOS 1.11.1: T-695: la comprobación de M08 vivo (`vivo()`) y la espera de `github-pages-<intento>` piden el artefacto por nombre (`artifacts?name=`) y no las 100 primeras del run; con más de 100 artefactos daban «caducado»/«no visible» falsos. Sin otros cambios.
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
@@ -509,8 +511,19 @@ jobs:
             echo "::warning::$run: la descarga selectiva falló o no trae estado, decisión, manifiesto, auditoría y producto; descarga completa ddd-*"
             modo=completa; estado_usado=completo
             rm -rf "$root"; mkdir -p "$root"
-            gh run download "$run" --pattern 'ddd-*' --dir "$root" || { echo "el run $run no se pudo descargar" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
-            if ! lista_completa; then
+            if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
+              # T-709: run caducado en Actions: el producto archivado en R2 (ddd-minimo-<run>-M08, sha256 verificado) o PARADA P40_PRODUCTO_CADUCADO.
+              rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
+              python herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?
+              cat ".ddd-publication/descargas/$run.r2"
+              if (( respaldo_rc != 0 )); then
+                if (( respaldo_rc == 44 )); then sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$run.r2" | sed -n 1p > ".ddd-publication/descargas/$run.fallo"
+                else echo "el run $run no se pudo descargar" > ".ddd-publication/descargas/$run.fallo"; fi
+                exit 1
+              fi
+              modo=r2; estado_usado=R2
+            fi
+            if [[ "$modo" != r2 ]] && ! lista_completa; then
               # La poda T-278 pudo borrar el ddd-state M08/M06 de Actions: se restaura de R2 (sha256 verificado).
               r2_rc=0
               python herramientas/restaurar_estado_r2.py "$run" "$root" || r2_rc=$?
