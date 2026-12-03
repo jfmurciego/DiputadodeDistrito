@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.849
-Fecha: 2026-12-02
-Alcance: T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final
+Versión: 1.0.850
+Fecha: 2026-12-03
+Alcance: T-691 — Espejo del Censo 2011 (dos piezas) para P76
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t696b-estado-final-catalogo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:60029951f908f4f0a800b0a160cdc716e6863680
+Cambios/motivo: entrada docs/registro/2026-12-02_t691-espejo-censo2011.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:34e8269ff6d7503201383e9bd0e84303d9a7ba35
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:60029951f908f4f0a800b0a160cdc716e6863680
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.850 · [2026-12-02 — T-691 — Espejo del Censo 2011 (dos piezas) para P76](registro/2026-12-02_t691-espejo-censo2011.md)
 - 1.0.849 · [2026-12-02 — T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final](registro/2026-12-02_t696b-estado-final-catalogo.md)
 - 1.0.848 · [2026-12-02 — T-696 — Tests que fijaban el estado vivo de nac22/nac52 (main en rojo tras las P10 de hoy)](registro/2026-12-02_t696-tests-estado-vivo.md)
 - 1.0.847 · [2026-12-02 — T-695 — Workflows: listados de artefactos por nombre (2.ª parte)](registro/2026-12-02_t-695-workflows.md)
