@@ -10,7 +10,9 @@ FUNCIÓN: optimizar población sin cruzar provincias ni romper las unidades muni
 ENTRADAS: grafo M03 y solución M04 v7.3.1 con ddd_unit_id y ddd_closed_urban.
 SALIDAS: asignación optimizada y reporte.
 REGLAS DURAS: provincia única por distrito; movimientos de unidad completa; distritos urbanos cerrados no reciben ni ceden unidades; contigüidad estricta; suelo/techo poblacional.
-OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos fuera de ±12%; después máximo desvío y error cuadrático.
+OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos NO exentos fuera de ±12% (desde 7.4.6 los de una
+partición exenta de suelo con K>1 no cuentan aquí); después máximo desvío y error cuadrático de todos, exentos incluidos (frente a la
+media de su partición).
 ESTADO: candidato R016 — pendiente de ejecución territorial GitHub.
 CAMBIOS: continúa la búsqueda después de la primera solución con fuera_12=0; conserva como ámbito las provincias que eran problemáticas al inicio y registra primera factibilidad frente al óptimo final encontrado.
 MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque el objetivo canónico todavía ordena minimizar máximo desvío y error cuadrático.
@@ -346,6 +348,8 @@ def main():
     baseline_unit_dist = dict(unit_dist)
     start = obj(d_pop)
     initial_candidate_relations = len(unique_candidates())
+    # Ámbito de búsqueda, no objetivo: con is_outside (exentos incluidos, frente a su media local) entran en el ámbito
+    # del recocido las particiones exentas desequilibradas aunque no cuenten en el primer nivel del objetivo.
     initial_outlier_provinces = sorted(
         {d_prov[d] for d, p in d_pop.items() if is_outside(d, p)}
     )
