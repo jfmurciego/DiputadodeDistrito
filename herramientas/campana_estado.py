@@ -3,10 +3,16 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.5.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
-FECHA: 2026-12-02
+FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
+  el ETag: si otro territorio reescribe el objeto entre la consulta y la descarga, el ETag cambia y la lectura falla (P00
+  47056274691, nac26 en «Cerrar P10 y empezar P20», lectura de pasos/nac12/P10/1.json). Ahora espera creciente y acotada
+  (0,5 s, 1, 2, 4 y 4: 5 reintentos) y vuelve a leer la versión vigente; pasado el límite falla cerrada con
+  CAMPANA_R2_LECTURA_CONFLICTO. Las escrituras no cambian. El resto, idéntico.
+ANTERIOR (1.4.0): legacy/herramientas/campana_estado_v1.4.0_20261202.py
 CAMBIOS 1.4.0 (T-638): nueva acción `ci-main`: antes de lanzar, la comprobación previa consulta la batería (`pruebas` de
   «P90 Automático», rama main) y se para si está en rojo (CI_MAIN_ROJO, rc 3) o sigue en curso al agotar el tope de espera
   (CI_MAIN_EN_CURSO, rc 3); en verde sigue. Solo cuenta un run donde la batería se ejecutó (los pushes de robot, que solo
@@ -181,26 +187,37 @@ class AlmacenLocal:
         return sorted(str(p.relative_to(self.raiz)).replace(os.sep, "/") for p in base.rglob("*.json") if p.is_file())
 
 
+RE_PRECONDICION = re.compile(r"\((?:PreconditionFailed|412)\) when calling the (?:GetObject|HeadObject) operation|\bPreconditionFailed\b")
+ESPERAS_LECTURA_S = (0.5, 1.0, 2.0, 4.0, 4.0)  # T-702: espera creciente y acotada entre lecturas; 5 reintentos, ~11,5 s en total
 RE_AUSENTE = re.compile(r"An error occurred \((?:404|NoSuchKey)\) when calling the (?:HeadObject|GetObject) operation")
 
 
 class AlmacenR2:
     """R2 por la CLI de aws (mismo endpoint que fuente_r2.py). Un objeto ausente es None; cualquier otro fallo, error."""
 
-    def __init__(self, bucket: str, cuenta: str, run=subprocess.run):
+    def __init__(self, bucket: str, cuenta: str, run=subprocess.run, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
         self.bucket, self.ep, self.run = bucket, f"https://{cuenta}.r2.cloudflarestorage.com", run
+        self.dormir, self.esperas = dormir, tuple(esperas)
 
     def _aws(self, args: list[str], entrada: bytes | None = None):
         return self.run(["aws", *args, "--endpoint-url", self.ep], input=entrada, capture_output=True)
 
     def leer(self, clave: str) -> bytes | None:
-        p = self._aws(["s3", "cp", f"s3://{self.bucket}/{clave}", "-", "--only-show-errors"])
-        if p.returncode == 0:
-            return p.stdout
-        err = (p.stderr or b"").decode("utf-8", "replace")
-        if RE_AUSENTE.search(err):
-            return None
-        raise EstadoError(f"CAMPANA_R2_LECTURA {clave}: {err.strip()[:300]}")
+        """Lee la versión vigente. El CLI descarga con If-Match sobre el ETag: si otro territorio reescribe el objeto entre la
+        consulta y la descarga, falla con PreconditionFailed (T-702); se vuelve a leer, con espera creciente y acotada."""
+        for i in range(len(self.esperas) + 1):
+            p = self._aws(["s3", "cp", f"s3://{self.bucket}/{clave}", "-", "--only-show-errors"])
+            if p.returncode == 0:
+                return p.stdout
+            err = (p.stderr or b"").decode("utf-8", "replace")
+            if RE_AUSENTE.search(err):
+                return None
+            if not RE_PRECONDICION.search(err):
+                raise EstadoError(f"CAMPANA_R2_LECTURA {clave}: {err.strip()[:300]}")
+            if i < len(self.esperas):
+                self.dormir(self.esperas[i])
+        raise EstadoError(f"CAMPANA_R2_LECTURA_CONFLICTO {clave}: PreconditionFailed en {len(self.esperas) + 1} lecturas "
+                          f"seguidas (el objeto cambió en cada intento): {err.strip()[:200]}")
 
     def escribir(self, clave: str, datos: bytes) -> None:
         p = self._aws(["s3", "cp", "-", f"s3://{self.bucket}/{clave}", "--only-show-errors"], entrada=datos)

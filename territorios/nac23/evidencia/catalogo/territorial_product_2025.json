@@ -4,11 +4,11 @@
   "territory_id": "nac23",
   "territory_name": "Congreso Jaén",
   "edition": "2025",
-  "run_id": 43765782167,
-  "artifact_name": "ddd-state-43765782167-M06",
-  "artifact_sha256": "69ccebcd9b5b930994ffad656cb9984b617a5fd502cdb8ca65d47015df6d95b0",
-  "source_commit": "451db073727f70523fe5888e0f8886be5b23dd66",
+  "run_id": 47056274691,
+  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac23",
+  "artifact_sha256": "6acd50e67be6bc0ab3fd66823193152b25e13db022f24aa428405fa8fc3dc823",
+  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac23/evidencia/generaciones_m06/43765782167.json"
+  "producer_manifest_path": "territorios/nac23/evidencia/generaciones_m06/47056274691.json"
 }
