@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.862
+Versión: 1.0.863
 Fecha: 2026-12-03
-Alcance: T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed
+Alcance: Operador — Ficha de campaña «52 provincias 2025, cierre» (D-52)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t702-lecturas-r2-reintentan.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9c6cbc7691930d8338c2185f6928111d83d7c4ce
+Cambios/motivo: entrada docs/registro/2026-12-03_operador-ficha-52-provincias.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:506aaf2aa9d86c21529960f69a15570ee683cf60
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9c6cbc7691930d8338c2185f6928111d83d7c4ce
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.863 · [2026-12-03 — Operador — Ficha de campaña «52 provincias 2025, cierre» (D-52)](registro/2026-12-03_operador-ficha-52-provincias.md)
 - 1.0.862 · [2026-12-03 — T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed](registro/2026-12-03_t702-lecturas-r2-reintentan.md)
 - 1.0.861 · [2026-12-03 — T-683c — Espejo del INE para todas las ediciones de seccionado](registro/2026-12-03_t683c-espejo-ediciones.md)
 - 1.0.860 · [2026-12-03 — T-698 — La puerta de generación de P20 lee la habilitación de ESTA campaña](registro/2026-12-03_t698-habilitacion-desde-el-principio.md)
