@@ -73,9 +73,10 @@ def comprobar(python_actual: str | None = None, imagen: str | None = None, sha: 
 
 
 def main(argv: list[str]) -> int:
-    if argv[1:] != ["comprobar"]:
-        print("uso: entorno_imagen.py comprobar", file=sys.stderr)
-        return 2
+    import argparse
+    ap = argparse.ArgumentParser(description="Falla cerrada si el entorno de P80 no es el de la imagen de producción (T-697)")
+    ap.add_argument("orden", choices=("comprobar",))
+    ap.parse_args(argv[1:])
     try:
         comprobar()
     except EntornoDistinto as e:

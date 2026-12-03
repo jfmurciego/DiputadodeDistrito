@@ -133,14 +133,16 @@ def formar(salida: Path, raiz: Path = RAIZ, territorios=TERRITORIOS) -> int:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 3 or argv[1] not in ("preparar", "formar", "comparar"):
-        print("uso: p80_linea_base.py preparar|formar <salida> | comparar <resumen.txt>", file=sys.stderr)
-        return 2
-    if argv[1] == "preparar":
-        return preparar(Path(argv[2]))
-    if argv[1] == "formar":
-        return formar(Path(argv[2]))
-    ruta = Path(argv[2])
+    import argparse
+    ap = argparse.ArgumentParser(description="Huellas de nac06 y nac36 en la imagen de producción frente a LINEA_BASE.json (T-697)")
+    ap.add_argument("orden", choices=("preparar", "formar", "comparar"))
+    ap.add_argument("ruta", help="preparar/formar: carpeta de salida; comparar: resumen.txt")
+    args = ap.parse_args(argv[1:])
+    if args.orden == "preparar":
+        return preparar(Path(args.ruta))
+    if args.orden == "formar":
+        return formar(Path(args.ruta))
+    ruta = Path(args.ruta)
     errores = comparar(leer_resumen(ruta.read_text(encoding="utf-8")) if ruta.is_file() else {}, huellas_esperadas())
     for e in errores:
         print(f"::error::{e}")
