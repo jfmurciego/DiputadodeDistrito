@@ -1,0 +1,7 @@
+## 2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)
+
+- Causa: con 5 grupos el peor `suite (n)` tardaba 8-14 min (run 47090724305; total de CPU ~2.650-2.800 s, suelo ~9,5 min con la preparación). Orden del Planificador, cubierta por la aprobación del propietario para la CI hasta el 05-12.
+- Cambio: `p90-automatico.yml` 1.7.5: `matrix.grupo` 1-6, `GRUPOS: 6` y el nombre del paso «grupo n de 6»; ningún `if`, `needs`, permiso ni paso más. Copia de la 1.7.4 en `legacy/workflows/`. Los tests que comparan con las copias congeladas de 5 grupos (`test_t366`, `test_t379_2a`, `test_t556`) deshacen solo el sexto grupo con `tests/_t706b.py`; `test_t556` sube a 1.3.0 (copia de la 1.2.0 en `legacy/tests/`). `--grupos 6 --listar` da 438,6 s estimados por grupo (con 5, 526).
+- Sin cambio sobre t696: la parte «no repetir los pesados que no leen el catálogo» no tiene objeto, porque el trazado (`tests/catalogo_vivo_modulos.json`) da que `test_ensayo_03_t332` y `test_pre_m04_evidence_pipeline` sí abren el catálogo vivo, y `test_t683_espejo_ogc` no se repite.
+- Pruebas: `test_t366`, `test_t379_2a`, `test_t556`, `test_t585`, `GovernanceHeaders`, `test_t220` y los 33 módulos que citan `p90-automatico`; tiempo de pared por suite en la CI de la PR.
+- Riesgos: toca el workflow de pruebas (no la cadena); los check-runs pasan a `suite (1)`…`suite (6)` (nada los lista por nombre: el ruleset exige solo `veredicto`).

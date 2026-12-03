@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.4
+# VERSIÓN: 1.7.5
+# CAMBIOS 1.7.5: T-706b (orden del Planificador, CI aprobada por el propietario hasta el 05-12): la batería `suite` pasa de 5 a 6 grupos
+#   (`matrix.grupo` 1-6 y `GRUPOS: 6`; el reparto LPT de `herramientas/repartir_tests.py` es el mismo). Los check-runs pasan a `suite (1)`…`suite (6)`.
+#   Ningún `if`, `needs`, permiso ni paso cambia.
+# MOTIVO 1.7.5: con 5 grupos el peor tardaba 12-14 min (total de CPU ~2.650-2.800 s, suelo ~9,5 min); con 6 el suelo baja a ~8 min.
+# ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
 #   la captura de «P00 Campaña» las admita). Solo restringe: RUTAS_ROBOT y la captura no cambian.
@@ -337,9 +342,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo: [1, 2, 3, 4, 5]
+        grupo: [1, 2, 3, 4, 5, 6]
     env:
-      GRUPOS: 5
+      GRUPOS: 6
     steps:
       - name: Obtener código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -373,7 +378,7 @@ jobs:
           docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 --entrypoint python \
             ddd-tests:${GITHUB_SHA} herramientas/verificar_descubrimiento_tests.py \
             2>&1 | tee ci-test-discovery.log
-      - name: Verificar evidencia publicada y determinismo sintético (grupo ${{ matrix.grupo }} de 5)
+      - name: Verificar evidencia publicada y determinismo sintético (grupo ${{ matrix.grupo }} de 6)
         shell: bash
         run: |
           set -o pipefail
