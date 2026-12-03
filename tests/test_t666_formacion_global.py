@@ -1,4 +1,7 @@
-# PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ANTERIOR: ninguna (fichero nuevo)
+# PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t666_formacion_global_v1.0.0.py
+# CAMBIOS 1.1.0 (T-666b): las islas (exenciones por partición) ya entran en la formación global (Deslinde 1.6); el test
+#   que exigía FormacionError pasa a comprobar que las exenciones llegan a las reglas, y la exención de techo con más de
+#   un distrito sigue fallando cerrado.
 """T-666 (Deslinde 1.4): formación global exacta. Casos sintéticos por clase y entrada condicional.
 
 - Factible: ciudad divisible entre un pueblo bajo el suelo (con trozo de la ciudad) y otro que va solo.
@@ -205,11 +208,10 @@ class ReglasDeFormacion(unittest.TestCase):
         self.assertEqual(r.objetivo, Fraction(90))
         self.assertEqual(r.rango(280), (3, 4))  # ⌈280/103,5⌉, ⌈280/90⌉
 
-    def test_islas_fuera_de_alcance_fallan_cerrado(self):
+    def test_islas_entran_con_sus_exenciones(self):
         cfg = _cfg(4)
         cfg["validation"]["population_floor_exempt_partitions"] = ["07-C02"]
-        with self.assertRaises(F.FormacionError):
-            _reglas(cfg, 360)
+        self.assertEqual(_reglas(cfg, 360).exentas_suelo_particion, frozenset({"07-C02"}))
 
 
 class EntradaCondicional(unittest.TestCase):

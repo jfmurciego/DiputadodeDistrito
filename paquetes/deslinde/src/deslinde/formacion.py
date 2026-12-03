@@ -4,15 +4,20 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: Deslinde — formación global exacta (OR-Tools CP-SAT): reparto de los municipios partidos y agrupación de
   sus vecinos a la vez, o certificado de infactibilidad
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Formación global · Deslinde 1.4
+VERSIÓN: 1.1.0
+NOMBRE DE VERSIÓN: Formación global con componentes · Deslinde 1.6
 FECHA: 2026-12-02
 ESTADO: candidato (Deslinde 1.4, T-666)
-CAMBIOS: 1.0.0 — fichero nuevo.
+CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por partición (suelo: todos los distritos de la
+  partición; techo: solo con un distrito, D-83) en lugar de dar FormacionError; un componente de un distrito se
+  resuelve sin modelo (el distrito es el componente entero) o da el certificado aritmético de su clase
+  (deslinde.componentes); las exenciones municipales se comparan por el código INE de 5 cifras también cuando el
+  municipio lleva la partición («35012:35-C01»). Las instancias sin exenciones por partición no cambian.
+  1.0.0 — fichero nuevo.
 MOTIVO: T-666 (D-265, D-266, D-267): la formación por etapas fija los núcleos de cada municipio partido sin mirar a
   los vecinos y se atasca (Madrid 2025: resto de Leganés encerrado; Málaga 2025: Fuengirola con Benalmádena sobre el
   techo). Cada atasco se resolvía con un parche por territorio; esta versión los sustituye por un modelo exacto.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/paquetes/deslinde/formacion_v1.0.0_20261202.py
 QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con las reglas de hoy, sin relajar nada:
   K y cuota de la provincia, suelo y techo, exenciones de suelo declaradas, atomicidad (municipio entero hasta el
   límite de atomicidad), disciplina municipal (entre ⌈P/techo⌉ y ⌈P/media⌉ distritos, máximo de mixtos del contrato),
@@ -50,7 +55,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Callable, Iterable, Mapping
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MODELO = "1.0.0"  # entra en el informe y en el certificado; sube si cambia la solución de una instancia
 GRANOS = (Fraction(1, 2), Fraction(1, 4), Fraction(0))  # bloques de municipios pequeños (fracción de la media)
 TIEMPO_NIVEL1 = 120.0  # tiempo determinista por resolución del nivel 1
@@ -69,6 +74,10 @@ CLASES = {
     "enclave_bajo_suelo": "enclave bajo el suelo",
     "indivisible_sobre_techo": "unidad indivisible sobre el techo",
     "global": "reparto global",
+    # 1.1.0: clases aritméticas de un componente de un distrito (deslinde.componentes)
+    "isla_menor_que_distrito": "isla menor que un distrito",
+    "isla_indivisible_sobre_techo": "isla indivisible mayor que el techo",
+    "isla_entre_suelo_y_techo": "isla entre suelo y techo",
 }
 
 
@@ -95,6 +104,20 @@ class ReglasFormacion:
     exentos_suelo: frozenset[str] = frozenset()
     max_mixtos: int = 1
     disciplina: bool = True
+    exentas_suelo_particion: frozenset[str] = frozenset()  # 1.1.0: todos los distritos de la partición
+    exentas_techo_particion: frozenset[str] = frozenset()  # 1.1.0: solo con un distrito (D-83)
+
+    def de_provincia(self, prov: str, municipios: Iterable[str]) -> "ReglasFormacion":
+        """Reglas de una provincia (o partición): exentos de suelo los municipios declarados (por código INE de 5
+        cifras, también con sufijo de partición) y todos si la partición está exenta; sin techo si lo está."""
+        from dataclasses import replace  # noqa: PLC0415
+
+        muns = set(municipios)
+        ex = {m for m in muns if m in self.exentos_suelo or m.split(":")[0] in self.exentos_suelo}
+        if prov in self.exentas_suelo_particion:
+            ex = muns
+        cambios = {"exentos_suelo": frozenset(ex)}
+        return replace(self, **cambios)
 
     def rango(self, p: int) -> tuple[int, int]:
         """Distritos que puede tocar un municipio partido de población p (R012)."""
@@ -119,8 +142,6 @@ def reglas_desde_contrato(cfg: Mapping, poblacion_total: int, limite_atomico_rat
     from .reglas import Criterio, Reglas  # noqa: PLC0415
 
     r = Reglas.desde_contrato(cfg, Criterio())
-    if r.exentas_particion or r.exentas_techo:
-        raise FormacionError("exenciones por partición (islas): fuera del alcance de la formación global 1.0")
     if not r.provincia_unica or not r.cuotas:
         raise FormacionError("sin provincia única con cuotas por provincia")
     if r.campo_r012 != "municipio":
@@ -135,7 +156,9 @@ def reglas_desde_contrato(cfg: Mapping, poblacion_total: int, limite_atomico_rat
     return ReglasFormacion(objetivo=objetivo, suelo=suelo, techo=techo,
                            limite_atomico=objetivo * Fraction(str(limite_atomico_ratio)),
                            cuotas=tuple(r.cuotas), exentos_suelo=frozenset(r.exentos_municipio),
-                           max_mixtos=int(r.max_mixtos), disciplina=bool(r.disciplina_municipal))
+                           max_mixtos=int(r.max_mixtos), disciplina=bool(r.disciplina_municipal),
+                           exentas_suelo_particion=frozenset(r.exentas_particion),
+                           exentas_techo_particion=frozenset(r.exentas_techo))
 
 
 # --------------------------------------------------------------------------- utilidades de grafo
@@ -208,7 +231,8 @@ def _miles(n) -> str:
 class _Provincia:
     def __init__(self, prov: str, cuota: int, secciones: list[Seccion], adj_sec: Mapping[str, set],
                  metros: Mapping[tuple[str, str], float], reglas: ReglasFormacion, nombres: Mapping[str, str]):
-        self.prov, self.cuota, self.reglas = prov, cuota, reglas
+        self.prov, self.cuota = prov, cuota
+        self.reglas = reglas = reglas.de_provincia(prov, {s.municipio for s in secciones})
         self.secs = {s.id: s for s in secciones}
         self.adj_sec = {s: {v for v in adj_sec.get(s, ()) if v in self.secs} for s in self.secs}
         self.metros = metros
@@ -722,11 +746,45 @@ def _formar_provincia(pv: _Provincia, particionar, tiempos: Mapping, log=None) -
     _CONSUMO["det"] = 0.0
     inf = {"provincia": pv.prov, "cuota": pv.cuota, "municipios": len(pv.mun),
            "partidos": {m: {"poblacion": pv.P[m], "rango": list(pv.rng[m])} for m in pv.D}, "pasos": []}
+    if pv.cuota == 1:
+        return _un_distrito(pv, inf)
     cert = pv.prueba_local()
     if cert is not None:
         inf["pasos"].append({"paso": "prueba_local", "estado": "CERTIFICADO"})
         return "CERTIFICADO", {}, {**inf, "certificado": cert}
     inf["pasos"].append({"paso": "prueba_local", "estado": "SIN_CONFLICTO"})
+    return _formar_niveles(pv, particionar, tiempos, inf, log)
+
+
+def _un_distrito(pv: _Provincia, inf: dict) -> tuple[str, dict, dict]:
+    """1.1.0: una provincia o partición de un distrito es el componente entero; si no cabe, certificado aritmético
+    de su clase (deslinde.componentes)."""
+    from .componentes import Componente, clasificar  # noqa: PLC0415
+
+    r = pv.reglas
+    p = sum(pv.P.values())
+    if not _conexo(set(pv.secs), pv.adj_sec):
+        raise FormacionError(f"{pv.prov}: un distrito y el grafo no es conexo (componentes sin enlace declarado)")
+    exs = bool(set(pv.mun) & r.exentos_suelo)
+    ext = pv.prov in r.exentas_techo_particion
+    if (exs or p >= r.suelo) and (ext or p <= r.techo):
+        asig = {s: (0, f"{pv.prov}:{pv.secs[s].municipio}:M", False) for s in pv.secs}
+        inf["pasos"].append({"paso": "un_distrito", "estado": "PLAN", "exento_suelo": exs, "exento_techo": ext})
+        return "PLAN", asig, inf
+    c = clasificar(Componente(pv.prov, tuple(sorted(pv.P.items()))), r.objetivo, r.suelo, r.techo, r.limite_atomico)
+    cert = c["certificado"]
+    inf["pasos"].append({"paso": "un_distrito", "estado": "CERTIFICADO"})
+    if cert is None:  # cabe en el intervalo pero la cuota es 1 sin exención: el reparto de K no lo permite
+        lo, hi = c["intervalo"]
+        cert = {"clase": "global", "lectura": f"{pv.prov}: {_miles(p)} habitantes admiten de {lo} a {hi} distritos y "
+                                              f"la cuota es 1 sin exención.", "prueba": c}
+        return "CERTIFICADO", {}, {**inf, "certificado": {**cert, "regla": "R-CUOTA+R-POB", "zona": sorted(pv.mun)}}
+    regla = cert["prueba"].get("regla", "R-POB")
+    return "CERTIFICADO", {}, {**inf, "certificado": {"clase": cert["clase"], "regla": regla, "zona": sorted(pv.mun),
+                                                      "prueba": cert, "lectura": cert["lectura"]}}
+
+
+def _formar_niveles(pv: _Provincia, particionar, tiempos: Mapping, inf: dict, log=None) -> tuple[str, dict, dict]:
     for grano in GRANOS:
         n1 = _Nivel1(pv, grano)
         paso = {"paso": "nivel1", "grano": str(grano), "nodos": len(n1.nodos), "etiquetas": n1.L, "iteraciones": []}
@@ -868,6 +926,10 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
                        "limite_atomico": str(reglas.limite_atomico), "cuotas": [list(c) for c in reglas.cuotas],
                        "exentos_suelo": sorted(reglas.exentos_suelo), "max_mixtos": reglas.max_mixtos,
                        "disciplina": reglas.disciplina}}
+    for clave, val in (("exentas_suelo_particion", reglas.exentas_suelo_particion),
+                       ("exentas_techo_particion", reglas.exentas_techo_particion)):
+        if val:  # 1.1.0: solo si las hay (la huella de las instancias sin islas no cambia)
+            base["reglas"][clave] = sorted(val)
     base["huella_reglas"] = _huella(base["reglas"])
     por_prov = defaultdict(list)
     for s in secciones:
@@ -875,6 +937,9 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
     cuotas = dict(reglas.cuotas)
     if set(por_prov) != set(cuotas):
         raise FormacionError(f"provincias de las secciones {sorted(por_prov)} ≠ cuotas {sorted(cuotas)}")
+    techo_k = sorted(p for p in reglas.exentas_techo_particion if cuotas.get(p) != 1)
+    if techo_k:  # D-83: la exención de techo solo vale para una partición de un distrito
+        raise FormacionError(f"exención de techo en particiones con más de un distrito: {techo_k}")
     res = Resultado(estado="PLAN", informe={**base, "provincias": []})
     offset = 0
     for prov in sorted(cuotas):
@@ -908,7 +973,9 @@ def validar(res: Resultado, secciones: Iterable[Seccion], aristas: Iterable[tupl
     """Comprueba el plan con el núcleo de reglas de Deslinde; devuelve las violaciones (vacía = válido)."""
     from .reglas import Criterio, Problema, Reglas, Unidad, evaluar  # noqa: PLC0415
 
-    us = tuple(Unidad(id=s.id, poblacion=s.poblacion, municipio=s.municipio, provincia=s.provincia) for s in secciones)
+    # 1.1.0: la provincia de la formación es la partición en los contratos con islas (exenciones por partición)
+    us = tuple(Unidad(id=s.id, poblacion=s.poblacion, municipio=s.municipio, provincia=s.provincia,
+                      particion=s.provincia) for s in secciones)
     pr = Problema(us, tuple((str(a[0]), str(a[1])) for a in aristas))
     inf = evaluar(pr, Reglas.desde_contrato(cfg, Criterio()), {s: str(d) for s, d in res.plan.items()})
     return [f"{v.regla}:{v.ambito} {v.detalle}".strip() for v in inf.violaciones]
