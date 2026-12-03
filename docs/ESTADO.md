@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-03 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 
@@ -13,7 +13,7 @@ Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 1 | Regeneración de los mapas de 2026 | 🟡 | Tarragona en verde; ola 0 (Barcelona) con fuentes preparadas, a la espera de que la batería de `main` vuelva a verde; Madrid y Málaga esperan al motor general |
 | 2 | Motor de mapas | 🟡 | Tarragona salió bien en real y el mapa se repite igual en 46 de 46 provincias; Madrid y Málaga no caben con el método de hoy: se diseña un motor general sin parches |
 | 3 | Resultados del 29-11-2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
-| 4 | Web pública | 🟡 | Publicada; el 02-12 el mapa no cargaba por un permiso del almacén de datos (arreglado por el propietario); falta que el mapa siga si ese almacén falla, Cloudflare y «Busca tu distrito» |
+| 4 | Web pública | 🟢 | Servida desde Cloudflare y «Busca tu distrito» encendido; el propietario lo comprobó con su dirección el 03-12 |
 | 5 | Workflows: uno por número y PAUT | 🟡 | Quitado «Elección» y limpios los formularios; faltan la P00 antigua, el Gestor, la Legislatura, PAUT y dos pasos internos |
 | 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha; los artefactos siguen subiendo a GitHub |
 | 7 | Borrado de ejecuciones antiguas | 🟢 | A cero todo lo retirado cuyo fichero ya salió de `main` (confirmado por el Operador el 02-12) |
@@ -43,10 +43,10 @@ Fecha: 2026-12-02 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Acciones.** Ninguna hasta que el propietario avise de que está publicado.
 - **Verde cuando.** Los resultados de las 52 provincias, cargados y publicados.
 
-### 4. Web pública · 🟡
-- **Estado.** Publicada desde GitHub con lo fusionado; la web se copia a R2 y la publicación tiene vuelta atrás. El 02-12 el mapa no cargaba: lee un índice del almacén de datos y ese almacén no tenía el permiso de lectura desde la web; el propietario lo configuró y el mapa volvió. Regla nueva: ningún cambio de la web puede depender de un paso manual pendiente o de un servicio externo sin plan B, y se prueba con la dependencia caída. Paso a Cloudflare: de los pasos de ensayo del propietario, el de las reglas de carpetas y el del permiso del almacén de datos están hechos y comprobados; el recorrido automático de 20 direcciones da lo mismo que la web actual (la única diferencia, una página inexistente, está aceptada); la revisión a ojo y el simulacro de vuelta atrás (5 s en cada sentido) también están hechos; falta que el sitio de R2 lleve sus propios datos y una publicación «solo el sitio» antes del corte (la cabecera que impide indexar la web de ensayo no bloquea). «Busca tu distrito» está construido y apagado; el propietario dijo sí, con la condición de verlo antes en imagen.
-- **Acciones.** (1) Plan B del mapa si el almacén de datos falla, con su prueba (encargado). (2) Capturas de «Busca tu distrito» en escritorio y móvil para el propietario. (3) Propietario: comprobaciones de los dominios y frase del corte.
-- **Verde cuando.** La web servida desde Cloudflare y «Busca tu distrito» encendido y comprobado.
+### 4. Web pública · 🟢
+- **Estado.** El corte a Cloudflare está hecho y «Busca tu distrito» funciona: el propietario lo comprobó con su propia dirección y lo confirmó el 03-12 («4 correcto»). Antes del corte, el recorrido automático de 20 direcciones dio lo mismo que la web anterior, la revisión a ojo y el simulacro de vuelta atrás (5 s en cada sentido) se hicieron, y el sitio de R2 lleva sus propios datos como plan B del mapa si el almacén de datos falla. Sigue vigente la regla: ningún cambio de la web puede depender de un paso manual pendiente o de un servicio externo sin plan B, y se prueba con la dependencia caída.
+- **Acciones.** Ninguna abierta en este tema.
+- **Verde cuando.** Cumplido el 03-12: la web servida desde Cloudflare y «Busca tu distrito» encendido y comprobado por el propietario.
 
 ### 5. Workflows: uno por número y PAUT · 🟡
 - **Estado.** Hechos: la retirada de «Elección», los formularios limpios, la poda de las copias antiguas y el test de gobernanza. Comprobado el 01-12 que la regeneración no usa la P00 antigua, el Gestor ni la Legislatura, así que se retiran ya. La unión de los automáticos en PAUT está revisada y espera la orden.
