@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03T00:42:59Z",
+  "actualizado_en": "2026-12-03T05:11:51Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -14306,13 +14306,13 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/tarragona/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/tarragona/ultimo/audit.zip": {
-      "archivado_en": "2026-11-23T16:37:55Z",
-      "artefacto": "ddd-audit-43788811870",
-      "artifact_id": 14193068115,
-      "caducidad_original": "2026-11-30T02:31:34Z",
-      "run_id": "43788811870",
-      "sha256": "50a135dfdf693586495f28a63867e7386d2eb85a4e8a04bec93214fe2b492e79",
-      "tamano_bytes": 4106,
+      "archivado_en": "2026-12-03T05:11:47Z",
+      "artefacto": "ddd-audit-46776024414-campaign-46776024414-1--01--nac43",
+      "artifact_id": 15558582076,
+      "caducidad_original": "2026-12-16T01:12:43Z",
+      "run_id": "46776024414",
+      "sha256": "185d0e21bbea5412b431b97a0575a6554e4fc85fade7fcaae3b384e69d36375e",
+      "tamano_bytes": 4143,
       "territorio": "nac43",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/tarragona/ultimo/audit.zip"
     },
