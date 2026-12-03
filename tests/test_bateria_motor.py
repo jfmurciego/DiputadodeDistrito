@@ -69,17 +69,24 @@ class BateriaMotor(unittest.TestCase):
                 self.assertEqual(r["distritos_iguales"], 0)
 
     def test_declaracion_temporal_completa_anos_desde_contrato(self):
+        # T-723: el año sale del contrato; el contrato es sintético (el vivo cambia con cada cierre de lote).
         nac = {n: {"sha256": "0" * 64} for n in ("65034_totales.csv.zip", "seccionado_2023.zip",
                                                   "seccionado_2024.zip", "seccionado_2025.zip")}
-        for modo in ("ogc", "shapefile"):
-            p = b._declaracion_temporal("aut10", nac, modo)
-            try:
-                d = yaml.safe_load(p.read_text(encoding="utf-8"))
-            finally:
-                p.unlink()
-            self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (2023, 2023))
-            self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], "inputs/seccionado_2023.zip")
-            self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
+        from unittest import mock
+        for anio in (2023, 2025):
+            cfg = {"meta": {"source_population_year": anio, "source_section_year": anio}}
+            for modo in ("ogc", "shapefile"):
+                with mock.patch.object(b, "_cfg", return_value=cfg):
+                    p = b._declaracion_temporal("aut10", nac, modo)
+                try:
+                    d = yaml.safe_load(p.read_text(encoding="utf-8"))
+                finally:
+                    p.unlink()
+                self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (anio, anio))
+                ruta = d["source_bindings"]["secciones_censales"]["materialized_path"]
+                self.assertEqual(ruta, f"inputs/seccionado_{anio}.zip")
+                self.assertNotEqual(ruta, f"inputs/seccionado_{4048 - anio}.zip")  # control negativo: el otro año
+                self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
 
     def test_entrada_minima_es_m01_y_grafo_m03(self):
         self.assertEqual(b.ENTRADA_MINIMA, ("_m01_secciones_poblacion.geojson.zip", "_m03_grafo.json"))
