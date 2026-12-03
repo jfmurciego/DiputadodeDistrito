@@ -191,7 +191,7 @@ class ManifestComunidadRegla(unittest.TestCase):
     def test_otros_votos_cuentan_para_d17(self):
         # 1 % de candidaturas sin desglosar: el MANIFEST las declara, pero D-17 las cuenta (solo el CERA queda exento)
         e = self._ev(self._eleccion(entrada=99000, otros=1000, cera=1000))
-        self.assertEqual(e["defecto_frente_total"], 0.01)
+        self.assertEqual(e["no_geolocalizado_frente_fuente"], 0.01)
         self.assertFalse(e["ok"])
         self.assertIn("D-17", e["motivo"])
 
@@ -269,6 +269,8 @@ class ManifestComunidadDatos(unittest.TestCase):
         self.assertEqual(man["cuadre"]["votos_entrada"] + c["otros_votos"] + c["cera_votos_a_candidaturas_excluidos"], 676554)
         e = self._e("aut14")
         self.assertEqual(e["fuera_de_distritos"], {"cera": 2558, "sin_desglosar": 14715})
+        self.assertEqual(e["no_geolocalizado_frente_fuente"], round(14715 / 673996, 6))  # 2,18 % > 0,5 % (D-17, decisión del Planificador)
+        self.assertIn("14715 votos declarados sin desglosar", e["motivo"])
         self.assertFalse(e["ok"])  # sin total independiente verificable en el MANIFEST; ya no sale el 51 % de T-645
 
     def test_aut08_apartada_sin_evidencia(self):

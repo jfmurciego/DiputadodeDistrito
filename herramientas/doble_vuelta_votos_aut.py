@@ -209,12 +209,15 @@ def evaluar_eleccion(m: dict, raiz: Path = ROOT) -> dict:
         motivos.append(f"defecto {defecto} sobre lo geolocalizable supera D-17 ({TOPE_D17})")
     if perdida > TOPE_D17:
         motivos.append(f"pérdida {perdida} supera D-17 ({TOPE_D17})")
+    sin_geo = round(otros / (entrada + otros), 6) if otros else 0.0  # voto declarado y no geolocalizable (cifra de la propia fuente)
+    if sin_geo > TOPE_D17:
+        motivos.append(f"{otros} votos declarados sin desglosar y no geolocalizables ({sin_geo}) superan D-17 ({TOPE_D17})")
     if cera and not all(cond.values()):
         motivos.append("CERA no aceptado por D-274, falla: " + ", ".join(k for k, v in cond.items() if not v))
     e = {"aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
          "cera": {"votos": cera, "sobre_total_oficial": round(cera / total, 6) if total else None,
                   "origen": "derivado" if "cera_derivado" in c else "oficial", "condiciones": cond, "aceptado": bool(cera) and all(cond.values())},
-         "defecto_frente_total": defecto, "fuera_de_distritos": fuera, "nivel": m["nivel"], "ok": not motivos,
+         "defecto_frente_total": defecto, "no_geolocalizado_frente_fuente": sin_geo, "fuera_de_distritos": fuera, "nivel": m["nivel"], "ok": not motivos,
          "perdida_frente_fuente": perdida, "perdidos_por_causa": {}, "total_oficial": total, "votos_perdidos": perd}
     if motivos:
         e["motivo"] = "; ".join(motivos)

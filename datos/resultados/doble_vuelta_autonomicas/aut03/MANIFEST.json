@@ -24,6 +24,7 @@
    },
    "motivo": "sin total oficial independiente con fuente y sha256 verificables: D-17 no se puede medir; CERA no aceptado por D-274, falla: no_negativo, hasta_2_por_ciento, participacion_menor_que_mesas, exclusion_documentada",
    "nivel": "municipio",
+   "no_geolocalizado_frente_fuente": 0.0,
    "ok": false,
    "perdida_frente_fuente": 0.0,
    "perdidos_por_causa": {},
