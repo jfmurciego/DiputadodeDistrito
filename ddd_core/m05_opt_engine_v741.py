@@ -17,7 +17,7 @@ MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque e
 ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
 CAMBIO 7.4.6 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
 también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
-la partición), y fuera de tolerancia, máximo desvío y error cuadrático se miden frente a ese objetivo local, con la
+la partición; solo si la partición tiene más de un distrito), y fuera de tolerancia, máximo desvío y error cuadrático se miden frente a ese objetivo local, con la
 misma tolerancia relativa. Antes se medían frente al objetivo general: el recuento «fuera de tolerancia» premiaba dejar
 un distrito cerca de la media general y el otro muy bajo (Las Palmas, 35-G01: 0,953 y 0,471). Sin particiones exentas
 de suelo, el objetivo local es el general y nada cambia. La exención municipal (Beniel) no cambia. El informe añade
@@ -271,7 +271,8 @@ def main():
         if str(d_prov.get(d, "")) in floor_exempt:
             exempt_part_pop[str(d_prov[d])] += d_pop[d]
             exempt_part_k[str(d_prov[d])] += 1
-    exempt_part_target = {q: exempt_part_pop[q] / exempt_part_k[q] for q in exempt_part_k}
+    # Con K=1 no hay nada que equilibrar entre sí: conserva el objetivo general (también el ámbito del recocido).
+    exempt_part_target = {q: exempt_part_pop[q] / exempt_part_k[q] for q in exempt_part_k if exempt_part_k[q] > 1}
     d_target = {d: exempt_part_target.get(str(d_prov.get(d, "")), target) for d in d_pop}
     d_tol = {d: (tol * d_target[d] / target if d_target[d] != target else tol) for d in d_pop}
 

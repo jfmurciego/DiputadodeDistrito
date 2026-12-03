@@ -9,16 +9,20 @@ FECHA: 2026-12-03
 ESTADO: candidato
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: T-710 (decisión del propietario: «los distritos exentos también se equilibran entre sí»). Caso real: Las Palmas,
-  componente 35-G01 (Lanzarote y La Graciosa), 2 distritos exentos de suelo. Poblaciones municipales del padrón 2025
-  (INE, tabla 65034, `inputs/partes`, sha256 91d3ff9a…57f3) agregadas por M01 de nac35_2026; adyacencias entre
-  municipios del grafo M03 de nac35_2026. El reparto inicial es el de M04 (motor actual).
+  componente 35-G01 (Lanzarote y La Graciosa), 2 distritos exentos de suelo. Poblaciones municipales leídas en el test
+  del padrón 2025 versionado (INE, tabla 65034, `inputs/partes`, sha256 comprobado); adyacencias entre municipios del
+  grafo M03 de nac35_2026. El reparto inicial es el de M04 (motor actual).
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations
 
+import functools
+import hashlib
 import importlib.util
+import io
 import itertools
 import json
+import zipfile
 import sys
 import tempfile
 import unittest
@@ -32,16 +36,29 @@ from ddd_core import m05_opt_engine_v741 as m05
 ROOT = Path(__file__).resolve().parents[1]
 LEGACY_745 = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.5_20261203.py"
 
-# 35-G01: municipio -> población (padrón 2025).
-LANZAROTE = {
-    "Arrecife": 70265,
-    "Haría": 5650,
-    "San Bartolomé": 19744,
-    "Teguise": 23946,
-    "Tinajo": 6904,
-    "Tías": 21671,
-    "Yaiza": 18698,
-}
+PARTES = ROOT / "inputs" / "partes"
+SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"  # reconstruir_fuentes.sh
+# 35-G01: municipio -> código INE.
+CODIGOS = {"Arrecife": "35004", "Haría": "35010", "San Bartolomé": "35018", "Teguise": "35024", "Tías": "35028",
+           "Tinajo": "35029", "Yaiza": "35034"}
+
+
+@functools.lru_cache(maxsize=1)
+def _padron_lanzarote():
+    """Población 2025 de cada municipio de 35-G01, de la fila de total municipal del padrón versionado."""
+    datos = b"".join(p.read_bytes() for p in sorted(PARTES.glob("65034.csv.zip.part*")))
+    assert hashlib.sha256(datos).hexdigest() == SHA_65034, "padrón 65034 distinto del versionado"
+    por_codigo = {}
+    with zipfile.ZipFile(io.BytesIO(datos)) as zf, zf.open("65034.csv") as raw:
+        for linea in io.TextIOWrapper(raw, encoding="utf-8-sig"):
+            c = linea.rstrip("\n").split("\t")
+            if (c[1].startswith("35 ") and c[2][:5] in CODIGOS.values() and c[3] == "" and c[4] == "Total"
+                    and c[5] == "Todas las edades" and c[6] == "2025"):
+                por_codigo[c[2][:5]] = int(c[7].replace(".", ""))
+    return {m: por_codigo[cod] for m, cod in CODIGOS.items()}
+
+
+LANZAROTE = _padron_lanzarote()
 ADYACENCIAS = [
     ("Arrecife", "San Bartolomé"), ("Arrecife", "Teguise"), ("Haría", "Teguise"), ("San Bartolomé", "Teguise"),
     ("San Bartolomé", "Tinajo"), ("San Bartolomé", "Tías"), ("Teguise", "Tinajo"), ("Tinajo", "Tías"),
@@ -163,6 +180,55 @@ class DistritosExentosEquilibrados(unittest.TestCase):
         self.assertEqual(nuevo, viejo)
         self.assertEqual(rep_n["objective_final"], rep_v["objective_final"])
         self.assertEqual(rep_n["floor_exempt_partition_balance"], {})
+
+    def test_particion_exenta_k1_igual_que_745(self):
+        """Con K=1 no hay nada que equilibrar entre sí: un distrito exento solo en su partición conserva el objetivo
+        general y el ámbito del recocido; el resultado es el de 7.4.5 (Menorca en nac07; aut04 y aut05)."""
+        nuevo = _run_k1(m05)
+        viejo = _run_k1(_load_legacy())
+        self.assertEqual(nuevo[0], viejo[0])
+        self.assertEqual(nuevo[1]["objective_final"], viejo[1]["objective_final"])
+        self.assertEqual(nuevo[1]["active_provinces"], viejo[1]["active_provinces"])
+        self.assertIn("35-G09", nuevo[1]["active_provinces"])
+        self.assertEqual(nuevo[1]["floor_exempt_partition_balance"], {})
+
+
+def _run_k1(engine):
+    """Lanzarote sin Haría (35-G01, 2 distritos, no exenta) + Haría como partición exenta con un solo distrito (35-G09).
+    Objetivo 80.000: Haría (5.650) queda fuera de tolerancia frente al general y dentro frente a su propia población."""
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        graph = root / "graph.json"
+        report = root / "report.json"
+        graph.write_text(json.dumps({
+            "nodes": [{"id": m, "pop": p} for m, p in LANZAROTE.items()],
+            "edges": [{"u": a, "v": b} for a, b in ADYACENCIAS if "Haría" not in (a, b)],
+        }), encoding="utf-8")
+        cfg = {
+            "validation": {"province_districts": {"35-G01": 2, "35-G09": 1}, "population_floor_exempt_partitions": ["35-G09"]},
+            "modulos": {"modulo_05_optimizar_distritos": {
+                "in_graph_json": str(graph), "in_geojson": str(root / "in.geojson.zip"), "id_field": "sid",
+                "pop_field": "POP", "district_field": "district_id", "province_field": "DDD_PARTITION",
+                "out_geojson": str(root / "out.geojson.zip"), "out_report": str(report),
+                "greedy_moves_limit": 1000, "anneal_iters": 2000, "seed": 12345,
+            }},
+        }
+        dist = {"Arrecife": 8, "San Bartolomé": 8, "Tías": 8, "Teguise": 9, "Tinajo": 9, "Yaiza": 9, "Haría": 10}
+        frame = pd.DataFrame([
+            {"sid": m, "district_id": d, "DDD_PARTITION": "35-G09" if m == "Haría" else "35-G01", "ddd_unit_id": f"x:{m}:M",
+             "ddd_closed_urban": False}
+            for m, d in dist.items()
+        ])
+        written = {}
+        with (
+            patch.object(engine, "load_params_yaml", return_value=cfg),
+            patch.object(engine, "load_geo", return_value=frame.copy()),
+            patch.object(engine, "write_geo", side_effect=lambda gdf, _p: written.setdefault("g", gdf.copy())),
+            patch.object(engine, "hard_limits", side_effect=lambda *a, **k: (80000, 0.85 * 80000, 1.15 * 80000, 0.15 * 80000)),
+            patch.object(sys, "argv", ["m05", "--params", str(root / "params.yaml")]),
+        ):
+            engine.main()
+        return dict(zip(written["g"]["sid"], written["g"]["district_id"])), json.loads(report.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

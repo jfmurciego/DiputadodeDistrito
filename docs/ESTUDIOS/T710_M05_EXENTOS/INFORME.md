@@ -14,7 +14,10 @@ general, así que el recuento «fuera de tolerancia» lo rechazaba antes de mira
 ## Qué cambia (motor base 7.4.5 → 7.4.6)
 
 Los distritos de una partición de `validation.population_floor_exempt_partitions` tienen como objetivo la media de su
-partición (población de la partición / distritos de la partición). Fuera de tolerancia (misma tolerancia relativa),
+partición (población de la partición / distritos de la partición), si la partición tiene más de un distrito. Con K=1
+(Menorca en nac07; 07-C03 en aut04; 35-C04, 38-C02 y 38-C04 en aut05) no hay nada que equilibrar: el distrito conserva
+el objetivo general, también para el ámbito inicial del recocido, y el resultado es el de 7.4.5
+(`test_particion_exenta_k1_igual_que_745`). Fuera de tolerancia (misma tolerancia relativa),
 máximo desvío y error cuadrático se miden frente a ese objetivo, en el voraz, en el recocido y en las provincias activas.
 El resto de distritos conserva el objetivo general con los mismos números en coma flotante: sin particiones exentas de
 suelo el objetivo es idéntico al de 7.4.5 (test `test_sin_particion_exenta_igual_que_745`). La exención municipal (Beniel y
@@ -48,7 +51,7 @@ Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` 
   tiene particiones exentas de suelo: su objetivo es idéntico al de 7.4.5.
 - Comunidades con particiones exentas (aut04 Baleares, aut05 Canarias): no se montan en la sesión cloud (seccionado
   2023/2024 fuera del espejo). Pueden cambiar en sus particiones exentas con más de un distrito (aut04: 07-C02 y 07-C04;
-  aut05: 35-C02 y 38-C01), por la misma razón.
+  aut05: 35-C02 y 38-C01), por la misma razón. Son condición de fusión, junto con nac28.
 
 ## Modo de la 00
 
