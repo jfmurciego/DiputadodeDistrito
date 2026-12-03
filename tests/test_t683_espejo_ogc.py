@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.1
-# CAMBIOS: 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.0_20261203.py
+# VERSIÓN: 1.1.2
+# CAMBIOS: 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.1_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -479,6 +479,22 @@ class GuionDelMac(unittest.TestCase):
         r = self._ejecutar(EDICION="2023", STUB_TIMESTAMP="07")
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         self.assertEqual(self._subidas()[-1], "MANIFIESTO.json")
+
+    def test_asset_ya_subido_incompleto_sin_manifiesto_no_se_acepta_aunque_el_ine_siga_dandolo(self):
+        self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json", EDICION="2023").returncode, 0)
+        # una pasada cortada dejó en el release una respuesta paginada (incompleta) de la 05, y el INE sigue dando exactamente eso
+        incompleta = b'{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "05"}}], "links": [{"rel": "next", "href": "x"}]}'
+        linea = next(l for l in (self.estado / "assets.txt").read_text(encoding="utf-8").split("\n") if l.startswith("secciones_2023_05.geojson "))
+        (self.estado / f"blob_{linea.split()[1]}").write_bytes(incompleta)
+        subidas = self._subidas()
+        r = self._ejecutar(EDICION="2023", STUB_PAGINADA="05")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ESPEJO_NO_VALIDO CPRO=05", r.stderr)
+        self.assertIn("ESPEJO_INCOMPLETO", r.stderr)
+        self.assertEqual(self._subidas(), subidas)
+        # y una página HTML tampoco
+        r = self._ejecutar(EDICION="2023", STUB_HTML="05")
+        self.assertIn("ESPEJO_ES_HTML CPRO=05", r.stderr)
 
     def test_padron_ya_subido_sin_manifiesto_para_con_su_motivo(self):
         self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json").returncode, 0)

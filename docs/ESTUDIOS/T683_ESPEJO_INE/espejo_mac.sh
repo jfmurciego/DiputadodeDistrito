@@ -1,8 +1,9 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.1
+# VERSIÓN: 1.1.2
 # FECHA: 2026-12-03
 # ESTADO: candidato
+# CAMBIOS 1.1.2 (re-revisión de #1288): la provincia que se baja del INE para comparar con un asset ya subido sin MANIFIESTO se valida con la misma comprobación estricta (página HTML, FeatureCollection completo, sin rel=next, numberMatched/numberReturned, CPRO) ANTES de compararla: una respuesta incompleta que subió una pasada cortada y que el INE sigue dando ya no se acepta.
 # CAMBIOS 1.1.1 (revisión de #1288): (1) el manifiesto publicado se aplana con `tr '}' '\n'` (el sed de macOS no entiende `\n` en el reemplazo y dejaba el manifiesto en una línea: la huella de cualquier pieza valía para todas); (2) SOLO_BAJAR=1: baja, valida y escribe el MANIFIESTO
 #   en $TRABAJO/nuevo SIN gh, SIN release y SIN subir nada (equivale a -SoloBajar de Windows; con SOLO_PROVINCIA=NN, solo esa provincia); (3) un asset que ya está en el release y NO tiene MANIFIESTO.json publicado ya no se salta sin mirar: una provincia se baja otra vez del INE y debe ser igual a la del release
 #   (o diferir solo en el valor del timeStamp), si no para con ASSET_SIN_MANIFIESTO_DISTINTO; el padrón (dinámico, 1,6 GB) no se puede comparar y para con ASSET_SIN_MANIFIESTO_PADRON.
@@ -18,7 +19,7 @@
 #   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
 #   (visibles en `ps`): va por `-H @-` desde la entrada estándar; (4) el padrón se baja UNA sola vez (dinámico, 1,6 GB): no hay doble comprobación, solo la del contenido al leerlo (`contenido_sha256`);
 #   (5) la validación de cada provincia en shell es heurística (llaves, corchetes, FeatureCollection, CPRO): la estricta, con json.loads, la repite `espejo_ine_ogc.py indexar` antes de fijar el índice.
-# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.1.0_20261203.sh
+# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.1.1_20261203.sh
 # CAMBIOS: fichero nuevo (T-683 (ii)): un solo paso en el Mac del propietario: baja del INE las 52 respuestas OGC de secciones censales (dos veces cada una) y el padrón 65034 vivo,
 #   calcula sus sha256, escribe MANIFIESTO.json y lo sube todo al release `fuente-ine-ogc-secciones-2025` sin sobrescribir.
 # MOTIVO: el INE corta la conexión a los runners y a la nube; el espejo con huella lo leerá la adquisición (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -185,6 +186,8 @@ contra_manifiesto() {
 comprobar_sin_manifiesto() {
   [ -s publicado.json ] && return 0
   bajar_url "$2" nuevo/_vivo 600 || fallo "CPRO=$3: no se pudo bajar del INE para comparar con el release"
+  es_html nuevo/_vivo && fallo "ESPEJO_ES_HTML CPRO=$3: el INE devolvió una página, no datos"
+  valida_provincia nuevo/_vivo "$3" || fallo "ESPEJO_NO_VALIDO CPRO=$3: lo que da el INE no es un FeatureCollection completo de esa provincia, así que no sirve para dar por bueno el asset ya subido ($1); no se toca nada"
   gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$(grep "^$1 " existentes.txt | cut -d' ' -f2)" > nuevo/_release || fallo "no pude leer $1 del release"
   if [ "$(sha nuevo/_vivo)" = "$(sha nuevo/_release)" ] || solo_cambia_timestamp nuevo/_vivo nuevo/_release; then rm -f nuevo/_vivo nuevo/_release; else
     fallo "ASSET_SIN_MANIFIESTO_DISTINTO $1: el release no tiene MANIFIESTO.json y el asset publicado no coincide con lo que da ahora el INE (ni siquiera salvo el timeStamp); no se toca nada. Ficheros en $TRABAJO/nuevo (_vivo y _release)"
