@@ -49,7 +49,8 @@ def efectivos(d, job):
 def a_viejo(texto):
     """Deshace las sustituciones de P70 en un trozo de job: entradas técnicas o resueltas, y `!cancelled()`."""
     t = re.sub(r"\(inputs\.(\w+) \|\| needs\.resolver_producto\.outputs\.\1\)", r"inputs.\1", str(texto))
-    return t.replace("!cancelled() && ", "")
+    from tests import _t695  # T-695 (P70 1.3.1): listados de artefactos por nombre
+    return _t695.texto(t.replace("!cancelled() && ", ""))
 
 
 def deshacer(o):

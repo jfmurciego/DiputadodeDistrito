@@ -282,8 +282,8 @@ class WorkflowP70(unittest.TestCase):
                 self.assertEqual(p.returncode, rc)
 
     def test_cabecera_1_3_0_con_copia_anterior(self):
-        self.assertIn("# VERSIÓN: 1.3.0\n", self.texto)
-        self.assertIn("# ANTERIOR: legacy/workflows/p70-archivo_v1.2.0_20261202.yml\n", self.texto)
+        self.assertRegex(self.texto, r"# VERSIÓN: 1\.3\.\d+\n")  # T-695: 1.3.1 sigue llevando la acción de la 1.3.0
+        self.assertRegex(self.texto, r"# ANTERIOR[^\n]*: legacy/workflows/p70-archivo_v1\.2\.0_20261202\.yml\n")
         if (ROOT / ".git").exists():
             self.assertTrue((ROOT / "legacy/workflows/p70-archivo_v1.2.0_20261202.yml").is_file())
 
