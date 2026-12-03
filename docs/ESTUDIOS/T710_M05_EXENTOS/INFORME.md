@@ -46,12 +46,12 @@ Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` 
 - **Solo cambia nac35.** nac07 (Ibiza y Formentera, 07-G01) tiene particiones exentas de suelo pero ya estaba
   equilibrado (0,776 / 0,632; 10,3 % de la media local) y no cambia. Las de exención municipal (nac08, nac11, nac29,
   nac30, nac36) no cambian.
-- 49 de 52 medidas: 48 iguales y nac35 distinta. nac26 y nac45 no montan sus entradas (igual que en T-666c); nac28
-  (Madrid) se queda en la formación M04 (componente abierto de Leganés, caso conocido) y no llega a M05. Ninguna de las tres
-  tiene particiones exentas de suelo: su objetivo es idéntico al de 7.4.5.
+- 50 de 52 medidas: 49 iguales y nac35 distinta. nac28 (Madrid) necesita la formación global de Deslinde en M04 (~45 min
+  en local, con `requirements-exacto.lock`) y su M05 es igual (`75c6bb1a…`). nac26 y nac45 no montan sus entradas (igual que
+  en T-666c); no tienen particiones exentas de suelo, así que su objetivo es idéntico al de 7.4.5.
 - Comunidades con particiones exentas (aut04 Baleares, aut05 Canarias): no se montan en la sesión cloud (seccionado
   2023/2024 fuera del espejo). Pueden cambiar en sus particiones exentas con más de un distrito (aut04: 07-C02 y 07-C04;
-  aut05: 35-C02 y 38-C01), por la misma razón. Son condición de fusión, junto con nac28.
+  aut05: 35-C02 y 38-C01), por la misma razón. Son condición de fusión.
 
 ## Modo de la 00
 
