@@ -1950,22 +1950,21 @@ territories:
         run_id: 43789454074
         stage: M08
       preparation_evidence:
-        run_id: 43782324079
-        artifact_name: ddd-source-package-nac34-2025-43782324079
-        artifact_sha256: 3dd1dda0cd60d3cab2bbbcbdc67b1346a8a1ffce5b66c65afcdbced18fc09337
-        package_sha256: a28bd29e9b9f34108f1b0b2d538c9162605ce9d54498b809beecee7df1c2e939
-        receipt_path: territorios/nac34/evidencia/fuentes_territoriales/2025/96575d52a31f400d31bc0c20d5100b0e1968f0372b5affb67998a2f2f52082fc/43782324079/receipt.json
-        territorial_identity_sha256: 96575d52a31f400d31bc0c20d5100b0e1968f0372b5affb67998a2f2f52082fc
-        compatibility_report_sha256: e1fef9252dab20f1d1fad58e6b8bfeb6842f2107a03e5e7d549378c904bb03b3
-        compatibility_identity_sha256: faf09579b59698b5074af4ca6c5d3a1765c358d072220406a0662fc5d8e2f9e2
+        run_id: 47010622000
+        artifact_name: ddd-source-package-nac34-2025-47010622000
+        artifact_sha256: c123a6dbf17c2dffb8ab03d50d666ad18da303dd8b8a5ade060fcef63e1796c0
+        package_sha256: 2a1264552c72cad5a5e203283fade6122d6f35f3a0cdc1fcf4de34a7815ef07b
+        receipt_path: territorios/nac34/evidencia/fuentes_territoriales/2025/f085a531f4f32af261dabc9d906192d98568902b4920486ec42cbfe3b4013cb2/47010622000/receipt.json
+        territorial_identity_sha256: f085a531f4f32af261dabc9d906192d98568902b4920486ec42cbfe3b4013cb2
+        compatibility_report_sha256: 07cfcde6012d4fa466eef77d252816087e61f5ae25b4567c0c7bc95883bc9693
+        compatibility_identity_sha256: 31d3f49e41ccc92933f8efaefc624cd43405c49325d3e907269cd6cc943ebba2
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: dedaee0f6910bf626f8465cd0c615b393d4e7124
+        population_year: 2025
+        section_year: 2025
+        source_commit: 363e4b5e88616b517e19c9c55e3613df24333062
       evidence:
         territorial_product: territorios/nac34/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac34/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac35
   name: Congreso Las Palmas
   editions:
