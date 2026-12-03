@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03T20:30:26Z",
+  "actualizado_en": "2026-12-03T23:18:58Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -14317,16 +14317,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/tarragona/ultimo/audit.zip"
     },
     "interno/estados/nacionales/tarragona/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-12-02T01:13:35Z",
-      "artefacto": "ddd-minimo-46776024414-M06-campaign-46776024414-1--01--nac43",
-      "artefacto_origen": "ddd-state-46776024414-M06-campaign-46776024414-1--01--nac43",
-      "artifact_id": 15559281224,
-      "caducidad_original": "2026-12-16T01:10:32Z",
-      "run_id": "46776024414",
-      "sha256": "5841330a3817eb43a6e88746c8ae59b7a53fa16c0688915e3f06f0471a0ec9f7",
-      "sha256_estado_original": "5c1febd886f7cddac68884ca1c5f2522f9389ce991ab538c7b1973241e2d8b01",
-      "tamano_bytes": 534333,
-      "tamano_estado_original": 97215644,
+      "archivado_en": "2026-12-03T23:18:53Z",
+      "artefacto": "ddd-minimo-47215912597-M06-campaign-47215912597-1--01--nac43",
+      "artefacto_origen": "ddd-state-47215912597-M06-campaign-47215912597-1--01--nac43",
+      "artifact_id": 15784196515,
+      "caducidad_original": "2026-12-17T23:16:05Z",
+      "run_id": "47215912597",
+      "sha256": "d0224dbb9a7db5d80c615bfaadca8899032db87a1512a35200e43ace27def9f6",
+      "sha256_estado_original": "b89fb7ebf393206f97a34eff400e097d20175bc19ca7d3604e6f696cd42f847c",
+      "tamano_bytes": 534342,
+      "tamano_estado_original": 97216175,
       "territorio": "nac43",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/tarragona/ultimo/minimo-m06.zip"
     },
