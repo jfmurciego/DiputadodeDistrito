@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.865
+Versión: 1.0.866
 Fecha: 2026-12-03
-Alcance: T-705 — El límite de `legacy/workflows` se vigila también en la imagen de CI, y se poda a 219
+Alcance: T-709 — P40: respaldo de R2 cuando el run vigente caducó en Actions
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t705-poda-legacy-workflows.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a8afc7361d93cca6999c18d05440a284bf9414c3
+Cambios/motivo: entrada docs/registro/2026-12-03_t-709-p40-respaldo-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:042b66ab035cede183005d24ee59268bbace8d79
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a8afc7361d93cca6999c18d05440a284bf9414c3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.866 · [2026-12-03 — T-709 — P40: respaldo de R2 cuando el run vigente caducó en Actions](registro/2026-12-03_t-709-p40-respaldo-r2.md)
 - 1.0.865 · [2026-12-03 — T-705 — El límite de `legacy/workflows` se vigila también en la imagen de CI, y se poda a 219](registro/2026-12-03_t705-poda-legacy-workflows.md)
 - 1.0.864 · [2026-12-03 — T-708 — La P40 se para si una provincia tiene un mapa más nuevo sin resultados](registro/2026-12-03_t-708-p40-puerta04-pendiente.md)
 - 1.0.863 · [2026-12-03 — Operador — Ficha de campaña «52 provincias 2025, cierre» (D-52)](registro/2026-12-03_operador-ficha-52-provincias.md)
