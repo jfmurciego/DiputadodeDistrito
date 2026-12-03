@@ -5,7 +5,7 @@
 #   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
 #   la evidencia de este run en el ensayo, que solo llega a main en el cierre. El checkout y git no cambian; sin campaña,
-#   como la 1.0.11.
+#   como la 1.0.11. En campaña sin capturas del territorio (orden <21) para cerrada: 26 «P20_VISTA_CAMPANA_VACIA».
 # MOTIVO 1.0.12: P00 47049380663 («Desde el principio»): nac28 (job 144068603518) y nac29 (job 144068207661) con
 #   «run/revisión/digest pre-M04 no coinciden con la habilitación registrada» (habilitación de un run anterior en main) y
 #   nac43 (job 144069446196) con «el contrato de generación cambió respecto a la evidencia» (contrato de main ligado al
@@ -481,8 +481,10 @@ jobs:
           VISTA_CAMPANA=''
           if [[ -n "${CAMPANA:-}" ]]; then
             VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"
-            python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
-              --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"
+            # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $TERRITORY_ID anteriores a P24 incluido (orden <21); la puerta no lee main."; exit 26; }
           fi
           export VISTA_CAMPANA
           python - <<'PY'

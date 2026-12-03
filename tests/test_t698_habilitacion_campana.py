@@ -20,6 +20,8 @@ QUÉ HACE: la plantilla de tests/test_t690_ensayo_campana.py (git real, `gh` de 
   real), P24 «acreditar» (orden 20, real, con el espacio de artefactos del territorio) y la puerta de P20 (real).
   `ReproduceElFalloReal` ejecuta la puerta de la 1.0.11 (tests/_t698.deshacer) y exige los mensajes del run real;
   `LoteEnLaMismaP00` repite el recorrido con 15 territorios (el lote real más grande) en la misma P00.
+  `VistaVaciaParaCerrada`: en campaña, sin capturas del territorio (orden <21), la puerta para con 26
+  P20_VISTA_CAMPANA_VACIA y no lee main.
   `FueraDeCampanaNoCambia`: sin campaña, la puerta nueva y la de la 1.0.11 dan la misma salida (código, stdout y stderr),
   también con main al día, y no se crea vista.
 TRAMO SIMULADO: P11 registrar exige el paquete de fuentes del INE: se escribe su captura (contrato y catálogo, como
@@ -308,7 +310,9 @@ class ReproduceElFalloReal(unittest.TestCase):
     """Con la puerta de la 1.0.11 (la de main en el run 47049380663), los mismos mensajes que en el run real."""
 
     def test_la_puerta_anterior_mezcla_main_con_la_evidencia_de_este_run(self):
-        territorios = {"nac28": "habilitado_anterior", "nac43": "pendiente", "nac51": "sin_preparar"}
+        # nac28 y nac29 cayeron igual (habilitación de un run anterior en main); los dos, por separado.
+        territorios = {"nac28": "habilitado_anterior", "nac29": "habilitado_anterior", "nac43": "pendiente",
+                       "nac51": "sin_preparar"}
         anterior = _puerta_anterior()
         with tempfile.TemporaryDirectory() as td:
             e = EscenarioLote(Path(td), territorios)
@@ -354,6 +358,22 @@ class FueraDeCampanaNoCambia(unittest.TestCase):
                                  (vieja.returncode, vieja.stdout, vieja.stderr), f"{t} ({estado})")
                 self.assertEqual(nueva.returncode == 0, estado == "al_dia", f"{t} ({estado}): {nueva.stderr[-500:]}")
                 self.assertEqual(list(e.temp(f"puerta-{t}").iterdir()), [], f"{t}: sin campaña no hay vista")
+
+
+@unittest.skipUnless(shutil.which("git") and shutil.which("bash") and shutil.which("jq"), "git, bash y jq necesarios")
+class VistaVaciaParaCerrada(unittest.TestCase):
+    """En campaña, sin capturas del territorio hasta P24 la puerta no lee main: para con 26 P20_VISTA_CAMPANA_VACIA."""
+
+    def test_campana_sin_capturas_del_territorio(self):
+        with tempfile.TemporaryDirectory() as td:
+            e = EscenarioLote(Path(td), {"nac28": "habilitado_anterior", "nac08": "al_dia"})
+            preflight = e.cadena("nac28")
+            # Otra campaña (sin capturas) y otro territorio de la misma campaña (nac08 no ha corrido P11 ni P24).
+            for t, campana in (("nac28", "c-t698-otra"), ("nac08", CAMPANA)):
+                r = e.puerta(t, preflight, campana=campana)
+                self.assertEqual(r.returncode, 26, f"{t} {campana}: {r.stdout[-500:]}{r.stderr[-1500:]}")
+                self.assertIn("P20_VISTA_CAMPANA_VACIA", r.stdout + r.stderr)
+                self.assertNotIn("GENERATION_CONTRACT_BLOCK", r.stdout + r.stderr, "no debe llegar a leer main")
 
 
 class VistaDeCampana(unittest.TestCase):

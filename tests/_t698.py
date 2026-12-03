@@ -17,8 +17,11 @@ VISTA = (
     "VISTA_CAMPANA=''\n"
     'if [[ -n "${CAMPANA:-}" ]]; then\n'
     '  VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"\n'
-    '  python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \\\n'
-    '    --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA"\n'
+    '  tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \\\n'
+    '    --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"\n'
+    "  # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.\n"
+    '  [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de '
+    '$TERRITORY_ID anteriores a P24 incluido (orden <21); la puerta no lee main."; exit 26; }\n'
     "fi\n"
     "export VISTA_CAMPANA\n"
 )
