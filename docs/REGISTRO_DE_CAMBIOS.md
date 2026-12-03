@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.868
+Versión: 1.0.869
 Fecha: 2026-12-03
-Alcance: Coordinador — Tablero: la web pública pasa a verde
+Alcance: T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_coordinador-estado-web-verde.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:671c31904d9821cba328f5ddda3f1a4091ce8f6f
+Cambios/motivo: entrada docs/registro/2026-12-03_t706-ci-reparto.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5b6a6737d6d1a458bb9772698cde972af83e4b20
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:671c31904d9821cba328f5ddda3f1a4091ce8f6f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.869 · [2026-12-03 — T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios](registro/2026-12-03_t706-ci-reparto.md)
 - 1.0.868 · [2026-12-03 — Coordinador — Tablero: la web pública pasa a verde](registro/2026-12-03_coordinador-estado-web-verde.md)
 - 1.0.867 · [2026-12-03 — T-699b — Regla única del MANIFEST de comunidad: D-17 sin CERA y CERA con D-274 (D-266)](registro/2026-12-03_t699b-manifest-comunidad.md)
 - 1.0.866 · [2026-12-03 — T-709 — P40: respaldo de R2 cuando el run vigente caducó en Actions](registro/2026-12-03_t-709-p40-respaldo-r2.md)
