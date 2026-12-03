@@ -2576,6 +2576,7 @@ territories:
         source_commit: e10a8b12007fe8f9f3a52b826201ce4f7369d2cf
       evidence:
         territorial_product: territorios/nac51/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac51/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac52
   name: Congreso Melilla
