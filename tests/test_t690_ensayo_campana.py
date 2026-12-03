@@ -1,8 +1,14 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
+CAMBIOS 1.1.0: T-694: ensayo con DOS territorios en la misma P00 (`DosTerritoriosEnLaMismaP00`): los nombres de artefacto
+  se calculan con las expresiones REALES de los YAML (P00 cadena → P20 «acreditar» → P21-P24, y la ruta «generar»), y los
+  pasos `run:` reales (`entrada`, «Resolver estado anterior», P24) corren con `bash -eo pipefail`. El `gh` de prueba admite,
+  como GitHub, varios artefactos con el mismo nombre en un run (baja el primero) y el filtro `?name=`. Con el código de
+  T-690 cae en el primer choque (P21 baja el paquete del otro territorio); con T-694 pasa. Más: la guarda cerrada de
+  `entrada` y de P30 (código 23) y la auditoría estática de nombres (todo nombre con run_id lleva territorio o espacio).
 CAMBIOS 1.0.0: fichero nuevo.
 MOTIVO: run 46930295861 (nac08). En campaña, cada job de registro empieza con el «Registro en ensayo» y HEAD pasa a
   ser un commit local que nunca llega a GitHub; varios pasos lo tomaban como identidad del código. Regla (propietario,
@@ -104,6 +110,11 @@ GH_FALSO = textwrap.dedent('''\
     a = sys.argv[1:]
     if a[:1] == ["api"] and "/artifacts" in a[1]:
         texto = (base / "artifacts.json").read_text()
+        if "name=" in a[1]:  # como GitHub: `?name=` filtra por nombre exacto (T-694)
+            nombre = a[1].split("name=", 1)[1].split("&", 1)[0]
+            lista = json.loads(texto)
+            lista["artifacts"] = [x for x in lista["artifacts"] if x["name"] == nombre]
+            texto = json.dumps(lista)
         if "--jq" in a:  # como `gh --jq`: cadenas sin comillas
             import subprocess
             texto = subprocess.run(["jq", "-r", a[a.index("--jq") + 1]], input=texto, capture_output=True,
@@ -111,7 +122,12 @@ GH_FALSO = textwrap.dedent('''\
         print(texto, end="")
     elif a[:2] == ["run", "download"]:
         nombre, destino = a[a.index("--name") + 1], a[a.index("--dir") + 1]
-        shutil.copytree(base / nombre, destino, dirs_exist_ok=True)
+        # Con nombres repetidos en el run, GitHub entrega uno (aquí, el primero subido): el de otro territorio (T-694).
+        lista = json.loads((base / "artifacts.json").read_text())["artifacts"]
+        hit = next((x for x in lista if x["name"] == nombre), None)
+        if hit is None:
+            sys.exit("gh de prueba: no existe el artefacto " + nombre)
+        shutil.copytree(base / hit.get("dir", nombre), destino, dirs_exist_ok=True)
     else:
         sys.exit("gh de prueba: orden no prevista: " + " ".join(a))
     ''')
@@ -202,16 +218,19 @@ class Escenario:
             raise AssertionError(f"{workflow} / {job} / {nombre}: rc={r.returncode}\n{r.stdout[-3000:]}\n{r.stderr[-4000:]}")
         return dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines() if "=" in l)
 
-    def subir_artefacto(self, nombre: str, ficheros: dict[str, Path]) -> None:
-        d = self.artefactos / nombre
+    def subir_artefacto(self, nombre: str, ficheros: dict[str, Path], digest: str | None = None) -> None:
+        """Como upload-artifact: un nombre repetido en el run NO falla (GitHub lo admitió 15 veces en 46961719612)."""
+        lista = json.loads((self.artefactos / "artifacts.json").read_text(encoding="utf-8"))
+        repes = sum(1 for x in lista["artifacts"] if x["name"] == nombre)
+        carpeta = nombre if not repes else f"{nombre}#{repes}"
+        d = self.artefactos / carpeta
         d.mkdir(parents=True, exist_ok=True)
         for rel, origen in ficheros.items():
             (d / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(origen, d / rel) if origen.is_file() else shutil.copytree(origen, d / rel)
-        lista = json.loads((self.artefactos / "artifacts.json").read_text(encoding="utf-8"))
-        digest = {f"ddd-state-{RUN_P20}-M03": SHA_C, f"ddd-state-{RUN_P20}-M03U": SHA_D,
-                  f"ddd-internal-units-{RUN_P20}": SHA_A}.get(nombre, "0" * 64)
-        lista["artifacts"].append({"name": nombre, "expired": False, "digest": f"sha256:{digest}"})
+        digest = digest or {f"ddd-state-{RUN_P20}-M03": SHA_C, f"ddd-state-{RUN_P20}-M03U": SHA_D,
+                            f"ddd-internal-units-{RUN_P20}": SHA_A}.get(nombre, "0" * 64)
+        lista["artifacts"].append({"name": nombre, "expired": False, "digest": f"sha256:{digest}", "dir": carpeta})
         (self.artefactos / "artifacts.json").write_text(json.dumps(lista), encoding="utf-8")
 
     def existe_en_github(self, sha: str) -> bool:
@@ -411,6 +430,269 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
         ruta = co / f"territorios/{TID}/evidencia/generaciones_m06/{RUN}.json"
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(manifiesto, indent=2) + "\n", encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# T-694: dos territorios en la misma P00 (mismo github.run_id). Run 46961719612: 15 territorios, 14 con
+# «PAQUETE_OTRO_TERRITORIO: el paquete es de nac02 y el contrato de nac05» en «P20 acreditar / P21».
+# ---------------------------------------------------------------------------------------------------------------------
+OTRO = "nac09"  # el segundo territorio de la matriz (TID = nac08 lleva la fixture completa de P24)
+_REF = re.compile(r"(github\.run_id|inputs\.[a-z_]+|env\.[A-Z_]+|needs\.[a-z0-9_]+\.outputs\.[a-z0-9_]+"
+                  r"|steps\.[a-z0-9_]+\.outputs\.[a-z0-9_]+)")
+
+
+def _valor(expr: str, ctx: dict) -> str:
+    """Evalúa SOLO las formas de expresión de GitHub que usan los nombres de artefacto; cualquier otra, error."""
+    e = expr.strip()
+    m = re.fullmatch(r"(.+?) != '' && format\('([^']*)', (.+?)\) \|\| ''", e)
+    if m:
+        return m.group(2).replace("{0}", _valor(m.group(3), ctx)) if _valor(m.group(1), ctx) != "" else ""
+    m = re.fullmatch(r"(.+?) == 'true' && (format\(.+\)) \|\| ''", e)
+    if m:
+        return _valor(m.group(2), ctx) if _valor(m.group(1), ctx) == "true" else ""
+    m = re.fullmatch(r"format\('([^']*)', (.+)\)", e)
+    if m:
+        s = m.group(1)
+        for i, arg in enumerate(m.group(2).split(", ")):
+            s = s.replace("{%d}" % i, _valor(arg, ctx))
+        return s
+    if _REF.fullmatch(e):
+        if e not in ctx:
+            raise AssertionError(f"el ensayo no declara el valor de {e}")
+        return str(ctx[e])
+    raise AssertionError(f"expresión de GitHub no prevista en un nombre de artefacto: {e}")
+
+
+def nombre_yaml(plantilla: str, ctx: dict) -> str:
+    return re.sub(r"\$\{\{ (.*?) \}\}", lambda m: _valor(m.group(1), ctx), plantilla)
+
+
+def _wf(nombre: str) -> dict:
+    return yaml.safe_load((WF / nombre).read_text(encoding="utf-8"))
+
+
+def _artefactos_de(doc: dict, job: str, accion: str) -> list[tuple[str, str]]:
+    """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job."""
+    return [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in doc["jobs"][job]["steps"]
+            if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+
+
+class DosTerritoriosEnLaMismaP00(unittest.TestCase):
+    """Ensayo de T-694: P00 cadena → P20 «acreditar» (P21-P24) y la ruta «generar» para nac08 y nac09 en el mismo run."""
+
+    def _entrada(self, e: Escenario, territorio: str, ns: str, campana: str = CAMPANA) -> subprocess.CompletedProcess:
+        run = paso("p20-distritos.yml", "entrada", "entrada")
+        out = e.base / f"entrada-{territorio}-{abs(hash(ns))}"
+        out.write_text("", encoding="utf-8")
+        env = dict(os.environ, GITHUB_OUTPUT=str(out), GITHUB_RUN_ID=RUN, RUTA="acreditar",
+                   IN_PARAMS=f"territorios/{territorio}/config/{territorio}_2025.yaml", IN_MODE="execute",
+                   IN_ARTIFACT_NAMESPACE=ns, IN_CAMPANA=campana, IN_PERSIST_STATE="true", IN_PREFLIGHT_ONLY="true",
+                   IN_REQUIRE_UNIQUE_HASHES="false", IN_MOTOR="")
+        for k in ("FROM_STAGE", "TO_STAGE", "CHECKPOINT_RUN_ID", "SOURCE_PACKAGE_RUN_ID", "SOURCE_PACKAGE_ARTIFACT_NAME",
+                  "SOURCE_PACKAGE_ARTIFACT_SHA256", "EXECUTION_AUTHORIZATION", "SOURCE_REF", "INVOCATION_CONTEXT",
+                  "OPTIMIZATION_ALGORITHM", "GERRYCHAIN_ENTRYPOINT", "SOURCE_EVIDENCE_RUN_ID",
+                  "SOURCE_EVIDENCE_ARTIFACT_NAME", "SOURCE_EVIDENCE_ARTIFACT_SHA256", "SOURCE_EVIDENCE_PACKAGE_SHA256"):
+            env.setdefault(f"IN_{k}", "")
+        r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], capture_output=True, text=True, env=env)
+        r.salidas = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines() if "=" in l)
+        return r
+
+    def _marca(self, e: Escenario, territorio: str) -> Path:
+        m = e.base / f"marca-{territorio}"
+        m.mkdir(exist_ok=True)
+        (m / "territorio.txt").write_text(territorio, encoding="utf-8")
+        return m / "territorio.txt"
+
+    def _bajar(self, e: Escenario, nombre: str, territorio: str, donde: str) -> None:
+        destino = e.base / f"bajada-{territorio}-{abs(hash(nombre))}"
+        r = subprocess.run(["gh", "run", "download", RUN, "--name", nombre, "--dir", str(destino)], capture_output=True,
+                           text=True, env=dict(os.environ, PATH=f"{e.bin}{os.pathsep}{os.environ['PATH']}",
+                                               GH_FALSO_DIR=str(e.artefactos)))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        de = (destino / "territorio.txt").read_text(encoding="utf-8")
+        self.assertEqual(de, territorio, f"{donde}: PAQUETE_OTRO_TERRITORIO: «{nombre}» es de {de} y el contrato de "
+                                         f"{territorio} (run 46961719612)")
+
+    def test_dos_territorios_no_comparten_ni_cruzan_artefactos(self):
+        cadena, p20 = _wf("p00-cadena.yml"), _wf("p20-distritos.yml")
+        with tempfile.TemporaryDirectory() as td:
+            e = Escenario(Path(td))
+            ns, subidos = {}, []
+
+            def subir(nombre: str, territorio: str, ficheros: dict | None = None, digest: str | None = None):
+                subidos.append(nombre)
+                e.subir_artefacto(nombre, {"territorio.txt": self._marca(e, territorio), **(ficheros or {})}, digest)
+
+            # P00 cadena → P20 `acreditar` (con el `with:` real) → `entrada` real: el espacio de cada territorio.
+            for t in (OTRO, TID):  # el otro primero: con nombres repetidos, GitHub le entrega a nac08 el de nac09
+                plantilla = cadena["jobs"]["acreditar"]["with"].get("artifact_namespace", "")
+                entrada = self._entrada(e, t, nombre_yaml(plantilla, {"github.run_id": RUN,
+                                                                      "needs.plan.outputs.territory_id": t}))
+                self.assertEqual(entrada.returncode, 0, entrada.stderr)
+                ns[t] = entrada.salidas["artifact_namespace"]
+            ctx = {t: {"github.run_id": RUN, "needs.entrada.outputs.artifact_namespace": ns[t],
+                       "needs.resolve.outputs.territory_id": t} for t in ns}
+
+            # P21 «Verificar datos territoriales preparados» (official_sources): sus tres subidas, en los dos territorios.
+            for t in (OTRO, TID):
+                for _, plantilla in _artefactos_de(p20, "official_sources", "upload"):
+                    subir(nombre_yaml(plantilla, ctx[t]), t)
+            # P21 «Base territorial y población» (m01): baja las fuentes y el paquete. Aquí cayó el run 46961719612.
+            for t in (TID, OTRO):
+                for donde, plantilla in _artefactos_de(p20, "m01", "download"):
+                    if "steps.state" in plantilla:
+                        continue  # M01 no tiene estado anterior
+                    self._bajar(e, nombre_yaml(plantilla, ctx[t]), t, f"P21 m01 / {donde}")
+
+            # M01 → M02 → M03 → unidades internas: cada etapa sube su estado y la siguiente lo baja con el sufijo que
+            # calcula el paso real «Resolver estado anterior».
+            etapas = [("m01", "M01", ""), ("m02", "M02", "M01"), ("m03", "M03", "M02"), ("internal_units", None, "M03")]
+            for job, etapa, previa in etapas:
+                for t in (OTRO, TID):
+                    if previa:
+                        run = paso("p20-distritos.yml", job, "state",
+                                   {"needs.entrada.outputs.artifact_namespace": ns[t]})
+                        out = e.base / f"state-{job}-{t}"
+                        out.write_text("", encoding="utf-8")
+                        r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], capture_output=True, text=True,
+                                           env=dict(os.environ, GITHUB_OUTPUT=str(out), GITHUB_RUN_ID=RUN,
+                                                    PREVIOUS_RESULT="success", M03_RESULT="success",
+                                                    CHECKPOINT_RUN_ID=""))
+                        self.assertEqual(r.returncode, 0, r.stderr)
+                        st = dict(l.split("=", 1) for l in out.read_text(encoding="utf-8").splitlines())
+                        bajada = [p for d, p in _artefactos_de(p20, job, "download") if "steps.state" in p][0]
+                        self._bajar(e, nombre_yaml(bajada, {**ctx[t], "steps.state.outputs.run_id": st["run_id"],
+                                                            "steps.state.outputs.artifact_suffix": st["artifact_suffix"],
+                                                            "env.PREVIOUS_STAGE": previa}), t, f"{job} / estado {previa}")
+                    if etapa:
+                        estado = [p for d, p in _artefactos_de(p20, job, "upload") if p.startswith("ddd-state-")][0]
+                        ficheros = {"report.json": e.base / "m03" / "report.json"} if (etapa == "M03" and t == TID) else {}
+                        subir(nombre_yaml(estado, {**ctx[t], "env.STAGE": etapa}), t, ficheros,
+                              SHA_C if (etapa == "M03" and t == TID) else None)
+            for t in (OTRO, TID):  # internal_units: M03U y unidades internas (los digests de la fixture, solo nac08)
+                for _, plantilla in _artefactos_de(p20, "internal_units", "upload"):
+                    nombre = nombre_yaml(plantilla, ctx[t])
+                    es_unidades = nombre.startswith("ddd-internal-units-")
+                    ficheros = {"job.json": e.base / "job.json"} if (es_unidades and t == TID) else {}
+                    digest = (SHA_A if es_unidades else SHA_D) if t == TID else None
+                    subir(nombre, t, ficheros, digest)
+
+            # P24 «Acreditar evidencia durable previa a Formación inicial»: pasos reales, con el `env` del job.
+            env_p24 = p20["jobs"]["pre_m04_evidence"].get("env") or {}
+            for t in (OTRO, TID):
+                ns_p24 = nombre_yaml(env_p24.get("ARTIFACT_NAMESPACE", ""), ctx[t])
+                co = e.checkout(f"pre_m04_evidence-{t}")
+                e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "Recuperar artefactos reales pre-M04",
+                           dict(GITHUB_RUN_ID=RUN, ARTIFACT_NAMESPACE=ns_p24))
+                for carpeta in (".ddd-pre-m04-m03", ".ddd-pre-m04-partition"):
+                    self.assertEqual((co / carpeta / "territorio.txt").read_text(encoding="utf-8"), t,
+                                     f"P24 {carpeta}: artefacto de otro territorio")
+                if t == TID:  # la fixture de P24 es de nac08: su digest se acredita con un único artefacto por nombre
+                    job = dict(PARAMS=CONTRATO, TERRITORY_ID=TID, SOURCE_REF=e.source_ref, GITHUB_RUN_ID=RUN,
+                               ARTIFACT_NAMESPACE=ns_p24, SOURCE_EVIDENCE_RUN_ID="", SOURCE_EVIDENCE_ARTIFACT_NAME="",
+                               SOURCE_EVIDENCE_ARTIFACT_SHA256="", SOURCE_EVIDENCE_PACKAGE_SHA256="")
+                    e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "ensayo_campana", job)
+                    e.ejecutar(co, "p20-distritos.yml", "pre_m04_evidence", "persist", job)
+                for _, plantilla in _artefactos_de(p20, "pre_m04_evidence", "upload"):
+                    subir(nombre_yaml(plantilla, ctx[t]), t)
+
+            # Ruta «generar» del mismo run (job `p20` de la cadena): su espacio y la evidencia que pide a «acreditar».
+            for t in (OTRO, TID):
+                w = cadena["jobs"]["p20"]["with"]
+                cplan = {"github.run_id": RUN, "needs.plan.outputs.territory_id": t, "needs.plan.outputs.acreditar": "true",
+                         "needs.plan.outputs.ns": f"campaign-{RUN}-1--01--{t}"}
+                ns_p20 = nombre_yaml(w["artifact_namespace"], cplan)
+                self.assertNotEqual(ns_p20, ns[t], f"{t}: «acreditar» y «generar» comparten espacio en el mismo run")
+                pedido = nombre_yaml(w["generation_preflight_artifact_name"], cplan)
+                self._bajar(e, pedido, t, "P20 «generar» / evidencia pre-M04 de «acreditar»")
+                for job in ("resolve", "official_sources", "m01", "internal_units", "auditoria"):
+                    for _, plantilla in _artefactos_de(p20, job, "upload"):
+                        if "env.STAGE" in plantilla:
+                            continue  # las etapas del motor: mismo patrón que M01-M03, ya ensayado
+                        subir(nombre_yaml(plantilla, {**ctx[t], "needs.entrada.outputs.artifact_namespace": ns_p20}), t)
+
+            repetidos = sorted({n for n in subidos if subidos.count(n) > 1})
+            self.assertEqual(repetidos, [], "nombres de artefacto repetidos en el mismo run (uno por territorio)")
+
+    def test_entrada_para_cerrada_sin_el_territorio_en_campana(self):
+        with tempfile.TemporaryDirectory() as td:
+            e = Escenario(Path(td))
+            for ns in ("", f"campaign-{RUN}-1--00--{OTRO}", f"campaign-999-1--00--{TID}", TID):
+                r = self._entrada(e, TID, ns)
+                self.assertEqual(r.returncode, 23, f"espacio {ns!r}: {r.stderr}")
+                self.assertIn("P20_ARTIFACT_NAMESPACE_SIN_TERRITORIO", r.stderr)
+            self.assertEqual(self._entrada(e, TID, f"campaign-{RUN}-1--00--{TID}").returncode, 0)
+            sin_campana = self._entrada(e, TID, "", campana="")  # botón: un territorio por run, nombres sin espacio
+            self.assertEqual(sin_campana.returncode, 0, sin_campana.stderr)
+            self.assertEqual(sin_campana.salidas["artifact_namespace"], "")
+
+    def test_p30_para_cerrada_sin_el_territorio_en_campana(self):
+        from tests._t694 import GUARDA_P30
+        doc = _wf("p30-resultados-electorales.yml")
+        run = next(s["run"] for s in doc["jobs"]["incorporar"]["steps"] if s.get("id") == "resolve")
+        self.assertIn(GUARDA_P30, run, "la guarda de P30 no está en «Verificar elegibilidad del territorio»")
+        for ns, campana, rc in ((f"campaign-{RUN}-1--01--{TID}", CAMPANA, 0), ("", CAMPANA, 23),
+                                (f"campaign-{RUN}-1--01--{OTRO}", CAMPANA, 23), ("", "", 0)):
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", "territory_id=" + TID + "\n" + GUARDA_P30],
+                               capture_output=True, text=True,
+                               env=dict(os.environ, CAMPANA=campana, NAMESPACE=ns, GITHUB_RUN_ID=RUN))
+            self.assertEqual(r.returncode, rc, f"{ns!r} {campana!r}: {r.stdout}{r.stderr}")
+            if rc:
+                self.assertIn("P30_ARTIFACT_NAMESPACE_SIN_TERRITORIO", r.stdout)
+
+    def test_busqueda_por_nombre_exige_uno_y_para_si_falla_la_api(self):
+        """`unico` (P20, punto de control) y `vivo_unico` (P30), extraídos del YAML real: uno → sí; repetido → no; API caída → 1."""
+        casos = (("p20-distritos.yml", "resolver_interfaz", "unico"),
+                 ("p30-resultados-electorales.yml", "incorporar", "vivo_unico"))
+        with tempfile.TemporaryDirectory() as td:
+            e = Escenario(Path(td))
+            marca = self._marca(e, TID)
+            e.subir_artefacto("ddd-decision-123", {"territorio.txt": marca})
+            for _ in range(2):  # repetido, como los 15 `ddd-decision-<run>` del run 46961719612
+                e.subir_artefacto("ddd-state-123-M03", {"territorio.txt": marca})
+            caido = e.base / "bin-caido"
+            caido.mkdir()
+            (caido / "gh").write_text("#!/bin/sh\necho 'HTTP 503' >&2\nexit 1\n", encoding="utf-8")
+            (caido / "gh").chmod(0o755)
+            for wf, job, fn in casos:
+                texto = next(s["run"] for s in _wf(wf)["jobs"][job]["steps"] if f"{fn}() {{" in str(s.get("run")))
+                definicion = re.search(rf"(?ms)^ *{fn}\(\) \{{.*?^ *\}}\n", texto).group(0)
+                for nombre, binario, rc in (("ddd-decision-123", e.bin, 0), ("ddd-state-123-M03", e.bin, 1),
+                                            ("ddd-state-123-M04", e.bin, 1), ("ddd-decision-123", caido, 1)):
+                    guion = definicion + f'if {fn} 123 {nombre}; then echo SI; else echo NO; fi\n'
+                    r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], capture_output=True, text=True,
+                                       env=dict(os.environ, PATH=f"{binario}{os.pathsep}{os.environ['PATH']}",
+                                                GH_FALSO_DIR=str(e.artefactos), GITHUB_REPOSITORY="propietario/ddd"))
+                    if binario == caido:
+                        self.assertEqual(r.returncode, 1, f"{fn}: con la API caída debe parar")
+                        self.assertIn("No se pudieron consultar", r.stdout)
+                    else:
+                        self.assertEqual(r.returncode, 0, r.stderr)
+                        self.assertEqual(r.stdout.strip(), "SI" if rc == 0 else "NO", f"{fn} {nombre}")
+
+    def test_auditoria_de_nombres_con_run_id(self):
+        """Todo nombre de artefacto con run_id de la cadena lleva territorio o espacio, o es legítimo (único por run)."""
+        legitimos = {  # nombre → por qué es único en su run
+            "imagenes-distritos-${{ github.run_id }}": "P14 (botón de P10, tipo imágenes): no lo llama la P00",
+        }
+        por_territorio = re.compile(r"artifact_namespace|ARTIFACT_NAMESPACE|territory_id|inputs\.territorio|"
+                                    r"generation_preflight_artifact_name|steps\.state\.outputs\.artifact_suffix|"
+                                    r"product_artifact_name|audit_artifact_name|steps\.electoral\.outputs\.artifact_name|"
+                                    r"needs\.puerta_0[1-4]\.outputs\.artifact_name")  # la puerta devuelve el nombre que recibió
+        sin_territorio = []
+        for f in ("p00-cadena.yml", "p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml"):
+            doc = _wf(f)
+            for jn, job in doc["jobs"].items():
+                for s in job.get("steps") or []:
+                    nombre = (s.get("with") or {}).get("name") if "-artifact" in s.get("uses", "") else None
+                    if nombre and not por_territorio.search(nombre) and nombre not in legitimos:
+                        sin_territorio.append(f"{f}/{jn}: {nombre}")
+        self.assertEqual(sin_territorio, [])
+        cadena = _wf("p00-cadena.yml")
+        for jn, job in cadena["jobs"].items():  # cada llamada de la cadena a P20, P30 o una puerta lleva su espacio
+            if any(x in job.get("uses", "") for x in ("p20-distritos", "p30-resultados", "puerta-validacion")):
+                self.assertIn("artifact_namespace", job.get("with") or {}, f"p00-cadena/{jn} sin artifact_namespace")
+
 
 if __name__ == "__main__":
     unittest.main()

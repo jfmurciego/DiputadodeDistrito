@@ -3,8 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 04 — Generar distritos iniciales
-VERSIÓN: 7.7.0
-NOMBRE DE VERSIÓN: Formación global condicional (Deslinde 1.4)
+VERSIÓN: 7.8.0
+NOMBRE DE VERSIÓN: Entradas con código (Deslinde 1.5)
 FECHA: 2026-12-02
 ESTADO: activo; default nacional y regresiones certificadas sobre Aragón y Castilla y León.
 FUNCIÓN: ejecutar el motor M04 canónico con preflight atómico, política de puertas dependientes y closed target cores conformes antes de exponer una unidad residual flexible para M05.
@@ -12,11 +12,15 @@ ENTRADAS: grafo M03, geometría M01 y configuración territorial.
 SALIDAS: K distritos iniciales, unidades DDD y diagnóstico M04.
 REGLAS DURAS: provincia, K, cuotas, población y contigüidad invariantes; no se crean pasarelas; la política de componentes conserva el mínimo de puertas que mantiene conectada cada componente provincial exterior; la unidad :F no cambia asignación M04.
 COMPATIBILIDAD: sin `gateway_policy`, el motor preserva puertas sólo para componentes exteriores realmente dependientes; `preserve_component_gateways` y `legacy` siguen disponibles si se declaran explícitamente. Si existe una sección fronteriza individual que cubre el déficit, el resultado es idéntico a 7.5.9.
-CAMBIOS: 7.7.0 (T-666): si la formación rápida se para, o su salida no cumple el núcleo de Deslinde y la optimización canónica (sondeada en copia temporal) tampoco lo repara, entra la formación global exacta de Deslinde 1.4 (ddd_core/m04_formacion_global.py): plan con el formato de hoy o certificado de infactibilidad. Lo que hoy pasa no cambia.
+CAMBIOS: 7.8.0 (T-666b): antes de la formación rápida, la geometría M01 y el grafo M03 se validan con los códigos de
+  Deslinde (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO; ddd_core/m04_formacion_global.
+  validar_entradas): un defecto para con su código. Lo que hoy pasa no cambia.
+  7.7.0 (T-666): si la formación rápida se para, o su salida no cumple el núcleo de Deslinde y la optimización canónica (sondeada en copia temporal) tampoco lo repara, entra la formación global exacta de Deslinde 1.4 (ddd_core/m04_formacion_global.py): plan con el formato de hoy o certificado de infactibilidad. Lo que hoy pasa no cambia.
   7.6.0: cuando ninguna sección fronteriza individual cubre el déficit del residual, la unidad :F puede ser un conjunto conexo de secciones fronterizas del residual, adyacente al receptor, que cubra el déficit sin desconectar al donante ni superar el slack del donante ni el techo del receptor.
-MOTIVO: 7.7.0 — T-666 (D-265, D-267): Madrid y Málaga 2025 se atascaban y se resolvían con parches por territorio.
+MOTIVO: 7.8.0 — T-666b (D-266 punto 1): ningún defecto de entrada se rellena en silencio ni falla sin código.
+  7.7.0 — T-666 (D-265, D-267): Madrid y Málaga 2025 se atascaban y se resolvían con parches por territorio.
   7.6.0 — Congreso Álava (T-02): el residual de Vitoria (01059:R) debía ceder 14.402 habitantes y ninguna sección individual llega a esa población, por lo que M04 abortaba antes de M05.
-ANTERIOR: legacy/modulo04/04_generar_semillas_v7.6.0.py
+ANTERIOR: legacy/modulo04/04_generar_semillas_v7.7.0.py
 """
 from __future__ import annotations
 
@@ -36,7 +40,7 @@ from ddd_core.config import load_params_yaml, module_cfg, require, hard_limits
 from ddd_core import m04_seed_engine
 from ddd_core import m04_formacion_global
 
-ENTRYPOINT_VERSION = "7.7.0"
+ENTRYPOINT_VERSION = "7.8.0"
 
 
 def load_geo(path):
@@ -322,6 +326,8 @@ def main():
     args = ap.parse_args()
     prepare_hard_partitions(args.params)
     cfg = load_params_yaml(args.params)
+    # 7.8.0 (T-666b): entradas con código antes de cualquier formación.
+    m04_formacion_global.validar_entradas(cfg, load_geo=load_geo)
     s4 = module_cfg(cfg, "modulo_04_generar_semillas", "step4_seed_districts")
     rapida_ok, error_rapida = True, None
     try:

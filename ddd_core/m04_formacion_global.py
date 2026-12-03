@@ -3,15 +3,32 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Formación global condicional
+VERSIÓN: 1.3.0
+NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes · escalera D-268
 FECHA: 2026-12-02
-ESTADO: candidato (T-666)
-CAMBIOS: 1.0.0 — fichero nuevo.
-MOTIVO: T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
+ESTADO: candidato (T-666b)
+CAMBIOS: 1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (Deslinde 1.7) cuando da un certificado.
+  Si llega a un plan con algún peldaño, ese plan NO es la salida de M04 (M05, M06 y el validador aún no conocen las
+  relajaciones): se guarda aparte (`*_m04_plan_escalera.geojson.zip` y su informe) y M04 para con
+  FORMACION_GLOBAL_CERTIFICADO, el certificado y los peldaños usados (clase, unidad, certificado previo). Sin
+  peldaños, como 1.2.0.
+  1.2.0 (T-666b, PR-2) — las islas ya entran (Deslinde 1.6): el informe de la formación global lleva
+  `componentes` (deslinde.componentes): componentes físicos (grafo terrestre + enlaces declarados, aunque la
+  provincia no esté partida), cada uno con su clase y certificado («isla menor que un distrito», «entre suelo y
+  techo», «indivisible mayor que el techo»), reparto exacto de K entre ellos y qué exenciones declaradas quedan
+  probadas. Lo declarado (province_districts) que no suma K o no cabe en los componentes de su partición para con
+  COMPONENTES_DECLARADO_SUMA_K o COMPONENTES_DECLARADO_FUERA. FORMACION_GLOBAL_NO_APLICA ya no sale por las islas.
+  1.1.0 (T-666b) — validar_entradas: antes de la formación rápida, la geometría M01 y el grafo M03 se validan con
+  deslinde.entradas (ENTRADA_POBLACION_FALTA, ENTRADA_SIN_GEOMETRIA, ENTRADA_MUNICIPIO_NO_CONEXO); un defecto para con
+  su código. _cargar ya no da población 0 a un nodo sin `pop` (lo para la validación). Lo que hoy pasa no cambia.
+  Una entrada M01 (tabla geográfica) sin columna de geometría para con ENTRADA_SIN_GEOMETRIA; solo la composición
+  certificada (tabla sin tipo geográfico ni columna de geometría) pasa sin comprobar la geometría, con aviso (T-666d).
+  1.0.0 — fichero nuevo.
+MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código, nunca un relleno silencioso.
+  1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.2.0_20261202.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -45,7 +62,7 @@ if str(_DESLINDE) not in sys.path:
 
 from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.3.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
@@ -87,7 +104,7 @@ def _cargar(cfg, load_geo=None):
     idf = require(s4.get("id_field"), "Falta id")
     provf, munf, nomf = s4.get("province_field", "CPRO"), s4.get("municipality_field", "CUMUN"), s4.get(
         "municipality_name_field", "NMUN")
-    pop = {str(n["id"]): int(n.get("pop", 0)) for n in grafo["nodes"]}
+    pop = {str(n["id"]): int(n["pop"]) for n in grafo["nodes"]}  # validada antes (validar_entradas)
     secs, nombres = [], {}
     for r in g.drop(columns=[c for c in ("geometry",) if c in g.columns]).to_dict("records"):
         sid = str(r[idf])
@@ -100,6 +117,50 @@ def _cargar(cfg, load_geo=None):
     aristas = [(str(e["u"]), str(e["v"]), e.get("shared_border_m")) for e in grafo["edges"]
                if str(e["u"]) in pop and str(e["v"]) in pop]
     return g, idf, secs, aristas, nombres
+
+
+def validar_entradas(cfg, load_geo=None) -> dict:
+    """1.1.0 (T-666b): valida lo que recibe la formación (geometría M01 y grafo M03, con los enlaces declarados) con
+    los códigos de Deslinde (deslinde.entradas) ANTES de la formación rápida. Un defecto para con su código; nunca se
+    rellena. En las provincias que hoy pasan no hay ningún defecto: no cambia nada."""
+    from deslinde import entradas as E  # noqa: PLC0415
+
+    load_geo = _cargador(load_geo)
+    s4 = _paso4(cfg)
+    grafo = json.loads(Path(require(s4.get("in_graph_json"), "Falta M04 grafo")).read_text(encoding="utf-8"))
+    g = load_geo(require(s4.get("in_geojson"), "Falta M04 geojson"))
+    idf = require(s4.get("id_field"), "Falta id")
+    munf = s4.get("municipality_field", "CUMUN")
+    if munf not in g.columns:
+        raise SystemExit(f"M04 {E.MUNICIPIO_NO_CONEXO}: la geometría no trae el campo de municipio {munf!r}")
+    try:
+        import geopandas as gpd  # noqa: PLC0415
+        geografica = isinstance(g, gpd.GeoDataFrame)
+    except ImportError:
+        geografica = False
+    if not geografica and "geometry" not in g.columns:
+        # Ruta de la composición certificada (M06 certificada, sin geometría por diseño: una tabla sin tipo geográfico
+        # ni columna de geometría). Se comprueban ids, población y municipios; la geometría no se puede comprobar y
+        # no se rellena. La ruta normal (GeoJSON de M01) siempre llega como tabla geográfica: allí falta = para.
+        llena = [True] * len(g)
+        print("[Módulo 4] entrada sin geometría (composición certificada): no se comprueba ENTRADA_SIN_GEOMETRIA; "
+              "ids, población y municipios sí")
+    else:
+        try:
+            geom = g.geometry
+        except AttributeError as exc:
+            raise SystemExit(f"M04 {E.SIN_GEOMETRIA}: la entrada M01 no trae columna de geometría") from exc
+        llena = ~(geom.isna() | geom.is_empty)
+    secs = [E.SeccionEntrada(str(i), str(m), bool(ok)) for i, m, ok in zip(g[idf], g[munf], llena)]
+    nodos = {str(n["id"]): n.get("pop") for n in grafo["nodes"]}
+    aristas = [(str(e["u"]), str(e["v"])) for e in grafo["edges"]]
+    try:
+        informe = E.validar(secs, nodos, aristas)
+    except E.ErrorEntrada as exc:
+        raise SystemExit(f"M04 {exc}") from exc
+    print(f"[Módulo 4] entradas válidas (Deslinde entradas {E.VERSION}): secciones={informe['secciones']} "
+          f"municipios={informe['municipios']}")
+    return informe
 
 
 def violaciones_salida(cfg, ruta_geo, load_geo=None) -> list[str]:
@@ -148,13 +209,14 @@ def sondear_optimizacion(params_path: str, cfg, load_geo=None) -> list[str] | No
         return violaciones_salida(cfg, salida)
 
 
-def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
-    """Salida de formación con el formato de hoy y su informe."""
+def _escribir(cfg, g, idf, res, secs, informe_rapida: dict, out: str | None = None,
+              report_path: str | None = None) -> dict:
+    """Salida de formación con el formato de hoy y su informe (por defecto, las rutas de M04 del contrato)."""
     from ddd_core.m04_seed_engine_v7411 import write_geo  # noqa: PLC0415
     from ddd_core.m04_partition_contract import validate_and_annotate_partition  # noqa: PLC0415
 
     s4 = _paso4(cfg)
-    out = require(s4.get("out_geojson"), "Falta salida M04")
+    out = out or require(s4.get("out_geojson"), "Falta salida M04")
     provf = s4.get("province_field", "CPRO")
     pop = {s.id: s.poblacion for s in secs}
     g = g.copy()
@@ -194,10 +256,53 @@ def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
            "population_districts": diag["population_districts"], "province_counts": diag["province_counts"],
            "assigned_missing": 0, "population_baseline_status": "PASS" if hard == 0 else "PASS_WITH_EXCEPTIONS",
            "formation": {"method": "deslinde_global", "entry": informe_rapida, "deslinde": res.informe}}
-    report_path = s4.get("out_report", "")
+    report_path = s4.get("out_report", "") if report_path is None else report_path
     if report_path:
         Path(report_path).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     return rep
+
+
+def informe_componentes(secs, aristas, reglas, cfg) -> dict:
+    """1.2.0: componentes FÍSICOS (grafo terrestre + enlaces declarados) de cada provincia o partición, cada uno con
+    su clase y su certificado; reparto exacto de K entre ellos; lo declarado (province_districts) comprobado por
+    partición: si no suma K o el K de una partición no se alcanza con los distritos permitidos de sus componentes (con
+    las exenciones declaradas), falla cerrado con RepartoDeclaradoError. Qué exenciones por partición declaradas
+    quedan probadas."""
+    from deslinde import componentes as C  # noqa: PLC0415
+
+    fis = C.componentes_fisicos([(s.id, s.poblacion, s.provincia, s.municipio) for s in secs], aristas)
+    k = sum(c for _, c in reglas.cuotas)
+    rg = (reglas.objetivo, reglas.suelo, reglas.techo, reglas.limite_atomico)
+    comprobado = C.comprobar_declarado(fis, dict(reglas.cuotas), k, *rg,
+                                       exentas_suelo=reglas.exentas_suelo_particion,
+                                       exentas_techo=reglas.exentas_techo_particion,
+                                       municipios_exentos_suelo=reglas.exentos_suelo)
+    comps = [c for _, cs in sorted(fis.items()) for c in cs]
+    exs, ext = set(reglas.exentas_suelo_particion), set(reglas.exentas_techo_particion)
+    mex = {str(m)[:5] for m in reglas.exentos_suelo}
+    permitidos = {c.id: C.permitidos_declarados(  # con las exenciones declaradas: lo declarado válido puede coincidir
+        c, *rg, tope=k, exento_techo=p in ext,
+        exento_suelo=p in exs or any(str(m)[:5] in mex for m, _ in c.municipios)) for p, cs in fis.items() for c in cs}
+    inf = C.repartir(comps, k, *rg, permitidos=permitidos)
+    particion = {c.id: p for p, cs in fis.items() for c in cs}
+    agregado = defaultdict(int)
+    for cid, kc in (inf.get("reparto") or {}).items():
+        agregado[particion[cid]] += kc
+    inf["declarado"] = {"reparto": dict(reglas.cuotas), "comprobado": comprobado["particiones"],
+                        "coincide_con_exacto": bool(inf.get("reparto")) and dict(agregado) == dict(reglas.cuotas)}
+    inf["no_conexas"] = {p: [c.poblacion for c in cs] for p, cs in sorted(fis.items()) if len(cs) > 1}
+    if inf.get("reparto"):
+        # por tipo: una exención de suelo solo la prueba un certificado de suelo, y una de techo uno de techo; la de
+        # una partición, si la necesita alguno de sus componentes
+        probadas = ({(particion[c], "suelo") for c in inf["exentos_suelo"]}
+                    | {(particion[c], "techo") for c in inf["exentos_techo"]})
+        declaradas = ({(p, "suelo") for p in reglas.exentas_suelo_particion}
+                      | {(p, "techo") for p in reglas.exentas_techo_particion})
+        fmt = lambda xs: [f"{p}:{t}" for p, t in sorted(xs)]  # noqa: E731
+        inf["exenciones_por_particion"] = {"declaradas": fmt(declaradas), "con_certificado": fmt(declaradas & probadas),
+                                           "sin_certificado": fmt(declaradas - probadas),
+                                           "necesarias_no_declaradas": fmt(probadas - declaradas)}
+    return inf
 
 
 def particionador(reglas):
@@ -244,15 +349,29 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
 
     particionar = particionador(reglas)
     territorio = str((cfg.get("meta") or {}).get("territory_id") or "")
+    from deslinde.componentes import RepartoDeclaradoError  # noqa: PLC0415
+    try:
+        componentes = informe_componentes(secs, aristas, reglas, cfg)
+    except RepartoDeclaradoError as exc:  # lo declarado no cabe: falla cerrado con su código, nunca se rellena
+        raise SystemExit(f"M04 {exc.codigo}: {exc.lectura}") from exc
+    exp = componentes.get("exenciones_por_particion") or {}
+    print(f"[Módulo 4] componentes (Deslinde componentes): reparto exacto={componentes.get('reparto')} "
+          f"coincide con el declarado={(componentes.get('declarado') or {}).get('coincide_con_exacto')} "
+          f"exenciones sin certificado={exp.get('sin_certificado')}", flush=True)
     res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionar, territorio=territorio,
-                   log=lambda x: print(x, flush=True))
+                   log=lambda x: print(x, flush=True), escalera=True)
+    res.informe["componentes"] = componentes
     report_path = s4.get("out_report", "")
+    escalera = res.informe.get("escalera") or []
+    if res.estado == "PLAN" and escalera:
+        return _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes, escalera)
     if res.estado == "CERTIFICADO":
         if report_path:
             dest = Path(str(report_path).replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
             if dest == Path(report_path):
                 dest = Path(report_path).with_name(Path(report_path).stem + "_certificado.json")
-            dest.write_text(json.dumps({**res.certificado, "entrada": entrada}, ensure_ascii=False, indent=2),
+            dest.write_text(json.dumps({**res.certificado, "entrada": entrada, "componentes": componentes},
+                                       ensure_ascii=False, indent=2),
                             encoding="utf-8")
         raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: {res.certificado['lectura']}")
     viol = F.validar(res, secs, aristas, cfg) if res.estado == "PLAN" else []
@@ -266,6 +385,37 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
     print(f"[Módulo 4] formación global Deslinde {F.VERSION} (modelo {F.MODELO}) PLAN K={len(set(res.plan.values()))} "
           f"entrada={entrada.get('entrada')}")
     return "global"
+
+
+def _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes, escalera) -> str:
+    """1.3.0: plan con peldaños de la escalera D-268. Se guarda aparte y M04 para con el certificado: M05, M06 y el
+    validador aún no aceptan las relajaciones (tarea aparte), así que el plan no puede ser la salida de M04."""
+    from deslinde import formacion as F  # noqa: PLC0415
+
+    viol = F.validar(res, secs, aristas, cfg)
+    out = str(require(s4.get("out_geojson"), "Falta salida M04"))
+    rp = str(s4.get("out_report", "") or "")
+    plan_out = out.replace("_m04_semillas", "_m04_plan_escalera")
+    if plan_out == out:
+        plan_out = str(Path(out).with_name("plan_escalera_" + Path(out).name))
+    plan_inf = rp.replace("_m04_informe.json", "_m04_plan_escalera_informe.json") if rp else ""
+    if plan_inf == rp:
+        plan_inf = str(Path(rp).with_name(Path(rp).stem + "_plan_escalera.json")) if rp else ""
+    if not viol:
+        _escribir(cfg, g, idf, res, secs, entrada, out=plan_out, report_path=plan_inf)
+    pasos = "; ".join(f"peldaño {u['peldaño']} en {u['nombre']} (tras «{F.CLASES.get(u['certificado_previo']['clase'], '')}»)"
+                      for u in escalera)
+    cert = {"schema": F.ESQUEMA_CERTIFICADO, "clase": "escalera", "version": F.VERSION, "modelo": F.MODELO,
+            "escalera": escalera, "plan_escalera": plan_out if not viol else None, "violaciones_plan": viol[:20],
+            "entrada": entrada, "componentes": componentes,
+            "lectura": (f"Con las reglas de hoy no hay mapa; con la escalera D-268 ({pasos}) "
+                        + ("hay un plan válido, guardado aparte." if not viol else "el plan aún no cumple el núcleo."))}
+    if rp:
+        dest = Path(rp.replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
+        if dest == Path(rp):
+            dest = Path(rp).with_name(Path(rp).stem + "_certificado.json")
+        dest.write_text(json.dumps(cert, ensure_ascii=False, indent=2), encoding="utf-8")
+    raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: {cert['lectura']}")
 
 
 def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=None, load_geo=None) -> str:
