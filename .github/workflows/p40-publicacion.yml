@@ -2,7 +2,7 @@
 # CLASE: interfaz humana de publicación
 # VERSIÓN: 1.12.0
 # ANTERIOR (1.11.1): legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
-# CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
+# CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario; decisión del Planificador 03-12: una sola `lista_completa`, la de lo que leen los pasos siguientes: `decision.json` solo se pide si `production_status.json` no trae `params` (production_metadata lee `params` de una u otra), la contigüidad se pide como hasta ahora; tras restaurar de R2 se aplica esa misma lista y, si falta algo, el territorio PARA con `P40_PRODUCTO_CADUCADO`; R2 solo guarda `ddd-minimo` y `ddd-audit-electoral`, no la auditoría ni la decisión): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
 # ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
 # CAMBIOS 1.11.1: T-695: la comprobación de M08 vivo (`vivo()`) y la espera de `github-pages-<intento>` piden el artefacto por nombre (`artifacts?name=`) y no las 100 primeras del run; con más de 100 artefactos daban «caducado»/«no visible» falsos. Sin otros cambios.
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
@@ -478,8 +478,10 @@ jobs:
           root="$(raiz_run "$item")"; inicio="$(date +%s)"; modo=selectiva
           mkdir -p "$root"
           completa() { [[ -n "$(find "$root" -name "$1" -print -quit)" ]]; }
+          # production_metadata lee `params` de production_status.json o, si falta, de decision.json: basta una de las dos fuentes.
+          params_en_estado() { local f; f="$(find "$root" -name production_status.json -print -quit)"; [[ -n "$f" ]] && jq -e '.params // empty' "$f" > /dev/null; }
           lista_completa() {
-            completa production_status.json && completa decision.json && completa manifest.json && completa '*_contiguedad_geometrica.json' \
+            completa production_status.json && completa manifest.json && completa '*_contiguedad_geometrica.json' && { completa decision.json || params_en_estado; } \
               && [[ -n "$(find "$root" \( -name '*_m06_distritos.geojson.zip' -o -name '*_m08_distritos_resultados.geojson.zip' \) -print -quit)" ]]
           }
           # T-301: los runs publicados solo conservan ddd-state-<run>-M07 (acumulado, con el M06 y su composición): sin producto en la
@@ -522,6 +524,8 @@ jobs:
                 exit 1
               fi
               modo=r2; estado_usado=R2
+              # Una sola lista (lista_completa: lo que leen los pasos siguientes), la misma que con Actions: si el paquete de R2 no la cumple, el territorio PARA.
+              lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
             fi
             if [[ "$modo" != r2 ]] && ! lista_completa; then
               # La poda T-278 pudo borrar el ddd-state M08/M06 de Actions: se restaura de R2 (sha256 verificado).

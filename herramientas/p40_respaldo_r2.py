@@ -12,11 +12,11 @@ CAMBIOS 1.0.0: fichero nuevo (T-709).
 MOTIVO: la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO: el resolver elige la última 00 con la puerta 04 en verde
   (43755466122 y 43755885850, de hace semanas) y sus artefactos de Actions habían caducado (404). El producto sigue archivado en R2
   (`ddd-minimo-<run>-M08`, D-179) y la descarga no lo miraba si fallaba la completa.
-QUÉ HACE: `p40_respaldo_r2.py <run> <raíz> [--root .]`. (1) Comprueba por la API (sin descargar) que el run caducó: 404/410 al listar sus
+QUÉ HACE: `p40_respaldo_r2.py <run> <raíz> [--root .]` (o `--territorio <run>`: imprime el territorio). (1) Comprueba por la API (sin descargar) que el run caducó: 404/410 al listar sus
   artefactos o ninguno vivo; en otro caso (artefactos vivos, 5xx, red) sale 75 sin tocar nada: no es una caducidad y el llamador conserva
   su error de siempre. (2) Si caducó, busca `ddd-minimo-<run>-M08` en `orchestracion/archivo_r2.json`, lo baja de R2, verifica su sha256 contra
-  ese registro y lo extrae en `<raíz>/ddd-state-<run>-M08/` (`restaurar_estado_r2.restaurar`); exige que traiga `production_status.json` y el
-  GeoJSON M08 (el mínimo no trae `decision.json`; ningún paso posterior de la P40 lo lee). (3) Si no está en R2 o no se puede usar, PARA con
+  ese registro y lo extrae en `<raíz>/ddd-state-<run>-M08/` (`restaurar_estado_r2.restaurar`). Que el paquete traiga lo que leen los pasos siguientes
+  lo decide `lista_completa` del workflow, la misma que con Actions (una sola definición; no hay lista aparte para R2). (3) Si no está en R2 o no se puede usar, PARA con
   `::error::P40_PRODUCTO_CADUCADO` (nombra territorio y run, rc 44): nunca elige otro run en silencio.
 SALIDAS: 0 restaurado; 44 P40_PRODUCTO_CADUCADO; 75 el run no está caducado (o no se pudo saber).
 """
@@ -91,12 +91,6 @@ def respaldar(run: str, destino: Path, root: Path = ROOT, consulta=consultar_art
     rc = r2.restaurar(run, destino, estados=("M08",), manifiesto=man, cp=cp)
     if rc != 0:
         return _parar(t, run, f"el respaldo de R2 no se pudo usar (restaurar_estado_r2 rc={rc}; motivo en las líneas anteriores)")
-    base = Path(destino) / f"ddd-state-{run}-M08"
-    faltan = [n for n, ok in (("production_status.json", any(base.rglob("production_status.json"))),
-                              ("*_m08_distritos_resultados.geojson.zip", any(base.rglob("*_m08_distritos_resultados.geojson.zip"))))
-              if not ok]
-    if faltan:
-        return _parar(t, run, f"el paquete de R2 no trae {', '.join(faltan)}")
     print(f"P40_RESPALDO_R2: {t}: run {run} restaurado desde R2 (ddd-minimo-{run}-M08, sha256 verificado)")
     return 0
 
@@ -104,9 +98,15 @@ def respaldar(run: str, destino: Path, root: Path = ROOT, consulta=consultar_art
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("run")
-    ap.add_argument("destino")
+    ap.add_argument("destino", nargs="?")
     ap.add_argument("--root", default=str(ROOT))
+    ap.add_argument("--territorio", action="store_true", help="solo imprime el territorio del run")
     a = ap.parse_args(argv)
+    if a.territorio:
+        print(territorio(Path(a.root), str(a.run)))
+        return 0
+    if not a.destino:
+        ap.error("falta <raíz>")
     return respaldar(str(a.run), Path(a.destino), Path(a.root))
 
 

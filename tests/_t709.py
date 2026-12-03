@@ -18,6 +18,8 @@ NUEVO = r'''  if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
       exit 1
     fi
     modo=r2; estado_usado=R2
+    # Una sola lista (lista_completa: lo que leen los pasos siguientes), la misma que con Actions: si el paquete de R2 no la cumple, el territorio PARA.
+    lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
   fi
   if [[ "$modo" != r2 ]] && ! lista_completa; then'''
 VIEJO = r'''  gh run download "$run" --pattern 'ddd-*' --dir "$root" || { echo "el run $run no se pudo descargar" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
@@ -25,8 +27,16 @@ VIEJO = r'''  gh run download "$run" --pattern 'ddd-*' --dir "$root" || { echo "
 NOMBRES = ("P40 Publicación",)
 
 
+# Decisión del Planificador (03-12): una sola `lista_completa`, la de lo que leen los pasos siguientes (`decision.json` solo si el estado no trae `params`).
+LISTA_NUEVA = "completa production_status.json && completa manifest.json && completa '*_contiguedad_geometrica.json' && { completa decision.json || params_en_estado; } \\"
+PARAMS_NUEVO = r'''# production_metadata lee `params` de production_status.json o, si falta, de decision.json: basta una de las dos fuentes.
+params_en_estado() { local f; f="$(find "$root" -name production_status.json -print -quit)"; [[ -n "$f" ]] && jq -e '.params // empty' "$f" > /dev/null; }
+'''
+LISTA_VIEJA = "completa production_status.json && completa decision.json && completa manifest.json && completa '*_contiguedad_geometrica.json' \\"
+
+
 def texto(t: str) -> str:
-    return t.replace(NUEVO, VIEJO)
+    return t.replace(NUEVO, VIEJO).replace(LISTA_NUEVA, LISTA_VIEJA).replace(PARAMS_NUEVO, "")
 
 
 def deshacer(o):

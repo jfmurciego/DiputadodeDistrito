@@ -41,12 +41,16 @@ AUT18, AUT19 = "43755466122", "43755885850"  # run 47074766323: «no se pudo des
 ENV_R2 = {"R2_BUCKET": "cubo", "R2_ACCOUNT_ID": "cta", "AWS_ACCESS_KEY_ID": "x", "AWS_SECRET_ACCESS_KEY": "y"}
 
 
-def _paquete() -> bytes:
+def _paquete(contiguedad: bool = True, params: bool = True) -> bytes:
+    """Paquete mínimo sintético (`seleccionar_paquete`: production_status, manifest y `_m0X_*`; sin decision.json)."""
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
         z.writestr("estado/aut18_m08_distritos_resultados.geojson.zip", b"geo")
-        z.writestr("estado/production_status.json", '{"territory_id": "aut18"}')
+        z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "territorios/aut18/config/aut18_2025.yaml"}' if params
+                   else '{"territory_id": "aut18"}')
         z.writestr("estado/manifest.json", "{}")
+        if contiguedad:
+            z.writestr("estado/aut18_m06_contiguedad_geometrica.json", "{}")
         z.writestr("MANIFEST_MINIMO.json", "{}")
     return b.getvalue()
 
@@ -67,7 +71,8 @@ def _heredoc(run: str, destino: str) -> str:
 class _Entorno:
     """Directorio de trabajo simulado: copia del helper, `gh` y `aws` falsos, manifiesto de R2 y lote."""
 
-    def __init__(self, test: unittest.TestCase, caducados: set[str], vivos_con_fallo: set[str] = frozenset(), en_r2: tuple[str, ...] = (AUT18, AUT19)):
+    def __init__(self, test: unittest.TestCase, caducados: set[str], vivos_con_fallo: set[str] = frozenset(), en_r2: tuple[str, ...] = (AUT18, AUT19),
+                 paquete: bytes | None = None):
         self.tmp = Path(tempfile.mkdtemp())
         test.addCleanup(shutil.rmtree, self.tmp, True)
         t = self.tmp
@@ -75,7 +80,7 @@ class _Entorno:
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py"):
             shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
-        self.paquete = _paquete()
+        self.paquete = paquete or _paquete()
         sha = hashlib.sha256(self.paquete).hexdigest()
         arts = {}
         for run in en_r2:
@@ -165,6 +170,22 @@ class ReproduceElFalloReal(unittest.TestCase):
         self.assertNotIn(f"P40_PRODUCTO_CADUCADO: aut18", salida)  # el que sí está en R2 no se rechaza
         self.assertNotIn("ARTEFACTO_CADUCADO_SIN_ARCHIVO", salida)
 
+    def test_paquete_de_r2_sin_contiguedad_para_ese_territorio(self):
+        e = _Entorno(self, {AUT18, AUT19}, paquete=_paquete(contiguedad=False))
+        p = e.ejecutar([AUT18, AUT19], antes=False)
+        self.assertEqual(p.returncode, 43, p.stdout + p.stderr)
+        salida = p.stdout + p.stderr
+        for run, t in ((AUT18, "aut18"), (AUT19, "aut19")):
+            self.assertIn(f"LOTE_RECHAZADO: P40_PRODUCTO_CADUCADO: {t}: el run {run} caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes", salida)
+
+    def test_sin_decision_ni_params_en_el_estado_para_pero_con_params_basta(self):
+        e = _Entorno(self, {AUT18}, paquete=_paquete(params=False))
+        p = e.ejecutar([AUT18], antes=False)
+        self.assertEqual(p.returncode, 43, p.stdout + p.stderr)
+        self.assertIn("P40_PRODUCTO_CADUCADO: aut18", p.stdout + p.stderr)
+        e2 = _Entorno(self, {AUT18}, paquete=_paquete(params=True))  # decision.json no está en R2 y no hace falta
+        self.assertEqual(e2.ejecutar([AUT18], antes=False).returncode, 0)
+
     def test_run_no_caducado_con_descarga_fallida_conserva_el_error_de_siempre_y_no_toca_r2(self):
         e = _Entorno(self, set(), vivos_con_fallo={AUT18})
         p = e.ejecutar([AUT18], antes=False)
@@ -222,20 +243,43 @@ class Helper(unittest.TestCase):
         self.assertEqual(rc, 44)
         self.assertFalse(list((self.tmp / "d").rglob("*.zip")) if (self.tmp / "d").exists() else [])
 
-    def test_paquete_sin_production_status_para(self):
-        b = io.BytesIO()
-        with zipfile.ZipFile(b, "w") as z:
-            z.writestr("estado/aut18_m08_distritos_resultados.geojson.zip", b"geo")
-        datos = b.getvalue()
-        m, _ = self._man(sha=hashlib.sha256(datos).hexdigest())
-        with unittest.mock.patch.dict("os.environ", ENV_R2):
-            rc = self.h.respaldar(AUT18, self.tmp / "d", root=self.tmp, consulta=lambda r: (404, []), cp=self._cp(datos), manifiesto=m)
-        self.assertEqual(rc, 44)
-
     def test_no_caducado_sale_75(self):
         m, datos = self._man()
         rc = self.h.respaldar(AUT18, self.tmp / "d", root=self.tmp, consulta=lambda r: (200, [{"expired": False}]), cp=self._cp(datos), manifiesto=m)
         self.assertEqual(rc, 75)
+
+
+class UnaSolaLista(unittest.TestCase):
+    """`lista_completa` (la misma con Actions y con R2) es lo que de verdad leen los pasos siguientes: ni falta ni sobra."""
+
+    LEIDOS = {  # nombre (o patrón) → lectura en la raíz del run, por herramienta; valores esperados leídos del código de los consumidores
+        "evaluar_publicacion_visor.py": {"production_status.json", "manifest.json"},
+        "preparar_visor_ejecucion.py": {"decision.json", "production_status.json"},  # production_metadata
+        "registro_publicaciones_visor.py": {"*_m06_contiguedad_geometrica.json", "*_m06_distritos.geojson.zip", "*_m08_distritos_resultados.geojson.zip"},
+    }
+
+    def _fuente(self, nombre: str) -> str:
+        return (ROOT / "herramientas" / nombre).read_text(encoding="utf-8")
+
+    def test_lo_que_leen_los_pasos_esta_en_la_lista_y_nada_mas(self):
+        import re
+        leidos = set()
+        for nombre, esperados in self.LEIDOS.items():
+            src = self._fuente(nombre)
+            hallados = set(re.findall(r"_?first\((?:production_root|root), \"([^\"]+)\"\)", src)) | set(re.findall(r"\n\s+\(\"M0[68]\", \"([^\"]+)\"", src))
+            self.assertTrue(esperados <= hallados, (nombre, esperados - hallados))  # el código sigue leyendo eso
+            leidos |= esperados
+        paso = _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
+        lista = paso[paso.index("lista_completa() {"):]
+        lista = lista[:lista.index("\n}\n")]
+        en_lista = set(re.findall(r"completa '?([A-Za-z0-9_*.]+)'?", lista)) | set(re.findall(r"-name '([^']+)'", lista))
+        norm = lambda s: {x.replace("_m06_contiguedad", "_contiguedad") for x in s}  # el paso pide el patrón ancho; describe-production lee `*_m06_…`
+        self.assertEqual(norm(en_lista), norm(leidos), "lista_completa y lo que leen los pasos deben coincidir")
+
+    def test_el_helper_de_r2_no_tiene_lista_propia(self):
+        src = (ROOT / "herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
+        for nombre in ("production_status.json", "decision.json", "contiguedad", "manifest.json"):
+            self.assertNotIn(nombre, src.split('"""', 2)[2], nombre)  # fuera de la cabecera
 
 
 class Cabeceras(unittest.TestCase):
