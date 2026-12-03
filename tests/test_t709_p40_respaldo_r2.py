@@ -336,7 +336,7 @@ class Cabeceras(unittest.TestCase):
         t = WF.read_text(encoding="utf-8")
         self.assertIn("herramientas/p40_respaldo_r2.py", t)
         self.assertIn("P40_PRODUCTO_CADUCADO", t)
-        self.assertIn("# VERSIÓN: 1.12.0", t)
+        self.assertRegex(t, r"# VERSIÓN: 1\.1[2-9]\.")  # T-677: 1.12.0 o posterior
 
     def test_deshacer_devuelve_el_texto_de_la_1_11_1_sin_depender_de_legacy(self):
         fix = ROOT / "tests" / "fixtures" / "t709" / "paso_descarga_p40_1.11.1.sh"  # `run:` del paso en la 1.11.1 (PROCEDENCIA.md)

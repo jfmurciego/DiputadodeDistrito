@@ -106,6 +106,14 @@ modulos:
       reason: 'Roales de Campos + Quintanilla del Molar: exclave vallisoletano; enlace
         mínimo a Valdunquillo.'
       source: CYL-02 audit; heredado de territorios/aut07/config/aut07_2025.yaml
+    - u: '4717501004'
+      v: '4717501003'
+      admin_scope: municipality:47175
+      edge_type: municipal_exclave
+      reason: Herrera de Duero es un exclave del municipio de Tudela de Duero; se
+        enlaza la sección del exclave con la sección del cuerpo principal del mismo
+        municipio más próxima (~1,92 km).
+      source: CYL-03 municipal connectivity audit; heredado de territorios/aut07/config/aut07_2025.yaml
   modulo_03_construir_grafo:
     in_geojson: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m02_adyacencias.jsonl
