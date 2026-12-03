@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.872
+Versión: 1.0.873
 Fecha: 2026-12-03
-Alcance: T-677 — Guía de ajustes del repositorio en GitHub (T-551)
+Alcance: T-677 — P40 Publicación: permisos por job (T-554)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t677-guia-ajustes-github.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0f846db9dac1d8aaaf6557a6aa773310ace62b0e
+Cambios/motivo: entrada docs/registro/2026-12-03_t677-p40-permisos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2f225d6830769c3501bb1a09be9741792fb6f2df
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0f846db9dac1d8aaaf6557a6aa773310ace62b0e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.873 · [2026-12-03 — T-677 — P40 Publicación: permisos por job (T-554)](registro/2026-12-03_t677-p40-permisos.md)
 - 1.0.872 · [2026-12-03 — T-677 — Guía de ajustes del repositorio en GitHub (T-551)](registro/2026-12-03_t677-guia-ajustes-github.md)
 - 1.0.871 · [2026-12-03 — T-711 — Un único guion de espejo para el ordenador del propietario](registro/2026-12-03_t711-espejo-unico.md)
 - 1.0.870 · [2026-12-03 — T-706c — Arreglo de `test_t696`: sha256 desfasado de un módulo tras una carrera de fusiones](registro/2026-12-03_t706c-catalogo-sha.md)
