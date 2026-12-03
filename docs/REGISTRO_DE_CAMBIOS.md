@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.869
+Versión: 1.0.874
 Fecha: 2026-12-03
-Alcance: T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios
+Alcance: T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t706-ci-reparto.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5b6a6737d6d1a458bb9772698cde972af83e4b20
+Cambios/motivo: entrada docs/registro/2026-12-03_t718b-puente-tudela-nac47.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ae1b272988e9de3f7348e17629d495ab19dd0558
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: git:5b6a6737d6d1a458bb9772698cde972af83e4b20
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.874 · [2026-12-03 — T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)](registro/2026-12-03_t718b-puente-tudela-nac47.md)
+- 1.0.873 · [2026-12-03 — T-677 — P40 Publicación: permisos por job (T-554)](registro/2026-12-03_t677-p40-permisos.md)
+- 1.0.872 · [2026-12-03 — T-677 — Guía de ajustes del repositorio en GitHub (T-551)](registro/2026-12-03_t677-guia-ajustes-github.md)
+- 1.0.871 · [2026-12-03 — T-711 — Un único guion de espejo para el ordenador del propietario](registro/2026-12-03_t711-espejo-unico.md)
+- 1.0.870 · [2026-12-03 — T-706c — Arreglo de `test_t696`: sha256 desfasado de un módulo tras una carrera de fusiones](registro/2026-12-03_t706c-catalogo-sha.md)
 - 1.0.869 · [2026-12-03 — T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios](registro/2026-12-03_t706-ci-reparto.md)
 - 1.0.868 · [2026-12-03 — Coordinador — Tablero: la web pública pasa a verde](registro/2026-12-03_coordinador-estado-web-verde.md)
 - 1.0.867 · [2026-12-03 — T-699b — Regla única del MANIFEST de comunidad: D-17 sin CERA y CERA con D-274 (D-266)](registro/2026-12-03_t699b-manifest-comunidad.md)
