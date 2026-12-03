@@ -82,11 +82,9 @@ valida_provincia() {
 solo_cambia_timestamp() {
   for t_f in "$1" "$2"; do
     [ "$(grep -Eo '"timeStamp"' "$t_f" | wc -l | tr -d ' ')" = "1" ] || return 1
-    t_off="$(grep -Fbo '"timeStamp"' "$t_f" | head -1 | cut -d: -f1)"
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '{' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd '}' | wc -c | tr -d ' ')"
-    [ $((t_a - t_b)) -eq 1 ] || return 1
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '[' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd ']' | wc -c | tr -d ' ')"
-    [ "$t_a" = "$t_b" ] || return 1
+    # macOS: grep -b de BSD da el desplazamiento de la LINEA (0 en un JSON de una sola linea) y head -c 0 es ilegal; la profundidad se mide con perl (viene en macOS)
+    t_ok="$(perl -0777 -ne '$i=index($_,q("timeStamp")); if($i<0){print "no";exit} $p=substr($_,0,$i); $a=($p=~tr/{//); $b=($p=~tr/}//); $c=($p=~tr/[//); $d=($p=~tr/]//); print((($a-$b)==1 && $c==$d) ? "si" : "no")' "$t_f")"
+    [ "$t_ok" = "si" ] || return 1
     grep -Eq '"timeStamp" *: *"[^"]*"' "$t_f" || return 1
   done
   sed -E 's/("timeStamp" *: *")[^"]*(")/\1TIMESTAMP_NORMALIZADO\2/' "$1" > "$TRABAJO/nuevo/_n1"
