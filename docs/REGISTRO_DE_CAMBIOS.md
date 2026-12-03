@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.874
+Versión: 1.0.875
 Fecha: 2026-12-03
-Alcance: T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)
+Alcance: T-703 — Puentes de los contratos _2025 frente al seccionado 2025
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t718b-puente-tudela-nac47.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ae1b272988e9de3f7348e17629d495ab19dd0558
+Cambios/motivo: entrada docs/registro/2026-12-03_t703-puentes-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ad31d07075ad74ac481c8fb9887c54f87ca62601
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ae1b272988e9de3f7348e17629d495ab19dd0558
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.875 · [2026-12-03 — T-703 — Puentes de los contratos _2025 frente al seccionado 2025](registro/2026-12-03_t703-puentes-2025.md)
 - 1.0.874 · [2026-12-03 — T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)](registro/2026-12-03_t718b-puente-tudela-nac47.md)
 - 1.0.873 · [2026-12-03 — T-677 — P40 Publicación: permisos por job (T-554)](registro/2026-12-03_t677-p40-permisos.md)
 - 1.0.872 · [2026-12-03 — T-677 — Guía de ajustes del repositorio en GitHub (T-551)](registro/2026-12-03_t677-guia-ajustes-github.md)
