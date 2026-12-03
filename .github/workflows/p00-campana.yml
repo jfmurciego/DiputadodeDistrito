@@ -1,7 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.3.0_20261201.yml
+# VERSIÓN: 1.4.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.0_20261202.yml
+# CAMBIOS 1.4.1: T-677 (T-552): en la prueba de humo (`pull_request`) el paso «Semáforo por territorio» ya no recibe las claves ni el
+#   bucket de R2 (usa el almacén local `dir:`). Fuera de la prueba de humo, idéntico.
+# MOTIVO 1.4.1: custodia de llaves (revisión de seguridad T-677).
 # CAMBIOS 1.4.0: T-638: la comprobación previa (en «Solo comprobar» y en «Comprobar y lanzar», desde main) consulta la batería de
 #   main antes de nada: paso «CI de main (T-638)» → `campana_estado.py ci-main` (solo lectura; `actions: read`, ya declarado). Si el último
 #   `pruebas` de «P90 Automático» donde la batería se ejecutó está en rojo, la campaña se para con CI_MAIN_ROJO (código 3); si está en
@@ -201,11 +204,12 @@ jobs:
         if: ${{ github.event_name == 'pull_request' || inputs.eleccion == 'legislatura vigente' }}  # histórico: job «Plan del histórico»
         shell: bash
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          # T-677 (T-552): la prueba de humo usa un almacén local; no recibe las claves de R2.
+          AWS_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}
+          AWS_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ github.event_name != 'pull_request' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
+          R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
           TERRITORIOS: ${{ github.event_name == 'pull_request' && 'nac22, aut11, xyz99' || inputs.territorios }}
           ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}  # la única opción visible es «legislatura vigente»
           MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || (inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar') }}
