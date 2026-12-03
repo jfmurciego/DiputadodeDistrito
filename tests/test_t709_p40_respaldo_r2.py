@@ -49,6 +49,7 @@ def _paquete(contiguedad: bool = True, params: bool = True) -> bytes:
         z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "territorios/aut18/config/aut18_2025.yaml"}' if params
                    else '{"territory_id": "aut18"}')
         z.writestr("estado/manifest.json", "{}")
+        z.writestr("estado/aut18_m06_composicion_distritos.csv", "CUSEC_KEY,district_id,section_pop\n")  # M08 acumulativo: lleva el M06 (`incluye_m06_run`)
         if contiguedad:
             z.writestr("estado/aut18_m06_contiguedad_geometrica.json", "{}")
         z.writestr("MANIFEST_MINIMO.json", "{}")
@@ -250,35 +251,83 @@ class Helper(unittest.TestCase):
 
 
 class UnaSolaLista(unittest.TestCase):
-    """`lista_completa` (la misma con Actions y con R2) es lo que de verdad leen los pasos siguientes: ni falta ni sobra."""
+    """`lista_completa` (la misma con Actions y con R2) es lo que de verdad leen los pasos siguientes: ni falta ni sobra.
 
-    LEIDOS = {  # nombre (o patrón) → lectura en la raíz del run, por herramienta; valores esperados leídos del código de los consumidores
-        "evaluar_publicacion_visor.py": {"production_status.json", "manifest.json"},
-        "preparar_visor_ejecucion.py": {"decision.json", "production_status.json"},  # production_metadata
-        "registro_publicaciones_visor.py": {"*_m06_contiguedad_geometrica.json", "*_m06_distritos.geojson.zip", "*_m08_distritos_resultados.geojson.zip"},
-    }
+    Los patrones salen del CÓDIGO de los lectores reales (no de una lista escrita a mano): si un lector empieza a leer un fichero nuevo del run,
+    o la lista pide uno que nadie lee, el test falla. Excluido a propósito: `composicion_m06.py` («Validar descriptores») lee
+    `*composicion_distritos.csv`, pero solo para los descriptores `canonical_m06` (el M06 que se publica) y, si falta, falla por sí mismo con
+    `COMPOSICION_NO_RECUPERADA` (rc 44 → `LOTE_RECHAZADO` con el territorio), igual con Actions que con R2: no es silencioso y la lista no lo
+    duplica (`test_composicion_queda_fuera_con_su_propio_fallo`)."""
 
-    def _fuente(self, nombre: str) -> str:
-        return (ROOT / "herramientas" / nombre).read_text(encoding="utf-8")
+    LECTORES = (
+        ("evaluar_publicacion_visor.py", ("generated_identity", "reused_origin_run")),
+        ("preparar_visor_ejecucion.py", ("production_metadata",)),
+        ("registro_publicaciones_visor.py", ("production_descriptors",)),
+    )
 
-    def test_lo_que_leen_los_pasos_esta_en_la_lista_y_nada_mas(self):
+    @staticmethod
+    def _funcion(src: str, nombre: str) -> str:
+        import ast
+        for n in ast.walk(ast.parse(src)):
+            if isinstance(n, ast.FunctionDef) and n.name == nombre:
+                return ast.get_source_segment(src, n)
+        raise AssertionError(f"sin la función {nombre}")
+
+    @classmethod
+    def leidos(cls, fuentes: dict[str, str] | None = None) -> set[str]:
+        """Ficheros que los lectores piden a la raíz del run: `first(<raíz>, "nombre")` y los patrones de producto de `production_descriptors`."""
         import re
-        leidos = set()
-        for nombre, esperados in self.LEIDOS.items():
-            src = self._fuente(nombre)
-            hallados = set(re.findall(r"_?first\((?:production_root|root), \"([^\"]+)\"\)", src)) | set(re.findall(r"\n\s+\(\"M0[68]\", \"([^\"]+)\"", src))
-            self.assertTrue(esperados <= hallados, (nombre, esperados - hallados))  # el código sigue leyendo eso
-            leidos |= esperados
-        paso = _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
-        lista = paso[paso.index("lista_completa() {"):]
-        lista = lista[:lista.index("\n}\n")]
-        en_lista = set(re.findall(r"completa '?([A-Za-z0-9_*.]+)'?", lista)) | set(re.findall(r"-name '([^']+)'", lista))
-        norm = lambda s: {x.replace("_m06_contiguedad", "_contiguedad") for x in s}  # el paso pide el patrón ancho; describe-production lee `*_m06_…`
-        self.assertEqual(norm(en_lista), norm(leidos), "lista_completa y lo que leen los pasos deben coincidir")
+        out: set[str] = set()
+        for fichero, funciones in cls.LECTORES:
+            src = (fuentes or {}).get(fichero) or (ROOT / "herramientas" / fichero).read_text(encoding="utf-8")
+            for f in funciones:
+                cuerpo = cls._funcion(src, f)
+                out |= set(re.findall(r"_?first\(\s*(?:production_root|root),\s*\"([^\"]+)\"", cuerpo))
+                out |= set(re.findall(r"\"(\*_m0[68]_[^\"]+\.zip)\"", cuerpo))
+        return out
+
+    @staticmethod
+    def en_lista(run_paso: str) -> set[str]:
+        import re
+        ini = run_paso.index("lista_completa() {")
+        lista = run_paso[ini:run_paso.index("\n}\n", ini)]
+        return set(re.findall(r"completa '?([A-Za-z0-9_*.]+)'?", lista)) | set(re.findall(r"-name '([^']+)'", lista))
+
+    @staticmethod
+    def _norm(s: set[str]) -> set[str]:
+        return {x.replace("_m06_contiguedad", "_contiguedad") for x in s}  # el paso pide el patrón ancho; describe-production lee `*_m06_…`
+
+    def _paso(self) -> str:
+        return _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
+
+    def test_lo_que_leen_los_pasos_es_la_lista_ni_mas_ni_menos(self):
+        leidos = self.leidos()
+        self.assertTrue(leidos >= {"production_status.json", "decision.json", "manifest.json", "*_m06_contiguedad_geometrica.json"}, leidos)
+        self.assertEqual(self._norm(self.en_lista(self._paso())), self._norm(leidos))
+
+    def test_un_lector_que_lee_un_fichero_nuevo_rompe_la_igualdad(self):  # mutación sobre el código del lector
+        fuente = (ROOT / "herramientas" / "registro_publicaciones_visor.py").read_text(encoding="utf-8")
+        mutada = fuente.replace('    metadata = production_metadata(production_root)\n',
+                                '    metadata = production_metadata(production_root)\n    extra = first(production_root, "nuevo_fichero.json")\n', 1)
+        self.assertNotEqual(mutada, fuente)
+        leidos = self.leidos({"registro_publicaciones_visor.py": mutada})
+        self.assertIn("nuevo_fichero.json", leidos)
+        self.assertNotEqual(self._norm(self.en_lista(self._paso())), self._norm(leidos))
+
+    def test_un_fichero_de_mas_en_la_lista_rompe_la_igualdad(self):  # mutación sobre el workflow
+        paso = self._paso().replace("completa manifest.json &&", "completa manifest.json && completa sobra.json &&", 1)
+        self.assertIn("sobra.json", self.en_lista(paso))
+        self.assertNotEqual(self._norm(self.en_lista(paso)), self._norm(self.leidos()))
+
+    def test_composicion_queda_fuera_con_su_propio_fallo(self):
+        src = (ROOT / "herramientas" / "composicion_m06.py").read_text(encoding="utf-8")
+        self.assertIn('d.get("kind") == "canonical_m06"', src)  # solo los descriptores del M06 que se publica
+        self.assertIn("COMPOSICION_NO_RECUPERADA", src)
+        self.assertIn("return 44 if r[\"no_recuperados\"] else 0", src)  # el paso «Validar descriptores» rechaza el lote con el territorio
 
     def test_el_helper_de_r2_no_tiene_lista_propia(self):
         src = (ROOT / "herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
-        for nombre in ("production_status.json", "decision.json", "contiguedad", "manifest.json"):
+        for nombre in ("production_status.json", "decision.json", "contiguedad", "manifest.json", "composicion"):
             self.assertNotIn(nombre, src.split('"""', 2)[2], nombre)  # fuera de la cabecera
 
 
@@ -289,14 +338,14 @@ class Cabeceras(unittest.TestCase):
         self.assertIn("P40_PRODUCTO_CADUCADO", t)
         self.assertIn("# VERSIÓN: 1.12.0", t)
 
-    def test_deshacer_devuelve_el_texto_de_la_1_11_1(self):
-        antes = (ROOT / "legacy" / "workflows" / "p40-publicacion_v1.11.1_20261203.yml")
-        if not antes.is_file():  # la imagen de CI excluye legacy/
-            self.skipTest("sin legacy/")
-        def descarga(t):
-            wf = yaml.safe_load(t)
-            return [s["run"] for j in wf["jobs"].values() for s in j.get("steps", []) if s.get("name") == "Recuperar ejecución solicitada como fuente transitoria"][0]
-        self.assertEqual(_t709.texto(descarga(WF.read_text(encoding="utf-8"))), descarga(antes.read_text(encoding="utf-8")))
+    def test_deshacer_devuelve_el_texto_de_la_1_11_1_sin_depender_de_legacy(self):
+        fix = ROOT / "tests" / "fixtures" / "t709" / "paso_descarga_p40_1.11.1.sh"  # `run:` del paso en la 1.11.1 (PROCEDENCIA.md)
+        antes = fix.read_text(encoding="utf-8")
+        self.assertEqual(hashlib.sha256(antes.encode()).hexdigest(), "6ac18b98be0f3222d99c890c622bbf0ffb150e84ef3dc8146586d97ea4f61984")
+        ahora = _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
+        self.assertNotEqual(ahora, antes)  # control negativo: el paso actual no es el viejo
+        self.assertEqual(_t709.texto(ahora), antes)
+        self.assertEqual(_t709.texto(antes), antes)  # idempotente
 
 
 import unittest.mock  # noqa: E402
