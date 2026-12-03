@@ -1,11 +1,13 @@
-# VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
-# ANTERIOR: ninguna (fichero nuevo)
+# VERSIÓN: 1.1.0
+# CAMBIOS: 1.1.0 (T-683c): -Edicion (2023, 2024, 2025), release/colección/assets por edición, padrón solo con 2025 y pasada completa, URL de las tres ediciones, variables de PowerShell que solo difieren en mayúsculas (no distingue) y el MANIFIESTO con dos espacios de ConvertTo-Json. 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
+# ANTERIOR: legacy/tests/test_t683_espejo_windows_v1.0.0_20261203.py
 """T-683: espejo_windows.ps1 declara lo mismo que espejo_mac.sh (release, URL, assets, esquema del manifiesto) y respeta las reglas de Windows del propietario."""
 import json
 import re
 import unittest
 from pathlib import Path
+
+from herramientas import espejo_ine_ogc as esp
 
 DIR = Path(__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE"
 PS1 = (DIR / "espejo_windows.ps1").read_text(encoding="utf-8")
@@ -24,20 +26,62 @@ def constante_sh(nombre):
 
 class GuionWindows(unittest.TestCase):
     def test_mismas_constantes_que_el_del_mac_y_el_indice(self):
-        for ps, sh in (("REPO", "REPO"), ("TAG", "TAG"), ("OGC", "OGC"), ("URL_PADRON", "URL_PADRON"), ("ASSET_PADRON", "ASSET_PADRON")):
-            self.assertEqual(constante_ps(ps), constante_sh(sh), ps)
-        self.assertEqual(constante_ps("TAG"), INDICE["release_tag"])
+        for nombre in ("REPO", "URL_PADRON", "ASSET_PADRON"):
+            self.assertEqual(constante_ps(nombre), constante_sh(nombre), nombre)
+        self.assertEqual(constante_ps("REPO"), INDICE["repositorio"])
         self.assertEqual(constante_ps("ASSET_PADRON"), INDICE["piezas"][-1]["asset"])
+        # release y colección dependen de la edición, igual que en el Mac
+        self.assertEqual(re.search(r'(?m)^\$TAG = "([^"]*)"', PS1).group(1), "fuente-ine-ogc-secciones-$Edicion")
+        self.assertEqual(constante_sh("TAG"), "fuente-ine-ogc-secciones-$EDICION")
+        ogc_ps = re.search(r'(?m)^\$OGC = "([^"]*)"', PS1).group(1)
+        self.assertEqual(ogc_ps.replace("${Edicion}", "${EDICION}"), constante_sh("OGC"))
+        for e in esp.ediciones(INDICE):
+            self.assertEqual(e["release_tag"], f"fuente-ine-ogc-secciones-{e['edicion']}")
 
-    def test_url_de_reproduce_las_52_url_del_indice(self):
+    def test_url_de_reproduce_las_52_url_de_cada_edicion_del_indice(self):
         plantilla = re.search(r'function Url-De\(\[string\]\$cpro\) \{\s*"([^"]*)"', PS1).group(1)
-        for pieza in INDICE["piezas"][:52]:
-            url = plantilla.replace("${OGC}", constante_ps("OGC")).replace("${cpro}", pieza["cpro"])
-            self.assertEqual(url, pieza["url"])
+        ogc = re.search(r'(?m)^\$OGC = "([^"]*)"', PS1).group(1)
+        for e in esp.ediciones(INDICE):
+            for pieza in e["piezas"][:52]:
+                url = plantilla.replace("${OGC}", ogc.replace("${Edicion}", str(e["edicion"]))).replace("${cpro}", pieza["cpro"])
+                self.assertEqual(url, pieza["url"])
+
+    def test_edicion_es_un_parametro_validado_con_las_ediciones_de_la_tabla(self):
+        m = re.search(r"\[ValidateSet\(([^)]*)\)\]\[int\]\$Edicion = 2025", PS1)
+        self.assertIsNotNone(m)
+        self.assertEqual(sorted(int(x) for x in m.group(1).split(",")), sorted(esp.ediciones_de_guion(esp.cobertura())))
+
+    def test_el_padron_solo_va_con_la_edicion_2025_y_en_pasada_completa(self):
+        self.assertIn("$conPadron = ($Edicion -eq 2025) -and (-not $parcial)", CODIGO)
+        self.assertRegex(CODIGO, r"if \(\$conPadron\) \{\s*\$gz")
+        self.assertIn("edicion = $Edicion;", CODIGO)
+        self.assertIn('"secciones_${Edicion}_${cpro}.geojson"', PS1)
+
+    def test_powershell_no_distingue_mayusculas_en_las_variables(self):
+        # $Rel y $rel, $TAG y $tag… son la misma variable en PowerShell (en zsh no): ninguna pareja de nombres asignados puede diferir solo en mayúsculas
+        asignadas = set(re.findall(r"(?m)^\s*\$(?:script:)?(\w+)\s*(?:=|\+=)", CODIGO))
+        asignadas |= set(re.findall(r"\[\w+(?:\([^)]*\))?\]\s*(?:\[\w+\])?\$(\w+)", CODIGO))  # parámetros y variables tipadas
+        asignadas |= set(re.findall(r"foreach \(\$(\w+) in", CODIGO))
+        por_minuscula = {}
+        for n in asignadas:
+            por_minuscula.setdefault(n.lower(), set()).add(n)
+        self.assertEqual({k: v for k, v in por_minuscula.items() if len(v) > 1}, {})
+        # el detector detecta lo que debe
+        falso = "$Edicion = 1\n$edicion = 2\n"
+        a = set(re.findall(r"(?m)^\s*\$(?:script:)?(\w+)\s*(?:=|\+=)", falso))
+        self.assertEqual(len({n.lower() for n in a}), 1)
+        self.assertEqual(len(a), 2)
+
+    def test_la_comparacion_con_el_manifiesto_publicado_usa_la_huella_y_no_el_texto(self):
+        # ConvertTo-Json de PowerShell 5.1 escribe «"sha256":  "…"» con DOS espacios: el guion lo parsea (ConvertFrom-Json) y compara la huella, nunca el texto
+        self.assertIn("ConvertFrom-Json", CODIGO)
+        self.assertIn("$script:Publicado[[string]$p.asset] = [string]$p.sha256", CODIGO)
+        self.assertIn("$script:Publicado[$asset] -ne $sha", CODIGO)
+        self.assertNotRegex(CODIGO, r'"sha256":\s')
 
     def test_assets_y_manifiesto_como_el_del_mac(self):
-        self.assertIn('"secciones_2025_${cpro}.geojson"', PS1)
-        self.assertIn("secciones_2025_$cpro.geojson", SH)
+        self.assertIn('"secciones_${Edicion}_${cpro}.geojson"', PS1)
+        self.assertIn("secciones_${EDICION}_$cpro.geojson", SH)
         for campo in ("cpro", "asset", "url", "sha256", "bytes", "compresion", "contenido_sha256", "contenido_bytes"):
             self.assertIn(campo + " =", PS1)
             self.assertIn('"' + campo + '"', SH)
@@ -187,7 +231,7 @@ class GuionWindows(unittest.TestCase):
         self.assertIn("-Limite y -Provincia solo se usan con -SoloBajar", CODIGO)
         self.assertIn("-Provincia 01 -SoloBajar", PS1)
         self.assertRegex(CODIGO, r"\$parcial = \(\$Limite -gt 0 -or \$Provincia\.Count -gt 0\)")
-        self.assertRegex(CODIGO, r"if \(-not \$parcial\) \{\s*\$gz")  # el padrón no se baja en una pasada parcial
+        self.assertRegex(CODIGO, r"if \(\$conPadron\) \{\s*\$gz")  # el padrón no se baja en una pasada parcial
 
     # --- regla de determinismo: solo el VALOR de timeStamp de primer nivel puede cambiar (lógica emulada en Python con la misma expresión regular extraída del guion) ---
     def _igual_salvo_ts(self, a: str, b: str) -> bool:

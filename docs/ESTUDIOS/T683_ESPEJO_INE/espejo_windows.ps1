@@ -1,5 +1,6 @@
 <#
-PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.0.0 - 2026-12-02 - ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.1.0 - 2026-12-03 - ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows_v1.0.0_20261203.ps1
+CAMBIOS 1.1.0 (T-683c): -Edicion 2023|2024|2025 (por defecto 2025): release fuente-ine-ogc-secciones-<edicion>, coleccion Secciones_<edicion>, assets secciones_<edicion>_<cpro>.geojson y "edicion" en el MANIFIESTO; el padron 65034 solo se baja con 2025 y en una pasada completa. Una edicion fuera de las admitidas para antes de tocar nada (ValidateSet); la tabla territorio -> edicion (TABLA_TERRITORIO_EDICION.md) la comprueba un test contra el catalogo de procedencia. Lo demas, igual que la 1.0.0.
 CAMBIOS 1.0.0 (regla de determinismo, decidida tras el diagnostico real de CPRO=01 (296 features iguales; solo difiere el timeStamp de primer nivel): dos descargas que difieren SOLO en el VALOR del campo de primer nivel timeStamp (una unica aparicion por fichero, fuera de las features) se dan por iguales si, sustituyendo ese valor por una constante, el resto es identico byte a byte (mismo sha256 de lo restante); se sube y se indexa la PRIMERA descarga tal cual, con su sha256 real, y el MANIFIESTO anota comparacion_excluye = timeStamp; cualquier otra diferencia sigue siendo NO_DETERMINISTA. NO_DETERMINISTA conserva los dos ficheros y escribe un diagnostico corto sin datos personales: numero de features de cada descarga, campos de primer nivel que difieren (sin features) y si las features ordenadas por CUSEC son identicas; -Provincia 01 repite solo esa provincia; el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
 cada una, con comparacion de sha256) y el padron 65034 vivo (una sola vez, ~1,6 GB), escribe MANIFIESTO.json y lo sube al release fuente-ine-ogc-secciones-2025 por REST sin sobrescribir.
@@ -8,6 +9,7 @@ Necesita: curl.exe (viene con Windows 10 1803+; se llama explicitamente, nunca e
 repositorio local, no instala nada. El token de gh no se imprime, no se guarda en disco ni queda en el historial: pasa a curl.exe por la entrada estandar (-H @-), sin salto de linea final, no por los argumentos; antes de bajar nada se comprueba contra api.github.com/user.
 Se puede repetir sin estropear nada: lo que ya esta en el release se salta (y se compara con el MANIFIESTO.json publicado: si no es lo mismo, para); nunca sobrescribe.
 Espacio: ~2 GB libres en la carpeta de trabajo (C:\ddd-espejo-ine; se puede borrar al terminar).
+EDICIONES: una pasada por edicion (-Edicion 2023, -Edicion 2024; la 2025 ya esta). Cada edicion tiene su release y se sube sin sobrescribir.
 USO (PowerShell del propietario, con su frase que autoriza crear el release y subir):
   1) Bajar el guion:   irm https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows.ps1 -OutFile espejo_windows.ps1
   2) Prueba sin subir: powershell -ExecutionPolicy Bypass -File .\espejo_windows.ps1 -Limite 1 -SoloBajar     (baja y valida la primera provincia; no toca el release)
@@ -21,6 +23,7 @@ Ficheros ASCII (PowerShell 5.1 sin BOM los lee como ANSI).
 #>
 [CmdletBinding()]
 param(
+    [ValidateSet(2023, 2024, 2025)][int]$Edicion = 2025,   # edicion del seccionado del INE; una pasada por edicion
     [string]$Trabajo = 'C:\ddd-espejo-ine',
     [switch]$SoloBajar,   # baja y valida, escribe MANIFIESTO.json, NO toca el release
     [int]$Limite = 0,     # procesa solo las N primeras provincias y no el padron (0 = todo); solo con -SoloBajar
@@ -31,8 +34,8 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $REPO = 'jfmurciego/DiputadodeDistrito'
-$TAG = 'fuente-ine-ogc-secciones-2025'
-$OGC = 'https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items'
+$TAG = "fuente-ine-ogc-secciones-$Edicion"
+$OGC = "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_${Edicion}/items"
 $URL_PADRON = 'https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv'
 $ASSET_PADRON = 'padron_65034.csv.gz'
 $UA = 'DiputadoDeDistrito/2.1 (+espejo INE)'
@@ -261,7 +264,7 @@ try {
         if ($r.Codigo -ne 0) {
             Write-Host "Creando el release $TAG"
             $r = Invoke-Nativo $gh @('api', '-X', 'POST', "repos/$REPO/releases", '-f', "tag_name=$TAG", '-f', "name=$TAG", '-f', 'target_commitish=main',
-                '-f', 'body=Espejo de fuentes del INE (secciones censales 2025 por provincia y padron 65034); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683).')
+                '-f', "body=Espejo de fuentes del INE (secciones censales $Edicion por provincia; el padron 65034 solo en 2025); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683).")
             if ($r.Codigo -ne 0) { throw "ERROR: no pude crear el release: $($r.Salida)" }
         }
         $release = $r.Salida | ConvertFrom-Json
@@ -300,8 +303,9 @@ try {
     # ---- 1/3 provincias: dos descargas iguales
     $lista = if ($Provincia.Count -gt 0) { @($Provincia | ForEach-Object { '{0:D2}' -f [int]$_ }) } elseif ($Limite -gt 0) { @(1..$Limite | ForEach-Object { '{0:D2}' -f $_ }) } else { @(1..52 | ForEach-Object { '{0:D2}' -f $_ }) }
     $parcial = ($Limite -gt 0 -or $Provincia.Count -gt 0)
+    $conPadron = ($Edicion -eq 2025) -and (-not $parcial)   # el padron vivo solo va con la edicion 2025 y en una pasada completa
     foreach ($cpro in $lista) {
-        $asset = "secciones_2025_${cpro}.geojson"
+        $asset = "secciones_${Edicion}_${cpro}.geojson"
         $url = Url-De $cpro
         $f = Join-Path $nuevo $asset
         if ($existentes.ContainsKey($asset)) {
@@ -337,7 +341,7 @@ try {
 
     # ---- 2/3 padron vivo (una sola bajada: dinamico y de ~1,6 GB; se guarda en gzip)
     $padronPieza = $null
-    if (-not $parcial) {
+    if ($conPadron) {
         $gz = Join-Path $nuevo $ASSET_PADRON
         if ($existentes.ContainsKey($ASSET_PADRON)) {
             $d = Del-Release $ASSET_PADRON
@@ -365,7 +369,7 @@ try {
     }
 
     # ---- MANIFIESTO
-    $manifiesto = [ordered]@{ edicion = 2025; regla_determinismo = 'sha256 igual en dos descargas, o difieren SOLO en el valor del campo de primer nivel timeStamp (resto identico byte a byte); se sube la primera descarga tal cual'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
+    $manifiesto = [ordered]@{ edicion = $Edicion; regla_determinismo = 'sha256 igual en dos descargas, o difieren SOLO en el valor del campo de primer nivel timeStamp (resto identico byte a byte); se sube la primera descarga tal cual'; descargado_en = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); piezas = @($piezas) }
     $json = $manifiesto | ConvertTo-Json -Depth 5
     $fm = Join-Path $nuevo 'MANIFIESTO.json'
     [IO.File]::WriteAllText($fm, $json + "`n", (New-Object Text.UTF8Encoding($false)))
