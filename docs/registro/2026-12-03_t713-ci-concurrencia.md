@@ -1,0 +1,9 @@
+## 2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite
+
+**Causa.** El 03-12 a las 11:38 había 11 runs en cola y 22 jobs esperando runner, entre ellos la P00 del lote 2 (run 47096278205). Cada push a una PR lanzaba una run nueva y la anterior seguía viva (t704-p26-python-fijo y t711-espejo-unico, 4 runs cada una). Los grupos de concurrencia eran por job: el `pruebas` o el `guardian` de una run vieja, ya en cola de runner, no comparten grupo con el de la run nueva hasta que esta llega a ese job.
+
+**Cambio.** `p90-automatico.yml` 1.7.5: (1) `concurrency` de workflow, grupo `ddd-pr-<n>-ci` con `cancel-in-progress: true` solo para opened/synchronize/reopened; push a `main`, nocturna, dispatch y `labeled`/`ready_for_review` (revisor) usan `ddd-run-<run_id>` y no cancelan ni se cancelan. (2) `max-parallel: 3` en la matriz de `suite` (5 grupos de ~9 min: dos tandas, ~20 min, y quedan 2 de 5 sin ocupar frente a hoy). Los tests `test_ahorro_ci_pruebas` y `test_t366_p90_equivalencia` ya no exigen «sin concurrencia de workflow» (exigen la forma nueva). Copia en `legacy/workflows/p90-automatico_v1.7.4_20261203.yml`.
+
+**Pruebas.** `tests/test_t713_concurrencia_pr.py`: evalúa la fórmula real del grupo con un modelo mínimo de la regla de GitHub; dos pushes seguidos dejan 2 runs vivas sin la concurrencia (el YAML de antes) y 1 con ella; main, otras PR, nocturna y revisor no se cancelan; `max-parallel` literal, único y menor que la matriz. No se puede ejecutar contra GitHub en local: la verificación es sobre el YAML y el modelo. Pesos en `tiempos_ci.json` y catálogo vivo regenerado.
+
+**Riesgos.** `max-parallel` es por run: con k PR abiertas, 3k runners de suite (un tope global exigiría `queue: max` con slots, sin validar). Se aplica también a main y a la nocturna (+~10 min). `p00-campana.yml` también corre en `pull_request` (prueba de humo) y no se toca. Sin efecto en huellas ni en 00.

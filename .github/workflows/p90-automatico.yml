@@ -1,6 +1,16 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.4
+# VERSIÓN: 1.7.5
+# CAMBIOS 1.7.5: T-713 (orden del Planificador; ampliación del propietario de arreglos urgentes de la CI, hasta el 05-12): (1) `concurrency` de
+#   WORKFLOW por PR con `cancel-in-progress: true`: un push (opened/synchronize/reopened) cancela toda la run anterior de esa PR, no solo sus
+#   jobs ya despachados. Los grupos por job no bastaban: el job `pruebas` (y `guardian`) de una run vieja, ya en cola de runner, no
+#   comparte grupo con el de la run nueva hasta que esta llega a él, así que quedaban 4 runs vivas por PR (t704, t711 el 03-12 a las 11:38).
+#   Fuera de ese caso el grupo es único por run (`ddd-run-<run_id>`): ni el push a `main`, ni la nocturna, ni otra PR, ni los eventos
+#   `labeled`/`ready_for_review` del revisor cancelan ni son cancelados. (2) Tope de runners: `max-parallel: 3` en la matriz de `suite`
+#   (5 grupos), para que la batería de una PR no ocupe más de 3 runners de suite y quede hueco a las P00 de campaña. Es el único sitio donde
+#   se declara N; `tests/test_t713_concurrencia_pr.py` lo exige. Sin permisos ni acciones nuevas; los grupos por job no cambian.
+# MOTIVO 1.7.5: cola de 22 jobs esperando runner con la P00 del lote 2 (run 47096278205) detrás de CI repetidas de PR.
+# ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
 #   la captura de «P00 Campaña» las admita). Solo restringe: RUTAS_ROBOT y la captura no cambian.
@@ -138,6 +148,9 @@ on:
     types: [medir-web, fusionar]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action) && format('ddd-pr-{0}-ci', github.event.pull_request.number) || format('ddd-run-{0}', github.run_id) }}
+  cancel-in-progress: true
 
 jobs:
   cambios:
@@ -336,6 +349,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 3  # T-713: tope de runners de suite por run (único sitio donde se declara N)
       matrix:
         grupo: [1, 2, 3, 4, 5]
     env:

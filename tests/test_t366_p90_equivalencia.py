@@ -73,7 +73,10 @@ def diferencias(viejo, job_viejo, nuevo, job_nuevo, *, cambios=False, conc_cambi
     if efectivos(viejo, job_viejo) != efectivos(nuevo, job_nuevo):
         d.append(f"permisos {efectivos(viejo, job_viejo)} != {efectivos(nuevo, job_nuevo)}")
     for clave in ("runs-on", "timeout-minutes", "continue-on-error", "strategy", "env", "outputs", "name"):
-        if a.get(clave) != b.get(clave):
+        nb = b.get(clave)
+        if clave == "strategy" and isinstance(nb, dict):  # T-713: único añadido permitido, el tope de runners de la suite
+            nb = {k: v for k, v in nb.items() if k != "max-parallel"}
+        if a.get(clave) != nb:
             d.append(f"{clave} difiere")
     if "steps" in a:
         # T-505: el paso añadido al guardián de las PR (comprobación `coautores`) es el único cambio permitido
@@ -189,7 +192,7 @@ class Equivalencia(Fixtures):
             for trozo in re.findall(r"'ddd-main-[^']*'|format\('ddd-main-[^)]*\)|format\('ddd-run-[^)]*\)", v["group"]):
                 self.assertIn(trozo, c["group"], j)
             self.assertIn(f"format('ddd-pr-{{0}}-{j}", c["group"], j)  # antes: cancelación por PR a nivel de workflow
-        self.assertNotIn("concurrency", self.p90)
+        self.assertIn("ddd-run-{0}", self.p90["concurrency"]["group"])  # T-713: workflow solo cancela dentro de una PR
         for nombre, job in self.p90["jobs"].items():
             c = job.get("concurrency")
             if c and c["cancel-in-progress"] is False:
