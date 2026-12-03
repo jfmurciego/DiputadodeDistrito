@@ -42,6 +42,7 @@ class PuenteTudela(unittest.TestCase):
             self.assertEqual(len(b), 1, ruta)
             self.assertEqual(b[0]["admin_scope"], "municipality:47175")
             self.assertEqual(b[0]["edge_type"], "municipal_exclave")
+            # `source` se excluye a propósito: nac47 añade el sufijo «heredado de…» (como nac47_2026).
             self.assertEqual({k: b[0][k] for k in ("u", "v", "admin_scope", "edge_type", "reason")},
                              {k: ref[0][k] for k in ("u", "v", "admin_scope", "edge_type", "reason")}, ruta)
 
@@ -57,6 +58,7 @@ def _cargar(nombre, fichero):
     return mod
 
 
+# Solo se ejecuta donde haya GH_TOKEN y red (en local, o en CI si el job lo da); sin ellos se salta y queda solo la parte estática de arriba.
 @unittest.skipUnless(shutil.which("gh") and os.environ.get("GH_TOKEN"), "sin gh/GH_TOKEN: no se baja el seccionado del release")
 class GeometriaNac47(unittest.TestCase):
     @classmethod
