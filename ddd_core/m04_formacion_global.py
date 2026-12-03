@@ -404,9 +404,13 @@ def _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes
     out = str(require(s4.get("out_geojson"), "Falta salida M04"))
     if not viol and {int(u["peldaño"]) for u in escalera} <= PELDANOS_ACEPTADOS:
         _escribir(cfg, g, idf, res, secs, entrada)
-        cert = escalera_d268.construir(escalera, out, idf, territorio=str((cfg.get("meta") or {}).get("territory_id") or ""),
-                                       deslinde={"version": F.VERSION, "modelo": F.MODELO,
-                                                 "certificado": F.ESQUEMA_CERTIFICADO})
+        try:
+            cert = escalera_d268.construir(escalera, out, idf, cfg=cfg,
+                                           territorio=str((cfg.get("meta") or {}).get("territory_id") or ""),
+                                           deslinde={"version": F.VERSION, "modelo": F.MODELO,
+                                                     "certificado": F.ESQUEMA_CERTIFICADO})
+        except escalera_d268.EscaleraError as exc:  # sin certificado válido el plan no puede seguir: falla cerrado
+            raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: certificado de escalera no admitido: {exc}") from exc
         escalera_d268.ruta_certificado(out).write_text(json.dumps(cert, ensure_ascii=False, indent=2), encoding="utf-8")
         rp = str(s4.get("out_report", "") or "")
         if rp and Path(rp).exists():

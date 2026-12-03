@@ -20,6 +20,11 @@ REGLAS:
     fichero puede reescribirse después sin cambiar el plan, p. ej. al normalizar ddd_unit_id). Sin certificado no se relaja nada (rojo,
     como hoy). Un certificado mal formado, de otro peldaño (① no entra: lo cubren las exenciones del contrato) o ligado
     a otra salida es EscaleraError: falla cerrado, nunca se ignora en silencio.
+  - No es una dispensa genérica: contra el plan M04 que acompaña, cada unidad nombrada debe existir y necesitar de
+    verdad su relajación (② su distrito pasa del techo; ③ el municipio ocupa más distritos que su máximo; ④ tiene más
+    distritos mixtos que el máximo del contrato). Si no, EscaleraError.
+  - Frontera de confianza: el repositorio y la caché del run. El certificado no va firmado; lo protegen la huella del
+    plan y estas comprobaciones.
 MOTIVO (T-687, D-268): con la escalera, Deslinde da planes válidos con relajaciones certificadas (Cádiz con techo
   1,15: ③ y ④ en Puerto Real); M05, M06 y el validador no los aceptaban y M04 tenía que parar.
 """
@@ -126,7 +131,7 @@ VACIA = Relajaciones()
 
 
 def construir(escalera: Iterable[Mapping[str, Any]], salida: str | Path, id_field: str, *, territorio: str = "",
-              deslinde: Mapping[str, Any] | None = None) -> dict:
+              deslinde: Mapping[str, Any] | None = None, cfg: Mapping[str, Any] | None = None) -> dict:
     """Certificado a partir de los peldaños de Deslinde (informe.escalera) y la salida M04 escrita."""
     rel = []
     for u in escalera:
@@ -136,12 +141,61 @@ def construir(escalera: Iterable[Mapping[str, Any]], salida: str | Path, id_fiel
     cert = {"schema": ESQUEMA, "version": VERSION, "territorio": territorio, "deslinde": dict(deslinde or {}),
             "salida_m04": {"fichero": Path(str(salida)).name, "id_field": id_field,
                            "plan_sha256": huella_plan(salida, id_field)}, "relajaciones": rel}
-    validar(cert)
+    validar(cert, salida if cfg is not None else None, cfg)
     return cert
 
 
-def validar(cert: Any, salida: str | Path | None = None) -> Relajaciones:
-    """Comprueba el certificado (y, con `salida`, que va ligado a ese fichero M04) y da sus relajaciones."""
+def _features(ruta: Path) -> list:
+    if ruta.suffix.lower() == ".zip":
+        with zipfile.ZipFile(ruta) as z:
+            nombre = next(n for n in z.namelist() if n.lower().endswith((".geojson", ".json")) and not n.endswith("/"))
+            return json.loads(z.read(nombre).decode("utf-8")).get("features", [])
+    return json.loads(ruta.read_text(encoding="utf-8")).get("features", [])
+
+
+def comprobar_plan(rel: "Relajaciones", salida: str | Path, cfg: Mapping[str, Any]) -> None:
+    """Cada unidad nombrada existe en el plan M04 y necesita de verdad su relajación; si no, EscaleraError."""
+    from ddd_core.config import hard_limits  # noqa: PLC0415
+
+    s4 = _paso4(cfg)
+    idf = str((rel.certificado.get("salida_m04") or {}).get("id_field") or s4.get("id_field") or "")
+    munf = str(s4.get("municipality_field") or "CUMUN")
+    grafo = s4.get("in_graph_json") or ((cfg.get("modulos") or {}).get("modulo_03_construir_grafo") or {}).get(
+        "out_graph_json")
+    if not grafo or not Path(str(grafo)).is_file():
+        raise EscaleraError("sin el grafo M03 no se puede comprobar el certificado contra el plan")
+    pop = {str(n["id"]): int(n.get("pop", 0)) for n in json.loads(Path(str(grafo)).read_text(encoding="utf-8"))["nodes"]}
+    dist_pop, dist_muns, mun_dists, mun_pop = {}, {}, {}, {}
+    for f in _features(Path(str(salida))):
+        pr = f.get("properties") or {}
+        sid, d = str(pr.get(idf)), int(pr.get("district_id"))
+        if munf not in pr:
+            raise EscaleraError(f"salida M04 sin el campo de municipio {munf!r}")
+        m, p = municipio(pr[munf]), pop.get(sid, 0)
+        dist_pop[d] = dist_pop.get(d, 0) + p
+        dist_muns.setdefault(d, set()).add(m)
+        mun_dists.setdefault(m, set()).add(d)
+        mun_pop[m] = mun_pop.get(m, 0) + p
+    if not dist_pop:
+        raise EscaleraError("salida M04 vacía")
+    target, _, cap, _ = hard_limits(dict(cfg), k=len(dist_pop), total_pop=sum(dist_pop.values()))
+    base_mixtos = int(((cfg.get("validation") or {}).get("max_mixed_districts_per_split_municipality") or 1))
+    for n, us in ((2, rel.techo), (3, rel.partir), (4, rel.mixtos)):
+        for m in sorted(us):
+            if m not in mun_dists:
+                raise EscaleraError(f"peldaño {n}: la unidad {m} no está en el plan M04")
+            ds = mun_dists[m]
+            if n == 2 and not any(dist_pop[d] > cap for d in ds):
+                raise EscaleraError(f"peldaño 2: el distrito de {m} no pasa del techo ({cap:.1f}); no hay qué eximir")
+            if n == 3 and len(ds) <= max(1, math.ceil(mun_pop[m] / target)):
+                raise EscaleraError(f"peldaño 3: {m} no ocupa más distritos que su máximo; no hay qué eximir")
+            if n == 4 and sum(1 for d in ds if len(dist_muns[d]) > 1) <= base_mixtos:
+                raise EscaleraError(f"peldaño 4: {m} no tiene más de {base_mixtos} distrito(s) mixto(s); no hay qué eximir")
+
+
+def validar(cert: Any, salida: str | Path | None = None, cfg: Mapping[str, Any] | None = None) -> Relajaciones:
+    """Comprueba el certificado y da sus relajaciones. Con `salida`: que va ligado a ese plan M04; con `salida` y `cfg`,
+    además, que cada unidad nombrada existe en el plan y necesita su relajación (comprobar_plan)."""
     if not isinstance(cert, Mapping) or cert.get("schema") != ESQUEMA:
         raise EscaleraError(f"certificado de escalera con esquema {getattr(cert, 'get', lambda _: None)('schema')!r}; "
                             f"se esperaba {ESQUEMA}")
@@ -173,7 +227,10 @@ def validar(cert: Any, salida: str | Path | None = None) -> Relajaciones:
             raise EscaleraError(f"certificado de escalera sin la salida M04 a la que va ligado: {salida}")
         if not ligada.get("id_field") or ligada.get("plan_sha256") != huella_plan(salida, str(ligada["id_field"])):
             raise EscaleraError("certificado de escalera ligado a otro plan M04 (huella sección → distrito distinta)")
-    return Relajaciones(frozenset(por[2]), frozenset(por[3]), frozenset(por[4]), dict(cert))
+    rel = Relajaciones(frozenset(por[2]), frozenset(por[3]), frozenset(por[4]), dict(cert))
+    if salida is not None and cfg is not None:
+        comprobar_plan(rel, salida, cfg)
+    return rel
 
 
 def cargar(cfg: Mapping[str, Any] | None) -> Relajaciones:
@@ -188,4 +245,4 @@ def cargar(cfg: Mapping[str, Any] | None) -> Relajaciones:
         cert = json.loads(ruta.read_text(encoding="utf-8"))
     except ValueError as exc:
         raise EscaleraError(f"certificado de escalera ilegible: {ruta.name}") from exc
-    return validar(cert, out)
+    return validar(cert, out, cfg)

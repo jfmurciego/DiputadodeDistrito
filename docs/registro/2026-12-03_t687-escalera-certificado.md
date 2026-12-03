@@ -12,7 +12,9 @@ Cambio:
   - Lee y valida el certificado (`ddd-certificado-escalera/1`): peldaño ②–④, la clase del certificado previo que lo justifica y las unidades del núcleo.
   - Va ligado al plan M04 (sha256 de los pares sección → distrito), no al fichero, porque `modulos/04` puede reescribir el zip al normalizar `ddd_unit_id`.
   - Da las relajaciones por municipio: ② el distrito sin techo y el municipio sin R-MUN-MIN; ③ R-MUN-MAX; ④ dos mixtos.
-  - Sin certificado no relaja nada. Uno mal formado, de ① o ligado a otro plan es `EscaleraError`: falla cerrado.
+  - No es una dispensa genérica. Contra el plan M04, cada unidad nombrada debe existir y necesitar de verdad su relajación: ② su distrito pasa del techo; ③ ocupa más distritos que su máximo; ④ tiene más mixtos que el máximo del contrato.
+  - Sin certificado no relaja nada. Uno mal formado, de ①, ligado a otro plan o que exime lo que no hace falta es `EscaleraError`: falla cerrado.
+  - Frontera de confianza: el repositorio y la caché del run. El certificado no va firmado; lo protegen la huella del plan y estas comprobaciones.
 - `ddd_core/m04_formacion_global.py` 1.4.0. Si la escalera llega a un plan que cumple el núcleo y solo usa ②–④, ese plan es la salida de M04 y el certificado se escribe al lado (`*_m04_certificado_escalera.json`); el informe lo cita en `formation.escalera_d268`. Con ①, o con un plan que no cumple, para como en 1.3.0. Cada ejecución borra antes el certificado anterior.
 - M05: `modulos/05_optimizar_distritos.py` 7.8.9 y `ddd_core/m05_opt_engine_v741.py` 7.4.6. ② deja el distrito sin techo y fuera de la reparación (como D-83); ④ da dos mixtos en la disciplina municipal.
 - `modulos/06_consolidar_distritos.py` 7.2.5: ② deja el distrito sin techo (`population_cap_exempt`); el diagnóstico lleva `escalera_d268`.
@@ -21,12 +23,13 @@ Cambio:
 - Copias de las versiones anteriores en `legacy/`; `docs/MODULOS/M04_SOLUCION_INICIAL.md`, `M05_OPTIMIZACION.md` 1.4.9 y `M06_CONSOLIDACION_TERRITORIAL.md`.
 
 Pruebas:
-- `tests/test_t687_escalera_certificado.py` (8 tests). Cadena M05 → M06 → validador sobre un caso sintético con ②, ③+④ y ④:
+- `tests/test_t687_escalera_certificado.py` (12 tests). Cadena M05 → M06 → validador sobre un caso sintético con ②, ③+④ y ④:
   - sin certificado, rojo (techo, R-MUN-MIN, máximo y mixtos);
   - con certificado, verde;
   - con un certificado que nombra otro municipio en ②, ③ o ④, rojo;
   - con uno ligado a otro plan, rojo.
-- Regla común: certificado de ①, clase que no justifica el peldaño, sin unidades o sin relajaciones, todo falla cerrado.
+- Regla común: certificado de ①, clase que no justifica el peldaño, sin unidades o sin relajaciones, todo falla cerrado. Una unidad que no está en el plan, o una relajación que el plan no necesita (②, ③ o ④), también falla, al cargarlo y al construirlo en M04.
+- Empaquetado: el certificado queda dentro de `io.cache.dir` o `io.runs.dir` en todos los contratos de producción. P20 empaqueta y restaura esas carpetas enteras: en la etapa siguiente y al «Reutilizar progreso», que restaura el artefacto de otro run con el mismo paso. Un checkpoint derivado a M04 lo conserva.
 - Adaptador M04: ③+④ escribe la salida y el certificado; ① sigue parando (`tests/test_t666b_escalera.py`).
 - Tests de M04, M05, M06, Deslinde, gobernanza y huella M05: 203 pasan y 6 se omiten, sin fallos.
 - Huellas (criterio 3), con CPython 3.11.13 exacto y `requirements.lock` (más `requirements-exacto.lock`), en dos venv limpios (A y B), cada uno con su `git worktree` de la rama (a4435c96), `PYTHONHASHSEED=0`:

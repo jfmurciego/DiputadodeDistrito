@@ -158,6 +158,22 @@ class ReglaComun(unittest.TestCase):
             with self.subTest(cambio), self.assertRaises(E.EscaleraError):
                 E.validar({**cert, **cambio})
 
+    def test_no_es_una_dispensa_generica(self):
+        """(revisión) cada unidad nombrada existe en el plan y necesita de verdad su relajación."""
+        casos = {"unidad que no está en el plan": (_escalera(a="11999"), "no está en el plan"),
+                 "② en un distrito bajo el techo": (_escalera(a="11002"), "no pasa del techo"),
+                 "③ en un municipio dentro de su máximo": (_escalera(b="11003"), "su máximo"),
+                 "④ en un municipio sin mixtos de más": (_escalera(c="11001"), "mixto")}
+        for nombre, (esc, error) in casos.items():
+            with self.subTest(nombre):
+                self.t.certificar(esc)
+                with self.assertRaisesRegex(E.EscaleraError, error):
+                    E.cargar(self.t.cfg)
+                with self.assertRaisesRegex(E.EscaleraError, error):  # también al construirlo (M04)
+                    E.construir(esc, self.t.m04, "CUSEC", cfg=self.t.cfg)
+        self.t.certificar()
+        self.assertFalse(E.cargar(self.t.cfg).vacia)
+
     def test_ligado_al_plan_no_al_fichero(self):
         self.t.certificar()
         # reescribir el zip sin cambiar el plan (p. ej., la normalización de ddd_unit_id) no rompe el certificado
@@ -222,6 +238,67 @@ class Cadena(unittest.TestCase):
         self.assertNotEqual(rc, 0)
         self.assertIn("escalera D-268", salida)
 
+
+
+class Empaquetado(unittest.TestCase):
+    """(revisión) el certificado viaja con la salida M04: checkpoint acumulado, artefactos de la 00 y «Reutilizar»."""
+
+    def test_el_certificado_queda_en_las_carpetas_del_checkpoint(self):
+        # P20 empaqueta io.cache.dir e io.runs.dir enteros (cache/ y run/ del artefacto ddd-state-<run>-M0x): el
+        # certificado, junto a la salida M04, tiene que caer dentro de una de las dos en todo contrato de producción.
+        import os
+        from ddd_core.config import load_params_yaml
+        vistos, fuera = 0, []
+        os.environ.setdefault("DDD_RUN_ID", "t687")
+        for params in sorted((ROOT / "territorios").glob("*/config/*.yaml")):
+            raw = yaml.safe_load(params.read_text(encoding="utf-8")) or {}
+            io = raw.get("io") or {}
+            s4 = ((raw.get("modulos") or {}).get("modulo_04_generar_semillas") or {})
+            if not ((io.get("cache") or {}).get("dir") and (io.get("runs") or {}).get("dir") and s4.get("out_geojson")):
+                continue
+            cfg = load_params_yaml(str(params))
+            cert = E.ruta_certificado(E.salida_m04(cfg)).resolve()
+            dirs = [Path(cfg["io"]["cache"]["dir"]).resolve(), Path(cfg["io"]["runs"]["dir"]).resolve()]
+            vistos += 1
+            if not any(cert.is_relative_to(d) for d in dirs):
+                fuera.append(params.name)
+        self.assertGreater(vistos, 50)
+        self.assertEqual(fuera, [])
+
+    def test_p20_empaqueta_y_restaura_las_carpetas_enteras(self):
+        wf = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
+        # empaquetado del checkpoint acumulado (M04, M05, M06): todo, sin filtrar por nombre
+        self.assertIn('cp -a "$CACHE_DIR/." .ddd-state/out/cache/', wf)
+        self.assertIn('cp -a "$RUNS_DIR/." .ddd-state/out/run/', wf)
+        # restauración en la etapa siguiente y al «Reutilizar progreso» (mismo paso con el artefacto de otro run)
+        self.assertGreaterEqual(wf.count('cp -a .ddd-state/in/cache/. "$CACHE_DIR/"'), 2)
+        self.assertGreaterEqual(wf.count('cp -a .ddd-state/in/run/. "$RUNS_DIR/"'), 2)
+
+    def test_checkpoint_derivado_a_m04_conserva_el_certificado(self):
+        from herramientas.derivar_checkpoint_acumulado import derive_checkpoint
+        with tempfile.TemporaryDirectory() as td:
+            st = Path(td) / "estado"
+            cache = st / "cache"
+            for d in (cache, st / "run", st / "sources"):
+                d.mkdir(parents=True)
+            for n in ("x_m01_secciones_poblacion.geojson.zip", "x_m02_adyacencias.json", "x_m03_grafo.json",
+                      "x_m04_semillas.geojson.zip", "x_m04_certificado_escalera.json",
+                      "x_m05_distritos_optimizados.geojson.zip"):
+                (cache / n).write_text("{}", encoding="utf-8")
+            (st / "run" / "CHAIN_STATE.json").write_text(json.dumps({"completed_stage": 6}), encoding="utf-8")
+            params = Path(td) / "p.yaml"
+            params.write_text(yaml.safe_dump({"modulos": {
+                "modulo_01_preparar_base_territorial": {"out_geojson": "c/x_m01_secciones_poblacion.geojson.zip"},
+                "modulo_02_construir_adyacencias": {"out_json": "c/x_m02_adyacencias.json"},
+                "modulo_03_construir_grafo": {"out_graph_json": "c/x_m03_grafo.json"},
+                "modulo_04_generar_semillas": {"out_geojson": "c/x_m04_semillas.geojson.zip"},
+                "modulo_05_optimizar_distritos": {"out_geojson": "c/x_m05_distritos_optimizados.geojson.zip"}}}),
+                encoding="utf-8")
+            out = Path(td) / "derivado"
+            derive_checkpoint(params=params, state_root=st, output=out, target_stage=4)
+            self.assertTrue((out / "cache" / "x_m04_certificado_escalera.json").exists())
+            self.assertTrue((out / "cache" / "x_m04_semillas.geojson.zip").exists())
+            self.assertFalse((out / "cache" / "x_m05_distritos_optimizados.geojson.zip").exists())
 
 
 class AdaptadorM04(unittest.TestCase):
