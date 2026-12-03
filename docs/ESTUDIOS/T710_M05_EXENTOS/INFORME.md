@@ -17,8 +17,10 @@ Los distritos de una partición de `validation.population_floor_exempt_partition
 partición (población de la partición / distritos de la partición), si la partición tiene más de un distrito. Con K=1
 (Menorca en nac07; 07-C03 en aut04; 35-C04, 38-C02 y 38-C04 en aut05) no hay nada que equilibrar: el distrito conserva
 el objetivo general, también para el ámbito inicial del recocido, y el resultado es el de 7.4.5
-(`test_particion_exenta_k1_igual_que_745`). Fuera de tolerancia (misma tolerancia relativa),
-máximo desvío y error cuadrático se miden frente a ese objetivo, en el voraz, en el recocido y en las provincias activas.
+(`test_particion_exenta_k1_igual_que_745`). Máximo desvío y error cuadrático se miden frente a ese objetivo, en el voraz
+y en el recocido, y el primer nivel («fuera de tolerancia») cuenta solo los distritos no exentos
+(`test_exentos_fuera_de_tolerancia_no_cuentan_en_el_primer_nivel`). La tolerancia relativa frente a la media local solo
+decide si la partición entra en el ámbito inicial del recocido.
 El resto de distritos conserva el objetivo general con los mismos números en coma flotante: sin particiones exentas de
 suelo el objetivo es idéntico al de 7.4.5 (test `test_sin_particion_exenta_igual_que_745`). La exención municipal (Beniel y
 similares) no cambia. El informe M05 añade `floor_exempt_partition_balance` (objetivo local y desvío declarado). El
@@ -58,11 +60,30 @@ Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` 
   - **aut04 (Baleares): igual** (`adab657f…`). En 07-C02 (Menorca) y 07-C04 (Ibiza) casi todos los distritos son un
     solo municipio (Ciudadela 1,544; Mahón 1,463; Sant Lluís 0,349…). M05 no mueve la única unidad de un distrito, así
     que no hay ningún movimiento posible y el desequilibrio viene de la formación M04 y de la atomicidad.
-  - **aut05 (Canarias): cambia** (`c67df46a…` → `d1ea3b16…`). Una sola sección: Vilaflor de Chasna (0,059 de cuota)
-    pasa en 38-C01 (Tenerife, 29 distritos) del distrito 62 al 57. Con la tolerancia del contrato (12 %) frente a la
-    media de la partición (1,035), el distrito 57 pasa de 0,881 (14,9 %, fuera) a 0,939 (9,3 %, dentro). El 62, que ya
-    estaba fuera y está exento de suelo, baja de 0,786 a 0,728. Es el primer criterio del objetivo: menos distritos
-    fuera de tolerancia. 35-C02 (Gran Canaria) no cambia.
+  - **aut05 (Canarias): cambia** (`c67df46a…` → `60b3a949…`), solo dentro de 38-C01 (Tenerife, 29 distritos exentos,
+    media local 1,035): el distrito 50 pasa de 1,093 a 1,331 y el 54 de 1,482 a 1,244. Ninguno de los dos cuenta en el
+    primer nivel (son exentos), y el error cuadrático del par frente a la media local baja de 0,190 a 0,123. 35-C02 (Gran
+    Canaria) no cambia. Con la versión anterior de esta PR, que contaba a los exentos en el primer nivel, cambiaba otra
+    cosa: Vilaflor de Chasna pasaba del distrito 62 al 57 (`d1ea3b16…`). Con la regla del Planificador ya no se mueve.
+
+## Regla del objetivo (Planificador)
+
+1. Primero, menos distritos NO exentos fuera de tolerancia: es la regla dura.
+2. Después, el equilibrio de todos, exentos incluidos: máximo desvío y error cuadrático, cada distrito frente a su
+   objetivo (la media general, o la de su partición si es exenta y tiene más de un distrito).
+
+Una exención de suelo no tiene cifra mínima: el Planificador retiró la condición del «ratio certificado» (D-268).
+
+## Distritos que cambian (`distritos_que_cambian.csv`, `exentos_cambian.py`)
+
+| territorio | partición | exenta | distrito | antes | después |
+|---|---|---|---|---|---|
+| nac35 | 35-G01 (Lanzarote y La Graciosa) | sí | 8 | 0,953 | 0,768 |
+| nac35 | 35-G01 (Lanzarote y La Graciosa) | sí | 9 | 0,471 | 0,656 |
+| aut05 | 38-C01 (Tenerife) | sí | 50 | 1,093 | 1,331 |
+| aut05 | 38-C01 (Tenerife) | sí | 54 | 1,482 | 1,244 |
+
+Ratios frente a la media general del territorio. Ningún distrito no exento cambia; nac07 y aut04 son iguales.
 
 ## Modo de la 00
 
