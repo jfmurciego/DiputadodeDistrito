@@ -1,3 +1,8 @@
+# PROYECTO: Diputado de Distrito
+# CAMBIOS 1.0.1 (T-666c, D-268, D-275): reparto 7/1/2 (Gran Canaria 7, Fuerteventura 1, Lanzarote y La Graciosa 2)
+#   en lugar de 8/1/1; Lanzarote y La Graciosa (35-G01) con 2 distritos exentos de suelo (peldaño ① de la escalera).
+#   La exención de suelo de 35-C02 (Fuerteventura, que no la necesita: 1,10 de la media) se retira.
+# ANTERIOR: legacy/territorios/nac35/config/nac35_2025_v1.0.0_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito
   territory_id: nac35
@@ -74,7 +79,7 @@ territory_contract:
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
   population_floor_exempt_partitions:
-  - 35-C02
+  - 35-G01
   small_component_exception_policy: one_contiguous_district_floor_exception
   status: source_prepared_pending_pre_m04
   limits_profile: exception
@@ -196,9 +201,9 @@ validation:
   target_tolerance_ratio: 0.4
   province_apportionment: hamilton_components
   province_districts:
-    35-C01: 8
+    35-C01: 7
     35-C02: 1
-    35-G01: 1
+    35-G01: 2
   require_graph_contiguity: true
   require_single_province_per_district: true
   require_municipality_discipline: true
@@ -206,7 +211,8 @@ validation:
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
-  population_floor_exempt_partitions: []
+  population_floor_exempt_partitions:
+  - 35-G01
   population_floor_exempt_municipalities:
   - '35012'
   population_floor_exempt_decisions:
@@ -218,20 +224,22 @@ validation:
       evidence: 'PR #384 (6466afc6) y #405; docs/REGISTRO_DE_CAMBIOS.md «2026-11-02
         — T-24» y «2026-11-02 — T-13»; docs/PLAN.md T-02b'
   population_floor_exempt_partition_decisions:
-    35-C02:
-      decided_at: '2026-10-31'
+    35-G01:
+      decided_at: '2026-12-02'
       decided_by: propietario
-      reason: Lanzarote y La Graciosa forman un solo distrito (componente de un distrito,
-        1,38 de la media).
-      evidence: 'configuracion/politica_generacion_territorial_2025.yaml#territories.nac35.component_districts;
-        PR #369 y #370'
+      decision: D-268 (D-275)
+      reason: 'Lanzarote y La Graciosa (166.878 hab.) entre suelo y techo y divisible: la escalera de D-268
+        resuelve en el peldaño ① con 2 distritos exentos de suelo (media 83.439, 0,712 de la media; desvío
+        0,288), no en el ② de D-83 (1 distrito exento de techo, 0,424). D-268 deroga D-83: reparto 7/1/2.'
+      evidence: 'docs/PLAN.md D-268 y D-275; docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md (certificado ①
+        de Deslinde 1.6 con la formación global); configuracion/politica_generacion_territorial_2025.yaml#territories.nac35'
   partition_apportionment_audit:
     35-C01:
       population: 875589
-      districts: 8
+      districts: 7
       target_population: 117154.7
-      average_population_per_district: 109448.625
-      relative_deviation_from_target: -0.065776917
+      average_population_per_district: 125084.142857
+      relative_deviation_from_target: 0.067683523
       population_floor: 99581.495
       floor_exception_required: false
       floor_exception_governed: true
@@ -246,12 +254,12 @@ validation:
       floor_exception_governed: true
     35-G01:
       population: 166878
-      districts: 1
+      districts: 2
       target_population: 117154.7
-      average_population_per_district: 166878.0
-      relative_deviation_from_target: 0.424424287
+      average_population_per_district: 83439.0
+      relative_deviation_from_target: -0.287787857
       population_floor: 99581.495
-      floor_exception_required: false
+      floor_exception_required: true
       floor_exception_governed: true
   hard_partition_mode: physical_components
   hard_partition_lookup: configuracion/particiones_insulares_2025.json

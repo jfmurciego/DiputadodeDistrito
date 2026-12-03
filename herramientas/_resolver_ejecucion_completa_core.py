@@ -1,10 +1,14 @@
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Core del resolver de ejecución completa
-VERSIÓN: 1.0.5
-NOMBRE DE VERSIÓN: Contrato y evidencia de primera generación con id canónico exacto
-FECHA: 2026-11-15
+VERSIÓN: 1.0.6
+NOMBRE DE VERSIÓN: La identidad pre-M04 incluye las entradas de Deslinde que usan M01 y M02
+FECHA: 2026-12-03
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: aplica las puertas de compatibilidad y generación territorial.
+CAMBIOS 1.0.6 (T-666c): `_pre_m04_implementation_binding` añade `deslinde_entradas_git_blob_sha1`
+  (paquetes/deslinde/src/deslinde/entradas.py): M01 reconcilia códigos y M02 normaliza huecos (P31) con ese
+  fichero; cambiarlo (p. ej. activar TOLERANCIA_HUECO_M) cambia la base y debe invalidar la preparación.
+MOTIVO 1.0.6: sin la clave, activar P31 cambiaría M02 sin que la evidencia pre-M04 lo detectase.
 CAMBIOS 1.0.5: T-349 (D-102): el contrato territorial efectivo y la evidencia de primera generación exigen territory_id igual al canónico (sin alias del id viejo).
 CAMBIOS: 1.0.2: sin inventario físico de huella exacta, admite el único del mismo año de secciones y
   población (inventory_binding=SECTION_YEAR_CUSEC_VERIFIED_AT_MATERIALIZATION); sus CUSEC se siguen
@@ -15,7 +19,7 @@ CAMBIOS 1.0.3: un contrato de componentes físicos admite los puentes declarados
   territorio (grupo de islas en un distrito del Congreso), sólo si coinciden exactamente y cada puente une
   secciones de la misma componente.
 CAMBIOS 1.0.4 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/_resolver_ejecucion_completa_core_v1.0.4_20261115.py
+ANTERIOR: legacy/herramientas/_resolver_ejecucion_completa_core_v1.0.5_20261203.py
 PREDECESOR: copia exacta del archivo de main antes de la primera versión integrada.
 """
 from __future__ import annotations
@@ -75,6 +79,7 @@ def _pre_m04_implementation_binding(root_dir: Path, contract: dict | None = None
         "m01_git_blob_sha1": _git_blob_sha1(root_dir / "modulos/01_preparar_base_territorial.py"),
         "m02_git_blob_sha1": _git_blob_sha1(root_dir / "modulos/02_construir_adyacencias.py"),
         "m03_git_blob_sha1": _git_blob_sha1(root_dir / "modulos/03_construir_grafo.py"),
+        "deslinde_entradas_git_blob_sha1": _git_blob_sha1(root_dir / "paquetes/deslinde/src/deslinde/entradas.py"),
         "partition_preparer_git_blob_sha1": _git_blob_sha1(root_dir / "herramientas/preparar_unidades_internas.py"),
         "partition_builder_git_blob_sha1": _git_blob_sha1(root_dir / "herramientas/construir_unidades_internas_m04.py"),
     }
