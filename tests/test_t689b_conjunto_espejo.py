@@ -11,10 +11,16 @@ ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from herramientas import adquirir_fuentes_oficiales as aq
+from herramientas import espejo_ine_ogc as esp
+from tests.test_fuentes_oficiales_preparacion import CATALOG, ROOT, SimulatedINE, declaration
 
 URL = "https://www.ine.es/geoserver/ogc/features/v1/x/items?CPRO=26"
 P2 = "https://www.ine.es/geoserver/ogc/features/v1/x/items?CPRO=26&offset=2"
@@ -85,6 +91,71 @@ class ConjuntoContraEspejo(unittest.TestCase):
             self.assertEqual(aq.fetch_con_espejo(URL, indice={**_indice(), "piezas": {URL: {"asset": "a", "sha256": "", "sha256_normalizado": HUELLA}}}), b"pagina 1 de varias")
         finally:
             aq.live_fetch = orig
+
+
+def _canonico_independiente(datos: bytes) -> str:
+    """Huella esperada con un serializador escrito aparte (no la función bajo prueba): JSON canónico sin timeStamp."""
+    doc = json.loads(datos)
+    doc.pop("timeStamp", None)
+    return hashlib.sha256(json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+
+class AdquisicionRealConEspejo(unittest.TestCase):
+    """`acquire()` sin fetcher (ruta real): el INE simulado entra solo por `live_fetch`; el índice tiene la forma real del espejo (`generar_indice`)."""
+
+    def setUp(self):
+        self._orig = (aq.live_fetch, aq.INDICE_ESPEJO, aq._descargar_asset)
+        self.td = tempfile.TemporaryDirectory()
+        self.root = Path(self.td.name)
+        self.dec = copy.deepcopy(declaration("aut11"))
+        self.ine = SimulatedINE(self.dec)
+        aq.live_fetch = self.ine
+        aq._descargar_asset = lambda *a, **k: None  # el release no tiene la pieza: va al INE en vivo
+
+    def tearDown(self):
+        aq.live_fetch, aq.INDICE_ESPEJO, aq._descargar_asset = self._orig
+        self.td.cleanup()
+
+    def indice(self, con_huellas=("06", "10"), alterar=None):
+        doc = esp.generar_indice(2025)
+        for pieza in doc["piezas"]:
+            if pieza["cpro"] in con_huellas:
+                datos = self.ine(pieza["url"])
+                pieza["sha256"] = hashlib.sha256(datos).hexdigest()
+                pieza["sha256_normalizado"] = _canonico_independiente(datos) if pieza["cpro"] != alterar else "0" * 64
+        ruta = self.root / "indice.json"
+        ruta.write_text(json.dumps(doc), encoding="utf-8")
+        aq.INDICE_ESPEJO = ruta
+
+    def adquirir(self):
+        return aq.acquire(catalog=CATALOG, declaration=self.dec, evidence_dir=self.root / "ev", environment="test",
+                          acquisition_mode="official_live", fetcher=None, root_dir=self.root)
+
+    def test_caso_bueno_el_indice_real_cubre_las_provincias(self):
+        self.indice()
+        _, inventario, _, decision = self.adquirir()
+        self.assertEqual(decision["decision"], "READY", decision)
+
+    def test_huella_del_espejo_distinta_da_rojo(self):
+        self.indice(alterar="10")
+        _, _, _, decision = self.adquirir()
+        self.assertNotEqual(decision["decision"], "READY")
+        self.assertIn("OGC_CONJUNTO_HUELLA_DISTINTA", json.dumps(decision))
+
+    def test_provincia_sin_pieza_con_huella_da_rojo(self):
+        self.indice(con_huellas=("06",))
+        _, _, _, decision = self.adquirir()
+        self.assertNotEqual(decision["decision"], "READY")
+        self.assertIn("OGC_PROVINCIA_SIN_ESPEJO", json.dumps(decision))
+
+    def test_el_origen_de_poblacion_de_otra_edicion_sin_espejo_da_rojo(self):
+        self.indice()  # el índice real solo trae la edición 2025
+        self.dec["territory"]["population_year"] = 2024  # seccionado de origen 2024: URL Secciones_2024, que el espejo no tiene
+        _, _, _, decision = self.adquirir()
+        motivos = json.dumps(decision)
+        self.assertNotEqual(decision["decision"], "READY")
+        self.assertIn("OGC_PROVINCIA_SIN_ESPEJO", motivos)
+        self.assertIn("Secciones_2024", motivos)
 
 
 if __name__ == "__main__":
