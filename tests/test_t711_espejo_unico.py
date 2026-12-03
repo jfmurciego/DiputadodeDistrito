@@ -431,6 +431,9 @@ esac
 exit 1
 """, encoding="utf-8")
         (stub / "gh").chmod(0o755)
+        if not shutil.which("curl"):  # la imagen de la CI no lo trae; el guion solo comprueba que exista (el seco no descarga nada)
+            (stub / "curl").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+            (stub / "curl").chmod(0o755)
         env = dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}", DDD_TRABAJO=str(tmp / "t"), HOME=str(tmp))
         return subprocess.run(["sh", str(MAC), "--en-seco"], capture_output=True, text=True, env=env)
 
