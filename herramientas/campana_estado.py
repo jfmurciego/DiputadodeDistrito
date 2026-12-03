@@ -201,7 +201,7 @@ RE_AUSENTE = re.compile(r"An error occurred \((?:404|NoSuchKey)\) when calling t
 class AlmacenR2:
     """R2 por la CLI de aws (mismo endpoint que fuente_r2.py). Un objeto ausente es None; cualquier otro fallo, error."""
 
-    def __init__(self, bucket: str, cuenta: str, run=subprocess.run, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
+    def __init__(self, bucket: str, cuenta: str, run=aws_r2.run_grupo, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
         self.bucket, self.ep, self.run = bucket, f"https://{cuenta}.r2.cloudflarestorage.com", run
         self.dormir, self.esperas = dormir, tuple(esperas)
 
@@ -212,7 +212,7 @@ class AlmacenR2:
         t0 = time.monotonic()
         try:
             p = aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
-                                tope_s=aws_r2.TOPE_S)
+                                tope_s=aws_r2.TOPE_S, esperas=aws_r2.ESPERAS_S)  # estado pequeño e idempotente: reintentos con espera
         except aws_r2.AwsFallo as exc:
             print(f"R2 {args[0]} {args[1]} {objetivo} FALLO {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
             raise EstadoError(f"CAMPANA_R2_{exc}") from exc

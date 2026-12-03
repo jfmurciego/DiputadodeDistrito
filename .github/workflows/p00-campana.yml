@@ -3,7 +3,6 @@
 # VERSIÓN: 1.4.1 · FECHA: 2026-12-03 · ESTADO: candidato
 # ANTERIOR: legacy/workflows/p00-campana_v1.4.0_20261202.yml
 # CAMBIOS 1.4.1: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
-# ANTERIOR (1.4.0): legacy/workflows/p00-campana_v1.4.0_20261202.yml
 # CAMBIOS 1.4.0: T-638: la comprobación previa (en «Solo comprobar» y en «Comprobar y lanzar», desde main) consulta la batería de
 #   main antes de nada: paso «CI de main (T-638)» → `campana_estado.py ci-main` (solo lectura; `actions: read`, ya declarado). Si el último
 #   `pruebas` de «P90 Automático» donde la batería se ejecutó está en rojo, la campaña se para con CI_MAIN_ROJO (código 3); si está en

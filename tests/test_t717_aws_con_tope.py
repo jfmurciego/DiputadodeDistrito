@@ -60,7 +60,7 @@ class AwsColgadoDeVerdad(unittest.TestCase):
         self.assertLess(time.monotonic() - t0, 20)
         self.assertEqual(cm.exception.codigo, "AWS_TIMEOUT")
         self.assertIn("s3 cp", str(cm.exception))
-        self.assertIn("2 intentos", str(cm.exception))
+        self.assertIn("2 intento", str(cm.exception))
 
     def test_el_almacen_de_campana_lo_convierte_en_error_de_estado(self):
         alm = ce.AlmacenR2("b", "c", dormir=lambda s: None)
@@ -90,7 +90,7 @@ class Reintentos(unittest.TestCase):
         aws_r2.ejecutar(["s3api", "head-object", "--bucket", "b"], self.EP, run=run)
         cmd, kw = vistos[0]
         self.assertEqual(cmd[-4:], ["--cli-connect-timeout", "20", "--cli-read-timeout", "60"])
-        self.assertEqual(kw["timeout"], aws_r2.TOPE_S)
+        self.assertEqual(kw["timeout"], aws_r2.TOPE_S)  # pequeño: 120 s
         aws_r2.ejecutar(["s3", "cp", "a", "b"], self.EP, run=run)
         self.assertEqual(vistos[1][1]["timeout"], aws_r2.TOPE_TRANSFERENCIA_S)
 
@@ -127,6 +127,76 @@ class Reintentos(unittest.TestCase):
         with self.assertRaises(aws_r2.AwsFallo) as cm:
             aws_r2.ejecutar(["s3", "ls"], self.EP, run=run)
         self.assertEqual(cm.exception.codigo, "AWS_SIN_CLI")
+
+
+class PresupuestoGrupoYCondicional(unittest.TestCase):
+    """Revisión de #1319: presupuesto total por llamada, nietos muertos y put-object condicional sin reintento."""
+    EP = "https://c.r2.cloudflarestorage.com"
+
+    class Reloj:
+        def __init__(self):
+            self.t = 0.0
+
+        def __call__(self):
+            return self.t
+
+        def dormir(self, s):
+            self.t += s
+
+    def _colgado(self, reloj, vistos):
+        def run(cmd, timeout=None, **kw):
+            vistos.append(timeout)
+            reloj.t += timeout            # el intento consume todo su tope, como un aws colgado
+            raise subprocess.TimeoutExpired(cmd, timeout)
+        return run
+
+    def test_un_cp_colgado_no_pasa_del_presupuesto_ni_se_repite(self):
+        r, vistos = self.Reloj(), []
+        with self.assertRaises(aws_r2.AwsFallo) as cm:
+            aws_r2.ejecutar(["s3", "cp", "a", "s3://b/k"], self.EP, run=self._colgado(r, vistos), dormir=r.dormir, reloj=r)
+        self.assertEqual(vistos, [aws_r2.TOPE_TRANSFERENCIA_S])         # un solo intento
+        self.assertLessEqual(r.t, aws_r2.PRESUPUESTO_S)
+        self.assertLess(aws_r2.PRESUPUESTO_S, 15 * 60)                   # cabe en los jobs de 15 min de la cadena
+
+    def test_el_total_de_una_llamada_pequena_colgada_cabe_en_el_presupuesto(self):
+        r, vistos = self.Reloj(), []
+        with self.assertRaises(aws_r2.AwsFallo):
+            aws_r2.ejecutar(["s3api", "head-object", "--bucket", "b"], self.EP, run=self._colgado(r, vistos), dormir=r.dormir, reloj=r)
+        self.assertEqual(len(vistos), 3)
+        self.assertLessEqual(r.t, aws_r2.PRESUPUESTO_S)
+
+    def test_el_intento_se_recorta_al_presupuesto_restante(self):
+        r, vistos = self.Reloj(), []
+        os.environ["DDD_AWS_PRESUPUESTO_S"] = "100"
+        try:
+            with self.assertRaises(aws_r2.AwsFallo):
+                aws_r2.ejecutar(["s3api", "head-object"], self.EP, run=self._colgado(r, vistos), dormir=r.dormir, reloj=r)
+        finally:
+            del os.environ["DDD_AWS_PRESUPUESTO_S"]
+        self.assertLessEqual(r.t, 100)
+        self.assertTrue(all(v <= 100 for v in vistos))
+
+    def test_put_object_condicional_no_se_reintenta_tras_un_timeout(self):
+        r, vistos = self.Reloj(), []
+        for cond in (["--if-none-match", "*"], ["--if-match", '"abc"']):
+            vistos.clear()
+            with self.assertRaises(aws_r2.AwsFallo) as cm:
+                aws_r2.ejecutar(["s3api", "put-object", "--bucket", "b", "--key", "k", *cond], self.EP,
+                                run=self._colgado(r, vistos), dormir=lambda s: self.fail("no debe esperar"), reloj=r)
+            self.assertEqual(len(vistos), 1)
+            self.assertIn("escritura condicional", str(cm.exception))
+
+    def test_mata_tambien_a_los_nietos(self):
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "aws").write_text("#!/bin/sh\nsleep 120 &\nwait\n", encoding="utf-8")   # lanza un hijo y espera
+            (Path(td) / "aws").chmod(0o755)
+            env = dict(os.environ, PATH=f"{td}{os.pathsep}{os.environ['PATH']}")
+            t0 = time.monotonic()
+            with unittest.mock.patch.dict(os.environ, {"DDD_AWS_TOPE_S": "1"}), self.assertRaises(aws_r2.AwsFallo):
+                aws_r2.ejecutar(["s3", "ls"], self.EP, esperas=(), capture_output=True, env=env)
+            self.assertLess(time.monotonic() - t0, 15)   # subprocess.run esperaba aquí a que el nieto soltara la tubería (120 s)
+            vivos = subprocess.run(["pgrep", "-f", "sleep 120"], capture_output=True, text=True).stdout.split()
+            self.assertEqual(vivos, [])
 
 
 class R2Falso:

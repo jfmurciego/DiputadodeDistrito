@@ -17,19 +17,25 @@ QUÉ HACE: `ejecutar(args, endpoint, ...)` lanza `aws <args> --endpoint-url <ep>
   timeout de la CLI), repite con espera creciente hasta `ESPERAS_S`; agotadas, lanza `AwsFallo("AWS_TIMEOUT …")`
   (o `AWS_RED`) con la operación y la causa. Un fallo normal de la CLI (404, 412, permisos) se DEVUELVE tal cual: cada llamador
   decide (p. ej. `AlmacenR2.leer` reintenta PreconditionFailed, T-702). Sin la CLI: `AwsFallo("AWS_SIN_CLI")`.
-  Variables: DDD_AWS_TOPE_S (tope duro por intento: 120, o 900 en cp/sync/put-object; `tope_s=` lo cambia por llamada; la variable manda sobre ambos), DDD_AWS_CONNECT_S (20), DDD_AWS_READ_S (60).
+  Presupuesto total por llamada (intentos + esperas) 540 s, bajo los 15 min de los jobs de la cadena;
+  transferencias y escrituras condicionales, un solo intento (sin reintentar un cp largo ni un put-object condicional que
+  pudo llegar a escribir). Al agotar el tiempo mata el grupo de procesos, hijos incluidos (`run_grupo`).
+  Variables: DDD_AWS_TOPE_S (tope por intento: 120, o 480 en cp/sync/put-object), DDD_AWS_PRESUPUESTO_S (540), DDD_AWS_CONNECT_S (20),
+  DDD_AWS_READ_S (60); `tope_s=` lo cambia por llamada y la variable manda.
 USO: python herramientas/aws_r2.py s3api list-objects-v2 --bucket B --max-items 1   (CLI para los YAML; sale 124 si se agota)
 """
 from __future__ import annotations
 
 import os
 import re
+import signal
 import subprocess
 import sys
 import time
 
 TOPE_S = 120.0                    # tope duro por intento (el proceso se mata) en operaciones pequeñas
-TOPE_TRANSFERENCIA_S = 900.0      # cp/sync/put-object de ficheros: la CLI sigue vigilada por --cli-read-timeout
+TOPE_TRANSFERENCIA_S = 480.0      # cp/sync/put-object de ficheros: UN intento; la CLI sigue vigilada por --cli-read-timeout
+PRESUPUESTO_S = 540.0             # total por llamada (intentos + esperas): cabe en los jobs de 15 min de la cadena, con margen
 TRANSFERENCIAS = {"cp", "sync", "put-object", "get-object"}
 CONNECT_S = 20
 READ_S = 60
@@ -58,23 +64,57 @@ def _texto(b) -> str:
     return b if isinstance(b, str) else (b or b"").decode("utf-8", "replace")
 
 
-def ejecutar(args: list[str], endpoint: str, *, run=subprocess.run, dormir=time.sleep, esperas=None,
+def run_grupo(argv, timeout=None, input=None, capture_output=False, text=False, env=None, **kw):
+    """`subprocess.run` que, al agotar el tiempo, mata el GRUPO de procesos (la CLI y sus hijos), no solo el proceso: con una
+    tubería abierta por un nieto, `subprocess.run` se quedaba esperando tras matar al padre."""
+    if capture_output:
+        kw["stdout"] = kw["stderr"] = subprocess.PIPE
+    if input is not None:
+        kw["stdin"] = subprocess.PIPE
+    proc = subprocess.Popen(argv, text=text, env=env, start_new_session=True, **kw)
+    try:
+        out, err = proc.communicate(input, timeout=timeout)
+    except BaseException:  # TimeoutExpired, Ctrl-C…
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            proc.kill()
+        proc.communicate()
+        raise
+    return subprocess.CompletedProcess(argv, proc.returncode, out, err)
+
+
+def ejecutar(args: list[str], endpoint: str, *, run=None, dormir=time.sleep, reloj=time.monotonic, esperas=None,
              tope_s: float | None = None, check: bool = False, **kw) -> subprocess.CompletedProcess:
-    """Equivale a `subprocess.run(["aws", *args, "--endpoint-url", endpoint], **kw)` con tope. `kw` va a subprocess.run
-    (input, capture_output, text, env, stdout…). `check=True` lanza CalledProcessError como subprocess.run."""
-    por_defecto = TOPE_TRANSFERENCIA_S if len(args) > 1 and args[1] in TRANSFERENCIAS else TOPE_S
-    esperas = ESPERAS_S if esperas is None else esperas
-    tope = _entero("DDD_AWS_TOPE_S", tope_s or por_defecto)  # el entorno manda (operador/pruebas), luego `tope_s`, luego el tipo de operación
+    """Equivale a `subprocess.run(["aws", *args, "--endpoint-url", endpoint], **kw)` con tope. `kw` va a `run` (input,
+    capture_output, text, env…). `check=True` lanza CalledProcessError como subprocess.run.
+    Presupuesto TOTAL por llamada (PRESUPUESTO_S): ningún intento ni espera lo rebasa, para que una llamada colgada falle antes
+    del `timeout-minutes` del job. Transferencias y escrituras condicionales: un solo intento (no se repite un cp largo; un
+    put-object con --if-match/--if-none-match que da tiempo agotado puede haber llegado a escribir: reintentarlo daría un
+    412 falso; se falla cerrado y el llamador comprueba el objeto)."""
+    run = run or run_grupo
+    condicional = "--if-match" in args or "--if-none-match" in args
+    transferencia = len(args) > 1 and args[1] in TRANSFERENCIAS
+    if esperas is None:
+        esperas = () if (transferencia or condicional) else ESPERAS_S
+    presupuesto = _entero("DDD_AWS_PRESUPUESTO_S", PRESUPUESTO_S)
+    tope = _entero("DDD_AWS_TOPE_S", tope_s or (TOPE_TRANSFERENCIA_S if transferencia else TOPE_S))  # el entorno manda
     argv = ["aws", *args, "--endpoint-url", endpoint,
             "--cli-connect-timeout", str(int(_entero("DDD_AWS_CONNECT_S", CONNECT_S))),
             "--cli-read-timeout", str(int(_entero("DDD_AWS_READ_S", READ_S)))]
     op = " ".join(args[:2])
-    ultimo = ""
-    for i in range(len(esperas) + 1):
+    fin = reloj() + presupuesto
+    codigo, ultimo, intentos = "AWS_TIMEOUT", "", 0
+    while True:
+        restante = fin - reloj()
+        if restante <= 0:
+            break
+        t = min(tope, restante)
+        intentos += 1
         try:
-            p = run(argv, timeout=tope, **kw)
+            p = run(argv, timeout=t, **kw)
         except subprocess.TimeoutExpired:
-            codigo, ultimo = "AWS_TIMEOUT", f"sin respuesta en {tope:g} s"
+            codigo, ultimo = "AWS_TIMEOUT", f"sin respuesta en {t:g} s"
         except FileNotFoundError:
             raise AwsFallo("AWS_SIN_CLI", "el runner no trae la CLI aws") from None
         else:
@@ -85,9 +125,11 @@ def ejecutar(args: list[str], endpoint: str, *, run=subprocess.run, dormir=time.
                 if check and p.returncode != 0:
                     raise subprocess.CalledProcessError(p.returncode, argv, p.stdout, p.stderr)
                 return p
-        if i < len(esperas):
-            dormir(esperas[i])
-    raise AwsFallo(codigo, f"{op}: {ultimo} ({len(esperas) + 1} intentos de hasta {tope:g} s; fallo cerrado)")
+        if intentos > len(esperas) or reloj() + esperas[intentos - 1] >= fin:
+            break
+        dormir(esperas[intentos - 1])
+    nota = "; escritura condicional: no se reintenta, comprobar el objeto" if condicional else ""
+    raise AwsFallo(codigo, f"{op}: {ultimo} ({intentos} intento(s) dentro de un presupuesto de {presupuesto:g} s; fallo cerrado{nota})")
 
 
 def main(argv: list[str] | None = None) -> int:
