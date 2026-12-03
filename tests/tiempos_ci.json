@@ -568,6 +568,7 @@
   "test_t706_estado_final_4": 112.6,
   "test_t706_estado_final_5": 100.3,
   "test_t706_pesos_ci": 0.1,
+  "test_t707_skips_declarados": 0.1,
   "test_t709_p40_respaldo_r2": 2.5,
   "test_t78_rol_herramientas": 16.5,
   "test_t83a_historico_m07": 1.0,

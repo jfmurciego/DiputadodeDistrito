@@ -1,0 +1,402 @@
+{
+ "_t696_fragmentos.py": {
+  "motivo": "ya estamos dentro de la copia en estado final",
+  "n": 1
+ },
+ "test_almacen_fuentes_local.py": {
+  "motivo": "requiere almacén explícito",
+  "n": 1
+ },
+ "test_bateria_motor.py": {
+  "motivo": "el vigente publicado ya no es el run del extracto REALES_R3; actualizar el extracto",
+  "n": 1
+ },
+ "test_catalogo_pilotos_m08_versiones.py": {
+  "motivo": "git executable required",
+  "n": 1
+ },
+ "test_catalogo_procedencia.py": {
+  "motivo": "la comparación con el estado vivo corre en main, nocturna y «Estado vivo»; en PR el estado vivo puede cambiar bajo la PR: se prueba la raíz congelada",
+  "n": 2
+ },
+ "test_certificador_exacto.py": {
+  "motivo": "ortools no instalado",
+  "n": 1
+ },
+ "test_certificador_ligero.py": {
+  "motivo": "ortools no instalado",
+  "n": 1
+ },
+ "test_certificador_nucleos.py": {
+  "motivo": "ortools no instalado",
+  "n": 1
+ },
+ "test_congreso_physical_audit.py": {
+  "motivo": "Shapely geospatial runtime unavailable",
+  "n": 1
+ },
+ "test_contador_worker.py": {
+  "motivo": "node no disponible",
+  "n": 1
+ },
+ "test_controles_obligatorios.py": {
+  "motivo": "comarca desactivada explícitamente en el registro; forma desactivada explícitamente en el registro",
+  "n": 2
+ },
+ "test_dashboard_activation_alternative.py": {
+  "motivo": "node no forma parte del contenedor de unittest",
+  "n": 1
+ },
+ "test_datos_ensayo_congreso_t333.py": {
+  "motivo": "ZIP oficial no disponible (DDD_ZIP_INFOELECTORAL_2023)",
+  "n": 1
+ },
+ "test_ddd_auto.py": {
+  "motivo": "El paquete F03 oficial de validación no está disponible en este entorno; El repositorio local con evidencia F04 no está disponible en este entorno",
+  "n": 2
+ },
+ "test_diagnosticar_poblacion_m05.py": {
+  "motivo": "geopandas requerido",
+  "n": 1
+ },
+ "test_ensayo_03_t332.py": {
+  "motivo": "jq no disponible",
+  "n": 4
+ },
+ "test_ensemble_exencion_suelo.py": {
+  "motivo": "gerrychain no instalado",
+  "n": 1
+ },
+ "test_ensemble_integration.py": {
+  "motivo": "GerryChain no instalado",
+  "n": 2
+ },
+ "test_equivalencia_seccionados.py": {
+  "motivo": "shapely no instalado",
+  "n": 1
+ },
+ "test_generar_hemiciclo.py": {
+  "motivo": "DDD_MESA_ZIP no definido",
+  "n": 1
+ },
+ "test_hooks_claude.py": {
+  "motivo": "hook o git no disponibles en este entorno",
+  "n": 1
+ },
+ "test_m05_gerrychain_engine.py": {
+  "motivo": "GerryChain no instalado",
+  "n": 1
+ },
+ "test_m05_gerrychain_strategy.py": {
+  "motivo": "GerryChain no instalado; Checkpoint M03/M04 de Galicia no disponible",
+  "n": 2
+ },
+ "test_m05_population_status_integrity.py": {
+  "motivo": "set DDD_M05_MADRID_RUN_DIR to a frozen official run",
+  "n": 1
+ },
+ "test_motor2_aceptacion.py": {
+  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, docs/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
+  "n": 3
+ },
+ "test_motor2_cadena_rapida.py": {
+  "motivo": "requiere gerrychain",
+  "n": 1
+ },
+ "test_motor2_competicion_d8.py": {
+  "motivo": "sin gerrychain; sin DDD_SECCIONADO_DIR o geopandas; sin DDD_BATERIA_OUT o geopandas",
+  "n": 4
+ },
+ "test_motor2_exhaustivo.py": {
+  "motivo": "sin ortools; sin geopandas",
+  "n": 2
+ },
+ "test_motor2_naturalidad.py": {
+  "motivo": "sin shapely; necesita el seccionado INE (DDD_SECCIONADO_DIR)",
+  "n": 2
+ },
+ "test_motor2_poda_constantes.py": {
+  "motivo": "legacy/ no está en la imagen",
+  "n": 1
+ },
+ "test_national_ine_original_parts.py": {
+  "motivo": "partes INE originales excluidas de Docker; las verifica el paso del checkout (guardian)",
+  "n": 1
+ },
+ "test_nombres_comunidades_nacional.py": {
+  "motivo": "sin M06 en caché local (python herramientas/... --descargar)",
+  "n": 1
+ },
+ "test_pre_m04_persistencia_concurrente.py": {
+  "motivo": "bash executable required; git executable required",
+  "n": 2
+ },
+ "test_r015_invariantes.py": {
+  "motivo": "legacy se valida tras completar la migración R015",
+  "n": 1
+ },
+ "test_r038_operacion_limpia.py": {
+  "motivo": "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
+  "n": 2
+ },
+ "test_reagregacion_historico.py": {
+  "motivo": "falta shapely",
+  "n": 1
+ },
+ "test_reanudacion_m08_huerfano.py": {
+  "motivo": "git executable required for semantic CAS test",
+  "n": 1
+ },
+ "test_recuperacion_producto_electoral.py": {
+  "motivo": "git executable required for recovery CAS tests",
+  "n": 1
+ },
+ "test_registro_producto_electoral_concurrencia.py": {
+  "motivo": "git executable required; git executable required for real concurrent-push test",
+  "n": 3
+ },
+ "test_t220_huella_puentes_shell.py": {
+  "motivo": "sin bash",
+  "n": 1
+ },
+ "test_t230b_par_idempotente.py": {
+  "motivo": "receipt de Álava no presente",
+  "n": 1
+ },
+ "test_t297_deslinde_1_1.py": {
+  "motivo": "sin shapely/geopandas",
+  "n": 1
+ },
+ "test_t325_licencia_terceros.py": {
+  "motivo": "legacy/ no entra en la imagen de CI (.dockerignore)",
+  "n": 1
+ },
+ "test_t328_historico_2023.py": {
+  "motivo": "shapely no instalado",
+  "n": 2
+ },
+ "test_t329_paso_a_mapa_2023.py": {
+  "motivo": "dependencias no instaladas",
+  "n": 1
+ },
+ "test_t334_seguimiento_paso_a.py": {
+  "motivo": "dependencias no instaladas",
+  "n": 1
+ },
+ "test_t345_composicion_boe.py": {
+  "motivo": "descarga de boe.es solo con DDD_BOE_DESCARGA=1",
+  "n": 1
+ },
+ "test_t361_catalogo_procedencia_publico.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_t365_historico_epoca.py": {
+  "motivo": "sin geopandas",
+  "n": 1
+ },
+ "test_t396_sin_seccionado.py": {
+  "motivo": "sin shapely",
+  "n": 1
+ },
+ "test_t399_sin_poblacion.py": {
+  "motivo": "sin shapely",
+  "n": 1
+ },
+ "test_t449_espejo_fuente_oficial.py": {
+  "motivo": "sin openpyxl",
+  "n": 1
+ },
+ "test_t462_imagenes_distritos.py": {
+  "motivo": "requiere Pillow",
+  "n": 1
+ },
+ "test_t502_sevilla_exacto.py": {
+  "motivo": "faltan las entradas de la batería de nac41 (DDD_BATERIA_OUT)",
+  "n": 1
+ },
+ "test_t503_exacto_tamano.py": {
+  "motivo": "sin legacy/ (imagen de CI)",
+  "n": 1
+ },
+ "test_t541a_reanudacion.py": {
+  "motivo": "producto_r2 (T-598b, #1205) aún no está en main",
+  "n": 1
+ },
+ "test_t545_legacy.py": {
+  "motivo": "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio",
+  "n": 1
+ },
+ "test_t564_contratos_2026.py": {
+  "motivo": "ZIP oficial 2023 no disponible (DDD_ZIP_INFOELECTORAL_2023)",
+  "n": 1
+ },
+ "test_t591a_paridad_historica.py": {
+  "motivo": "jq no está instalado",
+  "n": 1
+ },
+ "test_t591b_cadena_huecos.py": {
+  "motivo": "sin copia legacy de la 1.2.0",
+  "n": 1
+ },
+ "test_t609_p80_referencia.py": {
+  "motivo": "el contrato de nac42 ya está generado con otra referencia",
+  "n": 1
+ },
+ "test_t612b_rutas_robot.py": {
+  "motivo": "sin grep",
+  "n": 1
+ },
+ "test_t621_portada_solape.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_t625_p20_bytes_paquete.py": {
+  "motivo": "el paso usa jq",
+  "n": 1
+ },
+ "test_t626_par_falla.py": {
+  "motivo": "sin copia legacy de la 1.3.0",
+  "n": 1
+ },
+ "test_t632_p27_puerta_2025.py": {
+  "motivo": "expectedFailure: la puerta de p20 solo avisa hoy; se quita al hacerla bloqueante",
+  "n": 1
+ },
+ "test_t666_formacion_global.py": {
+  "motivo": "ortools no instalado",
+  "n": 3
+ },
+ "test_t666b_componentes.py": {
+  "motivo": "sin OR-Tools; sin geopandas",
+  "n": 3
+ },
+ "test_t666b_entradas.py": {
+  "motivo": "sin geopandas",
+  "n": 2
+ },
+ "test_t666b_escalera.py": {
+  "motivo": "sin OR-Tools; sin geopandas",
+  "n": 4
+ },
+ "test_t683e_guiones_so.py": {
+  "motivo": "shell: solo macOS y Linux; solo Windows con PowerShell",
+  "n": 2
+ },
+ "test_t685_entorno_fijo.py": {
+  "motivo": "sin numpy/shapely (entorno mínimo); la CI de la imagen los trae",
+  "n": 1
+ },
+ "test_t690_acreditar_campana.py": {
+  "motivo": "git necesario; git y bash necesarios",
+  "n": 2
+ },
+ "test_t690_ensayo_campana.py": {
+  "motivo": "git y bash necesarios",
+  "n": 1
+ },
+ "test_t691_espejo_censo2011.py": {
+  "motivo": "hace falta shasum y sh; zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)",
+  "n": 2
+ },
+ "test_t696_estado_final_catalogo.py": {
+  "motivo": "ya estamos dentro de la copia en estado final",
+  "n": 1
+ },
+ "test_t698_habilitacion_campana.py": {
+  "motivo": "git, bash y jq necesarios",
+  "n": 5
+ },
+ "test_t703_puentes_2025.py": {
+  "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
+  "n": 1
+ },
+ "test_t718b_nac47_puente_tudela.py": {
+  "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",
+  "n": 4
+ },
+ "test_t83a_historico_m07.py": {
+  "motivo": "faltan geopandas/shapely",
+  "n": 1
+ },
+ "test_visor_escenarios.py": {
+  "motivo": "node requerido",
+  "n": 1
+ },
+ "test_visor_galeria_integracion.py": {
+  "motivo": "sin Node en este entorno; ver la PR (hay que añadirla a pruebas-plataforma.yml)",
+  "n": 1
+ },
+ "test_visor_v2_botones.py": {
+  "motivo": "sin playwright",
+  "n": 1
+ },
+ "test_visor_v2_pulido.py": {
+  "motivo": "sin playwright",
+  "n": 1
+ },
+ "test_visor_v2_secciones.py": {
+  "motivo": "sin geopandas; sin playwright",
+  "n": 2
+ },
+ "test_visor_v2_territorial.py": {
+  "motivo": "sin playwright",
+  "n": 1
+ },
+ "test_visor_v4_base.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_visor_v4_beacon.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_visor_v4_busca.py": {
+  "motivo": "sin node; sin DDD_CALLEJERO_ZIP (ZIP oficial del INE de 30-06-2023) o sin node",
+  "n": 2
+ },
+ "test_visor_v4_datos_caidos.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_visor_v4_datos_caidos_sitio_r2.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_visor_v4_datos_puntos.py": {
+  "motivo": "sin el XML del BOE (https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907)",
+  "n": 1
+ },
+ "test_visor_v4_doi.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_visor_v4_explorar_red.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_visor_v4_fuente_no_oficial.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_visor_v4_historico.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
+ "test_visor_v4_mapa.py": {
+  "motivo": "sin node",
+  "n": 5
+ },
+ "test_worker_pagina_404.py": {
+  "motivo": "node no disponible",
+  "n": 1
+ },
+ "test_workflow_safety.py": {
+  "motivo": "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
+  "n": 1
+ },
+ "test_workflows_regresion_manual.py": {
+  "motivo": "legacy excluido deliberadamente de la imagen CI",
+  "n": 1
+ }
+}
