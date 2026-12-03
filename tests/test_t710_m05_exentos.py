@@ -74,7 +74,7 @@ def _limits(*_a, **_k):
     return TARGET, 0.85 * TARGET, 1.15 * TARGET, 0.15 * TARGET
 
 
-def _run(engine, exempt):
+def _run(engine, exempt, limits=None):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         graph = root / "graph.json"
@@ -102,7 +102,7 @@ def _run(engine, exempt):
             patch.object(engine, "load_params_yaml", return_value=cfg),
             patch.object(engine, "load_geo", return_value=frame.copy()),
             patch.object(engine, "write_geo", side_effect=lambda gdf, _p: written.setdefault("g", gdf.copy())),
-            patch.object(engine, "hard_limits", side_effect=_limits),
+            patch.object(engine, "hard_limits", side_effect=limits or _limits),
             patch.object(sys, "argv", ["m05", "--params", str(root / "params.yaml")]),
         ):
             engine.main()
@@ -166,6 +166,14 @@ class DistritosExentosEquilibrados(unittest.TestCase):
         self.assertAlmostEqual(bal["target_local"], media)
         self.assertAlmostEqual(bal["max_rel_dev_local"], round(dev, 6))
         self.assertEqual(rep["population_baseline_status"], "PASS")
+
+    def test_exentos_fuera_de_tolerancia_no_cuentan_en_el_primer_nivel(self):
+        """Regla del Planificador: primero, menos distritos NO exentos fuera de tolerancia; después, el equilibrio de
+        todos. Con una tolerancia del 1 % los dos exentos quedan fuera de ella y el primer nivel sigue en 0; el
+        equilibrio lleva al mismo óptimo contiguo."""
+        assign, rep = _run(m05, ["35-G01"], limits=lambda *a, **k: (TARGET, 0.85 * TARGET, 1.15 * TARGET, 0.01 * TARGET))
+        self.assertEqual(rep["objective_final"][2], 0)
+        self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(assign).values()), [0.656, 0.768])
 
     def test_35g01_antes_quedaba_desequilibrado(self):
         """El motor 7.4.5 (legacy) deja 0,953 y 0,471: el recuento «fuera de tolerancia» frente al objetivo general

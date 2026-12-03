@@ -17,8 +17,9 @@ MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque e
 ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
 CAMBIO 7.4.6 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
 también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
-la partición; solo si la partición tiene más de un distrito), y fuera de tolerancia, máximo desvío y error cuadrático se miden frente a ese objetivo local, con la
-misma tolerancia relativa. Antes se medían frente al objetivo general: el recuento «fuera de tolerancia» premiaba dejar
+la partición; solo si la partición tiene más de un distrito). Fuera de tolerancia cuenta solo los distritos NO exentos (la
+regla dura va primero); los exentos entran en el equilibrio: máximo desvío y error cuadrático frente a ese objetivo
+local (con la misma tolerancia relativa solo se decide si su partición entra en el ámbito del recocido). Antes se medían frente al objetivo general: el recuento «fuera de tolerancia» premiaba dejar
 un distrito cerca de la media general y el otro muy bajo (Las Palmas, 35-G01: 0,953 y 0,471). Sin particiones exentas
 de suelo, el objetivo local es el general y nada cambia. La exención municipal (Beniel) no cambia. El informe añade
 floor_exempt_partition_balance con el objetivo local y el desvío declarado de cada partición exenta.
@@ -279,6 +280,14 @@ def main():
     def rel_dev(d, p):
         return abs(p - d_target[d]) / d_target[d]
 
+    # Regla del objetivo (Planificador, T-710): el primer nivel cuenta solo los distritos NO exentos fuera de
+    # tolerancia (la regla dura); los de una partición exenta con objetivo local entran solo en el equilibrio
+    # (máximo desvío y error cuadrático, frente a la media de su partición).
+    local_exempt = {d for d in d_pop if str(d_prov.get(d, "")) in exempt_part_target}
+
+    def counts_outside(d, p):
+        return d not in local_exempt and is_outside(d, p)
+
     def is_outside(d, p):
         return abs(p - d_target[d]) > d_tol[d]
 
@@ -311,7 +320,7 @@ def main():
         items = list(values.items())
         hard = sum(p < district_floor(d) or p > district_ceiling(d) for d, p in items)
         hard_mag = sum(max(0, district_floor(d) - p, p - district_ceiling(d)) for d, p in items)
-        outside = sum(is_outside(d, p) for d, p in items)
+        outside = sum(counts_outside(d, p) for d, p in items)
         maxdev = max(rel_dev(d, p) for d, p in items)
         sq = sum(rel_dev(d, p) ** 2 for d, p in items)
         return (
@@ -405,7 +414,7 @@ def main():
     def search_energy(values, changed_count):
         if not active_districts:
             return 0.0
-        outside = sum(is_outside(d, values[d]) for d in active_districts)
+        outside = sum(counts_outside(d, values[d]) for d in active_districts)
         maxdev = max(rel_dev(d, values[d]) for d in active_districts)
         sq = sum(rel_dev(d, values[d]) ** 2 for d in active_districts)
         return (

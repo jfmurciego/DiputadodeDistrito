@@ -39,7 +39,7 @@ exigiría partir municipios (atomicidad: decisión del propietario).
 ## Huellas (`huellas_t710.csv`)
 
 Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` + `requirements-exacto.lock`,
-`PYTHONHASHSEED=0`), entradas con `entradas2026.py` (contrato `_2026`), M04 una vez y M05 con el código de la base
+`PYTHONHASHSEED=0`), entradas con `entradas.py --contrato 2026 --seccionado shapefile`, M04 una vez y M05 con el código de la base
 (`git worktree` de `2af7afab`) y de la rama; se compara el GeoJSON M05 descomprimido (`medir.sh`). La base da en nac35
 `56163a22699a9ffa`, la misma huella de optimización que el informe de T-666c.
 
@@ -51,7 +51,7 @@ Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` 
   en T-666c); no tienen particiones exentas de suelo, así que su objetivo es idéntico al de 7.4.5.
 - Comunidades con particiones exentas de más de un distrito. Entradas montadas con el contrato `_2025` (población y
   seccionado 2023) desde el espejo OGC del propietario: release `fuente-ine-ogc-secciones-2023`, piezas 07, 35 y 38, con el
-  sha256 comprobado contra `RESUMEN_propietario_20261203.txt` (T-711), y padrón del release 2025 (`entradas_aut.py`). Las
+  sha256 comprobado contra `RESUMEN_propietario_20261203.txt` (T-711), y padrón del release 2025 (`entradas.py --contrato 2025 --seccionado ogc`). Las
   piezas solo se indexaron en local, sin subir el índice: el indexado en `main` es de T-711. El seccionado empaquetado
   desde el OGC no tiene el sha256 del contrato (que se hizo desde el shapefile), pero base y rama parten de las mismas
   entradas.
