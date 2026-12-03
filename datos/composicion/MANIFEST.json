@@ -2498,6 +2498,27 @@
    "secciones": 826,
    "sha256_csv": "6118e56d4fb4daf6185b9877215d53659b613cdbfd46968c46589d76865268d4",
    "territorio": "nac33"
+  },
+  "nac26/47144745368": {
+   "run_id": "47144745368",
+   "ruta": "datos/composicion/runs/nac26_47144745368.csv",
+   "secciones": 343,
+   "sha256_csv": "df3762528d51fd8e4e80abef74de42932b7033577ffb61af9621f236407bbc1a",
+   "territorio": "nac26"
+  },
+  "nac46/47144745368": {
+   "run_id": "47144745368",
+   "ruta": "datos/composicion/runs/nac46_47144745368.csv",
+   "secciones": 1830,
+   "sha256_csv": "5e79c2bea30bb423380c64eb2ece74702bf48b9b0c2cdb6c9569987a180c678e",
+   "territorio": "nac46"
+  },
+  "nac48/47144745368": {
+   "run_id": "47144745368",
+   "ruta": "datos/composicion/runs/nac48_47144745368.csv",
+   "secciones": 923,
+   "sha256_csv": "bd9c8c08ee1f65cf9f3622cd3bea79dc54f066ee932e0327056026c2571a2eda",
+   "territorio": "nac48"
   }
  }
 }

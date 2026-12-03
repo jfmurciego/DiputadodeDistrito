@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.12.0
+# VERSIÓN: 1.12.1
+# CAMBIOS 1.12.1: T-677 (T-554): permisos por job. El bloque del workflow baja a `contents: read`, `actions: read`; `publicar` declara
+#   los cuatro que heredaba (contents y pages de escritura, actions de lectura, id-token) y `preparar` solo `contents: write` y
+#   `actions: read` (pierde Pages e id-token, que no usa). `resolver` y `subir_r2` ya declaraban los suyos. El resto, idéntico.
+# MOTIVO 1.12.1: revisión de las operaciones irreversibles (revisión de seguridad T-677): mínimo privilegio en la publicación.
+# ANTERIOR (1.12.0): legacy/workflows/p40-publicacion_v1.12.0_20261203.yml
 # ANTERIOR (1.11.1): legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
 # CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario; decisión del Planificador 03-12: una sola `lista_completa`, la de lo que leen los pasos siguientes: `decision.json` solo se pide si `production_status.json` no trae `params` (production_metadata lee `params` de una u otra), la contigüidad se pide como hasta ahora; tras restaurar de R2 se aplica esa misma lista y, si falta algo, el territorio PARA con `P40_PRODUCTO_CADUCADO`; R2 solo guarda `ddd-minimo` y `ddd-audit-electoral`, no la auditoría ni la decisión): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
 # ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
@@ -130,11 +135,9 @@ on:
         default: true
         type: boolean
 
-permissions:
-  contents: write
+permissions:  # T-677 (T-554): por defecto, lectura; cada job declara lo que necesita
+  contents: read
   actions: read
-  pages: write
-  id-token: write
 
 jobs:
   resolver:
@@ -236,6 +239,9 @@ jobs:
     name: Preparar promoción web
     needs: resolver
     if: ${{ needs.resolver.outputs.publicar == 'true' }}
+    permissions:  # T-677 (T-554): sin Pages ni id-token, que solo usa `publicar`
+      contents: write
+      actions: read
     environment: ${{ (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && github.actor != 'ddd-registro[bot]' && (github.workflow == 'P40 Publicación' || contains(github.workflow_ref, '/.github/workflows/p00-campana.yml@'))) && 'produccion' || 'registro' }}  # T-379 PR 2a (D-162): robots con `registro`; T-41: clic del propietario solo en disparo manual humano
     runs-on: ubuntu-24.04
     concurrency:
@@ -299,6 +305,11 @@ jobs:
     name: Desplegar página seleccionada
     needs: [resolver, preparar]
     if: ${{ needs.preparar.result == 'success' }}
+    permissions:  # T-677 (T-554): los que antes heredaba del workflow
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
     concurrency:
       group: ddd-pages-prod
       cancel-in-progress: false

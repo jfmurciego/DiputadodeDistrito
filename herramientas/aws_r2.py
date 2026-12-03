@@ -136,6 +136,9 @@ def ejecutar(args: list[str], endpoint: str, *, run=None, dormir=time.sleep, rel
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args[:1] in (["-h"], ["--help"]):
+        print("uso: aws_r2.py <args de aws…>  (R2_ACCOUNT_ID en el entorno; timeouts, reintentos acotados y fallo cerrado; sale 124 si se agota)")
+        return 0
     cuenta = os.environ.get("R2_ACCOUNT_ID")
     if not args or not cuenta:
         print("uso: aws_r2.py <args de aws…> (R2_ACCOUNT_ID en el entorno)", file=sys.stderr)

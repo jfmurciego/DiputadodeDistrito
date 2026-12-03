@@ -188,15 +188,19 @@ class PresupuestoGrupoYCondicional(unittest.TestCase):
 
     def test_mata_tambien_a_los_nietos(self):
         with tempfile.TemporaryDirectory() as td:
-            (Path(td) / "aws").write_text("#!/bin/sh\nsleep 120 &\nwait\n", encoding="utf-8")   # lanza un hijo y espera
+            (Path(td) / "aws").write_text("#!/bin/sh\nsleep 120 &\necho $! > \"$0.pid\"\nwait\n", encoding="utf-8")   # lanza un hijo, anota su PID y espera
             (Path(td) / "aws").chmod(0o755)
             env = dict(os.environ, PATH=f"{td}{os.pathsep}{os.environ['PATH']}")
             t0 = time.monotonic()
             with unittest.mock.patch.dict(os.environ, {"DDD_AWS_TOPE_S": "1"}), self.assertRaises(aws_r2.AwsFallo):
                 aws_r2.ejecutar(["s3", "ls"], self.EP, esperas=(), capture_output=True, env=env)
             self.assertLess(time.monotonic() - t0, 15)   # subprocess.run esperaba aquí a que el nieto soltara la tubería (120 s)
-            vivos = subprocess.run(["pgrep", "-f", "sleep 120"], capture_output=True, text=True).stdout.split()
-            self.assertEqual(vivos, [])
+            pid = int((Path(td) / "aws.pid").read_text())
+            try:  # sin herramientas externas (la imagen de CI no trae pgrep): /proc; un zombi ya no corre
+                estado = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
+            except FileNotFoundError:
+                estado = "muerto"
+            self.assertIn(estado, ("muerto", "Z"), f"el nieto {pid} sigue vivo ({estado})")
 
 
 class R2Falso:
