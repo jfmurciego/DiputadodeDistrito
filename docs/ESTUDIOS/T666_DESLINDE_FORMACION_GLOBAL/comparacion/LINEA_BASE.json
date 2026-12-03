@@ -8,7 +8,7 @@
   "rama": "e254a4b7 (PR #1238)"
  },
  "entorno": {
-  "python": "3.11.13",
+  "python": "3.11.13 (imagen de CI); T-666b midió con 3.11.18 (medicion_t666b.entorno) y T-685 con 3.13.18: las huellas de nac06 y nac36 son las mismas",
   "numpy": "2.4.6",
   "shapely": "2.1.1",
   "geos": "3.13.1",
@@ -16,7 +16,9 @@
   "geopandas": "1.1.1",
   "pyogrio": "0.11.1",
   "pyproj": "3.7.2",
-  "fuente": "requirements.lock 1.2.0 (T-685); la imagen de CI y los runners lo instalan igual; main y rama se comparan siempre en este entorno"
+  "fuente": "requirements.lock 1.2.0 (T-685); la imagen de CI y los runners lo instalan igual; main y rama se comparan siempre en este entorno",
+  "nota": "T-666 no guardó las versiones de su entorno. Las versiones de la medición reproducible (Python, GEOS, shapely, numpy, pandas, geopandas, pyogrio, GDAL y OR-Tools) están en medicion_t666b.entorno; con ellas main reproduce estas huellas en 50 de 52 provincias (nac06 y nac36 difieren por el entorno geométrico).",
+  "pendiente_de_remedir": "La línea base se midió antes de Deslinde 1.6/1.7 (#1263, #1264, ya en main): hay que volver a medirla con el motor 1.7.0 antes de usarla como referencia."
  },
  "entradas": {
   "seccionado_2025.zip": {
@@ -871,9 +873,6 @@
    },
    "igual": true
   }
- },
- "entorno": {
-  "nota": "T-666 no guardó las versiones de su entorno. Las versiones de la medición reproducible (Python, GEOS, shapely, numpy, pandas, geopandas, pyogrio, GDAL y OR-Tools) están en medicion_t666b.entorno; con ellas main reproduce estas huellas en 50 de 52 provincias (nac06 y nac36 difieren por el entorno geométrico)."
  },
  "medicion_t666b": {
   "tarea": "T-666b (PR-1)",
