@@ -1,8 +1,9 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.2
+# VERSIÓN: 1.1.3
 # FECHA: 2026-12-03
 # ESTADO: candidato
+# CAMBIOS 1.1.3 (T-683e: falla en el Mac real del propietario con «head: illegal byte count -- 0» y da NO_DETERMINISTA con dos descargas que solo difieren en el timeStamp): la regla del timeStamp se hace con perl (contar la clave, profundidad de llaves y corchetes, sustituir su valor y comparar con cmp, sin tuberías que oculten el fallo de perl), sin `grep -b` ni `head -c` (BSD no se comporta como GNU: en un JSON de una sola línea el desplazamiento es 0); `es_html` con `grep -E`; probado con ficheros de ~12 MB en una línea y en el job de macOS de la PR (tests/test_t683e_guiones_so.py). T-711, aviso del Planificador: `gh api .../releases/tags/$TAG --jq` ante un 404 escribe el JSON del error en stdout, REL no quedaba vacío, el release no se creaba y la URL de subida llevaba ese JSON («unsupported protocol scheme»): ahora se comprueba el código de salida de gh y solo vale un id numérico (si no, se crea el release o se para con su motivo).
 # CAMBIOS 1.1.2 (re-revisión de #1288): la provincia que se baja del INE para comparar con un asset ya subido sin MANIFIESTO se valida con la misma comprobación estricta (página HTML, FeatureCollection completo, sin rel=next, numberMatched/numberReturned, CPRO) ANTES de compararla: una respuesta incompleta que subió una pasada cortada y que el INE sigue dando ya no se acepta.
 # CAMBIOS 1.1.1 (revisión de #1288): (1) el manifiesto publicado se aplana con `tr '}' '\n'` (el sed de macOS no entiende `\n` en el reemplazo y dejaba el manifiesto en una línea: la huella de cualquier pieza valía para todas); (2) SOLO_BAJAR=1: baja, valida y escribe el MANIFIESTO
 #   en $TRABAJO/nuevo SIN gh, SIN release y SIN subir nada (equivale a -SoloBajar de Windows; con SOLO_PROVINCIA=NN, solo esa provincia); (3) un asset que ya está en el release y NO tiene MANIFIESTO.json publicado ya no se salta sin mirar: una provincia se baja otra vez del INE y debe ser igual a la del release
@@ -19,7 +20,7 @@
 #   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
 #   (visibles en `ps`): va por `-H @-` desde la entrada estándar; (4) el padrón se baja UNA sola vez (dinámico, 1,6 GB): no hay doble comprobación, solo la del contenido al leerlo (`contenido_sha256`);
 #   (5) la validación de cada provincia en shell es heurística (llaves, corchetes, FeatureCollection, CPRO): la estricta, con json.loads, la repite `espejo_ine_ogc.py indexar` antes de fijar el índice.
-# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.1.1_20261203.sh
+# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.1.2_20261203.sh
 # CAMBIOS: fichero nuevo (T-683 (ii)): un solo paso en el Mac del propietario: baja del INE las 52 respuestas OGC de secciones censales (dos veces cada una) y el padrón 65034 vivo,
 #   calcula sus sha256, escribe MANIFIESTO.json y lo sube todo al release `fuente-ine-ogc-secciones-2025` sin sobrescribir.
 # MOTIVO: el INE corta la conexión a los runners y a la nube; el espejo con huella lo leerá la adquisición (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -52,7 +53,7 @@ fallo() { echo "ERROR: $1" >&2; exit 1; }
 url_de() { printf '%s?f=application%%2Fgeo%%2Bjson&filter=CPRO%%3D%%27%s%%27&filter-lang=cql2-text&limit=10000' "$OGC" "$1"; }
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 tam() { wc -c < "$1" | tr -d ' '; }
-es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -q 'doctype\|<html'; }
+es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -Eq 'doctype|<html'; }
 # Respuesta OGC válida: un solo objeto JSON completo, FeatureCollection con al menos una Feature y todas las CPRO iguales a la pedida (sin intérpretes ni jq).
 # Un informe de excepción XML con HTTP 200, un JSON cortado o una provincia equivocada paran. La comprobación estricta (json.loads) la repite `indexar` antes de fijar el índice.
 valida_provincia() {
@@ -80,17 +81,14 @@ valida_provincia() {
 }
 # Regla del timeStamp (solo shell: grep/head/tr/sed/cmp). Devuelve 0 si las dos descargas difieren SOLO en el valor del timeStamp de primer nivel; no escribe nada en el repositorio ni toca los ficheros.
 solo_cambia_timestamp() {
+  # perl (viene en macOS y en Linux): sin `grep -b` ni `head -c` (en un JSON de una sola línea el desplazamiento es 0 y el head de BSD no admite -c 0; T-683e)
   for t_f in "$1" "$2"; do
-    [ "$(grep -Eo '"timeStamp"' "$t_f" | wc -l | tr -d ' ')" = "1" ] || return 1
-    t_off="$(grep -Fbo '"timeStamp"' "$t_f" | head -1 | cut -d: -f1)"
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '{' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd '}' | wc -c | tr -d ' ')"
-    [ $((t_a - t_b)) -eq 1 ] || return 1
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '[' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd ']' | wc -c | tr -d ' ')"
-    [ "$t_a" = "$t_b" ] || return 1
-    grep -Eq '"timeStamp" *: *"[^"]*"' "$t_f" || return 1
+    t_ok="$(perl -0777 -ne 'my $n = () = /"timeStamp"/g; if ($n == 1 && /"timeStamp"\s*:\s*"[^"]*"/) { my $pre = substr($_, 0, $-[0]); my $a = ($pre =~ tr/{//); my $b = ($pre =~ tr/}//); my $c = ($pre =~ tr/[//); my $d = ($pre =~ tr/]//); print(($a - $b == 1 && $c == $d) ? "si" : "no") } else { print "no" }' "$t_f")" || return 1
+    [ "$t_ok" = "si" ] || return 1
   done
-  sed -E 's/("timeStamp" *: *")[^"]*(")/\1TIMESTAMP_NORMALIZADO\2/' "$1" > "$TRABAJO/nuevo/_n1"
-  sed -E 's/("timeStamp" *: *")[^"]*(")/\1TIMESTAMP_NORMALIZADO\2/' "$2" > "$TRABAJO/nuevo/_n2"
+  # sin tuberías: si perl falla el resultado es 1 (con `perl | shasum` dos fallos darían el mismo hash de la entrada vacía y se darían por iguales)
+  perl -0777 -pe 's/("timeStamp"\s*:\s*")[^"]*(")/${1}TIMESTAMP_NORMALIZADO${2}/' "$1" > "$TRABAJO/nuevo/_n1" || { rm -f "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"; return 1; }
+  perl -0777 -pe 's/("timeStamp"\s*:\s*")[^"]*(")/${1}TIMESTAMP_NORMALIZADO${2}/' "$2" > "$TRABAJO/nuevo/_n2" || { rm -f "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"; return 1; }
   if cmp -s "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"; then t_r=0; else t_r=1; fi
   rm -f "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"
   return "$t_r"
@@ -157,12 +155,13 @@ cd "$TRABAJO" || fallo "no puedo entrar en $TRABAJO"
 if [ -n "$SIN_RELEASE" ]; then
   : > existentes.txt
 else
-  REL="$(gh api "repos/$REPO/releases/tags/$TAG" --jq '.id' 2> /dev/null)"
+  REL="$(gh api "repos/$REPO/releases/tags/$TAG" --jq '.id' 2> /dev/null)" || REL=""   # ante un 404 gh escribe el JSON del error en stdout: solo vale un id numérico
+  expr "$REL" : '^[0-9][0-9]*$' > /dev/null || REL=""
   if [ -z "$REL" ]; then
     echo "Creando el release $TAG"
     REL="$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f name="$TAG" -f target_commitish=main \
-      -f body="Espejo de fuentes del INE (secciones censales $EDICION por provincia; el padron 65034 solo en 2025); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683)." --jq '.id')"
-    [ -n "$REL" ] || fallo "no pude crear el release"
+      -f body="Espejo de fuentes del INE (secciones censales $EDICION por provincia; el padron 65034 solo en 2025); huellas en orchestracion/espejo_ine_ogc_secciones.json (T-683)." --jq '.id')" || REL=""
+    expr "$REL" : '^[0-9][0-9]*$' > /dev/null || fallo "no pude crear el release $TAG (gh no devolvió un id numérico); no se sube nada"
   fi
   gh api "repos/$REPO/releases/$REL" --jq '.assets[] | (.name + " " + (.id|tostring) + " " + (.size|tostring) + " " + (.digest // "-"))' > existentes.txt \
     || fallo "no pude leer los assets del release $TAG; no sigo con una lista vacía (repetir el guion)"
