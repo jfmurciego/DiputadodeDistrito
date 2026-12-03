@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
-# VERSIÓN: 1.2.0
+# VERSIÓN: 1.3.0
+# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.2.0_20261203.yml
+# CAMBIOS 1.3.0: T-697 (D-284): el motor (M01-M05, competición, indicadores, huella y aceptación) corre DENTRO de la imagen ddd-production:${{ github.sha }}, la misma que construye P20 (Dockerfile, CPython 3.11.13), y no en el runner con setup-python 3.13 (T-685: Python cambia las huellas de nac06 y nac36). Cada job construye la imagen, la arranca (`herramientas/p80_en_imagen.sh`) y FALLA CERRADO si el intérprete, LINEA_BASE o la imagen no son los de P20 (`herramientas/entorno_imagen.py`, motivos P80_*). El paso de las cadenas pasa a `herramientas/p80_cadenas.sh` (mismo contenido, dentro de la imagen). R2 (aws) y las subidas siguen en el runner; el job `plan` solo lista territorios con PyYAML (no ejecuta el motor). Pasos, órdenes, permisos, concurrencia y productos, idénticos. Tabla de pasos: docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md.
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml
 # CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: los cuatro pasos de subida y la descarga de la aceptación pasan a R2 (`bateria-motor`, `competicion/<territorio>`, `aceptacion`); la aceptación exige tantas competiciones como filas tiene la matriz. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.0.1_20261130.yml
@@ -9,7 +11,7 @@
 #   («motor vigente»), los permisos, la concurrencia y los otros tres jobs, idénticos.
 # CAMBIOS 1.0.1: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: los cuatro jobs con `contents: read`. Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P80 Verificación del motor
-# FECHA: 2026-12-01
+# FECHA: 2026-12-03
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada de la verificación del motor (D-129 a D-132, migración paso 3). Solo manual, sin programación. Botón:
 #   `alcance` = «motor vigente» (por defecto: jobs plan + competicion + aceptacion; función D8 y 10 cadenas FIJADAS en el código, PYTHONHASHSEED=0)
@@ -61,12 +63,18 @@ jobs:
       VERSIONES: '7.4.4'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Construir la imagen de producción, la misma que P20 (T-697)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements.lock
-      - run: python -m pip install --requirement requirements.lock
+          context: .
+          pull: true
+          load: true
+          tags: ddd-production:${{ github.sha }}
+          cache-from: type=gha,scope=ddd-production-${{ github.sha }}
+          cache-to: type=gha,mode=max,scope=ddd-production-${{ github.sha }}
+      - name: Arrancar la imagen y comprobar el entorno (T-697)
+        run: ./herramientas/p80_en_imagen.sh arrancar
       - name: Entradas desde R2 (paquete P10)
         shell: bash
         env:
@@ -77,18 +85,18 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          if [[ -n "$TERRITORIOS" ]]; then read -ra ts <<<"${TERRITORIOS//,/ }"; python herramientas/bateria_motor.py entradas "${ts[@]}"
-          else python herramientas/bateria_motor.py entradas --todos; fi
+          if [[ -n "$TERRITORIOS" ]]; then read -ra ts <<<"${TERRITORIOS//,/ }"; ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py entradas "${ts[@]}"
+          else ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py entradas --todos; fi
       - name: Motor y validación
         shell: bash
         run: |
           set -uo pipefail
           rc=0
           for v in $VERSIONES; do
-            if [[ -n "$TERRITORIOS" ]]; then read -ra ts <<<"${TERRITORIOS//,/ }"; python herramientas/bateria_motor.py motor --m05 "$v" "${ts[@]}" || rc=1
-            else python herramientas/bateria_motor.py motor --m05 "$v" --todos || rc=1; fi
+            if [[ -n "$TERRITORIOS" ]]; then read -ra ts <<<"${TERRITORIOS//,/ }"; ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py motor --m05 "$v" "${ts[@]}" || rc=1
+            else ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py motor --m05 "$v" --todos || rc=1; fi
           done
-          python herramientas/bateria_motor.py matriz
+          ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py matriz
           cat bateria/MATRIZ.md >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
       - name: Guardar el producto en R2
@@ -101,6 +109,9 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: python3 herramientas/producto_ci_r2.py subir --flujo p80 --nombre bateria-motor 'bateria/MATRIZ.*' 'bateria/entradas/*/ENTRADAS.json' 'bateria/motor/*/*/RESULTADO.json' 'bateria/motor/*/*/VALIDACION.json'
+      - name: Parar la imagen (T-697)
+        if: always()
+        run: ./herramientas/p80_en_imagen.sh parar
 
   plan:
     permissions: {contents: read}
@@ -143,12 +154,18 @@ jobs:
       PYTHONHASHSEED: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Construir la imagen de producción, la misma que P20 (T-697)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements.lock
-      - run: python -m pip install --requirement requirements.lock
+          context: .
+          pull: true
+          load: true
+          tags: ddd-production:${{ github.sha }}
+          cache-from: type=gha,scope=ddd-production-${{ github.sha }}
+          cache-to: type=gha,mode=max,scope=ddd-production-${{ github.sha }}
+      - name: Arrancar la imagen y comprobar el entorno (T-697)
+        run: ./herramientas/p80_en_imagen.sh arrancar
       - name: Entradas (R2, paquete P10)
         shell: bash
         env:
@@ -159,45 +176,15 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -eo pipefail
-          python herramientas/bateria_motor.py entradas "$T"
+          ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py entradas "$T"
       - name: Dependencias de las cadenas (sin tocar el lock base) y comprobación rápida
         shell: bash
-        run: |
-          set -euo pipefail
-          # T-181b: requirements-ensemble.lock sube pandas 3 / geopandas 1.1.4 / shapely 2.1.2 y rompe M04-M06 (también el canónico).
-          # gerrychain 1.0.0 las declara como dependencias, pero la cadena no las usa: se instala SIN dependencias y solo lo que
-          # el lock base no fija (networkx, rustworkx, scipy, tqdm, six, con las versiones del lock del laboratorio).
-          python -m pip freeze --all | sort > "$RUNNER_TEMP/antes.txt"
-          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
-          python -m pip install --no-deps --requirement "$RUNNER_TEMP/cadenas.txt"
-          # T-297: el candidato exacto (OR-Tools CP-SAT), versión exacta con hashes, sin dependencias (no cambia el entorno base).
-          python -m pip install --no-deps --require-hashes --requirement requirements-exacto.lock
-          python -m pip freeze --all | sort > "$RUNNER_TEMP/despues.txt"
-          cambiados="$(comm -23 "$RUNNER_TEMP/antes.txt" "$RUNNER_TEMP/despues.txt")"
-          [[ -z "$cambiados" ]] || { echo "::error::cambian paquetes del entorno base: $cambiados"; exit 1; }
-          python - <<'PY'
-          import importlib.metadata as m, re
-          def pins(f):
-              return dict(re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", open(f).read()))
-          for nombre, ver in pins("requirements.lock").items():
-              assert m.version(nombre) == ver, (nombre, m.version(nombre), ver)
-          lab = pins("requirements-ensemble.lock")
-          for nombre in ("gerrychain", "networkx", "rustworkx", "scipy"):
-              assert m.version(nombre) == lab[nombre], (nombre, m.version(nombre), lab[nombre])
-          import networkx, shapely
-          from gerrychain import Graph, MarkovChain, Partition, updaters
-          from gerrychain.proposals import recom
-          from gerrychain.tree import bipartition_tree
-          from gerrychain.tree.spanning_tree import _ordered_edge_ids
-          from ddd_motor2.naturalidad_competicion import cadena
-          from ortools.sat.python import cp_model  # noqa: F401  (T-297: candidato exacto)
-          print("cadenas OK: gerrychain", lab["gerrychain"], "; shapely", shapely.__version__, shapely.geos_version_string)
-          PY
+        run: ./herramientas/p80_en_imagen.sh ejecutar-root bash herramientas/p80_cadenas.sh
       - name: Competición del motor 2
         shell: bash
         run: |
           set -uo pipefail
-          python -m ddd_motor2.competir --out bateria --funcion "$FUNCION" --cadenas "$CADENAS" "$T"
+          ./herramientas/p80_en_imagen.sh ejecutar python -m ddd_motor2.competir --out bateria --funcion "$FUNCION" --cadenas "$CADENAS" "$T"
           # el veredicto lo da el job final; aquí solo cuenta que haya resultado. competir escribe un RESUMEN.json agregado
           # (una fila: este territorio); se guarda junto a su COMPETICION.json para subirlo en el artefacto del territorio.
           [[ -f bateria/competicion/RESUMEN.json ]] || exit 1
@@ -208,11 +195,11 @@ jobs:
         run: |
           set -uo pipefail
           # el veredicto lo da el job final; aquí solo se deja constancia (resumen del paso, log e INDICADORES.* en el artefacto)
-          python herramientas/bateria_motor.py indicadores "$T" --out bateria | tee -a "$GITHUB_STEP_SUMMARY"
+          ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py indicadores "$T" --out bateria | tee -a "$GITHUB_STEP_SUMMARY"
           exit "${PIPESTATUS[0]}"
       - name: Huella real (Soria, Álava y Melilla)
         if: ${{ matrix.t == 'nac42' || matrix.t == 'nac01' || matrix.t == 'aut19' }}
-        run: python herramientas/bateria_motor.py huella "$T" --out bateria --funcion "$FUNCION" --cadenas "$CADENAS"
+        run: ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py huella "$T" --out bateria --funcion "$FUNCION" --cadenas "$CADENAS"
       - name: Guardar la competición en R2
         if: always()
         shell: bash
@@ -223,6 +210,9 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: python3 herramientas/producto_ci_r2.py subir --flujo p80 --nombre "competicion/$T" "bateria/competicion/$T" "bateria/entradas/$T/ENTRADAS.json"
+      - name: Parar la imagen (T-697)
+        if: always()
+        run: ./herramientas/p80_en_imagen.sh parar
 
   aceptacion:
     permissions: {contents: read}
@@ -236,12 +226,18 @@ jobs:
       CADENAS: '10'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Construir la imagen de producción, la misma que P20 (T-697)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements.lock
-      - run: python -m pip install --requirement requirements.lock
+          context: .
+          pull: true
+          load: true
+          tags: ddd-production:${{ github.sha }}
+          cache-from: type=gha,scope=ddd-production-${{ github.sha }}
+          cache-to: type=gha,mode=max,scope=ddd-production-${{ github.sha }}
+      - name: Arrancar la imagen y comprobar el entorno (T-697)
+        run: ./herramientas/p80_en_imagen.sh arrancar
       - name: Recibir las competiciones desde R2
         shell: bash
         env:
@@ -259,7 +255,7 @@ jobs:
         run: |
           set -uo pipefail
           read -ra ts <<<"${TERRITORIOS//,/ }"
-          python herramientas/bateria_motor.py aceptacion --out bateria --cadenas "$CADENAS" "${ts[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          ./herramientas/p80_en_imagen.sh ejecutar python herramientas/bateria_motor.py aceptacion --out bateria --cadenas "$CADENAS" "${ts[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           exit "${PIPESTATUS[0]}"
       - name: Guardar la aceptación en R2
         if: always()
@@ -271,3 +267,6 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: python3 herramientas/producto_ci_r2.py subir --flujo p80 --nombre aceptacion 'bateria/ACEPTACION.*' 'bateria/competicion/RESUMEN.*'
+      - name: Parar la imagen (T-697)
+        if: always()
+        run: ./herramientas/p80_en_imagen.sh parar

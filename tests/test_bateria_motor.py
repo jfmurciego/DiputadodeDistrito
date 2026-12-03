@@ -612,6 +612,8 @@ class BateriaMotor2EnActions(unittest.TestCase):
         self.assertLess(i_ent, i_dep)  # las entradas usan el lock base; las cadenas, el del laboratorio
         self.assertLess(i_dep, i_comp)  # falla en ~1 min, antes de gastar minutos de competición
         txt = pasos[i_dep]["run"]
+        if "p80_cadenas.sh" in txt:  # T-697 (P80 1.3.0): el paso corre dentro de la imagen y su contenido está en el script
+            txt = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
         self.assertIn("requirements-ensemble.lock", txt)
         for imp in ("import networkx", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                     "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree",
@@ -627,7 +629,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
         self.assertNotIn("pip install --requirement requirements-ensemble.lock", txt)  # T-181b: subía pandas 3 y rompía M04-M06
         self.assertIn("gerrychain==", lock)
         self.assertIn("networkx==", lock)
-        self.assertIn("--cadenas", self.wf["jobs"]["aceptacion"]["steps"][-2]["run"])
+        self.assertIn("--cadenas", next(p for p in self.wf["jobs"]["aceptacion"]["steps"] if p.get("name", "").startswith("Criterio de aceptación"))["run"])
 
 
 class LectorVigenteT229(unittest.TestCase):

@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# PROYECTO: Diputado de Distrito
+# FICHERO: herramientas/entorno_imagen.py
+# VERSIÓN: 1.0.0
+# ANTERIOR: ninguna (fichero nuevo, T-697)
+# FECHA: 2026-12-03
+# ESTADO: candidato
+# QUÉ HACE: falla cerrada si el entorno donde corre P80 no es el que produce los mapas (D-284). Comprueba tres cosas y sale con código 3
+#   y el motivo impreso (`P80_...`) si alguna no coincide:
+#   1. el CPython que ejecuta esto es EXACTAMENTE el de `FROM python:X.Y.Z-…` del Dockerfile (la imagen ddd-production de P20);
+#   2. ese mismo Python es el de LINEA_BASE.json (las huellas buenas, T-685: con 3.13 cambian nac06 y nac36);
+#   3. la imagen que usa P80 (`DDD_IMAGEN`) es la que construye P20 (`ddd-production:${{ github.sha }}`).
+# USO: dentro de la imagen, `python herramientas/entorno_imagen.py comprobar`. Sin dependencias (solo la biblioteca estándar).
+from __future__ import annotations
+
+import json
+import os
+import platform
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+LINEA_BASE = RAIZ / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json"
+P20 = RAIZ / ".github/workflows/p20-distritos.yml"
+SALIDA_DISTINTO = 3
+
+
+class EntornoDistinto(Exception):
+    def __init__(self, codigo: str, motivo: str):
+        super().__init__(f"{codigo}: {motivo}")
+        self.codigo = codigo
+
+
+def python_de_la_imagen(dockerfile: Path = RAIZ / "Dockerfile") -> str:
+    m = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)(?:[-\s]|$)", dockerfile.read_text(encoding="utf-8"))
+    if not m:
+        raise EntornoDistinto("P80_DOCKERFILE_ILEGIBLE", "el Dockerfile no fija `FROM python:X.Y.Z` exacto")
+    return m.group(1)
+
+
+def python_de_la_linea_base(ruta: Path = LINEA_BASE) -> str:
+    return str(json.loads(ruta.read_text(encoding="utf-8"))["entorno"]["python"])
+
+
+def etiqueta_de_p20(sha: str, ruta: Path = P20) -> str:
+    etiquetas = set(re.findall(r"(?m)^\s*tags:\s*(ddd-production:.+?)\s*$", ruta.read_text(encoding="utf-8")))
+    if len(etiquetas) != 1:
+        raise EntornoDistinto("P80_IMAGEN_P20_ILEGIBLE", f"P20 no construye una única etiqueta ddd-production (hay {sorted(etiquetas)})")
+    return etiquetas.pop().replace("${{ github.sha }}", sha)
+
+
+def comprobar(python_actual: str | None = None, imagen: str | None = None, sha: str | None = None,
+              dockerfile: Path = RAIZ / "Dockerfile", linea_base: Path = LINEA_BASE, p20: Path = P20) -> None:
+    """Lanza EntornoDistinto con el motivo si P80 no corre en el mismo intérprete e imagen que P20."""
+    actual = python_actual if python_actual is not None else platform.python_version()
+    esperado = python_de_la_imagen(dockerfile)
+    if actual != esperado:
+        raise EntornoDistinto("P80_INTERPRETE_DISTINTO",
+                              f"CPython {actual} no es el de la imagen de producción ({esperado}, Dockerfile); las huellas cambian con el Python "
+                              "(T-685: nac06 y nac36). El motor de P80 solo corre dentro de la imagen ddd-production.")
+    base = python_de_la_linea_base(linea_base)
+    if base != esperado:
+        raise EntornoDistinto("P80_LINEA_BASE_DISTINTA",
+                              f"LINEA_BASE.json se midió con CPython {base} y la imagen de producción lleva {esperado}: remide la línea base")
+    sha = sha if sha is not None else os.environ.get("GITHUB_SHA", "")
+    imagen = imagen if imagen is not None else os.environ.get("DDD_IMAGEN", "")
+    if not sha or not imagen:
+        raise EntornoDistinto("P80_IMAGEN_DISTINTA", "faltan GITHUB_SHA o DDD_IMAGEN: no se sabe qué imagen ejecuta el motor")
+    de_p20 = etiqueta_de_p20(sha, p20)
+    if imagen != de_p20:
+        raise EntornoDistinto("P80_IMAGEN_DISTINTA", f"P80 usa la imagen {imagen} y P20 construye {de_p20}")
+
+
+def main(argv: list[str]) -> int:
+    if argv[1:] != ["comprobar"]:
+        print("uso: entorno_imagen.py comprobar", file=sys.stderr)
+        return 2
+    try:
+        comprobar()
+    except EntornoDistinto as e:
+        print(f"::error::{e}")
+        return SALIDA_DISTINTO
+    print(f"entorno OK: CPython {platform.python_version()}, imagen {os.environ.get('DDD_IMAGEN')} (la de P20 y LINEA_BASE)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
