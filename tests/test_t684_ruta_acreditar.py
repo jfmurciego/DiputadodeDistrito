@@ -28,7 +28,9 @@ FUNCIONES_DE_ESTADO = ("always()", "cancelled()", "failure()")  # `!cancelled()`
 
 
 def _leer(ruta: Path) -> dict:
-    return yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    # T-715 (P20 1.0.13): la cabecera es un solo trabajo; la regla de T-684 se comprueba sobre los cuatro de la 1.0.12.
+    from tests import _t715
+    return _t715.deshacer(ruta.stem, yaml.safe_load(ruta.read_text(encoding="utf-8")))
 
 
 def _needs(job: dict) -> list[str]:

@@ -28,6 +28,7 @@ VIGENTE = ROOT / ".github/workflows/p20-distritos.yml"
 V106 = ROOT / "legacy/workflows/p20-distritos_v1.0.6_20261202.yml"
 CAMPANA = "46759275496"
 EXPR = "${{ needs.entrada.outputs.source_ref || github.sha }}"
+EXPR_T715 = "${{ needs.resolve.outputs.entrada_source_ref || github.sha }}"  # T-715: `entrada` va dentro de `resolve`
 
 
 def _bloques(wf: Path) -> tuple[str, str]:
@@ -82,7 +83,7 @@ class CheckoutTrasEnsayo(unittest.TestCase):
             movido = _git(repo, "rev-parse", "HEAD") != esperado
             salidas = dict(l.split("=", 1) for l in (td / "out.txt").read_text(encoding="utf-8").splitlines() if "=" in l)
             env["CHECKOUT_ORIGINAL"] = salidas.get("checkout_original", "")  # como `steps.ensayo_campana.outputs`
-            r2 = subprocess.run(["bash", "-eo", "pipefail", "-c", comprobacion.replace(EXPR, esperado)],
+            r2 = subprocess.run(["bash", "-eo", "pipefail", "-c", comprobacion.replace(EXPR, esperado).replace(EXPR_T715, esperado)],
                                 cwd=repo, env=env, capture_output=True, text=True)
             return movido, r2
 

@@ -1,5 +1,5 @@
 {
- "_fuente": "run 47058173795 (P90 Automático de la PR #1282, 5 jobs suite; suite (2) cancelada por tiempo: sus módulos sin medir conservan el tiempo anterior): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); T-702 añade los 76 módulos nuevos sin peso (test_t696_estado_final_catalogo pesaba la mediana y tarda 516 s) · T-706: pesos de test_t696 y de los 5 test_t706_estado_final_<k> medidos en el run 47077658155 (CI de #1292)",
+ "_fuente": "run 47058173795 (P90 Automático de la PR #1282, 5 jobs suite; suite (2) cancelada por tiempo: sus módulos sin medir conservan el tiempo anterior): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); T-702 añade los 76 módulos nuevos sin peso (test_t696_estado_final_catalogo pesaba la mediana y tarda 516 s) · T-706: pesos de test_t696 y de los 5 test_t706_estado_final_<k> medidos en el run 47077658155 (CI de #1292) · T-715: test_t715_cabecera_p20 = 7 s medidos en local",
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
@@ -565,6 +565,7 @@
   "test_t706_estado_final_5": 100.3,
   "test_t706_pesos_ci": 0.1,
   "test_t709_p40_respaldo_r2": 2.5,
+  "test_t715_cabecera_p20": 7.0,
   "test_t78_rol_herramientas": 16.5,
   "test_t83a_historico_m07": 1.0,
   "test_t91_receipt_tras_archivo": 0.0,

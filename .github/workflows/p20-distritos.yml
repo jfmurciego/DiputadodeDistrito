@@ -1,6 +1,17 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.12
+# VERSIÓN: 1.0.13
+# CAMBIOS 1.0.13: T-715: los cuatro trabajos de cabecera («P20 Territorio y modo», «P20 Preparar contrato y reanudación»,
+#   «P20 Entrada del motor» y «P20 Resolver contrato y tramo») pasan a uno solo, `resolve` («P20 Preparar contrato y tramo»),
+#   con los mismos pasos, comandos, artefactos y códigos de salida, en el mismo orden. Los `if` de job pasan a los pasos
+#   (ruta «generar»: interfaz y resolver_interfaz; ruta «acreditar»: se saltan), el `env` de job de `resolve` pasa a sus
+#   pasos y una sola descarga del código (`source_ref` o el commit del run, la misma que usaban los tres). Las salidas de
+#   `entrada` salen de `resolve` como `entrada_<clave>` (el motor lee `needs.resolve.outputs.entrada_*`). Un paso final,
+#   «Motivo del fallo», deja un ::error `P20_FALLO_<ID>` con el paso y el trabajo de la 1.0.12 al que pertenecía.
+#   Equivalencia con la 1.0.12: tests/_t715.deshacer y tests/test_t715_cabecera_p20.py.
+# MOTIVO 1.0.13: P00 47096278205 (15 provincias): 6 trabajos de cabecera por provincia (dos llamadas a P20) de 4-52 s,
+#   cada uno con su arranque y hasta 72 s de cola por el tope de 20 trabajos a la vez.
+# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
 #   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
@@ -168,25 +179,63 @@ permissions:
 # la 00) y la edición 2025 si no se pasa. Así P10 (P11) y P20 del mismo territorio se excluyen, vengan del botón o de la 00. Es por job: dos ejecuciones
 # pueden alternar jobs; el registro en main (los tres sin grupo) lo re-deriva y reintenta herramientas/registrar_en_main.py (T-360), como antes.
 jobs:
-  interfaz:
-    name: P20 Territorio y modo
-    # Ruta «generar»: la 00 trae `territory_id` (pasa tal cual) o el botón trae `territorio` (código → nombre del catálogo). «acreditar» lo salta.
-    if: ${{ format('{0}', inputs.territory_id) != '' || format('{0}', inputs.territorio) != '' }}
+  resolve:
+    name: P20 Preparar contrato y tramo
+    # T-715 (P20 1.0.13): un solo trabajo con los pasos de los cuatro de cabecera de la 1.0.12, en el mismo orden y con sus
+    # mismos comandos: «P20 Territorio y modo» (interfaz), «P20 Preparar contrato y reanudación» (resolver_interfaz),
+    # «P20 Entrada del motor» (entrada) y «P20 Resolver contrato y tramo» (resolve). Cada uno pagaba arranque y cola de
+    # máquina por segundos de trabajo (P00 47096278205). Los `if` de job pasan a los pasos: la ruta «generar» (G) hace los
+    # de interfaz y resolver_interfaz; la «acreditar» (`params` sin territorio) se los salta. Las salidas de `entrada` salen
+    # como `entrada_<clave>`. Un fallo deja el ::error propio del paso y, al final, «Motivo del fallo» nombra paso y bloque.
+    if: ${{ format('{0}', inputs.territory_id) != '' || format('{0}', inputs.territorio) != '' || format('{0}', inputs.params) != '' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
     outputs:
-      territory_id: ${{ steps.interfaz.outputs.territory_id }}
-      data_edition: ${{ steps.interfaz.outputs.data_edition }}
-      execution_mode: ${{ steps.interfaz.outputs.execution_mode }}
+      mode: ${{ steps.range.outputs.mode }}
+      params: ${{ steps.resolve.outputs.params }}
+      territory_id: ${{ steps.resolve.outputs.territory_id }}
+      run_id: ${{ steps.resolve.outputs.run_id }}
+      cache_dir: ${{ steps.resolve.outputs.cache_dir }}
+      runs_dir: ${{ steps.resolve.outputs.runs_dir }}
+      production_authorization: ${{ steps.resolve.outputs.production_authorization }}
+      from_stage: ${{ steps.range.outputs.from_stage }}
+      to_stage: ${{ steps.range.outputs.to_stage }}
+      from_num: ${{ steps.range.outputs.from_num }}
+      to_num: ${{ steps.range.outputs.to_num }}
+      entrada_params: ${{ steps.entrada.outputs.params }}
+      entrada_mode: ${{ steps.entrada.outputs.mode }}
+      entrada_from_stage: ${{ steps.entrada.outputs.from_stage }}
+      entrada_to_stage: ${{ steps.entrada.outputs.to_stage }}
+      entrada_checkpoint_run_id: ${{ steps.entrada.outputs.checkpoint_run_id }}
+      entrada_source_package_run_id: ${{ steps.entrada.outputs.source_package_run_id }}
+      entrada_source_package_artifact_name: ${{ steps.entrada.outputs.source_package_artifact_name }}
+      entrada_source_package_artifact_sha256: ${{ steps.entrada.outputs.source_package_artifact_sha256 }}
+      entrada_execution_authorization: ${{ steps.entrada.outputs.execution_authorization }}
+      entrada_source_ref: ${{ steps.entrada.outputs.source_ref }}
+      entrada_persist_state: ${{ steps.entrada.outputs.persist_state }}
+      entrada_optimization_algorithm: ${{ steps.entrada.outputs.optimization_algorithm }}
+      entrada_artifact_namespace: ${{ steps.entrada.outputs.artifact_namespace }}
+      entrada_gerrychain_entrypoint: ${{ steps.entrada.outputs.gerrychain_entrypoint }}
+      entrada_require_unique_hashes: ${{ steps.entrada.outputs.require_unique_hashes }}
+      entrada_preflight_only: ${{ steps.entrada.outputs.preflight_only }}
+      entrada_motor: ${{ steps.entrada.outputs.motor }}
+      entrada_source_evidence_run_id: ${{ steps.entrada.outputs.source_evidence_run_id }}
+      entrada_source_evidence_artifact_name: ${{ steps.entrada.outputs.source_evidence_artifact_name }}
+      entrada_source_evidence_artifact_sha256: ${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}
+      entrada_source_evidence_package_sha256: ${{ steps.entrada.outputs.source_evidence_package_sha256 }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: ${{ format('{0}', inputs.territory_id) == '' }}
+      - id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-      - if: ${{ format('{0}', inputs.territory_id) == '' }}
+          ref: ${{ inputs.source_ref || github.sha }}
+      # P20 Territorio y modo (antes job `interfaz`): ruta «generar»; el botón traduce su código con PyYAML.
+      - id: pyyaml
+        if: ${{ format('{0}', inputs.territory_id) == '' && format('{0}', inputs.territorio) != '' }}
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: interfaz
+        if: ${{ format('{0}', inputs.territory_id) != '' || format('{0}', inputs.territorio) != '' }}
         name: Resolver territorio, edición y modo
         shell: bash
         env:
@@ -213,42 +262,22 @@ jobs:
             echo "execution_mode=$execution_mode"
           } >> "$GITHUB_OUTPUT"
 
-  resolver_interfaz:
-    name: P20 Preparar contrato y reanudación
-    # Ruta «generar» (la 00 y el botón): territorio, edición y modo llegan del job `interfaz`; la ruta «acreditar» de la 00 se la salta.
-    needs: interfaz
-    if: ${{ needs.interfaz.result == 'success' }}
-    permissions:
-      contents: read
-      actions: read
-    runs-on: ubuntu-24.04
-    outputs:
-      territory_id: ${{ steps.resolve.outputs.territory_id }}
-      params: ${{ steps.resolve.outputs.params }}
-      from_stage: ${{ steps.checkpoint.outputs.from_stage }}
-      to_stage: ${{ steps.resolve.outputs.to_stage }}
-      product: ${{ steps.resolve.outputs.product }}
-      checkpoint_policy: ${{ steps.resolve.outputs.checkpoint_policy }}
-      prepared_source_run_id: ${{ steps.resolve.outputs.prepared_source_run_id }}
-      prepared_source_artifact_name: ${{ steps.resolve.outputs.prepared_source_artifact_name }}
-      checkpoint_run_id: ${{ steps.checkpoint.outputs.checkpoint_run_id }}
-      source_package_run_id: ${{ steps.source_package.outputs.run_id }}
-      source_package_artifact_name: ${{ steps.source_package.outputs.artifact_name }}
-      source_package_artifact_sha256: ${{ steps.source_package.outputs.artifact_sha256 }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ inputs.source_ref || github.sha }}
-      - name: Instalar entorno geoespacial para selección de fuentes
+      # P20 Preparar contrato y reanudación (antes job `resolver_interfaz`): solo si «Resolver territorio, edición y modo» corrió bien.
+      - id: entorno_fuentes
+        if: ${{ steps.interfaz.outcome == 'success' }}
+        name: Instalar entorno geoespacial para selección de fuentes
         run: python -m pip install --disable-pip-version-check -r requirements.lock
-      - name: Verificar entorno geoespacial para selección de fuentes
+      - id: verificar_entorno_fuentes
+        if: ${{ steps.interfaz.outcome == 'success' }}
+        name: Verificar entorno geoespacial para selección de fuentes
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
-      - id: resolve
+      - id: catalogo
+        if: ${{ steps.interfaz.outcome == 'success' }}
         name: Resolver territorio, edición y recorrido necesario
         shell: bash
         env:
-          UI_TERRITORY: ${{ needs.interfaz.outputs.territory_id }}
-          UI_EDITION: ${{ needs.interfaz.outputs.data_edition }}
+          UI_TERRITORY: ${{ steps.interfaz.outputs.territory_id }}
+          UI_EDITION: ${{ steps.interfaz.outputs.data_edition }}
           UI_PRODUCT: Distritos
         run: |
           set -euo pipefail
@@ -271,16 +300,17 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - id: checkpoint
+        if: ${{ steps.interfaz.outcome == 'success' }}
         name: Validar y resolver último checkpoint reutilizable
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
-          PARAMS: ${{ steps.resolve.outputs.params }}
-          TO_STAGE: ${{ steps.resolve.outputs.to_stage }}
-          PRODUCT: ${{ steps.resolve.outputs.product }}
-          CHECKPOINT_POLICY: ${{ steps.resolve.outputs.checkpoint_policy }}
-          EXECUTION_MODE: ${{ needs.interfaz.outputs.execution_mode }}
+          TERRITORY_ID: ${{ steps.catalogo.outputs.territory_id }}
+          PARAMS: ${{ steps.catalogo.outputs.params }}
+          TO_STAGE: ${{ steps.catalogo.outputs.to_stage }}
+          PRODUCT: ${{ steps.catalogo.outputs.product }}
+          CHECKPOINT_POLICY: ${{ steps.catalogo.outputs.checkpoint_policy }}
+          EXECUTION_MODE: ${{ steps.interfaz.outputs.execution_mode }}
           OPTIMIZATION_ALGORITHM: ${{ inputs.optimization_algorithm }}
           DDD_MOTOR: ${{ inputs.motor || 'motor2' }}
         run: |
@@ -440,8 +470,9 @@ jobs:
             echo "from_stage=$from_stage"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Publicar checkpoint M04 derivado
-        if: ${{ steps.checkpoint.outputs.derived_checkpoint == 'true' }}
+      - id: publicar_m04_derivado
+        name: Publicar checkpoint M04 derivado
+        if: ${{ steps.interfaz.outcome == 'success' && (steps.checkpoint.outputs.derived_checkpoint == 'true') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ddd-state-${{ github.run_id }}-M04${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
@@ -450,19 +481,21 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Recuperar evidencia pre-M04 explícita
-        if: ${{ inputs.generation_preflight_artifact_name != '' }}
+      - id: evidencia_pre_m04
+        name: Recuperar evidencia pre-M04 explícita
+        if: ${{ steps.interfaz.outcome == 'success' && (inputs.generation_preflight_artifact_name != '') }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.generation_preflight_artifact_name }}
           path: .ddd-generation-preflight
 
-      - name: Validar puerta efectiva antes de Formación inicial
-        if: ${{ inputs.require_generation_gate }}
+      - id: puerta_generacion
+        name: Validar puerta efectiva antes de Formación inicial
+        if: ${{ steps.interfaz.outcome == 'success' && (inputs.require_generation_gate) }}
         shell: bash
         env:
-          TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
-          EDITION: ${{ needs.interfaz.outputs.data_edition }}
+          TERRITORY_ID: ${{ steps.catalogo.outputs.territory_id }}
+          EDITION: ${{ steps.interfaz.outputs.data_edition }}
           GENERATION_PREFLIGHT_ARTIFACT_NAME: ${{ inputs.generation_preflight_artifact_name }}
           SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
           SOURCE_PACKAGE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
@@ -557,15 +590,16 @@ jobs:
           [[ "$anios_rc" == 0 ]] || echo "::warning::No se pudo comprobar el año de la evidencia de generación (aviso omitido; la puerta ya decidió)."
 
       - id: source_package
+        if: ${{ steps.interfaz.outcome == 'success' }}
         name: Resolver paquete territorial preparado
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
-          EDITION: ${{ needs.interfaz.outputs.data_edition }}
+          TERRITORY_ID: ${{ steps.catalogo.outputs.territory_id }}
+          EDITION: ${{ steps.interfaz.outputs.data_edition }}
           CHECKPOINT_RUN_ID: ${{ steps.checkpoint.outputs.checkpoint_run_id }}
-          PREPARED_SOURCE_RUN_ID: ${{ steps.resolve.outputs.prepared_source_run_id }}
-          PREPARED_SOURCE_ARTIFACT_NAME: ${{ steps.resolve.outputs.prepared_source_artifact_name }}
+          PREPARED_SOURCE_RUN_ID: ${{ steps.catalogo.outputs.prepared_source_run_id }}
+          PREPARED_SOURCE_ARTIFACT_NAME: ${{ steps.catalogo.outputs.prepared_source_artifact_name }}
           OVERRIDE_SOURCE_RUN_ID: ${{ inputs.source_package_run_id }}
           OVERRIDE_SOURCE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
           OVERRIDE_SOURCE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
@@ -674,8 +708,9 @@ jobs:
           echo "::error::La generación requiere datos territoriales preparados, íntegros y de la misma edición."
           exit 46
 
-      - name: Publicar decisión de reanudación
-        if: always()
+      - id: publicar_reanudacion
+        name: Publicar decisión de reanudación
+        if: ${{ always() && steps.interfaz.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ddd-checkpoint-selection-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
@@ -684,48 +719,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  entrada:
-    name: P20 Entrada del motor
-    needs: resolver_interfaz
-    # !cancelled(): en la ruta «acreditar» `resolver_interfaz` queda saltado y un job con `needs` saltado se salta salvo esta condición.
-    if: ${{ !cancelled() && (needs.resolver_interfaz.result == 'success' || (needs.resolver_interfaz.result == 'skipped' && format('{0}', inputs.territory_id) == '' && format('{0}', inputs.params) != '')) }}
-    runs-on: ubuntu-24.04
-    permissions: {}
-    outputs:
-      params: ${{ steps.entrada.outputs.params }}
-      mode: ${{ steps.entrada.outputs.mode }}
-      from_stage: ${{ steps.entrada.outputs.from_stage }}
-      to_stage: ${{ steps.entrada.outputs.to_stage }}
-      checkpoint_run_id: ${{ steps.entrada.outputs.checkpoint_run_id }}
-      source_package_run_id: ${{ steps.entrada.outputs.source_package_run_id }}
-      source_package_artifact_name: ${{ steps.entrada.outputs.source_package_artifact_name }}
-      source_package_artifact_sha256: ${{ steps.entrada.outputs.source_package_artifact_sha256 }}
-      execution_authorization: ${{ steps.entrada.outputs.execution_authorization }}
-      source_ref: ${{ steps.entrada.outputs.source_ref }}
-      persist_state: ${{ steps.entrada.outputs.persist_state }}
-      optimization_algorithm: ${{ steps.entrada.outputs.optimization_algorithm }}
-      artifact_namespace: ${{ steps.entrada.outputs.artifact_namespace }}
-      gerrychain_entrypoint: ${{ steps.entrada.outputs.gerrychain_entrypoint }}
-      require_unique_hashes: ${{ steps.entrada.outputs.require_unique_hashes }}
-      preflight_only: ${{ steps.entrada.outputs.preflight_only }}
-      motor: ${{ steps.entrada.outputs.motor }}
-      source_evidence_run_id: ${{ steps.entrada.outputs.source_evidence_run_id }}
-      source_evidence_artifact_name: ${{ steps.entrada.outputs.source_evidence_artifact_name }}
-      source_evidence_artifact_sha256: ${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}
-      source_evidence_package_sha256: ${{ steps.entrada.outputs.source_evidence_package_sha256 }}
-    steps:
+      # P20 Entrada del motor (antes job `entrada`): normaliza las dos rutas.
       - id: entrada
         name: Normalizar la entrada del motor
         shell: bash
         env:
-          RUTA: ${{ needs.resolver_interfaz.result == 'success' && 'generar' || 'acreditar' }}
-          RI_PARAMS: ${{ needs.resolver_interfaz.outputs.params }}
-          RI_FROM_STAGE: ${{ needs.resolver_interfaz.outputs.from_stage }}
-          RI_TO_STAGE: ${{ needs.resolver_interfaz.outputs.to_stage }}
-          RI_CHECKPOINT_RUN_ID: ${{ needs.resolver_interfaz.outputs.checkpoint_run_id }}
-          RI_SOURCE_PACKAGE_RUN_ID: ${{ needs.resolver_interfaz.outputs.source_package_run_id }}
-          RI_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.resolver_interfaz.outputs.source_package_artifact_name }}
-          RI_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.resolver_interfaz.outputs.source_package_artifact_sha256 }}
+          RUTA: ${{ steps.interfaz.outcome == 'success' && 'generar' || 'acreditar' }}
+          RI_PARAMS: ${{ steps.catalogo.outputs.params }}
+          RI_FROM_STAGE: ${{ steps.checkpoint.outputs.from_stage }}
+          RI_TO_STAGE: ${{ steps.catalogo.outputs.to_stage }}
+          RI_CHECKPOINT_RUN_ID: ${{ steps.checkpoint.outputs.checkpoint_run_id }}
+          RI_SOURCE_PACKAGE_RUN_ID: ${{ steps.source_package.outputs.run_id }}
+          RI_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ steps.source_package.outputs.artifact_name }}
+          RI_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ steps.source_package.outputs.artifact_sha256 }}
           IN_PARAMS: ${{ inputs.params }}
           IN_MODE: ${{ inputs.mode }}
           IN_FROM_STAGE: ${{ inputs.from_stage }}
@@ -817,44 +823,37 @@ jobs:
             echo "source_evidence_package_sha256=$source_evidence_package_sha256"
           } >> "$GITHUB_OUTPUT"
 
-  resolve:
-    name: P20 Resolver contrato y tramo
-    needs: entrada
-    if: ${{ !cancelled() && needs.entrada.result == 'success' }}  # T-684: sin función de estado heredaba el saltado de resolver_interfaz
-    runs-on: ubuntu-24.04
-    outputs:
-      mode: ${{ steps.range.outputs.mode }}
-      params: ${{ steps.resolve.outputs.params }}
-      territory_id: ${{ steps.resolve.outputs.territory_id }}
-      run_id: ${{ steps.resolve.outputs.run_id }}
-      cache_dir: ${{ steps.resolve.outputs.cache_dir }}
-      runs_dir: ${{ steps.resolve.outputs.runs_dir }}
-      production_authorization: ${{ steps.resolve.outputs.production_authorization }}
-      from_stage: ${{ steps.range.outputs.from_stage }}
-      to_stage: ${{ steps.range.outputs.to_stage }}
-      from_num: ${{ steps.range.outputs.from_num }}
-      to_num: ${{ steps.range.outputs.to_num }}
-    env:
-      PARAMS: ${{ needs.entrada.outputs.params }}
-      MODE: ${{ needs.entrada.outputs.mode }}
-      AUTHORIZATION: ${{ needs.entrada.outputs.execution_authorization }}
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
-      SOURCE_PACKAGE_RUN_ID: ${{ needs.entrada.outputs.source_package_run_id }}
-      SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_package_artifact_name }}
-      SOURCE_EVIDENCE_RUN_ID: ${{ needs.entrada.outputs.source_evidence_run_id }}
-      SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_evidence_artifact_name }}
-      SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_evidence_artifact_sha256 }}
-      DDD_RUN_ID: production-${{ github.run_id }}-${{ github.run_attempt }}
-      SOURCE_REF: ${{ needs.entrada.outputs.source_ref }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
-      - name: Validar lanzador común
+      # P20 Resolver contrato y tramo (antes job `resolve`): su `env` de job pasa a cada paso.
+      - id: lanzador
+        name: Validar lanzador común
+        env:
+          PARAMS: ${{ steps.entrada.outputs.params }}
+          MODE: ${{ steps.entrada.outputs.mode }}
+          AUTHORIZATION: ${{ steps.entrada.outputs.execution_authorization }}
+          CHECKPOINT_RUN_ID: ${{ steps.entrada.outputs.checkpoint_run_id }}
+          SOURCE_PACKAGE_RUN_ID: ${{ steps.entrada.outputs.source_package_run_id }}
+          SOURCE_PACKAGE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_package_artifact_name }}
+          SOURCE_EVIDENCE_RUN_ID: ${{ steps.entrada.outputs.source_evidence_run_id }}
+          SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_evidence_artifact_name }}
+          SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}
+          DDD_RUN_ID: production-${{ github.run_id }}-${{ github.run_attempt }}
+          SOURCE_REF: ${{ steps.entrada.outputs.source_ref }}
         run: bash -n procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash
+        env:
+          PARAMS: ${{ steps.entrada.outputs.params }}
+          MODE: ${{ steps.entrada.outputs.mode }}
+          AUTHORIZATION: ${{ steps.entrada.outputs.execution_authorization }}
+          CHECKPOINT_RUN_ID: ${{ steps.entrada.outputs.checkpoint_run_id }}
+          SOURCE_PACKAGE_RUN_ID: ${{ steps.entrada.outputs.source_package_run_id }}
+          SOURCE_PACKAGE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_package_artifact_name }}
+          SOURCE_EVIDENCE_RUN_ID: ${{ steps.entrada.outputs.source_evidence_run_id }}
+          SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_evidence_artifact_name }}
+          SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}
+          DDD_RUN_ID: production-${{ github.run_id }}-${{ github.run_attempt }}
+          SOURCE_REF: ${{ steps.entrada.outputs.source_ref }}
         run: |
           set -euo pipefail
           python herramientas/resolver_ejecucion_territorial.py \
@@ -870,14 +869,25 @@ jobs:
         name: Resolver FROM_STAGE / TO_STAGE
         shell: bash
         env:
-          FROM_STAGE: ${{ needs.entrada.outputs.from_stage }}
-          TO_STAGE: ${{ needs.entrada.outputs.to_stage }}
+          PARAMS: ${{ steps.entrada.outputs.params }}
+          MODE: ${{ steps.entrada.outputs.mode }}
+          AUTHORIZATION: ${{ steps.entrada.outputs.execution_authorization }}
+          CHECKPOINT_RUN_ID: ${{ steps.entrada.outputs.checkpoint_run_id }}
+          SOURCE_PACKAGE_RUN_ID: ${{ steps.entrada.outputs.source_package_run_id }}
+          SOURCE_PACKAGE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_package_artifact_name }}
+          SOURCE_EVIDENCE_RUN_ID: ${{ steps.entrada.outputs.source_evidence_run_id }}
+          SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ steps.entrada.outputs.source_evidence_artifact_name }}
+          SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ steps.entrada.outputs.source_evidence_artifact_sha256 }}
+          DDD_RUN_ID: production-${{ github.run_id }}-${{ github.run_attempt }}
+          SOURCE_REF: ${{ steps.entrada.outputs.source_ref }}
+          FROM_STAGE: ${{ steps.entrada.outputs.from_stage }}
+          TO_STAGE: ${{ steps.entrada.outputs.to_stage }}
           PRODUCTION_AUTHORIZATION: ${{ steps.resolve.outputs.production_authorization }}
         run: |
           set -euo pipefail
-          case "${{ needs.entrada.outputs.motor }}" in m05|motor2) ;; *) echo "::error::motor desconocido: ${{ needs.entrada.outputs.motor }} (m05 | motor2)"; exit 20;; esac
-          if [[ "${{ needs.entrada.outputs.motor }}" == motor2 && "${{ needs.entrada.outputs.optimization_algorithm }}" != "Canónico" ]]; then
-            echo "::error::motor2 solo con el M05 canónico (es el competidor canónico del P30): ${{ needs.entrada.outputs.optimization_algorithm }} no está probado"; exit 20
+          case "${{ steps.entrada.outputs.motor }}" in m05|motor2) ;; *) echo "::error::motor desconocido: ${{ steps.entrada.outputs.motor }} (m05 | motor2)"; exit 20;; esac
+          if [[ "${{ steps.entrada.outputs.motor }}" == motor2 && "${{ steps.entrada.outputs.optimization_algorithm }}" != "Canónico" ]]; then
+            echo "::error::motor2 solo con el M05 canónico (es el competidor canónico del P30): ${{ steps.entrada.outputs.optimization_algorithm }} no está probado"; exit 20
           fi
           stage_num(){
             case "$1" in
@@ -906,17 +916,53 @@ jobs:
             echo "from_num=$from_num"
             echo "to_num=$to_num"
           } >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+      - id: publicar_decision
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && steps.entrada.outcome == 'success' }}
         with:
-          name: ddd-decision-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-decision-${{ github.run_id }}${{ steps.entrada.outputs.artifact_namespace != '' && format('-{0}', steps.entrada.outputs.artifact_namespace) || '' }}
           path: decision.json
           if-no-files-found: error
           retention-days: 14
+      - id: motivo
+        name: Motivo del fallo
+        # T-715: el diagnóstico (skill diagnosticar-run) leía el paso por el nombre del trabajo que caía; con un solo trabajo, este
+        # paso deja un ::error por paso fallido con el código `P20_FALLO_<ID>` y el bloque (trabajo de la 1.0.12) al que pertenecía.
+        if: ${{ failure() }}
+        shell: bash
+        env:
+          PASOS: ${{ toJSON(steps) }}
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS='|' read -r id bloque; do
+            [[ "$(jq -r --arg i "$id" '.[$i].outcome // ""' <<<"$PASOS")" == failure ]] || continue
+            n=$((n+1))
+            echo "::error title=${bloque}::P20_FALLO_${id^^}: falló el paso «${id}» de «${bloque}»; su motivo propio es el ::error anterior de ese paso."
+          done <<'TABLA'
+          checkout|P20 Preparar contrato y tramo
+          pyyaml|P20 Territorio y modo
+          interfaz|P20 Territorio y modo
+          entorno_fuentes|P20 Preparar contrato y reanudación
+          verificar_entorno_fuentes|P20 Preparar contrato y reanudación
+          catalogo|P20 Preparar contrato y reanudación
+          checkpoint|P20 Preparar contrato y reanudación
+          publicar_m04_derivado|P20 Preparar contrato y reanudación
+          evidencia_pre_m04|P20 Preparar contrato y reanudación
+          puerta_generacion|P20 Preparar contrato y reanudación
+          source_package|P20 Preparar contrato y reanudación
+          publicar_reanudacion|P20 Preparar contrato y reanudación
+          entrada|P20 Entrada del motor
+          lanzador|P20 Resolver contrato y tramo
+          resolve|P20 Resolver contrato y tramo
+          range|P20 Resolver contrato y tramo
+          publicar_decision|P20 Resolver contrato y tramo
+          TABLA
+          (( n > 0 )) || echo "::error title=P20 Preparar contrato y tramo::P20_FALLO_SIN_PASO: el trabajo falló sin un paso en «failure» (cancelación o fallo del runner)."
 
   official_sources:
     name: P21 Verificar datos territoriales preparados
-    needs: [entrada, resolve]
+    needs: resolve
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
@@ -929,13 +975,13 @@ jobs:
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
       PARAMS: ${{ needs.resolve.outputs.params }}
       EVIDENCE_DIR: .ddd-sources
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
-      SOURCE_PACKAGE_RUN_ID: ${{ needs.entrada.outputs.source_package_run_id }}
-      SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_package_artifact_name }}
+      CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
+      SOURCE_PACKAGE_RUN_ID: ${{ needs.resolve.outputs.entrada_source_package_run_id }}
+      SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.resolve.outputs.entrada_source_package_artifact_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - name: Comprobar declaración de fuentes
         shell: bash
         run: |
@@ -982,10 +1028,10 @@ jobs:
           set -euo pipefail
           bash inputs/partes/reconstruir_fuentes.sh
       - name: Recuperar datos territoriales preparados
-        if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
+        if: ${{ needs.resolve.outputs.entrada_source_package_run_id != '' && needs.resolve.outputs.entrada_checkpoint_run_id == '' }}
         shell: bash
         env:
-          SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
+          SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.resolve.outputs.entrada_source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
           rm -rf .ddd-prepared-source-package .ddd-state/in
@@ -1018,7 +1064,7 @@ jobs:
           cp -a .ddd-prepared-source-package/. .ddd-state/in/sources/
 
       - name: Recuperar paquete de fuentes de checkpoint solicitado
-        if: ${{ needs.entrada.outputs.checkpoint_run_id != '' }}
+        if: ${{ needs.resolve.outputs.entrada_checkpoint_run_id != '' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1068,7 +1114,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-fuentes-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-fuentes-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: |
             .ddd-sources/inventario_fuentes.json
             .ddd-sources/manifiesto_procedencia.json
@@ -1083,7 +1129,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-official-inputs-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-sources/materialized
           include-hidden-files: true
           if-no-files-found: warn
@@ -1092,7 +1138,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-source-package-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-source-package
           include-hidden-files: true
           if-no-files-found: error
@@ -1116,7 +1162,7 @@ jobs:
 
   m01:
     name: P21 Base territorial y población
-    needs: [entrada, resolve, official_sources]
+    needs: [resolve, official_sources]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
@@ -1132,11 +1178,11 @@ jobs:
       STAGE: M01
       PREVIOUS_STAGE: ''
       PREVIOUS_RESULT: ''
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
+      CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
     steps: &module_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Preparar entorno reproducible con caché compartida
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -1156,7 +1202,7 @@ jobs:
           if [[ "$PREVIOUS_RESULT" == success ]]; then state_run_id="$GITHUB_RUN_ID"; else state_run_id="$CHECKPOINT_RUN_ID"; fi
           [[ "$state_run_id" =~ ^[0-9]+$ ]] || { echo '::error::No hay run anterior utilizable.'; exit 22; }
           artifact_suffix=''
-          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.entrada.outputs.artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.entrada.outputs.artifact_namespace }}'; fi
+          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.resolve.outputs.entrada_artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.resolve.outputs.entrada_artifact_namespace }}'; fi
           {
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
@@ -1189,13 +1235,13 @@ jobs:
         if: ${{ env.STAGE == 'M01' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-official-inputs-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-sources/materialized
       - name: Recuperar paquete durable para M01
         if: ${{ env.STAGE == 'M01' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-source-package-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-source-package
       - name: Instalar fuentes en sus rutas contractuales
         shell: bash
@@ -1230,18 +1276,18 @@ jobs:
           -e DDD_PARAMS="$PARAMS" -e DDD_RUN_ID="$RUN_ID"
           -e DDD_FROM_STAGE="$STAGE" -e DDD_TO_STAGE="$STAGE"
           -e DDD_CHAIN_STATE="$RUNS_DIR/CHAIN_STATE.json"
-          -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.entrada.outputs.optimization_algorithm }}"
-          -e DDD_GERRYCHAIN_ENTRYPOINT="${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.entrada.outputs.gerrychain_entrypoint }}"
-          -e DDD_REQUIRE_UNIQUE_HASHES="${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' || (needs.entrada.outputs.require_unique_hashes == 'true') }}"
+          -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.resolve.outputs.entrada_optimization_algorithm }}"
+          -e DDD_GERRYCHAIN_ENTRYPOINT="${{ needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.resolve.outputs.entrada_gerrychain_entrypoint }}"
+          -e DDD_REQUIRE_UNIQUE_HASHES="${{ needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' || (needs.resolve.outputs.entrada_require_unique_hashes == 'true') }}"
           --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
           2>&1 | tee ".ddd-logs/$STAGE.log"
       - name: P26 entorno del motor 2
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
+        if: ${{ env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2' }}
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.13'
       - name: P26 dependencias del motor 2 (las de la batería)
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
+        if: ${{ env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1270,7 +1316,7 @@ jobs:
           PY
       - id: p30
         name: P26 competición del motor 2
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
+        if: ${{ env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2' }}
         shell: bash
         env:
           PYTHONHASHSEED: '0'
@@ -1285,7 +1331,7 @@ jobs:
           { echo "### P30 · motor 2"; echo; jq -r '"Ganador: \(.ganador) · \(.estado) · válido=\(.valido) · huella \(.huella_resultado)"' "$p30"; echo
             cat "$RUNS_DIR/p30_motor2/COMPETICION.md" 2>/dev/null || true; } >> "$GITHUB_STEP_SUMMARY"
       - name: P26 rehacer M06 con el plan ganador
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}
+        if: ${{ env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}
         shell: bash
         run: >-
           set -o pipefail;
@@ -1293,11 +1339,11 @@ jobs:
           -e DDD_PARAMS="$PARAMS" -e DDD_RUN_ID="$RUN_ID"
           -e DDD_FROM_STAGE="$STAGE" -e DDD_TO_STAGE="$STAGE"
           -e DDD_CHAIN_STATE="$RUNS_DIR/CHAIN_STATE.json"
-          -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.entrada.outputs.optimization_algorithm }}"
+          -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.resolve.outputs.entrada_optimization_algorithm }}"
           --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
           2>&1 | tee ".ddd-logs/M06_P30.log"
       - name: P26 verificar que el M06 es el plan ganador
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}
+        if: ${{ env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1324,7 +1370,7 @@ jobs:
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-diag-poblacion-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-diag-poblacion-${{ github.run_id }}-${{ env.STAGE }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-diag-poblacion
           include-hidden-files: true
           if-no-files-found: warn
@@ -1337,13 +1383,13 @@ jobs:
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-diagnostico-auto
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30
       - name: Conservar fallo explícito de GerryChain 50
-        if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
+        if: ${{ failure() && env.STAGE == 'M05' && needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1376,10 +1422,10 @@ jobs:
           output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           PY
       - name: Publicar diagnóstico GerryChain 50 fallido
-        if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
+        if: ${{ failure() && env.STAGE == 'M05' && needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-gerrychain50-diagnostic-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-gerrychain50-diagnostic-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-gerrychain50-diagnostic
           include-hidden-files: true
           if-no-files-found: error
@@ -1438,7 +1484,7 @@ jobs:
         if: ${{ failure() && env.STAGE == 'M03' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-generation-diagnostic-${{ github.run_id }}-M03${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-generation-diagnostic-${{ github.run_id }}-M03${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-generation-diagnostic/classification.json
           if-no-files-found: error
           retention-days: 30
@@ -1459,12 +1505,12 @@ jobs:
           fi
           if [[ "$STAGE" == M04 || "$STAGE" == M05 || "$STAGE" == M06 ]]; then
             python -m herramientas.huella_checkpoint_motor --params "$PARAMS" --root-dir . \
-              --motor "${{ (env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2') && 'motor2' || 'm05' }}" \
+              --motor "${{ (env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2') && 'motor2' || 'm05' }}" \
               --output .ddd-state/out/compatibility/motor.json
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-state-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-state-${{ github.run_id }}-${{ env.STAGE }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-state/out
           include-hidden-files: true
           if-no-files-found: error
@@ -1472,38 +1518,38 @@ jobs:
 
   m02:
     name: P22 Adyacencias territoriales
-    needs: [entrada, resolve, m01]
+    needs: [resolve, m01]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 2 && fromJSON(needs.resolve.outputs.to_num) >= 2 && (needs.m01.result == 'success' || (needs.m01.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 2)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 2 && fromJSON(needs.resolve.outputs.to_num) >= 2 && (needs.m01.result == 'success' || (needs.m01.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 2)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M02, PREVIOUS_STAGE: M01, PREVIOUS_RESULT: "${{ needs.m01.result }}", CHECKPOINT_RUN_ID: "${{ needs.entrada.outputs.checkpoint_run_id }}"}
+    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M02, PREVIOUS_STAGE: M01, PREVIOUS_RESULT: "${{ needs.m01.result }}", CHECKPOINT_RUN_ID: "${{ needs.resolve.outputs.entrada_checkpoint_run_id }}"}
     steps: *module_steps
 
   m03:
     name: P23 Grafo territorial
-    needs: [entrada, resolve, m02]
+    needs: [resolve, m02]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 3 && fromJSON(needs.resolve.outputs.to_num) >= 3 && (needs.m02.result == 'success' || (needs.m02.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 3)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 3 && fromJSON(needs.resolve.outputs.to_num) >= 3 && (needs.m02.result == 'success' || (needs.m02.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 3)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M03, PREVIOUS_STAGE: M02, PREVIOUS_RESULT: "${{ needs.m02.result }}", CHECKPOINT_RUN_ID: "${{ needs.entrada.outputs.checkpoint_run_id }}"}
+    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M03, PREVIOUS_STAGE: M02, PREVIOUS_RESULT: "${{ needs.m02.result }}", CHECKPOINT_RUN_ID: "${{ needs.resolve.outputs.entrada_checkpoint_run_id }}"}
     steps: *module_steps
 
   internal_units:
     name: P24 Preparar unidades internas
-    needs: [entrada, resolve, m03]
+    needs: [resolve, m03]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 4 && fromJSON(needs.resolve.outputs.to_num) >= 4 && (needs.m03.result == 'success' || (needs.m03.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 4)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 4 && fromJSON(needs.resolve.outputs.to_num) >= 4 && (needs.m03.result == 'success' || (needs.m03.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 4)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -1511,12 +1557,12 @@ jobs:
       RUN_ID: ${{ needs.resolve.outputs.run_id }}
       CACHE_DIR: ${{ needs.resolve.outputs.cache_dir }}
       RUNS_DIR: ${{ needs.resolve.outputs.runs_dir }}
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
+      CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
       M03_RESULT: ${{ needs.m03.result }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Preparar entorno reproducible
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -1535,7 +1581,7 @@ jobs:
           if [[ "$M03_RESULT" == success ]]; then state_run_id="$GITHUB_RUN_ID"; else state_run_id="$CHECKPOINT_RUN_ID"; fi
           [[ "$state_run_id" =~ ^[0-9]+$ ]] || { echo '::error::Preparar unidades internas requiere M03 actual o checkpoint previo.'; exit 22; }
           artifact_suffix=''
-          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.entrada.outputs.artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.entrada.outputs.artifact_namespace }}'; fi
+          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.resolve.outputs.entrada_artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.resolve.outputs.entrada_artifact_namespace }}'; fi
           {
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
@@ -1608,7 +1654,7 @@ jobs:
           cp -a .ddd-source-package/. .ddd-state/out/sources/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-state-${{ github.run_id }}-M03U${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-state-${{ github.run_id }}-M03U${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-state/out
           include-hidden-files: true
           if-no-files-found: error
@@ -1617,7 +1663,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-internal-units-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-internal-units-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-internal-units
           include-hidden-files: true
           if-no-files-found: error
@@ -1625,8 +1671,8 @@ jobs:
 
   pre_m04_evidence:
     name: P24 Acreditar evidencia durable previa a Formación inicial
-    needs: [entrada, resolve, internal_units]
-    if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
+    needs: [resolve, internal_units]
+    if: ${{ always() && (needs.resolve.outputs.entrada_preflight_only == 'true') && (needs.resolve.outputs.entrada_persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
     outputs:
@@ -1635,16 +1681,16 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
-      SOURCE_REF: ${{ needs.entrada.outputs.source_ref || github.sha }}
-      SOURCE_EVIDENCE_RUN_ID: ${{ needs.entrada.outputs.source_evidence_run_id }}
-      SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_evidence_artifact_name }}
-      SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_evidence_artifact_sha256 }}
-      SOURCE_EVIDENCE_PACKAGE_SHA256: ${{ needs.entrada.outputs.source_evidence_package_sha256 }}
-      ARTIFACT_NAMESPACE: ${{ needs.entrada.outputs.artifact_namespace }}  # T-694: los artefactos M03/M03U/unidades de ESTE territorio
+      SOURCE_REF: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
+      SOURCE_EVIDENCE_RUN_ID: ${{ needs.resolve.outputs.entrada_source_evidence_run_id }}
+      SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.resolve.outputs.entrada_source_evidence_artifact_name }}
+      SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.resolve.outputs.entrada_source_evidence_artifact_sha256 }}
+      SOURCE_EVIDENCE_PACKAGE_SHA256: ${{ needs.resolve.outputs.entrada_source_evidence_package_sha256 }}
+      ARTIFACT_NAMESPACE: ${{ needs.resolve.outputs.entrada_artifact_namespace }}  # T-694: los artefactos M03/M03U/unidades de ESTE territorio
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - name: Credencial de registro
         if: ${{ !inputs.campana }}
         shell: bash
@@ -1795,8 +1841,8 @@ jobs:
 
   pre_m04_diagnostic:
     name: P24 Registrar evaluación no habilitante de generación
-    needs: [entrada, resolve, official_sources, m01, m02, m03, internal_units, pre_m04_evidence]
-    if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
+    needs: [resolve, official_sources, m01, m02, m03, internal_units, pre_m04_evidence]
+    if: ${{ always() && (needs.resolve.outputs.entrada_preflight_only == 'true') && (needs.resolve.outputs.entrada_persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
     outputs:
@@ -1806,7 +1852,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
-      SOURCE_REF: ${{ needs.entrada.outputs.source_ref || github.sha }}
+      SOURCE_REF: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       SOURCES_RESULT: ${{ needs.official_sources.result }}
       M01_RESULT: ${{ needs.m01.result }}
       M02_RESULT: ${{ needs.m02.result }}
@@ -1816,7 +1862,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - name: Credencial de registro
         if: ${{ !inputs.campana }}
         shell: bash
@@ -1867,8 +1913,8 @@ jobs:
           rm -rf .ddd-generation-diagnostic-download
           mkdir -p .ddd-generation-diagnostic-download
           suffix=''
-          if [[ -n '${{ needs.entrada.outputs.artifact_namespace }}' ]]; then
-            suffix='-${{ needs.entrada.outputs.artifact_namespace }}'
+          if [[ -n '${{ needs.resolve.outputs.entrada_artifact_namespace }}' ]]; then
+            suffix='-${{ needs.resolve.outputs.entrada_artifact_namespace }}'
           fi
 
           status=ERROR_TECHNICAL
@@ -2004,51 +2050,51 @@ jobs:
 
   m04:
     name: P24 Formación inicial de distritos
-    needs: [entrada, resolve, internal_units, pre_m04_evidence]  # T-379 2b (§3, decisión B): m04 en serie tras pre_m04_evidence (éxito o saltado)
+    needs: [resolve, internal_units, pre_m04_evidence]  # T-379 2b (§3, decisión B): m04 en serie tras pre_m04_evidence (éxito o saltado)
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && !(needs.entrada.outputs.preflight_only == 'true') && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 4 && fromJSON(needs.resolve.outputs.to_num) >= 4 && needs.internal_units.result == 'success' && (needs.pre_m04_evidence.result == 'success' || needs.pre_m04_evidence.result == 'skipped') }}
+    if: ${{ always() && !(needs.resolve.outputs.entrada_preflight_only == 'true') && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 4 && fromJSON(needs.resolve.outputs.to_num) >= 4 && needs.internal_units.result == 'success' && (needs.pre_m04_evidence.result == 'success' || needs.pre_m04_evidence.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M04, PREVIOUS_STAGE: M03U, PREVIOUS_RESULT: "${{ needs.internal_units.result }}", CHECKPOINT_RUN_ID: "${{ needs.entrada.outputs.checkpoint_run_id }}"}
+    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M04, PREVIOUS_STAGE: M03U, PREVIOUS_RESULT: "${{ needs.internal_units.result }}", CHECKPOINT_RUN_ID: "${{ needs.resolve.outputs.entrada_checkpoint_run_id }}"}
     steps: *module_steps
 
   m05:
     name: P25 Optimización de distritos
-    needs: [entrada, resolve, m04]
+    needs: [resolve, m04]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 5 && fromJSON(needs.resolve.outputs.to_num) >= 5 && (needs.m04.result == 'success' || (needs.m04.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 5)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 5 && fromJSON(needs.resolve.outputs.to_num) >= 5 && (needs.m04.result == 'success' || (needs.m04.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 5)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M05, PREVIOUS_STAGE: M04, PREVIOUS_RESULT: "${{ needs.m04.result }}", CHECKPOINT_RUN_ID: "${{ needs.entrada.outputs.checkpoint_run_id }}"}
+    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M05, PREVIOUS_STAGE: M04, PREVIOUS_RESULT: "${{ needs.m04.result }}", CHECKPOINT_RUN_ID: "${{ needs.resolve.outputs.entrada_checkpoint_run_id }}"}
     steps: *module_steps
 
   m06:
     name: P26 Consolidación territorial
-    needs: [entrada, resolve, m05]
+    needs: [resolve, m05]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 6 && fromJSON(needs.resolve.outputs.to_num) >= 6 && (needs.m05.result == 'success' || (needs.m05.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 6)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 6 && fromJSON(needs.resolve.outputs.to_num) >= 6 && (needs.m05.result == 'success' || (needs.m05.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) == 6)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M06, PREVIOUS_STAGE: M05, PREVIOUS_RESULT: "${{ needs.m05.result }}", CHECKPOINT_RUN_ID: "${{ needs.entrada.outputs.checkpoint_run_id }}"}
+    env: {PARAMS: "${{ needs.resolve.outputs.params }}", RUN_ID: "${{ needs.resolve.outputs.run_id }}", CACHE_DIR: "${{ needs.resolve.outputs.cache_dir }}", RUNS_DIR: "${{ needs.resolve.outputs.runs_dir }}", STAGE: M06, PREVIOUS_STAGE: M05, PREVIOUS_RESULT: "${{ needs.m05.result }}", CHECKPOINT_RUN_ID: "${{ needs.resolve.outputs.entrada_checkpoint_run_id }}"}
     steps: *module_steps
 
   auditoria:
     name: P27 Auditoría geométrica de la consolidación territorial
-    needs: [entrada, resolve, m06]
+    needs: [resolve, m06]
     concurrency:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.to_num) >= 6 && (needs.m06.result == 'success' || (needs.m06.result == 'skipped' && needs.entrada.outputs.checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) >= 7)) }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.to_num) >= 6 && (needs.m06.result == 'success' || (needs.m06.result == 'skipped' && needs.resolve.outputs.entrada_checkpoint_run_id != '' && fromJSON(needs.resolve.outputs.from_num) >= 7)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     outputs:
@@ -2058,12 +2104,12 @@ jobs:
       RUN_ID: ${{ needs.resolve.outputs.run_id }}
       RUNS_DIR: ${{ needs.resolve.outputs.runs_dir }}
       CACHE_DIR: ${{ needs.resolve.outputs.cache_dir }}
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
+      CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
       M06_RESULT: ${{ needs.m06.result }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Preparar entorno reproducible con caché compartida
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
@@ -2082,7 +2128,7 @@ jobs:
           if [[ "$M06_RESULT" == success ]]; then state_run_id="$GITHUB_RUN_ID"; else state_run_id="$CHECKPOINT_RUN_ID"; fi
           [[ "$state_run_id" =~ ^[0-9]+$ ]] || { echo '::error::Auditoría M06 requiere estado M06 actual o checkpoint previo.'; exit 22; }
           artifact_suffix=''
-          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.entrada.outputs.artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.entrada.outputs.artifact_namespace }}'; fi
+          if [[ "$state_run_id" == "$GITHUB_RUN_ID" && -n '${{ needs.resolve.outputs.entrada_artifact_namespace }}' ]]; then artifact_suffix='-${{ needs.resolve.outputs.entrada_artifact_namespace }}'; fi
           {
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
@@ -2197,10 +2243,10 @@ jobs:
             --geometric-outcome "$GEOMETRIC_OUTCOME" \
             --geometric-decision "$GEOMETRIC_DECISION" \
             --geometric-audit "$audit" \
-            --motor "${{ needs.entrada.outputs.motor }}" --runs-dir "$RUNS_DIR" \
+            --motor "${{ needs.resolve.outputs.entrada_motor }}" --runs-dir "$RUNS_DIR" \
             --output .ddd-audit/production_status.json
           cp "$audit" .ddd-audit/
-          python - "$RUNS_DIR/OPTIMIZATION_EXECUTION.json" .ddd-audit/production_status.json "$audit" .ddd-audit/optimization_execution.json "${{ needs.entrada.outputs.optimization_algorithm }}" <<'PY'
+          python - "$RUNS_DIR/OPTIMIZATION_EXECUTION.json" .ddd-audit/production_status.json "$audit" .ddd-audit/optimization_execution.json "${{ needs.resolve.outputs.entrada_optimization_algorithm }}" <<'PY'
           import hashlib,json,sys
           from pathlib import Path
           source,status_path,audit_path,output,requested=sys.argv[1:]
@@ -2231,7 +2277,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: ddd-audit-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-audit-${{ github.run_id }}${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-audit
           include-hidden-files: true
           if-no-files-found: error
@@ -2255,7 +2301,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          name: ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.resolve.outputs.entrada_artifact_namespace != '' && format('-{0}', needs.resolve.outputs.entrada_artifact_namespace) || '' }}
           path: .ddd-diagnostico-auto
           include-hidden-files: true
           if-no-files-found: warn
@@ -2263,22 +2309,22 @@ jobs:
 
   registrar:
     name: P26 Registrar producto territorial
-    needs: [entrada, resolve, m04, m05, m06, auditoria]
-    if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true') }}
+    needs: [resolve, m04, m05, m06, auditoria]
+    if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.resolve.outputs.entrada_persist_state == 'true') }}
     environment: registro
     runs-on: ubuntu-24.04
     env:
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
-      ARTIFACT_NAMESPACE: ${{ needs.entrada.outputs.artifact_namespace }}
+      ARTIFACT_NAMESPACE: ${{ needs.resolve.outputs.entrada_artifact_namespace }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
-      SOURCE_PACKAGE_RUN_ID: ${{ needs.entrada.outputs.source_package_run_id }}
-      SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_package_artifact_name }}
-      SOURCE_EVIDENCE_RUN_ID: ${{ needs.entrada.outputs.source_evidence_run_id }}
-      SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_evidence_artifact_name }}
-      SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_evidence_artifact_sha256 }}
+      CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
+      SOURCE_PACKAGE_RUN_ID: ${{ needs.resolve.outputs.entrada_source_package_run_id }}
+      SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.resolve.outputs.entrada_source_package_artifact_name }}
+      SOURCE_EVIDENCE_RUN_ID: ${{ needs.resolve.outputs.entrada_source_evidence_run_id }}
+      SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.resolve.outputs.entrada_source_evidence_artifact_name }}
+      SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.resolve.outputs.entrada_source_evidence_artifact_sha256 }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
@@ -2287,7 +2333,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
+          ref: ${{ needs.resolve.outputs.entrada_source_ref || github.sha }}
       - name: Credencial de registro
         if: ${{ !inputs.campana }}
         shell: bash
@@ -2426,13 +2472,13 @@ jobs:
           TERRITORY_NAME: '' # Se resuelve de forma fiable desde el catálogo por territory_id
           FROM_STAGE: ${{ needs.resolve.outputs.from_stage }}
           TO_STAGE: ${{ needs.resolve.outputs.to_stage }}
-          CHECKPOINT_RUN_ID: ${{ needs.entrada.outputs.checkpoint_run_id }}
-          EXECUTION_MODE: ${{ needs.entrada.outputs.mode }}
-          OPTIMIZATION_ALGORITHM: ${{ needs.entrada.outputs.optimization_algorithm }}
+          CHECKPOINT_RUN_ID: ${{ needs.resolve.outputs.entrada_checkpoint_run_id }}
+          EXECUTION_MODE: ${{ needs.resolve.outputs.entrada_mode }}
+          OPTIMIZATION_ALGORITHM: ${{ needs.resolve.outputs.entrada_optimization_algorithm }}
           WORKFLOW_SHA: ${{ github.workflow_sha }}
           WORKFLOW_NAME: ${{ github.workflow }}
-          GERRYCHAIN_ENTRYPOINT: ${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.entrada.outputs.gerrychain_entrypoint }}
-          REQUIRE_UNIQUE_HASHES: ${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' || (needs.entrada.outputs.require_unique_hashes == 'true') }}
+          GERRYCHAIN_ENTRYPOINT: ${{ needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.resolve.outputs.entrada_gerrychain_entrypoint }}
+          REQUIRE_UNIQUE_HASHES: ${{ needs.resolve.outputs.entrada_optimization_algorithm == 'GerryChain 50' || (needs.resolve.outputs.entrada_require_unique_hashes == 'true') }}
         run: |
           set -euo pipefail
           territory_name="$TERRITORY_NAME"
@@ -2447,7 +2493,7 @@ jobs:
           fi
           [[ -n "$territory_name" ]] || { echo '::error::Nombre territorial no resuelto.'; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          expected_checkout="${{ needs.resolve.outputs.entrada_source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
           checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
@@ -2494,7 +2540,7 @@ jobs:
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           [[ -n "$digest" ]] || { echo "::error::Artefacto M06 sin digest: $artifact_name"; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          expected_checkout="${{ needs.resolve.outputs.entrada_source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
           checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
