@@ -3,11 +3,11 @@
 """Espejo en un release del repositorio de las fuentes del INE que cortan la conexión: secciones OGC (una por provincia) y padrón 65034.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
-NOMBRE DE VERSIÓN: Espejo del INE (secciones OGC y padrón) para ejecutar fuera de la nube (T-683)
-FECHA: 2026-12-02
+VERSIÓN: 1.3.0
+NOMBRE DE VERSIÓN: Huella del conjunto de páginas de una provincia (T-689b)
+FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS: 1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE
+CAMBIOS: 1.3.0 (T-689b): `huella_conjunto(paginas)`: huella normalizada de TODAS las páginas de una provincia juntas (features unidas, sin enlaces rel=next, numberReturned = total); con una sola página es idéntica a `huella_normalizada`. Sin otro cambio. 1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE
   añade un `timeStamp` distinto a cada respuesta. `indexar` la escribe en el índice (`sha256_normalizado`) a partir de los assets del release, sin depender de la serialización de PowerShell. `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
   1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
   1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
@@ -16,7 +16,7 @@ CAMBIOS: 1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del
   (`cpro: padron`, gzip -n de los bytes tal como los sirve el INE, `compresion: gzip`, `contenido_sha256` = sha256 de esos bytes). Se retiran `bajar` y `subir` de la 1.0.0 (solo existió en la PR #1237). 1.0.0: fichero nuevo.
 MOTIVO: el geoserver del INE y el padrón dinámico cortan la conexión desde los runners y la nube (nac22, run 46885089168); la adquisición lee primero este espejo con sha256
   (`orchestracion/espejo_ine_ogc_secciones.json`) y solo después el INE (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
-ANTERIOR: legacy/herramientas/espejo_ine_ogc_v1.1.0_20261202.py
+ANTERIOR: legacy/herramientas/espejo_ine_ogc_v1.2.0_20261203.py
 QUÉ HACE (el índice solo cambia por PR; el release lo rellena el guion del Mac):
   `traer --salida DIR [--repositorio R]`: baja a DIR todos los assets del release (`gh api`, sin GraphQL).
   `indexar --salida DIR [--indice F]`: comprueba cada fichero de DIR contra `MANIFIESTO.json` y copia sha256, bytes y contenido_sha256 al índice; una huella ya fijada y distinta falla.
@@ -74,6 +74,34 @@ def huella_normalizada(datos: bytes) -> str:
         raise ValueError("no es un objeto JSON")
     doc.pop("timeStamp", None)
     return hashlib.sha256(_canonico(doc).encode("utf-8")).hexdigest()
+
+
+def huella_conjunto(paginas: list[bytes]) -> str:
+    """T-689b: huella normalizada del conjunto de páginas de una provincia, comparable con `sha256_normalizado` del índice (el espejo es la
+    provincia completa en una sola respuesta). Con una página, igual que `huella_normalizada`. Con varias: la primera con las features de todas,
+    sin enlaces `rel=next` y con `numberReturned` = total de features. ValueError si alguna no es un objeto JSON o la lista está vacía."""
+    if not paginas:
+        raise ValueError("sin páginas")
+    docs = []
+    for datos in paginas:
+        try:
+            doc = json.loads(datos.decode("utf-8-sig"), parse_float=decimal.Decimal)
+        except (UnicodeDecodeError, ValueError) as exc:
+            raise ValueError(f"no es JSON: {exc}") from exc
+        if not isinstance(doc, dict):
+            raise ValueError("no es un objeto JSON")
+        docs.append(doc)
+    if len(docs) == 1:
+        return huella_normalizada(paginas[0])
+    base = docs[0]
+    features = [f for d in docs for f in (d.get("features") or [])]
+    base["features"] = features
+    if "numberReturned" in base:
+        base["numberReturned"] = len(features)
+    if isinstance(base.get("links"), list):
+        base["links"] = [l for l in base["links"] if not (isinstance(l, dict) and l.get("rel") == "next")]
+    base.pop("timeStamp", None)
+    return hashlib.sha256(_canonico(base).encode("utf-8")).hexdigest()
 
 
 def cargar_indice(ruta: Path = INDICE) -> dict:
