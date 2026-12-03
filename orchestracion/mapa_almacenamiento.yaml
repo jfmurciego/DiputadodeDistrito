@@ -1,9 +1,10 @@
 # Mapa de almacenamiento: dónde vive cada clase de dato (T-529, D-217; hallazgo E-6 de T-509).
 #
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.0.0_20261129.yaml
-# CAMBIOS: 1.1.0 (T-598b): fuera los 24 prefijos de `artefactos` que ya no sube ningún workflow (P00 antigua, Legislatura,
+# VERSIÓN: 1.2.0 · FECHA: 2026-12-03 · ESTADO: candidato
+# ANTERIOR: legacy/orchestracion/mapa_almacenamiento_v1.1.0_20261202.yaml
+# CAMBIOS: 1.2.0 (T-653): `ddd-diagnostico-auto-` en actions_auditorias (el diagnóstico automático de una 00 fallida sale como artefacto).
+#   1.1.0 (T-598b): fuera los 24 prefijos de `artefactos` que ya no sube ningún workflow (P00 antigua, Legislatura,
 #   T-598a, T-630); una clase sin artefactos vivos pierde la lista. El test comprueba ahora los dos sentidos.
 #   1.0.0: fichero nuevo; 21 clases con sitio, copias, repetibilidad y regeneración.
 # MOTIVO: las copias únicas se descubrían tarde (T-145, T-302, T-416, T-432, T-435). Lo lee
@@ -158,7 +159,7 @@ clases:
     copias: 1
     repetible: "si"
     regeneracion: "relanzar el run; copia archivada en archivo_artefactos."
-    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-", "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-gerrychain50-diagnostic-", "ddd-electoral-application-report-", "ddd-source-diagnostics-"]
+    artefactos: ["ddd-audit-", "ddd-audit-electoral-", "ddd-generation-diagnostic-", "ddd-generation-evaluation-", "ddd-generation-preflight-", "ddd-diag-poblacion-", "ddd-diagnostico-auto-", "ddd-gerrychain50-diagnostic-", "ddd-electoral-application-report-", "ddd-source-diagnostics-"]
   - id: actions_planes_manifiestos
     descripcion: "planes y manifiestos de campaña y de ejecución completa"
     donde: [actions]
