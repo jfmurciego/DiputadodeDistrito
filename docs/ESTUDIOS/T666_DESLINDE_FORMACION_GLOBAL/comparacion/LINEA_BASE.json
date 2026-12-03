@@ -860,5 +860,239 @@
    },
    "igual": true
   }
+ },
+ "entorno": {
+  "nota": "T-666 no guardó las versiones de su entorno. Las versiones de la medición reproducible (Python, GEOS, shapely, numpy, pandas, geopandas, pyogrio, GDAL y OR-Tools) están en medicion_t666b.entorno; con ellas main reproduce estas huellas en 50 de 52 provincias (nac06 y nac36 difieren por el entorno geométrico)."
+ },
+ "medicion_t666b": {
+  "tarea": "T-666b (PR-1)",
+  "fecha": "2026-12-02",
+  "codigo": {
+   "main": "e102ee15",
+   "rama": "ec446593 (t666b-deslinde-entradas)"
+  },
+  "entorno": {
+   "python": "3.11.18",
+   "geos": "3.13.1",
+   "shapely": "2.1.1",
+   "numpy": "2.4.6",
+   "pandas": "2.3.2",
+   "geopandas": "1.1.1",
+   "pyogrio": "0.11.1",
+   "gdal": "3.10.3",
+   "ortools": "9.14.6206"
+  },
+  "entradas": "las de este fichero (mismos sha256)",
+  "resultado": "main = rama en 52 de 52 (huellas en docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/huellas_rama.csv). main en este entorno = huellas de T-666 en 50 de 52: nac06 y nac36 difieren con el mismo código y contrato (efecto del entorno geométrico)",
+  "huellas_main": {
+   "nac01": {
+    "formacion": "d4ec30e0638ae4f1",
+    "optimizacion": "d326719f93b36049"
+   },
+   "nac02": {
+    "formacion": "fdbd175096b5ac2d",
+    "optimizacion": "5f83c010eba95e3c"
+   },
+   "nac03": {
+    "formacion": "7ba74dadb87faae8",
+    "optimizacion": "32e1a6e219640340"
+   },
+   "nac04": {
+    "formacion": "7708f31cf99efc56",
+    "optimizacion": "5bd18f4f7bb8fe6e"
+   },
+   "nac05": {
+    "formacion": "c8dc817ce2d6f6b8",
+    "optimizacion": "afdd015d192e800b"
+   },
+   "nac06": {
+    "formacion": "6e3ad35d933eb0e3",
+    "optimizacion": "7d720b1527ce02de"
+   },
+   "nac07": {
+    "formacion": "21a533606abb736c",
+    "optimizacion": "f3b5ef30f15e6b79"
+   },
+   "nac08": {
+    "formacion": "b537cf219bed9efe",
+    "optimizacion": "51ade9195fb45c60"
+   },
+   "nac09": {
+    "formacion": "2fad75c30608d1a2",
+    "optimizacion": "fca8792e32cdbc9a"
+   },
+   "nac10": {
+    "formacion": "f3d03bb439eff33d",
+    "optimizacion": "90bd0925e7e42f15"
+   },
+   "nac11": {
+    "formacion": "64f88a81e2be1458",
+    "optimizacion": "6c03029178dfa637"
+   },
+   "nac12": {
+    "formacion": "fc92603431ee1996",
+    "optimizacion": "083c5deb3a6f3731"
+   },
+   "nac13": {
+    "formacion": "9e03ced461b694c0",
+    "optimizacion": "46ee4e9c6331ef4b"
+   },
+   "nac14": {
+    "formacion": "3a4b77ddc60abe10",
+    "optimizacion": "647c6c140d485b24"
+   },
+   "nac15": {
+    "formacion": "a62002e24fcbfe39",
+    "optimizacion": "d3807f5d5def7dc6"
+   },
+   "nac16": {
+    "formacion": "0eeddf09f7ab4012",
+    "optimizacion": "21eb0a7c9375a5e6"
+   },
+   "nac17": {
+    "formacion": "cf9f1137a14e037e",
+    "optimizacion": "3d1a657f2d5608e5"
+   },
+   "nac18": {
+    "formacion": "be2e3deb380c3414",
+    "optimizacion": "5e8d8815d75e1af0"
+   },
+   "nac19": {
+    "formacion": "4ebf5da8ee13d352",
+    "optimizacion": "de647718072edbfd"
+   },
+   "nac20": {
+    "formacion": "5de51d7c212278fd",
+    "optimizacion": "0976474cd1b1b02d"
+   },
+   "nac21": {
+    "formacion": "c546f2be75cfa728",
+    "optimizacion": "08fb0c24f2a52d5a"
+   },
+   "nac22": {
+    "formacion": "d1cccede27de3f07",
+    "optimizacion": "75a52378b0736882"
+   },
+   "nac23": {
+    "formacion": "7eecf05bcf603fb6",
+    "optimizacion": "0b6a3518f076e50c"
+   },
+   "nac24": {
+    "formacion": "f79bf889dafc401a",
+    "optimizacion": "044893b0e256b9fc"
+   },
+   "nac25": {
+    "formacion": "54cb7e2d759e8180",
+    "optimizacion": "b35b8ea3d7ed373d"
+   },
+   "nac26": {
+    "formacion": "fc6e2acadcea3956",
+    "optimizacion": "04b9f5bfa589c3ad"
+   },
+   "nac27": {
+    "formacion": "10ab8734b36d7050",
+    "optimizacion": "980cf8ba2cbd07a7"
+   },
+   "nac28": {
+    "formacion": "dccd127001796255",
+    "optimizacion": "75c6bb1a4e42ee67"
+   },
+   "nac29": {
+    "formacion": "a2c4ef764521d497",
+    "optimizacion": "2b49aae6070d9c05"
+   },
+   "nac30": {
+    "formacion": "bad0e7cc43a98296",
+    "optimizacion": "0f7cae1992fcdca9"
+   },
+   "nac31": {
+    "formacion": "8dd301389984b7ed",
+    "optimizacion": "7f7207cb3c4d8d41"
+   },
+   "nac32": {
+    "formacion": "e3990da734e0b15b",
+    "optimizacion": "24fafdb0b377537e"
+   },
+   "nac33": {
+    "formacion": "668b94e7052715fa",
+    "optimizacion": "06efc91b28d57b46"
+   },
+   "nac34": {
+    "formacion": "f890cf72d8eeb123",
+    "optimizacion": "e92b527fbcfabffb"
+   },
+   "nac35": {
+    "formacion": "7c7b91d8b5d2192c",
+    "optimizacion": "a99c34b40a9bb065"
+   },
+   "nac36": {
+    "formacion": "6a56b6b874734d6e",
+    "optimizacion": "246e8e0e8992959b"
+   },
+   "nac37": {
+    "formacion": "e7f9de0bfe6c4ead",
+    "optimizacion": "62b55ec166dbcf71"
+   },
+   "nac38": {
+    "formacion": "5758798f44dc881c",
+    "optimizacion": "78ae453f48d17395"
+   },
+   "nac39": {
+    "formacion": "3f35984191041f7e",
+    "optimizacion": "654010c24c0db85c"
+   },
+   "nac40": {
+    "formacion": "b225f4f1cd846280",
+    "optimizacion": "4aa2afa2db613486"
+   },
+   "nac41": {
+    "formacion": "57838c56bb85ad98",
+    "optimizacion": "e4e2ed61c3e0bb10"
+   },
+   "nac42": {
+    "formacion": "dd92e874d0a24251",
+    "optimizacion": "7956d3231268a527"
+   },
+   "nac43": {
+    "formacion": "c839678c15cd2549",
+    "optimizacion": "37aa7426fd007935"
+   },
+   "nac44": {
+    "formacion": "15581f3aec00b371",
+    "optimizacion": "fc3d92424b32ff11"
+   },
+   "nac45": {
+    "formacion": "cb74220234b82e1d",
+    "optimizacion": "7f1c105a13520fbd"
+   },
+   "nac46": {
+    "formacion": "7f42e8f22272578a",
+    "optimizacion": "628a5aa58e84f9a4"
+   },
+   "nac47": {
+    "formacion": "21deb7cf0c6998de",
+    "optimizacion": "5b41a0ea661cfa9c"
+   },
+   "nac48": {
+    "formacion": "4f5cb7859b4d5ccd",
+    "optimizacion": "52a3afc62533a4d2"
+   },
+   "nac49": {
+    "formacion": "d147f4b8551fd3d2",
+    "optimizacion": "657c74c12bf51936"
+   },
+   "nac50": {
+    "formacion": "f5abcb7c5ad2a8d6",
+    "optimizacion": "968b5a1b332778fc"
+   },
+   "nac51": {
+    "formacion": "50f13e99d17e5f7a",
+    "optimizacion": "721eca004a93555f"
+   },
+   "nac52": {
+    "formacion": "e89fa3f15f49d141",
+    "optimizacion": "8e8c7981a11ed061"
+   }
+  }
  }
 }

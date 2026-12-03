@@ -1,0 +1,6 @@
+## 2026-12-02 — T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final
+- Causa: las P10 y los cierres de P00 cambian el catálogo vivo y rompían en `main` tests que fijaban el estado de una provincia (T-672, T-693, T-696). Un test así no daba rojo en su PR.
+- Cambio (solo tests): `tests/_catalogo_estado_final.py` construye una copia enlazada de la raíz con nac01..nac52 preparadas (paquete nuevo) y cerradas (mapa M06 nuevo) y coherentes: catálogo, receipts, contrato, producto territorial, manifiesto M06 resellado, evaluación pre-generación ENABLED y procedencia regenerada (según los diffs de ee8535d y 57d95a62). `tests/test_t696_estado_final_catalogo.py` comprueba que las 52 planifican sin bloqueo y ejecuta ahí los 65 módulos que leen `catalogo_preparacion`.
+- Regla: con el catálogo vivo, un test solo comprueba invariantes; el estado de una provincia concreta se prueba sobre catálogo sintético.
+- Pruebas: el test pasa (4,5 min, 4 procesos). Simulación previa sobre los 166 módulos que mencionan el catálogo o un nac: sin fallos propios de la simulación (`test_motor2_aceptacion` falla igual en `main`).
+- Efectos: sin motor, política, workflows ni contratos. Sin no-automerge. Añade ~5 min a la suite.

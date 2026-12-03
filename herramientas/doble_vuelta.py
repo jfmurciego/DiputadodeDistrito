@@ -3,9 +3,10 @@
 """Doble vuelta con coaliciones por distrito (T-409, D-167): escenarios dv_base, dv_A y dv_B.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-11-25 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/doble_vuelta_v1.4.0_20261119.py
-CAMBIOS: 1.5.0 (T-460, propietario 25-11): el bloque «Patriotas» pasa a llamarse «Derecha nacional» (BLOQUES, dv_B); ningún partido cambia de bloque. Las tablas con «Patriotas» ya no sirven: usar bloques_partidos_2026-11-25.csv.
+VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/doble_vuelta_v1.5.0_20261125.py
+CAMBIOS: 1.6.0 (T-692): `SinFilasBloques(ValueError)`: la tabla no tiene filas de la elección (o de la comunidad); sigue siendo ValueError, pero la P75 la distingue y aparta el territorio con su motivo.
+  1.5.0 (T-460, propietario 25-11): el bloque «Patriotas» pasa a llamarse «Derecha nacional» (BLOQUES, dv_B); ningún partido cambia de bloque. Las tablas con «Patriotas» ya no sirven: usar bloques_partidos_2026-11-25.csv.
   1.4.0 (T-421): `--comunidad`: tabla de bloques y alias de autonómicas llevan columna `comunidad` y se filtran por ella (la tabla va por partido tras el alias); `--comunidad` sin `--alias` falla; sin `--comunidad` nada cambia.
   1.3.0 (T-409): `--alias` (configuracion/alias_partidos_generales.csv): el id de partido de P31 pasa a su partido homologado antes de buscar el bloque
   (los ids que dan el mismo partido suman sus votos); sin `--alias` nada cambia. El manifiesto lleva el sha256 del alias.
@@ -54,6 +55,10 @@ def sha256(path) -> str:
     return h.hexdigest()
 
 
+class SinFilasBloques(ValueError):
+    """T-692: la tabla de bloques no trae filas de la elección (o de la comunidad) pedida."""
+
+
 def cargar_tabla(path, eleccion: str, comunidad: str | None = None) -> dict[str, str]:
     """Partido → bloque de TODAS las filas de la elección (el bloque vacío = sin bloque, pero casado). Un partido, un bloque."""
     out: dict[str, str] = {}
@@ -68,7 +73,7 @@ def cargar_tabla(path, eleccion: str, comunidad: str | None = None) -> dict[str,
                 raise ValueError(f"{sigla} en dos bloques en {eleccion}")
             out[sigla] = b
     if not out:
-        raise ValueError(f"Sin filas de la elección {eleccion} en {path}")
+        raise SinFilasBloques(f"Sin filas de la elección {eleccion}{' y comunidad ' + comunidad if comunidad else ''} en {path}")
     return out
 
 

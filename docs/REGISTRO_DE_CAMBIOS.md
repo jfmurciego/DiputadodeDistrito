@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.836
-Fecha: 2026-12-02
-Alcance: T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa
+Versión: 1.0.853
+Fecha: 2026-12-03
+Alcance: T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t684-ruta-acreditar.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e55eb5faa5f975c296579ef7e8d86f0883224ef8
+Cambios/motivo: entrada docs/registro/2026-12-02_t666b-deslinde-escalera.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3a9f94495f81128c9e976828186c38130eddae87
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,23 @@ Anterior: git:e55eb5faa5f975c296579ef7e8d86f0883224ef8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.853 · [2026-12-02 — T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)](registro/2026-12-02_t666b-deslinde-escalera.md)
+- 1.0.852 · [2026-12-02 — T-666b — Deslinde 1.6: componentes físicos, reparto exacto de K e islas en la formación global (PR-2 de la fase 2)](registro/2026-12-02_t666b-deslinde-componentes.md)
+- 1.0.851 · [2026-12-02 — T-666b — Deslinde 1.5: entradas de la formación con código (PR-1 de la fase 2)](registro/2026-12-02_t666b-deslinde-entradas.md)
+- 1.0.850 · [2026-12-02 — T-691 — Espejo del Censo 2011 (dos piezas) para P76](registro/2026-12-02_t691-espejo-censo2011.md)
+- 1.0.849 · [2026-12-02 — T-696b — Test permanente: los módulos que leen el catálogo pasan con las 52 en estado final](registro/2026-12-02_t696b-estado-final-catalogo.md)
+- 1.0.848 · [2026-12-02 — T-696 — Tests que fijaban el estado vivo de nac22/nac52 (main en rojo tras las P10 de hoy)](registro/2026-12-02_t696-tests-estado-vivo.md)
+- 1.0.847 · [2026-12-02 — T-695 — Workflows: listados de artefactos por nombre (2.ª parte)](registro/2026-12-02_t-695-workflows.md)
+- 1.0.846 · [2026-12-02 — T-695 — Listados de artefactos: por nombre o paginación completa](registro/2026-12-02_t-695-listados-artefactos.md)
+- 1.0.845 · [2026-12-02 — T-683 (ii) — Índice del espejo del INE con las huellas reales](registro/2026-12-02_t683g-indice.md)
+- 1.0.844 · [2026-12-02 — T-694 — Nombres de artefacto por territorio en la P00 (ruta «acreditar» y búsquedas por nombre)](registro/2026-12-02_t694-artefacto-territorio.md)
+- 1.0.843 · [2026-12-02 — T-692 — Bloques de Ceuta y Melilla 2023-05 y P75 que aparta una comunidad sin filas de bloques](registro/2026-12-02_t692-bloques-ceuta-melilla.md)
+- 1.0.842 · [2026-12-02 — T-683 (ii) — Cada provincia del espejo debe llegar completa (guion del Mac 1.0.2 e `indexar` 1.2.0)](registro/2026-12-02_t683f-completitud.md)
+- 1.0.841 · [2026-12-02 — Coordinador — Lecciones del 01-02/12 y reglas del Planificador en `.claude/rules/`](registro/2026-12-02_coord-lecciones-0212.md)
+- 1.0.840 · [2026-12-02 — T-693 — El test de linaje de nac08 no depende del estado vivo del catálogo](registro/2026-12-02_t693-test-linaje-sintetico.md)
+- 1.0.839 · [2026-12-02 — T-683 (ii) — Guion del espejo del INE para Windows](registro/2026-12-02_t683e-guion-windows.md)
+- 1.0.838 · [2026-12-02 — T-690 — En campaña la identidad del código es SOURCE_REF, no el commit local del ensayo](registro/2026-12-02_t690-acreditar-campana.md)
+- 1.0.837 · [2026-12-02 — T-688 — Plan: D-273 a D-276](registro/2026-12-02_planificador-plan-d273-d276.md)
 - 1.0.836 · [2026-12-02 — T-684 — La P00 acredita la evidencia pre-M04 tras una P10 previa](registro/2026-12-02_t684-ruta-acreditar.md)
 - 1.0.835 · [2026-12-02 — T-682c — La promoción a `mapas/` (P40) tampoco copia una fila con `apartada_en`](registro/2026-12-02_t682c-promover-apartadas.md)
 - 1.0.834 · [2026-12-02 — T-666 — Deslinde 1.4: formación global exacta (núcleo, fase 1)](registro/2026-12-02_t666-deslinde-formacion-global.md)

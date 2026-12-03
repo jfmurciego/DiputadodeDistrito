@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.3.0
-# ANTERIOR: legacy/workflows/p70-archivo_v1.2.0_20261202.yml
+# VERSIÓN: 1.3.1
+# ANTERIOR: legacy/workflows/p70-archivo_v1.3.0_20261202.yml
+# CAMBIOS 1.3.1: T-695: el M08 del run fuente (recuperación) se pide por nombre (`artifacts?name=`) y no entre las 100 primeras del run; exige uno solo no expirado como antes (exit 43). Sin otros cambios.
+# ANTERIOR (1.2.0): legacy/workflows/p70-archivo_v1.2.0_20261202.yml
 # CAMBIOS 1.3.0: T-670 (D-126, D-198): acción nueva «P76 Subir al archivo las fuentes del índice que faltan» (job `subir_fuentes_r2`, solo lectura sobre git, un solo escritor en R2). Lee `orchestracion/fuentes_r2.json` de main con `herramientas/subir_fuentes_r2.py` (grupo padrón: tabla INE 30832, Censo 2011 por sección y su cartografía): mira en R2 qué hay (igual = salta; otra huella = PARA, D-198), baja del INE lo que falta, verifica sha256 y bytes contra el índice (si no coinciden NO sube), sube con `--metadata sha256` y comprueba en R2. Sin entradas nuevas; mismos secretos de R2 que los demás jobs. Las demás acciones, idénticas.
 # ANTERIOR (1.2.0): legacy/workflows/p70-archivo_v1.1.7_20261121.yml
 # CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: solo cambian los pasos de subida (paquete P10, informe de la poda, duplicados e inventario de P74, informe de P75); la descarga del paquete de P10 y el formulario, idénticos. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
@@ -493,7 +495,7 @@ jobs:
             exit 42
           }
 
-          metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?per_page=100")"
+          metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?name=$ARTIFACT_NAME&per_page=100")"  # T-695: por nombre
           m08_count="$(jq --arg n "$ARTIFACT_NAME" '[.artifacts[] | select(.name==$n and (.expired|not))] | length' <<<"$metadata")"
           [[ "$m08_count" == 1 ]] || {
             echo "::error::El M08 debe existir exactamente una vez y no estar expirado: $ARTIFACT_NAME ($m08_count)"
