@@ -279,6 +279,10 @@
   "motivo": "sin OR-Tools; sin geopandas",
   "n": 4
  },
+ "test_t683e_guiones_so.py": {
+  "motivo": "shell: solo macOS y Linux; solo Windows con PowerShell",
+  "n": 2
+ },
  "test_t685_entorno_fijo.py": {
   "motivo": "sin numpy/shapely (entorno mínimo); la CI de la imagen los trae",
   "n": 1
@@ -302,6 +306,10 @@
  "test_t698_habilitacion_campana.py": {
   "motivo": "git, bash y jq necesarios",
   "n": 5
+ },
+ "test_t718b_nac47_puente_tudela.py": {
+  "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",
+  "n": 4
  },
  "test_t83a_historico_m07.py": {
   "motivo": "faltan geopandas/shapely",
