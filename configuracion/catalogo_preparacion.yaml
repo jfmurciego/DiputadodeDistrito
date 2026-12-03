@@ -2166,22 +2166,21 @@ territories:
         run_id: 43793248399
         stage: M08
       preparation_evidence:
-        run_id: 43786736942
-        artifact_name: ddd-source-package-nac40-2025-43786736942
-        artifact_sha256: 31da29d9ebf68e3d7cc886b29ccdd366db9689efb91fd27ef4a0bd0635094ec9
-        package_sha256: 509be15780ec29ff4bcd819d4e2ef08076e2b6fde8765d60aab9edaee58cf16e
-        receipt_path: territorios/nac40/evidencia/fuentes_territoriales/2025/d40a84ce839a8f79d4ba0b47db407ae91dde413efb411b0d8801251a6bd4c279/43786736942/receipt.json
-        territorial_identity_sha256: d40a84ce839a8f79d4ba0b47db407ae91dde413efb411b0d8801251a6bd4c279
-        compatibility_report_sha256: 6d949705d9978cbd2a96df6282d2fcea07ca2b917b9c348a192f97c6eaab0d65
-        compatibility_identity_sha256: ca1c9826af2ef1f4d99cf426e610c223ae65ea52e1e4f95342c1c1e3214cd8d1
+        run_id: 47023297690
+        artifact_name: ddd-source-package-nac40-2025-47023297690
+        artifact_sha256: f1497d2e61b81bfc3eb7b371371cb5167f34442e17d4a9642aeafc410f53d2ac
+        package_sha256: 91c80e1fcb11e46dd504d082146a53e2db7b7c8e436cf26447b6a5ef438649c2
+        receipt_path: territorios/nac40/evidencia/fuentes_territoriales/2025/ddd30e26a63d74ebd3d7f401fe68411d65207703688cc047efa4a9da99052c7d/47023297690/receipt.json
+        territorial_identity_sha256: ddd30e26a63d74ebd3d7f401fe68411d65207703688cc047efa4a9da99052c7d
+        compatibility_report_sha256: d8e238087810f2b169cd8cc33b0f98a9e2f2dacd77ecffb4c2363a2d5d595b98
+        compatibility_identity_sha256: 9dde59dc9287843eeca0fe41f8ac5138efa6768f8c81abb42d44877a6b644856
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 9dba1a609e93e340ba4c361e87121e8d899551af
+        population_year: 2025
+        section_year: 2025
+        source_commit: 3a9f94495f81128c9e976828186c38130eddae87
       evidence:
         territorial_product: territorios/nac40/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac40/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac41
   name: Congreso Sevilla
   editions:
