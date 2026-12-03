@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.878
+Versión: 1.0.879
 Fecha: 2026-12-03
-Alcance: T-722 — Tests del espejo del INE: solo invariantes del catálogo vivo
+Alcance: T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t722-tests-espejo-invariantes.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:24a0bebe20b71d27fa017c324d491cf8bc0f5395
+Cambios/motivo: entrada docs/registro/2026-12-03_t723-tests-estado-vivo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:22e5837b35114267e96f2050cc33441bebab0362
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:24a0bebe20b71d27fa017c324d491cf8bc0f5395
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.879 · [2026-12-03 — T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes](registro/2026-12-03_t723-tests-estado-vivo.md)
 - 1.0.878 · [2026-12-03 — T-722 — Tests del espejo del INE: solo invariantes del catálogo vivo](registro/2026-12-03_t722-tests-espejo-invariantes.md)
 - 1.0.877 · [2026-12-03 — T-707 — Un test que no comprueba nada no sale en verde](registro/2026-12-03_t707-tests-sin-comprobar.md)
 - 1.0.876 · [2026-12-03 — T-704 (PR A) — P26 de P20 fija Python al parche exacto 3.13.18](registro/2026-12-03_t704-p26-python-fijo.md)
