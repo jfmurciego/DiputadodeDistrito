@@ -7,7 +7,7 @@ paths:
 
 # Workflows y CI
 
-- Cabecera VERSIÓN y copia en `legacy/workflows/<nombre>_v<anterior>.yml`; poda y límite: `test_t585_poda_legacy_workflows`. T-705: la imagen de CI solo ve la raíz y `retirados_20261031/` (límite visible 204; total 225 en el árbol completo).
+- Cabecera VERSIÓN y copia en `legacy/workflows/<nombre>_v<anterior>.yml`; poda y límite: `test_t585_poda_legacy_workflows`.
 - Los nombres visibles y la lista de workflows con `workflow_dispatch` están fijados en
   `tests/test_design_a_catalogo.py` y `tests/test_design_a_matriz_sintetica.py` (diseño A); `p90-automatico.yml`
   (P90 Automático, T-366: pruebas, IA de cierre de campaña (T-379 PR 4: solo si falla el job `resultado` de «P00 Campaña»; sin ese job no dispara) y métricas; T-596: también fusión y revisor, «PAUT Automáticos») no puede tener botón manual (`tests/test_workflow_safety.py`). Todo bloque `run:` pasa `bash -n`.
