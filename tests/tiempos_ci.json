@@ -618,6 +618,7 @@
   "test_workflow_safety": 0.1,
   "test_workflow_shell_syntax": 0.9,
   "test_workflows_principales_ligeros": 0.3,
-  "test_workflows_regresion_manual": 0.0
+  "test_workflows_regresion_manual": 0.0,
+  "test_t704_p26_python_fijo": 1
  }
 }
