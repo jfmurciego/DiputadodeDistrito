@@ -1,11 +1,14 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.0 — Entorno geoespacial fijado
-# FECHA: 2026-09-11
+# VERSIÓN: 1.2.0 — Entorno geoespacial fijado, con numpy
+# FECHA: 2026-12-02
 # ESTADO: candidato
-# ANTERIOR: legacy/2026-09-11_github_pre_modulos/requirements.lock
+# CAMBIOS: 1.2.0 (T-685) fija numpy==2.4.6, que flotaba como dependencia indirecta (la huella cambiaba con numpy 2.5.x; Badajoz y
+#   Pontevedra). GEOS 3.13.1 viene dentro de la rueda de shapely 2.1.1. Los mismos valores están en LINEA_BASE.json (`entorno`).
+# ANTERIOR: legacy/requirements_v1.1.0.lock
 pandas==2.3.2
 PyYAML==6.0.2
 geopandas==1.1.1
 shapely==2.1.1
+numpy==2.4.6
 pyproj==3.7.2
 pyogrio==0.11.1
