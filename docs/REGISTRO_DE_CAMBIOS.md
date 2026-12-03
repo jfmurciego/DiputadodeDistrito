@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.852
+Versión: 1.0.853
 Fecha: 2026-12-03
-Alcance: T-666b — Deslinde 1.6: componentes físicos, reparto exacto de K e islas en la formación global (PR-2 de la fase 2)
+Alcance: T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t666b-deslinde-componentes.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:de7520143ca440327894def942bc82726e7b78f4
+Cambios/motivo: entrada docs/registro/2026-12-02_t666b-deslinde-escalera.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3a9f94495f81128c9e976828186c38130eddae87
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:de7520143ca440327894def942bc82726e7b78f4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.853 · [2026-12-02 — T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)](registro/2026-12-02_t666b-deslinde-escalera.md)
 - 1.0.852 · [2026-12-02 — T-666b — Deslinde 1.6: componentes físicos, reparto exacto de K e islas en la formación global (PR-2 de la fase 2)](registro/2026-12-02_t666b-deslinde-componentes.md)
 - 1.0.851 · [2026-12-02 — T-666b — Deslinde 1.5: entradas de la formación con código (PR-1 de la fase 2)](registro/2026-12-02_t666b-deslinde-entradas.md)
 - 1.0.850 · [2026-12-02 — T-691 — Espejo del Censo 2011 (dos piezas) para P76](registro/2026-12-02_t691-espejo-censo2011.md)
