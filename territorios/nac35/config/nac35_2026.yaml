@@ -93,8 +93,7 @@ territory_contract:
   status: source_prepared_pending_pre_m04
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el piloto
-    Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide.
-    T-666c (D-268, D-275): Las Palmas vuelve al techo general; P08 (1,40) retirado.'
+    Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide.'
   limits_exception_evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits
   limits_exception_decided_at: '2026-10-31'
 modulos:
