@@ -13,7 +13,7 @@
   }
  },
  "entorno": {
-  "python": "3.11.18 (el de esta medición; la imagen de CI trae 3.11.13)",
+  "python": "3.11.13",
   "numpy": "2.4.6",
   "shapely": "2.1.1",
   "geos": "3.13.1",

@@ -1,6 +1,7 @@
 """T-685: el entorno del motor (numpy, shapely, GEOS) está fijado y LINEA_BASE.json anota las mismas versiones."""
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -20,6 +21,14 @@ class EntornoFijo(unittest.TestCase):
         p = pines(RAIZ / "requirements.lock")
         for paquete in ("numpy", "shapely", "pandas", "geopandas", "pyogrio", "pyproj"):
             self.assertEqual(p.get(paquete), self.entorno[paquete], paquete)
+
+    def test_el_python_es_el_de_la_linea_base(self):
+        # Las huellas dependen también de la versión de Python (3.13 da otras en nac06 y nac36): falla cerrado, sin skip.
+        actual = sys.version.split()[0]
+        self.assertEqual(
+            actual, self.entorno["python"],
+            f"T685_PYTHON_DISTINTO: LINEA_BASE.json se midió con CPython {self.entorno['python']} (el de la imagen de CI) y "
+            f"este intérprete es {actual}; no compares huellas con otro Python")
 
     def test_el_entorno_instalado_coincide_con_la_linea_base(self):
         try:
