@@ -67,7 +67,7 @@ Hoy hay 34 preparaciones pre-M04 válidas en `main`, contando las de `configurac
 
 - **Prueba de equivalencia:** `EquivalenciaM01M02` fija por sha256 el diff de código. M01 solo cambia la rama que paraba
   ante una sección huérfana; M02 solo añade la llamada que devuelve [] con la tolerancia en None. El test vale para
-  cualquier entrada, también para las 13 comunidades que no se pueden montar.
+  cualquier entrada, también para las 13 comunidades con preparación válida que no se pueden montar (de las 15 no montables).
 - **Comparación byte a byte** (`comparar_m01_m02.sh`, `m01_m02.csv`): M01 7.2.0/M02 7.4.0 (worktree de `main`) frente
   a 7.3.0/7.5.0 (rama), con las mismas entradas: el GeoJSON de M01 y el JSONL de M02 son iguales en los **54 territorios
   montables** (50 provincias y aut01, aut02, aut07 y aut11; nac26 y nac45 no montan sus entradas en ninguno de los dos).
