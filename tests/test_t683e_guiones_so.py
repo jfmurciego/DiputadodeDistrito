@@ -205,6 +205,3 @@ class PowerShell(unittest.TestCase):
         self.assertIn("valida=[]", r.stdout)
         self.assertIn("incompleta=ESPEJO_INCOMPLETO: numberMatched=11", r.stdout)
 
-
-if __name__ == "__main__":
-    unittest.main()

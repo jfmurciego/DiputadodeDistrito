@@ -63,4 +63,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Funciones del guion de Windows con ficheros de 12 MB en una línea
-        run: python tests/test_t683e_guiones_so.py -v
+        run: python -m unittest tests.test_t683e_guiones_so -v
