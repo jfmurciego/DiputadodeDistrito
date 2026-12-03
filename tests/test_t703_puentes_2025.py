@@ -96,12 +96,20 @@ class ContratosRepositorio(unittest.TestCase):
         en_tabla = {(f["territorio"], f["u"], f["v"]) for f in self.puentes if f["accion"] != "retirar"}
         self.assertEqual(en_contratos, en_tabla)
 
-    def test_los_puentes_retirados_ya_no_estan_y_su_copia_anterior_si(self):
-        retirados = {(f["territorio"], f["u"], f["v"]) for f in self.puentes if f["accion"] == "retirar"}
-        self.assertEqual({t for t, _, _ in retirados}, {"nac25", "congreso350_lerida"})
-        for terr, u, v in retirados:
-            actual = yaml.safe_load(next((ROOT / "territorios" / terr / "config").glob(f"{terr}_2025.yaml")).read_text(encoding="utf-8"))
+    def _retirados(self):
+        return {(f["territorio"], f["u"], f["v"]) for f in self.puentes if f["accion"] == "retirar"}
+
+    def test_los_puentes_retirados_ya_no_estan_en_el_contrato_vigente(self):
+        self.assertEqual({t for t, _, _ in self._retirados()}, {"nac25", "congreso350_lerida"})
+        for terr, _, _ in self._retirados():
+            actual = yaml.safe_load((ROOT / "territorios" / terr / "config" / f"{terr}_2025.yaml").read_text(encoding="utf-8"))
             self.assertEqual(actual["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
+
+    def test_la_copia_anterior_en_legacy_conserva_el_puente_retirado(self):
+        # La imagen de pruebas excluye legacy/ (.dockerignore, T-642): solo se comprueba donde existe.
+        if not (ROOT / "legacy/territorios").is_dir():
+            self.skipTest("legacy/ no está en esta imagen de pruebas (.dockerignore): la copia anterior no se comprueba aquí")
+        for terr, u, v in self._retirados():
             previo = (ROOT / "legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml").read_text(encoding="utf-8")
             self.assertIn(f"u: '{u}'", previo)
             self.assertIn(f"v: '{v}'", previo)
