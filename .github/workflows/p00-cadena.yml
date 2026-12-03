@@ -1,7 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.5.0_20261201.yml
+# VERSIÓN: 1.7.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-cadena_v1.6.0_20261202.yml
+# CAMBIOS 1.7.0: T-694: el job `acreditar` pasa a P20 `artifact_namespace = campaign-<run>-1--00--<territorio>` (ranura 00:
+#   la puerta 02 nunca la certifica como producto; P20 usa la 01) y `puerta_01` recibe el espacio de la cadena
+#   (`ddd-puerta-territorial_source-<run>-<espacio>`). Sin ellos, los territorios de la matriz compartían nombres en el run.
+# MOTIVO 1.7.0: run 46961719612 (15 territorios), job 143760763159: «PAQUETE_OTRO_TERRITORIO: el paquete es de nac02 y el
+#   contrato de nac05» en «P20 acreditar habilitación previa / P21 Base territorial y población».
+# ANTERIOR de la 1.6.0: legacy/workflows/p00-cadena_v1.5.0_20261201.yml
 # CAMBIOS 1.6.0: T-684 (D-273): con `acreditar` del plan en true, el job `p20` recibe `generation_preflight_artifact_name`
 #   = `ddd-generation-preflight-<territory_id>-<run>`, la evidencia M03U que sube el job `acreditar` (P24 «Publicar evidencia
 #   pre-M04 inmutable»); sin ella la puerta de P20 volvía a leer la evidencia PENDING del catálogo. Sin acreditar, vacío.
@@ -214,6 +220,7 @@ jobs:
       run_id: ${{ github.run_id }}
       artifact_name: ${{ needs.p11.outputs.artifact_name }}
       source_ref: ${{ github.sha }}
+      artifact_namespace: ${{ needs.plan.outputs.ns }}  # T-694: `ddd-puerta-territorial_source-<run>` se repetía por territorio
 
   p12:
     name: P12 Electorales
@@ -489,6 +496,8 @@ jobs:
       source_ref: ${{ github.sha }}
       persist_state: true  # T-379 3b: el registro corre en ensayo (campana_registro.py) y lo re-aplica el cierre
       preflight_only: true
+      # T-694: cada territorio de la matriz con sus artefactos (mismo run); ranura 00 = acreditar, distinta de la 01 de `p20`.
+      artifact_namespace: ${{ format('campaign-{0}-1--00--{1}', github.run_id, needs.plan.outputs.territory_id) }}
 
   p20:
     name: P20 Distritos

@@ -1,7 +1,12 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.11
+# VERSIÓN: 1.0.12
+# CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
+#   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
+#   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.
+# MOTIVO 1.0.12: run 46961719612 (15 territorios, 119 artefactos antes de P21).
+# ANTERIOR (1.0.11): legacy/workflows/p10-fuentes_v1.0.11_20261202.yml
 # CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
 #   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
 #   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
@@ -213,7 +218,7 @@ jobs:
         env: {REGISTERED_RUN_ID: '${{ needs.resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.resolver.outputs.registered_artifact_sha256 }}'}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
+          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?name=$REGISTERED_ARTIFACT_NAME&per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
           [[ -n "$match" ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"; [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto electoral no coincide con el registro."; exit 45; }

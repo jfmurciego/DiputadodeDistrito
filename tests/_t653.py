@@ -1,4 +1,4 @@
-"""T-653 (P20 1.0.10): deshace en memoria los pasos de diagnóstico automático como artefacto, para las equivalencias.
+"""T-653 (P20 1.0.11): deshace en memoria los pasos de diagnóstico automático como artefacto, para las equivalencias.
 
 Quita los pasos «Subir diagnóstico automático (…)» y devuelve a «Publicar diagnóstico automático (…)» su forma de 1.0.9
 (`GH_TOKEN` y sin `--dry-run --stage-dir`). Solo se deshace un paso si es exactamente el de T-653.

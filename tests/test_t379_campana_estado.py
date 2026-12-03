@@ -4,17 +4,40 @@ Controles negativos del diseño 1.1 (§2, §4, §6, §10): parada con 2 frente a
 idempotencia por (campaña, territorio, paso, run_attempt), «sin_resultado», re-ejecución, código inexistente, lista
 mixta con elección inexistente → rojo por territorio, cierre (rama, ensayo vacío, RUTAS_ROBOT) y contrato del informe.
 Los territorios y elecciones salen del catálogo real; el almacén es un directorio temporal (nunca R2 real).
+
+VERSIÓN: 1.1.0 · FECHA: 2026-12-02
+ANTERIOR: 1.0.0 (git:origin/main; sin copia en legacy/ por ser test)
+CAMBIOS 1.1.0 (T-696): el estado del paquete de fuentes (verde/ámbar) es sintético (`_paquete`), no el de nac22/nac52 reales.
 """
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import campana_estado as ce  # noqa: E402
+
+OTRA_REF = "PAQUETE_FUENTES_OTRA_REFERENCIA"
+
+
+def _paquete(ambar=()):
+    """T-696: el estado del paquete fuente de un territorio real cambia con cada P10; aquí es sintético."""
+    return unittest.mock.patch.object(
+        ce, "causa_paquete_territorial", side_effect=lambda c, root, edicion="2025": OTRA_REF if c in ambar else None)
+
+
+def setUpModule():
+    global _p
+    _p = _paquete()
+    _p.start()
+
+
+def tearDownModule():
+    _p.stop()
 
 CLI = [sys.executable, str(ROOT / "herramientas" / "campana_estado.py")]
 
@@ -85,7 +108,8 @@ class Territorios(unittest.TestCase):
         self.assertFalse(s["lanzable"])
 
     def test_vigente_mixto_toma_la_eleccion_de_cada_territorio(self):
-        s = ce.comprobar("nac22, aut11", "vigente")
+        with _paquete({"nac22"}):
+            s = ce.comprobar("nac22, aut11", "vigente")
         # T-600: la provincia trae su paquete territorial de 2023 frente a la referencia 2025 (D-236): ámbar, se prepara de nuevo.
         self.assertEqual([(f["color"], f["causas"]) for f in s["territorios"]],
                          [("ámbar", ["PAQUETE_FUENTES_OTRA_REFERENCIA"]), ("verde", [])])
@@ -93,9 +117,10 @@ class Territorios(unittest.TestCase):
         self.assertNotEqual(s["territorios"][0]["election_id"], s["territorios"][1]["election_id"])
 
     def test_hechos_ambar_rojo_y_campana(self):
-        s = ce.comprobar("nac22, nac42, nac52", "vigente", {
-            "territorios": {"nac22": ["PAQUETE_FUENTES_CADUCADO"], "nac42": ["BLOQUEADA_SIN_DATO"]},
-            "campana": {"ci_verde": True, "r2_responde": None}})
+        with _paquete({"nac52"}):
+            s = ce.comprobar("nac22, nac42, nac52", "vigente", {
+                "territorios": {"nac22": ["PAQUETE_FUENTES_CADUCADO"], "nac42": ["BLOQUEADA_SIN_DATO"]},
+                "campana": {"ci_verde": True, "r2_responde": None}})
         self.assertEqual([f["color"] for f in s["territorios"]], ["ámbar", "rojo", "ámbar"])  # T-600: nac52, paquete de 2023
         self.assertEqual(s["territorios"][2]["causas"], ["PAQUETE_FUENTES_OTRA_REFERENCIA"])
         self.assertEqual(s["lanzados"], ["nac22", "nac52"])
@@ -396,7 +421,8 @@ class ArreglosRevisor(Base):
         self.assertEqual(ce.empezar(self.alm, c, "nac22", "P10", 2)[0], ce.RC_NO_REEJECUTABLE)
 
     def test_5_entradas_saneadas(self):
-        s = ce.comprobar("nac22, @jfmurciego, nac.22, aut0é, " + "a" * 41 + ", <b>x</b>", "vigente")
+        with _paquete({"nac22"}):
+            s = ce.comprobar("nac22, @jfmurciego, nac.22, aut0é, " + "a" * 41 + ", <b>x</b>", "vigente")
         filas = {f["territorio"]: (f["color"], f["causas"]) for f in s["territorios"]}
         self.assertEqual(filas.pop("nac22"), ("ámbar", ["PAQUETE_FUENTES_OTRA_REFERENCIA"]))  # T-600: paquete de 2023 (D-236)
         self.assertEqual(sorted(filas), sorted(["??jfmurciego", "?nac?22", "?aut0?", "?" + "a" * 40, "??b?x??b?"]))

@@ -4,15 +4,15 @@
   "territory_id": "nac13",
   "territory_name": "Congreso Ciudad Real",
   "edition": "2025",
-  "run_id": 46878842127,
-  "source_commit": "b7bfb4c1f44b90538aa9c1692ef53c76bd2b29c9",
-  "decision": "PENDING",
-  "evaluation_status": "PENDING",
-  "stage": "SOURCE_PREPARED",
+  "run_id": 46998529785,
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "decision": "READY_FOR_FIRST_GENERATION",
+  "evaluation_status": "ENABLED",
+  "stage": "M03U",
   "source": {
-    "run_id": 46878842127,
-    "artifact_name": "ddd-source-package-nac13-2025-46878842127",
-    "artifact_sha256": "39d7140d817a1ecf82c0f72280a4cc93dded7ce6934c42bc540248238620cb86",
+    "run_id": 46998529785,
+    "artifact_name": "ddd-source-package-nac13-2025-46998529785",
+    "artifact_sha256": "4e884471f52b633dfbc45409ab15afc18f21e4e73e36a467d7ee6af06f119ce3",
     "package_sha256": "f8bd35022de06659f8eab29d817b7e4d3f02017bfc006dcc525ef7b558c3d4bd",
     "compatibility_identity_sha256": "430bac8d4ba58038a1f7aaeb8a1f3163d1162c8ecb6e45a881b33a8fa7b0e4ac",
     "territorial_identity_sha256": "3e745d0ebb3c86537bf8779f657aa052322ebd9df5d79e6916122125716d18b6",
@@ -20,9 +20,102 @@
     "section_year": 2025
   },
   "effective_gate": {
-    "allowed": false,
-    "status": "PENDING",
-    "capability": "CAP_PRE_M04_EVIDENCE",
-    "reason": "Fuente territorial acreditada; habilitación de generación todavía no evaluada."
+    "allowed": true,
+    "route": "validated_pre_m04_topology"
+  },
+  "campaign_state_base": "aa3330043eac472c2f639fefe465c80955e2555c",
+  "artifact_name": "ddd-state-46998529785-M03U",
+  "artifact_sha256": "23a34ecec2d0cc50b9dd1ff6c5ac032400ce0c2efad6c80cdce9394f076f3f8f",
+  "implementation": {
+    "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
+    "m02_git_blob_sha1": "bed5df93e4e423198810676344c23b2171c94f19",
+    "m03_git_blob_sha1": "7bb009eae5e7eae90b489ce4f6dbc4203e7c26f5",
+    "partition_builder_git_blob_sha1": "7375713c412c633b7489b691c93b8a3c09885ecb",
+    "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f"
+  },
+  "adjacency": {
+    "buffer_m": 0.0,
+    "max_precision_overlap_area_m2": 1.0,
+    "min_shared_border_m": 1.0,
+    "predicate": "contact",
+    "simplify_m": 0.0,
+    "topology_bridges": [
+      {
+        "admin_scope": "province:13",
+        "edge_type": "administrative_exclave",
+        "u": "1301701001",
+        "v": "1304901001"
+      }
+    ],
+    "working_crs": "EPSG:3035"
+  },
+  "graph": {
+    "artifact_name": "ddd-state-46998529785-M03",
+    "artifact_sha256": "4db15cb8502821500c36abeea500d0981400c8629e7aed759e97beb63e11a14e",
+    "edges": 1168,
+    "global_components": 1,
+    "isolated": 0,
+    "module_version": "7.6.0",
+    "municipality_admitted_disconnected": 0,
+    "municipality_disconnected": 0,
+    "municipality_unresolved": 0,
+    "nodes": 418,
+    "population": 494848,
+    "province_disconnected": 0,
+    "topology_accreditation": {
+      "administrative_components": {
+        "accepted": [],
+        "rejected": []
+      },
+      "valid": true
+    }
+  },
+  "partitioning": {
+    "contract_output_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m01_secciones_poblacion.geojson.zip",
+    "job_artifact_name": "ddd-internal-units-46998529785",
+    "job_artifact_sha256": "7a7b51f2459bddc18e76f32c73fa5bc4cf79e364c1c63882c674831c175365b1",
+    "resolved_output_geojson": "territorios/nac13/.cache/ddd/preparacion/nac13_2025/nac13_2025_m01_secciones_poblacion.geojson.zip",
+    "status": "NOOP",
+    "strategy": null
+  },
+  "contract_binding": {
+    "contract_level": "production_m01_m06",
+    "edition": 2025,
+    "expected_districts": 4,
+    "k_districts": 4,
+    "m01_output_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m01_secciones_poblacion.geojson.zip",
+    "m03_output_graph_json": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m03_grafo.json",
+    "m04_input_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m01_secciones_poblacion.geojson.zip",
+    "m04_input_graph_json": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m03_grafo.json",
+    "m04_municipality_field": "CUMUN",
+    "m04_output_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m04_semillas.geojson.zip",
+    "m05_input_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m04_semillas.geojson.zip",
+    "m05_input_graph_json": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m03_grafo.json",
+    "m05_municipality_field": "CUMUN",
+    "m05_output_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m05_distritos_optimizados.geojson.zip",
+    "m06_input_geojson": "territorios/nac13/.cache/ddd/preparacion/{run_name}/nac13_2025_m05_distritos_optimizados.geojson.zip",
+    "m06_municipality_field": "CUMUN",
+    "municipality_atomicity_limit_ratio": 1.15,
+    "oversized_municipality_rule": "split_only_above_hard_cap",
+    "population_cap_ratio": 1.15,
+    "population_floor_ratio": 0.85,
+    "population_year": 2025,
+    "require_graph_contiguity": true,
+    "require_municipality_discipline": true,
+    "section_year": 2025,
+    "source_baseline": {
+      "compatibility_identity_sha256": "430bac8d4ba58038a1f7aaeb8a1f3163d1162c8ecb6e45a881b33a8fa7b0e4ac",
+      "compatibility_report_sha256": "5300938d9b6c56bde663cbde7b9b1a9af278b678b5a6a8925682a60490d9b6fb",
+      "edition": "2025",
+      "package_sha256": "f8bd35022de06659f8eab29d817b7e4d3f02017bfc006dcc525ef7b558c3d4bd",
+      "population_total": 494848,
+      "population_year": 2025,
+      "schema": "ddd.source-baseline/1.0",
+      "section_year": 2025,
+      "target_section_count": 418
+    },
+    "target_tolerance_ratio": 0.15,
+    "topology_accreditation": null,
+    "validation_municipality_field": "CUMUN"
   }
 }
