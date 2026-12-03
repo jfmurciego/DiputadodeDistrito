@@ -2,11 +2,15 @@
 """Decide si una PR se fusiona automáticamente (T-54b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Fusión solo con `pruebas` en success sobre el HEAD exacto
-FECHA: 2026-11-07
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Fusión solo con `pruebas` en success sobre el HEAD exacto y sin rutas protegidas
+FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS: 1.1.0 (T-54c): con --suite solo cuenta el check-run `pruebas` de la check suite del run de «Pruebas de la
+CAMBIOS: 1.2.0 (T-677, T-550): con --ficheros (GET pulls/<n>/files), NO si la PR toca una ruta protegida (RUTAS_PROTEGIDAS:
+  workflows, ganchos y ajustes de agentes, esta herramienta, controles obligatorios) o si la lista no cuadra con
+  `changed_files`. Esas PR las fusiona el propietario.
+MOTIVO 1.2.0: la fusión automática no debe aplicarse a los cambios que gobiernan la propia fusión y la CI.
+CAMBIOS 1.1.0 (T-54c): con --suite solo cuenta el check-run `pruebas` de la check suite del run de «Pruebas de la
   Plataforma» que disparó la fusión (workflow_run.check_suite_id); un job `pruebas` de otro workflow no vale.
   Caso #458: lo fusionó la 1.0.0 del workflow, ejecutada por un `pull_request` con la referencia de merge anterior a #457;
   a la hora de la fusión (18:14:04) no existía `pruebas` para b833188c, y el que llegó (18:14:09) acabó en failure.
@@ -16,9 +20,9 @@ QUÉ HACE: con el JSON de la PR (GET pulls/<n>) y el de los check-runs `pruebas`
   ?check_name=pruebas), devuelve FUSIONAR solo si la PR está abierta, no es borrador, va a main, sale del propio
   repositorio, no lleva `no-automerge`, su HEAD es el SHA evaluado y el último check-run `pruebas` de ese SHA está
   completed/success. Pendiente → ESPERAR; failure o cualquier otra cosa → NO. Nunca mira mergeable_state.
-ANTERIOR: legacy/herramientas/decidir_auto_merge_v1.0.0_20261107.py
+ANTERIOR: legacy/herramientas/decidir_auto_merge_v1.1.0_20261107.py
 
-Uso: python herramientas/decidir_auto_merge.py --pr pr.json --checks checks.json --sha SHA --repo owner/repo
+Uso: python herramientas/decidir_auto_merge.py --pr pr.json --checks checks.json --sha SHA --repo owner/repo [--ficheros f.json]
 Salida: una línea JSON {"decision": "FUSIONAR|ESPERAR|NO", "motivo": "..."}; código 0 siempre.
 """
 from __future__ import annotations
@@ -30,9 +34,23 @@ from pathlib import Path
 
 CHECK = "pruebas"
 ETIQUETA = "no-automerge"
+# Prefijos (o rutas exactas) que nunca se fusionan solos: los cambia el propietario.
+RUTAS_PROTEGIDAS = (".github/", ".claude/hooks/", ".claude/settings", ".claude/agents/", "CODEOWNERS",
+                    "herramientas/decidir_auto_merge.py", "configuracion/controles_obligatorios.yaml",
+                    "tests/test_controles_obligatorios.py")
 
 
-def decidir(pr: dict, checks: dict, sha: str, repo: str, suite: int | None = None) -> dict:
+def protegidas(ficheros: list) -> list:
+    rutas = set()
+    for f in ficheros:
+        for clave in ("filename", "previous_filename"):
+            if f.get(clave):
+                rutas.add(f[clave])
+    return sorted(r for r in rutas if r.startswith(RUTAS_PROTEGIDAS))
+
+
+def decidir(pr: dict, checks: dict, sha: str, repo: str, suite: int | None = None,
+            ficheros: list | None = None) -> dict:
     def r(decision, motivo):
         return {"decision": decision, "motivo": motivo}
 
@@ -48,6 +66,12 @@ def decidir(pr: dict, checks: dict, sha: str, repo: str, suite: int | None = Non
         return r("NO", f"etiqueta {ETIQUETA}")
     if (pr.get("head") or {}).get("sha") != sha:
         return r("NO", "el HEAD de la PR ya no es el SHA evaluado")
+    if ficheros is not None:
+        if pr.get("changed_files") is not None and len(ficheros) != pr["changed_files"]:
+            return r("NO", f"lista de ficheros incompleta ({len(ficheros)} de {pr['changed_files']})")
+        tocadas = protegidas(ficheros)
+        if tocadas:
+            return r("NO", "toca rutas protegidas (la fusiona el propietario): " + ", ".join(tocadas[:5]))
     runs = [c for c in (checks.get("check_runs") or [])
             if c.get("name") == CHECK and c.get("head_sha") == sha
             and (suite is None or (c.get("check_suite") or {}).get("id") == suite)]
@@ -68,9 +92,11 @@ def main(argv=None) -> int:
     ap.add_argument("--sha", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--suite", type=int, help="check_suite_id del run de «Pruebas de la Plataforma» que dispara")
+    ap.add_argument("--ficheros", type=Path, help="JSON de GET pulls/<n>/files (lista completa)")
     a = ap.parse_args(argv)
+    ficheros = json.loads(a.ficheros.read_text(encoding="utf-8")) if a.ficheros else None
     res = decidir(json.loads(a.pr.read_text(encoding="utf-8")), json.loads(a.checks.read_text(encoding="utf-8")),
-                  a.sha, a.repo, a.suite)
+                  a.sha, a.repo, a.suite, ficheros)
     print(json.dumps(res, ensure_ascii=False))
     return 0
 
