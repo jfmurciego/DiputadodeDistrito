@@ -2,7 +2,7 @@
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.1_20261203.py
-CAMBIOS 1.0.2: T-708: un run más nuevo con mapa y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
+CAMBIOS 1.0.2: T-708: un run más nuevo con mapa (cualquier status) y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t372_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el
 test FALLA (no se salta). Controles negativos: un permiso, entorno, concurrencia, paso o comando cambiados se detectan.
@@ -374,9 +374,17 @@ class Resolutor(unittest.TestCase):
                 self.m.territorios(root, "aut01")
 
     def test_t708_caso_real_simulacion_47072121129(self):
-        # Registros reales versionados: nac01 tiene la 00 de solo mapa 46998529785 (más nueva) y su última 04 en verde es anterior (437xxxxxxxx).
+        # Fixture congelado (procedencia en PROCEDENCIA.md): nac01 con la 00 de solo mapa 46998529785 más nueva que su última 04 (43756171657).
         with self.assertRaisesRegex(ValueError, "P40_PUERTA_04_PENDIENTE: nac01: la 00 46998529785"):
-            self.m.territorios(ROOT, "nac01")
+            self.m.territorios(ROOT / "tests/fixtures/t708_p40_puerta04", "nac01")
+
+    def test_t708_00_fallida_con_mapa_nuevo_sin_puerta_04_tambien_para(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registro_00(root, "aut01", "100")
+            registro_00(root, "aut01", "300", ok04=False, ok=False)  # FAILED, pero con M06 validado
+            with self.assertRaisesRegex(ValueError, "P40_PUERTA_04_PENDIENTE: aut01: la 00 300"):
+                self.m.territorios(root, "aut01")
 
     def test_varios_territorios_todo_o_nada_y_sin_repetidos(self):
         with tempfile.TemporaryDirectory() as tmp:

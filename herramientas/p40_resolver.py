@@ -11,9 +11,9 @@ CAMBIOS 1.1.0 (T-379 3c-ii, opción A del Planificador del 20-11): cada territor
   (`resolver(root, run, territorio)`); en una campaña de P00 todos los territorios comparten run y su M08 lleva el espacio
   `campaign-<run>-<intento>--<hueco>--<territorio>`: el lote da entonces el par `<run>:<espacio>` (uno por territorio). Una 00 sin
   espacio da el run a secas, como en la 1.0.0.
-CAMBIOS 1.2.0 (T-708): si un run MÁS NUEVO que el elegido es una 00 SUCCESS con mapa (M06 validado) pero sin puerta 04, el resolutor PARA con
+CAMBIOS 1.2.0 (T-708): si un run MÁS NUEVO que el elegido es una 00 con mapa (M06 validado, cualquiera que sea su status) pero sin puerta 04, el resolutor PARA con
   `P40_PUERTA_04_PENDIENTE` y nombra el run, en vez de caer en uno más viejo y publicar mapas antiguos en silencio (simulación 47072121129).
-  Los runs más nuevos que fallaron (status distinto de SUCCESS) o sin M06 siguen saltándose como descartadas.
+  Los runs más nuevos sin M06 validado siguen saltándose como descartadas.
 MOTIVO 1.2.0: T-708, aprobado por el propietario.
 ANTERIOR (1.1.0): legacy/herramientas/p40_resolver_v1.1.0_20261203.py
 ANTERIOR (1.0.0): legacy/herramientas/p40_resolver_v1.0.0_20261121.py
@@ -59,13 +59,13 @@ def _candidatos(root: Path, territorio: str) -> list[str]:
 
 
 def _mapa_sin_puerta_04(root: Path, run: str, territorio: str) -> bool:
-    """00 SUCCESS con M06 validado y sin puerta 04 validada: un producto más nuevo que aún no se puede publicar."""
+    """00 (SUCCESS o no) con M06 validado y sin puerta 04 validada: un producto más nuevo que aún no se puede publicar."""
     from resolver_cadena_publicacion import _fase, _validada
     try:
         rec = json.loads((root / "territorios" / territorio / "evidencia" / "ejecuciones_completas" / f"{run}.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return False
-    return rec.get("status") == "SUCCESS" and _validada(_fase(rec, "02")) and not _validada(_fase(rec, "04"))
+    return _validada(_fase(rec, "02")) and not _validada(_fase(rec, "04"))  # sea cual sea el status: si hay mapa nuevo, no se cae al viejo
 
 
 def ultima_valida(root: Path, territorio: str) -> dict:
