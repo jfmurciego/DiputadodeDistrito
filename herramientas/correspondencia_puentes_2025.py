@@ -3,11 +3,11 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
-CAMBIOS: 1.0.0: fichero nuevo.
+CAMBIOS: 1.0.0: fichero nuevo (todos los contratos `_2025`: nac*, aut* y congreso350_*).
 MOTIVO: la 00 47056274691 (nac25) cayó en P22 con CODIGO_SECCION_CAMBIADO: el contrato conservaba un puente con una
   sección anterior a la edición 2025. Los códigos nuevos no se eligen a mano: salen de esta correspondencia.
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ HACE: para cada `topology_bridges` de los contratos `territorios/nac*/config/nac*_2025.yaml` (52 provincias):
+QUÉ HACE: para cada `topology_bridges` de los contratos `territorios/*/config/*_2025.yaml` (nac*, aut* y congreso350_*):
   1. Inventario de la edición: las 52 piezas del espejo del INE (`orchestracion/espejo_ine_ogc_secciones.json`,
      release fuente-ine-ogc-secciones-2025); cada pieza se comprueba contra su sha256 antes de leerla.
   2. Un extremo cuyo código está en la edición «casa». Si no está, se busca en la tabla de equivalencia del INE
@@ -18,7 +18,10 @@ QUÉ HACE: para cada `topology_bridges` de los contratos `territorios/nac*/confi
   3. Si tras corregir los dos extremos coinciden, el puente deja de tener sentido (las dos partes ya son una sola
      sección): se retira. Con `--contacto` se comprueba con la geometría del espejo (EPSG:3035, frontera >= 1 m, como
      M02) que las secciones del municipio forman una sola componente.
-  4. Clase según el inventario de T-667 (docs/ESTUDIOS/T667_INVENTARIO_PARCHES/INVENTARIO.md): hecho geográfico real o
+  4. Si el contrato declara además una acreditación administrativa (`topology_accreditation.administrative_components`,
+     ligada al paquete fuente de su edición) con un código ausente de la edición, el puente que la usa NO es
+     equivalente a retirarlo: queda «sin correspondencia» y el contrato se aparta con su motivo; no se reescribe.
+  5. Clase según el inventario de T-667 (docs/ESTUDIOS/T667_INVENTARIO_PARCHES/INVENTARIO.md): hecho geográfico real o
      parche que absorberá T-666c.
 LÍMITE: la tabla de equivalencia relaciona el seccionado 2023 con el de 2026; que la sección destino conserve su forma
   en 2025 no lo prueba esta herramienta, solo que existe en la edición 2025 y en el mismo municipio (y, con
@@ -145,15 +148,58 @@ def clase_de(tipo: str | None) -> dict:
 
 
 def contratos_2025(root: Path) -> list[Path]:
-    return [p for t in territorio_ids.ids_nuevos("NAC")
-            if (p := root / "territorios" / territorio_ids.carpeta_de(root, t) / "config" / f"{t}_2025.yaml").exists()]
+    """Todos los contratos de la edición 2025 (nac*, aut* y congreso350_*), en orden estable."""
+    return sorted((root / "territorios").glob("*/config/*_2025.yaml"), key=lambda p: (p.name.startswith("congreso350"),
+                  p.name.startswith("nac"), p.name))
+
+
+def _buscar(nodo, clave: str):
+    """Valores de `clave` en cualquier nivel del contrato."""
+    if isinstance(nodo, dict):
+        for k, v in nodo.items():
+            if k == clave:
+                yield v
+            yield from _buscar(v, clave)
+    elif isinstance(nodo, list):
+        for v in nodo:
+            yield from _buscar(v, clave)
+
+
+def codigos_acreditados(cfg: dict) -> set[str]:
+    """Códigos de sección de las acreditaciones administrativas del contrato."""
+    out: set[str] = set()
+    for grupos in _buscar(cfg, "administrative_components"):
+        for g in grupos or []:
+            for comp in g.get("components") or []:
+                out |= {str(c) for c in comp}
+    return out
 
 
 def evaluar_contrato(ruta: Path, secciones: dict[str, str], tabla: dict[str, list[dict]], umbral: float) -> list[dict]:
     cfg = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
     puentes = ((cfg.get("modulos") or {}).get("modulo_02_construir_adyacencias") or {}).get("topology_bridges") or []
-    return [{"territorio": ruta.name.split("_")[0], "nombre": (cfg.get("meta") or {}).get("territory"),
-             **evaluar_puente(p, secciones, tabla, umbral), **clase_de(p.get("edge_type"))} for p in puentes]
+    ausentes = {c for c in codigos_acreditados(cfg) if c not in secciones}
+    filas = []
+    for p in puentes:
+        f = evaluar_puente(p, secciones, tabla, umbral)
+        if f["estado"] == "corregido" and ausentes & {f["u"], f["v"]}:
+            f.update(estado="sin_correspondencia", accion="apartar el contrato",
+                     motivo="su acreditación administrativa (topology_accreditation, ligada al paquete fuente de la edición "
+                            f"anterior) declara {sorted(ausentes & {f['u'], f['v']})}: retirar o trasladar solo el puente no es "
+                            "equivalente y la acreditación no se reescribe a mano")
+        filas.append({"territorio": ruta.name.rsplit("_2025", 1)[0], "nombre": (cfg.get("meta") or {}).get("territory"),
+                      "contrato": ruta.name, **f, **clase_de(p.get("edge_type"))})
+    for codigo in sorted(ausentes):  # acreditaciones administrativas con un código que la edición ya no tiene
+        r = resolver_extremo(codigo, secciones, tabla, umbral)
+        filas.append({"territorio": ruta.name.rsplit("_2025", 1)[0], "nombre": (cfg.get("meta") or {}).get("territory"),
+                      "contrato": ruta.name, "u": codigo, "v": codigo, "u_2025": r["codigo"], "v_2025": r["codigo"],
+                      "u_estado": r["estado"], "v_estado": r["estado"], "estado": "sin_correspondencia",
+                      "accion": "apartar el contrato", "tipo": "administrative_components (acreditación)",
+                      "admin_scope": f"municipality:{codigo[:5]}",
+                      "motivo": f"la acreditación administrativa (topology_accreditation) va ligada al paquete fuente de la edición "
+                                f"anterior y declara {codigo}, ausente de 2025 (método: {r['estado']}); no se reescribe a mano",
+                      **clase_de("administrative_component")})
+    return filas
 
 
 def contacto_conexo(espejo_dir: Path, cumun: str) -> dict:
@@ -179,12 +225,53 @@ def contacto_conexo(espejo_dir: Path, cumun: str) -> dict:
             "frontera_min_m": 1.0, "crs": "EPSG:3035"}
 
 
+def evidencia_parte(root: Path, codigo: str) -> dict | None:
+    """Área y centroide registrados en un contrato para una sección de la edición anterior (section_correspondence)."""
+    for ruta in sorted((root / "territorios").glob("*/config/*_2025.yaml")):
+        txt = ruta.read_text(encoding="utf-8")
+        if "section_correspondence" not in txt or codigo not in txt:
+            continue
+        for sc in _buscar(yaml.safe_load(txt), "section_correspondence"):
+            if str(sc.get("section")) == codigo and "matched_part_area_km2_epsg3035" in sc:
+                c = sc["matched_part_centroid_wgs84"]
+                return {"area_km2": float(sc["matched_part_area_km2_epsg3035"]), "lon": float(c["longitude"]),
+                        "lat": float(c["latitude"]), "contrato": ruta.relative_to(root).as_posix()}
+    return None
+
+
+def parte_coincide(espejo_dir: Path, destino: str, ev: dict, tol_rel: float = 1e-6, tol_grados: float = 1e-5) -> dict:
+    """¿Alguna parte de la sección destino del espejo tiene el área y el centroide registrados de la sección antigua?"""
+    from pyproj import Transformer
+    from shapely.geometry import shape
+    from shapely.ops import transform
+    t = Transformer.from_crs(4326, 3035, always_xy=True).transform
+    for ruta in sorted(espejo_dir.glob(f"secciones_2025_{destino[:2]}.geojson")):
+        for ft in json.loads(ruta.read_text(encoding="utf-8"))["features"]:
+            if str(ft["properties"]["CUSEC"]) == destino and ft["properties"].get("TIPO") == "SECCIONADO":
+                for parte in shape(ft["geometry"]).geoms:
+                    area = transform(t, parte).area / 1e6
+                    c = parte.centroid
+                    if (abs(area - ev["area_km2"]) <= tol_rel * ev["area_km2"] and abs(c.x - ev["lon"]) <= tol_grados
+                            and abs(c.y - ev["lat"]) <= tol_grados):
+                        return {"coincide": True, "area_km2_espejo": round(area, 6), "area_km2_registrada": ev["area_km2"],
+                                "centroide_espejo": [round(c.x, 6), round(c.y, 6)], "fuente": ev["contrato"]}
+    return {"coincide": False, "fuente": ev["contrato"]}
+
+
+def contratos_previos(root: Path) -> list[Path]:
+    """Copias de legacy/ de los contratos que T-703 corrigió: su estado antes del cambio, para que la tabla lo conserve."""
+    return sorted((root / "legacy/territorios").glob("*/config/*_2025_v*_20261203.yaml"))
+
+
 def informe_md(filas: list[dict], fuentes: dict, n_contratos: int) -> str:
-    n = len(filas)
-    cuenta = {e: sum(f["estado"] == e for f in filas) for e in ("casa", "corregido", "sin_correspondencia")}
+    acred = [f for f in filas if f["tipo"].startswith("administrative_components")]
+    filas_p = [f for f in filas if f not in acred]
+    n = len(filas_p)
+    cuenta = {e: sum(f["estado"] == e for f in filas_p) for e in ("casa", "corregido", "sin_correspondencia")}
     out = ["# T-703 · Puentes de los contratos nac*_2025 frente al seccionado 2025", "",
-           f"{n_contratos} contratos; {len({f['territorio'] for f in filas})} declaran puentes ({n} en total): {cuenta['casa']} casan, "
-           f"{cuenta['corregido']} corregidos, {cuenta['sin_correspondencia']} sin correspondencia.", "",
+           f"{n_contratos} contratos _2025 (nac, aut y congreso350); {len({f['territorio'] for f in filas_p})} declaran puentes ({n} en total): {cuenta['casa']} casan, "
+           f"{cuenta['corregido']} corregidos, {cuenta['sin_correspondencia']} sin correspondencia; además {len(acred)} acreditación "
+           "administrativa con código ausente (contrato apartado).", "",
            "Fuentes (cada una con su sha256):", "",
            f"- Espejo INE OGC, edición {fuentes['espejo']['edicion']}, release `{fuentes['espejo']['release']}`; "
            f"manifiesto `orchestracion/espejo_ine_ogc_secciones.json` sha256 `{fuentes['espejo']['manifiesto_sha256']}` "
@@ -195,7 +282,7 @@ def informe_md(filas: list[dict], fuentes: dict, n_contratos: int) -> str:
            "|---|---|---|---|---|---|---|---|"]
     for f in filas:
         ext = f"{f['u_2025']} – {f['v_2025']}" if f["estado"] != "sin_correspondencia" else f"sin correspondencia ({f['motivo']})"
-        out.append(f"| {f['territorio']} {f['nombre'] or ''} | {f['u']} – {f['v']} | {f['tipo']} | {f['estado']} | {ext} | "
+        out.append(f"| {f['territorio']} {f['nombre'] or ''}{' (contrato antes de T-703)' if f.get('previo') else ''} | {f['u']} – {f['v']} | {f['tipo']} | {f['estado']} | {ext} | "
                    f"{f['accion']}{' (' + f['motivo'] + ')' if f['accion'] == 'retirar' else ''} | "
                    f"{f['t667']} · {f['clase_t667']} | {f['naturaleza']} |")
     return "\n".join(out) + "\n"
@@ -215,22 +302,33 @@ def main(argv: list[str] | None = None) -> int:
     contratos = contratos_2025(a.root_dir)
     for c in contratos:
         filas += evaluar_contrato(c, secciones, tabla, umbral)
+    for c in contratos_previos(a.root_dir):
+        filas += [{**f, "previo": True} for f in evaluar_contrato(c, secciones, tabla, umbral)]
     if a.contacto:
         for f in filas:
             if f["accion"] == "retirar":
                 f["contacto"] = contacto_conexo(a.espejo_dir, f["u_2025"][:5])
+        for f in filas:
+            if f["estado"] in ("corregido", "sin_correspondencia") and f["accion"] != "ninguna":
+                for antiguo, destino in ((f["u"], f["u_2025"]), (f["v"], f["v_2025"])):
+                    if antiguo not in secciones and (ev := evidencia_parte(a.root_dir, antiguo)):
+                        f["solape_geometrico"] = {"seccion_antigua": antiguo, "destino": destino,
+                                                  **parte_coincide(a.espejo_dir, destino, ev)}
     man = json.loads(MANIFIESTO_ESPEJO.read_text(encoding="utf-8"))
     fuentes = {"espejo": {"edicion": man["edicion"], "release": man["release_tag"], "n_piezas": len(piezas),
                           "n_secciones": len(secciones), "manifiesto_sha256": sha256_fichero(MANIFIESTO_ESPEJO)},
                "tabla": {"csv": TABLA_CSV.relative_to(ROOT).as_posix(), "sha256": meta["csv"]["sha256"], "umbral": umbral}}
-    resumen = {e: sum(f["estado"] == e for f in filas) for e in ("casa", "corregido", "sin_correspondencia")}
+    acred = [f for f in filas if f["tipo"].startswith("administrative_components")]
+    puentes = [f for f in filas if f not in acred]
+    resumen = {e: sum(f["estado"] == e for f in puentes) for e in ("casa", "corregido", "sin_correspondencia")}
+    resumen["acreditaciones_sin_correspondencia"] = len(acred)
     a.salida.mkdir(parents=True, exist_ok=True)
     (a.salida / "TABLA.json").write_text(json.dumps(
-        {"schema": "ddd.puentes-2025/1.0", "fuentes": fuentes, "resumen": {"contratos": len(contratos), "puentes": len(filas), **resumen}, "puentes": filas},
+        {"schema": "ddd.puentes-2025/1.0", "fuentes": fuentes, "resumen": {"contratos": len(contratos), "puentes": len(puentes), **resumen}, "puentes": filas},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (a.salida / "TABLA.md").write_text(informe_md(filas, fuentes, len(contratos)), encoding="utf-8")
-    print(json.dumps({"puentes": len(filas), **resumen}, ensure_ascii=False))
-    return 0 if not resumen["sin_correspondencia"] else 1
+    print(json.dumps({"puentes": len(puentes), **resumen}, ensure_ascii=False))
+    return 0 if not (resumen["sin_correspondencia"] or acred) else 1
 
 
 if __name__ == "__main__":

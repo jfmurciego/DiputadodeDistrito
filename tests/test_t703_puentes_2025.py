@@ -80,28 +80,40 @@ class RechazaCodigoAusenteDeLaEdicion(unittest.TestCase):
 
 
 class ContratosRepositorio(unittest.TestCase):
-    """La tabla versionada (generada con el espejo verificado por sha256) cubre exactamente los puentes de los contratos."""
+    """La tabla versionada (generada con el espejo verificado por sha256) cubre los puentes de todos los contratos _2025."""
 
     @classmethod
     def setUpClass(cls):
         cls.tabla = json.loads(TABLA.read_text(encoding="utf-8"))
+        cls.puentes = [f for f in cls.tabla["puentes"] if not f["tipo"].startswith("administrative_components")]
 
     def test_tabla_y_contratos_declaran_los_mismos_puentes(self):
         en_contratos = set()
         for ruta in cp.contratos_2025(ROOT):
             cfg = yaml.safe_load(ruta.read_text(encoding="utf-8"))
             for p in cfg["modulos"]["modulo_02_construir_adyacencias"].get("topology_bridges") or []:
-                en_contratos.add((ruta.name.split("_")[0], str(p["u"]), str(p["v"])))
-        en_tabla = {(f["territorio"], f["u_2025"], f["v_2025"]) for f in self.tabla["puentes"]
-                    if f["accion"] != "retirar"}
+                en_contratos.add((ruta.name.rsplit("_2025", 1)[0], str(p["u"]), str(p["v"])))
+        en_tabla = {(f["territorio"], f["u"], f["v"]) for f in self.puentes if f["accion"] != "retirar"}
         self.assertEqual(en_contratos, en_tabla)
 
-    def test_ningun_puente_sin_correspondencia_ni_pendiente(self):
-        self.assertEqual(self.tabla["resumen"]["sin_correspondencia"], 0)
-        self.assertEqual(self.tabla["resumen"]["contratos"], 52)
-        for f in self.tabla["puentes"]:
-            self.assertIn(f["estado"], ("casa", "corregido"))
-            self.assertNotEqual(f["clase_t667"] + f["naturaleza"], "?sin clasificar", f)
+    def test_los_puentes_retirados_ya_no_estan_y_su_copia_anterior_si(self):
+        retirados = {(f["territorio"], f["u"], f["v"]) for f in self.puentes if f["accion"] == "retirar"}
+        self.assertEqual({t for t, _, _ in retirados}, {"nac25", "congreso350_lerida"})
+        for terr, u, v in retirados:
+            actual = yaml.safe_load(next((ROOT / "territorios" / terr / "config").glob(f"{terr}_2025.yaml")).read_text(encoding="utf-8"))
+            self.assertEqual(actual["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
+            previo = (ROOT / "legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml").read_text(encoding="utf-8")
+            self.assertIn(f"u: '{u}'", previo)
+            self.assertIn(f"v: '{v}'", previo)
+
+    def test_ningun_puente_sin_correspondencia_y_las_acreditaciones_apartadas_son_las_declaradas(self):
+        self.assertEqual(self.tabla["resumen"]["contratos"], 120)
+        for f in self.puentes:
+            self.assertIn(f["estado"], ("casa", "corregido"), f)
+            self.assertNotEqual(f["naturaleza"], "sin clasificar", f)
+        apartadas = {(f["territorio"], f["u"]) for f in self.tabla["puentes"] if f["tipo"].startswith("administrative_components")}
+        self.assertEqual(apartadas, {("aut09", "2523403001")})
+        self.assertIn("2523403001", (ROOT / "territorios/aut09/config/aut09_2025.yaml").read_text(encoding="utf-8"))
 
     def test_las_fuentes_de_la_tabla_son_las_versionadas(self):
         f = self.tabla["fuentes"]
@@ -109,10 +121,12 @@ class ContratosRepositorio(unittest.TestCase):
         self.assertEqual(f["espejo"]["manifiesto_sha256"], hashlib.sha256(man.read_bytes()).hexdigest())
         self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / f["tabla"]["csv"]).read_bytes()).hexdigest())
 
-    def test_tremp_retirado_con_contacto_comprobado(self):
-        tremp = [f for f in self.tabla["puentes"] if f["territorio"] == "nac25"]
-        self.assertEqual(len(tremp), 1)
-        self.assertEqual((tremp[0]["accion"], tremp[0]["contacto"]["conexo"]), ("retirar", True))
+    def test_tremp_retirado_con_contacto_y_solape_geometrico_comprobados(self):
+        tremp = [f for f in self.puentes if f["accion"] == "retirar"]
+        self.assertEqual(len(tremp), 2)
+        for f in tremp:
+            self.assertTrue(f["contacto"]["conexo"])
+            self.assertTrue(f["solape_geometrico"]["coincide"])
 
 
 if __name__ == "__main__":
