@@ -4,8 +4,8 @@
 
 **Cambio.**
 - `tests/test_t683_espejo_ogc.py` 1.1.3: `test_resumen_por_edicion` solo exige 71 territorios, suma de cuentas 71 y toda edición usada declarada en el índice; el recuento por edición se prueba sobre un catálogo sintético (todo en 2024). La comparación de la tabla se sustituye por `test_la_tabla_es_una_foto_y_su_generador_es_determinista` (la tabla declara ser foto; el generador, sobre catálogo sintético, da el resultado literal esperado). `test_ningun_territorio_tiene_hueco` (71, sin hueco) y el resto no cambian.
-- `herramientas/espejo_ine_ogc.py` 1.3.1: `tabla_markdown(filas, fecha)` escribe «Foto del estado a <fecha>: ningún test la compara con el catálogo vivo»; `cobertura --escribir` pone la fecha de hoy. Tabla regenerada (`2023: 12, 2024: 3, 2025: 56`).
-- Copias en `legacy/` de ambos ficheros; peso y catálogo vivo de tests al día.
+- `herramientas/espejo_ine_ogc.py` NO se toca (el guion del Mac fija su sha256: T-711, AYUDANTE_CAMBIADO). La tabla .md se regenera con `cobertura --escribir` (`2023: 12, 2024: 3, 2025: 56`) y lleva a mano en la cabecera «Foto del estado a 2026-12-03».
+- Copia en `legacy/` del test; peso y catálogo vivo de tests al día.
 
 **Reproducción (revisión del Coordinador).** `test_reproduce_dafcd190_…` parte de un catálogo sintético con el reparto anterior (14/3/54), pasa nac28 y nac29 a 2025 (12/3/56): la cifra fija antigua falla y los invariantes pasan, sin leer el estado vivo. `test_control_negativo_…`: un territorio que cambia de edición hace fallar la cuenta esperada. Peso de `test_t683_espejo_ogc` sin cambio apreciable (la duración la dominan los guiones del Mac).
 
@@ -22,4 +22,4 @@
 
 **Pruebas.** Con origin/main (dafcd190) `Ediciones` falla (2 fallos, cifra `{2025: 56, 2023: 12, 2024: 3}`); con el cambio pasa (10 tests). Suites t683, t696, t706, t707 y t585 en local y guardián: ver PR. Sin skips nuevos.
 
-**Riesgos.** Ninguno de motor ni de huellas. Toca `herramientas/espejo_ine_ogc.py` (solo el texto de la tabla y la fecha).
+**Riesgos.** Ninguno de motor ni de huellas. No toca herramientas ni el guion del Mac.

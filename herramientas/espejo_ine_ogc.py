@@ -3,11 +3,11 @@
 """Espejo en un release del repositorio de las fuentes del INE que cortan la conexión: secciones OGC (una por provincia) y padrón 65034.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.1
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Espejo del INE por ediciones de seccionado y tabla de cobertura (T-683c)
 FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS: 1.3.1 (T-722): `tabla_markdown(filas, fecha)` deja la tabla como FOTO con fecha (ningún test la compara con el estado vivo); `cobertura --escribir` pone la fecha de hoy. 1.3.0 (T-683c): el índice (schema 1.3) declara además de la edición 2025 las `ediciones_adicionales` (una por release `fuente-ine-ogc-secciones-<edición>`, las 52 provincias, sin padrón); `añadir-edicion` crea la de una edición nueva (todo `sha256: null` = pendiente) y se niega a pisar una ya declarada; `indexar` y `traer` eligen la edición por el `edicion` del MANIFIESTO (o `--edicion`); `cobertura` genera desde `orchestracion/catalogo_procedencia.json` la tabla territorio → edición → provincias → presente en el índice (`--escribir` la deja en docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md, `--exigir-subido` falla mientras haya piezas sin huella) y `ediciones_de_guion` da las ediciones y provincias que deben llevar los guiones. Un hueco (territorio sin edición o provincia sin pieza) es un error.
+CAMBIOS: 1.3.0 (T-683c): el índice (schema 1.3) declara además de la edición 2025 las `ediciones_adicionales` (una por release `fuente-ine-ogc-secciones-<edición>`, las 52 provincias, sin padrón); `añadir-edicion` crea la de una edición nueva (todo `sha256: null` = pendiente) y se niega a pisar una ya declarada; `indexar` y `traer` eligen la edición por el `edicion` del MANIFIESTO (o `--edicion`); `cobertura` genera desde `orchestracion/catalogo_procedencia.json` la tabla territorio → edición → provincias → presente en el índice (`--escribir` la deja en docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md, `--exigir-subido` falla mientras haya piezas sin huella) y `ediciones_de_guion` da las ediciones y provincias que deben llevar los guiones. Un hueco (territorio sin edición o provincia sin pieza) es un error.
   1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE
   añade un `timeStamp` distinto a cada respuesta. `indexar` la escribe en el índice (`sha256_normalizado`) a partir de los assets del release, sin depender de la serialización de PowerShell. `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
   1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
@@ -17,7 +17,7 @@ CAMBIOS: 1.3.1 (T-722): `tabla_markdown(filas, fecha)` deja la tabla como FOTO c
   (`cpro: padron`, gzip -n de los bytes tal como los sirve el INE, `compresion: gzip`, `contenido_sha256` = sha256 de esos bytes). Se retiran `bajar` y `subir` de la 1.0.0 (solo existió en la PR #1237). 1.0.0: fichero nuevo.
 MOTIVO: el geoserver del INE y el padrón dinámico cortan la conexión desde los runners y la nube (nac22, run 46885089168); la adquisición lee primero este espejo con sha256
   (`orchestracion/espejo_ine_ogc_secciones.json`) y solo después el INE (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
-ANTERIOR: legacy/herramientas/espejo_ine_ogc_v1.3.0_20261203.py
+ANTERIOR: legacy/herramientas/espejo_ine_ogc_v1.2.0_20261203.py
 QUÉ HACE (el índice solo cambia por PR; el release lo rellena el guion del Mac):
   `traer --salida DIR [--repositorio R]`: baja a DIR todos los assets del release (`gh api`, sin GraphQL).
   `indexar --salida DIR [--indice F]`: comprueba cada fichero de DIR contra `MANIFIESTO.json` y copia sha256, bytes y contenido_sha256 al índice; una huella ya fijada y distinta falla.
@@ -164,14 +164,13 @@ def ediciones_de_guion(filas: list[dict]) -> dict[int, list[str]]:
     return {a: sorted(v) for a, v in sorted(res.items())}
 
 
-def tabla_markdown(filas: list[dict], fecha: str = "") -> str:
+def tabla_markdown(filas: list[dict]) -> str:
     resumen: dict[int, int] = {}
     for f in filas:
         resumen[f["edicion"]] = resumen.get(f["edicion"], 0) + 1
     l = ["<!-- Generada por `python herramientas/espejo_ine_ogc.py cobertura --escribir` desde orchestracion/catalogo_procedencia.json (section_year) y orchestracion/espejo_ine_ogc_secciones.json; no se edita a mano. -->",
          "# Espejo del INE: territorio → edición de seccionado (T-683c)", "",
          "Resumen (territorios canónicos por edición): " + ", ".join(f"{a}: {n}" for a, n in sorted(resumen.items())) + f"; total {len(filas)}.", "",
-         f"**Foto del estado a {fecha or 'la fecha de generación'}**: documento informativo; ningún test la compara con el catálogo vivo (cada cierre de lote puede cambiar la edición de un territorio). Para el estado actual: `python herramientas/espejo_ine_ogc.py cobertura`.", "",
          "«Declarada» = el índice declara la pieza de cada provincia del territorio en el release de esa edición. Si falta alguna, la fila dice HUECO y el test falla.", "",
          "| Territorio | Edición | Provincias | En el índice |", "|---|---|---|---|"]
     for f in filas:
@@ -307,7 +306,7 @@ def main(argv=None) -> int:
     elif a.cmd == "cobertura":
         filas = cobertura(indice=a.indice)
         if a.escribir:
-            TABLA.write_text(tabla_markdown(filas, __import__("datetime").date.today().isoformat()), encoding="utf-8")
+            TABLA.write_text(tabla_markdown(filas), encoding="utf-8")
         huecos = [f for f in filas if not f["declarada"]]
         sin_subir = [f for f in filas if not f["subida"]]
         print(f"{len(filas)} territorios; ediciones {sorted({f['edicion'] for f in filas})}; huecos {len(huecos)}; sin subir {len(sin_subir)}")

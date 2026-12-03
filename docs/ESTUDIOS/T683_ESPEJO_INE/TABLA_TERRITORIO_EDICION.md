@@ -1,9 +1,9 @@
 <!-- Generada por `python herramientas/espejo_ine_ogc.py cobertura --escribir` desde orchestracion/catalogo_procedencia.json (section_year) y orchestracion/espejo_ine_ogc_secciones.json; no se edita a mano. -->
 # Espejo del INE: territorio → edición de seccionado (T-683c)
 
-Resumen (territorios canónicos por edición): 2023: 12, 2024: 3, 2025: 56; total 71.
+**Foto del estado a 2026-12-03** (escrita a mano en la cabecera; la regenera `cobertura --escribir`, que no pone fecha). Documento informativo: ningún test la compara con el catálogo vivo, porque cada cierre de lote puede cambiar la edición de un territorio. Estado actual: `python herramientas/espejo_ine_ogc.py cobertura`.
 
-**Foto del estado a 2026-12-03**: documento informativo; ningún test la compara con el catálogo vivo (cada cierre de lote puede cambiar la edición de un territorio). Para el estado actual: `python herramientas/espejo_ine_ogc.py cobertura`.
+Resumen (territorios canónicos por edición): 2023: 12, 2024: 3, 2025: 56; total 71.
 
 «Declarada» = el índice declara la pieza de cada provincia del territorio en el release de esa edición. Si falta alguna, la fila dice HUECO y el test falla.
 
