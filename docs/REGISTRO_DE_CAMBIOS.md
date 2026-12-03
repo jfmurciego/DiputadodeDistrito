@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.855
+Versión: 1.0.856
 Fecha: 2026-12-03
-Alcance: T-653 — El diagnóstico automático de una 00 fallida ya no depende de un push sin permiso
+Alcance: T-685 — Entorno del motor fijado (numpy, shapely, GEOS)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t653-diagnostico-sin-push.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:857645d6e9379c694c3186625e2f78c416a2316c
+Cambios/motivo: entrada docs/registro/2026-12-02_t685-entorno-fijo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4730d588983e35a07524eb5a7b8795ae0607c3e8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:857645d6e9379c694c3186625e2f78c416a2316c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.856 · [2026-12-02 — T-685 — Entorno del motor fijado (numpy, shapely, GEOS)](registro/2026-12-02_t685-entorno-fijo.md)
 - 1.0.855 · [2026-12-02 — T-653 — El diagnóstico automático de una 00 fallida ya no depende de un push sin permiso](registro/2026-12-02_t653-diagnostico-sin-push.md)
 - 1.0.854 · [2026-12-02 — T-689 — La adquisición OGC del INE sigue la paginación y falla cerrada si recorta](registro/2026-12-02_t689-ogc-paginacion.md)
 - 1.0.853 · [2026-12-02 — T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)](registro/2026-12-02_t666b-deslinde-escalera.md)
