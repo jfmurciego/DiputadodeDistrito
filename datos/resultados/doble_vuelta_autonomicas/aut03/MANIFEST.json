@@ -4,14 +4,31 @@
   "202305": {
    "aproximado_en_distrito": true,
    "campos_sin_dato_a_cero": {},
+   "cera": {
+    "aceptado": false,
+    "condiciones": {
+     "exclusion_documentada": false,
+     "hasta_2_por_ciento": true,
+     "no_negativo": false,
+     "participacion_menor_que_mesas": false
+    },
+    "origen": "oficial",
+    "sobre_total_oficial": 0.013335,
+    "votos": 7034
+   },
    "cera_excluido": [],
-   "defecto_frente_total": 0.013335,
-   "fuera_de_distritos": 7034,
-   "motivo": "votos oficiales que la fuente no da por sección ni municipio (fuera de distritos)",
+   "defecto_frente_total": 0.0,
+   "fuera_de_distritos": {
+    "cera": 7034,
+    "sin_desglosar": 0
+   },
+   "motivo": "CERA no aceptado por D-274, falla: no_negativo, participacion_menor_que_mesas, exclusion_documentada",
    "nivel": "municipio",
    "ok": false,
    "perdida_frente_fuente": 0.0,
    "perdidos_por_causa": {},
+   "total_oficial": 527500,
+   "total_oficial_independiente": false,
    "votos_perdidos": 0
   }
  },
