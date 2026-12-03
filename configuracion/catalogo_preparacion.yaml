@@ -2252,6 +2252,7 @@ territories:
         source_commit: 3a9f94495f81128c9e976828186c38130eddae87
       evidence:
         territorial_product: territorios/nac42/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac42/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac43
   name: Congreso Tarragona
