@@ -2036,6 +2036,7 @@ territories:
         source_commit: 363e4b5e88616b517e19c9c55e3613df24333062
       evidence:
         territorial_product: territorios/nac36/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac36/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac37
   name: Congreso Salamanca
