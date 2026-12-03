@@ -29,6 +29,7 @@ APROBADOS = {
     "p90-automatico.yml": ("PAUT Automáticos", False),  # T-596 (D-239): P90, fusión y revisor en uno
     "p00-cadena.yml": ("P00 Campaña · paso interno (no se lanza)", False),  # T-591b (opción A): único paso interno
     "_reutilizable-puerta-validacion.yml": ("_Paso interno · puerta de validación", False),
+    "espejo-guiones-so.yml": ("_Pruebas · guiones del espejo (macOS y Windows)", False),  # T-683e (aprobado por el Planificador): solo pull_request, sin botón ni secretos
 }
 
 # Sin «_» pese a no tener botón: «P90 Automático» (diseño §B2); P20 y P30 pierden el botón (D-235) y su nombre
