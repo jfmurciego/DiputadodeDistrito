@@ -74,6 +74,7 @@ class Shell(unittest.TestCase):
         cls.a.write_bytes(ogc("2026-12-03T10:00:00.000Z"))
         cls.b.write_bytes(ogc("2026-12-03T10:00:07.123Z"))
         cls.shells = [s for s in ("sh", "zsh") if shutil.which(s)]
+        (cls.tmp / "nuevo").mkdir()
 
     @classmethod
     def tearDownClass(cls):
@@ -107,6 +108,18 @@ class Shell(unittest.TestCase):
             with self.subTest(shell=sh):
                 r = self.ejecutar(MAC_683, ["solo_cambia_timestamp"], "solo_cambia_timestamp '%s' '%s'; echo rc=$?" % (self.a, self.a), sh)
                 self.assertIn("rc=0", r.stdout, r.stdout + r.stderr)
+
+    def test_si_perl_falla_no_se_dan_por_iguales(self):
+        """Con `perl | shasum` dos fallos dan el mismo hash de la entrada vacía y se daban por iguales."""
+        bin_ = self.tmp / "sin_perl"
+        bin_.mkdir(exist_ok=True)
+        # la comprobación de la 1.ª fase (-ne) funciona; la sustitución de la 2.ª (-pe) falla
+        (bin_ / "perl").write_text('#!/bin/sh\ncase "$*" in *-ne*) exec "%s" "$@" ;; *) exit 7 ;; esac\n' % shutil.which("perl"), encoding="utf-8")
+        (bin_ / "perl").chmod(0o755)
+        for sh in self.shells:
+            with self.subTest(shell=sh):
+                r = self.ejecutar(MAC_683, ["solo_cambia_timestamp"], "PATH='%s':$PATH; solo_cambia_timestamp '%s' '%s'; echo rc=$?" % (bin_, self.a, self.b), sh)
+                self.assertIn("rc=1", r.stdout, r.stdout + r.stderr)
 
     def test_cualquier_otra_diferencia_sigue_siendo_no_determinista(self):
         casos = {"una feature distinta": ogc("2026-12-03T10:00:07.123Z", cambio_feature=100),
