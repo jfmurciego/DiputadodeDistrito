@@ -1878,22 +1878,21 @@ territories:
         run_id: 43788009946
         stage: M08
       preparation_evidence:
-        run_id: 43781442275
-        artifact_name: ddd-source-package-nac32-2025-43781442275
-        artifact_sha256: 7990e606b7095599d549d98bec61788b249e34f186c0ba48b94b6981e8ee3d74
-        package_sha256: 317a7c727f7ed65c8248ba70cd4cd1bed0484a24f35b4f66e9a8451863cb58b3
-        receipt_path: territorios/nac32/evidencia/fuentes_territoriales/2025/2ba7a08885f753ecd4468b3fabe77f665ce75c296dfebf6bab1c263fb361ffa0/43781442275/receipt.json
-        territorial_identity_sha256: 2ba7a08885f753ecd4468b3fabe77f665ce75c296dfebf6bab1c263fb361ffa0
-        compatibility_report_sha256: 5d5fa4bea8c335cd64093a597ad0cef1ca032dff654420884797776f110a161a
-        compatibility_identity_sha256: d77b50a73b98fe7589a3a0655390b33652f3acee296e6116cf6a6c54cda6fdb2
+        run_id: 47002162499
+        artifact_name: ddd-source-package-nac32-2025-47002162499
+        artifact_sha256: 45f0f62f6f791fdc169edb3abc5cc60422cdf6d338ba8e7b7d0f2204f4aae5fa
+        package_sha256: f733e68fc96d2380a44f3c22defd8dfdc69c4e4c4051d04a3d3fd49e83597c83
+        receipt_path: territorios/nac32/evidencia/fuentes_territoriales/2025/dea4566134c519b1f7a9ebbfbf504dc1f78e5ba02b4e29892078ee6a8a568011/47002162499/receipt.json
+        territorial_identity_sha256: dea4566134c519b1f7a9ebbfbf504dc1f78e5ba02b4e29892078ee6a8a568011
+        compatibility_report_sha256: aee24fdd47914c9cf2741304696735f37b1c196bd70c8823333e49d0ed84416d
+        compatibility_identity_sha256: 7f08a101c2e4c42d17aab87abdfe73e6df72b9b22dca4f8db9ab0399f1436bb1
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 94acec4045dc26f19b0eb0b44d8f32837c64fd9a
+        population_year: 2025
+        section_year: 2025
+        source_commit: ca2b538fa98f527df8c7ab136e12460071006cd6
       evidence:
         territorial_product: territorios/nac32/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac32/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac33
   name: Congreso Asturias
   editions:
