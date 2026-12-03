@@ -3,7 +3,7 @@
 **Causa.** Cada cierre de lote cambia el catálogo, los contratos y los índices vivos; los tests que los comparan con literales ponen `main` en rojo (T-672, T-693, T-696, T-722). T-722 avisó de `test_bateria_motor` y `test_f10_*`.
 
 **Cambio (solo tests y documentación; sin tocar herramientas/, modulos/, ddd_core/, workflows ni contratos).**
-- `tests/test_bateria_motor.py::test_declaracion_temporal_completa_anos_desde_contrato`: fijaba `aut10 → (2023, 2023)` leyendo el contrato vivo. Ahora el contrato es sintético (`_cfg` simulado, años 2023 y 2025) y lleva control negativo (el otro año no es la ruta del seccionado). Sin cabecera VERSIÓN: no lleva copia en `legacy/`.
+- `tests/test_bateria_motor.py::test_declaracion_temporal_completa_anos_desde_contrato`: fijaba `aut10 → (2023, 2023)` leyendo el contrato vivo. Ahora raíz, declaración y contrato son sintéticos (años 2019, 2023 y 2025; declaración incompleta y completa); el control negativo es real: otro año de contrato da otros años y otra ruta. Sin cabecera VERSIÓN: no lleva copia en `legacy/`.
 - `tests/catalogo_vivo_modulos.json` al día (`modulos_catalogo_vivo.py --nuevos`). Peso en `tiempos_ci.json` sin cambio apreciable.
 - Sin skips nuevos.
 
