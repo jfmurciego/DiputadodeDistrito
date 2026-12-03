@@ -90,6 +90,13 @@ class ReproduceElFalloReal(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             e = EscenarioResolver(Path(td), self.TERRITORIOS)
             evidencias = {t: e.cadena(t) for t in self.TERRITORIOS}
+            # Invariante del que depende `ruta_en_vista`: toda captura real que toca el contrato toca también el catálogo
+            # (si no, la vista daría el catálogo de main con un contrato de campaña y `resolve` podría seguir parándose).
+            for t in self.TERRITORIOS:
+                for f in (e.almacen / f"campanas/{CAMPANA}/registro/{t}").rglob("*.json"):
+                    rutas = [x["ruta"] for x in json.loads(f.read_text(encoding="utf-8"))["entradas"]]
+                    if contrato_de(t) in rutas:
+                        self.assertIn(CATALOGO, rutas, f"{t}: {f.parent.name} toca el contrato y no el catálogo")
             for t, estado in self.TERRITORIOS.items():
                 viejo, nuevo_r = e.resolver(t, anterior), e.resolver(t, nuevo)
                 if estado == "habilitado_anterior":  # main ya lo habilitaba: el paso anterior no cae (con el contrato de main)

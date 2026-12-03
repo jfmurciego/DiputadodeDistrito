@@ -18,6 +18,8 @@ provincias en una P00; sin campaña idéntico a la 1.0.12; vista vacía. Peso 70
 **Regla 2, pendiente.** `_reutilizable-puerta-validacion` (lee `contract_path` de main): pendiente: T-655, después de las 52
 (Toledo y Las Palmas tienen contrato en main). Decisión del Planificador.
 
+**Revisión.** Captura que toque el contrato sin el catálogo: no se da (P11, P11 PENDING y P24 capturan ambos); la prueba lo exige.
+
 **Riesgos.** En campaña el `validate` del catálogo de main sigue igual (el de la vista no se valida: sus ficheros no están
 completos en la carpeta de la vista). Cambia el YAML de P20, no la huella de implementación. Choca en versión con #1305
 (T-704A) y T-715: se fusiona `origin/main` y se sube la siguiente versión cuando entre alguno.
