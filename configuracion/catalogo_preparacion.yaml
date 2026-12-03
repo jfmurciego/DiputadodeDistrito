@@ -2562,22 +2562,21 @@ territories:
         run_id: 43803972993
         stage: M08
       preparation_evidence:
-        run_id: 43799202986
-        artifact_name: ddd-source-package-nac51-2025-43799202986
-        artifact_sha256: c12d6a7284875c5dd9d6e58ffb7a65a99cb9c9f6c2398673eb080d2f52d4ba4e
-        package_sha256: d630d12a0e09e06fb0abcc17aadd445b3afff9b3d44d7a32d8984dc81b8a3e8b
-        receipt_path: territorios/nac51/evidencia/fuentes_territoriales/2025/68669b000e39fea26caa524d1029a91b364979c361dd02da58ffdbd964e1e6c1/43799202986/receipt.json
-        territorial_identity_sha256: 68669b000e39fea26caa524d1029a91b364979c361dd02da58ffdbd964e1e6c1
-        compatibility_report_sha256: 27db81456ae48ed74b83dec56e75cf06422fb47bf1300fa33eac68c3a820b91a
-        compatibility_identity_sha256: d24a983f524a5d0048cab736c33c2d60231678711487ce324caf3a3c81cf6e3f
+        run_id: 47035576647
+        artifact_name: ddd-source-package-nac51-2025-47035576647
+        artifact_sha256: 3d1a27fb7930ba24a3f1f6dfb857312872af4f2a81fdff118d28c821c975cf3d
+        package_sha256: eef35f4b84412d85467727b038e6056ac3422c085686e704613b41e66cb1c7c8
+        receipt_path: territorios/nac51/evidencia/fuentes_territoriales/2025/41f2b0fedf17495a820955336198c0a1b237d96634f8c2dda695ebde4092303e/47035576647/receipt.json
+        territorial_identity_sha256: 41f2b0fedf17495a820955336198c0a1b237d96634f8c2dda695ebde4092303e
+        compatibility_report_sha256: 7c51a1303c83472b659eb78fbb9ff098e2d2a25a2d1d16e89ffd17a187b0fbd7
+        compatibility_identity_sha256: ffe4961ded309ea721f7d170df47020153285465bd656965105f7bdd7c39fa5e
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: a179bd18dd5251b7bb5b91620a1acf26a13f52d1
+        population_year: 2025
+        section_year: 2025
+        source_commit: e10a8b12007fe8f9f3a52b826201ce4f7369d2cf
       evidence:
         territorial_product: territorios/nac51/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac51/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac52
   name: Congreso Melilla
   editions:
