@@ -2324,6 +2324,7 @@ territories:
         source_commit: 7e25b047dce3ac9efbdfdc75238d897e05d049ff
       evidence:
         territorial_product: territorios/nac44/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac44/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac45
   name: Congreso Toledo
