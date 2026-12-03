@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.3.0_20261201.yml
+# VERSIÓN: 1.4.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.0_20261202.yml
+# CAMBIOS 1.4.1: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
+# ANTERIOR (1.4.0): legacy/workflows/p00-campana_v1.4.0_20261202.yml
 # CAMBIOS 1.4.0: T-638: la comprobación previa (en «Solo comprobar» y en «Comprobar y lanzar», desde main) consulta la batería de
 #   main antes de nada: paso «CI de main (T-638)» → `campana_estado.py ci-main` (solo lectura; `actions: read`, ya declarado). Si el último
 #   `pruebas` de «P90 Automático» donde la batería se ejecutó está en rojo, la campaña se para con CI_MAIN_ROJO (código 3); si está en
@@ -181,8 +183,8 @@ jobs:
           fi
           r2=desconocido
           if [[ -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
-            if aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \
-                --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
+            # T-717: por el envoltorio común (timeouts de la CLI, tope duro y reintentos acotados); si se agota, «fallo»
+            if python3 herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
           fi
           ci_main=()
           if [[ -s .ddd-p00/ci_main.json ]]; then ci_main=(--ci-main .ddd-p00/ci_main.json); fi

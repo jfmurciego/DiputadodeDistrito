@@ -3,10 +3,12 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0
+VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS 1.6.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y 3 intentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702).
+ANTERIOR (1.5.0): legacy/herramientas/campana_estado_v1.5.0_20261203.py
 CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
   el ETag: si otro territorio reescribe el objeto entre la consulta y la descarga, el ETag cambia y la lectura falla (P00
   47056274691, nac26 en «Cerrar P10 y empezar P20», lectura de pasos/nac12/P10/1.json). Ahora espera creciente y acotada
@@ -81,6 +83,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ddd_core import territorio_ids as tids  # noqa: E402
+try:  # T-717: copiada sin el paquete `herramientas` (tests, runners) se usa el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 REGISTRO = Path("configuracion/registro_electoral.yaml")
 UNIVERSO_ENSAYO = Path("configuracion/elecciones_generales_2026.yaml")
@@ -200,7 +206,13 @@ class AlmacenR2:
         self.dormir, self.esperas = dormir, tuple(esperas)
 
     def _aws(self, args: list[str], entrada: bytes | None = None):
-        return self.run(["aws", *args, "--endpoint-url", self.ep], input=entrada, capture_output=True)
+        """T-717: toda llamada pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y reintentos acotados); un cuelgue falla
+        cerrado con AWS_TIMEOUT/AWS_RED en vez de agotar el tope del job (run 47096278205)."""
+        try:
+            return aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
+                                   tope_s=aws_r2.TOPE_S)
+        except aws_r2.AwsFallo as exc:
+            raise EstadoError(f"CAMPANA_R2_{exc}") from exc
 
     def leer(self, clave: str) -> bytes | None:
         """Lee la versión vigente. El CLI descarga con If-Match sobre el ETag: si otro territorio reescribe el objeto entre la
