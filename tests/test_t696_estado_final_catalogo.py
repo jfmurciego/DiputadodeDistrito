@@ -4,7 +4,7 @@ VERSIÓN: 1.1.0 · FECHA: 2026-12-03
 ANTERIOR: legacy/tests/test_t696_estado_final_catalogo_v1.0.0_20261203.py
 CAMBIOS 1.1.0 (T-706): la repetición pasa a 5 ficheros `test_t706_estado_final_<k>.py` (reparto por la CI); la lista de módulos a repetir ya no sale de buscar el texto «catalogo_preparacion» (63 módulos, ~516 s):
 es `leen` de `tests/catalogo_vivo_modulos.json`, obtenida con `herramientas/modulos_catalogo_vivo.py` a partir de las aperturas
-reales del fichero. Un test nuevo falla si un módulo no está clasificado o si cita el catálogo y no figura en `leen` ni en
+reales del fichero. Un test nuevo falla si un módulo no está clasificado, cambió desde el trazado (sha256) o si cita el catálogo y no figura en `leen` ni en
 `mencionan_sin_leer`.
 CAMBIOS 1.0.0: cada módulo de tests que lee `catalogo_preparacion` se ejecuta en una copia de la raíz donde nac01..nac52
 están preparadas (paquete nuevo) y cerradas (mapa M06 nuevo), con receipts, contratos, manifiestos y procedencia coherentes
@@ -13,6 +13,7 @@ Regla: con el catálogo vivo, un test solo comprueba invariantes (p. ej. «sin b
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -44,10 +45,13 @@ def sin_clasificar() -> list[str]:
     c = clasificacion()
     conocidos = {m for k in ("leen", "mencionan_sin_leer", "no_leen") for m in c[k]}
     citan_ok = set(c["leen"]) | set(c["mencionan_sin_leer"])
+    shas = c.get("sha256", {})
     mal = []
     for p in sorted((ROOT / "tests").glob("test_*.py")):
         if p.stem not in conocidos:
             mal.append(f"{p.stem}: sin clasificar")
+        elif shas.get(p.stem) != hashlib.sha256(p.read_bytes()).hexdigest():
+            mal.append(f"{p.stem}: cambió desde el último trazado")
         elif p.stem not in citan_ok and "catalogo_preparacion" in p.read_text(encoding="utf-8", errors="ignore"):
             mal.append(f"{p.stem}: cita el catálogo y está en no_leen")
     return mal

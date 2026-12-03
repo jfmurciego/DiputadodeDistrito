@@ -13,15 +13,17 @@ MOTIVO: `test_t696_estado_final_catalogo` repetía 63 módulos (los que menciona
 QUÉ HACE: ejecuta cada `tests/test_*.py` en un proceso propio con un `sitecustomize` (también heredado por los procesos
   hijo) que instala un gancho de auditoría (`sys.addaudithook`, evento `open`) y anota si se abre
   `configuracion/catalogo_preparacion.yaml` de la raíz viva. Escribe `tests/catalogo_vivo_modulos.json` con tres listas:
-  `leen` (abren el catálogo vivo), `mencionan_sin_leer` (su texto lo cita pero no lo abren) y `no_leen` (el resto).
+  `leen` (abren el catálogo vivo), `mencionan_sin_leer` (su texto lo cita pero no lo abren) y `no_leen` (el resto),
+  más `sha256` de cada módulo en el momento del trazado: si un módulo cambia, `test_t696` falla hasta volver a trazarlo.
 NO HACE: juzgar si el test pasa (solo mira las aperturas) ni lanzar nada fuera de la copia local.
 
 Uso: python herramientas/modulos_catalogo_vivo.py                 (traza todos los módulos y reescribe el JSON)
-     python herramientas/modulos_catalogo_vivo.py --nuevos        (traza solo los módulos aún sin clasificar)
+     python herramientas/modulos_catalogo_vivo.py --nuevos        (traza solo los módulos nuevos o cuyo sha256 ha cambiado)
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -63,6 +65,10 @@ def modulos_de_test() -> list[str]:
     return sorted(p.stem for p in (ROOT / "tests").glob("test_*.py"))
 
 
+def sha256_de(modulo: str) -> str:
+    return hashlib.sha256((ROOT / "tests" / f"{modulo}.py").read_bytes()).hexdigest()
+
+
 def menciona(modulo: str) -> bool:
     return CLAVE in (ROOT / "tests" / f"{modulo}.py").read_text(encoding="utf-8", errors="ignore")
 
@@ -90,18 +96,20 @@ def clasificar(modulos: list[str], hilos: int = 4) -> dict[str, list[str]]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--nuevos", action="store_true", help="solo los módulos sin clasificar en el JSON")
+    ap.add_argument("--nuevos", action="store_true", help="solo los módulos nuevos o con el sha256 cambiado")
     ap.add_argument("--hilos", type=int, default=4)
     a = ap.parse_args(argv)
     previo = json.loads(SALIDA.read_text(encoding="utf-8")) if SALIDA.is_file() else {}
     todos = modulos_de_test()
+    listas = ("leen", "mencionan_sin_leer", "no_leen")
     if a.nuevos and previo:
-        conocidos = {m for k in ("leen", "mencionan_sin_leer", "no_leen") for m in previo.get(k, [])}
-        nuevos = [m for m in todos if m not in conocidos]
-        res = clasificar(nuevos, a.hilos) if nuevos else {k: [] for k in ("leen", "mencionan_sin_leer", "no_leen")}
-        res = {k: sorted((set(previo.get(k, [])) & set(todos)) | set(res[k])) for k in res}
+        shas = previo.get("sha256", {})
+        retrazar = [m for m in todos if shas.get(m) != sha256_de(m)]
+        res = clasificar(retrazar, a.hilos) if retrazar else {k: [] for k in listas}
+        res = {k: sorted((set(previo.get(k, [])) - set(retrazar)) & set(todos) | set(res[k])) for k in listas}
     else:
         res = clasificar(todos, a.hilos)
+    res["sha256"] = {m: sha256_de(m) for m in todos}
     SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({k: len(v) for k, v in res.items()}, "→", SALIDA)
     return 0
