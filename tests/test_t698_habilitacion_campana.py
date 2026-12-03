@@ -20,6 +20,8 @@ QUÉ HACE: la plantilla de tests/test_t690_ensayo_campana.py (git real, `gh` de 
   real), P24 «acreditar» (orden 20, real, con el espacio de artefactos del territorio) y la puerta de P20 (real).
   `ReproduceElFalloReal` ejecuta la puerta de la 1.0.11 (tests/_t698.deshacer) y exige los mensajes del run real;
   `LoteEnLaMismaP00` repite el recorrido con 15 territorios (el lote real más grande) en la misma P00.
+  `FueraDeCampanaNoCambia`: sin campaña, la puerta nueva y la de la 1.0.11 dan la misma salida (código, stdout y stderr),
+  también con main al día, y no se crea vista.
 TRAMO SIMULADO: P11 registrar exige el paquete de fuentes del INE: se escribe su captura (contrato y catálogo, como
   materializar_contrato_generacion). Ningún estado es el vivo de una provincia: los ids son de un repositorio sintético.
 """
@@ -66,6 +68,8 @@ def contrato_fresco(t: str) -> dict:
 def contrato_en_main(t: str, estado: str) -> dict | None:
     if estado == "sin_preparar":
         return None
+    if estado == "al_dia":  # main ya tiene lo de este run (fuera de campaña, P11 y P24 registran en main)
+        return contrato_fresco(t)
     c = contrato_fresco(t)
     c["validation"]["source_baseline"]["package_sha256"] = VIEJO
     c["generation_state"]["package_sha256"] = VIEJO
@@ -97,6 +101,8 @@ def fila_fresca(t: str) -> dict:
 
 def fila_en_main(t: str, estado: str) -> dict:
     f = fila_fresca(t)
+    if estado == "al_dia":
+        return f
     e = f["editions"]["2025"]
     if estado == "sin_preparar":
         e.update(preparation_status="READY_INITIAL", territorial_sources_prepared=False, contract_path=None,
@@ -147,6 +153,7 @@ class EscenarioLote(Escenario):
             if c is not None:
                 (seed / contrato_de(t)).parent.mkdir(parents=True, exist_ok=True)
                 (seed / contrato_de(t)).write_text(_yaml(c), encoding="utf-8")
+            if c is not None and estado != "al_dia":
                 (seed / evidencia_de(t)).parent.mkdir(parents=True, exist_ok=True)
                 (seed / evidencia_de(t)).write_text(json.dumps(evidencia_en_main(t, estado), indent=2) + "\n",
                                                     encoding="utf-8")
@@ -229,15 +236,15 @@ class EscenarioLote(Escenario):
         self.subir_artefacto(preflight, {handoff.name: handoff})
         return preflight
 
-    def puerta(self, t: str, preflight: str, run: str | None = None) -> subprocess.CompletedProcess:
+    def puerta(self, t: str, preflight: str, run: str | None = None, campana: str = CAMPANA) -> subprocess.CompletedProcess:
         """La puerta de P20 (resolver_interfaz) con la evidencia de «acreditar»; `run` sustituye al bloque del YAML."""
-        co = self.checkout(f"resolver_interfaz-{t}-{'real' if run is None else 'anterior'}")
+        co = self.checkout(f"resolver_interfaz-{t}-{'real' if run is None else 'anterior'}-{campana or 'sin'}")
         shutil.copytree(self.artefactos / preflight, co / ".ddd-generation-preflight")
         from tests.test_t690_ensayo_campana import paso
         bloque = run if run is not None else paso("p20-distritos.yml", "resolver_interfaz", PUERTA)
         entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
                        RUNNER_TEMP=str(self.temp(f"puerta-{t}")), GITHUB_OUTPUT=str(self.base / f"out-puerta-{t}"),
-                       ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, TERRITORY_ID=t, EDITION=EDICION,
+                       ALMACEN=f"dir:{self.almacen}", CAMPANA=campana, TERRITORY_ID=t, EDITION=EDICION,
                        GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight, SOURCE_PACKAGE_RUN_ID=RUN,
                        SOURCE_PACKAGE_ARTIFACT_NAME=f"ddd-source-package-{t}-2025-{RUN}",
                        SOURCE_PACKAGE_ARTIFACT_SHA256=f"sha256:{SHA_A}")
@@ -285,7 +292,7 @@ class TresTerritoriosEnLaMismaP00(unittest.TestCase):
                 self.assertEqual(gate, {"allowed": True, "route": "validated_pre_m04_topology"}, t)
             # La puerta no toca el checkout ni main: la habilitación sigue solo en la campaña hasta el cierre.
             for t, estado in self.TERRITORIOS.items():
-                co = e.base / f"resolver_interfaz-{t}-real"
+                co = e.base / f"resolver_interfaz-{t}-real-{CAMPANA}"
                 self.assertEqual(git(co, "status", "--porcelain", "--untracked-files=no"), "", t)
                 self.assertEqual(git(co, "rev-parse", "HEAD"), e.source_ref, t)
                 en_main = contrato_en_main(t, estado)
@@ -329,6 +336,24 @@ class LoteEnLaMismaP00(unittest.TestCase):
                 r = e.puerta(t, evidencias[t])
                 self.assertEqual(r.returncode, 0, f"{t} ({estado}): {r.stdout[-2000:]}{r.stderr[-3000:]}")
                 self.assertIn('"route": "validated_pre_m04_topology"', r.stdout, t)
+
+
+@unittest.skipUnless(shutil.which("git") and shutil.which("bash") and shutil.which("jq"), "git, bash y jq necesarios")
+class FueraDeCampanaNoCambia(unittest.TestCase):
+    """Condición del Coordinador: sin campaña (botón de P20), la puerta 1.0.12 decide exactamente como la 1.0.11."""
+
+    def test_sin_campana_la_puerta_es_la_anterior(self):
+        territorios = {"nac08": "al_dia", "nac28": "habilitado_anterior", "nac43": "pendiente", "nac51": "sin_preparar"}
+        anterior = _puerta_anterior()
+        with tempfile.TemporaryDirectory() as td:
+            e = EscenarioLote(Path(td), territorios)
+            for t, estado in territorios.items():
+                preflight = e.cadena(t)
+                nueva, vieja = e.puerta(t, preflight, campana=""), e.puerta(t, preflight, run=anterior, campana="")
+                self.assertEqual((nueva.returncode, nueva.stdout, nueva.stderr),
+                                 (vieja.returncode, vieja.stdout, vieja.stderr), f"{t} ({estado})")
+                self.assertEqual(nueva.returncode == 0, estado == "al_dia", f"{t} ({estado}): {nueva.stderr[-500:]}")
+                self.assertEqual(list(e.temp(f"puerta-{t}").iterdir()), [], f"{t}: sin campaña no hay vista")
 
 
 class VistaDeCampana(unittest.TestCase):
