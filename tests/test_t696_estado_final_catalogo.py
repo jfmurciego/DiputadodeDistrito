@@ -1,7 +1,8 @@
 """T-696: los módulos que leen el catálogo pasan también con las 52 circunscripciones en estado final.
 
-VERSIÓN: 1.1.0 · FECHA: 2026-12-03
-ANTERIOR: legacy/tests/test_t696_estado_final_catalogo_v1.0.0_20261203.py
+VERSIÓN: 1.1.1 · FECHA: 2026-12-03
+ANTERIOR: legacy/tests/test_t696_estado_final_catalogo_v1.1.0_20261203.py
+CAMBIOS 1.1.1 (T-706c): el fallo de la clasificación nombra cada módulo desfasado y el comando exacto que lo arregla.
 CAMBIOS 1.1.0 (T-706): la repetición pasa a 5 ficheros `test_t706_estado_final_<k>.py` (reparto por la CI); la lista de módulos a repetir ya no sale de buscar el texto «catalogo_preparacion» (63 módulos, ~516 s):
 es `leen` de `tests/catalogo_vivo_modulos.json`, obtenida con `herramientas/modulos_catalogo_vivo.py` a partir de las aperturas
 reales del fichero. Un test nuevo falla si un módulo no está clasificado, cambió desde el trazado (sha256) o si cita el catálogo y no figura en `leen` ni en
@@ -59,7 +60,9 @@ def sin_clasificar() -> list[str]:
 
 class Clasificacion(unittest.TestCase):
     def test_todo_modulo_esta_clasificado(self):
-        self.assertEqual(sin_clasificar(), [], "ejecuta `python herramientas/modulos_catalogo_vivo.py --nuevos` y sube tests/catalogo_vivo_modulos.json")
+        mal = sin_clasificar()
+        self.assertEqual(mal, [], "Módulos desfasados en tests/catalogo_vivo_modulos.json:\n  " + "\n  ".join(mal)
+                         + "\nArreglo: `python herramientas/modulos_catalogo_vivo.py --nuevos` (retraza solo esos módulos) y sube el JSON.")
 
     def test_los_clasificados_existen(self):
         c = clasificacion()
