@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.859
+Versión: 1.0.864
 Fecha: 2026-12-03
-Alcance: T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)
+Alcance: T-708 — La P40 se para si una provincia tiene un mapa más nuevo sin resultados
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t700-fichas-historico-epoca.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:471a16c6af01ff68526820d5de2bad7f3a4e0ea5
+Cambios/motivo: entrada docs/registro/2026-12-03_t-708-p40-puerta04-pendiente.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a8344d9a397983c736e65cc02052e44e0da6aba2
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: git:471a16c6af01ff68526820d5de2bad7f3a4e0ea5
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.864 · [2026-12-03 — T-708 — La P40 se para si una provincia tiene un mapa más nuevo sin resultados](registro/2026-12-03_t-708-p40-puerta04-pendiente.md)
+- 1.0.863 · [2026-12-03 — Operador — Ficha de campaña «52 provincias 2025, cierre» (D-52)](registro/2026-12-03_operador-ficha-52-provincias.md)
+- 1.0.862 · [2026-12-03 — T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed](registro/2026-12-03_t702-lecturas-r2-reintentan.md)
+- 1.0.861 · [2026-12-03 — T-683c — Espejo del INE para todas las ediciones de seccionado](registro/2026-12-03_t683c-espejo-ediciones.md)
+- 1.0.860 · [2026-12-03 — T-698 — La puerta de generación de P20 lee la habilitación de ESTA campaña](registro/2026-12-03_t698-habilitacion-desde-el-principio.md)
 - 1.0.859 · [2026-12-03 — T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)](registro/2026-12-03_t700-fichas-historico-epoca.md)
 - 1.0.858 · [2026-12-03 — T-699 — Por qué el MANIFEST de comunidad de Asturias no cuadra con el tope (análisis)](registro/2026-12-03_t699-asturias-manifest.md)
 - 1.0.857 · [2026-12-03 — T-701 — Plan: D-277 a D-285](registro/2026-12-03_planificador-plan-d277-d285.md)
