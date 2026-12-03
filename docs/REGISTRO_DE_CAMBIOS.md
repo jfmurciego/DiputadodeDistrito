@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.858
+Versión: 1.0.859
 Fecha: 2026-12-03
-Alcance: T-699 — Por qué el MANIFEST de comunidad de Asturias no cuadra con el tope (análisis)
+Alcance: T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t699-asturias-manifest.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:751b423f32d0c1f48014e1bdb9910160c09e7719
+Cambios/motivo: entrada docs/registro/2026-12-03_t700-fichas-historico-epoca.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:471a16c6af01ff68526820d5de2bad7f3a4e0ea5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:751b423f32d0c1f48014e1bdb9910160c09e7719
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.859 · [2026-12-03 — T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)](registro/2026-12-03_t700-fichas-historico-epoca.md)
 - 1.0.858 · [2026-12-03 — T-699 — Por qué el MANIFEST de comunidad de Asturias no cuadra con el tope (análisis)](registro/2026-12-03_t699-asturias-manifest.md)
 - 1.0.857 · [2026-12-03 — T-701 — Plan: D-277 a D-285](registro/2026-12-03_planificador-plan-d277-d285.md)
 - 1.0.856 · [2026-12-02 — T-685 — Entorno del motor fijado (numpy, shapely, GEOS)](registro/2026-12-02_t685-entorno-fijo.md)
