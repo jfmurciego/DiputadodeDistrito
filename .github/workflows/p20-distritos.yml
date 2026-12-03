@@ -1,6 +1,16 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.11
+# VERSIÓN: 1.0.12
+# CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
+#   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
+#   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
+#   la evidencia de este run en el ensayo, que solo llega a main en el cierre. El checkout y git no cambian; sin campaña,
+#   como la 1.0.11. En campaña sin capturas del territorio (orden <21) para cerrada: 26 «P20_VISTA_CAMPANA_VACIA».
+# MOTIVO 1.0.12: P00 47049380663 («Desde el principio»): nac28 (job 144068603518) y nac29 (job 144068207661) con
+#   «run/revisión/digest pre-M04 no coinciden con la habilitación registrada» (habilitación de un run anterior en main) y
+#   nac43 (job 144069446196) con «el contrato de generación cambió respecto a la evidencia» (contrato de main ligado al
+#   paquete anterior).
+# ANTERIOR (1.0.11): legacy/workflows/p20-distritos_v1.0.11_20261203.yml
 # CAMBIOS 1.0.11: T-653: los dos pasos «Publicar diagnóstico automático» (M04/M05 y certificación) ya no empujan a
 #   `diagnostico/auto` con `github.token` (el fichero tiene `contents: read` y GitHub devolvía 403): empaquetan con
 #   `--dry-run --stage-dir` y suben el paquete como artefacto `ddd-diagnostico-auto-<run>-<etapa>`. Sin ampliar permisos.
@@ -457,17 +467,37 @@ jobs:
           SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
           SOURCE_PACKAGE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
           SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
+          CAMPANA: ${{ inputs.campana }}  # T-698
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
+          # T-698: en campaña, la puerta lee el estado de ESTA campaña: main + capturas del territorio hasta P24 (orden 20),
+          # en una carpeta aparte. P11 rematerializa el contrato y P24 lo habilita en el ensayo, que solo llega a main en el
+          # cierre; leer main mezclaba una habilitación anterior con la evidencia de este run (P00 47049380663).
+          VISTA_CAMPANA=''
+          if [[ -n "${CAMPANA:-}" ]]; then
+            VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"
+            # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $TERRITORY_ID anteriores a P24 incluido (orden <21); la puerta no lee main."; exit 26; }
+          fi
+          export VISTA_CAMPANA
           python - <<'PY'
           import json
           from pathlib import Path
           import yaml
+          from herramientas.campana_registro import ruta_en_vista
           from herramientas.resolver_ejecucion_completa import generation_enablement
 
           root = Path(".")
           env = __import__("os").environ
-          catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+          vista = env.get("VISTA_CAMPANA", "")
+          catalog = yaml.safe_load(ruta_en_vista(root, vista, "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
           territory_id = env["TERRITORY_ID"]
           edition = env["EDITION"]
           row = next(r for r in (catalog.get("territories") or []) if r.get("territory_id") == territory_id)
@@ -503,10 +533,11 @@ jobs:
           else:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
-                  evidence = json.loads((root / evidence_path).read_text(encoding="utf-8"))
+                  evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+          contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,
-              contract_path=state.get("contract_path"),
+              contract_path=str(ruta_en_vista(root, vista, contract_path).resolve()) if contract_path else contract_path,
               territory_id=territory_id,
               certified_product_ready=bool(state.get("territorial_product_available")),
               first_generation_evidence=evidence,
