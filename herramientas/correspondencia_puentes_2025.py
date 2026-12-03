@@ -42,7 +42,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from ddd_core import territorio_ids  # noqa: E402
+from herramientas.espejo_ine_ogc import ediciones  # noqa: E402  (lectura compartida del manifiesto del espejo)
 
 MANIFIESTO_ESPEJO = ROOT / "orchestracion/espejo_ine_ogc_secciones.json"
 TABLA_CSV = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
@@ -70,13 +70,11 @@ EDICION = 2025
 
 
 def piezas_de_edicion(man: dict, edicion: int = EDICION) -> tuple[str, list[dict]]:
-    """(release, piezas) de una edición del manifiesto del espejo (T-683c: la 2025 va arriba, las demás en `ediciones_adicionales`)."""
-    if int(man.get("edicion", 0)) == edicion:
-        return man["release_tag"], man["piezas"]
-    for e in man.get("ediciones_adicionales") or []:
-        if int(e["edicion"]) == edicion:
+    """(release, piezas) de una edición del manifiesto del espejo; la lectura es la de `espejo_ine_ogc.ediciones` (T-683c)."""
+    for e in ediciones(man):
+        if e["edicion"] == edicion:
             return e["release_tag"], e["piezas"]
-    raise KeyError(f"el manifiesto no tiene la edición {edicion}")
+    raise KeyError(f"el manifiesto del espejo no declara la edición {edicion}: declara {[e['edicion'] for e in ediciones(man)]}")
 
 
 def cargar_edicion(espejo_dir: Path, manifiesto: Path = MANIFIESTO_ESPEJO) -> tuple[dict[str, str], list[dict]]:

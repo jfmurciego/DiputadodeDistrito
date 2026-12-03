@@ -64,6 +64,17 @@ class ResolverExtremo(unittest.TestCase):
         self.assertEqual((r["estado"], r["accion"]), ("sin_correspondencia", "apartar la provincia"))
 
 
+class EdicionDelManifiesto(unittest.TestCase):
+    def test_lee_la_edicion_principal_y_las_adicionales_y_falla_claro_si_falta(self):
+        man = {"edicion": 2025, "release_tag": "r25", "piezas": [{"cpro": "01"}],
+               "ediciones_adicionales": [{"edicion": 2023, "release_tag": "r23", "piezas": [{"cpro": "02"}]}]}
+        self.assertEqual(cp.piezas_de_edicion(man, 2025), ("r25", [{"cpro": "01"}]))
+        self.assertEqual(cp.piezas_de_edicion(man, 2023), ("r23", [{"cpro": "02"}]))
+        with self.assertRaises(KeyError) as ctx:
+            cp.piezas_de_edicion({"edicion": 2024, "release_tag": "r24", "piezas": []}, 2025)
+        self.assertIn("2025", str(ctx.exception))
+
+
 class RechazaCodigoAusenteDeLaEdicion(unittest.TestCase):
     def test_el_verificador_rechaza_un_codigo_que_no_existe_en_la_edicion(self):
         self.assertEqual(classify(puente("2523401002", "2523403001", admin_scope="municipality:25234"),
