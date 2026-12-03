@@ -1011,25 +1011,25 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43763728403
-        stage: M08
+        run_id: 46941228328
+        stage: M06
       preparation_evidence:
-        run_id: 46866153616
-        artifact_name: ddd-source-package-nac08-2025-46866153616
-        artifact_sha256: 5be095038d15dd368820f6bcce1ce8b8ef8237d00215a35140ed13572e6e45b6
+        run_id: 46941228328
+        artifact_name: ddd-source-package-nac08-2025-46941228328
+        artifact_sha256: a53473b7ad255149bc2fbe20b7dad40dcf777bf2934b58569a6a92a4c25681b2
         package_sha256: 9b94f6b275423a7209a93dc9e48777dfd2422d82cefc52067164061c0b0a9dae
-        receipt_path: territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46866153616/receipt.json
+        receipt_path: territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46941228328/receipt.json
         territorial_identity_sha256: 6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a
         compatibility_report_sha256: 6775eb164b1ee5191ca75c03c32bbb09d8f770079da716d42d49e1fcda10eb40
         compatibility_identity_sha256: 089c56cf270f9ea663ff236f3ee81a75c8a6c13083b1047cc8b714533c03e9dc
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 7b0743df5c8ffe55d4ed25f556c2142cb1cc8497
+        source_commit: cffa8e00b44991918e1841d4392be5f7251f429d
       evidence:
         territorial_product: territorios/nac08/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac08/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: false
+      generation_enabled: true
 - territory_id: nac09
   name: Congreso Burgos
   editions:
@@ -1158,22 +1158,22 @@ territories:
         run_id: 43769013184
         stage: M08
       preparation_evidence:
-        run_id: 43761791985
-        artifact_name: ddd-source-package-nac12-2025-43761791985
-        artifact_sha256: 39d312c2f03cec7859f8b6b934212d8f3b091a0e886491c3643d3c8d81f7ed3e
-        package_sha256: 2531924bf713931706d0d60e110e304db93fbdb3aa7e18f973107e0252d18219
-        receipt_path: territorios/nac12/evidencia/fuentes_territoriales/2025/14a8c67a69151edf7a9e9b03d5cdb44d19fc461c010ac0e0d00a0794bfcc8710/43761791985/receipt.json
-        territorial_identity_sha256: 14a8c67a69151edf7a9e9b03d5cdb44d19fc461c010ac0e0d00a0794bfcc8710
-        compatibility_report_sha256: b9dd885046bcc2327b6794d444f7f2484db5a5b197e428be2614edebde575746
-        compatibility_identity_sha256: b862d3d83a557261fd57dfa8cf519f60d860e874435f5e1542fc78d7f5874660
+        run_id: 46977983045
+        artifact_name: ddd-source-package-nac12-2025-46977983045
+        artifact_sha256: edd3d674ba9592f148e4bbbc60b80dc200abe0fc98ae2074f0cfe36e2d5d6053
+        package_sha256: 09dd330d4eb6d34add7fc86b1414f369a71bd43c4a584b67bfb3329eab7a25da
+        receipt_path: territorios/nac12/evidencia/fuentes_territoriales/2025/d41f8379ff05525f8022644f9c86a07e2bc9154e3183e9f5c13d37bbe90f49b2/46977983045/receipt.json
+        territorial_identity_sha256: d41f8379ff05525f8022644f9c86a07e2bc9154e3183e9f5c13d37bbe90f49b2
+        compatibility_report_sha256: d3dfb5dd8e3c8be5dc4edab9a34bcb3e8fbf9473f509d15cd60a4611bfc872e1
+        compatibility_identity_sha256: 216a58d48c53a45e7e31a4c5563f8ccb601f35ebb008912e48269e1a25940794
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: ed7b5b16da62b90b088f8bbb791bfb3f1c6f4590
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0cc431e567b783a9da7036f1c71e53342e814510
       evidence:
         territorial_product: territorios/nac12/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac12/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac13
   name: Congreso Ciudad Real
   editions:
@@ -1338,22 +1338,22 @@ territories:
         run_id: 43784273078
         stage: M08
       preparation_evidence:
-        run_id: 43764643457
-        artifact_name: ddd-source-package-nac17-2025-43764643457
-        artifact_sha256: 06efafe82443e937249a77dbd9cd4abf5bbbbb426f73df73ef412e603122dff1
-        package_sha256: a64dbf458fc577b7a7cb29a15730fba199ba5b127fd9b9d0575e9dae958a0b94
-        receipt_path: territorios/nac17/evidencia/fuentes_territoriales/2025/25cf6aebd7218c0f2bf32267078d6765e604919826ba643f4b2a6bc75b78014b/43764643457/receipt.json
-        territorial_identity_sha256: 25cf6aebd7218c0f2bf32267078d6765e604919826ba643f4b2a6bc75b78014b
-        compatibility_report_sha256: c50c05597b28965f8ea47509bc4b9baae219dea3f435eb360d95c15c1be0313a
-        compatibility_identity_sha256: 11851f21271422f2d1dab9e455808285b2bec262a698641db23b1b2c392aa66a
+        run_id: 46978017914
+        artifact_name: ddd-source-package-nac17-2025-46978017914
+        artifact_sha256: b2537d546d021b4526d87725e4ec458fd386e503ecac5347605cb3c9fd89b274
+        package_sha256: ea917d33cdcb965a3b7ab56dbf7c5bd47d0092a07e289a02ae016a095631e742
+        receipt_path: territorios/nac17/evidencia/fuentes_territoriales/2025/1b9ee93f24f1b6121c4cae889107973ea7a048a0dba229465ce1407a8687d1ce/46978017914/receipt.json
+        territorial_identity_sha256: 1b9ee93f24f1b6121c4cae889107973ea7a048a0dba229465ce1407a8687d1ce
+        compatibility_report_sha256: dbf3fd59619fc5d7912937046d4d75c84234c47f69a9a0518a3f40cdc76ff0e5
+        compatibility_identity_sha256: 9aec6c293eac52d701729d202d889911aa48cea3d45a21934b2d3c645ac7b9e5
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 4c7c9fe149f90659c016d4232541f7b9990255e9
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0cc431e567b783a9da7036f1c71e53342e814510
       evidence:
         territorial_product: territorios/nac17/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac17/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac18
   name: Congreso Granada
   editions:
@@ -1374,22 +1374,22 @@ territories:
         run_id: 43775697971
         stage: M08
       preparation_evidence:
-        run_id: 43764654875
-        artifact_name: ddd-source-package-nac18-2025-43764654875
-        artifact_sha256: a8392d41333ff591ed4301098ebe646348a541ec588571748a30126982c6a7d0
-        package_sha256: 2f040a8953f03b71f6bebf69d5bb5e9e3c98b91ba27c8647f4cad972be13d026
-        receipt_path: territorios/nac18/evidencia/fuentes_territoriales/2025/5561a8659df3804f36697904937f7a9ef88c425abbbf8fb32e19aba6754d78fc/43764654875/receipt.json
-        territorial_identity_sha256: 5561a8659df3804f36697904937f7a9ef88c425abbbf8fb32e19aba6754d78fc
-        compatibility_report_sha256: 26d759a6d607a0175f713dc4e9e418abbabfaafa6f2e46baa8406511cc7913df
-        compatibility_identity_sha256: 8c0cfbe86a4eb9e35385a56b87a4760d9b1fa23d330f2c806a3f90cbf2c347ec
+        run_id: 46978054859
+        artifact_name: ddd-source-package-nac18-2025-46978054859
+        artifact_sha256: b6f0e39d869e5aeafe9f96744d30ab56a5d6dffb0e3aebbd4709d8c78faa5d6f
+        package_sha256: 2fe8a74833676e8be41b1233b8d0a91a9abf156516b04cd0f794065e56b8df1d
+        receipt_path: territorios/nac18/evidencia/fuentes_territoriales/2025/f738abdb3c7ebba1fceb4f3a1fc9e5efc68e55ed6b23ce565a39eef596488d11/46978054859/receipt.json
+        territorial_identity_sha256: f738abdb3c7ebba1fceb4f3a1fc9e5efc68e55ed6b23ce565a39eef596488d11
+        compatibility_report_sha256: 2e47d42bc3f20a29bc895ca452dd8053365eced58099dc215a73ec3a193d9612
+        compatibility_identity_sha256: 98ab1bb0ef88b24307c62316e8e5898816666682ec789856b028b891b22d9d84
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 75c151eaca9b0dda7aeae077b08aa8a16dcbdda3
+        population_year: 2025
+        section_year: 2025
+        source_commit: f45589d98baff92cb7ceb54df900a8c36f6664a0
       evidence:
         territorial_product: territorios/nac18/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac18/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac19
   name: Congreso Guadalajara
   editions:
@@ -1446,22 +1446,22 @@ territories:
         run_id: 43778046777
         stage: M08
       preparation_evidence:
-        run_id: 43764679394
-        artifact_name: ddd-source-package-nac20-2025-43764679394
-        artifact_sha256: 94a37bf9660f8e655e226db06a56b70d625f7c469617bf402bfcc1be72396c43
-        package_sha256: 9f02c197759e68128ba6ad2edd191af64700a3b2b4e1987ec1aa8218f129316c
-        receipt_path: territorios/nac20/evidencia/fuentes_territoriales/2025/0f786547908ffcf76f5cc2f2e92736680e9701ccb9587b974acd17b4cd75b315/43764679394/receipt.json
-        territorial_identity_sha256: 0f786547908ffcf76f5cc2f2e92736680e9701ccb9587b974acd17b4cd75b315
-        compatibility_report_sha256: 8f1c8a8d44377a5a6150bb24764bbff46a807151cc8fb97c3e2285594d8e2dc4
-        compatibility_identity_sha256: 93900160e3a54bda3a5552d7cfe36f87f580990bbab9db65802d706f611a15ea
+        run_id: 46978090594
+        artifact_name: ddd-source-package-nac20-2025-46978090594
+        artifact_sha256: ed21ebbd7204f0963298d21c50fb19db3bca89508db949f4f63786cd50924e3c
+        package_sha256: 3d112c7ee4114e8dee79031c2639db3ebe856d4788635ca8ba0f4c3822b81a94
+        receipt_path: territorios/nac20/evidencia/fuentes_territoriales/2025/836e5352e28576859c7d5e83d4f9e6e6a89e17fd5a31e1e307ed4918d21b02a7/46978090594/receipt.json
+        territorial_identity_sha256: 836e5352e28576859c7d5e83d4f9e6e6a89e17fd5a31e1e307ed4918d21b02a7
+        compatibility_report_sha256: db3b71b5a8627751c53b34a3d2ea564d1c5201bad561728498992e45eee03f80
+        compatibility_identity_sha256: 4b77d994ae4bd5e246473a49fb31dbae5e954d1253e1c3cd2b91b67ce9b6ec28
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: cf2066068368147f178bde7e86f8caaf2ba7358a
+        population_year: 2025
+        section_year: 2025
+        source_commit: f45589d98baff92cb7ceb54df900a8c36f6664a0
       evidence:
         territorial_product: territorios/nac20/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac20/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac21
   name: Congreso Huelva
   editions:
@@ -1482,22 +1482,22 @@ territories:
         run_id: 43779363183
         stage: M08
       preparation_evidence:
-        run_id: 43765769898
-        artifact_name: ddd-source-package-nac21-2025-43765769898
-        artifact_sha256: e2b43c1ba97dca38cc557f5cb15a91d623b998ddde8dd8b6a1ede7c152f6f936
-        package_sha256: a6ef1344caa231f7dc4a162b97be9dccac80e68e6d9ea73df7dc1e2e9a3545b7
-        receipt_path: territorios/nac21/evidencia/fuentes_territoriales/2025/7fdcb189e4e849d990b1aaf6a57cc5af6e49952bdf1ff7c0e5598d3d4010c137/43765769898/receipt.json
-        territorial_identity_sha256: 7fdcb189e4e849d990b1aaf6a57cc5af6e49952bdf1ff7c0e5598d3d4010c137
-        compatibility_report_sha256: bd12278a731f1ad1fe86118f24dc00af7fc64fd4e89d96ec11475534eb373573
-        compatibility_identity_sha256: f144c5ca49c1b5829709428637c62182e4b6d5ce7f6ded572e32bd1aff325e5f
+        run_id: 46978123561
+        artifact_name: ddd-source-package-nac21-2025-46978123561
+        artifact_sha256: 35f28772d40003fb67ffdcf91dd1e6cc6218e2fa25d5b4110185ba301bfa55e7
+        package_sha256: bd1dfda137b5b7762d06da64029b30cc4384a52670bb3a70ada09d3b9c627b2a
+        receipt_path: territorios/nac21/evidencia/fuentes_territoriales/2025/9f6a85717720b6814172ce2e9e0cfb2d3fd419d7cfef5d14dc4f56077539d5b8/46978123561/receipt.json
+        territorial_identity_sha256: 9f6a85717720b6814172ce2e9e0cfb2d3fd419d7cfef5d14dc4f56077539d5b8
+        compatibility_report_sha256: c1113a78e8560a05e31177a9c5c9bd046c61cb7fad22c87a097038c684ff1ac8
+        compatibility_identity_sha256: 331956f3bdc8d25c48617dbb094c1bfdf4d91796ade727190cf59c4e86b5c5ec
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 3f00aeeb0bcf77e9e4970332eea0a2c04f3c3d03
+        population_year: 2025
+        section_year: 2025
+        source_commit: f45589d98baff92cb7ceb54df900a8c36f6664a0
       evidence:
         territorial_product: territorios/nac21/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac21/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac22
   name: Congreso Huesca
   editions:
@@ -1518,18 +1518,18 @@ territories:
         run_id: 43783149315
         stage: M08
       preparation_evidence:
-        run_id: 43772965482
-        artifact_name: ddd-source-package-nac22-2025-43772965482
-        artifact_sha256: 5eb0cd85d8e328aaac758a4a280374e8a3680a548a39003ded7b1b0a7da17eaf
-        package_sha256: 25a2511f8065c0efd8a553a473d8df08a9488009d5e1f819b24172c9a9f5d458
-        receipt_path: territorios/nac22/evidencia/fuentes_territoriales/2025/0ec27f2584d3c68e8281498c88df41284c31fab9ce5c6eca87dc354dee93e939/43772965482/receipt.json
-        territorial_identity_sha256: 0ec27f2584d3c68e8281498c88df41284c31fab9ce5c6eca87dc354dee93e939
-        compatibility_report_sha256: 4d56766a46a03688f263e0f5d6186f835549e310ee1fd1774121f4181a16c616
-        compatibility_identity_sha256: 3429ea5558a00b006d0eab3c7fd2b7e10699c4e83f891d66aedd3db7a4cd62ab
+        run_id: 46983213406
+        artifact_name: ddd-source-package-nac22-2025-46983213406
+        artifact_sha256: 2aba7b8b5c426e9454e1b373ee05dcebdc4a2220ed99ec4e957d3c45aae528e1
+        package_sha256: 116c720b20d4aaef518d398bd78dfe318599af15a7bd108bb20ea21e392ffe4a
+        receipt_path: territorios/nac22/evidencia/fuentes_territoriales/2025/dff830a9a17bd8889dae7d0ebf2661c1bd971a30df9de3bafc166d53c8b8f526/46983213406/receipt.json
+        territorial_identity_sha256: dff830a9a17bd8889dae7d0ebf2661c1bd971a30df9de3bafc166d53c8b8f526
+        compatibility_report_sha256: cfb3a05e025bffa55992ffcf4f448d7a42d2a62a59a0397f52a704d3e68aa554
+        compatibility_identity_sha256: b6e2ecee59bfb74ff8e3c6213f057da0df6ab5d533d2f0ddd350f74c3d35b354
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: d350436502daaa745b62d7d8ab33372071a8692e
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       generation_enabled: false
       evidence:
         territorial_product: territorios/nac22/evidencia/catalogo/territorial_product_2025.json
@@ -1554,22 +1554,22 @@ territories:
         run_id: 43778534395
         stage: M08
       preparation_evidence:
-        run_id: 43765782167
-        artifact_name: ddd-source-package-nac23-2025-43765782167
-        artifact_sha256: d1cc01991990fa7b45ae3938167b7f1525243e5dc78c1ff5292564becac43a2b
-        package_sha256: c49b3dc860ad0755c8891d68330989652765081f07a9db6bd26febf021651b09
-        receipt_path: territorios/nac23/evidencia/fuentes_territoriales/2025/94c32429a8c5496797828f85c980206e37cfc198490adbe2588c4d722c8987c7/43765782167/receipt.json
-        territorial_identity_sha256: 94c32429a8c5496797828f85c980206e37cfc198490adbe2588c4d722c8987c7
-        compatibility_report_sha256: 64ad9fef2223214ab034bf4fc913e762579c3012eccc3486d839e0599585281a
-        compatibility_identity_sha256: 94e2104f53a4687a9601fed32c67f40dcfb1b7aa3f43b63f2d909b8b4e6c2f48
+        run_id: 46983246149
+        artifact_name: ddd-source-package-nac23-2025-46983246149
+        artifact_sha256: 6f0e94b71b1e9deda3eb02b7ceac77e429c0a8ca28c8817a72faf7b53a1e26c1
+        package_sha256: 68203fcc0c1b3cc951bd72bbe6f5b57b4ac278192029211638fe5b82431455b3
+        receipt_path: territorios/nac23/evidencia/fuentes_territoriales/2025/612264a1614152c82b622fbf1f5d1f683f680ab5b68b7fa77611fb7b0bcb997e/46983246149/receipt.json
+        territorial_identity_sha256: 612264a1614152c82b622fbf1f5d1f683f680ab5b68b7fa77611fb7b0bcb997e
+        compatibility_report_sha256: 979658178d9caad62a69d4cf1ceb964fcefcd5e29b77eaacc76382c65963f0cd
+        compatibility_identity_sha256: f352ddbfe5cb7b9c2683714c6c53aec46116bad21cb094fc24278a49fd665bd2
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 3f00aeeb0bcf77e9e4970332eea0a2c04f3c3d03
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac23/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac23/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac24
   name: Congreso León
   editions:
@@ -1590,22 +1590,22 @@ territories:
         run_id: 43779319643
         stage: M08
       preparation_evidence:
-        run_id: 43766201397
-        artifact_name: ddd-source-package-nac24-2025-43766201397
-        artifact_sha256: 7ea9a3f1be456d6335f7def8194e0dfcbe8dec13e518889001e47f2c263139eb
-        package_sha256: d12772139e06b1282a55e0f0a0a88a9683929ad19315be341d4d28b38d3487b1
-        receipt_path: territorios/nac24/evidencia/fuentes_territoriales/2025/436098e4c0b58ff94759de5eef3d4a56212f90fd9cc7ba174cdb39e18c25a05b/43766201397/receipt.json
-        territorial_identity_sha256: 436098e4c0b58ff94759de5eef3d4a56212f90fd9cc7ba174cdb39e18c25a05b
-        compatibility_report_sha256: bca1b2fcc15a1409ba82df812be849d4470d4951108dc8f0f085a1dcda098404
-        compatibility_identity_sha256: 5d426f64229f6684336218a4af7db6735276e709c788ea0fcf3abb23de77a669
+        run_id: 46983279605
+        artifact_name: ddd-source-package-nac24-2025-46983279605
+        artifact_sha256: 6acff12753c9b19b337b45bb696768e874ca42e79152597be1389a2f993f1d52
+        package_sha256: ba7daadb61e4cf96d62a443140c212adbca7f6bf14a8d6b69c11b9ee9c63f81b
+        receipt_path: territorios/nac24/evidencia/fuentes_territoriales/2025/4c88a6036381260b38fa763794f0653af716bd31f2de85377d44b57a14a2f2af/46983279605/receipt.json
+        territorial_identity_sha256: 4c88a6036381260b38fa763794f0653af716bd31f2de85377d44b57a14a2f2af
+        compatibility_report_sha256: 47915f549b8398ad6c555bb10b923fe0109ea85b3dfb969270040883f7809267
+        compatibility_identity_sha256: 0f24da027defc0869da3b0915bd0bef0680538a5fd1936a7821db389d4ed048c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: c810ab63fdd7b6949634cd2c7e38c0352c95feca
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac24/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac24/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac25
   name: Congreso Lérida
   editions:
@@ -1626,22 +1626,22 @@ territories:
         run_id: 43784056720
         stage: M08
       preparation_evidence:
-        run_id: 43773580960
-        artifact_name: ddd-source-package-nac25-2025-43773580960
-        artifact_sha256: a768373b131618ddd32ed3195d0760026f9a68020d769702b6468a7400b0404a
-        package_sha256: ea31d474d92b25ee747b1e90b5e7a1fdf55c7c2c147de4468590ebd99db8a59b
-        receipt_path: territorios/nac25/evidencia/fuentes_territoriales/2025/4ba6e4d70370002202a3e5d92d91aabddbf98312532d4a64f835019fabbc4dbe/43773580960/receipt.json
-        territorial_identity_sha256: 4ba6e4d70370002202a3e5d92d91aabddbf98312532d4a64f835019fabbc4dbe
-        compatibility_report_sha256: f510789ffa4f364cb99c04e2331537f1a673d809e450397d4bbd5a3ca727797f
-        compatibility_identity_sha256: 243be68d95282a78ea4324b4e2283b0cd399d4832f53bfd42a492b473a151a7e
+        run_id: 46983313491
+        artifact_name: ddd-source-package-nac25-2025-46983313491
+        artifact_sha256: 0ac8b43caf50dc07ff6f6f25118145337a6114cf68fc59887f7dcd691d83a981
+        package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
+        receipt_path: territorios/nac25/evidencia/fuentes_territoriales/2025/5711efedf55971dfb0855fa0a71f374103cb05324dd95bdf4996a8c3974c6c88/46983313491/receipt.json
+        territorial_identity_sha256: 5711efedf55971dfb0855fa0a71f374103cb05324dd95bdf4996a8c3974c6c88
+        compatibility_report_sha256: 27cb060875be1d9cdd4aad61b75a529b718060b7830ebd97a08a47c8d4e146f1
+        compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 91505a1d1e59eab38b70d59e8920c917f86db636
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac25/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac25/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac26
   name: Congreso La Rioja
   editions:
@@ -1662,22 +1662,22 @@ territories:
         run_id: 43784360729
         stage: M08
       preparation_evidence:
-        run_id: 43773865756
-        artifact_name: ddd-source-package-nac26-2025-43773865756
-        artifact_sha256: fb7b1a4e376140ea804db4293f09b6f77009a07eb1f303d442932ba7129c0a3f
-        package_sha256: b7314d58411ef10ca8b972b32d34e87d98fd4e15b6b7f788f8e103764941fe28
-        receipt_path: territorios/nac26/evidencia/fuentes_territoriales/2025/d30c2f5a5b5f7cd584c46c9e9d29c4fbc2c262f79ff70273aefabd4667b8e219/43773865756/receipt.json
-        territorial_identity_sha256: d30c2f5a5b5f7cd584c46c9e9d29c4fbc2c262f79ff70273aefabd4667b8e219
-        compatibility_report_sha256: fbd5b0bb0eb36d88e4add19617b670f01f319fcfcd94f3086eead93ff772dc85
-        compatibility_identity_sha256: af9dfb051beca2b9287f5f56e2426b5520b23f3fbdcf64ca1bdbfe6392b41fcc
+        run_id: 46983346421
+        artifact_name: ddd-source-package-nac26-2025-46983346421
+        artifact_sha256: f4a47ab910fd0cdb186e6e8fc12366f4925bd7d80065199e82e6e0a384b68e80
+        package_sha256: a44b2fa0d246e22c74f1e629d488bd591787bfa9bb6e0966f64045093dc6a982
+        receipt_path: territorios/nac26/evidencia/fuentes_territoriales/2025/2d4fcec6c7c27898e04a9207b9810b7107ec1c0db673016e7a381dbb71a15f64/46983346421/receipt.json
+        territorial_identity_sha256: 2d4fcec6c7c27898e04a9207b9810b7107ec1c0db673016e7a381dbb71a15f64
+        compatibility_report_sha256: befe4247ae269f99fda1feb69998208c07e2c99ef4cbed33c905019d8d6f2ee3
+        compatibility_identity_sha256: 8e51346ba0299607c8f2ed06be76ccba9c62707173390398628604c8cbdebd5d
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 5cbf4c62656e9738634173472af6110cad123037
+        population_year: 2025
+        section_year: 2025
+        source_commit: 622c9474180cddfcd8dc9d3ec67e38fd73484818
       evidence:
         territorial_product: territorios/nac26/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac26/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac27
   name: Congreso Lugo
   editions:

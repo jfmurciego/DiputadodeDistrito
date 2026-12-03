@@ -24,3 +24,13 @@ paths:
 
 ## Lecciones 08-11 (Coordinador)
 - La huella M05 es ahora el cierre de imports desde `modulos/05` (calculado, #547); antes era una lista a mano que apuntaba al v740 inactivo y no al v741. Tocar `ddd_core/config.py` invalida M05/M06. La capa M04 solo mira `m04_*.py`: posible hueco igual.
+- Lecciones 02-12 (T-666, T-666b; Coordinador): (1) El blob de M01/M02 entra en la identidad de la preparación previa a la
+  formación (`_pre_m04_implementation_binding`): tocarlos, aunque no cambie ningún mapa, invalida la preparación de todos
+  los territorios (lo detecta `test_reanudacion_m08_huerfano`, Ceuta); agrupar esos cambios en una sola PR. (2) Una línea
+  base de huellas solo sirve con sus entradas (paquete, seccionado, contrato) y las versiones de GEOS/shapely/numpy: en
+  otro entorno main dio huellas distintas en Badajoz y Pontevedra; comparar siempre rama frente a main en el mismo entorno
+  (T-685). (3) CP-SAT: la contigüidad por flujo o cortes perezosos no cierra ni Málaga; árbol padre/nivel con etiqueta
+  entera sí, y bloques de ½ cuota resuelven Madrid en 75 s; con `interleave_search` las asunciones no actúan (núcleo del
+  certificado por eliminación). (4) `bateria_motor entradas --desde-fuente` usa el contrato `_2025` y deja en `inputs/` el
+  recorte del último territorio: para 2025 usar `_2026` y luego `inputs/partes/reconstruir_fuentes.sh`. Al juzgar islas
+  con Deslinde, pasar `DDD_PARTITION` o salen violaciones falsas.

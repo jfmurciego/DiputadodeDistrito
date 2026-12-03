@@ -2,9 +2,9 @@
 """Descarga el ZIP de un artefacto de Actions y comprueba el sha256 de sus bytes antes de extraerlo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Verificación de bytes del paquete de fuentes
-FECHA: 2026-12-01
+FECHA: 2026-12-02
 ESTADO: candidato
 QUÉ HACE: T-625. La 00 antigua acreditaba el paquete territorial comparando el digest del artefacto con el del
   recibo (herramientas/consumir_par_fuentes_legislatura.py y sus pasos de la 00); en P20 el paquete se bajaba con
@@ -15,7 +15,8 @@ QUÉ HACE: T-625. La 00 antigua acreditaba el paquete territorial comparando el 
   4. solo si coinciden, lo extrae en `--dir` (rechaza rutas absolutas o con «..»).
 SALIDAS: 0 verificado y extraído; 52 digest distinto o sin digest de referencia (fallo cerrado);
   44 ausente o caducado; 75 cuota de egress de Actions; 42 otro fallo (clasificación de descargar_artefacto).
-ANTERIOR: ninguna (fichero nuevo)
+CAMBIOS: 1.0.1 (T-695): el nombre va codificado en la URL de `?name=` (antes sin codificar).
+ANTERIOR: legacy/herramientas/verificar_bytes_paquete_v1.0.0_20261201.py
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Sequence
+from urllib.parse import quote
 
 from herramientas.descargar_artefacto import EXIT_EGRESS, EXIT_MISSING, EXIT_OTHER, clasificar
 
@@ -55,7 +57,7 @@ def _gh(args: Sequence[str]) -> bytes:
 
 
 def _artefacto(repo: str, run_id: str, nombre: str) -> dict:
-    datos = json.loads(_gh(["api", f"repos/{repo}/actions/runs/{run_id}/artifacts?name={nombre}&per_page=100"]))
+    datos = json.loads(_gh(["api", f"repos/{repo}/actions/runs/{run_id}/artifacts?name={quote(nombre, safe='')}&per_page=100"]))
     vivos = [a for a in datos.get("artifacts") or [] if a.get("name") == nombre and not a.get("expired")]
     if not vivos:
         raise Fallo(EXIT_MISSING, f"ARTIFACT_MISSING: {nombre} (run {run_id}) ausente o caducado")

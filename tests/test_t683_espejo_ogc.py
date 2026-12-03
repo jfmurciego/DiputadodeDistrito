@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.1
-# CAMBIOS: 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.0_20261202.py
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.1_20261202.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -129,6 +129,38 @@ class FetchConEspejo(unittest.TestCase):
         self.assertEqual(ine.llamadas, 0)
 
 
+class HuellaNormalizada(unittest.TestCase):
+    """UNA función compartida (espejo_ine_ogc.huella_normalizada): sin la clave de primer nivel timeStamp, nada más."""
+
+    @staticmethod
+    def _resp(ts="2026-12-02T17:31:15.699Z", **extra):
+        doc = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "01", "CUSEC": "0100101001", "timeStamp": "interno"}}],
+               "numberMatched": 1, "numberReturned": 1, "timeStamp": ts}
+        doc.update(extra)
+        return json.dumps(doc).encode()
+
+    def test_dos_respuestas_que_solo_difieren_en_el_timestamp_de_primer_nivel_dan_la_misma_huella(self):
+        a, b = self._resp("2026-12-02T17:31:15.699Z"), self._resp("2026-12-02T17:31:20.032Z")
+        self.assertNotEqual(hashlib.sha256(a).hexdigest(), hashlib.sha256(b).hexdigest())
+        self.assertEqual(esp.huella_normalizada(a), esp.huella_normalizada(b))
+
+    def test_cualquier_otra_diferencia_cambia_la_huella(self):
+        base = esp.huella_normalizada(self._resp())
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp(links=[{"rel": "next"}])))   # timeStamp y un campo más
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b"0100101001", b"0100101009")))  # un dato de una feature
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b'"interno"', b'"otro"')))  # timeStamp ANIDADO: no se ignora
+        self.assertNotEqual(base, esp.huella_normalizada(self._resp().replace(b'"numberMatched": 1', b'"numberMatched": 1.0')))  # el número tal como viene
+        d = json.loads(self._resp()); d["features"].append(d["features"][0])
+        self.assertNotEqual(base, esp.huella_normalizada(json.dumps(d).encode()))
+        sin = json.loads(self._resp()); sin.pop("timeStamp")
+        self.assertEqual(base, esp.huella_normalizada(json.dumps(sin).encode()))  # sin timeStamp: la misma huella (solo se quita esa clave)
+
+    def test_no_es_json_o_no_es_un_objeto_lanza_valueerror(self):
+        for malo in (b"<?xml version='1.0'?><x/>", b"[1, 2]", b'{"cortado": ', b"\xff\xfe"):
+            with self.assertRaises(ValueError):
+                esp.huella_normalizada(malo)
+
+
 class IndiceReal(unittest.TestCase):
     def test_52_provincias_mas_el_padron(self):
         doc = json.loads(esp.INDICE.read_text(encoding="utf-8"))
@@ -192,10 +224,16 @@ if [ -z "$cpro" ]; then printf 'Secciones;Periodo;Total\n0100101001;2025;5\n' > 
 [ "$cpro" = "$STUB_XML" ] && { printf '<?xml version="1.0"?><ServiceExceptionReport><ServiceException>fallo</ServiceException></ServiceExceptionReport>' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_CORTADO" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CU' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_DISTINTA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "revision": "nueva"}}]}' "$cpro" > "$out"; exit 0; }
+if [ "$cpro" = "$STUB_TIMESTAMP" ]; then printf '{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:%02dZ", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$n" "$cpro" "$cpro" > "$out"; exit 0; fi
+if [ "$cpro" = "$STUB_TS_MAS" ]; then printf '{"type": "FeatureCollection", "timeStamp": "2026-12-02T10:00:%02dZ", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001", "revision": %s}}]}' "$n" "$cpro" "$cpro" "$n" > "$out"; exit 0; fi
+if [ "$cpro" = "$STUB_TS_ANIDADO" ]; then printf '{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001", "timeStamp": "2026-12-02T10:00:%02dZ"}}]}' "$cpro" "$cpro" "$n" > "$out"; exit 0; fi
+[ "$cpro" = "$STUB_PAGINADA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}], "links": [{"rel": "next", "href": "x"}]}' "$cpro" > "$out"; exit 0; }
+[ "$cpro" = "$STUB_TRUNCADO" ] && { printf '{"type": "FeatureCollection", "numberMatched": 4700, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s"}}]}' "$cpro" > "$out"; exit 0; }
 [ "$cpro" = "$STUB_VACIO" ] && { printf '{"type": "FeatureCollection", "features": []}' > "$out"; exit 0; }
 [ "$cpro" = "$STUB_OTRA" ] && { printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "99"}}]}' > "$out"; exit 0; }
 if [ "$cpro" = "$STUB_NODET" ] && [ "$n" -ge 2 ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "llamada": %s}}]}' "$cpro" "$n" > "$out"; exit 0; fi
-printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"
+if [ "$cpro" = "$STUB_SINCONTEO" ]; then printf '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"; exit 0; fi
+printf '{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' "$cpro" "$cpro" > "$out"
 """
 
 GH = r"""#!/bin/sh
@@ -214,7 +252,7 @@ esac
 
 
 def provincia(cpro: str) -> bytes:
-    return ('{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' % (cpro, cpro)).encode()
+    return ('{"type": "FeatureCollection", "numberMatched": 1, "numberReturned": 1, "features": [{"type": "Feature", "properties": {"CPRO": "%s", "CUSEC": "%s00101001"}}]}' % (cpro, cpro)).encode()
 
 
 class GuionDelMac(unittest.TestCase):
@@ -236,7 +274,7 @@ class GuionDelMac(unittest.TestCase):
     def _ejecutar(self, **env):
         import os
         import subprocess
-        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", **env}
+        entorno = {**os.environ, "HOME": str(self.home), "STUB_ESTADO": str(self.estado), "STUB_FALLA_SUBIDA": "", "STUB_FALLA_CPRO": "", "STUB_NODET": "", "STUB_HTML": "", "STUB_XML": "", "STUB_CORTADO": "", "STUB_VACIO": "", "STUB_OTRA": "", "STUB_DISTINTA": "", "STUB_FALLA_LISTA": "", "STUB_PAGINADA": "", "STUB_TRUNCADO": "", "STUB_SINCONTEO": "", "STUB_TIMESTAMP": "", "STUB_TS_MAS": "", "STUB_TS_ANIDADO": "", **env}
         return subprocess.run(["sh", str(SCRIPT)], env=entorno, capture_output=True, text=True, timeout=120)
 
     def _subidas(self):
@@ -280,6 +318,46 @@ class GuionDelMac(unittest.TestCase):
         self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
         self.assertEqual(self._subidas(), [])
 
+    def test_no_determinista_conserva_los_ficheros_y_diagnostica(self):
+        r = self._ejecutar(STUB_NODET="07")
+        self.assertNotEqual(r.returncode, 0)
+        nuevo = self.home / "ddd-espejo-ine" / "nuevo"
+        self.assertTrue((nuevo / "secciones_2025_07.geojson").is_file() and (nuevo / "secciones_2025_07.geojson.2").is_file())
+        self.assertIn("DIAGNOSTICO NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertIn("(c) features: descarga1=1 descarga2=1", r.stderr)
+        self.assertIn("(b) el resto del contenido NO es identico", r.stderr)
+        self.assertIn('"llamada": 2', r.stderr)  # primeros trozos distintos, recortados
+        self.assertTrue((nuevo / "diagnostico_NO_DETERMINISTA_07.txt").is_file())
+        self.assertEqual(self._subidas(), [])
+
+    def test_el_guion_del_mac_no_acepta_que_solo_cambie_el_timestamp(self):
+        # la regla del timeStamp exige comparar JSON parseado: no está soportada en el Mac (el propietario usa Windows)
+        r = self._ejecutar(STUB_TIMESTAMP="07")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("NO_DETERMINISTA CPRO=07", r.stderr)
+        self.assertIn("NO acepta que solo difiera el timeStamp: usa espejo_windows.ps1", r.stderr)
+        self.assertRegex(r.stderr, r'timeStamp : "timeStamp": "2026-12-02T10:00:0\d+Z" / "timeStamp": "2026-12-02T10:00:0\d+Z"')
+        self.assertEqual(self._subidas(), [])
+        nuevo = self.home / "ddd-espejo-ine" / "nuevo"
+        self.assertTrue((nuevo / "secciones_2025_07.geojson").is_file() and (nuevo / "secciones_2025_07.geojson.2").is_file())
+
+    def test_el_manifiesto_del_mac_no_declara_reglas_de_timestamp(self):
+        self.assertEqual(self._ejecutar().returncode, 0)
+        texto = (self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8")
+        self.assertNotIn("comparacion_excluye", texto)
+        self.assertNotIn("regla_determinismo", texto)
+
+    def test_solo_provincia_baja_y_valida_una_sola_sin_tocar_el_release(self):
+        r = self._ejecutar(SOLO_PROVINCIA="01")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(self._subidas(), [])
+        self.assertFalse((self.estado / "release").exists())  # no se creó el release
+        self.assertTrue((self.estado / "llamadas_01").exists())
+        self.assertFalse((self.estado / "llamadas_02").exists())
+        self.assertFalse((self.estado / "llamadas_padron").exists())
+        self.assertIn("SOLO_PROVINCIA=01", r.stdout)
+        self.assertIn("01 secciones_2025_01.geojson", r.stdout)
+
     def test_una_pagina_html_para(self):
         r = self._ejecutar(STUB_HTML="03")
         self.assertNotEqual(r.returncode, 0)
@@ -295,6 +373,22 @@ class GuionDelMac(unittest.TestCase):
                 self.assertIn("ESPEJO_NO_VALIDO CPRO=04", r.stderr)
                 self.assertIn(motivo, r.stderr)
                 self.assertEqual(self._subidas(), [])
+
+    def test_una_respuesta_paginada_o_incompleta_para_con_espejo_incompleto(self):
+        for variable, motivo in (("STUB_PAGINADA", "paginada (enlace rel=next)"), ("STUB_TRUNCADO", "numberMatched=4700 y llegaron 1 features")):
+            with self.subTest(variable):
+                self.setUp()
+                r = self._ejecutar(**{variable: "08"})
+                self.assertNotEqual(r.returncode, 0, variable)
+                self.assertIn("ESPEJO_NO_VALIDO CPRO=08", r.stderr)
+                self.assertIn("ESPEJO_INCOMPLETO", r.stderr)
+                self.assertIn(motivo, r.stderr)
+                self.assertEqual(self._subidas(), [])
+
+    def test_sin_numbermatched_avisa_con_features_y_bytes_pero_sigue(self):
+        r = self._ejecutar(STUB_SINCONTEO="08")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(r.stderr, r"AVISO CPRO=08: el servidor no da numberMatched.*\(1 recibidas, [0-9]+ bytes\)")
 
     def test_un_asset_publicado_que_no_coincide_con_el_manifiesto_publicado_para(self):
         self.assertEqual(self._ejecutar().returncode, 0)
@@ -473,6 +567,54 @@ class TraerEIndexar(unittest.TestCase):
                 (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
                 with self.assertRaisesRegex(SystemExit, "ESPEJO_NO_VALIDO secciones_2025_03"):
                     esp.indexar(copia, self.ind)
+
+    def test_indexar_exige_la_provincia_completa(self):
+        import shutil
+        variantes = {
+            "paginada": ('{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"CPRO": "03"}}], "links": [{"rel": "next", "href": "x"}]}', "rel=next"),
+            "matched": ('{"type": "FeatureCollection", "numberMatched": 4700, "features": [{"type": "Feature", "properties": {"CPRO": "03"}}]}', "numberMatched=4700"),
+            "returned": ('{"type": "FeatureCollection", "numberReturned": 10, "features": [{"type": "Feature", "properties": {"CPRO": "03"}}]}', "numberReturned=10"),
+        }
+        for nombre, (texto, motivo) in variantes.items():
+            with self.subTest(nombre):
+                copia = self.td / ("i" + nombre)
+                shutil.copytree(self.salida, copia)
+                datos = texto.encode()
+                man = json.loads((copia / "MANIFIESTO.json").read_text(encoding="utf-8"))
+                (copia / "secciones_2025_03.geojson").write_bytes(datos)
+                man["piezas"][2].update(sha256=hashlib.sha256(datos).hexdigest(), bytes=len(datos))
+                (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+                with self.assertRaisesRegex(SystemExit, "ESPEJO_INCOMPLETO secciones_2025_03.*" + motivo):
+                    esp.indexar(copia, self.ind)
+
+    def test_indexar_escribe_la_huella_normalizada_de_cada_provincia_a_partir_de_los_assets(self):
+        esp.indexar(self.salida, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        # JSON canónico literal e independiente (claves ordenadas, sin espacios) de la respuesta simulada de Soria
+        canonico = '{"features":[{"properties":{"CPRO":"42","CUSEC":"4200101001"},"type":"Feature"}],"numberMatched":1,"numberReturned":1,"type":"FeatureCollection"}'
+        self.assertEqual(doc["piezas"][41]["sha256_normalizado"], hashlib.sha256(canonico.encode()).hexdigest())
+        self.assertTrue(all(p["sha256_normalizado"] for p in doc["piezas"][:52]))
+        self.assertNotIn("sha256_normalizado", doc["piezas"][52])  # el padrón no lleva huella normalizada
+
+    def test_indexar_no_cambia_una_huella_normalizada_ya_fijada(self):
+        esp.indexar(self.salida, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        doc["piezas"][0]["sha256_normalizado"] = "0" * 64
+        self.ind.write_text(json.dumps(doc), encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "INDICE_HUELLA_FIJADA_DISTINTA.*sha256_normalizado"):
+            esp.indexar(self.salida, self.ind)
+
+    def test_indexar_copia_comparacion_excluye_si_el_manifiesto_la_anota(self):
+        import shutil
+        copia = self.td / "ts"
+        shutil.copytree(self.salida, copia)
+        man = json.loads((copia / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        man["piezas"][6]["comparacion_excluye"] = "timeStamp"
+        (copia / "MANIFIESTO.json").write_text(json.dumps(man), encoding="utf-8")
+        esp.indexar(copia, self.ind)
+        doc = json.loads(self.ind.read_text(encoding="utf-8"))
+        self.assertEqual(doc["piezas"][6].get("comparacion_excluye"), "timeStamp")
+        self.assertNotIn("comparacion_excluye", doc["piezas"][7])
 
     def test_indexar_no_cambia_una_huella_ya_fijada(self):
         esp.indexar(self.salida, self.ind)
