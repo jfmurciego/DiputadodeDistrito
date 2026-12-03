@@ -3,7 +3,7 @@
 # VERSIÓN: 1.1.3
 # FECHA: 2026-12-03
 # ESTADO: candidato
-# CAMBIOS 1.1.3 (T-711, aviso del Planificador): `gh api .../releases/tags/$TAG --jq` ante un 404 escribe el JSON del error en stdout, REL no quedaba vacío, el release no se creaba y la URL de subida llevaba ese JSON («unsupported protocol scheme»): ahora se comprueba el código de salida de gh y solo vale un id numérico (si no, se crea el release o se para con su motivo).
+# CAMBIOS 1.1.3 (T-683e: falla en el Mac real del propietario con «head: illegal byte count -- 0» y da NO_DETERMINISTA con dos descargas que solo difieren en el timeStamp): la regla del timeStamp se hace con perl (contar la clave, profundidad de llaves y corchetes, sustituir su valor y comparar con shasum), sin `grep -b` ni `head -c` (BSD no se comporta como GNU: en un JSON de una sola línea el desplazamiento es 0); `es_html` con `grep -E`; probado con ficheros de ~12 MB en una línea y en el job de macOS de la PR (tests/test_t683e_guiones_so.py). T-711, aviso del Planificador: `gh api .../releases/tags/$TAG --jq` ante un 404 escribe el JSON del error en stdout, REL no quedaba vacío, el release no se creaba y la URL de subida llevaba ese JSON («unsupported protocol scheme»): ahora se comprueba el código de salida de gh y solo vale un id numérico (si no, se crea el release o se para con su motivo).
 # CAMBIOS 1.1.2 (re-revisión de #1288): la provincia que se baja del INE para comparar con un asset ya subido sin MANIFIESTO se valida con la misma comprobación estricta (página HTML, FeatureCollection completo, sin rel=next, numberMatched/numberReturned, CPRO) ANTES de compararla: una respuesta incompleta que subió una pasada cortada y que el INE sigue dando ya no se acepta.
 # CAMBIOS 1.1.1 (revisión de #1288): (1) el manifiesto publicado se aplana con `tr '}' '\n'` (el sed de macOS no entiende `\n` en el reemplazo y dejaba el manifiesto en una línea: la huella de cualquier pieza valía para todas); (2) SOLO_BAJAR=1: baja, valida y escribe el MANIFIESTO
 #   en $TRABAJO/nuevo SIN gh, SIN release y SIN subir nada (equivale a -SoloBajar de Windows; con SOLO_PROVINCIA=NN, solo esa provincia); (3) un asset que ya está en el release y NO tiene MANIFIESTO.json publicado ya no se salta sin mirar: una provincia se baja otra vez del INE y debe ser igual a la del release
@@ -53,7 +53,7 @@ fallo() { echo "ERROR: $1" >&2; exit 1; }
 url_de() { printf '%s?f=application%%2Fgeo%%2Bjson&filter=CPRO%%3D%%27%s%%27&filter-lang=cql2-text&limit=10000' "$OGC" "$1"; }
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 tam() { wc -c < "$1" | tr -d ' '; }
-es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -q 'doctype\|<html'; }
+es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -Eq 'doctype|<html'; }
 # Respuesta OGC válida: un solo objeto JSON completo, FeatureCollection con al menos una Feature y todas las CPRO iguales a la pedida (sin intérpretes ni jq).
 # Un informe de excepción XML con HTTP 200, un JSON cortado o una provincia equivocada paran. La comprobación estricta (json.loads) la repite `indexar` antes de fijar el índice.
 valida_provincia() {
@@ -81,20 +81,14 @@ valida_provincia() {
 }
 # Regla del timeStamp (solo shell: grep/head/tr/sed/cmp). Devuelve 0 si las dos descargas difieren SOLO en el valor del timeStamp de primer nivel; no escribe nada en el repositorio ni toca los ficheros.
 solo_cambia_timestamp() {
+  # perl (viene en macOS y en Linux): sin `grep -b` ni `head -c` (en un JSON de una sola línea el desplazamiento es 0 y el head de BSD no admite -c 0; T-683e)
   for t_f in "$1" "$2"; do
-    [ "$(grep -Eo '"timeStamp"' "$t_f" | wc -l | tr -d ' ')" = "1" ] || return 1
-    t_off="$(grep -Fbo '"timeStamp"' "$t_f" | head -1 | cut -d: -f1)"
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '{' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd '}' | wc -c | tr -d ' ')"
-    [ $((t_a - t_b)) -eq 1 ] || return 1
-    t_a="$(head -c "$t_off" "$t_f" | tr -cd '[' | wc -c | tr -d ' ')"; t_b="$(head -c "$t_off" "$t_f" | tr -cd ']' | wc -c | tr -d ' ')"
-    [ "$t_a" = "$t_b" ] || return 1
-    grep -Eq '"timeStamp" *: *"[^"]*"' "$t_f" || return 1
+    t_ok="$(perl -0777 -ne 'my $n = () = /"timeStamp"/g; if ($n == 1 && /"timeStamp"\s*:\s*"[^"]*"/) { my $pre = substr($_, 0, $-[0]); my $a = ($pre =~ tr/{//); my $b = ($pre =~ tr/}//); my $c = ($pre =~ tr/[//); my $d = ($pre =~ tr/]//); print(($a - $b == 1 && $c == $d) ? "si" : "no") } else { print "no" }' "$t_f")" || return 1
+    [ "$t_ok" = "si" ] || return 1
   done
-  sed -E 's/("timeStamp" *: *")[^"]*(")/\1TIMESTAMP_NORMALIZADO\2/' "$1" > "$TRABAJO/nuevo/_n1"
-  sed -E 's/("timeStamp" *: *")[^"]*(")/\1TIMESTAMP_NORMALIZADO\2/' "$2" > "$TRABAJO/nuevo/_n2"
-  if cmp -s "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"; then t_r=0; else t_r=1; fi
-  rm -f "$TRABAJO/nuevo/_n1" "$TRABAJO/nuevo/_n2"
-  return "$t_r"
+  t_h1="$(perl -0777 -pe 's/("timeStamp"\s*:\s*")[^"]*(")/${1}TIMESTAMP_NORMALIZADO${2}/' "$1" | shasum -a 256 | cut -d' ' -f1)"
+  t_h2="$(perl -0777 -pe 's/("timeStamp"\s*:\s*")[^"]*(")/${1}TIMESTAMP_NORMALIZADO${2}/' "$2" | shasum -a 256 | cut -d' ' -f1)"
+  [ -n "$t_h1" ] && [ "$t_h1" = "$t_h2" ]
 }
 # NO_DETERMINISTA: se conservan los dos ficheros y se explica en qué difieren (sin jq ni intérpretes: grep/tr/sort/diff; aproximado: los «campos de primer nivel» son los tres que el INE suele cambiar y el resto
 # se compara como conjunto ordenado de trozos separados por comas). Sin geometrías completas ni datos personales: solo recuentos y los primeros trozos distintos, recortados.

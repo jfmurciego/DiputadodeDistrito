@@ -4,7 +4,7 @@
 # FECHA: 2026-12-03
 # ESTADO: candidato
 # ANTERIOR: legacy/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac_v1.0.0_20261203.sh
-# CAMBIOS 1.0.1 (T-711, aviso del Planificador): ante un 404 `gh api .../releases/tags/$TAG --jq` escribe el JSON del error en stdout y REL no quedaba vacío (el release no se creaba y la URL de subida llevaba ese JSON): se comprueba el código de salida de gh y solo vale un id numérico.
+# CAMBIOS 1.0.1 (T-683e: repaso BSD/GNU de todo el guion; la única diferencia era `grep -q 'a\|b'`, ahora `grep -E`; head -c, od, cmp y shasum se prueban en el job de macOS de la PR. T-711, aviso del Planificador): ante un 404 `gh api .../releases/tags/$TAG --jq` escribe el JSON del error en stdout y REL no quedaba vacío (el release no se creaba y la URL de subida llevaba ese JSON): se comprueba el código de salida de gh y solo vale un id numérico.
 # CAMBIOS: 1.0.0: fichero nuevo (T-691): espejo en un release de las dos piezas del Censo 2011 que faltan en el índice de fuentes (`orchestracion/fuentes_r2.json`): indicadores por sección
 #   censal (indicadores_seccion_censal_csv.zip) y cartografía (cartografia_censo2011_nacional.zip). Mismo patrón que T-683 (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh).
 # MOTIVO: el INE corta la conexión a los runners y a la nube; P76 (herramientas/subir_fuentes_r2.py) toma las piezas de este release y las sube a R2 si su huella es la del índice (D-198).
@@ -34,7 +34,7 @@ cartografia|cartografia_censo2011_nacional.zip|https://www.ine.es/censos2011_dat
 fallo() { echo "ERROR: $1" >&2; exit 1; }
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 tam() { wc -c < "$1" | tr -d ' '; }
-es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -q 'doctype\|<html'; }
+es_html() { head -c 200 "$1" | tr 'A-Z' 'a-z' | grep -Eq 'doctype|<html'; }
 bajar_url() {
   i=1
   while [ "$i" -le 6 ]; do
