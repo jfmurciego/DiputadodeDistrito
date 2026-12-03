@@ -7,7 +7,7 @@ VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS 1.6.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y 3 intentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702).
+CAMBIOS 1.6.0 (T-717): cada llamada deja una traza en stderr (`R2 <op> <clave> rc=<n> <s>s`, o FALLO) para distinguir un cuelgue de un cierre lento. toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y 3 intentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702).
 ANTERIOR (1.5.0): legacy/herramientas/campana_estado_v1.5.0_20261203.py
 CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
   el ETag: si otro territorio reescribe el objeto entre la consulta y la descarga, el ETag cambia y la lectura falla (P00
@@ -208,11 +208,17 @@ class AlmacenR2:
     def _aws(self, args: list[str], entrada: bytes | None = None):
         """T-717: toda llamada pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y reintentos acotados); un cuelgue falla
         cerrado con AWS_TIMEOUT/AWS_RED en vez de agotar el tope del job (run 47096278205)."""
+        objetivo = next((x for x in args if x.startswith("s3://")), args[args.index("--prefix") + 1] if "--prefix" in args else "")
+        t0 = time.monotonic()
         try:
-            return aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
-                                   tope_s=aws_r2.TOPE_S)
+            p = aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
+                                tope_s=aws_r2.TOPE_S)
         except aws_r2.AwsFallo as exc:
+            print(f"R2 {args[0]} {args[1]} {objetivo} FALLO {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
             raise EstadoError(f"CAMPANA_R2_{exc}") from exc
+        # Traza por llamada (stderr): distingue «colgado» (la última línea sin cerrar) de «lento» (muchas líneas) en el cierre
+        print(f"R2 {args[0]} {args[1]} {objetivo} rc={p.returncode} {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
+        return p
 
     def leer(self, clave: str) -> bytes | None:
         """Lee la versión vigente. El CLI descarga con If-Match sobre el ETag: si otro territorio reescribe el objeto entre la
