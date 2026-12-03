@@ -9,7 +9,8 @@
 # CAMBIOS 1.0.2 (T-220): carpeta y fichero renombrados al id nuevo de la tabla maestra (territorios/nac35/, meta.territory_id); semilla y contenido sin cambios.
 # CAMBIOS 1.0.3 (T-666c, D-268, D-275): reparto 7/1/2 (Gran Canaria 7, Fuerteventura 1, Lanzarote y La Graciosa 2)
 #   en lugar de 8/1/1; 35-G01 con 2 distritos exentos de suelo (peldaño ①). D-268 deroga D-83: se retira la exención de
-#   techo de 35-G01 (T-235) y la de suelo de 35-C02 (Fuerteventura, 1,10 de la media, no la necesita).
+#   techo de 35-G01 (T-235) y la de suelo de 35-C02 (Fuerteventura, 1,10 de la media, no la necesita). Techo general
+#   del Congreso (1,15; tolerancia 0,15) en lugar de 1,40 (P08): D-268, nunca umbrales por territorio (Planificador).
 # ANTERIOR: legacy/territorios/nac35/config/nac35_2026_v1.0.2_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito
@@ -78,8 +79,8 @@ territory_contract:
   legal_apportionment_context: null
   district_apportionment: hamilton_components
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.4
-  target_tolerance_ratio: 0.4
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   require_graph_contiguity: true
   require_single_admin_level_1_per_district: true
   require_municipality_discipline: true
@@ -91,9 +92,9 @@ territory_contract:
   small_component_exception_policy: one_contiguous_district_floor_exception
   status: source_prepared_pending_pre_m04
   limits_profile: exception
-  limits_exception_rationale: 'Decisión del propietario 31-10-2026: Lanzarote y La Graciosa
-    forman un solo distrito (1,38 de la media), así que el techo provincial sube a 1,40; suelo
-    85 % y municipios indivisibles bajo el techo como en el resto.'
+  limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el piloto
+    Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide.
+    T-666c (D-268, D-275): Las Palmas vuelve al techo general; P08 (1,40) retirado.'
   limits_exception_evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits
   limits_exception_decided_at: '2026-10-31'
 modulos:
@@ -205,8 +206,8 @@ validation:
     35-G01: 166878
   expected_districts: 10
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.4
-  target_tolerance_ratio: 0.4
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   province_apportionment: hamilton_components
   province_districts:
     35-C01: 7
