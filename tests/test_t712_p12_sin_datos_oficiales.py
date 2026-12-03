@@ -85,7 +85,7 @@ class P12SinDatosOficiales(unittest.TestCase):
     def test_ninguna_salida_de_resolver_a_dev_null(self):
         self.assertNotIn(">/dev/null", _run_paso())
 
-    def test_ensayo_52_provincias_del_registro(self):
+    def test_las_52_provincias_del_registro_dan_estado_explicito(self):
         pend = provincias_pendientes()
         self.assertEqual(len(pend), 52)
         mudas = []
