@@ -1,10 +1,10 @@
 {
  "test_almacen_fuentes_local.py": {
-  "motivo": "DDD_LOCAL_STORE",
+  "motivo": "requiere almacén explícito",
   "n": 1
  },
  "test_bateria_motor.py": {
-  "motivo": "{t}: el vigente publicado ya no es el run {run}; actualizar el extracto REALES_R3",
+  "motivo": "el vigente publicado ya no es el run del extracto REALES_R3; actualizar el extracto",
   "n": 1
  },
  "test_catalogo_pilotos_m08_versiones.py": {
@@ -12,7 +12,7 @@
   "n": 1
  },
  "test_catalogo_procedencia.py": {
-  "motivo": "DDD_EN_PR",
+  "motivo": "la comparación con el estado vivo corre en main, nocturna y «Estado vivo»; en PR el estado vivo puede cambiar bajo la PR: se prueba la raíz congelada",
   "n": 2
  },
  "test_certificador_exacto.py": {
@@ -44,7 +44,7 @@
   "n": 1
  },
  "test_datos_ensayo_congreso_t333.py": {
-  "motivo": "DDD_ZIP_INFOELECTORAL_2023",
+  "motivo": "ZIP oficial no disponible (DDD_ZIP_INFOELECTORAL_2023)",
   "n": 1
  },
  "test_ddd_auto.py": {
@@ -56,15 +56,15 @@
   "n": 1
  },
  "test_ensayo_03_t332.py": {
-  "motivo": "command -v jq >/dev/null 2>&1",
+  "motivo": "jq no disponible",
   "n": 4
  },
  "test_ensemble_exencion_suelo.py": {
-  "motivo": "gerrychain",
+  "motivo": "gerrychain no instalado",
   "n": 1
  },
  "test_ensemble_integration.py": {
-  "motivo": "gerrychain",
+  "motivo": "GerryChain no instalado",
   "n": 2
  },
  "test_equivalencia_seccionados.py": {
@@ -72,7 +72,7 @@
   "n": 1
  },
  "test_generar_hemiciclo.py": {
-  "motivo": "DDD_MESA_ZIP",
+  "motivo": "DDD_MESA_ZIP no definido",
   "n": 1
  },
  "test_hooks_claude.py": {
@@ -80,19 +80,19 @@
   "n": 1
  },
  "test_m05_gerrychain_engine.py": {
-  "motivo": "gerrychain",
+  "motivo": "GerryChain no instalado",
   "n": 1
  },
  "test_m05_gerrychain_strategy.py": {
-  "motivo": "gerrychain; Checkpoint M03/M04 de Galicia no disponible",
+  "motivo": "GerryChain no instalado; Checkpoint M03/M04 de Galicia no disponible",
   "n": 2
  },
  "test_m05_population_status_integrity.py": {
-  "motivo": "DDD_M05_MADRID_RUN_DIR",
+  "motivo": "set DDD_M05_MADRID_RUN_DIR to a frozen official run",
   "n": 1
  },
  "test_motor2_aceptacion.py": {
-  "motivo": "DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, docs/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
+  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, docs/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
   "n": 3
  },
  "test_motor2_cadena_rapida.py": {
@@ -100,7 +100,7 @@
   "n": 1
  },
  "test_motor2_competicion_d8.py": {
-  "motivo": "gerrychain; DDD_SECCIONADO_DIR; DDD_BATERIA_OUT",
+  "motivo": "sin gerrychain; sin DDD_SECCIONADO_DIR o geopandas; sin DDD_BATERIA_OUT o geopandas",
   "n": 4
  },
  "test_motor2_exhaustivo.py": {
@@ -108,7 +108,7 @@
   "n": 2
  },
  "test_motor2_naturalidad.py": {
-  "motivo": "importlib; DDD_SECCIONADO_DIR",
+  "motivo": "sin shapely; necesita el seccionado INE (DDD_SECCIONADO_DIR)",
   "n": 2
  },
  "test_motor2_poda_constantes.py": {
@@ -128,11 +128,11 @@
   "n": 2
  },
  "test_r015_invariantes.py": {
-  "motivo": "DDD_SKIP_LEGACY_CHECK",
+  "motivo": "legacy se valida tras completar la migración R015",
   "n": 1
  },
  "test_r038_operacion_limpia.py": {
-  "motivo": "DDD_SKIP_LEGACY_CHECK",
+  "motivo": "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
   "n": 2
  },
  "test_reagregacion_historico.py": {
@@ -152,7 +152,7 @@
   "n": 3
  },
  "test_t220_huella_puentes_shell.py": {
-  "motivo": ") is None, ",
+  "motivo": "sin bash",
   "n": 1
  },
  "test_t230b_par_idempotente.py": {
@@ -180,7 +180,7 @@
   "n": 1
  },
  "test_t345_composicion_boe.py": {
-  "motivo": "DDD_BOE_DESCARGA",
+  "motivo": "descarga de boe.es solo con DDD_BOE_DESCARGA=1",
   "n": 1
  },
  "test_t361_catalogo_procedencia_publico.py": {
@@ -188,7 +188,7 @@
   "n": 1
  },
  "test_t365_historico_epoca.py": {
-  "motivo": "geopandas",
+  "motivo": "sin geopandas",
   "n": 1
  },
  "test_t396_sin_seccionado.py": {
@@ -224,7 +224,7 @@
   "n": 1
  },
  "test_t564_contratos_2026.py": {
-  "motivo": "DDD_ZIP_INFOELECTORAL_2023",
+  "motivo": "ZIP oficial 2023 no disponible (DDD_ZIP_INFOELECTORAL_2023)",
   "n": 1
  },
  "test_t591a_paridad_historica.py": {
@@ -280,15 +280,15 @@
   "n": 1
  },
  "test_t690_acreditar_campana.py": {
-  "motivo": "git necesario; ) and shutil.which(",
+  "motivo": "git necesario; git y bash necesarios",
   "n": 2
  },
  "test_t690_ensayo_campana.py": {
-  "motivo": ") and shutil.which(",
+  "motivo": "git y bash necesarios",
   "n": 1
  },
  "test_t691_espejo_censo2011.py": {
-  "motivo": "shasum; zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)",
+  "motivo": "hace falta shasum y sh; zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)",
   "n": 2
  },
  "test_t696_estado_final_catalogo.py": {
@@ -348,7 +348,7 @@
   "n": 1
  },
  "test_visor_v4_datos_puntos.py": {
-  "motivo": "DDD_BOE_2023_XML",
+  "motivo": "sin el XML del BOE (https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907)",
   "n": 1
  },
  "test_visor_v4_doi.py": {

@@ -30,6 +30,16 @@ def encontrados(carpeta: Path = TESTS) -> dict:
     return res
 
 
+CODIGO = re.compile(r"[{}]|>/dev/null|\bis None\b|shutil\.|importlib|^\W")
+
+
+def motivo_legible(motivo: str) -> bool:
+    """Texto para personas: empieza por letra, tiene al menos dos palabras y no es un trozo de código."""
+    motivo = str(motivo).strip()
+    return len(motivo.split()) >= 2 and motivo[0].isalpha() and not CODIGO.search(motivo) \
+        and motivo.count("(") == motivo.count(")")
+
+
 def diferencias(hallados: dict, declarados: dict) -> list:
     malos = []
     for f, n in hallados.items():
@@ -42,8 +52,8 @@ def diferencias(hallados: dict, declarados: dict) -> list:
             malos.append(f"{f}: declarado pero ya no tiene skips (quítalo del JSON)")
         elif hallados[f] < d["n"]:
             malos.append(f"{f}: {hallados[f]} skip, declarados {d['n']} (baja `n`)")
-        if not str(d.get("motivo", "")).strip():
-            malos.append(f"{f}: sin motivo")
+        if not motivo_legible(d.get("motivo", "")):
+            malos.append(f"{f}: motivo ilegible o sin motivo: {d.get('motivo')!r}")
     return malos
 
 
@@ -53,11 +63,14 @@ class SkipsDeclarados(unittest.TestCase):
         self.assertEqual(diferencias(encontrados(), declarados), [])
 
     def test_control_negativo_un_skip_nuevo_se_detecta(self):
-        declarados = {"a.py": {"n": 1, "motivo": "x"}}
+        declarados = {"a.py": {"n": 1, "motivo": "sin node instalado"}}
         self.assertTrue(diferencias({"a.py": 2}, declarados))
         self.assertTrue(diferencias({"b.py": 1, "a.py": 1}, declarados))
         self.assertTrue(diferencias({}, declarados))
         self.assertTrue(diferencias({"a.py": 1}, {"a.py": {"n": 1, "motivo": " "}}))
+        for basura in (") is None, ", ") and shutil.which(", "importlib", "gerrychain", "command -v jq >/dev/null 2>&1", "{t}: sin x"):
+            self.assertFalse(motivo_legible(basura), basura)
+        self.assertTrue(motivo_legible("sin geopandas (entorno mínimo)"))
         self.assertEqual(diferencias({"a.py": 1}, declarados), [])
         self.assertEqual(contar("    self.skipTest('x')\n@unittest.skipIf(a, 'b')\nx = 1"), 2)
 
