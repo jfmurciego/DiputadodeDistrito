@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -130,7 +131,7 @@ class Entorno:
             raise Parada("GH_FALLO", p.stderr.decode("utf-8", "replace").strip()[:300])
 
     def descargar_una(self, url: str, destino: Path, max_seg: int) -> bool:
-        return subprocess.run(["curl", "-fsS", "--max-time", str(max_seg), "-A", UA, "-o", str(destino), url], stdin=subprocess.DEVNULL).returncode == 0
+        return subprocess.run(["curl", "-fsS", "--proto", "=https", "--proto-redir", "=https", "--max-time", str(max_seg), "-A", UA, "-o", str(destino), url], stdin=subprocess.DEVNULL).returncode == 0
 
     def dormir(self, seg: int) -> None:
         time.sleep(seg)
@@ -144,8 +145,8 @@ class Entorno:
 
     def subir(self, rel_id: int, ruta: Path, asset: str, tipo: str) -> None:
         token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
-        r = subprocess.run(["curl", "-fsS", "-X", "POST", "-H", "@-", "-H", "Accept: application/vnd.github+json", "-H", f"Content-Type: {tipo}", "--data-binary", f"@{ruta}",
-                            "-o", os.devnull, f"https://uploads.github.com/repos/{REPOSITORIO}/releases/{rel_id}/assets?name={asset}"],
+        r = subprocess.run(["curl", "-fsS", "--proto", "=https", "--proto-redir", "=https", "-X", "POST", "-H", "@-", "-H", "Accept: application/vnd.github+json", "-H", f"Content-Type: {tipo}", "--data-binary", f"@{ruta}",
+                            "-o", os.devnull, f"https://uploads.github.com/repos/{REPOSITORIO}/releases/{rel_id}/assets?name={urllib.parse.quote(asset, safe='')}"],
                            input=f"Authorization: Bearer {token}", text=True, capture_output=True)  # el token por la entrada estándar: ni en los argumentos ni en `ps`; sin salto de línea
         if r.returncode != 0:
             raise Parada("SUBIDA_FALLIDA", f"no pude subir {asset} (repetir el guion lo completa): {r.stderr.strip()[:200]}")
