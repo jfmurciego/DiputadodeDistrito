@@ -73,8 +73,13 @@ class P12SinDatosOficiales(unittest.TestCase):
         self.assertNotIn("ELECCION_SIN_DATOS_OFICIALES", log)
 
     def test_ensayo_sigue_su_camino(self):
-        # con ENSAYO=true la marca sale con 3 (T-594): no es una parada del paso, pasa al contrato de ensayo
-        rc, log, _ = ejecutar("nac01", "congreso_alava_2026-11-29", "2026-11-29", "true")
+        # con ENSAYO=true la marca sale con 3 (T-594): no es una parada del paso, pasa al contrato de ensayo (Huesca, minsait)
+        rc, log, adapter = ejecutar("nac22", "congreso_huesca_2026-11-29", "2026-11-29", "true")
+        self.assertEqual((rc, adapter), (0, "minsait_provisional"), log[-400:])
+        self.assertNotIn("ELECCION_SIN_DATOS_OFICIALES", log)
+        # sin contrato de ensayo (Álava) el ensayo se para con 57, sin el estado de datos pendientes
+        rc, log, adapter = ejecutar("nac01", "congreso_alava_2026-11-29", "2026-11-29", "true")
+        self.assertEqual((rc, adapter), (57, ""), log[-400:])
         self.assertNotIn("ELECCION_SIN_DATOS_OFICIALES", log)
 
     def test_ninguna_salida_de_resolver_a_dev_null(self):
@@ -114,10 +119,52 @@ def semaforo(territorios: str, alcance: str) -> tuple[int, str]:
                "ALCANCE": alcance, "HUMO": "false", "RUNNER_TEMP": str(tmp), "GITHUB_RUN_ID": "1",
                "GITHUB_OUTPUT": str(tmp / "out"), "GITHUB_STEP_SUMMARY": str(tmp / "sum")}
         p = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=tmp, env=env, capture_output=True, text=True)
-        return p.returncode, p.stdout + p.stderr
+        resumen = (tmp / "sum").read_text() if (tmp / "sum").exists() else ""
+        return p.returncode, p.stdout + p.stderr + resumen
+
+
+def _raiz_mixta(tmp: Path, con_datos: tuple[str, ...]) -> None:
+    """Raíz temporal con el registro real, salvo `con_datos` (elección de 2023 sin la marca PENDIENTES)."""
+    for p in ROOT.iterdir():
+        if not p.name.startswith(".") and p.name != "configuracion":
+            (tmp / p.name).symlink_to(p)
+    shutil.copytree(ROOT / "configuracion", tmp / "configuracion")
+    reg = tmp / "configuracion/registro_electoral.yaml"
+    datos = yaml.safe_load(reg.read_text(encoding="utf-8"))
+    for t in con_datos:
+        fila = datos["territories"][t]
+        fila.update(election_id=fila["election_id"].replace("2026-11-29", "2023-07-23"), election_date="2023-07-23")
+        fila.pop("datos_oficiales", None)
+    reg.write_text(yaml.safe_dump(datos, allow_unicode=True), encoding="utf-8")
 
 
 class P00ComprobacionPrevia(unittest.TestCase):
+    def test_campana_mixta_aparta_al_que_no_tiene_datos(self):
+        sys.path.insert(0, str(ROOT))
+        from herramientas import campana_estado as ce
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            _raiz_mixta(tmp, ("nac22", "nac42"))  # Huesca y Soria con datos; Álava (nac01) sigue PENDIENTES
+            s = ce.comprobar("nac22, nac42, nac01", "vigente", {"campana": {"ci_verde": True, "r2_responde": True}},
+                             False, tmp, "completo")
+        self.assertEqual(s["apartados_sin_datos_oficiales"], ["nac01"])
+        self.assertEqual((s["lanzables"], s["total"]), (2, 3))
+        filas = {f["territorio"]: f for f in s["territorios"]}
+        self.assertEqual(filas["nac01"]["causas"], ["ELECCION_SIN_DATOS_OFICIALES"])
+        self.assertEqual(filas["nac01"]["estado"], "apartado_sin_datos_oficiales")
+        self.assertEqual(filas["nac01"]["color"], "rojo")
+        for t in ("nac22", "nac42"):
+            self.assertNotIn("ELECCION_SIN_DATOS_OFICIALES", filas[t]["causas"])
+        self.assertEqual(s["lanzados"], ["nac22", "nac42"])
+        self.assertTrue(s["lanzable"], s["bloqueos"])
+        self.assertEqual([b for b in s["bloqueos"] if "SIN_DATOS" in b], [])
+
+    def test_ninguno_lanzable_sigue_en_rojo_con_la_lista(self):
+        rc, log = semaforo("nac01, nac02", "completo")
+        self.assertEqual(rc, 3)
+        self.assertIn("Apartados por ELECCION_SIN_DATOS_OFICIALES (pendientes de datos, no fallo): nac01, nac02", log)
+
+
     def test_mapa_y_resultados_sin_datos_da_rojo_con_la_lista(self):
         rc, log = semaforo("nac01, nac02", "completo")
         self.assertEqual(rc, 3, log[-500:])

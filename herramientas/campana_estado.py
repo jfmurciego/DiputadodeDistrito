@@ -8,9 +8,10 @@ NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-03
 ESTADO: candidato
 CAMBIOS 1.6.0 (T-712): `comprobar --alcance completo|territorial` (por defecto territorial, como hasta ahora). Con «completo»
-  («Mapa y resultados»), una elección con `datos_oficiales: PENDIENTES` en el registro electoral da rojo
-  ELECCION_SIN_DATOS_OFICIALES por territorio y bloquea la campaña con la lista de territorios (falla pronto, rc 3): antes
-  se descubría a los 25 min en P12. Lee PENDIENTES con la misma función que P12 (`fuente_infoelectoral_mesas.eleccion_pendiente`).
+  («Mapa y resultados»), una elección con `datos_oficiales: PENDIENTES` en el registro electoral aparta ese territorio con
+  ELECCION_SIN_DATOS_OFICIALES (rojo, estado `apartado_sin_datos_oficiales`, pendiente de datos y no fallo) y los demás
+  siguen; el semáforo lista los apartados y «N lanzables de M». Sin ninguno lanzable, rc 3 con la lista (falla pronto:
+  antes se descubría a los 25 min en P12). Lee PENDIENTES con la misma función que P12 (`fuente_infoelectoral_mesas.eleccion_pendiente`).
   Con «territorial» (solo el mapa) y en el ensayo no se comprueba.
 ANTERIOR (1.5.0): legacy/herramientas/campana_estado_v1.5.0_20261203.py
 CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
@@ -399,14 +400,19 @@ def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publi
         elif camp.get(k) is None:
             avisos.append(f"{codigo}_SIN_COMPROBAR")
     sin_datos = [f["territorio"] for f in filas if "ELECCION_SIN_DATOS_OFICIALES" in f["causas"]]
-    if sin_datos:  # T-712: «Mapa y resultados» sin datos oficiales no se lanza (falla pronto, con la lista)
-        bloqueos.append(f"ELECCION_SIN_DATOS_OFICIALES({', '.join(sin_datos)})")
+    for f in filas:  # T-712: pendiente de datos, no fallo: el territorio se aparta y los demás siguen
+        if f["territorio"] in sin_datos:
+            f["estado"] = "apartado_sin_datos_oficiales"
     if not any(f["color"] != "rojo" for f in filas):
+        if sin_datos:  # nadie lanzable: rojo, con la lista de los apartados
+            bloqueos.append(f"ELECCION_SIN_DATOS_OFICIALES({', '.join(sin_datos)})")
         bloqueos.append("NINGUN_TERRITORIO_LANZABLE")
     if el["ensayo"] and publicar:
         avisos.append("ENSAYO_NO_PUBLICA")
     return {"eleccion": el, "territorios": filas, "lanzados": [f["territorio"] for f in filas if f["color"] != "rojo"],
             "lanzable": not bloqueos, "bloqueos": bloqueos, "avisos": avisos,
+            "apartados_sin_datos_oficiales": sin_datos, "lanzables": sum(1 for f in filas if f["color"] != "rojo"),
+            "total": len(filas),
             "gasto_semanal_min": camp.get("gasto_semanal_min"), "publicar": bool(publicar) and not el["ensayo"]}
 
 
@@ -741,6 +747,9 @@ def informe(alm, campana: str, jobs: dict | None = None) -> str:
     color = {f["territorio"]: f for f in sem["territorios"]}
     out = [f"## P00 Campaña · {campana}", "",
            f"- Elección: {eleccion}",
+           *([f"- Apartados por falta de datos oficiales (pendientes de datos, no fallo): "
+              f"{', '.join(sem['apartados_sin_datos_oficiales'])} ({sem.get('lanzables')} lanzables de {sem.get('total')})"]
+             if sem.get("apartados_sin_datos_oficiales") else []),
            f"- Resultado: {'rojo' if rc else 'verde'}" + (f" ({'; '.join(res['motivos'])})" if res["motivos"] else ""),
            f"- Lanzados: {rec['lanzados']} · sanos: {rec['sanos']} · apartados: {rec['apartados']}"
            f" · umbral de parada: {rec['umbral_parada']}",

@@ -38,4 +38,6 @@ def deshacer_campana(d):
     if s is not None and "ALCANCE" in s.get("env", {}):
         del s["env"]["ALCANCE"]
         s["run"] = s["run"].replace(' --alcance "$ALCANCE"', "")
+        s["run"] = re.sub(r"(?m)^ *jq -r '\"- Lanzables:[^\n]*\n", "", s["run"])
+        s["run"] = re.sub(r"(?m)^ *jq -r 'if \(\.apartados_sin_datos_oficiales[^\n]*\n", "", s["run"])
     return d
