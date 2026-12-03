@@ -1964,6 +1964,7 @@ territories:
         source_commit: 363e4b5e88616b517e19c9c55e3613df24333062
       evidence:
         territorial_product: territorios/nac34/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac34/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac35
   name: Congreso Las Palmas
