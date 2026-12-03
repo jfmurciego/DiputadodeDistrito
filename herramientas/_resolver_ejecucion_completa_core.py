@@ -8,7 +8,13 @@ QUÉ HACE: aplica las puertas de compatibilidad y generación territorial.
 CAMBIOS 1.0.6 (T-666c): `_pre_m04_implementation_binding` añade `deslinde_entradas_git_blob_sha1`
   (paquetes/deslinde/src/deslinde/entradas.py): M01 reconcilia códigos y M02 normaliza huecos (P31) con ese
   fichero; cambiarlo (p. ej. activar TOLERANCIA_HUECO_M) cambia la base y debe invalidar la preparación.
-MOTIVO 1.0.6: sin la clave, activar P31 cambiaría M02 sin que la evidencia pre-M04 lo detectase.
+  Compatibilidad CON CADUCIDAD (opción A del Planificador): una evidencia hecha con M01 7.2.0 y M02 7.4.0 (blobs
+  exactos T666C_*), sin la clave nueva, sigue valiendo mientras entradas.py sea el de Deslinde 1.5-1.7
+  (T666C_ENTRADAS_BLOB_SHA1, tolerancia de P31 sin activar): M01 7.3.0 y M02 7.5.0 dan el mismo GeoJSON y el mismo
+  JSONL byte a byte (tests/test_t666c_entradas_m01_m02.py, EquivalenciaM01M02; docs/ESTUDIOS/T666C_DESLINDE_M01_M02).
+  Se retira en la PR que active P31.
+MOTIVO 1.0.6: sin la clave, activar P31 cambiaría M02 sin que la evidencia pre-M04 lo detectase; sin la
+  compatibilidad, 34 preparaciones válidas se rehacían sin que cambiase ningún byte de su base.
 CAMBIOS 1.0.5: T-349 (D-102): el contrato territorial efectivo y la evidencia de primera generación exigen territory_id igual al canónico (sin alias del id viejo).
 CAMBIOS: 1.0.2: sin inventario físico de huella exacta, admite el único del mismo año de secciones y
   población (inventory_binding=SECTION_YEAR_CUSEC_VERIFIED_AT_MATERIALIZATION); sus CUSEC se siguen
@@ -47,6 +53,13 @@ FIRST_GENERATION_DECISION = "READY_FOR_FIRST_GENERATION"
 PRE_GRAPH_AUDIT_FIELDS_M03_BLOB_SHA1 = "c2c928d1e21d3b486ee3e9975eace18364bd3176"
 PRE_STRICT_TERRITORIAL_M01_BLOB_SHA1 = "54a4a39de89a53f21a323d36e351b815b0fb0a1f"
 PRE_STRICT_TERRITORIAL_M03_BLOB_SHA1 = "776f25060c7668475f6d8ec33a0e2c37a65e4aea"
+# T-666c (opción A del Planificador). CADUCA: se retiran en la PR que active P31 (TOLERANCIA_HUECO_M), que cambia el
+# blob de entradas.py e invalida toda evidencia. Motivo: M01 7.3.0 y M02 7.5.0 solo añaden la rama que antes paraba
+# (sección de la población sin geometría) y una normalización de huecos que con la tolerancia en None no añade nada;
+# misma salida byte a byte (tests/test_t666c_entradas_m01_m02.py, EquivalenciaM01M02).
+T666C_M01_V720_BLOB_SHA1 = "b5d8e5885c1603230321dc5815b030de9196f5a6"  # modulos/01 7.2.0
+T666C_M02_V740_BLOB_SHA1 = "bed5df93e4e423198810676344c23b2171c94f19"  # modulos/02 7.4.0
+T666C_ENTRADAS_BLOB_SHA1 = "18365a1f0a82f521d6b31823662420f4eb1b8532"  # deslinde/entradas.py 1.0.0 (P31 sin activar)
 
 
 def _sha256_value(value: object) -> bool:
@@ -116,7 +129,17 @@ def _pre_m04_implementation_matches(observed: object, expected: dict, *, hard_pa
             if observed_value not in {
                 expected_value,
                 PRE_STRICT_TERRITORIAL_M01_BLOB_SHA1,
+                T666C_M01_V720_BLOB_SHA1,
             }:
+                return False
+            continue
+        if key == "m02_git_blob_sha1":
+            if observed_value not in {expected_value, T666C_M02_V740_BLOB_SHA1}:
+                return False
+            continue
+        if key == "deslinde_entradas_git_blob_sha1" and key not in observed:
+            # Evidencia anterior a T-666c: vale solo con las entradas de Deslinde 1.5-1.7 (P31 sin activar).
+            if expected_value != T666C_ENTRADAS_BLOB_SHA1:
                 return False
             continue
         if key == "m03_git_blob_sha1":
@@ -132,7 +155,10 @@ def _pre_m04_implementation_matches(observed: object, expected: dict, *, hard_pa
 
     # Una evidencia no puede omitir ni añadir componentes de implementación,
     # especialmente los de partición física de archipiélagos.
-    return set(observed) == set(expected)
+    anterior_t666c = set(expected) - {"deslinde_entradas_git_blob_sha1"}
+    return set(observed) == set(expected) or (
+        set(observed) == anterior_t666c and expected.get("deslinde_entradas_git_blob_sha1") == T666C_ENTRADAS_BLOB_SHA1
+    )
 
 
 

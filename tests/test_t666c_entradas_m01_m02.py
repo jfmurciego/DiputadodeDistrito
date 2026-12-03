@@ -106,6 +106,85 @@ class HuecosP31M02(unittest.TestCase):
         self.assertIsNone(E.TOLERANCIA_HUECO_M)
 
 
+def _cambios(viejo: Path, nuevo: Path) -> list[str]:
+    """Líneas de código (sin la cabecera del módulo) que añade (+) o quita (-) `nuevo` frente a `viejo`."""
+    import ast
+    import difflib
+
+    def codigo(p: Path) -> list[str]:
+        s = p.read_text(encoding="utf-8")
+        return s.splitlines()[ast.parse(s).body[0].end_lineno:]
+
+    return [x for x in difflib.unified_diff(codigo(viejo), codigo(nuevo), lineterm="", n=0)
+            if not x.startswith(("+++", "---", "@@")) and x[1:].strip()]
+
+
+class EquivalenciaM01M02(unittest.TestCase):
+    """Condición (1) de la opción A del Planificador: M01 7.3.0 y M02 7.5.0 dan el mismo GeoJSON y el mismo JSONL que
+    7.2.0 y 7.4.0 sobre TODA evidencia pre-M04 hecha con ellos (vale para cualquier entrada, no para una muestra):
+    - M01 7.3.0 solo quita la parada POPULATION_WITHOUT_GEOMETRY y pone en su lugar `reconciliar_codigos_m01`, que con
+      el mismo conjunto de claves (lo único que 7.2.0 dejaba pasar) devuelve {} y no renombra nada; el informe cambia
+      `version` y solo añade `codigos_reconciliados` si hay renombrados.
+    - M02 7.5.0 solo añade `huecos_normalizados`, que con TOLERANCIA_HUECO_M = None devuelve [] (las aristas escritas
+      son las mismas); la línea de log cambia.
+    El diff de código queda fijado por su sha256: cualquier otro cambio de M01 o M02 hace fallar este test y obliga a
+    revisar la compatibilidad T666C_* del resolver, que caduca en la PR que active P31."""
+
+    FIX = ROOT / "tests/fixtures/t666c"
+
+    def test_las_copias_son_los_blobs_declarados_compatibles(self):
+        from herramientas._resolver_ejecucion_completa_core import (
+            T666C_M01_V720_BLOB_SHA1, T666C_M02_V740_BLOB_SHA1, _git_blob_sha1)
+        self.assertEqual(_git_blob_sha1(self.FIX / "01_preparar_base_territorial_v7.2.0.py"), T666C_M01_V720_BLOB_SHA1)
+        self.assertEqual(_git_blob_sha1(self.FIX / "02_construir_adyacencias_v7.4.0.py"), T666C_M02_V740_BLOB_SHA1)
+
+    def test_m01_solo_cambia_la_rama_que_paraba(self):
+        import hashlib
+        cambios = _cambios(self.FIX / "01_preparar_base_territorial_v7.2.0.py",
+                           ROOT / "modulos/01_preparar_base_territorial.py")
+        self.assertEqual([x for x in cambios if x.startswith("-")], [
+            "-    population_without_geometry = sorted(population_keys - geometry_keys)",
+            "-    if population_without_geometry:",
+            "-        raise SystemExit(",
+            '-            "[Módulo 1] POPULATION_WITHOUT_GEOMETRY: "',
+            "-            + str(population_without_geometry[:10])",
+            "-        )",
+            '-                    "version": "7.2.0",',
+        ])
+        self.assertEqual(hashlib.sha256("\n".join(cambios).encode()).hexdigest(),
+                         "f1199a060d58c819430025d22d1134a837d276f29dd9e7c7fa5d489eeddd2562")
+        # Sin huérfanas (toda entrada que 7.2.0 aceptaba), con o sin tabla declarada, no se renombra nada.
+        self.assertEqual(M01.reconciliar_codigos_m01({"1", "2"}, {"1", "2", "3"}, None), {})
+        self.assertEqual(M01.reconciliar_codigos_m01({"2523401001"}, {"2523401001"}, TABLA_2023), {})
+
+    def test_m02_solo_anade_huecos_vacios_con_p31_sin_activar(self):
+        import hashlib
+        from deslinde import entradas as E
+        cambios = _cambios(self.FIX / "02_construir_adyacencias_v7.4.0.py", ROOT / "modulos/02_construir_adyacencias.py")
+        self.assertEqual([x for x in cambios if x.startswith("-")], [
+            "-    n, ng, nb = write_edges_jsonl(geometric, bridges, out_edges, longitudes)",
+            '-        f"[Módulo 2] OK v7.4.0 edges={n} geometric={ng} bridges={nb} "',
+        ])
+        self.assertEqual(hashlib.sha256("\n".join(cambios).encode()).hexdigest(),
+                         "d093e1bebbeb435e9687d34d7e9be16f7df06c6f96f5c659689bbdb9f8175342")
+        self.assertIsNone(E.TOLERANCIA_HUECO_M)
+        self.assertEqual(M02.huecos_normalizados(None, "ID", {}, [], [], "EPSG:25830", E.TOLERANCIA_HUECO_M), [])
+
+    def test_resolver_acepta_la_evidencia_anterior_solo_con_esos_blobs(self):
+        from herramientas._resolver_ejecucion_completa_core import (
+            T666C_M01_V720_BLOB_SHA1, T666C_M02_V740_BLOB_SHA1, _pre_m04_implementation_binding,
+            _pre_m04_implementation_matches)
+        esperado = _pre_m04_implementation_binding(ROOT)
+        vieja = {k: v for k, v in esperado.items() if k != "deslinde_entradas_git_blob_sha1"}
+        vieja.update(m01_git_blob_sha1=T666C_M01_V720_BLOB_SHA1, m02_git_blob_sha1=T666C_M02_V740_BLOB_SHA1)
+        self.assertTrue(_pre_m04_implementation_matches(vieja, esperado, hard_partition=False))
+        otra_m02 = {**vieja, "m02_git_blob_sha1": "0" * 40}
+        self.assertFalse(_pre_m04_implementation_matches(otra_m02, esperado, hard_partition=False))
+        # Al activar P31 cambia el blob de entradas.py: la evidencia anterior deja de valer.
+        activado = {**esperado, "deslinde_entradas_git_blob_sha1": "1" * 40}
+        self.assertFalse(_pre_m04_implementation_matches(vieja, activado, hard_partition=False))
+
+
 class IdentidadPreM04(unittest.TestCase):
     def test_binding_incluye_las_entradas_de_deslinde(self):
         from herramientas._resolver_ejecucion_completa_core import _pre_m04_implementation_binding
