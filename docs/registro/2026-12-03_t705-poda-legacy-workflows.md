@@ -1,0 +1,19 @@
+## 2026-12-03 — T-705 — El límite de `legacy/workflows` se vigila también en la imagen de CI, y se poda a 219
+
+- Causa: `test_t585_poda_legacy_workflows` contaba el árbol que ve el test. En la imagen de CI (`.dockerignore` 1.4.6) solo entran los `.yml` de la raíz de `legacy/workflows/` y `retirados_20261031/`: 217 ficheros frente a los 238 reales y un límite de 225. El test nunca podía fallar en CI y por eso solo fallaba en local (lección de T-684). No se salta ni depende de marcador: cuenta otra cosa.
+- Cambio (1): el test compara dos recuentos. En cualquier árbol, el visible por la imagen contra `LIMITE_IMAGEN` (225 − 21 ficheros de las carpetas por fecha, que no crecen = 204). Si existe `r038/` (árbol completo), además el total contra 225 y las carpetas por fecha contra su tope de 21. Control negativo nuevo para el recuento visible. El total completo sigue sin vigilarse en la CI hasta que `tests.test_t585_poda_legacy_workflows` y `tests.test_t545_legacy` corran en el job `guardian` (checkout completo): es un cambio de workflow, fuera del encargo; propuesto al Coordinador.
+- Cambio (3): 238 → 219 ficheros (visible en la imagen: 198). Se borran 19 copias: 10 que ningún fichero vivo cita ni son la última versión de un workflow retirado (`ejecucion-completa-proyecto` 1.9.1, 1.10.0, 1.11.0, 1.11.1, 1.11.3, 1.11.4; `p00-campana` 1.2.1; `preparacion-legislatura-vigente` 1.0.10; `procedimiento-ddd` 2.7.0; `revisor-pr` 1.0.2) y 9 versiones de `_reutilizable-publicar-sitio` (3.5.0, 3.12.1, 3.12.2, 3.13.0, 3.14.0, 3.14.1, 3.14.2, 3.15.0, 3.16.0) citadas solo en comentarios `ANTERIOR` de la fixture congelada 3.17.0, que ningún test lee. Se conservan: el ANTERIOR de cada vigente, toda copia citada por un test, herramienta, regla, skill o documento, y la última versión de cada workflow retirado. Las 19 quedan en `legacy/INDICE_RETIRADOS.tsv` con sha256 y se recuperan con `git show`.
+- Tabla (2), tests que no corren o no fallan en CI (la imagen pone `DDD_SKIP_LEGACY_CHECK=1` y excluye `legacy/`):
+
+| Test | Por qué no corre / no falla en CI | Arreglo o justificación |
+|---|---|---|
+| `test_t585` límite | veía 217 de 238 | arreglado (arriba) |
+| `test_t545_legacy` (3 tests) | `skipUnless(INDICE existe)`: salta en la imagen, no corre en ningún job nativo | local; añadir al `guardian` (propuesta) |
+| `test_r015_invariantes.GovernanceHeaders` (legacy) | `skipIf(DDD_SKIP_LEGACY_CHECK=1)` en la imagen | justificado: sí corre en el job `guardian` (p90 línea 314) |
+| `test_t325` copia anterior, `test_t503` tope 0 = 1.0.0, `test_motor2_poda_constantes` fixture = legacy, `test_workflows_regresion_manual` | `skip` declarado por legacy fuera de la imagen; no corren en nativo | local; justificado por la fixture/sha, pero conviene el `guardian` o incluir la copia en `.dockerignore` |
+| `test_r038_operacion_limpia` (2 comprobaciones), `test_workflow_safety` | con `DDD_SKIP_LEGACY_CHECK=1` omiten la comprobación de legacy sin marcar skip: salen en verde sin comprobar | local; mismo arreglo (`guardian`) |
+| `test_t591b_cadena_huecos`, `test_t626_par_falla` (`skipTest` sin copia) | las copias están en la raíz de `legacy/workflows/`: en la imagen NO se saltan (comprobado con árbol simulado) | sin cambio |
+| `test_catalogo_procedencia` (`DDD_EN_PR`), skips por datos oficiales (`DDD_ZIP_*`, `DDD_SECCIONADO_DIR`, `DDD_BOE_*`, `DDD_MESA_ZIP`), `git`, `node` | dependen de datos/herramientas del entorno, con motivo declarado | justificado; no revisados uno a uno |
+
+- Pruebas: `test_t585` y `test_t545` en el árbol completo y en un árbol simulado de la imagen (pasa); equivalencias (t366, t369, t372, t375, t376, t377, t379*, t420b, t598a…) y los módulos que leen `legacy/workflows` o `tests/_t*`; `GovernanceHeaders` y `test_t220_renombrado`.
+- Riesgos: ninguno para el motor ni los workflows activos; solo `legacy/`, un test, el índice de retirados y documentación. No cambia huellas ni exige 00.
