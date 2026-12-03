@@ -22,7 +22,8 @@ def deshacer(p90):
     from tests import _t623  # T-623 (P90 1.7.2): tests de navegador en el job web, posterior a T-612b
     from tests import _t630  # T-630 (PAUT 1.7.3): sin subidas de artefactos, posterior a T-623
     from tests import _t637  # T-637 (P90 1.7.4): RUTAS_ROBOT_CON_PRUEBAS, lo último: se deshace antes que nada
-    p = _t612b.deshacer(_t623.deshacer(_t630.deshacer(_t637.deshacer(p90))))
+    from tests import _t707  # T-707 (P90 1.7.5): paso de legacy completo en el guardián, lo último
+    p = _t612b.deshacer(_t623.deshacer(_t630.deshacer(_t637.deshacer(_t707.deshacer(p90)))))
     c = p["jobs"]["cambios"]
     for k in ("documentacion", "doc_grupo_1", "doc_grupo_2"):
         assert c["outputs"].pop(k) == "${{ steps.f.outputs.%s }}" % k, f"falta la salida {k}"

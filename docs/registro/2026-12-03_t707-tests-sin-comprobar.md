@@ -11,3 +11,5 @@
 **Pruebas.** Módulos tocados en local; control negativo del registro de skips. Tabla de la búsqueda por patrón en la PR.
 
 **Riesgos.** El cambio de workflow puede fusionarse más tarde que el de tests si el propietario no lo aprueba antes. No toca la cadena ni invalida huellas.
+
+**Hallazgo.** En el árbol completo `test_t585` ya falla en `main`: `legacy/workflows/` tiene 238 ficheros (límite 225). En la imagen solo ve 201 y pasaba. Al entrar en el guardián, esa PR de workflow no debe fusionarse hasta podar `legacy/workflows/` (T-585) o decidir el límite el propietario.
