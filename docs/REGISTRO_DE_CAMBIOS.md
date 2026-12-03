@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.853
+Versión: 1.0.854
 Fecha: 2026-12-03
-Alcance: T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)
+Alcance: T-689 — La adquisición OGC del INE sigue la paginación y falla cerrada si recorta
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t666b-deslinde-escalera.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3a9f94495f81128c9e976828186c38130eddae87
+Cambios/motivo: entrada docs/registro/2026-12-02_t689-ogc-paginacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:fb2d1ac3ec4cdd8e9c6a500695c3c443b888dfec
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:3a9f94495f81128c9e976828186c38130eddae87
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.854 · [2026-12-02 — T-689 — La adquisición OGC del INE sigue la paginación y falla cerrada si recorta](registro/2026-12-02_t689-ogc-paginacion.md)
 - 1.0.853 · [2026-12-02 — T-666b (sucesora T-666d) — Deslinde 1.7: escalera D-268 y modelo 2.0 con dos mixtos (PR-3 de la fase 2)](registro/2026-12-02_t666b-deslinde-escalera.md)
 - 1.0.852 · [2026-12-02 — T-666b — Deslinde 1.6: componentes físicos, reparto exacto de K e islas en la formación global (PR-2 de la fase 2)](registro/2026-12-02_t666b-deslinde-componentes.md)
 - 1.0.851 · [2026-12-02 — T-666b — Deslinde 1.5: entradas de la formación con código (PR-1 de la fase 2)](registro/2026-12-02_t666b-deslinde-entradas.md)
