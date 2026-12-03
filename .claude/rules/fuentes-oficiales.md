@@ -19,6 +19,7 @@ paths:
 - Desde la nube el INE no manda el intermedio FNMT y el proxy bloquea www.cert.fnmt.es: nunca desactivar TLS; van por el
   espejo que el propietario sube desde su ordenador (guion fijado a SHA + `Get-FileHash`, primera pasada `-SoloBajar`;
   PowerShell 5.1 solo ASCII y token por stdin sin CRLF). La nube no ejecuta PowerShell: tests con stubs de curl/gh.
+- Una edición de seccionado, un release (`fuente-ine-ogc-secciones-<edición>`) y un guion con `-Edicion`/`EDICION`; las ediciones que usa algún territorio salen de `catalogo_procedencia.json` (`espejo_ine_ogc.py cobertura`; un hueco es un error). Variables de PowerShell que solo difieren en mayúsculas son la misma; en zsh `for x in $VAR` no divide.
 - Ceuta y Melilla son 51001 y 52001 en el ZIP municipal de Interior; los ids del BOE salen de su API, nunca de memoria. Un
   cuadre con CERA derivado solo vale con condiciones independientes (D-274). Una comunidad sin filas de bloques se aparta
   con motivo, no rompe la P75 (T-692).

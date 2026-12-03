@@ -3,14 +3,19 @@
 """Resolutor de P40 Publicación (T-372, D-134): de los códigos de territorio a los runs de la 00 que se publican.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Resolutor de P40 Publicación
-FECHA: 2026-11-21
+FECHA: 2026-12-03
 ESTADO: candidato
 CAMBIOS 1.1.0 (T-379 3c-ii, opción A del Planificador del 20-11): cada territorio busca SOLO su registro del run
   (`resolver(root, run, territorio)`); en una campaña de P00 todos los territorios comparten run y su M08 lleva el espacio
   `campaign-<run>-<intento>--<hueco>--<territorio>`: el lote da entonces el par `<run>:<espacio>` (uno por territorio). Una 00 sin
   espacio da el run a secas, como en la 1.0.0.
+CAMBIOS 1.2.0 (T-708): si un run MÁS NUEVO que el elegido es una 00 con mapa (M06 validado, cualquiera que sea su status) pero sin puerta 04, el resolutor PARA con
+  `P40_PUERTA_04_PENDIENTE` y nombra el run, en vez de caer en uno más viejo y publicar mapas antiguos en silencio (simulación 47072121129).
+  Los runs más nuevos sin M06 validado siguen saltándose como descartadas.
+MOTIVO 1.2.0: T-708, aprobado por el propietario.
+ANTERIOR (1.1.0): legacy/herramientas/p40_resolver_v1.1.0_20261203.py
 ANTERIOR (1.0.0): legacy/herramientas/p40_resolver_v1.0.0_20261121.py
 CAMBIOS 1.0.0: fichero nuevo (T-372).
 QUÉ HACE: `territorios --territorios aut01,nac42 [--root .]` toma, de cada territorio, la ÚLTIMA 00 completa (status SUCCESS) cuya puerta 04 está en
@@ -53,6 +58,16 @@ def _candidatos(root: Path, territorio: str) -> list[str]:
     return sorted((p.stem for p in d.glob("*.json") if p.stem.isdigit()), key=int, reverse=True)
 
 
+def _mapa_sin_puerta_04(root: Path, run: str, territorio: str) -> bool:
+    """00 (SUCCESS o no) con M06 validado y sin puerta 04 validada: un producto más nuevo que aún no se puede publicar."""
+    from resolver_cadena_publicacion import _fase, _validada
+    try:
+        rec = json.loads((root / "territorios" / territorio / "evidencia" / "ejecuciones_completas" / f"{run}.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return _validada(_fase(rec, "02")) and not _validada(_fase(rec, "04"))  # sea cual sea el status: si hay mapa nuevo, no se cae al viejo
+
+
 def ultima_valida(root: Path, territorio: str) -> dict:
     from resolver_cadena_publicacion import resolver
     vistos: list[str] = []
@@ -62,6 +77,9 @@ def ultima_valida(root: Path, territorio: str) -> dict:
         if r["status"] == "READY":
             r["descartadas"] = descartadas  # las 00 MÁS RECIENTES que la elegida y se saltaron (no se publican en silencio)
             return r
+        if _mapa_sin_puerta_04(root, run, territorio):
+            raise ValueError(f"P40_PUERTA_04_PENDIENTE: {territorio}: la 00 {run} es más nueva que la última con puerta 04 y su mapa"
+                             f" no tiene resultados electorales; ejecuta la 03/04 sobre ese run antes de publicar")
         vistos.append(f"{run}:{'+'.join(r['reasons'])}")
         descartadas.append({"run": run, "motivo": "+".join(r["reasons"])})
     raise ValueError(f"P40_SIN_00_VALIDA: {territorio} no tiene ninguna 00 completa con la puerta 04 en verde"

@@ -4,11 +4,11 @@
   "territory_id": "nac24",
   "territory_name": "Congreso León",
   "edition": "2025",
-  "run_id": 43766201397,
-  "artifact_name": "ddd-state-43766201397-M06",
-  "artifact_sha256": "230021b7be666a524a0e441bdd0e5463116a0e08d22431b2258685e47c1e578e",
-  "source_commit": "3f6e0337735472bf32cd22877f4c63c2d3fe5f4d",
+  "run_id": 47056274691,
+  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac24",
+  "artifact_sha256": "4c68c63c45aa8020d37b4d3fc0035e5bd7922e83586d4b6422cc35bc2dc2fbee",
+  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac24/evidencia/generaciones_m06/43766201397.json"
+  "producer_manifest_path": "territorios/nac24/evidencia/generaciones_m06/47056274691.json"
 }
