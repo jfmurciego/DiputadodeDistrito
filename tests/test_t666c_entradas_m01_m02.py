@@ -3,14 +3,16 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-666c — ENTRADA_CODIGO_CAMBIADO en M01 y ENTRADA_HUECO (P31) en M02
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Entradas de Deslinde conectadas a M01 y M02
 FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS: 1.0.0 — fichero nuevo.
+CAMBIOS: 1.1.0 (T-714) — la equivalencia de M01 compara 7.2.0 con la copia congelada de 7.3.0
+  (tests/fixtures/t714); de 7.3.0 a 7.3.1 la fija tests/test_t714_muestra_poblacion.py.
+  1.0.0 — fichero nuevo.
 MOTIVO: T-666c (D-266 punto 1, D-275). Los valores esperados salen de la tabla oficial del INE (fila literal del CSV
   con sha256) o de geometrías sintéticas con distancias fijadas a mano, nunca recalculados como el código.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t666c_entradas_m01_m02_v1.0.0.py
 """
 from __future__ import annotations
 
@@ -140,8 +142,9 @@ class EquivalenciaM01M02(unittest.TestCase):
 
     def test_m01_solo_cambia_la_rama_que_paraba(self):
         import hashlib
+        # T-714: M01 7.3.1 solo cambia la muestra del separador (tests/test_t714_muestra_poblacion.py).
         cambios = _cambios(self.FIX / "01_preparar_base_territorial_v7.2.0.py",
-                           ROOT / "modulos/01_preparar_base_territorial.py")
+                           ROOT / "tests/fixtures/t714/01_preparar_base_territorial_v7.3.0.py")
         self.assertEqual([x for x in cambios if x.startswith("-")], [
             "-    population_without_geometry = sorted(population_keys - geometry_keys)",
             "-    if population_without_geometry:",
