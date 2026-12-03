@@ -50,9 +50,17 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      # el repositorio tiene rutas más largas que MAX_PATH de Windows (fixtures congeladas): solo se extrae lo que se prueba
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            docs/ESTUDIOS/T683_ESPEJO_INE
+            docs/ESTUDIOS/T691_ESPEJO_CENSO2011
+            docs/ESTUDIOS/T711_ESPEJO_UNICO
+            tests/test_t683e_guiones_so.py
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
       - name: Funciones del guion de Windows con ficheros de 12 MB en una línea
-        run: python -m unittest tests.test_t683e_guiones_so -v
+        run: python tests/test_t683e_guiones_so.py -v
