@@ -61,7 +61,7 @@ def par_sale_65_si_el_digest_no_coincide(j):
 
 
 def p20_sale_46_sin_sustituir_un_paquete_explicito(p20):
-    run = paso(p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")["run"]
+    run = paso(p20["jobs"]["resolve"], "Resolver paquete territorial preparado")["run"]
     explicito = run.split('\nif [[ -n "$OVERRIDE_SOURCE_RUN_ID"', 1)[1].split('validate_candidate "$PREPARED_SOURCE_RUN_ID"', 1)[0]
     assert "se prohíbe sustituirlo por el catálogo" in explicito and "exit 46" in explicito, explicito
 
@@ -198,9 +198,9 @@ class SalidasDeBloqueo(Base):
 
     def test_control_negativo_p20_sin_exit_46(self):
         p20 = copy.deepcopy(self.p20)
-        p = paso(p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")
+        p = paso(p20["jobs"]["resolve"], "Resolver paquete territorial preparado")
         p["run"] = p["run"].replace("se prohíbe sustituirlo por el catálogo.\"\n  exit 46", "se prohíbe sustituirlo por el catálogo.\"\n  exit 0")
-        self.assertNotEqual(p["run"], paso(self.p20["jobs"]["resolver_interfaz"], "Resolver paquete territorial preparado")["run"])
+        self.assertNotEqual(p["run"], paso(self.p20["jobs"]["resolve"], "Resolver paquete territorial preparado")["run"])
         self.falla(p20_sale_46_sin_sustituir_un_paquete_explicito, p20)
 
 

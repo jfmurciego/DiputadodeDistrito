@@ -23,7 +23,7 @@ class WorkflowInterfaceInstitutional(unittest.TestCase):
         self.assertEqual(self._load(GEN)["name"],"P20 Distritos")  # T-377 (D-139)
         inputs=self._dispatch_inputs(GEN)
         self.assertEqual(list(inputs),["territorio","empezar_de_cero"])  # D-148: uno por ejecución
-        self.assertIn("data_edition=2025",self._load(GEN)["jobs"]["interfaz"]["steps"][-1]["run"])
+        self.assertIn("data_edition=2025",next(s for s in self._load(GEN)["jobs"]["resolve"]["steps"] if s.get("id")=="interfaz")["run"])  # T-715: paso de `resolve`
 
     def test_electoral_incorporation_name_and_controls(self):
         self.assertEqual(self._load(ELECTORAL)["name"],"P30 Resultados electorales")

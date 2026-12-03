@@ -192,7 +192,7 @@ class Flujos(unittest.TestCase):
         pasos = [s for s in jobs["m06"]["steps"] if str(s.get("name", "")).startswith("P26 ")]  # T-377: rotulados P26
         self.assertEqual(len(pasos), 5)
         for s in pasos:
-            self.assertIn("env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2'", s["if"])
+            self.assertIn("env.STAGE == 'M06' && needs.resolve.outputs.entrada_motor == 'motor2'", s["if"])
         # el ancla es la misma en todos los jobs de módulo: en M04/M05 los pasos existen pero no se cumplen
         self.assertEqual(jobs["m04"]["env"]["STAGE"], "M04")
 
@@ -206,8 +206,8 @@ class FlujoFallaCerrado(unittest.TestCase):
     def _resolver(self, motor_, algoritmo):
         import subprocess  # noqa: PLC0415
         paso = next(s for s in self.jobs["resolve"]["steps"] if "motor desconocido" in str(s.get("run", "")))
-        guion = paso["run"].replace("${{ needs.entrada.outputs.motor }}", motor_).replace(
-            "${{ needs.entrada.outputs.optimization_algorithm }}", algoritmo)  # T-377: entradas del job `entrada`
+        guion = paso["run"].replace("${{ steps.entrada.outputs.motor }}", motor_).replace(
+            "${{ steps.entrada.outputs.optimization_algorithm }}", algoritmo)  # T-377/T-715: salidas del paso `entrada`
         guion = guion.split("stage_num(){")[0]  # solo la comprobación del interruptor
         return subprocess.run(["bash", "-c", guion], capture_output=True, text=True).returncode
 

@@ -154,7 +154,7 @@ class Motor2Certificacion(unittest.TestCase):
         texto = WORKFLOW.read_text(encoding="utf-8")
         bloque = texto[texto.index("python herramientas/estado_produccion.py"):]
         bloque = bloque[:bloque.index("--output .ddd-audit/production_status.json")]
-        self.assertIn('--motor "${{ needs.entrada.outputs.motor }}" --runs-dir "$RUNS_DIR"', bloque)
+        self.assertIn('--motor "${{ needs.resolve.outputs.entrada_motor }}" --runs-dir "$RUNS_DIR"', bloque)
 
 
 if __name__ == "__main__":

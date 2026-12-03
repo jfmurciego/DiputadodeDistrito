@@ -212,7 +212,7 @@ class DefectosComoP20(unittest.TestCase):
             self.assertEqual(R.PARAMETROS["M05"][nuestro], str(d).lower() if isinstance(d, bool) else str(d), nuestro)
         self.assertIn('echo "motor=${IN_MOTOR:-' + R.PARAMETROS["M05"]["motor"] + '}"', texto)
         self.assertIn('alg="${IN_OPTIMIZATION_ALGORITHM:-' + R.PARAMETROS["M05"]["algoritmo"] + '}"', texto)
-        self.assertIn('== motor2 && "${{ needs.entrada.outputs.optimization_algorithm }}" != "Canónico"', texto)
+        self.assertIn('== motor2 && "${{ steps.entrada.outputs.optimization_algorithm }}" != "Canónico"', texto)
 
 
 class IdentidadComoT598b(unittest.TestCase):

@@ -89,8 +89,8 @@ class GerryChain50WiringTests(unittest.TestCase):
         manual_inputs = data["on"]["workflow_dispatch"]["inputs"]
         self.assertNotIn("gerrychain_entrypoint", manual_inputs)
         self.assertNotIn("require_unique_hashes", manual_inputs)
-        # T-377: la derivación del antiguo job `ruta` la hace el job `entrada` (solo por workflow_call; el botón usa Canónico).
-        run = data["jobs"]["entrada"]["steps"][0]["run"]
+        # T-377: la derivación del antiguo job `ruta` la hace el paso `entrada` (T-715: dentro de `resolve`; solo por workflow_call).
+        run = next(s for s in data["jobs"]["resolve"]["steps"] if s.get("id") == "entrada")["run"]
         self.assertIn("then gerrychain_entrypoint=gerrychain_50", run)
         self.assertIn("then require_unique_hashes=true", run)
 

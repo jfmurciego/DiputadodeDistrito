@@ -83,7 +83,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertNotIn("p20-distritos.yml",territorial_text)
         self.assertIn("Registrar evaluación de generación pendiente",territorial_text)
         reusable=(WF/"p20-distritos.yml").read_text(encoding="utf-8")
-        self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')",reusable)  # T-377: entradas del job `entrada`
+        self.assertIn("!(needs.resolve.outputs.entrada_preflight_only == 'true')",reusable)  # T-377/T-715: salidas de `entrada`, dentro de `resolve`
         for text in (territorial_text,electoral_text):
             self.assertNotIn("producir-territorio-por-contrato.yml",text)
         electoral_job=yaml.safe_dump(electoral["jobs"]["electorales"],allow_unicode=True)

@@ -187,3 +187,8 @@ def deshacer(nombre, doc):
             j["needs"] = ["entrada"] + n
     d["jobs"] = {"interfaz": interfaz, "resolver_interfaz": resolver_interfaz, "entrada": entrada, "resolve": resolve, **resto}
     return d
+
+
+def paso(doc, id_):
+    """Un paso del trabajo combinado `resolve` por su `id` (p. ej. `entrada`, antes el único paso del job `entrada`)."""
+    return next(s for s in doc["jobs"]["resolve"]["steps"] if s.get("id") == id_)

@@ -150,7 +150,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
         workflow = yaml.safe_load(
             (WORKFLOWS / "p20-distritos.yml").read_text(encoding="utf-8")
         )
-        steps = workflow["jobs"]["resolver_interfaz"]["steps"]
+        steps = workflow["jobs"]["resolve"]["steps"]  # T-715: antes job `resolver_interfaz`
         install_index = next(
             index
             for index, step in enumerate(steps)

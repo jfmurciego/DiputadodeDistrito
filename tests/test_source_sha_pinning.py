@@ -25,8 +25,9 @@ class FullRunSourceShaPinningTests(unittest.TestCase):
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
         gate = load(WF / "_reutilizable-puerta-validacion.yml")
 
-        self.assertIn('echo "source_ref=$IN_SOURCE_REF"', production["jobs"]["entrada"]["steps"][0]["run"])  # T-377: `entrada` lo pasa tal cual
-        self.assertEqual(production["jobs"]["entrada"]["steps"][0]["env"]["IN_SOURCE_REF"], "${{ inputs.source_ref }}")
+        entrada = next(s for s in production["jobs"]["resolve"]["steps"] if s.get("id") == "entrada")  # T-715: paso de `resolve`
+        self.assertIn('echo "source_ref=$IN_SOURCE_REF"', entrada["run"])  # T-377: `entrada` lo pasa tal cual
+        self.assertEqual(entrada["env"]["IN_SOURCE_REF"], "${{ inputs.source_ref }}")
         # T-376: P30 lleva la incorporación dentro; su checkout toma el `source_ref` de la llamada (la 00) o el SHA del workflow
         self.assertEqual(
             incorporation["jobs"]["incorporar"]["steps"][0]["with"]["ref"],

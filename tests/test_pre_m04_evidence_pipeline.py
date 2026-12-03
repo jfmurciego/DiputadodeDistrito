@@ -1157,8 +1157,8 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertNotIn("PRE_M04_RESULT", terminal["env"])
 
 
-        self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
-        self.assertIn("(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
+        self.assertIn("!(needs.resolve.outputs.entrada_preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
+        self.assertIn("(needs.resolve.outputs.entrada_preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
         self.assertIn("pre_m04_diagnostic", reusable["jobs"])
 
     def test_00_generation_handoff_keeps_source_sha_and_transports_pre_m04_evidence(self):
@@ -1201,7 +1201,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
             "${{ steps.persist.outputs.enabled_source_ref }}",
         )
         checkout = next(step for step in pre_m04_job["steps"] if step.get("uses", "").startswith("actions/checkout@"))
-        self.assertEqual(checkout["with"]["ref"], "${{ needs.entrada.outputs.source_ref || github.sha }}")  # T-377
+        self.assertEqual(checkout["with"]["ref"], "${{ needs.resolve.outputs.entrada_source_ref || github.sha }}")  # T-377/T-715
         self.assertTrue(any("--preparation-evidence-json" in str(step.get("run", "")) for step in pre_m04_job["steps"]))
         self.assertTrue(any(
             step.get("with", {}).get("name") == "ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
@@ -1213,11 +1213,11 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertIn("require_generation_gate", call_inputs)
         self.assertIn("generation_preflight_artifact_name", call_inputs)
         self.assertIn("source_package_artifact_sha256", call_inputs)
-        resolver_steps = production["jobs"]["resolver_interfaz"]["steps"]
+        resolver_steps = production["jobs"]["resolve"]["steps"]  # T-715: antes job `resolver_interfaz`
         download = next(step for step in resolver_steps if step.get("name") == "Recuperar evidencia pre-M04 explícita")
-        self.assertEqual(download["if"], "${{ inputs.generation_preflight_artifact_name != '' }}")
+        self.assertEqual(download["if"], "${{ steps.interfaz.outcome == 'success' && (inputs.generation_preflight_artifact_name != '') }}")
         gate = next(step for step in resolver_steps if step.get("name") == "Validar puerta efectiva antes de Formación inicial")
-        self.assertEqual(gate["if"], "${{ inputs.require_generation_gate }}")
+        self.assertEqual(gate["if"], "${{ steps.interfaz.outcome == 'success' && (inputs.require_generation_gate) }}")
         body = gate["run"]
         self.assertIn("generation_enablement(", body)
         self.assertIn("GENERATION_CONTRACT_BLOCK:", body)
@@ -1243,8 +1243,8 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertIn("generation_pending", jobs["resultado"]["needs"])
         self.assertIn("GENERATION_PENDING_RESULT", jobs["resultado"]["steps"][-1]["env"])
         self.assertNotIn("continue-on-error", jobs["generation_pending"])
-        self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
-        self.assertIn("(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
+        self.assertIn("!(needs.resolve.outputs.entrada_preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
+        self.assertIn("(needs.resolve.outputs.entrada_preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
 
 
 class AccreditedMunicipalDiscontinuityGateTests(unittest.TestCase):

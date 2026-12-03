@@ -297,10 +297,10 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             e.subir_artefacto(preflight, {handoff.name: handoff})
             avances.append(e.avanzar_main(2))
 
-            # P20, puerta de generación (resolver_interfaz, sin ensayo): recibe la evidencia de P24.
-            co = e.checkout("resolver_interfaz")
+            # P20, puerta de generación (`resolve`, antes resolver_interfaz; sin ensayo): recibe la evidencia de P24.
+            co = e.checkout("resolve")
             shutil.copytree(e.artefactos / preflight, co / ".ddd-generation-preflight")
-            e.ejecutar(co, "p20-distritos.yml", "resolver_interfaz", "Validar puerta efectiva antes de Formación inicial",
+            e.ejecutar(co, "p20-distritos.yml", "resolve", "Validar puerta efectiva antes de Formación inicial",
                        dict(TERRITORY_ID=TID, EDITION=EDICION, GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight,
                             SOURCE_PACKAGE_RUN_ID=RUN, SOURCE_PACKAGE_ARTIFACT_NAME=PAQUETE,
                             SOURCE_PACKAGE_ARTIFACT_SHA256=f"sha256:{SHA_A}"))
@@ -320,7 +320,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             self._manifiesto_m06(co, salida["checkout_original"], e)
             e.ejecutar(co, "p20-distritos.yml", "registrar", "Registrar producto territorial certificado",
                        dict(job, CHECKOUT_ORIGINAL=salida["checkout_original"]),
-                       {"needs.entrada.outputs.source_ref || github.sha": e.source_ref})
+                       {"needs.resolve.outputs.entrada_source_ref || github.sha": e.source_ref})
             recibo = f"territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json"
             self.assertIdentidad("P26 producto territorial", json.loads((co / recibo).read_text(encoding="utf-8")), e)
             # «Archivo en origen» (M06 a R2) no lee identidad de git y exige R2: no se ejecuta.
@@ -481,7 +481,7 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
     """Ensayo de T-694: P00 cadena → P20 «acreditar» (P21-P24) y la ruta «generar» para nac08 y nac09 en el mismo run."""
 
     def _entrada(self, e: Escenario, territorio: str, ns: str, campana: str = CAMPANA) -> subprocess.CompletedProcess:
-        run = paso("p20-distritos.yml", "entrada", "entrada")
+        run = paso("p20-distritos.yml", "resolve", "entrada")  # T-715: `entrada` va dentro de `resolve`
         out = e.base / f"entrada-{territorio}-{abs(hash(ns))}"
         out.write_text("", encoding="utf-8")
         env = dict(os.environ, GITHUB_OUTPUT=str(out), GITHUB_RUN_ID=RUN, RUTA="acreditar",
@@ -530,7 +530,7 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
                                                                       "needs.plan.outputs.territory_id": t}))
                 self.assertEqual(entrada.returncode, 0, entrada.stderr)
                 ns[t] = entrada.salidas["artifact_namespace"]
-            ctx = {t: {"github.run_id": RUN, "needs.entrada.outputs.artifact_namespace": ns[t],
+            ctx = {t: {"github.run_id": RUN, "needs.resolve.outputs.entrada_artifact_namespace": ns[t],
                        "needs.resolve.outputs.territory_id": t} for t in ns}
 
             # P21 «Verificar datos territoriales preparados» (official_sources): sus tres subidas, en los dos territorios.
@@ -551,7 +551,7 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
                 for t in (OTRO, TID):
                     if previa:
                         run = paso("p20-distritos.yml", job, "state",
-                                   {"needs.entrada.outputs.artifact_namespace": ns[t]})
+                                   {"needs.resolve.outputs.entrada_artifact_namespace": ns[t]})
                         out = e.base / f"state-{job}-{t}"
                         out.write_text("", encoding="utf-8")
                         r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], capture_output=True, text=True,
@@ -609,7 +609,10 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
                     for _, plantilla in _artefactos_de(p20, job, "upload"):
                         if "env.STAGE" in plantilla:
                             continue  # las etapas del motor: mismo patrón que M01-M03, ya ensayado
-                        subir(nombre_yaml(plantilla, {**ctx[t], "needs.entrada.outputs.artifact_namespace": ns_p20}), t)
+                        subir(nombre_yaml(plantilla, {**ctx[t], "needs.resolve.outputs.entrada_artifact_namespace": ns_p20,
+                                                        # T-715: dentro de `resolve` el espacio llega del paso `entrada` o de la entrada
+                                                        "steps.entrada.outputs.artifact_namespace": ns_p20,
+                                                        "inputs.artifact_namespace": ns_p20}), t)
 
             repetidos = sorted({n for n in subidos if subidos.count(n) > 1})
             self.assertEqual(repetidos, [], "nombres de artefacto repetidos en el mismo run (uno por territorio)")
@@ -642,7 +645,7 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
 
     def test_busqueda_por_nombre_exige_uno_y_para_si_falla_la_api(self):
         """`unico` (P20, punto de control) y `vivo_unico` (P30), extraídos del YAML real: uno → sí; repetido → no; API caída → 1."""
-        casos = (("p20-distritos.yml", "resolver_interfaz", "unico"),
+        casos = (("p20-distritos.yml", "resolve", "unico"),  # T-715: antes en resolver_interfaz
                  ("p30-resultados-electorales.yml", "incorporar", "vivo_unico"))
         with tempfile.TemporaryDirectory() as td:
             e = Escenario(Path(td))

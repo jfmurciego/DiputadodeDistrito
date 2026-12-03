@@ -41,7 +41,7 @@ class DesignA(unittest.TestCase):
     def test_generation_and_electoral_incorporation_use_separate_reusables(self):
         generation=load(WF/"p20-distritos.yml")
         # T-377 (D-139, D-148): el motor va dentro de P20, sin reutilizable ni autollamada.
-        self.assertEqual(list(generation["jobs"])[:4],["interfaz","resolver_interfaz","entrada","resolve"])
+        self.assertEqual(list(generation["jobs"])[:2],["resolve","official_sources"])  # T-715: la cabecera (interfaz → resolver_interfaz → entrada → resolve) es un solo trabajo
         self.assertFalse(any("uses" in j for j in generation["jobs"].values()))  # D-148: sin autollamada
         self.assertNotIn("_reutilizable-generacion-territorial.yml",{p.name for p in WF.glob("*.yml")})
         electoral=load(WF/"p30-resultados-electorales.yml")

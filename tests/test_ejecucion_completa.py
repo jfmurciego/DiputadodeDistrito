@@ -20,6 +20,7 @@ from unittest import mock
 import yaml
 
 from tests._previo_r3 import raiz_previo_r3
+from tests import _t715  # T-715: la cabecera de P20 es un solo trabajo
 from herramientas.resolver_ejecucion_completa import _run_from_artifact, build_plan
 from herramientas.escribir_manifest_ejecucion_completa import optimization_lineage
 
@@ -66,7 +67,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             self.assertIn("persist_state", text, name)
         self.assertIn("needs.resolver.outputs.persist_state", load(WF / "../../tests/fixtures/p10_vistas/_p11-territoriales.yml")["jobs"]["registrar"]["if"])
         self.assertIn("needs.resolver.outputs.persist_state", load(WF / "../../tests/fixtures/p10_vistas/_p12-electorales.yml")["jobs"]["registrar"]["if"])
-        self.assertIn("(needs.entrada.outputs.persist_state == 'true')", load(WF / "p20-distritos.yml")["jobs"]["registrar"]["if"])  # T-377
+        self.assertIn("(needs.resolve.outputs.entrada_persist_state == 'true')", load(WF / "p20-distritos.yml")["jobs"]["registrar"]["if"])  # T-377/T-715
         # T-376: el registro va dentro del job de P30; solo corre con `persistir` (de `persist_state`, que la 00 pasa) y tras el éxito
         for step in load(WF / "p30-resultados-electorales.yml")["jobs"]["incorporar"]["steps"]:
             if step.get("working-directory") == "persistidor":
@@ -855,7 +856,7 @@ class P00NuevaTests(unittest.TestCase):
         generation_triggers = triggers(WF / "p20-distritos.yml")
         self.assertEqual(generation_triggers["workflow_call"]["inputs"]["invocation_context"]["default"], "reusable")
         self.assertIn('if [[ "$IN_INVOCATION_CONTEXT" != reusable || "$IN_PERSIST_STATE" == true ]]; then persist_state=true; else persist_state=false; fi',
-                      generation["jobs"]["entrada"]["steps"][0]["run"])
+                      _t715.paso(generation, "entrada")["run"])  # T-715: `entrada` es un paso de `resolve`
 
     def test_manual_generation_does_not_require_gerrychain_contract(self):
         # la cadena llama a P20 con Canónico y motor2, sin contrato de GerryChain.
