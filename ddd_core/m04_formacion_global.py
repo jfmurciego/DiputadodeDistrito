@@ -3,11 +3,16 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.3.0
-NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes · escalera D-268
-FECHA: 2026-12-02
-ESTADO: candidato (T-666b)
-CAMBIOS: 1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (Deslinde 1.7) cuando da un certificado.
+VERSIÓN: 1.4.0
+NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes · escalera D-268 con certificado
+FECHA: 2026-12-03
+ESTADO: candidato (T-687)
+CAMBIOS: 1.4.0 (T-687) — si la escalera llega a un plan válido usando solo los peldaños ②, ③ o ④, ese plan ES la
+  salida de M04 y el certificado se escribe junto a ella (`*_m04_certificado_escalera.json`, ddd_core.escalera_d268,
+  ligado al plan sección → distrito); M05, M06 y el validador aceptan esas relajaciones con él, y solo en sus
+  municipios. Con el peldaño ① (o un plan que no cumple) M04 para como en 1.3.0. Cada ejecución borra antes un
+  certificado anterior. Sin escalera, como 1.3.0.
+  1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (Deslinde 1.7) cuando da un certificado.
   Si llega a un plan con algún peldaño, ese plan NO es la salida de M04 (M05, M06 y el validador aún no conocen las
   relajaciones): se guarda aparte (`*_m04_plan_escalera.geojson.zip` y su informe) y M04 para con
   FORMACION_GLOBAL_CERTIFICADO, el certificado y los peldaños usados (clase, unidad, certificado previo). Sin
@@ -28,7 +33,7 @@ MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código
   1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.2.0_20261202.py
+ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.3.0_20261203.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -62,7 +67,8 @@ if str(_DESLINDE) not in sys.path:
 
 from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
+PELDANOS_ACEPTADOS = frozenset({2, 3, 4})  # T-687: los que M05, M06 y el validador aceptan con certificado
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
@@ -388,12 +394,30 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
 
 
 def _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes, escalera) -> str:
-    """1.3.0: plan con peldaños de la escalera D-268. Se guarda aparte y M04 para con el certificado: M05, M06 y el
-    validador aún no aceptan las relajaciones (tarea aparte), así que el plan no puede ser la salida de M04."""
+    """1.4.0: plan con peldaños de la escalera D-268. Si cumple el núcleo con sus relajaciones y solo usa ②–④, es la
+    salida de M04 con su certificado al lado (T-687). Si no (peldaño ①, o el plan no cumple), se guarda aparte y M04
+    para con el certificado, como en 1.3.0."""
     from deslinde import formacion as F  # noqa: PLC0415
+    from ddd_core import escalera_d268  # noqa: PLC0415
 
     viol = F.validar(res, secs, aristas, cfg)
     out = str(require(s4.get("out_geojson"), "Falta salida M04"))
+    if not viol and {int(u["peldaño"]) for u in escalera} <= PELDANOS_ACEPTADOS:
+        _escribir(cfg, g, idf, res, secs, entrada)
+        cert = escalera_d268.construir(escalera, out, idf, territorio=str((cfg.get("meta") or {}).get("territory_id") or ""),
+                                       deslinde={"version": F.VERSION, "modelo": F.MODELO,
+                                                 "certificado": F.ESQUEMA_CERTIFICADO})
+        escalera_d268.ruta_certificado(out).write_text(json.dumps(cert, ensure_ascii=False, indent=2), encoding="utf-8")
+        rp = str(s4.get("out_report", "") or "")
+        if rp and Path(rp).exists():
+            rep = json.loads(Path(rp).read_text(encoding="utf-8"))
+            rep["formation"]["escalera_d268"] = {"certificado": escalera_d268.ruta_certificado(out).name,
+                                                 **escalera_d268.validar(cert).resumen()}
+            Path(rp).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+        pasos = "; ".join(f"peldaño {u['peldaño']} en {u['nombre']}" for u in escalera)
+        print(f"[Módulo 4] formación global Deslinde {F.VERSION} (modelo {F.MODELO}) PLAN con la escalera D-268 "
+              f"({pasos}); certificado {escalera_d268.ruta_certificado(out).name}")
+        return "global"
     rp = str(s4.get("out_report", "") or "")
     plan_out = out.replace("_m04_semillas", "_m04_plan_escalera")
     if plan_out == out:
@@ -425,6 +449,9 @@ def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=
     `cfg` y `load_geo`: los del punto de entrada (el juicio lee lo mismo que la formación)."""
     cfg = cfg if cfg is not None else load_params_yaml(params_path)
     s4 = _paso4(cfg)
+    if s4.get("out_geojson"):  # 1.4.0: un certificado de escalera solo vale para el plan que lo acompaña
+        from ddd_core import escalera_d268  # noqa: PLC0415
+        escalera_d268.ruta_certificado(str(s4["out_geojson"])).unlink(missing_ok=True)
     pedida = str(s4.get("formation") or "").strip().lower() == "global"
     if rapida_ok and not pedida:
         out = require(s4.get("out_geojson"), "Falta salida M04")
