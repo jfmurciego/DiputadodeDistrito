@@ -221,7 +221,7 @@ class Equivalencia(Congelado):
 class Negativos(Congelado):
     def test_controles_negativos(self):
         casos = {
-            "permisos": lambda n: n["permissions"].__setitem__("packages", "write"),
+            "permisos": lambda n: n["jobs"]["publicar"]["permissions"].__setitem__("packages", "write"),  # T-677: los permisos van en el job
             "entorno": lambda n: n["jobs"]["publicar"].__setitem__("environment", "produccion"),
             "concurrencia": lambda n: n["jobs"]["publicar"]["concurrency"].__setitem__("group", "otro"),
             "runs-on": lambda n: n["jobs"]["publicar"].__setitem__("runs-on", "ubuntu-latest"),
