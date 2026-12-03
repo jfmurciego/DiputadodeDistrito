@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03T12:48:53Z",
+  "actualizado_en": "2026-12-03T20:30:26Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -13342,16 +13342,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/madrid/ultimo/audit.zip"
     },
     "interno/estados/nacionales/madrid/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:33:20Z",
-      "artefacto": "ddd-minimo-43778543060-M06",
-      "artefacto_origen": "ddd-state-43778543060-M06",
-      "artifact_id": 14189880893,
-      "caducidad_original": "2026-11-30T01:00:03Z",
-      "run_id": "43778543060",
-      "sha256": "e13f7feacd9f4d935834058964437a9b10132fe9b54c6e76673babe133103fe7",
-      "sha256_estado_original": "1d0fdd94aa97c7b1bb1e87c9ffb0ffa727169cc2386711e02bb851c3329523f5",
-      "tamano_bytes": 1379338,
-      "tamano_estado_original": 100719886,
+      "archivado_en": "2026-12-03T20:48:15Z",
+      "artefacto": "ddd-minimo-47186701552-M06-campaign-47186701552-1--01--nac28",
+      "artefacto_origen": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac28",
+      "artifact_id": 15769209946,
+      "caducidad_original": "2026-12-17T20:44:33Z",
+      "run_id": "47186701552",
+      "sha256": "eae25dfeb4363932c5d1a9070acaf971fcd4fe7afa0acc0ee56a29a899f63687",
+      "sha256_estado_original": "6fccc53a7ce0a8287c0078f543b7b840a36cee6a13faac5c5ad679375379d15c",
+      "tamano_bytes": 1325532,
+      "tamano_estado_original": 115146721,
       "territorio": "nac28",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/madrid/ultimo/minimo-m06.zip"
     },
@@ -13417,16 +13417,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/malaga/ultimo/audit.zip"
     },
     "interno/estados/nacionales/malaga/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:41:14Z",
-      "artefacto": "ddd-minimo-43798914850-M06",
-      "artefacto_origen": "ddd-state-43798914850-M06",
-      "artifact_id": 14195773484,
-      "caducidad_original": "2026-11-30T03:56:36Z",
-      "run_id": "43798914850",
-      "sha256": "680b47aa0aa28909e097c6e3f51ae661d13d47767f4b732389d5ecfd4b8f334d",
-      "sha256_estado_original": "d5f37b4631990f119a066d42597508ffb19ae0637be8b494cda1ee69159a856a",
-      "tamano_bytes": 430822,
-      "tamano_estado_original": 86449418,
+      "archivado_en": "2026-12-03T20:30:22Z",
+      "artefacto": "ddd-minimo-47186701552-M06-campaign-47186701552-1--01--nac29",
+      "artefacto_origen": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac29",
+      "artifact_id": 15769467579,
+      "caducidad_original": "2026-12-17T20:27:28Z",
+      "run_id": "47186701552",
+      "sha256": "2025426392e260e7b0b8e7bdc08866a24472c037b406fa09de2ae763b7fd41b9",
+      "sha256_estado_original": "ebfe4813d7fcab8ed6f281a84edd41999fd6b3a836b69453e4b65a015edf2ee0",
+      "tamano_bytes": 412986,
+      "tamano_estado_original": 100777815,
       "territorio": "nac29",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/malaga/ultimo/minimo-m06.zip"
     },
