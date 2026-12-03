@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.112
-Fecha: 2026-12-02
+Versión: 1.0.113
+Fecha: 2026-12-03
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-273 (T-684 y orden de la tanda), D-274 (CERA derivado), D-275 (D-268 deroga D-83; escalera fuera de Deslinde con certificado), D-276 (sin fusiones que cambien la huella con cadenas en marcha); filas T-681 a T-688
-Anterior: git:717dc0baac52:docs/PLAN.md (v1.0.111)
+Cambios/motivo: D-277 a D-285 (cadena en campaña: T-689 a T-698; reglas de ensayo previo; noche del 02 al 03-12; tope de gasto; publicación de las 16; Python de producción); filas T-689 a T-701
+Anterior: git:2f1cad7cb2e0:docs/PLAN.md (v1.0.112)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -415,6 +415,15 @@ Fase 4 — producto (en el privado):
 - D-274 (02-12, Planificador, por D-243; T-676, T-681; confirmada por el propietario en el chat del Coordinador: «sí, confirmo la regla del CERA»). CERA derivado (total oficial − suma de mesas) de Ceuta y Melilla: se acepta solo si (1) no es negativo, (2) es ≤ 2 % del total oficial, (3) su participación es menor que la de las mesas y (4) la exclusión del CERA está documentada en un fichero oficial con sha256 (FICHEROS.doc). Si falla una, no cuadra (D-17 no se relaja). La P75 trata cada comunidad por separado (T-682).
 - D-275 (02-12, Planificador, por D-243 y D-268). (1) D-268 deroga D-83: la escalera se aplica en orden (el primero que resuelve) y sin umbrales por territorio; en Las Palmas resuelve ① (Lanzarote con La Graciosa, 2 distritos exentos de suelo, 0,288), reparto 7/1/2 en lugar de 8/1/1. El cambio de contrato va en T-666c y después Las Palmas se rehace «Desde el principio». (2) Tolerancia P31 de 1.000 m: se activa solo cuando, medida en los 71 territorios, las adyacencias nuevas sean exactamente los huecos declarados (hoy 56 de 71: solo los 2 de Burgos); las 15 comunidades restantes se miden con el espejo del Mac (T-683) en T-666c. (3) PR-3 de T-666b, opción A: la escalera va en Deslinde; si M04 necesita ②, ③ o ④, para con FORMACION_GLOBAL_CERTIFICADO, deja el certificado y el plan propuesto y no publica. Ningún territorio que hoy sale (52 y 19) puede pasar a parar. La aceptación aguas abajo es T-687.
 - D-276 (02-12, Planificador). Ninguna PR que cambie la huella de implementación del motor se fusiona mientras haya una cadena en marcha (sus pasos posteriores tirarían de otro main). #1245 se fusiona tras la tanda nac08 + 14.
+- D-277 (02-12, propietario, en el chat del Planificador: «sí, apruebo T-689»). La P10 recorre todas las páginas OGC del INE y falla cerrada si numberMatched ≠ features. Antes de las 14, verificación de solo lectura: las 16 P10 en verde cuadran con el padrón 65034.
+- D-278 (02-12, propietario, en el chat del Coordinador: «Apruebo T-690 ampliada …»). Causa común de Tarragona (01-12) y Barcelona (02-12): en campaña, el registro en ensayo mueve HEAD y varias comprobaciones confundían la versión de la copia con la del código. Tres reglas en `.claude/rules/workflows.md`: (1) ningún recorrido de la cadena se estrena en real: antes, ensayo completo en CI con el número real de territorios y estados; (2) un fallo se arregla como regla, con tabla de todos los usos del patrón; (3) las preguntas de identidad se responden en una función compartida.
+- D-279 (02-12, propietario: «sí a las 3»; confirmado en el chat del Coordinador). T-691 (Censo 2011 desde el ordenador del propietario), T-685 (versiones fijas del motor y de la CI) y publicación de Ceuta y Melilla. Bloques de sus candidaturas por D-182 (las locales, «sin bloque»), y la P75 aparta la comunidad sin bloques en vez de romper (T-692). Espejo del INE: el determinismo ignora solo `timeStamp` de primer nivel; el MANIFIESTO guarda la huella real y la normalizada.
+- D-280 (02-12, propietario, en el chat del Coordinador). T-694: nombres de artefacto con territorio en la ruta acreditar; T-695: listados de artefactos por nombre exacto y fallo cerrado; T-696: ningún test fija el estado vivo de una provincia, y un test permanente ejecuta los ~65 módulos que leen el catálogo contra un catálogo con las 52 en estado final. La P00 de varias provincias del 02-12 falló por T-694 (recomendación del Planificador sin ensayo con varios territorios).
+- D-281 (03-12, propietario, en el chat del Planificador: «sube el tope y lanza todo»). Se sube el tope de gasto semanal (D-46) lo necesario para terminar las 52. Las autorizaciones de lanzamiento siguen dándose en el chat del Operador.
+- D-282 (03-12, Planificador, por D-243). «Regenerar desde la fuente acreditada» es válido con Deslinde 1.7.0, porque la P20 genera desde cero con el código de main; el cambio de huella de implementación solo invalida «Reutilizar lo ya hecho». «Desde el principio» con una habilitación anterior falla (Madrid, Málaga y Tarragona, run 47049380663): T-698.
+- D-283 (03-12, propietario, en el chat del Planificador: «sí, publica ya»; frase en el del Operador). Se publican nac08, las 15 de la noche y Ceuta y Melilla con su versión de motor. Con Deslinde 1.7.0 las 16 dan la misma huella (tablas de #1245, #1263 y #1264), así que no se regeneran.
+- D-284 (03-12, Planificador, por D-243 y T-685). Producción ejecuta el motor en la imagen ddd-production (Python 3.11.13); LINEA_BASE se mide con 3.11.13 y su test falla cerrado si el intérprete no coincide. P80 corre en el runner con 3.13.18 y verifica otro intérprete: T-697 (pendiente del propietario).
+- D-285 (03-12, Planificador, por D-268). Un peldaño de la escalera se prueba si el núcleo contiene unidades de su clase: ① si hay enclave bajo el suelo, ② si hay unidad indivisible sobre el techo. Si no las hay, el certificado lo anota como «no aplicable», con evidencia, y se pasa al siguiente. Que el núcleo sea local o global no decide nada.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -748,7 +757,7 @@ Fase 4 — producto (en el privado):
 | T-650 | Actualización del plan (D-259) | HECHA (#1204) |
 | T-651 | Regenerar desde su fuente oficial los votos autonómicos de Galicia, Cataluña y Cantabria, que hoy salen del Observatorio (D-259). Tras la regeneración (sonnet) | PENDIENTE |
 | T-652 | Madrid (nac28), fallo en P24: el resto de Leganés queda encerrado. Pasarela 7.6.9 y regla D-261 en una PR (no-automerge); nac28 completa en local sin distritos fuera de suelo ni de techo; huella M05 igual en Tarragona; barrido en local de las 52 (opus) | CERRADA: pasa a T-666 (D-265); entrega su CP-SAT y el informe en rama |
-| T-653 | El diagnóstico automático no puede hacer push (Permission denied); arreglo con test. Espera a T-598b por el turno de p20 (sonnet) | PENDIENTE |
+| T-653 | El diagnóstico automático no puede hacer push (Permission denied); arreglo con test. Espera a T-598b por el turno de p20 (sonnet) | HECHA (#1257) |
 | T-654 | `tests.test_t545_legacy` corre en el paso de p90 que lanza GovernanceHeaders (no se salta en CI). Necesita la orden del propietario en el chat del implementador (sonnet) | PENDIENTE |
 | T-655 | La puerta de validación pasa a acción compuesta y sale de la lista de Actions; borrar sus ejecuciones. Tras las 52 (sonnet) | PENDIENTE |
 | T-656 | Perfil en local de «Adquirir y congelar fuentes» (27 min en Tarragona, 50 en Madrid), causa y arreglo sin cambiar la huella del paquete (D-260) (opus) | EN CURSO |
@@ -779,14 +788,28 @@ Fase 4 — producto (en el privado):
 | T-680 | Actualización del plan (D-271, D-272) | HECHA (#1230) |
 | T-681 | Melilla: informe de los 211 votos sin mesa (solo documentación) (sonnet) | HECHA (#1234) |
 | T-682 | La P75 aparta la comunidad que no cuadra, con su motivo, y publica las demás (sonnet) | HECHA (#1235) |
-| T-683 | Resiliencia ante el bloqueo del INE: (i) reintentos con espera creciente; (ii) espejo de las 52 respuestas OGC y del padrón 65034 en un release, con huella, subido desde el Mac del propietario; la adquisición toma primero el espejo. Al recibir el resumen: comparar el padrón con el de las 15 P10 en verde (sonnet) | EN CURSO (#1236, #1237; espera al guion del Mac) |
+| T-683 | Resiliencia ante el bloqueo del INE: (i) reintentos con espera creciente; (ii) espejo de las 52 respuestas OGC y del padrón 65034 en un release, con huella, subido desde el Mac del propietario; la adquisición toma primero el espejo. Al recibir el resumen: comparar el padrón con el de las 15 P10 en verde (sonnet) | HECHA (#1236, #1237, #1249, #1250, #1255; release fuente-ine-ogc-secciones-2025, 54 ficheros) |
 | T-684 | La P00 acredita la evidencia pre-M04 tras una P10 previa (D-273) (sonnet) | HECHA (#1244) |
-| T-666b | Nueva versión de Deslinde, fase 2 (D-268, D-275): PR-1 entradas de la formación con código (Deslinde 1.5; solo M04, «Desde el principio»; P31 sin activar); PR-3 escalera con certificado (opus) | EN CURSO (#1245, tras la tanda) |
-| T-666c | Conexión de ENTRADA_CODIGO_CAMBIADO y P31 a M01 y M02, activación de P31 si cumple D-275 en los 71, y contrato de Las Palmas 7/1/2: todo en una PR para invalidar una sola vez (opus) | PENDIENTE (tras #1245) |
-| T-685 | Repetibilidad: fijar las versiones de GEOS, shapely y numpy en el entorno del motor y en la CI; LINEA_BASE.json y la huella anotan las versiones; comparar rama contra main en el mismo entorno (Badajoz y Pontevedra cambian con GEOS) (sonnet) | PENDIENTE (tras las 52) |
+| T-666b | Nueva versión de Deslinde, fase 2 (D-268, D-275): PR-1 entradas de la formación con código (Deslinde 1.5; solo M04, «Desde el principio»; P31 sin activar); PR-3 escalera con certificado (opus) | HECHA (#1245, #1263, #1264; Deslinde 1.7.0) |
+| T-666c | Conexión de ENTRADA_CODIGO_CAMBIADO y P31 a M01 y M02, activación de P31 si cumple D-275 en los 71, y contrato de Las Palmas 7/1/2: todo en una PR para invalidar una sola vez (opus) | EN CURSO (asignada 03-12, con la retirada de los parches absorbidos) |
+| T-685 | Repetibilidad: fijar las versiones de GEOS, shapely y numpy en el entorno del motor y en la CI; LINEA_BASE.json y la huella anotan las versiones; comparar rama contra main en el mismo entorno (Badajoz y Pontevedra cambian con GEOS) (sonnet) | EN CURSO (#1259; LINEA_BASE con Python 3.11.13, D-284) |
 | T-686 | Puerta de generación: sin artefacto explícito, compara el catálogo con SOURCE_PACKAGE_*; sin paquete o sin coincidencia, rojo con motivo; test con nac43 (catálogo 2023 frente a paquete 2025). Criterio al propietario antes de implementar (sonnet) | PENDIENTE (tras las 52) |
 | T-687 | M05, M06 y el validador aceptan una relajación ②, ③ o ④ solo con el certificado de Deslinde (clase, peldaño y unidades del núcleo) y solo en esas unidades; sin certificado, rojo; test con y sin certificado. Criterio al propietario antes de implementar (opus) | PENDIENTE (tras las 52) |
-| T-688 | Actualización del plan (D-273 a D-276) | REVISIÓN (esta PR) |
+| T-688 | Actualización del plan (D-273 a D-276) | HECHA (#1246) |
+| T-689 | La P10 recorre las páginas OGC y falla cerrada si no cuadran (D-277) (sonnet) | HECHA (#1251) |
+| T-689b | Una adquisición en vivo del INE se compara ensamblada con la huella normalizada del espejo; si no está en el espejo, rojo con motivo. Criterio al propietario antes de implementar (sonnet) | PENDIENTE (tras las 52) |
+| T-690 | Identidad pre-M04 en modo campaña, auditoría de usos de HEAD y ensayo de la cadena en CI (D-278) (opus) | HECHA (#1252) |
+| T-691 | Censo 2011: espejo de las dos piezas desde el ordenador del propietario; la P76 lee el release (sonnet) | HECHA (#1260; falta que el propietario ejecute el guion) |
+| T-692 | Ceuta y Melilla: bloques de sus candidaturas y SIN_BLOQUES como apartada en la P75 (sonnet) | HECHA (#1261; P75 47049146822 con 2 publicables) |
+| T-693 | Tests que fijaban el estado vivo de nac08 (sonnet) | HECHA (#1262) |
+| T-694 | Nombres de artefacto con territorio en la ruta acreditar y ensayo con 2 territorios (opus) | HECHA (#1267) |
+| T-695 | Listados de artefactos por nombre exacto y fallo cerrado (sonnet) | HECHA (#1268, #1269) |
+| T-696 | Ningún test fija el estado vivo de una provincia; test permanente con las 52 en estado final (sonnet) | HECHA (#1270, #1271) |
+| T-697 | P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide (D-284) | PENDIENTE (visto bueno del propietario) |
+| T-698 | «Desde el principio» con una habilitación anterior: la habilitación se deriva de la evidencia del run; tabla de lecturas de generation_state y contract_binding; ensayo con tres estados en una P00 (opus) | EN CURSO (visto bueno del propietario en el chat del Coordinador) |
+| T-699 | Asturias (aut03): por qué su MANIFEST no cuadra con el tope, con fuente oficial y una propuesta general (sonnet, análisis) | PENDIENTE (asignada 03-12) |
+| T-700 | Fichas nuevas del histórico por época desde main, que sustituyen a la #842 cerrada (sonnet) | PENDIENTE (asignada 03-12) |
+| T-701 | Actualización del plan (D-277 a D-285) | REVISIÓN (esta PR) |
 | T-281 | Registro de la propiedad intelectual de Deslinde 1.0 (D-196; #995) | HECHA (presentado el 23-11 como «Programa de ordenador», con copia identificativa, memoria y declaración de IA) |
 | T-379c | P00 3c (manifiesto por territorio, P40 desde campaña), relevo de T-379 | HECHA (#1084, #1085 y #1088; las antiguas #913, #938 y #956, cerradas) |
 | T-432 | Inventario completo de R2 (#952, P74 44751091049) | HECHA |
