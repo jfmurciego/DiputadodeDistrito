@@ -46,12 +46,23 @@ Mismo entorno para base y rama (CPython 3.13 de la sesión, `requirements.lock` 
 - **Solo cambia nac35.** nac07 (Ibiza y Formentera, 07-G01) tiene particiones exentas de suelo pero ya estaba
   equilibrado (0,776 / 0,632; 10,3 % de la media local) y no cambia. Las de exención municipal (nac08, nac11, nac29,
   nac30, nac36) no cambian.
-- 50 de 52 medidas: 49 iguales y nac35 distinta. nac28 (Madrid) necesita la formación global de Deslinde en M04 (~45 min
+- Las 52 provincias: 50 medidas, 49 iguales y nac35 distinta. nac28 (Madrid) necesita la formación global de Deslinde en M04 (~45 min
   en local, con `requirements-exacto.lock`) y su M05 es igual (`75c6bb1a…`). nac26 y nac45 no montan sus entradas (igual que
   en T-666c); no tienen particiones exentas de suelo, así que su objetivo es idéntico al de 7.4.5.
-- Comunidades con particiones exentas (aut04 Baleares, aut05 Canarias): no se montan en la sesión cloud (seccionado
-  2023/2024 fuera del espejo). Pueden cambiar en sus particiones exentas con más de un distrito (aut04: 07-C02 y 07-C04;
-  aut05: 35-C02 y 38-C01), por la misma razón. Son condición de fusión.
+- Comunidades con particiones exentas de más de un distrito. Entradas montadas con el contrato `_2025` (población y
+  seccionado 2023) desde el espejo OGC del propietario: release `fuente-ine-ogc-secciones-2023`, piezas 07, 35 y 38, con el
+  sha256 comprobado contra `RESUMEN_propietario_20261203.txt` (T-711), y padrón del release 2025 (`entradas_aut.py`). Las
+  piezas solo se indexaron en local, sin subir el índice: el indexado en `main` es de T-711. El seccionado empaquetado
+  desde el OGC no tiene el sha256 del contrato (que se hizo desde el shapefile), pero base y rama parten de las mismas
+  entradas.
+  - **aut04 (Baleares): igual** (`adab657f…`). En 07-C02 (Menorca) y 07-C04 (Ibiza) casi todos los distritos son un
+    solo municipio (Ciudadela 1,544; Mahón 1,463; Sant Lluís 0,349…). M05 no mueve la única unidad de un distrito, así
+    que no hay ningún movimiento posible y el desequilibrio viene de la formación M04 y de la atomicidad.
+  - **aut05 (Canarias): cambia** (`c67df46a…` → `d1ea3b16…`). Una sola sección: Vilaflor de Chasna (0,059 de cuota)
+    pasa en 38-C01 (Tenerife, 29 distritos) del distrito 62 al 57. Con la tolerancia del contrato (12 %) frente a la
+    media de la partición (1,035), el distrito 57 pasa de 0,881 (14,9 %, fuera) a 0,939 (9,3 %, dentro). El 62, que ya
+    estaba fuera y está exento de suelo, baja de 0,786 a 0,728. Es el primer criterio del objetivo: menos distritos
+    fuera de tolerancia. 35-C02 (Gran Canaria) no cambia.
 
 ## Modo de la 00
 
