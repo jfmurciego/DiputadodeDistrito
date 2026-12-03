@@ -1,4 +1,5 @@
-# PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t666_formacion_global_v1.0.0.py
+# PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t666_formacion_global_v1.1.0.py
+# CAMBIOS 1.2.0 (T-666b, PR-3): el modelo 2.0 admite dos mixtos por municipio partido; fuera de alcance queda > 2.
 # CAMBIOS 1.1.0 (T-666b): las islas (exenciones por partición) ya entran en la formación global (Deslinde 1.6); el test
 #   que exigía FormacionError pasa a comprobar que las exenciones llegan a las reglas, y la exención de techo con más de
 #   un distrito sigue fallando cerrado.
@@ -11,7 +12,7 @@
 - Entrada condicional: lo que hoy pasa (formación válida, o reparada por la optimización) no llama a Deslinde; una
   sonda fallida o una parada por datos tampoco.
 - Málaga 2025 (fixture con procedencia): sin la exención de Fuengirola, certificado local; con ella, nivel 1 factible.
-- Fuera de alcance (más de un mixto o sin disciplina municipal): falla cerrado.
+- Fuera de alcance (más de dos mixtos o sin disciplina municipal): falla cerrado.
 """
 import sys
 import unittest
@@ -197,7 +198,8 @@ class ReglasDeFormacion(unittest.TestCase):
     def test_fuera_de_alcance_falla_cerrado(self):
         # el modelo da un trozo por municipio y acota con la disciplina: fuera de eso no habría certificado sano
         with self.assertRaises(F.FormacionError):
-            _reglas(_cfg(4, max_mixtos=2), 360)
+            _reglas(_cfg(4, max_mixtos=3), 360)
+        self.assertEqual(_reglas(_cfg(4, max_mixtos=2), 360).max_mixtos, 2)  # modelo 2.0
         cfg = _cfg(4)
         cfg["validation"]["require_municipality_discipline"] = False
         with self.assertRaises(F.FormacionError):

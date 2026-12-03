@@ -3,11 +3,16 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.2.0
-NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes
+VERSIÓN: 1.3.0
+NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes · escalera D-268
 FECHA: 2026-12-02
 ESTADO: candidato (T-666b)
-CAMBIOS: 1.2.0 (T-666b, PR-2) — las islas ya entran (Deslinde 1.6): el informe de la formación global lleva
+CAMBIOS: 1.3.0 (T-666b, PR-3) — la formación global sube la escalera D-268 (Deslinde 1.7) cuando da un certificado.
+  Si llega a un plan con algún peldaño, ese plan NO es la salida de M04 (M05, M06 y el validador aún no conocen las
+  relajaciones): se guarda aparte (`*_m04_plan_escalera.geojson.zip` y su informe) y M04 para con
+  FORMACION_GLOBAL_CERTIFICADO, el certificado y los peldaños usados (clase, unidad, certificado previo). Sin
+  peldaños, como 1.2.0.
+  1.2.0 (T-666b, PR-2) — las islas ya entran (Deslinde 1.6): el informe de la formación global lleva
   `componentes` (deslinde.componentes): componentes físicos (grafo terrestre + enlaces declarados, aunque la
   provincia no esté partida), cada uno con su clase y certificado («isla menor que un distrito», «entre suelo y
   techo», «indivisible mayor que el techo»), reparto exacto de K entre ellos y qué exenciones declaradas quedan
@@ -23,7 +28,7 @@ MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código
   1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.1.0_20261202.py
+ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.2.0_20261202.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -57,7 +62,7 @@ if str(_DESLINDE) not in sys.path:
 
 from ddd_core.config import load_params_yaml, module_cfg, require  # noqa: E402
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 CODIGO_CERTIFICADO = "FORMACION_GLOBAL_CERTIFICADO"
 CODIGO_SIN_SOLUCION = "FORMACION_GLOBAL_SIN_SOLUCION"
 CODIGO_NO_APLICA = "FORMACION_GLOBAL_NO_APLICA"
@@ -204,13 +209,14 @@ def sondear_optimizacion(params_path: str, cfg, load_geo=None) -> list[str] | No
         return violaciones_salida(cfg, salida)
 
 
-def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
-    """Salida de formación con el formato de hoy y su informe."""
+def _escribir(cfg, g, idf, res, secs, informe_rapida: dict, out: str | None = None,
+              report_path: str | None = None) -> dict:
+    """Salida de formación con el formato de hoy y su informe (por defecto, las rutas de M04 del contrato)."""
     from ddd_core.m04_seed_engine_v7411 import write_geo  # noqa: PLC0415
     from ddd_core.m04_partition_contract import validate_and_annotate_partition  # noqa: PLC0415
 
     s4 = _paso4(cfg)
-    out = require(s4.get("out_geojson"), "Falta salida M04")
+    out = out or require(s4.get("out_geojson"), "Falta salida M04")
     provf = s4.get("province_field", "CPRO")
     pop = {s.id: s.poblacion for s in secs}
     g = g.copy()
@@ -250,7 +256,7 @@ def _escribir(cfg, g, idf, res, secs, informe_rapida: dict) -> dict:
            "population_districts": diag["population_districts"], "province_counts": diag["province_counts"],
            "assigned_missing": 0, "population_baseline_status": "PASS" if hard == 0 else "PASS_WITH_EXCEPTIONS",
            "formation": {"method": "deslinde_global", "entry": informe_rapida, "deslinde": res.informe}}
-    report_path = s4.get("out_report", "")
+    report_path = s4.get("out_report", "") if report_path is None else report_path
     if report_path:
         Path(report_path).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     return rep
@@ -353,9 +359,12 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
           f"coincide con el declarado={(componentes.get('declarado') or {}).get('coincide_con_exacto')} "
           f"exenciones sin certificado={exp.get('sin_certificado')}", flush=True)
     res = F.formar(secs, aristas, reglas, nombres=nombres, particionar=particionar, territorio=territorio,
-                   log=lambda x: print(x, flush=True))
+                   log=lambda x: print(x, flush=True), escalera=True)
     res.informe["componentes"] = componentes
     report_path = s4.get("out_report", "")
+    escalera = res.informe.get("escalera") or []
+    if res.estado == "PLAN" and escalera:
+        return _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes, escalera)
     if res.estado == "CERTIFICADO":
         if report_path:
             dest = Path(str(report_path).replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
@@ -376,6 +385,37 @@ def formar_global(params_path: str, entrada: dict, rapida_ok: bool = False) -> s
     print(f"[Módulo 4] formación global Deslinde {F.VERSION} (modelo {F.MODELO}) PLAN K={len(set(res.plan.values()))} "
           f"entrada={entrada.get('entrada')}")
     return "global"
+
+
+def _plan_con_escalera(cfg, s4, g, idf, res, secs, aristas, entrada, componentes, escalera) -> str:
+    """1.3.0: plan con peldaños de la escalera D-268. Se guarda aparte y M04 para con el certificado: M05, M06 y el
+    validador aún no aceptan las relajaciones (tarea aparte), así que el plan no puede ser la salida de M04."""
+    from deslinde import formacion as F  # noqa: PLC0415
+
+    viol = F.validar(res, secs, aristas, cfg)
+    out = str(require(s4.get("out_geojson"), "Falta salida M04"))
+    rp = str(s4.get("out_report", "") or "")
+    plan_out = out.replace("_m04_semillas", "_m04_plan_escalera")
+    if plan_out == out:
+        plan_out = str(Path(out).with_name("plan_escalera_" + Path(out).name))
+    plan_inf = rp.replace("_m04_informe.json", "_m04_plan_escalera_informe.json") if rp else ""
+    if plan_inf == rp:
+        plan_inf = str(Path(rp).with_name(Path(rp).stem + "_plan_escalera.json")) if rp else ""
+    if not viol:
+        _escribir(cfg, g, idf, res, secs, entrada, out=plan_out, report_path=plan_inf)
+    pasos = "; ".join(f"peldaño {u['peldaño']} en {u['nombre']} (tras «{F.CLASES.get(u['certificado_previo']['clase'], '')}»)"
+                      for u in escalera)
+    cert = {"schema": F.ESQUEMA_CERTIFICADO, "clase": "escalera", "version": F.VERSION, "modelo": F.MODELO,
+            "escalera": escalera, "plan_escalera": plan_out if not viol else None, "violaciones_plan": viol[:20],
+            "entrada": entrada, "componentes": componentes,
+            "lectura": (f"Con las reglas de hoy no hay mapa; con la escalera D-268 ({pasos}) "
+                        + ("hay un plan válido, guardado aparte." if not viol else "el plan aún no cumple el núcleo."))}
+    if rp:
+        dest = Path(rp.replace("_m04_informe.json", "_m04_certificado_infactibilidad.json"))
+        if dest == Path(rp):
+            dest = Path(rp).with_name(Path(rp).stem + "_certificado.json")
+        dest.write_text(json.dumps(cert, ensure_ascii=False, indent=2), encoding="utf-8")
+    raise SystemExit(f"M04 {CODIGO_CERTIFICADO}: {cert['lectura']}")
 
 
 def decidir(params_path: str, rapida_ok: bool, error_rapida: str | None, *, cfg=None, load_geo=None) -> str:

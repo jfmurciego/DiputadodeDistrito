@@ -4,11 +4,22 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: Deslinde — formación global exacta (OR-Tools CP-SAT): reparto de los municipios partidos y agrupación de
   sus vecinos a la vez, o certificado de infactibilidad
-VERSIÓN: 1.1.0
-NOMBRE DE VERSIÓN: Formación global con componentes · Deslinde 1.6
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Formación global con escalera D-268 y modelo 2.0 · Deslinde 1.7
 FECHA: 2026-12-02
 ESTADO: candidato (Deslinde 1.4, T-666)
-CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por partición (suelo: todos los distritos de la
+CAMBIOS: 1.2.0 (T-666b, D-268) — modelo 2.0: hasta dos trozos mixtos por municipio partido (contrato con
+  max_mixed_districts_per_split_municipality = 2, o peldaño ④): un nodo gemelo «m#2» opcional en el nivel 1 (otro
+  distrito, disciplina j + trozos, cota de tránsito propia) y trozos disjuntos en el nivel 2 (el segundo es «:R2»);
+  sin gemelos el modelo es el 1.0 tal cual. Escalera (formar(..., escalera=True)): ① enclave bajo el suelo → su
+  distrito exento de suelo; ② indivisible sobre el techo → su distrito exento de techo; ante «reparto global», ①
+  y ② según lo que contiene el núcleo (T-666d, criterio del planificador: ① si contiene un enclave bajo el suelo, ②
+  si contiene una unidad indivisible sobre el techo; prueba local de hojas de un mismo indivisible que con él pasan
+  del techo), y si no se aplican o no resuelven, con esa evidencia, ③ partir el indivisible más pequeño junto a la zona del certificado que hace factible el nivel 1 (o que lo hace con
+  su segundo mixto) y ④ segundo mixto en el partido de la zona. Un peldaño solo con el certificado del anterior y
+  solo en su unidad; cada uso queda en el informe (`escalera`) y en el certificado. `validar` acepta esas
+  relajaciones, y solo esas. Sin escalera (por defecto), nada cambia.
+  1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por partición (suelo: todos los distritos de la
   partición; techo: solo con un distrito, D-83) en lugar de dar FormacionError; un componente de un distrito se
   resuelve sin modelo (el distrito es el componente entero) o da el certificado aritmético de su clase
   (deslinde.componentes); las exenciones municipales se comparan por el código INE de 5 cifras también cuando el
@@ -17,7 +28,7 @@ CAMBIOS: 1.1.0 (T-666b, D-266 punto 2) — islas: admite las exenciones por part
 MOTIVO: T-666 (D-265, D-266, D-267): la formación por etapas fija los núcleos de cada municipio partido sin mirar a
   los vecinos y se atasca (Madrid 2025: resto de Leganés encerrado; Málaga 2025: Fuengirola con Benalmádena sobre el
   techo). Cada atasco se resolvía con un parche por territorio; esta versión los sustituye por un modelo exacto.
-ANTERIOR: legacy/paquetes/deslinde/formacion_v1.0.0_20261202.py
+ANTERIOR: legacy/paquetes/deslinde/formacion_v1.1.0_20261202.py
 QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con las reglas de hoy, sin relajar nada:
   K y cuota de la provincia, suelo y techo, exenciones de suelo declaradas, atomicidad (municipio entero hasta el
   límite de atomicidad), disciplina municipal (entre ⌈P/techo⌉ y ⌈P/media⌉ distritos, máximo de mixtos del contrato),
@@ -42,7 +53,7 @@ QUÉ HACE: formar(secciones, aristas, reglas) -> Resultado, por provincia y con 
   PRESUPUESTO determinista total por provincia y TOPE_RELOJ de seguridad (incluye el reparto de restos y el núcleo
   mínimo del certificado); agotar cualquiera da SIN_SOLUCION (nunca certificado ni otro plan). TOPE_RELOJ depende de
   la máquina (runner lento → SIN_SOLUCION donde otro da plan); el plan, cuando sale, no depende de ella.
-  ALCANCE: disciplina municipal activa y un mixto por municipio partido (las reglas de hoy); si no, FormacionError
+  ALCANCE: disciplina municipal activa y uno o dos mixtos por municipio partido; si no, FormacionError
   («modelo no aplicable»): fuera de ellas un INFEASIBLE no sería un certificado válido.
 """
 from __future__ import annotations
@@ -55,8 +66,8 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Callable, Iterable, Mapping
 
-VERSION = "1.1.0"
-MODELO = "1.0.0"  # entra en el informe y en el certificado; sube si cambia la solución de una instancia
+VERSION = "1.2.0"
+MODELO = "2.0.0"  # entra en el informe y en el certificado; sube si cambia la solución de una instancia
 GRANOS = (Fraction(1, 2), Fraction(1, 4), Fraction(0))  # bloques de municipios pequeños (fracción de la media)
 TIEMPO_NIVEL1 = 120.0  # tiempo determinista por resolución del nivel 1
 TIEMPO_NIVEL2 = 30.0  # por distrito abierto con trozos
@@ -73,6 +84,7 @@ ESQUEMA_CERTIFICADO = "deslinde-certificado-infactibilidad/1"
 CLASES = {
     "enclave_bajo_suelo": "enclave bajo el suelo",
     "indivisible_sobre_techo": "unidad indivisible sobre el techo",
+    "enclave_conjunto": "enclave conjunto bajo el suelo",  # T-666d: solo dentro de la escalera
     "global": "reparto global",
     # 1.1.0: clases aritméticas de un componente de un distrito (deslinde.componentes)
     "isla_menor_que_distrito": "isla menor que un distrito",
@@ -106,6 +118,14 @@ class ReglasFormacion:
     disciplina: bool = True
     exentas_suelo_particion: frozenset[str] = frozenset()  # 1.1.0: todos los distritos de la partición
     exentas_techo_particion: frozenset[str] = frozenset()  # 1.1.0: solo con un distrito (D-83)
+    # 1.2.0 (escalera D-268): relajaciones con certificado, solo en las unidades del núcleo
+    exentos_techo_mun: frozenset[str] = frozenset()  # peldaño ②: el distrito del municipio, sin techo
+    divisibles: frozenset[str] = frozenset()  # peldaño ③: municipio indivisible que se permite partir
+    mixtos_municipio: frozenset[str] = frozenset()  # peldaño ④: segundo distrito mixto en el municipio
+
+    def mixtos_de(self, m: str) -> int:
+        """Trozos mixtos que admite el municipio m (máximo del contrato o peldaño ④)."""
+        return 2 if (self.max_mixtos >= 2 or m in self.mixtos_municipio) else 1
 
     def de_provincia(self, prov: str, municipios: Iterable[str]) -> "ReglasFormacion":
         """Reglas de una provincia (o partición): exentos de suelo los municipios declarados (por código INE de 5
@@ -121,8 +141,8 @@ class ReglasFormacion:
 
     def rango(self, p: int) -> tuple[int, int]:
         """Distritos que puede tocar un municipio partido de población p (R012)."""
-        if not self.disciplina or self.max_mixtos != 1:
-            raise FormacionError("modelo no aplicable: solo con disciplina municipal y un mixto por municipio")
+        if not self.disciplina or self.max_mixtos not in (1, 2):
+            raise FormacionError("modelo no aplicable: solo con disciplina municipal y uno o dos mixtos por municipio")
         return max(1, math.ceil(Fraction(p) / self.techo)), max(1, math.ceil(Fraction(p) / self.objetivo))
 
 
@@ -148,8 +168,8 @@ def reglas_desde_contrato(cfg: Mapping, poblacion_total: int, limite_atomico_rat
         raise FormacionError("unidades internas de partición (connected_internal_units)")
     # El modelo da a cada municipio partido UNA etiqueta (a lo sumo un trozo mixto) y acota sus distritos con la
     # disciplina municipal: fuera de esas reglas un INFEASIBLE no sería un certificado válido (fail-closed).
-    if int(r.max_mixtos) != 1:
-        raise FormacionError(f"modelo no aplicable: max_mixed_districts_per_split_municipality={r.max_mixtos} ≠ 1")
+    if int(r.max_mixtos) not in (1, 2):  # 1.2.0: el modelo 2.0 admite dos trozos mixtos por municipio partido
+        raise FormacionError(f"modelo no aplicable: max_mixed_districts_per_split_municipality={r.max_mixtos} > 2")
     if not r.disciplina_municipal:
         raise FormacionError("modelo no aplicable: require_municipality_discipline desactivada")
     objetivo, suelo, techo, _tol = r.limites(poblacion_total)
@@ -255,9 +275,12 @@ class _Provincia:
         for m in self.mun:
             if not _conexo(self.sec_mun[m], self.adj_sec):
                 raise FormacionError(f"municipio {m} no conexo en el grafo de la provincia {prov}")
-        self.D = [m for m in self.mun if self.P[m] > reglas.limite_atomico]
-        self.A = [m for m in self.mun if self.P[m] <= reglas.limite_atomico]
+        self.D = [m for m in self.mun if self.P[m] > reglas.limite_atomico or m in reglas.divisibles]
+        self.A = [m for m in self.mun if m not in set(self.D)]
         self.rng = {m: reglas.rango(self.P[m]) for m in self.D}
+        for m in reglas.divisibles & set(self.D):  # peldaño ③: al menos dos distritos posibles
+            if self.P[m] <= reglas.limite_atomico:
+                self.rng[m] = (self.rng[m][0], max(2, self.rng[m][1]))
 
     def nombre(self, m: str) -> str:
         return f"{self.nombres.get(m) or m} ({_miles(self.P[m])})" if m in self.P else str(m)
@@ -266,7 +289,7 @@ class _Provincia:
     def prueba_local(self) -> dict | None:
         r = self.reglas
         for m in self.A:
-            if self.P[m] > r.techo:  # solo si el límite atómico supera el techo
+            if self.P[m] > r.techo and m not in r.exentos_techo_mun:  # solo si el límite atómico supera el techo
                 return {"clase": "indivisible_sobre_techo", "regla": "R-POB-TECHO", "zona": [m],
                         "prueba": {"tipo": "aritmetica", "poblacion": self.P[m], "techo": str(r.techo)},
                         "lectura": f"{self.nombre(m)} es indivisible y supera el techo de {_miles(math.floor(r.techo))}."}
@@ -307,6 +330,37 @@ class _Provincia:
                 "lectura": (f"{self.nombre(m)} está bajo el suelo ({_miles(math.ceil(r.suelo))}) y solo linda con "
                             f"{detalle}, indivisibles; ningún conjunto conexo con ellos llega al suelo sin pasar del "
                             f"techo ({_miles(math.floor(techo))}).")}
+
+    def enclaves_conjuntos(self) -> list[dict]:
+        """T-666d (D-268, criterio del planificador). Unidades del núcleo de un «reparto global» que dan ① o ②, con
+        prueba aritmética local. Las «hojas» de un indivisible h (indivisibles bajo el suelo, no exentos, cuyo único
+        vecino es h) no llegan al suelo solas: todas van en el distrito de h (un trozo de un partido en ese distrito
+        solo suma). Si las hojas con h pasan del techo (ninguna exenta de techo), cada hoja es un enclave bajo el suelo
+        (①) y {h + hojas} una unidad indivisible sobre el techo (②, en el distrito de h). Caso: Águilas y Puerto
+        Lumbreras, que solo lindan con Lorca. Hojas por población descendente (la primera, la más poblada: su distrito
+        exento es el que menos se aparta del suelo)."""
+        r, D = self.reglas, set(self.D)
+        hojas: dict[str, list[str]] = defaultdict(list)
+        for m in self.A:
+            if self.P[m] < r.suelo and m not in r.exentos_suelo and len(self.adj[m]) == 1:
+                hojas[next(iter(self.adj[m]))].append(m)
+        grupos = []
+        for h in sorted(hojas):
+            hs = sorted(hojas[h], key=lambda z: (-self.P[z], z))
+            if h in D or len(hs) < 2 or ({h, *hs} & r.exentos_techo_mun):
+                continue
+            p = self.P[h] + sum(self.P[a] for a in hs)
+            if p <= r.techo:
+                continue
+            grupos.append({"clase": "enclave_conjunto", "regla": "R-POB-SUELO+R-POB-TECHO", "zona": hs + [h],
+                           "hojas": hs, "comun": h,
+                           "prueba": {"tipo": "aritmetica_local", "comun": h, "poblacion": p, "suelo": str(r.suelo),
+                                      "techo": str(r.techo)},
+                           "lectura": (f"{', '.join(self.nombre(a) for a in hs)} están bajo el suelo "
+                                       f"({_miles(math.ceil(r.suelo))}) y solo lindan con {self.nombre(h)}, "
+                                       f"indivisible: irían todos en su distrito ({_miles(p)}), que pasaría del techo "
+                                       f"({_miles(math.floor(r.techo))}).")})
+        return grupos
 
     # ------------------------------------------------------------------- bloques (restricción para construir)
     def bloques(self, grano: Fraction) -> tuple[dict[str, str], dict[str, list[str]]]:
@@ -361,6 +415,30 @@ class _Nivel1:
         D = [g for g in nodos if g in pv.rng]
         self.D, self.A = D, [g for g in nodos if g not in pv.rng]
         EX = {g for g in nodos if set(self.miembros[g]) & r.exentos_suelo}
+        EXT = {g for g in nodos if set(self.miembros[g]) & r.exentos_techo_mun}  # peldaño ②
+        # modelo 2.0: gemelo «m#2» de cada partido que admite un segundo trozo mixto (solo si lo admite: sin gemelos,
+        # el modelo es el 1.0 tal cual)
+        self.gemelo = {f"{m}#2": m for m in D if r.mixtos_de(m) >= 2}
+        T = sorted(self.gemelo)
+        self.T = T
+        base_adj = {a: set(v) for a, v in adj.items()}
+        gem_de = {m: t for t, m in self.gemelo.items()}
+        for t in T:
+            m = self.gemelo[t]
+            nodos.append(t)
+            P[t] = P[m]
+            self.miembros[t] = []
+            self.grupo[t] = t
+            if m in EX:
+                EX.add(t)
+        for t in T:  # adyacencia simétrica: el gemelo linda con los vecinos de m y con sus gemelos
+            for b in base_adj.get(self.gemelo[t], ()):
+                for v in ([b, gem_de[b]] if b in gem_de else [b]):
+                    adj[t].add(v)
+                    adj[v].add(t)
+        if T:
+            self.nodos, self.idx = nodos, {a: i for i, a in enumerate(nodos)}
+        OPT = set(pv.rng) | set(T)  # nodos que pueden no tener trozo (etiqueta L)
         L = max(1, pv.cuota - sum(lo - 1 for lo, _ in (pv.rng[m] for m in D)))
         L = min(L, len(nodos))
         self.L = L
@@ -379,13 +457,14 @@ class _Nivel1:
         lab = self.lab = {}
         NONE = L
         for a in nodos:
-            ks = range(L + 1) if a in pv.rng else range(L)
+            ks = range(L + 1) if a in OPT else range(L)
             for k in ks:
                 x[a, k] = M.NewBoolVar("")
             M.AddExactlyOne([x[a, k] for k in ks])
-            lab[a] = M.NewIntVar(0, NONE if a in pv.rng else L - 1, "")
+            lab[a] = M.NewIntVar(0, NONE if a in OPT else L - 1, "")
             M.Add(lab[a] == sum(k * x[a, k] for k in ks))
-        rr = self.r = {(m, k): M.NewIntVar(0, P[m], "") for m in D for k in range(L)}
+        rr = self.r = {(m, k): M.NewIntVar(0, P[m], "") for m in D + T for k in range(L)}
+        gem = {m: t for t, m in self.gemelo.items()}
         j = self.j = {m: M.NewIntVar(max(0, pv.rng[m][0] - 1), pv.rng[m][1], "") for m in D}
         used = self.used = [M.NewBoolVar("") for _ in range(L)]
         for m in D:
@@ -393,17 +472,30 @@ class _Nivel1:
                 M.Add(rr[m, k] <= P[m] * x[m, k])
                 M.Add(rr[m, k] >= x[m, k])
             rest = P[m] - sum(rr[m, k] for k in range(L))
+            if m in gem:
+                rest = rest - sum(rr[gem[m], k] for k in range(L))
             M.Add(rest >= (0 if m in EX else fl) * j[m]).OnlyEnforceIf(si("suelo"))
             M.Add(rest <= cp_ * j[m]).OnlyEnforceIf(si("techo"))
             dm = j[m] + (1 - x[m, NONE])
+            if m in gem:
+                dm = dm + (1 - x[gem[m], NONE])
             M.Add(dm >= pv.rng[m][0]).OnlyEnforceIf(si("disciplina"))
             M.Add(dm <= pv.rng[m][1]).OnlyEnforceIf(si("disciplina"))
             M.Add(sum(x[m, k] for k in range(L)) <= r.max_mixtos).OnlyEnforceIf(si("mixtos"))
+        for t in T:  # el gemelo: trozo propio, solo si m tiene trozo, en un distrito posterior al de m
+            m = self.gemelo[t]
+            for k in range(L):
+                M.Add(rr[t, k] <= P[t] * x[t, k])
+                M.Add(rr[t, k] >= x[t, k])
+            M.AddImplication(x[t, NONE].Not(), x[m, NONE].Not())
+            M.Add(lab[m] < lab[t]).OnlyEnforceIf(x[t, NONE].Not())
         M.Add(sum(j.values()) + sum(used) == pv.cuota).OnlyEnforceIf(si("cuota"))
         root, pos = {}, []
         self.pob = []
         for k in range(L):
             pk = sum(P[a] * x[a, k] for a in self.A) + sum(rr[m, k] for m in D)
+            if T:
+                pk = pk + sum(rr[t, k] for t in T)
             self.pob.append(pk)
             ex = [x[a, k] for a in nodos if a in EX]
             if ex:
@@ -412,7 +504,13 @@ class _Nivel1:
                 M.Add(pk >= fl).OnlyEnforceIf([used[k], e_.Not()] + si("suelo"))
             else:
                 M.Add(pk >= fl).OnlyEnforceIf([used[k]] + si("suelo"))
-            M.Add(pk <= cp_).OnlyEnforceIf(si("techo"))
+            ext = [x[a, k] for a in nodos if a in EXT]
+            if ext:  # peldaño ②: el distrito del municipio exento no tiene techo
+                t_ = M.NewBoolVar("")
+                M.AddMaxEquality(t_, ext)
+                M.Add(pk <= cp_).OnlyEnforceIf([t_.Not()] + si("techo"))
+            else:
+                M.Add(pk <= cp_).OnlyEnforceIf(si("techo"))
             for a in nodos:
                 M.AddImplication(x[a, k], used[k])
                 root[a, k] = M.NewBoolVar("")
@@ -434,10 +532,10 @@ class _Nivel1:
                 pa = self.pa[a, b] = M.NewBoolVar("")
                 M.Add(lab[a] == lab[b]).OnlyEnforceIf(pa)
                 M.Add(nivel[a] >= nivel[b] + 1).OnlyEnforceIf(pa)
-                if a in pv.rng:
+                if a in OPT:
                     M.AddImplication(pa, x[a, NONE].Not())
                 padres.append(pa)
-            fuera = [x[a, NONE]] if a in pv.rng else []
+            fuera = [x[a, NONE]] if a in OPT else []
             if "contiguidad" in self.fam:
                 # sin la familia, cada nodo puede ser «raíz libre» (relaja la contigüidad)
                 libre = M.NewBoolVar("")
@@ -447,7 +545,8 @@ class _Nivel1:
                 M.AddExactlyOne(padres + [root[a, k] for k in range(L)] + fuera)
         # tránsito (válido): si el árbol enlaza el trozo de m con los vecinos a y b, el trozo contiene un camino de
         # secciones de m entre ambos contactos: su población es al menos la del camino más ligero
-        for m in D:
+        for m in D + T:
+            base = self.gemelo.get(m, m)
             vec = sorted(adj[m])
             if not vec:
                 continue
@@ -456,7 +555,9 @@ class _Nivel1:
                 e = M.NewBoolVar("")
                 M.AddMaxEquality(e, [self.pa[m, a], self.pa[a, m]])
                 arista[a] = e
-            c = self._caminos(m, vec)
+            c = self._caminos(base, [self.gemelo.get(a, a) for a in vec]) if T else self._caminos(m, vec)
+            if T:
+                c = {(a, b): c[self.gemelo.get(a, a), self.gemelo.get(b, b)] for a in vec for b in vec}
             rm = sum(rr[m, k] for k in range(L))
             for a in vec:
                 M.Add(rm >= c[a, a]).OnlyEnforceIf([arista[a]] + si("contiguidad"))
@@ -498,8 +599,9 @@ class _Nivel1:
         """Corte heurístico: el trozo de m no puede volver a ir con exactamente estos nodos y este j."""
         x, M = self.x, self.m
         jb = M.NewBoolVar("")
-        M.Add(self.j[m] == jv).OnlyEnforceIf(jb)
-        M.Add(self.j[m] != jv).OnlyEnforceIf(jb.Not())
+        jm = self.j[self.gemelo.get(m, m)]
+        M.Add(jm == jv).OnlyEnforceIf(jb)
+        M.Add(jm != jv).OnlyEnforceIf(jb.Not())
         mset = set(miembros)
         for kk in range(self.L):
             lits = [x[m, kk].Not(), jb.Not()]
@@ -519,7 +621,12 @@ class _Nivel1:
                 continue
             at = sorted(a for g in self.A if s.Value(self.x[g, k]) for a in self.miembros[g])
             tr = {m: int(s.Value(self.r[m, k])) for m in self.D if s.Value(self.x[m, k])}
-            abiertos[k] = {"atomicos": at, "trozos": tr}
+            nodo = {m: m for m in tr}
+            for t in self.T:  # segundo trozo (modelo 2.0): mismo municipio, otro distrito
+                if s.Value(self.x[t, k]):
+                    tr[self.gemelo[t]] = int(s.Value(self.r[t, k]))
+                    nodo[self.gemelo[t]] = t
+            abiertos[k] = {"atomicos": at, "trozos": tr, "nodo": nodo}
         return {"abiertos": abiertos, "j": {m: int(s.Value(self.j[m])) for m in self.D}}
 
 
@@ -579,21 +686,27 @@ def _particionar_cpsat(nodos: set, j: int, adj: Mapping, pesos: Mapping, suelo: 
 class _Nivel2:
     """Trozos de los municipios partidos de un distrito abierto, por secciones."""
 
-    def __init__(self, pv: _Provincia, atomicos: list[str], trozos: Mapping[str, int], j: Mapping[str, int]):
+    def __init__(self, pv: _Provincia, atomicos: list[str], trozos: Mapping[str, int], j: Mapping[str, int],
+                 excluir: Mapping[str, set] | None = None, pendiente: Mapping[str, int] | None = None):
+        """`excluir`: secciones de cada partido ya usadas por otro trozo suyo (modelo 2.0); `pendiente`: población
+        de los trozos suyos que faltan por realizar (cuenta fuera del resto)."""
         from ortools.sat.python import cp_model  # noqa: PLC0415
 
         r = pv.reglas
+        excluir, pendiente = excluir or {}, pendiente or {}
         self.pv, self.atomicos, self.D = pv, list(atomicos), sorted(trozos)
         exento = bool((set(atomicos) | set(trozos)) & r.exentos_suelo)
         fl = 0 if exento else math.ceil(r.suelo)
         cp_ = math.floor(r.techo)
+        if (set(atomicos) | set(trozos)) & r.exentos_techo_mun:  # peldaño ②
+            cp_ = sum(pv.P.values())
         p_at = sum(pv.P[a] for a in atomicos)
         holgura = cp_ - p_at
         # candidatas: secciones de cada partido a distancia-población ≤ holgura de la frontera con el distrito
         presentes = set(atomicos) | set(trozos)
         cand = {}
         for m in self.D:
-            secs = pv.sec_mun[m]
+            secs = pv.sec_mun[m] - set(excluir.get(m, ()))
             frontera = sorted(s for s in secs for v in pv.adj_sec[s] if pv.secs[v].municipio in presentes - {m})
             dist = {s: pv.secs[s].poblacion for s in frontera}
             orden = sorted(frontera, key=lambda s: (dist[s], s))
@@ -635,7 +748,8 @@ class _Nivel2:
             pm = sum(pv.secs[s].poblacion * y[("S", s)] for s in cand[m])
             M.Add(pm >= 1)
             exm = m in r.exentos_suelo
-            resto = pv.P[m] - pm
+            usado = sum(pv.secs[x].poblacion for x in excluir.get(m, ())) + int(pendiente.get(m, 0))
+            resto = pv.P[m] - pm - usado if usado else pv.P[m] - pm
             M.Add(resto >= (0 if exm else math.ceil(r.suelo)) * j[m])
             M.Add(resto <= cp_ * j[m])
         # contigüidad: árbol con una raíz (el primer municipio entero o una sección elegida)
@@ -821,20 +935,30 @@ def _formar_niveles(pv: _Provincia, particionar, tiempos: Mapping, inf: dict, lo
 def _realizar(pv: _Provincia, sol: dict, particionar, tiempos) -> tuple[dict | None, tuple | None]:
     """Nivel 2 + reparto de los restos. Devuelve la asignación o (municipio, distrito, j) del primer fallo."""
     asig: dict[str, tuple] = {}
-    trozo_de: dict[str, set] = {}
+    trozo_de: dict[str, set] = defaultdict(set)  # secciones de los trozos ya realizados de cada partido
+    n_trozos: dict[str, int] = defaultdict(int)
     partes_de: dict[str, list] = {}
+    # modelo 2.0: trozos de cada partido por distrito, en orden; el resto se reparte cuando están todos elegidos
+    orden = defaultdict(list)
+    for k, d in sorted(sol["abiertos"].items()):
+        for m, r_ in d["trozos"].items():
+            orden[m].append((k, r_))
     k_local = 0
     for k, d in sorted(sol["abiertos"].items()):
         trozos = d["trozos"]
+        nodo = d.get("nodo") or {m: m for m in trozos}
         elegido = {}
         if trozos:
-            n2 = _Nivel2(pv, d["atomicos"], trozos, sol["j"])
+            pend = {m: sum(r_ for kk, r_ in orden[m] if kk > k) for m in trozos}
+            excl = {m: set(trozo_de[m]) for m in trozos}
+            n2 = _Nivel2(pv, d["atomicos"], trozos, sol["j"], excluir=excl, pendiente=pend)
             for _ in range(4):
                 cand = n2.resolver(tiempos["nivel2"])
                 if cand is None:
                     break
-                restos = {m: pv.sec_mun[m] - cand[m] for m in trozos}
-                partes = {m: _repartir_resto(pv, m, restos[m], sol["j"][m], particionar) for m in sorted(trozos)}
+                finales = sorted(m for m in trozos if pend[m] == 0)
+                partes = {m: _repartir_resto(pv, m, pv.sec_mun[m] - trozo_de[m] - cand[m], sol["j"][m], particionar)
+                          for m in finales}
                 if all(v is not None for v in partes.values()):
                     elegido = cand
                     partes_de.update(partes)
@@ -842,14 +966,16 @@ def _realizar(pv: _Provincia, sol: dict, particionar, tiempos) -> tuple[dict | N
                 n2.prohibir(cand)
             if not elegido:
                 m = sorted(trozos)[0]
-                return None, (m, k, sol["j"][m])
+                return None, (nodo[m], k, sol["j"][m])
         for a in d["atomicos"]:
             for s in pv.sec_mun[a]:
                 asig[s] = (k_local, f"{pv.prov}:{a}:M", False)
         for m, secs in sorted(elegido.items()):
-            trozo_de[m] = secs
+            n_trozos[m] += 1
+            sufijo = "R" if n_trozos[m] == 1 else f"R{n_trozos[m]}"  # segundo trozo mixto: «:R2»
+            trozo_de[m] |= secs
             for s in secs:
-                asig[s] = (k_local, f"{pv.prov}:{m}:R", False)
+                asig[s] = (k_local, f"{pv.prov}:{m}:{sufijo}", False)
         k_local += 1
     for m in pv.D:
         resto = pv.sec_mun[m] - trozo_de.get(m, set())
@@ -894,9 +1020,110 @@ def _certificado_global(pv: _Provincia, tiempos) -> dict:
                         "secciones).")}
 
 
+PELDANOS = {1: "enclave bajo el suelo: su distrito, exento de suelo",
+            2: "unidad indivisible sobre el techo: su distrito, exento de techo",
+            3: "atomicidad: se permite partir el municipio indivisible",
+            4: "segundo distrito mixto en el municipio partido"}
+MAX_PELDANOS = 8  # usos de la escalera por provincia
+MAX_CANDIDATOS = 24  # unidades probadas por peldaño ③ o ④ (orden fijo); agotarlo = escalera agotada
+
+
+def _aplicar(reglas: ReglasFormacion, peldano: int, m: str) -> ReglasFormacion:
+    from dataclasses import replace  # noqa: PLC0415
+
+    campo = {1: "exentos_suelo", 2: "exentos_techo_mun", 3: "divisibles", 4: "mixtos_municipio"}[peldano]
+    return replace(reglas, **{campo: getattr(reglas, campo) | {m}})
+
+
+def _nivel1_factible(pv: _Provincia, tiempos) -> bool:
+    """Relajación exacta (sin bloques ni cortes): ¿hay reparto por municipios?"""
+    _, st = _Nivel1(pv, Fraction(0)).resolver(tiempos["nivel1"])
+    return st in ("OPTIMAL", "FEASIBLE")
+
+
+def _siguiente_peldano(pv: _Provincia, cert: dict, usados: list[dict], tiempos, crear) -> dict | None:
+    """Peldaño de la escalera D-268 que corresponde al certificado, en orden y solo en las unidades del núcleo:
+    ① enclave bajo el suelo (su municipio); ② indivisible sobre el techo (su municipio); ante un certificado
+    «reparto global»: según lo que contiene el núcleo (T-666d), ① en un enclave bajo el suelo y ② en una unidad
+    indivisible sobre el techo (enclaves_conjuntos), el primero que resuelve; si no los hay o no resuelven, ③ (con la
+    evidencia de que ① y ② no se aplican o no resuelven) el indivisible más pequeño (de los que lindan con la zona del certificado) cuya partición
+    hace factible el nivel 1 (o, si ninguno, cuya partición con un segundo mixto lo hace) y, si ninguno, ④ el
+    partido de la zona con más población cuyo segundo mixto lo hace.
+    None si no queda peldaño (escalera agotada)."""
+    r, clase = pv.reglas, cert.get("clase")
+    hechos = {(u["peldaño"], u["unidad"]) for u in usados}
+    if clase == "enclave_bajo_suelo":
+        m = cert["zona"][0]
+        return None if (1, m) in hechos else {"peldaño": 1, "unidad": m}
+    if clase == "indivisible_sobre_techo":
+        m = cert["zona"][0]
+        return None if (2, m) in hechos else {"peldaño": 2, "unidad": m}
+    if clase != "global":
+        return None
+    previo = usados[-1] if usados else None
+    if previo and previo["peldaño"] == 3 and previo.get("anticipa_peldaño_4") and (4, previo["unidad"]) not in hechos:
+        # ③ se eligió porque basta con el segundo mixto de esa misma unidad: ④ ahí, antes que partir otra
+        m = previo["unidad"]
+        _comprobar_reloj()
+        if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
+            return {"peldaño": 4, "unidad": m, "probados": 1}
+    # T-666d (D-268, criterio del planificador): si ① y ② se aplican no depende de que el certificado sea local o
+    # global, sino de lo que contiene el núcleo. ① si contiene un enclave bajo el suelo; ② si contiene una unidad
+    # indivisible sobre el techo; se prueban en ese orden (el primero que resuelve) y, si no hay o no resuelven, el
+    # paso a ③ lleva la evidencia (cuenta como certificado del anterior).
+    grupos = pv.enclaves_conjuntos()
+    evidencia = {}
+    for g in grupos:
+        for a in g["hojas"]:
+            if (1, a) in hechos:
+                continue
+            _comprobar_reloj()
+            if _nivel1_factible(crear(_aplicar(r, 1, a)), tiempos):
+                return {"peldaño": 1, "unidad": a, "enclave_conjunto": g}
+            evidencia.setdefault("①", []).append(f"probado en {pv.nombre(a)}: no resuelve")
+    for g in grupos:
+        h = g["comun"]
+        if (2, h) in hechos:
+            continue
+        _comprobar_reloj()
+        if _nivel1_factible(crear(_aplicar(r, 2, h)), tiempos):
+            return {"peldaño": 2, "unidad": h, "unidad_sobre_techo": g, **({"no_resuelven": evidencia} if evidencia
+                                                                            else {})}
+        evidencia.setdefault("②", []).append(f"probado en {pv.nombre(h)} con sus hojas: no resuelve")
+    bajo = sum(1 for m in pv.A if pv.P[m] < r.suelo and m not in r.exentos_suelo)
+    if not grupos:
+        evidencia["①"] = (f"no aplicable: no hay enclave bajo el suelo (paso 0 sin enclave local; {bajo} indivisibles "
+                          "bajo el suelo, ninguno hoja de un indivisible con el que pase del techo)")
+        evidencia["②"] = ("no aplicable: no hay unidad indivisible sobre el techo (paso 0: ningún indivisible pasa del "
+                          "techo; ninguna unidad forzada, indivisible con sus hojas, lo pasa)")
+    zona = set(cert.get("zona") or []) or set(pv.D)
+    cerca = zona | {b for a in zona for b in pv.adj[a]}
+    c3 = sorted((m for m in pv.A if m in cerca or not zona), key=lambda m: (pv.P[m], m))[:MAX_CANDIDATOS]
+    c4 = sorted((m for m in pv.D if m in zona and r.mixtos_de(m) < 2), key=lambda m: (-pv.P[m], m))[:MAX_CANDIDATOS]
+    # ③: primero el indivisible que basta por sí solo; si ninguno, el que basta con su segundo mixto (④ en el
+    # siguiente certificado). Se aplica solo ③: ④ llega, en orden, con el certificado que deja ③.
+    for anticipa in (False, True):
+        for m in c3:
+            if (3, m) in hechos:
+                continue
+            _comprobar_reloj()
+            rg = _aplicar(r, 3, m)
+            if _nivel1_factible(crear(_aplicar(rg, 4, m) if anticipa else rg), tiempos):
+                return {"peldaño": 3, "unidad": m, "probados": c3.index(m) + 1, "anticipa_peldaño_4": anticipa,
+                        "antes": evidencia}
+    for m in c4:
+        if (4, m) in hechos:
+            continue
+        _comprobar_reloj()
+        if _nivel1_factible(crear(_aplicar(r, 4, m)), tiempos):
+            return {"peldaño": 4, "unidad": m, "probados": c4.index(m) + 1, "antes": evidencia}
+    return None
+
+
 def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: ReglasFormacion, *,
            nombres: Mapping[str, str] | None = None, particionar: Callable | None = None,
-           tiempos: Mapping[str, float] | None = None, territorio: str = "", log=None) -> Resultado:
+           tiempos: Mapping[str, float] | None = None, territorio: str = "", log=None,
+           escalera: bool = False) -> Resultado:
     """Formación global de todas las provincias. `aristas`: (u, v) o (u, v, metros) del grafo de secciones con los
     enlaces declarados. `particionar(nodos, j, adj, pesos, suelo, techo, suelo_exento) -> list[set] | None`."""
     try:
@@ -943,11 +1170,38 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
     res = Resultado(estado="PLAN", informe={**base, "provincias": []})
     offset = 0
     for prov in sorted(cuotas):
-        pv = _Provincia(prov, cuotas[prov], por_prov[prov], adj, metros, reglas, nombres or {})
-        try:
-            estado, asig, inf = _formar_provincia(pv, particionar, tiempos, log)
-        except _TopeReloj:
-            estado, asig, inf = "SIN_SOLUCION", {}, {"provincia": prov, "tope_reloj": tiempos["reloj"]}
+        crear = (lambda rg, prov=prov: _Provincia(prov, cuotas[prov], por_prov[prov], adj, metros, rg, nombres or {}))
+        reglas_p, usados = reglas, []
+        while True:
+            pv = crear(reglas_p)
+            try:
+                estado, asig, inf = _formar_provincia(pv, particionar, tiempos, log)
+            except _TopeReloj:
+                estado, asig, inf = "SIN_SOLUCION", {}, {"provincia": prov, "tope_reloj": tiempos["reloj"]}
+            if not escalera or estado != "CERTIFICADO" or len(usados) >= MAX_PELDANOS:
+                break
+            try:
+                paso = _siguiente_peldano(pv, inf["certificado"], usados, tiempos, crear)
+            except _TopeReloj:
+                estado, asig, inf = "SIN_SOLUCION", {}, {"provincia": prov, "tope_reloj": tiempos["reloj"]}
+                break
+            if paso is None:
+                inf["certificado"]["escalera_agotada"] = True
+                break
+            c = inf["certificado"]
+            usados.append({**paso, "provincia": prov, "descripcion": PELDANOS[paso["peldaño"]],
+                           "nombre": pv.nombre(paso["unidad"]),
+                           "certificado_previo": {"clase": c["clase"], "regla": c.get("regla"),
+                                                  "zona": c.get("zona"), "lectura": c.get("lectura")}})
+            if log:
+                log(f"[Deslinde formación] provincia {prov}: peldaño {paso['peldaño']} en {pv.nombre(paso['unidad'])} "
+                    f"(certificado «{CLASES.get(c['clase'], c['clase'])}»)")
+            reglas_p = _aplicar(reglas_p, paso["peldaño"], paso["unidad"])
+        if usados:
+            inf["escalera"] = usados
+            res.informe.setdefault("escalera", []).extend(usados)
+            if estado == "CERTIFICADO":
+                inf["certificado"]["escalera"] = usados
         res.informe["provincias"].append(inf)
         if estado != "PLAN":
             res.estado = estado
@@ -956,6 +1210,7 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
                 res.certificado = {"schema": ESQUEMA_CERTIFICADO, **{k: base[k] for k in (
                     "version", "modelo", "ortools", "territorio", "huella_entrada", "huella_reglas", "reglas")},
                     "provincia": prov, **c, "clase_legible": CLASES[c["clase"]],
+                    **({"escalera_usada": res.informe["escalera"]} if res.informe.get("escalera") else {}),
                     "lectura": f"Clase «{CLASES[c['clase']]}» (regla {c['regla']}): {c['lectura']}"}
                 res.motivo = res.certificado["lectura"]
             else:
@@ -977,5 +1232,25 @@ def validar(res: Resultado, secciones: Iterable[Seccion], aristas: Iterable[tupl
     us = tuple(Unidad(id=s.id, poblacion=s.poblacion, municipio=s.municipio, provincia=s.provincia,
                       particion=s.provincia) for s in secciones)
     pr = Problema(us, tuple((str(a[0]), str(a[1])) for a in aristas))
-    inf = evaluar(pr, Reglas.desde_contrato(cfg, Criterio()), {s: str(d) for s, d in res.plan.items()})
-    return [f"{v.regla}:{v.ambito} {v.detalle}".strip() for v in inf.violaciones]
+    reglas = Reglas.desde_contrato(cfg, Criterio())
+    # 1.2.0: relajaciones de la escalera registradas en el informe, y solo esas (cada una con su certificado)
+    usados = (res.informe or {}).get("escalera") or []
+    por = {n: {u["unidad"] for u in usados if u["peldaño"] == n} for n in (1, 2, 3, 4)}
+    if por[1]:
+        from dataclasses import replace  # noqa: PLC0415
+        reglas = replace(reglas, exentos_municipio=reglas.exentos_municipio | por[1] | {m.split(":")[0] for m in por[1]})
+    asig = {s: str(d) for s, d in res.plan.items()}
+    inf = evaluar(pr, reglas, asig)
+    mun = {s.id: s.municipio for s in pr.unidades}
+    sin_techo = {asig[s] for s, m in mun.items() if m in por[2] and s in asig}
+
+    for n in (2, 3, 4):  # el núcleo nombra el municipio por su código INE, con o sin sufijo de partición
+        por[n] = por[n] | {m.split(":")[0] for m in por[n]}
+
+    def relajada(v) -> bool:
+        return ((v.regla in ("R-POB-TECHO", "R-TOL") and v.ambito in sin_techo)
+                or (v.regla == "R-MUN-MIN" and v.ambito in por[2])  # ②: indivisible, en un solo distrito
+                or (v.regla == "R-MUN-MAX" and v.ambito in por[3])
+                or (v.regla == "R-MUN-MIXTOS" and v.ambito in por[4]))
+
+    return [f"{v.regla}:{v.ambito} {v.detalle}".strip() for v in inf.violaciones if not relajada(v)]

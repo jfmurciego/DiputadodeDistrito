@@ -74,3 +74,23 @@ declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilto
 los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
 suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo, solo si ① no la puede partir),
 en el orden de D-268: el primero que resuelve. El reparto declarado se respeta; el informe dice si coincide.
+
+## Escalera D-268 y modelo 2.0 (Deslinde 1.7, adaptador 1.3.0, T-666b)
+Cuando la formación global da un certificado, sube la escalera D-268. Un peldaño solo con el certificado del
+anterior y solo en su unidad:
+- ①: un enclave bajo el suelo; su distrito queda exento de suelo.
+- ②: un indivisible sobre el techo; su distrito queda exento de techo.
+- Ante un «reparto global» (T-666d, criterio del planificador sobre D-268), ① y ② se aplican según lo que contiene el
+  núcleo, no según que el certificado sea local o global. La prueba es local: indivisibles bajo el suelo cuyo único
+  vecino es el mismo indivisible y que con él pasan del techo (Águilas y Puerto Lumbreras con Lorca).
+  - Cada uno es un enclave bajo el suelo (①, el más poblado primero).
+  - El indivisible con ellos es una unidad sobre el techo (②, en su distrito).
+  - Se prueban en ese orden, el primero que resuelve.
+  - Si no hay o no resuelven, ③ lleva esa evidencia («① no aplicable: no hay enclave bajo el suelo», …).
+- ③: se parte el indivisible más pequeño junto a la zona del certificado que hace factible el modelo por municipios.
+- ④: un segundo distrito mixto en el municipio partido de la zona.
+
+El modelo 2.0 admite dos trozos mixtos por municipio partido (contrato con `max_mixed_districts_per_split_municipality: 2`
+o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan, **no es la salida de M04**, porque M05, M06 y
+el validador aún no aceptan esas relajaciones. Se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con
+`FORMACION_GLOBAL_CERTIFICADO`, el certificado y los peldaños usados.
