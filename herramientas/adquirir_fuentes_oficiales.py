@@ -3,11 +3,12 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.5.1
-NOMBRE DE VERSIÓN: Paginación OGC con fallo cerrado (T-689)
-FECHA: 2026-12-02
+VERSIÓN: 1.5.2
+NOMBRE DE VERSIÓN: Espejo del INE con un release por edición (T-683c)
+FECHA: 2026-12-03
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
+CAMBIOS 1.5.2 (T-683c): el índice del espejo puede declarar más de una edición de seccionado (`ediciones_adicionales`, un release por edición): `cargar_indice_espejo` junta las piezas de todas y cada una lleva su `release_tag`; `fetch_con_espejo` baja del release de la propia pieza. Sin cambio para la edición 2025 ni para una URL fuera del índice.
 CAMBIOS 1.5.1 (T-689): el next solo se sigue si es https y del mismo host que la fuente; tope de 900 s para toda la paginación de una provincia (además de los 300 s por petición); las URL de las páginas 2..n van a `official_urls`. `_collect_live_sections` sigue `links rel=next` hasta la última página y une las features; falla cerrada con `OGC_RESPUESTA_INCOMPLETA` si `numberMatched` ≠ features recibidas, o si el enlace siguiente se repite o pasa de 200 páginas (queda una sin leer). Sin `numberMatched` no falla: aviso en el log y en `ogc_avisos` de los checks. Evidencia cruda: la primera página como siempre (`<CPRO>.geojson`), las siguientes como `<CPRO>_pN.geojson`. Reintentos intactos (`live_fetch`, `_es_transitorio`, PRESUPUESTO_PIEZA_S = 300). Sin otro cambio.
 CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) y el padrón 65034 (gzip; el INE de respaldo se verifica contra `contenido_sha256`) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
@@ -19,7 +20,7 @@ CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incl
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.0_20261202.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.1_20261203.py
 """
 from __future__ import annotations
 
@@ -116,10 +117,14 @@ def cargar_indice_espejo(ruta: Path | None = None) -> dict:
     if not ruta.is_file():
         return {"repositorio": "", "release_tag": "", "piezas": {}}
     doc = json.loads(ruta.read_text(encoding="utf-8"))
+    piezas = {pieza["url"]: pieza for pieza in doc.get("piezas", [])}
+    for extra in doc.get("ediciones_adicionales", []):  # T-683c: un release por edición
+        for pieza in extra.get("piezas", []):
+            piezas[pieza["url"]] = {**pieza, "release_tag": extra["release_tag"]}
     return {
         "repositorio": doc.get("repositorio", ""),
         "release_tag": doc.get("release_tag", ""),
-        "piezas": {pieza["url"]: pieza for pieza in doc.get("piezas", [])},
+        "piezas": piezas,
     }
 
 
@@ -149,7 +154,8 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
     comprimido = (ficha or {}).get("compresion") == "gzip"  # el padrón va en gzip -n: los bytes tal como los sirve el INE salen de ahí
     contenido = (ficha or {}).get("contenido_sha256") or ""
     if ficha and esperado:
-        base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{indice['release_tag']}"
+        etiqueta = ficha.get("release_tag") or indice["release_tag"]
+        base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{etiqueta}"
         try:
             datos = (descargar or _descargar_asset)(f"{base}/{ficha['asset']}")
         except Exception as exc:  # noqa: BLE001 - sin red al espejo: se intenta el INE
@@ -163,7 +169,7 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
                 datos = gzip.decompress(datos)
                 if contenido and sha256_bytes(datos) != contenido:
                     raise RuntimeError(f"ESPEJO_HUELLA_DISTINTA {ficha['asset']}: contenido {sha256_bytes(datos)} != índice {contenido}")
-            print(f"desde espejo: {indice['release_tag']}/{ficha['asset']}")
+            print(f"desde espejo: {etiqueta}/{ficha['asset']}")
             return datos
         print(f"::warning::espejo del INE sin la pieza {ficha['asset']}; se usa el INE")
     datos = live_fetch(url)

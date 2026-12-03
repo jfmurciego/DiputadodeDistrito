@@ -4,11 +4,11 @@
   "territory_id": "nac33",
   "territory_name": "Congreso Asturias",
   "edition": "2025",
-  "run_id": 43791373285,
-  "artifact_name": "ddd-state-43791373285-M06",
-  "artifact_sha256": "d9fa2cb9ccd28b5707fc2618d0bc9eaf3d351990b1e47b67a8f269464870e334",
-  "source_commit": "6edf30e5ebe2b9c0671cdd28f4112aea3768d476",
+  "run_id": 47056274691,
+  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac33",
+  "artifact_sha256": "5577300e5223a5c13fa0e5112a540d7e633d743384491ccd818524bac96163a2",
+  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac33/evidencia/generaciones_m06/43791373285.json"
+  "producer_manifest_path": "territorios/nac33/evidencia/generaciones_m06/47056274691.json"
 }
