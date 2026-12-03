@@ -1712,6 +1712,7 @@ territories:
         source_commit: ca2b538fa98f527df8c7ab136e12460071006cd6
       evidence:
         territorial_product: territorios/nac27/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: territorios/nac27/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: false
 - territory_id: nac28
   name: Congreso Madrid
