@@ -141,7 +141,13 @@ class Entorno:
                            capture_output=True, text=True)
         if j.returncode != 0:
             raise Parada("RELEASE_NO_CREADO", j.stderr.strip()[:300])
-        return int(json.loads(j.stdout)["id"])
+        try:
+            ident = json.loads(j.stdout).get("id")
+        except (ValueError, AttributeError):
+            ident = None
+        if not isinstance(ident, int) or isinstance(ident, bool):  # nunca un JSON de error dentro de una URL
+            raise Parada("RELEASE_NO_CREADO", f"{tag}: gh no devolvió un id numérico")
+        return ident
 
     def subir(self, rel_id: int, ruta: Path, asset: str, tipo: str) -> None:
         token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()

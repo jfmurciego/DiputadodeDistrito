@@ -308,6 +308,87 @@ class Paradas(Base):
         self.assertIn("ASSET_SIN_MANIFIESTO_DISTINTO", err)
 
 
+class TagInexistente(Base):
+    """Aviso del Planificador: ante un 404 gh escribe el JSON del error en stdout; ese JSON no puede acabar en una URL ni hacer creer que el release existe."""
+
+    ERROR_404 = '{"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}'
+
+    def _stub(self, post: str):
+        stub = self.tmp / "bin"
+        stub.mkdir()
+        log = self.tmp / "gh.log"
+        (stub / "gh").write_text(f"""#!/bin/sh
+echo "$*" >> "{log}"
+case "$*" in
+  "auth status"*) exit 0 ;;
+  *permissions.push*) echo true; exit 0 ;;
+  "api -X POST"*releases*)
+    case "{post}" in
+      ok) case "$*" in *"--jq .id"*) echo 4242 ;; *) echo '{{"id": 4242, "assets": []}}' ;; esac; exit 0 ;;
+      error) echo '{{"message":"Validation Failed"}}'; echo "gh: Validation Failed (HTTP 422)" >&2; exit 1 ;;
+      sinid) echo '{{"message":"sin id"}}'; exit 0 ;;
+    esac ;;
+  *releases/tags/*) echo '{self.ERROR_404}'; echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
+  *releases/4242*) exit 0 ;;
+esac
+exit 1
+""", encoding="utf-8")
+        for nombre, cuerpo in (("curl", "exit 1"), ("sleep", "exit 0")):
+            (stub / nombre).write_text("#!/bin/sh\n" + cuerpo + "\n", encoding="utf-8")
+        for f in stub.iterdir():
+            f.chmod(0o755)
+        env = dict(os.environ, PATH=f"{stub}{os.pathsep}{os.environ['PATH']}", HOME=str(self.tmp))
+        return env, log
+
+    def test_los_guiones_vigentes_del_mac_crean_el_release_y_no_meten_el_json_de_error_en_la_url(self):
+        for guion in (ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
+            with self.subTest(guion=guion.parent.name):
+                shutil.rmtree(self.tmp / "bin", ignore_errors=True)
+                env, log = self._stub("ok")
+                log.unlink(missing_ok=True)
+                r = subprocess.run(["sh", str(guion)], capture_output=True, text=True, env=env, timeout=120)
+                llamadas = log.read_text(encoding="utf-8")
+                self.assertIn("Creando el release", r.stdout)
+                self.assertIn("-X POST", llamadas)
+                self.assertIn("releases/4242", llamadas)  # el id numérico, no el JSON
+                self.assertNotIn("Not Found", llamadas)
+                self.assertNotIn("message", llamadas)
+
+    def test_si_no_puede_crear_el_release_para_con_su_motivo_sin_usar_el_json(self):
+        for post in ("error", "sinid"):
+            for guion in (ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
+                with self.subTest(post=post, guion=guion.parent.name):
+                    shutil.rmtree(self.tmp / "bin", ignore_errors=True)
+                    env, log = self._stub(post)
+                    log.unlink(missing_ok=True)
+                    r = subprocess.run(["sh", str(guion)], capture_output=True, text=True, env=env, timeout=120)
+                    self.assertEqual(r.returncode, 1)
+                    self.assertIn("no pude crear el release", r.stderr)
+                    llamadas = log.read_text(encoding="utf-8")
+                    self.assertNotIn("Validation", llamadas)
+                    self.assertNotIn("sin id", llamadas)
+                    self.assertNotIn("releases/{", llamadas)
+
+    def test_el_espejo_unico_con_gh_real_de_stub_trata_el_404_como_release_inexistente_y_no_usa_el_json(self):
+        for post, esperado in (("ok", 4242), ("error", None), ("sinid", None)):
+            with self.subTest(post=post):
+                shutil.rmtree(self.tmp / "bin", ignore_errors=True)
+                env, log = self._stub(post)
+                viejo = os.environ["PATH"]
+                os.environ["PATH"] = env["PATH"]
+                try:
+                    e = U.Entorno()
+                    self.assertIsNone(e.gh_json(["repos/o/r/releases/tags/no-existe"]))
+                    if esperado:
+                        self.assertEqual(e.crear_release("no-existe", "x"), esperado)
+                    else:
+                        with self.assertRaises(U.Parada) as cm:
+                            e.crear_release("no-existe", "x")
+                        self.assertEqual(cm.exception.codigo, "RELEASE_NO_CREADO")
+                finally:
+                    os.environ["PATH"] = viejo
+
+
 class Guiones(unittest.TestCase):
     def test_los_ayudantes_y_los_guiones_fijan_los_sha256_de_los_ficheros_del_repositorio(self):
         for ruta, valor in U.AYUDANTES.items():

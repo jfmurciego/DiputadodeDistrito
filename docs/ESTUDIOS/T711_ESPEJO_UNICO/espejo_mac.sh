@@ -23,7 +23,7 @@ export PATH
 LC_ALL=C
 export LC_ALL
 REPO="jfmurciego/DiputadodeDistrito"
-UNICO_SHA256="374aec99b8aae9a5cdbbcd95822d1a89b3db5d961a1d5aa98023f454cec10907"
+UNICO_SHA256="4bd43de71aec4b58f338aa4521b1ff207c82c0b0dd29300d626e1048d2a6c279"
 TRABAJO="${DDD_TRABAJO:-$HOME/ddd-espejo}"
 
 fallo() { echo "ERROR: $1" >&2; exit 1; }
