@@ -1,5 +1,6 @@
 <#
-PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.1.0 - 2026-12-03 - ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows_v1.0.0_20261203.ps1
+PROYECTO: Diputado de Distrito - T-683 (ii) - VERSION 1.1.1 - 2026-12-03 - ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_windows_v1.1.0_20261203.ps1
+CAMBIOS 1.1.1 (revision de #1288): un asset que ya esta en el release y NO tiene MANIFIESTO.json publicado ya no se salta sin mirar: una provincia se baja otra vez del INE y debe ser igual a la del release (o diferir solo en el valor del timeStamp), si no para con ASSET_SIN_MANIFIESTO_DISTINTO; el padron (dinamico, 1,6 GB) no se puede comparar y para con ASSET_SIN_MANIFIESTO_PADRON. Lo demas, igual que la 1.1.0 (solo se renombra una variable de Curl-Autenticado para que ningun nombre dependa de mayusculas).
 CAMBIOS 1.1.0 (T-683c): -Edicion 2023|2024|2025 (por defecto 2025): release fuente-ine-ogc-secciones-<edicion>, coleccion Secciones_<edicion>, assets secciones_<edicion>_<cpro>.geojson y "edicion" en el MANIFIESTO; el padron 65034 solo se baja con 2025 y en una pasada completa. Una edicion fuera de las admitidas para antes de tocar nada (ValidateSet); la tabla territorio -> edicion (TABLA_TERRITORIO_EDICION.md) la comprueba un test contra el catalogo de procedencia. Lo demas, igual que la 1.0.0.
 CAMBIOS 1.0.0 (regla de determinismo, decidida tras el diagnostico real de CPRO=01 (296 features iguales; solo difiere el timeStamp de primer nivel): dos descargas que difieren SOLO en el VALOR del campo de primer nivel timeStamp (una unica aparicion por fichero, fuera de las features) se dan por iguales si, sustituyendo ese valor por una constante, el resto es identico byte a byte (mismo sha256 de lo restante); se sube y se indexa la PRIMERA descarga tal cual, con su sha256 real, y el MANIFIESTO anota comparacion_excluye = timeStamp; cualquier otra diferencia sigue siendo NO_DETERMINISTA. NO_DETERMINISTA conserva los dos ficheros y escribe un diagnostico corto sin datos personales: numero de features de cada descarga, campos de primer nivel que difieren (sin features) y si las features ordenadas por CUSEC son identicas; -Provincia 01 repite solo esa provincia; el token va a curl.exe por la entrada estandar SIN salto de linea (System.Diagnostics.Process, ASCII, sin BOM): el pipe de PowerShell anade CRLF y no esta probado que curl lo corte; antes del lote se prueba la cabecera contra api.github.com/user y se para si no la acepta. Incluye la comprobacion de completitud pedida tras la prueba de nac08, que dio 18.568 bytes): una respuesta paginada (enlace rel=next) o con numberMatched/numberReturned distintos de las features recibidas para sin subir nada (ESPEJO_INCOMPLETO); si el servidor no da numberMatched, avisa.
 CAMBIOS 1.0.0: fichero nuevo, el mismo comportamiento que espejo_mac.sh 1.0.1 para el Windows del propietario (PowerShell 5.1+): baja del INE las 52 respuestas OGC de secciones censales (dos veces
@@ -147,10 +148,10 @@ function Contra-Manifiesto([string]$asset, [string]$sha) {
 
 # curl.exe con el token por la entrada estandar (-H @-) SIN salto de linea final: se usa System.Diagnostics.Process y un StreamWriter ASCII (sin BOM), porque el pipe de PowerShell 5.1
 # anade CRLF y .NET anade BOM con UTF-8. El token no va en los argumentos (visibles en la lista de procesos) ni en disco.
-function Curl-Autenticado([string]$argumentos) {
+function Curl-Autenticado([string]$lineaCurl) {
     $psi = New-Object Diagnostics.ProcessStartInfo
     $psi.FileName = (Get-Command curl.exe -CommandType Application | Select-Object -First 1).Source
-    $psi.Arguments = $argumentos
+    $psi.Arguments = $lineaCurl
     $psi.UseShellExecute = $false
     $psi.RedirectStandardInput = $true; $psi.RedirectStandardError = $true; $psi.RedirectStandardOutput = $true
     $psi.CreateNoWindow = $true
@@ -310,6 +311,16 @@ try {
         $f = Join-Path $nuevo $asset
         if ($existentes.ContainsKey($asset)) {
             $d = Del-Release $asset
+            if ($null -eq $script:Publicado) {
+                # sin MANIFIESTO publicado no hay con que comparar el asset ya subido: se baja otra vez del INE y debe ser igual (o diferir solo en el timeStamp)
+                $vivo = Join-Path $nuevo '_vivo'; $delRelease = Join-Path $nuevo '_release'
+                if (-not (Bajar-Url $url $vivo 600)) { throw "ERROR: CPRO=${cpro}: no se pudo bajar del INE para comparar con el release" }
+                if (-not (Bajar-Url ($existentes[$asset].browser_download_url) $delRelease 600)) { throw "ERROR: no pude leer $asset del release" }
+                if ((Sha256Hex $vivo) -ne (Sha256Hex $delRelease) -and -not (Igual-Salvo-TimeStamp $vivo $delRelease)) {
+                    throw "ERROR: ASSET_SIN_MANIFIESTO_DISTINTO ${asset}: el release no tiene MANIFIESTO.json y el asset publicado no coincide con lo que da ahora el INE (ni siquiera salvo el timeStamp); no se toca nada. Ficheros en $nuevo (_vivo y _release)"
+                }
+                Remove-Item -LiteralPath $vivo, $delRelease -Force
+            }
             Write-Host "${cpro} ya estaba en el release"
             $sha = $d.Sha; $bytes = $d.Bytes; $excluyeTs = $false
         } else {
@@ -345,6 +356,7 @@ try {
         $gz = Join-Path $nuevo $ASSET_PADRON
         if ($existentes.ContainsKey($ASSET_PADRON)) {
             $d = Del-Release $ASSET_PADRON
+            if ($null -eq $script:Publicado) { throw 'ERROR: ASSET_SIN_MANIFIESTO_PADRON: el padron ya esta en el release pero no hay MANIFIESTO.json publicado y el padron (dinamico, 1,6 GB) no se puede comparar; no se toca nada. Si la pasada anterior se corto al subir el manifiesto, decide el propietario: borrar ese asset del release y repetir' }
             if (-not (Bajar-Url ($existentes[$ASSET_PADRON].browser_download_url) $gz 3600)) { throw 'ERROR: no pude leer el padron del release' }
             $c = Sha256-Gunzip $gz
             Write-Host 'padron ya estaba en el release'

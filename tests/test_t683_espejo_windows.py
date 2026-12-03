@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.0
-# CAMBIOS: 1.1.0 (T-683c): -Edicion (2023, 2024, 2025), release/colección/assets por edición, padrón solo con 2025 y pasada completa, URL de las tres ediciones, variables de PowerShell que solo difieren en mayúsculas (no distingue) y el MANIFIESTO con dos espacios de ConvertTo-Json. 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
-# ANTERIOR: legacy/tests/test_t683_espejo_windows_v1.0.0_20261203.py
+# VERSIÓN: 1.1.1
+# CAMBIOS: 1.1.1 (revisión de #1288): el test de mayúsculas mira también los nombres USADOS (no solo los asignados) y el asset ya subido sin MANIFIESTO publicado se compara o para. 1.1.0 (T-683c): -Edicion (2023, 2024, 2025), release/colección/assets por edición, padrón solo con 2025 y pasada completa, URL de las tres ediciones, variables de PowerShell que solo difieren en mayúsculas (no distingue) y el MANIFIESTO con dos espacios de ConvertTo-Json. 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
+# ANTERIOR: legacy/tests/test_t683_espejo_windows_v1.1.0_20261203.py
 """T-683: espejo_windows.ps1 declara lo mismo que espejo_mac.sh (release, URL, assets, esquema del manifiesto) y respeta las reglas de Windows del propietario."""
 import json
 import re
@@ -57,20 +57,36 @@ class GuionWindows(unittest.TestCase):
         self.assertIn("edicion = $Edicion;", CODIGO)
         self.assertIn('"secciones_${Edicion}_${cpro}.geojson"', PS1)
 
+    @staticmethod
+    def _nombres_de_variables(codigo):
+        """Todos los nombres de variable que aparecen (asignados, parámetros y USADOS, también dentro de cadenas y de ${…}), sin las automáticas ni los prefijos de ámbito."""
+        sin_comentarios = re.sub(r"(?m)(^|\s)#[^\n]*", "", codigo)
+        usados = set(re.findall(r"\$(?:script:|env:)?\{?([A-Za-z_]\w*)", sin_comentarios))
+        return usados - {"_", "true", "false", "null", "args", "input", "PSItem", "Error", "LASTEXITCODE", "matches", "MyInvocation", "env"}
+
     def test_powershell_no_distingue_mayusculas_en_las_variables(self):
-        # $Rel y $rel, $TAG y $tag… son la misma variable en PowerShell (en zsh no): ninguna pareja de nombres asignados puede diferir solo en mayúsculas
-        asignadas = set(re.findall(r"(?m)^\s*\$(?:script:)?(\w+)\s*(?:=|\+=)", CODIGO))
-        asignadas |= set(re.findall(r"\[\w+(?:\([^)]*\))?\]\s*(?:\[\w+\])?\$(\w+)", CODIGO))  # parámetros y variables tipadas
-        asignadas |= set(re.findall(r"foreach \(\$(\w+) in", CODIGO))
+        # $Rel y $rel, $TAG y $tag… son la misma variable en PowerShell (en zsh no): ningún nombre, asignado O usado, puede aparecer con dos grafías que solo difieran en mayúsculas
+        nombres = self._nombres_de_variables(CODIGO)
+        self.assertGreater(len(nombres), 80)
         por_minuscula = {}
-        for n in asignadas:
+        for n in nombres:
             por_minuscula.setdefault(n.lower(), set()).add(n)
         self.assertEqual({k: v for k, v in por_minuscula.items() if len(v) > 1}, {})
-        # el detector detecta lo que debe
-        falso = "$Edicion = 1\n$edicion = 2\n"
-        a = set(re.findall(r"(?m)^\s*\$(?:script:)?(\w+)\s*(?:=|\+=)", falso))
-        self.assertEqual(len({n.lower() for n in a}), 1)
-        self.assertEqual(len(a), 2)
+        # el detector detecta lo que debe: una variable asignada con una grafía y usada con otra
+        falso = self._nombres_de_variables("$Edicion = 1\nWrite-Host \"edicion $edicion ${EDICION}\"\n")
+        self.assertEqual(sorted(falso), ["EDICION", "Edicion", "edicion"])
+        self.assertEqual(len({n.lower() for n in falso}), 1)
+
+    def test_asset_ya_subido_sin_manifiesto_se_compara_con_el_ine_o_para(self):
+        cuerpo = CODIGO[CODIGO.index("\ntry {"):]
+        sin_manifiesto = cuerpo.index("if ($null -eq $script:Publicado) {", cuerpo.index("$d = Del-Release $asset"))
+        self.assertLess(cuerpo.index("$d = Del-Release $asset"), sin_manifiesto)
+        self.assertLess(sin_manifiesto, cuerpo.index('Write-Host "${cpro} ya estaba en el release"'))
+        trozo = cuerpo[sin_manifiesto:cuerpo.index('Write-Host "${cpro} ya estaba en el release"')]
+        for pieza in ("Bajar-Url $url $vivo", "browser_download_url", "Igual-Salvo-TimeStamp $vivo $delRelease", "ASSET_SIN_MANIFIESTO_DISTINTO"):
+            self.assertIn(pieza, trozo)
+        # el padrón (dinámico) no se puede comparar: para con su motivo
+        self.assertRegex(cuerpo, r"\$d = Del-Release \$ASSET_PADRON\s*if \(\$null -eq \$script:Publicado\) \{ throw 'ERROR: ASSET_SIN_MANIFIESTO_PADRON")
 
     def test_la_comparacion_con_el_manifiesto_publicado_usa_la_huella_y_no_el_texto(self):
         # ConvertTo-Json de PowerShell 5.1 escribe «"sha256":  "…"» con DOS espacios: el guion lo parsea (ConvertFrom-Json) y compara la huella, nunca el texto

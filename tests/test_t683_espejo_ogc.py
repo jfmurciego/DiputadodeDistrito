@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.0
-# CAMBIOS: 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.0.2_20261203.py
+# VERSIÓN: 1.1.1
+# CAMBIOS: 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.0_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -380,6 +380,45 @@ class GuionDelMac(unittest.TestCase):
         self.assertEqual(self._subidas(), [])
         self.assertFalse((self.estado / "llamadas_01").exists())
 
+    def _comparar_con(self, texto_manifiesto, asset, huella, sed_bsd=True):
+        import os
+        import subprocess
+        fuente = SCRIPT.read_text(encoding="utf-8")
+        funcion = re.search(r"(?s)contra_manifiesto\(\) \{.*?\n\}\n", fuente).group(0)
+        carpeta = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(carpeta, ignore_errors=True))
+        (carpeta / "publicado.json").write_text(texto_manifiesto, encoding="utf-8")
+        entorno = dict(os.environ)
+        if sed_bsd:
+            # sed de macOS (BSD): `\n` en el reemplazo de `s///` escribe una «n» literal, no un salto de línea; este sustituto lo imita (y delega el resto en el sed real)
+            bin_ = carpeta / "bin"
+            bin_.mkdir()
+            (bin_ / "sed").write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in *"}\\n"*|*"\\n"*) echo "sed BSD: \\n no es un salto de linea" >&2; exit 99 ;; esac; done\nexec /usr/bin/sed "$@"\n', encoding="utf-8")
+            (bin_ / "sed").chmod(0o755)
+            entorno["PATH"] = f"{bin_}:{entorno['PATH']}"
+        return subprocess.run(["sh", "-c", 'fallo() { echo "ERROR: $1" >&2; exit 1; }\n' + funcion + f'\ncontra_manifiesto {asset} {huella}'], cwd=carpeta, capture_output=True, text=True, env=entorno)
+
+    def test_el_manifiesto_del_mac_en_una_linea_se_compara_pieza_a_pieza_sin_sed_gnu(self):
+        # el manifiesto que escribe este mismo guion: una pieza por línea; con un sed tipo BSD el aplanado no puede depender de `\n` en sed
+        uno = '{\n  "edicion": 2023,\n  "piezas": [\n    {"cpro": "01", "asset": "secciones_2023_01.geojson", "url": "u", "sha256": "' + "ab" * 32 + '", "bytes": 1},\n    {"cpro": "02", "asset": "secciones_2023_02.geojson", "url": "u", "sha256": "' + "cd" * 32 + '", "bytes": 2}\n  ]\n}\n'
+        self.assertEqual(self._comparar_con(uno, "secciones_2023_02.geojson", "cd" * 32).returncode, 0)
+        r = self._comparar_con(uno, "secciones_2023_02.geojson", "ab" * 32)  # la huella de OTRA pieza no vale
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ASSET_DISTINTO_DEL_MANIFIESTO", r.stderr)
+        # el mismo manifiesto compactado en UNA sola línea (lo que dejaba el sed BSD): sigue comparando pieza a pieza
+        compacto = "".join(l.strip() for l in uno.split("\n"))
+        self.assertEqual(self._comparar_con(compacto, "secciones_2023_01.geojson", "ab" * 32).returncode, 0)
+        self.assertNotEqual(self._comparar_con(compacto, "secciones_2023_01.geojson", "cd" * 32).returncode, 0)
+        self.assertNotIn("s/}/}\\n/", SCRIPT.read_text(encoding="utf-8"))
+
+    def test_el_stub_de_sed_bsd_detecta_el_aplanado_antiguo(self):
+        import subprocess
+        carpeta = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(carpeta, ignore_errors=True))
+        (carpeta / "sed").write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in *"\\n"*) exit 99 ;; esac; done\nexec /usr/bin/sed "$@"\n', encoding="utf-8")
+        (carpeta / "sed").chmod(0o755)
+        self.assertEqual(subprocess.run([str(carpeta / "sed"), "s/}/}\\n/g"], input="{}", capture_output=True, text=True).returncode, 99)
+
     def test_compara_con_un_manifiesto_escrito_por_windows(self):
         import subprocess
         fuente = SCRIPT.read_text(encoding="utf-8")
@@ -396,6 +435,58 @@ class GuionDelMac(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ASSET_DISTINTO_DEL_MANIFIESTO", r.stderr)
         self.assertNotEqual(comparar("secciones_2023_03.geojson", "cd" * 32).returncode, 0)  # un asset que el manifiesto no declara tampoco pasa
+
+    def test_solo_bajar_no_usa_gh_ni_sube_ni_crea_el_release(self):
+        (self.home / ".local" / "bin" / "gh").unlink()  # ni siquiera hace falta gh
+        r = self._ejecutar(SOLO_BAJAR="1", EDICION="2023")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(self._subidas(), [])
+        self.assertFalse((self.estado / "release").exists())
+        self.assertNotIn("uploads.github.com", (self.estado / "argumentos_curl").read_text(encoding="utf-8"))
+        nuevo = self.home / "ddd-espejo-ine" / "nuevo"
+        man = json.loads((nuevo / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        self.assertEqual((man["edicion"], len(man["piezas"])), (2023, 52))
+        self.assertIn("SOLO_BAJAR: no se sube nada", r.stdout)
+
+    def test_solo_bajar_en_2025_baja_tambien_el_padron_y_no_sube(self):
+        (self.home / ".local" / "bin" / "gh").unlink()
+        r = self._ejecutar(SOLO_BAJAR="1")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(self._subidas(), [])
+        man = json.loads((self.home / "ddd-espejo-ine" / "nuevo" / "MANIFIESTO.json").read_text(encoding="utf-8"))
+        self.assertEqual(man["piezas"][-1]["cpro"], "padron")
+
+    def test_asset_ya_subido_sin_manifiesto_se_compara_con_el_ine(self):
+        self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json", EDICION="2023").returncode, 0)
+        self.assertNotIn("MANIFIESTO.json", self._subidas())
+        llamadas = len((self.estado / "llamadas_05").read_text(encoding="utf-8").split())
+        # el INE da lo mismo: se acepta, se baja otra vez UNA vez para comparar y se completa el manifiesto
+        r = self._ejecutar(EDICION="2023")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(len((self.estado / "llamadas_05").read_text(encoding="utf-8").split()), llamadas + 1)
+        self.assertEqual(self._subidas()[-1], "MANIFIESTO.json")
+
+    def test_asset_ya_subido_sin_manifiesto_que_ya_no_coincide_para(self):
+        self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json", EDICION="2023").returncode, 0)
+        subidas = self._subidas()
+        r = self._ejecutar(EDICION="2023", STUB_DISTINTA="05")  # el INE ahora da otra cosa para la provincia 05
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ASSET_SIN_MANIFIESTO_DISTINTO secciones_2023_05.geojson", r.stderr)
+        self.assertEqual(self._subidas(), subidas)
+
+    def test_asset_ya_subido_sin_manifiesto_con_solo_otro_timestamp_pasa(self):
+        self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json", EDICION="2023", STUB_TIMESTAMP="07").returncode, 0)
+        r = self._ejecutar(EDICION="2023", STUB_TIMESTAMP="07")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(self._subidas()[-1], "MANIFIESTO.json")
+
+    def test_padron_ya_subido_sin_manifiesto_para_con_su_motivo(self):
+        self.assertNotEqual(self._ejecutar(STUB_FALLA_SUBIDA="MANIFIESTO.json").returncode, 0)
+        self.assertIn("padron_65034.csv.gz", self._subidas())
+        r = self._ejecutar()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ASSET_SIN_MANIFIESTO_PADRON", r.stderr)
+        self.assertNotIn("MANIFIESTO.json", self._subidas())
 
     def test_solo_provincia_baja_y_valida_una_sola_sin_tocar_el_release(self):
         r = self._ejecutar(SOLO_PROVINCIA="01")

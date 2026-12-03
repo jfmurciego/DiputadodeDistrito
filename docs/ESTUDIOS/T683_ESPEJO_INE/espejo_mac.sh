@@ -1,8 +1,11 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.0
+# VERSIÓN: 1.1.1
 # FECHA: 2026-12-03
 # ESTADO: candidato
+# CAMBIOS 1.1.1 (revisión de #1288): (1) el manifiesto publicado se aplana con `tr '}' '\n'` (el sed de macOS no entiende `\n` en el reemplazo y dejaba el manifiesto en una línea: la huella de cualquier pieza valía para todas); (2) SOLO_BAJAR=1: baja, valida y escribe el MANIFIESTO
+#   en $TRABAJO/nuevo SIN gh, SIN release y SIN subir nada (equivale a -SoloBajar de Windows; con SOLO_PROVINCIA=NN, solo esa provincia); (3) un asset que ya está en el release y NO tiene MANIFIESTO.json publicado ya no se salta sin mirar: una provincia se baja otra vez del INE y debe ser igual a la del release
+#   (o diferir solo en el valor del timeStamp), si no para con ASSET_SIN_MANIFIESTO_DISTINTO; el padrón (dinámico, 1,6 GB) no se puede comparar y para con ASSET_SIN_MANIFIESTO_PADRON.
 # CAMBIOS 1.1.0 (T-683c): (1) EDICION=2023|2024|2025 (por defecto 2025): release `fuente-ine-ogc-secciones-<edicion>`, colección Secciones_<edicion>, assets `secciones_<edicion>_<cpro>.geojson` y `"edicion"` en el MANIFIESTO; el padrón 65034 solo va con 2025;
 #   una edición fuera de EDICIONES_VALIDAS para antes de tocar nada (la tabla territorio → edición de docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md la comprueba un test). (2) Regla del timeStamp, como en el guion de Windows: dos descargas que difieren SOLO en el valor del campo de primer
 #   nivel timeStamp (una sola aparición por fichero, fuera de toda feature: llaves abiertas = 1 y corchetes = 0 antes de ella) se dan por iguales si, con ese valor sustituido por una constante, el resto es idéntico byte a byte (cmp); se sube la PRIMERA descarga tal cual y el MANIFIESTO anota
@@ -15,7 +18,7 @@
 #   MANIFIESTO.json y falta un asset, el asset nuevo se compara con la huella del manifiesto ANTES de subirlo (distinto = para, ASSET_DISTINTO_DEL_MANIFIESTO); (3) el token ya no va en los argumentos de curl
 #   (visibles en `ps`): va por `-H @-` desde la entrada estándar; (4) el padrón se baja UNA sola vez (dinámico, 1,6 GB): no hay doble comprobación, solo la del contenido al leerlo (`contenido_sha256`);
 #   (5) la validación de cada provincia en shell es heurística (llaves, corchetes, FeatureCollection, CPRO): la estricta, con json.loads, la repite `espejo_ine_ogc.py indexar` antes de fijar el índice.
-# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.0.2_20261203.sh
+# ANTERIOR: legacy/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac_v1.1.0_20261203.sh
 # CAMBIOS: fichero nuevo (T-683 (ii)): un solo paso en el Mac del propietario: baja del INE las 52 respuestas OGC de secciones censales (dos veces cada una) y el padrón 65034 vivo,
 #   calcula sus sha256, escribe MANIFIESTO.json y lo sube todo al release `fuente-ine-ogc-secciones-2025` sin sobrescribir.
 # MOTIVO: el INE corta la conexión a los runners y a la nube; el espejo con huella lo leerá la adquisición (herramientas/adquirir_fuentes_oficiales.py 1.5.0).
@@ -23,6 +26,7 @@
 # USO (zsh del Mac; con la frase del propietario que autoriza crear el release y subir):
 #   pbpaste > f.sh        (tras copiar el contenido de este fichero)
 #   EDICION=2023 zsh f.sh        (2023, 2024 o 2025; sin EDICION, 2025). Una pasada por edición.
+#   SOLO_BAJAR=1 EDICION=2023 zsh f.sh        (prueba: baja y valida, escribe el MANIFIESTO y NO sube nada ni usa gh; SOLO_PROVINCIA=01 repite solo esa provincia)
 # Solo necesita curl, shasum, gzip y gh (en ~/.local/bin, con sesión y permiso de escritura en el repositorio). No usa el repositorio local ni instala nada.
 # Se puede repetir sin estropear nada: lo que ya está en el release se salta (y se compara con el MANIFIESTO.json publicado: si no es lo mismo, para); nunca sobrescribe.
 # Trabajo en ~/ddd-espejo-ine (se puede borrar al terminar). Duración: unas 105 peticiones OGC y el padrón (~1,6 GB en una sola bajada).
@@ -34,6 +38,7 @@ export LC_ALL
 REPO="jfmurciego/DiputadodeDistrito"
 EDICIONES_VALIDAS="2023 2024 2025"
 EDICION="${EDICION:-2025}"
+SIN_RELEASE="${SOLO_BAJAR:-}${SOLO_PROVINCIA:-}"   # prueba: ni gh ni release ni subida
 case " $EDICIONES_VALIDAS " in *" $EDICION "*) ;; *) echo "ERROR: EDICION=$EDICION no vale (admitidas: $EDICIONES_VALIDAS)" >&2; exit 1 ;; esac
 TAG="fuente-ine-ogc-secciones-$EDICION"
 OGC="https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_${EDICION}/items"
@@ -135,11 +140,11 @@ subir() {
 }
 
 # ---- comprobaciones
-if [ -z "${SOLO_PROVINCIA:-}" ]; then command -v gh > /dev/null 2>&1 || fallo "no encuentro gh (esperado en ~/.local/bin)"; fi
+if [ -z "$SIN_RELEASE" ]; then command -v gh > /dev/null 2>&1 || fallo "no encuentro gh (esperado en ~/.local/bin)"; fi
 command -v curl > /dev/null 2>&1 || fallo "no encuentro curl"
 command -v shasum > /dev/null 2>&1 || fallo "no encuentro shasum"
 command -v gzip > /dev/null 2>&1 || fallo "no encuentro gzip"
-if [ -z "${SOLO_PROVINCIA:-}" ]; then
+if [ -z "$SIN_RELEASE" ]; then
   gh auth status > /dev/null 2>&1 || fallo "gh no tiene sesión: ejecuta 'gh auth login'"
   PUSH="$(gh api "repos/$REPO" --jq '.permissions.push' 2> /dev/null)"
   [ "$PUSH" = "true" ] || fallo "gh no tiene permiso de escritura en $REPO (permissions.push=$PUSH)"
@@ -147,8 +152,8 @@ fi
 mkdir -p "$TRABAJO/nuevo" || fallo "no puedo crear $TRABAJO"
 cd "$TRABAJO" || fallo "no puedo entrar en $TRABAJO"
 
-# ---- release y lo que ya hay (con SOLO_PROVINCIA no se toca el release: solo se baja y valida esa provincia)
-if [ -n "${SOLO_PROVINCIA:-}" ]; then
+# ---- release y lo que ya hay (con SOLO_BAJAR o SOLO_PROVINCIA no se toca el release: solo se baja y valida)
+if [ -n "$SIN_RELEASE" ]; then
   : > existentes.txt
 else
   REL="$(gh api "repos/$REPO/releases/tags/$TAG" --jq '.id' 2> /dev/null)"
@@ -172,8 +177,18 @@ fi
 contra_manifiesto() {
   [ -s publicado.json ] || return 0
   # el manifiesto de Windows (ConvertTo-Json) lleva una propiedad por línea y dos espacios tras los dos puntos: se aplana a una pieza por línea y se compara solo la huella
-  [ -s publicado.lineas ] || tr -d '\r\n' < publicado.json | sed 's/}/}\n/g' > publicado.lineas
+  [ -s publicado.lineas ] || tr -d '\r\n' < publicado.json | tr '}' '\n' > publicado.lineas
   grep -E "\"asset\" *: *\"$1\"" publicado.lineas | grep -Eq "\"sha256\" *: *\"$2\"" || fallo "ASSET_DISTINTO_DEL_MANIFIESTO $1: la huella $2 no es la que declara el MANIFIESTO.json publicado; no se toca nada"
+}
+
+# Un asset ya subido sin MANIFIESTO.json publicado (pasada cortada antes del manifiesto): se baja otra vez del INE y debe ser igual al del release (o diferir solo en el timeStamp).
+comprobar_sin_manifiesto() {
+  [ -s publicado.json ] && return 0
+  bajar_url "$2" nuevo/_vivo 600 || fallo "CPRO=$3: no se pudo bajar del INE para comparar con el release"
+  gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$(grep "^$1 " existentes.txt | cut -d' ' -f2)" > nuevo/_release || fallo "no pude leer $1 del release"
+  if [ "$(sha nuevo/_vivo)" = "$(sha nuevo/_release)" ] || solo_cambia_timestamp nuevo/_vivo nuevo/_release; then rm -f nuevo/_vivo nuevo/_release; else
+    fallo "ASSET_SIN_MANIFIESTO_DISTINTO $1: el release no tiene MANIFIESTO.json y el asset publicado no coincide con lo que da ahora el INE (ni siquiera salvo el timeStamp); no se toca nada. Ficheros en $TRABAJO/nuevo (_vivo y _release)"
+  fi
 }
 
 # huella y tamaño de un asset que ya está en el release: línea «sha256 bytes» (si la API no da digest, se baja y se mide)
@@ -203,6 +218,7 @@ while [ "$n" -le 52 ]; do
   url="$(url_de "$cpro")"
   if grep -q "^$asset " existentes.txt; then
     r="$(del_release "$asset")" || exit 1
+    comprobar_sin_manifiesto "$asset" "$url" "$cpro"
     echo "$cpro ya estaba en el release"
   else
     bajar_url "$url" "nuevo/$asset" 600 || fallo "CPRO=$cpro: no se pudo bajar del INE"
@@ -245,6 +261,7 @@ fi
 if [ "$EDICION" = "2025" ]; then
   if grep -q "^$ASSET_PADRON " existentes.txt; then
     r="$(del_release "$ASSET_PADRON")" || exit 1
+    [ -s publicado.json ] || fallo "ASSET_SIN_MANIFIESTO_PADRON: el padrón ya está en el release pero no hay MANIFIESTO.json publicado y el padrón (dinámico, 1,6 GB) no se puede comparar; no se toca nada. Si la pasada anterior se cortó al subir el manifiesto, decide el propietario: borrar ese asset del release y repetir"
     id="$(grep "^$ASSET_PADRON " existentes.txt | cut -d' ' -f2)"
     gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$id" | gzip -dc > nuevo/_crudo || fallo "no pude leer el padrón del release"
     echo "padrón ya estaba en el release"
@@ -276,6 +293,12 @@ fi
 } > nuevo/MANIFIESTO.json
 
 # ---- 3/3 subida (sin sobrescribir)
+if [ -n "${SOLO_BAJAR:-}" ]; then
+  echo "SOLO_BAJAR: no se sube nada ni se toca el release. Ficheros y MANIFIESTO.json en $TRABAJO/nuevo"
+  sed 's/^{"cpro": "\([^"]*\)", "asset": "\([^"]*\)", "url": "[^"]*", .*"sha256": "\([0-9a-f]*\)", "bytes": \([0-9]*\).*$/\1 \2 \3 \4/' piezas.txt
+  [ "$EDICION" = "2025" ] && echo "padron contenido_sha256=$crudo_sha contenido_bytes=$crudo_bytes"
+  exit 0
+fi
 while read -r asset; do
   [ -n "$asset" ] || continue
   tipo="application/geo+json"
