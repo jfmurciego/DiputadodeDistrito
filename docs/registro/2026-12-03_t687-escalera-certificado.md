@@ -34,8 +34,11 @@ Pruebas:
   - Comunidades montables (aut01, aut02, aut07 y aut11; contrato `_2025` y, en Extremadura, unidades internas): **4 de 4 huellas M04 y M05 iguales** a `main` (0f1fd5a5) en el mismo entorno (`huellas_comunidades.csv`).
   - Las otras 15 comunidades usan los seccionados INE 2023 y 2024, que no se pueden bajar desde la nube (ver T-666b, INFORME): sin medir. Medidos: 56 de 71.
 
-Modo de la 00: cambian M04 y M05 (la huella M05 incluye `ddd_core/escalera_d268.py`), así que va «Desde el principio».
+Huellas de implementación y de resultado:
+- Cambia la huella de implementación: M04, por `herramientas/huella_checkpoint_motor.py` 1.5.0, que mete `ddd_core/escalera_d268.py` en la capa M04; y M05, por el cierre de imports de `modulos/05`. La 00 va «Desde el principio».
+- Las huellas de resultado (M04 y M05) de los territorios medidos no cambian: ver Pruebas.
 
-Riesgos:
-- La estrategia GerryChain de M05 y el candidato de la competición de motor2 no leen el certificado; solo lo leen el camino canónico de M05, M06 y el validador.
-- La capa M04 de la huella solo mira `m04_*.py`: si cambia `escalera_d268.py`, la huella M05 sí se invalida, pero la capa M04 no.
+Límite: la estrategia GerryChain de M05 y la competición de motor2 (P30) no leen el certificado. Si un plan certificado entra en ellas, lo juzgan con las reglas del contrato sin relajar:
+- el distrito de ② cuenta sobre el techo;
+- en ③ y ④, R-MUN-MAX y un solo mixto.
+Así que ese plan no pasa como válido por esa vía: falla cerrado (rojo), nunca acepta una relajación sin certificado. Para que esa vía lo acepte, hace falta una tarea aparte.
