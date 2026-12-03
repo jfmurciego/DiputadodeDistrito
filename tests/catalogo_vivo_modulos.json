@@ -562,6 +562,8 @@
   "test_t692_sin_bloques",
   "test_t695_listados_artefactos",
   "test_t695_workflows_artefactos",
+  "test_t698_habilitacion_campana",
+  "test_t702_lecturas_r2_campana",
   "test_t706_estado_final_1",
   "test_t706_estado_final_2",
   "test_t706_estado_final_3",
