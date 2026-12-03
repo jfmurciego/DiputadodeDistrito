@@ -4,11 +4,11 @@
   "territory_id": "nac51",
   "territory_name": "Congreso Ceuta",
   "edition": "2025",
-  "run_id": 43799202986,
-  "artifact_name": "ddd-state-43799202986-M06",
-  "artifact_sha256": "7f70394e838b35402c7200cf051b389dcaf683be814c895685c13d5f449ab1c7",
-  "source_commit": "805b3eea3b6ee9fe37a61fb309ec7ce8289bee23",
+  "run_id": 47096278205,
+  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac51",
+  "artifact_sha256": "261e8da9c03ab5a0b83207439a063f43642dea686c3b9ae752544dde7fa8ad8c",
+  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac51/evidencia/generaciones_m06/43799202986.json"
+  "producer_manifest_path": "territorios/nac51/evidencia/generaciones_m06/47096278205.json"
 }
