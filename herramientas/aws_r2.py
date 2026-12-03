@@ -20,7 +20,7 @@ QUÉ HACE: `ejecutar(args, endpoint, ...)` lanza `aws <args> --endpoint-url <ep>
   Presupuesto total por llamada (intentos + esperas) 540 s, bajo los 15 min de los jobs de la cadena;
   transferencias y escrituras condicionales, un solo intento (sin reintentar un cp largo ni un put-object condicional que
   pudo llegar a escribir). Al agotar el tiempo mata el grupo de procesos, hijos incluidos (`run_grupo`).
-  Variables: DDD_AWS_TOPE_S (tope por intento: 120, o 480 en cp/sync/put-object), DDD_AWS_PRESUPUESTO_S (540), DDD_AWS_CONNECT_S (20),
+  Variables: DDD_AWS_TOPE_S (tope por intento: 120, o 480 en cp/sync/put-object), DDD_AWS_PRESUPUESTO_S (540), DDD_AWS_ESPERAS_S («5,15»), DDD_AWS_CONNECT_S (20),
   DDD_AWS_READ_S (60); `tope_s=` lo cambia por llamada y la variable manda.
 USO: python herramientas/aws_r2.py s3api list-objects-v2 --bucket B --max-items 1   (CLI para los YAML; sale 124 si se agota)
 """
@@ -96,7 +96,9 @@ def ejecutar(args: list[str], endpoint: str, *, run=None, dormir=time.sleep, rel
     condicional = "--if-match" in args or "--if-none-match" in args
     transferencia = len(args) > 1 and args[1] in TRANSFERENCIAS
     if esperas is None:
-        esperas = () if (transferencia or condicional) else ESPERAS_S
+        env_e = os.environ.get("DDD_AWS_ESPERAS_S")  # p. ej. "0,0" en pruebas: sin dormir de verdad
+        esperas = () if (transferencia or condicional) else (
+            tuple(float(x) for x in env_e.split(",") if x.strip()) if env_e is not None else ESPERAS_S)
     presupuesto = _entero("DDD_AWS_PRESUPUESTO_S", PRESUPUESTO_S)
     tope = _entero("DDD_AWS_TOPE_S", tope_s or (TOPE_TRANSFERENCIA_S if transferencia else TOPE_S))  # el entorno manda
     argv = ["aws", *args, "--endpoint-url", endpoint,

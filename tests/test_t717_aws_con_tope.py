@@ -70,10 +70,10 @@ class AwsColgadoDeVerdad(unittest.TestCase):
         self.assertIn("CAMPANA_R2_AWS_TIMEOUT", str(cm.exception))
 
     def test_cli_para_los_yaml_sale_124(self):
-        env = dict(os.environ, R2_ACCOUNT_ID="c")
+        env = dict(os.environ, R2_ACCOUNT_ID="c", DDD_AWS_ESPERAS_S="0,0")  # sin dormir de verdad
         r = subprocess.run([sys.executable, str(ROOT / "herramientas/aws_r2.py"), "s3api", "list-objects-v2", "--bucket", "b"],
                            env=env, capture_output=True, text=True, timeout=120)
-        # tres intentos de 1 s y esperas de 5 y 15 s: el tope total es acotado (≈ 23 s), nunca el del job
+        # tres intentos de 1 s, sin esperas: el tope total es acotado, nunca el del job
         self.assertEqual(r.returncode, 124)
         self.assertIn("AWS_TIMEOUT", r.stderr)
 
