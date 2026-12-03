@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.861
+Versión: 1.0.862
 Fecha: 2026-12-03
-Alcance: T-683c — Espejo del INE para todas las ediciones de seccionado
+Alcance: T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t683c-espejo-ediciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ce8df60a645eb2831dee549bc888a8e9b94d47d0
+Cambios/motivo: entrada docs/registro/2026-12-03_t702-lecturas-r2-reintentan.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9c6cbc7691930d8338c2185f6928111d83d7c4ce
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ce8df60a645eb2831dee549bc888a8e9b94d47d0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.862 · [2026-12-03 — T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed](registro/2026-12-03_t702-lecturas-r2-reintentan.md)
 - 1.0.861 · [2026-12-03 — T-683c — Espejo del INE para todas las ediciones de seccionado](registro/2026-12-03_t683c-espejo-ediciones.md)
 - 1.0.860 · [2026-12-03 — T-698 — La puerta de generación de P20 lee la habilitación de ESTA campaña](registro/2026-12-03_t698-habilitacion-desde-el-principio.md)
 - 1.0.859 · [2026-12-03 — T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)](registro/2026-12-03_t700-fichas-historico-epoca.md)
