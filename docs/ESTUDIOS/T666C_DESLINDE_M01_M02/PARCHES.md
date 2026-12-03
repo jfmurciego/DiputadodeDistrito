@@ -27,3 +27,14 @@ La regla P09 (reparto por isla declarado por el propietario) se queda, con el va
 | P11, P18, P19 | clases insulares | `test_isla_menor`, `test_isla_entre_peldano_1` | Clase b: quedan como regla, ahora probada |
 
 Sin medir o sin solución en el presupuesto (no se tocan): P01-P05, P12-P17, P21, P22, P25, P27, P29.
+
+## Compatibilidad añadida en esta PR (con caducidad)
+
+| entrada | qué acepta | prueba | caduca |
+|---|---|---|---|
+| `T666C_M01_V720_BLOB_SHA1` = `b5d8e588…` | evidencia pre-M04 hecha con M01 7.2.0 | `test_t666c_entradas_m01_m02.EquivalenciaM01M02` (diff de código fijado por sha256: solo cambia la rama que paraba) | en la PR que active P31 |
+| `T666C_M02_V740_BLOB_SHA1` = `bed5df93…` | evidencia pre-M04 hecha con M02 7.4.0 | ídem (solo añade huecos, que con la tolerancia en None son []) | en la PR que active P31 |
+| evidencia sin `deslinde_entradas_git_blob_sha1` | solo si `entradas.py` es `18365a1f…` (P31 sin activar) | `test_resolver_acepta_la_evidencia_anterior_solo_con_esos_blobs` | al activar P31 cambia el blob y deja de valer sola |
+
+Opción A del Planificador (03-12): con ella, las 34 preparaciones pre-M04 válidas en `main` siguen válidas; solo Las Palmas
+(nac35) se rehace «Desde el principio» por su contrato.
