@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.870
+Versión: 1.0.871
 Fecha: 2026-12-03
-Alcance: T-706c — Arreglo de `test_t696`: sha256 desfasado de un módulo tras una carrera de fusiones
+Alcance: T-711 — Un único guion de espejo para el ordenador del propietario
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t706c-catalogo-sha.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a9d504cfbb59e0f4c2f45b7f419f34883fe9e660
+Cambios/motivo: entrada docs/registro/2026-12-03_t711-espejo-unico.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:fc25a60aa95d503c417f1737982af8dbd7ef4f88
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a9d504cfbb59e0f4c2f45b7f419f34883fe9e660
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.871 · [2026-12-03 — T-711 — Un único guion de espejo para el ordenador del propietario](registro/2026-12-03_t711-espejo-unico.md)
 - 1.0.870 · [2026-12-03 — T-706c — Arreglo de `test_t696`: sha256 desfasado de un módulo tras una carrera de fusiones](registro/2026-12-03_t706c-catalogo-sha.md)
 - 1.0.869 · [2026-12-03 — T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios](registro/2026-12-03_t706-ci-reparto.md)
 - 1.0.868 · [2026-12-03 — Coordinador — Tablero: la web pública pasa a verde](registro/2026-12-03_coordinador-estado-web-verde.md)
