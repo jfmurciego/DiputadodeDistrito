@@ -4,7 +4,7 @@
  "fecha": "2026-12-03",
  "criterio": "main frente a la rama con las mismas entradas (confirmado por el Planificador)",
  "codigo": {
-  "main": "be68250c",
+  "main": "f013a295",
   "deslinde": "1.7.0",
   "rama": "T-685 (PR #1259)",
   "anterior_t666": {
@@ -22,7 +22,7 @@
   "pyogrio": "0.11.1",
   "pyproj": "3.7.2",
   "fuente": "requirements.lock 1.2.0 (T-685); la imagen de CI y los runners lo instalan igual; main y rama se comparan siempre en este entorno",
-  "nota": "Remedida en T-685 con el motor 1.7.0 en dos venv iguales (requirements.lock): 52 de 52 iguales entre entornos (50 con huella; nac26 y nac45 fallan en las entradas en los dos). Frente a las huellas de T-666 (huellas_t666_anteriores) cambian solo nac06 y nac36, que ahora son las de medicion_t666b.huellas_main. La causa NO es GEOS ni numpy (iguales): con Python 3.13.18 y el mismo lock salen las huellas antiguas de T-666 (nac06 439c448ae66fbd3e/9932d0c72e8ee8bb, nac36 bffedd2bcb96aace/458d3a93b8074fad); con Python 3.11.18, las nuevas. Hay que medir con el Python de la imagen de CI (3.11).",
+  "nota": "Remedida en T-685 con el motor 1.7.0 y CPython 3.11.13 en dos venv iguales (requirements.lock): 52 de 52 iguales entre entornos (50 con huella; nac26 y nac45 fallan en las entradas en los dos). Frente a las huellas de T-666 (huellas_t666_anteriores) cambian solo nac06 y nac36, que ahora son las de medicion_t666b.huellas_main. La causa NO es GEOS ni numpy (iguales): con Python 3.13.18 y el mismo lock salen las huellas antiguas de T-666 (nac06 439c448ae66fbd3e/9932d0c72e8ee8bb, nac36 bffedd2bcb96aace/458d3a93b8074fad); con Python 3.11, las nuevas. La 00 ejecuta M01-M05 dentro de la imagen de CI (CPython 3.11.13): por eso la línea base se midió con 3.11.13 exacto; con 3.11.18 salieron las mismas 52 huellas.",
   "gdal_ortools": "ortools instalado de requirements-exacto.lock; GerryChain del venv de requirements-gerrychain-m05.lock (numpy 2.4.6, shapely 2.1.2, GEOS 3.13.1)"
  },
  "entradas": {
@@ -1319,8 +1319,9 @@
   }
  },
  "medicion_t685": {
-  "ejecucion": "dos venv de Python 3.11.18 con requirements.lock 1.2.0 (A y B), PYTHONHASHSEED=0; entradas2026.py nac01..nac52 y formacion_y_optimizacion.sh por territorio sobre un git worktree de la rama por entorno",
+  "ejecucion": "dos venv de CPython 3.11.13 (uv python install 3.11.13) con requirements.lock 1.2.0 (A y B), PYTHONHASHSEED=0; entradas2026.py nac01..nac52 y formacion_y_optimizacion.sh por territorio sobre un git worktree de la rama por entorno",
   "iguales_entre_entornos": "52 de 52",
+  "iguales_con_3_11_18": "52 de 52",
   "distintas_de_t666": 2
  }
 }
