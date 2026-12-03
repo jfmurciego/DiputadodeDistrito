@@ -2310,22 +2310,21 @@ territories:
         run_id: 43795542897
         stage: M08
       preparation_evidence:
-        run_id: 43790237705
-        artifact_name: ddd-source-package-nac44-2025-43790237705
-        artifact_sha256: 8a1d8f07675c6a0ae4d31509d3517c74d07d98599f28abbdb42fe336317fe80d
-        package_sha256: ec558137a91ea7dd58db7c9f7012373bb76215c9d3e12ee7d63b6d2d3248e86c
-        receipt_path: territorios/nac44/evidencia/fuentes_territoriales/2025/c8a8b8b3ab6d2573863e29801f38e91b2434e290194e21c774979ac38b67ee46/43790237705/receipt.json
-        territorial_identity_sha256: c8a8b8b3ab6d2573863e29801f38e91b2434e290194e21c774979ac38b67ee46
-        compatibility_report_sha256: fa048f371c93c1a931fef22548ff56b59f2806289ad5286ca1523293bc9c567a
-        compatibility_identity_sha256: a98789eea901574ae97d0d079d7a41c0e89ec150776d3c2a7cc8e0262d84e1f8
+        run_id: 47023372541
+        artifact_name: ddd-source-package-nac44-2025-47023372541
+        artifact_sha256: e09ad13f612071e74fda265deec293be68da4db884a29a0594dbef8fb6b91e21
+        package_sha256: 3e606f8081e099eed5876f73cde7365adafac370bd3887af74113ecfbb8dbca2
+        receipt_path: territorios/nac44/evidencia/fuentes_territoriales/2025/65d5f8784887e0df02b6cf25d12280321b5a574a1a5d0384002c04f1fa862dc2/47023372541/receipt.json
+        territorial_identity_sha256: 65d5f8784887e0df02b6cf25d12280321b5a574a1a5d0384002c04f1fa862dc2
+        compatibility_report_sha256: 0496f1f3ba5b5431a33863f3d79c69946f37092c8b284136e8f0bf4420980e86
+        compatibility_identity_sha256: 0162675b85027f46c071ba03eba6a50199ae39158bf232fdd915f4c6003be928
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
-        population_year: 2023
-        section_year: 2023
-        source_commit: 868f12ee40e5d253d0c4e732bc4e0031cf4ebaed
+        population_year: 2025
+        section_year: 2025
+        source_commit: 7e25b047dce3ac9efbdfdc75238d897e05d049ff
       evidence:
         territorial_product: territorios/nac44/evidencia/catalogo/territorial_product_2025.json
-        generation_preflight: territorios/nac44/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: true
+      generation_enabled: false
 - territory_id: nac45
   name: Congreso Toledo
   editions:
