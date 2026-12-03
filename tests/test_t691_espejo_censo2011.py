@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.0
-# CAMBIOS: 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
-# ANTERIOR: ninguna (fichero nuevo)
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-711): el guion del Mac pasa a 1.0.1 (id del release solo si es numérico; ANTERIOR en legacy). 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
+# ANTERIOR: legacy/tests/test_t691_espejo_censo2011_v1.0.0_20261203.py
 """T-691: espejo_mac.sh / espejo_windows.ps1 de docs/ESTUDIOS/T691_ESPEJO_CENSO2011 y la lectura del release en herramientas/subir_fuentes_r2.py 1.1.0.
 
 Los valores esperados de las huellas vienen del índice real (orchestracion/fuentes_r2.json) o de literales de la prueba, no del código bajo prueba.
@@ -84,8 +84,8 @@ class GuionesContraElIndice(unittest.TestCase):
         self.assertNotRegex(SH, r"(?m)\bfor \w+ in \$[A-Za-z_{]")
 
     def test_los_dos_guiones_tienen_cabecera_de_gobernanza(self):
-        self.assertIn("VERSIÓN: 1.0.0", SH)
-        self.assertIn("ANTERIOR: ninguna (fichero nuevo)", SH)
+        self.assertIn("VERSIÓN: 1.0.1", SH)
+        self.assertIn("ANTERIOR: legacy/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac_v1.0.0_20261203.sh", SH)
         self.assertIn("VERSION 1.0.0", PS1)
         self.assertIn("ANTERIOR: ninguna (fichero nuevo)", PS1)
 
