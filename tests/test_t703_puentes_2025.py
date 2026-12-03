@@ -106,13 +106,20 @@ class ContratosRepositorio(unittest.TestCase):
             self.assertEqual(actual["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
 
     def test_la_copia_anterior_en_legacy_conserva_el_puente_retirado(self):
-        # La imagen de pruebas excluye legacy/ (.dockerignore, T-642): solo se comprueba donde existe.
-        if not (ROOT / "legacy/territorios").is_dir():
-            self.skipTest("legacy/ no está en esta imagen de pruebas (.dockerignore): la copia anterior no se comprueba aquí")
-        for terr, u, v in self._retirados():
-            previo = (ROOT / "legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml").read_text(encoding="utf-8")
-            self.assertIn(f"u: '{u}'", previo)
-            self.assertIn(f"v: '{v}'", previo)
+        # La imagen de pruebas deja pasar solo parte de legacy/ (.dockerignore, T-642: de legacy/territorios/ solo
+        # congreso/): cada copia se comprueba solo si existe en esta imagen, y las que faltan se declaran.
+        ausentes = []
+        for terr, u, v in sorted(self._retirados()):
+            ruta = ROOT / "legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml"
+            if not ruta.is_file():
+                ausentes.append(ruta.relative_to(ROOT).as_posix())
+                continue
+            with self.subTest(territorio=terr):
+                previo = ruta.read_text(encoding="utf-8")
+                self.assertIn(f"u: '{u}'", previo)
+                self.assertIn(f"v: '{v}'", previo)
+        if ausentes:
+            self.skipTest(f"copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore): {ausentes}")
 
     def test_ningun_puente_sin_correspondencia_y_las_acreditaciones_apartadas_son_las_declaradas(self):
         self.assertEqual(self.tabla["resumen"]["contratos"], 120)
