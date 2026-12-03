@@ -68,6 +68,10 @@ class GeometriaNac47(unittest.TestCase):
         except ImportError:
             raise unittest.SkipTest("sin geopandas")
         sys.path.insert(0, str(ROOT))
+        # Otras pruebas (t696) dejan en sys.modules un `ddd_core` de un directorio temporal ya borrado: se descarta el que no sea el del repositorio.
+        for nombre in [n for n in sys.modules if n == "ddd_core" or n.startswith("ddd_core.")]:
+            if not str(getattr(sys.modules[nombre], "__file__", "") or "").startswith(str(ROOT)):
+                del sys.modules[nombre]
         indice = json.loads((ROOT / "orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
         pieza = next(p for p in indice["piezas"] if p["cpro"] == "47" and p["asset"].startswith("secciones_2025_"))
         repo = indice["repositorio"]
