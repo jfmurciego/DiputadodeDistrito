@@ -1,6 +1,6 @@
-# VERSIÓN: 1.1.2
-# CAMBIOS: 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.1_20261203.py
+# VERSIÓN: 1.1.3
+# CAMBIOS: 1.1.3 (T-722): `Ediciones` ya no fija cuentas por edición ni compara la tabla .md con el catálogo vivo (cada cierre de lote las rompía): solo invariantes vivos (71 territorios, sin hueco, ediciones usadas declaradas, suma 71) y el recuento y la tabla sobre un catálogo sintético. 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
+# ANTERIOR: legacy/tests/test_t683_espejo_ogc_v1.1.2_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -811,14 +811,39 @@ class Ediciones(unittest.TestCase):
         self.assertEqual(self.por_territorio["aut03"]["provincias"], ["33"])  # Asturias
         self.assertEqual(self.por_territorio["aut09"]["provincias"], ["08", "17", "25", "43"])  # Cataluña
 
+    def _catalogo_con_edicion(self, anio):
+        td = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(td, ignore_errors=True))
+        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
+        for ficha in cat["territorios"].values():
+            ficha["fuente_territorial"]["section_year"] = anio
+        (td / "c.json").write_text(json.dumps(cat), encoding="utf-8")
+        return td / "c.json"
+
     def test_resumen_por_edicion(self):
+        # invariantes del estado vivo (T-722): ninguna cifra por edición, que cambia con cada cierre de lote
         cuentas = {}
         for f in self.filas:
             cuentas[f["edicion"]] = cuentas.get(f["edicion"], 0) + 1
-        self.assertEqual(cuentas, {2023: 14, 2024: 3, 2025: 54})
+        self.assertEqual(sum(cuentas.values()), 71)
+        declaradas = {e["edicion"] for e in esp.ediciones(json.loads(esp.INDICE.read_text(encoding="utf-8")))}
+        self.assertLessEqual(set(cuentas), declaradas)
+        # y el recuento sobre un catálogo sintético: todo en 2024 (valor literal del caso)
+        sint = esp.cobertura(catalogo=self._catalogo_con_edicion(2024))
+        self.assertEqual(len(sint), 71)
+        self.assertEqual({f["edicion"] for f in sint}, {2024})
+        self.assertTrue(all(f["declarada"] for f in sint))
 
-    def test_la_tabla_publicada_es_la_generada(self):
-        self.assertEqual(self.TABLA.read_text(encoding="utf-8"), esp.tabla_markdown(self.filas))
+    def test_la_tabla_es_una_foto_y_su_generador_es_determinista(self):
+        # la tabla .md publicada es una foto con fecha: ningún test la compara con el estado vivo
+        texto = self.TABLA.read_text(encoding="utf-8")
+        self.assertIn("Foto del estado a", texto)
+        sint = esp.cobertura(catalogo=self._catalogo_con_edicion(2023))
+        md = esp.tabla_markdown(sint, "2026-12-03")
+        self.assertIn("**Foto del estado a 2026-12-03**", md)
+        self.assertIn("Resumen (territorios canónicos por edición): 2023: 71; total 71.", md)
+        self.assertEqual(md, esp.tabla_markdown(sint, "2026-12-03"))
+        self.assertEqual(md.count("\n| aut0"), 9)  # aut01-aut09 en la tabla sintética
 
     def test_un_hueco_se_detecta(self):
         # sin la edición 2024 en el índice, Cataluña (2024) queda con hueco en sus cuatro provincias
