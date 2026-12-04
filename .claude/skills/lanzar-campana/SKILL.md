@@ -1,6 +1,6 @@
 ---
 name: lanzar-campana
-description: Procedimiento para lanzar una campaña (legislatura vigente o generales históricas; nacional, autonómicas, una comunidad o provincias) con la P00 nueva («P00 Campaña», p00-campana.yml: solo comprobar, comprobar y lanzar). El Gestor (gestor-campanas.yml) se retiró en T-591a-2. Úsala solo en el chat operador; «Comprobar y lanzar» exige permiso explícito del propietario en ese mensaje.
+description: Procedimiento para lanzar una campaña (legislatura vigente o generales históricas; nacional, autonómicas, una comunidad o provincias) con la P00 nueva («P00 Campaña», p00-campana.yml: solo comprobar, comprobar y lanzar). Úsala solo en el chat operador; «Comprobar y lanzar» exige permiso explícito del propietario en ese mensaje.
 ---
 
 # Lanzar una campaña de la legislatura vigente
@@ -12,7 +12,7 @@ Fuente de la legislatura vigente: `configuracion/legislatura_vigente.yaml` (71 t
 2023-07-23 y 19 autonómicas), generado con `herramientas/legislatura_vigente.py generar` (la suite comprueba que coincide).
 Si cambia una elección, se regenera; nunca se edita a mano.
 
-El Gestor (`gestor-campanas.yml`) se retiró en T-591a-2: sus campañas vigentes e históricas van por la P00 nueva.
+Las campañas vigentes e históricas van todas por la P00 nueva.
 `herramientas/guion_lanzar.py FICHA --workflow p00 --territorio …` compone el dispatch y comprueba la ficha vigente, los
 territorios dentro de su alcance y la frase del propietario que nombra la ficha (`--workflow gestor` y `--workflow 00` salen 64).
 
