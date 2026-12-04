@@ -1742,5 +1742,7 @@ d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/wor
 ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/workflows/p90-automatico_v1.2.0_20261123.yml
 # T-726: copia de legacy/workflows/ citada solo en la cabecera de un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.13. Recuperar: git show 0bd23b73036493ad90a9eec98ec2c640c6ca221f:<ruta>.
 925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml
+# T-697: copia de legacy/workflows/ citada solo en la cabecera de P80 (no la última de su workflow), retirada para dejar sitio a la copia de P80 1.2.0. Recuperar: git show b787fcca3841b18211c5cd09aac847a098d3d767:<ruta>.
+4b535c0adad0688ad61c7d21f6800ba8bd22b6687d305b02532ab1a418751568	12532	legacy/workflows/p80-verificacion-motor_v1.0.1_20261130.yml
 # T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
 ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml
