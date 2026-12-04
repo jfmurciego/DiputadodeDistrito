@@ -15,7 +15,7 @@ import yaml
 
 from tests._t379_2a import APP, P40_PREPARAR, REGISTRO_PR, deshacer, es_registro
 from tests._t379_3b import deshacer as sin_3b, sin_p00_en_p40
-from tests import _t430d, _t583, _t596  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
+from tests import _t430d, _t583, _t596, _t706b  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._t379_2b import sin_t449
 from tests._uses_sin_version import cargar
 
@@ -102,7 +102,7 @@ class Huellas(Base):
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
                     from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t596.deshacer(_t583.deshacer(ahora))))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t596.deshacer(_t583.deshacer(_t706b.deshacer(ahora)))))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso

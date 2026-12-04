@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.12
+# VERSIÓN: 1.0.13
+# CAMBIOS 1.0.13: T-704 (PR A, contención; no cambia ningún resultado): el paso «P26 entorno del motor 2» fija setup-python
+#   al parche exacto que usa hoy (3.13.18) en vez del flotante '3.13', que toma el último parche disponible y cambia las
+#   huellas de P26 a mitad de campaña sin que nadie lo decida. Nada más cambia.
+# MOTIVO 1.0.13: P00 46998529785, job 143904624432 (nac13, «P26 Consolidación territorial»): «Successfully set up CPython
+#   (3.13.18)» (igual en los jobs 143904675317 y 143904894752).
+# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
 #   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
@@ -1239,7 +1245,7 @@ jobs:
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - name: P26 dependencias del motor 2 (las de la batería)
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         shell: bash

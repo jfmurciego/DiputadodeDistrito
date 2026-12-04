@@ -43,7 +43,8 @@ if "--input" in args:
         dst.write(src.read())
 ruta = next(a for a in args[1:] if a.startswith("repos/"))
 for clave, fichero in (("/actions/runs/", "run.json"), ("/pulls?", None), ("/check-runs", "checks.json"),
-                       ("/commits/", "prs.json"), ("/merge", None), ("/dispatches", None), ("/pulls/", "pr.json")):
+                       ("/commits/", "prs.json"), ("/merge", None), ("/dispatches", None), ("/files", "files.json"),
+                       ("/pulls/", "pr.json")):
     if clave in ruta:
         if fichero:
             print(open(os.path.join(d, fichero)).read())
@@ -73,7 +74,12 @@ class Estructura(unittest.TestCase):
 
     def test_revisor_es_copia_de_revisor_pr(self):
         viejo = yaml.safe_load((LEG / "revisor-pr_v1.1.4_20261201.yml").read_text(encoding="utf-8"))["jobs"]
-        self.assertEqual(self.jobs["revisor"]["steps"], viejo["revisar"]["steps"])
+        # T-677: el revisor trabaja sobre main y trae el HEAD de la PR; el resto, igual.
+        pasos = self.jobs["revisor"]["steps"]
+        self.assertEqual(pasos[0]["with"], {"ref": "main", "fetch-depth": 0})
+        self.assertIn("refs/pull/$PR/head", pasos[1]["run"])
+        self.assertEqual(pasos[2]["with"]["claude_args"], viejo["revisar"]["steps"][1]["with"]["claude_args"])
+        self.assertIn("no de la PR", pasos[2]["with"]["prompt"])
         self.assertEqual(self.jobs["revisor"]["permissions"], viejo["revisar"]["permissions"])
         self.assertEqual(json.dumps(self.jobs["veredicto"]["steps"]),
                          json.dumps(viejo["veredicto"]["steps"]).replace("needs.revisar.", "needs.revisor."))
@@ -119,7 +125,11 @@ class Estructura(unittest.TestCase):
         nuevo = j["steps"][1]["run"]
         viejo = yaml.safe_load((LEG / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))["jobs"]["fusionar"]["steps"][1]["run"]
         cola = viejo[viejo.index('gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls"'):]
-        self.assertTrue(nuevo.endswith(cola))
+        # T-677: misma cola salvo la lista de ficheros que se pasa a la decisión.
+        sin_ficheros = "\n".join(l for l in nuevo.splitlines() if "/files?" not in l and "T-677" not in l)
+        sin_ficheros = sin_ficheros.replace(' --ficheros ".ddd-am/files-$pr.json"', "")
+        self.assertTrue(sin_ficheros.endswith(cola.rstrip("\n")))
+        self.assertIn('--ficheros ".ddd-am/files-$pr.json"', nuevo)
         for prohibido in ("--auto", "--admin", "mergeable_state", "gh pr merge"):
             self.assertNotIn(prohibido, nuevo)
 
@@ -164,7 +174,8 @@ class Guiones(unittest.TestCase):
             if (self.fake / "llamadas.jsonl").exists() else []
         return r, llamadas
 
-    def datos(self, path=".github/workflows/p90-automatico.yml", event="pull_request", suite=SUITE):
+    def datos(self, path=".github/workflows/p90-automatico.yml", event="pull_request", suite=SUITE,
+              ficheros=("docs/a.md",)):
         (self.fake / "run.json").write_text(json.dumps({"path": path, "event": event, "head_sha": SHA, "check_suite_id": SUITE}))
         (self.fake / "prs.json").write_text(json.dumps([{"number": 7, "state": "open", "head": {"sha": SHA}}]))
         (self.fake / "checks.json").write_text(json.dumps({"check_runs": [
@@ -172,7 +183,8 @@ class Guiones(unittest.TestCase):
              "started_at": "2026-12-01T10:00:00Z", "check_suite": {"id": suite}}]}))
         (self.fake / "pr.json").write_text(json.dumps({
             "number": 7, "title": "T-1: algo", "state": "open", "merged": False, "draft": False, "base": {"ref": "main"},
-            "head": {"sha": SHA, "repo": {"full_name": REPO}}, "labels": []}))
+            "head": {"sha": SHA, "repo": {"full_name": REPO}}, "labels": [], "changed_files": len(ficheros)}))
+        (self.fake / "files.json").write_text(json.dumps([{"filename": f} for f in ficheros]))
 
     def fusiones(self, llamadas):
         return [a for a in llamadas if any(x.endswith("/merge") for x in a)]
@@ -205,6 +217,16 @@ class Guiones(unittest.TestCase):
         r, llamadas = self.ejecutar("fusionar", GH_TOKEN="x", RUN_ID="1; rm -rf x", APP_ID="1", APP_KEY="k")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(llamadas, [])
+
+    def test_no_fusiona_si_toca_rutas_protegidas(self):
+        """T-677: una PR que toca workflows o la herramienta de fusión la fusiona el propietario."""
+        for f in (".github/workflows/p90-automatico.yml", "herramientas/decidir_auto_merge.py"):
+            self.datos(ficheros=("docs/a.md", f))
+            r, llamadas = self.ejecutar("fusionar", GH_TOKEN="x", RUN_ID=RUN, APP_ID="1", APP_KEY="k")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(self.fusiones(llamadas), [], f)
+            self.assertIn("rutas protegidas", r.stdout)
+            (self.fake / "llamadas.jsonl").unlink()
 
     def test_sin_app_no_fusiona(self):
         self.datos()

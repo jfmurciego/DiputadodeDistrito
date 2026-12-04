@@ -6,7 +6,7 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   source_population_year: 2025
   source_section_year: 2025
   schema_family: ddd-territory
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -98,17 +98,7 @@ modulos:
     simplify_m: 0.0
     max_candidates: 0
     log_every: 10000
-    topology_bridges:
-    - u: '2523401002'
-      v: '2523403001'
-      admin_scope: municipality:25234
-      edge_type: administrative_component
-      reason: El seccionado oficial 2024 asigna las cinco secciones a Tremp (25234),
-        pero bajo la adyacencia productiva contact, EPSG:3035 y min_shared_border_m=1.0
-        forman dos componentes [4,1]. 2523403001 sólo toca puntualmente a 2523401002,
-        con 0 m de frontera lineal compartida. La acreditación describe la estructura
-        administrativa de entrada; no añade aristas ni habilita generación.
-      source: componente administrativa acreditada en territorios/aut09/config/aut09_2025.yaml
+    topology_bridges: []
   modulo_03_construir_grafo:
     in_geojson: territorios/nac25/.cache/ddd/preparacion/{run_name}/nac25_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/nac25/.cache/ddd/preparacion/{run_name}/nac25_2025_m02_adyacencias.jsonl
@@ -204,9 +194,9 @@ validation:
     section_year: 2025
     population_total: 458226
     target_section_count: 387
-    package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
-    compatibility_report_sha256: 27cb060875be1d9cdd4aad61b75a529b718060b7830ebd97a08a47c8d4e146f1
-    compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
+    package_sha256: 5ba3eae80a018f9935e8580a1d449a02b4947a7be68fe41fb73e04a18a0f5bca
+    compatibility_report_sha256: 1f11958a69c71b3f50c7c09f2287688625edcf9213ee33b785cd89bf6d5dfcc3
+    compatibility_identity_sha256: 3bd943c3fa421e158f111e91473fe0f03a6155592eb748c48a5b5ea8d6d632ae
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -263,7 +253,7 @@ resolved_source_contract:
         territorial_filter: CPRO
       artifact:
         path: inputs/seccionado_2025.zip
-        sha256: 3c69c44ecbe3e3b0d25351997842e159a703ddca9fa526adf677a0ad60d48d4c
+        sha256: b2f123cc6171ca4bac5f6193d7f10c774a1fb5ce00642e44689b7f2bda6d74f0
         bytes: 882731
   runtime:
     section_id_field: CUSEC_KEY
@@ -277,12 +267,12 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: a92aba3f6e0a1b4418ea124a820b206020127f82a6e220b0bc2b6ed2324ffde1
+  contract_sha256: 6acf9bb1c39badc2145e5949a8c49c06bf9a2dd29cb30d8b7dfdaa5f3143bba6
 generation_state:
   source_prepared: true
-  generation_enabled: false
-  package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
-  compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
+  generation_enabled: true
+  package_sha256: 5ba3eae80a018f9935e8580a1d449a02b4947a7be68fe41fb73e04a18a0f5bca
+  compatibility_identity_sha256: 3bd943c3fa421e158f111e91473fe0f03a6155592eb748c48a5b5ea8d6d632ae
   source_inputs:
   - path: inputs/65034.csv.zip
     sha256: fc8d10e781e55c7d00e7f6e006e2677ee088a0c417378f036f874f45a84ba543
@@ -314,7 +304,7 @@ generation_state:
         age_total_values:
         - Todas las edades
   - path: inputs/seccionado_2025.zip
-    sha256: 3c69c44ecbe3e3b0d25351997842e159a703ddca9fa526adf677a0ad60d48d4c
+    sha256: b2f123cc6171ca4bac5f6193d7f10c774a1fb5ce00642e44689b7f2bda6d74f0
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
@@ -332,3 +322,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
+  pre_m04_run_id: 47233763337
+  pre_m04_source_commit: 46a44def40ea9a770885b334f1f10cff751fe213
+  pre_m04_artifact_sha256: 3333c7c05fe814be81fb326a6ab8dffced324f3973d0ea9558968dbe9eaae1ed

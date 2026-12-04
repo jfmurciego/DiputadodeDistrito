@@ -1,7 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.7.0 · FECHA: 2026-12-02 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-cadena_v1.6.0_20261202.yml
+# VERSIÓN: 1.7.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-cadena_v1.7.0_20261203.yml
+# CAMBIOS 1.7.1: T-704 (contención; no cambia ningún resultado): el job `conservar` fija setup-python al parche exacto que
+#   usa hoy (3.13.18) en vez del flotante '3.13'. Nada más cambia.
+# MOTIVO 1.7.1: P00 46998529785, job 143908022633 (nac01, «Conservar copia durable…»): «Successfully set up CPython (3.13.18)»
+#   (igual en 143908233240 y 143908442370).
+# ANTERIOR de la 1.7.0: legacy/workflows/p00-cadena_v1.6.0_20261202.yml
 # CAMBIOS 1.7.0: T-694: el job `acreditar` pasa a P20 `artifact_namespace = campaign-<run>-1--00--<territorio>` (ranura 00:
 #   la puerta 02 nunca la certifica como producto; P20 usa la 01) y `puerta_01` recibe el espacio de la cadena
 #   (`ddd-puerta-territorial_source-<run>-<espacio>`). Sin ellos, los territorios de la matriz compartían nombres en el run.
@@ -556,7 +561,7 @@ jobs:
       # `conservar` solo usa la biblioteca estándar y el repositorio; R2 va por la CLI `aws` del runner (como P71).
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - name: Validar configuración de R2
         shell: bash
         env:  # secretos de R2 en el paso, no en el job (regla de la cadena)
