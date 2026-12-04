@@ -1,6 +1,16 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.15
+# VERSIÓN: 1.0.16
+# CAMBIOS 1.0.16: T-716: en campaña, «Resolver territorio, edición y recorrido necesario» (resolver_interfaz) lee el catálogo
+#   del estado de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24, orden 20) y no el de main:
+#   `resolve --mode generation` exige generación habilitada o producto previo, y un territorio sin producto previo cuyo
+#   catálogo de main está pendiente o sin preparar paraba con «No existe opción generation única» antes de llegar a la
+#   puerta de T-698. El territorio de la P00 llega como nombre; su id (identidad, no estado) sale de `lookup`, que es el
+#   que usa la vista. Mismas funciones que la puerta (campana_registro vista y ruta_en_vista), sin lógica nueva. Sin
+#   campaña, como la 1.0.15; en campaña sin capturas del territorio (orden <21): 26 «P20_VISTA_CAMPANA_VACIA».
+# MOTIVO 1.0.16: ensayo de cadena de T-715 (sin run real: en la campaña real todas las provincias tenían producto);
+#   puede afectar a Toledo (nac45) y Las Palmas (nac35) en la ronda final.
+# ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
 # CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
@@ -275,15 +285,35 @@ jobs:
           UI_TERRITORY: ${{ needs.interfaz.outputs.territory_id }}
           UI_EDITION: ${{ needs.interfaz.outputs.data_edition }}
           UI_PRODUCT: Distritos
+          CAMPANA: ${{ inputs.campana }}  # T-716
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           mkdir -p .ddd-checkpoint-selection
           printf '{"status":"INITIALIZED","run_id":"%s"}\n' "$GITHUB_RUN_ID" > .ddd-checkpoint-selection/resolucion_inicial.json
           python herramientas/catalogo_preparacion.py --root-dir . validate
-          row="$(python herramientas/catalogo_preparacion.py resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+          # T-716: en campaña, el catálogo es el de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24,
+          # orden 20), el mismo que lee la puerta; main no tiene la habilitación ni el contrato de este run hasta el cierre.
+          # El territorio llega como nombre: su id (identidad, no estado) sale de `lookup`, que es el de las capturas.
+          CATALOGO=configuracion/catalogo_preparacion.yaml
+          VISTA_CAMPANA=''
+          if [[ -n "${CAMPANA:-}" ]]; then
+            id_campana="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION" | jq -r '.territory_id')"
+            VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-resolver-$id_campana"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$id_campana" --antes 21 --destino "$VISTA_CAMPANA")"
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $id_campana anteriores a P24 incluido (orden <21); el recorrido no lee main."; exit 26; }
+          fi
+          vista_de() { python3 -c 'import sys; from pathlib import Path; from herramientas.campana_registro import ruta_en_vista; print(ruta_en_vista(Path("."), sys.argv[1], sys.argv[2]))' "$VISTA_CAMPANA" "$1"; }
+          CATALOGO="$(vista_de "$CATALOGO")"
+          row="$(python herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
-          [[ -n "$params" && -f "$params" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
+          [[ -n "$params" && -f "$(vista_de "$params")" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
           route="$(python herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
           {
             echo "territory_id=$territory_id"

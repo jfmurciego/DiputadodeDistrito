@@ -311,6 +311,10 @@
   "motivo": "git, bash y jq necesarios",
   "n": 5
  },
+ "test_t716_resolver_catalogo_campana.py": {
+  "motivo": "git, bash y jq necesarios",
+  "n": 4
+ },
  "test_t703_puentes_2025.py": {
   "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
   "n": 1
