@@ -1,0 +1,57 @@
+{
+ "motor": "legacy/ddd_core/m05_opt_engine_v7.4.6_20261204.py",
+ "motor_sha256": "c19821a8193789d14e1398cdf9ee2e9b378fb079a3af9c1123291f6a6b177d1e",
+ "casos": {
+  "exenta_35g01": {
+   "reparto": {
+    "Arrecife": 8,
+    "San Bartolomé": 8,
+    "Tías": 8,
+    "Haría": 9,
+    "Teguise": 9,
+    "Tinajo": 9,
+    "Yaiza": 9
+   }
+  },
+  "sin_exenta": {
+   "reparto": {
+    "Arrecife": 8,
+    "San Bartolomé": 8,
+    "Tías": 8,
+    "Haría": 9,
+    "Teguise": 9,
+    "Tinajo": 9,
+    "Yaiza": 9
+   },
+   "objective_final": [
+    1,
+    0.378845193577,
+    1,
+    0.528845193577,
+    0.281860980228
+   ]
+  },
+  "k1": {
+   "reparto": {
+    "Arrecife": 8,
+    "San Bartolomé": 8,
+    "Tías": 9,
+    "Teguise": 9,
+    "Tinajo": 9,
+    "Yaiza": 9,
+    "Haría": 10
+   },
+   "objective_final": [
+    0,
+    0.0,
+    1,
+    0.929375,
+    0.891438834687
+   ],
+   "active_provinces": [
+    "35-G01",
+    "35-G09"
+   ]
+  }
+ }
+}
