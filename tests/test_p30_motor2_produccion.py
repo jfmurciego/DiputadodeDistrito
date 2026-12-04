@@ -190,7 +190,7 @@ class Flujos(unittest.TestCase):
     def test_pasos_p30_solo_con_motor2_en_m06(self):
         jobs = self._wf("p20-distritos.yml")["jobs"]
         pasos = [s for s in jobs["m06"]["steps"] if str(s.get("name", "")).startswith("P26 ")]  # T-377: rotulados P26
-        self.assertEqual(len(pasos), 5)
+        self.assertEqual(len(pasos), 6)  # T-704B: + «P26 parar la imagen» (entorno, dependencias, competición, rehacer, verificar, parar)
         for s in pasos:
             self.assertIn("env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2'", s["if"])
         # el ancla es la misma en todos los jobs de módulo: en M04/M05 los pasos existen pero no se cumplen
@@ -344,7 +344,9 @@ class MismaCompeticionQueLaBateria(unittest.TestCase):
             self.assertIn(m, e)
         wf = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertIn("PYTHONHASHSEED: '0'", wf)
-        self.assertIn('for nombre in ("gerrychain", "networkx", "rustworkx", "scipy")', wf)
+        # T-704B: la comprobación de pines de las cadenas pasó a herramientas/p80_cadenas.sh (dentro de la imagen, como P80)
+        self.assertIn('for nombre in ("gerrychain", "networkx", "rustworkx", "scipy")', (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8"))
+        self.assertIn("p80_cadenas.sh", wf)
 
 
 if __name__ == "__main__":

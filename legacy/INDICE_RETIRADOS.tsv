@@ -1746,3 +1746,5 @@ ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/wo
 4b535c0adad0688ad61c7d21f6800ba8bd22b6687d305b02532ab1a418751568	12532	legacy/workflows/p80-verificacion-motor_v1.0.1_20261130.yml
 # T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
 ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml
+# T-704B: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol (el contador de T-585 estaba en 225). Recuperar: git show 4e9d8e563f9d0b441ae371c21a88f8309de4c633:<ruta>.
+89397c74cfcfecfb9976bb367ffa30f4a55564f4de81bc66dbe1f550395a0672	134850	legacy/workflows/p20-distritos_v1.0.2_20261129.yml
