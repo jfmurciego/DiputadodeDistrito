@@ -4,8 +4,8 @@
 PROYECTO: Diputado de Distrito
 Módulo 05 — Optimizar distritos
 VERSIÓN: 7.4.7
-NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto
-FECHA: 2026-12-03
+NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto · escalera D-268 con certificado · exentos equilibrados entre sí
+FECHA: 2026-12-04
 FUNCIÓN: optimizar población sin cruzar provincias ni romper las unidades municipales/urbanas construidas por M04.
 ENTRADAS: grafo M03 y solución M04 v7.3.1 con ddd_unit_id y ddd_closed_urban.
 SALIDAS: asignación optimizada y reporte.
@@ -16,7 +16,7 @@ media de su partición).
 ESTADO: candidato R016 — pendiente de ejecución territorial GitHub.
 CAMBIOS: continúa la búsqueda después de la primera solución con fuera_12=0; conserva como ámbito las provincias que eran problemáticas al inicio y registra primera factibilidad frente al óptimo final encontrado.
 MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque el objetivo canónico todavía ordena minimizar máximo desvío y error cuadrático.
-ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
+ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.6_20261204.py
 CAMBIO 7.4.7 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
 también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
 la partición; solo si la partición tiene más de un distrito). Fuera de tolerancia cuenta solo los distritos NO exentos (la
@@ -26,6 +26,10 @@ un distrito cerca de la media general y el otro muy bajo (Las Palmas, 35-G01: 0,
 de suelo, el objetivo local es el general y nada cambia. La exención municipal (Beniel) no cambia. El informe añade
 floor_exempt_partition_balance con el objetivo local y el desvío declarado de cada partición exenta.
 MOTIVO 7.4.7: decisión del propietario («los distritos exentos también se equilibran entre sí»).
+ANTERIOR 7.4.6: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
+CAMBIO 7.4.6 (T-687, D-268): relajaciones de la escalera de Deslinde solo con el certificado que M04 deja junto a su
+salida (ddd_core.escalera_d268) y solo en sus municipios: ② el distrito que contiene el municipio no tiene techo;
+④ el municipio admite dos distritos mixtos en la disciplina municipal. Sin certificado nada cambia.
 ANTERIOR 7.4.5: legacy/ddd_core/m05_opt_engine_v7.4.4_20261112.py
 CAMBIO 7.4.5 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions (la misma regla que M04, M06,
 el validador y motor2). Sin validation.population_cap_exempt_partitions el techo es el general y nada cambia; el
@@ -67,6 +71,7 @@ if str(ROOT) not in sys.path:
 from ddd_core.config import load_params_yaml, module_cfg, require, hard_limits
 from ddd_core.population_floor_exemptions import exempt_municipalities, units_touch_exempt
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap
+from ddd_core import escalera_d268
 
 
 def load_geo(path):
@@ -129,9 +134,10 @@ def municipality_discipline_field(cfg, s5, columns, id_field):
 class MunicipalDiscipline:
     """Cuenta municipios partidos con más de max_mixed distritos mixtos (R012) y evalúa movimientos de unidad."""
 
-    def __init__(self, unit_muns, unit_dist, max_mixed=1):
+    def __init__(self, unit_muns, unit_dist, max_mixed=1, max_mixed_by_mun=None):
         self.unit_muns = unit_muns
         self.max_mixed = int(max_mixed)
+        self.max_by_mun = dict(max_mixed_by_mun or {})  # 7.4.6: peldaño ④ certificado
         self.d_mun = collections.defaultdict(collections.Counter)
         for u, d in unit_dist.items():
             self.d_mun[d].update(unit_muns[u])
@@ -144,7 +150,8 @@ class MunicipalDiscipline:
         bad = 0
         for m in muns:
             ds = [d for d, n in mun_d[m].items() if n > 0]
-            if len(ds) > 1 and sum(1 for d in ds if sum(1 for x in d_mun[d].values() if x > 0) > 1) > self.max_mixed:
+            lim = self.max_by_mun.get(m, self.max_mixed)
+            if len(ds) > 1 and sum(1 for d in ds if sum(1 for x in d_mun[d].values() if x > 0) > 1) > lim:
                 bad += 1
         return bad
 
@@ -230,14 +237,25 @@ def main():
     unit_dist = {u: int(x[did].iloc[0]) for u, x in g.groupby("ddd_unit_id")}
     if any(x[did].nunique() != 1 for _, x in g.groupby("ddd_unit_id")):
         raise SystemExit("M05: una unidad territorial llega partida entre distritos")
+    try:
+        relaj = escalera_d268.cargar(cfg)
+    except escalera_d268.EscaleraError as exc:
+        raise SystemExit(f"M05: escalera D-268: {exc}") from exc
     mun_field = municipality_discipline_field(cfg, s5, g.columns, idf)
     discipline = None
     if mun_field is not None:
         mun_values = g[mun_field].astype(str) if mun_field != idf else g[idf].astype(str).str[:5]
         unit_muns = {u: collections.Counter(mun_values[x.index]) for u, x in g.groupby("ddd_unit_id")}
+        base_mixed = int(val.get("max_mixed_districts_per_split_municipality", 1) or 1)
         discipline = MunicipalDiscipline(
-            unit_muns, unit_dist, int(val.get("max_mixed_districts_per_split_municipality", 1) or 1)
+            unit_muns, unit_dist, base_mixed,
+            {m: relaj.max_mixtos(m, base_mixed) for m in set(mun_values) if relaj.max_mixtos(m, base_mixed) != base_mixed}
         )
+    ladder_units = set()
+    if relaj.techo:  # 7.4.6: peldaño ② certificado: la unidad del municipio deja su distrito sin techo
+        munf_cap = str(s5.get("municipality_field") or val.get("municipality_field") or "CUMUN")
+        cap_muns = g[munf_cap].astype(str) if munf_cap in g.columns else g[idf].astype(str).str[:5]
+        ladder_units = {u for u, x in g.groupby("ddd_unit_id") if relaj.distrito_sin_techo(cap_muns[x.index])}
     discipline_start = discipline.violations() if discipline else None
     discipline_rejected = 0
 
@@ -313,6 +331,8 @@ def main():
         return floor
 
     def district_ceiling(d):
+        if ladder_units and ladder_units & d_units.get(d, set()):
+            return math.inf
         return district_cap(cap, [d_prov.get(d, "")], cap_exempt)
 
     def bounds_ok(d, old, new):
@@ -610,6 +630,7 @@ def main():
             if first_feasible_iteration is not None
             else 0
         ),
+        **({"escalera_d268": relaj.resumen()} if not relaj.vacia else {}),
         "anneal_start_objective": list(anneal_start_obj),
         "anneal_start_energy": anneal_start_energy,
         "anneal_best_energy": anneal_best_energy,

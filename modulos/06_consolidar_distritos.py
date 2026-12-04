@@ -3,18 +3,21 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 06 — Consolidar y describir distritos
-VERSIÓN: 7.2.4
-NOMBRE DE VERSIÓN: Exportación GeoJSON con precisión geométrica conservada
-FECHA: 2026-11-12
+VERSIÓN: 7.2.5
+NOMBRE DE VERSIÓN: Exportación GeoJSON con precisión geométrica conservada · escalera D-268 con certificado
+FECHA: 2026-12-03
 QUÉ HACE: transforma la asignación M05 en productos territoriales finales de sección y distrito, catálogo distrital auditable y composición exacta por sección.
 POR QUÉ ES SEPARADO: M05 optimiza la partición; M06 no puede cambiarla. Su responsabilidad es materializar, medir, describir y validar la solución antes de incorporar datos electorales u otros atributos posteriores.
 ESTADO: candidato multi-territorio — CYL-05.
 CAMBIOS: evita la pérdida de vértices al exportar geometrías GeoJSON usando 17 cifras significativas; mantiene la consolidación y composición territorial de v7.2.1.
 MOTIVO: impedir que el redondeo de coordenadas genere anillos inválidos durante la serialización, sin alterar asignaciones, geometrías internas ni población.
-ANTERIOR: legacy/modulo06/06_consolidar_distritos_v7.2.3.py
+ANTERIOR: legacy/modulo06/06_consolidar_distritos_v7.2.4_20261203.py
 CAMBIO 7.2.3: suelo 0 para el distrito que contiene un municipio de validation.population_floor_exempt_municipalities.
 CAMBIO 7.2.4 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions: el distrito de una partición exenta
 con K=1 queda dentro de límites duros (population_cap_exempt=True); sin la clave nada cambia.
+CAMBIO 7.2.5 (T-687, D-268): peldaño ② de la escalera solo con el certificado que M04 deja junto a su salida
+(ddd_core.escalera_d268): el distrito que contiene el municipio certificado queda sin techo (population_cap_exempt=True).
+Sin certificado nada cambia; un certificado mal formado o ligado a otra salida M04 para M06.
 """
 from __future__ import annotations
 
@@ -36,6 +39,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from ddd_core.config import load_params_yaml, module_cfg, require, hard_limits
 from ddd_core.population_floor_exemptions import exempt_municipalities, municipalities_touch_exempt
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap
+from ddd_core import escalera_d268
 from ddd_core.territorial_validation import strict_population_series, validate_geodataframe
 
 
@@ -186,7 +190,15 @@ def main():
     except CapExemptionError as exc:
         raise SystemExit(f"[Módulo 6] ERROR: {exc}") from exc
     effective_cap = summary["hard_partition"].map(lambda p: district_cap(cap, [p], cap_exempt) if p else cap)
-    if cap_exempt:
+    try:
+        relaj = escalera_d268.cargar(cfg)
+    except escalera_d268.EscaleraError as exc:
+        raise SystemExit(f"[Módulo 6] ERROR: escalera D-268: {exc}") from exc
+    if relaj.techo and municipality_field in df.columns:  # 7.2.5: peldaño ② certificado
+        sin_techo = {int(d) for d, values in df.groupby(district_field)[municipality_field]
+                     if relaj.distrito_sin_techo(values)}
+        effective_cap = effective_cap.where(~summary["district_id"].astype(int).isin(sin_techo), math.inf)
+    if cap_exempt or not relaj.vacia:
         summary["population_cap_exempt"] = effective_cap != cap
     summary["within_hard_bounds"] = (summary["district_pop"] >= summary["population_floor"]) & (summary["district_pop"] <= effective_cap)
     summary["within_target_tolerance"] = summary["relative_deviation"].abs() <= tol_ratio + 1e-12
@@ -290,7 +302,7 @@ def main():
     diagnostic = {
         "schema": "ddd.m06-population-diagnostic/1.0",
         "module": "06",
-        "version": "7.2.4",
+        "version": "7.2.5",
         "structural_status": "PASS",
         "population_conformance": "PASS" if hard_count == 0 else "NON_CONFORMING",
         "hard_population_violations": hard_count,
@@ -305,6 +317,7 @@ def main():
         "violations": hard_rows,
         "product_written": True,
         "conformance_declared": hard_count == 0,
+        **({"escalera_d268": relaj.resumen()} if not relaj.vacia else {}),
     }
     diagnostic_path = Path(out_diagnostic)
     diagnostic_path.parent.mkdir(parents=True, exist_ok=True)
