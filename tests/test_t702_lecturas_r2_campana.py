@@ -1,8 +1,9 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-702, las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed.
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 FECHA: 2026-12-03
-ANTERIOR: ninguna (fichero nuevo; sin copia en legacy/ por ser test)
+ANTERIOR: legacy/tests/test_t702_lecturas_r2_campana_v1.0.0_20261203.py
+CAMBIOS 1.0.1: T-717: los `run` falsos aceptan `timeout` y el argv esperado lleva los timeouts de la CLI (envoltorio `aws_r2`); mismas reglas.
 MOTIVO: P00 47056274691 (lote de 15), nac26 cayó en «Cerrar P10 y empezar P20» (job 144082597401): `campana_estado.py empezar`
   leyó campanas/47056274691/pasos/nac12/P10/1.json y el CLI de aws devolvió PreconditionFailed en GetObject (descarga con
   If-Match sobre el ETag; nac12 reescribió el objeto entre la consulta y la descarga).
@@ -57,7 +58,7 @@ class R2Falso:
         with self.lock:
             self.obj[clave] = datos
 
-    def run(self, cmd, input=None, capture_output=True):
+    def run(self, cmd, input=None, capture_output=True, **_kw):
         self.llamadas.append(list(cmd))
         sub, rest = cmd[1], cmd[2:]
         if sub == "s3api" and rest[0] == "list-objects-v2":
@@ -140,7 +141,7 @@ class LecturaConPreconditionFailed(unittest.TestCase):
                     b"Could not connect to the endpoint URL"):
             llamadas = []
 
-            def run(cmd, input=None, capture_output=True, e=err):
+            def run(cmd, input=None, capture_output=True, e=err, **_kw):
                 llamadas.append(cmd)
                 return P(1, e)
             with self.assertRaises(ce.EstadoError) as cm:
@@ -153,10 +154,11 @@ class LecturaConPreconditionFailed(unittest.TestCase):
         r2 = R2Falso()
         _alm(r2).escribir(self.CLAVE, b"{}")
         self.assertEqual(r2.llamadas, [["aws", "s3", "cp", "-", f"s3://b/{self.CLAVE}", "--only-show-errors",
-                                        "--endpoint-url", "https://c.r2.cloudflarestorage.com"]])
+                                        "--endpoint-url", "https://c.r2.cloudflarestorage.com",
+                                        "--cli-connect-timeout", "20", "--cli-read-timeout", "60"]])  # T-717: con timeouts
         llamadas = []
 
-        def falla(cmd, input=None, capture_output=True):
+        def falla(cmd, input=None, capture_output=True, **_kw):
             llamadas.append(cmd)
             return P(1, PRECONDICION)
         with self.assertRaises(ce.EstadoError) as cm:

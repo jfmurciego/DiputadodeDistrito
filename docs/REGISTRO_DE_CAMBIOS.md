@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.882
+Versión: 1.0.883
 Fecha: 2026-12-04
-Alcance: T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)
+Alcance: T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t677-fusion-rutas-protegidas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:35d619375c368b718de0dfe0b5544a49f59c245e
+Cambios/motivo: entrada docs/registro/2026-12-03_t712-p12-sin-datos-oficiales.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ca6550d4c022d8118ef8151b40b2ab60081a6eb3
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:35d619375c368b718de0dfe0b5544a49f59c245e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
 - 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
 - 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
 - 1.0.880 · [2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)](registro/2026-12-03_t706b-sexto-grupo.md)

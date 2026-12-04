@@ -2,13 +2,14 @@
 """Localiza un artefacto acreditado en GitHub Actions o, si caducó, en su release draft.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.1
+VERSIÓN: 1.3.2
 NOMBRE DE VERSIÓN: Localización durable de artefactos acreditados (R2 primero)
-FECHA: 2026-12-02
+FECHA: 2026-12-03
 ESTADO: candidato
 QUÉ HACE: dado run, nombre y SHA-256 acreditados, devuelve el artefacto vivo de Actions o su
 copia en la release draft `almacen-m06-<territorio>-<run>` (asset `<nombre>-<id>.zip`), y
 opcionalmente lo descarga y lo extrae. Solo acepta bytes cuyo SHA-256 coincide.
+CAMBIOS: 1.3.2 (T-717): `r2_download` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; un aws colgado ya no agota el job). El resto, idéntico.
 CAMBIOS: 1.3.1 (T-695): `_locate` pide el artefacto con `?name=` (exacto) y no las 100 primeras del run: con más de 100 artefactos
 no lo veía y caía a R2/release como si hubiera caducado. Sin cambio de contrato (varios vivos = 44 como antes).
 CAMBIOS: 1.3.0 (T-573, PR-1): con SHA-256 acreditado y R2 configurado, si el artefacto de Actions no está vivo se prueba la clave
@@ -23,7 +24,7 @@ antes («R2 primero» vale dentro de esta herramienta; la puerta solo la invoca 
 caducado o ausente). Un objeto de R2 alterado nunca se acepta. 1.0.0: herramienta nueva.
 MOTIVO: los artefactos de Actions caducan a los 14–30 días y los M06 certificados dejaban de
 ser reutilizables aunque sus bytes estuvieran conservados en releases.
-ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.0_20261130.py
+ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.1_20261202.py
 """
 from __future__ import annotations
 
@@ -39,6 +40,13 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 from typing import Callable
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 SCHEMA = "ddd.durable-artifact-location/1.0"
 RELEASE_PREFIX = "almacen-m06-"
@@ -146,8 +154,8 @@ def r2_configurado() -> bool:
 
 def r2_download(clave: str, target: Path) -> None:
     ep = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    p = subprocess.run(["aws", "s3", "cp", f"s3://{os.environ['R2_BUCKET']}/{clave}", str(target),
-                        "--endpoint-url", ep, "--only-show-errors"], capture_output=True, text=True)
+    p = aws_r2.ejecutar(["s3", "cp", f"s3://{os.environ['R2_BUCKET']}/{clave}", str(target), "--only-show-errors"], ep,
+                        capture_output=True, text=True)  # T-717: timeouts y reintentos acotados
     if p.returncode != 0:
         if re.search(r"\(404\)|Not Found|NoSuchKey|does not exist", p.stderr or ""):
             raise R2NoExiste(f"NoSuchKey {clave}")
