@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.881
+Versión: 1.0.882
 Fecha: 2026-12-04
-Alcance: T-724b — Referencias vivas al Gestor y a la Legislatura
+Alcance: T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t724b-referencias-gestor.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4d380a313ba0d3ed4126944c74ad96da3c79e1a6
+Cambios/motivo: entrada docs/registro/2026-12-03_t677-fusion-rutas-protegidas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:35d619375c368b718de0dfe0b5544a49f59c245e
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4d380a313ba0d3ed4126944c74ad96da3c79e1a6
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
 - 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
 - 1.0.880 · [2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)](registro/2026-12-03_t706b-sexto-grupo.md)
 - 1.0.879 · [2026-12-03 — T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes](registro/2026-12-03_t723-tests-estado-vivo.md)
