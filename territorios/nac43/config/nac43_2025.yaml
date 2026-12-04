@@ -6,7 +6,7 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   source_population_year: 2025
   source_section_year: 2025
   schema_family: ddd-territory
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -194,9 +194,9 @@ validation:
     section_year: 2025
     population_total: 875530
     target_section_count: 568
-    package_sha256: 7fcdb192d629e71966b03e27a19a9b4361072313246a788b77f8e2bd1b9a8696
-    compatibility_report_sha256: 864f861e7d9bc83eabfcb1c73850feee28a3c6d725387acdab1a0ceedeee5a6a
-    compatibility_identity_sha256: dded3db14a602b1ad670fcc33b865df1590696f94cc7a3bd4a335678b423f985
+    package_sha256: 5f329a150837faedecb8c60e6442f0415a93390ac8d2ac77f48d479f5997c82a
+    compatibility_report_sha256: 51c9d3d8608bcddf2fc2715a0e16225351d7e2b1283750d43773fb8580eb5ed3
+    compatibility_identity_sha256: a72d2b3a0a28ade57a45f59afe60869441cb7ba23a3156114c7a08f42042721f
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -253,7 +253,7 @@ resolved_source_contract:
         territorial_filter: CPRO
       artifact:
         path: inputs/seccionado_2025.zip
-        sha256: 645fae4248c4bfa104a825d6dc3f5509605a9040d92f103239dff06f96f883bb
+        sha256: 6c2a93107c2ee7736273c5f27a2c617e5305226928e9ff51255436bd4e2dcd5c
         bytes: 1417398
   runtime:
     section_id_field: CUSEC_KEY
@@ -267,12 +267,12 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: 2162c52f16e24d22b22d727f96ae74c843f91c9e15645c9608ea35fbb7aa63b2
+  contract_sha256: f8cc8f37795b8bc62dcf648237d17e0b591030b0308f7da97a0a44218e717d57
 generation_state:
   source_prepared: true
-  generation_enabled: false
-  package_sha256: 7fcdb192d629e71966b03e27a19a9b4361072313246a788b77f8e2bd1b9a8696
-  compatibility_identity_sha256: dded3db14a602b1ad670fcc33b865df1590696f94cc7a3bd4a335678b423f985
+  generation_enabled: true
+  package_sha256: 5f329a150837faedecb8c60e6442f0415a93390ac8d2ac77f48d479f5997c82a
+  compatibility_identity_sha256: a72d2b3a0a28ade57a45f59afe60869441cb7ba23a3156114c7a08f42042721f
   source_inputs:
   - path: inputs/65034.csv.zip
     sha256: 7846c97bd04e7da24bfd528f2f5e6cca9970ee957760bed031ba735cda90ed07
@@ -304,7 +304,7 @@ generation_state:
         age_total_values:
         - Todas las edades
   - path: inputs/seccionado_2025.zip
-    sha256: 645fae4248c4bfa104a825d6dc3f5509605a9040d92f103239dff06f96f883bb
+    sha256: 6c2a93107c2ee7736273c5f27a2c617e5305226928e9ff51255436bd4e2dcd5c
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
@@ -322,3 +322,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
+  pre_m04_run_id: 47215912597
+  pre_m04_source_commit: 35f67174826670b706a727fb02109651741db4c1
+  pre_m04_artifact_sha256: fdc688473d0ebd85029ad60b55801e66d4f3b4287378d22e84db17bce920deca

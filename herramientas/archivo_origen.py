@@ -3,10 +3,11 @@
 """Archivo en origen: el propio run guarda en R2 su M06/M08 y en git la composición y los votos por partido (T-72).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.7
+VERSIÓN: 1.0.8
 NOMBRE DE VERSIÓN: Archivo en origen
-FECHA: 2026-12-02
+FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS: 1.0.8 (T-717): `r2_borrador` usa `aws_r2.ejecutar` (timeouts y reintentos acotados). El resto, idéntico.
 CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion/publicaciones_visor.json) y no existe
   datos/composicion/<territorio>.csv (o es de otro run), composicion lo promueve también a canónico con su entrada en
   ``territorios`` del MANIFEST (run_id, blob_sha, sha256_m06, secciones, sha256_csv); subcomando ``canonica`` para
@@ -27,7 +28,7 @@ CAMBIOS 1.0.6 (T-443, D-198): `r2` archiva con el árbol nuevo del archivista 1.
   `run` de R2) y localiza su entrada por el id del artefacto, no por la clave (fija por territorio): si un run mayor ya está en `ultimo/` y este
   no es el publicado, falla con ARCHIVO_R2_SUPERADO en vez de devolver la entrada de otro run.
 CAMBIOS 1.0.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/archivo_origen_v1.0.6_20261123.py
+ANTERIOR: legacy/herramientas/archivo_origen_v1.0.7_20261202.py
 QUÉ HACE: cinco subcomandos (r2, composicion, canonica, partidos, comprobar).
   r2          sube a R2 el paquete mínimo (``ddd-minimo-<run>-M06``/M08: GeoJSON distritales, CSV/JSON de M06-M08,
               VALIDACION, manifiestos y ``--extra``; herramientas/archivar_artefactos_r2.empaquetar_minimo) del
@@ -72,6 +73,13 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 COMPOSICION = Path("datos/composicion")
 RESULTADOS = Path("datos/resultados")
@@ -134,9 +142,8 @@ def r2_borrador(bucket: str, cuenta: str):
     ep = f"https://{cuenta}.r2.cloudflarestorage.com"
 
     def borrar(k: str) -> None:
-        ar.con_reintentos(lambda: ar.subprocess.run(
-            ["aws", "s3", "rm", f"s3://{bucket}/{k}", "--endpoint-url", ep, "--only-show-errors"], check=True),
-            f"R2 borrado {k}")
+        ar.con_reintentos(lambda: aws_r2.ejecutar(
+            ["s3", "rm", f"s3://{bucket}/{k}", "--only-show-errors"], ep, check=True), f"R2 borrado {k}")  # T-717
     return borrar
 
 

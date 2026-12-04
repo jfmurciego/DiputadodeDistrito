@@ -1,0 +1,4 @@
+implementacion_valida_main 34
+implementacion_valida_rama 34
+perdidas []
+contrato_coincide (mismo en main y rama salvo nac35) 37

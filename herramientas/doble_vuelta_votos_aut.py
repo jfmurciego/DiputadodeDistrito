@@ -3,10 +3,11 @@
 """Votos por distrito de una autonómica vigente para la doble vuelta (P75), desde los adaptadores de T-426.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS 1.2.0 (T-699b, D-266): `manifest_comunidad` con esquema cerrado de `fuera_de_distritos` (CERA/ausentes, `otros_votos`, y `votos_a_candidaturas` solo como referencia que debe cuadrar; cualquier otra clave es un error) y un único cálculo de `ok`: D-17 (0,5 %) sobre lo geolocalizable frente al total oficial SIN CERA, y el CERA, oficial o derivado, con las cuatro condiciones de D-274 (no negativo, ≤ 2 % del total oficial, participación menor que la de las mesas, exclusión documentada con sha256); sin esa evidencia, o sin total oficial independiente con fuente y sha256 verificados contra el fichero, la comunidad queda apartada con su motivo. `otros_votos` cuenta para D-17 (solo el CERA queda exento) hasta decisión del propietario.
 CAMBIOS 1.1.0 (T-645): `ok` sigue cuadre_autonomico (defecto y pérdida ≤ TOPE_D17); `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.0.0_20261202.py
+ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.1.0_20261203.py
 MOTIVO: T-426/T-427 (D-183). aut03 (Asturias) solo publica por municipio; aut14 (Murcia), por sección.
 QUÉ HACE: lleva `secciones.csv` (section_id, party, votes; Murcia, nivel sección) o `municipios.csv` (municipio, partido, votos;
   Asturias, nivel municipio) al formato de T-427: `<aut>_partidos.csv` (distrito, partido, votos; distrito = el de la composición
@@ -100,29 +101,138 @@ def construir(aut: str, eleccion: str, run: str, entrada: Path, nivel: str, sali
     return man
 
 
-def manifest_comunidad(carpeta: Path) -> dict:
-    """MANIFEST de comunidad (schema ddd.reagregacion-autonomicas/1.0) derivado de `<carpeta>/<AAAAMM>/MANIFEST.json`.
-    votos_perdidos = entrada − salida; el voto fuera de distritos (ausentes, otros) del total oficial va en `fuera_de_distritos`
-    y en defecto_frente_total = fuera / (entrada + fuera)."""
+TOPE_CERA = 0.02  # D-274: el CERA (oficial o derivado) acepta hasta el 2 % del total oficial
+CLAVES_CERA = ("votos_ausentes_no_repartidos", "cera_votos_a_candidaturas_excluidos")  # dict por partido o entero
+CLAVE_SIN_DESGLOSAR = "otros_votos"  # candidaturas menores que la fuente no desglosa (declarado, no geolocalizable)
+CLAVE_REFERENCIA = "votos_a_candidaturas"  # total de candidaturas de la fuente: no es voto «fuera», debe cuadrar con entrada + otros_votos
+CLAVES_FUERA = CLAVES_CERA + (CLAVE_SIN_DESGLOSAR, CLAVE_REFERENCIA)
+
+
+def _n(v) -> int:
+    return sum(v.values()) if isinstance(v, dict) else int(v)
+
+
+def clases_fuera(c: dict) -> dict:
+    """Esquema cerrado de `cuadre.fuera_de_distritos`: {cera, sin_desglosar}. Una clave desconocida, un CERA declarado dos veces o una
+    referencia que no cuadra con entrada + otros_votos es un error (nada «fuera» por defecto)."""
+    f = c.get("fuera_de_distritos") or {}
+    raras = sorted(set(f) - set(CLAVES_FUERA))
+    if raras:
+        raise ValueError(f"fuera_de_distritos con clases no declaradas: {raras}")
+    presentes = [k for k in CLAVES_CERA if k in f]
+    if len(presentes) > 1:
+        raise ValueError(f"CERA declarado dos veces: {presentes}")
+    cera = _n(f[presentes[0]]) if presentes else 0
+    otros = _n(f.get(CLAVE_SIN_DESGLOSAR, 0))
+    if cera < 0 or otros < 0:
+        raise ValueError("votos fuera de distritos negativos")
+    if CLAVE_REFERENCIA in f and f[CLAVE_REFERENCIA] != c["votos_entrada"] + otros:
+        raise ValueError(f"votos_a_candidaturas {f[CLAVE_REFERENCIA]} ≠ entrada + otros_votos {c['votos_entrada'] + otros}")
+    return {"cera": cera, "sin_desglosar": otros}
+
+
+CITA_EXCLUSION = "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes"  # FICHEROS.doc de Interior
+FICHEROS_DOC = "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
+
+
+def _fichero_con_sha(raiz: Path, ruta: str, sha: str) -> bytes | None:
+    """Contenido del fichero si existe bajo `raiz` y su sha256 es el declarado; si no, None (nada se acepta sin verificar el fichero)."""
+    p = raiz / ruta
+    if not isinstance(sha, str) or len(sha) != 64 or not p.is_file():
+        return None
+    b = p.read_bytes()
+    return b if hashlib.sha256(b).hexdigest() == sha else None
+
+
+def total_oficial_verificado(m: dict, raiz: Path) -> int | None:
+    """Total oficial de la elección solo si hay fuente verificable: `cuadre.total_oficial` con `cuadre.total_oficial_fuente` {fichero, sha256} o,
+    en los MANIFEST de Interior, el recorte del fichero 08 de `fuentes.fuente.recortes` con su sha256. Sin ello, None (D-17 no se finge)."""
+    c = m["cuadre"]
+    total = c.get("total_oficial")
+    if not total:
+        return None
+    src = c.get("total_oficial_fuente") or {}
+    if src:
+        return total if _fichero_con_sha(raiz, str(src.get("fichero", "")), src.get("sha256")) is not None else None
+    rec = ((m.get("fuentes") or {}).get("fuente") or {}).get("recortes") or {}
+    for nombre, sha in rec.items():
+        if nombre.startswith("08"):
+            return total if _fichero_con_sha(raiz, f"fuentes/infoelectoral_asambleas_2023/{nombre}", sha) is not None else None
+    return None
+
+
+def exclusion_verificada(m: dict, raiz: Path) -> bool:
+    """Condición 4 de D-274: el fichero oficial que documenta la exclusión del CERA existe y su sha256 coincide. Se comprueba el fichero, no un booleano
+    del MANIFEST: `cera_oficial.exclusion` {fichero, sha256, cita?} o, en el CERA derivado, FICHEROS.doc de Interior frente a `fuentes.fuente.formatos_sha256`."""
+    c = m["cuadre"]
+    if "cera_derivado" in c:
+        ruta, sha, cita = FICHEROS_DOC, ((m.get("fuentes") or {}).get("fuente") or {}).get("formatos_sha256"), CITA_EXCLUSION
+    else:
+        ex = (c.get("cera_oficial") or {}).get("exclusion") or {}
+        ruta, sha, cita = str(ex.get("fichero", "")), ex.get("sha256"), ex.get("cita")
+    b = _fichero_con_sha(raiz, ruta, sha) if ruta else None
+    if b is None:
+        return False
+    return not cita or any(cita.encode(enc) in b for enc in ("utf-8", "cp1252"))
+
+
+def condiciones_cera(m: dict, cera: int, total_oficial: int | None, raiz: Path) -> dict:
+    """Las cuatro condiciones de D-274: no negativo, ≤ 2 % del total oficial, participación del CERA menor que la de las mesas (cifras de la
+    evidencia `cera_derivado`/`cera_oficial` del MANIFEST de la elección) y exclusión documentada con el fichero y su sha256 verificados."""
+    c = m["cuadre"]
+    ev = c.get("cera_derivado") or c.get("cera_oficial") or {}
+    part, part_mesas = ev.get("participacion"), ev.get("participacion_mesas")
+    return {"no_negativo": cera >= 0 and all(ev.get(k, 0) >= 0 for k in ("blancos", "nulos")) and ev.get("censo", 0) > 0,
+            "hasta_2_por_ciento": bool(total_oficial) and cera / total_oficial <= TOPE_CERA,
+            "participacion_menor_que_mesas": part is not None and part_mesas is not None and part < part_mesas,
+            "exclusion_documentada": exclusion_verificada(m, raiz)}
+
+
+def evaluar_eleccion(m: dict, raiz: Path = ROOT) -> dict:
+    """Único cálculo de `ok` de una elección (D-266): D-17 sobre lo geolocalizable (otros_votos incluido; solo el CERA queda fuera) frente al total
+    oficial sin CERA, con total oficial de fuente verificada (sin él, ok=False); y el CERA con las cuatro condiciones de D-274."""
+    c = m["cuadre"]
+    fuera = clases_fuera(c)
+    cera, otros, entrada = fuera["cera"], fuera["sin_desglosar"], c["votos_entrada"]
+    perd = entrada - c["votos_salida"]
+    total = total_oficial_verificado(m, raiz)
+    sin_cera = total - cera if total else None
+    defecto = round((sin_cera - entrada) / sin_cera, 6) if sin_cera else None
+    perdida = round(perd / entrada, 6) if entrada else 0.0
+    cond = condiciones_cera(m, cera, total, raiz) if cera else {}
+    motivos = []
+    if not c["ok"]:
+        motivos.append("el cuadre de la elección no es exacto")
+    if total is None:
+        motivos.append("sin total oficial independiente con fuente y sha256 verificables: D-17 no se puede medir")
+    elif abs(defecto) > TOPE_D17:
+        motivos.append(f"defecto {defecto} sobre lo geolocalizable supera D-17 ({TOPE_D17})")
+    if perdida > TOPE_D17:
+        motivos.append(f"pérdida {perdida} supera D-17 ({TOPE_D17})")
+    sin_geo = round(otros / (entrada + otros), 6) if otros else 0.0  # voto declarado y no geolocalizable (cifra de la propia fuente)
+    if sin_geo > TOPE_D17:
+        motivos.append(f"{otros} votos declarados sin desglosar y no geolocalizables ({sin_geo}) superan D-17 ({TOPE_D17})")
+    if cera and not all(cond.values()):
+        motivos.append("CERA no aceptado por D-274, falla: " + ", ".join(k for k, v in cond.items() if not v))
+    e = {"aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
+         "cera": {"votos": cera, "sobre_total_oficial": round(cera / total, 6) if total else None,
+                  "origen": "derivado" if "cera_derivado" in c else "oficial", "condiciones": cond, "aceptado": bool(cera) and all(cond.values())},
+         "defecto_frente_total": defecto, "no_geolocalizado_frente_fuente": sin_geo, "fuera_de_distritos": fuera, "nivel": m["nivel"], "ok": not motivos,
+         "perdida_frente_fuente": perdida, "perdidos_por_causa": {}, "total_oficial": total, "votos_perdidos": perd}
+    if motivos:
+        e["motivo"] = "; ".join(motivos)
+    return e
+
+
+def manifest_comunidad(carpeta: Path, raiz: Path = ROOT) -> dict:
+    """MANIFEST de comunidad (schema ddd.reagregacion-autonomicas/1.0) derivado de `<carpeta>/<AAAAMM>/MANIFEST.json` con `evaluar_eleccion`."""
     elecciones, no_cuadran = {}, []
     for f in sorted(carpeta.glob("[0-9]*/MANIFEST.json")):
         m = json.loads(f.read_text(encoding="utf-8"))
-        c = m["cuadre"]
-        fuera = c.get("fuera_de_distritos") or {}
-        n_fuera = sum(v if isinstance(v, (int, float)) else sum(v.values()) for v in fuera.values())
-        perd = c["votos_entrada"] - c["votos_salida"]
-        total = c["votos_entrada"] + n_fuera
-        elecciones[m["eleccion"]] = {
-            "aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
-            "defecto_frente_total": round(n_fuera / total, 6) if total else 0.0, "fuera_de_distritos": n_fuera,
-            "nivel": m["nivel"], "ok": False, "perdida_frente_fuente": round(perd / c["votos_entrada"], 6) if c["votos_entrada"] else 0.0,
-            "perdidos_por_causa": {}, "votos_perdidos": perd}
-        defecto = elecciones[m["eleccion"]]["defecto_frente_total"]
-        perdida = elecciones[m["eleccion"]]["perdida_frente_fuente"]
-        ok = bool(c["ok"]) and defecto <= TOPE_D17 and perdida <= TOPE_D17  # misma regla que cuadre_autonomico
-        elecciones[m["eleccion"]]["ok"] = ok
-        if not ok:
-            elecciones[m["eleccion"]]["motivo"] = "votos oficiales que la fuente no da por sección ni municipio (fuera de distritos)"
+        if m.get("schema") != "ddd.doble-vuelta-votos-aut/1.0":
+            raise ValueError(f"{f}: MANIFEST con otro esquema ({m.get('schema')}); este MANIFEST de comunidad solo deriva de la doble vuelta")
+        e = elecciones[m["eleccion"]] = evaluar_eleccion(m, raiz)
+        if not e["ok"]:
             no_cuadran.append(m["eleccion"])
     return {"comunidad": carpeta.name, "elecciones": elecciones, "huecos": [], "no_cuadran": no_cuadran,
             "schema": "ddd.reagregacion-autonomicas/1.0"}

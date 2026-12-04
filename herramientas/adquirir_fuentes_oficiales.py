@@ -5,10 +5,11 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
 VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: Ninguna página del INE entra sin huella (T-689b)
-FECHA: 2026-12-03
+FECHA: 2026-12-04
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
-CAMBIOS 1.6.0 (T-689b): en la adquisición real (sin fetcher inyectado), tras juntar todas las páginas OGC de una provincia, el conjunto se compara con `sha256_normalizado` de esa provincia en el índice del espejo (`espejo_ine_ogc.huella_conjunto`). Distinta = `OGC_CONJUNTO_HUELLA_DISTINTA`; provincia sin pieza o sin `sha256_normalizado` en el índice = `OGC_PROVINCIA_SIN_ESPEJO` (antes iba al INE sin huella). `fetch_con_espejo` ya no compara la respuesta viva cruda de una pieza con `sha256_normalizado` (cada página suelta no es la provincia): lo hace el conjunto. Las URL con huella cruda o `contenido_sha256` (padrón) siguen verificadas por pieza. Una edición sin espejo (solo hay la 2025) da rojo en la ruta viva. Tabla de rutas en el registro. Sin otro cambio.
+CAMBIOS 1.6.0 (T-689b): en la adquisición real (sin fetcher inyectado), tras juntar todas las páginas OGC de una provincia, el conjunto se compara con `sha256_normalizado` de esa provincia en el índice del espejo (cualquiera de sus ediciones; `huella_conjunto`, con la canonización de `espejo_ine_ogc`). Distinta = `OGC_CONJUNTO_HUELLA_DISTINTA`; provincia sin pieza o sin `sha256_normalizado` = `OGC_PROVINCIA_SIN_ESPEJO` (antes iba al INE sin huella). `fetch_con_espejo` ya no compara la respuesta viva cruda de una pieza con `sha256_normalizado` (una página suelta no es la provincia): lo hace el conjunto. Las URL con huella cruda o `contenido_sha256` (padrón) siguen verificadas por pieza. Una edición sin espejo da rojo en la ruta viva. Sin otro cambio.
+CAMBIOS 1.5.2 (T-683c): el índice del espejo puede declarar más de una edición de seccionado (`ediciones_adicionales`, un release por edición): `cargar_indice_espejo` junta las piezas de todas y cada una lleva su `release_tag`; `fetch_con_espejo` baja del release de la propia pieza. Sin cambio para la edición 2025 ni para una URL fuera del índice.
 CAMBIOS 1.5.1 (T-689): el next solo se sigue si es https y del mismo host que la fuente; tope de 900 s para toda la paginación de una provincia (además de los 300 s por petición); las URL de las páginas 2..n van a `official_urls`. `_collect_live_sections` sigue `links rel=next` hasta la última página y une las features; falla cerrada con `OGC_RESPUESTA_INCOMPLETA` si `numberMatched` ≠ features recibidas, o si el enlace siguiente se repite o pasa de 200 páginas (queda una sin leer). Sin `numberMatched` no falla: aviso en el log y en `ogc_avisos` de los checks. Evidencia cruda: la primera página como siempre (`<CPRO>.geojson`), las siguientes como `<CPRO>_pN.geojson`. Reintentos intactos (`live_fetch`, `_es_transitorio`, PRESUPUESTO_PIEZA_S = 300). Sin otro cambio.
 CAMBIOS 1.5.0 (T-683 (ii)): la adquisición en vivo usa `fetch_con_espejo`: las respuestas OGC de `secciones_censales` (una URL por provincia) y el padrón 65034 (gzip; el INE de respaldo se verifica contra `contenido_sha256`) tienen un espejo en
   un release del repositorio, con su sha256 en `orchestracion/espejo_ine_ogc_secciones.json`. Orden: espejo (huella verificada; distinta = para con ESPEJO_HUELLA_DISTINTA),
@@ -20,7 +21,7 @@ CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incl
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.1_20261203.py
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.2_20261204.py
 """
 from __future__ import annotations
 
@@ -117,10 +118,14 @@ def cargar_indice_espejo(ruta: Path | None = None) -> dict:
     if not ruta.is_file():
         return {"repositorio": "", "release_tag": "", "piezas": {}}
     doc = json.loads(ruta.read_text(encoding="utf-8"))
+    piezas = {pieza["url"]: pieza for pieza in doc.get("piezas", [])}
+    for extra in doc.get("ediciones_adicionales", []):  # T-683c: un release por edición
+        for pieza in extra.get("piezas", []):
+            piezas[pieza["url"]] = {**pieza, "release_tag": extra["release_tag"]}
     return {
         "repositorio": doc.get("repositorio", ""),
         "release_tag": doc.get("release_tag", ""),
-        "piezas": {pieza["url"]: pieza for pieza in doc.get("piezas", [])},
+        "piezas": piezas,
     }
 
 
@@ -150,7 +155,8 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
     comprimido = (ficha or {}).get("compresion") == "gzip"  # el padrón va en gzip -n: los bytes tal como los sirve el INE salen de ahí
     contenido = (ficha or {}).get("contenido_sha256") or ""
     if ficha and esperado:
-        base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{indice['release_tag']}"
+        etiqueta = ficha.get("release_tag") or indice["release_tag"]
+        base = base_assets or f"https://github.com/{indice['repositorio']}/releases/download/{etiqueta}"
         try:
             datos = (descargar or _descargar_asset)(f"{base}/{ficha['asset']}")
         except Exception as exc:  # noqa: BLE001 - sin red al espejo: se intenta el INE
@@ -164,7 +170,7 @@ def fetch_con_espejo(url: str, *, indice: dict | None = None, base_assets: str =
                 datos = gzip.decompress(datos)
                 if contenido and sha256_bytes(datos) != contenido:
                     raise RuntimeError(f"ESPEJO_HUELLA_DISTINTA {ficha['asset']}: contenido {sha256_bytes(datos)} != índice {contenido}")
-            print(f"desde espejo: {indice['release_tag']}/{ficha['asset']}")
+            print(f"desde espejo: {etiqueta}/{ficha['asset']}")
             return datos
         print(f"::warning::espejo del INE sin la pieza {ficha['asset']}; se usa el INE")
     datos = live_fetch(url)
@@ -806,6 +812,30 @@ def _read_sections_from_snapshot(payload: bytes, filter_field: str, section_id_f
         return features, crs
 
 
+def huella_conjunto(paginas: list[bytes]) -> str:
+    """T-689b: huella normalizada del conjunto de páginas de una provincia, comparable con `sha256_normalizado` del índice (el espejo es la
+    provincia completa en una sola respuesta). Una página: igual que `huella_normalizada`. Varias: la primera con las features de todas,
+    sin enlaces `rel=next` y con `numberReturned` = total. Usa la canonización de `espejo_ine_ogc` sin modificarla."""
+    import decimal
+    from herramientas.espejo_ine_ogc import _canonico, huella_normalizada
+    if not paginas:
+        raise ValueError("sin páginas")
+    if len(paginas) == 1:
+        return huella_normalizada(paginas[0])
+    docs = [json.loads(p.decode("utf-8-sig"), parse_float=decimal.Decimal) for p in paginas]
+    if not all(isinstance(d, dict) for d in docs):
+        raise ValueError("no es un objeto JSON")
+    base = docs[0]
+    features = [f for d in docs for f in (d.get("features") or [])]
+    base["features"] = features
+    if "numberReturned" in base:
+        base["numberReturned"] = len(features)
+    if isinstance(base.get("links"), list):
+        base["links"] = [l for l in base["links"] if not (isinstance(l, dict) and l.get("rel") == "next")]
+    base.pop("timeStamp", None)
+    return hashlib.sha256(_canonico(base).encode("utf-8")).hexdigest()
+
+
 def verificar_conjunto_con_espejo(url: str, paginas: list[tuple[str, bytes]], code: str = "", *, indice: dict | None = None) -> None:
     """T-689b: las páginas de una provincia, juntas, deben tener la huella normalizada de esa provincia en el espejo. Si no, ValueError con el motivo."""
     indice = indice if indice is not None else cargar_indice_espejo()
@@ -813,7 +843,6 @@ def verificar_conjunto_con_espejo(url: str, paginas: list[tuple[str, bytes]], co
     esperado = (ficha or {}).get("sha256_normalizado") or ""
     if not esperado:
         raise ValueError(f"OGC_PROVINCIA_SIN_ESPEJO: CPRO={code}: la provincia no tiene huella normalizada en el espejo; ninguna página del INE entra sin huella ({url})")
-    from herramientas.espejo_ine_ogc import huella_conjunto
     real = huella_conjunto([p for _, p in paginas])
     if real != esperado:
         raise ValueError(f"OGC_CONJUNTO_HUELLA_DISTINTA: CPRO={code}: las {len(paginas)} página(s) del INE juntas dan {real} y el espejo {esperado} ({ficha['asset']})")

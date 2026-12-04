@@ -215,6 +215,23 @@ class HerramientasManuales(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "SECCIONADO_SIN_HUELLA"):
             rea.verificar_seccionado_ine(2023, z, {})
 
+    def test_edicion_adicional_del_indice_tambien_cuenta(self):
+        """T-683c: el índice con varias ediciones (`ediciones_adicionales`, un release por edición) verifica la 2023 como la 2025."""
+        datos = json.dumps({"type": "FeatureCollection", "timeStamp": "T", "features": [_f(1)]}).encode()
+        doc = esp.generar_indice(2025)
+        extra = esp.generar_indice(2023)
+        for pieza in extra["piezas"]:
+            if pieza["cpro"] == "06":
+                pieza["sha256"] = hashlib.sha256(datos).hexdigest()
+                pieza["sha256_normalizado"] = _canonico_independiente(datos)
+                url = pieza["url"]
+        doc["ediciones_adicionales"] = [{"release_tag": "fuente-ine-ogc-secciones-2023", "piezas": extra["piezas"]}]
+        (self.root / "i.json").write_text(json.dumps(doc), encoding="utf-8")
+        aq.INDICE_ESPEJO = self.root / "i.json"
+        aq.verificar_conjunto_con_espejo(url, [(url, datos)], "06")
+        with self.assertRaisesRegex(ValueError, "OGC_CONJUNTO_HUELLA_DISTINTA"):
+            aq.verificar_conjunto_con_espejo(url, [(url, datos.replace(b"2600100001", b"2600100777"))], "06")
+
 
 if __name__ == "__main__":
     unittest.main()
