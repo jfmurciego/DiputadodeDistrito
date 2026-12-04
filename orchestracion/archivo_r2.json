@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-04T01:44:14Z",
+  "actualizado_en": "2026-12-04T06:43:22Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -11006,13 +11006,13 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/alava/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/alava/ultimo/audit.zip": {
-      "archivado_en": "2026-11-23T16:23:53Z",
-      "artefacto": "ddd-audit-43750441261",
-      "artifact_id": 14176918148,
-      "caducidad_original": "2026-11-29T19:42:51Z",
-      "run_id": "43750441261",
-      "sha256": "27dc7fefad28f1aad9912fab117b6058b5594a16cc5c85874d2964ae96cbeea5",
-      "tamano_bytes": 2710,
+      "archivado_en": "2026-12-04T06:04:07Z",
+      "artefacto": "ddd-audit-46998529785-campaign-46998529785-1--01--nac15",
+      "artifact_id": 15671818135,
+      "caducidad_original": "2026-12-17T00:43:41Z",
+      "run_id": "46998529785",
+      "sha256": "ca2440aefa69449fba0498bb6ec46316147d3f8a3f8578b4048267581ed03685",
+      "tamano_bytes": 6213,
       "territorio": "nac01",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/alava/ultimo/audit.zip"
     },
@@ -11606,13 +11606,13 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/barcelona/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/barcelona/ultimo/audit.zip": {
-      "archivado_en": "2026-11-23T16:27:11Z",
-      "artefacto": "ddd-audit-43757988864",
-      "artifact_id": 14180977436,
-      "caducidad_original": "2026-11-29T21:14:17Z",
-      "run_id": "43757988864",
-      "sha256": "f530c90df1a29a4377d0f47b41be1d33a1cc1339acb49194fcf18201a52a1fac",
-      "tamano_bytes": 8700,
+      "archivado_en": "2026-12-04T06:03:10Z",
+      "artefacto": "ddd-audit-46941228328-campaign-46941228328-1--01--nac08",
+      "artifact_id": 15646285270,
+      "caducidad_original": "2026-12-16T19:37:24Z",
+      "run_id": "46941228328",
+      "sha256": "d1268eb80d7509dd98f158e37ddd00d2389da73e6f4af6c95ca76c69f73f340c",
+      "tamano_bytes": 8871,
       "territorio": "nac08",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/barcelona/ultimo/audit.zip"
     },
@@ -11981,13 +11981,13 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/castellon/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/castellon/ultimo/audit.zip": {
-      "archivado_en": "2026-11-23T16:28:14Z",
-      "artefacto": "ddd-audit-43761791985",
-      "artifact_id": 14182710046,
-      "caducidad_original": "2026-11-29T21:46:48Z",
-      "run_id": "43761791985",
-      "sha256": "44f0dd1cd8f8299dbf4c45c313522f593f902ecc6dc9b088a1366c013eae59a3",
-      "tamano_bytes": 3482,
+      "archivado_en": "2026-12-04T06:04:56Z",
+      "artefacto": "ddd-audit-47056274691-campaign-47056274691-1--01--nac17",
+      "artifact_id": 15699328609,
+      "caducidad_original": "2026-12-17T08:26:40Z",
+      "run_id": "47056274691",
+      "sha256": "324f6c97b91213be9f740f6de9ffe7ce2439d84d5322543c52e01c205deb967c",
+      "tamano_bytes": 13711,
       "territorio": "nac12",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/castellon/ultimo/audit.zip"
     },
@@ -13042,16 +13042,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/las-palmas/ultimo/audit.zip"
     },
     "interno/estados/nacionales/las-palmas/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:35:47Z",
-      "artefacto": "ddd-minimo-43782596037-M06",
-      "artefacto_origen": "ddd-state-43782596037-M06",
-      "artifact_id": 14190926062,
-      "caducidad_original": "2026-11-30T01:33:45Z",
-      "run_id": "43782596037",
-      "sha256": "171e59c444ac1aae8a71f349a99338aeb57d6f733d57aa008b2b691c87758a81",
-      "sha256_estado_original": "5f08b5cf16df7b97ec3a67f07b7c1d8c8b1917157bc77516318d3dafb94dae13",
-      "tamano_bytes": 1511757,
-      "tamano_estado_original": 103467562,
+      "archivado_en": "2026-12-04T06:43:18Z",
+      "artefacto": "ddd-minimo-47272988089-M06-campaign-47272988089-1--01--nac35",
+      "artefacto_origen": "ddd-state-47272988089-M06-campaign-47272988089-1--01--nac35",
+      "artifact_id": 15815334332,
+      "caducidad_original": "2026-12-18T06:40:07Z",
+      "run_id": "47272988089",
+      "sha256": "5fd84e65dbd1adf36ae5f8429d92dabf90bc2ec961bdafd18589ea7531895b14",
+      "sha256_estado_original": "f35b505ecde2a8d76d6ce88a30467ffea138278edd70cdd6df6be2ed09f7f8ca",
+      "tamano_bytes": 1473567,
+      "tamano_estado_original": 117731766,
       "territorio": "nac35",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/las-palmas/ultimo/minimo-m06.zip"
     },
@@ -14467,16 +14467,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/toledo/ultimo/audit.zip"
     },
     "interno/estados/nacionales/toledo/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:39:38Z",
-      "artefacto": "ddd-minimo-43791386692-M06",
-      "artefacto_origen": "ddd-state-43791386692-M06",
-      "artifact_id": 14193644120,
-      "caducidad_original": "2026-11-30T02:58:20Z",
-      "run_id": "43791386692",
-      "sha256": "5fd57b08cfa7d35327c4d93b992dfbcfa67f78555a0b00d1b23bb646c53f540e",
-      "sha256_estado_original": "4733b7632e77af0a03f010814553da921ab5ba45419c60fc734e070459fa8f43",
-      "tamano_bytes": 273038,
-      "tamano_estado_original": 82803397,
+      "archivado_en": "2026-12-04T04:49:10Z",
+      "artefacto": "ddd-minimo-47259703909-M06-campaign-47259703909-1--01--nac45",
+      "artefacto_origen": "ddd-state-47259703909-M06-campaign-47259703909-1--01--nac45",
+      "artifact_id": 15809912957,
+      "caducidad_original": "2026-12-18T04:45:38Z",
+      "run_id": "47259703909",
+      "sha256": "e35d81a9767b387cb2ae6af6f1ec6e4002ab1e88ce2ea3ecd95f107971c1ebcb",
+      "sha256_estado_original": "a8dc774c178b587fc5b22affa030cb7735c8aca855dda188581960e08bd79ec1",
+      "tamano_bytes": 273533,
+      "tamano_estado_original": 97169014,
       "territorio": "nac45",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/toledo/ultimo/minimo-m06.zip"
     },

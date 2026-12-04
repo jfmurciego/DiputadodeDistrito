@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.883
+Versión: 1.0.890
 Fecha: 2026-12-04
-Alcance: T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales
+Alcance: T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t712-p12-sin-datos-oficiales.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ca6550d4c022d8118ef8151b40b2ab60081a6eb3
+Cambios/motivo: entrada docs/registro/2026-12-04_t726-identidad-particion-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8ebbd649f88c0583a655f6687cea1620694bf379
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,13 @@ Anterior: git:ca6550d4c022d8118ef8151b40b2ab60081a6eb3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
+- 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
+- 1.0.888 · [2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite](registro/2026-12-03_t713-ci-concurrencia.md)
+- 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
+- 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
+- 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
+- 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
 - 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
 - 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
 - 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)

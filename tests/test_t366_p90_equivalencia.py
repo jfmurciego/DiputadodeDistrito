@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t430d, _t583, _t596, _t706b  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
+from tests import _t430d, _t583, _t596, _t706b, _t713  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +73,10 @@ def diferencias(viejo, job_viejo, nuevo, job_nuevo, *, cambios=False, conc_cambi
     if efectivos(viejo, job_viejo) != efectivos(nuevo, job_nuevo):
         d.append(f"permisos {efectivos(viejo, job_viejo)} != {efectivos(nuevo, job_nuevo)}")
     for clave in ("runs-on", "timeout-minutes", "continue-on-error", "strategy", "env", "outputs", "name"):
-        if a.get(clave) != b.get(clave):
+        nb = b.get(clave)
+        if clave == "strategy" and isinstance(nb, dict):  # T-713: único añadido permitido, el tope de runners de la suite
+            nb = {k: v for k, v in nb.items() if k != "max-parallel"}
+        if a.get(clave) != nb:
             d.append(f"{clave} difiere")
     if "steps" in a:
         # T-505: el paso añadido al guardián de las PR (comprobación `coautores`) es el único cambio permitido
@@ -172,7 +175,7 @@ class Equivalencia(Fixtures):
     def test_job_a_job_sin_diferencias(self):
         for (w, j), nuevo in MAPA.items():
             with self.subTest(antes=f"{w}:{j}", ahora=nuevo):
-                self.assertEqual([], diferencias(self.viejos[w], j, _t706b.deshacer(_t430d.deshacer(self.p90)), nuevo, cambios=(w, j) == ("pruebas", "cambios"),  # T-430 3b: se deshace solo eso
+                self.assertEqual([], diferencias(self.viejos[w], j, _t713.deshacer(_t706b.deshacer(_t430d.deshacer(self.p90))), nuevo, cambios=(w, j) == ("pruebas", "cambios"),  # T-430 3b: se deshace solo eso
                                                  conc_cambia=(w, j) in CONC_CAMBIA, if_propio=(w, j) in IF_PROPIO))
 
     def test_ningun_job_gana_permisos_y_workflow_solo_lectura(self):
@@ -189,7 +192,7 @@ class Equivalencia(Fixtures):
             for trozo in re.findall(r"'ddd-main-[^']*'|format\('ddd-main-[^)]*\)|format\('ddd-run-[^)]*\)", v["group"]):
                 self.assertIn(trozo, c["group"], j)
             self.assertIn(f"format('ddd-pr-{{0}}-{j}", c["group"], j)  # antes: cancelación por PR a nivel de workflow
-        self.assertNotIn("concurrency", self.p90)
+        self.assertIn("ddd-run-{0}", self.p90["concurrency"]["group"])  # T-713: workflow solo cancela dentro de una PR
         for nombre, job in self.p90["jobs"].items():
             c = job.get("concurrency")
             if c and c["cancel-in-progress"] is False:

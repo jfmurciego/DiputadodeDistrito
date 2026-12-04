@@ -2645,6 +2645,20 @@
    "secciones": 565,
    "sha256_csv": "6ed249af563cac94d7c50ac9eb57414d96dc4b1af4d780c8f62cd89d35186869",
    "territorio": "nac47"
+  },
+  "nac45/47259703909": {
+   "run_id": "47259703909",
+   "ruta": "datos/composicion/runs/nac45_47259703909.csv",
+   "secciones": 531,
+   "sha256_csv": "42ca21f834ca825f2348cd15630fb68a77c3eb1fd1ad5276067c7c24b60266db",
+   "territorio": "nac45"
+  },
+  "nac35/47272988089": {
+   "run_id": "47272988089",
+   "ruta": "datos/composicion/runs/nac35_47272988089.csv",
+   "secciones": 723,
+   "sha256_csv": "f6a3f38a88477037acdf8c6b093be6c909acec9567d336c057863908952033a8",
+   "territorio": "nac35"
   }
  }
 }

@@ -1,8 +1,9 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-717, toda llamada `aws` de la cadena lleva tope y el cierre de campaña se puede repetir.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-03
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-04
+ANTERIOR: legacy/tests/test_t717_aws_con_tope_v1.0.0_20261204.py
+CAMBIOS: test_mata_tambien_a_los_nietos espera hasta 5 s (sondeo 0,05 s) a que el nieto muera tras el killpg (T-725).
 MOTIVO: P00 del lote 2 (run 47096278205): «Cierre en main» agotó sus 30 min con un `aws s3` de R2 colgado y no registró los 13 sanos.
 QUÉ HACE: (1) un `aws` falso que se cuelga de verdad (proceso `sleep`): con el envoltorio falla cerrado con AWS_TIMEOUT en segundos
   (antes esperaba para siempre); (2) reintentos acotados con espera y sus códigos; (3) un ensayo del cierre sobre git real y un
@@ -196,11 +197,30 @@ class PresupuestoGrupoYCondicional(unittest.TestCase):
                 aws_r2.ejecutar(["s3", "ls"], self.EP, esperas=(), capture_output=True, env=env)
             self.assertLess(time.monotonic() - t0, 15)   # subprocess.run esperaba aquí a que el nieto soltara la tubería (120 s)
             pid = int((Path(td) / "aws.pid").read_text())
-            try:  # sin herramientas externas (la imagen de CI no trae pgrep): /proc; un zombi ya no corre
+            # killpg(SIGKILL) es asíncrono: se sondea /proc hasta 5 s; sigue rojo si el nieto no muere (control negativo abajo)
+            self.assertIn(self._estado_tras_espera(pid), ("muerto", "Z"), f"el nieto {pid} sigue vivo")
+
+    @staticmethod
+    def _estado_tras_espera(pid, plazo=5.0, paso=0.05):
+        """Sin herramientas externas (la imagen de CI no trae pgrep): /proc; un zombi ya no corre."""
+        limite = time.monotonic() + plazo
+        while True:
+            try:
                 estado = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
             except FileNotFoundError:
-                estado = "muerto"
-            self.assertIn(estado, ("muerto", "Z"), f"el nieto {pid} sigue vivo ({estado})")
+                return "muerto"
+            if estado == "Z" or time.monotonic() >= limite:
+                return estado
+            time.sleep(paso)
+
+    def test_control_negativo_un_nieto_vivo_sigue_dando_rojo(self):
+        """Un ejecutor sin killpg (subprocess.run normal) deja al nieto vivo: la espera acotada agota y devuelve su estado."""
+        nieto = subprocess.Popen(["sleep", "30"])
+        try:
+            self.assertNotIn(self._estado_tras_espera(nieto.pid, plazo=0.3), ("muerto", "Z"))
+        finally:
+            nieto.kill()
+            nieto.wait()
 
 
 class R2Falso:
