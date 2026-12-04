@@ -32,7 +32,7 @@ def fijo(nombre):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
-from tests import _t591a, _t591b, _t613, _t628, _t638, _t684, _t694, _t712  # noqa: E402
+from tests import _t591a, _t591b, _t613, _t628, _t638, _t677, _t684, _t694, _t712  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -187,6 +187,21 @@ class CierreRama(unittest.TestCase):
         self.assertEqual(pr["env"]["RAMA"], "${{ steps.cerrar.outputs.rama }}")
 
 
+class HumoSinClaves(unittest.TestCase):
+    """T-677 (T-552): en `pull_request` el paso «Semáforo por territorio» recibe vacías las claves y el bucket de R2."""
+
+    def test_semaforo_sin_claves_en_pull_request(self):
+        d = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))
+        paso = next(p for p in d["jobs"]["comprobar"]["steps"] if p.get("name") == "Semáforo por territorio")
+        for clave in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET"):
+            v = paso["env"][clave]
+            self.assertTrue(v.startswith("${{ github.event_name != 'pull_request' && ") and v.endswith(" || '' }}"), clave)
+        # Ningún otro paso de la prueba de humo lee secretos: el de hechos reales solo corre fuera de `pull_request`.
+        for p in d["jobs"]["comprobar"]["steps"]:
+            if p.get("name") != "Semáforo por territorio" and "secrets." in yaml.safe_dump(p.get("env", {})):
+                self.assertIn("github.event_name != 'pull_request'", p.get("if", ""), p.get("name"))
+
+
 class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
@@ -217,7 +232,7 @@ class Equivalencia(unittest.TestCase):
         nuevo, viejo = leer(WF / "p00-campana.yml"), leer(fijo("p00-campana_1.0.0.yml"))
         texto = (WF / "p00-campana.yml").read_text(encoding="utf-8").split("\nname: ", 1)[1]
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
-        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(copy.deepcopy(nuevo)))))  # T-638; T-591a-1: paridad histórica; T-613
+        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(_t677.deshacer_campana(copy.deepcopy(nuevo))))))  # T-677; T-638; T-591a-1: paridad histórica; T-613
         j = d["jobs"]
         # T-717: la sonda de R2 de «Hechos de campaña» va por `aws_r2.py` (timeouts); se deshace aquí a la llamada `aws` de la 1.0.0
         hechos = next(x for x in j["comprobar"]["steps"] if str(x.get("name", "")).startswith("Hechos de campaña"))

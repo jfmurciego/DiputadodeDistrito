@@ -1742,6 +1742,8 @@ d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/wor
 ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/workflows/p90-automatico_v1.2.0_20261123.yml
 # T-726: copia de legacy/workflows/ citada solo en la cabecera de un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.13. Recuperar: git show 0bd23b73036493ad90a9eec98ec2c640c6ca221f:<ruta>.
 925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml
+# T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
+ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml
 # T-598b: copias de legacy/workflows/ citadas solo en cabeceras de versión, retiradas para no pasar del límite de T-585 (copias nuevas de P10, P20, P30, P40, cadena y puerta). Recuperar: git show b787fcca3841b18211c5cd09aac847a098d3d767:<ruta>.
 f06e5fbd29628ec6e0bf8bb9354ce3f813fd08d5129b373530da64fc243c06f0	8137	legacy/workflows/_reutilizable-puerta-validacion_v1.1.0.yml
 5c845b12f45eefc0e7d64e6a5fb80f798acac0cf1ab67276387196a351bb4ae1	10073	legacy/workflows/_reutilizable-puerta-validacion_v1.2.2_20261110.yml

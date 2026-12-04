@@ -3,15 +3,15 @@
 """Imagen de cada distrito del Congreso: P18 de Wikidata del municipio que da nombre al distrito, con licencia comprobada en Commons.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.2
+VERSIÓN: 1.1.3
 NOMBRE DE VERSIÓN: Imágenes de distritos (T-462, diseño T-458 §3.1; T-508 reanudable)
-FECHA: 2026-12-03
+FECHA: 2026-12-04
 ESTADO: candidato
-CAMBIOS: 1.1.2 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
+CAMBIOS: 1.1.3 (T-729): `HOSTS` admite `thumb.wikimedia.org` (tipo «imagen»): Commons sirve ahora las miniaturas desde ahí y la P10 del run 47284394734 quedó sin imagen en 287 de 295 municipios (IMG_HOST). Host exacto, sin comodines. 1.1.2 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.1.1: T-508 (revisión de #1036): la reanudación solo reutiliza fichas con la misma versión de la herramienta, territorio y huella de configuración (anchura, calidad, licencias, hosts), y dice en el log cuántas descarta y por qué; `elegir-previo` escoge el artefacto previo (nombre `imagenes-distritos-*`, rama main, no caducado, con digest) sobre todas las páginas del listado; `subir` se niega si el catálogo no tiene `completo=true`. 1.1.0: T-508 (run 45894568650 cancelado a los 45 min sin una línea de log, 7 imágenes): línea `IMAGENES_PROGRESO n/total` con tiempo cada N municipios; plazo total por petición (`PLAZO_PETICION`, también con cuerpo que gotea), 3 intentos, espera máxima 20 s; reanudable (ficha `img/<INE>.json` junto al WebP, el siguiente run la reutiliza si el sha256 coincide); `--presupuesto-min` (por defecto 20): al agotarlo escribe catálogo parcial y sale con 4. 1.0.1: el id de territorio del catálogo y de la hoja sale del resolutor (`ddd_core.territorio_ids`), no del prefijo (test_t220). 1.0.0: fichero nuevo.
 MOTIVO: la ventana emergente del mapa V4 lleva una imagen por distrito (T-458 §3.1, aprobado 25-11). 407 distritos, 295 municipios.
   Wikidata y Commons no se alcanzan desde la nube: la descarga la hace un runner (P10, tipo «Imágenes de distritos»).
-ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.1_20261126.py
+ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.2_20261204.py
 QUÉ HACE:
   `municipios`: lista (sin red) los municipios de `datos/distritos/nombres_congreso_*.csv` (`municipio_principal_codigo`) y los distritos de cada uno.
   `descargar --salida DIR` (solo lectura, sin secretos): por código INE busca el elemento de Wikidata (P772) y su imagen P18 (rango no
@@ -63,7 +63,7 @@ PREFIJO_R2 = "interno/imagenes-distritos"
 ANCHO = 800
 CALIDAD_WEBP = 80
 TOPE_BYTES_DESCARGA = 30_000_000
-VERSION = "1.1.1"
+VERSION = "1.1.3"
 TERRITORIO = "congreso"
 PLAZO_PETICION = 45.0  # s de reloj por intento, incluido leer el cuerpo (el timeout de socket no corta un cuerpo que gotea)
 INTENTOS = 3
@@ -73,6 +73,7 @@ HOSTS = {
     "query.wikidata.org": "sparql",
     "commons.wikimedia.org": "api",
     "upload.wikimedia.org": "imagen",
+    "thumb.wikimedia.org": "imagen",
 }
 # Cliente genérico: sin datos del proyecto ni de personas.
 USER_AGENT = "imagenes-distritos/1.0 (cliente de solo lectura)"
