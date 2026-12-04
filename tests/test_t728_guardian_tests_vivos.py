@@ -36,9 +36,11 @@ SHA = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
 ANIO = re.compile(r"^20\d\d$")
 MARCA = re.compile(r"#\s*foto:\s*\d{4}-\d{2}-\d{2}\s+\S")
 # Conteos que son invariantes del dominio, no de un cierre: 52 provincias, 71 territorios, 17+2 autonomías/ciudades.
-CONTEOS_ESTRUCTURALES = {52: "provincias", 71: "territorios", 19: "comunidades y ciudades autónomas"}
+CONTEOS_ESTRUCTURALES = {52: "provincias", 71: "territorios", 19: "comunidades y ciudades autónomas",
+                         49: "provincias de la regla de 350 (D-76)"}
+MIN_CONTEO = 10  # por debajo, un len(...) == N es el tamaño de una muestra sintética, no una cifra de cierre
 PENDIENTES = TESTS / "foto_vivo_pendientes.json"  # casos preexistentes no triviales (T-728); solo puede bajar
-MAXIMO_PENDIENTES = 91  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
+MAXIMO_PENDIENTES = 82  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
 TAREA = r"^T-\d+(-[a-z]+)?$"
 
 
@@ -134,7 +136,7 @@ def _literales_de_cierre(f, constantes: dict[str, ast.AST]) -> list[str]:
         tiene_len = any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "len" for c in comparados)
         for c in comparados:
             if tiene_len and isinstance(c, ast.Constant) and isinstance(c.value, int) and not isinstance(c.value, bool) \
-                    and c.value > 1 and c.value not in CONTEOS_ESTRUCTURALES and not 2000 <= c.value <= 2099:
+                    and c.value >= MIN_CONTEO and c.value not in CONTEOS_ESTRUCTURALES and not 2000 <= c.value <= 2099:
                 encontrados.append(f"conteo len(...) == {c.value}")
     return sorted(set(encontrados))
 
@@ -148,12 +150,17 @@ def _con_marca(texto: str, f, clase) -> bool:
     return any(MARCA.search(lineas[i]) for a, b in tramos for i in range(a, min(b, len(lineas))))
 
 
+def clave(e: dict) -> tuple:
+    return (e["fichero"], e["funcion"], tuple(sorted(e["literales"])))
+
+
 def cargar_pendientes() -> list[dict]:
     return json.loads(PENDIENTES.read_text(encoding="utf-8"))["pendientes"]
 
 
-def analizar(texto: str) -> list[str]:
-    """Defectos (uno por función) de un módulo de test: «función: razón»."""
+def analizar_literales(texto: str) -> list[tuple[str, tuple[str, ...]]]:
+    """(función, literales de cierre exactos) de cada función de un módulo de test que lee un fichero vivo, los
+    compara con un literal de cierre y no lleva marca de foto."""
     arbol = ast.parse(texto)
     constantes = _constantes_modulo(arbol)
     defs = _definiciones(arbol)
@@ -163,14 +170,28 @@ def analizar(texto: str) -> list[str]:
         for n in nodos:
             if isinstance(n, ast.ClassDef):
                 visitar(n.body, n)
-            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if _lee_vivo(n, constantes, defs):
-                    lits = _literales_de_cierre(n, constantes)
-                    if lits and not _con_marca(texto, n, clase):
-                        malos.append(f"{n.name}: lee un fichero vivo y compara con {', '.join(lits[:4])}")
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and _lee_vivo(n, constantes, defs):
+                lits = _literales_de_cierre(n, constantes)
+                if lits and not _con_marca(texto, n, clase):
+                    malos.append((n.name, tuple(lits)))
 
     visitar(arbol.body, None)
     return malos
+
+
+def analizar(texto: str) -> list[str]:
+    """Defectos (uno por función) de un módulo de test: «función: razón»."""
+    return [f"{f}: lee un fichero vivo y compara con {', '.join(l)}" for f, l in analizar_literales(texto)]
+
+
+def recorrer_literales(carpeta: Path = TESTS) -> dict[str, list[tuple[str, tuple[str, ...]]]]:
+    res = {}
+    for p in sorted(carpeta.glob("test_*.py")):
+        if p.name != PROPIO:
+            malos = analizar_literales(p.read_text(encoding="utf-8"))
+            if malos:
+                res[p.name] = malos
+    return res
 
 
 def recorrer(carpeta: Path = TESTS) -> dict[str, list[str]]:
@@ -190,8 +211,11 @@ def recorrer(carpeta: Path = TESTS) -> dict[str, list[str]]:
 
 class GuardianTestsVivos(unittest.TestCase):
     def test_ningun_test_fija_cifras_de_cierre_sobre_ficheros_vivos(self):
-        pend = {(e["fichero"], e["funcion"]) for e in cargar_pendientes()}
-        nuevos = [f"{f}::{m}" for f, malos in recorrer().items() for m in malos if (f, m.split(":")[0]) not in pend]
+        """La clave de una excepción es fichero + función + el conjunto EXACTO de literales: un literal vivo nuevo
+        dentro de una función ya listada no queda oculto."""
+        pend = {clave(e) for e in cargar_pendientes()}
+        nuevos = [f"{f}::{fn} {list(l)}" for f, malos in recorrer_literales().items() for fn, l in malos
+                  if (f, fn, tuple(sorted(l))) not in pend]
         self.assertEqual(nuevos, [], "un test lee un fichero vivo (también por un helper del módulo) y fija una cifra "
                                      "de cierre: usa un fixture en tests/fixtures/ o la marca «# foto: AAAA-MM-DD "
                                      "motivo» (T-728)")
@@ -200,7 +224,7 @@ class GuardianTestsVivos(unittest.TestCase):
         ent = cargar_pendientes()
         self.assertLessEqual(len(ent), MAXIMO_PENDIENTES, "la lista de pendientes solo puede encoger: no se añade "
                              "una entrada sin quitar otra (baja el tope al quitar)")
-        self.assertEqual(len({(e["fichero"], e["funcion"]) for e in ent}), len(ent), "entradas duplicadas")
+        self.assertEqual(len({clave(e) for e in ent}), len(ent), "entradas duplicadas")
         hoy = date.today().isoformat()
         for e in ent:
             with self.subTest(e["fichero"] + "::" + e["funcion"]):
@@ -258,6 +282,24 @@ class GuardianTestsVivos(unittest.TestCase):
                                   "    assert len(provs) == 52\n    assert len(t) == 71\n"), [])
         self.assertEqual(analizar("def test_x():\n    open('tests/fixtures/c.yaml')\n    assert a == 2023\n"), [])
         self.assertEqual(analizar("def test_x():\n    '''2023 en el docstring'''\n    open('docs/ESTUDIOS/a.md')\n"), [])
+
+    def test_control_negativo_literal_nuevo_en_funcion_ya_listada_falla(self):
+        """Una función listada con el sha A sigue fallando si gana un literal B: la clave incluye los literales."""
+        def fuente(*lits):
+            cmp = "".join(f"    assert h == '{l * 32}'\n" for l in lits)
+            return "def test_x():\n    open('orchestracion/e.json')\n" + cmp
+        antes = analizar_literales(fuente("ab"))[0]
+        despues = analizar_literales(fuente("ab", "cd"))[0]
+        listada = {("test_s.py", antes[0], tuple(sorted(antes[1])))}
+        self.assertIn(("test_s.py", antes[0], tuple(sorted(antes[1]))), listada)
+        self.assertNotIn(("test_s.py", despues[0], tuple(sorted(despues[1]))), listada)
+
+    def test_control_negativo_entrada_nueva_en_la_lista_supera_el_tope(self):
+        ent = cargar_pendientes()
+        self.assertGreater(len(ent) + 1, MAXIMO_PENDIENTES)
+
+    def test_muestras_pequenas_no_son_cifras_de_cierre(self):
+        self.assertEqual(analizar("def test_x():\n    open('territorios/a/config/c.yaml')\n    assert len(m) == 2\n"), [])
 
     def test_lista_blanca_corta(self):
         self.assertLessEqual(len(CONTEOS_ESTRUCTURALES), 4)

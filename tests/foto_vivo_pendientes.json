@@ -1,549 +1,780 @@
 {
- "_nota": "T-728: casos preexistentes que el guardián encontró el 2026-12-04 y no eran triviales. Cada entrada lleva la tarea que la corrige y una caducidad; la lista solo puede encoger (tamaño máximo fijo en el test: no se añade ninguna sin quitar otra). Un test nuevo usa fixture o la marca «# foto: AAAA-MM-DD motivo». Tabla en docs/registro/2026-12-04_t728-guardian-tests-vivos.md.",
+ "_nota": "T-728: casos preexistentes que el guardián encontró el 2026-12-04 y no eran triviales. Cada entrada lleva la tarea que la corrige y una caducidad; la lista solo puede encoger (tamaño máximo fijo en el test: no se añade ninguna sin quitar otra). Un test nuevo usa fixture o la marca «# foto: AAAA-MM-DD motivo». Tabla en docs/registro/2026-12-04_t728-guardian-tests-vivos.md. Clave: fichero + función + conjunto exacto de literales.",
  "pendientes": [
   {
    "fichero": "test_adaptador_eleccionesdb.py",
    "funcion": "test_paquete_comun_es_consumible_por_incorporacion",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_adaptador_siel_andalucia_2026.py",
    "funcion": "test_builds_verified_package_and_excludes_cera_from_geography",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_asturias_electoral_reconciliation.py",
    "funcion": "test_special_rows_are_governed_oviedo_rows_not_cera",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_asturias_electoral_reconciliation.py",
-   "funcion": "test_2023_to_2025_reconciliation_has_no_declared_map_only_escape",
+   "literales": [
+    "conteo len(...) == 51",
+    "conteo len(...) == 81"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_bateria_motor.py",
    "funcion": "test_declaracion_temporal_completa_anos_desde_contrato",
+   "literales": [
+    "año 2019",
+    "año 2023"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_castilla_y_leon_electoral_reuse.py",
    "funcion": "test_prepares_from_materialized_contract_without_external_acquisition",
+   "literales": [
+    "sha256 603e0261adc1…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_catalogo_pilotos_m08_versiones.py",
    "funcion": "test_old_product_registers_after_two_pilot_additions_and_push_race",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_catalogo_pilotos_m08_versiones.py",
    "funcion": "test_declared_current_receipt_wins_over_stale_legacy_receipt",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_congreso_pilot_adapter.py",
    "funcion": "test_recovered_original_artifact_matches_candidate_bytes_and_receipt_hashes",
+   "literales": [
+    "sha256 237f7a732183…",
+    "sha256 9bc7edf8f6a7…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_congreso_pilot_adapter.py",
    "funcion": "test_caceres_reuses_generic_province_and_existing_witness",
+   "literales": [
+    "sha256 38c4ae7c5720…",
+    "sha256 f387c48696ab…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_crosswalk_nacional.py",
    "funcion": "test_real_artifact",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_cyl_electoral_2026.py",
    "funcion": "test_contract_declares_verifiable_frozen_source",
+   "literales": [
+    "sha256 603e0261adc1…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_cyl_electoral_2026.py",
    "funcion": "test_reconciliation_inventory_is_explicit",
+   "literales": [
+    "conteo len(...) == 24"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_dashboard_pages.py",
    "funcion": "test_dashboard_se_genera_desde_catalogo",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_eleccionesdb_provisional_guard.py",
    "funcion": "test_extremadura_provisional_is_governed_but_not_selectable",
+   "literales": [
+    "sha256 d09a4ad4be09…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_eleccionesdb_retrieved_at.py",
    "funcion": "test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at",
+   "literales": [
+    "sha256 2f0a789e4a7f…",
+    "sha256 6ff2fb43038e…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_ensemble_integration.py",
    "funcion": "test_aragon_config_and_comarca_source_are_pinned",
+   "literales": [
+    "conteo len(...) == 33",
+    "conteo len(...) == 731",
+    "sha256 ac750499cc18…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_ensemble_multiterritorio.py",
    "funcion": "test_fifty_candidate_plan_is_deterministic_for_each_territory",
+   "literales": [
+    "conteo len(...) == 50"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_evaluacion_alternativas_nacionales.py",
    "funcion": "test_sensitivity_count_determinism_and_integer_allocation",
+   "literales": [
+    "conteo len(...) == 20"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_f10_asturias_galicia_receipt_candidates.py",
    "funcion": "test_manifest_pins_publisher_and_declared_source_class",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_f10_asturias_galicia_receipt_candidates.py",
    "funcion": "test_canonical_receipts_pin_real_ci_run_artifact_and_election_identity",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_f10_preparacion_aislada.py",
    "funcion": "test_fourteen_historical_receipts_remain_and_extremadura_f10_is_unpromoted",
+   "literales": [
+    "año 2023",
+    "año 2025",
+    "conteo len(...) == 14",
+    "sha256 5f55db978522…",
+    "sha256 70d7a964b7b8…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_f10_receipt_contract.py",
    "funcion": "test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage",
+   "literales": [
+    "año 2025",
+    "sha256 5f55db978522…",
+    "sha256 70d7a964b7b8…",
+    "sha256 a45c3ff9833d…",
+    "sha256 b4241708cbc7…",
+    "sha256 cccf94fe0426…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_fuentes_oficiales_preparacion.py",
    "funcion": "test_extremadura_simulation_ready_and_inputs_are_consumable_by_m01",
+   "literales": [
+    "conteo len(...) == 964"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_galicia_electoral_vigente.py",
    "funcion": "test_galicia_2025_resolves_2024_without_user_year",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_galicia_incorporacion_electoral.py",
    "funcion": "test_contract_and_config_close_m07_m08",
+   "literales": [
+    "conteo len(...) == 48",
+    "sha256 7f9db1618196…",
+    "sha256 9839cd45ed28…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_generar_provincias_congreso_350.py",
    "funcion": "test_contract_changes_only_identity_paths_and_k",
+   "literales": [
+    "año 2023"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_gestor_campana_nacional.py",
    "funcion": "test_2025_canonical_14_routes_rebuild_stale_lineage_without_reusing_obsolete_products",
+   "literales": [
+    "conteo len(...) == 14"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_gestor_campana_nacional.py",
    "funcion": "test_manifest_fixes_validated_generation_references_and_blocked_rows_do_not_launch",
+   "literales": [
+    "conteo len(...) == 64"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_huerfano_recibo_declarado.py",
    "funcion": "test_electoral_source_follows_catalog_evidence_path",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_huerfano_recibo_declarado.py",
    "funcion": "test_catalog_directory_receipt_keeps_precedence",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_inventario_cartografico_historico.py",
-   "funcion": "test_archived_originals_match_inventory_hashes_and_edition_unknown",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_legislatura_vigente.py",
    "funcion": "test_estado_desde_manifiestos",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_m02_wfs_contact_regression.py",
-   "funcion": "test_current_source_has_3506_nodes_zero_disconnected_admin_units_and_seven_bridges",
+   "literales": [
+    "año 2026"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_materializacion_contratos_nacionales.py",
    "funcion": "test_dynamic_source_manifest_admits_2023_2024_and_2026_inputs",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_murcia_m02_native_crs.py",
    "funcion": "test_source_frontier_survives_metric_projection_without_relaxation",
+   "literales": [
+    "año 2023"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_national_campaign_registry.py",
    "funcion": "test_completion_matrix_is_derived_from_task_registry",
+   "literales": [
+    "conteo len(...) == 11"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_national_campaign_registry.py",
    "funcion": "test_national_live_authorization_and_pr_reconciliation_is_explicit",
+   "literales": [
+    "conteo len(...) == 82"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_physical_components_source_identity.py",
    "funcion": "test_current_contracts_select_2023_not_product_edition_2025",
+   "literales": [
+    "año 2023"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_pre_m04_evidence_pipeline.py",
    "funcion": "test_generation_ready_contract_delegates_to_definitive_pre_m04_validation",
+   "literales": [
+    "año 2025",
+    "conteo len(...) == 64"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preflight_caceres_n08.py",
    "funcion": "test_recorded_source_hashes_match_contract",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preflight_preparacion_comun.py",
    "funcion": "test_unprepared_source_has_no_fabricated_registered_artifact",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preparacion_electoral_industrial.py",
    "funcion": "test_aragon_resolves_from_materialized_contract_without_source_declaration",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preparacion_legislatura_vigente.py",
    "funcion": "test_andalucia_uses_reconciled_siel_with_2025_territorial_reference",
+   "literales": [
+    "año 2025",
+    "año 2026"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preparacion_legislatura_vigente.py",
    "funcion": "test_castilla_y_leon_source_receipt_is_repaired_without_erasing_historical_product",
+   "literales": [
+    "sha256 37eecb1a37e7…",
+    "sha256 380dc48849ae…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_preparacion_legislatura_vigente.py",
    "funcion": "test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key",
+   "literales": [
+    "año 2025",
+    "año 2026"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_r039_electoral_contract.py",
    "funcion": "test_contrato_aragon_verifica_hash_y_todas_las_siglas",
+   "literales": [
+    "conteo len(...) == 15"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_reanudacion_m08_huerfano.py",
    "funcion": "test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_registrar_anomalias_n08.py",
-   "funcion": "test_registry_extracts_all_archived_anomalies_without_creating_edges",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_reparto_art162.py",
    "funcion": "test_k_de_distritos_decision_propietario_opcion_a",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_resolver_territorio.py",
-   "funcion": "test_catalogo",
+   "literales": [
+    "sha256 6a5f16d1bf35…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_resume_source_gate.py",
    "funcion": "test_valid_checkpoint_is_reuse_and_writes_evidence",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_source_preparation_generation_decoupling.py",
    "funcion": "test_current_prepared_sources_keep_generation_enablement_independent",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_source_test_package.py",
    "funcion": "test_current_ine_sectioning_uses_accredited_identity_not_runner_clock",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t220_renombrado.py",
-   "funcion": "test_carpetas_igual_a_tabla_mas_350_y_congreso",
+   "literales": [
+    "año 2024",
+    "año 2025",
+    "año 2026"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t225_congreso_2025.py",
    "funcion": "test_52_contratos_2026_con_par_2025",
+   "literales": [
+    "año 2025",
+    "año 2026"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t225_congreso_2025.py",
    "funcion": "test_contratos_2025_coherentes_con_su_preparacion",
+   "literales": [
+    "año 2023",
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t244_andalucia_receipt_vigente.py",
    "funcion": "test_resolver_elige_receipt_253f",
+   "literales": [
+    "sha256 253f7c0dc827…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t298_espejo_ine.py",
    "funcion": "test_ficha_de_las_cuatro_fuentes",
+   "literales": [
+    "sha256 55c9da7e34d3…",
+    "sha256 7a15e700a459…",
+    "sha256 91d3ff9a90ba…",
+    "sha256 df931fa0d372…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t323_p10_desde_r2.py",
    "funcion": "test_indice_real_cubre_las_fuentes_ine",
+   "literales": [
+    "sha256 1938833dea5c…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t334_seguimiento_paso_a.py",
    "funcion": "test_manifiesto_clave_neutra_y_lectura_retrocompatible",
+   "literales": [
+    "año 2023",
+    "sha256 2d711642b726…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t353_config_id_canonico.py",
    "funcion": "test_hay_ficheros",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t353_config_id_canonico.py",
-   "funcion": "test_control_positivo_detecta_id_viejo_y_ruta_vieja",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t354_espejo_galicia.py",
-   "funcion": "test_la_03_lee_del_espejo_sin_red_y_con_la_misma_huella",
-   "tarea": "T-728-seguimiento",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t354_espejo_galicia.py",
-   "funcion": "test_sin_entrada_en_el_indice_la_03_es_identica_a_la_1_3_0",
+   "literales": [
+    "conteo len(...) == 50"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t356_espejo_ine_observatorio.py",
    "funcion": "test_17_seccionados_2010_2026",
+   "literales": [
+    "año 2010",
+    "año 2027"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t356_espejo_ine_observatorio.py",
    "funcion": "test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto",
+   "literales": [
+    "conteo len(...) == 625",
+    "sha256 d4cd5dfba24c…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t356_espejo_ine_observatorio.py",
    "funcion": "test_fuentes_previas_intactas",
+   "literales": [
+    "sha256 e78fc231326a…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t356_espejo_ine_observatorio.py",
    "funcion": "test_filtro_del_script_ignora_interior_galicia_y_65034",
+   "literales": [
+    "conteo len(...) == 645"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t361_catalogo_procedencia_publico.py",
    "funcion": "test_visor_v3_con_catalogo_filtrado",
+   "literales": [
+    "año 2000"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t365_historico_epoca.py",
    "funcion": "test_cambia_fuentes_anios_y_k_y_nada_mas",
+   "literales": [
+    "año 2020",
+    "año 2023",
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t448_espejo_1mun00.py",
    "funcion": "test_entrada_real_coincide_con_d185_y_el_indice",
+   "literales": [
+    "sha256 ad95479c07ce…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t568_vigente_2026.py",
    "funcion": "test_el_catalogo_de_2023_valida_con_su_evidencia_congelada",
+   "literales": [
+    "conteo len(...) == 222"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t586_decisiones_territoriales.py",
    "funcion": "test_fuentes_de_las_52_en_2025",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t586_decisiones_territoriales.py",
    "funcion": "test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t586_decisiones_territoriales.py",
    "funcion": "test_soria_cadiz_y_madrid_desde_el_principio_no_se_bloquean",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t594_datos_oficiales_pendientes.py",
    "funcion": "test_soria_cadiz_y_madrid",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t600_paquete_fuentes_otra_referencia.py",
    "funcion": "test_un_paquete_de_2025_verificado_se_reutiliza",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t600_paquete_fuentes_otra_referencia.py",
    "funcion": "test_nac43_limpio",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t612_catalogo_maestro.py",
    "funcion": "test_registrar_evaluacion_no_toca_el_maestro",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t629_contrato_m01_paquete.py",
    "funcion": "test_contrato_actual_reproduce_el_fallo_y_el_arreglo_lo_resuelve",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t632_p27_puerta_2025.py",
    "funcion": "test_el_contrato_de_main_es_de_2023_y_p27_lo_alinea_a_2025",
+   "literales": [
+    "año 2023",
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t632_p27_puerta_2025.py",
    "funcion": "test_evidencia_2023_con_producto_2025_se_detecta",
+   "literales": [
+    "año 2023",
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t683_espejo_ogc.py",
    "funcion": "test_resumen_por_edicion",
+   "literales": [
+    "año 2024"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t683_espejo_ogc.py",
    "funcion": "test_reproduce_dafcd190_con_nac28_y_nac29_en_2025_sin_leer_el_estado_vivo",
+   "literales": [
+    "año 2023",
+    "año 2024",
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t698_habilitacion_campana.py",
    "funcion": "test_la_puerta_habilita_con_la_evidencia_de_este_run",
+   "literales": [
+    "año 2000"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t698_habilitacion_campana.py",
    "funcion": "test_quince_territorios_con_estados_mezclados",
+   "literales": [
+    "año 2000",
+    "conteo len(...) == 15"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_t726_identidad_particion_campana.py",
    "funcion": "test_nac35_dos_contratos_de_la_run_solo_difieren_en_la_identidad",
+   "literales": [
+    "sha256 b8af785464ea…"
+   ],
    "tarea": "T-727",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_temporal_source_preflight_contract.py",
    "funcion": "_check_matrix",
+   "literales": [
+    "año 2025"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_visor_v2_botones.py",
    "funcion": "test_alava_distrito_3_publico",
+   "literales": [
+    "conteo len(...) == 64"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   },
   {
    "fichero": "test_visor_v4_busca_encendido.py",
    "funcion": "test_el_espejo_esta_en_el_indice_con_la_huella_oficial",
+   "literales": [
+    "sha256 1f17e473ae5b…"
+   ],
    "tarea": "T-728-seguimiento",
    "caduca": "2027-01-15"
   }
