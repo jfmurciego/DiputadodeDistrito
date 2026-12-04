@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.897
+Versión: 1.0.898
 Fecha: 2026-12-04
-Alcance: T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo
+Alcance: T-689b — Ninguna página del INE entra sin huella
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_claude-t731-p10-429.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:39446d4bf1481b6227f7ba4829a3cf79d29fba65
+Cambios/motivo: entrada docs/registro/2026-12-03_t-689b.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:7cbda7cc785d8ae551132cfc5d590bb2901375cf
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:39446d4bf1481b6227f7ba4829a3cf79d29fba65
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.898 · [2026-12-03 — T-689b — Ninguna página del INE entra sin huella](registro/2026-12-03_t-689b.md)
 - 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
 - 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
 - 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
