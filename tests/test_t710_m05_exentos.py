@@ -35,7 +35,9 @@ import pandas as pd
 from ddd_core import m05_opt_engine_v741 as m05
 
 ROOT = Path(__file__).resolve().parents[1]
-LEGACY_745 = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.5_20261203.py"
+# Motor anterior (7.4.6, T-687), copia en legacy/. La imagen de CI excluye legacy/ddd_core (.dockerignore): sin la
+# copia, los tests que comparan con él se saltan (skip declarado) y corren en local.
+ANTERIOR = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.6_20261204.py"
 
 PARTES = ROOT / "inputs" / "partes"
 SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"  # reconstruir_fuentes.sh
@@ -158,8 +160,10 @@ def _optimo_contiguo():
     return best
 
 
-def _load_legacy():
-    spec = importlib.util.spec_from_file_location("m05_engine_745", LEGACY_745)
+def _load_legacy(caso):
+    if not ANTERIOR.is_file():
+        caso.skipTest("sin legacy/ddd_core en esta imagen (.dockerignore): la comparación con el motor anterior corre en local")
+    spec = importlib.util.spec_from_file_location("m05_engine_anterior", ANTERIOR)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -189,24 +193,24 @@ class DistritosExentosEquilibrados(unittest.TestCase):
         self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(assign).values()), [0.656, 0.768])
 
     def test_35g01_antes_quedaba_desequilibrado(self):
-        """El motor 7.4.5 (legacy) deja 0,953 y 0,471: el recuento «fuera de tolerancia» frente al objetivo general
+        """El motor anterior (7.4.6, legacy) deja 0,953 y 0,471: el recuento «fuera de tolerancia» frente al objetivo general
         prefería un distrito cerca de la media general."""
-        assign, _ = _run(_load_legacy(), ["35-G01"])
+        assign, _ = _run(_load_legacy(self), ["35-G01"])
         self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(assign).values()), [0.471, 0.953])
 
-    def test_sin_particion_exenta_igual_que_745(self):
-        """Sin particiones exentas de suelo el objetivo local es el general: mismo reparto e informe que 7.4.5."""
+    def test_sin_particion_exenta_igual_que_anterior(self):
+        """Sin particiones exentas de suelo el objetivo local es el general: mismo reparto e informe que el motor anterior (7.4.6)."""
         nuevo, rep_n = _run(m05, [])
-        viejo, rep_v = _run(_load_legacy(), [])
+        viejo, rep_v = _run(_load_legacy(self), [])
         self.assertEqual(nuevo, viejo)
         self.assertEqual(rep_n["objective_final"], rep_v["objective_final"])
         self.assertEqual(rep_n["floor_exempt_partition_balance"], {})
 
-    def test_particion_exenta_k1_igual_que_745(self):
+    def test_particion_exenta_k1_igual_que_anterior(self):
         """Con K=1 no hay nada que equilibrar entre sí: un distrito exento solo en su partición conserva el objetivo
-        general y el ámbito del recocido; el resultado es el de 7.4.5 (Menorca en nac07; aut04 y aut05)."""
+        general y el ámbito del recocido; el resultado es el del motor anterior, 7.4.6 (Menorca en nac07; aut04 y aut05)."""
         nuevo = _run_k1(m05)
-        viejo = _run_k1(_load_legacy())
+        viejo = _run_k1(_load_legacy(self))
         self.assertEqual(nuevo[0], viejo[0])
         self.assertEqual(nuevo[1]["objective_final"], viejo[1]["objective_final"])
         self.assertEqual(nuevo[1]["active_provinces"], viejo[1]["active_provinces"])

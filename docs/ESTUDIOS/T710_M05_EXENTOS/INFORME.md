@@ -16,13 +16,13 @@ general, así que el recuento «fuera de tolerancia» lo rechazaba antes de mira
 Los distritos de una partición de `validation.population_floor_exempt_partitions` tienen como objetivo la media de su
 partición (población de la partición / distritos de la partición), si la partición tiene más de un distrito. Con K=1
 (Menorca en nac07; 07-C03 en aut04; 35-C04, 38-C02 y 38-C04 en aut05) no hay nada que equilibrar: el distrito conserva
-el objetivo general, también para el ámbito inicial del recocido, y el resultado es el de 7.4.5
-(`test_particion_exenta_k1_igual_que_745`). Máximo desvío y error cuadrático se miden frente a ese objetivo, en el voraz
+el objetivo general, también para el ámbito inicial del recocido, y el resultado es el del motor anterior
+(`test_particion_exenta_k1_igual_que_anterior`). Máximo desvío y error cuadrático se miden frente a ese objetivo, en el voraz
 y en el recocido, y el primer nivel («fuera de tolerancia») cuenta solo los distritos no exentos
 (`test_exentos_fuera_de_tolerancia_no_cuentan_en_el_primer_nivel`). La tolerancia relativa frente a la media local solo
 decide si la partición entra en el ámbito inicial del recocido.
 El resto de distritos conserva el objetivo general con los mismos números en coma flotante: sin particiones exentas de
-suelo el objetivo es idéntico al de 7.4.5 (test `test_sin_particion_exenta_igual_que_745`). La exención municipal (Beniel y
+suelo el objetivo es idéntico al del motor anterior (7.4.6; test `test_sin_particion_exenta_igual_que_anterior`). La exención municipal (Beniel y
 similares) no cambia. El informe M05 añade `floor_exempt_partition_balance` (objetivo local y desvío declarado). El
 estado final que recalcula el wrapper (`objective_final`, `districts_outside_tolerance`) sigue midiendo frente al objetivo
 general.

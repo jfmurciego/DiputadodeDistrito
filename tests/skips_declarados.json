@@ -316,8 +316,8 @@
   "n": 1
  },
  "test_t710_m05_exentos.py": {
-  "motivo": "el cotejo del fixture con el padrón necesita inputs/partes, que la imagen de CI excluye (.dockerignore)",
-  "n": 1
+  "motivo": "la imagen de CI excluye inputs/* y legacy/ddd_core (.dockerignore): el cotejo del fixture con el padrón y la comparación con el motor anterior corren en local",
+  "n": 2
  },
  "test_t718b_nac47_puente_tudela.py": {
   "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",
