@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.892
+Versión: 1.0.895
 Fecha: 2026-12-04
-Alcance: T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido
+Alcance: Coordinador — Estado tras las 52 provincias
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t729-thumb-wikimedia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:98328ec6e383ed0559b6d157abfd5a139e149c0f
+Cambios/motivo: entrada docs/registro/2026-12-04_coordinador-estado-52.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ccaed18f847924fee0dc37e34bc8ebdd43be796d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:98328ec6e383ed0559b6d157abfd5a139e149c0f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
+- 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
+- 1.0.893 · [2026-12-03 — T-677 — P00 Campaña: la prueba de humo sin claves de R2 (T-552)](registro/2026-12-03_t677-p00-humo-sin-claves.md)
 - 1.0.892 · [2026-12-04 — T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido](registro/2026-12-04_t729-thumb-wikimedia.md)
 - 1.0.891 · [2026-12-04 — T-727 — `test_t726` deja de fijar el paquete vivo de nac35](registro/2026-12-04_t727-test-t726-sin-literal-vivo.md)
 - 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)

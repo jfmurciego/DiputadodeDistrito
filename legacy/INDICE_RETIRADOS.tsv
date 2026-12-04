@@ -1744,3 +1744,5 @@ ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/wo
 925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml
 # T-686: copia de legacy/workflows/ citada solo en la cabecera de un fixture (P28 retirado, no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.14. Recuperar: git show 6e48abb6204c570840f30feb8a299fe4907b33bd:<ruta>.
 27c9d6931f1237c11f69c1aa1eed38464274341f48744e6d3193ef521f546695	27893	legacy/workflows/generar-alternativas-territoriales_v2.6.0_20261112.yml
+# T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
+ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml
