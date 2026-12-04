@@ -58,16 +58,12 @@ class NombresWorkflows(unittest.TestCase):
             self.assertEqual(nombre(WF / f), esperado, f)
             self.assertRegex((WF / f).read_text(encoding="utf-8"), r"(?m)^  workflow_dispatch:", f)
 
-    def test_pruebas_de_sistema_t683e(self):
-        """T-683e (aprobado por el Planificador): pruebas en macOS y Windows de los guiones del espejo; solo pull_request, sin botón."""
-        self.assertEqual(nombre(WF / "espejo-guiones-so.yml"), "_Pruebas · guiones del espejo (macOS y Windows)")
-
     def test_p90_automatico_conserva_su_nombre(self):
         """T-596 (D-239): se llama «PAUT Automáticos» y lleva dentro la fusión (por `repository_dispatch`, no `workflow_run`)."""
         self.assertEqual(nombre(WF / "p90-automatico.yml"), "PAUT Automáticos")
 
     def test_todos_cubiertos_y_sin_interno(self):
-        conocidos = set(self.CON_BOTON) | set(self.SIN_BOTON) | set(self.PENDIENTES_2A) | set(self.RETIRADOS) | {"p90-automatico.yml", "p00-cadena.yml", "espejo-guiones-so.yml"}
+        conocidos = set(self.CON_BOTON) | set(self.SIN_BOTON) | set(self.PENDIENTES_2A) | set(self.RETIRADOS) | {"p90-automatico.yml", "p00-cadena.yml"}
         self.assertEqual({f.name for f in self.vivos()}, conocidos)
         for f in self.vivos():
             self.assertNotIn("Interno", nombre(f), f.name)

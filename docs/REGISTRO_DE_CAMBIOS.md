@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.887
+Versión: 1.0.889
 Fecha: 2026-12-04
-Alcance: T-714 — La muestra de la población de M01 no corta caracteres (Toledo)
+Alcance: T-724c — Espejo de guiones en macOS y Windows dentro de PAUT
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t714-lectura-sin-corte.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:342c02b3e895248eeba5f184c878eb7069ec70fd
+Cambios/motivo: entrada docs/registro/2026-12-04_t724c-espejo-en-p90.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:21127c8ebf98ba6f32ecd9a6c80f0d65d55f6eb9
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:342c02b3e895248eeba5f184c878eb7069ec70fd
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
+- 1.0.888 · [2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite](registro/2026-12-03_t713-ci-concurrencia.md)
 - 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
 - 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
 - 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)

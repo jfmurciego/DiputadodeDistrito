@@ -2343,25 +2343,25 @@ territories:
       territorial_certification: PASS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43796175523
-        stage: M08
+        run_id: 47259703909
+        stage: M06
       preparation_evidence:
-        run_id: 47034103679
-        artifact_name: ddd-source-package-nac45-2025-47034103679
-        artifact_sha256: d323f6a56f22278c2583ee55a66b38873ad2a604e227d8b49545f0d11946557d
-        package_sha256: ad80edc1556307036c5059520d8da4ba0adb6f6704250645af32d8102e47dbce
-        receipt_path: territorios/nac45/evidencia/fuentes_territoriales/2025/7af359c071029432a8ff0f7dbc2f282c16414456f1848496afd26972f20e1724/47034103679/receipt.json
-        territorial_identity_sha256: 7af359c071029432a8ff0f7dbc2f282c16414456f1848496afd26972f20e1724
-        compatibility_report_sha256: 72d8eb3184db9f3ba65e39df8ae64ee9af096262fccfcbb1e2bc5063e258ccff
-        compatibility_identity_sha256: d867391b38c5ad27af8800527c7b91a3a4d025308b1dea485545f6c8af4d5aa2
+        run_id: 47259703909
+        artifact_name: ddd-source-package-nac45-2025-47259703909
+        artifact_sha256: ef9a8ae964a7c86aef312613afb8250b1eb822df87fe0daf55fba44ba316321f
+        package_sha256: 5845d9d87107660f70fb2e980ae9ff2f22bcf8740e7f2e520cb6a5b9be23a379
+        receipt_path: territorios/nac45/evidencia/fuentes_territoriales/2025/957c86e625c1ef441fb2bc9459b2688bbf9fa3bdbf3955fe7e88563641e9290f/47259703909/receipt.json
+        territorial_identity_sha256: 957c86e625c1ef441fb2bc9459b2688bbf9fa3bdbf3955fe7e88563641e9290f
+        compatibility_report_sha256: 5f3374bcc8905c568883486fb25157e08009db2b300a2650ee589774071ad4fe
+        compatibility_identity_sha256: f45275dc8d971e09d2aaa63345b81a1829bdf4c3b1d9aedacaca3e1eb9e712ef
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 28ce189e096cc569d7cf22e0b7cb0179813b5927
+        source_commit: 342c02b3e895248eeba5f184c878eb7069ec70fd
       evidence:
         territorial_product: territorios/nac45/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac45/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: false
+      generation_enabled: true
 - territory_id: nac46
   name: Congreso Valencia
   editions:
