@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 TEST: T-687 — M05, M06 y el validador aceptan los peldaños ②, ③ y ④ de la escalera D-268 solo con certificado
-VERSIÓN: 1.0.0
-FECHA: 2026-12-03
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-04
+ANTERIOR: legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
+CAMBIOS 1.0.1: el test de empaquetado ya no fija cuántos contratos de producción hay (era > 50 sobre contratos vivos):
+  exige al menos uno y que el certificado quede dentro del checkpoint en todos.
 CRITERIOS: (1) el mismo plan pasa con certificado y da rojo sin él; (2) un certificado que nombra unidades distintas de
   las relajadas da rojo; además, un certificado ligado a otro plan o de un peldaño no admitido falla cerrado.
 CASO: una provincia (11), K=3, 6 secciones en fila. A (140 hab., indivisible) va sola y pasa del techo (②); B (50 hab.)
@@ -262,7 +264,7 @@ class Empaquetado(unittest.TestCase):
             vistos += 1
             if not any(cert.is_relative_to(d) for d in dirs):
                 fuera.append(params.name)
-        self.assertGreater(vistos, 50)
+        self.assertGreater(vistos, 0)  # invariante: no depende de cuántos contratos haya hoy
         self.assertEqual(fuera, [])
 
     def test_p20_empaqueta_y_restaura_las_carpetas_enteras(self):
