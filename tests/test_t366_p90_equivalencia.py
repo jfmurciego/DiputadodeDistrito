@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t430d, _t583, _t596  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
+from tests import _t430d, _t583, _t596, _t706b  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -131,7 +131,7 @@ class Disparadores(Fixtures):
         for j in ("pruebas", "guardian", "suite"):
             self.assertIn(j, jobs)
             self.assertNotIn("name", jobs[j], j)
-        self.assertEqual(jobs["suite"]["strategy"]["matrix"]["grupo"], [1, 2, 3, 4, 5])
+        self.assertEqual(jobs["suite"]["strategy"]["matrix"]["grupo"], [1, 2, 3, 4, 5, 6])
 
     def test_cada_job_se_ata_a_su_evento(self):
         j = self.p90["jobs"]
@@ -172,7 +172,7 @@ class Equivalencia(Fixtures):
     def test_job_a_job_sin_diferencias(self):
         for (w, j), nuevo in MAPA.items():
             with self.subTest(antes=f"{w}:{j}", ahora=nuevo):
-                self.assertEqual([], diferencias(self.viejos[w], j, _t430d.deshacer(self.p90), nuevo, cambios=(w, j) == ("pruebas", "cambios"),  # T-430 3b: se deshace solo eso
+                self.assertEqual([], diferencias(self.viejos[w], j, _t706b.deshacer(_t430d.deshacer(self.p90)), nuevo, cambios=(w, j) == ("pruebas", "cambios"),  # T-430 3b: se deshace solo eso
                                                  conc_cambia=(w, j) in CONC_CAMBIA, if_propio=(w, j) in IF_PROPIO))
 
     def test_ningun_job_gana_permisos_y_workflow_solo_lectura(self):
