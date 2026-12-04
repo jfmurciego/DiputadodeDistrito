@@ -287,6 +287,10 @@
   "motivo": "sin numpy/shapely (entorno mínimo); la CI de la imagen los trae",
   "n": 1
  },
+ "test_t687_escalera_certificado.py": {
+  "motivo": "sin geopandas u OR-Tools",
+  "n": 1
+ },
  "test_t690_acreditar_campana.py": {
   "motivo": "git necesario; git y bash necesarios",
   "n": 2
