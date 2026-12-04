@@ -91,9 +91,10 @@ anterior y solo en su unidad:
 - ④: un segundo distrito mixto en el municipio partido de la zona.
 
 El modelo 2.0 admite dos trozos mixtos por municipio partido (contrato con `max_mixed_districts_per_split_municipality: 2`
-o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan, **no es la salida de M04**, porque M05, M06 y
-el validador aún no aceptan esas relajaciones. Se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con
-`FORMACION_GLOBAL_CERTIFICADO`, el certificado y los peldaños usados.
+o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan válido usando solo ②, ③ o ④, **ese plan es la
+salida de M04** y lleva al lado su certificado (adaptador 1.4.0, T-687: ver la sección siguiente). Si usa ①, o si el
+plan no cumple, se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con `FORMACION_GLOBAL_CERTIFICADO`,
+el certificado y los peldaños usados.
 
 ## Plan con escalera como salida de M04 (adaptador 1.4.0, T-687)
 Si la escalera llega a un plan que cumple el núcleo con sus relajaciones y solo usa los peldaños ②, ③ o ④, ese plan
