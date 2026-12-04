@@ -189,6 +189,8 @@ class InstalacionOrtools(unittest.TestCase):
         for f in (".github/workflows/p80-verificacion-motor.yml", ".github/workflows/p20-distritos.yml",
                   "Dockerfile"):
             texto = (ROOT / f).read_text()
+            if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a herramientas/p80_cadenas.sh (dentro de la imagen)
+                texto = (ROOT / "herramientas/p80_cadenas.sh").read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "
                                     r"(/app/)?requirements-exacto\.lock", f)
 

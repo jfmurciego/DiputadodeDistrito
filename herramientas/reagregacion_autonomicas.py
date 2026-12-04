@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.5.0 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS: 1.5.0 (T-689b): el seccionado histórico del INE (`seccionado_<año>.zip`, bajado o en caché) se comprueba contra el sha256 de `orchestracion/fuentes_r2.json`; sin huella medida (null) o distinta = SECCIONADO_SIN_HUELLA / SECCIONADO_HUELLA_DISTINTA y para. Los ficheros del Observatorio no cambian (fuente secundaria, sha256 en el MANIFEST).
 CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: una comunidad cuyo MANIFEST en el DESTINO (`<salida>/<aut>/`) ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`. La guarda está en `procesar` (la función que escribe: vale llamándola directamente o con cualquier `--salida`, también con otra ruta que apunte a la vigente) y, antes de descargar nada, en `main` con `--mapa-vigente`.
 CAMBIOS: 1.3.0 (T-649, D-259): el MANIFEST lleva `procedencia: "secundaria"` (los votos por sección salen del Observatorio Electoral de las Naciones, `rol: secundaria` en orchestracion/fuente_nazioenbehatokia.json); P40 (publicar_doble_vuelta) falla cerrado sin ese campo.
 CAMBIOS: 1.2.0 (T-427, D-179): `--mapa-vigente`: solo la elección vigente del calendario (columna `vigente`) y la composición del run
@@ -15,7 +16,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.3.0_20261202.py
+ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.4.0_20261203.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -86,6 +87,18 @@ def bajar(url: str, destino: Path) -> bytes:
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(datos)
     return datos
+
+
+def verificar_seccionado_ine(año, ruta: Path, fuentes: dict | None = None) -> None:
+    """T-689b: el ZIP de seccionado del INE debe tener el sha256 medido en `orchestracion/fuentes_r2.json`; sin huella o distinta, SystemExit."""
+    if fuentes is None:
+        fuentes = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+    esperado = (fuentes.get(f"seccionado_{año}.zip") or {}).get("sha256")
+    if not esperado:
+        raise SystemExit(f"SECCIONADO_SIN_HUELLA seccionado_{año}.zip: sin sha256 en orchestracion/fuentes_r2.json; ninguna fuente del INE entra sin huella")
+    real = sha(ruta.read_bytes())
+    if real != esperado:
+        raise SystemExit(f"SECCIONADO_HUELLA_DISTINTA seccionado_{año}.zip: {real} != {esperado}")
 
 
 def comunidades_oficiales(comunidades: list[str], salida: Path) -> list[str]:
@@ -340,6 +353,7 @@ def main(argv=None) -> int:
         z = a.trabajo / "historicos" / f"seccionado_{y}.zip"
         if not z.exists():
             bajar(INE.format(y), z)
+        verificar_seccionado_ine(y, z)
         todos[y] = eqs.leer_seccionado(z)
     vig_all, pob = eqs.leer_seccionado(a.seccionado), eqs.leer_padron(a.padron)
     hom, sin, ok = homologacion(), set(), True

@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.896
+Versión: 1.0.901
 Fecha: 2026-12-04
-Alcance: T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre
+Alcance: T-697 — P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t728-guardian-tests-vivos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5cf528a9376f738c3256c7c485015922cb5da7f8
+Cambios/motivo: entrada docs/registro/2026-12-03_t697-p80-imagen.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4e9d8e563f9d0b441ae371c21a88f8309de4c633
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: git:5cf528a9376f738c3256c7c485015922cb5da7f8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.901 · [2026-12-03 — T-697 — P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-03_t697-p80-imagen.md)
+- 1.0.900 · [2026-12-04 — T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo](registro/2026-12-04_claude-t734-imagenes-reanudar.md)
+- 1.0.899 · [2026-12-03 — T-687 — M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado](registro/2026-12-03_t687-escalera-certificado.md)
+- 1.0.898 · [2026-12-03 — T-689b — Ninguna página del INE entra sin huella](registro/2026-12-03_t-689b.md)
+- 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
 - 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
 - 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
 - 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)

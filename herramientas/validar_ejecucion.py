@@ -3,14 +3,18 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Validación de ejecución
-VERSIÓN: 1.3.6
-NOMBRE DE VERSIÓN: Provincia dura y disciplina municipal — Gobernanza R015
-FECHA: 2026-11-12
+VERSIÓN: 1.3.7
+NOMBRE DE VERSIÓN: Provincia dura y disciplina municipal — escalera D-268 con certificado
+FECHA: 2026-12-03
 QUÉ HACE: valida cardinalidad, unicidad, población, contigüidad, integridad provincial y disciplina de división municipal.
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.
 MOTIVO: cerrar la deuda de auditoría y hacer verificable la disciplina de versiones.
-ANTERIOR: legacy/herramientas/validar_ejecucion_v1.3.1.py
+ANTERIOR: legacy/herramientas/validar_ejecucion_v1.3.6_20261203.py
+CAMBIO 1.3.7 (T-687, D-268): acepta las relajaciones de la escalera de Deslinde solo con el certificado que M04 deja
+  junto a su salida (ddd_core.escalera_d268) y solo en sus municipios: ② sin techo en el distrito del municipio y sin
+  R-MUN-MIN; ③ el municipio se puede partir (máx.); ④ dos distritos mixtos. Sin certificado, nada cambia (rojo); un
+  certificado mal formado o ligado a otra salida M04 es un fallo. El informe lleva `escalera_d268` si lo hay.
 CAMBIO 1.3.6 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions, recalculado sobre las secciones:
   solo el distrito de una partición exenta con K=1 queda sin techo; sin la clave nada cambia.
 ANTERIOR 1.3.5: legacy/herramientas/validar_ejecucion_v1.3.5_20261112.py
@@ -36,6 +40,7 @@ from ddd_core.config import load_params_yaml,module_cfg, hard_limits
 from ddd_core.territorial_validation import strict_population_series, validate_geodataframe
 from ddd_core.population_floor_exemptions import exempt_municipalities, municipalities_touch_exempt
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap
+from ddd_core import escalera_d268
 
 def read_geo(path:Path):
     return gpd.read_file(f"zip://{path}" if path.suffix==".zip" else path)
@@ -76,6 +81,19 @@ def cap_exempt_districts(cfg,s6,val,sec,did):
     prov_field=s6.get('province_field',val.get('province_field','CPRO'))
     if not exempt or prov_field not in sec.columns:return set()
     return {str(d) for d,g in sec.groupby(did) if math.isinf(district_cap(0.0,g[prov_field].dropna().astype(str),exempt))}
+
+def _district_municipalities(s6,val,g):
+    mun_field=s6.get('municipality_field',val.get('municipality_field','CUMUN'))
+    id_field=s6.get('id_field','CUSEC')
+    if mun_field in g.columns:return g[mun_field].astype(str)
+    if 'CUMUN' in g.columns:return g['CUMUN'].astype(str).str.zfill(5)
+    if id_field in g.columns:return g[id_field].astype(str).str[:5]
+    return pd.Series(dtype=str)
+
+def ladder_cap_exempt_districts(relaj,s6,val,sec,did):
+    """1.3.7 (T-687): distritos sin techo por el peldaño ② certificado (los que contienen su municipio)."""
+    if not relaj.techo:return set()
+    return {str(d) for d,g in sec.groupby(did) if relaj.distrito_sin_techo(_district_municipalities(s6,val,g))}
 
 def districts_above_cap(summ,pop_col,cap,exempt_ids):
     """Distritos del resumen M06 sobre el techo, salvo los exentos del contrato."""
@@ -157,6 +175,10 @@ def main():
     below=districts_below_floor(summ,pop_col,floor,exempt_ids) if pop_col else []
     try:cap_exempt_ids=cap_exempt_districts(cfg,s6,val,sec,did)
     except CapExemptionError as exc:fails.append(str(exc));cap_exempt_ids=set()
+    try:relaj=escalera_d268.cargar(cfg)
+    except escalera_d268.EscaleraError as exc:fails.append(f'escalera D-268: {exc}');relaj=escalera_d268.VACIA
+    ladder_cap_ids=ladder_cap_exempt_districts(relaj,s6,val,sec,did)
+    cap_exempt_ids=cap_exempt_ids|ladder_cap_ids
     above=districts_above_cap(summ,pop_col,cap,cap_exempt_ids) if pop_col else []
     if below:fails.append(f'distritos bajo límite poblacional={len(below)}')
     if above:fails.append(f'distritos sobre límite poblacional={len(above)}')
@@ -206,9 +228,10 @@ def main():
                 max_allowed=max(1,int(math.ceil(p/target))) if p>0 else 1
                 mixed=[d for d in dids if len(district_municipalities.get(d,set()))>1]
                 reasons=[]
-                if len(dids)<min_allowed:reasons.append(f'min={min_allowed}')
-                if len(dids)>max_allowed:reasons.append(f'max={max_allowed}')
-                if len(dids)>1 and len(mixed)>1:reasons.append(f'mixtos={len(mixed)}>1')
+                max_mixed=relaj.max_mixtos(mun,1)
+                if len(dids)<min_allowed and not relaj.sin_minimo(mun):reasons.append(f'min={min_allowed}')
+                if len(dids)>max_allowed and not relaj.sin_maximo(mun):reasons.append(f'max={max_allowed}')
+                if len(dids)>1 and len(mixed)>max_mixed:reasons.append(f'mixtos={len(mixed)}>{max_mixed}')
                 if reasons:
                     municipality_violations.append({'municipality_id':mun,'population':p,'districts':dids,'mixed_districts':mixed,'allowed_min':min_allowed,'allowed_max':max_allowed,'reasons':reasons})
             if municipality_violations:fails.append(f'municipios con fragmentación inválida={len(municipality_violations)}')
@@ -220,7 +243,8 @@ def main():
         'province_crossings':province_crossings,'province_district_counts':province_counts,
         'municipality_discipline_field':municipality_discipline_field,
         'municipality_discipline_strategy':str(partitioning.get('strategy') or 'municipality'),
-        'municipality_violations':municipality_violations,'failures':fails
+        'municipality_violations':municipality_violations,'failures':fails,
+        **({'escalera_d268':{**relaj.resumen(),'districts_without_cap':sorted(ladder_cap_ids)}} if not relaj.vacia else {})
     }
     report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     if fails:
