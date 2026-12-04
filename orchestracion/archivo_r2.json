@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-04T06:05:10Z",
+  "actualizado_en": "2026-12-04T06:43:22Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -13042,16 +13042,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/las-palmas/ultimo/audit.zip"
     },
     "interno/estados/nacionales/las-palmas/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:35:47Z",
-      "artefacto": "ddd-minimo-43782596037-M06",
-      "artefacto_origen": "ddd-state-43782596037-M06",
-      "artifact_id": 14190926062,
-      "caducidad_original": "2026-11-30T01:33:45Z",
-      "run_id": "43782596037",
-      "sha256": "171e59c444ac1aae8a71f349a99338aeb57d6f733d57aa008b2b691c87758a81",
-      "sha256_estado_original": "5f08b5cf16df7b97ec3a67f07b7c1d8c8b1917157bc77516318d3dafb94dae13",
-      "tamano_bytes": 1511757,
-      "tamano_estado_original": 103467562,
+      "archivado_en": "2026-12-04T06:43:18Z",
+      "artefacto": "ddd-minimo-47272988089-M06-campaign-47272988089-1--01--nac35",
+      "artefacto_origen": "ddd-state-47272988089-M06-campaign-47272988089-1--01--nac35",
+      "artifact_id": 15815334332,
+      "caducidad_original": "2026-12-18T06:40:07Z",
+      "run_id": "47272988089",
+      "sha256": "5fd84e65dbd1adf36ae5f8429d92dabf90bc2ec961bdafd18589ea7531895b14",
+      "sha256_estado_original": "f35b505ecde2a8d76d6ce88a30467ffea138278edd70cdd6df6be2ed09f7f8ca",
+      "tamano_bytes": 1473567,
+      "tamano_estado_original": 117731766,
       "territorio": "nac35",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/las-palmas/ultimo/minimo-m06.zip"
     },
