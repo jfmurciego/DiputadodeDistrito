@@ -123,10 +123,11 @@ class ControlesObligatorios(unittest.TestCase):
         )
 
     def test_reproducibilidad(self) -> None:
-        if self.reg["reproducibilidad"]["require_pythonhashseed_zero"]:
-            self.assertRegex(self.fuente, r"require_pythonhashseed_zero\s*:\s*bool\s*=\s*True")
-        if self.reg["reproducibilidad"]["garantia_monotonia"]:
-            self.assertRegex(self.fuente, r"selected_rank\s*>\s*initial_rank")
+        # T-707: antes cada aserción iba dentro de un `if` y con la clave a false no comprobaba nada.
+        self.assertTrue(self.reg["reproducibilidad"]["require_pythonhashseed_zero"])
+        self.assertRegex(self.fuente, r"require_pythonhashseed_zero\s*:\s*bool\s*=\s*True")
+        self.assertTrue(self.reg["reproducibilidad"]["garantia_monotonia"])
+        self.assertRegex(self.fuente, r"selected_rank\s*>\s*initial_rank")
 
 
 if __name__ == "__main__":

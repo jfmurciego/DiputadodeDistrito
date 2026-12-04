@@ -15,7 +15,7 @@ import yaml
 
 from tests._t379_2a import APP, P40_PREPARAR, REGISTRO_PR, deshacer, es_registro
 from tests._t379_3b import deshacer as sin_3b, sin_p00_en_p40
-from tests import _t430d, _t583, _t596  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
+from tests import _t430d, _t583, _t596, _t706b, _t713  # T-596 (PAUT 1.7.0): se deshace solo la fusión de los automáticos
 from tests._t379_2b import sin_t449
 from tests._uses_sin_version import cargar
 
@@ -93,13 +93,16 @@ class Huellas(Base):
                 texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
+                if n == "p40-publicacion":  # T-709 (P40 1.12.0), posterior a T-695: respaldo de R2 de la descarga completa
+                    from tests import _t709
+                    texto = _t709.texto(texto)
                 if n in ("p40-publicacion", "p70-archivo"):  # T-695 (P40 1.11.1, P70 1.3.1), posterior a la 2a: listados por nombre
                     from tests import _t695
                     texto = _t695.texto(texto)
                 ahora = cargar(texto)
                 if n == "p90-automatico":  # T-430 3c (P90 1.5.0), posterior a la 2a: se deshace solo eso
                     from tests import _t556  # T-556 (1.5.6): sin el entorno publicacion de los jobs de R2 de la web
-                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t596.deshacer(_t583.deshacer(ahora))))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
+                    ahora = _t430d.deshacer_3c(_t430d.deshacer_medicion(_t430d.deshacer_nombre_ia(_t556.deshacer(_t596.deshacer(_t583.deshacer(_t713.deshacer(_t706b.deshacer(ahora))))))))  # T-583 (1.6.0) primero; T-450 §4 (1.5.2), T-457 (1.5.3)
                 if n == "p10-fuentes":  # T-449 (P10 1.0.3), posterior a la 2a: se deshace solo el espejo
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
@@ -107,8 +110,8 @@ class Huellas(Base):
                     from tests import _t670  # T-670 (p70 1.3.0): sin la acción P76
                     ahora = _t443.deshacer(_t670.deshacer(ahora))
                 if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
-                    from tests import _t582
-                    ahora = _t582.deshacer_p40(ahora)
+                    from tests import _t582, _t677_p40  # T-677 (P40 1.12.1): permisos por job, aún antes
+                    ahora = _t582.deshacer_p40(_t677_p40.deshacer_p40(ahora))
                 if n == "p40-publicacion":  # T-443 (P40 1.6.0), posterior a la 2a: se deshace solo el paso de promover
                     from tests import _t443
                     from tests import _t454

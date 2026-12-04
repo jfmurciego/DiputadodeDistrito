@@ -1,6 +1,22 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.12
+# VERSIÓN: 1.0.14
+# CAMBIOS 1.0.14: T-726: en campaña, M01-M03 (paso compartido `*module_steps`, solo STAGE M01/M02/M03) y «Preparar
+#   unidades internas» leen el contrato registrado en ESTA campaña: `campana_registro.py superponer --antes 20` re-aplica
+#   en el checkout, sin git, las capturas del territorio anteriores a P24 (P11 rematerializa ahí el contrato con el
+#   paquete de este run). Es la misma función que usa `ensayo` en «Acreditar evidencia durable previa a Formación
+#   inicial» (también `--antes 20`): un solo contrato para sellar y para acreditar la partición. Sin campaña, igual que
+#   la 1.0.13. M04-M06 no cambian.
+# MOTIVO 1.0.14: P00 47259703909, job 144810148661 (nac35, Las Palmas): «particionado físico materializado no coincide
+#   con contrato, lookup y reparto DDD». La partición se selló con el contrato de SOURCE_REF (paquete b8af7854…) y se
+#   acreditó con el de la campaña (identidad 5eaf4aaa…): solo difería `source_identity`.
+# ANTERIOR (1.0.13): legacy/workflows/p20-distritos_v1.0.13_20261204.yml
+# CAMBIOS 1.0.13: T-704 (PR A, contención; no cambia ningún resultado): el paso «P26 entorno del motor 2» fija setup-python
+#   al parche exacto que usa hoy (3.13.18) en vez del flotante '3.13', que toma el último parche disponible y cambia las
+#   huellas de P26 a mitad de campaña sin que nadie lo decida. Nada más cambia.
+# MOTIVO 1.0.13: P00 46998529785, job 143904624432 (nac13, «P26 Consolidación territorial»): «Successfully set up CPython
+#   (3.13.18)» (igual en los jobs 143904675317 y 143904894752).
+# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
 #   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
@@ -1147,6 +1163,24 @@ jobs:
           tags: ddd-production:${{ github.sha }}
           cache-from: type=gha,scope=ddd-production-${{ github.sha }}
           cache-to: type=gha,mode=max,scope=ddd-production-${{ github.sha }}
+      - name: Contrato registrado en la campaña (T-726)
+        if: ${{ inputs.campana && (env.STAGE == 'M01' || env.STAGE == 'M02' || env.STAGE == 'M03') }}
+        shell: bash
+        env: &contrato_campana_env
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: &contrato_campana_run |
+          set -euo pipefail
+          # T-726: el mismo contrato que la acreditación pre-M04 (ensayo --antes 20): capturas de P10-P24 re-aplicadas
+          # en el checkout, sin git. P11 rematerializa ahí el contrato con el paquete de este run.
+          tocadas="$(python3 herramientas/campana_registro.py superponer --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --antes 20)"
+          echo "Contrato de la campaña $CAMPANA para $CAMPANA_TERRITORIO: $tocadas"
       - id: state
         if: ${{ env.PREVIOUS_STAGE != '' }}
         name: Resolver estado anterior
@@ -1239,7 +1273,7 @@ jobs:
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - name: P26 dependencias del motor 2 (las de la batería)
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         shell: bash
@@ -1527,6 +1561,11 @@ jobs:
           tags: ddd-production:${{ github.sha }}
           cache-from: type=gha,scope=ddd-production-${{ github.sha }}
           cache-to: type=gha,mode=max,scope=ddd-production-${{ github.sha }}
+      - name: Contrato registrado en la campaña (T-726)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env: *contrato_campana_env
+        run: *contrato_campana_run
       - id: state
         name: Resolver entrada M03
         shell: bash

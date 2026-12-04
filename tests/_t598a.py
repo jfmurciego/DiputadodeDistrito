@@ -183,6 +183,9 @@ def deshacer_auto(doc):
         if doc["name"] == "P80 Verificación del motor":  # T-697 (P80 1.3.0), posterior: el motor pasa a la imagen
             from tests import _t697
             doc = _t697.deshacer(doc)
+        if doc["name"] == "P40 Publicación":  # T-709 (P40 1.12.0), posterior a T-695: respaldo de R2 de la descarga completa
+            from tests import _t709
+            doc = _t709.deshacer(doc)
         if doc["name"] in ("P40 Publicación", "P70 Archivo"):  # T-695 (P40 1.11.1, P70 1.3.1), posterior: listados por nombre
             from tests import _t695
             doc = _t695.deshacer(doc)
