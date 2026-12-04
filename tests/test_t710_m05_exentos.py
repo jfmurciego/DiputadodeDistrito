@@ -35,9 +35,11 @@ import pandas as pd
 from ddd_core import m05_opt_engine_v741 as m05
 
 ROOT = Path(__file__).resolve().parents[1]
-# Motor anterior (7.4.6, T-687), copia en legacy/. La imagen de CI excluye legacy/ddd_core (.dockerignore): sin la
-# copia, los tests que comparan con él se saltan (skip declarado) y corren en local.
+# Motor anterior (7.4.6, T-687), copia en legacy/. La imagen de CI excluye legacy/ddd_core (.dockerignore): los
+# controles comparan con REFERENCIA, generada con él (`python tests/test_t710_m05_exentos.py --referencia`); sin la
+# copia solo se salta la regeneración de la referencia (skip declarado), que corre en local.
 ANTERIOR = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.6_20261204.py"
+REFERENCIA = ROOT / "tests" / "fixtures" / "t710_referencia_m05_746.json"
 
 PARTES = ROOT / "inputs" / "partes"
 SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"  # reconstruir_fuentes.sh
@@ -49,9 +51,18 @@ CODIGOS = {"Arrecife": "35004", "Haría": "35010", "San Bartolomé": "35018", "T
 FIXTURE = ROOT / "tests" / "fixtures" / "t710_padron_lanzarote_2025.csv"
 
 
+def _filas_fixture():
+    return [l for l in FIXTURE.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+
+
+def _sha_filas_fixture():
+    """sha256 de las filas de datos del fixture (sin las líneas de comentario), declarado en su cabecera."""
+    return hashlib.sha256(("\n".join(_filas_fixture()) + "\n").encode("utf-8")).hexdigest()
+
+
 def _fixture_lanzarote():
     """Población 2025 de cada municipio de 35-G01, del fixture versionado (código → población)."""
-    filas = [l.split(",") for l in FIXTURE.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    filas = [l.split(",") for l in _filas_fixture()]
     return {cod: int(pob) for cod, _mun, pob in filas[1:]}
 
 
@@ -160,15 +171,6 @@ def _optimo_contiguo():
     return best
 
 
-def _load_legacy(caso):
-    if not ANTERIOR.is_file():
-        caso.skipTest("sin legacy/ddd_core en esta imagen (.dockerignore): la comparación con el motor anterior corre en local")
-    spec = importlib.util.spec_from_file_location("m05_engine_anterior", ANTERIOR)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 class DistritosExentosEquilibrados(unittest.TestCase):
     def test_35g01_los_dos_distritos_quedan_lo_mas_cerca_posible(self):
         assign, rep = _run(m05, ["35-G01"])
@@ -193,32 +195,73 @@ class DistritosExentosEquilibrados(unittest.TestCase):
         self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(assign).values()), [0.656, 0.768])
 
     def test_35g01_antes_quedaba_desequilibrado(self):
-        """El motor anterior (7.4.6, legacy) deja 0,953 y 0,471: el recuento «fuera de tolerancia» frente al objetivo general
-        prefería un distrito cerca de la media general."""
-        assign, _ = _run(_load_legacy(self), ["35-G01"])
-        self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(assign).values()), [0.471, 0.953])
+        """Referencia del motor anterior (7.4.6): 0,953 y 0,471, porque el recuento «fuera de tolerancia» frente al
+        objetivo general prefería un distrito cerca de la media general. El motor actual da otro reparto."""
+        ref = _referencia()["exenta_35g01"]
+        self.assertEqual(sorted(round(p / TARGET, 3) for p in _pops(ref["reparto"]).values()), [0.471, 0.953])
+        nuevo, _ = _run(m05, ["35-G01"])
+        self.assertNotEqual(nuevo, ref["reparto"])
 
     def test_sin_particion_exenta_igual_que_anterior(self):
-        """Sin particiones exentas de suelo el objetivo local es el general: mismo reparto e informe que el motor anterior (7.4.6)."""
+        """Sin particiones exentas de suelo el objetivo local es el general: mismo reparto y objective_final que el
+        motor anterior (7.4.6), fijados en la referencia."""
         nuevo, rep_n = _run(m05, [])
-        viejo, rep_v = _run(_load_legacy(self), [])
-        self.assertEqual(nuevo, viejo)
-        self.assertEqual(rep_n["objective_final"], rep_v["objective_final"])
+        ref = _referencia()["sin_exenta"]
+        self.assertEqual(nuevo, ref["reparto"])
+        self.assertEqual(rep_n["objective_final"], ref["objective_final"])
         self.assertEqual(rep_n["floor_exempt_partition_balance"], {})
 
     def test_particion_exenta_k1_igual_que_anterior(self):
         """Con K=1 no hay nada que equilibrar entre sí: un distrito exento solo en su partición conserva el objetivo
-        general y el ámbito del recocido; el resultado es el del motor anterior, 7.4.6 (Menorca en nac07; aut04 y aut05)."""
-        nuevo = _run_k1(m05)
-        viejo = _run_k1(_load_legacy(self))
-        self.assertEqual(nuevo[0], viejo[0])
-        self.assertEqual(nuevo[1]["objective_final"], viejo[1]["objective_final"])
-        self.assertEqual(nuevo[1]["active_provinces"], viejo[1]["active_provinces"])
-        self.assertIn("35-G09", nuevo[1]["active_provinces"])
-        self.assertEqual(nuevo[1]["floor_exempt_partition_balance"], {})
+        general y el ámbito del recocido; el resultado es el del motor anterior, 7.4.6 (Menorca en nac07; aut04 y
+        aut05), fijado en la referencia."""
+        nuevo, rep_n = _run_k1(m05)
+        ref = _referencia()["k1"]
+        self.assertEqual(nuevo, ref["reparto"])
+        self.assertEqual(rep_n["objective_final"], ref["objective_final"])
+        self.assertEqual(rep_n["active_provinces"], ref["active_provinces"])
+        self.assertIn("35-G09", rep_n["active_provinces"])
+        self.assertEqual(rep_n["floor_exempt_partition_balance"], {})
+
+
+def _calcular_referencia(engine):
+    """Los tres casos de control con un motor dado (la referencia se genera con el anterior, 7.4.6)."""
+    exenta, _ = _run(engine, ["35-G01"])
+    sin, rep_s = _run(engine, [])
+    k1, rep_k = _run_k1(engine)
+    return {
+        "exenta_35g01": {"reparto": exenta},
+        "sin_exenta": {"reparto": sin, "objective_final": rep_s["objective_final"]},
+        "k1": {"reparto": k1, "objective_final": rep_k["objective_final"], "active_provinces": rep_k["active_provinces"]},
+    }
+
+
+def _cargar_anterior():
+    spec = importlib.util.spec_from_file_location("m05_engine_anterior", ANTERIOR)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _referencia():
+    return json.loads(REFERENCIA.read_text(encoding="utf-8"))["casos"]
+
+
+class ReferenciaMotorAnterior(unittest.TestCase):
+    def test_referencia_es_la_del_motor_anterior(self):
+        """La referencia declara el sha256 del motor con que se generó; con su copia en legacy/ se recalcula igual."""
+        datos = json.loads(REFERENCIA.read_text(encoding="utf-8"))
+        if not ANTERIOR.is_file():
+            self.skipTest("sin legacy/ddd_core en esta imagen (.dockerignore): la regeneración de la referencia corre en local")
+        self.assertEqual(hashlib.sha256(ANTERIOR.read_bytes()).hexdigest(), datos["motor_sha256"])
+        self.assertEqual(json.loads(json.dumps(_calcular_referencia(_cargar_anterior()))), datos["casos"])
 
 
 class PadronVersionado(unittest.TestCase):
+    def test_fixture_declara_el_sha256_de_sus_filas(self):
+        cabecera = [l for l in FIXTURE.read_text(encoding="utf-8").splitlines() if l.startswith("# sha256 de las filas")]
+        self.assertEqual(cabecera, [f"# sha256 de las filas de datos (sin comentarios): {_sha_filas_fixture()}"])
+
     def test_fixture_igual_al_padron_versionado(self):
         padron = _padron_partes()
         if padron is None:
@@ -265,4 +308,11 @@ def _run_k1(engine):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    if sys.argv[1:] == ["--referencia"]:
+        REFERENCIA.write_text(json.dumps({
+            "motor": str(ANTERIOR.relative_to(ROOT)),
+            "motor_sha256": hashlib.sha256(ANTERIOR.read_bytes()).hexdigest(),
+            "casos": _calcular_referencia(_cargar_anterior()),
+        }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    else:
+        unittest.main()
