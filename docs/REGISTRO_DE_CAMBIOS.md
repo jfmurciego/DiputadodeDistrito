@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.883
+Versión: 1.0.884
 Fecha: 2026-12-04
-Alcance: T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales
+Alcance: T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t712-p12-sin-datos-oficiales.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ca6550d4c022d8118ef8151b40b2ab60081a6eb3
+Cambios/motivo: entrada docs/registro/2026-12-03_t717-aws-con-tope.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a4090f9f1fec9218f9472105b56e07abd9e2d063
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ca6550d4c022d8118ef8151b40b2ab60081a6eb3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
 - 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
 - 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
 - 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
