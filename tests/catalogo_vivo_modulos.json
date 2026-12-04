@@ -88,6 +88,7 @@
   "test_t634_checkout_tras_ensayo",
   "test_t690_ensayo_campana",
   "test_t696_estado_final_catalogo",
+  "test_t728_guardian_tests_vivos",
   "test_temporal_source_preflight_contract"
  ],
  "no_leen": [
@@ -1214,6 +1215,7 @@
   "test_t718b_nac47_puente_tudela": "307032454554994a01f9bc2ad8dc1e397da389a0f545754e4cf1a7e32f13c191",
   "test_t724c_espejo_en_p90": "6e4b345ebbcecd0563832485fe62ccf1eb4f13979c5edd0170ccffd326149213",
   "test_t726_identidad_particion_campana": "773ba5e6b8deb379c38b18fd402b9d19101a17df6e4ca21a899e90b962a3fe9e",
+  "test_t728_guardian_tests_vivos": "dc07bf8119545ae9cc38304501f41c446c71d30b8537dfe3e83b783e2b83d926",
   "test_t78_rol_herramientas": "78e84a83b6771c292c459dccda4ba5cfdbbefc54c5e90b9a1445b069b581b65c",
   "test_t83a_historico_m07": "662d83701ca765ac2a59bb34be543fe7248bbe4552ada1f29a85d642bc1cf3c7",
   "test_t91_receipt_tras_archivo": "7b17d97716c38fc986af91b180f0b832a18cbe3faa22adc22ce8a373baa1a0ba",
