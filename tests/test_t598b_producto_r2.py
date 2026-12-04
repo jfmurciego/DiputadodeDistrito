@@ -536,7 +536,7 @@ class CierreSinSilencios(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp)
         b = self.tmp / "bin"
         b.mkdir()
-        for nombre, cuerpo in (("python3", STUB_PY.replace("PYTHON", sys.executable)), ("gh", "#!/bin/sh\necho gh \"$@\" >> \"$LLAMADAS\"\nexit 0\n")):
+        for nombre, cuerpo in (("python3", STUB_PY.replace("PYTHON", sys.executable)), ("gh", "#!/bin/sh\necho gh \"$@\" >> \"$LLAMADAS\"\nexit ${GH_RC:-0}\n")):
             f = b / nombre
             f.write_text(cuerpo)
             f.chmod(0o755)
@@ -544,8 +544,8 @@ class CierreSinSilencios(unittest.TestCase):
         self.llamadas.write_text("")
         self.env = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", LLAMADAS=str(self.llamadas))
 
-    def _bash(self, script, codigos):
-        env = dict(self.env, CODIGOS=json.dumps(codigos))
+    def _bash(self, script, codigos, **extra):
+        env = dict(self.env, CODIGOS=json.dumps(codigos), **extra)
         return subprocess.run(["bash", "-eo", "pipefail", "-c", script], env=env, cwd=self.tmp, capture_output=True, text=True)
 
     def _traer(self):
@@ -639,7 +639,7 @@ class CierreSinSilencios(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertNotIn("sigue", r.stdout)
 
-    def _p40(self, codigos):
+    def _p40(self, codigos, **extra):
         run = next(p["run"] for j in _doc("p40-publicacion")["jobs"].values() for p in j.get("steps") or []
                    if "descargar_run.sh <<'SH'" in str(p.get("run", "")))
         bloque = _bloque(run, "desde_r2() {", '"$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1\n  fi')
@@ -647,7 +647,7 @@ class CierreSinSilencios(unittest.TestCase):
         man.write_text(json.dumps({"phases": [{"artifact": "ddd-state-9-M06-ns", "artifact_digest": "sha256:" + "b" * 64}]}))
         (self.tmp / ".ddd-publication" / "descargas").mkdir(parents=True, exist_ok=True)
         pre = f'run=9; ns=ns; k=9-ns; root=r; man={man}; pats=(--pattern x)\n'
-        r = self._bash(pre + bloque, codigos)
+        r = self._bash(pre + bloque, codigos, **extra)
         fallo = self.tmp / ".ddd-publication" / "descargas" / "9-ns.fallo"
         return r, (fallo.read_text() if fallo.exists() else ""), self.llamadas.read_text()
 
@@ -670,6 +670,23 @@ class CierreSinSilencios(unittest.TestCase):
                 self.assertEqual(r.returncode, 1)
                 self.assertTrue(fallo)
                 self.assertNotIn("gh run download", llamadas)
+
+    def test_p40_producto_ausente_dice_rehacer_con_p00(self):
+        """Planificador (04-12): lo de más de 14 días no se recupera (regla de R2), se rehace con la P00; el motivo lo dice."""
+        linea = "producto de más de 14 días: rehacer con P00"
+        for codigos, extra in (({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 44}, {}),  # M06 (o su copia conservada) sin auditoría
+                               ({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 0, "ddd-decision": 44}, {}),
+                               ({}, {"GH_RC": "1"})):  # nada en R2 y Actions tampoco lo tiene
+            with self.subTest(codigos=codigos, extra=extra):
+                r, fallo, _ = self._p40(codigos, **extra)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn(linea, fallo)
+        for codigos in ({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 45}, {"ddd-state-9-M06": 0, "ddd-audit-9-ns": 1},
+                        {"ddd-state-9-M06": 45}, {"ddd-state-9-M06": 44, "ddd-decision": 1}):  # control negativo: no es «no está»
+            with self.subTest(negativo=codigos):
+                r, fallo, _ = self._p40(codigos)
+                self.assertEqual(r.returncode, 1)
+                self.assertNotIn(linea, fallo)
 
     def test_p40_campana_anterior_baja_de_actions(self):
         r, fallo, llamadas = self._p40({})

@@ -139,6 +139,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
       case "$n:$rc" in
         *:0) ;;
         ddd-audit-electoral-*:44|ddd-state-*-M08-*:44) ;;  # sin parte electoral (solo el mapa)
+        *:44) echo "$n no está en R2 para $ns; producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
         *) echo "$n en R2 no utilizable (rc $rc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
       esac
     done
@@ -153,7 +154,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
     done
     rm -rf "$root"; mkdir -p "$root"
     if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-      echo "el run $run no se pudo descargar para $ns (anterior a T-598b: solo Actions)" > ".ddd-publication/descargas/$k.fallo"; exit 1
+      echo "el run $run no se pudo descargar para $ns (ni en R2 ni en Actions); producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1
     fi
   else
     echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1'''

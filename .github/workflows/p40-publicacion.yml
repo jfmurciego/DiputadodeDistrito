@@ -6,7 +6,8 @@
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
-#   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). El resto, idéntico.
+#   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). Si un producto no está (44), el
+#   motivo dice «producto de más de 14 días: rehacer con P00» (regla de ciclo de vida de R2, Planificador 04-12). El resto, idéntico.
 # ANTERIOR (1.12.1): legacy/workflows/p40-publicacion_v1.12.1_20261204.yml
 # CAMBIOS 1.12.1: T-677 (T-554): permisos por job. El bloque del workflow baja a `contents: read`, `actions: read`; `publicar` declara
 #   los cuatro que heredaba (contents y pages de escritura, actions de lectura, id-token) y `preparar` solo `contents: write` y
@@ -537,6 +538,7 @@ jobs:
                 case "$n:$rc" in
                   *:0) ;;
                   ddd-audit-electoral-*:44|ddd-state-*-M08-*:44) ;;  # sin parte electoral (solo el mapa)
+                  *:44) echo "$n no está en R2 para $ns; producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
                   *) echo "$n en R2 no utilizable (rc $rc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
                 esac
               done
@@ -551,7 +553,7 @@ jobs:
               done
               rm -rf "$root"; mkdir -p "$root"
               if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-                echo "el run $run no se pudo descargar para $ns (anterior a T-598b: solo Actions)" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                echo "el run $run no se pudo descargar para $ns (ni en R2 ni en Actions); producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1
               fi
             else
               echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
