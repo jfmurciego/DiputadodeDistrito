@@ -122,7 +122,7 @@ class RecoverUnregisteredSourceContract(unittest.TestCase):
         self.assertIn('actions/runs/$REGISTERED_RUN_ID/artifacts', download)
         self.assertIn('length==1', download)
         self.assertIn('"$actual_digest" == "$REGISTERED_ARTIFACT_SHA256"', download)
-        self.assertIn('gh run download "$REGISTERED_RUN_ID"', download)
+        self.assertIn('herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$REGISTERED_RUN_ID"', download)  # T-721: envoltorio único
         self.assertNotIn("actions/runs?status=completed", download)
         self.assertTrue(all(
             "steps.previous.outputs.reused_candidate != 'true'" in str(step.get("if"))

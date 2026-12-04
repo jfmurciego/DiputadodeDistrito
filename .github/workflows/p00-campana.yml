@@ -1,6 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.3 · FECHA: 2026-12-04 · ESTADO: candidato
+# VERSIÓN: 1.4.4 · FECHA: 2026-12-04 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.3_20261204.yml
+# CAMBIOS 1.4.4: T-721: toda descarga de artefactos de este workflow (las dos evidencias de «Resolver y acreditar
+#   candidato huérfano») pasa por `herramientas/descargar_artefacto.py` con `--sin-respaldo` (son opcionales): cuota
+#   de Actions reintentada con esperas acotadas y tope de cuota acumulado por job. Sustituye a `gh run download`
+#   suelto. Nada más cambia.
+# MOTIVO 1.4.4: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR de la 1.4.3: legacy/workflows/p00-campana_v1.4.2_20261203.yml
 # CAMBIOS 1.4.3: T-677 (T-552): en la prueba de humo (`pull_request`) el paso «Semáforo por territorio» ya no recibe las claves ni el
 #   bucket de R2 (usa el almacén local `dir:`). Fuera de la prueba de humo, idéntico.
 # MOTIVO 1.4.3: custodia de llaves (revisión de seguridad T-677).
@@ -547,8 +555,8 @@ jobs:
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.initial.json"
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$audit" --dir "$evidence/audit" || true
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$report" --dir "$evidence/report" || true
+            python3 -m herramientas.descargar_artefacto --sin-respaldo --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$audit" --dir "$evidence/audit" || true
+            python3 -m herramientas.descargar_artefacto --sin-respaldo --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$report" --dir "$evidence/report" || true
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.confirm.json"

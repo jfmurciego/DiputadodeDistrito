@@ -3,9 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 05 — Optimizar distritos
-VERSIÓN: 7.8.8
-NOMBRE DE VERSIÓN: Estados poblacionales finales y staging completo de M06
-FECHA: 2026-11-12
+VERSIÓN: 7.8.9
+NOMBRE DE VERSIÓN: Estados poblacionales finales y staging completo de M06 · escalera D-268 con certificado
+FECHA: 2026-12-03
 ESTADO: candidato; reparación focal por defecto y estrategia privada experimental optativa con validación oficial obligatoria.
 FUNCIÓN: ejecutar el motor base M05 v7.4.1, aplicar pulido determinista y reparar violaciones duras; la estrategia
 private_annealing explora copias privadas y solo promueve una candidata tras validación final oficial.
@@ -15,7 +15,11 @@ REGLAS DURAS: no modifica contratos, tolerancias ni cuotas; una desactivación e
 automática solo ocurre ante violaciones duras sobre una partición estructuralmente válida.
 CAMBIOS: reconstruye estados poblacionales y reporte desde asignaciones finales; dirige todas las salidas M06 de la puerta privada a staging y limpia el informe operativo temporal del validador.
 MOTIVO: impedir atributos y diagnósticos obsoletos y proteger productos duraderos mientras se valida una candidata privada.
-ANTERIOR: legacy/modulo05/05_optimizar_distritos_v7.8.7_2026-11-12.py
+ANTERIOR: legacy/modulo05/05_optimizar_distritos_v7.8.8_2026-12-03.py
+CAMBIO 7.8.9 (T-687, D-268): peldaño ② de la escalera de Deslinde solo con el certificado que M04 deja junto a su salida
+(ddd_core.escalera_d268): el distrito que contiene el municipio certificado no tiene techo en el estado poblacional final y
+queda fuera de la reparación (como el de una partición exenta, D-83). ③ y ④ los aplica el motor base 7.4.6 (disciplina).
+Sin certificado nada cambia; un certificado mal formado o ligado a otra salida M04 para M05.
 CAMBIO 7.8.8 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions en el estado poblacional final y
 en la reparación: el distrito de una partición exenta con K=1 es fijo (la isla entera) y queda fuera de la reparación.
 Sin validation.population_cap_exempt_partitions nada cambia.
@@ -38,6 +42,7 @@ from ddd_core.m05_private_annealing import repair_private
 from ddd_core.m05_atomic_output import run_staged_output
 from ddd_core.population_floor_exemptions import exempt_municipalities, municipalities_touch_exempt, units_touch_exempt
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap
+from ddd_core import escalera_d268
 
 BASE_ENGINE = ROOT / "ddd_core" / "m05_opt_engine_v741.py"
 WRAPPER_VERSION = "7.8.4"
@@ -218,11 +223,23 @@ def _cap_exempt(cfg):
     try:return cap_exempt_partitions(cfg)
     except CapExemptionError as exc:raise SystemExit(f"M05: {exc}") from exc
 
-def _district_caps(cfg,partitions_by_district,cap):
-    """Techos que difieren del general (solo distritos de una partición exenta); vacío sin exención."""
+def _ladder(cfg):
+    try:return escalera_d268.cargar(cfg)
+    except escalera_d268.EscaleraError as exc:raise SystemExit(f"M05: escalera D-268: {exc}") from exc
+
+def _district_caps(cfg,partitions_by_district,cap,municipalities_by_district=None):
+    """Techos que difieren del general (distritos de una partición exenta y, 7.8.9, los del peldaño ② certificado)."""
     exempt=_cap_exempt(cfg)
-    return {str(d):district_cap(cap,ps,exempt) for d,ps in partitions_by_district.items()
-            if district_cap(cap,ps,exempt)!=cap}
+    caps={str(d):district_cap(cap,ps,exempt) for d,ps in partitions_by_district.items()
+          if district_cap(cap,ps,exempt)!=cap}
+    relaj=_ladder(cfg)
+    if relaj.techo:
+        for d,muns in (municipalities_by_district or {}).items():
+            if relaj.distrito_sin_techo(muns):caps[str(d)]=float("inf")
+    return caps
+
+def _municipalities_by_district(g,did,munf):
+    return {str(d):set(frame[munf].astype(str)) for d,frame in g.groupby(did)} if munf in g.columns else {}
 
 def _refresh_final_population_products(cfg,s5,out_path,report_path):
     graph=json.loads(Path(str(s5["in_graph_json"])).read_text(encoding="utf-8"))
@@ -233,7 +250,7 @@ def _refresh_final_population_products(cfg,s5,out_path,report_path):
     floor_exempt={str(value).zfill(2) for value in ((cfg.get("validation") or {}).get("population_floor_exempt_partitions") or [])}
     provf=s5.get("province_field","CPRO"); munf=s5.get("municipality_field","CUMUN"); districts={}
     exempt_muns=exempt_municipalities(cfg)
-    caps=_district_caps(cfg,{str(d):set(frame[provf]) for d,frame in g.groupby(did)},cap)
+    caps=_district_caps(cfg,{str(d):set(frame[provf]) for d,frame in g.groupby(did)},cap,_municipalities_by_district(g,did,munf))
     for district,frame in g.groupby(did):
         provinces={str(value).zfill(2) for value in frame[provf]}
         if len(provinces)==1:
@@ -303,7 +320,17 @@ def _apply_population_repair(cfg,s5,out_path,report_path):
         adj={u:{v for v in vs if v not in fixed} for u,vs in adj.items() if u not in fixed}
         frozen_units=set(frozen_units)-fixed; baseline_frozen={u:d for u,d in baseline_frozen.items() if u not in fixed}
         frozen_districts={d for d in frozen_districts if d in set(assignments.values())}
-    district_caps=_district_caps(cfg,{str(d):set(x[provf]) for d,x in g.groupby(did)},cap)
+    relaj=_ladder(cfg)
+    if relaj.techo and munf in g.columns:
+        # 7.8.9: peldaño ② certificado: el distrito del municipio no tiene techo y queda fuera de la reparación.
+        ladder_districts={d for d,x in g.groupby(did) if relaj.distrito_sin_techo(x[munf].astype(str))}
+        fixed={u for u,d in assignments.items() if d in ladder_districts}
+        units={u:row for u,row in units.items() if u not in fixed}
+        assignments={u:d for u,d in assignments.items() if u not in fixed}
+        adj={u:{v for v in vs if v not in fixed} for u,vs in adj.items() if u not in fixed}
+        frozen_units=set(frozen_units)-fixed; baseline_frozen={u:d for u,d in baseline_frozen.items() if u not in fixed}
+        frozen_districts={d for d in frozen_districts if d in set(assignments.values())}
+    district_caps=_district_caps(cfg,{str(d):set(x[provf]) for d,x in g.groupby(did)},cap,_municipalities_by_district(g,did,munf))
     floor_exempt={
         str(value).zfill(2)
         for value in ((cfg.get("validation") or {}).get("population_floor_exempt_partitions") or [])
