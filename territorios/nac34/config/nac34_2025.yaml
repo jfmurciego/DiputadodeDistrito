@@ -6,7 +6,7 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   source_population_year: 2025
   source_section_year: 2025
   schema_family: ddd-territory
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -283,7 +283,7 @@ resolved_source_contract:
   contract_sha256: 66a506bb7bc0befe9d528ff51278b36e5cac159feb6b0fcf5e74c20ba23fcf47
 generation_state:
   source_prepared: true
-  generation_enabled: false
+  generation_enabled: true
   package_sha256: 2a1264552c72cad5a5e203283fade6122d6f35f3a0cdc1fcf4de34a7815ef07b
   compatibility_identity_sha256: 31d3f49e41ccc92933f8efaefc624cd43405c49325d3e907269cd6cc943ebba2
   source_inputs:
@@ -335,3 +335,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
+  pre_m04_run_id: 47096278205
+  pre_m04_source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+  pre_m04_artifact_sha256: bb98e44a2d632641a7559c1326be6a978171e95a65cd09ed02677111685b29a7

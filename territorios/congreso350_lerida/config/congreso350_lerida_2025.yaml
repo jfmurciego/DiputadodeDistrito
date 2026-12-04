@@ -1,3 +1,9 @@
+# PROYECTO: Diputado de Distrito
+# VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# CAMBIOS: 1.0.1 (T-703): retirado el puente 2523401002-2523403001 (Tremp): en el seccionado 2025 la sección 2523403001
+#   es la 2523401002 (tabla INE configuracion/equivalencia_seccionado_ine_2026_a_2023.csv, 1:1, peso 1,0; parte de 1,5835 km²
+#   comprobada en el espejo) y las cuatro secciones del municipio forman una componente (docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json).
+# ANTERIOR: legacy/territorios/congreso350_lerida/config/congreso350_lerida_2025_v1.0.0_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito
   territory_id: congreso350_lerida
@@ -98,16 +104,7 @@ modulos:
     simplify_m: 0.0
     max_candidates: 0
     log_every: 10000
-    topology_bridges:
-    - u: '2523401002'
-      v: '2523403001'
-      admin_scope: municipality:25234
-      edge_type: administrative_component
-      reason: El seccionado oficial 2024 asigna las cinco secciones a Tremp (25234), pero bajo la adyacencia productiva contact,
-        EPSG:3035 y min_shared_border_m=1.0 forman dos componentes [4,1]. 2523403001 sólo toca puntualmente a 2523401002,
-        con 0 m de frontera lineal compartida. La acreditación describe la estructura administrativa de entrada; no añade
-        aristas ni habilita generación.
-      source: componente administrativa acreditada en territorios/aut09/config/aut09_2025.yaml
+    topology_bridges: []
   modulo_03_construir_grafo:
     in_geojson: territorios/congreso350_lerida/.cache/ddd/preparacion/{run_name}/congreso350_lerida_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/congreso350_lerida/.cache/ddd/preparacion/{run_name}/congreso350_lerida_2025_m02_adyacencias.jsonl

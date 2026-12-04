@@ -89,13 +89,22 @@ class ConcurrenciaPorPR(unittest.TestCase):
         self.assertEqual(vivas(d, [("pull_request", "synchronize", 5), ("pull_request", "labeled", 5)]), [0, 1])
 
 
+def evaluar(expr, evento):
+    e = expr.strip()
+    assert e.startswith("${{") and e.endswith("}}"), e
+    e = e[3:-2].strip().replace("&&", " and ").replace("||", " or ").replace("github.event_name", "EVT")
+    return eval(e, {"__builtins__": {}}, {"EVT": evento})  # noqa: S307 - expresión del propio YAML del repositorio
+
+
 class TopeDeRunners(unittest.TestCase):
-    def test_suite_declara_max_parallel_justificado(self):
+    def test_suite_limita_solo_en_pull_request(self):
         e = cargar()["jobs"]["suite"]["strategy"]
-        self.assertIsInstance(e["max-parallel"], int)  # literal: una expresión inválida deja sin jobs a toda PR
-        self.assertEqual(e["max-parallel"], TOPE_RUNNERS_SUITE)
-        self.assertLess(e["max-parallel"], len(e["matrix"]["grupo"]))  # si no, no limita nada
-        self.assertGreaterEqual(e["max-parallel"], 1)
+        n = len(e["matrix"]["grupo"])
+        mp = e["max-parallel"]
+        self.assertEqual(evaluar(mp, "pull_request"), TOPE_RUNNERS_SUITE)
+        self.assertLess(TOPE_RUNNERS_SUITE, n)  # si no, no limita nada
+        for evento in ("push", "schedule", "workflow_run", "repository_dispatch"):
+            self.assertGreaterEqual(evaluar(mp, evento), n, evento)  # push a main y nocturna: todo el paralelo (CI_MAIN_EN_CURSO)
 
     def test_n_se_declara_una_sola_vez(self):
         self.assertEqual(len(re.findall(r"(?m)^\s+max-parallel:", WF.read_text(encoding="utf-8"))), 1)
