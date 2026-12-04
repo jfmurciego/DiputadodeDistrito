@@ -508,6 +508,7 @@
   "test_t591a_paridad_historica": 6.3,
   "test_t591b_cadena_huecos": 0.5,
   "test_t594_datos_oficiales_pendientes": 3.1,
+  "test_t712_p12_sin_datos_oficiales": 13.0,
   "test_t596_paut": 1.8,
   "test_t598a_sin_artefactos_r2": 6.3,
   "test_t600_paquete_fuentes_otra_referencia": 27.7,
