@@ -54,7 +54,7 @@ def _geojson_zip() -> bytes:
          "geometry": {"type": "Polygon", "coordinates": [[[i, 0], [i + 1, 0], [i + 1, 1], [i, 0]]]}} for i in range(2)]}
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
-        z.writestr("nac08_2025_m06_distritos.geojson", json.dumps(fc))
+        z.writestr(zipfile.ZipInfo("nac08_2025_m06_distritos.geojson", (2026, 1, 1, 0, 0, 0)), json.dumps(fc))  # fecha fija: bytes deterministas
     return b.getvalue()
 
 
@@ -125,11 +125,13 @@ class _Entorno:
         self.log = t / "llamadas.log"
         self.log.write_text("", encoding="utf-8")
         fuente = t / "fuente"
+        vivo = json.dumps({"total_count": 1, "artifacts": [{"name": ORIGEN, "expired": False}]})
+        api = "echo 'gh: Not Found (HTTP 404)' >&2; exit 1" if caducado else f"echo '{vivo}'; exit 0"
         gh = f'''#!/usr/bin/env bash
 cd "{t}"
 if [[ "$1" == api ]]; then
   echo "gh api $2" >> llamadas.log
-  {"echo 'gh: Not Found (HTTP 404)' >&2; exit 1" if caducado else "echo '{\"total_count\":1,\"artifacts\":[{\"name\":\"" + ORIGEN + "\",\"expired\":false}]}'; exit 0"}
+  {api}
 fi
 if [[ "$1" == run && "$2" == download ]]; then
   dir=""; while [[ $# -gt 0 ]]; do [[ "$1" == --dir ]] && dir="$2"; shift; done
