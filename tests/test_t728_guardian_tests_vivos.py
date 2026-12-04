@@ -36,11 +36,11 @@ SHA = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
 ANIO = re.compile(r"^20\d\d$")
 MARCA = re.compile(r"#\s*foto:\s*\d{4}-\d{2}-\d{2}\s+\S")
 # Conteos que son invariantes del dominio, no de un cierre: 52 provincias, 71 territorios, 17+2 autonomías/ciudades.
-CONTEOS_ESTRUCTURALES = {52: "provincias", 71: "territorios", 19: "comunidades y ciudades autónomas",
+CONTEOS_ESTRUCTURALES = {52: "provincias", 19: "comunidades y ciudades autónomas",
                          49: "provincias de la regla de 350 (D-76)"}
 MIN_CONTEO = 10  # por debajo, un len(...) == N es el tamaño de una muestra sintética, no una cifra de cierre
 PENDIENTES = TESTS / "foto_vivo_pendientes.json"  # casos preexistentes no triviales (T-728); solo puede bajar
-MAXIMO_PENDIENTES = 81  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
+MAXIMO_PENDIENTES = 93  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
 TAREA = r"^T-\d+(-[a-z]+)?$"
 
 
@@ -106,16 +106,61 @@ def _comparados(nodos) -> list[ast.AST]:
     return res
 
 
+def _asignaciones_locales(nodos) -> dict[str, list[ast.AST]]:
+    """Valores asignados a variables locales (`esperado = '<sha>'`), para seguirlos hasta la aserción."""
+    res: dict[str, list[ast.AST]] = {}
+    for n in nodos:
+        if isinstance(n, ast.Assign):
+            for t in n.targets:
+                if isinstance(t, ast.Name):
+                    res.setdefault(t.id, []).append(n.value)
+        elif isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value is not None:
+            res.setdefault(n.target.id, []).append(n.value)
+    return res
+
+
+def _es_literal(v: ast.AST) -> bool:
+    if isinstance(v, ast.Constant):
+        return True
+    if isinstance(v, (ast.Tuple, ast.List, ast.Set)):
+        return all(_es_literal(e) for e in v.elts)
+    if isinstance(v, ast.Dict):
+        return all(k is not None and _es_literal(k) and _es_literal(x) for k, x in zip(v.keys, v.values))
+    return False
+
+
+def _es_len(op: ast.AST, locales: dict[str, list[ast.AST]]) -> bool:
+    if isinstance(op, ast.Call) and getattr(op.func, "id", "") == "len":
+        return True
+    return isinstance(op, ast.Name) and any(_es_len(v, {}) for v in locales.get(op.id, []))
+
+
 def _literales_de_cierre(f, constantes: dict[str, ast.AST]) -> list[str]:
-    """Literales de cierre (sha256, año, conteo) usados DENTRO de una comparación o aserción de la función."""
+    """Literales de cierre de la función: sha256 en cualquier parte (también argumento de un helper o asignado a una
+    variable); año y conteo solo comparados (`==`, `in`, `assert*`), directos, por variable local o de módulo."""
     nodos = [n for s in _quitar_docstring(f) for n in ast.walk(s)]
+    locales = _asignaciones_locales(nodos)
+
+    def expandir(c):  # el subárbol y, seguidos, los valores de las variables que usa
+        sub, i, vistos = list(ast.walk(c)), 0, set()
+        while i < len(sub):
+            n = sub[i]
+            i += 1
+            if isinstance(n, ast.Name) and n.id not in vistos:
+                vistos.add(n.id)
+                for v in ([constantes[n.id]] if n.id in constantes else []):
+                    sub += list(ast.walk(v))
+                for v in locales.get(n.id, []):  # local: solo si el valor ES un literal (no un cálculo con él)
+                    if _es_literal(v):
+                        sub += list(ast.walk(v))
+        return sub
+
     encontrados = []
+    for n in nodos:
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and SHA.search(n.value):
+            encontrados.append(f"sha256 {SHA.search(n.value).group(0)[:12]}…")
     for c in _comparados(nodos):
-        sub = list(ast.walk(c))
-        for n in list(sub):
-            if isinstance(n, ast.Name) and n.id in constantes:  # literal declarado en el módulo
-                sub += list(ast.walk(constantes[n.id]))
-        for n in sub:
+        for n in expandir(c):
             if not isinstance(n, ast.Constant):
                 continue
             v = n.value
@@ -125,19 +170,23 @@ def _literales_de_cierre(f, constantes: dict[str, ast.AST]) -> list[str]:
                 encontrados.append(f"año {v.strip()}")
             elif isinstance(v, int) and not isinstance(v, bool) and 2000 <= v <= 2099:
                 encontrados.append(f"año {v}")
-        if any(isinstance(n, ast.Call) and getattr(n.func, "id", "") == "len" for n in sub):
-            pass  # el conteo se mira abajo, junto a su pareja
-    for n in nodos:  # conteo fijo: len(x) comparado con un entero (assertEqual(len(x), N) o len(x) == N)
-        comparados = []
+    for n in nodos:  # conteo fijo: len(x) frente a un entero o a una colección de enteros (`in (14, 15)`)
         if isinstance(n, ast.Compare):
             comparados = [n.left, *n.comparators]
         elif isinstance(n, ast.Call) and getattr(n.func, "attr", "").startswith("assert"):
             comparados = list(n.args)
-        tiene_len = any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "len" for c in comparados)
+        else:
+            continue
+        if not any(_es_len(c, locales) for c in comparados):
+            continue
         for c in comparados:
-            if tiene_len and isinstance(c, ast.Constant) and isinstance(c.value, int) and not isinstance(c.value, bool) \
-                    and c.value >= MIN_CONTEO and c.value not in CONTEOS_ESTRUCTURALES and not 2000 <= c.value <= 2099:
-                encontrados.append(f"conteo len(...) == {c.value}")
+            if _es_len(c, locales):
+                continue
+            for k in ast.walk(c):
+                if isinstance(k, ast.Constant) and isinstance(k.value, int) and not isinstance(k.value, bool) \
+                        and k.value >= MIN_CONTEO and k.value not in CONTEOS_ESTRUCTURALES \
+                        and not 2000 <= k.value <= 2099:
+                    encontrados.append(f"conteo len(...) == {k.value}")
     return sorted(set(encontrados))
 
 
@@ -152,6 +201,24 @@ def _con_marca(texto: str, f, clase) -> bool:
 
 def clave(e: dict) -> tuple:
     return (e["fichero"], e["funcion"], tuple(sorted(e["literales"])))
+
+
+def problemas_lista(ent: list[dict], maximo: int, hoy: str) -> list[str]:
+    """Defectos de la lista de excepciones: tope, duplicados, tarea y caducidad de cada entrada."""
+    malos = []
+    if len(ent) > maximo:
+        malos.append(f"{len(ent)} entradas, tope {maximo}: la lista solo puede encoger (baja el tope al quitar)")
+    if len({clave(e) for e in ent}) != len(ent):
+        malos.append("entradas duplicadas")
+    for e in ent:
+        nombre = f"{e.get('fichero')}::{e.get('funcion')}"
+        if not re.match(TAREA, e.get("tarea", "")):
+            malos.append(f"{nombre}: sin la tarea que la corrige")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", e.get("caduca", "")):
+            malos.append(f"{nombre}: sin fecha de caducidad")
+        elif e["caduca"] < hoy:
+            malos.append(f"{nombre}: caducada el {e['caduca']}")
+    return malos
 
 
 def cargar_pendientes() -> list[dict]:
@@ -222,16 +289,9 @@ class GuardianTestsVivos(unittest.TestCase):
 
     def test_lista_de_pendientes_solo_encoge_y_caduca(self):
         ent = cargar_pendientes()
-        self.assertLessEqual(len(ent), MAXIMO_PENDIENTES, "la lista de pendientes solo puede encoger: no se añade "
-                             "una entrada sin quitar otra (baja el tope al quitar)")
-        self.assertEqual(len({clave(e) for e in ent}), len(ent), "entradas duplicadas")
-        hoy = date.today().isoformat()
+        self.assertEqual(problemas_lista(ent, MAXIMO_PENDIENTES, date.today().isoformat()), [])
         for e in ent:
-            with self.subTest(e["fichero"] + "::" + e["funcion"]):
-                self.assertRegex(e.get("tarea", ""), TAREA, "cada entrada lleva la tarea que la corrige")
-                self.assertRegex(e.get("caduca", ""), r"^\d{4}-\d{2}-\d{2}$")
-                self.assertGreaterEqual(e["caduca"], hoy, "entrada caducada: corrígela o renueva con la tarea")
-                self.assertTrue((TESTS / e["fichero"]).exists(), "el fichero ya no existe: quita la entrada")
+            self.assertTrue((TESTS / e["fichero"]).exists(), f"{e['fichero']} ya no existe: quita la entrada")
 
     def test_reproduccion_t726_v1_0_0_es_detectada_a_traves_de_helpers(self):
         """La versión de test_t726 anterior a T-727 lee el contrato vivo con `(ROOT / _contrato_rel(...)).read_text`
@@ -279,7 +339,7 @@ class GuardianTestsVivos(unittest.TestCase):
 
     def test_invariantes_y_ficheros_no_vivos_no_fallan(self):
         self.assertEqual(analizar("def test_x():\n    open('territorios/nac35/config/c.yaml')\n"
-                                  "    assert len(provs) == 52\n    assert len(t) == 71\n"), [])
+                                  "    assert len(provs) == 52\n    assert len(t) == 19\n"), [])
         self.assertEqual(analizar("def test_x():\n    open('tests/fixtures/c.yaml')\n    assert a == 2023\n"), [])
         self.assertEqual(analizar("def test_x():\n    '''2023 en el docstring'''\n    open('docs/ESTUDIOS/a.md')\n"), [])
 
@@ -294,9 +354,43 @@ class GuardianTestsVivos(unittest.TestCase):
         self.assertIn(("test_s.py", antes[0], tuple(sorted(antes[1]))), listada)
         self.assertNotIn(("test_s.py", despues[0], tuple(sorted(despues[1]))), listada)
 
-    def test_control_negativo_entrada_nueva_en_la_lista_supera_el_tope(self):
+    def test_control_negativo_entrada_nueva_en_la_lista_real_supera_el_tope(self):
+        """Simula añadir entradas a la lista real hasta pasar el tope vigente, sea cual sea su tamaño actual
+        (T-730 la irá vaciando): debe fallar. Sin añadir nada, pasa."""
         ent = cargar_pendientes()
-        self.assertGreater(len(ent) + 1, MAXIMO_PENDIENTES)
+        hoy = date.today().isoformat()
+        self.assertEqual(problemas_lista(ent, MAXIMO_PENDIENTES, hoy), [])
+        holgura = MAXIMO_PENDIENTES - len(ent)
+        nuevas = [{"fichero": "test_x.py", "funcion": f"test_nueva_{i}", "literales": ["año 2025"],
+                   "tarea": "T-730", "caduca": "2027-01-15"} for i in range(holgura + 1)]
+        self.assertTrue(any("solo puede encoger" in m for m in problemas_lista(ent + nuevas, MAXIMO_PENDIENTES, hoy)))
+
+    def test_control_negativo_entrada_sin_tarea_o_caducada_falla(self):
+        e = {"fichero": "test_x.py", "funcion": "test_a", "literales": ["año 2025"], "tarea": "T-730",
+             "caduca": "2027-01-15"}
+        self.assertEqual(problemas_lista([e], 1, "2026-12-04"), [])
+        self.assertEqual(len(problemas_lista([dict(e, tarea="")], 1, "2026-12-04")), 1)
+        self.assertEqual(len(problemas_lista([dict(e, caduca="2026-12-03")], 1, "2026-12-04")), 1)
+
+    def test_control_negativo_literal_en_variable_local(self):
+        src = ("def test_x():\n    open('orchestracion/e.json')\n    esperado = '" + "ab" * 32 + "'\n"
+               "    self.assertEqual(x, esperado)\n")
+        self.assertEqual(len(analizar(src)), 1)
+
+    def test_control_negativo_sha256_como_argumento_de_helper(self):
+        src = "def test_x():\n    open('orchestracion/e.json')\n    _verifica(x, '" + "cd" * 32 + "')\n"
+        self.assertEqual(len(analizar(src)), 1)
+
+    def test_control_negativo_conteo_en_coleccion(self):
+        src = "def test_x():\n    open('datos/composicion/a.csv')\n    assert len(x) in (14, 15)\n"
+        self.assertEqual(len(analizar(src)), 1)
+        src2 = "def test_x():\n    open('datos/composicion/a.csv')\n    n = len(x)\n    assert n == 14\n"
+        self.assertEqual(len(analizar(src2)), 1)
+
+    def test_71_no_es_invariante_estructural(self):
+        self.assertNotIn(71, CONTEOS_ESTRUCTURALES)
+        src = "def test_x():\n    open('configuracion/catalogo_preparacion.yaml')\n    assert len(x) == 71\n"
+        self.assertEqual(len(analizar(src)), 1)
 
     def test_muestras_pequenas_no_son_cifras_de_cierre(self):
         self.assertEqual(analizar("def test_x():\n    open('territorios/a/config/c.yaml')\n    assert len(m) == 2\n"), [])

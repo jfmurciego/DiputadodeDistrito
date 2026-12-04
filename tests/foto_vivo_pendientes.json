@@ -136,6 +136,7 @@
    "funcion": "test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at",
    "literales": [
     "sha256 2f0a789e4a7f…",
+    "sha256 668f8eeefe0c…",
     "sha256 6ff2fb43038e…"
    ],
    "tarea": "T-730",
@@ -165,7 +166,8 @@
    "fichero": "test_evaluacion_alternativas_nacionales.py",
    "funcion": "test_sensitivity_count_determinism_and_integer_allocation",
    "literales": [
-    "conteo len(...) == 20"
+    "conteo len(...) == 20",
+    "conteo len(...) == 53"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -184,6 +186,15 @@
    "funcion": "test_canonical_receipts_pin_real_ci_run_artifact_and_election_identity",
    "literales": [
     "año 2025"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_derived_doors.py",
+   "funcion": "test_valencia_2023_geometry_evidence_records_full_m02_contract",
+   "literales": [
+    "sha256 94f094a23493…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -211,6 +222,17 @@
     "sha256 a45c3ff9833d…",
     "sha256 b4241708cbc7…",
     "sha256 cccf94fe0426…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_valencia_2023_durable_receipt.py",
+   "funcion": "test_full_original_input_hashes_and_geometry_results_are_pinned",
+   "literales": [
+    "sha256 07c84a0eb2b5…",
+    "sha256 dcb5f4f0a872…",
+    "sha256 fc0e20f94d6e…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -285,6 +307,15 @@
    "funcion": "test_catalog_directory_receipt_keeps_precedence",
    "literales": [
     "año 2025"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_incorporacion_electoral_gate.py",
+   "funcion": "fixture",
+   "literales": [
+    "sha256 24dab5f8ae7b…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -394,8 +425,20 @@
    "fichero": "test_preparacion_legislatura_vigente.py",
    "funcion": "test_castilla_y_leon_source_receipt_is_repaired_without_erasing_historical_product",
    "literales": [
+    "año 2025",
     "sha256 37eecb1a37e7…",
-    "sha256 380dc48849ae…"
+    "sha256 380dc48849ae…",
+    "sha256 c93bd597eda3…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preparacion_legislatura_vigente.py",
+   "funcion": "test_historical_product_source_lineage_preserves_direct_producer_observation",
+   "literales": [
+    "sha256 37eecb1a37e7…",
+    "sha256 f13310ea23ab…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -406,6 +449,34 @@
    "literales": [
     "año 2025",
     "año 2026"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_prepared_source_pair_execution.py",
+   "funcion": "test_adopted_m06_does_not_inherit_historical_source_lineage",
+   "literales": [
+    "sha256 4ec21d6470c2…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_prepared_source_pair_execution.py",
+   "funcion": "test_historical_castilla_y_leon_reuses_only_matching_identity",
+   "literales": [
+    "sha256 380dc48849ae…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_publicacion_multiterritorio.py",
+   "funcion": "test_registry_pins_aragon_and_castilla_y_leon_by_blob_and_sha256",
+   "literales": [
+    "sha256 493f0d9c09ed…",
+    "sha256 902f3b5d79f1…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -433,6 +504,15 @@
    "funcion": "test_k_de_distritos_decision_propietario_opcion_a",
    "literales": [
     "sha256 6a5f16d1bf35…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_resolver_territorio.py",
+   "funcion": "test_catalogo",
+   "literales": [
+    "conteo len(...) == 71"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -527,10 +607,31 @@
    "caduca": "2027-01-15"
   },
   {
+   "fichero": "test_t349_electoral_id_canonico.py",
+   "funcion": "test_recibo_m06_con_id_viejo_no_es_compatible_aunque_el_linaje_case",
+   "literales": [
+    "sha256 380dc48849ae…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
    "fichero": "test_t353_config_id_canonico.py",
    "funcion": "test_hay_ficheros",
    "literales": [
     "conteo len(...) == 50"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t354_espejo_galicia.py",
+   "funcion": "test_huellas_del_propietario_casan_con_los_4_ids_de_la_declaracion",
+   "literales": [
+    "sha256 89afa88e7e9e…",
+    "sha256 9e7992fc0665…",
+    "sha256 aa5be16cb070…",
+    "sha256 b763e5648136…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -551,6 +652,16 @@
    "literales": [
     "conteo len(...) == 625",
     "sha256 d4cd5dfba24c…"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t356_espejo_ine_observatorio.py",
+   "funcion": "test_d126_tabla_30832_y_censo_2011",
+   "literales": [
+    "sha256 305a19f11b87…",
+    "sha256 37716cba8cda…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -707,7 +818,8 @@
    "fichero": "test_t683_espejo_ogc.py",
    "funcion": "test_resumen_por_edicion",
    "literales": [
-    "año 2024"
+    "año 2024",
+    "conteo len(...) == 71"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -745,6 +857,15 @@
   {
    "fichero": "test_temporal_source_preflight_contract.py",
    "funcion": "_check_matrix",
+   "literales": [
+    "año 2025"
+   ],
+   "tarea": "T-730",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_territorial_only_selector.py",
+   "funcion": "test_extremadura_real_block_remains_explicitly_electoral",
    "literales": [
     "año 2025"
    ],
