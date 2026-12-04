@@ -182,7 +182,6 @@ def _csv(d: Path):
         "nac02,0,02003,Albacete\nnac02,1,02081,Almansa\n", encoding="utf-8")
 
 
-@SIN_PIL
 class _Falso(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         srv = self.server
@@ -265,6 +264,7 @@ class Reintento429(unittest.TestCase):  # T-731
         self.assertAlmostEqual(d[0], 0.4, places=6)
 
 
+@SIN_PIL
 class Descarga(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
