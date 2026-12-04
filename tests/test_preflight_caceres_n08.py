@@ -1,8 +1,9 @@
-"""Versión 1.1.0; puerta N08 Congreso; 2026-11-30; candidato.
+"""Versión 1.2.0; puerta N08 Congreso; 2026-12-03; candidato.
 Pruebas de checkpoint, políticas fail-closed y contratos sintéticos.
 CAMBIOS 1.1.0: T-253/T-322, los seis tests que leían territorios/congreso/contrato_congreso_2026.json vivo leen una
   copia congelada (tests/fixtures/preflight_caceres_n08, sha256 fijado); las aserciones no cambian.
-ANTERIOR: legacy/tests/test_preflight_caceres_n08_v1.0.0.py
+CAMBIOS 1.2.0: T-666c, M01 pasa a 7.3.0; el expediente acredita el M01 7.2.0 archivado.
+ANTERIOR: legacy/tests/test_preflight_caceres_n08_v1.1.0.py
 """
 import hashlib
 import importlib.util
@@ -132,6 +133,9 @@ class CaceresN08PreflightTests(unittest.TestCase):
             # El manifiesto de Cáceres acredita el estado histórico anterior a
             # M02 v7.3.3; mantenerlo ligado al snapshot archivado evita que la
             # nueva implementación se presente como parte de aquella evidencia.
+            # T-666c: M01 7.3.0 (ENTRADA_CODIGO_CAMBIADO); el expediente acredita el 7.2.0 archivado.
+            'modulos/01_preparar_base_territorial.py':
+                'legacy/modulo01/01_preparar_base_territorial_v7.2.0.py',
             'modulos/02_construir_adyacencias.py':
                 'legacy/modulo02/02_construir_adyacencias_v7.3.2.py',
             # T-297: Deslinde 1.1 lleva M03 a 7.6.0; el expediente acredita el 7.5.0 archivado.
