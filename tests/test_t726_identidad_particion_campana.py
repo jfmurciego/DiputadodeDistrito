@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-726, en campaña la partición física de P24 se sella y se acredita con el mismo contrato.
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 FECHA: 2026-12-04
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t726_identidad_particion_campana_v1.0.0_20261204.py
+CAMBIOS 1.0.1 (T-727): el test de datos reales ya no fija el `package_sha256` vivo de nac35 (b8af7854…): el cierre
+  de Las Palmas (b787fcca) lo cambió y puso main en rojo. Ahora se compara con el paquete del propio contrato.
 MOTIVO: P00 47259703909, job 144810148661 (nac35): «particionado físico materializado no coincide con contrato, lookup
   y reparto DDD». «Preparar unidades internas» selló la partición con el contrato de SOURCE_REF (paquete b8af7854…,
   identidad 50859d57…); la acreditación pre-M04 la comparó con el contrato que P11 registró en la campaña (identidad
@@ -87,8 +89,10 @@ class DatosReales(unittest.TestCase):
         acreditada = _hard_partition_spec(yaml.safe_load(_rematerializado_por_p11(texto)), ROOT)
         self.assertEqual(job["component_districts"], {"35-C01": 7, "35-C02": 1, "35-G01": 2})
         self.assertEqual(job["component_sections"], {"35-C01": 589, "35-C02": 56, "35-G01": 78})
-        self.assertEqual(job["source_identity"]["package_sha256"],
-                         "b8af785464ea964e6dc4dfb8ae9d8f15e31c7aec643925effa5d4d9b6ab1ea46")
+        # Sin literal vivo (T-727): el paquete del job es el del propio contrato, el de la acreditada es el de P11.
+        self.assertEqual(job["source_identity"]["package_sha256"], _paquete(texto))
+        self.assertEqual(acreditada["source_identity"]["package_sha256"], PAQUETE_P11)
+        self.assertNotEqual(_paquete(texto), PAQUETE_P11)
         distintos = [c for c in CAMPOS if job[c] != acreditada[c]]
         self.assertEqual(distintos, ["source_identity"])
 
