@@ -3,15 +3,15 @@
 """Imagen de cada distrito del Congreso: P18 de Wikidata del municipio que da nombre al distrito, con licencia comprobada en Commons.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.3
+VERSIÓN: 1.1.4
 NOMBRE DE VERSIÓN: Imágenes de distritos (T-462, diseño T-458 §3.1; T-508 reanudable)
 FECHA: 2026-12-04
 ESTADO: candidato
-CAMBIOS: 1.1.3 (T-729): `HOSTS` admite `thumb.wikimedia.org` (tipo «imagen»): Commons sirve ahora las miniaturas desde ahí y la P10 del run 47284394734 quedó sin imagen en 287 de 295 municipios (IMG_HOST). Host exacto, sin comodines. 1.1.2 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
+CAMBIOS: 1.1.4 (T-731): HTTP 429 (run 47295472442: 21 de 295 imágenes de upload.wikimedia.org): respeta `Retry-After` (segundos o fecha, tope `ESPERA_429_MAX`), espera exponencial acotada y hasta `INTENTOS_429` intentos propios (un 429 no gasta el cupo de otros errores ni cuenta como fallo hasta agotarlos; entonces `IMG_429`); ritmo máximo `MIN_INTERVALO` entre peticiones. `HOSTS` intacto (la huella no cambia por esto, salvo `version`). 1.1.3 (T-729): `HOSTS` admite `thumb.wikimedia.org` (tipo «imagen»): Commons sirve ahora las miniaturas desde ahí y la P10 del run 47284394734 quedó sin imagen en 287 de 295 municipios (IMG_HOST). Host exacto, sin comodines. 1.1.2 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.1.1: T-508 (revisión de #1036): la reanudación solo reutiliza fichas con la misma versión de la herramienta, territorio y huella de configuración (anchura, calidad, licencias, hosts), y dice en el log cuántas descarta y por qué; `elegir-previo` escoge el artefacto previo (nombre `imagenes-distritos-*`, rama main, no caducado, con digest) sobre todas las páginas del listado; `subir` se niega si el catálogo no tiene `completo=true`. 1.1.0: T-508 (run 45894568650 cancelado a los 45 min sin una línea de log, 7 imágenes): línea `IMAGENES_PROGRESO n/total` con tiempo cada N municipios; plazo total por petición (`PLAZO_PETICION`, también con cuerpo que gotea), 3 intentos, espera máxima 20 s; reanudable (ficha `img/<INE>.json` junto al WebP, el siguiente run la reutiliza si el sha256 coincide); `--presupuesto-min` (por defecto 20): al agotarlo escribe catálogo parcial y sale con 4. 1.0.1: el id de territorio del catálogo y de la hoja sale del resolutor (`ddd_core.territorio_ids`), no del prefijo (test_t220). 1.0.0: fichero nuevo.
 MOTIVO: la ventana emergente del mapa V4 lleva una imagen por distrito (T-458 §3.1, aprobado 25-11). 407 distritos, 295 municipios.
   Wikidata y Commons no se alcanzan desde la nube: la descarga la hace un runner (P10, tipo «Imágenes de distritos»).
-ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.2_20261204.py
+ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.3_20261204.py
 QUÉ HACE:
   `municipios`: lista (sin red) los municipios de `datos/distritos/nombres_congreso_*.csv` (`municipio_principal_codigo`) y los distritos de cada uno.
   `descargar --salida DIR` (solo lectura, sin secretos): por código INE busca el elemento de Wikidata (P772) y su imagen P18 (rango no
@@ -63,11 +63,18 @@ PREFIJO_R2 = "interno/imagenes-distritos"
 ANCHO = 800
 CALIDAD_WEBP = 80
 TOPE_BYTES_DESCARGA = 30_000_000
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 TERRITORIO = "congreso"
 PLAZO_PETICION = 45.0  # s de reloj por intento, incluido leer el cuerpo (el timeout de socket no corta un cuerpo que gotea)
 INTENTOS = 3
 ESPERA_MAX = 20.0
+INTENTOS_429 = 6  # intentos propios del 429 (Too Many Requests), aparte del cupo de otros errores
+ESPERA_429_MAX = 120.0  # s: tope de la espera por 429, también si Retry-After pide más
+MIN_INTERVALO = 0.5  # s mínimos entre peticiones (ritmo máximo ~2/s)
+ESQUEMAS = {"https"}
+_dormir = time.sleep
+_reloj = time.monotonic
+_ultima = [None]
 CADA_N = 10  # una línea de progreso cada N municipios
 HOSTS = {
     "query.wikidata.org": "sparql",
@@ -126,16 +133,41 @@ def _leer(r, tope: int, limite: float) -> bytes:
             return b"".join(partes)
 
 
+def _retry_after(valor, defecto: float) -> float:
+    """Retry-After en segundos o como fecha HTTP; sin valor o ilegible, `defecto`. Nunca negativo."""
+    if not valor:
+        return defecto
+    try:
+        return max(0.0, float(valor))
+    except ValueError:
+        try:
+            import email.utils
+            return max(0.0, email.utils.parsedate_to_datetime(valor).timestamp() - time.time())
+        except (TypeError, ValueError):
+            return defecto
+
+
+def _ritmo() -> None:
+    """Ritmo máximo: al menos MIN_INTERVALO entre el inicio de dos peticiones."""
+    if _ultima[0] is not None:
+        falta = MIN_INTERVALO - (_reloj() - _ultima[0])
+        if falta > 0:
+            _dormir(falta)
+    _ultima[0] = _reloj()
+
+
 def _abrir(url: str, datos: bytes | None = None, tope: int = TOPE_BYTES_DESCARGA, intentos: int = INTENTOS) -> bytes:
     p = urllib.parse.urlsplit(url)
-    if p.scheme != "https" or p.hostname not in HOSTS:
+    if p.scheme not in ESQUEMAS or p.hostname not in HOSTS:
         raise ErrorImagenes("IMG_HOST", f"host no permitido: {url}")
-    espera = 2.0
-    for n in range(intentos):
+    host = p.hostname
+    espera, n, n429 = 2.0, 0, 0
+    while True:
         req = urllib.request.Request(url, data=datos, headers={
             "User-Agent": USER_AGENT, "Accept": "application/json, image/*;q=0.9, */*;q=0.1",
             **({"Content-Type": "application/x-www-form-urlencoded"} if datos is not None else {})})
         try:
+            _ritmo()
             limite = time.monotonic() + PLAZO_PETICION
             with urllib.request.urlopen(req, timeout=20) as r:
                 if urllib.parse.urlsplit(r.geturl()).hostname not in HOSTS:
@@ -145,21 +177,31 @@ def _abrir(url: str, datos: bytes | None = None, tope: int = TOPE_BYTES_DESCARGA
                 raise ErrorImagenes("IMG_TOPE", f"{url}: más de {tope} bytes")
             return cuerpo
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and n < intentos - 1:
-                pausa = min(float(e.headers.get("Retry-After") or espera), ESPERA_MAX)
-                print(f"IMAGENES_REINTENTO {e.code} intento {n + 1}/{intentos} en {pausa:.0f}s: {urllib.parse.urlsplit(url).hostname}", flush=True)
-                time.sleep(pausa)
+            if e.code == 429:
+                n429 += 1
+                if n429 >= INTENTOS_429:
+                    raise ErrorImagenes("IMG_429", f"429 (demasiadas peticiones) en {url} tras {INTENTOS_429} intentos") from e
+                pausa = min(_retry_after(e.headers.get("Retry-After") if e.headers else None, espera), ESPERA_429_MAX)
+                print(f"IMAGENES_REINTENTO 429 intento {n429}/{INTENTOS_429} en {pausa:.0f}s: {host}", flush=True)
+                _dormir(pausa)
+                espera = min(espera * 2, ESPERA_429_MAX)
+                continue
+            if e.code in (500, 502, 503, 504) and n < intentos - 1:
+                pausa = min(_retry_after(e.headers.get("Retry-After") if e.headers else None, espera), ESPERA_MAX)
+                print(f"IMAGENES_REINTENTO {e.code} intento {n + 1}/{intentos} en {pausa:.0f}s: {host}", flush=True)
+                _dormir(pausa)
                 espera *= 2
+                n += 1
                 continue
             raise ErrorImagenes("IMG_HTTP", f"{e.code} en {url}") from e
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             if n < intentos - 1:
-                print(f"IMAGENES_REINTENTO red intento {n + 1}/{intentos} en {min(espera, ESPERA_MAX):.0f}s: {urllib.parse.urlsplit(url).hostname}", flush=True)
-                time.sleep(min(espera, ESPERA_MAX))
+                print(f"IMAGENES_REINTENTO red intento {n + 1}/{intentos} en {min(espera, ESPERA_MAX):.0f}s: {host}", flush=True)
+                _dormir(min(espera, ESPERA_MAX))
                 espera *= 2
+                n += 1
                 continue
             raise ErrorImagenes("IMG_RED", f"{url}: {e}") from e
-    raise ErrorImagenes("IMG_RED", url)
 
 
 # ── Wikidata ────────────────────────────────────────────────────────────────────────────────────
