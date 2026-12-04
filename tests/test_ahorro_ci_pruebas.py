@@ -31,7 +31,9 @@ class EstructuraAhorro(unittest.TestCase):
         self.assertNotIn("workflow_dispatch", on)
         # T-366: sin concurrencia de workflow (cada grupo de eventos tiene la suya por job). La nocturna cae en el grupo único
         # por run de cada job (`ddd-run-<run_id>-...`): nunca se cancela ni comparte grupo con el push del mismo SHA.
-        self.assertNotIn("concurrency", d)
+        # T-713: la concurrencia de workflow existe solo para PR (opened/synchronize/reopened); el resto, grupo único por run.
+        self.assertIn("ddd-run-{0}", d["concurrency"]["group"])
+        self.assertNotIn("schedule", d["concurrency"]["group"])
         for job in ("guardian", "suite", "contratos", "productos", "pruebas", "cambios"):
             self.assertIn("format('ddd-run-{0}-", d["jobs"][job]["concurrency"]["group"], job)
             self.assertNotIn("schedule", d["jobs"][job]["concurrency"]["group"], job)

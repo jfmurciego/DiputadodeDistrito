@@ -1,7 +1,13 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.12
+# VERSIÓN: 1.0.13
+# CAMBIOS 1.0.13: T-712: «Identificar adaptador de adquisición» (P12) ya no manda la salida de sus resolvers a /dev/null y,
+#   al salir un resolver con código distinto de 3, imprime su causa (y la deja en el resumen del job). La elección con
+#   `datos_oficiales: PENDIENTES` sale con ELECCION_SIN_DATOS_OFICIALES (territorio y election_id) y código 4: parada
+#   explícita, fail-closed (T-594), no un fallo de motor ni de red.
+# MOTIVO 1.0.13: P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13.
+# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
 #   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
 #   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.
@@ -244,13 +250,13 @@ jobs:
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
             --election-date "$ELECTION_DATE" \
-            --output .ddd-special-acquisition.json >/dev/null
+            --output .ddd-special-acquisition.json
           special_rc=$?
           set -e
           if [[ "$special_rc" == 0 ]]; then
             adapter=official_snapshot
           elif [[ "$special_rc" != 3 ]]; then
-            exit "$special_rc"
+            echo "::error::P12 sin adaptador: resolver de adquisición especial rc=$special_rc ($TERRITORY_ID, $ELECTION_ID)"; exit "$special_rc"
           elif python - "$ELECTION_ID" <<'PY'
           import sys
           from herramientas.adaptador_eleccionesdb import ELECTIONS
@@ -265,12 +271,14 @@ jobs:
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
               --election-date "$ELECTION_DATE" \
-              --output .ddd-infoelectoral-contract.json >/dev/null
+              --output .ddd-infoelectoral-contract.json
             infoelectoral_rc=$?
             set -e
             if [[ "$infoelectoral_rc" == 0 ]]; then
               adapter=infoelectoral_mesas
             elif [[ "$infoelectoral_rc" != 3 ]]; then
+              echo "::error::P12 sin adaptador: resolver Infoelectoral rc=$infoelectoral_rc ($TERRITORY_ID, $ELECTION_ID)"
+              { echo "### Preparación electoral: PARADA (rc=$infoelectoral_rc)"; echo "- Territorio: $TERRITORY_ID · elección: $ELECTION_ID"; echo "- Causa: ver ELECCION_SIN_DATOS_OFICIALES en el log (datos oficiales pendientes: no se inventa ni se publica nada)"; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
               exit "$infoelectoral_rc"
             fi
           fi
@@ -281,13 +289,13 @@ jobs:
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
               --election-date "$ELECTION_DATE" \
-              --output .ddd-minsait-contract.json >/dev/null
+              --output .ddd-minsait-contract.json
             rc=$?
             set -e
             if [[ "$rc" == 0 ]]; then
               adapter=minsait_provisional
             elif [[ "$rc" != 3 ]]; then
-              exit "$rc"
+              echo "::error::P12 sin adaptador: resolver Minsait rc=$rc ($TERRITORY_ID, $ELECTION_ID)"; exit "$rc"
             fi
           fi
           if [[ "$ENSAYO" == true && "$adapter" != "minsait_provisional" ]]; then

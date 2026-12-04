@@ -69,17 +69,44 @@ class BateriaMotor(unittest.TestCase):
                 self.assertEqual(r["distritos_iguales"], 0)
 
     def test_declaracion_temporal_completa_anos_desde_contrato(self):
-        nac = {n: {"sha256": "0" * 64} for n in ("65034_totales.csv.zip", "seccionado_2023.zip",
-                                                  "seccionado_2024.zip", "seccionado_2025.zip")}
+        # T-723: raíz, declaración y contrato sintéticos (los vivos cambian con cada cierre de lote).
+        from unittest import mock
+        anios = (2019, 2023, 2025)
+        nac = {n: {"sha256": "0" * 64} for n in ["65034_totales.csv.zip"] + [f"seccionado_{a}.zip" for a in anios]}
+
+        def declaracion(root, **anos_decl):
+            cfg_dir = root / "territorios" / "aut10" / "config"
+            cfg_dir.mkdir(parents=True)
+            d = {"territory": {"id": "aut10", "edition": 2025, **anos_decl},
+                 "source_bindings": {"poblacion_por_sexo_y_edad": {}, "secciones_censales": {"materialized_path": "inputs/x.zip"}}}
+            (cfg_dir / "fuentes_oficiales.yaml").write_text(yaml.safe_dump(d), encoding="utf-8")
+
+        def generar(root, anio_contrato, modo):
+            cfg = {"meta": {"source_population_year": anio_contrato, "source_section_year": anio_contrato}}
+            with mock.patch.object(b, "ROOT", root), mock.patch.object(b, "_cfg", return_value=cfg):
+                p = b._declaracion_temporal("aut10", nac, modo)
+            return yaml.safe_load(p.read_text(encoding="utf-8"))
+
+        resultados = {}
+        for anio in anios:  # declaración incompleta: los años salen del contrato
+            for modo in ("ogc", "shapefile"):
+                with tempfile.TemporaryDirectory() as td:
+                    declaracion(Path(td))
+                    d = generar(Path(td), anio, modo)
+                self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (anio, anio))
+                self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], f"inputs/seccionado_{anio}.zip")
+                self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
+                resultados[(anio, modo)] = d
+        # control negativo: otro año en el contrato da otros años y otra ruta (fallaría si se usase un año fijo)
         for modo in ("ogc", "shapefile"):
-            p = b._declaracion_temporal("aut10", nac, modo)
-            try:
-                d = yaml.safe_load(p.read_text(encoding="utf-8"))
-            finally:
-                p.unlink()
-            self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (2023, 2023))
-            self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], "inputs/seccionado_2023.zip")
-            self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
+            self.assertNotEqual(resultados[(2019, modo)]["territory"], resultados[(2023, modo)]["territory"])
+            self.assertNotEqual(resultados[(2019, modo)]["source_bindings"], resultados[(2023, modo)]["source_bindings"])
+        # declaración completa: manda la declaración, no el contrato
+        with tempfile.TemporaryDirectory() as td:
+            declaracion(Path(td), population_year=2023, section_year=2023)
+            d = generar(Path(td), 2019, "ogc")
+        self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (2023, 2023))
+        self.assertNotIn("_bateria_declaracion_completada_desde_contrato", d)
 
     def test_entrada_minima_es_m01_y_grafo_m03(self):
         self.assertEqual(b.ENTRADA_MINIMA, ("_m01_secciones_poblacion.geojson.zip", "_m03_grafo.json"))
@@ -612,6 +639,8 @@ class BateriaMotor2EnActions(unittest.TestCase):
         self.assertLess(i_ent, i_dep)  # las entradas usan el lock base; las cadenas, el del laboratorio
         self.assertLess(i_dep, i_comp)  # falla en ~1 min, antes de gastar minutos de competición
         txt = pasos[i_dep]["run"]
+        if "p80_cadenas.sh" in txt:  # T-697 (P80 1.3.0): el paso corre dentro de la imagen y su contenido está en el script
+            txt = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
         self.assertIn("requirements-ensemble.lock", txt)
         for imp in ("import networkx", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                     "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree",
@@ -627,7 +656,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
         self.assertNotIn("pip install --requirement requirements-ensemble.lock", txt)  # T-181b: subía pandas 3 y rompía M04-M06
         self.assertIn("gerrychain==", lock)
         self.assertIn("networkx==", lock)
-        self.assertIn("--cadenas", self.wf["jobs"]["aceptacion"]["steps"][-2]["run"])
+        self.assertIn("--cadenas", next(p for p in self.wf["jobs"]["aceptacion"]["steps"] if p.get("name", "").startswith("Criterio de aceptación"))["run"])
 
 
 class LectorVigenteT229(unittest.TestCase):

@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.875
-Fecha: 2026-12-03
-Alcance: T-703 — Puentes de los contratos _2025 frente al seccionado 2025
+Versión: 1.0.900
+Fecha: 2026-12-04
+Alcance: T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t703-puentes-2025.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ad31d07075ad74ac481c8fb9887c54f87ca62601
+Cambios/motivo: entrada docs/registro/2026-12-04_claude-t734-imagenes-reanudar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:84f4aa53b635bcb204545a3f9c4b4366ad2d2f76
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,31 @@ Anterior: git:ad31d07075ad74ac481c8fb9887c54f87ca62601
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.900 · [2026-12-04 — T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo](registro/2026-12-04_claude-t734-imagenes-reanudar.md)
+- 1.0.899 · [2026-12-03 — T-687 — M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado](registro/2026-12-03_t687-escalera-certificado.md)
+- 1.0.898 · [2026-12-03 — T-689b — Ninguna página del INE entra sin huella](registro/2026-12-03_t-689b.md)
+- 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
+- 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
+- 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
+- 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
+- 1.0.893 · [2026-12-03 — T-677 — P00 Campaña: la prueba de humo sin claves de R2 (T-552)](registro/2026-12-03_t677-p00-humo-sin-claves.md)
+- 1.0.892 · [2026-12-04 — T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido](registro/2026-12-04_t729-thumb-wikimedia.md)
+- 1.0.891 · [2026-12-04 — T-727 — `test_t726` deja de fijar el paquete vivo de nac35](registro/2026-12-04_t727-test-t726-sin-literal-vivo.md)
+- 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
+- 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
+- 1.0.888 · [2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite](registro/2026-12-03_t713-ci-concurrencia.md)
+- 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
+- 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
+- 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
+- 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
+- 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
+- 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
+- 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
+- 1.0.880 · [2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)](registro/2026-12-03_t706b-sexto-grupo.md)
+- 1.0.879 · [2026-12-03 — T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes](registro/2026-12-03_t723-tests-estado-vivo.md)
+- 1.0.878 · [2026-12-03 — T-722 — Tests del espejo del INE: solo invariantes del catálogo vivo](registro/2026-12-03_t722-tests-espejo-invariantes.md)
+- 1.0.877 · [2026-12-03 — T-707 — Un test que no comprueba nada no sale en verde](registro/2026-12-03_t707-tests-sin-comprobar.md)
+- 1.0.876 · [2026-12-03 — T-704 (PR A) — P26 de P20 fija Python al parche exacto 3.13.18](registro/2026-12-03_t704-p26-python-fijo.md)
 - 1.0.875 · [2026-12-03 — T-703 — Puentes de los contratos _2025 frente al seccionado 2025](registro/2026-12-03_t703-puentes-2025.md)
 - 1.0.874 · [2026-12-03 — T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)](registro/2026-12-03_t718b-puente-tudela-nac47.md)
 - 1.0.873 · [2026-12-03 — T-677 — P40 Publicación: permisos por job (T-554)](registro/2026-12-03_t677-p40-permisos.md)

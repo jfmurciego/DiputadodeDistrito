@@ -1,5 +1,5 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato (sin generación)
+# VERSIÓN: 1.0.3 · FECHA: 2026-12-03 · ESTADO: candidato (sin generación)
 # QUÉ ES: contrato M01-M06 de la edición 2026 (legislatura de la elección general del 29-11-2026) con la pareja
 #   INE 2025/2025 (configuracion/decisiones/congreso_referencia_territorial_2025_2026.json; D-65, D-80).
 #   Materializado en local por la ruta de producción (adquisición OGC Secciones_2025 + 65034 de inputs/partes y
@@ -7,7 +7,11 @@
 # CAMBIOS 1.0.1 (T-235, D-83): validation.population_cap_exempt_partitions = [35-G01] con su decisión: Lanzarote y
 #   La Graciosa (un distrito, 1,424 de la media) quedan exentos del techo; el techo general sigue en 1,40.
 # CAMBIOS 1.0.2 (T-220): carpeta y fichero renombrados al id nuevo de la tabla maestra (territorios/nac35/, meta.territory_id); semilla y contenido sin cambios.
-# ANTERIOR: legacy/territorios/nac35/congreso_las_palmas_2026_v1.0.1.yaml
+# CAMBIOS 1.0.3 (T-666c, D-268, D-275): reparto 7/1/2 (Gran Canaria 7, Fuerteventura 1, Lanzarote y La Graciosa 2)
+#   en lugar de 8/1/1; 35-G01 con 2 distritos exentos de suelo (peldaño ①). D-268 deroga D-83: se retira la exención de
+#   techo de 35-G01 (T-235) y la de suelo de 35-C02 (Fuerteventura, 1,10 de la media, no la necesita). Techo general
+#   del Congreso (1,15; tolerancia 0,15) en lugar de 1,40 (P08): D-268, nunca umbrales por territorio (Planificador).
+# ANTERIOR: legacy/territorios/nac35/config/nac35_2026_v1.0.2_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito
   territory_id: nac35
@@ -75,8 +79,8 @@ territory_contract:
   legal_apportionment_context: null
   district_apportionment: hamilton_components
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.4
-  target_tolerance_ratio: 0.4
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   require_graph_contiguity: true
   require_single_admin_level_1_per_district: true
   require_municipality_discipline: true
@@ -84,13 +88,12 @@ territory_contract:
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
   population_floor_exempt_partitions:
-  - 35-C02
+  - 35-G01
   small_component_exception_policy: one_contiguous_district_floor_exception
   status: source_prepared_pending_pre_m04
   limits_profile: exception
-  limits_exception_rationale: 'Decisión del propietario 31-10-2026: Lanzarote y La Graciosa
-    forman un solo distrito (1,38 de la media), así que el techo provincial sube a 1,40; suelo
-    85 % y municipios indivisibles bajo el techo como en el resto.'
+  limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el piloto
+    Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide.'
   limits_exception_evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits
   limits_exception_decided_at: '2026-10-31'
 modulos:
@@ -202,13 +205,13 @@ validation:
     35-G01: 166878
   expected_districts: 10
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.4
-  target_tolerance_ratio: 0.4
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   province_apportionment: hamilton_components
   province_districts:
-    35-C01: 8
+    35-C01: 7
     35-C02: 1
-    35-G01: 1
+    35-G01: 2
   require_graph_contiguity: true
   require_single_province_per_district: true
   require_municipality_discipline: true
@@ -216,7 +219,8 @@ validation:
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
-  population_floor_exempt_partitions: []
+  population_floor_exempt_partitions:
+  - 35-G01
   population_floor_exempt_municipalities:
   - '35012'
   population_floor_exempt_decisions:
@@ -227,33 +231,23 @@ validation:
         de toda Gran Canaria (35-C01).'
       evidence: 'PR #384 (6466afc6) y #405; docs/REGISTRO_DE_CAMBIOS.md «2026-11-02 — T-24»
         y «2026-11-02 — T-13»; docs/PLAN.md T-02b'
-  population_cap_exempt_partitions:
-  - 35-G01
-  population_cap_exempt_partition_decisions:
-    35-G01:
-      decided_at: '2026-11-11'
-      decided_by: propietario
-      decision: D-83
-      reason: 'Lanzarote y La Graciosa (166.878 hab. con el padrón 2025) son una unidad insular atómica con un
-        solo distrito: 1,424 de la media (117.154,7) frente al techo 1,40. El distrito es la isla entera; solo
-        él queda exento del techo y el techo general sigue en 1,40.'
-      evidence: 'docs/PLAN.md D-83 (T-235); configuracion/particiones_insulares_2025.json#nac35;
-        INE 65034 padrón 2025 (inputs/partes/MANIFEST_PARTES.sha256); docs/registro/2026-11-11_t225-congreso-ine-2025.md'
   population_floor_exempt_partition_decisions:
-    35-C02:
-      decided_at: '2026-10-31'
+    35-G01:
+      decided_at: '2026-12-02'
       decided_by: propietario
-      reason: Lanzarote y La Graciosa forman un solo distrito (componente de un distrito,
-        1,38 de la media).
-      evidence: 'configuracion/politica_generacion_territorial_2025.yaml#territories.nac35.component_districts;
-        PR #369 y #370'
+      decision: D-268 (D-275)
+      reason: 'Lanzarote y La Graciosa (166.878 hab.) entre suelo y techo y divisible: la escalera de D-268
+        resuelve en el peldaño ① con 2 distritos exentos de suelo (media 83.439, 0,712 de la media; desvío
+        0,288), no en el ② de D-83 (1 distrito exento de techo, 0,424). D-268 deroga D-83: reparto 7/1/2.'
+      evidence: 'docs/PLAN.md D-268 y D-275; docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md (certificado ①
+        de Deslinde 1.6 con la formación global); configuracion/politica_generacion_territorial_2025.yaml#territories.nac35'
   partition_apportionment_audit:
     35-C01:
       population: 875589
-      districts: 8
+      districts: 7
       target_population: 117154.7
-      average_population_per_district: 109448.625
-      relative_deviation_from_target: -0.065776917
+      average_population_per_district: 125084.142857
+      relative_deviation_from_target: 0.067683523
       population_floor: 99581.495
       floor_exception_required: false
       floor_exception_governed: true
@@ -268,12 +262,12 @@ validation:
       floor_exception_governed: true
     35-G01:
       population: 166878
-      districts: 1
+      districts: 2
       target_population: 117154.7
-      average_population_per_district: 166878.0
-      relative_deviation_from_target: 0.424424287
+      average_population_per_district: 83439.0
+      relative_deviation_from_target: -0.287787857
       population_floor: 99581.495
-      floor_exception_required: false
+      floor_exception_required: true
       floor_exception_governed: true
   hard_partition_mode: physical_components
   hard_partition_lookup: configuracion/particiones_insulares_2025.json

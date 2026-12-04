@@ -3,14 +3,15 @@
 """Imagen de cada distrito del Congreso: P18 de Wikidata del municipio que da nombre al distrito, con licencia comprobada en Commons.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1
-NOMBRE DE VERSIÓN: Imágenes de distritos (T-462, diseño T-458 §3.1; T-508 reanudable)
-FECHA: 2026-11-26
+VERSIÓN: 1.2.0
+NOMBRE DE VERSIÓN: Imágenes de distritos (T-462, diseño T-458 §3.1; T-508 reanudable; T-734 reanudación por ficha)
+FECHA: 2026-12-04
 ESTADO: candidato
+CAMBIOS: 1.2.0 (T-734; run 47309249162: con 281 fichas previas empezó de cero y agotó los 20 min con 60 de 295): la reanudación ya no depende de la versión ni de la configuración; una ficha previa se reutiliza si su WebP existe y su sha256 cuadra y la URL de origen (descripción en Commons) sigue siendo la misma; solo una URL cambiada, un WebP alterado o un fichero que ya no es admisible la rebajan (`huella_ficha` = URL de origen + sha256, separada de `huella_config`). `User-Agent` identificativo (`DiputadoDeDistrito/<versión>`, sin datos personales; `CONTACTO` vacío a decidir por el propietario). Ritmo fijo de `MIN_INTERVALO_IMAGEN` entre peticiones a hosts de imagen (upload/thumb) en lugar de ráfagas, sin el `sleep` suelto; 429 como en 1.1.4. 1.1.4 (T-731): HTTP 429 (run 47295472442: 21 de 295 imágenes de upload.wikimedia.org): respeta `Retry-After` (segundos o fecha, tope `ESPERA_429_MAX`), espera exponencial acotada y hasta `INTENTOS_429` intentos propios (un 429 no gasta el cupo de otros errores ni cuenta como fallo hasta agotarlos; entonces `IMG_429`); ritmo máximo `MIN_INTERVALO` entre peticiones. `HOSTS` intacto (la huella no cambia por esto, salvo `version`). 1.1.3 (T-729): `HOSTS` admite `thumb.wikimedia.org` (tipo «imagen»): Commons sirve ahora las miniaturas desde ahí y la P10 del run 47284394734 quedó sin imagen en 287 de 295 municipios (IMG_HOST). Host exacto, sin comodines. 1.1.2 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.1.1: T-508 (revisión de #1036): la reanudación solo reutiliza fichas con la misma versión de la herramienta, territorio y huella de configuración (anchura, calidad, licencias, hosts), y dice en el log cuántas descarta y por qué; `elegir-previo` escoge el artefacto previo (nombre `imagenes-distritos-*`, rama main, no caducado, con digest) sobre todas las páginas del listado; `subir` se niega si el catálogo no tiene `completo=true`. 1.1.0: T-508 (run 45894568650 cancelado a los 45 min sin una línea de log, 7 imágenes): línea `IMAGENES_PROGRESO n/total` con tiempo cada N municipios; plazo total por petición (`PLAZO_PETICION`, también con cuerpo que gotea), 3 intentos, espera máxima 20 s; reanudable (ficha `img/<INE>.json` junto al WebP, el siguiente run la reutiliza si el sha256 coincide); `--presupuesto-min` (por defecto 20): al agotarlo escribe catálogo parcial y sale con 4. 1.0.1: el id de territorio del catálogo y de la hoja sale del resolutor (`ddd_core.territorio_ids`), no del prefijo (test_t220). 1.0.0: fichero nuevo.
 MOTIVO: la ventana emergente del mapa V4 lleva una imagen por distrito (T-458 §3.1, aprobado 25-11). 407 distritos, 295 municipios.
   Wikidata y Commons no se alcanzan desde la nube: la descarga la hace un runner (P10, tipo «Imágenes de distritos»).
-ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.0_20261126.py
+ANTERIOR: legacy/herramientas/imagenes_distritos_v1.1.4_20261204.py
 QUÉ HACE:
   `municipios`: lista (sin red) los municipios de `datos/distritos/nombres_congreso_*.csv` (`municipio_principal_codigo`) y los distritos de cada uno.
   `descargar --salida DIR` (solo lectura, sin secretos): por código INE busca el elemento de Wikidata (P772) y su imagen P18 (rango no
@@ -50,32 +51,55 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ddd_core import territorio_ids as ti  # noqa: E402
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 DIR_NOMBRES = ROOT / "datos" / "distritos"
 PREFIJO_R2 = "interno/imagenes-distritos"
 ANCHO = 800
 CALIDAD_WEBP = 80
 TOPE_BYTES_DESCARGA = 30_000_000
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 TERRITORIO = "congreso"
 PLAZO_PETICION = 45.0  # s de reloj por intento, incluido leer el cuerpo (el timeout de socket no corta un cuerpo que gotea)
 INTENTOS = 3
 ESPERA_MAX = 20.0
+INTENTOS_429 = 6  # intentos propios del 429 (Too Many Requests), aparte del cupo de otros errores
+ESPERA_429_MAX = 120.0  # s: tope de la espera por 429, también si Retry-After pide más
+MIN_INTERVALO = 0.5  # s mínimos entre peticiones a Wikidata y Commons (API)
+MIN_INTERVALO_IMAGEN = 1.5  # s fijos entre peticiones a upload/thumb.wikimedia.org (295 imágenes ≈ 7,5 min de ritmo)
+ESQUEMAS = {"https"}
+_dormir = time.sleep
+_reloj = time.monotonic
+_ultima: dict[str, float] = {}  # tipo de host → inicio de la última petición
 CADA_N = 10  # una línea de progreso cada N municipios
 HOSTS = {
     "query.wikidata.org": "sparql",
     "commons.wikimedia.org": "api",
     "upload.wikimedia.org": "imagen",
+    "thumb.wikimedia.org": "imagen",
 }
-# Cliente genérico: sin datos del proyecto ni de personas.
-USER_AGENT = "imagenes-distritos/1.0 (cliente de solo lectura)"
+# Política de User-Agent de Wikimedia: nombre del cliente y versión, más un contacto. El contacto lo decide el propietario
+# (URL o correo del proyecto); vacío, el User-Agent no lleva ningún dato personal.
+CONTACTO = ""
+USER_AGENT = f"DiputadoDeDistrito/{VERSION} (imagenes_distritos; cliente de solo lectura" + (f"; {CONTACTO})" if CONTACTO else ")")
 LICENCIAS = ("CC0 / dominio público", "CC BY", "CC BY-SA")  # orden de preferencia (0 = sin atribución)
 MIMES = {"image/jpeg", "image/png", "image/webp", "image/tiff", "image/svg+xml", "image/gif"}
 
 
 def huella_config() -> str:
-    """Huella de todo lo que decide qué imagen se guarda: una ficha de otra versión, fuente o criterio no se reutiliza."""
+    """Huella de la configuración (informativa en la ficha; desde la 1.2.0 NO decide la reanudación: eso es `huella_ficha`)."""
     return hashlib.sha256(json.dumps({"version": VERSION, "territorio": TERRITORIO, "ancho": ANCHO, "calidad": CALIDAD_WEBP,
                                       "licencias": LICENCIAS, "hosts": sorted(HOSTS), "mimes": sorted(MIMES)}, sort_keys=True).encode()).hexdigest()
+
+
+def huella_ficha(origen_url: str, sha256_webp: str) -> str:
+    """Huella de reanudación de UNA ficha: URL de origen (descripción en Commons) y sha256 del WebP. Sin versión ni configuración."""
+    return hashlib.sha256(json.dumps({"origen_url": origen_url, "sha256": sha256_webp}, sort_keys=True).encode()).hexdigest()
 
 
 class ErrorImagenes(RuntimeError):
@@ -117,16 +141,43 @@ def _leer(r, tope: int, limite: float) -> bytes:
             return b"".join(partes)
 
 
+def _retry_after(valor, defecto: float) -> float:
+    """Retry-After en segundos o como fecha HTTP; sin valor o ilegible, `defecto`. Nunca negativo."""
+    if not valor:
+        return defecto
+    try:
+        return max(0.0, float(valor))
+    except ValueError:
+        try:
+            import email.utils
+            return max(0.0, email.utils.parsedate_to_datetime(valor).timestamp() - time.time())
+        except (TypeError, ValueError):
+            return defecto
+
+
+def _ritmo(tipo: str = "api") -> None:
+    """Ritmo fijo: entre el inicio de dos peticiones del mismo tipo de host, `MIN_INTERVALO_IMAGEN` (imágenes) o `MIN_INTERVALO` (API)."""
+    intervalo = MIN_INTERVALO_IMAGEN if tipo == "imagen" else MIN_INTERVALO
+    antes = _ultima.get(tipo)
+    if antes is not None:
+        falta = intervalo - (_reloj() - antes)
+        if falta > 0:
+            _dormir(falta)
+    _ultima[tipo] = _reloj()
+
+
 def _abrir(url: str, datos: bytes | None = None, tope: int = TOPE_BYTES_DESCARGA, intentos: int = INTENTOS) -> bytes:
     p = urllib.parse.urlsplit(url)
-    if p.scheme != "https" or p.hostname not in HOSTS:
+    if p.scheme not in ESQUEMAS or p.hostname not in HOSTS:
         raise ErrorImagenes("IMG_HOST", f"host no permitido: {url}")
-    espera = 2.0
-    for n in range(intentos):
+    host = p.hostname
+    espera, n, n429 = 2.0, 0, 0
+    while True:
         req = urllib.request.Request(url, data=datos, headers={
             "User-Agent": USER_AGENT, "Accept": "application/json, image/*;q=0.9, */*;q=0.1",
             **({"Content-Type": "application/x-www-form-urlencoded"} if datos is not None else {})})
         try:
+            _ritmo(HOSTS[host])
             limite = time.monotonic() + PLAZO_PETICION
             with urllib.request.urlopen(req, timeout=20) as r:
                 if urllib.parse.urlsplit(r.geturl()).hostname not in HOSTS:
@@ -136,21 +187,31 @@ def _abrir(url: str, datos: bytes | None = None, tope: int = TOPE_BYTES_DESCARGA
                 raise ErrorImagenes("IMG_TOPE", f"{url}: más de {tope} bytes")
             return cuerpo
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and n < intentos - 1:
-                pausa = min(float(e.headers.get("Retry-After") or espera), ESPERA_MAX)
-                print(f"IMAGENES_REINTENTO {e.code} intento {n + 1}/{intentos} en {pausa:.0f}s: {urllib.parse.urlsplit(url).hostname}", flush=True)
-                time.sleep(pausa)
+            if e.code == 429:
+                n429 += 1
+                if n429 >= INTENTOS_429:
+                    raise ErrorImagenes("IMG_429", f"429 (demasiadas peticiones) en {url} tras {INTENTOS_429} intentos") from e
+                pausa = min(_retry_after(e.headers.get("Retry-After") if e.headers else None, espera), ESPERA_429_MAX)
+                print(f"IMAGENES_REINTENTO 429 intento {n429}/{INTENTOS_429} en {pausa:.0f}s: {host}", flush=True)
+                _dormir(pausa)
+                espera = min(espera * 2, ESPERA_429_MAX)
+                continue
+            if e.code in (500, 502, 503, 504) and n < intentos - 1:
+                pausa = min(_retry_after(e.headers.get("Retry-After") if e.headers else None, espera), ESPERA_MAX)
+                print(f"IMAGENES_REINTENTO {e.code} intento {n + 1}/{intentos} en {pausa:.0f}s: {host}", flush=True)
+                _dormir(pausa)
                 espera *= 2
+                n += 1
                 continue
             raise ErrorImagenes("IMG_HTTP", f"{e.code} en {url}") from e
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             if n < intentos - 1:
-                print(f"IMAGENES_REINTENTO red intento {n + 1}/{intentos} en {min(espera, ESPERA_MAX):.0f}s: {urllib.parse.urlsplit(url).hostname}", flush=True)
-                time.sleep(min(espera, ESPERA_MAX))
+                print(f"IMAGENES_REINTENTO red intento {n + 1}/{intentos} en {min(espera, ESPERA_MAX):.0f}s: {host}", flush=True)
+                _dormir(min(espera, ESPERA_MAX))
                 espera *= 2
+                n += 1
                 continue
             raise ErrorImagenes("IMG_RED", f"{url}: {e}") from e
-    raise ErrorImagenes("IMG_RED", url)
 
 
 # ── Wikidata ────────────────────────────────────────────────────────────────────────────────────
@@ -301,42 +362,52 @@ def sha256(b: bytes) -> str:
 
 # ── Descarga ────────────────────────────────────────────────────────────────────────────────────
 def _previa(salida: Path, c: str) -> tuple[dict | None, str]:
-    """(ficha, "") de un municipio ya bajado, o (None, motivo): WebP + `img/<INE>.json` con el mismo sha256, misma huella de configuración y territorio."""
+    """(ficha, "") de un municipio ya bajado, o (None, motivo): WebP + `img/<INE>.json` con el mismo sha256.
+    Desde la 1.2.0 no mira versión, territorio ni configuración; la URL de origen se compara luego con la de Commons."""
     w, j = salida / "img" / f"{c}.webp", salida / "img" / f"{c}.json"
     if not j.is_file():
         return None, "sin ficha"
     try:
         reg = json.loads(j.read_text(encoding="utf-8"))
-        if reg.get("huella") != huella_config() or reg.get("territorio_catalogo") != TERRITORIO:
-            return None, "otra versión, territorio o configuración"
-        if reg["municipio_codigo"] != c or not w.is_file() or sha256(w.read_bytes()) != reg["sha256"]:
+        if reg["municipio_codigo"] != c or not w.is_file() or sha256(w.read_bytes()) != reg["sha256"] or not reg.get("origen_url"):
             return None, "el WebP no coincide con su ficha"
         return reg, ""
     except (OSError, ValueError, KeyError, AttributeError):
         return None, "ficha ilegible"
 
 
-def descargar(salida: Path, abrir=_abrir, directorio: Path = DIR_NOMBRES, limite: int | None = None, pausa: float = 0.3,
+def descargar(salida: Path, abrir=_abrir, directorio: Path = DIR_NOMBRES, limite: int | None = None, pausa: float = 0.0,
               presupuesto_s: float | None = None, cada: int = CADA_N, reloj=time.monotonic) -> dict:
+    """`pausa` se conserva por compatibilidad y no se usa: el ritmo lo marca `_ritmo`."""
     t0 = reloj()
     distritos, municipios = leer_distritos(directorio)
     codigos = sorted(municipios)[:limite]
     total = len(codigos)
     (salida / "img").mkdir(parents=True, exist_ok=True)
-    previas, descartadas = {}, {}
+    candidatas, descartadas = {}, {}
     for c in codigos:
         r, motivo = _previa(salida, c)
         if r:
-            previas[c] = r
+            candidatas[c] = r
         elif motivo != "sin ficha":
+            descartadas[motivo] = descartadas.get(motivo, 0) + 1
+    # Wikidata y Commons (API, sin imágenes) de todos: la URL de origen actual decide si la ficha previa vale.
+    wd = wikidata(codigos, abrir) if codigos else {}
+    pedidos = sorted({wd[c]["fichero"] for c in codigos if c in wd and wd[c]["fichero"]})
+    info = commons(pedidos, abrir) if pedidos else {}
+    previas = {}
+    for c, reg in candidatas.items():
+        w = wd.get(c)
+        i = info.get(w["fichero"]) if w and w["fichero"] else None
+        f = ficha(i) if i else None
+        if isinstance(f, dict) and f["origen_url"] and huella_ficha(f["origen_url"], reg["sha256"]) == huella_ficha(reg["origen_url"], reg["sha256"]):
+            previas[c] = reg
+        else:
+            motivo = "la URL de origen cambió o la imagen ya no es admisible"
             descartadas[motivo] = descartadas.get(motivo, 0) + 1
     print(f"IMAGENES_INICIO {total} municipios, {len(previas)} ya bajados (se saltan)", flush=True)
     for motivo, n in sorted(descartadas.items()):
         print(f"IMAGENES_REANUDAR_DESCARTA {n} fichas previas: {motivo}; se bajan de nuevo", flush=True)
-    pendientes_red = [c for c in codigos if c not in previas]
-    wd = wikidata(pendientes_red, abrir) if pendientes_red else {}
-    pedidos = sorted({wd[c]["fichero"] for c in pendientes_red if c in wd and wd[c]["fichero"]})
-    info = commons(pedidos, abrir) if pedidos else {}
     imagenes, sin, errores, pendiente = [], [], 0, []
     hechos = 0
     for c in codigos:
@@ -359,7 +430,6 @@ def descargar(salida: Path, abrir=_abrir, directorio: Path = DIR_NOMBRES, limite
                     sin.append(base | {"qid": w["qid"], "titulo_commons": w["fichero"], "motivo": f})
                 else:
                     try:
-                        time.sleep(pausa)
                         webp, ancho, alto, cambios = a_webp(abrir(f.pop("url_imagen")))
                     except (ErrorImagenes, OSError, ValueError) as e:
                         errores += 1
@@ -367,7 +437,8 @@ def descargar(salida: Path, abrir=_abrir, directorio: Path = DIR_NOMBRES, limite
                     else:
                         reg = base | {"qid": w["qid"], "archivo": f"img/{c}.webp", "ancho": ancho, "alto": alto, "bytes": len(webp),
                                       "sha256": sha256(webp), **f, "cambios": cambios,
-                                      "territorio_catalogo": TERRITORIO, "herramienta": VERSION, "huella": huella_config()}
+                                      "territorio_catalogo": TERRITORIO, "herramienta": VERSION, "huella": huella_config(),
+                                      "huella_ficha": huella_ficha(f["origen_url"], sha256(webp))}
                         (salida / "img" / f"{c}.webp").write_bytes(webp)
                         (salida / "img" / f"{c}.json").write_text(json.dumps(reg, ensure_ascii=False, sort_keys=True), encoding="utf-8")
                         imagenes.append(reg)
@@ -461,7 +532,7 @@ def hoja(salida: Path) -> Path:
 # ── Subida a R2 ─────────────────────────────────────────────────────────────────────────────────
 def _aws(args: list[str], capturar: bool = False) -> subprocess.CompletedProcess:
     ep = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    return subprocess.run(["aws", *args, "--endpoint-url", ep], check=False, capture_output=capturar, text=True)
+    return aws_r2.ejecutar(args, ep, capture_output=capturar, text=True)  # T-717: timeouts y reintentos acotados
 
 
 def _cabeza(clave: str, aws) -> dict | None:
