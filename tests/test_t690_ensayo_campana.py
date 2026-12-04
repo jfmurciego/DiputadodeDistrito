@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
-VERSIÓN: 1.1.0
-FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
+VERSIÓN: 1.1.1
+FECHA: 2026-12-04
+ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.1.0_20261204.py
+CAMBIOS 1.1.1: T-721: `_artefactos_de(..., "download")` reconoce también el paso que baja por `herramientas.descargar_artefacto` (nombre en `env.ART_NAME`). Nada más cambia.
+ANTERIOR de la 1.1.0: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
 CAMBIOS 1.1.0: T-694: ensayo con DOS territorios en la misma P00 (`DosTerritoriosEnLaMismaP00`): los nombres de artefacto
   se calculan con las expresiones REALES de los YAML (P00 cadena → P20 «acreditar» → P21-P24, y la ruta «generar»), y los
   pasos `run:` reales (`entrada`, «Resolver estado anterior», P24) corren con `bash -eo pipefail`. El `gh` de prueba admite,
@@ -473,8 +475,13 @@ def _wf(nombre: str) -> dict:
 
 def _artefactos_de(doc: dict, job: str, accion: str) -> list[tuple[str, str]]:
     """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job."""
-    return [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in doc["jobs"][job]["steps"]
-            if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+    pasos = doc["jobs"][job]["steps"]
+    res = [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in pasos
+           if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+    if accion == "download":  # T-721: el envoltorio único sustituye a `actions/download-artifact`
+        res += [(s.get("name") or s.get("id") or "", s["env"]["ART_NAME"]) for s in pasos
+                if "herramientas.descargar_artefacto" in str(s.get("run", "")) and "ART_NAME" in (s.get("env") or {})]
+    return res
 
 
 class DosTerritoriosEnLaMismaP00(unittest.TestCase):

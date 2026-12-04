@@ -2,13 +2,14 @@
 """Localiza un artefacto acreditado en GitHub Actions o, si caducó, en su release draft.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.2
+VERSIÓN: 1.3.3
 NOMBRE DE VERSIÓN: Localización durable de artefactos acreditados (R2 primero)
-FECHA: 2026-12-03
+FECHA: 2026-12-04
 ESTADO: candidato
 QUÉ HACE: dado run, nombre y SHA-256 acreditados, devuelve el artefacto vivo de Actions o su
 copia en la release draft `almacen-m06-<territorio>-<run>` (asset `<nombre>-<id>.zip`), y
 opcionalmente lo descarga y lo extrae. Solo acepta bytes cuyo SHA-256 coincide.
+CAMBIOS: 1.3.3 (T-721): `gh_download` de un artefacto de Actions pasa por `descargar_artefacto.descargar_zip` (cuota reintentada con tope; sin respaldo propio: aquí R2 ya se probó antes). Las releases, igual.
 CAMBIOS: 1.3.2 (T-717): `r2_download` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; un aws colgado ya no agota el job). El resto, idéntico.
 CAMBIOS: 1.3.1 (T-695): `_locate` pide el artefacto con `?name=` (exacto) y no las 100 primeras del run: con más de 100 artefactos
 no lo veía y caía a R2/release como si hubiera caducado. Sin cambio de contrato (varios vivos = 44 como antes).
@@ -24,7 +25,7 @@ antes («R2 primero» vale dentro de esta herramienta; la puerta solo la invoca 
 caducado o ausente). Un objeto de R2 alterado nunca se acepta. 1.0.0: herramienta nueva.
 MOTIVO: los artefactos de Actions caducan a los 14–30 días y los M06 certificados dejaban de
 ser reutilizables aunque sus bytes estuvieran conservados en releases.
-ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.1_20261202.py
+ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.2_20261204.py
 """
 from __future__ import annotations
 
@@ -143,6 +144,16 @@ def gh_api(path: str) -> object:
 
 
 def gh_download(path: str, target: Path, release_asset: bool) -> None:
+    m = re.fullmatch(r"repos/([^/]+/[^/]+)/actions/artifacts/(\d+)/zip", path)
+    if m and not release_asset:  # T-721: Actions por el envoltorio único (cuota con reintentos acotados)
+        try:
+            from herramientas import descargar_artefacto as _d
+        except ImportError:
+            import descargar_artefacto as _d
+        r = _d.descargar_zip(m.group(1), m.group(2), str(target))
+        if r.rc:
+            raise subprocess.CalledProcessError(r.rc, "gh api", stderr=r.mensaje)
+        return
     headers = ["-H", "Accept: application/octet-stream"] if release_asset else []
     with target.open("wb") as stream:
         subprocess.run(["gh", "api", *headers, path], check=True, stdout=stream)
