@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.891
+Versión: 1.0.892
 Fecha: 2026-12-04
-Alcance: T-727 — `test_t726` deja de fijar el paquete vivo de nac35
+Alcance: T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t727-test-t726-sin-literal-vivo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:fe9e72cb0ff1f259f4a85669fd75c584e4b045be
+Cambios/motivo: entrada docs/registro/2026-12-04_t729-thumb-wikimedia.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:98328ec6e383ed0559b6d157abfd5a139e149c0f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:fe9e72cb0ff1f259f4a85669fd75c584e4b045be
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.892 · [2026-12-04 — T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido](registro/2026-12-04_t729-thumb-wikimedia.md)
 - 1.0.891 · [2026-12-04 — T-727 — `test_t726` deja de fijar el paquete vivo de nac35](registro/2026-12-04_t727-test-t726-sin-literal-vivo.md)
 - 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
 - 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
