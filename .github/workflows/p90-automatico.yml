@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.5
+# VERSIÓN: 1.7.6
+# CAMBIOS 1.7.6: T-706b (orden del Planificador, CI aprobada por el propietario hasta el 05-12): la batería `suite` pasa de 5 a 6 grupos
+#   (`matrix.grupo` 1-6, `GRUPOS: 6` y «grupo n de 6»; el reparto LPT de `herramientas/repartir_tests.py` es el mismo). Los check-runs pasan a
+#   `suite (1)`…`suite (6)`. Ningún `if`, `needs`, permiso ni paso cambia.
+# MOTIVO 1.7.6: con 5 grupos el peor `suite (n)` tardaba 8-14 min (suelo ~9,5 min por el total de CPU); con 6 baja a ~8 min.
+# ANTERIOR (1.7.5): legacy/workflows/p90-automatico_v1.7.5_20261204.yml
 # CAMBIOS 1.7.5: T-707: el job `guardian` (árbol completo, sin DDD_SKIP_LEGACY_CHECK) corre `test_t585_poda_legacy_workflows`, `test_t545_legacy`
 #   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `legacy/` completo).
 #   Un paso nuevo con PyYAML; disparadores, permisos y el resto de pasos, idénticos.
@@ -345,9 +350,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo: [1, 2, 3, 4, 5]
+        grupo: [1, 2, 3, 4, 5, 6]
     env:
-      GRUPOS: 5
+      GRUPOS: 6
     steps:
       - name: Obtener código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -381,7 +386,7 @@ jobs:
           docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 --entrypoint python \
             ddd-tests:${GITHUB_SHA} herramientas/verificar_descubrimiento_tests.py \
             2>&1 | tee ci-test-discovery.log
-      - name: Verificar evidencia publicada y determinismo sintético (grupo ${{ matrix.grupo }} de 5)
+      - name: Verificar evidencia publicada y determinismo sintético (grupo ${{ matrix.grupo }} de 6)
         shell: bash
         run: |
           set -o pipefail
