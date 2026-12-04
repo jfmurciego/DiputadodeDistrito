@@ -3,10 +3,25 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.7.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
-FECHA: 2026-12-02
+FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS 1.7.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro, presupuesto total por llamada y reintentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702). Cada llamada deja una traza en stderr (`R2 <op> <clave> rc=<n> <s>s`, o FALLO) para distinguir un cuelgue de un cierre lento.
+ANTERIOR (1.6.0): legacy/herramientas/campana_estado_v1.6.0_20261203.py
+CAMBIOS 1.6.0 (T-712): `comprobar --alcance completo|territorial` (por defecto territorial, como hasta ahora). Con «completo»
+  («Mapa y resultados»), una elección con `datos_oficiales: PENDIENTES` en el registro electoral aparta ese territorio con
+  ELECCION_SIN_DATOS_OFICIALES (rojo, estado `apartado_sin_datos_oficiales`, pendiente de datos y no fallo) y los demás
+  siguen; el semáforo lista los apartados y «N lanzables de M». Sin ninguno lanzable, rc 3 con la lista (falla pronto:
+  antes se descubría a los 25 min en P12). Lee PENDIENTES con la misma función que P12 (`fuente_infoelectoral_mesas.eleccion_pendiente`).
+  Con «territorial» (solo el mapa) y en el ensayo no se comprueba.
+ANTERIOR (1.5.0): legacy/herramientas/campana_estado_v1.5.0_20261203.py
+CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
+  el ETag: si otro territorio reescribe el objeto entre la consulta y la descarga, el ETag cambia y la lectura falla (P00
+  47056274691, nac26 en «Cerrar P10 y empezar P20», lectura de pasos/nac12/P10/1.json). Ahora espera creciente y acotada
+  (0,5 s, 1, 2, 4 y 4: 5 reintentos) y vuelve a leer la versión vigente; pasado el límite falla cerrada con
+  CAMPANA_R2_LECTURA_CONFLICTO. Las escrituras no cambian. El resto, idéntico.
+ANTERIOR (1.4.0): legacy/herramientas/campana_estado_v1.4.0_20261202.py
 CAMBIOS 1.4.0 (T-638): nueva acción `ci-main`: antes de lanzar, la comprobación previa consulta la batería (`pruebas` de
   «P90 Automático», rama main) y se para si está en rojo (CI_MAIN_ROJO, rc 3) o sigue en curso al agotar el tope de espera
   (CI_MAIN_EN_CURSO, rc 3); en verde sigue. Solo cuenta un run donde la batería se ejecutó (los pushes de robot, que solo
@@ -75,6 +90,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ddd_core import territorio_ids as tids  # noqa: E402
+try:  # T-717: copiada sin el paquete `herramientas` (tests, runners) se usa el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 REGISTRO = Path("configuracion/registro_electoral.yaml")
 UNIVERSO_ENSAYO = Path("configuracion/elecciones_generales_2026.yaml")
@@ -90,7 +109,8 @@ GRUPOS = {"todos": None, "congreso": "NAC", "autonómicas": "AUT", "autonomicas"
 # Semáforo (§3). Causas de los hechos que aporta la comprobación previa del workflow (PR 3) y las que resuelve esta herramienta.
 AMBAR = {"PAQUETE_FUENTES_CADUCADO", "CHECKPOINT_INCOMPATIBLE", "PAQUETE_FUENTES_OTRA_REFERENCIA", "PAQUETE_FUENTES_SIN_REFERENCIA"}
 ROJO = {"FUENTE_SIN_ESPEJO", "BLOQUEADA_SIN_DATO", "SIN_ELECCION", "ELECCION_NO_SOPORTADA", "CODIGO_INEXISTENTE",
-        "CONGRESO_350", "ENSAYO_SIN_CONTRATO", "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE", "PAQUETE_FUENTES_ILEGIBLE"}
+        "CONGRESO_350", "ENSAYO_SIN_CONTRATO", "PAQUETE_FUENTES_REFERENCIA_INCOHERENTE", "PAQUETE_FUENTES_ILEGIBLE",
+        "ELECCION_SIN_DATOS_OFICIALES"}
 # Causas acreditadas en `main` (código → (transitoria, salida, cita)). Transitoria = se puede re-ejecutar en la misma
 # ejecución (§4); el resto, no. Una causa fuera de la tabla es NO transitoria (fallo cerrado).
 CAUSAS = {
@@ -181,26 +201,49 @@ class AlmacenLocal:
         return sorted(str(p.relative_to(self.raiz)).replace(os.sep, "/") for p in base.rglob("*.json") if p.is_file())
 
 
+RE_PRECONDICION = re.compile(r"\((?:PreconditionFailed|412)\) when calling the (?:GetObject|HeadObject) operation|\bPreconditionFailed\b")
+ESPERAS_LECTURA_S = (0.5, 1.0, 2.0, 4.0, 4.0)  # T-702: espera creciente y acotada entre lecturas; 5 reintentos, ~11,5 s en total
 RE_AUSENTE = re.compile(r"An error occurred \((?:404|NoSuchKey)\) when calling the (?:HeadObject|GetObject) operation")
 
 
 class AlmacenR2:
     """R2 por la CLI de aws (mismo endpoint que fuente_r2.py). Un objeto ausente es None; cualquier otro fallo, error."""
 
-    def __init__(self, bucket: str, cuenta: str, run=subprocess.run):
+    def __init__(self, bucket: str, cuenta: str, run=aws_r2.run_grupo, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
         self.bucket, self.ep, self.run = bucket, f"https://{cuenta}.r2.cloudflarestorage.com", run
+        self.dormir, self.esperas = dormir, tuple(esperas)
 
     def _aws(self, args: list[str], entrada: bytes | None = None):
-        return self.run(["aws", *args, "--endpoint-url", self.ep], input=entrada, capture_output=True)
+        """T-717: toda llamada pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y reintentos acotados); un cuelgue falla
+        cerrado con AWS_TIMEOUT/AWS_RED en vez de agotar el tope del job (run 47096278205)."""
+        objetivo = next((x for x in args if x.startswith("s3://")), args[args.index("--prefix") + 1] if "--prefix" in args else "")
+        t0 = time.monotonic()
+        try:
+            p = aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
+                                tope_s=aws_r2.TOPE_S, esperas=aws_r2.ESPERAS_S)  # estado pequeño e idempotente: reintentos con espera
+        except aws_r2.AwsFallo as exc:
+            print(f"R2 {args[0]} {args[1]} {objetivo} FALLO {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
+            raise EstadoError(f"CAMPANA_R2_{exc}") from exc
+        # Traza por llamada (stderr): distingue «colgado» (la última línea sin cerrar) de «lento» (muchas líneas) en el cierre
+        print(f"R2 {args[0]} {args[1]} {objetivo} rc={p.returncode} {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
+        return p
 
     def leer(self, clave: str) -> bytes | None:
-        p = self._aws(["s3", "cp", f"s3://{self.bucket}/{clave}", "-", "--only-show-errors"])
-        if p.returncode == 0:
-            return p.stdout
-        err = (p.stderr or b"").decode("utf-8", "replace")
-        if RE_AUSENTE.search(err):
-            return None
-        raise EstadoError(f"CAMPANA_R2_LECTURA {clave}: {err.strip()[:300]}")
+        """Lee la versión vigente. El CLI descarga con If-Match sobre el ETag: si otro territorio reescribe el objeto entre la
+        consulta y la descarga, falla con PreconditionFailed (T-702); se vuelve a leer, con espera creciente y acotada."""
+        for i in range(len(self.esperas) + 1):
+            p = self._aws(["s3", "cp", f"s3://{self.bucket}/{clave}", "-", "--only-show-errors"])
+            if p.returncode == 0:
+                return p.stdout
+            err = (p.stderr or b"").decode("utf-8", "replace")
+            if RE_AUSENTE.search(err):
+                return None
+            if not RE_PRECONDICION.search(err):
+                raise EstadoError(f"CAMPANA_R2_LECTURA {clave}: {err.strip()[:300]}")
+            if i < len(self.esperas):
+                self.dormir(self.esperas[i])
+        raise EstadoError(f"CAMPANA_R2_LECTURA_CONFLICTO {clave}: PreconditionFailed en {len(self.esperas) + 1} lecturas "
+                          f"seguidas (el objeto cambió en cada intento): {err.strip()[:200]}")
 
     def escribir(self, clave: str, datos: bytes) -> None:
         p = self._aws(["s3", "cp", "-", f"s3://{self.bucket}/{clave}", "--only-show-errors"], entrada=datos)
@@ -329,8 +372,17 @@ def causa_paquete_territorial(codigo: str, root: Path, edicion: str = "2025") ->
     return None
 
 
+def _sin_datos_oficiales(election_id: str, root: Path) -> bool:
+    """T-712: misma lectura de PENDIENTES que P12 (`eleccion_pendiente`); sin registro legible, falla cerrado (True)."""
+    from herramientas import fuente_infoelectoral_mesas as fim
+    try:
+        return fim.eleccion_pendiente(root, election_id)
+    except fim.DatosOficialesPendientes:
+        return True
+
+
 def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publicar: bool = False,
-              root: Path = ROOT) -> dict:
+              root: Path = ROOT, alcance: str = "territorial") -> dict:
     """Semáforo de la comprobación previa (§2, §3). Un rojo es por territorio; solo es global la entrada inválida."""
     el = traducir_eleccion(eleccion)
     codigos = resolver_territorios(territorios)
@@ -343,6 +395,9 @@ def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publi
     for c in codigos:
         causa, datos = _causa_territorio(c, el, root)
         causas = [causa] if causa else []
+        if alcance == "completo" and not causa and not el["ensayo"] and datos.get("election_id") \
+                and _sin_datos_oficiales(datos["election_id"], root):  # T-712
+            causas.append("ELECCION_SIN_DATOS_OFICIALES")
         if not causa and not el["ensayo"]:
             paquete = causa_paquete_territorial(c, root)  # T-600
             if paquete:
@@ -362,12 +417,20 @@ def comprobar(territorios: str, eleccion: str, hechos: dict | None = None, publi
             bloqueos.append(codigo)  # solo con evidencia positiva (lección T-246)
         elif camp.get(k) is None:
             avisos.append(f"{codigo}_SIN_COMPROBAR")
+    sin_datos = [f["territorio"] for f in filas if "ELECCION_SIN_DATOS_OFICIALES" in f["causas"]]
+    for f in filas:  # T-712: pendiente de datos, no fallo: el territorio se aparta y los demás siguen
+        if f["territorio"] in sin_datos:
+            f["estado"] = "apartado_sin_datos_oficiales"
     if not any(f["color"] != "rojo" for f in filas):
+        if sin_datos:  # nadie lanzable: rojo, con la lista de los apartados
+            bloqueos.append(f"ELECCION_SIN_DATOS_OFICIALES({', '.join(sin_datos)})")
         bloqueos.append("NINGUN_TERRITORIO_LANZABLE")
     if el["ensayo"] and publicar:
         avisos.append("ENSAYO_NO_PUBLICA")
     return {"eleccion": el, "territorios": filas, "lanzados": [f["territorio"] for f in filas if f["color"] != "rojo"],
             "lanzable": not bloqueos, "bloqueos": bloqueos, "avisos": avisos,
+            "apartados_sin_datos_oficiales": sin_datos, "lanzables": sum(1 for f in filas if f["color"] != "rojo"),
+            "total": len(filas),
             "gasto_semanal_min": camp.get("gasto_semanal_min"), "publicar": bool(publicar) and not el["ensayo"]}
 
 
@@ -702,6 +765,9 @@ def informe(alm, campana: str, jobs: dict | None = None) -> str:
     color = {f["territorio"]: f for f in sem["territorios"]}
     out = [f"## P00 Campaña · {campana}", "",
            f"- Elección: {eleccion}",
+           *([f"- Apartados por falta de datos oficiales (pendientes de datos, no fallo): "
+              f"{', '.join(sem['apartados_sin_datos_oficiales'])} ({sem.get('lanzables')} lanzables de {sem.get('total')})"]
+             if sem.get("apartados_sin_datos_oficiales") else []),
            f"- Resultado: {'rojo' if rc else 'verde'}" + (f" ({'; '.join(res['motivos'])})" if res["motivos"] else ""),
            f"- Lanzados: {rec['lanzados']} · sanos: {rec['sanos']} · apartados: {rec['apartados']}"
            f" · umbral de parada: {rec['umbral_parada']}",
@@ -939,6 +1005,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--eleccion", default="vigente", help="vigente | AAAA-MM (2026-11 = ensayo)")
     p.add_argument("--hechos", help="JSON {territorios: {código: [causas]}, campana: {ci_verde, r2_responde, gasto_semanal_min}}")
     p.add_argument("--publicar", action="store_true")
+    p.add_argument("--alcance", choices=("territorial", "completo"), default="territorial",
+                   help="completo = «Mapa y resultados»: exige datos oficiales de la elección (T-712)")
     p.add_argument("--almacen", help="si se da con --campana, guarda el semáforo")
     p.add_argument("--campana")
     p.add_argument("--root-dir", default=str(ROOT))
@@ -984,7 +1052,7 @@ def main(argv: list[str] | None = None) -> int:
     ns = ap.parse_args(argv)
     try:
         if ns.accion == "comprobar":
-            s = comprobar(ns.territorios, ns.eleccion, _cargar(ns.hechos), ns.publicar, Path(ns.root_dir))
+            s = comprobar(ns.territorios, ns.eleccion, _cargar(ns.hechos), ns.publicar, Path(ns.root_dir), ns.alcance)
             if ns.almacen and ns.campana:
                 guardar_semaforo(almacen(ns.almacen), ns.campana, s)
             _imprimir(s)

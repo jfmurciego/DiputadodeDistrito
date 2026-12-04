@@ -4,11 +4,11 @@
   "territory_id": "nac45",
   "territory_name": "Congreso Toledo",
   "edition": "2025",
-  "run_id": 43791386692,
-  "artifact_name": "ddd-state-43791386692-M06",
-  "artifact_sha256": "4733b7632e77af0a03f010814553da921ab5ba45419c60fc734e070459fa8f43",
-  "source_commit": "ffe27e27389428ea3aec8f2ce70ab1728d3d3bee",
+  "run_id": 47259703909,
+  "artifact_name": "ddd-state-47259703909-M06-campaign-47259703909-1--01--nac45",
+  "artifact_sha256": "a8dc774c178b587fc5b22affa030cb7735c8aca855dda188581960e08bd79ec1",
+  "source_commit": "342c02b3e895248eeba5f184c878eb7069ec70fd",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac45/evidencia/generaciones_m06/43791386692.json"
+  "producer_manifest_path": "territorios/nac45/evidencia/generaciones_m06/47259703909.json"
 }

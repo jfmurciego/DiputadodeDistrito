@@ -6,7 +6,7 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   source_population_year: 2025
   source_section_year: 2025
   schema_family: ddd-territory
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: source_prepared_pending_pre_m04
+  status: generation_ready
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -106,6 +106,14 @@ modulos:
       reason: 'Roales de Campos + Quintanilla del Molar: exclave vallisoletano; enlace
         mínimo a Valdunquillo.'
       source: CYL-02 audit; heredado de territorios/aut07/config/aut07_2025.yaml
+    - u: '4717501004'
+      v: '4717501003'
+      admin_scope: municipality:47175
+      edge_type: municipal_exclave
+      reason: Herrera de Duero es un exclave del municipio de Tudela de Duero; se
+        enlaza la sección del exclave con la sección del cuerpo principal del mismo
+        municipio más próxima (~1,92 km).
+      source: CYL-03 municipal connectivity audit; heredado de territorios/aut07/config/aut07_2025.yaml
   modulo_03_construir_grafo:
     in_geojson: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m02_adyacencias.jsonl
@@ -201,9 +209,9 @@ validation:
     section_year: 2025
     population_total: 528644
     target_section_count: 565
-    package_sha256: 2860f313ee086a507b0f2f6664d0c49bd0ddc108849ab1f75c1da8ae1da30e34
-    compatibility_report_sha256: ce7876546e8d73e24f4874b57e09fb33933f139f2e579b3cc0dc1b8f050b6dab
-    compatibility_identity_sha256: 7270cae05168bd0d53763cf87b53e02d0cc0d7b54460a1cd20d30471b04eba75
+    package_sha256: a50c9df87eb55872d900de2ad04ac7c24381486444d0ff371d8917d198509404
+    compatibility_report_sha256: 7326c276425cb64bbb8823b4217c6f7e0e1ee574fac3e9030bef81f91b72dd9b
+    compatibility_identity_sha256: ba725716583d79e65d6fc8eba9a1d70adfb2c905562b1fe593c056003fb0b66c
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -260,7 +268,7 @@ resolved_source_contract:
         territorial_filter: CPRO
       artifact:
         path: inputs/seccionado_2025.zip
-        sha256: 4d47add045539aceb114d27c7ae72313a7bf1a101a2e01ce8e9f9bc21f16b6d2
+        sha256: b3ef69bc30ba070ea4e3829075816a1fcdea8b534c9b3b7736a0d67ebf1b9da1
         bytes: 696361
   runtime:
     section_id_field: CUSEC_KEY
@@ -274,12 +282,12 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: 5e9aedf2cd29246461d1fb1f8b49c21c80a705cecb2fa7b6f9600f56448c7c62
+  contract_sha256: 1290a0d270f8dbfdaa839f16a0fde34f23b33b4ce401cd488590945b3a6a43c2
 generation_state:
   source_prepared: true
-  generation_enabled: false
-  package_sha256: 2860f313ee086a507b0f2f6664d0c49bd0ddc108849ab1f75c1da8ae1da30e34
-  compatibility_identity_sha256: 7270cae05168bd0d53763cf87b53e02d0cc0d7b54460a1cd20d30471b04eba75
+  generation_enabled: true
+  package_sha256: a50c9df87eb55872d900de2ad04ac7c24381486444d0ff371d8917d198509404
+  compatibility_identity_sha256: ba725716583d79e65d6fc8eba9a1d70adfb2c905562b1fe593c056003fb0b66c
   source_inputs:
   - path: inputs/65034.csv.zip
     sha256: f02c6462858d91cbec86796f3a705842816d5c60ff34ac9ff20f4c47d523ce48
@@ -311,7 +319,7 @@ generation_state:
         age_total_values:
         - Todas las edades
   - path: inputs/seccionado_2025.zip
-    sha256: 4d47add045539aceb114d27c7ae72313a7bf1a101a2e01ce8e9f9bc21f16b6d2
+    sha256: b3ef69bc30ba070ea4e3829075816a1fcdea8b534c9b3b7736a0d67ebf1b9da1
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
@@ -329,3 +337,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
+  pre_m04_run_id: 47233763337
+  pre_m04_source_commit: 46a44def40ea9a770885b334f1f10cff751fe213
+  pre_m04_artifact_sha256: 24bca34051697125b9cbacf06ac75851efe7407d2779a5c78fadad1498a3d11e

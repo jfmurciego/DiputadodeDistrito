@@ -22,9 +22,19 @@ class R038OperacionLimpia(unittest.TestCase):
             "f106-cierre-complementario-f1.yml",
         }
         self.assertFalse(retired & {path.name for path in WORKFLOWS.glob("*.yml")})
-        if os.environ.get("DDD_SKIP_LEGACY_CHECK") != "1":
-            for name in retired:
-                self.assertTrue((ROOT / "legacy" / "workflows" / "r038" / name).is_file())
+
+    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+    def test_workflows_territoriales_sustituidos_estan_en_legacy(self):
+        retired = {
+            "preparar-territorio.yml", "optimizar-territorio.yml",
+            "consolidar-territorio.yml", "inventario-extremadura.yml",
+            "auditar-topologia-extremadura.yml", "f104-extremadura-canonica.yml",
+            "procedimiento-ddd.yml", "auditoria-integral-f1-40-controles.yml",
+            "lote-autonomo-f1-auditoria-geojson.yml",
+            "f106-cierre-complementario-f1.yml",
+        }
+        for name in retired:
+            self.assertTrue((ROOT / "legacy" / "workflows" / "r038" / name).is_file())
 
     def test_interfaz_productiva_cubre_m01_m08_y_protege_ejecucion(self):
         text = (WORKFLOWS / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -75,8 +85,10 @@ class R038OperacionLimpia(unittest.TestCase):
 
     def test_no_queda_el_formulario_g10_sustituido(self):
         self.assertFalse((WORKFLOWS / "g10-ejecutar-tramo-certificado.yml").exists())
-        if os.environ.get("DDD_SKIP_LEGACY_CHECK") != "1":
-            self.assertTrue((ROOT / "legacy/workflows/local_first/g10-ejecutar-tramo-certificado_v1.1.0.yml").exists())
+
+    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+    def test_formulario_g10_sustituido_esta_en_legacy(self):
+        self.assertTrue((ROOT / "legacy/workflows/local_first/g10-ejecutar-tramo-certificado_v1.1.0.yml").exists())
 
 
 if __name__ == "__main__":

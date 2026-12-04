@@ -1,5 +1,6 @@
 """T-426: votos por distrito de las autonómicas vigentes (aut03 por municipio, aut14 por sección) en el formato de T-427."""
 import csv
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -82,29 +83,250 @@ class FueraDeDistritos(unittest.TestCase):
         self.assertEqual(aus["PSOE"], 2431)
 
 
-class ManifestComunidadAut03(unittest.TestCase):
-    """T-645: el MANIFEST de comunidad de aut03 declara lo mismo que el de 202305 y se regenera con la herramienta."""
+CITA = "no constarán datos procedentes del C.E.R.A."
 
-    def test_cuadra_con_el_de_la_eleccion(self):
+
+class ManifestComunidadRegla(unittest.TestCase):
+    """T-699b (D-266): un único cálculo de `ok` para toda comunidad: D-17 sobre lo geolocalizable sin CERA, con total oficial verificado contra
+    su fichero y sha256, y CERA con las 4 condiciones de D-274 (fichero de exclusión verificado)."""
+
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.raiz = Path(self._t.name)
+        (self.raiz / "f").mkdir()
+        self._escribir("f/total.csv", b"total oficial")
+        self._escribir("f/acta.txt", ("acta: " + CITA).encode("utf-8"))
+
+    def tearDown(self):
+        self._t.cleanup()
+
+    def _escribir(self, ruta, datos):
+        (self.raiz / ruta).write_bytes(datos)
+        return hashlib.sha256(datos).hexdigest()
+
+    def _eleccion(self, entrada=100000, salida=None, cera=1000, otros=0, total="auto", evidencia=True, **extra):
+        salida = entrada if salida is None else salida
+        c = {"ok": True, "votos_entrada": entrada, "votos_salida": salida, "distritos": 10,
+             "fuera_de_distritos": {k: v for k, v in (("cera_votos_a_candidaturas_excluidos", cera), ("otros_votos", otros)) if v}}
+        if total is not None:
+            c["total_oficial"] = entrada + otros + cera if total == "auto" else total
+            c["total_oficial_fuente"] = {"fichero": "f/total.csv", "sha256": hashlib.sha256(b"total oficial").hexdigest()}
+        if evidencia:
+            c["cera_oficial"] = {"censo": 5000, "votantes": 1000, "participacion": 0.2, "participacion_mesas": 0.6, "blancos": 0, "nulos": 0,
+                                 "exclusion": {"fichero": "f/acta.txt", "sha256": hashlib.sha256(("acta: " + CITA).encode("utf-8")).hexdigest(), "cita": CITA}}
+        c.update(extra)
+        return {"schema": "ddd.doble-vuelta-votos-aut/1.0", "eleccion": "202305", "nivel": "seccion", "aproximado_en_distrito": False, "cuadre": c}
+
+    def _ev(self, m):
+        return d.evaluar_eleccion(m, self.raiz)
+
+    def test_positivo_cera_con_las_cuatro_condiciones(self):
+        e = self._ev(self._eleccion())
+        self.assertTrue(e["ok"], e.get("motivo"))
+        self.assertEqual((e["defecto_frente_total"], e["cera"]["votos"], e["total_oficial"]), (0.0, 1000, 101000))
+        self.assertTrue(e["cera"]["aceptado"])
+
+    def test_positivo_sin_cera_no_exige_evidencia_del_cera(self):
+        self.assertTrue(self._ev(self._eleccion(cera=0, evidencia=False))["ok"])
+
+    def test_negativo_sin_total_oficial_independiente(self):
+        e = self._ev(self._eleccion(total=None))
+        self.assertFalse(e["ok"])
+        self.assertIsNone(e["defecto_frente_total"])
+        self.assertIn("sin total oficial independiente", e["motivo"])
+
+    def test_negativo_fichero_del_total_con_otro_sha256(self):
+        m = self._eleccion()
+        m["cuadre"]["total_oficial_fuente"]["sha256"] = "0" * 64
+        self.assertIn("sin total oficial independiente", self._ev(m)["motivo"])
+
+    def test_negativo_fichero_del_total_inexistente(self):
+        m = self._eleccion()
+        m["cuadre"]["total_oficial_fuente"]["fichero"] = "f/no_existe.csv"
+        self.assertFalse(self._ev(m)["ok"])
+
+    def test_negativo_cera_sobre_el_2_por_ciento(self):
+        e = self._ev(self._eleccion(cera=2600))  # 2600 / 102600 = 2,53 %
+        self.assertFalse(e["ok"])
+        self.assertIn("hasta_2_por_ciento", e["motivo"])
+
+    def test_cera_justo_en_el_2_por_ciento_pasa(self):
+        self.assertTrue(self._ev(self._eleccion(entrada=98000, cera=2000))["ok"])  # 2000 / 100000
+
+    def test_negativo_participacion_del_cera_no_menor(self):
+        m = self._eleccion()
+        m["cuadre"]["cera_oficial"]["participacion"] = 0.6
+        e = self._ev(m)
+        self.assertFalse(e["ok"])
+        self.assertIn("participacion_menor_que_mesas", e["motivo"])
+
+    def test_negativo_exclusion_con_fichero_alterado(self):
+        self._escribir("f/acta.txt", b"otro contenido")  # el sha256 declarado ya no coincide
+        e = self._ev(self._eleccion())
+        self.assertFalse(e["ok"])
+        self.assertIn("exclusion_documentada", e["motivo"])
+
+    def test_negativo_exclusion_sin_la_cita(self):
+        sha = self._escribir("f/acta.txt", b"acta sin la frase")
+        m = self._eleccion()
+        m["cuadre"]["cera_oficial"]["exclusion"]["sha256"] = sha
+        self.assertIn("exclusion_documentada", self._ev(m)["motivo"])
+
+    def test_negativo_sin_evidencia_del_cera(self):
+        e = self._ev(self._eleccion(evidencia=False))
+        self.assertFalse(e["ok"])
+        self.assertFalse(e["cera"]["aceptado"])
+
+    def test_negativo_defecto_geolocalizable_sobre_d17(self):
+        e = self._ev(self._eleccion(entrada=99400, total=101000))  # (100000 − 99400) / 100000 = 0,6 %
+        self.assertEqual(e["defecto_frente_total"], 0.006)
+        self.assertFalse(e["ok"])
+        self.assertIn("D-17", e["motivo"])
+
+    def test_defecto_dentro_de_d17_pasa(self):
+        e = self._ev(self._eleccion(entrada=99600, total=101000))  # 0,4 %
+        self.assertEqual(e["defecto_frente_total"], 0.004)
+        self.assertTrue(e["ok"])
+
+    def test_otros_votos_cuentan_para_d17(self):
+        # 1 % de candidaturas sin desglosar: el MANIFEST las declara, pero D-17 las cuenta (solo el CERA queda exento)
+        e = self._ev(self._eleccion(entrada=99000, otros=1000, cera=1000))
+        self.assertEqual(e["no_geolocalizado_frente_fuente"], 0.01)
+        self.assertFalse(e["ok"])
+        self.assertIn("D-17", e["motivo"])
+
+    def test_cera_fuera_del_denominador_de_d17(self):
+        # T-645 dividía el CERA entre el total con CERA (1,3 % en Asturias); D-266 mide lo geolocalizable frente al total sin CERA
+        e = self._ev(self._eleccion(entrada=520466, cera=7034))
+        self.assertEqual(e["defecto_frente_total"], 0.0)
+        self.assertEqual(e["cera"]["sobre_total_oficial"], round(7034 / 527500, 6))
+
+    def test_negativo_perdida_sobre_d17(self):
+        e = self._ev(self._eleccion(entrada=100000, salida=99000))
+        self.assertFalse(e["ok"])
+        self.assertIn("pérdida", e["motivo"])
+
+    def test_negativo_clave_ajena_en_fuera_de_distritos(self):
+        m = self._eleccion()
+        m["cuadre"]["fuera_de_distritos"]["votos_misterio"] = 5
+        with self.assertRaises(ValueError):
+            self._ev(m)
+
+    def test_negativo_cera_declarado_dos_veces(self):
+        m = self._eleccion()
+        m["cuadre"]["fuera_de_distritos"]["votos_ausentes_no_repartidos"] = {"PP": 1}
+        with self.assertRaises(ValueError):
+            self._ev(m)
+
+    def test_negativo_referencia_que_no_cuadra(self):
+        m = self._eleccion(otros=50)
+        m["cuadre"]["fuera_de_distritos"]["votos_a_candidaturas"] = 100049  # debería ser 100050
+        with self.assertRaises(ValueError):
+            self._ev(m)
+
+    def test_esquema_ajeno_se_rechaza(self):
+        (self.raiz / "c/202305").mkdir(parents=True)
+        (self.raiz / "c/202305/MANIFEST.json").write_text('{"schema": "ddd.reagregacion-autonomicas/1.0", "eleccion": "202305"}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            d.manifest_comunidad(self.raiz / "c", self.raiz)
+
+
+class ManifestComunidadDatos(unittest.TestCase):
+    """Las cinco comunidades con doble vuelta. Los valores esperados salen de los ficheros oficiales (SADEI 190426, CREM sec54), no de las sumas del MANIFEST."""
+
+    def _e(self, aut, raiz=ROOT):
+        return d.manifest_comunidad(raiz / "datos/resultados/doble_vuelta_autonomicas" / aut, raiz)["elecciones"]["202305"]
+
+    def _man(self, aut):
         import json
-        com = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
-        ele = json.loads((DV / "aut03/202305/MANIFEST.json").read_text(encoding="utf-8"))["cuadre"]
-        e = com["elecciones"]["202305"]
-        self.assertEqual(e["fuera_de_distritos"], 7034)  # 527 500 (SADEI) − 520 466 repartidos
-        self.assertEqual(e["votos_perdidos"], ele["votos_entrada"] - ele["votos_salida"])
-        self.assertEqual(e["defecto_frente_total"], round(7034 / 527500, 6))
-        self.assertFalse(e["ok"])  # 0,013335 > 0,005 (D-17), como cuadre_autonomico
-        self.assertEqual(com["no_cuadran"], ["202305"])
+        return json.loads((DV / aut / "202305/MANIFEST.json").read_text(encoding="utf-8"))
 
-    def test_ok_nunca_con_defecto_sobre_el_tope(self):
+    def test_aut03_cifras_del_fichero_de_sadei_y_apartada(self):
         import json
-        com = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
-        for ele, e in com["elecciones"].items():
-            if e["defecto_frente_total"] > 0.005 or e["perdida_frente_fuente"] > 0.005:
-                self.assertFalse(e["ok"], ele)
-                self.assertIn(ele, com["no_cuadran"])
+        sadei = ROOT / "fuentes/sadei_asturias_2023/190426_votos_2023.csv"
+        self.assertEqual(hashlib.sha256(sadei.read_bytes()).hexdigest(), self._man("aut03")["fuentes"]["fuente"]["sha256"])
+        filas = {r[0]: r for r in csv.reader(sadei.read_text(encoding="latin-1").splitlines()) if r}
+        total = int(filas["ASTURIAS"][1])
+        ausentes = sum(int(filas[k][1]) for k in filas if k.startswith("Residentes ausentes"))
+        self.assertEqual((total, ausentes), (527500, 7034))
+        e = self._e("aut03")
+        self.assertEqual(e["cera"]["votos"], ausentes)
+        self.assertEqual(self._man("aut03")["cuadre"]["votos_entrada"], total - ausentes)
+        self.assertFalse(e["ok"])
+        self.assertIn("sin total oficial independiente", e["motivo"])  # el MANIFEST no lleva el total con fuente y sha256
+        self.assertIn("participacion_menor_que_mesas", e["motivo"])
+        self.assertIn("exclusion_documentada", e["motivo"])
+        self.assertNotIn("supera D-17", e["motivo"])
+        self.assertEqual(json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))["elecciones"]["202305"]["ok"], False)
 
-    def test_reproducible(self):
+    def test_aut14_total_oficial_de_la_fila_del_crem_y_apartada(self):
+        man = self._man("aut14")
+        sec54 = ROOT / "fuentes/crem_murcia_2023/sec54.csv"
+        self.assertEqual(hashlib.sha256(sec54.read_bytes()).hexdigest(), man["fuentes"]["sec54.csv"]["sha256"])
+        fila = next(l for l in sec54.read_text(encoding="utf-8").splitlines() if l.strip().startswith("Región de Murcia"))
+        self.assertIn("676554.0", fila)  # votos a candidaturas oficiales de la región
+        c = man["cuadre"]["fuera_de_distritos"]
+        self.assertEqual(man["cuadre"]["votos_entrada"] + c["otros_votos"] + c["cera_votos_a_candidaturas_excluidos"], 676554)
+        e = self._e("aut14")
+        self.assertEqual(e["fuera_de_distritos"], {"cera": 2558, "sin_desglosar": 14715})
+        self.assertEqual(e["no_geolocalizado_frente_fuente"], round(14715 / 673996, 6))  # 2,18 % > 0,5 % (D-17, decisión del Planificador)
+        self.assertIn("14715 votos declarados sin desglosar", e["motivo"])
+        self.assertFalse(e["ok"])  # sin total independiente verificable en el MANIFEST; ya no sale el 51 % de T-645
+
+    def test_aut08_apartada_sin_evidencia(self):
+        e = self._e("aut08")
+        self.assertFalse(e["ok"])
+        self.assertEqual(e["cera"]["votos"], 2558)
+
+    def test_ceuta_y_melilla_con_cera_derivado_y_ficheros_verificados(self):
+        for aut, cera, total in (("aut18", 135, 33888), ("aut19", 211, 29359)):
+            e = self._e(aut)
+            self.assertTrue(e["ok"], (aut, e.get("motivo")))
+            self.assertEqual((e["cera"]["votos"], e["total_oficial"], e["defecto_frente_total"]), (cera, total, 0.0))
+            self.assertTrue(all(e["cera"]["condiciones"].values()))
+
+    def _copia_aut19(self, t):
+        import shutil
+        raiz = Path(t)
+        shutil.copytree(DV / "aut19", raiz / "datos/resultados/doble_vuelta_autonomicas/aut19")
+        shutil.copytree(ROOT / "fuentes/infoelectoral_asambleas_2023", raiz / "fuentes/infoelectoral_asambleas_2023")
+        return raiz
+
+    def test_negativo_aut19_con_la_exclusion_rota(self):
+        with tempfile.TemporaryDirectory() as t:
+            raiz = self._copia_aut19(t)
+            doc = raiz / "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
+            doc.write_bytes(doc.read_bytes() + b"x")  # sha256 distinto del b441f5f5… que declara el MANIFEST
+            e = self._e("aut19", raiz)
+            self.assertFalse(e["ok"])
+            self.assertIn("exclusion_documentada", e["motivo"])
+
+    def test_negativo_aut19_sin_el_fichero_de_exclusion(self):
+        with tempfile.TemporaryDirectory() as t:
+            raiz = self._copia_aut19(t)
+            (raiz / "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc").unlink()
+            self.assertFalse(self._e("aut19", raiz)["ok"])
+
+    def test_negativo_aut19_con_el_fichero_08_alterado(self):
+        with tempfile.TemporaryDirectory() as t:
+            raiz = self._copia_aut19(t)
+            f = raiz / "fuentes/infoelectoral_asambleas_2023/08042305_18_19.DAT"
+            f.write_bytes(f.read_bytes() + b"\n")
+            self.assertIn("sin total oficial independiente", self._e("aut19", raiz)["motivo"])
+
+    def test_negativo_aut19_con_cifras_oficiales_y_cera_sobre_el_2_por_ciento(self):
+        import json
+        with tempfile.TemporaryDirectory() as t:
+            raiz = self._copia_aut19(t)
+            f = raiz / "datos/resultados/doble_vuelta_autonomicas/aut19/202305/MANIFEST.json"
+            m = json.loads(f.read_text(encoding="utf-8"))
+            m["cuadre"]["fuera_de_distritos"]["cera_votos_a_candidaturas_excluidos"] = 700  # 700 / 29 359 = 2,38 % del total oficial
+            f.write_text(json.dumps(m), encoding="utf-8")
+            e = self._e("aut19", raiz)
+            self.assertFalse(e["ok"])
+            self.assertIn("hasta_2_por_ciento", e["motivo"])
+
+    def test_reproducible_aut03(self):
         import json
         real = json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(d.manifest_comunidad(DV / "aut03"), real)

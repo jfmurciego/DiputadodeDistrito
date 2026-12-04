@@ -3,10 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test de gobernanza T-553 (Seguridad 4) — permisos declarados y acciones fijadas por sha en los workflows
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS 1.0.2: T-677 (T-554): la P40 declara permisos en todos sus jobs y sale de PENDIENTES.
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
-FECHA: 2026-11-30
-ANTERIOR: legacy/tests/test_t553_permisos_workflows_v1.0.0_20261201.py
+FECHA: 2026-12-03
+ANTERIOR: legacy/tests/test_t553_permisos_workflows_v1.0.1_20261130.py
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: un workflow o un job sin `permissions:` recibe los permisos por defecto del repositorio, y una acción de terceros
   por etiqueta puede cambiar sin que cambie el workflow. Falla si un workflow no declara sus permisos arriba, si un job
@@ -29,7 +30,6 @@ PENDIENTES = {
     "p10-fuentes.yml": "llamado por la P00",
     "p20-distritos.yml": "llamado por la P00",
     "p30-resultados-electorales.yml": "llamado por la P00",
-    "p40-publicacion.yml": "P40",
     "p70-archivo.yml": "llamado por la P00",
     "_reutilizable-puerta-validacion.yml": "llamado por la P00 y la P70",
     "p00-cadena.yml": "P00 Campaña; T-553 no toca la cadena P00/P40",

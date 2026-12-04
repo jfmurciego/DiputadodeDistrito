@@ -4,11 +4,11 @@
   "territory_id": "nac18",
   "territory_name": "Congreso Granada",
   "edition": "2025",
-  "run_id": 43764654875,
-  "artifact_name": "ddd-state-43764654875-M06",
-  "artifact_sha256": "ae4052b6bd31bbdc35a452259f56eeb248b51a56f328a85b7d5fac28cc2f0537",
-  "source_commit": "8e4b7bb81fc9575477ac7e14232e593a65819a6c",
+  "run_id": 47056274691,
+  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac18",
+  "artifact_sha256": "59288291edea4546fb4ce05af16a8b5866e5d3a68cc5c2b1f2a669f24a42d3c5",
+  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac18/evidencia/generaciones_m06/43764654875.json"
+  "producer_manifest_path": "territorios/nac18/evidencia/generaciones_m06/47056274691.json"
 }

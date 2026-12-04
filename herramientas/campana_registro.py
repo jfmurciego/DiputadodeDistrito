@@ -3,11 +3,21 @@
 """Registro de P10-P30 en ensayo dentro de una campaña de P00 y re-aplicación en el cierre (T-379 PR 3b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.4.0
 NOMBRE DE VERSIÓN: Registro de campaña P00
-FECHA: 2026-12-01
+FECHA: 2026-12-04
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/campana_registro_v1.1.0_20261120.py
+ANTERIOR: legacy/herramientas/campana_registro_v1.3.0_20261204.py
+CAMBIOS 1.4.0 (T-726): orden y función `superponer`: re-aplica en el árbol, sin git, las capturas del territorio de
+  orden menor que `--antes`. `ensayo` la usa para el mismo cálculo (una sola función), y P20 la llama en M01-M03 y en
+  «Preparar unidades internas» con el mismo `--antes 20` que la acreditación pre-M04.
+MOTIVO 1.4.0: P00 47259703909 (nac35): «Preparar unidades internas» selló la partición física con el contrato de
+  SOURCE_REF y la acreditación la comparó con el que P11 registró en la campaña (otra `source_identity`).
+CAMBIOS 1.3.0 (T-698): orden `vista` y función `ruta_en_vista`: el estado de ESTA campaña para un territorio (el árbol
+  + sus capturas de orden menor que `--antes`) en una carpeta aparte, sin tocar el checkout ni git. Solo copia los
+  ficheros que tocan las capturas (y anota los borrados en `.vista.json`); `ruta_en_vista` da la ruta efectiva.
+MOTIVO 1.3.0: P00 47049380663 (nac28, nac29, nac43, «Desde el principio»): la puerta de generación de P20 leía el
+  contrato de main (habilitación de un run anterior, o ligado al paquete anterior) y la evidencia pre-M04 de este run.
 CAMBIOS 1.2.0 (T-613): con el alcance «territorial» de la cadena (huella `alcance` de P10; `territorial_only` de
   la 00) el manifiesto sale `territorial_only`: P12 y P30 sin ejecutar («skipped») y sin exigir las puertas 03 y 04.
   Sin esa huella (o con «completo») los argumentos son idénticos a la 1.1.0.
@@ -29,6 +39,10 @@ QUÉ HACE:
             otro fichero versionado → texto con su base (fusión a tres bandas al re-aplicar); borrado → borrar. El
             catálogo de procedencia no se captura (lo regenera el cierre). Rutas ⊆ RUTAS_ROBOT de P90 +
             `configuracion/catalogo_preparacion.yaml` (D-147); otra → CAPTURA_RUTA_NO_ROBOT.
+  superponer (T-726) en un job de solo lectura con campaña: re-aplica en el árbol (sin git) las capturas del territorio
+            de orden menor que `--antes`; imprime las rutas tocadas. Lo usa también `ensayo`.
+  vista     (T-698) en un job de solo lectura con campaña: copia en `--destino` los ficheros que tocan las capturas del
+            territorio de orden menor que `--antes`, re-aplicadas sobre el árbol; el checkout y git no cambian.
   rutas     unión de rutas de las capturas de los territorios dados (para el plan del cierre).
   componer  en el cierre: re-aplica sobre el árbol (main vigente), por territorio y orden, el último intento de cada
             captura; un choque de texto → CIERRE_CONFLICTO (fallo cerrado, nada se pisa). Imprime las rutas.
@@ -47,6 +61,7 @@ import argparse
 import base64
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -148,6 +163,16 @@ def aplicar(root: Path, captura: dict) -> list[str]:
 
 # ─────────────────────────────── órdenes ───────────────────────────────
 
+def superponer(root: Path, alm, campana: str, territorio: str, antes: int) -> list[str]:
+    """T-726: estado de ESTA campaña en el propio árbol, sin git: re-aplica en orden el último intento de cada captura
+    del territorio de orden < `antes`. Es el contrato (y catálogo, evidencias) que leen M01-M03, «Preparar unidades
+    internas» y la acreditación pre-M04 (vía `ensayo`) de la misma run. Devuelve las rutas tocadas, ordenadas."""
+    tocadas: set[str] = set()
+    for c in _capturas(alm, campana, territorio, antes):
+        tocadas.update(aplicar(Path(root), c))
+    return sorted(tocadas)
+
+
 def ensayo(root: Path, destino: Path, rama: str, alm, campana: str, territorio: str, antes: int) -> str:
     root, destino = Path(root).resolve(), Path(destino).resolve()
     _git(root, "clone", "--quiet", "--bare", str(root), str(destino))
@@ -158,9 +183,7 @@ def ensayo(root: Path, destino: Path, rama: str, alm, campana: str, territorio: 
     for inc in _git(root, "config", "--local", "--name-only", "--get-regexp", r"^includeIf\.gitdir:", check=False).stdout.split():
         _git(root, "config", "--local", "--unset-all", inc, check=False)
     _git(root, "remote", "set-url", "origin", f"file://{destino}")
-    tocadas: set[str] = set()
-    for c in _capturas(alm, campana, territorio, antes):
-        tocadas.update(aplicar(root, c))
+    tocadas = superponer(root, alm, campana, territorio, antes)
     if tocadas:
         _git(root, "add", "-A", "--", *sorted(tocadas))
         if _git(root, "diff", "--cached", "--quiet", check=False).returncode != 0:
@@ -168,6 +191,43 @@ def ensayo(root: Path, destino: Path, rama: str, alm, campana: str, territorio: 
             for r in {"main", rama}:
                 _git(root, "push", "--quiet", "origin", f"HEAD:refs/heads/{r}")
     return _git(root, "rev-parse", "HEAD").stdout.strip()
+
+
+VISTA = ".vista.json"
+
+
+def vista(root: Path, destino: Path, alm, campana: str, territorio: str, antes: int) -> list[str]:
+    """Estado de la campaña para un territorio, sin tocar `root`: en `destino`, cada fichero que tocan sus capturas de
+    orden < `antes` (último intento de cada una), re-aplicadas en orden sobre la versión de `root`. Los borrados quedan
+    anotados en `destino/.vista.json` (lista `tocadas`). Devuelve las rutas tocadas."""
+    root, destino = Path(root).resolve(), Path(destino).resolve()
+    if destino.exists() and any(destino.iterdir()):
+        raise RegistroError(f"la vista de campaña debe empezar vacía: {destino}")
+    destino.mkdir(parents=True, exist_ok=True)
+    tocadas: list[str] = []
+    for c in _capturas(alm, campana, territorio, antes):
+        for e in c["entradas"]:
+            rel = e["ruta"]
+            if rel not in tocadas:
+                tocadas.append(rel)
+                origen = root / rel
+                if origen.is_file():
+                    (destino / rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(origen, destino / rel)
+        aplicar(destino, c)
+    (destino / VISTA).write_text(json.dumps({"campana": campana, "territorio": territorio, "antes": antes,
+                                             "tocadas": tocadas}, ensure_ascii=False, indent=1) + "\n",
+                                 encoding="utf-8")
+    return tocadas
+
+
+def ruta_en_vista(root: Path, destino: Path | str | None, rel: str) -> Path:
+    """Ruta efectiva de `rel`: la de la vista si una captura la tocó (aunque la borrase), si no la del árbol.
+    Sin vista (fuera de campaña), la del árbol."""
+    if not destino:
+        return Path(root) / rel
+    marca = json.loads((Path(destino) / VISTA).read_text(encoding="utf-8"))
+    return Path(destino) / rel if rel in marca["tocadas"] else Path(root) / rel
 
 
 def capturar(root: Path, base: str, rama: str, alm, campana: str, territorio: str, orden: int, nombre: str,
@@ -419,6 +479,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--orden", required=True, type=int)
     p.add_argument("--nombre", required=True)
     p.add_argument("--intento", required=True, type=int)
+    p = comunes(sub.add_parser("superponer"))
+    p.add_argument("--root-dir", default=".")
+    p.add_argument("--antes", required=True, type=int, help="solo las capturas de orden menor")
+    p = comunes(sub.add_parser("vista"))
+    p.add_argument("--root-dir", default=".")
+    p.add_argument("--destino", required=True)
+    p.add_argument("--antes", required=True, type=int, help="solo las capturas de orden menor")
     p = comunes(sub.add_parser("rutas"), territorio=False)
     p.add_argument("--territorios", required=True)
     p = comunes(sub.add_parser("cerrar"), territorio=False)
@@ -440,6 +507,11 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps([e["ruta"] for e in c["entradas"]], ensure_ascii=False))
         elif ns.accion == "cerrar":
             print(json.dumps(cerrar(Path(ns.root_dir), alm, ns.campana, ns.ref, ns.run_id, ns.source_sha), ensure_ascii=False))
+        elif ns.accion == "superponer":
+            print(json.dumps(superponer(Path(ns.root_dir), alm, ns.campana, ns.territorio, ns.antes), ensure_ascii=False))
+        elif ns.accion == "vista":
+            print(json.dumps(vista(Path(ns.root_dir), Path(ns.destino), alm, ns.campana, ns.territorio, ns.antes),
+                             ensure_ascii=False))
         elif ns.accion == "rutas":
             print("\n".join(rutas(alm, ns.campana, _territorios(ns.territorios))))
         else:
