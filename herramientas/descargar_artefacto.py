@@ -58,7 +58,8 @@ EXIT_DIGEST = 45
 EXIT_EGRESS = 75  # EX_TEMPFAIL
 
 ESPERAS_S = (30, 60, 120)  # T-721: 3 reintentos (210 s); antes 5 y ~15,5 min, más que el timeout de los jobs de la cadena
-PRESUPUESTO_S = 300.0      # tope TOTAL de cuota (intentos + esperas); el respaldo de R2 (aws_r2, ≤ 480 s en una transferencia) va después
+PRESUPUESTO_S = 300.0      # tope de cuota POR LLAMADA (intentos + esperas); el respaldo de R2 (aws_r2, ≤ 540 s por llamada) va después
+PRESUPUESTO_JOB_S = 300.0  # tope ACUMULADO de esperas por cuota en todo el job (todas las llamadas y pasos): fichero de estado en RUNNER_TEMP
 
 _EGRESS = re.compile(r"egress\s+is\s+over\s+the\s+account\s+limit", re.I)
 _MISSING = re.compile(
@@ -260,6 +261,20 @@ def respaldo_real(repo: str, run_id: str, nombre: str, destino_zip: Path) -> str
     return respaldo_r2(repo, run_id, nombre, destino_zip)
 
 
+def _estado_job() -> Path | None:
+    """Fichero con los segundos de espera por cuota ya gastados en este job (RUNNER_TEMP es por job); sin él, solo el tope por llamada."""
+    ruta = os.environ.get("DDD_DESCARGA_ESTADO") or (os.path.join(os.environ["RUNNER_TEMP"], "ddd-descarga-espera-s")
+                                                    if os.environ.get("RUNNER_TEMP") else "")
+    return Path(ruta) if ruta else None
+
+
+def _gastado(estado: Path | None) -> float:
+    try:
+        return float(estado.read_text().strip()) if estado else 0.0
+    except (OSError, ValueError):
+        return 0.0
+
+
 def _tiempos_env() -> dict:
     """Ensayos de CI: DDD_DESCARGA_ESPERAS_S («0,0,0») y DDD_DESCARGA_PRESUPUESTO_S sustituyen a los valores por omisión."""
     res: dict = {}
@@ -283,15 +298,41 @@ def main(argv: Sequence[str] | None = None) -> int:
     g.add_argument("--zip-id", help="id de artefacto: deja el zip en --out (sustituye a `gh api …/zip`)")
     p.add_argument("--dir")
     p.add_argument("--out")
+    p.add_argument("--sin-respaldo", action="store_true", help="evidencia opcional (no fatal): sin respaldo de R2, solo cuota reintentada")
     a = p.parse_args(argv)
+    t = _tiempos_env()
+    estado, ya = _estado_job(), 0.0
+    ya = _gastado(estado)
+    try:
+        total = float(os.environ.get("DDD_DESCARGA_JOB_S", PRESUPUESTO_JOB_S))
+    except ValueError:
+        total = PRESUPUESTO_JOB_S
+    t["presupuesto_s"] = max(0.0, min(t.get("presupuesto_s", PRESUPUESTO_S), total - ya))  # lo que queda del job
+    esperado = [0.0]
+
+    def _dormir(seg: float) -> None:
+        esperado[0] += seg
+        time.sleep(seg)
+    t["dormir"] = _dormir
+    try:
+        return _ejecutar(a, p, t)
+    finally:
+        if estado and esperado[0]:
+            try:
+                estado.write_text(str(ya + esperado[0]))
+            except OSError:
+                pass
+
+
+def _ejecutar(a, p, t) -> int:
     if a.zip_id:
         if not a.out:
             p.error("--zip-id exige --out")
-        r = descargar_zip(a.repo, a.zip_id, a.out, respaldo=respaldo_real, **_tiempos_env())
+        r = descargar_zip(a.repo, a.zip_id, a.out, respaldo=None if a.sin_respaldo else respaldo_real, **t)
     else:
         if not (a.run_id and a.dir):
             p.error("--name/--pattern exigen --run-id y --dir")
-        r = descargar(a.repo, a.run_id, a.name or a.pattern, a.dir, respaldo=respaldo_real, patron=bool(a.pattern), **_tiempos_env())
+        r = descargar(a.repo, a.run_id, a.name or a.pattern, a.dir, respaldo=None if a.sin_respaldo else respaldo_real, patron=bool(a.pattern), **t)
     if r.rc:
         print(f"::error::{r.mensaje}", file=sys.stderr)
     else:

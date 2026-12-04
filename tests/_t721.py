@@ -20,10 +20,17 @@ SHA = "9000827ccba6bdab643e8b6fd33ac0654aef8333"
 CORTO = re.compile(r"\$\{\{ inputs\.generation_preflight_artifact_name \}\}$|ddd-official-inputs-|ddd-source-package-\$\{\{ github\.run_id \}\}|"
                    r"ddd-source-package-\$\{\{ needs\.\w+\.outputs\.territory_id \}\}")
 ENV_R2 = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION", "R2_ACCOUNT_ID", "R2_BUCKET")
-RX_BASH = re.compile(r"python3 -m herramientas\.descargar_artefacto --repo (?P<repo>\"[^\"]+\"|\S+) --run-id (?P<run>\"[^\"]+\"|\S+) "
+RX_BASH = re.compile(r"python3 -m herramientas\.descargar_artefacto(?: --sin-respaldo)? --repo (?P<repo>\"[^\"]+\"|\S+) --run-id (?P<run>\"[^\"]+\"|\S+) "
                      r"(?P<k>--name|--pattern) (?P<n>\"[^\"]+\"|'[^']+'|\S+) --dir (?P<d>\"[^\"]+\"|\S+)")
 def _sin_sangria(t):  # el `run` cargado de un bloque YAML ya no lleva los 10 espacios del fichero
     return "".join(l[10:] if l.startswith(" " * 10) else l for l in t.splitlines(True))
+
+
+RX_CANDIDATO = re.compile(r"baja_candidato --repo (?P<repo>\"[^\"]+\"|\S+) --run-id (?P<run>\"[^\"]+\"|\S+) "
+                          r"--name (?P<n>\"[^\"]+\"|'[^']+'|\S+) --dir (?P<d>\"[^\"]+\"|\S+)")
+SOURCE = "source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido\n"
+TIMEOUTS = {"p11_registrar": 60, "p12_electorales": 120, "resolver_interfaz": 120, "pre_m04_evidence": 60, "pre_m04_diagnostic": 60,
+            "registrar": 60, "electorales": 120}  # T-721: explícitos (antes sin `timeout-minutes`); solo se quitan en p10-fuentes y p20-distritos
 
 
 ZIP_SNAPSHOT = (_sin_sangria('''          aid="$(jq -r .id <<<"$art")"
@@ -70,7 +77,9 @@ def deshacer(nombre, doc):
                 nuevos.append(_paso_accion(s, con_version))
                 continue
             if isinstance(s.get("run"), str):
-                r = RX_BASH.sub(_bash, s["run"])
+                r = RX_CANDIDATO.sub(lambda m: f"gh run download {m['run']} --repo {m['repo']} --name {m['n']} --dir {m['d']} >/dev/null 2>&1", s["run"])
+                r = r.replace(SOURCE, "")
+                r = RX_BASH.sub(_bash, r)
                 r = r.replace(ZIP_SNAPSHOT[0], ZIP_SNAPSHOT[1])
                 r = r.replace(IMAGENES_NUEVO, IMAGENES_VIEJO)
                 s["run"] = r
@@ -80,6 +89,10 @@ def deshacer(nombre, doc):
             nuevos.append(s)
         if "steps" in job:
             job["steps"] = nuevos
+    if str(nombre).startswith(("p10-fuentes", "p20-distritos", "vista", "_p1")):
+        for j, m in TIMEOUTS.items():
+            if (d.get("jobs") or {}).get(j, {}).get("timeout-minutes") == m:
+                del d["jobs"][j]["timeout-minutes"]
     return d
 
 

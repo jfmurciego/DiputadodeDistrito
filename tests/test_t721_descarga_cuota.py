@@ -4,6 +4,7 @@ Respuestas de `gh`, de la API y de R2 simuladas; sin red ni esperas reales. Cada
 """
 import hashlib
 import io
+import sys
 import subprocess
 import tempfile
 import unittest
@@ -250,3 +251,103 @@ class EnsayoCadena(unittest.TestCase):
         p, hay, n = self._ejecutar(paso, "nac43", fallos=2)
         self.assertNotEqual(p.returncode, 0)
         self.assertEqual((hay, n), (False, 1))
+
+
+class BuclesDeCandidatos(unittest.TestCase):
+    """Revisión de #1335, bloqueante 1: un 75 (cuota) o un 45 (sha256 de R2) dentro de un bucle de selección PARAN con su causa; no cuentan
+    como «candidato no válido» ni hacen saltar a un run más viejo. 44 y 42 sí pasan al siguiente."""
+    RAIZ = Path(__file__).resolve().parents[1]
+
+    def _bucle(self, codigos):
+        """Ejecuta el bucle real (`if ! baja_candidato …`) con un envoltorio de prueba que devuelve los códigos dados, uno por candidato."""
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            cmd = Path(td) / "envoltorio.sh"
+            cmd.write_text('#!/bin/bash\necho "$@" >> "$LOG"\nn=$(wc -l < "$LOG"); '
+                           'case "$n" in ' + " ".join(f"{i + 1}) echo causa-{c} >&2; exit {c};;" for i, c in enumerate(codigos)) + ' esac\n', encoding="utf-8")
+            cmd.chmod(0o755)
+            script = ('set -euo pipefail\nsource herramientas/descargar_candidato.sh\nelegido=ninguno\n'
+                      'for run in 301 302 303; do\n  if ! baja_candidato --repo o/r --run-id "$run" --name "ddd-x-$run" --dir "$TMPD/$run"; then continue; fi\n'
+                      '  elegido=$run; break\ndone\necho "elegido=$elegido"\n')
+            env = dict(os.environ, DDD_DESCARGA_CMD=str(cmd), LOG=f"{td}/log", TMPD=td)
+            Path(f"{td}/log").write_text("")
+            p = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=self.RAIZ, env=env, capture_output=True, text=True)
+            return p, len(Path(f"{td}/log").read_text().splitlines())
+
+    def test_75_y_45_paran_el_bucle_con_su_causa(self):
+        for rc in (75, 45):
+            with self.subTest(rc=rc):
+                p, llamadas = self._bucle([rc])
+                self.assertEqual((p.returncode, llamadas), (rc, 1))  # no se probó el segundo candidato
+                self.assertIn("DESCARGA_DETENIDA", p.stderr)
+                self.assertIn(f"causa-{rc}", p.stderr)  # la causa del envoltorio llega al log
+                self.assertNotIn("elegido=", p.stdout)
+
+    def test_control_negativo_44_y_42_pasan_al_siguiente_candidato(self):
+        for rc in (44, 42):
+            with self.subTest(rc=rc):
+                p, llamadas = self._bucle([rc, 0])
+                self.assertEqual((p.returncode, llamadas, p.stdout.strip()), (0, 2, "elegido=302"))
+
+    def test_75_tras_un_candidato_no_valido_tambien_para(self):
+        p, llamadas = self._bucle([44, 75])
+        self.assertEqual((p.returncode, llamadas), (75, 2))
+
+    def test_los_sitios_de_la_cadena_usan_baja_candidato_y_cargan_el_ayudante(self):
+        import re
+        for nombre in ("p20-distritos", "p30-resultados-electorales"):
+            texto = (self.RAIZ / ".github" / "workflows" / f"{nombre}.yml").read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"descargar_artefacto[^\n]*>/dev/null 2>&1", texto).__len__(),
+                             2 if nombre == "p20-distritos" else 0, nombre)  # solo las 2 de diagnóstico de P20, con --sin-respaldo
+            self.assertIn("baja_candidato", texto)
+            self.assertIn("source herramientas/descargar_candidato.sh", texto)
+
+
+class PresupuestoPorJob(unittest.TestCase):
+    """Revisión de #1335, bloqueante 2: el tope de cuota es ACUMULADO por job (fichero de estado en RUNNER_TEMP), y el peor caso de cada job de
+    la cadena —espera de cuota del job + una transferencia de R2 por cada sitio de descarga— queda bajo su `timeout-minutes` explícito."""
+    RAIZ = Path(__file__).resolve().parents[1]
+
+    def _cli(self, estado, esperas="0,0,0", job_s="300"):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            gh = Path(td) / "gh"
+            gh.write_text('#!/bin/bash\necho x >> "$LOG"\necho "HTTP 503: Egress is over the account limit" >&2\nexit 1\n', encoding="utf-8")
+            gh.chmod(0o755)
+            env = {k: v for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_", "RUNNER_TEMP"))}
+            env.update(PATH=f"{td}:{env['PATH']}", LOG=f"{td}/log", PYTHONPATH=str(self.RAIZ), DDD_DESCARGA_ESPERAS_S=esperas,
+                       DDD_DESCARGA_JOB_S=job_s, DDD_DESCARGA_ESTADO=str(estado))
+            Path(f"{td}/log").write_text("")
+            p = subprocess.run([sys.executable, "-m", "herramientas.descargar_artefacto", "--repo", "o/r", "--run-id", "1", "--name", "n",
+                                "--dir", f"{td}/d"], cwd=self.RAIZ, env=env, capture_output=True, text=True)
+            return p, len(Path(f"{td}/log").read_text().splitlines())
+
+    def test_presupuesto_del_job_agotado_no_reintenta_y_el_gastado_se_acumula(self):
+        with tempfile.TemporaryDirectory() as td:
+            estado = Path(td) / "estado"
+            p, n = self._cli(estado, esperas="0.01,0.01,0.01")
+            self.assertEqual((p.returncode, n), (75, 4))  # con presupuesto: 3 reintentos
+            self.assertGreaterEqual(float(estado.read_text()), 0.03)  # lo esperado queda anotado para el resto de pasos del job
+            estado.write_text("300")  # control negativo: el job ya gastó todo su presupuesto
+            p, n = self._cli(estado, esperas="0.01,0.01,0.01")
+            self.assertEqual((p.returncode, n), (75, 1))  # un solo intento, sin esperas
+            self.assertIn("ARTIFACT_EGRESS_QUOTA", p.stderr)
+
+    def test_peor_caso_por_job_bajo_su_timeout(self):
+        import re
+        import yaml
+        topes = d.PRESUPUESTO_JOB_S + 0.0
+        r2 = 540.0  # aws_r2.PRESUPUESTO_S: una transferencia de R2 por sitio
+        cuenta = re.compile(r"descargar_artefacto|baja_candidato|verificar_bytes_paquete")
+        for nombre in ("p00-cadena", "p10-fuentes", "p20-distritos", "p30-resultados-electorales", "p00-campana"):
+            doc = yaml.safe_load((self.RAIZ / ".github" / "workflows" / f"{nombre}.yml").read_text(encoding="utf-8"))
+            for job, cuerpo in doc["jobs"].items():
+                sitios = sum(1 for s in cuerpo.get("steps") or [] for l in str(s.get("run", "")).splitlines()
+                             if cuenta.search(l) and "--sin-respaldo" not in l and not l.lstrip().startswith("#"))
+                con_envoltorio = any(cuenta.search(str(s.get("run", ""))) for s in cuerpo.get("steps") or [])
+                if not con_envoltorio:
+                    continue
+                with self.subTest(workflow=nombre, job=job):
+                    minutos = cuerpo.get("timeout-minutes")
+                    self.assertIsNotNone(minutos, "timeout-minutes explícito")
+                    self.assertLess(topes + r2 * sitios, minutos * 60, f"peor caso {topes + r2 * sitios:.0f} s con {sitios} sitios")

@@ -6,7 +6,9 @@
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
-#   más cambia.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.7.2: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
 # ANTERIOR de la 1.7.1: legacy/workflows/p00-cadena_v1.7.0_20261203.yml

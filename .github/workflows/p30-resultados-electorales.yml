@@ -5,7 +5,9 @@
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
-#   más cambia.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.9: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
 # ANTERIOR (1.0.8): legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml
@@ -205,6 +207,7 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_ACCESS_KEY_ID != '' && vars.R2_BUCKET || '' }}
         run: |
           set -euo pipefail
+          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           OVERRIDE_PRODUCT_DIGEST="${OVERRIDE_PRODUCT_DIGEST#sha256:}"
           if [[ -n "$OVERRIDE_RUN_ID" ]]; then
             run_ids=("$OVERRIDE_RUN_ID")
@@ -226,7 +229,7 @@ jobs:
             durable=false
             tmp="$(mktemp -d)"
             if vivo_unico "$run_id" "$product_name" && vivo_unico "$run_id" "$audit_name"; then
-              if ! python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$product_name" --dir "$tmp/state" >/dev/null 2>&1; then
+              if ! baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$product_name" --dir "$tmp/state"; then
                 rm -rf "$tmp"; continue
               fi
             elif [[ "$run_id" == "$OVERRIDE_RUN_ID" && "$OVERRIDE_PRODUCT_DIGEST" =~ ^[0-9a-f]{64}$ && -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
@@ -263,7 +266,7 @@ jobs:
                 rm -rf "$tmp"
                 continue
               fi
-              if [[ "$durable" == true ]] || python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$audit_name" --dir "$tmp/audit" >/dev/null 2>&1; then
+              if [[ "$durable" == true ]] || baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$audit_name" --dir "$tmp/audit"; then
                 status="$(find "$tmp/audit" -name production_status.json -type f -print -quit)"
                 decision="$(test -n "$status" && jq -r '.decision // empty' "$status" || true)"
                 certified="$(test -n "$status" && jq -r '.territory_id // empty' "$status" || true)"
@@ -305,6 +308,7 @@ jobs:
           ARTIFACT_NAMESPACE: ${{ inputs.artifact_namespace }}
         run: |
           set -euo pipefail
+          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           prefix="ddd-electoral-package-$TERRITORY_ID-$EDITION-"
 
           if [[ -n "$OVERRIDE_RUN_ID" || -n "$OVERRIDE_ARTIFACT_NAME" || -n "$OVERRIDE_ARTIFACT_DIGEST" ]]; then
@@ -325,12 +329,12 @@ jobs:
             gate_suffix=""
             [[ -n "$ARTIFACT_NAMESPACE" ]] && gate_suffix="-$ARTIFACT_NAMESPACE"
             gate_name="ddd-puerta-electoral_source-$GITHUB_RUN_ID$gate_suffix"
-            python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$gate_name" --dir "$tmp/gate" >/dev/null 2>&1 || {
+            baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$gate_name" --dir "$tmp/gate" || {
               rm -rf "$tmp"
               echo "::error::ELECTORAL_GATE_BLOCK: falta evidencia durable de puerta 03→04: $gate_name"
               exit 46
             }
-            python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$OVERRIDE_RUN_ID" --name "$OVERRIDE_ARTIFACT_NAME" --dir "$tmp/package" >/dev/null 2>&1 || {
+            baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$OVERRIDE_RUN_ID" --name "$OVERRIDE_ARTIFACT_NAME" --dir "$tmp/package" || {
               rm -rf "$tmp"
               echo "::error::ELECTORAL_GATE_BLOCK: no se pudo recuperar el paquete electoral acreditado."
               exit 46
@@ -366,7 +370,7 @@ jobs:
             mapfile -t names < <(jq -r --arg p "$prefix" '.artifacts[]|select((.name|startswith($p)) and (.expired|not))|.name' <<<"$artifacts")
             for artifact_name in "${names[@]}"; do
               tmp="$(mktemp -d)"
-              if python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1 &&
+              if baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$artifact_name" --dir "$tmp" &&
                  python herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"

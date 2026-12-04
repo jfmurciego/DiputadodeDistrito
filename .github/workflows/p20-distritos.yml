@@ -5,7 +5,9 @@
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
-#   más cambia.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.15: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
 # ANTERIOR (1.0.14): legacy/workflows/p20-distritos_v1.0.14_20261204.yml
@@ -244,6 +246,7 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-24.04
+    timeout-minutes: 120  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       territory_id: ${{ steps.resolve.outputs.territory_id }}
       params: ${{ steps.resolve.outputs.params }}
@@ -307,6 +310,7 @@ jobs:
           DDD_MOTOR: ${{ inputs.motor || 'motor2' }}
         run: |
           set -euo pipefail
+          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           checkpoint_run_id=''
           from_stage=M01
           mode="$EXECUTION_MODE"
@@ -361,7 +365,7 @@ jobs:
           for run_id in "${run_ids[@]}"; do
             unico "$run_id" "ddd-decision-$run_id" || continue
             tmp_decision="$(mktemp -d)"
-            if ! python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "ddd-decision-$run_id" --dir "$tmp_decision" >/dev/null 2>&1; then
+            if ! baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "ddd-decision-$run_id" --dir "$tmp_decision"; then
               rm -rf "$tmp_decision"; continue
             fi
             decision="$(find "$tmp_decision" -name decision.json -type f -print -quit)"
@@ -383,7 +387,7 @@ jobs:
               artifact_name="ddd-state-$run_id-$stage"
               unico "$run_id" "$artifact_name" || continue
               tmp_state="$(mktemp -d)"
-              if ! python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$artifact_name" --dir "$tmp_state" >/dev/null 2>&1; then
+              if ! baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$artifact_name" --dir "$tmp_state"; then
                 record_discard "$run_id" "$stage" "no se pudo recuperar el checkpoint"
                 rm -rf "$tmp_state"; continue
               fi
@@ -1718,6 +1722,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       enabled_source_ref: ${{ steps.persist.outputs.enabled_source_ref }}
     env:
@@ -1888,6 +1893,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       evaluation_status: ${{ steps.classify.outputs.evaluation_status }}
       evaluation_source_ref: ${{ steps.persist.outputs.evaluation_source_ref }}
@@ -1967,7 +1973,7 @@ jobs:
 
           if [[ "$M03_RESULT" == failure ]]; then
             name="ddd-generation-diagnostic-$GITHUB_RUN_ID-M03${suffix}"
-            if python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
+            if python3 -m herramientas.descargar_artefacto --sin-respaldo --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
               status="$(jq -r '.status' .ddd-generation-diagnostic-download/classification.json)"
               stage="$(jq -r '.stage' .ddd-generation-diagnostic-download/classification.json)"
               capability="$(jq -r '.capability' .ddd-generation-diagnostic-download/classification.json)"
@@ -1978,7 +1984,7 @@ jobs:
             fi
           elif [[ "$INTERNAL_RESULT" == failure ]]; then
             name="ddd-internal-units-$GITHUB_RUN_ID${suffix}"
-            if python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1; then
+            if python3 -m herramientas.descargar_artefacto --sin-respaldo --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1; then
               job="$(find .ddd-generation-diagnostic-download -name job.json -type f | head -1 || true)"
             else
               job=''
@@ -2361,6 +2367,7 @@ jobs:
     if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true') }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     env:
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
