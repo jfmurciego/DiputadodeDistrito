@@ -291,6 +291,10 @@
   "motivo": "sin geopandas u OR-Tools",
   "n": 1
  },
+ "test_t686_puerta_paquete.py": {
+  "motivo": "necesita git, bash y jq (la puerta real se ejecuta con bash -eo pipefail)",
+  "n": 1
+ },
  "test_t690_acreditar_campana.py": {
   "motivo": "git necesario; git y bash necesarios",
   "n": 2
@@ -310,6 +314,10 @@
  "test_t698_habilitacion_campana.py": {
   "motivo": "git, bash y jq necesarios",
   "n": 5
+ },
+ "test_t716_resolver_catalogo_campana.py": {
+  "motivo": "git, bash y jq necesarios",
+  "n": 4
  },
  "test_t703_puentes_2025.py": {
   "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",

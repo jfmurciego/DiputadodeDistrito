@@ -8,6 +8,22 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
 #   pre-M04, diagnósticos y registro leen de R2; el registro usa la ficha del producto (id = 13 primeros hex de la identidad).
 #   Archivo en origen desde el estado bajado de R2 (archivo_origen 1.0.9 `--estado-dir`).
+# ANTERIOR (1.0.17): legacy/workflows/p20-distritos_v1.0.17_20261204.yml
+# CAMBIOS 1.0.17: T-686: «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz), sin artefacto de
+#   evidencia explícito, compara la fuente del catálogo con SOURCE_PACKAGE_RUN_ID/ARTIFACT_NAME/ARTIFACT_SHA256
+#   (herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
+#   GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE. Con artefacto explícito, como la 1.0.16.
+# MOTIVO 1.0.17: nac43 (catálogo con evidencia 2023 frente a paquete 2025): la puerta validaba el catálogo contra sí mismo.
+# ANTERIOR (1.0.16): legacy/workflows/p20-distritos_v1.0.16_20261204.yml
+# CAMBIOS 1.0.16: T-716: en campaña, «Resolver territorio, edición y recorrido necesario» (resolver_interfaz) lee el catálogo
+#   del estado de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24, orden 20) y no el de main:
+#   `resolve --mode generation` exige generación habilitada o producto previo, y un territorio sin producto previo cuyo
+#   catálogo de main está pendiente o sin preparar paraba con «No existe opción generation única» antes de llegar a la
+#   puerta de T-698. El territorio de la P00 llega como nombre; su id (identidad, no estado) sale de `lookup`, que es el
+#   que usa la vista. Mismas funciones que la puerta (campana_registro vista y ruta_en_vista), sin lógica nueva. Sin
+#   campaña, como la 1.0.15; en campaña sin capturas del territorio (orden <21): 26 «P20_VISTA_CAMPANA_VACIA».
+# MOTIVO 1.0.16: ensayo de cadena de T-715 (sin run real: en la campaña real todas las provincias tenían producto);
+#   puede afectar a Toledo (nac45) y Las Palmas (nac35) en la ronda final.
 # ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
 # CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
@@ -283,15 +299,35 @@ jobs:
           UI_TERRITORY: ${{ needs.interfaz.outputs.territory_id }}
           UI_EDITION: ${{ needs.interfaz.outputs.data_edition }}
           UI_PRODUCT: Distritos
+          CAMPANA: ${{ inputs.campana }}  # T-716
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           mkdir -p .ddd-checkpoint-selection
           printf '{"status":"INITIALIZED","run_id":"%s"}\n' "$GITHUB_RUN_ID" > .ddd-checkpoint-selection/resolucion_inicial.json
           python herramientas/catalogo_preparacion.py --root-dir . validate
-          row="$(python herramientas/catalogo_preparacion.py resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+          # T-716: en campaña, el catálogo es el de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24,
+          # orden 20), el mismo que lee la puerta; main no tiene la habilitación ni el contrato de este run hasta el cierre.
+          # El territorio llega como nombre: su id (identidad, no estado) sale de `lookup`, que es el de las capturas.
+          CATALOGO=configuracion/catalogo_preparacion.yaml
+          VISTA_CAMPANA=''
+          if [[ -n "${CAMPANA:-}" ]]; then
+            id_campana="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION" | jq -r '.territory_id')"
+            VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-resolver-$id_campana"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$id_campana" --antes 21 --destino "$VISTA_CAMPANA")"
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $id_campana anteriores a P24 incluido (orden <21); el recorrido no lee main."; exit 26; }
+          fi
+          vista_de() { python3 -c 'import sys; from pathlib import Path; from herramientas.campana_registro import ruta_en_vista; print(ruta_en_vista(Path("."), sys.argv[1], sys.argv[2]))' "$VISTA_CAMPANA" "$1"; }
+          CATALOGO="$(vista_de "$CATALOGO")"
+          row="$(python herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
-          [[ -n "$params" && -f "$params" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
+          [[ -n "$params" && -f "$(vista_de "$params")" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
           route="$(python herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
           {
             echo "territory_id=$territory_id"
@@ -613,6 +649,13 @@ jobs:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
                   evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+              # T-686: sin artefacto explícito la fuente es la del catálogo; se compara con el paquete del run, no consigo misma.
+              from herramientas.puerta_paquete_p20 import motivo_paquete
+              motivo = motivo_paquete(preparation_evidence, run_id=env.get("SOURCE_PACKAGE_RUN_ID", ""),
+                                      artifact_name=env.get("SOURCE_PACKAGE_ARTIFACT_NAME", ""),
+                                      artifact_sha256=env.get("SOURCE_PACKAGE_ARTIFACT_SHA256", ""))
+              if motivo:
+                  raise SystemExit("GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE: " + motivo)
           contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,

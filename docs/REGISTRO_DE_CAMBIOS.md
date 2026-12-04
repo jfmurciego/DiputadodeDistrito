@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.905
+Versión: 1.0.906
 Fecha: 2026-12-04
-Alcance: T-721 — Toda descarga de artefactos de la cadena pasa por un envoltorio con cuota acotada y respaldo en R2
+Alcance: T-716 — «Resolver territorio, edición y recorrido» de P20 lee el catálogo de la campaña
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t721-descargas-cuota-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f6f10dab7a33b34897a4c1752b528102447fcf48
+Cambios/motivo: entrada docs/registro/2026-12-03_t716-resolver-catalogo-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d13a98393d9991f7fa2290ab97351b5ce1fe282f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:f6f10dab7a33b34897a4c1752b528102447fcf48
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.906 · [2026-12-03 — T-716 — «Resolver territorio, edición y recorrido» de P20 lee el catálogo de la campaña](registro/2026-12-03_t716-resolver-catalogo-campana.md)
 - 1.0.905 · [2026-12-04 — T-721 — Toda descarga de artefactos de la cadena pasa por un envoltorio con cuota acotada y respaldo en R2](registro/2026-12-04_t721-descargas-cuota-r2.md)
 - 1.0.904 · [2026-12-04 — T-733 — P40 de campaña: el mapa se restaura del mínimo M06 de R2 cuando el artefacto caduca en Actions](registro/2026-12-04_t733-p40-minimo-m06-r2.md)
 - 1.0.903 · [2026-12-03 — T-710 — M05 equilibra entre sí los distritos exentos de suelo](registro/2026-12-03_t710-m05-exentos.md)
