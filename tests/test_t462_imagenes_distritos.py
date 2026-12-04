@@ -2,9 +2,9 @@
 """T-462: imagen de cada distrito (P18 de Wikidata del municipio, licencia comprobada en Commons, WebP 800 px, R2).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.1.0_20261126.py
-CAMBIOS: 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
+VERSIÓN: 1.3.0 · FECHA: 2026-12-04 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.2.0_20261204.py
+CAMBIOS: 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
 MOTIVO: sin red; la red se simula con respuestas sintéticas con la forma de las de Wikidata y Commons. Cifras de los distritos: T-458 §3.1.
 """
 from __future__ import annotations
@@ -129,6 +129,19 @@ class Webp(unittest.TestCase):
             with self.assertRaises(im.ErrorImagenes) as c:
                 im._abrir(u)
             self.assertEqual(c.exception.codigo, "IMG_HOST")
+
+    def test_thumb_wikimedia_permitido_y_parecidos_no(self):  # T-729
+        self.assertEqual(im.HOSTS["thumb.wikimedia.org"], "imagen")
+        with mock.patch.object(im.urllib.request, "urlopen", side_effect=OSError("sin red")) as u:
+            with self.assertRaises(Exception) as c:
+                im._abrir("https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/800px-X.jpg", intentos=1)
+            self.assertNotEqual(getattr(c.exception, "codigo", ""), "IMG_HOST")
+            self.assertTrue(u.called)  # pasó el filtro de host y llegó a pedir
+        for malo in ("https://thumb.wikimedia.org.malo.com/x.jpg", "https://evil.org/x.jpg", "http://thumb.wikimedia.org/x.jpg",
+                     "https://x.thumb.wikimedia.org/x.jpg"):
+            with self.assertRaises(im.ErrorImagenes) as c:
+                im._abrir(malo)
+            self.assertEqual(c.exception.codigo, "IMG_HOST", malo)
 
 
 def _red_falsa():
