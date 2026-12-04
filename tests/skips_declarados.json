@@ -315,6 +315,10 @@
   "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
   "n": 1
  },
+ "test_t710_m05_exentos.py": {
+  "motivo": "la imagen de CI excluye inputs/* y legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
+  "n": 2
+ },
  "test_t718b_nac47_puente_tudela.py": {
   "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",
   "n": 4

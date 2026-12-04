@@ -1,4 +1,4 @@
-"""T-704B (P20 1.0.15): deshace en memoria el paso de P26 a la imagen de producción, para las equivalencias.
+"""T-704B (P20 1.0.18): deshace en memoria el paso de P26 a la imagen de producción, para las equivalencias.
 
 Los pasos de P26 de los jobs de P20 que comparten la lista (M01-M06) vuelven a los de la 1.0.14 (copia (sin la cabecera de comentarios) con sha256 en
 `tests/fixtures/t704b/`; en CI no hay `legacy/`): setup-python + pip y competir/verificar en el runner. El paso «parar la imagen» se quita.

@@ -37,7 +37,7 @@ def flotantes(texto: str) -> list:
 
 class P26PythonFijo(unittest.TestCase):
     def test_p26_ya_no_usa_setup_python_corre_en_la_imagen(self):
-        # T-704B (P20 1.0.15): P26 pasó a la imagen ddd-production; el runner no elige Python (antes: parche fijo 3.13.18, PR A).
+        # T-704B (P20 1.0.18): P26 pasó a la imagen ddd-production; el runner no elige Python (antes: parche fijo 3.13.18, PR A).
         self.assertEqual(versiones_setup_python(P20.read_text(encoding="utf-8")), [])
 
     def test_ningun_setup_python_de_p20_es_flotante(self):

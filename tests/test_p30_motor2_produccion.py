@@ -241,10 +241,13 @@ class FlujoFallaCerrado(unittest.TestCase):
         self.assertEqual((h["funcion"], h["cadenas"]), (p30.FUNCION, p30.CADENAS))
 
     def test_dependencias_no_cambian_el_entorno_base(self):
-        dep = next(s for s in self.jobs["m06"]["steps"] if s.get("name") == "P26 dependencias del motor 2 (las de la batería)")
-        self.assertIn("comm -23", dep["run"])
-        self.assertIn("requirements.lock", dep["run"])
-        self.assertIn("--no-deps", dep["run"])
+        # T-704B: el paso instala dentro de la imagen con herramientas/p80_cadenas.sh (el mismo texto de antes, comprobado ahí)
+        dep = next(s for s in self.jobs["m06"]["steps"] if s.get("name") == "P26 dependencias del motor 2 (las de la batería, dentro de la imagen)")
+        self.assertIn("p80_cadenas.sh", dep["run"])
+        script = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
+        self.assertIn("comm -23", script)
+        self.assertIn("requirements.lock", script)
+        self.assertIn("--no-deps", script)
 
 
 class MismaCompeticionQueLaBateria(unittest.TestCase):

@@ -1,13 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.15
-# CAMBIOS 1.0.15: T-704B: P26 (competición del motor 2 y verificación del M06) corre DENTRO de la imagen ddd-production (CPython del
+# VERSIÓN: 1.0.18
+# CAMBIOS 1.0.18: T-704B: P26 (competición del motor 2 y verificación del M06) corre DENTRO de la imagen ddd-production (CPython del
 #   Dockerfile, 3.11.13) y no en el runner (setup-python 3.13.18 + pip): la versión de Python cambia las huellas. «P26 entorno del
 #   motor 2» arranca el contenedor con `p80_en_imagen.sh arrancar` (DDD_ETAPA=P26: falla cerrada si el intérprete, la imagen o las
 #   dependencias no son los de producción), «P26 dependencias…» instala las cadenas dentro (`p80_cadenas.sh`, como la batería) y
 #   «P26 parar la imagen» la borra siempre. Mismos comandos de competir y verificar, ahora con `ejecutar`. Puede cambiar el ganador
 #   de las provincias donde 3.13 y 3.11 difieren (tabla de T-704B con `comparar_ganadores_p30.py`): se rehacen en su ronda.
-# MOTIVO 1.0.15: T-704 (D-284): P26 es el único tramo del motor fuera de la imagen; lo decidió el propietario («después de las 52,
+# MOTIVO 1.0.18: T-704 (D-284): P26 es el único tramo del motor fuera de la imagen; lo decidió el propietario («después de las 52,
 #   ejecutarlo en la imagen de producción»).
 # ANTERIOR (1.0.14): legacy/workflows/p20-distritos_v1.0.14_20261204.yml
 # CAMBIOS 1.0.14: T-726: en campaña, M01-M03 (paso compartido `*module_steps`, solo STAGE M01/M02/M03) y «Preparar

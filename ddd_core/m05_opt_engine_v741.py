@@ -3,18 +3,30 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 05 — Optimizar distritos
-VERSIÓN: 7.4.6
-NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto · escalera D-268 con certificado
-FECHA: 2026-12-03
+VERSIÓN: 7.4.7
+NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto · escalera D-268 con certificado · exentos equilibrados entre sí
+FECHA: 2026-12-04
 FUNCIÓN: optimizar población sin cruzar provincias ni romper las unidades municipales/urbanas construidas por M04.
 ENTRADAS: grafo M03 y solución M04 v7.3.1 con ddd_unit_id y ddd_closed_urban.
 SALIDAS: asignación optimizada y reporte.
 REGLAS DURAS: provincia única por distrito; movimientos de unidad completa; distritos urbanos cerrados no reciben ni ceden unidades; contigüidad estricta; suelo/techo poblacional.
-OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos fuera de ±12%; después máximo desvío y error cuadrático.
+OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos NO exentos fuera de ±12% (desde 7.4.7 los de una
+partición exenta de suelo con K>1 no cuentan aquí); después máximo desvío y error cuadrático de todos, exentos incluidos (frente a la
+media de su partición).
 ESTADO: candidato R016 — pendiente de ejecución territorial GitHub.
 CAMBIOS: continúa la búsqueda después de la primera solución con fuera_12=0; conserva como ámbito las provincias que eran problemáticas al inicio y registra primera factibilidad frente al óptimo final encontrado.
 MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque el objetivo canónico todavía ordena minimizar máximo desvío y error cuadrático.
-ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
+ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.6_20261204.py
+CAMBIO 7.4.7 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
+también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
+la partición; solo si la partición tiene más de un distrito). Fuera de tolerancia cuenta solo los distritos NO exentos (la
+regla dura va primero); los exentos entran en el equilibrio: máximo desvío y error cuadrático frente a ese objetivo
+local (con la misma tolerancia relativa solo se decide si su partición entra en el ámbito del recocido). Antes se medían frente al objetivo general: el recuento «fuera de tolerancia» premiaba dejar
+un distrito cerca de la media general y el otro muy bajo (Las Palmas, 35-G01: 0,953 y 0,471). Sin particiones exentas
+de suelo, el objetivo local es el general y nada cambia. La exención municipal (Beniel) no cambia. El informe añade
+floor_exempt_partition_balance con el objetivo local y el desvío declarado de cada partición exenta.
+MOTIVO 7.4.7: decisión del propietario («los distritos exentos también se equilibran entre sí»).
+ANTERIOR 7.4.6: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
 CAMBIO 7.4.6 (T-687, D-268): relajaciones de la escalera de Deslinde solo con el certificado que M04 deja junto a su
 salida (ddd_core.escalera_d268) y solo en sus municipios: ② el distrito que contiene el municipio no tiene techo;
 ④ el municipio admite dos distritos mixtos en la disciplina municipal. Sin certificado nada cambia.
@@ -272,6 +284,33 @@ def main():
             raise SystemExit(f"M05 entrada inválida: distrito {d} cruza provincias {sorted(ps)}")
         d_closed[int(d)] = bool(x["ddd_closed_urban"].all())
 
+    # T-710: objetivo local de los distritos de una partición exenta de suelo (la media de su partición). El resto
+    # conserva el objetivo general. El número de distritos por partición no cambia en M05 (no cruza particiones).
+    exempt_part_pop = collections.Counter()
+    exempt_part_k = collections.Counter()
+    for d in d_pop:
+        if str(d_prov.get(d, "")) in floor_exempt:
+            exempt_part_pop[str(d_prov[d])] += d_pop[d]
+            exempt_part_k[str(d_prov[d])] += 1
+    # Con K=1 no hay nada que equilibrar entre sí: conserva el objetivo general (también el ámbito del recocido).
+    exempt_part_target = {q: exempt_part_pop[q] / exempt_part_k[q] for q in exempt_part_k if exempt_part_k[q] > 1}
+    d_target = {d: exempt_part_target.get(str(d_prov.get(d, "")), target) for d in d_pop}
+    d_tol = {d: (tol * d_target[d] / target if d_target[d] != target else tol) for d in d_pop}
+
+    def rel_dev(d, p):
+        return abs(p - d_target[d]) / d_target[d]
+
+    # Regla del objetivo (Planificador, T-710): el primer nivel cuenta solo los distritos NO exentos fuera de
+    # tolerancia (la regla dura); los de una partición exenta con objetivo local entran solo en el equilibrio
+    # (máximo desvío y error cuadrático, frente a la media de su partición).
+    local_exempt = {d for d in d_pop if str(d_prov.get(d, "")) in exempt_part_target}
+
+    def counts_outside(d, p):
+        return d not in local_exempt and is_outside(d, p)
+
+    def is_outside(d, p):
+        return abs(p - d_target[d]) > d_tol[d]
+
     # Adyacencia entre unidades, derivada exclusivamente del grafo M03.
     uadj = {u: set() for u in unit_nodes}
     for n in pop:
@@ -303,9 +342,9 @@ def main():
         items = list(values.items())
         hard = sum(p < district_floor(d) or p > district_ceiling(d) for d, p in items)
         hard_mag = sum(max(0, district_floor(d) - p, p - district_ceiling(d)) for d, p in items)
-        outside = sum(abs(p - target) > tol for _, p in items)
-        maxdev = max(abs(p - target) / target for _, p in items)
-        sq = sum(((p - target) / target) ** 2 for _, p in items)
+        outside = sum(counts_outside(d, p) for d, p in items)
+        maxdev = max(rel_dev(d, p) for d, p in items)
+        sq = sum(rel_dev(d, p) ** 2 for d, p in items)
         return (
             hard,
             round(hard_mag / target, 12),
@@ -329,8 +368,10 @@ def main():
     baseline_unit_dist = dict(unit_dist)
     start = obj(d_pop)
     initial_candidate_relations = len(unique_candidates())
+    # Ámbito de búsqueda, no objetivo: con is_outside (exentos incluidos, frente a su media local) entran en el ámbito
+    # del recocido las particiones exentas desequilibradas aunque no cuenten en el primer nivel del objetivo.
     initial_outlier_provinces = sorted(
-        {d_prov[d] for d, p in d_pop.items() if abs(p - target) > tol}
+        {d_prov[d] for d, p in d_pop.items() if is_outside(d, p)}
     )
 
     # Fase A: mejor movimiento individual, determinista y estrictamente monótono.
@@ -397,10 +438,9 @@ def main():
     def search_energy(values, changed_count):
         if not active_districts:
             return 0.0
-        vals = [values[d] for d in active_districts]
-        outside = sum(abs(p - target) > tol for p in vals)
-        maxdev = max(abs(p - target) / target for p in vals)
-        sq = sum(((p - target) / target) ** 2 for p in vals)
+        outside = sum(counts_outside(d, values[d]) for d in active_districts)
+        maxdev = max(rel_dev(d, values[d]) for d in active_districts)
+        sq = sum(rel_dev(d, values[d]) ** 2 for d in active_districts)
         return (
             sq
             + outside_penalty * outside
@@ -552,6 +592,19 @@ def main():
         "population_status_by_district": population_status_by_district,
         "districts_below_floor": sum(p < district_floor(d) for d, p in d_pop.items()),
         "population_floor_exempt_partitions": sorted(floor_exempt),
+        "floor_exempt_partition_balance": {
+            q: {
+                "target_local": exempt_part_target[q],
+                "target_local_ratio": round(exempt_part_target[q] / target, 6),
+                "districts": {
+                    str(d): {"population": int(d_pop[d]), "ratio_general": round(d_pop[d] / target, 6),
+                             "rel_dev_local": round(rel_dev(d, d_pop[d]), 6)}
+                    for d in sorted(d_pop) if str(d_prov.get(d, "")) == q
+                },
+                "max_rel_dev_local": round(max(rel_dev(d, d_pop[d]) for d in d_pop if str(d_prov.get(d, "")) == q), 6),
+            }
+            for q in sorted(exempt_part_target)
+        },
         "districts_above_cap": sum(p > district_ceiling(d) for d, p in d_pop.items()),
         "districts_outside_tolerance": sum(abs(p - target) > tol for p in d_pop.values()),
         "best_max_rel_dev": final[3],

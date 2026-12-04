@@ -62,7 +62,7 @@ def deshacer(nombre, doc):
     from tests import _t653  # T-653 (P20 1.0.11), posterior a T-694: se deshace antes
     from tests import _t698  # T-698 (P20 1.0.12), posterior a T-653: se deshace primero
     from tests import _t704  # T-704 (P20 1.0.13), posterior a T-698: se deshace el primero de todos
-    from tests import _t704b  # T-704B (P20 1.0.15), posterior a T-726: se deshace el primero de todos en P20
+    from tests import _t704b  # T-704B (P20 1.0.18), posterior a T-726: se deshace el primero de todos en P20
     from tests import _t726  # T-726 (P20 1.0.14), posterior a T-704: se deshace el primero de todos en P20
     from tests import _t712  # T-712 (P10 1.0.13, P00 1.4.1), posterior a todas salvo T-704 (P20): se deshace antes que las demás
     d = copy.deepcopy(_t573.deshacer(nombre, _t612.deshacer(nombre, _t625.deshacer(nombre, _t629.deshacer(nombre, _t632.deshacer(nombre, _t634.deshacer(nombre, _t684.deshacer(nombre, _t690.deshacer(nombre, _t694.deshacer(nombre, _t653.deshacer(nombre, _t698.deshacer(nombre, _t704.deshacer(nombre, _t726.deshacer(nombre, _t712.deshacer(nombre, _t704b.deshacer(nombre, doc))))))))))))))))
