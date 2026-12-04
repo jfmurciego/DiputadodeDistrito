@@ -29,7 +29,6 @@ APROBADOS = {
     "p90-automatico.yml": ("PAUT Automáticos", False),  # T-596 (D-239): P90, fusión y revisor en uno
     "p00-cadena.yml": ("P00 Campaña · paso interno (no se lanza)", False),  # T-591b (opción A): único paso interno
     "_reutilizable-puerta-validacion.yml": ("_Paso interno · puerta de validación", False),
-    "espejo-guiones-so.yml": ("_Pruebas · guiones del espejo (macOS y Windows)", False),  # T-683e (aprobado por el Planificador): solo pull_request, sin botón ni secretos
 }
 
 # Sin «_» pese a no tener botón: «P90 Automático» (diseño §B2); P20 y P30 pierden el botón (D-235) y su nombre
@@ -51,6 +50,7 @@ RETIRADOS = {
     "ejecucion-completa-proyecto.yml": {"pr": "PR 7b (T-591a-3c)", "legacy": "ejecucion-completa-proyecto_v1.12.2_20261201.yml"},
     "preparacion-legislatura-vigente.yml": {"pr": "PR 7b (T-591a-3c)",
                                             "legacy": "preparacion-legislatura-vigente_v1.0.14_20261201.yml"},
+    "espejo-guiones-so.yml": {"pr": "T-724c (opción B: dos jobs de PAUT)", "legacy": "espejo-guiones-so_v1.0.0_20261204.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {

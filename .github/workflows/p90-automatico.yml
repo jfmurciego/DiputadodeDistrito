@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.8.1
+# VERSIÓN: 1.8.2
+# CAMBIOS 1.8.2: T-724c (Planificador, opción B): `espejo-guiones-so.yml` (1.0.0) sale de la lista de Actions y pasa aquí como dos jobs,
+#   `espejo_macos` y `espejo_windows` (T-724c), con los mismos pasos. Solo en pull_request (opened, synchronize, reopened, como antes) y solo si el diff
+#   toca los guiones del espejo, `herramientas/espejo_unico.py`, sus dos tests o este fichero (el equivalente del `paths:` del workflow retirado, que
+#   se vigilaba a sí mismo). Nueva salida `espejo_so` de `cambios`; sin base comparable corren. No son obligatorios: `pruebas` y `veredicto` no los esperan.
+#   Sin concurrency ni max-parallel propios (T-713: no hay matriz). Disparadores, permisos y el resto de jobs, idénticos.
+# ANTERIOR (1.8.1): legacy/workflows/p90-automatico_v1.8.1_20261204.yml
 # CAMBIOS 1.8.1: T-713 (orden del Planificador; ampliación del propietario de arreglos urgentes de la CI, hasta el 05-12): (1) `concurrency` de
 #   WORKFLOW por PR con `cancel-in-progress: true`: un push (opened/synchronize/reopened) cancela toda la run anterior de esa PR, no solo sus
 #   jobs ya despachados. Los grupos por job no bastaban: el `pruebas` (y `guardian`) de una run vieja, ya en cola de runner, no
@@ -189,6 +195,7 @@ jobs:
       documentacion: ${{ steps.f.outputs.documentacion }}
       doc_grupo_1: ${{ steps.f.outputs.doc_grupo_1 }}
       doc_grupo_2: ${{ steps.f.outputs.doc_grupo_2 }}
+      espejo_so: ${{ steps.f.outputs.espejo_so }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -221,6 +228,8 @@ jobs:
             if [[ "$files" == "todo" ]] || grep -qE "$propio" <<<"$files" || grep -qE "$2" <<<"$files"; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
           }
           marca contratos "$contratos"; marca docs "$docs"; marca productos "$productos"
+          # T-724c: guiones del espejo en macOS y Windows (antes espejo-guiones-so.yml): solo en PR y solo si el diff toca sus rutas o este fichero.
+          if [[ "$EVENTO" == "pull_request" ]]; then marca espejo_so '^(docs/ESTUDIOS/(.+/)?espejo_mac\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\.ps1|herramientas/espejo_unico\.py|tests/test_t683e_guiones_so\.py|tests/test_t711_espejo_unico\.py)$'; else echo "espejo_so=false" >> "$GITHUB_OUTPUT"; fi
           # Escritores de main: solo en push, sin el disparo por el propio fichero; sin base comparable corren todos (son idempotentes).
           escribe() { # nombre regex
             if [[ "$EVENTO" == "push" ]] && { [[ "$files" == "todo" ]] || grep -qE "$2" <<<"$files"; }; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
@@ -304,6 +313,52 @@ jobs:
           fi
           echo "publicar_web=$publicar_web" >> "$GITHUB_OUTPUT"
           echo "publicar_web=$publicar_web"
+
+  espejo_macos:  # T-724c (antes espejo-guiones-so.yml)
+    name: Guiones del espejo en macOS (BSD)
+    needs: cambios
+    if: ${{ needs.cambios.outputs.espejo_so == 'true' }}
+    permissions: {contents: read}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sistema y herramientas
+        run: |
+          sw_vers
+          command -v perl shasum zsh
+          python3 --version
+          head -c 0 /dev/null || echo "head -c 0 falla en este sistema (el caso que rompió el guion)"
+      - name: Funciones de los guiones con ficheros de 12 MB en una línea
+        run: python3 -m unittest tests.test_t683e_guiones_so -v
+      - name: Guion único con gh falso
+        run: python3 -m unittest tests.test_t711_espejo_unico -v
+
+  espejo_windows:  # T-724c (antes espejo-guiones-so.yml)
+    name: Guiones del espejo en Windows (PowerShell)
+    needs: cambios
+    if: ${{ needs.cambios.outputs.espejo_so == 'true' }}
+    permissions: {contents: read}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # el repositorio tiene rutas más largas que MAX_PATH de Windows (fixtures congeladas): solo se extrae lo que se prueba
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/ESTUDIOS/T683_ESPEJO_INE
+            docs/ESTUDIOS/T691_ESPEJO_CENSO2011
+            docs/ESTUDIOS/T711_ESPEJO_UNICO
+            tests/test_t683e_guiones_so.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Funciones del guion de Windows con ficheros de 12 MB en una línea
+        run: python -m unittest tests.test_t683e_guiones_so -v
 
   guardian:
     permissions: {contents: read}
