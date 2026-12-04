@@ -1,4 +1,6 @@
-"""Version: 1.0.12; name: full execution planning tests; date: 2026-12-01.
+"""Version: 1.0.14; name: full execution planning tests; date: 2026-12-04.
+CAMBIOS 1.0.14: T-598b: la evidencia de optimización de la cadena se baja de R2 con `producto_r2.py bajar` (nombre y run en `env`). Nada más cambia.
+CAMBIOS 1.0.13: T-721: la bajada de la evidencia de optimización va por `herramientas.descargar_artefacto` (nombre y run en `env`). Nada más cambia.
 CAMBIOS 1.0.12: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
 Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena incluye `conservar` tras la puerta 02.
@@ -8,7 +10,7 @@ Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena i
   1.0.8: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
   1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.11_20261201.py.
+Previous: legacy/tests/test_ejecucion_completa_v1.0.13_20261204.py.
 """
 from __future__ import annotations
 

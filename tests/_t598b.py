@@ -15,11 +15,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ANTERIOR = {
-    "p00-cadena": "p00-cadena_v1.7.1_20261204.yml",
-    "p10-fuentes": "p10-fuentes_v1.0.13_20261204.yml",
-    "p20-distritos": "p20-distritos_v1.0.14_20261204.yml",
-    "p30-resultados-electorales": "p30-resultados-electorales_v1.0.8_20261204.yml",
-    "p40-publicacion": "p40-publicacion_v1.12.1_20261204.yml",
+    "p00-cadena": "p00-cadena_v1.7.2_20261204.yml",
+    "p10-fuentes": "p10-fuentes_v1.0.14_20261204.yml",
+    "p20-distritos": "p20-distritos_v1.0.15_20261204.yml",
+    "p30-resultados-electorales": "p30-resultados-electorales_v1.0.9_20261204.yml",
+    "p40-publicacion": "p40-publicacion_v1.13.0_20261204.yml",
     "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.1_20261204.yml",
 }
 
@@ -117,7 +117,7 @@ def subir_producto(env: dict, run: str, nombre: str, directorio: Path) -> str:
     return next(t.split("=", 1)[1] for t in p.stdout.split() if t.startswith("identidad="))
 
 
-# ---- P40 1.13.0: el único cambio es la descarga de una campaña (`descargar_run.sh`). Literal, sin depender de legacy/ (lo usa
+# ---- P40 1.14.0: el único cambio es la descarga de una campaña (`descargar_run.sh`). Literal, sin depender de legacy/ (lo usa
 # `tests/_t709.texto`, que devuelve el paso a la 1.11.1 sin leer copias). Con la sangría del `run:` ya quitada, como llega del YAML.
 P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
   # una campaña anterior a T-598b, de Actions como antes.
@@ -131,6 +131,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
       --destino "$root/$1" >/dev/null || r=$?
     return "$r"
   }
+  modo_campana=r2
   m06="ddd-state-$run-M06-$ns"; rc_m06=0
   desde_r2 "$m06" || rc_m06=$?
   if [[ "$rc_m06" == 0 ]]; then
@@ -153,13 +154,37 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
       esac
     done
     rm -rf "$root"; mkdir -p "$root"
+    modo_campana=campana
     if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-      echo "el run $run no se pudo descargar para $ns (ni en R2 ni en Actions); producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1
+      # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
+      # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
+      rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
+      python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+      cat ".ddd-publication/descargas/$k.r2"
+      if (( respaldo_rc == 44 )); then
+        # Ni en R2 (producto ni mínimo) ni en Actions: se rehace con la P00 (Planificador, 04-12).
+        { sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p | tr -d '\n'
+          echo "; producto de más de 14 días: rehacer con P00"; } > ".ddd-publication/descargas/$k.fallo"; exit 1
+      elif (( respaldo_rc != 0 )); then
+        echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
+      fi
+      modo_campana=campana+r2
     fi
   else
     echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1'''
-P40_VIEJO = r'''  if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-    echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1'''
+P40_VIEJO = r'''  modo_campana=campana
+  if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
+    # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
+    # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
+    rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
+    python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+    cat ".ddd-publication/descargas/$k.r2"
+    if (( respaldo_rc == 44 )); then
+      sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p > ".ddd-publication/descargas/$k.fallo"; exit 1
+    elif (( respaldo_rc != 0 )); then
+      echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
+    fi
+    modo_campana=campana+r2'''
 
 
 def texto_p40(t: str) -> str:

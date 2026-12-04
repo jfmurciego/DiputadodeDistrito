@@ -2,13 +2,15 @@
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
 VERSIÓN: 1.2.0
 FECHA: 2026-12-04
-ANTERIOR (1.1.0): legacy/tests/test_t690_ensayo_campana_v1.1.0_20261204.py
+ANTERIOR (1.1.1): legacy/tests/test_t690_ensayo_campana_v1.1.1_20261204.py
 CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`herramientas/producto_r2.py`), no a Actions. El escenario trae una
   `aws` de prueba sobre una carpeta (bucket); cada artefacto simulado se sube también a R2 (el primero de cada nombre, como el
   `gh` de prueba entrega el primero), los nombres se leen también de los pasos `producto_r2.py subir|bajar --nombre "$PRODUCTO"`
   y el manifiesto M06 lleva la identidad de R2; la auditoría de nombres con run_id mira también esos pasos (sin ellos era
   vacua). Los pasos `run:` siguen siendo los reales.
-ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
+ANTERIOR (1.1.0): legacy/tests/test_t690_ensayo_campana_v1.1.0_20261204.py
+CAMBIOS 1.1.1: T-721: `_artefactos_de(..., "download")` reconoce también el paso que baja por `herramientas.descargar_artefacto` (nombre en `env.ART_NAME`). Nada más cambia.
+ANTERIOR de la 1.1.0: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
 CAMBIOS 1.1.0: T-694: ensayo con DOS territorios en la misma P00 (`DosTerritoriosEnLaMismaP00`): los nombres de artefacto
   se calculan con las expresiones REALES de los YAML (P00 cadena → P20 «acreditar» → P21-P24, y la ruta «generar»), y los
   pasos `run:` reales (`entrada`, «Resolver estado anterior», P24) corren con `bash -eo pipefail`. El `gh` de prueba admite,
@@ -487,13 +489,19 @@ def _wf(nombre: str) -> dict:
 
 
 def _artefactos_de(doc: dict, job: str, accion: str) -> list[tuple[str, str]]:
-    """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job; desde T-598b, (nombre del paso,
-    `env.PRODUCTO`) de cada `producto_r2.py subir|bajar --nombre "$PRODUCTO"` (el mismo nombre, ahora en R2)."""
+    """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job; T-721: (paso, `env.ART_NAME`) de cada
+    bajada por `herramientas.descargar_artefacto`; T-598b: (paso, `env.PRODUCTO`) de cada `producto_r2.py subir|bajar --nombre
+    "$PRODUCTO"` (el mismo nombre, ahora en R2)."""
+    pasos = doc["jobs"][job]["steps"]
     orden = {"upload": "subir", "download": "bajar"}[accion]
-    return [(s.get("name") or s.get("id") or "", s["with"]["name"] if "uses" in s else s["env"]["PRODUCTO"])
-            for s in doc["jobs"][job]["steps"]
-            if (f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {}))
-            or (f'producto_r2.py {orden} --nombre "$PRODUCTO"' in s.get("run", "") and "PRODUCTO" in (s.get("env") or {}))]
+    res = [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in pasos
+           if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+    if accion == "download":  # T-721: el envoltorio único sustituye a `actions/download-artifact`
+        res += [(s.get("name") or s.get("id") or "", s["env"]["ART_NAME"]) for s in pasos
+                if "herramientas.descargar_artefacto" in str(s.get("run", "")) and "ART_NAME" in (s.get("env") or {})]
+    res += [(s.get("name") or s.get("id") or "", s["env"]["PRODUCTO"]) for s in pasos  # T-598b
+            if f'producto_r2.py {orden} --nombre "$PRODUCTO"' in str(s.get("run", "")) and "PRODUCTO" in (s.get("env") or {})]
+    return res
 
 
 class DosTerritoriosEnLaMismaP00(unittest.TestCase):

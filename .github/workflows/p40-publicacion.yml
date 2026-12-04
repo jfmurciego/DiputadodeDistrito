@@ -1,13 +1,21 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.13.0
-# CAMBIOS 1.13.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+# VERSIÓN: 1.14.0
+# CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
 #   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). Si un producto no está (44), el
-#   motivo dice «producto de más de 14 días: rehacer con P00» (regla de ciclo de vida de R2, Planificador 04-12). El resto, idéntico.
+#   motivo dice «producto de más de 14 días: rehacer con P00» (regla de ciclo de vida de R2, Planificador 04-12). Sin el M06 en R2
+#   (campaña anterior a T-598b), Actions y, si caducó, el mínimo M06 de T-733 (si tampoco está, la misma línea). El resto, idéntico.
+# ANTERIOR (1.13.0): legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
+# CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `herramientas/p40_respaldo_r2.py
+#   --campana` comprueba por la API que el `ddd-state-<run>-M06-<espacio>` caducó y restaura de R2 `ddd-minimo-<run>-M06-<espacio>`
+#   (sha256 del índice `orchestracion/archivo_r2.json`, MANIFEST_MINIMO y `artifact_digest` del manifiesto de la campaña en git); el
+#   manifiesto se sigue tomando de git y se aplica la misma `lista_completa`. Solo el mapa (sin M08). Cualquier desajuste: el territorio PARA
+#   con P40_PRODUCTO_CADUCADO; un artefacto no caducado conserva el error de siempre. El resto, idéntico.
+# MOTIVO 1.13.0: las 52 provincias nacionales de 2026 tienen su M06 solo en Actions (caduca desde el 16-12, run 46941228328) y su mínimo en R2.
 # ANTERIOR (1.12.1): legacy/workflows/p40-publicacion_v1.12.1_20261204.yml
 # CAMBIOS 1.12.1: T-677 (T-554): permisos por job. El bloque del workflow baja a `contents: read`, `actions: read`; `publicar` declara
 #   los cuatro que heredaba (contents y pages de escritura, actions de lectura, id-token) y `preparar` solo `contents: write` y
@@ -530,6 +538,7 @@ jobs:
                 --destino "$root/$1" >/dev/null || r=$?
               return "$r"
             }
+            modo_campana=r2
             m06="ddd-state-$run-M06-$ns"; rc_m06=0
             desde_r2 "$m06" || rc_m06=$?
             if [[ "$rc_m06" == 0 ]]; then
@@ -552,15 +561,28 @@ jobs:
                 esac
               done
               rm -rf "$root"; mkdir -p "$root"
+              modo_campana=campana
               if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-                echo "el run $run no se pudo descargar para $ns (ni en R2 ni en Actions); producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
+                # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
+                rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
+                python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+                cat ".ddd-publication/descargas/$k.r2"
+                if (( respaldo_rc == 44 )); then
+                  # Ni en R2 (producto ni mínimo) ni en Actions: se rehace con la P00 (Planificador, 04-12).
+                  { sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p | tr -d '\n'
+                    echo "; producto de más de 14 días: rehacer con P00"; } > ".ddd-publication/descargas/$k.fallo"; exit 1
+                elif (( respaldo_rc != 0 )); then
+                  echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                fi
+                modo_campana=campana+r2
               fi
             else
               echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
             fi
             mkdir -p "$root/ddd-full-run-manifest-$run-$ns" && cp "$man" "$root/ddd-full-run-manifest-$run-$ns/manifest.json"
             lista_completa || { echo "el run $run no trae estado, decisión, auditoría y producto de $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
-            echo "DESCARGA run=$run espacio=$ns modo=campana segundos=$(( $(date +%s) - inicio )) mb=$(du -sm "$root" | cut -f1)"
+            echo "DESCARGA run=$run espacio=$ns modo=$modo_campana segundos=$(( $(date +%s) - inicio )) mb=$(du -sm "$root" | cut -f1)"
             touch ".ddd-publication/descargas/$k.ok"
             exit 0
           fi

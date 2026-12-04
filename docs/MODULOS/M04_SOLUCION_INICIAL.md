@@ -91,6 +91,19 @@ anterior y solo en su unidad:
 - ④: un segundo distrito mixto en el municipio partido de la zona.
 
 El modelo 2.0 admite dos trozos mixtos por municipio partido (contrato con `max_mixed_districts_per_split_municipality: 2`
-o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan, **no es la salida de M04**, porque M05, M06 y
-el validador aún no aceptan esas relajaciones. Se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con
-`FORMACION_GLOBAL_CERTIFICADO`, el certificado y los peldaños usados.
+o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan válido usando solo ②, ③ o ④, **ese plan es la
+salida de M04** y lleva al lado su certificado (adaptador 1.4.0, T-687: ver la sección siguiente). Si usa ①, o si el
+plan no cumple, se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con `FORMACION_GLOBAL_CERTIFICADO`,
+el certificado y los peldaños usados.
+
+## Plan con escalera como salida de M04 (adaptador 1.4.0, T-687)
+Si la escalera llega a un plan que cumple el núcleo con sus relajaciones y solo usa los peldaños ②, ③ o ④, ese plan
+**es la salida de M04**. El certificado se escribe junto a ella (`*_m04_certificado_escalera.json`,
+`ddd_core/escalera_d268.py`), ligado al plan (sha256 de los pares sección → distrito), con la clase, el peldaño y las
+unidades del núcleo. M05, M06 y el validador aceptan esas relajaciones con él, y solo en sus municipios:
+- ②: el distrito del municipio, sin techo y sin R-MUN-MIN;
+- ③: el municipio se puede partir (R-MUN-MAX);
+- ④: el municipio admite dos distritos mixtos (R-MUN-MIXTOS).
+
+Sin certificado, o con uno ligado a otro plan, no se relaja nada. Cada ejecución de M04 borra antes el certificado
+anterior. Con el peldaño ① (o un plan que no cumple), M04 para como en 1.3.0.

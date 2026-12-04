@@ -2,9 +2,9 @@
 """Descarga el ZIP de un artefacto de Actions y comprueba el sha256 de sus bytes antes de extraerlo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Verificación de bytes del paquete de fuentes
-FECHA: 2026-12-02
+FECHA: 2026-12-04
 ESTADO: candidato
 QUÉ HACE: T-625. La 00 antigua acreditaba el paquete territorial comparando el digest del artefacto con el del
   recibo (herramientas/consumir_par_fuentes_legislatura.py y sus pasos de la 00); en P20 el paquete se bajaba con
@@ -16,7 +16,10 @@ QUÉ HACE: T-625. La 00 antigua acreditaba el paquete territorial comparando el 
 SALIDAS: 0 verificado y extraído; 52 digest distinto o sin digest de referencia (fallo cerrado);
   44 ausente o caducado; 75 cuota de egress de Actions; 42 otro fallo (clasificación de descargar_artefacto).
 CAMBIOS: 1.0.1 (T-695): el nombre va codificado en la URL de `?name=` (antes sin codificar).
-ANTERIOR: legacy/herramientas/verificar_bytes_paquete_v1.0.0_20261201.py
+CAMBIOS: 1.1.0 (T-721): el ZIP se baja con `descargar_artefacto.descargar_zip` (cuota de Actions reintentada con tope y, agotada, copia de R2
+  verificada contra el digest de Actions); antes un 503 de cuota salía con 75 al primer intento (P00 47186701552, nac43, job 144557629411).
+  Un objeto de R2 con sha256 distinto = 52. La comparación con `--expected` sigue igual.
+ANTERIOR: legacy/herramientas/verificar_bytes_paquete_v1.0.1_20261204.py
 """
 from __future__ import annotations
 
@@ -31,6 +34,7 @@ from pathlib import Path, PurePosixPath
 from typing import Sequence
 from urllib.parse import quote
 
+from herramientas import descargar_artefacto as _desc
 from herramientas.descargar_artefacto import EXIT_EGRESS, EXIT_MISSING, EXIT_OTHER, clasificar
 
 EXIT_DIGEST = 52
@@ -86,7 +90,10 @@ def verificar(repo: str, run_id: str, nombre: str, esperado: str, destino: Path)
         raise Fallo(EXIT_DIGEST, f"SOURCE_PACKAGE_DIGEST_BLOCK: digest remoto {remoto} != esperado {referencia}")
     with tempfile.TemporaryDirectory() as td:
         zip_path = Path(td) / "artefacto.zip"
-        zip_path.write_bytes(_gh(["api", f"repos/{repo}/actions/artifacts/{artefacto['id']}/zip"]))
+        r = _desc.descargar_zip(repo, str(artefacto["id"]), str(zip_path), respaldo=_desc.respaldo_real)  # T-721: cuota + R2
+        if r.rc:
+            print(f"::error::{r.mensaje}", file=sys.stderr)
+            raise Fallo(EXIT_DIGEST if r.rc == _desc.EXIT_DIGEST else r.rc, r.mensaje)
         calculado = hashlib.sha256(zip_path.read_bytes()).hexdigest()
         if calculado != referencia:
             raise Fallo(EXIT_DIGEST,

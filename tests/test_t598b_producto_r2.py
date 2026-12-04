@@ -536,7 +536,11 @@ class CierreSinSilencios(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp)
         b = self.tmp / "bin"
         b.mkdir()
-        for nombre, cuerpo in (("python3", STUB_PY.replace("PYTHON", sys.executable)), ("gh", "#!/bin/sh\necho gh \"$@\" >> \"$LLAMADAS\"\nexit ${GH_RC:-0}\n")):
+        respaldo = (f"#!/bin/sh\ncase \"$1\" in *p40_respaldo_r2.py) echo \"respaldo $*\" >> \"$LLAMADAS\"\n"
+                    "  echo \"::error::P40_PRODUCTO_CADUCADO: t: sin mínimo\"; exit ${RESPALDO_RC:-44};; esac\n"
+                    f"exec {sys.executable} \"$@\"\n")  # T-733: el respaldo del mínimo M06 (rc configurable)
+        for nombre, cuerpo in (("python3", STUB_PY.replace("PYTHON", sys.executable)), ("python", respaldo),
+                               ("gh", "#!/bin/sh\necho gh \"$@\" >> \"$LLAMADAS\"\nexit ${GH_RC:-0}\n")):
             f = b / nombre
             f.write_text(cuerpo)
             f.chmod(0o755)
@@ -676,17 +680,21 @@ class CierreSinSilencios(unittest.TestCase):
         linea = "producto de más de 14 días: rehacer con P00"
         for codigos, extra in (({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 44}, {}),  # M06 (o su copia conservada) sin auditoría
                                ({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 0, "ddd-decision": 44}, {}),
-                               ({}, {"GH_RC": "1"})):  # nada en R2 y Actions tampoco lo tiene
+                               ({}, {"GH_RC": "1"})):  # nada en R2, Actions tampoco y sin mínimo M06 (T-733, rc 44)
             with self.subTest(codigos=codigos, extra=extra):
                 r, fallo, _ = self._p40(codigos, **extra)
                 self.assertEqual(r.returncode, 1)
                 self.assertIn(linea, fallo)
-        for codigos in ({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 45}, {"ddd-state-9-M06": 0, "ddd-audit-9-ns": 1},
-                        {"ddd-state-9-M06": 45}, {"ddd-state-9-M06": 44, "ddd-decision": 1}):  # control negativo: no es «no está»
-            with self.subTest(negativo=codigos):
-                r, fallo, _ = self._p40(codigos)
+        for codigos, extra in (({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 45}, {}), ({"ddd-state-9-M06": 0, "ddd-audit-9-ns": 1}, {}),
+                               ({"ddd-state-9-M06": 45}, {}), ({"ddd-state-9-M06": 44, "ddd-decision": 1}, {}),
+                               ({}, {"GH_RC": "1", "RESPALDO_RC": "75"})):  # control negativo: no es «no está» (75: el artefacto vive)
+            with self.subTest(negativo=codigos, extra=extra):
+                r, fallo, _ = self._p40(codigos, **extra)
                 self.assertEqual(r.returncode, 1)
                 self.assertNotIn(linea, fallo)
+        r, fallo, llamadas = self._p40({}, GH_RC="1")  # T-733 primero: el mínimo M06 de R2; su motivo y la línea, en una sola línea
+        self.assertIn("respaldo", llamadas)
+        self.assertEqual(fallo.strip(), f"P40_PRODUCTO_CADUCADO: t: sin mínimo; {linea}")
 
     def test_p40_campana_anterior_baja_de_actions(self):
         r, fallo, llamadas = self._p40({})
@@ -791,7 +799,7 @@ fi
     def _paso(self, **extra):
         run = next(p["run"] for p in _doc("p10-fuentes")["jobs"]["p12_electorales"]["steps"]
                    if p.get("name") == "Recuperar snapshot EleccionesDB durable y verificar huella")
-        env = dict(os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, PATH=self.path,
+        env = dict(os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, PATH=self.path, PYTHONPATH=str(ROOT),  # T-721: envoltorio
                    ELECCIONESDB_SNAPSHOT_SHA256=self.sha, GITHUB_REPOSITORY="o/r", GITHUB_OUTPUT=os.devnull)
         env.update(extra)
         return subprocess.run(["bash", "-eo", "pipefail", "-c", self._t.con_ruta_absoluta(run)], cwd=self.trabajo, env=env,

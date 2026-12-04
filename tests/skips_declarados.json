@@ -287,6 +287,10 @@
   "motivo": "sin numpy/shapely (entorno mínimo); la CI de la imagen los trae",
   "n": 1
  },
+ "test_t687_escalera_certificado.py": {
+  "motivo": "sin geopandas u OR-Tools",
+  "n": 1
+ },
  "test_t690_acreditar_campana.py": {
   "motivo": "git necesario; git y bash necesarios",
   "n": 2
@@ -310,6 +314,10 @@
  "test_t703_puentes_2025.py": {
   "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
   "n": 1
+ },
+ "test_t710_m05_exentos.py": {
+  "motivo": "la imagen de CI excluye inputs/* y legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
+  "n": 2
  },
  "test_t718b_nac47_puente_tudela.py": {
   "motivo": "sin gh o GH_TOKEN, sin geopandas, release no accesible o asset no descargable",

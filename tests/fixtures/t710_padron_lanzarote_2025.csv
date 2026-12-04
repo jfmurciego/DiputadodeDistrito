@@ -1,0 +1,11 @@
+# Fuente: INE, tabla 65034 (padrón por sección), fila de total municipal, Total, Todas las edades, 2025.
+# Extraído de inputs/partes/65034.csv.zip.part* (sha256 del zip 91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3) por tests/test_t710_m05_exentos.py::PadronVersionado.
+# sha256 de las filas de datos (sin comentarios): a9cc625b0d3c3495b2a1a5bbe3435384c4aeed4b9942c3d5652b9e544e770fec
+codigo,municipio,poblacion_2025
+35004,Arrecife,70265
+35010,Haría,5650
+35018,San Bartolomé,19744
+35024,Teguise,23946
+35028,Tías,21671
+35029,Tinajo,6904
+35034,Yaiza,18698

@@ -8,6 +8,16 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
 #   pre-M04, diagnósticos y registro leen de R2; el registro usa la ficha del producto (id = 13 primeros hex de la identidad).
 #   Archivo en origen desde el estado bajado de R2 (archivo_origen 1.0.9 `--estado-dir`).
+# ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
+# CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
+# MOTIVO 1.0.15: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
 # ANTERIOR (1.0.14): legacy/workflows/p20-distritos_v1.0.14_20261204.yml
 # CAMBIOS 1.0.14: T-726: en campaña, M01-M03 (paso compartido `*module_steps`, solo STAGE M01/M02/M03) y «Preparar
 #   unidades internas» leen el contrato registrado en ESTA campaña: `campana_registro.py superponer --antes 20` re-aplica
@@ -97,13 +107,11 @@
 #   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
 # ANTERIOR (1.0.2): p20-distritos_v1.0.2_20261129.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p20-distritos_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   `m04` depende también de `pre_m04_evidence` (éxito o saltado; §3, decisión B): hoy nunca corren juntos (preflight_only los separa), así que
 #   sin campaña nada cambia; la serie queda en el grafo y no solo en que se salte el job de registro.
-# ANTERIOR (1.0.0): legacy/workflows/p20-distritos_v1.0.0_20261117b.yml
 # FECHA: 2026-11-16
 # ESTADO: candidato
 # CAMBIOS: T-377 (D-139, migración paso 8): fichero nuevo; sustituye a produccion-distritos.yml 8.3.0 («P20 Base territorial — P30 Distritos») y
@@ -246,6 +254,7 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-24.04
+    timeout-minutes: 120  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       territory_id: ${{ steps.resolve.outputs.territory_id }}
       params: ${{ steps.resolve.outputs.params }}
@@ -314,6 +323,7 @@ jobs:
           DDD_MOTOR: ${{ inputs.motor || 'motor2' }}
         run: |
           set -euo pipefail
+          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           checkpoint_run_id=''
           from_stage=M01
           mode="$EXECUTION_MODE"
@@ -375,7 +385,7 @@ jobs:
             # descartan antes, por el metadato `territorio`, sin bajarlas (`ajena`).
             [[ "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
             unico "$1" "$2" || return 44  # T-694: en Actions, por nombre y uno solo
-            gh run download "$1" --repo "$GITHUB_REPOSITORY" --name "$2" --dir "$3" >/dev/null 2>&1 || return 1
+            baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$1" --name "$2" --dir "$3" || return 1  # T-721: 75 y 45 paran el paso
           }
           ajena() {  # $1 run, $2 nombre → 0 si R2 dice que la decisión es de otro territorio (no se baja); 1 si es la nuestra o no se sabe
             local f="" r=0 t=""
@@ -629,6 +639,11 @@ jobs:
         name: Resolver paquete territorial preparado
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           GH_TOKEN: ${{ github.token }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -1070,6 +1085,11 @@ jobs:
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -1128,7 +1148,7 @@ jobs:
           rrc=0
           python3 herramientas/producto_r2.py bajar --run "$CHECKPOINT_RUN_ID" --prefijo "ddd-state-$CHECKPOINT_RUN_ID-" --destino .ddd-source-resume || rrc=$?
           [[ "$rrc" == 0 || "$rrc" == 44 ]] || exit "$rrc"
-          [[ "$rrc" == 0 ]] || gh run download "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume
+          [[ "$rrc" == 0 ]] || python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume  # T-721
           source_dir="$(find .ddd-source-resume -type f -path '*/sources/manifest.json' -printf '%h\n' | sort | head -1)"
           if [[ -n "$source_dir" ]]; then
             cp -a "$source_dir/." .ddd-state/in/sources/
@@ -1806,6 +1826,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       enabled_source_ref: ${{ steps.persist.outputs.enabled_source_ref }}
     env:
@@ -1996,6 +2017,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       evaluation_status: ${{ steps.classify.outputs.evaluation_status }}
       evaluation_source_ref: ${{ steps.persist.outputs.evaluation_source_ref }}
@@ -2483,6 +2505,7 @@ jobs:
     if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true') }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     env:
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}

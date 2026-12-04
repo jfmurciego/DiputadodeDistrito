@@ -1,14 +1,79 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.2
+# VERSIÓN: 1.0.14
+# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
+# MOTIVO 1.0.14: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR (1.0.13): legacy/workflows/p10-fuentes_v1.0.13_20261204.yml
+# CAMBIOS 1.0.13: T-712: «Identificar adaptador de adquisición» (P12) ya no manda la salida de sus resolvers a /dev/null y,
+#   al salir un resolver con código distinto de 3, imprime su causa (y la deja en el resumen del job). La elección con
+#   `datos_oficiales: PENDIENTES` sale con ELECCION_SIN_DATOS_OFICIALES (territorio y election_id) y código 4: parada
+#   explícita, fail-closed (T-594), no un fallo de motor ni de red.
+# MOTIVO 1.0.13: P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13.
+# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261203.yml
+# CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
+#   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
+#   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.
+# MOTIVO 1.0.12: run 46961719612 (15 territorios, 119 artefactos antes de P21).
+# ANTERIOR (1.0.11): legacy/workflows/p10-fuentes_v1.0.11_20261202.yml
+# CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
+#   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
+#   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
+#   PENDING. Sin campaña (checkout = promotion_sha) devuelve HEAD, como antes. En campaña, un HEAD que no sea GITHUB_SHA
+#   ni su único commit de ensayo sale con 58 (fallo cerrado; el paso recibe CAMPANA).
+# MOTIVO 1.0.11: run 46930295861 (nac08): la identidad del código en la ruta de campaña es SOURCE_REF (= github.sha de la P00).
+# ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
+# CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
+#   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
+#   PENDING sale skipped por cascada y el 56 tapaba la causa. Ahora el 56 solo aplica con el registro en success; si
+#   el registro falla, el paso lo dice (::error::) y sale con el veredicto de evaluar_persistencia_preparacion
+#   (REGISTRATION_FAILURE). Resto idéntico a la 1.0.9.
+# ANTERIOR (1.0.9): legacy/workflows/p10-fuentes_v1.0.9_20261201.yml
+# CAMBIOS 1.0.9: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (p11_registrar, p11_generation_pending, p12_registrar)
+#   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
+#   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
+#   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. P10 deja de forzar
+#   `persist_state=false` con campaña (la cadena pide persistir: el registro corre en ensayo); p11_generation_pending hace checkout
+#   de `github.sha` con campaña (el commit promovido solo existe en el ensayo) y re-aplica lo de p11_registrar; los grupos
+#   `ddd-catalog-promotion` pasan a `ddd-campana-<campaña>-<territorio>` con campaña.
+#   Sin campaña, idéntico a la 1.0.8 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
+# ANTERIOR (1.0.8): legacy/workflows/p10-fuentes_v1.0.8_20261129.yml
+# CAMBIOS 1.0.8: T-508 (revisión de #1036): el paso de reanudar lista todas las páginas de artefactos y elige con la herramienta (`elegir-previo`: nombre, rama main, no caducado, digest), verifica el sha256 del zip, extrae solo `img/` y deja que la herramienta descarte las fichas de otra versión, territorio o configuración; si algo falla, empieza de cero y lo dice en el log. Resto idéntico a la 1.0.7.
+# ANTERIOR (1.0.7): legacy/workflows/p10-fuentes_v1.0.7_20261126.yml
+# CAMBIOS 1.0.7: T-508 (run 45894568650, cancelado a los 45 min sin log): `p14_imagenes` pasa a `timeout-minutes: 30`, con `actions: read`; un paso «Recuperar lo ya bajado (reanudar)» restaura el artefacto
+#   `imagenes-distritos-*` más reciente (REST, sin acciones nuevas) y la herramienta salta lo ya bajado; la descarga lleva `python -u` y `--presupuesto-min 20` (parcial: sale con 4, el artefacto se conserva y no sube a R2). Resto idéntico a la 1.0.6.
+# ANTERIOR (1.0.6): legacy/workflows/p10-fuentes_v1.0.6_20261126.yml
+# CAMBIOS 1.0.6: T-462 (diseño T-458 §3.1): dos opciones de `tipo`, «Imágenes de distritos (hoja de contactos)» y «Imágenes de distritos y subir a R2» (solo botón; `territorio` = congreso) y job aislado `p14_imagenes`: desde el runner (Wikidata y Commons
+#   no se alcanzan desde la nube) baja la imagen P18 del municipio que da nombre a cada distrito, comprueba la licencia (CC0 / dominio público, CC BY, CC BY-SA), la pasa a WebP de 800 px y
+#   deja `hoja_contactos.html` + `catalogo.json` en el artefacto para que el propietario apruebe ANTES de publicar (herramientas/imagenes_distritos.py). Con el tipo «Imágenes de distritos y subir a R2», sube en
+#   otro paso (con secretos) a R2 bajo `interno/imagenes-distritos/` (prefijo nuevo; nunca `fuentes/` ni `mapas/`, D-198; nunca pisa un run mayor). Sin registro en main ni app de registro.
+#   Solo desde main; grupo de concurrencia propio `ddd-imagenes-distritos`. Resto idéntico a la 1.0.5.
+# ANTERIOR (1.0.5): legacy/workflows/p10-fuentes_v1.0.5_20261126.yml
+# CAMBIOS 1.0.5: T-449 (run 45170670366, portal de la Junta movido): en `p13_espejo`, si falla «Bajar y medir», el paso «Buscar la fuente en los portales
+#   (solo lectura)» ejecuta `espejo_fuente_oficial.py descubrir` (sin secretos, no sube nada) y deja en el log `ESPEJO_DESCUBRIR` y en el resumen los ficheros
+#   candidatos con su sha256; solo corre si la entrada declara `descubrir`. El job sigue en rojo. Resto idéntico a la 1.0.4.
+# ANTERIOR (1.0.4): legacy/workflows/p10-fuentes_v1.0.4_20261123.yml
+# CAMBIOS 1.0.4: T-448 (D-202): con el tipo «Espejo de fuente oficial», `territorio` es la clave de una entrada de configuracion/espejos_fuentes_oficiales.json
+#   (minúsculas, cifras y guiones, p. ej. ine-censo2011-1mun00; la herramienta comprueba que esté declarada), no un código nacNN/autNN. Resto idéntico a la 1.0.3.
+# ANTERIOR (1.0.3): legacy/workflows/p10-fuentes_v1.0.3_20261123.yml
+# CAMBIOS 1.0.3: T-449 (D-183, D-188), sobre la 1.0.2 de main (#888): opción de `tipo` «Espejo de fuente oficial» (solo botón) y job aislado `p13_espejo`:
+#   con `territorio` = una entrada de configuracion/espejos_fuentes_oficiales.json (hoy aut08), baja desde el runner la fuente oficial (datos.gob.es; la nube
+#   no llega), mide sha256/bytes y la sube en solo lectura a R2 en fuentes/<organismo>/<año>/ con manifiesto.json (herramientas/espejo_fuente_oficial.py;
+#   nunca sobrescribe). Sin registro en main y sin la app de registro (sin entorno). El log lleva `ESPEJO_MANIFIESTO` y el volcado CSV de cada hoja.
+#   Solo desde main; bajada y medida en un paso sin secretos, subida condicional (If-None-Match) en otro; grupo de concurrencia propio
+#   `ddd-espejo-fuente-<territorio>`. Los jobs p11_* y p12_*, idénticos a la 1.0.2.
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p10-fuentes_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   Con campaña, P10 fuerza `persist_state=false` (P11 y P12): sin registro, `p11_resultado`/`p12_resultado` terminan en verde (PERSISTENCE_NOT_REQUIRED).
-# ANTERIOR (1.0.0): legacy/workflows/p10-fuentes_v1.0.0_20261117b.yml
-# FECHA: 2026-11-17
+# FECHA: 2026-11-26
 # ESTADO: candidato
 # CAMBIOS: T-375 (D-136 y D-151, migración paso 6): fichero nuevo; sustituye a preparacion-fuentes.yml 1.4.14 («P10 Fuentes — P11 Territoriales») y preparacion-resultados-electorales.yml 1.0.17 («P10 Fuentes — P12 Electorales»),
 #   borrados (copias en legacy/workflows/). Los cinco jobs de P11 y los cuatro de P12 pasan con los MISMOS pasos, comandos, permisos, salidas y registro, con ids `p11_*` y `p12_*`; solo corre el del `tipo` elegido.
@@ -70,6 +135,9 @@ on:
         options:
           - P11 territoriales
           - P12 electorales
+          - Espejo de fuente oficial
+          - Imágenes de distritos (hoja de contactos)
+          - Imágenes de distritos y subir a R2
       territorio:
         description: Un código de territorio (p. ej. aut13 o nac28)
         required: true
@@ -89,7 +157,7 @@ on:
         type: boolean
 
 concurrency:
-  group: ${{ contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
+  group: ${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || startsWith(inputs.tipo, 'Imágenes de distritos') && 'ddd-imagenes-distritos' || contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
   cancel-in-progress: false
   queue: max
 permissions:
@@ -115,7 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TIPO" in
-            territoriales|"P11 territoriales"|electorales|"P12 electorales") ;;
+            territoriales|"P11 territoriales"|electorales|"P12 electorales"|"Espejo de fuente oficial"|"Imágenes de distritos (hoja de contactos)"|"Imágenes de distritos y subir a R2") ;;
             *) echo "::error::Tipo de fuentes no reconocido: $TIPO"; exit 2 ;;
           esac
           case "${ELECCION:-vigente}" in
@@ -125,7 +193,14 @@ jobs:
           if [[ "$TIPO" == *territoriales && "${ELECCION:-vigente}" != vigente ]]; then
             echo "::error::La elección solo se elige en P12 electorales."; exit 2
           fi
-          if [[ -z "$TERRITORIO_LLAMADA" ]]; then
+          if [[ "$TIPO" == "Espejo de fuente oficial" ]]; then
+            # Espejo (T-448): una clave de configuracion/espejos_fuentes_oficiales.json; la herramienta comprueba que esté declarada.
+            [[ "$TERRITORIO" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || {
+              echo "::error::Espejo inválido: «$TERRITORIO» (una clave de configuracion/espejos_fuentes_oficiales.json, p. ej. ine-censo2011-1mun00)."; exit 2
+            }
+          elif [[ "$TIPO" == "Imágenes de distritos"* ]]; then
+            [[ "$TERRITORIO" == "congreso" ]] || { echo "::error::Imágenes de distritos: «territorio» debe ser «congreso» (hoy solo el Congreso)."; exit 2; }
+          elif [[ -z "$TERRITORIO_LLAMADA" ]]; then
             # Botón: un solo código.
             [[ "$TERRITORIO" =~ ^(nac|aut)[0-9]{2}(-350)?(_h[0-9]{4}_[0-9]{2})?$ ]] || {
               echo "::error::Código de territorio inválido: «$TERRITORIO» (un solo código, p. ej. aut13, nac28 o nac22_h2019_11)."; exit 2
@@ -164,7 +239,7 @@ jobs:
           SECTION_YEAR_INPUT: ${{ inputs.section_year || '' }}
           REUSE_INPUT: ${{ toJSON(inputs.reutilizar_si_ya_preparada) }}
           REGENERAR_INPUT: ${{ inputs.regenerar }}
-          PERSIST_INPUT: ${{ inputs.campana && 'false' || toJSON(inputs.persist_state) }}
+          PERSIST_INPUT: ${{ toJSON(inputs.persist_state) }}
           RECOVERY_RUN_ID: ${{ inputs.recover_run_id || '' }}
           RECOVERY_SHA256: ${{ inputs.recover_artifact_sha256 || '' }}
         run: |
@@ -296,7 +371,7 @@ jobs:
           EXPLICIT_RECOVERY: ${{ needs.p11_resolver.outputs.explicit_recovery }}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?per_page=100")"
+          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?name=$REGISTERED_ARTIFACT_NAME&per_page=100")"  # T-694: por nombre
           named="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '[.artifacts[]|select(.name==$n)]' <<<"$arts")"
           [[ "$(jq 'length' <<<"$named")" -le 1 ]] || { echo "::error::Artefacto territorial registrado ambiguo: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit 44; }
           match="$(jq -c '[.[]|select(.expired|not)] | if length==1 then .[0] else empty end' <<<"$named")"
@@ -312,7 +387,7 @@ jobs:
           actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"
           [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto territorial no coincide con el registro."; exit 45; }
           rm -rf .ddd-source-package
-          gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$REGISTERED_RUN_ID" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
           rc=0
           python -m herramientas.seleccionar_paquete_fuentes --package .ddd-source-package --territory-id "$TERRITORY_ID" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" || rc=$?
           if [[ "$rc" == 3 ]]; then
@@ -422,11 +497,12 @@ jobs:
       artifact_sha256: ${{ steps.register.outputs.artifact_sha256 }}
       package_sha256: ${{ steps.register.outputs.package_sha256 }}
       promotion_sha: ${{ steps.register.outputs.promotion_sha }}
-    if: ${{ (needs.p11_territoriales.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true') && !inputs.campana }}
+    if: ${{ needs.p11_territoriales.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     concurrency:
-      group: ddd-catalog-promotion
+      group: ${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.p11_resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}
       cancel-in-progress: false
       queue: max
     env:
@@ -445,6 +521,7 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -465,14 +542,41 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p11_resolver.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 10)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - name: Instalar entorno geoespacial de registro
         run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
+      - name: Recuperar paquete de fuentes de este run (T-721)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ github.run_id }}
+          ART_DIR: .ddd-source-package
+          ART_NAME: ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"
       - id: register
         name: Registrar preparación territorial
         shell: bash
@@ -492,11 +596,27 @@ jobs:
           [[ "$promotion_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Commit de promoción inválido."; exit 51; }
           [[ "$(git rev-parse HEAD)" == "$promotion_sha" ]] || { echo "::error::El checkout final no coincide con la promoción durable."; exit 52; }
           echo "promotion_sha=$promotion_sha" >> "$GITHUB_OUTPUT"
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p11_resolver.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 10 --nombre p11_registrar --intento "$GITHUB_RUN_ATTEMPT"
 
   p11_generation_pending:
     name: Registrar evaluación de generación pendiente
     needs: [p11_resolver, p11_registrar]
-    if: ${{ (always() && needs.p11_resolver.result == 'success' && needs.p11_registrar.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true') && !inputs.campana }}
+    if: ${{ always() && needs.p11_resolver.result == 'success' && needs.p11_registrar.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
     outputs:
@@ -509,9 +629,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.p11_registrar.outputs.promotion_sha }}
+          ref: ${{ inputs.campana && github.sha || needs.p11_registrar.outputs.promotion_sha }}
           token: ${{ github.token }}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -532,10 +653,30 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p11_resolver.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 11)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: candidate
         name: Materializar estado PENDING ligado a la fuente acreditada
         shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
         run: |
           set -euo pipefail
           contract_path="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path')"
@@ -543,11 +684,18 @@ jobs:
             echo "::error::La fuente acreditada no tiene contrato territorial efectivo."
             exit 56
           }
-          python - "$TERRITORY_ID" "$EDITION" "$RUN_ID" "$contract_path" <<'PY'
+          # T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.
+          code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"
+          # En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).
+          [[ -z "${CAMPANA:-}" || "$code_commit" == "$GITHUB_SHA" ]] || {
+            echo "::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo."
+            exit 58
+          }
+          python - "$TERRITORY_ID" "$EDITION" "$RUN_ID" "$contract_path" "$code_commit" <<'PY'
           import json,sys
           from pathlib import Path
           from herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation
-          territory_id,edition,run_id,contract_path=sys.argv[1:]
+          territory_id,edition,run_id,contract_path,code_commit=sys.argv[1:]
           payload=build_generation_evaluation(
               root_dir=Path("."),
               territory_id=territory_id,
@@ -556,6 +704,7 @@ jobs:
               status="PENDING",
               stage="SOURCE_PREPARED",
               reason="Fuente territorial acreditada; habilitación de generación todavía no evaluada.",
+              source_commit=code_commit,
           )
           Path(".ddd-generation-pending.json").write_text(
               json.dumps(payload,ensure_ascii=False,indent=2)+"\n",
@@ -563,7 +712,7 @@ jobs:
           )
           PY
           echo "contract_path=$contract_path" >> "$GITHUB_OUTPUT"
-          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "source_commit=$code_commit" >> "$GITHUB_OUTPUT"
 
       - id: persist
         name: Persistir diagnóstico con el escritor concurrente común
@@ -585,6 +734,22 @@ jobs:
             exit 57
           }
           echo "prepared_source_ref=$source_ref" >> "$GITHUB_OUTPUT"
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p11_resolver.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 11 --nombre p11_generation_pending --intento "$GITHUB_RUN_ATTEMPT"
 
   p11_resultado:
     name: Verificar resultado durable de preparación
@@ -602,7 +767,9 @@ jobs:
           PERSIST_STATE: ${{ needs.p11_resolver.outputs.persist_state }}
           GENERATION_PENDING_RESULT: ${{ needs.p11_generation_pending.result }}
         run: |
-          if [[ "$PERSIST_STATE" == true && "$PREPARATION_RESULT" == success && "$GENERATION_PENDING_RESULT" != success ]]; then
+          if [[ "$PERSIST_STATE" == true && "$PREPARATION_RESULT" == success && "$REGISTRATION_RESULT" != success ]]; then
+            echo "::error::La fuente fue preparada, pero falló su registro (p11_registrar: $REGISTRATION_RESULT); el estado PENDING no se evalúa sin registro."
+          elif [[ "$PERSIST_STATE" == true && "$PREPARATION_RESULT" == success && "$GENERATION_PENDING_RESULT" != success ]]; then
             echo "::error::La fuente fue preparada, pero no quedó persistido su estado PENDING de generación: $GENERATION_PENDING_RESULT"
             exit 56
           fi
@@ -634,7 +801,7 @@ jobs:
         with: {ref: '${{ inputs.source_ref || github.sha }}', token: '${{ github.token }}'}
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - id: resolve
-        env: {TERRITORY: '${{ (inputs.territory_id || inputs.territorio) }}', EDITION: "${{ inputs.data_edition || '2025' }}", PERSIST_INPUT: "${{ inputs.campana && 'false' || toJSON(inputs.persist_state) }}", ELECCION: '${{ inputs.eleccion }}'}
+        env: {TERRITORY: '${{ (inputs.territory_id || inputs.territorio) }}', EDITION: "${{ inputs.data_edition || '2025' }}", PERSIST_INPUT: "${{ toJSON(inputs.persist_state) }}", ELECCION: '${{ inputs.eleccion }}'}
         run: |
           set -euo pipefail
           persist_json="$(python herramientas/evaluar_persistencia_preparacion.py resolve --requested "$PERSIST_INPUT")"
@@ -665,6 +832,7 @@ jobs:
     name: Preparar resultados electorales
     needs: p12_resolver
     runs-on: ubuntu-24.04
+    timeout-minutes: 120  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs: {artifact_digest: '${{ steps.upload.outputs.artifact-digest }}', artifact_name: '${{ steps.meta.outputs.artifact_name }}', adapter: '${{ steps.mode.outputs.adapter }}', source_status: '${{ steps.policy.outputs.source_status }}', production_eligible: '${{ steps.policy.outputs.production_eligible }}', electoral_outcome: '${{ steps.outcome.outputs.electoral_outcome }}', electoral_skip_reason: '${{ steps.outcome.outputs.electoral_skip_reason }}'}
     env: {GH_TOKEN: '${{ github.token }}', TERRITORY_ID: '${{ needs.p12_resolver.outputs.territory_id }}', EDITION: '${{ needs.p12_resolver.outputs.edition }}', PARAMS: '${{ needs.p12_resolver.outputs.contract_path }}', DECLARATION: '${{ needs.p12_resolver.outputs.electoral_declaration }}', ELECTION_ID: '${{ needs.p12_resolver.outputs.election_id }}', ELECTION_DATE: '${{ needs.p12_resolver.outputs.election_date }}', ENSAYO: '${{ needs.p12_resolver.outputs.ensayo }}'}
     steps:
@@ -677,11 +845,11 @@ jobs:
         env: {REGISTERED_RUN_ID: '${{ needs.p12_resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.p12_resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.p12_resolver.outputs.registered_artifact_sha256 }}'}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
+          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?name=$REGISTERED_ARTIFACT_NAME&per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
           [[ -n "$match" ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"; [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto electoral no coincide con el registro."; exit 45; }
-          mkdir -p .ddd-electoral-previous; gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-electoral-previous; test -s .ddd-electoral-previous/manifest.json
+          mkdir -p .ddd-electoral-previous; python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$REGISTERED_RUN_ID" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-electoral-previous; test -s .ddd-electoral-previous/manifest.json
           # T-349: igualdad EXACTA con el id canónico (sin alias): un paquete registrado con otro id no se reutiliza, se prepara de nuevo.
           declared="$(jq -r '.territory_id // empty' .ddd-electoral-previous/manifest.json)"
           if [[ "$declared" != "$TERRITORY_ID" || "$REGISTERED_ARTIFACT_NAME" != "ddd-electoral-package-$TERRITORY_ID-$EDITION-$REGISTERED_RUN_ID" ]]; then
@@ -703,13 +871,13 @@ jobs:
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
             --election-date "$ELECTION_DATE" \
-            --output .ddd-special-acquisition.json >/dev/null
+            --output .ddd-special-acquisition.json
           special_rc=$?
           set -e
           if [[ "$special_rc" == 0 ]]; then
             adapter=official_snapshot
           elif [[ "$special_rc" != 3 ]]; then
-            exit "$special_rc"
+            echo "::error::P12 sin adaptador: resolver de adquisición especial rc=$special_rc ($TERRITORY_ID, $ELECTION_ID)"; exit "$special_rc"
           elif python - "$ELECTION_ID" <<'PY'
           import sys
           from herramientas.adaptador_eleccionesdb import ELECTIONS
@@ -724,12 +892,14 @@ jobs:
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
               --election-date "$ELECTION_DATE" \
-              --output .ddd-infoelectoral-contract.json >/dev/null
+              --output .ddd-infoelectoral-contract.json
             infoelectoral_rc=$?
             set -e
             if [[ "$infoelectoral_rc" == 0 ]]; then
               adapter=infoelectoral_mesas
             elif [[ "$infoelectoral_rc" != 3 ]]; then
+              echo "::error::P12 sin adaptador: resolver Infoelectoral rc=$infoelectoral_rc ($TERRITORY_ID, $ELECTION_ID)"
+              { echo "### Preparación electoral: PARADA (rc=$infoelectoral_rc)"; echo "- Territorio: $TERRITORY_ID · elección: $ELECTION_ID"; echo "- Causa: ver ELECCION_SIN_DATOS_OFICIALES en el log (datos oficiales pendientes: no se inventa ni se publica nada)"; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
               exit "$infoelectoral_rc"
             fi
           fi
@@ -740,13 +910,13 @@ jobs:
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
               --election-date "$ELECTION_DATE" \
-              --output .ddd-minsait-contract.json >/dev/null
+              --output .ddd-minsait-contract.json
             rc=$?
             set -e
             if [[ "$rc" == 0 ]]; then
               adapter=minsait_provisional
             elif [[ "$rc" != 3 ]]; then
-              exit "$rc"
+              echo "::error::P12 sin adaptador: resolver Minsait rc=$rc ($TERRITORY_ID, $ELECTION_ID)"; exit "$rc"
             fi
           fi
           if [[ "$ENSAYO" == true && "$adapter" != "minsait_provisional" ]]; then
@@ -794,7 +964,8 @@ jobs:
           meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
           art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
           [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente"; exit 51; }
-          aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
+          aid="$(jq -r .id <<<"$art")"
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --zip-id "$aid" --out snapshot.zip  # T-721
           mkdir snapshot; unzip -q snapshot.zip -d snapshot
           test -s snapshot/ddd-eleccionesdb-snapshot.sqlite; test -s snapshot/ddd-eleccionesdb-snapshot.json
           declared="$(jq -r .snapshot_sha256 snapshot/ddd-eleccionesdb-snapshot.json)"; actual="$(sha256sum snapshot/ddd-eleccionesdb-snapshot.sqlite|awk '{print $1}')"
@@ -1132,11 +1303,11 @@ jobs:
   p12_registrar:
     name: Registrar resultados electorales preparados
     needs: [p12_resolver, p12_electorales]
-    if: ${{ (needs.p12_electorales.result == 'success' && needs.p12_electorales.outputs.electoral_outcome == 'READY' && needs.p12_resolver.outputs.persist_state == 'true' && needs.p12_electorales.outputs.production_eligible == 'true') && !inputs.campana }}
+    if: ${{ needs.p12_electorales.result == 'success' && needs.p12_electorales.outputs.electoral_outcome == 'READY' && needs.p12_resolver.outputs.persist_state == 'true' && needs.p12_electorales.outputs.production_eligible == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
     concurrency:
-      group: ddd-catalog-promotion
+      group: ${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.p12_resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}
       cancel-in-progress: false
       queue: max
     env: {TERRITORY_ID: '${{ needs.p12_resolver.outputs.territory_id }}', EDITION: '${{ needs.p12_resolver.outputs.edition }}', DECLARATION: '${{ needs.p12_resolver.outputs.electoral_declaration }}', ELECTION_ID: '${{ needs.p12_resolver.outputs.election_id }}', ADAPTER: '${{ needs.p12_electorales.outputs.adapter }}', ARTIFACT_DIGEST: '${{ needs.p12_electorales.outputs.artifact_digest }}', TARGET_BRANCH: '${{ github.ref_name }}'}
@@ -1144,6 +1315,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: {ref: '${{ github.ref_name }}'}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -1164,6 +1336,24 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p12_resolver.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 12)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Registrar preparación electoral
         run: |
@@ -1181,6 +1371,22 @@ jobs:
           }
           durable="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY_ID" --edition "$EDITION")"
           [[ "$(jq -r .run_id <<<"$durable")" == "$GITHUB_RUN_ID" && "$(jq -r .artifact_name <<<"$durable")" == "$artifact_name" && "$(jq -r .artifact_sha256 <<<"$durable")" == "${ARTIFACT_DIGEST#sha256:}" ]] || exit 50
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.p12_resolver.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 12 --nombre p12_registrar --intento "$GITHUB_RUN_ATTEMPT"
 
   p12_resultado:
     name: Verificar resultado durable de preparación
@@ -1205,3 +1411,132 @@ jobs:
             exit 0
           fi
           python herramientas/evaluar_persistencia_preparacion.py terminal             --preparation-result "$PREPARATION_RESULT"             --registration-result "$REGISTRATION_RESULT"             --persist-state "$PERSIST_STATE"
+
+  p13_espejo:
+    name: Espejo de fuente oficial en R2
+    needs: entrada
+    # Solo desde main: un disparo desde otra rama ejecutaría su propio script con R2 de escritura (revisor #986).
+    if: ${{ inputs.tipo == 'Espejo de fuente oficial' && github.ref == 'refs/heads/main' && !inputs.campana }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {ref: '${{ github.sha }}', persist-credentials: false}
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Bajar y medir (sin secretos)
+        id: bajar
+        env:
+          TERRITORIO: ${{ inputs.territorio }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          salida="$RUNNER_TEMP/espejo"
+          python herramientas/espejo_fuente_oficial.py espejar --territorio "$TERRITORIO" --salida "$salida"
+          for f in "$salida"/volcado/*.csv; do
+            [[ -f "$f" ]] || continue
+            echo "::group::ESPEJO_VOLCADO $(basename "$f")"; cat "$f"; echo "::endgroup::"
+          done
+      - name: Subir a R2 sin sobrescribir
+        env:
+          TERRITORIO: ${{ inputs.territorio }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          salida="$RUNNER_TEMP/espejo"
+          python herramientas/espejo_fuente_oficial.py subir --territorio "$TERRITORIO" --salida "$salida"
+          jq -r '.piezas[] | "| \(.clave) | \(.sha256) | \(.bytes) | \(.r2) |"' "$salida/subida.json" \
+            | { echo "### Espejo $TERRITORIO"; echo "| clave | sha256 | bytes | R2 |"; echo "|---|---|---|---|"; cat; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Buscar la fuente en los portales (solo lectura)
+        if: ${{ failure() && steps.bajar.outcome == 'failure' }}
+        env:
+          TERRITORIO: ${{ inputs.territorio }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e --arg t "$TERRITORIO" '.espejos[$t].descubrir' configuracion/espejos_fuentes_oficiales.json >/dev/null || { echo "Sin «descubrir» declarado."; exit 0; }
+          salida="$RUNNER_TEMP/espejo/descubrir"
+          python herramientas/espejo_fuente_oficial.py descubrir --territorio "$TERRITORIO" --salida "$salida"
+          jq -r '.candidatas[] | "| \(.final) | \(.estado) | \(.es_html) | \(.bytes) | \(.sha256) |"' "$salida/descubrimiento.json" \
+            | { echo "### Candidatas $TERRITORIO (solo lectura)"; echo "| URL final | estado | HTML | bytes | sha256 |"; echo "|---|---|---|---|---|"; cat; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Conservar el espejo
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: espejo-fuente-${{ inputs.territorio }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/espejo
+          if-no-files-found: ignore
+          retention-days: 30
+
+  p14_imagenes:
+    name: Imágenes de distritos (hoja de contactos y R2)
+    needs: entrada
+    # Solo desde main: un disparo desde otra rama ejecutaría su propio script con R2 de escritura.
+    if: ${{ startsWith(inputs.tipo, 'Imágenes de distritos') && github.ref == 'refs/heads/main' && !inputs.campana }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read  # T-508: leer el artefacto del run anterior para reanudar
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {ref: '${{ github.sha }}', persist-credentials: false}
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Recuperar lo ya bajado (reanudar)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          salida="$RUNNER_TEMP/imagenes"
+          mkdir -p "$salida/img"
+          # Todas las páginas del listado; el artefacto se elige por nombre, rama main, no caducado y con digest.
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]' > "$RUNNER_TEMP/artefactos.jsonl"
+          elegido=$(python herramientas/imagenes_distritos.py elegir-previo < "$RUNNER_TEMP/artefactos.jsonl")
+          if [ -z "$elegido" ]; then
+            echo "IMAGENES_REANUDAR sin artefacto previo válido: se empieza de cero"
+          else
+            id=${elegido%% *}; digest=${elegido##* }
+            # T-721: por el envoltorio único; si la cuota y R2 no lo dan, se empieza de cero (como con un digest distinto)
+            real=ausente
+            if python3 -m herramientas.descargar_artefacto --repo "${{ github.repository }}" --zip-id "$id" --out "$RUNNER_TEMP/previo.zip"; then
+              real="sha256:$(sha256sum "$RUNNER_TEMP/previo.zip" | cut -d' ' -f1)"
+            fi
+            if [ "$real" != "$digest" ]; then
+              echo "IMAGENES_REANUDAR digest del artefacto $id no coincide ($real != $digest): se empieza de cero"
+            else
+              # Solo img/: el catálogo y la hoja se regeneran; la herramienta descarta las fichas de otra versión, territorio o configuración.
+              unzip -q -o "$RUNNER_TEMP/previo.zip" 'img/*' -d "$salida" || true
+              echo "IMAGENES_REANUDAR artefacto $id (digest verificado): $(ls "$salida/img" | grep -c '\.json$' || true) fichas previas"
+            fi
+          fi
+      - name: Bajar y preparar (sin secretos)
+        run: |
+          set -euo pipefail
+          salida="$RUNNER_TEMP/imagenes"
+          python -u herramientas/imagenes_distritos.py descargar --salida "$salida" --presupuesto-min 20
+          jq -r '.totales | "- Municipios: \(.municipios) · con imagen: \(.con_imagen) · sin imagen: \(.sin_imagen) · \(.bytes) bytes"' "$salida/catalogo.json" \
+            | { echo "### Imágenes de distritos (hoja de contactos en el artefacto)"; cat; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir a R2 (solo si se pide)
+        if: ${{ inputs.tipo == 'Imágenes de distritos y subir a R2' }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python herramientas/imagenes_distritos.py subir --salida "$RUNNER_TEMP/imagenes"
+      - name: Conservar la hoja de contactos
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imagenes-distritos-${{ github.run_id }}
+          path: ${{ runner.temp }}/imagenes
+          if-no-files-found: ignore
+          retention-days: 30

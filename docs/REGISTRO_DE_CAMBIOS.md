@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.892
+Versión: 1.0.905
 Fecha: 2026-12-04
-Alcance: T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido
+Alcance: T-721 — Toda descarga de artefactos de la cadena pasa por un envoltorio con cuota acotada y respaldo en R2
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t729-thumb-wikimedia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:98328ec6e383ed0559b6d157abfd5a139e149c0f
+Cambios/motivo: entrada docs/registro/2026-12-04_t721-descargas-cuota-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f6f10dab7a33b34897a4c1752b528102447fcf48
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,19 @@ Anterior: git:98328ec6e383ed0559b6d157abfd5a139e149c0f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.905 · [2026-12-04 — T-721 — Toda descarga de artefactos de la cadena pasa por un envoltorio con cuota acotada y respaldo en R2](registro/2026-12-04_t721-descargas-cuota-r2.md)
+- 1.0.904 · [2026-12-04 — T-733 — P40 de campaña: el mapa se restaura del mínimo M06 de R2 cuando el artefacto caduca en Actions](registro/2026-12-04_t733-p40-minimo-m06-r2.md)
+- 1.0.903 · [2026-12-03 — T-710 — M05 equilibra entre sí los distritos exentos de suelo](registro/2026-12-03_t710-m05-exentos.md)
+- 1.0.902 · [2026-12-04 — T-687 — menores de la revisión de #1291](registro/2026-12-04_t687-menores.md)
+- 1.0.901 · [2026-12-03 — T-697 — P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-03_t697-p80-imagen.md)
+- 1.0.900 · [2026-12-04 — T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo](registro/2026-12-04_claude-t734-imagenes-reanudar.md)
+- 1.0.899 · [2026-12-03 — T-687 — M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado](registro/2026-12-03_t687-escalera-certificado.md)
+- 1.0.898 · [2026-12-03 — T-689b — Ninguna página del INE entra sin huella](registro/2026-12-03_t-689b.md)
+- 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
+- 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
+- 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
+- 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
+- 1.0.893 · [2026-12-03 — T-677 — P00 Campaña: la prueba de humo sin claves de R2 (T-552)](registro/2026-12-03_t677-p00-humo-sin-claves.md)
 - 1.0.892 · [2026-12-04 — T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido](registro/2026-12-04_t729-thumb-wikimedia.md)
 - 1.0.891 · [2026-12-04 — T-727 — `test_t726` deja de fijar el paquete vivo de nac35](registro/2026-12-04_t727-test-t726-sin-literal-vivo.md)
 - 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
