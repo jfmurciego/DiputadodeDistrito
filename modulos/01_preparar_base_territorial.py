@@ -3,15 +3,28 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 01 — Preparar base territorial
-VERSIÓN: 7.2.0
-NOMBRE DE VERSIÓN: Fronteras territoriales fail-closed
-FECHA: 2026-10-01
+VERSIÓN: 7.3.1
+NOMBRE DE VERSIÓN: Muestra de población sin cortar caracteres
+FECHA: 2026-12-03
 QUÉ HACE: integra cartografía y población oficial bloqueando ausencias, duplicados normalizados, valores inválidos y geometría/CRS no acreditados.
 POR QUÉ ES SEPARADO: es la base estable, costosa y cacheable de todos los módulos posteriores.
 ESTADO: candidato multi-territorio — frontera territorial estricta.
-CAMBIOS: hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
-MOTIVO: impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
-ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.0.4.py
+CAMBIOS: 7.3.1 (T-714) — la muestra de 4096 bytes con la que se detecta el separador de la población se decodifica
+  con `ddd_core.lectura_texto.leer_muestra` (incremental y estricta): un carácter multibyte partido por el byte 4096
+  ya no da UnicodeDecodeError; un fichero en otra codificación sigue parando. Mismo texto de muestra en todo fichero
+  que 7.3.0 aceptaba: la salida no cambia.
+  7.3.0 (T-666c) — una sección de la población sin geometría ya no para con POPULATION_WITHOUT_GEOMETRY sin
+  más: pasa por `deslinde.entradas.reconciliar_codigos` (ENTRADA_CODIGO_CAMBIADO). Solo se renombra con una fila 1:1
+  de la tabla oficial de equivalencias que declare el contrato (`tabla_equivalencias_secciones` de M01: json con
+  fuentes y sha256, columna de origen y de destino); sin tabla, sin fila 1:1, con destino sin geometría o con dos
+  poblaciones en un destino, para con el código. El informe lista los renombrados. Sin secciones huérfanas (todos los
+  contratos de hoy) la salida no cambia.
+  7.2.0 — hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
+MOTIVO: 7.3.1 — Toledo (nac45) paraba en M01 (run 47096278205): «sección» partida en los bytes 4092-4096 del recorte.
+  7.3.0 — D-266 punto 1 y D-275: cada defecto de entrada con un código y una sola regla declarada que lo repara
+  o que para (T-666b dejó la función en Deslinde 1.5 sin conectar para invalidar la preparación una sola vez).
+  7.2.0 — impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
+ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.3.0.py
 """
 from __future__ import annotations
 
@@ -33,7 +46,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+_DESLINDE = PROJECT_ROOT / "paquetes" / "deslinde" / "src"
+if str(_DESLINDE) not in sys.path:
+    sys.path.insert(0, str(_DESLINDE))
+
+from deslinde import entradas as E  # noqa: E402  (ENTRADA_CODIGO_CAMBIADO, T-666c)
 from ddd_core.comarcas import attach_comarcas as attach_comarcas_by_municipality
+from ddd_core.lectura_texto import leer_muestra
 from ddd_core.config import load_params_yaml, module_cfg, require
 from ddd_core.territorial_validation import (
     TerritorialDataError,
@@ -258,7 +277,7 @@ def load_cip(
                     if not member:
                         raise ValueError("ZIP de población sin CSV/TSV/TXT")
                 with z.open(member) as fh:
-                    sample = fh.read(4096).decode(encoding, errors="strict")
+                    sample = leer_muestra(fh, encoding)
                 sep2 = _sniff_sep(sample) if sep == "auto" else sep
                 with z.open(member) as fh:
                     consume(reader_from_binary(fh, effective_sep=sep2))
@@ -267,7 +286,8 @@ def load_cip(
                 raise ValueError(
                     f"Container poblacional no soportado por M01: {container}"
                 )
-            sample = p.open("rb").read(4096).decode(encoding, errors="strict")
+            with p.open("rb") as fh:
+                sample = leer_muestra(fh, encoding)
             sep2 = _sniff_sep(sample) if sep == "auto" else sep
             consume(reader_from_binary(p, effective_sep=sep2))
 
@@ -282,6 +302,29 @@ def load_cip(
         )
     out["POP"] = out["POP"].astype("int64")
     return out
+
+def reconciliar_codigos_m01(population_keys, geometry_keys, tabla_cfg, raiz: Path = PROJECT_ROOT) -> dict:
+    """ENTRADA_CODIGO_CAMBIADO (Deslinde, T-666c). Devuelve {código de la población: código del seccionado} con las
+    filas 1:1 de la tabla oficial declarada; vacío si no hay secciones de la población sin geometría. Para (SystemExit
+    con el código) si alguna no se puede renombrar. `tabla_cfg`: {json, columna_origen, columna_destino} o None."""
+    tabla = None
+    if tabla_cfg:
+        for clave in ("json", "columna_origen", "columna_destino"):
+            if not tabla_cfg.get(clave):
+                raise SystemExit(f"[Módulo 1] {E.CODIGO_CAMBIADO}: tabla_equivalencias_secciones sin {clave}")
+        try:
+            tabla = E.cargar_tabla_equivalencias(
+                tabla_cfg["json"], raiz,
+                columna_origen=str(tabla_cfg["columna_origen"]),
+                columna_destino=str(tabla_cfg["columna_destino"]),
+            )
+        except E.ErrorEntrada as exc:
+            raise SystemExit(f"[Módulo 1] {exc}") from exc
+    try:
+        return E.reconciliar_codigos(population_keys, geometry_keys, tabla)
+    except E.ErrorEntrada as exc:
+        raise SystemExit(f"[Módulo 1] {exc}") from exc
+
 
 def write_geojson(gdf, out_path):
     outp = Path(out_path)
@@ -400,12 +443,9 @@ def main():
     cip = cip.rename(columns={"CUSEC_KEY": internal_section_field})
     geometry_keys = set(gdf[internal_section_field])
     population_keys = set(cip[internal_section_field])
-    population_without_geometry = sorted(population_keys - geometry_keys)
-    if population_without_geometry:
-        raise SystemExit(
-            "[Módulo 1] POPULATION_WITHOUT_GEOMETRY: "
-            + str(population_without_geometry[:10])
-        )
+    renombrados = reconciliar_codigos_m01(population_keys, geometry_keys, s1.get("tabla_equivalencias_secciones"))
+    if renombrados:
+        cip[internal_section_field] = cip[internal_section_field].map(lambda k: renombrados.get(k, k))
 
     pop_field = runtime_population_field
     gdf = gdf.merge(
@@ -459,7 +499,7 @@ def main():
             json.dumps(
                 {
                     "module": "01",
-                    "version": "7.2.0",
+                    "version": "7.3.1",
                     "rows_out": len(gdf),
                     "missing_population_rows": missing,
                     "require_non_null_population": require_non_null_population,
@@ -470,6 +510,7 @@ def main():
                     "section_id_field": runtime_section_field,
                     "population_field": pop_field,
                     "comarcas": comarcas_report,
+                    **({"codigos_reconciliados": renombrados} if renombrados else {}),
                 },
                 ensure_ascii=False,
                 indent=2,

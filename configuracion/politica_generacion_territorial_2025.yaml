@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: política nacional de generación territorial
-# VERSIÓN: 1.7.5
-# FECHA: 2026-11-12
+# VERSIÓN: 1.7.6
+# FECHA: 2026-12-03
 # CAMBIOS 1.7.4: Baleares techo 1,28 (decisión del propietario 02-11-2026; distrito 5 de Mallorca = 154.049 hab., hace falta ≥1,2736).
 # CAMBIOS: 1.6.0: piloto Congreso Huesca (K=2, límites ±15 %, municipios indivisibles hasta el techo).
 #   1.5.2: umbral de atomicidad municipal 1,5 en la Comunidad Valenciana (antes solo en su contrato, #336).
@@ -15,7 +15,9 @@
 # CAMBIOS 1.7.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.7.3: techo 116 % en Congreso Cádiz y 127 % en Congreso Baleares (decisión del propietario, 01-11-2026).
 # CAMBIOS 1.7.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/configuracion/politica_generacion_territorial_2025_v1.7.4_20261112.yaml
+# CAMBIOS 1.7.6 (T-666c, D-268, D-275): Las Palmas reparte 7/1/2 (antes 8/1/1) con 35-G01 exenta de suelo (peldaño ①)
+#   y vuelve al techo general del Congreso (1,15; antes 1,40, P08).
+# ANTERIOR: legacy/configuracion/politica_generacion_territorial_2025_v1.7.5_20261203.yaml
 # ESTADO: candidato
 # FUNCIÓN: materializar de forma uniforme contratos ejecutables y distinguir tamaño institucional de K de la política DDD de reparto.
 schema: ddd-generation-policy/1.0
@@ -865,16 +867,21 @@ territories:
     k: 10
     k_source: formula
     partition_mode: physical_components_hamilton
-    component_districts: {35-C01: 8, 35-C02: 1, 35-G01: 1}
+    component_districts: {35-C01: 7, 35-C02: 1, 35-G01: 2}
+    structural_floor_exemptions:
+      35-G01:
+        decided_at: "2026-12-02"
+        evidence: "docs/PLAN.md D-268 y D-275; docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md (certificado ① de Deslinde 1.6)"
+        rationale: "Escalera de D-268 (propietario), aplicada por D-275: Lanzarote y La Graciosa, entre suelo y techo y divisible, se resuelve en el peldaño ① con 2 distritos exentos de suelo (0,712 de la media); D-268 deroga D-83 (8/1/1)."
     rationale: "Congreso: K=10 es la cuota de Las Palmas (CPRO 35) en N06-OWNER-20261012-K, con K_i igual al mayor entre 1 y la parte entera de (P_i + 60.000) entre 120.000, y K2025 = 407."
     population_limits:
       population_floor_ratio: 0.85
-      population_cap_ratio: 1.40
-      target_tolerance_ratio: 0.40
+      population_cap_ratio: 1.15
+      target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
-      decided_at: "2026-10-31"
-      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
-      rationale: "Decisión del propietario 31-10-2026: Lanzarote y La Graciosa forman un solo distrito (1,38 de la media), así que el techo provincial sube a 1,40; suelo 85 % y municipios indivisibles bajo el techo como en el resto."
+      decided_at: "2026-12-03"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits; docs/PLAN.md D-268 y D-275 (T-666c)"
+      rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide. T-666c: retirado el techo de 1,40 (P08), que solo existía por Lanzarote y La Graciosa en un distrito; D-268, nunca umbrales por territorio (Planificador)."
 
   congreso350_alava:
     k: 4

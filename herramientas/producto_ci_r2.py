@@ -3,11 +3,12 @@
 """Productos de CI en R2 con su sha256 (T-598a, D-233/D-242): sustituye a `actions/upload-artifact` en P40, P50, P70 y P80.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Producto de CI en R2
-FECHA: 2026-12-01
+FECHA: 2026-12-03
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/producto_ci_r2_v1.0.0_20261201.py (fichero nuevo)
+CAMBIOS: 1.0.1 (T-717): `_aws` usa `aws_r2.ejecutar`: tiempo agotado o red caída falla cerrado con PRODUCTO_R2_FALLO y el código AWS_*; sin CLI, igual que antes.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: los artefactos de Actions caducan, consumen la cuota de almacenamiento y la nube no los descarga. El producto de cada job se
   guarda en R2 en el mismo job, con su sha256, y el job que lo recibe lo baja de R2 y lo verifica antes de usarlo. Solo biblioteca
@@ -35,6 +36,13 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 RAIZ = "ci-productos"
 SALIDA_SHA_DISTINTO = 45
@@ -72,9 +80,11 @@ def _config() -> dict[str, str]:
 def _aws(args: list[str], cfg: dict[str, str], *, check: bool = True) -> subprocess.CompletedProcess:
     env = dict(os.environ, AWS_DEFAULT_REGION="auto", AWS_MAX_ATTEMPTS="5", AWS_RETRY_MODE="standard")
     try:
-        p = subprocess.run(["aws", *args, "--endpoint-url", cfg["endpoint"]], capture_output=True, text=True, env=env)
-    except FileNotFoundError:
-        raise ProductoError(SALIDA_CONFIG, "PRODUCTO_SIN_AWS_CLI: el runner no trae la CLI aws; el producto no se ha guardado.") from None
+        p = aws_r2.ejecutar(args, cfg["endpoint"], capture_output=True, text=True, env=env)
+    except aws_r2.AwsFallo as exc:  # T-717: sin CLI, tiempo agotado o red: fallo cerrado con su código
+        if exc.codigo == "AWS_SIN_CLI":
+            raise ProductoError(SALIDA_CONFIG, "PRODUCTO_SIN_AWS_CLI: el runner no trae la CLI aws; el producto no se ha guardado.") from None
+        raise ProductoError(1, f"PRODUCTO_R2_FALLO: {exc}") from exc
     if check and p.returncode != 0:
         raise ProductoError(1, f"PRODUCTO_R2_FALLO: aws {' '.join(args[:2])} rc={p.returncode}: {(p.stderr or '').strip()[:300]}")
     return p

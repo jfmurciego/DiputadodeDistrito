@@ -50,6 +50,7 @@ RETIRADOS = {
     "ejecucion-completa-proyecto.yml": {"pr": "PR 7b (T-591a-3c)", "legacy": "ejecucion-completa-proyecto_v1.12.2_20261201.yml"},
     "preparacion-legislatura-vigente.yml": {"pr": "PR 7b (T-591a-3c)",
                                             "legacy": "preparacion-legislatura-vigente_v1.0.14_20261201.yml"},
+    "espejo-guiones-so.yml": {"pr": "T-724c (opción B: dos jobs de PAUT)", "legacy": "espejo-guiones-so_v1.0.0_20261204.yml"},
 }
 # Aprobados cuyo nombre o botón de hoy aún difiere del final: fichero -> {nombre, boton, pr}.
 TRANSICION_CAMBIOS = {

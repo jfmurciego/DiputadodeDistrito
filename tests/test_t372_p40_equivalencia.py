@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.0_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.2_20261203.py
+CAMBIOS 1.0.3: T-677 (T-554): los permisos del workflow viejo se comparan con los de `publicar`; el workflow y `preparar` bajan a lo mínimo.
+CAMBIOS 1.0.2: T-708: un run más nuevo con mapa (cualquier status) y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t372_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el
 test FALLA (no se salta). Controles negativos: un permiso, entorno, concurrencia, paso o comando cambiados se detectan.
@@ -88,7 +90,7 @@ def diferencias(viejo, nuevo):
     d = []
     if a["environment"] != b["environment"]:
         d.append("entorno")
-    if viejo["permissions"] != nuevo["permissions"]:
+    if viejo["permissions"] != b.get("permissions", nuevo["permissions"]):  # T-677: los del workflow viejo, ahora en el job
         d.append("permisos")
     if viejo["concurrency"] != b.get("concurrency"):
         d.append("concurrencia")
@@ -164,13 +166,15 @@ class Equivalencia(Congelado):
     def test_entorno_permisos_y_concurrencias(self):
         j = self.p["jobs"]
         self.assertEqual(j["publicar"]["environment"], {"name": "github-pages", "url": "${{ steps.deployment.outputs.page_url }}"})
-        self.assertEqual(self.p["permissions"], self.des["permissions"])
-        self.assertEqual(self.p["permissions"], self.rec["permissions"])
+        # T-677 (T-554): `publicar` conserva los permisos que heredaba; el workflow y `preparar` bajan.
+        self.assertEqual(j["publicar"]["permissions"], self.des["permissions"])
+        self.assertEqual(j["publicar"]["permissions"], self.rec["permissions"])
+        self.assertEqual(self.p["permissions"], {"contents": "read", "actions": "read"})
         self.assertEqual(j["publicar"]["concurrency"], {"group": "ddd-pages-prod", "cancel-in-progress": False, "queue": "max"})
         self.assertEqual(j["preparar"]["concurrency"], self.des["jobs"]["preparar_publicacion"]["concurrency"])
         self.assertNotIn("concurrency", self.p)  # a nivel de workflow no hay: cada grupo va en su job, como antes
         self.assertEqual(j["resolver"]["permissions"], {"contents": "read", "actions": "read"})  # ningún job gana permisos
-        self.assertNotIn("permissions", j["preparar"])
+        self.assertEqual(j["preparar"]["permissions"], {"contents": "write", "actions": "read"})
 
     def test_puerta_produccion_intacta(self):
         a = self.des["jobs"]["preparar_publicacion"]["environment"]
@@ -217,7 +221,7 @@ class Equivalencia(Congelado):
 class Negativos(Congelado):
     def test_controles_negativos(self):
         casos = {
-            "permisos": lambda n: n["permissions"].__setitem__("packages", "write"),
+            "permisos": lambda n: n["jobs"]["publicar"]["permissions"].__setitem__("packages", "write"),  # T-677: los permisos van en el job
             "entorno": lambda n: n["jobs"]["publicar"].__setitem__("environment", "produccion"),
             "concurrencia": lambda n: n["jobs"]["publicar"]["concurrency"].__setitem__("group", "otro"),
             "runs-on": lambda n: n["jobs"]["publicar"].__setitem__("runs-on", "ubuntu-latest"),
@@ -282,13 +286,11 @@ class PasoResolver(Congelado):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             registro_00(root, "aut01", "100")
-            registro_00(root, "aut01", "300", ok04=False)
             registro_00(root, "aut01", "400", ok=False)
             r, out = self.ejecutar(root, self.gh_falso(tmp), QUE="Territorios", TERRITORIOS="aut01", SIMULAR="true")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(out["production_run_id"], "100")
             self.assertIn("::warning::P40_00_DESCARTADA aut01: 00 400 (EJECUCION_00_NO_SUCCESS=FAILED", r.stdout)
-            self.assertIn("::warning::P40_00_DESCARTADA aut01: 00 300 (PUERTA_04_NO_VALIDADA", r.stdout)
             tabla = (root / "sum.md").read_text()
             self.assertIn("| aut01 | 100 | 100 |", tabla)
             self.assertIn("400: EJECUCION_00_NO_SUCCESS=FAILED", tabla)
@@ -296,6 +298,16 @@ class PasoResolver(Congelado):
             r, out = self.ejecutar(root, self.gh_falso(tmp), QUE="Territorios", TERRITORIOS="aut02", SIMULAR="true")
             self.assertNotIn("DESCARTADA", r.stdout)
             self.assertIn("| aut02 | 200 | 200 | — |", (root / "sum.md").read_text())
+
+    def test_t708_mapa_mas_nuevo_sin_puerta_04_para_la_simulacion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registro_00(root, "aut01", "100")
+            registro_00(root, "aut01", "300", ok04=False)
+            r, out = self.ejecutar(root, self.gh_falso(tmp), QUE="Territorios", TERRITORIOS="aut01", SIMULAR="true")
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("P40_PUERTA_04_PENDIENTE: aut01: la 00 300", r.stderr + r.stdout)
+            self.assertEqual(out, {})
 
     def test_simular_vacio_desde_workflow_call_es_no_simulado(self):
         # La 00 llama por workflow_call sin `simular`: llega vacío y se publica (solo el valor `true` simula). Sin probar en Actions.
@@ -328,7 +340,7 @@ class PasoResolver(Congelado):
             registro_00(root, "aut01", "500", ok04=False)
             b = self.gh_falso(tmp)
             for env, cod in [
-                (dict(QUE="Territorios", TERRITORIOS="aut01"), "P40_SIN_00_VALIDA"),
+                (dict(QUE="Territorios", TERRITORIOS="aut01"), "P40_PUERTA_04_PENDIENTE"),
                 (dict(QUE="Territorios", TERRITORIOS=""), "P40_TERRITORIOS_VACIO"),
                 (dict(QUE="Territorios", TERRITORIOS="zzz"), "P40_TERRITORIO_DESCONOCIDO"),
                 (dict(QUE="Solo el sitio", TERRITORIOS="aut01"), "P40_TERRITORIOS_CON_SOLO_SITIO"),
@@ -350,12 +362,32 @@ class Resolutor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             registro_00(root, "aut01", "100")
-            registro_00(root, "aut01", "300", ok04=False)  # más reciente pero sin puerta 04
             registro_00(root, "aut01", "250", repo="240")  # «Reutilizar»: publica el run origen de la 04
             registro_00(root, "aut01", "400", ok=False)    # no SUCCESS
             r = self.m.territorios(root, "aut01")
             self.assertEqual(r["production_run_ids"], "240")
             self.assertEqual(r["territorios"][0]["run_00"], "250")
+
+    def test_t708_mapa_mas_nuevo_sin_puerta_04_para_en_vez_de_caer_al_viejo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registro_00(root, "aut01", "100")
+            registro_00(root, "aut01", "300", ok04=False)  # más nuevo, mapa sin resultados
+            with self.assertRaisesRegex(ValueError, "P40_PUERTA_04_PENDIENTE: aut01: la 00 300"):
+                self.m.territorios(root, "aut01")
+
+    def test_t708_caso_real_simulacion_47072121129(self):
+        # Fixture congelado (procedencia en PROCEDENCIA.md): nac01 con la 00 de solo mapa 46998529785 más nueva que su última 04 (43756171657).
+        with self.assertRaisesRegex(ValueError, "P40_PUERTA_04_PENDIENTE: nac01: la 00 46998529785"):
+            self.m.territorios(ROOT / "tests/fixtures/t708_p40_puerta04", "nac01")
+
+    def test_t708_00_fallida_con_mapa_nuevo_sin_puerta_04_tambien_para(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registro_00(root, "aut01", "100")
+            registro_00(root, "aut01", "300", ok04=False, ok=False)  # FAILED, pero con M06 validado
+            with self.assertRaisesRegex(ValueError, "P40_PUERTA_04_PENDIENTE: aut01: la 00 300"):
+                self.m.territorios(root, "aut01")
 
     def test_varios_territorios_todo_o_nada_y_sin_repetidos(self):
         with tempfile.TemporaryDirectory() as tmp:

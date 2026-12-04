@@ -2,9 +2,9 @@
 """Archivista: copia a Cloudflare R2 los artefactos de Actions referenciados antes de que caduquen.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
 NOMBRE DE VERSIÓN: Archivista R2 solo de productos finales
-FECHA: 2026-11-23
+FECHA: 2026-12-03
 ESTADO: candidato
 QUÉ HACE: lee el catálogo operativo (orchestracion/estado_operativo.json) y orchestracion/publicaciones_visor.json,
   obtiene los runs y artefactos «ddd-state-<run>-M0x», «ddd-audit-<run>…» (y paquetes fuente) que referencian,
@@ -13,6 +13,7 @@ QUÉ HACE: lee el catálogo operativo (orchestracion/estado_operativo.json) y or
   la entrada en orchestracion/archivo_r2.json (URL R2, sha256, tamaño, caducidad original, fecha de archivado).
 IDEMPOTENTE: no vuelve a descargar un artefacto (mismo id) ya archivado, y no vuelve a subir si R2 ya tiene
   la misma clave con el mismo sha256. Un artefacto caducado y no archivado se informa como «perdido».
+CAMBIOS: 1.2.2 (T-717): los tres puntos `aws` (head-object, cp, put-object) pasan por `aws_r2.ejecutar` (timeouts, tope duro, reintentos acotados): «Conservar» de P00-cadena y el cierre ya no se cuelgan hasta el tope del job. Un `AwsFallo` no se reintenta otra vez en `con_reintentos`. El resto, idéntico.
 CAMBIOS: 1.2.1 (T-443, 3.ª revisión de #988): con dos destinos (`ultimo/` y `publicado/`) la entrada del índice se anota en cuanto cada destino queda
   en R2: un 412/409 (u otro fallo) en el segundo ya no deja al primero, subido, sin entrada en orchestracion/archivo_r2.json (y sin manifiesto).
   1.2.0 (T-443, D-188/D-190/D-198): escribe en el árbol nuevo de R2, sin run en la ruta. Vigente = publicado + último (D-198):
@@ -38,7 +39,7 @@ CAMBIOS: 1.2.1 (T-443, 3.ª revisión de #988): con dos destinos (`ultimo/` y `p
   1.0.0: fichero nuevo (T-47).
 MOTIVO: los artefactos caducan a los 14 días y con ellos productos registrados en el catálogo (p. ej. M05 de
   Cantabria, run 41037133327).
-ANTERIOR: legacy/herramientas/archivar_artefactos_r2_v1.2.0_20261123.py
+ANTERIOR: legacy/herramientas/archivar_artefactos_r2_v1.2.1_20261123.py
 Uso: python herramientas/archivar_artefactos_r2.py [--root-dir .] [--caduca-antes AAAA-MM-DD] [--max N] [--simular]
 Entorno: GITHUB_TOKEN, GITHUB_REPOSITORY; R2_BUCKET, R2_ACCOUNT_ID y credenciales AWS_* (aws cli) salvo --simular.
 Salida: 0 si todo lo archivable quedó archivado; 1 si hubo errores de copia.
@@ -65,6 +66,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from herramientas import rutas_r2  # noqa: E402
+try:  # T-717
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 CATALOGO = "orchestracion/estado_operativo.json"
 VISOR = "orchestracion/publicaciones_visor.json"
 MANIFIESTO = "orchestracion/archivo_r2.json"
@@ -549,10 +554,8 @@ def r2_cliente(bucket: str, account: str):
     ep = f"https://{account}.r2.cloudflarestorage.com"
 
     def _sha(k: str) -> Optional[str]:
-        p = subprocess.run(
-            ["aws", "s3api", "head-object", "--bucket", bucket, "--key", k, "--endpoint-url", ep, "--output", "json"],
-            capture_output=True, text=True,
-        )
+        p = aws_r2.ejecutar(["s3api", "head-object", "--bucket", bucket, "--key", k, "--output", "json"], ep,
+                            capture_output=True, text=True)  # T-717: timeouts y reintentos acotados
         if p.returncode != 0:
             if re.search(r"404|Not Found|NoSuchKey", p.stderr or ""):
                 return None
@@ -565,16 +568,13 @@ def r2_cliente(bucket: str, account: str):
     def _subir(k: str, ruta: Path, h: str, run: Optional[str] = None, condicion: Optional[str] = None) -> None:
         meta = f"sha256={h}" + (f",run={run}" if run else "")
         if condicion is None:
-            subprocess.run(
-                ["aws", "s3", "cp", str(ruta), f"s3://{bucket}/{k}", "--endpoint-url", ep, "--metadata", meta, "--only-show-errors"],
-                check=True,
-            )
+            aws_r2.ejecutar(["s3", "cp", str(ruta), f"s3://{bucket}/{k}", "--metadata", meta, "--only-show-errors"], ep, check=True)
             return
         # T-443 (D-198): escritura condicional, la guarda real frente a escritores fuera del grupo de concurrencia de P70 (archivo_origen):
         # «*» = solo si no existe (If-None-Match); un ETag = solo si sigue siendo ese objeto (If-Match). 412 = otro escribió antes: error, no se pisa.
         cond = ["--if-none-match", "*"] if condicion == "*" else ["--if-match", condicion]
-        p = subprocess.run(["aws", "s3api", "put-object", "--bucket", bucket, "--key", k, "--body", str(ruta), "--endpoint-url", ep,
-                            "--metadata", meta, *cond, "--output", "json"], capture_output=True, text=True)
+        p = aws_r2.ejecutar(["s3api", "put-object", "--bucket", bucket, "--key", k, "--body", str(ruta),
+                             "--metadata", meta, *cond, "--output", "json"], ep, capture_output=True, text=True)
         if p.returncode != 0:
             if re.search(r"PreconditionFailed|\(412\)|ConditionalRequestConflict|\(409\)", p.stderr or ""):
                 raise RuntimeError(f"R2_ESCRITURA_CONCURRENTE: {k} cambió en R2 entre la lectura y la escritura (no se pisa)")
@@ -591,10 +591,8 @@ def r2_cabecera(bucket: str, account: str) -> Callable[[str], Optional[dict]]:
     ep = f"https://{account}.r2.cloudflarestorage.com"
 
     def _cab(k: str) -> Optional[dict]:
-        p = subprocess.run(
-            ["aws", "s3api", "head-object", "--bucket", bucket, "--key", k, "--endpoint-url", ep, "--output", "json"],
-            capture_output=True, text=True,
-        )
+        p = aws_r2.ejecutar(["s3api", "head-object", "--bucket", bucket, "--key", k, "--output", "json"], ep,
+                            capture_output=True, text=True)  # T-717: timeouts y reintentos acotados
         if p.returncode != 0:
             if re.search(r"\(404\)|NoSuchKey|Not Found", p.stderr or ""):
                 return None
