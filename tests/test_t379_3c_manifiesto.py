@@ -187,6 +187,21 @@ class CierreRama(unittest.TestCase):
         self.assertEqual(pr["env"]["RAMA"], "${{ steps.cerrar.outputs.rama }}")
 
 
+class HumoSinClaves(unittest.TestCase):
+    """T-677 (T-552): en `pull_request` el paso «Semáforo por territorio» recibe vacías las claves y el bucket de R2."""
+
+    def test_semaforo_sin_claves_en_pull_request(self):
+        d = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))
+        paso = next(p for p in d["jobs"]["comprobar"]["steps"] if p.get("name") == "Semáforo por territorio")
+        for clave in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET"):
+            v = paso["env"][clave]
+            self.assertTrue(v.startswith("${{ github.event_name != 'pull_request' && ") and v.endswith(" || '' }}"), clave)
+        # Ningún otro paso de la prueba de humo lee secretos: el de hechos reales solo corre fuera de `pull_request`.
+        for p in d["jobs"]["comprobar"]["steps"]:
+            if p.get("name") != "Semáforo por territorio" and "secrets." in yaml.safe_dump(p.get("env", {})):
+                self.assertIn("github.event_name != 'pull_request'", p.get("if", ""), p.get("name"))
+
+
 class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
