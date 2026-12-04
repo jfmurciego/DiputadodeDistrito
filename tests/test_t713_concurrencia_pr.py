@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 WF = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "p90-automatico.yml"
-TOPE_RUNNERS_SUITE = 3  # N justificado en la cabecera 1.7.5: 5 grupos de ~9 min en 2 tandas y 2 libres para las P00
+TOPE_RUNNERS_SUITE = 3  # N justificado en la cabecera 1.8.1: 6 grupos de ~8 min en 2 tandas (~16 min) y 3 de 6 runners libres para las P00
 
 
 def cargar():
