@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.879
-Fecha: 2026-12-03
-Alcance: T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes
+Versión: 1.0.887
+Fecha: 2026-12-04
+Alcance: T-714 — La muestra de la población de M01 no corta caracteres (Toledo)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t723-tests-estado-vivo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:22e5837b35114267e96f2050cc33441bebab0362
+Cambios/motivo: entrada docs/registro/2026-12-03_t714-lectura-sin-corte.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:342c02b3e895248eeba5f184c878eb7069ec70fd
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,14 @@ Anterior: git:22e5837b35114267e96f2050cc33441bebab0362
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
+- 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
+- 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
+- 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
+- 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
+- 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
+- 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
+- 1.0.880 · [2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)](registro/2026-12-03_t706b-sexto-grupo.md)
 - 1.0.879 · [2026-12-03 — T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes](registro/2026-12-03_t723-tests-estado-vivo.md)
 - 1.0.878 · [2026-12-03 — T-722 — Tests del espejo del INE: solo invariantes del catálogo vivo](registro/2026-12-03_t722-tests-espejo-invariantes.md)
 - 1.0.877 · [2026-12-03 — T-707 — Un test que no comprueba nada no sale en verde](registro/2026-12-03_t707-tests-sin-comprobar.md)

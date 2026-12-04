@@ -3,20 +3,27 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 02 — Construir adyacencias
-VERSIÓN: 7.4.0
-NOMBRE DE VERSIÓN: Aristas con longitud de frontera compartida
-FECHA: 2026-11-14
+VERSIÓN: 7.5.0
+NOMBRE DE VERSIÓN: Huecos cartográficos normalizados con la tolerancia única de Deslinde (P31)
+FECHA: 2026-12-03
 ESTADO: candidato
 QUÉ HACE: calcula adyacencias geométricas con umbral métrico explícito y aplica, opcionalmente, pasarelas topológicas declarativas auditables.
 POR QUÉ ES SEPARADO: M02 define la relación territorial elemental; M03 solo audita el grafo resultante y los módulos posteriores no deben compensar una adyacencia mal construida.
-CAMBIOS: 7.4.0 (T-297, Deslinde 1.1) — cada arista geométrica lleva `shared_border_m`: la longitud (m, 3 decimales) de
+CAMBIOS: 7.5.0 (T-666c) — M02 llama a `deslinde.entradas.normalizar_huecos` (ENTRADA_HUECO, P31) en los territorios
+  continentales sin particiones físicas: une los componentes de cada provincia por los huecos más cortos ≤
+  `TOLERANCIA_HUECO_M` (única, en Deslinde) y los escribe como `cartographic_gap`; uno ya declarado en el contrato no
+  se duplica. Con la tolerancia sin activar (None, D-275: hasta medirla en los 71 territorios con su edición real)
+  no se añade nada y la salida no cambia.
+  7.4.0 (T-297, Deslinde 1.1) — cada arista geométrica lleva `shared_border_m`: la longitud (m, 3 decimales) de
   la intersección de los contornos en el CRS métrico de trabajo, la misma que ya decidía la adyacencia
   (`min_shared_border_m`); las pasarelas no la llevan. Qué aristas salen no cambia. Antes la clave D8 leía 0 en todas.
   7.3.3 — conserva todos los hits del índice espacial y los recorre en orden estable; max_candidates ya no elimina candidatos geométricos válidos.
-MOTIVO: 7.4.0 — la frontera cortada de D8 (DESLINDE_1_0.md) y el recargo de frontera corta del ponderado necesitan la
+MOTIVO: 7.5.0 — D-266 punto 1 y D-275: un hueco del seccionado se repara con una sola regla declarada (P31), no con un
+  enlace escrito en cada contrato; T-666b dejó la función sin conectar para invalidar la preparación una sola vez.
+  7.4.0 — la frontera cortada de D8 (DESLINDE_1_0.md) y el recargo de frontera corta del ponderado necesitan la
   longitud por arista; M02 la calculaba y la descartaba (T-296).
   7.3.3 — el truncamiento por distancia entre centroides omitía fronteras reales fuera de los N candidatos más cercanos.
-ANTERIOR: legacy/modulo02/02_construir_adyacencias_v7.3.3.py
+ANTERIOR: legacy/modulo02/02_construir_adyacencias_v7.4.0.py
 """
 from __future__ import annotations
 
@@ -34,6 +41,11 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import geopandas as gpd
 
+_DESLINDE = PROJECT_ROOT / "paquetes" / "deslinde" / "src"
+if str(_DESLINDE) not in sys.path:
+    sys.path.insert(0, str(_DESLINDE))
+
+from deslinde import entradas as E  # noqa: E402  (ENTRADA_HUECO, P31; T-666c)
 from ddd_core.config import load_params_yaml, module_cfg, require
 from ddd_core.topology_preflight import validate_topology_accreditation_binding, validate_topology_bridges
 
@@ -175,6 +187,21 @@ def write_edges_jsonl(geometric_edges, bridges, out_path, longitudes: dict | Non
     return len(geom) + len(bridge_map), len(geom), len(bridge_map)
 
 
+def huecos_normalizados(gdf, id_field, provincia: dict, geometric_edges, bridges, working_crs: str,
+                        tolerancia_m) -> list[dict]:
+    """P31 (ENTRADA_HUECO): aristas `cartographic_gap` que une la normalización de Deslinde con `tolerancia_m`, sobre
+    el grafo de las aristas geométricas y las pasarelas aceptadas que no son huecos declarados. Una ya declarada como
+    `cartographic_gap` no se repite. `tolerancia_m` None (sin activar) = ninguna."""
+    if tolerancia_m is None:
+        return []
+    base = [(str(u), str(v)) for u, v in geometric_edges]
+    base += [(str(b["u"]), str(b["v"])) for b in bridges if b.get("edge_type") != "cartographic_gap"]
+    declarados = {tuple(sorted((str(b["u"]), str(b["v"])))) for b in bridges if b.get("edge_type") == "cartographic_gap"}
+    g = gdf.to_crs(working_crs)
+    nuevas = E.normalizar_huecos(dict(zip(g[id_field].astype(str), g.geometry)), provincia, base, float(tolerancia_m))
+    return [e for e in nuevas if (e["u"], e["v"]) not in declarados]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--params", required=True)
@@ -249,9 +276,15 @@ def main():
         first = rejected[0]
         raise SystemExit(f"M02 pasarela inválida: {first.get('rejection_reason', 'error de política')}")
 
-    n, ng, nb = write_edges_jsonl(geometric, bridges, out_edges, longitudes)
+    fisicas = str(validation.get("hard_partition_mode") or "") == "physical_components" or bool(
+        s4.get("hard_partition_lookup"))
+    huecos = huecos_normalizados(
+        gdf, id_field, {uid: u["province"] for uid, u in units.items()}, geometric, bridges, working_crs,
+        E.TOLERANCIA_HUECO_M if (productive_continental and not fisicas) else None,
+    )
+    n, ng, nb = write_edges_jsonl(geometric, list(bridges) + huecos, out_edges, longitudes)
     print(
-        f"[Módulo 2] OK v7.4.0 edges={n} geometric={ng} bridges={nb} "
+        f"[Módulo 2] OK v7.5.0 edges={n} geometric={ng} bridges={nb} gaps_p31={len(huecos)} "
         f"predicate={predicate} min_shared_border_m={min_shared} crs={working_crs} out={out_edges}"
     )
 

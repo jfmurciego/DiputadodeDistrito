@@ -18,5 +18,8 @@ Predicado `touches`, CRS métrico ETRS89/UTM 30N, sin buffer ni simplificación 
 ## Validaciones
 CUSEC de ambos extremos debe existir en M01; no se permiten auto-aristas; la pareja se canonicaliza para no duplicar A-B/B-A; el número de aislados se verifica en M03.
 
+## Huecos cartográficos (M02 7.5.0, T-666c, P31)
+En los territorios continentales sin particiones físicas, M02 llama a `deslinde.entradas.normalizar_huecos` (`ENTRADA_HUECO`): une los componentes de cada provincia por los huecos más cortos ≤ `TOLERANCIA_HUECO_M` y los escribe como `cartographic_gap` (uno ya declarado en el contrato no se repite). La tolerancia es única y vive en Deslinde; hoy está sin activar (None, D-275) porque 15 comunidades no se han podido medir con la edición de su seccionado, así que la salida no cambia y los dos enlaces de Burgos siguen declarados en sus contratos.
+
 ## Reutilización
 Solo debe recalcularse si cambia la geometría, el conjunto de secciones o el criterio de adyacencia. No depende del algoritmo de distritación ni de las elecciones.
