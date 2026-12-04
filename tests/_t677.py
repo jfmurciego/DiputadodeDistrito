@@ -1,9 +1,9 @@
-"""T-677 (p00-campana.yml 1.4.1): deshace en memoria SOLO lo que quita las claves de R2 a la prueba de humo.
+"""T-677 (p00-campana.yml 1.4.2): deshace en memoria SOLO lo que quita las claves de R2 a la prueba de humo.
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-Devuelve el entorno del paso «Semáforo por territorio» a la 1.4.0 para que las equivalencias con versiones congeladas
+Devuelve el entorno del paso «Semáforo por territorio» a la 1.4.1 para que las equivalencias con versiones congeladas
 (test_t379_3c_manifiesto) sigan comparando el resto. Se aplica el primero (la más nueva).
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ ANTES = {
 
 
 def deshacer_campana(d: dict) -> dict:
-    """Devuelve p00-campana.yml como en la 1.4.0 (modifica `d`)."""
+    """Devuelve p00-campana.yml como en la 1.4.1 (modifica `d`)."""
     paso = next(p for p in d["jobs"]["comprobar"]["steps"] if p.get("name") == "Semáforo por territorio")
     for clave, valor in ANTES.items():
         assert paso["env"][clave].startswith("${{ " + PR) and paso["env"][clave].endswith(" || '' }}"), f"falta la guarda de {clave}"
