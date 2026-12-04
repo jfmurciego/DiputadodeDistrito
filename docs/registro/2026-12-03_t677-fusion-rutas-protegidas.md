@@ -1,0 +1,6 @@
+## 2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)
+
+- Causa: revisión de seguridad T-677 del gobierno de las fusiones. La fusión automática debe quedar fuera de los cambios que gobiernan la propia fusión y la CI, y el revisor automático debe trabajar con las instrucciones de `main`.
+- Cambio: (1) `herramientas/decidir_auto_merge.py` 1.2.0: con `--ficheros` (lista de `GET pulls/<n>/files`) decide NO si la PR toca una ruta de `RUTAS_PROTEGIDAS` (también al renombrar desde ella) o si la lista no cuadra con `changed_files`; esas PR las fusiona el propietario. (2) `p90-automatico.yml` 1.8.0: `fusionar` pide la lista de ficheros y la pasa a la decisión; `revisor` hace el checkout de `main` y trae el HEAD de la PR como referencia (`origin/pr-head`) para el diff.
+- Pruebas: `tests.test_auto_merge` (rutas protegidas, renombrado, lista incompleta) y `tests.test_t596_paut` (el guion de `fusionar` no fusiona una PR que toca workflows o la herramienta de fusión; pasos del revisor), `GovernanceHeaders`, `test_t220_renombrado` y los tests que leen P90.
+- Riesgos: las PR que tocan esas rutas ya no se fusionan solas (las fusiona el propietario). Sin cambios en el motor ni en la cadena; no se lanza ni se publica nada.

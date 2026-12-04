@@ -1731,3 +1731,6 @@ e23c2ac856ff95e1f27637be9628ca513a00c482e86411443d55fd802f45888c	11023	legacy/wo
 3290750183e3b42cbf40883ccb520433e9b959e1a7345550c02ac400e58c88f4	6394	legacy/workflows/revisor-pr_v1.0.2_20261114.yml
 # T-706b: copia de legacy/workflows/ sin ninguna cita (ni test, ni herramienta, ni vigente), retirada para dejar sitio a la copia de p90-automatico 1.7.5. Recuperar: git show 46a44def40ea9a770885b334f1f10cff751fe213:<ruta>.
 d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/workflows/auditar-topologia-extremadura_v1.1.0.yml
+# T-677: copias de legacy/workflows/ sin cita viva y no las últimas de su workflow, retiradas del árbol. Recuperar: git show 4d380a313ba0d3ed4126944c74ad96da3c79e1a6:<ruta>.
+4f467e17e3e52f14afe11873d8e609eed4228c47339c3108104a6df52d2c8edb	6310	legacy/workflows/podar-r2_v1.0.0_20261110.yml
+235d128ad03c29a43abdc5af0a25835ebe3004cfafdf721908f7d5ae725e5128	24629	legacy/workflows/recuperar-producto-electoral-durable_v1.0.4_20261110.yml
