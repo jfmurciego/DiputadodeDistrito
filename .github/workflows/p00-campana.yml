@@ -1,18 +1,20 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.3 · FECHA: 2026-12-04 · ESTADO: candidato
-# CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
-# ANTERIOR: legacy/workflows/p00-campana_v1.4.2_20261204.yml
-# CAMBIOS 1.4.3: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
-#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
-#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
-#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
-#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
-#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
-#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
-# MOTIVO 1.4.3: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+# VERSIÓN: 1.4.4 · FECHA: 2026-12-04 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.3_20261204.yml
+# CAMBIOS 1.4.4: T-721: toda descarga de artefactos de este workflow (las dos evidencias de «Resolver y acreditar
+#   candidato huérfano») pasa por `herramientas/descargar_artefacto.py` con `--sin-respaldo` (son opcionales): cuota
+#   de Actions reintentada con esperas acotadas y tope de cuota acumulado por job. Sustituye a `gh run download`
+#   suelto. Nada más cambia.
+# MOTIVO 1.4.4: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
-# ANTERIOR de la 1.4.2: legacy/workflows/p00-campana_v1.4.1_20261203.yml
+# ANTERIOR de la 1.4.3: legacy/workflows/p00-campana_v1.4.2_20261203.yml
+# CAMBIOS 1.4.3: T-677 (T-552): en la prueba de humo (`pull_request`) el paso «Semáforo por territorio» ya no recibe las claves ni el
+#   bucket de R2 (usa el almacén local `dir:`). Fuera de la prueba de humo, idéntico.
+# MOTIVO 1.4.3: custodia de llaves (revisión de seguridad T-677).
+# ANTERIOR (1.4.2): legacy/workflows/p00-campana_v1.4.2_20261203.yml
+# CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
+# ANTERIOR (1.4.1): legacy/workflows/p00-campana_v1.4.1_20261203.yml
 # CAMBIOS 1.4.1: T-712: «Semáforo por territorio» pasa `--alcance` a la comprobación previa (completo con «Mapa y resultados»,
 #   territorial con «Solo el mapa»): una elección sin datos oficiales (registro electoral, PENDIENTES) da rojo
 #   ELECCION_SIN_DATOS_OFICIALES (pendiente de datos, no fallo): se aparta ese territorio, con la lista y «N lanzables de M» en el
@@ -219,11 +221,12 @@ jobs:
         if: ${{ github.event_name == 'pull_request' || inputs.eleccion == 'legislatura vigente' }}  # histórico: job «Plan del histórico»
         shell: bash
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          # T-677 (T-552): la prueba de humo usa un almacén local; no recibe las claves de R2.
+          AWS_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}
+          AWS_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ github.event_name != 'pull_request' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
+          R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
           TERRITORIOS: ${{ github.event_name == 'pull_request' && 'nac22, aut11, xyz99' || inputs.territorios }}
           ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}  # la única opción visible es «legislatura vigente»
           MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || (inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar') }}
