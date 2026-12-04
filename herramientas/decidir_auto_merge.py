@@ -7,8 +7,8 @@ NOMBRE DE VERSIÓN: Fusión solo con `pruebas` en success sobre el HEAD exacto y
 FECHA: 2026-12-03
 ESTADO: candidato
 CAMBIOS: 1.2.0 (T-677, T-550): con --ficheros (GET pulls/<n>/files), NO si la PR toca una ruta protegida (RUTAS_PROTEGIDAS:
-  workflows, ganchos y ajustes de agentes, esta herramienta, controles obligatorios) o si la lista no cuadra con
-  `changed_files`. Esas PR las fusiona el propietario.
+  workflows, ganchos y ajustes de agentes, esta herramienta y sus tests, controles obligatorios) o si la lista no
+  cuadra con `changed_files` (o la PR no lo trae). Esas PR las fusiona el propietario.
 MOTIVO 1.2.0: la fusión automática no debe aplicarse a los cambios que gobiernan la propia fusión y la CI.
 CAMBIOS 1.1.0 (T-54c): con --suite solo cuenta el check-run `pruebas` de la check suite del run de «Pruebas de la
   Plataforma» que disparó la fusión (workflow_run.check_suite_id); un job `pruebas` de otro workflow no vale.
@@ -37,7 +37,7 @@ ETIQUETA = "no-automerge"
 # Prefijos (o rutas exactas) que nunca se fusionan solos: los cambia el propietario.
 RUTAS_PROTEGIDAS = (".github/", ".claude/hooks/", ".claude/settings", ".claude/agents/", "CODEOWNERS",
                     "herramientas/decidir_auto_merge.py", "configuracion/controles_obligatorios.yaml",
-                    "tests/test_controles_obligatorios.py")
+                    "tests/test_controles_obligatorios.py", "tests/test_auto_merge.py", "tests/test_t596_paut.py")
 
 
 def protegidas(ficheros: list) -> list:
@@ -67,8 +67,8 @@ def decidir(pr: dict, checks: dict, sha: str, repo: str, suite: int | None = Non
     if (pr.get("head") or {}).get("sha") != sha:
         return r("NO", "el HEAD de la PR ya no es el SHA evaluado")
     if ficheros is not None:
-        if pr.get("changed_files") is not None and len(ficheros) != pr["changed_files"]:
-            return r("NO", f"lista de ficheros incompleta ({len(ficheros)} de {pr['changed_files']})")
+        if not isinstance(pr.get("changed_files"), int) or len(ficheros) != pr["changed_files"]:
+            return r("NO", f"lista de ficheros incompleta ({len(ficheros)} de {pr.get('changed_files')})")
         tocadas = protegidas(ficheros)
         if tocadas:
             return r("NO", "toca rutas protegidas (la fusiona el propietario): " + ", ".join(tocadas[:5]))

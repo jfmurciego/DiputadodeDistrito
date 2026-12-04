@@ -2,9 +2,13 @@
 # CLASE: activo
 # VERSIÓN: 1.8.0
 # CAMBIOS 1.8.0: T-677 (T-550): (1) `fusionar` pasa a `decidir_auto_merge.py` 1.2.0 la lista de ficheros de la PR (GET pulls/<n>/files):
-#   una PR que toca rutas protegidas (workflows, ganchos y ajustes de agentes, la propia herramienta de fusión, controles obligatorios)
+#   una PR que toca rutas protegidas (workflows, ganchos y ajustes de agentes, la herramienta de fusión y sus tests, controles obligatorios)
 #   no se fusiona sola. (2) `revisor` trabaja sobre `main` y trae el HEAD de la PR como referencia: sus instrucciones no salen de la PR.
 # MOTIVO 1.8.0: gobierno de las fusiones (revisión de seguridad T-677).
+# ANTERIOR (1.7.5): legacy/workflows/p90-automatico_v1.7.5_20261204.yml
+# CAMBIOS 1.7.5: T-707: el job `guardian` (árbol completo, sin DDD_SKIP_LEGACY_CHECK) corre `test_t585_poda_legacy_workflows`, `test_t545_legacy`
+#   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `legacy/` completo).
+#   Un paso nuevo con PyYAML; disparadores, permisos y el resto de pasos, idénticos.
 # ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
@@ -329,6 +333,10 @@ jobs:
         run: python -m unittest tests.test_reanudacion_m08_huerfano -v
       - name: Verificar geometría original INE 2025 en checkout
         run: python -m unittest tests.test_national_ine_original_parts -v
+      - name: Probar legacy completo (T-707; la imagen de pruebas no lo trae)
+        run: |
+          python -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python -m unittest tests.test_t585_poda_legacy_workflows tests.test_t545_legacy tests.test_workflow_safety tests.test_r038_operacion_limpia -v
 
   suite:
     permissions: {contents: read}

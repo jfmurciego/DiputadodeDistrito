@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.1_20261203.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.2_20261203.py
+CAMBIOS 1.0.3: T-677 (T-554): los permisos del workflow viejo se comparan con los de `publicar`; el workflow y `preparar` bajan a lo mínimo.
 CAMBIOS 1.0.2: T-708: un run más nuevo con mapa (cualquier status) y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t372_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el
@@ -89,7 +90,7 @@ def diferencias(viejo, nuevo):
     d = []
     if a["environment"] != b["environment"]:
         d.append("entorno")
-    if viejo["permissions"] != nuevo["permissions"]:
+    if viejo["permissions"] != b.get("permissions", nuevo["permissions"]):  # T-677: los del workflow viejo, ahora en el job
         d.append("permisos")
     if viejo["concurrency"] != b.get("concurrency"):
         d.append("concurrencia")
@@ -165,13 +166,15 @@ class Equivalencia(Congelado):
     def test_entorno_permisos_y_concurrencias(self):
         j = self.p["jobs"]
         self.assertEqual(j["publicar"]["environment"], {"name": "github-pages", "url": "${{ steps.deployment.outputs.page_url }}"})
-        self.assertEqual(self.p["permissions"], self.des["permissions"])
-        self.assertEqual(self.p["permissions"], self.rec["permissions"])
+        # T-677 (T-554): `publicar` conserva los permisos que heredaba; el workflow y `preparar` bajan.
+        self.assertEqual(j["publicar"]["permissions"], self.des["permissions"])
+        self.assertEqual(j["publicar"]["permissions"], self.rec["permissions"])
+        self.assertEqual(self.p["permissions"], {"contents": "read", "actions": "read"})
         self.assertEqual(j["publicar"]["concurrency"], {"group": "ddd-pages-prod", "cancel-in-progress": False, "queue": "max"})
         self.assertEqual(j["preparar"]["concurrency"], self.des["jobs"]["preparar_publicacion"]["concurrency"])
         self.assertNotIn("concurrency", self.p)  # a nivel de workflow no hay: cada grupo va en su job, como antes
         self.assertEqual(j["resolver"]["permissions"], {"contents": "read", "actions": "read"})  # ningún job gana permisos
-        self.assertNotIn("permissions", j["preparar"])
+        self.assertEqual(j["preparar"]["permissions"], {"contents": "write", "actions": "read"})
 
     def test_puerta_produccion_intacta(self):
         a = self.des["jobs"]["preparar_publicacion"]["environment"]
@@ -218,7 +221,7 @@ class Equivalencia(Congelado):
 class Negativos(Congelado):
     def test_controles_negativos(self):
         casos = {
-            "permisos": lambda n: n["permissions"].__setitem__("packages", "write"),
+            "permisos": lambda n: n["jobs"]["publicar"]["permissions"].__setitem__("packages", "write"),  # T-677: los permisos van en el job
             "entorno": lambda n: n["jobs"]["publicar"].__setitem__("environment", "produccion"),
             "concurrencia": lambda n: n["jobs"]["publicar"]["concurrency"].__setitem__("group", "otro"),
             "runs-on": lambda n: n["jobs"]["publicar"].__setitem__("runs-on", "ubuntu-latest"),

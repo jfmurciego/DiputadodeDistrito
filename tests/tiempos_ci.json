@@ -552,18 +552,23 @@
   "test_t690_acreditar_campana": 2.4,
   "test_t690_ensayo_campana": 13.5,
   "test_t691_espejo_censo2011": 0.3,
+  "test_t683e_guiones_so": 3.0,
+  "test_t711_espejo_unico": 1.5,
+  "test_t718b_nac47_puente_tudela": 5.0,
   "test_t692_sin_bloques": 0.0,
   "test_t695_listados_artefactos": 0.0,
   "test_t695_workflows_artefactos": 0.0,
   "test_t696_estado_final_catalogo": 13.8,
   "test_t698_habilitacion_campana": 200.0,
   "test_t702_lecturas_r2_campana": 0.1,
+  "test_t703_puentes_2025": 2.0,
   "test_t706_estado_final_1": 201.7,
   "test_t706_estado_final_2": 116.2,
   "test_t706_estado_final_3": 119.3,
   "test_t706_estado_final_4": 112.6,
   "test_t706_estado_final_5": 100.3,
   "test_t706_pesos_ci": 0.1,
+  "test_t707_skips_declarados": 0.1,
   "test_t709_p40_respaldo_r2": 2.5,
   "test_t78_rol_herramientas": 16.5,
   "test_t83a_historico_m07": 1.0,
@@ -618,6 +623,7 @@
   "test_workflow_safety": 0.1,
   "test_workflow_shell_syntax": 0.9,
   "test_workflows_principales_ligeros": 0.3,
-  "test_workflows_regresion_manual": 0.0
+  "test_workflows_regresion_manual": 0.0,
+  "test_t704_p26_python_fijo": 1
  }
 }

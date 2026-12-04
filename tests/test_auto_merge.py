@@ -88,7 +88,10 @@ class CasoPR458(unittest.TestCase):
                   {"filename": "docs/x.yml", "previous_filename": ".github/workflows/p40-publicacion.yml"}):
             self.assertEqual(dam.decidir(pr(changed_files=1), ok, SHA, REPO, ficheros=[f])["decision"], "NO", f)
         self.assertEqual(dam.decidir(pr(changed_files=3), ok, SHA, REPO, ficheros=[{"filename": "docs/x.md"}])["decision"], "NO")
-        self.assertEqual(dam.decidir(pr(), ok, SHA, REPO, ficheros=[{"filename": ".claude/skills/x/SKILL.md"}])["decision"], "FUSIONAR")
+        self.assertEqual(dam.decidir(pr(changed_files=1), ok, SHA, REPO, ficheros=[{"filename": ".claude/skills/x/SKILL.md"}])["decision"], "FUSIONAR")
+        self.assertEqual(dam.decidir(pr(), ok, SHA, REPO, ficheros=[{"filename": "docs/x.md"}])["decision"], "NO")  # sin changed_files
+        for f in ("tests/test_auto_merge.py", "tests/test_t596_paut.py"):
+            self.assertEqual(dam.decidir(pr(changed_files=1), ok, SHA, REPO, ficheros=[{"filename": f}])["decision"], "NO", f)
 
     def test_a_la_hora_de_la_fusion_no_habia_pruebas(self):
         r = dam.decidir(self.pr458(), {"check_runs": []}, self.HEAD, REPO, self.SUITE)
