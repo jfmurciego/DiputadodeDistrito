@@ -3,11 +3,14 @@
 """T-733: la P40 de una campaña restaura de R2 el mínimo M06 (`ddd-minimo-<run>-M06-<espacio>`) cuando el artefacto caducó en Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Mínimo M06 de R2 en la P40 de campaña
 FECHA: 2026-12-04
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
+CAMBIOS 1.0.1: T-598b (P40 1.14.0): la descarga de campaña mira antes los productos de R2 (`producto_r2.py`, ruta absoluta en el
+  ensayo); la `aws` de prueba contesta «no existe» a sus consultas (una campaña anterior a T-598b no tiene nada en
+  `ci-productos/`), y el control «antes» deshace primero T-598b. El resto del ensayo, igual.
 CAMBIOS 1.0.0: fichero nuevo (T-733).
 MOTIVO: las 52 provincias nacionales de 2026 tienen su M06 solo en Actions (el primero caduca el 16-12, run 46941228328 de nac08) y su
   mínimo en R2. Ensayo con el paso REAL del workflow (`bash -eo pipefail`, `gh` y `aws` de prueba): el mismo territorio con su artefacto
@@ -37,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from tests import _t733  # noqa: E402
+from tests import _t598b  # noqa: E402  T-598b
 import archivar_artefactos_r2 as arc  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
@@ -144,6 +148,9 @@ exit 2
 '''
         aws = f'''#!/usr/bin/env bash
 echo "aws $*" >> "{t}/llamadas.log"
+# T-598b: los productos de la campaña no están en ci-productos/ (campaña anterior a T-598b).
+if [[ "$1 $2" == "s3api head-object" ]]; then echo "An error occurred (404) when calling the HeadObject operation: Not Found" >&2; exit 254; fi
+if [[ "$1 $2" == "s3api list-objects-v2" ]]; then echo null; exit 0; fi
 cp "{t}/minimo.zip" "$4"
 '''
         for nombre, texto in (("gh", gh), ("aws", aws)):
@@ -162,7 +169,8 @@ cp "{t}/minimo.zip" "$4"
         run = pasos["Recuperar ejecución solicitada como fuente transitoria"]["run"]
         norm = pasos["Normalizar lote de ejecuciones solicitadas"]["run"]
         if antes:
-            run = _t733.texto(run)
+            run = _t733.texto(_t598b.texto_p40(run))
+        run = _t598b.con_ruta_absoluta(run)  # T-598b: la herramienta de R2 por ruta absoluta (el paso corre en un directorio temporal)
         prod = str(self.tmp / "production")
         marca = "cat > .ddd-publication/lote.sh <<'SH'\n"
         ini = norm.index(marca) + len(marca)
@@ -254,7 +262,8 @@ class FallaCerrada(unittest.TestCase):
         p = e.ejecutar()
         self.assertEqual(p.returncode, 43, p.stdout + p.stderr)
         self.assertIn(f"LOTE_RECHAZADO: el run {RUN} no se pudo descargar para {NS}", p.stdout + p.stderr)
-        self.assertNotIn("aws", e.llamadas())
+        # T-598b: R2 se consulta antes (head-object de los productos, que no están), pero el mínimo no se baja.
+        self.assertNotIn("aws s3 cp", e.llamadas())
         self.assertIn(f"name={ORIGEN}", e.llamadas())  # se pregunta por ESE artefacto, no por el run compartido
 
 
@@ -263,7 +272,7 @@ class Cabeceras(unittest.TestCase):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
         old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
-        self.assertEqual(_t733.deshacer(cur["jobs"]), old["jobs"])
+        self.assertEqual(_t733.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"]), old["jobs"])  # T-598b se deshace antes
 
 
 if __name__ == "__main__":

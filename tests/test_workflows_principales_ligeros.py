@@ -87,7 +87,7 @@ class LightweightBusinessWorkflows(unittest.TestCase):
         reusable=(WF/"p30-resultados-electorales.yml").read_text(encoding="utf-8")
         publisher=(WF/"p40-publicacion.yml").read_text(encoding="utf-8")
         self.assertIn("Conservar certificación consumible por publicación",reusable)
-        self.assertIn("name: ddd-audit-electoral-${{ github.run_id }}",reusable)
+        self.assertIn('PRODUCTO: "ddd-audit-electoral-${{ github.run_id }}',reusable)  # T-598b: a R2 con el mismo nombre
         self.assertIn('payload["workflow_run_id"]=int(run_id)',reusable)
         self.assertIn('payload["source_territorial_run_id"]',reusable)
         # T-125: la 05 promueve solo un run explícito; sin él es «solo sitio» y no resuelve latest_validated

@@ -1,7 +1,9 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: artefactos de diagnóstico de CI desacoplados de la cuota de almacenamiento
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS 1.0.2: T-598b: P10, P20, P30 y la puerta salen de PRODUCCION (ya no suben artefactos).
+ANTERIOR (1.0.1): legacy/tests/test_artefactos_ci_cuota_v1.0.1_20261202.py
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 FECHA: 2026-11-14
 CAMBIO: T-271. Todo upload-artifact de los workflows de pruebas sube solo si el job falla, con
@@ -24,13 +26,9 @@ PRUEBAS = set()
 
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
 # T-598a: P40, P50, P70 y P80 ya no suben artefactos (R2 con sha256); `tests/test_t598a_sin_artefactos_r2.py` lo impide.
+# T-598b: P10, P20, P30 y la puerta ya no suben artefactos (R2 con identidad); `tests/test_t598b_producto_r2.py` lo impide.
 PRODUCCION = {
     "p00-campana.yml",  # T-591a-1: paso A del histórico (antes en el Gestor, retirado en T-591a-2)
-    "p20-distritos.yml",
-    "p30-resultados-electorales.yml",
-    "_reutilizable-puerta-validacion.yml",
-    "p10-fuentes.yml",  # T-375: P10 Fuentes (P11 y P12 dentro)
-    "p20-distritos.yml",
 }
 
 

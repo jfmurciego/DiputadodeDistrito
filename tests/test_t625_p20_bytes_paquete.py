@@ -1,8 +1,8 @@
 """T-625: P20 compara el sha256 de los bytes del paquete de fuentes con su digest antes de usarlo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
+VERSIÓN: 1.0.1
+FECHA: 2026-12-04
 ESTADO: candidato
 QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de p20-distritos.yml bajo `bash -eo pipefail`
   (como `shell: bash` en Actions) con un `gh` falso que sirve el ZIP del artefacto desde un directorio temporal:
@@ -14,6 +14,9 @@ QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de 
      ni llamar a docker; correcto → copia en .ddd-state/in/sources (docker falso que ejecuta el python local).
   El digest esperado es un literal fijado aquí (sha256 de los bytes que se declaran), no se recalcula como el código.
   Nada escribe en territorios/: todo va a directorios temporales.
+CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
+  el digest de su ZIP): se ejecutan con la herramienta por ruta absoluta (el directorio de trabajo es temporal).
+ANTERIOR (1.0.0): legacy/tests/test_t625_p20_bytes_paquete_v1.0.0_20261204.py
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations
@@ -32,6 +35,8 @@ import zipfile
 from pathlib import Path
 
 import yaml
+
+from tests import _t598b  # T-598b: la herramienta por ruta absoluta
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/p20-distritos.yml"
@@ -70,7 +75,7 @@ def _paso(clave: str, valor: str) -> str:
     for job in doc["jobs"].values():
         for step in job.get("steps") or []:
             if step.get(clave) == valor:
-                return step["run"]
+                return _t598b.con_ruta_absoluta(step["run"])
     raise AssertionError(f"paso {valor} ausente")
 
 

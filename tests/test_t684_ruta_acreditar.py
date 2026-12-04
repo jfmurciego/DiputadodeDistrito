@@ -1,8 +1,9 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-684, la ruta «acreditar» de la P00 llega a la evidencia pre-M04 y la P20 principal la recibe.
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t684_ruta_acreditar_v1.0.0_20261202.py
+CAMBIOS 1.0.1: T-598b: P24 sube la evidencia a R2 con producto_r2.py; el nombre está en `env.PRODUCTO` (antes `with.name`).
 CAMBIOS 1.0.0: fichero nuevo (D-273).
 MOTIVO: run 46907855327 (nac08). Tras una P10 separada, el catálogo tenía la evidencia de pre-generación PENDING y el
   plan pidió acreditar. Pero en p20-distritos.yml `resolve`, `official_sources` y `m01` no llevaban función de estado, y
@@ -107,7 +108,7 @@ class P00PasaLaEvidenciaAcreditada(unittest.TestCase):
         jobs = _leer(P20)["jobs"]
         for paso in jobs["pre_m04_evidence"]["steps"]:
             if paso.get("name") == "Publicar evidencia pre-M04 inmutable":
-                return paso["with"]["name"]
+                return (paso.get("with") or {}).get("name") or paso["env"]["PRODUCTO"]  # T-598b: a R2
         self.fail("P24 ya no publica «Publicar evidencia pre-M04 inmutable»")
 
     def test_p20_recibe_el_artefacto_de_acreditar(self):

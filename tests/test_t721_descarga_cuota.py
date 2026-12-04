@@ -1,6 +1,9 @@
 """T-721: toda descarga de la cadena pasa por herramientas/descargar_artefacto.py: cuota reintentada y respaldo en R2 con sha256.
 
 Respuestas de `gh`, de la API y de R2 simuladas; sin red ni esperas reales. Cada caso con su control negativo.
+T-598b (P20 1.1.0): los productos de la cadena van a R2 (`herramientas/producto_r2.py`). El paso de P20 del ensayo ya no baja de
+Actions: el ensayo con las provincias comprueba que lo lee de R2 y falla cerrado sin él (44), sin ir a Actions; los diagnósticos de
+P20 también se leen de R2 (0 descargas `--sin-respaldo`). Los respaldos de Actions que quedan (runs anteriores) van por el envoltorio.
 """
 import hashlib
 import io
@@ -232,18 +235,43 @@ class EnsayoCadena(unittest.TestCase):
             p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=self.RAIZ, env=env, capture_output=True, text=True)
             return p, (Path(td) / "destino" / "paquete.txt").exists(), int((Path(td) / "n").read_text())
 
-    def test_todos_los_territorios_recuperan_la_cuota_y_fallan_cerrado_sin_r2(self):
+    def _ejecutar_r2(self, paso, territorio, en_r2):
+        """T-598b: el `run:` real con R2 simulado (`aws` de prueba) y un `gh` que cuenta llamadas: no debe haber ninguna."""
+        import os
+        from tests import _t598b
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            r2 = _t598b.r2_simulado(td)
+            self._gh_falso(td, 0)
+            run = "123456"
+            nombre = f"ddd-source-package-{run}-campaign-{run}-1--01--{territorio}"
+            if en_r2:
+                src = td / "src"
+                src.mkdir()
+                (src / "paquete.txt").write_text(territorio, encoding="utf-8")
+                _t598b.subir_producto(r2, run, nombre, src)
+            env = {k: str(v) for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_"))}
+            env.update({k: v for k, v in r2.items() if k != "PATH_R2"})
+            env.update({"PATH": f"{r2['PATH_R2']}:{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r",
+                        "PYTHONPATH": str(self.RAIZ), "PRODUCTO": nombre, "RUN_PRODUCTO": run, "PRODUCTO_DESTINO": f"{td}/destino",
+                        "GITHUB_OUTPUT": os.devnull})
+            p = subprocess.run(["bash", "-eo", "pipefail", "-c", _t598b.con_ruta_absoluta(paso["run"])], cwd=td, env=env,
+                               capture_output=True, text=True)
+            n = int((td / "n").read_text()) if (td / "n").exists() else 0
+            return p, (td / "destino" / "paquete.txt").exists(), n
+
+    def test_todos_los_territorios_leen_de_r2_y_fallan_cerrado_sin_el_producto(self):
         paso = self._paso()
+        self.assertIn("producto_r2.py bajar", paso["run"])  # T-598b: de R2, no de Actions
         territorios = self._territorios()
         self.assertGreaterEqual(len(territorios), 52)
         for t in territorios:
             with self.subTest(territorio=t):
-                p, hay, n = self._ejecutar(paso, t, fallos=2)  # cuota que se recupera al tercer intento
-                self.assertEqual((p.returncode, hay, n), (0, True, 3), p.stderr)
-                p, hay, n = self._ejecutar(paso, t, fallos=99)  # cuota agotada, sin R2 configurado: falla cerrado con la causa
-                self.assertEqual((p.returncode, hay, n), (75, False, 4))
-                self.assertIn("ARTIFACT_EGRESS_QUOTA", p.stderr)
-                self.assertIn("R2_NO_CONFIGURADO", p.stderr)
+                p, hay, n = self._ejecutar_r2(paso, t, en_r2=True)
+                self.assertEqual((p.returncode, hay, n), (0, True, 0), p.stderr)
+                p, hay, n = self._ejecutar_r2(paso, t, en_r2=False)  # sin el producto: falla cerrado, sin probar Actions
+                self.assertEqual((p.returncode, hay, n), (44, False, 0), p.stderr)
+                self.assertIn("PRODUCTO_AUSENTE", p.stderr)
 
     def test_control_negativo_el_run_sin_envoltorio_no_pasa_el_ensayo(self):
         """Con `gh run download` suelto (como antes de T-721) el primer 503 de cuota ya mata el paso: el ensayo lo detecta."""
@@ -297,8 +325,8 @@ class BuclesDeCandidatos(unittest.TestCase):
         import re
         for nombre in ("p20-distritos", "p30-resultados-electorales"):
             texto = (self.RAIZ / ".github" / "workflows" / f"{nombre}.yml").read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r"descargar_artefacto[^\n]*>/dev/null 2>&1", texto).__len__(),
-                             2 if nombre == "p20-distritos" else 0, nombre)  # solo las 2 de diagnóstico de P20, con --sin-respaldo
+            # T-598b: los 2 diagnósticos de P20 (antes `--sin-respaldo`) se leen de R2 con producto_r2.py: ninguna queda aquí
+            self.assertEqual(re.findall(r"descargar_artefacto[^\n]*>/dev/null 2>&1", texto).__len__(), 0, nombre)
             self.assertIn("baja_candidato", texto)
             self.assertIn("source herramientas/descargar_candidato.sh", texto)
 

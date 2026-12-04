@@ -2,8 +2,9 @@
 """T-529: el mapa de almacenamiento declara dónde vive cada clase de dato y el repositorio no escribe nada fuera de él.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.0.0_20261129.py
+VERSIÓN: 1.1.1 · FECHA: 2026-12-02 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.1.0_20261202.py
+CAMBIOS: 1.1.1 (T-598b): el control negativo del detector usa `ddd-historico-` (P00 Campaña): `ddd-audit-` ya no se sube.
 CAMBIOS: 1.1.0 (T-598b): los dos sentidos: además de «lo que se sube está en el mapa», «lo que lista el mapa se sube»
   (un prefijo de `artefactos` sin ningún `upload-artifact` que empiece por él falla), con su control negativo.
   1.0.0: fichero nuevo.
@@ -150,12 +151,12 @@ class MapaAlmacenamiento(unittest.TestCase):
         self.assertEqual(sin, {}, f"claves de R2 sin clase en {MAPA.name} (primeras 10): {dict(list(sin.items())[:10])}")
 
     def test_el_detector_ve_una_clase_que_falta(self):
-        """Sin la clase de las auditorías, el detector de upload-artifact tiene que dar error."""
+        """Sin la clase de los estados de etapa, el detector de upload-artifact tiene que dar error."""
         mapa = cargar()
-        mapa["clases"] = [c for c in mapa["clases"] if c["id"] != "actions_auditorias"]
+        mapa["clases"] = [c for c in mapa["clases"] if c["id"] != "actions_estados_etapa"]
         prefijos = _prefijos_artefactos(mapa)
         sin = [n for n in nombres_upload_artifact() if not any(n.startswith(p) for p in prefijos)]
-        self.assertIn("ddd-audit-", sin)
+        self.assertIn("ddd-historico-", sin)
         mapa = cargar()
         mapa["clases"] = [c for c in mapa["clases"] if c["id"] != "paquetes_p10"]
         self.assertFalse(_cubre_r2(mapa, "arc-e/paquetes-p10/x.zip"))

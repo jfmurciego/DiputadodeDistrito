@@ -113,9 +113,10 @@ class CommonWorkflowRoutingTests(unittest.TestCase):
         self.assertIn("Conservar snapshot oficial adquirido", names)
         checkpoint = next(s for s in steps if s.get("name") == "Conservar checkpoint de adquisición oficial si existe")
         self.assertIn("always()", checkpoint["if"])
-        self.assertEqual(checkpoint["with"]["retention-days"], 7)
+        # T-598b: a R2 (sin caducidad), no a Actions
+        self.assertIn("producto_r2.py subir", checkpoint["run"])
         snapshot = next(s for s in steps if s.get("name") == "Conservar snapshot oficial adquirido")
-        self.assertEqual(snapshot["with"]["retention-days"], 90)
+        self.assertIn("producto_r2.py subir", snapshot["run"])
 
 
 class CommonPackageValidationRegressionTests(unittest.TestCase):

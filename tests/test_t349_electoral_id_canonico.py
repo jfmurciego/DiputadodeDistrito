@@ -181,16 +181,22 @@ fi
         gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
 
     def _recuperar(self, artifact_territory: str, manifest_territory: str):
+        """T-598b: el paquete registrado está en R2 (simulado) con su identidad, como lo deja P12 desde T-598b."""
+        from tests import _t598b
         with tempfile.TemporaryDirectory() as td:
             cwd = Path(td)
-            self._gh(cwd, manifest_territory)
+            r2 = _t598b.r2_simulado(cwd)
+            nombre = f"ddd-electoral-package-{artifact_territory}-2025-{RUN}"
+            pkg = cwd / "pkg"
+            pkg.mkdir()
+            (pkg / "manifest.json").write_text(f'{{"territory_id":"{manifest_territory}","decision":"REUSE"}}', encoding="utf-8")
+            identidad = _t598b.subir_producto(r2, RUN, nombre, pkg)
             out, summ = cwd / "out.txt", cwd / "summary.md"
             out.touch(); summ.touch()
-            env = dict(os.environ, PATH=f"{cwd / 'bin'}:{os.environ['PATH']}", GITHUB_OUTPUT=str(out),
-                       GITHUB_STEP_SUMMARY=str(summ), GITHUB_REPOSITORY="o/r", TERRITORY_ID=CANON, EDITION="2025",
-                       REGISTERED_RUN_ID=str(RUN), REGISTERED_ARTIFACT_NAME=f"ddd-electoral-package-{artifact_territory}-2025-{RUN}",
-                       REGISTERED_ARTIFACT_SHA256="a" * 64, PYTHONPATH=str(ROOT))  # T-721: la bajada pasa por herramientas.descargar_artefacto
-            r = subprocess.run(["bash", "-eo", "pipefail", "-c", _paso("Recuperar paquete electoral registrado")],
+            env = dict(os.environ, **{k: v for k, v in r2.items() if k != "PATH_R2"}, PATH=f"{r2['PATH_R2']}:{os.environ['PATH']}",
+                       GITHUB_OUTPUT=str(out), GITHUB_STEP_SUMMARY=str(summ), GITHUB_REPOSITORY="o/r", TERRITORY_ID=CANON,
+                       EDITION="2025", REGISTERED_RUN_ID=str(RUN), REGISTERED_ARTIFACT_NAME=nombre, REGISTERED_ARTIFACT_SHA256=identidad)
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", _t598b.con_ruta_absoluta(_paso("Recuperar paquete electoral registrado"))],
                                cwd=cwd, env=env, capture_output=True, text=True)
             return r.returncode, out.read_text(), summ.read_text(), (cwd / ".ddd-electoral-previous").exists(), r.stdout + r.stderr
 

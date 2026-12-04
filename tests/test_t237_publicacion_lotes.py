@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 """T-237: publicación por lotes en la P50 (`production_run_id` con varios runs 00, todo o nada).
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.1 · FECHA: 2026-11-12 · ESTADO: candidato
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.2 · FECHA: 2026-12-04 · ESTADO: candidato
+CAMBIOS 1.1.2 (T-598b, P40 1.14.0): la rama «completa» baja por el envoltorio de T-721 (`python3 -m herramientas.descargar_artefacto
+  --repo "$GITHUB_REPOSITORY"`, un patrón por llamada): el entorno del paso lleva `GITHUB_REPOSITORY` (como el runner) y un `python3`
+  real (en la imagen de CI no está en /usr/bin). El `gh` falso y las aserciones, iguales.
 CAMBIOS 1.1.0 (T-239): descarga selectiva y en paralelo; el `gh` falso simula los artefactos de una 00 y respeta --pattern.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_t237_publicacion_lotes_v1.1.0_20261112.py
+ANTERIOR: legacy/tests/test_t237_publicacion_lotes_v1.1.1_20261204.py
 Repetidos: se RECHAZAN (no se deduplican). Lista vacía: «solo sitio» (como T-125).
 """
 import json
@@ -143,11 +146,12 @@ for name in "${{!arts[@]}}"; do
 done
 """, encoding="utf-8")
         gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+        os.symlink(sys.executable, self.bin / "python3")  # T-598b: el envoltorio de T-721 en la rama «completa»
         self.prod = self.tmp / "production"
 
     def _bash(self, script, run_ids):
         script = script.replace("/tmp/production", str(self.prod))
-        env = {**os.environ, "PRODUCTION_RUN_ID": run_ids, "SCENARIO_ID": "", "PYTHONPATH": str(ROOT),
+        env = {**os.environ, "PRODUCTION_RUN_ID": run_ids, "SCENARIO_ID": "", "PYTHONPATH": str(ROOT), "GITHUB_REPOSITORY": "o/r",
                "PATH": f"{self.bin}:{os.environ['PATH']}"}
         return subprocess.run(["bash", "-c", script], cwd=self.tmp, env=env, capture_output=True, text=True)
 
