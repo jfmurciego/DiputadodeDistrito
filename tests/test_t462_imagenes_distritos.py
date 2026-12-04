@@ -2,13 +2,14 @@
 """T-462: imagen de cada distrito (P18 de Wikidata del municipio, licencia comprobada en Commons, WebP 800 px, R2).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-04 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.2.0_20261204.py
-CAMBIOS: 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
+VERSIÓN: 1.4.0 · FECHA: 2026-12-04 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.3.0_20261204.py
+CAMBIOS: 1.4.0 (T-731): reintentos de HTTP 429 con un servidor HTTP local falso (429 dos veces y luego 200; 429 permanente → `IMG_429`; Retry-After respetado y acotado; ritmo mínimo entre peticiones). 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
 MOTIVO: sin red; la red se simula con respuestas sintéticas con la forma de las de Wikidata y Commons. Cifras de los distritos: T-458 §3.1.
 """
 from __future__ import annotations
 
+import http.server
 import importlib.util
 import io
 import json
@@ -17,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -181,6 +183,88 @@ def _csv(d: Path):
 
 
 @SIN_PIL
+class _Falso(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        srv = self.server
+        srv.peticiones += 1
+        if srv.peticiones <= srv.fallos:
+            self.send_response(429)
+            if srv.retry_after is not None:
+                self.send_header("Retry-After", srv.retry_after)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(srv.cuerpo)))
+        self.end_headers()
+        self.wfile.write(srv.cuerpo)
+
+    def log_message(self, *a):
+        pass
+
+
+class Reintento429(unittest.TestCase):  # T-731
+    def _servidor(self, fallos, retry_after=None):
+        srv = http.server.HTTPServer(("127.0.0.1", 0), _Falso)
+        srv.peticiones, srv.fallos, srv.retry_after, srv.cuerpo = 0, fallos, retry_after, b"IMAGEN"
+        threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        return srv, f"http://127.0.0.1:{srv.server_port}/x.jpg"
+
+    def _parches(self, dormidas):
+        return (mock.patch.object(im, "ESQUEMAS", {"http"}), mock.patch.dict(im.HOSTS, {"127.0.0.1": "imagen"}),
+                mock.patch.object(im, "_dormir", dormidas.append), mock.patch.object(im, "_ultima", [None]))
+
+    def test_429_dos_veces_y_luego_200(self):
+        srv, url = self._servidor(2, retry_after="3")
+        d = []
+        a, b, c, e = self._parches(d)
+        with a, b, c, e:
+            self.assertEqual(im._abrir(url), b"IMAGEN")
+        self.assertEqual(srv.peticiones, 3)
+        self.assertEqual([x for x in d if x >= 1], [3.0, 3.0])  # Retry-After respetado
+
+    def test_429_permanente_error_claro_tras_n_intentos(self):
+        srv, url = self._servidor(10**6)
+        d = []
+        a, b, c, e = self._parches(d)
+        with a, b, c, e:
+            with self.assertRaises(im.ErrorImagenes) as r:
+                im._abrir(url)
+        self.assertEqual(r.exception.codigo, "IMG_429")
+        self.assertIn(str(im.INTENTOS_429), str(r.exception))
+        self.assertEqual(srv.peticiones, im.INTENTOS_429)
+        esperas = [x for x in d if x >= 1]
+        self.assertEqual(esperas, sorted(esperas))  # exponencial, no decreciente
+        self.assertTrue(all(x <= im.ESPERA_429_MAX for x in esperas))
+
+    def test_retry_after_enorme_se_acota(self):
+        srv, url = self._servidor(1, retry_after="99999")
+        d = []
+        a, b, c, e = self._parches(d)
+        with a, b, c, e:
+            im._abrir(url)
+        self.assertEqual(max(d), im.ESPERA_429_MAX)
+
+    def test_429_no_gasta_el_cupo_de_otros_errores(self):
+        srv, url = self._servidor(im.INTENTOS_429 - 1)
+        a, b, c, e = self._parches([])
+        with a, b, c, e:
+            self.assertEqual(im._abrir(url, intentos=1), b"IMAGEN")  # intentos=1 no admite reintento de red, sí los 429
+
+    def test_ritmo_minimo_entre_peticiones(self):
+        srv, url = self._servidor(0)
+        d, t = [], [100.0]
+        a, b, c, e = self._parches(d)
+        with a, b, c, e, mock.patch.object(im, "_reloj", lambda: t[0]), mock.patch.object(im, "MIN_INTERVALO", 0.5):
+            im._abrir(url)
+            t[0] += 0.1
+            im._abrir(url)
+        self.assertEqual(len(d), 1)
+        self.assertAlmostEqual(d[0], 0.4, places=6)
+
+
 class Descarga(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
