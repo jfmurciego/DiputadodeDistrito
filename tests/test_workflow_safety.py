@@ -1,11 +1,11 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: seguridad y gobierno de workflows
-VERSIÓN: 1.3.0
-FECHA: 2026-09-16
-CAMBIO: mantiene las puertas CI automáticas y permite un publicador web manual
-separado de toda ejecución territorial.
-ANTERIOR: versión 1.2.1 en historial Git.
+VERSIÓN: 1.4.0
+FECHA: 2026-12-03
+CAMBIO: T-707: la comprobación de legacy ausente (DDD_SKIP_LEGACY_CHECK=1) deja de salir en verde sin
+comprobar nada: va en tests propios que se marcan skip con su motivo.
+ANTERIOR: legacy/tests/test_workflow_safety_v1.3.0_20261203.py
 """
 import os
 from pathlib import Path
@@ -21,6 +21,11 @@ class WorkflowSafety(unittest.TestCase):
         "regresion-m06-aragon.yml":"regresion-m06-aragon_v1.6.1.yml",
         "regresion-m06-castilla-y-leon.yml":"regresion-m06-castilla-y-leon_v1.3.0.yml",
     }
+    SUSTITUIDOS={
+        "_reutilizable-promocion-m01-m03.yml":"_reutilizable-promocion-m01-m03_v1.0.0.yml",
+        "exportar-aragon-flourish.yml":"exportar-aragon-flourish_v1.1.0.yml",
+        "publicar-sitio.yml":"publicar-sitio_v2.2.0.yml",
+    }
     AUTOMATIC_ONLY={
         "p90-automatico.yml":{"push","pull_request","schedule","workflow_run"},
     }
@@ -29,16 +34,6 @@ class WorkflowSafety(unittest.TestCase):
         archived=ROOT/"legacy/workflows/consolidacion-interfaz"
         for active in self.ARCHIVED_MANUAL:
             self.assertFalse((WORKFLOWS/active).exists(),active)
-
-        if archived.is_dir():
-            for historical in self.ARCHIVED_MANUAL.values():
-                self.assertTrue((archived/historical).is_file(),historical)
-        else:
-            self.assertEqual(
-                os.environ.get("DDD_SKIP_LEGACY_CHECK"),
-                "1",
-                "legacy ausente fuera del entorno reproducible autorizado",
-            )
 
         for name,required in self.AUTOMATIC_ONLY.items():
             data=yaml.safe_load((WORKFLOWS/name).read_text(encoding="utf-8")) or {}
@@ -81,24 +76,30 @@ class WorkflowSafety(unittest.TestCase):
 
 
     def test_workflows_sustituidos_estan_archivados(self):
-        archived=ROOT/"legacy/workflows/cleanup_2026-09-14"
-        expected={
-            "_reutilizable-promocion-m01-m03.yml":"_reutilizable-promocion-m01-m03_v1.0.0.yml",
-            "exportar-aragon-flourish.yml":"exportar-aragon-flourish_v1.1.0.yml",
-            "publicar-sitio.yml":"publicar-sitio_v2.2.0.yml",
-        }
+        expected=self.SUSTITUIDOS
         for active in expected:
             self.assertFalse((WORKFLOWS/active).exists())
 
-        if archived.is_dir():
-            for historical in expected.values():
-                self.assertTrue((archived/historical).is_file(),historical)
-        else:
-            self.assertEqual(
-                os.environ.get("DDD_SKIP_LEGACY_CHECK"),
-                "1",
-                "legacy ausente fuera del entorno reproducible autorizado",
-            )
+
+    def _exigir_legacy(self,carpeta):
+        """T-707: legacy ausente solo se admite en la imagen (DDD_SKIP_LEGACY_CHECK=1) y entonces el test se marca skip."""
+        if carpeta.is_dir():
+            return
+        if os.environ.get("DDD_SKIP_LEGACY_CHECK")!="1":
+            self.fail("legacy ausente fuera del entorno reproducible autorizado")
+        self.skipTest("legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+
+    def test_pesados_archivados_estan_en_legacy(self):
+        archived=ROOT/"legacy/workflows/consolidacion-interfaz"
+        self._exigir_legacy(archived)
+        for historical in self.ARCHIVED_MANUAL.values():
+            self.assertTrue((archived/historical).is_file(),historical)
+
+    def test_workflows_sustituidos_estan_en_legacy(self):
+        archived=ROOT/"legacy/workflows/cleanup_2026-09-14"
+        self._exigir_legacy(archived)
+        for historical in self.SUSTITUIDOS.values():
+            self.assertTrue((archived/historical).is_file(),historical)
 
     def test_produccion_aplica_politica_geometrica_y_preserva_excepciones(self):
         state_builder=(ROOT/"herramientas/estado_produccion.py").read_text(encoding="utf-8")

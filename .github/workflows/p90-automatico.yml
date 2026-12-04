@@ -1,10 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.5
-# CAMBIOS 1.7.5: T-706b (orden del Planificador, CI aprobada por el propietario hasta el 05-12): la batería `suite` pasa de 5 a 6 grupos
-#   (`matrix.grupo` 1-6 y `GRUPOS: 6`; el reparto LPT de `herramientas/repartir_tests.py` es el mismo). Los check-runs pasan a `suite (1)`…`suite (6)`.
-#   Ningún `if`, `needs`, permiso ni paso cambia.
-# MOTIVO 1.7.5: con 5 grupos el peor tardaba 12-14 min (total de CPU ~2.650-2.800 s, suelo ~9,5 min); con 6 el suelo baja a ~8 min.
+# VERSIÓN: 1.7.6
+# CAMBIOS 1.7.6: T-706b (orden del Planificador, CI aprobada por el propietario hasta el 05-12): la batería `suite` pasa de 5 a 6 grupos
+#   (`matrix.grupo` 1-6, `GRUPOS: 6` y «grupo n de 6»; el reparto LPT de `herramientas/repartir_tests.py` es el mismo). Los check-runs pasan a
+#   `suite (1)`…`suite (6)`. Ningún `if`, `needs`, permiso ni paso cambia.
+# MOTIVO 1.7.6: con 5 grupos el peor `suite (n)` tardaba 8-14 min (suelo ~9,5 min por el total de CPU); con 6 baja a ~8 min.
+# ANTERIOR (1.7.5): legacy/workflows/p90-automatico_v1.7.5_20261204.yml
+# CAMBIOS 1.7.5: T-707: el job `guardian` (árbol completo, sin DDD_SKIP_LEGACY_CHECK) corre `test_t585_poda_legacy_workflows`, `test_t545_legacy`
+#   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `legacy/` completo).
+#   Un paso nuevo con PyYAML; disparadores, permisos y el resto de pasos, idénticos.
 # ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
@@ -329,6 +333,10 @@ jobs:
         run: python -m unittest tests.test_reanudacion_m08_huerfano -v
       - name: Verificar geometría original INE 2025 en checkout
         run: python -m unittest tests.test_national_ine_original_parts -v
+      - name: Probar legacy completo (T-707; la imagen de pruebas no lo trae)
+        run: |
+          python -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python -m unittest tests.test_t585_poda_legacy_workflows tests.test_t545_legacy tests.test_workflow_safety tests.test_r038_operacion_limpia -v
 
   suite:
     permissions: {contents: read}
