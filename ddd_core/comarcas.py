@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 import pandas as pd
+from ddd_core.lectura_texto import leer_muestra
 
 def normalize_municipality_key(value):
     if value is None or (isinstance(value,float) and pd.isna(value)):return None
@@ -16,7 +17,8 @@ def load_comarcas(cfg):
     if not raw:raise ValueError("Falta io.input.comarcas.path")
     p=Path(raw).expanduser().resolve()
     if not p.exists():raise FileNotFoundError(f"Fuente comarcal no encontrada: {p}")
-    with p.open("rb") as handle:sample=handle.read(4096).decode("utf-8",errors="replace")
+    # T-714: muestra sin cortar caracteres y estricta (antes errors="replace"); la lectura completa ya era utf-8-sig estricta.
+    with p.open("rb") as handle:sample=leer_muestra(handle,"utf-8-sig")
     sep=cfg.get("sep","auto")
     source=pd.read_csv(p,sep=_sniff_sep(sample) if sep=="auto" else sep,dtype=str,encoding="utf-8-sig")
     join=cfg.get("join",{}) or {};key=join.get("comarcas_key_col","Municipio código");code=join.get("comarca_code_col","Comarca código");name=join.get("comarca_name_col","Comarca nombre")

@@ -1,6 +1,7 @@
 """T-556 (P90 1.5.6, D-232 opción A): los jobs de P90 que leen las claves de R2 de la web declaran `environment: publicacion`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t556_p90_entorno_publicacion_v1.1.0_20261130.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.3.0 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t556_p90_entorno_publicacion_v1.2.0_20261203.py
+CAMBIOS 1.3.0: T-706b (P90 1.7.5): se deshace también el sexto grupo de la batería (`tests/_t706b.py`).
 CAMBIOS 1.2.0: T-583 (P90 1.6.0): antes de deshacer T-556 se deshace la CI por niveles (`tests/_t583.py`).
 
 (1) Todo job de P90 que usa un SECRETO R2_SITIO_*/R2_WEB_* o lee R2_SITIO_*/R2_WEB_* desde main declara `environment: publicacion` (los
@@ -15,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t556, _t583, _t596  # T-596 (PAUT 1.7.0)
+from tests import _t556, _t583, _t596, _t706b, _t713  # T-596 (PAUT 1.7.0)
 from tests._uses_sin_version import cargar
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,7 +70,7 @@ class EntornoPublicacion(unittest.TestCase):
     def test_ningun_otro_cambio(self):
         self.assertEqual(hashlib.sha256(ANTERIOR.read_bytes()).hexdigest(), SHA_ANTERIOR)
         antes = cargar(ANTERIOR.read_text(encoding="utf-8"))
-        ahora = _t556.deshacer(_t596.deshacer(_t583.deshacer(self.d)))  # T-583 (1.6.0), posterior
+        ahora = _t556.deshacer(_t596.deshacer(_t583.deshacer(_t713.deshacer(_t706b.deshacer(self.d)))))  # T-583 (1.6.0), posterior
         for d in (antes, ahora):
             d.pop("name", None)  # la cabecera de versión va en comentarios; se compara el workflow
         self.assertEqual(ahora, antes)
@@ -77,11 +78,11 @@ class EntornoPublicacion(unittest.TestCase):
     def test_control_negativo_otro_cambio_o_entorno_distinto(self):
         d = cargar(P90.read_text(encoding="utf-8"))
         d["jobs"]["publicar_web"]["timeout-minutes"] = 99
-        self.assertNotEqual(_t556.deshacer(_t596.deshacer(_t583.deshacer(d))), cargar(ANTERIOR.read_text(encoding="utf-8")))
+        self.assertNotEqual(_t556.deshacer(_t596.deshacer(_t583.deshacer(_t713.deshacer(_t706b.deshacer(d))))), cargar(ANTERIOR.read_text(encoding="utf-8")))
         d = cargar(P90.read_text(encoding="utf-8"))
         d["jobs"]["limpiar_pruebas"]["environment"] = "registro"
         with self.assertRaises(AssertionError):
-            _t556.deshacer(_t596.deshacer(_t583.deshacer(d)))
+            _t556.deshacer(_t596.deshacer(_t583.deshacer(_t713.deshacer(_t706b.deshacer(d)))))
 
 
 if __name__ == "__main__":

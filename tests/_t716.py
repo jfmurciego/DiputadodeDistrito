@@ -1,5 +1,5 @@
-"""T-716 (P20 1.0.13): deshace en memoria la vista de campaña del paso «Resolver territorio, edición y recorrido necesario»
-(resolver_interfaz), para las equivalencias. Devuelve el paso a su forma de 1.0.12 tomándolo de la copia legacy congelada.
+"""T-716 (P20 1.0.15): deshace en memoria la vista de campaña del paso «Resolver territorio, edición y recorrido necesario»
+(resolver_interfaz), para las equivalencias. Devuelve el paso a su forma de 1.0.14 tomándolo de la copia legacy congelada.
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 PASO = "Resolver territorio, edición y recorrido necesario"
-LEGACY = Path(__file__).resolve().parents[1] / "legacy/workflows/p20-distritos_v1.0.12_20261203.yml"
+LEGACY = Path(__file__).resolve().parents[1] / "legacy/workflows/p20-distritos_v1.0.14_20261204.yml"
 
 
 def deshacer(nombre, doc):

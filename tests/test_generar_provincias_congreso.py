@@ -1,4 +1,4 @@
-"""Versión 1.4.0; 2026-11-08; candidato. 1.4.0: excluye los gemelos Congreso 350 (T-102, batch congreso_350). 1.3.0: puentes heredados de los contratos autonómicos. 1.2.0: Baleares y Las Palmas con reparto fijado. 1.1.0: provincias insulares con partición declarada. Coherencia del alta de las provincias del Congreso.
+"""Versión 1.5.0; 2026-12-03; candidato. 1.5.0: Las Palmas 7/1/2 y techo general 1,15 (T-666c, D-268 y D-275 derogan D-83; anterior: legacy/tests/test_generar_provincias_congreso_v1.4.0_20261203.py). 1.4.0: excluye los gemelos Congreso 350 (T-102, batch congreso_350). 1.3.0: puentes heredados de los contratos autonómicos. 1.2.0: Baleares y Las Palmas con reparto fijado. 1.1.0: provincias insulares con partición declarada. Coherencia del alta de las provincias del Congreso.
 Origen: nuevo, sin predecesor. Cada provincia dada de alta por generar_provincias_congreso.py debe estar
 declarada igual en catálogo, política, matriz, registro, contrato Infoelectoral y contrato M01–M06.
 """
@@ -89,9 +89,10 @@ class CongressProvincesTests(unittest.TestCase):
         self.assertEqual(partition["bridges"], contract["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"])
 
     def test_owner_fixed_island_apportionment(self):
-        # Decisión del propietario 31-10-2026: Mallorca 7, Menorca 1, Ibiza y Formentera 2; Lanzarote solo.
+        # Decisión del propietario 31-10-2026: Mallorca 7, Menorca 1, Ibiza y Formentera 2. Las Palmas: D-268 (escalera,
+        # propietario) aplicada por D-275 deroga D-83: Gran Canaria 7, Fuerteventura 1, Lanzarote y La Graciosa 2.
         expected = {"nac07": {"07-C01": 7, "07-C02": 1, "07-G01": 2},
-                    "nac35": {"35-C01": 8, "35-C02": 1, "35-G01": 1}}
+                    "nac35": {"35-C01": 7, "35-C02": 1, "35-G01": 2}}
         for tid, quota in expected.items():
             contract = _load(f"territorios/{tid}/config/{tid}_2025.yaml")
             self.assertEqual(quota, contract["validation"]["province_districts"])
@@ -99,7 +100,8 @@ class CongressProvincesTests(unittest.TestCase):
             self.assertEqual(bridges, contract["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"])
         baleares = _load("territorios/nac07/config/nac07_2025.yaml")["validation"]
         self.assertEqual(["07-C02", "07-G01"], baleares["population_floor_exempt_partitions"])
-        self.assertEqual(1.4, _load("territorios/nac35/config/nac35_2025.yaml")["validation"]["population_cap_ratio"])
+        # P08 retirado en T-666c (D-268: nunca umbrales por territorio): Las Palmas con el techo general del Congreso.
+        self.assertEqual(1.15, _load("territorios/nac35/config/nac35_2025.yaml")["validation"]["population_cap_ratio"])
 
     def test_enclaves_inherit_governed_regional_bridges(self):
         # Palencia (run 41235453115) falló sin ellos: «grafo territorial no supera conectividad administrativa».

@@ -8,11 +8,11 @@ MOTIVO: ensayo de cadena de T-715. El paso leía el catálogo de main (`resolve 
   paraba con «No existe opción generation única» antes de llegar a la puerta de T-698, que sí lee el estado de la campaña.
 QUÉ HACE: la plantilla de T-698 (git real, `gh` de prueba, almacén de campaña en disco, bloques `run:` REALES con
   `bash -eo pipefail`) con la cadena real P11 → P11 PENDING → P24 por territorio y, a continuación, el paso real:
-    - `ReproduceElFalloReal`: el paso de la 1.0.12 (legacy/workflows/p20-distritos_v1.0.12_20261203.yml) cae en «pendiente»
-      y «sin_preparar» con el mensaje del ensayo de T-715; el de la 1.0.13 pasa y llega a la puerta de T-698 (real, verde).
+    - `ReproduceElFalloReal`: el paso de la 1.0.14 (legacy/workflows/p20-distritos_v1.0.14_20261204.yml) cae en «pendiente»
+      y «sin_preparar» con el mensaje del ensayo de T-715; el de la 1.0.15 pasa y llega a la puerta de T-698 (real, verde).
     - `LasCincuentaYDosProvincias`: el número real de provincias (los 52 ids `nacNN` del catálogo vivo, solo identidad),
       en estados de main mezclados y UNA P00; el territorio llega como nombre, como en la P00.
-    - `FueraDeCampanaNoCambia`: sin campaña, la 1.0.13 y la 1.0.12 dan la misma salida y no se crea vista.
+    - `FueraDeCampanaNoCambia`: sin campaña, la 1.0.15 y la 1.0.14 dan la misma salida y no se crea vista.
     - `VistaVacia`: en campaña sin capturas del territorio: 26 P20_VISTA_CAMPANA_VACIA, sin leer main.
 TRAMO SIMULADO: P11 registrar (como en T-698) y, en las 52, P24 (una captura de orden 20 que habilita la fila). Ningún
   estado es el vivo de una provincia: el repositorio es sintético y del catálogo vivo solo se leen los ids.
@@ -35,7 +35,7 @@ from tests.test_t698_habilitacion_campana import (
     EscenarioLote, ROOT, contrato_de, contrato_fresco, fila_en_main, fila_fresca, _yaml,
 )
 
-LEGACY = ROOT / "legacy/workflows/p20-distritos_v1.0.12_20261203.yml"
+LEGACY = ROOT / "legacy/workflows/p20-distritos_v1.0.14_20261204.yml"
 PASO = "Resolver territorio, edición y recorrido necesario"
 PUERTA = "Validar puerta efectiva antes de Formación inicial"
 HERRAMIENTAS = shutil.which("git") and shutil.which("bash") and shutil.which("jq")
@@ -80,7 +80,7 @@ class EscenarioResolver(EscenarioLote):
 
 @unittest.skipUnless(HERRAMIENTAS, "git, bash y jq necesarios")
 class ReproduceElFalloReal(unittest.TestCase):
-    """Criterio (3): sin producto previo y sin habilitar en main, rojo con la 1.0.12 y verde con la 1.0.13 hasta la puerta."""
+    """Criterio (3): sin producto previo y sin habilitar en main, rojo con la 1.0.14 y verde con la 1.0.15 hasta la puerta."""
 
     TERRITORIOS = {"nac41": "pendiente", "nac42": "sin_preparar", "nac43": "habilitado_anterior"}
 
