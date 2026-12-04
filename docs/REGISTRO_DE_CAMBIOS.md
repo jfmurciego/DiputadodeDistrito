@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.895
+Versión: 1.0.896
 Fecha: 2026-12-04
-Alcance: Coordinador — Estado tras las 52 provincias
+Alcance: T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_coordinador-estado-52.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ccaed18f847924fee0dc37e34bc8ebdd43be796d
+Cambios/motivo: entrada docs/registro/2026-12-04_t728-guardian-tests-vivos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5cf528a9376f738c3256c7c485015922cb5da7f8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ccaed18f847924fee0dc37e34bc8ebdd43be796d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
 - 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
 - 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
 - 1.0.893 · [2026-12-03 — T-677 — P00 Campaña: la prueba de humo sin claves de R2 (T-552)](registro/2026-12-03_t677-p00-humo-sin-claves.md)
