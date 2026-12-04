@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.899
+Versión: 1.0.900
 Fecha: 2026-12-04
-Alcance: T-687 — M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado
+Alcance: T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t687-escalera-certificado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e980fbe8321ddae71d71498d23301f326191c316
+Cambios/motivo: entrada docs/registro/2026-12-04_claude-t734-imagenes-reanudar.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:84f4aa53b635bcb204545a3f9c4b4366ad2d2f76
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:e980fbe8321ddae71d71498d23301f326191c316
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.900 · [2026-12-04 — T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo](registro/2026-12-04_claude-t734-imagenes-reanudar.md)
 - 1.0.899 · [2026-12-03 — T-687 — M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado](registro/2026-12-03_t687-escalera-certificado.md)
 - 1.0.898 · [2026-12-03 — T-689b — Ninguna página del INE entra sin huella](registro/2026-12-03_t-689b.md)
 - 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
