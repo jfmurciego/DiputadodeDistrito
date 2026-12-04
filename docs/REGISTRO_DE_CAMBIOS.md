@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.889
+Versión: 1.0.890
 Fecha: 2026-12-04
-Alcance: T-724c — Espejo de guiones en macOS y Windows dentro de PAUT
+Alcance: T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t724c-espejo-en-p90.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:21127c8ebf98ba6f32ecd9a6c80f0d65d55f6eb9
+Cambios/motivo: entrada docs/registro/2026-12-04_t726-identidad-particion-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8ebbd649f88c0583a655f6687cea1620694bf379
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:21127c8ebf98ba6f32ecd9a6c80f0d65d55f6eb9
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
 - 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
 - 1.0.888 · [2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite](registro/2026-12-03_t713-ci-concurrencia.md)
 - 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)

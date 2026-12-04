@@ -1745,3 +1745,5 @@ bfffcdb3986093c65d7d6aa80f4f3b9634ec821665dc5940e185f6026bd575c4	79988	legacy/wo
 63bc6de3225e9cd6cd712a9c15ae1cb65f9d21659b17a10497c9deadfca2a9c5	81716	legacy/workflows/p10-fuentes_v1.0.2_20261123.yml
 20234a06c6785a018731b736524e23aef31d796cb7de046f8134266c87a2aaa8	132903	legacy/workflows/p20-distritos_v1.0.0_20261117b.yml
 c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732	134331	legacy/workflows/p20-distritos_v1.0.1_20261123.yml
+# T-726: copia de legacy/workflows/ citada solo en la cabecera de un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.13. Recuperar: git show 0bd23b73036493ad90a9eec98ec2c640c6ca221f:<ruta>.
+925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml

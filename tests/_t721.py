@@ -1,4 +1,4 @@
-"""T-721 (P00 1.7.2, P10 1.0.14, P20 1.0.14, P30 1.0.9, P00 Campaña 1.4.3): deshace en memoria SOLO lo que añadió T-721, para las
+"""T-721 (P00 1.7.2, P10 1.0.14, P20 1.0.15, P30 1.0.9, P00 Campaña 1.4.3): deshace en memoria SOLO lo que añadió T-721, para las
 equivalencias con copias congeladas (`test_t379_3b_workflows`, `test_t379_3c_manifiesto`, …).
 
 PROYECTO: Diputado de Distrito
