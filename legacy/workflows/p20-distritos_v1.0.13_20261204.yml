@@ -1,6 +1,85 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.13
+# CAMBIOS 1.0.13: T-704 (PR A, contención; no cambia ningún resultado): el paso «P26 entorno del motor 2» fija setup-python
+#   al parche exacto que usa hoy (3.13.18) en vez del flotante '3.13', que toma el último parche disponible y cambia las
+#   huellas de P26 a mitad de campaña sin que nadie lo decida. Nada más cambia.
+# MOTIVO 1.0.13: P00 46998529785, job 143904624432 (nac13, «P26 Consolidación territorial»): «Successfully set up CPython
+#   (3.13.18)» (igual en los jobs 143904675317 y 143904894752).
+# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
+# CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
+#   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
+#   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
+#   la evidencia de este run en el ensayo, que solo llega a main en el cierre. El checkout y git no cambian; sin campaña,
+#   como la 1.0.11. En campaña sin capturas del territorio (orden <21) para cerrada: 26 «P20_VISTA_CAMPANA_VACIA».
+# MOTIVO 1.0.12: P00 47049380663 («Desde el principio»): nac28 (job 144068603518) y nac29 (job 144068207661) con
+#   «run/revisión/digest pre-M04 no coinciden con la habilitación registrada» (habilitación de un run anterior en main) y
+#   nac43 (job 144069446196) con «el contrato de generación cambió respecto a la evidencia» (contrato de main ligado al
+#   paquete anterior).
+# ANTERIOR (1.0.11): legacy/workflows/p20-distritos_v1.0.11_20261203.yml
+# CAMBIOS 1.0.11: T-653: los dos pasos «Publicar diagnóstico automático» (M04/M05 y certificación) ya no empujan a
+#   `diagnostico/auto` con `github.token` (el fichero tiene `contents: read` y GitHub devolvía 403): empaquetan con
+#   `--dry-run --stage-dir` y suben el paquete como artefacto `ddd-diagnostico-auto-<run>-<etapa>`. Sin ampliar permisos.
+# MOTIVO 1.0.11: run 46834486074 (Madrid), job 143337962518: «push fallido: Permission to … denied to github-actions[bot]».
+# ANTERIOR (1.0.10): legacy/workflows/p20-distritos_v1.0.10_20261203.yml
+# CAMBIOS 1.0.10: T-694: nombres de artefacto por territorio en la P00. (a) `entrada`: con `campana`, el espacio de artefactos
+#   debe ser `campaign-<este run>-<intento>--<ranura>--<territorio del contrato>`; si no, para cerrado con 23
+#   «P20_ARTIFACT_NAMESPACE_SIN_TERRITORIO» antes de subir nada (la P00 pasa la ranura 00 a «acreditar» y la 01 a P20).
+#   (b) P24 «Acreditar evidencia durable…» baja y acredita `ddd-state-<run>-M03/M03U` y `ddd-internal-units-<run>` con el
+#   espacio (`ARTIFACT_NAMESPACE`); antes los buscaba sin él. (c) Las búsquedas de un artefacto por nombre consultan
+#   `artifacts?name=` (el listado de 100 se quedaba corto con una matriz: 119 artefactos en el run fallido) y exigen uno solo:
+#   P24, P26 registrar (digest del M06 y referencias inmutables) y la búsqueda de punto de control de `resolver_interfaz`.
+# MOTIVO 1.0.10: run 46961719612 (15 territorios), job 143760763159: «PAQUETE_OTRO_TERRITORIO: el paquete es de nac02 y el
+#   contrato de nac05»: en «acreditar» los artefactos se llamaban `ddd-source-package-<run>` en los 15 territorios.
+# ANTERIOR (1.0.9): legacy/workflows/p20-distritos_v1.0.9_20261202.yml
+# CAMBIOS 1.0.9: T-690: P24 «Acreditar evidencia durable…» pasa `--source-commit "$SOURCE_REF"` a
+#   materializar_evidencia_pre_m04 (la evidencia guardaba HEAD, el commit local del «Registro en ensayo», y el handoff lo
+#   compara con SOURCE_REF); la base del ensayo queda en `campaign_state_base`, fuera de la identidad. persistir acepta
+#   el único commit del ensayo encima de SOURCE_REF (criterio de checkout_inmovil.py, T-634). La evaluación no
+#   habilitante (`pre_m04_diagnostic`) toma también el commit de código con checkout_inmovil.py y no HEAD.
+# MOTIVO 1.0.9: run 46930295861 (nac08), job 143646195905: exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide».
+# ANTERIOR (1.0.8): legacy/workflows/p20-distritos_v1.0.8_20261202.yml
+# CAMBIOS 1.0.8: T-684 (D-273): ruta «acreditar» (la 00 llama con `params` y sin `territory_id`): `resolve` lleva
+#   `if: !cancelled() && needs.entrada.result == 'success'` y `official_sources` y `m01` anteponen `!cancelled() &&`.
+#   En esa ruta `interfaz` y `resolver_interfaz` se saltan, y GitHub salta en cadena todo job sin función de estado
+#   cuyo antecesor (aunque sea indirecto) se saltó: `entrada` corría y `resolve`, P21 y pre_m04_evidence salían saltados.
+# MOTIVO 1.0.8: run 46907855327 (nac08), job 143560636474: la P20 no recibió evidencia M03U y la puerta rechazó la PENDING.
+# ANTERIOR (1.0.7): legacy/workflows/p20-distritos_v1.0.7_20261202.yml
+# CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
+#   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
+#   obtienen el commit de código con herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
+#   re-aplicadas; ese único commit, con el asunto del ensayo y solo rutas de registro (RUTAS_ROBOT o el catálogo de
+#   preparación), no cuenta como código. Cualquier otro cambio sigue saliendo con 48.
+# MOTIVO 1.0.7: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado».
+# ANTERIOR (1.0.6): legacy/workflows/p20-distritos_v1.0.6_20261202.yml
+# CAMBIOS 1.0.6: T-632: (a) P27 («Restaurar estado M06») alinea el contrato con el paquete durable del estado M06
+#   (herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
+#   (b) La puerta de generación avisa (::warning::, no bloquea) si la evidencia del catálogo es de otro año que el producto
+#   (herramientas/anios_evidencia_generacion.py); acreditar con la de 2025 queda acotado en el registro de T-632.
+# MOTIVO 1.0.6: ensayo local de la cadena nac43 (T-629): P27 auditaba con el contrato de 2023 y la puerta acreditaba con
+#   la evidencia pre-M04 de 2023 (run 43788811870).
+# ANTERIOR (1.0.5): legacy/workflows/p20-distritos_v1.0.5_20261201.yml
+# CAMBIOS 1.0.5: T-629: «Instalar fuentes en sus rutas contractuales» corre en cada etapa (y P24 unidades internas al restaurar):
+#   herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
+#   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
+#   Con contrato y paquete del mismo año, el contrato no cambia.
+# MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2023.zip».
+# ANTERIOR (1.0.4): legacy/workflows/p20-distritos_v1.0.4_20261201.yml
+# CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
+#   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
+#   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
+#   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Un paquete explícito sin digest sale con 52. El digest verificado
+#   pasa por `entrada` (source_package_artifact_sha256) al motor, que verifica igual los bytes que baja antes de extraerlos.
+#   Sustituye la comprobación que hacía la 00 antigua.
+# ANTERIOR (1.0.3): legacy/workflows/p20-distritos_v1.0.3_20261201.yml
+# CAMBIOS 1.0.3: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (pre_m04_evidence, pre_m04_diagnostic, registrar)
+#   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
+#   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
+#   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. 
+#   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
+# ANTERIOR (1.0.2): legacy/workflows/p20-distritos_v1.0.2_20261129.yml
+# CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
+# ANTERIOR (1.0.1): legacy/workflows/p20-distritos_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
@@ -161,6 +240,7 @@ jobs:
       checkpoint_run_id: ${{ steps.checkpoint.outputs.checkpoint_run_id }}
       source_package_run_id: ${{ steps.source_package.outputs.run_id }}
       source_package_artifact_name: ${{ steps.source_package.outputs.artifact_name }}
+      source_package_artifact_sha256: ${{ steps.source_package.outputs.artifact_sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -254,9 +334,16 @@ jobs:
               '{run_id:$run_id,stage:$stage,reason:$reason}' >> .ddd-checkpoint-selection/checkpoints_descartados.jsonl
           }
 
+          # T-694: un artefacto por nombre (`?name=`) y uno solo: un run de P00 con varios territorios pasa de 100 artefactos y,
+          # antes de T-694, repetía `ddd-decision-<run>` y `ddd-state-<run>-M0x` (uno por territorio): ambiguo = se descarta.
+          unico() {  # $1 run, $2 nombre → 0 si hay exactamente uno vivo; un fallo de la API para (va en `|| continue`, sin errexit)
+            local lista
+            lista="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?name=$2&per_page=100")" \
+              || { echo "::error::No se pudieron consultar los artefactos $2 del run $1."; exit 1; }
+            [[ "$(jq --arg n "$2" '[.artifacts[]|select(.name==$n and (.expired|not))]|length' <<<"$lista")" == 1 ]]
+          }
           for run_id in "${run_ids[@]}"; do
-            artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
-            jq -e --arg n "ddd-decision-$run_id" '.artifacts[] | select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null || continue
+            unico "$run_id" "ddd-decision-$run_id" || continue
             tmp_decision="$(mktemp -d)"
             if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "ddd-decision-$run_id" --dir "$tmp_decision" >/dev/null 2>&1; then
               rm -rf "$tmp_decision"; continue
@@ -278,7 +365,7 @@ jobs:
             for ((stage_num=search_from; stage_num>=search_to; stage_num--)); do
               stage="M$(printf '%02d' "$stage_num")"
               artifact_name="ddd-state-$run_id-$stage"
-              jq -e --arg n "$artifact_name" '.artifacts[] | select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null || continue
+              unico "$run_id" "$artifact_name" || continue
               tmp_state="$(mktemp -d)"
               if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp_state" >/dev/null 2>&1; then
                 record_discard "$run_id" "$stage" "no se pudo recuperar el checkpoint"
@@ -386,17 +473,37 @@ jobs:
           SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
           SOURCE_PACKAGE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
           SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
+          CAMPANA: ${{ inputs.campana }}  # T-698
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
+          # T-698: en campaña, la puerta lee el estado de ESTA campaña: main + capturas del territorio hasta P24 (orden 20),
+          # en una carpeta aparte. P11 rematerializa el contrato y P24 lo habilita en el ensayo, que solo llega a main en el
+          # cierre; leer main mezclaba una habilitación anterior con la evidencia de este run (P00 47049380663).
+          VISTA_CAMPANA=''
+          if [[ -n "${CAMPANA:-}" ]]; then
+            VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"
+            # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $TERRITORY_ID anteriores a P24 incluido (orden <21); la puerta no lee main."; exit 26; }
+          fi
+          export VISTA_CAMPANA
           python - <<'PY'
           import json
           from pathlib import Path
           import yaml
+          from herramientas.campana_registro import ruta_en_vista
           from herramientas.resolver_ejecucion_completa import generation_enablement
 
           root = Path(".")
           env = __import__("os").environ
-          catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+          vista = env.get("VISTA_CAMPANA", "")
+          catalog = yaml.safe_load(ruta_en_vista(root, vista, "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
           territory_id = env["TERRITORY_ID"]
           edition = env["EDITION"]
           row = next(r for r in (catalog.get("territories") or []) if r.get("territory_id") == territory_id)
@@ -432,10 +539,11 @@ jobs:
           else:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
-                  evidence = json.loads((root / evidence_path).read_text(encoding="utf-8"))
+                  evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+          contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,
-              contract_path=state.get("contract_path"),
+              contract_path=str(ruta_en_vista(root, vista, contract_path).resolve()) if contract_path else contract_path,
               territory_id=territory_id,
               certified_product_ready=bool(state.get("territorial_product_available")),
               first_generation_evidence=evidence,
@@ -446,6 +554,13 @@ jobs:
               raise SystemExit("GENERATION_CONTRACT_BLOCK: " + str(gate.get("reason") or gate))
           print(json.dumps(gate, ensure_ascii=False))
           PY
+          # T-632 (b): aviso (no bloquea) si la evidencia que habilita es de otro año que el producto.
+          # Salida 3 = desajuste con --estricto (bloquea); cualquier otro fallo de la comprobación solo avisa.
+          anios_rc=0
+          python -m herramientas.anios_evidencia_generacion --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" \
+            || anios_rc=$?
+          [[ "$anios_rc" != 3 ]] || exit 3
+          [[ "$anios_rc" == 0 ]] || echo "::warning::No se pudo comprobar el año de la evidencia de generación (aviso omitido; la puerta ya decidió)."
 
       - id: source_package
         name: Resolver paquete territorial preparado
@@ -459,24 +574,25 @@ jobs:
           PREPARED_SOURCE_ARTIFACT_NAME: ${{ steps.resolve.outputs.prepared_source_artifact_name }}
           OVERRIDE_SOURCE_RUN_ID: ${{ inputs.source_package_run_id }}
           OVERRIDE_SOURCE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
+          OVERRIDE_SOURCE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
           # La declaración efectiva es la que acredita el catálogo; config/ es solo el valor por omisión.
           SOURCE_DECLARATION="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.territorial_source_declaration // empty')"
           SOURCE_DECLARATION="${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           export SOURCE_DECLARATION
-          if [[ -n "$CHECKPOINT_RUN_ID" ]]; then
-            echo "run_id=" >> "$GITHUB_OUTPUT"
-            echo "artifact_name=" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
+          # T-625: validate_candidate <run> <artefacto> <digest esperado> <emitir 1|0> devuelve 0 (válido), 52 (los bytes del ZIP
+          # no casan con el digest esperado o, sin él, con el que GitHub registró: fallo cerrado, sin probar otro candidato) o 1.
           validate_candidate() {
-            local run_id="$1" artifact_name="$2" tmp
+            local run_id="$1" artifact_name="$2" expected="$3" emit="$4" tmp vrc=0 vout=''
             [[ -n "$run_id" && -n "$artifact_name" ]] || return 1
             tmp="$(mktemp -d)"
-            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1; then
+            vout="$(python -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$run_id" \
+              --name "$artifact_name" --expected "$expected" --dir "$tmp")" || vrc=$?
+            [[ -z "$vout" ]] || echo "$vout" >&2
+            if [[ "$vrc" != 0 ]]; then
               rm -rf "$tmp"
+              [[ "$vrc" == 52 ]] && return 52
               return 1
             fi
             read -r source_edition population_year section_year < <(python - "$SOURCE_DECLARATION" <<'PY'
@@ -496,25 +612,55 @@ jobs:
             if python -m herramientas.seleccionar_paquete_fuentes \
               --package "$tmp" --territory-id "$TERRITORY_ID" --edition "$source_edition" \
               --population-year "$population_year" --section-year "$section_year" >/dev/null; then
-              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-              echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+              if [[ "$emit" == 1 ]]; then
+                echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+                echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
+                echo "artifact_sha256=sha256:${vout##*sha256:}" >> "$GITHUB_OUTPUT"
+              fi
               rm -rf "$tmp"
               return 0
             fi
             rm -rf "$tmp"
             return 1
           }
+          digest_block() {
+            echo "::error::SOURCE_PACKAGE_DIGEST_BLOCK: los bytes del paquete territorial $1 (run $2) no coinciden con su digest; no se usa."
+            exit 52
+          }
+          if [[ ( -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ) && -z "$OVERRIDE_SOURCE_ARTIFACT_SHA256" ]]; then
+            echo "::error::SOURCE_PACKAGE_DIGEST_REQUIRED: el paquete territorial explícito ($OVERRIDE_SOURCE_ARTIFACT_NAME, run $OVERRIDE_SOURCE_RUN_ID) exige source_package_artifact_sha256; sin él no se usa."
+            exit 52
+          fi
+
+          if [[ -n "$CHECKPOINT_RUN_ID" ]]; then
+            # T-625: el checkpoint no consume el paquete, pero el declarado se verifica antes de salir con 0.
+            if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]; then
+              rc=0
+              validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_ARTIFACT_SHA256" 0 || rc=$?
+              [[ "$rc" == 52 ]] && digest_block "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_RUN_ID"
+              if [[ "$rc" != 0 ]]; then
+                echo "::error::El paquete territorial explícito no es válido; no se reanuda desde el checkpoint."
+                exit 46
+              fi
+            fi
+            echo "run_id=" >> "$GITHUB_OUTPUT"
+            echo "artifact_name=" >> "$GITHUB_OUTPUT"
+            echo "artifact_sha256=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]; then
-            if validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME"; then
-              exit 0
-            fi
+            rc=0
+            validate_candidate "$OVERRIDE_SOURCE_RUN_ID" "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_ARTIFACT_SHA256" 1 || rc=$?
+            [[ "$rc" == 0 ]] && exit 0
+            [[ "$rc" == 52 ]] && digest_block "$OVERRIDE_SOURCE_ARTIFACT_NAME" "$OVERRIDE_SOURCE_RUN_ID"
             echo "::error::El paquete territorial explícito no es válido; se prohíbe sustituirlo por el catálogo."
             exit 46
           fi
-          if validate_candidate "$PREPARED_SOURCE_RUN_ID" "$PREPARED_SOURCE_ARTIFACT_NAME"; then
-            exit 0
-          fi
+          rc=0
+          validate_candidate "$PREPARED_SOURCE_RUN_ID" "$PREPARED_SOURCE_ARTIFACT_NAME" "" 1 || rc=$?
+          [[ "$rc" == 0 ]] && exit 0
+          [[ "$rc" == 52 ]] && digest_block "$PREPARED_SOURCE_ARTIFACT_NAME" "$PREPARED_SOURCE_RUN_ID"
 
           prefix="ddd-source-package-$TERRITORY_ID-$EDITION-"
           mapfile -t candidates < <(
@@ -525,9 +671,10 @@ jobs:
             run_id="${candidate%%|*}"
             artifact_name="${candidate#*|}"
             [[ "$run_id" == "$PREPARED_SOURCE_RUN_ID" && "$artifact_name" == "$PREPARED_SOURCE_ARTIFACT_NAME" ]] && continue
-            if validate_candidate "$run_id" "$artifact_name"; then
-              exit 0
-            fi
+            rc=0
+            validate_candidate "$run_id" "$artifact_name" "" 1 || rc=$?
+            [[ "$rc" == 0 ]] && exit 0
+            [[ "$rc" == 52 ]] && digest_block "$artifact_name" "$run_id"
           done
 
           echo "::error::La generación requiere datos territoriales preparados, íntegros y de la misma edición."
@@ -558,6 +705,7 @@ jobs:
       checkpoint_run_id: ${{ steps.entrada.outputs.checkpoint_run_id }}
       source_package_run_id: ${{ steps.entrada.outputs.source_package_run_id }}
       source_package_artifact_name: ${{ steps.entrada.outputs.source_package_artifact_name }}
+      source_package_artifact_sha256: ${{ steps.entrada.outputs.source_package_artifact_sha256 }}
       execution_authorization: ${{ steps.entrada.outputs.execution_authorization }}
       source_ref: ${{ steps.entrada.outputs.source_ref }}
       persist_state: ${{ steps.entrada.outputs.persist_state }}
@@ -583,6 +731,7 @@ jobs:
           RI_CHECKPOINT_RUN_ID: ${{ needs.resolver_interfaz.outputs.checkpoint_run_id }}
           RI_SOURCE_PACKAGE_RUN_ID: ${{ needs.resolver_interfaz.outputs.source_package_run_id }}
           RI_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ needs.resolver_interfaz.outputs.source_package_artifact_name }}
+          RI_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.resolver_interfaz.outputs.source_package_artifact_sha256 }}
           IN_PARAMS: ${{ inputs.params }}
           IN_MODE: ${{ inputs.mode }}
           IN_FROM_STAGE: ${{ inputs.from_stage }}
@@ -590,12 +739,14 @@ jobs:
           IN_CHECKPOINT_RUN_ID: ${{ inputs.checkpoint_run_id }}
           IN_SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
           IN_SOURCE_PACKAGE_ARTIFACT_NAME: ${{ inputs.source_package_artifact_name }}
+          IN_SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ inputs.source_package_artifact_sha256 }}
           IN_EXECUTION_AUTHORIZATION: ${{ inputs.execution_authorization }}
           IN_SOURCE_REF: ${{ inputs.source_ref }}
           IN_PERSIST_STATE: ${{ inputs.persist_state }}
           IN_INVOCATION_CONTEXT: ${{ inputs.invocation_context }}
           IN_OPTIMIZATION_ALGORITHM: ${{ inputs.optimization_algorithm }}
           IN_ARTIFACT_NAMESPACE: ${{ inputs.artifact_namespace }}
+          IN_CAMPANA: ${{ inputs.campana }}
           IN_GERRYCHAIN_ENTRYPOINT: ${{ inputs.gerrychain_entrypoint }}
           IN_REQUIRE_UNIQUE_HASHES: ${{ inputs.require_unique_hashes }}
           IN_PREFLIGHT_ONLY: ${{ inputs.preflight_only }}
@@ -613,6 +764,7 @@ jobs:
             params="$RI_PARAMS"; mode=execute; from_stage="$RI_FROM_STAGE"; to_stage="$RI_TO_STAGE"
             checkpoint_run_id="$RI_CHECKPOINT_RUN_ID"
             source_package_run_id="$RI_SOURCE_PACKAGE_RUN_ID"; source_package_artifact_name="$RI_SOURCE_PACKAGE_ARTIFACT_NAME"
+            source_package_artifact_sha256="$RI_SOURCE_PACKAGE_ARTIFACT_SHA256"
             execution_authorization=EXECUTE_WITH_EXPLICIT_USER_AUTHORIZATION
             if [[ "$IN_INVOCATION_CONTEXT" != reusable || "$IN_PERSIST_STATE" == true ]]; then persist_state=true; else persist_state=false; fi
             if [[ "$alg" == 'GerryChain 50' ]]; then gerrychain_entrypoint=gerrychain_50; else gerrychain_entrypoint="$IN_GERRYCHAIN_ENTRYPOINT"; fi
@@ -624,6 +776,7 @@ jobs:
             params="$IN_PARAMS"; mode="$IN_MODE"; from_stage="$IN_FROM_STAGE"; to_stage="$IN_TO_STAGE"
             checkpoint_run_id="$IN_CHECKPOINT_RUN_ID"
             source_package_run_id="$IN_SOURCE_PACKAGE_RUN_ID"; source_package_artifact_name="$IN_SOURCE_PACKAGE_ARTIFACT_NAME"
+            source_package_artifact_sha256="$IN_SOURCE_PACKAGE_ARTIFACT_SHA256"
             execution_authorization="$IN_EXECUTION_AUTHORIZATION"
             persist_state="$(bool "$IN_PERSIST_STATE")"
             gerrychain_entrypoint="$IN_GERRYCHAIN_ENTRYPOINT"
@@ -633,6 +786,19 @@ jobs:
             source_evidence_artifact_sha256="$IN_SOURCE_EVIDENCE_ARTIFACT_SHA256"; source_evidence_package_sha256="$IN_SOURCE_EVIDENCE_PACKAGE_SHA256"
           fi
           [[ -n "$params" ]] || { echo "::error::P20_ENTRADA_SIN_CONTRATO: el motor necesita un contrato (ruta $RUTA)" >&2; exit 2; }
+          # T-694: en campaña la P00 reparte sus territorios en el MISMO run; cada artefacto del motor lleva el espacio del
+          # territorio («acreditar»: ranura 00; «generar»: 01). Sin él cada territorio baja el de otro (run 46961719612).
+          if [[ -n "${IN_CAMPANA:-}" ]]; then
+            tid=''; [[ "$params" =~ ^territorios/([a-z0-9_]+)/ ]] && tid="${BASH_REMATCH[1]}"
+            ns_ok=false
+            if [[ -n "$tid" && "$IN_ARTIFACT_NAMESPACE" =~ ^campaign-([0-9]+)-[1-9][0-9]*--[0-9]{2}--([a-z0-9_]+)$ ]]; then
+              [[ "${BASH_REMATCH[1]}" == "$GITHUB_RUN_ID" && "${BASH_REMATCH[2]}" == "$tid" ]] && ns_ok=true
+            fi
+            [[ "$ns_ok" == true ]] || {
+              echo "::error::P20_ARTIFACT_NAMESPACE_SIN_TERRITORIO: en campaña los artefactos llevan el territorio (ruta $RUTA, contrato $params, espacio '$IN_ARTIFACT_NAMESPACE', run $GITHUB_RUN_ID); sin él un territorio de la P00 bajaría los de otro." >&2
+              exit 23
+            }
+          fi
           {
             echo "params=$params"
             echo "mode=$mode"
@@ -641,6 +807,7 @@ jobs:
             echo "checkpoint_run_id=$checkpoint_run_id"
             echo "source_package_run_id=$source_package_run_id"
             echo "source_package_artifact_name=$source_package_artifact_name"
+            echo "source_package_artifact_sha256=$source_package_artifact_sha256"
             echo "execution_authorization=$execution_authorization"
             echo "source_ref=$IN_SOURCE_REF"
             echo "persist_state=$persist_state"
@@ -659,6 +826,7 @@ jobs:
   resolve:
     name: P20 Resolver contrato y tramo
     needs: entrada
+    if: ${{ !cancelled() && needs.entrada.result == 'success' }}  # T-684: sin función de estado heredaba el saltado de resolver_interfaz
     runs-on: ubuntu-24.04
     outputs:
       mode: ${{ steps.range.outputs.mode }}
@@ -759,7 +927,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -822,11 +990,17 @@ jobs:
       - name: Recuperar datos territoriales preparados
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
+        env:
+          SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
           rm -rf .ddd-prepared-source-package .ddd-state/in
           mkdir -p .ddd-prepared-source-package .ddd-state/in/sources
-          gh run download "$SOURCE_PACKAGE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$SOURCE_PACKAGE_ARTIFACT_NAME" --dir .ddd-prepared-source-package
+          # T-625: el motor usa exactamente los bytes verificados: el ZIP se compara con el digest que verificó `resolver_interfaz`
+          # (o el que declara quien llama); sin ninguno, con el que registró GitHub. Si no casan, sale con 52 antes de extraerlo.
+          [[ -n "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" ]] || echo "::warning::SOURCE_PACKAGE_DIGEST_NOT_DECLARED: sin digest declarado para $SOURCE_PACKAGE_ARTIFACT_NAME; se verifica contra el registrado por GitHub."
+          python3 -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$SOURCE_PACKAGE_RUN_ID" \
+            --name "$SOURCE_PACKAGE_ARTIFACT_NAME" --expected "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" --dir .ddd-prepared-source-package
           read -r source_edition population_year section_year < <(docker run --rm -i -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} - "$SOURCE_DECLARATION" <<'PY'
           import sys,yaml
           from pathlib import Path
@@ -953,7 +1127,7 @@ jobs:
       group: ddd-territorial-prod-${{ needs.resolve.outputs.territory_id }}-${{ inputs.data_edition || '2025' }}
       cancel-in-progress: false
       queue: max
-    if: ${{ needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.official_sources.result == 'success' && needs.resolve.outputs.mode == 'execute' && fromJSON(needs.resolve.outputs.from_num) <= 1 && fromJSON(needs.resolve.outputs.to_num) >= 1 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
@@ -1030,21 +1204,17 @@ jobs:
           name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
           path: .ddd-source-package
       - name: Instalar fuentes en sus rutas contractuales
-        if: ${{ env.STAGE == 'M01' }}
         shell: bash
         run: |
           set -euo pipefail
-          cp -a .ddd-sources/materialized/. .
-          python - "$PARAMS" <<'PY'
-          import sys,yaml
-          from pathlib import Path
-          cfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding='utf-8')) or {}
-          io_in=((cfg.get('io') or {}).get('input') or {})
-          paths=[(io_in.get('seccionado') or {}).get('path')]
-          paths.extend((io_in.get('population_cip') or {}).get('paths') or [])
-          missing=[p for p in paths if p and not Path(p).is_file()]
-          if missing: raise SystemExit('Fuentes aprobadas no llegaron a rutas M01: '+', '.join(missing))
-          PY
+          # T-629: en campaña el contrato de main puede ser de otro año que el paquete (P11 lo rematerializa solo en el
+          # ensayo); se alinea en el runner con el paquete durable, en cada etapa, sin commit.
+          rutas=()
+          if [[ "$STAGE" == M01 ]]; then cp -a .ddd-sources/materialized/. .; rutas=(--comprobar-rutas); fi
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package "${rutas[@]}"
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - name: Huella de puentes antes de M02
         if: ${{ env.STAGE == 'M02' }}
         shell: bash
@@ -1075,7 +1245,7 @@ jobs:
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
       - name: P26 dependencias del motor 2 (las de la batería)
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         shell: bash
@@ -1168,9 +1338,16 @@ jobs:
       - name: Publicar diagnóstico automático (M01, grafo M03 e informe M05)
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID"
+        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+      - name: Subir diagnóstico automático (M04/M05)
+        if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          path: .ddd-diagnostico-auto
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
       - name: Conservar fallo explícito de GerryChain 50
         if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
         shell: bash
@@ -1387,6 +1564,11 @@ jobs:
           test -d .ddd-state/in/sources || { echo '::error::M03 no transportó fuentes durables.'; exit 24; }
           cp -a .ddd-state/in/sources/. .ddd-source-package/
           test -f "$RUNS_DIR/CHAIN_STATE.json"
+          # T-629: mismo contrato que M01-M03 (alineado con el paquete durable).
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - name: Materializar unidades internas
         shell: bash
         run: |
@@ -1450,7 +1632,8 @@ jobs:
   pre_m04_evidence:
     name: P24 Acreditar evidencia durable previa a Formación inicial
     needs: [entrada, resolve, internal_units]
-    if: ${{ (always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success') && !inputs.campana }}
+    if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       enabled_source_ref: ${{ steps.persist.outputs.enabled_source_ref }}
@@ -1463,11 +1646,13 @@ jobs:
       SOURCE_EVIDENCE_ARTIFACT_NAME: ${{ needs.entrada.outputs.source_evidence_artifact_name }}
       SOURCE_EVIDENCE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_evidence_artifact_sha256 }}
       SOURCE_EVIDENCE_PACKAGE_SHA256: ${{ needs.entrada.outputs.source_evidence_package_sha256 }}
+      ARTIFACT_NAMESPACE: ${{ needs.entrada.outputs.artifact_namespace }}  # T-694: los artefactos M03/M03U/unidades de ESTE territorio
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -1488,27 +1673,48 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 20)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Recuperar artefactos reales pre-M04
         shell: bash
         run: |
           set -euo pipefail
+          suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
           rm -rf .ddd-pre-m04-m03 .ddd-pre-m04-partition
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-state-$GITHUB_RUN_ID-M03" --dir .ddd-pre-m04-m03
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-internal-units-$GITHUB_RUN_ID" --dir .ddd-pre-m04-partition
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-state-$GITHUB_RUN_ID-M03$suffix" --dir .ddd-pre-m04-m03
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-internal-units-$GITHUB_RUN_ID$suffix" --dir .ddd-pre-m04-partition
       - id: persist
         name: Vincular fuente, contrato, implementación, grafo y particionado
         shell: bash
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100")"
+          suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
+          # T-694: un artefacto por nombre (`?name=`): con una matriz el run pasa de 100 artefactos y el listado se corta.
           digest(){
-            jq -r --arg n "$1" '[.artifacts[]|select(.name==$n and (.expired|not))] | if length==1 then .[0].digest else empty end' <<<"$arts"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$1&per_page=100" |
+              jq -r --arg n "$1" '[.artifacts[]|select(.name==$n and (.expired|not))] | if length==1 then .[0].digest else empty end'
           }
-          m03_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03")"
-          m03u_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03U")"
-          part_digest="$(digest "ddd-internal-units-$GITHUB_RUN_ID")"
-          [[ -n "$m03_digest" && -n "$m03u_digest" && -n "$part_digest" ]] || { echo "::error::Faltan artefactos pre-M04 identificables."; exit 52; }
+          m03_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03$suffix")"
+          m03u_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03U$suffix")"
+          part_digest="$(digest "ddd-internal-units-$GITHUB_RUN_ID$suffix")"
+          [[ -n "$m03_digest" && -n "$m03u_digest" && -n "$part_digest" ]] || { echo "::error::Faltan artefactos pre-M04 identificables (uno por nombre, espacio '${ARTIFACT_NAMESPACE:-}')."; exit 52; }
           edition="$(python - <<'PY'
           import os,yaml
           d=yaml.safe_load(open(os.environ["PARAMS"],encoding="utf-8")) or {}
@@ -1546,7 +1752,7 @@ jobs:
             --m03-artifact-sha256 "$m03_digest" \
             --m03u-artifact-sha256 "$m03u_digest" \
             --partition-artifact-sha256 "$part_digest" \
-            "${source_args[@]}" --output "$candidate_path"
+            "${source_args[@]}" --source-commit "$SOURCE_REF" --output "$candidate_path"
           python -m herramientas.handoff_evidencia_pre_m04 stage \
             --persisted-evidence "$candidate_path" --handoff "$handoff" --metadata "$handoff_meta" \
             --territory-id "$TERRITORY_ID" --edition "$edition" --run-id "$GITHUB_RUN_ID" \
@@ -1576,12 +1782,28 @@ jobs:
           path: ${{ runner.temp }}/ddd-pre-m04-evidence-${{ github.run_id }}.json
           if-no-files-found: error
           retention-days: 30
-
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 20 --nombre pre_m04_evidence --intento "$GITHUB_RUN_ATTEMPT"
 
   pre_m04_diagnostic:
     name: P24 Registrar evaluación no habilitante de generación
     needs: [entrada, resolve, official_sources, m01, m02, m03, internal_units, pre_m04_evidence]
-    if: ${{ (always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success') && !inputs.campana }}
+    if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
+    environment: registro
     runs-on: ubuntu-24.04
     outputs:
       evaluation_status: ${{ steps.classify.outputs.evaluation_status }}
@@ -1602,6 +1824,7 @@ jobs:
         with:
           ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -1622,6 +1845,24 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 21)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
 
       - id: classify
@@ -1696,11 +1937,13 @@ jobs:
           )"
           [[ "$edition" =~ ^20[0-9]{2}$ ]] || { echo "::error::Edición no resoluble para diagnóstico pre-generación."; exit 60; }
 
-          python - "$TERRITORY_ID" "$edition" "$GITHUB_RUN_ID" "$status" "$stage" "$capability" "$reason" <<'PY'
+          # T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.
+          code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"
+          python - "$TERRITORY_ID" "$edition" "$GITHUB_RUN_ID" "$status" "$stage" "$capability" "$reason" "$code_commit" <<'PY'
           import json,sys
           from pathlib import Path
           from herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation
-          territory,edition,run_id,status,stage,capability,reason=sys.argv[1:]
+          territory,edition,run_id,status,stage,capability,reason,code_commit=sys.argv[1:]
           payload=build_generation_evaluation(
               root_dir=Path("."),
               territory_id=territory,
@@ -1710,6 +1953,7 @@ jobs:
               stage=stage,
               capability=capability,
               reason=reason,
+              source_commit=code_commit,
           )
           Path(".ddd-generation-evaluation.json").write_text(
               json.dumps(payload,ensure_ascii=False,indent=2)+"\n",
@@ -1719,7 +1963,7 @@ jobs:
           {
             echo "evaluation_status=$status"
             echo "edition=$edition"
-            echo "source_commit=$(git rev-parse HEAD)"
+            echo "source_commit=$code_commit"
           } >> "$GITHUB_OUTPUT"
 
       - id: persist
@@ -1747,6 +1991,22 @@ jobs:
             .ddd-generation-evaluation-persistence.json
           if-no-files-found: warn
           retention-days: 30
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 21 --nombre pre_m04_diagnostic --intento "$GITHUB_RUN_ATTEMPT"
 
   m04:
     name: P24 Formación inicial de distritos
@@ -1848,6 +2108,13 @@ jobs:
           mkdir -p "$CACHE_DIR" "$RUNS_DIR"
           cp -a .ddd-state/in/cache/. "$CACHE_DIR/"
           cp -a .ddd-state/in/run/. "$RUNS_DIR/"
+          # T-632 (a): P27 audita con el mismo contrato que M01-M06 (alineado con el paquete durable del estado M06).
+          test -f .ddd-state/in/sources/manifest.json || { echo '::error::El estado M06 no trae el paquete durable de fuentes.'; exit 24; }
+          rm -rf .ddd-source-package && mkdir -p .ddd-source-package && cp -a .ddd-state/in/sources/. .ddd-source-package/
+          docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
+            -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
+            --package /app/.ddd-source-package
+          sudo chown -R "$(id -u):$(id -g)" "$(dirname "$PARAMS")"
       - id: geometric
         name: Auditar componentes geométricos de M06
         continue-on-error: true
@@ -1989,14 +2256,22 @@ jobs:
       - name: Publicar diagnóstico automático (certificación)
         if: ${{ failure() }}
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID"
+        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+      - name: Subir diagnóstico automático (certificación)
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          path: .ddd-diagnostico-auto
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
 
   registrar:
     name: P26 Registrar producto territorial
     needs: [entrada, resolve, m04, m05, m06, auditoria]
-    if: ${{ (always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true')) && !inputs.campana }}
+    if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true') }}
+    environment: registro
     runs-on: ubuntu-24.04
     env:
       PARAMS: ${{ needs.resolve.outputs.params }}
@@ -2020,6 +2295,7 @@ jobs:
         with:
           ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
       - name: Credencial de registro
+        if: ${{ !inputs.campana }}
         shell: bash
         env:
           APP_ID: ${{ secrets.DDD_REGISTRO_APP_ID }}
@@ -2040,6 +2316,26 @@ jobs:
           for inc in $(git config --local --name-only --get-regexp '^includeIf\.gitdir:' || true); do git config --local --unset-all "$inc" || true; done
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
+      - id: ensayo_campana
+        name: Registro en ensayo (campaña)
+        if: ${{ inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
+          # T-634: SHA del checkout ANTES del ensayo (el ensayo confirma capturas encima); registrar compara con él.
+          echo "checkout_original=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 22)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Recuperar los bytes M06 y auditoría ya empaquetados
         shell: bash
@@ -2061,8 +2357,10 @@ jobs:
           import json, os, subprocess
           from pathlib import Path
           from herramientas.manifest_generacion_territorial import resolve_checkpoint_source_package
-          def artifacts(run_id):
-              raw=subprocess.check_output(["gh","api",f"repos/{os.environ['GH_REPO']}/actions/runs/{run_id}/artifacts?per_page=100"],text=True)
+          from urllib.parse import quote
+          def artifacts(run_id, name):
+              # T-694: por nombre (`?name=`): con una matriz de territorios el run pasa de 100 artefactos y el listado se corta.
+              raw=subprocess.check_output(["gh","api",f"repos/{os.environ['GH_REPO']}/actions/runs/{run_id}/artifacts?name={quote(name)}&per_page=100"],text=True)
               return json.loads(raw)["artifacts"]
           current=int(os.environ["GITHUB_RUN_ID"]); checkpoint=int(os.environ.get("CHECKPOINT_RUN_ID") or 0)
           ns=os.environ.get("ARTIFACT_NAMESPACE","")
@@ -2112,7 +2410,7 @@ jobs:
               role_specs["source_evidence"]=(int(os.environ["SOURCE_EVIDENCE_RUN_ID"]),os.environ["SOURCE_EVIDENCE_ARTIFACT_NAME"])
           index={"artifacts":[]}; roles={}
           for role,(run_id,name) in role_specs.items():
-              matches=[a for a in artifacts(run_id) if a.get("name")==name and not a.get("expired")]
+              matches=[a for a in artifacts(run_id, name) if a.get("name")==name and not a.get("expired")]
               if len(matches)!=1: raise SystemExit(f"{role}: esperado un artefacto {name} en run {run_id}, hay {len(matches)}")
               item=matches[0]
               if role=="source_package" and expected_source_sha:
@@ -2129,6 +2427,7 @@ jobs:
       - name: Construir y materializar manifiesto M06 durable
         shell: bash
         env:
+          CHECKOUT_ORIGINAL: ${{ steps.ensayo_campana.outputs.checkout_original }}
           TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
           TERRITORY_NAME: '' # Se resuelve de forma fiable desde el catálogo por territory_id
           FROM_STAGE: ${{ needs.resolve.outputs.from_stage }}
@@ -2154,8 +2453,9 @@ jobs:
           fi
           [[ -n "$territory_name" ]] || { echo '::error::Nombre territorial no resuelto.'; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          checkout_sha="$(git rev-parse HEAD)"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           if [[ "$FROM_STAGE" == M01 ]]; then CHECKPOINT_RUN_ID=""; fi
           checkpoint_args=(); [[ -n "$CHECKPOINT_RUN_ID" ]] && checkpoint_args=(--checkpoint-run-id "$CHECKPOINT_RUN_ID")
@@ -2177,6 +2477,7 @@ jobs:
       - name: Registrar producto territorial certificado
         shell: bash
         env:
+          CHECKOUT_ORIGINAL: ${{ steps.ensayo_campana.outputs.checkout_original }}
           FROM_STAGE: ${{ needs.resolve.outputs.from_stage }}
           M04_RESULT: ${{ needs.m04.result }}
           M05_RESULT: ${{ needs.m05.result }}
@@ -2195,12 +2496,13 @@ jobs:
           [[ -n "$status" ]] || { echo '::error::Falta production_status.json.'; exit 48; }
           decision="$(jq -r '.decision // empty' "$status")"
           case "$decision" in PASS|PASS_WITH_EXCEPTIONS) ;; *) echo "::error::M06 no certificable: $decision"; exit 48;; esac
-          artifact="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"$artifact_name\")")"
+          artifact="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?name=$artifact_name&per_page=100" --jq "[.artifacts[] | select(.name==\"$artifact_name\" and (.expired|not))] | if length==1 then .[0] else empty end")"  # T-694: por nombre y único
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           [[ -n "$digest" ]] || { echo "::error::Artefacto M06 sin digest: $artifact_name"; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
-          checkout_sha="$(git rev-parse HEAD)"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
+          # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
+          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           # T-360: la promoción se re-deriva desde el HEAD remoto en cada intento (sin rebase del catálogo YAML);
           # los valores (sha de checkout, digest, decisión) quedan fijados aquí, antes del primer intento.
@@ -2234,3 +2536,19 @@ jobs:
             --ruta orchestracion/archivo_r2.json --ruta datos/composicion/MANIFEST.json --ruta datos/composicion/runs \
             --mensaje "chore(archivo): M06 de $TERRITORY_ID en R2 y composición del run $GITHUB_RUN_ID" || rc=$?
           [[ "$rc" == 0 ]] || { echo '::error title=ARCHIVO_ORIGEN_FAILED::No se pudo registrar el archivo en origen en main.'; exit 1; }
+      - name: Capturar el registro (campaña)
+        if: ${{ success() && inputs.campana }}
+        shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
+          CAMPANA_TERRITORIO: ${{ needs.resolve.outputs.territory_id }}
+          BASE: ${{ steps.ensayo_campana.outputs.base }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+            --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 22 --nombre registrar --intento "$GITHUB_RUN_ATTEMPT"

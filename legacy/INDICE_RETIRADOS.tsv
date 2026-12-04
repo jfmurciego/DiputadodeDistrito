@@ -1740,3 +1740,8 @@ d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/wor
 # T-713: copias de p90-automatico (1.1.0 y 1.2.0) solo citadas en cabeceras de versión y fixtures de texto, retiradas para dejar sitio a la copia de la 1.8.0. Recuperar: git show f89d411cda42e45ceb60410cdc4e01ccdd5aa5f6:<ruta>.
 473b6bc87f97383fdd412236e7ff3e801ccd3e7e752e65472aa56caf8e7d9a3a	49325	legacy/workflows/p90-automatico_v1.1.0_20261122.yml
 ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/workflows/p90-automatico_v1.2.0_20261123.yml
+bfffcdb3986093c65d7d6aa80f4f3b9634ec821665dc5940e185f6026bd575c4	79988	legacy/workflows/p10-fuentes_v1.0.0_20261117b.yml
+67ae63df4b96cabe5ecd27ab0e368974c9ff8663806a1a9bfa5dc889b13e6e1c	81199	legacy/workflows/p10-fuentes_v1.0.1_20261123.yml
+63bc6de3225e9cd6cd712a9c15ae1cb65f9d21659b17a10497c9deadfca2a9c5	81716	legacy/workflows/p10-fuentes_v1.0.2_20261123.yml
+20234a06c6785a018731b736524e23aef31d796cb7de046f8134266c87a2aaa8	132903	legacy/workflows/p20-distritos_v1.0.0_20261117b.yml
+c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732	134331	legacy/workflows/p20-distritos_v1.0.1_20261123.yml

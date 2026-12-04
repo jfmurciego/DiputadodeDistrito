@@ -1,8 +1,16 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.2 · FECHA: 2026-12-03 · ESTADO: candidato
+# VERSIÓN: 1.4.3 · FECHA: 2026-12-04 · ESTADO: candidato
 # CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
-# ANTERIOR (1.4.1): legacy/workflows/p00-campana_v1.4.1_20261203.yml
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.2_20261204.yml
+# CAMBIOS 1.4.3: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
+#   más cambia.
+# MOTIVO 1.4.3: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR de la 1.4.2: legacy/workflows/p00-campana_v1.4.1_20261203.yml
 # CAMBIOS 1.4.1: T-712: «Semáforo por territorio» pasa `--alcance` a la comprobación previa (completo con «Mapa y resultados»,
 #   territorial con «Solo el mapa»): una elección sin datos oficiales (registro electoral, PENDIENTES) da rojo
 #   ELECCION_SIN_DATOS_OFICIALES (pendiente de datos, no fallo): se aparta ese territorio, con la lista y «N lanzables de M» en el
@@ -542,8 +550,8 @@ jobs:
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.initial.json"
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$audit" --dir "$evidence/audit" || true
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$report" --dir "$evidence/report" || true
+            python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$audit" --dir "$evidence/audit" || true
+            python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$report" --dir "$evidence/report" || true
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.confirm.json"

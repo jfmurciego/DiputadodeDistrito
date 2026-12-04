@@ -1,6 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.13
+# VERSIÓN: 1.0.14
+# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`. Nada
+#   más cambia.
+# MOTIVO 1.0.14: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR (1.0.13): legacy/workflows/p20-distritos_v1.0.13_20261204.yml
 # CAMBIOS 1.0.13: T-704 (PR A, contención; no cambia ningún resultado): el paso «P26 entorno del motor 2» fija setup-python
 #   al parche exacto que usa hoy (3.13.18) en vez del flotante '3.13', que toma el último parche disponible y cambia las
 #   huellas de P26 a mitad de campaña sin que nadie lo decida. Nada más cambia.
@@ -79,13 +87,11 @@
 #   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
 # ANTERIOR (1.0.2): legacy/workflows/p20-distritos_v1.0.2_20261129.yml
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p20-distritos_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   `m04` depende también de `pre_m04_evidence` (éxito o saltado; §3, decisión B): hoy nunca corren juntos (preflight_only los separa), así que
 #   sin campaña nada cambia; la serie queda en el grafo y no solo en que se salte el job de registro.
-# ANTERIOR (1.0.0): legacy/workflows/p20-distritos_v1.0.0_20261117b.yml
 # FECHA: 2026-11-16
 # ESTADO: candidato
 # CAMBIOS: T-377 (D-139, migración paso 8): fichero nuevo; sustituye a produccion-distritos.yml 8.3.0 («P20 Base territorial — P30 Distritos») y
@@ -345,7 +351,7 @@ jobs:
           for run_id in "${run_ids[@]}"; do
             unico "$run_id" "ddd-decision-$run_id" || continue
             tmp_decision="$(mktemp -d)"
-            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "ddd-decision-$run_id" --dir "$tmp_decision" >/dev/null 2>&1; then
+            if ! python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "ddd-decision-$run_id" --dir "$tmp_decision" >/dev/null 2>&1; then
               rm -rf "$tmp_decision"; continue
             fi
             decision="$(find "$tmp_decision" -name decision.json -type f -print -quit)"
@@ -367,7 +373,7 @@ jobs:
               artifact_name="ddd-state-$run_id-$stage"
               unico "$run_id" "$artifact_name" || continue
               tmp_state="$(mktemp -d)"
-              if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp_state" >/dev/null 2>&1; then
+              if ! python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run_id" --name "$artifact_name" --dir "$tmp_state" >/dev/null 2>&1; then
                 record_discard "$run_id" "$stage" "no se pudo recuperar el checkpoint"
                 rm -rf "$tmp_state"; continue
               fi
@@ -458,10 +464,18 @@ jobs:
 
       - name: Recuperar evidencia pre-M04 explícita
         if: ${{ inputs.generation_preflight_artifact_name != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ inputs.generation_preflight_artifact_name }}
-          path: .ddd-generation-preflight
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ github.run_id }}
+          ART_NAME: ${{ inputs.generation_preflight_artifact_name }}
+          ART_DIR: .ddd-generation-preflight
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
 
       - name: Validar puerta efectiva antes de Formación inicial
         if: ${{ inputs.require_generation_gate }}
@@ -566,6 +580,11 @@ jobs:
         name: Resolver paquete territorial preparado
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           GH_TOKEN: ${{ github.token }}
           TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
           EDITION: ${{ needs.interfaz.outputs.data_edition }}
@@ -991,6 +1010,11 @@ jobs:
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
@@ -1030,7 +1054,7 @@ jobs:
           set -euo pipefail
           rm -rf .ddd-source-resume .ddd-state/in
           mkdir -p .ddd-source-resume .ddd-state/in/sources
-          gh run download "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume
           source_dir="$(find .ddd-source-resume -type f -path '*/sources/manifest.json' -printf '%h\n' | sort | head -1)"
           if [[ -n "$source_dir" ]]; then
             cp -a "$source_dir/." .ddd-state/in/sources/
@@ -1169,13 +1193,18 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Recuperar estado acumulado anterior
         if: ${{ env.PREVIOUS_STAGE != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-${{ env.PREVIOUS_STAGE }}${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ steps.state.outputs.run_id }}
+          ART_NAME: ddd-state-${{ steps.state.outputs.run_id }}-${{ env.PREVIOUS_STAGE }}${{ steps.state.outputs.artifact_suffix }}
+          ART_DIR: .ddd-state/in
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
       - name: Restaurar estado contractual
         if: ${{ env.PREVIOUS_STAGE != '' }}
         shell: bash
@@ -1193,16 +1222,32 @@ jobs:
           test -f "$RUNS_DIR/CHAIN_STATE.json"
       - name: Recuperar fuentes aprobadas para M01
         if: ${{ env.STAGE == 'M01' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-sources/materialized
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ github.run_id }}
+          ART_NAME: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          ART_DIR: .ddd-sources/materialized
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
       - name: Recuperar paquete durable para M01
         if: ${{ env.STAGE == 'M01' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-source-package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ github.run_id }}
+          ART_NAME: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
+          ART_DIR: .ddd-source-package
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
       - name: Instalar fuentes en sus rutas contractuales
         shell: bash
         run: |
@@ -1547,13 +1592,18 @@ jobs:
             echo "artifact_suffix=$artifact_suffix"
           } >> "$GITHUB_OUTPUT"
       - name: Recuperar entrada M03
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-M03${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ steps.state.outputs.run_id }}
+          ART_NAME: ddd-state-${{ steps.state.outputs.run_id }}-M03${{ steps.state.outputs.artifact_suffix }}
+          ART_DIR: .ddd-state/in
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
       - name: Restaurar entrada contractual
         shell: bash
         run: |
@@ -1698,8 +1748,8 @@ jobs:
           set -euo pipefail
           suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
           rm -rf .ddd-pre-m04-m03 .ddd-pre-m04-partition
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-state-$GITHUB_RUN_ID-M03$suffix" --dir .ddd-pre-m04-m03
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-internal-units-$GITHUB_RUN_ID$suffix" --dir .ddd-pre-m04-partition
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "ddd-state-$GITHUB_RUN_ID-M03$suffix" --dir .ddd-pre-m04-m03
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "ddd-internal-units-$GITHUB_RUN_ID$suffix" --dir .ddd-pre-m04-partition
       - id: persist
         name: Vincular fuente, contrato, implementación, grafo y particionado
         shell: bash
@@ -1884,7 +1934,7 @@ jobs:
 
           if [[ "$M03_RESULT" == failure ]]; then
             name="ddd-generation-diagnostic-$GITHUB_RUN_ID-M03${suffix}"
-            if gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
+            if python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
               status="$(jq -r '.status' .ddd-generation-diagnostic-download/classification.json)"
               stage="$(jq -r '.stage' .ddd-generation-diagnostic-download/classification.json)"
               capability="$(jq -r '.capability' .ddd-generation-diagnostic-download/classification.json)"
@@ -1895,7 +1945,7 @@ jobs:
             fi
           elif [[ "$INTERNAL_RESULT" == failure ]]; then
             name="ddd-internal-units-$GITHUB_RUN_ID${suffix}"
-            if gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1; then
+            if python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1; then
               job="$(find .ddd-generation-diagnostic-download -name job.json -type f | head -1 || true)"
             else
               job=''
@@ -2094,13 +2144,18 @@ jobs:
             echo "artifact_suffix=$artifact_suffix"
           } >> "$GITHUB_OUTPUT"
       - name: Recuperar estado M06
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-M06${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ steps.state.outputs.run_id }}
+          ART_NAME: ddd-state-${{ steps.state.outputs.run_id }}-M06${{ steps.state.outputs.artifact_suffix }}
+          ART_DIR: .ddd-state/in
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"  # T-721
       - name: Restaurar estado M06
         shell: bash
         run: |
@@ -2343,8 +2398,8 @@ jobs:
           set -euo pipefail
           suffix=''
           [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
-          gh run download "$GITHUB_RUN_ID" --repo "$GH_REPO" --name "ddd-state-$GITHUB_RUN_ID-M06$suffix" --dir .ddd-m06-state
-          gh run download "$GITHUB_RUN_ID" --repo "$GH_REPO" --name "ddd-audit-$GITHUB_RUN_ID$suffix" --dir .ddd-m06-audit
+          python3 -m herramientas.descargar_artefacto --repo "$GH_REPO" --run-id "$GITHUB_RUN_ID" --name "ddd-state-$GITHUB_RUN_ID-M06$suffix" --dir .ddd-m06-state
+          python3 -m herramientas.descargar_artefacto --repo "$GH_REPO" --run-id "$GITHUB_RUN_ID" --name "ddd-audit-$GITHUB_RUN_ID$suffix" --dir .ddd-m06-audit
       - name: Resolver referencias de artefactos inmutables
         shell: bash
         env:

@@ -2,9 +2,10 @@
 """T-573 PR-3: la puerta del producto territorial y la carga de resultados leen la copia durable cuando Actions ya no la tiene.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-04 · ESTADO: candidato
 CAMBIOS 1.0.1: T-591a-3c PR 2: se retira la aserción sobre la 00 (CadenaTests); gemelos en test_t591b_cadena_huecos (d) y P30Tests.
-ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.0_20261130.py
+ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.1_20261204.py
+CAMBIOS 1.0.2: T-721: las descargas de P30 pasan por `herramientas.descargar_artefacto` (con el `gh` de prueba debajo): el entorno lleva PYTHONPATH a la raíz del repositorio. Nada más cambia.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio de PR-3 de T-573: un producto territorial de más de 14 días (artefacto de Actions borrado) se reutiliza y se
 incorpora el electoral sin regenerar; con el artefacto vivo, como hoy; si la copia no casa con su sha256, se para. Ejecuta de
@@ -112,7 +113,7 @@ class Base(unittest.TestCase):
         self.env = {"PATH": f"{self.bin}:/usr/bin:/bin", "TMPDIR": str(self.tmp), "FAKE_LOG": str(self.log),
                     "FAKE_RUN": RUN, "FAKE_PY": str(self.bin / "python"), "FAKE_MATERIALIZE": "materializar",
                     "GITHUB_OUTPUT": str(self.out), "GITHUB_REPOSITORY": "o/r", "TERRITORY_ID": "nac51",
-                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}
+                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a", "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
 
     def _bash(self, script: str, **extra) -> subprocess.CompletedProcess:
         env = dict(self.env, **extra)
