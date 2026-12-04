@@ -9,14 +9,15 @@ FECHA: 2026-12-03
 ESTADO: candidato
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: T-710 (decisión del propietario: «los distritos exentos también se equilibran entre sí»). Caso real: Las Palmas,
-  componente 35-G01 (Lanzarote y La Graciosa), 2 distritos exentos de suelo. Poblaciones municipales leídas en el test
-  del padrón 2025 versionado (INE, tabla 65034, `inputs/partes`, sha256 comprobado); adyacencias entre municipios del
-  grafo M03 de nac35_2026. El reparto inicial es el de M04 (motor actual).
+  componente 35-G01 (Lanzarote y La Graciosa), 2 distritos exentos de suelo. Poblaciones municipales del fixture
+  versionado tests/fixtures/t710_padron_lanzarote_2025.csv, extraído del padrón 2025 (INE, tabla 65034, `inputs/partes`,
+  sha256 91d3ff9a…57f3); `PadronVersionado` lo coteja con el padrón cuando sus piezas están (en la imagen de CI no:
+  .dockerignore excluye inputs/*). Adyacencias entre municipios del grafo M03 de nac35_2026. El reparto inicial es el
+  de M04 (motor actual).
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations
 
-import functools
 import hashlib
 import importlib.util
 import io
@@ -43,10 +44,21 @@ CODIGOS = {"Arrecife": "35004", "Haría": "35010", "San Bartolomé": "35018", "T
            "Tinajo": "35029", "Yaiza": "35034"}
 
 
-@functools.lru_cache(maxsize=1)
-def _padron_lanzarote():
-    """Población 2025 de cada municipio de 35-G01, de la fila de total municipal del padrón versionado."""
-    datos = b"".join(p.read_bytes() for p in sorted(PARTES.glob("65034.csv.zip.part*")))
+FIXTURE = ROOT / "tests" / "fixtures" / "t710_padron_lanzarote_2025.csv"
+
+
+def _fixture_lanzarote():
+    """Población 2025 de cada municipio de 35-G01, del fixture versionado (código → población)."""
+    filas = [l.split(",") for l in FIXTURE.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    return {cod: int(pob) for cod, _mun, pob in filas[1:]}
+
+
+def _padron_partes():
+    """Las mismas cifras leídas del padrón versionado en inputs/partes; None si sus piezas no están."""
+    partes = sorted(PARTES.glob("65034.csv.zip.part*"))
+    if not partes:
+        return None
+    datos = b"".join(p.read_bytes() for p in partes)
     assert hashlib.sha256(datos).hexdigest() == SHA_65034, "padrón 65034 distinto del versionado"
     por_codigo = {}
     with zipfile.ZipFile(io.BytesIO(datos)) as zf, zf.open("65034.csv") as raw:
@@ -55,10 +67,11 @@ def _padron_lanzarote():
             if (c[1].startswith("35 ") and c[2][:5] in CODIGOS.values() and c[3] == "" and c[4] == "Total"
                     and c[5] == "Todas las edades" and c[6] == "2025"):
                 por_codigo[c[2][:5]] = int(c[7].replace(".", ""))
-    return {m: por_codigo[cod] for m, cod in CODIGOS.items()}
+    return por_codigo
 
 
-LANZAROTE = _padron_lanzarote()
+_POR_CODIGO = _fixture_lanzarote()
+LANZAROTE = {m: _POR_CODIGO[cod] for m, cod in CODIGOS.items()}
 ADYACENCIAS = [
     ("Arrecife", "San Bartolomé"), ("Arrecife", "Teguise"), ("Haría", "Teguise"), ("San Bartolomé", "Teguise"),
     ("San Bartolomé", "Tinajo"), ("San Bartolomé", "Tías"), ("Teguise", "Tinajo"), ("Tinajo", "Tías"),
@@ -199,6 +212,14 @@ class DistritosExentosEquilibrados(unittest.TestCase):
         self.assertEqual(nuevo[1]["active_provinces"], viejo[1]["active_provinces"])
         self.assertIn("35-G09", nuevo[1]["active_provinces"])
         self.assertEqual(nuevo[1]["floor_exempt_partition_balance"], {})
+
+
+class PadronVersionado(unittest.TestCase):
+    def test_fixture_igual_al_padron_versionado(self):
+        padron = _padron_partes()
+        if padron is None:
+            self.skipTest("sin inputs/partes (la imagen de CI excluye inputs/*): el cotejo corre en local")
+        self.assertEqual(padron, _POR_CODIGO)
 
 
 def _run_k1(engine):
