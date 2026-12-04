@@ -11,6 +11,18 @@
 #   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
 #   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
 #   baja de Actions se valida y se siembra en R2 (autosiembra).
+# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261204.yml
+# CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
+#   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
+#   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.
+# MOTIVO 1.0.12: run 46961719612 (15 territorios, 119 artefactos antes de P21).
+# ANTERIOR (1.0.11): legacy/workflows/p10-fuentes_v1.0.11_20261202.yml
+# CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
+#   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
+#   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
+#   PENDING. Sin campaña (checkout = promotion_sha) devuelve HEAD, como antes. En campaña, un HEAD que no sea GITHUB_SHA
+#   ni su único commit de ensayo sale con 58 (fallo cerrado; el paso recibe CAMPANA).
+# MOTIVO 1.0.11: run 46930295861 (nac08): la identidad del código en la ruta de campaña es SOURCE_REF (= github.sha de la P00).
 # ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
@@ -316,11 +328,11 @@ jobs:
           set -euo pipefail
           # T-598b: el paquete registrado se baja de R2 con su identidad (o, si es anterior, de Actions con su digest).
           rm -rf .ddd-source-package
-          brc=0
+          bajada=0
           python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" \
-            --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-source-package --respaldo-actions || brc=$?
-          [[ "$brc" == 0 || "$brc" == 44 ]] || { echo "::error::Paquete territorial registrado no utilizable (rc $brc): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit "$brc"; }
-          if [[ "$brc" == 44 ]]; then
+            --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-source-package --respaldo-actions || bajada=$?
+          [[ "$bajada" == 0 || "$bajada" == 44 ]] || { echo "::error::Paquete territorial registrado no utilizable (rc $bajada): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit "$bajada"; }
+          if [[ "$bajada" == 44 ]]; then
             # La recuperación exacta solo admite esos bytes. En la reutilización ordinaria,
             # caducado o eliminado no contradice la identidad registrada: se vuelve a adquirir
             # desde la fuente oficial y el registro apuntará al paquete nuevo.
@@ -621,6 +633,8 @@ jobs:
       - id: candidate
         name: Materializar estado PENDING ligado a la fuente acreditada
         shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
         run: |
           set -euo pipefail
           contract_path="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path')"
@@ -628,11 +642,18 @@ jobs:
             echo "::error::La fuente acreditada no tiene contrato territorial efectivo."
             exit 56
           }
-          python - "$TERRITORY_ID" "$EDITION" "$RUN_ID" "$contract_path" <<'PY'
+          # T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.
+          code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"
+          # En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).
+          [[ -z "${CAMPANA:-}" || "$code_commit" == "$GITHUB_SHA" ]] || {
+            echo "::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo."
+            exit 58
+          }
+          python - "$TERRITORY_ID" "$EDITION" "$RUN_ID" "$contract_path" "$code_commit" <<'PY'
           import json,sys
           from pathlib import Path
           from herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation
-          territory_id,edition,run_id,contract_path=sys.argv[1:]
+          territory_id,edition,run_id,contract_path,code_commit=sys.argv[1:]
           payload=build_generation_evaluation(
               root_dir=Path("."),
               territory_id=territory_id,
@@ -641,6 +662,7 @@ jobs:
               status="PENDING",
               stage="SOURCE_PREPARED",
               reason="Fuente territorial acreditada; habilitación de generación todavía no evaluada.",
+              source_commit=code_commit,
           )
           Path(".ddd-generation-pending.json").write_text(
               json.dumps(payload,ensure_ascii=False,indent=2)+"\n",
@@ -648,7 +670,7 @@ jobs:
           )
           PY
           echo "contract_path=$contract_path" >> "$GITHUB_OUTPUT"
-          echo "source_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "source_commit=$code_commit" >> "$GITHUB_OUTPUT"
 
       - id: persist
         name: Persistir diagnóstico con el escritor concurrente común

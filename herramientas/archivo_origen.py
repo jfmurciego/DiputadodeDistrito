@@ -21,14 +21,16 @@ CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion
   M06 y M08; antes solo veían *.geojson sueltos).
   1.0.1 (T-72b): r2 sube el paquete mínimo y no el ZIP de estado (R2 total ≤ 8 GB); --extra; --sustituye-m06-run (el M08 acumulativo retira su M06 de R2) y el check acepta el M08
   que contiene el M06 publicado.
-CAMBIOS 1.0.7 (T-598b, D-256): `r2 --estado-dir DIR` toma el estado ya bajado de R2 (producto de herramientas/producto_r2.py) en
+CAMBIOS 1.0.8 (T-598b, D-256): `r2 --estado-dir DIR` toma el estado ya bajado de R2 (producto de herramientas/producto_r2.py) en
   vez del artefacto de Actions: el artefacto es la ficha del producto (id e identidad del índice canónico) y el ZIP que se
-  empaqueta se hace con DIR. Sin `--estado-dir`, como la 1.0.6.
+  empaqueta se hace con DIR. Sin `--estado-dir`, como la 1.0.7.
+CAMBIOS 1.0.7 (T-695): `r2` busca el artefacto con `?name=` (exacto) en vez de listar las 100 primeras del run: una P00 con más de 100
+  artefactos no lo encontraba. Cero vivos = ARCHIVO_R2_ARTEFACTO_AUSENTE, varios = ARCHIVO_R2_ARTEFACTO_AMBIGUO (ambos con ARCHIVO_R2_FAILED).
 CAMBIOS 1.0.6 (T-443, D-198): `r2` archiva con el árbol nuevo del archivista 1.2.0 (huecos `publicado/` y `ultimo/`, guarda por el metadato
   `run` de R2) y localiza su entrada por el id del artefacto, no por la clave (fija por territorio): si un run mayor ya está en `ultimo/` y este
   no es el publicado, falla con ARCHIVO_R2_SUPERADO en vez de devolver la entrada de otro run.
 CAMBIOS 1.0.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/archivo_origen_v1.0.6_20261202.py
+ANTERIOR: legacy/herramientas/archivo_origen_v1.0.7_20261204.py
 QUÉ HACE: cinco subcomandos (r2, composicion, canonica, partidos, comprobar).
   r2          sube a R2 el paquete mínimo (``ddd-minimo-<run>-M06``/M08: GeoJSON distritales, CSV/JSON de M06-M08,
               VALIDACION, manifiestos y ``--extra``; herramientas/archivar_artefactos_r2.empaquetar_minimo) del
@@ -62,6 +64,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
@@ -152,7 +155,9 @@ def _zip_de(directorio: Path):
 def cmd_r2(a) -> int:
     root = Path(a.root_dir)
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", "")
-    if a.estado_dir:
+    # Solo una ruta en texto activa la rama de R2 (quien arma los argumentos a mano sin `estado_dir`, como la 1.0.7).
+    estado_dir = a.estado_dir if isinstance(getattr(a, "estado_dir", None), str) else ""
+    if estado_dir:
         token = token or "-"  # con el estado de R2 no se consulta la API de Actions
     bucket, cuenta = os.environ.get("R2_BUCKET", ""), os.environ.get("R2_ACCOUNT_ID", "")
     faltan = [n for n, v in (("GITHUB_REPOSITORY", repo), ("GITHUB_TOKEN", token), ("R2_BUCKET", bucket),
@@ -162,18 +167,21 @@ def cmd_r2(a) -> int:
         print(f"::error title=ARCHIVO_R2_FAILED::Faltan {', '.join(faltan)}; {a.artefacto} no se archiva en R2.")
         return 1
     try:
-        if a.estado_dir:
+        if estado_dir:
             import producto_r2 as pr
             cab = pr._cabecera(pr._config(), pr.clave(str(a.run_id), a.artefacto))
             if cab is None:
                 raise ValueError(f"{a.artefacto} no está en R2 (run {a.run_id})")
             art = {**pr.ficha(str(a.run_id), a.artefacto, cab), "workflow_run": {"id": int(a.run_id)}}
-            descargar = _zip_de(Path(a.estado_dir))
+            descargar = _zip_de(Path(estado_dir))
         else:
-            lote = ar._gh_json(f"https://api.github.com/repos/{repo}/actions/runs/{a.run_id}/artifacts?per_page=100", token)
+            lote = ar._gh_json(f"https://api.github.com/repos/{repo}/actions/runs/{a.run_id}/artifacts"
+                               f"?name={quote(a.artefacto, safe='')}&per_page=100", token)
             cand = [x for x in lote.get("artifacts", []) if x.get("name") == a.artefacto and not x.get("expired")]
-            if len(cand) != 1:
-                raise ValueError(f"esperado un artefacto {a.artefacto} en el run {a.run_id}, hay {len(cand)}")
+            if not cand:
+                raise ValueError(f"ARCHIVO_R2_ARTEFACTO_AUSENTE: ningún artefacto vivo {a.artefacto} en el run {a.run_id}")
+            if len(cand) > 1:
+                raise ValueError(f"ARCHIVO_R2_ARTEFACTO_AMBIGUO: {len(cand)} artefactos vivos {a.artefacto} en el run {a.run_id}")
             art = {**cand[0], "workflow_run": {"id": int(a.run_id)}}
             descargar = ar.descargar_gh(repo, token)
         sha, subir = ar.r2_cliente(bucket, cuenta)

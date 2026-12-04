@@ -1,4 +1,4 @@
-"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.7.0, puerta 1.6.0, P40 1.12.0): deshace los pasos de R2 para
+"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.8.0, puerta 1.6.0, P40 1.13.0): deshace los pasos de R2 para
 comparar con las copias congeladas.
 
 Cada paso que toca T-598b (lleva `producto_r2.py` o lee una salida `identidad`) vuelve a ser el paso de la versión anterior en la
@@ -15,12 +15,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ANTERIOR = {
-    "p00-cadena": "p00-cadena_v1.6.0_20261202.yml",
-    "p10-fuentes": "p10-fuentes_v1.0.10_20261202.yml",
-    "p20-distritos": "p20-distritos_v1.0.8_20261202.yml",
-    "p30-resultados-electorales": "p30-resultados-electorales_v1.0.7_20261202.yml",
-    "p40-publicacion": "p40-publicacion_v1.11.0_20261202.yml",
-    "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.0_20261202.yml",
+    "p00-cadena": "p00-cadena_v1.7.1_20261204.yml",
+    "p10-fuentes": "p10-fuentes_v1.0.12_20261204.yml",
+    "p20-distritos": "p20-distritos_v1.0.13_20261204.yml",
+    "p30-resultados-electorales": "p30-resultados-electorales_v1.0.8_20261204.yml",
+    "p40-publicacion": "p40-publicacion_v1.12.1_20261204.yml",
+    "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.1_20261204.yml",
 }
 
 
@@ -115,3 +115,52 @@ def subir_producto(env: dict, run: str, nombre: str, directorio: Path) -> str:
     if p.returncode:
         raise RuntimeError(p.stderr)
     return next(t.split("=", 1)[1] for t in p.stdout.split() if t.startswith("identidad="))
+
+
+# ---- P40 1.13.0: el único cambio es la descarga de una campaña (`descargar_run.sh`). Literal, sin depender de legacy/ (lo usa
+# `tests/_t709.texto`, que devuelve el paso a la 1.11.1 sin leer copias). Con la sangría del `run:` ya quitada, como llega del YAML.
+P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
+  # una campaña anterior a T-598b, de Actions como antes.
+  # Identidad acreditada (artifact_digest de la fase en el manifiesto de la campaña) para el M06 y el M08; el resto, la de R2.
+  # Solo 44 es «no está»: con el M06 en R2 todo lo obligatorio debe estar y no hay respaldo; sin el M06 en R2 (campaña
+  # anterior a T-598b, sin identidad) nada puede estar en R2 y se baja de Actions. 45, R2 caído o una mezcla: falla.
+  desde_r2() {  # $1 nombre → código de producto_r2.py bajar
+    local ident r=0
+    ident="$(jq -r --arg a "$1" '[.phases[]? | select(.artifact == $a) | .artifact_digest // empty][0] // empty' "$man")"
+    GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
+      --destino "$root/$1" >/dev/null || r=$?
+    return "$r"
+  }
+  m06="ddd-state-$run-M06-$ns"; rc_m06=0
+  desde_r2 "$m06" || rc_m06=$?
+  if [[ "$rc_m06" == 0 ]]; then
+    for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+      rc=0; desde_r2 "$n" || rc=$?
+      case "$n:$rc" in
+        *:0) ;;
+        ddd-audit-electoral-*:44|ddd-state-*-M08-*:44) ;;  # sin parte electoral (solo el mapa)
+        *) echo "$n en R2 no utilizable (rc $rc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+      esac
+    done
+  elif [[ "$rc_m06" == 44 ]]; then
+    for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+      erc=0; GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
+      case "$erc" in
+        44) ;;  # no está: lo esperado en una campaña anterior a T-598b
+        0) echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+        *) echo "R2 no responde al comprobar $n (rc $erc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+      esac
+    done
+    rm -rf "$root"; mkdir -p "$root"
+    if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
+      echo "el run $run no se pudo descargar para $ns (anterior a T-598b: solo Actions)" > ".ddd-publication/descargas/$k.fallo"; exit 1
+    fi
+  else
+    echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1'''
+P40_VIEJO = r'''  if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
+    echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1'''
+
+
+def texto_p40(t: str) -> str:
+    """Deshace T-598b en el texto del paso de descarga de P40 (idempotente)."""
+    return t.replace(P40_NUEVO, P40_VIEJO)

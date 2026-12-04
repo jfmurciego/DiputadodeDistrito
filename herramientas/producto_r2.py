@@ -323,7 +323,8 @@ def _bajar_actions(run: str, nombre: str, destino: Path, esperada: str) -> str |
             raise ProductoError(1, f"PRODUCTO_ACTIONS_FALLO: {nombre} (run {run}) rc={p.returncode}")
         ident = identidad(x)
         if esperada:
-            print(f"::notice::PRODUCTO_DE_ACTIONS: {nombre} (run {run}) es anterior a T-598b; digest de Actions {esperada}, identidad {ident}.")
+            print(f"::notice::PRODUCTO_DE_ACTIONS: {nombre} (run {run}) es anterior a T-598b; digest de Actions {esperada}, identidad {ident}.",
+                  file=sys.stderr)
         destino.mkdir(parents=True, exist_ok=True)
         subprocess.run(["cp", "-a", f"{x}/.", str(destino)], check=True)
     # Con `--identidad` acreditada como digest de Actions (run anterior a T-598b), se devuelve ese digest: es el que ya consta.

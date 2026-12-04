@@ -58,3 +58,39 @@ las reglas de hoy (K y cuota, suelo y techo, exenciones declaradas, atomicidad, 
 Escribe el mismo formato (`U<i>` cerrados, `R` mixto, `M` enteros) o para con `FORMACION_GLOBAL_CERTIFICADO` y un
 certificado de infactibilidad (`*_m04_certificado_infactibilidad.json`). Agotar el presupuesto
 (`FORMACION_GLOBAL_SIN_SOLUCION`) no es un certificado. Lo que hoy pasa no cambia: la formación global no se ejecuta.
+
+## Entradas con código (entrada 7.8.0, Deslinde 1.5, T-666b)
+Antes de cualquier formación, M04 valida la geometría M01 y el grafo M03 (con los enlaces declarados) con
+`paquetes/deslinde/src/deslinde/entradas.py`. Cada defecto para con su código, nunca se rellena:
+`ENTRADA_POBLACION_FALTA` (sección sin nodo o nodo sin población entera ≥ 0), `ENTRADA_SIN_GEOMETRIA` (nodo sin
+sección o geometría nula o vacía) y `ENTRADA_MUNICIPIO_NO_CONEXO` (un municipio en varios trozos que ningún enlace
+declarado une). Las provincias que hoy pasan no tienen ningún defecto: su salida no cambia.
+
+## Islas en la formación global (Deslinde 1.6, adaptador 1.2.0, T-666b)
+La formación global admite las exenciones por partición (suelo: todos los distritos de la partición; techo: solo con
+un distrito, D-83). Una partición de un distrito es la partición entera, o un certificado aritmético de su clase. El
+informe lleva `componentes` (`paquetes/deslinde/src/deslinde/componentes.py`): componentes físicos (grafo con los enlaces
+declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilton como desempate) frente al declarado, y
+los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
+suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo, solo si ① no la puede partir),
+en el orden de D-268: el primero que resuelve. El reparto declarado se respeta; el informe dice si coincide.
+
+## Escalera D-268 y modelo 2.0 (Deslinde 1.7, adaptador 1.3.0, T-666b)
+Cuando la formación global da un certificado, sube la escalera D-268. Un peldaño solo con el certificado del
+anterior y solo en su unidad:
+- ①: un enclave bajo el suelo; su distrito queda exento de suelo.
+- ②: un indivisible sobre el techo; su distrito queda exento de techo.
+- Ante un «reparto global» (T-666d, criterio del planificador sobre D-268), ① y ② se aplican según lo que contiene el
+  núcleo, no según que el certificado sea local o global. La prueba es local: indivisibles bajo el suelo cuyo único
+  vecino es el mismo indivisible y que con él pasan del techo (Águilas y Puerto Lumbreras con Lorca).
+  - Cada uno es un enclave bajo el suelo (①, el más poblado primero).
+  - El indivisible con ellos es una unidad sobre el techo (②, en su distrito).
+  - Se prueban en ese orden, el primero que resuelve.
+  - Si no hay o no resuelven, ③ lleva esa evidencia («① no aplicable: no hay enclave bajo el suelo», …).
+- ③: se parte el indivisible más pequeño junto a la zona del certificado que hace factible el modelo por municipios.
+- ④: un segundo distrito mixto en el municipio partido de la zona.
+
+El modelo 2.0 admite dos trozos mixtos por municipio partido (contrato con `max_mixed_districts_per_split_municipality: 2`
+o peldaño ④); el segundo trozo es `:R2`. Si la escalera llega a un plan, **no es la salida de M04**, porque M05, M06 y
+el validador aún no aceptan esas relajaciones. Se guarda aparte (`*_m04_plan_escalera.geojson.zip`) y M04 para con
+`FORMACION_GLOBAL_CERTIFICADO`, el certificado y los peldaños usados.

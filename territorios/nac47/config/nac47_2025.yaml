@@ -6,9 +6,9 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: generation_ready
-  source_population_year: 2023
-  source_section_year: 2023
+  status: source_prepared_pending_pre_m04
+  source_population_year: 2025
+  source_section_year: 2025
   schema_family: ddd-territory
   contract_level: production_m01_m06
   contract_schema_version: 1.0.0
@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2023.zip
+      path: inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -38,7 +38,7 @@ io:
         - Total
         edad_total_values:
         - Todas las edades
-        year_value: 2023
+        year_value: 2025
       container: zip
       materialized_format: csv
       archive_member: 65034.csv
@@ -73,7 +73,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: generation_ready
+  status: source_prepared_pending_pre_m04
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -106,6 +106,14 @@ modulos:
       reason: 'Roales de Campos + Quintanilla del Molar: exclave vallisoletano; enlace
         mínimo a Valdunquillo.'
       source: CYL-02 audit; heredado de territorios/aut07/config/aut07_2025.yaml
+    - u: '4717501004'
+      v: '4717501003'
+      admin_scope: municipality:47175
+      edge_type: municipal_exclave
+      reason: Herrera de Duero es un exclave del municipio de Tudela de Duero; se
+        enlaza la sección del exclave con la sección del cuerpo principal del mismo
+        municipio más próxima (~1,92 km).
+      source: CYL-03 municipal connectivity audit; heredado de territorios/aut07/config/aut07_2025.yaml
   modulo_03_construir_grafo:
     in_geojson: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m02_adyacencias.jsonl
@@ -197,13 +205,13 @@ validation:
   source_baseline:
     schema: ddd.source-baseline/1.0
     edition: '2025'
-    population_year: 2023
-    section_year: 2023
-    population_total: 521333
+    population_year: 2025
+    section_year: 2025
+    population_total: 528644
     target_section_count: 565
-    package_sha256: 6ecddbd9f9625ef50035c13c6bcad755903062aa7b63235f7eafea20fd93720b
-    compatibility_report_sha256: 2d7fc560c22b930aa29ee34f8e6f0ed68228733c7a948c4435ec073dd2f45941
-    compatibility_identity_sha256: fb053ee735e92a5a6390342c3775817496bd5be6d06355129a05f2d038272338
+    package_sha256: 2860f313ee086a507b0f2f6664d0c49bd0ddc108849ab1f75c1da8ae1da30e34
+    compatibility_report_sha256: ce7876546e8d73e24f4874b57e09fb33933f139f2e579b3cc0dc1b8f050b6dab
+    compatibility_identity_sha256: 7270cae05168bd0d53763cf87b53e02d0cc0d7b54460a1cd20d30471b04eba75
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -211,15 +219,15 @@ resolved_source_contract:
     territory_name: Congreso Valladolid
     project_edition: '2025'
   temporal:
-    population_year: 2023
-    section_year: 2023
+    population_year: 2025
+    section_year: 2025
   sources:
     population:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -234,21 +242,21 @@ resolved_source_contract:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
       artifact:
         path: inputs/65034.csv.zip
-        sha256: 534f59b4de1fd0282906a1ed5ba86fce8d299d19e28169c8126ef78462670080
-        bytes: 8385
+        sha256: f02c6462858d91cbec86796f3a705842816d5c60ff34ac9ff20f4c47d523ce48
+        bytes: 8357
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -259,9 +267,9 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2023.zip
-        sha256: 7cd7fc0d831ce08b40cb94c6d4b217ce8671a37a0253af667ec9e7338cd531dc
-        bytes: 693568
+        path: inputs/seccionado_2025.zip
+        sha256: 4d47add045539aceb114d27c7ae72313a7bf1a101a2e01ce8e9f9bc21f16b6d2
+        bytes: 696361
   runtime:
     section_id_field: CUSEC_KEY
     population_field: POP_2023
@@ -274,15 +282,15 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: 7a4a0928094a01865242cb24fe9e5c9950281a6551c0fe0818a95342f723b671
+  contract_sha256: 5e9aedf2cd29246461d1fb1f8b49c21c80a705cecb2fa7b6f9600f56448c7c62
 generation_state:
   source_prepared: true
-  generation_enabled: true
-  package_sha256: 6ecddbd9f9625ef50035c13c6bcad755903062aa7b63235f7eafea20fd93720b
-  compatibility_identity_sha256: fb053ee735e92a5a6390342c3775817496bd5be6d06355129a05f2d038272338
+  generation_enabled: false
+  package_sha256: 2860f313ee086a507b0f2f6664d0c49bd0ddc108849ab1f75c1da8ae1da30e34
+  compatibility_identity_sha256: 7270cae05168bd0d53763cf87b53e02d0cc0d7b54460a1cd20d30471b04eba75
   source_inputs:
   - path: inputs/65034.csv.zip
-    sha256: 534f59b4de1fd0282906a1ed5ba86fce8d299d19e28169c8126ef78462670080
+    sha256: f02c6462858d91cbec86796f3a705842816d5c60ff34ac9ff20f4c47d523ce48
     role: population
     source_id: poblacion_por_sexo_y_edad
     consumer_contract:
@@ -290,7 +298,7 @@ generation_state:
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -305,21 +313,21 @@ generation_state:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2023.zip
-    sha256: 7cd7fc0d831ce08b40cb94c6d4b217ce8671a37a0253af667ec9e7338cd531dc
+  - path: inputs/seccionado_2025.zip
+    sha256: 4d47add045539aceb114d27c7ae72313a7bf1a101a2e01ce8e9f9bc21f16b6d2
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -329,6 +337,3 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43792330350
-  pre_m04_source_commit: 2dbce2a192520135bdf25ebf033180229284cbb3
-  pre_m04_artifact_sha256: f9fc5129c3c0b9115843981f7081835f18b5686a10017496bf2d572a948274a5

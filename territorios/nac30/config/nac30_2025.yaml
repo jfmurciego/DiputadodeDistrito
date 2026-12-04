@@ -7,8 +7,8 @@ meta:
   scope: provincial
   schema_version: 1.0.0
   status: generation_ready
-  source_population_year: 2023
-  source_section_year: 2023
+  source_population_year: 2025
+  source_section_year: 2025
   schema_family: ddd-territory
   contract_level: production_m01_m06
   contract_schema_version: 1.0.0
@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2023.zip
+      path: inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -38,7 +38,7 @@ io:
         - Total
         edad_total_values:
         - Todas las edades
-        year_value: 2023
+        year_value: 2025
       container: zip
       materialized_format: csv
       archive_member: 65034.csv
@@ -216,13 +216,13 @@ validation:
   source_baseline:
     schema: ddd.source-baseline/1.0
     edition: '2025'
-    population_year: 2023
-    section_year: 2023
-    population_total: 1551692
-    target_section_count: 1223
-    package_sha256: 28260ec130572450f6f293048bdd50c3a65931358adbcd07cfa0e0660831ba7e
-    compatibility_report_sha256: 083520bf331f4b99db7460d27ff6160707aca844f1abb2aa64621559a98cb479
-    compatibility_identity_sha256: 907098dedb3fc870fd13fcf3872fa6d3ce6b67d1387bb3c653e853beb37c6f37
+    population_year: 2025
+    section_year: 2025
+    population_total: 1586989
+    target_section_count: 1224
+    package_sha256: 007f3d30f2835b68d1c438027c5ceb140cc078832ba5e7f59d7babc18cd59564
+    compatibility_report_sha256: 1852f84769a6e8e625391d4fae76dc41ef4cb9e2ffb95daa5f4918b0f1ac56da
+    compatibility_identity_sha256: 5f892e3b89152a043d7fdc985c6bfb62f11b2a37df741841daba04cd6c447ddf
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -230,15 +230,15 @@ resolved_source_contract:
     territory_name: Congreso Murcia
     project_edition: '2025'
   temporal:
-    population_year: 2023
-    section_year: 2023
+    population_year: 2025
+    section_year: 2025
   sources:
     population:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -253,21 +253,21 @@ resolved_source_contract:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
       artifact:
         path: inputs/65034.csv.zip
-        sha256: 975e8557b92ff1875f4f3ff6a5d50afc5c52dc5314df8f7dd03a9dd35c1f8a04
-        bytes: 12255
+        sha256: 61e5cc03d1f5bc3e3f8c79f26369cd07cb28d4ebf36140ba7d01aeae4472beb4
+        bytes: 12266
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -278,9 +278,9 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2023.zip
-        sha256: 856b5f037e27e7a75bc850fe2a66bc7d15df952bcbce414afb738aa757352269
-        bytes: 1716910
+        path: inputs/seccionado_2025.zip
+        sha256: ee33bfb0f3c6737ca91645e14509cb7f28b164bfe1fd3e67e707deb511cd368a
+        bytes: 1749810
   runtime:
     section_id_field: CUSEC_KEY
     population_field: POP_2023
@@ -293,15 +293,15 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: f48fd573f5e878a261748c90ac782fd8daa7f3ebd6d8475790170fdd065ebae9
+  contract_sha256: 2d3ff74a6f15a7f207104949aaf59ed17d9a300c2237e7c5cb2c56a86046be1d
 generation_state:
   source_prepared: true
   generation_enabled: true
-  package_sha256: 28260ec130572450f6f293048bdd50c3a65931358adbcd07cfa0e0660831ba7e
-  compatibility_identity_sha256: 907098dedb3fc870fd13fcf3872fa6d3ce6b67d1387bb3c653e853beb37c6f37
+  package_sha256: 007f3d30f2835b68d1c438027c5ceb140cc078832ba5e7f59d7babc18cd59564
+  compatibility_identity_sha256: 5f892e3b89152a043d7fdc985c6bfb62f11b2a37df741841daba04cd6c447ddf
   source_inputs:
   - path: inputs/65034.csv.zip
-    sha256: 975e8557b92ff1875f4f3ff6a5d50afc5c52dc5314df8f7dd03a9dd35c1f8a04
+    sha256: 61e5cc03d1f5bc3e3f8c79f26369cd07cb28d4ebf36140ba7d01aeae4472beb4
     role: population
     source_id: poblacion_por_sexo_y_edad
     consumer_contract:
@@ -309,7 +309,7 @@ generation_state:
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -324,21 +324,21 @@ generation_state:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2023.zip
-    sha256: 856b5f037e27e7a75bc850fe2a66bc7d15df952bcbce414afb738aa757352269
+  - path: inputs/seccionado_2025.zip
+    sha256: ee33bfb0f3c6737ca91645e14509cb7f28b164bfe1fd3e67e707deb511cd368a
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -348,6 +348,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43779852945
-  pre_m04_source_commit: 4a3e479ee90c0a6af8c571906cf8deec49401ed4
-  pre_m04_artifact_sha256: 9525cd4cd422effaa77d17538429cdc21cbd4534690d6fd475a989c49ff71687
+  pre_m04_run_id: 47056274691
+  pre_m04_source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+  pre_m04_artifact_sha256: 03bd6e5b66a4b9f3d5bc60f0b805a9de77b31056f8eaf123d49fb7de1e4bf1f3

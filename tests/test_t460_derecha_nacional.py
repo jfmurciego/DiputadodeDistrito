@@ -26,7 +26,8 @@ def filas(nombre):
 class DerechaNacional(unittest.TestCase):
     def test_misma_asignacion_con_el_nombre_nuevo(self):
         for viejo, nuevo in PAREJAS:
-            v, n = filas(viejo), filas(nuevo)
+            v = filas(viejo)
+            n = [r for r in filas(nuevo) if r.get("comunidad") not in ("aut18", "aut19")]  # T-692: Ceuta y Melilla son posteriores a la migración
             self.assertEqual(len(v), len(n))
             for a, b in zip(v, n):
                 clave = lambda r: {k: r[k] for k in r if k not in ("bloque_propuesto", "motivo")}

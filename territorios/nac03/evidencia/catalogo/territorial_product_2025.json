@@ -4,11 +4,11 @@
   "territory_id": "nac03",
   "territory_name": "Congreso Alicante",
   "edition": "2025",
-  "run_id": 43754642510,
-  "artifact_name": "ddd-state-43754642510-M06",
-  "artifact_sha256": "a18f5f2ab66373e6040f90b151a200adc001ec7cec7317d2b480e57a3a9df3ad",
-  "source_commit": "f2af5d744eb11b90efe45a80921f5807899b2880",
+  "run_id": 46998529785,
+  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac03",
+  "artifact_sha256": "3a73d02c87efd6c028704b5e96072bc8ca6da119cdc91a0f1cffeedb4d9e94be",
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac03/evidencia/generaciones_m06/43754642510.json"
+  "producer_manifest_path": "territorios/nac03/evidencia/generaciones_m06/46998529785.json"
 }

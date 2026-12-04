@@ -1,7 +1,9 @@
 """T-570: el catálogo vivo de las 52 circunscripciones del Congreso no bloquea la 00 «Reutilizar» por linaje.
 
-VERSIÓN: 1.2.0 · FECHA: 2026-12-02
-ANTERIOR: 1.1.0 (git:origin/main; sin copia en legacy/ por ser test)
+VERSIÓN: 1.4.0 · FECHA: 2026-12-02
+ANTERIOR: 1.3.0 (git:origin/main; sin copia en legacy/ por ser test)
+CAMBIOS 1.4.0 (T-696): el test de nac22 ya no fija el run del paquete (cambia con cada P10): comprueba paquete↔manifiesto.
+CAMBIOS 1.3.0 (T-693): la aserción «nac08 pendiente» usa catálogo sintético, no el estado vivo del catálogo real.
 CAMBIOS 1.2.0 (T-672b): la exención se limita al bloqueo «territorial_source→territorial_product» y la pendiente exige
 también que el run_id del preflight (no solo el de su `source`) coincida con `preparation_evidence`.
 CAMBIOS 1.1.0 (T-672): una fuente nueva con «evaluación de generación pendiente» explícita (generation_preflight del
@@ -89,11 +91,17 @@ def bloqueos_de_linaje(catalogo_path: Path, root: Path = ROOT, territorios=None,
 
 class LinajeCongreso(unittest.TestCase):
     def test_nac22_catalogo_apunta_al_paquete_que_enlaza_su_manifiesto(self):
+        """Invariante válido en cualquier estado: si el producto M06 enlaza un paquete, el catálogo apunta al mismo
+        o hay una pendiente explícita (generation_preflight PENDING) ligada al paquete registrado."""
         cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
-        fila = next(t for t in cat["territories"] if t["territory_id"] == "nac22")
-        prep = fila["editions"]["2025"]["preparation_evidence"]
-        self.assertEqual(int(prep["run_id"]), NAC22_PAQUETE["run_id"])
-        self.assertEqual(prep["artifact_sha256"], NAC22_PAQUETE["artifact_sha256"])
+        ed = _fila_2025(cat, "nac22")
+        prep = ed["preparation_evidence"]
+        self.assertTrue(prep.get("run_id") and prep.get("artifact_sha256"))
+        try:
+            bloq = bloqueos_de_linaje(ROOT / "configuracion/catalogo_preparacion.yaml", territorios=["nac22"])
+        except Exception as exc:  # noqa: BLE001
+            self.fail(str(exc))
+        self.assertEqual(bloq, {})
 
     def test_las_52_planifican_sin_bloqueo_de_linaje(self):
         self.assertEqual(bloqueos_de_linaje(ROOT / "configuracion/catalogo_preparacion.yaml"), {})
@@ -170,15 +178,14 @@ class GeneracionPendiente(unittest.TestCase):
         with unittest.mock.patch(f"{__name__}.build_plan", side_effect=otro):
             self.assertIn("nac22", bloqueos_de_linaje(ruta, territorios=["nac22"], raiz_evidencia=self.raiz))
 
-    def test_nac08_de_hoy_es_pendiente_y_nac01_a_11_preparadas_tampoco_bloquean(self):
-        real = ROOT / "configuracion/catalogo_preparacion.yaml"
-        cat = yaml.safe_load(real.read_text(encoding="utf-8"))
-        self.assertTrue(generacion_pendiente(_fila_2025(cat, "nac08")))
-        self.assertEqual(bloqueos_de_linaje(real, territorios=["nac08"]), {})
-        # Simulación: las demás de nac01-11 con paquete nuevo y su preflight PENDING (lo que dejará su P10).
-        ids = [f"nac{i:02d}" for i in range(1, 12) if i != 8]
-        ruta, _ = self._catalogo_temporal({t: self._con_pendiente(t, 46800000002, "1" * 64) for t in ids})
+    def test_nac01_a_11_con_pendiente_sintetica_no_bloquean_y_el_catalogo_real_no_bloquea_nac08(self):
+        # T-693: «pendiente» sobre catálogo sintético (el estado vivo de nac08 cambia con cada campaña).
+        ids = [f"nac{i:02d}" for i in range(1, 12)]
+        ruta, cat = self._catalogo_temporal({t: self._con_pendiente(t, 46800000002, "1" * 64) for t in ids})
+        self.assertTrue(generacion_pendiente(_fila_2025(cat, "nac08"), self.raiz))
         self.assertEqual(bloqueos_de_linaje(ruta, territorios=ids, raiz_evidencia=self.raiz), {})
+        real = ROOT / "configuracion/catalogo_preparacion.yaml"
+        self.assertEqual(bloqueos_de_linaje(real, territorios=["nac08"]), {})
 
 
 if __name__ == "__main__":

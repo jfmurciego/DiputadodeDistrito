@@ -4,11 +4,11 @@
   "territory_id": "nac14",
   "territory_name": "Congreso Córdoba",
   "edition": "2025",
-  "run_id": 43763992154,
-  "artifact_name": "ddd-state-43763992154-M06",
-  "artifact_sha256": "70b498f9738cb2dcc6e43c5a324e315f1818e539f2b30e822be6000e2ed18703",
-  "source_commit": "70735b2b2361fb7fe293d871cf2fac316bd60136",
-  "decision": "PASS",
+  "run_id": 46998529785,
+  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac14",
+  "artifact_sha256": "217e18f38eb17359bb90e570898a9e85be12fd768df7cd8dd19a56cb560f3a81",
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac14/evidencia/generaciones_m06/43763992154.json"
+  "producer_manifest_path": "territorios/nac14/evidencia/generaciones_m06/46998529785.json"
 }

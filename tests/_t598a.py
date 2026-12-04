@@ -182,6 +182,12 @@ NOMBRES = {"P40 Publicación": "p40-publicacion", "P50 Publicación académica":
 def deshacer_auto(doc):
     """Como `deshacer`, reconociendo el workflow por su `name:` (para los cargadores comunes de los tests de equivalencia)."""
     if isinstance(doc, dict) and doc.get("name") in NOMBRES:
+        if doc["name"] == "P40 Publicación":  # T-709 (P40 1.12.0), posterior a T-695: respaldo de R2 de la descarga completa
+            from tests import _t709
+            doc = _t709.deshacer(doc)
+        if doc["name"] in ("P40 Publicación", "P70 Archivo"):  # T-695 (P40 1.11.1, P70 1.3.1), posterior: listados por nombre
+            from tests import _t695
+            doc = _t695.deshacer(doc)
         return deshacer(NOMBRES[doc["name"]], doc)
     from tests import _t598b  # T-598b: P10, P20, P30, cadena de P00 y puerta, reconocidos por su `name:`
     if isinstance(doc, dict) and doc.get("name") in _NOMBRES_598B:

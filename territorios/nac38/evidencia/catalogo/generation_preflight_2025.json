@@ -4,197 +4,198 @@
   "territory_id": "nac38",
   "territory_name": "Congreso Santa Cruz de Tenerife",
   "edition": "2025",
-  "run_id": 43786229727,
-  "source_commit": "fd5c2112e075bd84fdd4d5562027bd36a43c5992",
-  "artifact_name": "ddd-state-43786229727-M03U",
-  "artifact_sha256": "d7ac8e311fc3ebce1e87af4c1426abcf3fc1678e530b3ff219f66e60d6476fd7",
+  "run_id": 47096278205,
+  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 43786229727,
-    "artifact_name": "ddd-source-package-nac38-2025-43786229727",
-    "artifact_sha256": "b42edded6c36beb5d5e22c0436d185da1788bca3555bc5cb97483dfefc4f249c",
-    "package_sha256": "6613eeaf8daad593e1b53074660091b30733c376db8f105c47a2fe2fad29528c",
-    "compatibility_identity_sha256": "c39358481c576e4e92bef874156b6726fa46b69cd1e849286041e7c46286570d",
-    "territorial_identity_sha256": "32c63bee530c987412bf03d66e3001c14a70b5ac1ef1ed4a1d392d3bf6f1e062",
-    "population_year": 2023,
-    "section_year": 2023
+    "run_id": 47096278205,
+    "artifact_name": "ddd-source-package-nac38-2025-47096278205",
+    "artifact_sha256": "a3df42d0ca46c13b8b5038edd6264150c7552dc6cab2d831369762a28bf9213f",
+    "package_sha256": "4b38fc1df2a557663ae782ff0eef122cd8a6d28935643d53da72c4d99d444061",
+    "compatibility_identity_sha256": "9d68bb4982fa6fdd2ef2d5695357cc4708099140f3f8a08f87622348fca71c87",
+    "territorial_identity_sha256": "684a84b56a44d9055e259d8c9688b4f7c0025c664eb4ffb43c4b922a073f0066",
+    "population_year": 2025,
+    "section_year": 2025
   },
+  "effective_gate": {
+    "allowed": true,
+    "route": "validated_pre_m04_topology"
+  },
+  "campaign_state_base": "c33fa488d3b58b504558a8352e9be31deeb6ed38",
+  "artifact_name": "ddd-state-47096278205-M03U",
+  "artifact_sha256": "54ca360272b2f3061c0e3e847b34995298426d933b9663c10d363b62d5f19580",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
     "m02_git_blob_sha1": "bed5df93e4e423198810676344c23b2171c94f19",
     "m03_git_blob_sha1": "7bb009eae5e7eae90b489ce4f6dbc4203e7c26f5",
-    "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f",
+    "m04_entrypoint_git_blob_sha1": "1b337c1e119cee2667305c2db6b1ce8870bab3bb",
     "partition_builder_git_blob_sha1": "7375713c412c633b7489b691c93b8a3c09885ecb",
-    "physical_partition_preparer_git_blob_sha1": "1e1d197ddc8e41e0bf05505e6c22bbb70fa557ef",
-    "m04_entrypoint_git_blob_sha1": "d9dde5b8c538f281e162e396cceb679bbaac8112"
+    "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f",
+    "physical_partition_preparer_git_blob_sha1": "1e1d197ddc8e41e0bf05505e6c22bbb70fa557ef"
   },
   "adjacency": {
-    "predicate": "contact",
-    "working_crs": "EPSG:3035",
-    "min_shared_border_m": 1.0,
-    "max_precision_overlap_area_m2": 1.0,
     "buffer_m": 0.0,
+    "max_precision_overlap_area_m2": 1.0,
+    "min_shared_border_m": 1.0,
+    "predicate": "contact",
     "simplify_m": 0.0,
     "topology_bridges": [
       {
-        "u": "3803601001",
-        "v": "3803701001",
         "admin_scope": "province:38",
-        "edge_type": "maritime_group"
+        "edge_type": "maritime_group",
+        "u": "3803601001",
+        "v": "3803701001"
       },
       {
-        "u": "3803601001",
-        "v": "3804801001",
         "admin_scope": "province:38",
-        "edge_type": "maritime_group"
+        "edge_type": "maritime_group",
+        "u": "3803601001",
+        "v": "3804801001"
       }
-    ]
+    ],
+    "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-43786229727-M03",
-    "artifact_sha256": "e158fb81d0aba952bc42958e72dff5718c6db208157b01f6a96eec1a73200b72",
-    "module_version": "7.6.0",
-    "nodes": 681,
-    "edges": 1786,
-    "population": 1067173,
-    "isolated": 0,
+    "artifact_name": "ddd-state-47096278205-M03",
+    "artifact_sha256": "24d3df242552ffdd19e6df7964e4f45beb5dbfc6cdd42b35afec0e8cfee696cc",
+    "edges": 1791,
     "global_components": 2,
-    "province_disconnected": 1,
-    "municipality_disconnected": 0,
+    "isolated": 0,
+    "module_version": "7.6.0",
     "municipality_admitted_disconnected": 0,
+    "municipality_disconnected": 0,
     "municipality_unresolved": 0,
+    "nodes": 684,
+    "population": 1087319,
+    "province_disconnected": 1,
     "topology_accreditation": {
-      "valid": true,
       "administrative_components": {
         "accepted": [],
         "rejected": []
-      }
+      },
+      "valid": true
     }
   },
   "partitioning": {
-    "job_artifact_name": "ddd-internal-units-43786229727",
-    "job_artifact_sha256": "ccb659aad2668eaf8a4a551b409424479934acfafec96ec93eb1de311fd7d635",
-    "status": "PREPARED",
-    "strategy": "physical_components",
-    "contract_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
-    "resolved_output_geojson": "/app/territorios/nac38/.cache/ddd/preparacion/nac38_2025/nac38_2025_m03_particiones.geojson.zip",
-    "hard_partition_lookup": "configuracion/particiones_insulares_2025.json",
-    "hard_partition_lookup_sha256": "8688a4c2fb394e6352578f1ea602bdd9d0e245c79a190936eeb179ae8ce874f0",
-    "inventory_id": "secciones_2023",
-    "source_identity": {
-      "territory_id": "nac38",
-      "edition": "2025",
-      "population_year": 2023,
-      "section_year": 2023,
-      "package_sha256": "6613eeaf8daad593e1b53074660091b30733c376db8f105c47a2fe2fad29528c",
-      "compatibility_identity_sha256": "c39358481c576e4e92bef874156b6726fa46b69cd1e849286041e7c46286570d",
-      "sectioning_sha256": "af0a6c81e6f5b7b0cf819243e124864902630a4a3c85c4d5cd8291b488e4b577",
-      "territorial_identity_sha256": "32c63bee530c987412bf03d66e3001c14a70b5ac1ef1ed4a1d392d3bf6f1e062"
-    },
-    "partition_field": "DDD_PARTITION",
-    "municipality_field": "DDD_MUNICIPALITY_PARTITION",
-    "input_section_count": 681,
-    "output_section_count": 681,
-    "input_output_cusec_equal": true,
-    "universe_cusec_set_sha256": "589b1a0ab71efdc4212afffda98699060e2749008038d1c194f0300a0941cb66",
-    "component_sections": {
-      "38-C01": 599,
-      "38-G01": 82
-    },
     "component_cusec_set_sha256": {
-      "38-C01": "764660e1935a2bc50b71083baa054d3b18938c8476405fe5c749ebbda2b463ce",
+      "38-C01": "8b9c4001e19b457228b824aa41481d6beaa0e84de989d445e6fca66879ddc9f2",
       "38-G01": "11b7debcdd208866a45bbf77618c792dc617c1737f7c55cb73dc7b949f770fc6"
     },
     "component_districts": {
       "38-C01": 8,
       "38-G01": 1
-    }
+    },
+    "component_sections": {
+      "38-C01": 602,
+      "38-G01": 82
+    },
+    "contract_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
+    "hard_partition_lookup": "configuracion/particiones_insulares_2025.json",
+    "hard_partition_lookup_sha256": "8688a4c2fb394e6352578f1ea602bdd9d0e245c79a190936eeb179ae8ce874f0",
+    "input_output_cusec_equal": true,
+    "input_section_count": 684,
+    "inventory_id": "secciones_2025",
+    "job_artifact_name": "ddd-internal-units-47096278205",
+    "job_artifact_sha256": "0fdf5db974b2cfbba0f7570be629447e96ca4113e843d08a1ba3a6fce263f0b0",
+    "municipality_field": "DDD_MUNICIPALITY_PARTITION",
+    "output_section_count": 684,
+    "partition_field": "DDD_PARTITION",
+    "resolved_output_geojson": "/app/territorios/nac38/.cache/ddd/preparacion/nac38_2025/nac38_2025_m03_particiones.geojson.zip",
+    "source_identity": {
+      "compatibility_identity_sha256": "9d68bb4982fa6fdd2ef2d5695357cc4708099140f3f8a08f87622348fca71c87",
+      "edition": "2025",
+      "package_sha256": "4b38fc1df2a557663ae782ff0eef122cd8a6d28935643d53da72c4d99d444061",
+      "population_year": 2025,
+      "section_year": 2025,
+      "sectioning_sha256": "55612187b0c179d0b661569d66de9d2d6b824006bc213a4b1024cdf8b05c7575",
+      "territorial_identity_sha256": "684a84b56a44d9055e259d8c9688b4f7c0025c664eb4ffb43c4b922a073f0066",
+      "territory_id": "nac38"
+    },
+    "status": "PREPARED",
+    "strategy": "physical_components",
+    "universe_cusec_set_sha256": "8c92e0b3d7ff0aa2a5627e9820a9db7f1843f40268eb7b8a1d2a79279fc1256e"
   },
   "contract_binding": {
     "contract_level": "production_m01_m06",
     "edition": 2025,
-    "population_year": 2023,
-    "section_year": 2023,
-    "source_baseline": {
-      "schema": "ddd.source-baseline/1.0",
-      "edition": "2025",
-      "population_year": 2023,
-      "section_year": 2023,
-      "population_total": 1067173,
-      "target_section_count": 681,
-      "package_sha256": "6613eeaf8daad593e1b53074660091b30733c376db8f105c47a2fe2fad29528c",
-      "compatibility_report_sha256": "9243ce280f84d1741a42723990e98579c606074a484823798815c32ac666f22d",
-      "compatibility_identity_sha256": "c39358481c576e4e92bef874156b6726fa46b69cd1e849286041e7c46286570d"
-    },
-    "topology_accreditation": null,
-    "k_districts": 9,
-    "population_floor_ratio": 0.85,
-    "population_cap_ratio": 1.15,
-    "target_tolerance_ratio": 0.15,
-    "oversized_municipality_rule": "split_only_above_hard_cap",
-    "municipality_atomicity_limit_ratio": 1.15,
-    "m01_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m01_secciones_poblacion.geojson.zip",
-    "m03_output_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
-    "m04_input_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
-    "m04_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
-    "m04_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m04_semillas.geojson.zip",
-    "m05_input_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
-    "m05_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m04_semillas.geojson.zip",
-    "m05_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m05_distritos_optimizados.geojson.zip",
-    "m06_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m05_distritos_optimizados.geojson.zip",
-    "m04_municipality_field": "DDD_MUNICIPALITY_PARTITION",
-    "m05_municipality_field": "DDD_MUNICIPALITY_PARTITION",
-    "m06_municipality_field": "DDD_MUNICIPALITY_PARTITION",
-    "validation_municipality_field": "DDD_MUNICIPALITY_PARTITION",
     "expected_districts": 9,
-    "require_graph_contiguity": true,
-    "require_municipality_discipline": true,
     "hard_partition_input": {
-      "mode": "physical_components",
-      "lookup": "configuracion/particiones_insulares_2025.json",
-      "partition_populations": {
-        "38-C01": 948815,
-        "38-G01": 118358
-      },
       "component_districts": {
         "38-C01": 8,
         "38-G01": 1
       },
+      "district_apportionment": "hamilton_components",
+      "hard_partition_territory_id": "nac38",
+      "input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
+      "lookup": "configuracion/particiones_insulares_2025.json",
+      "mode": "physical_components",
+      "municipality_field": "DDD_MUNICIPALITY_PARTITION",
       "partition_apportionment_audit": {
         "38-C01": {
-          "population": 948815,
+          "average_population_per_district": 120808.625,
           "districts": 8,
-          "target_population": 118574.777778,
-          "average_population_per_district": 118601.875,
-          "relative_deviation_from_target": 0.000228524,
-          "population_floor": 100788.561111,
+          "floor_exception_governed": true,
           "floor_exception_required": false,
-          "floor_exception_governed": true
+          "population": 966469,
+          "population_floor": 102691.238889,
+          "relative_deviation_from_target": -3.8052e-05,
+          "target_population": 120813.222222
         },
         "38-G01": {
-          "population": 118358,
+          "average_population_per_district": 120850.0,
           "districts": 1,
-          "target_population": 118574.777778,
-          "average_population_per_district": 118358.0,
-          "relative_deviation_from_target": -0.001828195,
-          "population_floor": 100788.561111,
+          "floor_exception_governed": true,
           "floor_exception_required": false,
-          "floor_exception_governed": true
+          "population": 120850,
+          "population_floor": 102691.238889,
+          "relative_deviation_from_target": 0.000304418,
+          "target_population": 120813.222222
         }
       },
-      "population_floor_exempt_partitions": [],
-      "source_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m01_secciones_poblacion.geojson.zip",
-      "input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
       "partition_field": "DDD_PARTITION",
-      "municipality_field": "DDD_MUNICIPALITY_PARTITION",
-      "district_apportionment": "hamilton_components",
-      "hard_partition_territory_id": "nac38"
-    }
-  },
-  "effective_gate": {
-    "allowed": true,
-    "route": "validated_pre_m04_topology"
+      "partition_populations": {
+        "38-C01": 966469,
+        "38-G01": 120850
+      },
+      "population_floor_exempt_partitions": [],
+      "source_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m01_secciones_poblacion.geojson.zip"
+    },
+    "k_districts": 9,
+    "m01_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m01_secciones_poblacion.geojson.zip",
+    "m03_output_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
+    "m04_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_particiones.geojson.zip",
+    "m04_input_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
+    "m04_municipality_field": "DDD_MUNICIPALITY_PARTITION",
+    "m04_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m04_semillas.geojson.zip",
+    "m05_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m04_semillas.geojson.zip",
+    "m05_input_graph_json": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m03_grafo.json",
+    "m05_municipality_field": "DDD_MUNICIPALITY_PARTITION",
+    "m05_output_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m05_distritos_optimizados.geojson.zip",
+    "m06_input_geojson": "territorios/nac38/.cache/ddd/preparacion/{run_name}/nac38_2025_m05_distritos_optimizados.geojson.zip",
+    "m06_municipality_field": "DDD_MUNICIPALITY_PARTITION",
+    "municipality_atomicity_limit_ratio": 1.15,
+    "oversized_municipality_rule": "split_only_above_hard_cap",
+    "population_cap_ratio": 1.15,
+    "population_floor_ratio": 0.85,
+    "population_year": 2025,
+    "require_graph_contiguity": true,
+    "require_municipality_discipline": true,
+    "section_year": 2025,
+    "source_baseline": {
+      "compatibility_identity_sha256": "9d68bb4982fa6fdd2ef2d5695357cc4708099140f3f8a08f87622348fca71c87",
+      "compatibility_report_sha256": "56ccb95f87e04ca23d089c5139aaa3e0f61a88a5cdfe6c8a41d27297ec3c4a42",
+      "edition": "2025",
+      "package_sha256": "4b38fc1df2a557663ae782ff0eef122cd8a6d28935643d53da72c4d99d444061",
+      "population_total": 1087319,
+      "population_year": 2025,
+      "schema": "ddd.source-baseline/1.0",
+      "section_year": 2025,
+      "target_section_count": 684
+    },
+    "target_tolerance_ratio": 0.15,
+    "topology_accreditation": null,
+    "validation_municipality_field": "DDD_MUNICIPALITY_PARTITION"
   }
 }

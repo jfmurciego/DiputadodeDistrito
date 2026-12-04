@@ -8,6 +8,12 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Producto territorial, auditoría, paquete
 #   electoral y evidencia de la puerta 03 de R2 (la identidad de la puerta 02 llega en `territorial_product_artifact_digest`); M08
 #   archivado desde R2.
+# ANTERIOR (1.0.8): legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml
+# CAMBIOS 1.0.8: T-694: (a) con `campana`, «Verificar elegibilidad» exige `artifact_namespace` = `campaign-<este run>-<intento>--
+#   <ranura>--<territorio>`; si no, para cerrado con 23 «P30_ARTIFACT_NAMESPACE_SIN_TERRITORIO» antes de subir nada.
+#   (b) Las búsquedas de un artefacto por nombre consultan `artifacts?name=` y exigen uno solo (producto y auditoría
+#   territoriales, paquete electoral explícito); la búsqueda por prefijo del paquete electoral lee todas las páginas.
+# MOTIVO 1.0.8: run 46961719612 (15 territorios): nombres sin territorio en el mismo run y listados cortados a 100 artefactos.
 # ANTERIOR (1.0.7): legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-573 PR-3: input `territorial_product_artifact_digest`. Si el producto territorial del run indicado ya no está vivo
 #   en Actions y llega su digest, «Localizar producto territorial certificado» lo lee de la copia durable con el localizador (sha256
@@ -143,6 +149,8 @@ jobs:
           ELECTORAL_RUN_ID: ${{ inputs.electoral_package_run_id }}
           ELECTORAL_ARTIFACT: ${{ inputs.electoral_package_artifact_name }}
           ELECTORAL_DIGEST: ${{ inputs.electoral_package_artifact_digest }}
+          CAMPANA: ${{ inputs.campana }}
+          NAMESPACE: ${{ inputs.artifact_namespace }}
         run: |
           set -euo pipefail
           python herramientas/catalogo_preparacion.py --root-dir . validate
@@ -164,6 +172,17 @@ jobs:
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
           test -n "$params" && test -f "$params"
+          # T-694: en campaña la P00 reparte sus territorios en el MISMO run: los artefactos M07/M08 llevan el territorio.
+          if [[ -n "${CAMPANA:-}" ]]; then
+            ns_ok=false
+            if [[ "$NAMESPACE" =~ ^campaign-([0-9]+)-[1-9][0-9]*--[0-9]{2}--([a-z0-9_]+)$ ]]; then
+              [[ "${BASH_REMATCH[1]}" == "$GITHUB_RUN_ID" && "${BASH_REMATCH[2]}" == "$territory_id" ]] && ns_ok=true
+            fi
+            [[ "$ns_ok" == true ]] || {
+              echo "::error::P30_ARTIFACT_NAMESPACE_SIN_TERRITORIO: en campaña los artefactos llevan el territorio (territorio $territory_id, espacio '$NAMESPACE', run $GITHUB_RUN_ID)."
+              exit 23
+            }
+          fi
           echo "territory_id=$territory_id" >> "$GITHUB_OUTPUT"
           echo "params=$params" >> "$GITHUB_OUTPUT"
           echo "eligibility_route=$route" >> "$GITHUB_OUTPUT"
@@ -192,8 +211,14 @@ jobs:
           else
             mapfile -t run_ids < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs?event=workflow_dispatch&status=completed&per_page=100"               --jq '.workflow_runs|sort_by(.created_at)|reverse|.[].id')
           fi
+          # T-694: un artefacto por nombre (`?name=`) y uno solo: una P00 con varios territorios pasa de 100 artefactos.
+          vivo_unico() {  # $1 run, $2 nombre; un fallo de la API para (va en un `if`, sin errexit)
+            local lista
+            lista="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?name=$2&per_page=100")" \
+              || { echo "::error::No se pudieron consultar los artefactos $2 del run $1."; exit 1; }
+            [[ "$(jq --arg n "$2" '[.artifacts[]|select(.name==$n and (.expired|not))]|length' <<<"$lista")" == 1 ]]
+          }
           for run_id in "${run_ids[@]}"; do
-            artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
             product_name="ddd-state-$run_id-M06"
             audit_name="ddd-audit-$run_id"
             if [[ "$run_id" == "$OVERRIDE_RUN_ID" && -n "$OVERRIDE_PRODUCT_ARTIFACT_NAME" ]]; then product_name="$OVERRIDE_PRODUCT_ARTIFACT_NAME"; fi
@@ -215,8 +240,7 @@ jobs:
               echo "Producto territorial y auditoría desde R2 (run $run_id)"
             elif (( r2rc != 44 && r2rc != 2 )); then  # 2 = sin claves de R2: solo Actions (runs anteriores a T-598b)
               echo "::error::R2 no responde al buscar $product_name (rc $r2rc)."; exit "$r2rc"
-            elif jq -e --arg n "$product_name" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null \
-              && jq -e --arg n "$audit_name" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$artifacts" >/dev/null; then
+            elif vivo_unico "$run_id" "$product_name" && vivo_unico "$run_id" "$audit_name"; then  # T-694: Actions por nombre
               if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$product_name" --dir "$tmp/state" >/dev/null 2>&1; then
                 rm -rf "$tmp"; continue
               fi
@@ -352,7 +376,8 @@ jobs:
 
           mapfile -t run_ids < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=completed&per_page=100"             --jq '.workflow_runs|sort_by(.created_at)|reverse|.[].id')
           for run_id in "${run_ids[@]}"; do
-            artifacts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100")"
+            # T-694: todas las páginas (un run de P00 con varios territorios pasa de 100 artefactos).
+            artifacts="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" | jq '{artifacts:[.[].artifacts[]]}')"
             mapfile -t names < <(jq -r --arg p "$prefix" '.artifacts[]|select((.name|startswith($p)) and (.expired|not))|.name' <<<"$artifacts")
             for artifact_name in "${names[@]}"; do
               tmp="$(mktemp -d)"

@@ -2,11 +2,15 @@
 """Huella del motor para checkpoints reutilizables (T-51).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
-NOMBRE DE VERSIÓN: Huella de motor, contrato y política · formación global en la capa M04
+VERSIÓN: 1.4.0
+NOMBRE DE VERSIÓN: Huella de motor, contrato y política · entradas y componentes de Deslinde en la capa M04
 FECHA: 2026-12-02
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 1.4: deslinde/__init__.py,
+CAMBIOS: 1.4.0 (T-666b, PR-2) — la capa M04 incluye deslinde/componentes.py (clases insulares y reparto exacto de K que
+  la formación global usa). Sin cambios en el resto de capas.
+  1.3.0 (T-666b) — la capa M04 incluye deslinde/entradas.py (validación con código que la formación ejecuta
+  antes de formar). Sin cambios en el resto de capas.
+  1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 1.4: deslinde/__init__.py,
   deslinde/formacion.py, todo deslinde/reglas/*.py (el núcleo que juzga la formación rápida y valida el plan),
   deslinde/exenciones.py y ddd_core/population_cap_exemptions.py (exenciones de techo que lee el núcleo). La sonda
   de la optimización NO entra: su código ya es la capa M05, y meterlo aquí invalidaría todos los checkpoints de
@@ -19,6 +23,8 @@ CAMBIOS: 1.2.0 (T-666) — la capa M04 incluye la formación global de Deslinde 
   difiere (o una está y la otra no), CHECKPOINT_ENGINE_MISMATCH desde M05: un M06 de un modo no se reutiliza en el otro;
   los checkpoints M04/M05 valen en los dos modos (el canónico es el mismo).
   1.0.0 — versión inicial.
+MOTIVO 1.4.0: T-666b: la formación global de las islas depende de deslinde.componentes.
+MOTIVO 1.3.0: T-666b: modulos/04 valida sus entradas con Deslinde; un cambio de esa validación debe invalidar el M04.
 MOTIVO 1.2.0: T-666: la formación (modulos/04) llama a Deslinde; sin esto un M04 de otra formación se reutilizaría.
 MOTIVO 1.1.0: T-216, corte 5.0.0 paso 3: el motor 2 como P30 detrás del interruptor `motor: m05|motor2`.
 MOTIVO: «Reutilizar progreso existente» restauraba checkpoints M04/M05/M06 hechos con otro motor, otro contrato u
@@ -31,7 +37,7 @@ QUÉ HACE: calcula una huella por capas y la compara con la guardada en el check
   `comparar` devuelve MATCH, CHECKPOINT_ENGINE_MISMATCH (con la etapa desde la que hay que rehacer: M04 o M05 y qué
   componente cambió) o CHECKPOINT_ENGINE_UNVERIFIED (checkpoint anterior a esta huella).
 NO HACE: decidir qué checkpoint se usa (lo hace seleccionar_checkpoint_productivo.py).
-ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.1.0_20261202.py
+ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.3.0_20261202.py
 
 Uso: python herramientas/huella_checkpoint_motor.py --params CONTRATO [--root-dir .] [--output compatibility/motor.json]
      [--motor m05|motor2]
@@ -53,6 +59,8 @@ POLITICA = "configuracion/politica_generacion_territorial_2025.yaml"
 M04_FICHEROS_FIJOS = ("modulos/04_generar_semillas.py", "configuracion/m04_engine.json",
                       "paquetes/deslinde/src/deslinde/__init__.py",
                       "paquetes/deslinde/src/deslinde/formacion.py",
+                      "paquetes/deslinde/src/deslinde/entradas.py",
+                      "paquetes/deslinde/src/deslinde/componentes.py",
                       "paquetes/deslinde/src/deslinde/exenciones.py",
                       "ddd_core/population_cap_exemptions.py")
 # T-666: todo el núcleo de reglas que importa la formación global (modelo, evaluar, criterios, __init__…)

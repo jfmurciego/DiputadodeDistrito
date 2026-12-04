@@ -2,7 +2,7 @@
 # CLASE: test (T-613b / T-591a-3c: lo que la cadena de P00 Campaña hace donde la 00 antigua tenía pasos propios)
 # VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
 # CAMBIOS 1.0.3: T-598b: el paso de P10 baja el paquete registrado con producto_r2.py (sin R2, de Actions); la guarda del
-#   caducado es `[[ "$brc" == 0 ]] ||`.
+#   caducado es `[[ "$bajada" == 0 ]] ||`.
 # ANTERIOR (1.0.2): legacy/tests/test_t613b_cobertura_p00_v1.0.2_20261202.py
 # CAMBIOS 1.0.2: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
 #   electoral el territorio se aparta en el cierre de P10 y P20 no corre (gemelo de `WorkflowPlanificar`); el paquete
@@ -143,7 +143,7 @@ class PaqueteElectoralCaducado(unittest.TestCase):
 
     def test_control_negativo_sin_la_guarda_del_caducado_falla(self):
         run = paso_previo_p10()["run"]
-        guarda = next(l for l in run.splitlines() if l.lstrip().startswith('[[ "$brc" == 0 ]] ||'))  # T-598b
+        guarda = next(l for l in run.splitlines() if l.lstrip().startswith('[[ "$bajada" == 0 ]] ||'))  # T-598b
         rc, log, _ = ejecutar_previo(run.replace(guarda, ""), [{"name": "ddd-electoral-package-aut11-2025-7", "expired": True}])
         self.assertNotEqual(rc, 0, log)
 

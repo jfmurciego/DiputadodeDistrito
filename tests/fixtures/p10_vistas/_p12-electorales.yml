@@ -11,6 +11,18 @@
 #   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
 #   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
 #   baja de Actions se valida y se siembra en R2 (autosiembra).
+# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261204.yml
+# CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
+#   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
+#   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.
+# MOTIVO 1.0.12: run 46961719612 (15 territorios, 119 artefactos antes de P21).
+# ANTERIOR (1.0.11): legacy/workflows/p10-fuentes_v1.0.11_20261202.yml
+# CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
+#   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
+#   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
+#   PENDING. Sin campaña (checkout = promotion_sha) devuelve HEAD, como antes. En campaña, un HEAD que no sea GITHUB_SHA
+#   ni su único commit de ensayo sale con 58 (fallo cerrado; el paso recibe CAMPANA).
+# MOTIVO 1.0.11: run 46930295861 (nac08): la identidad del código en la ruta de campaña es SOURCE_REF (= github.sha de la P00).
 # ANTERIOR (1.0.10): legacy/workflows/p10-fuentes_v1.0.10_20261202.yml
 # CAMBIOS 1.0.10: T-612 (run 46637207433, nac43): «Verificar resultado durable de preparación» ya no da el código 56
 #   («no quedó persistido su estado PENDING») cuando el que falló es el registro: con el registro en failure el job
@@ -217,10 +229,10 @@ jobs:
         run: |
           set -euo pipefail
           # T-598b: R2 con su identidad; un registro anterior, de Actions con su digest.
-          brc=0; python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || brc=$?
-          [[ "$brc" == 0 || "$brc" == 44 ]] || { echo "::error::Paquete electoral registrado no utilizable (rc $brc)."; exit "$brc"; }
+          bajada=0; python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || bajada=$?
+          [[ "$bajada" == 0 || "$bajada" == 44 ]] || { echo "::error::Paquete electoral registrado no utilizable (rc $bajada)."; exit "$bajada"; }
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
-          [[ "$brc" == 0 ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          [[ "$bajada" == 0 ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           test -s .ddd-electoral-previous/manifest.json
           # T-349: igualdad EXACTA con el id canónico (sin alias): un paquete registrado con otro id no se reutiliza, se prepara de nuevo.
           declared="$(jq -r '.territory_id // empty' .ddd-electoral-previous/manifest.json)"
@@ -364,7 +376,7 @@ jobs:
           art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
           [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente (ni en R2 ni en Actions)"; exit 51; }
           aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
-          unzip -q snapshot.zip -d snapshot
+          python3 -m zipfile -e snapshot.zip snapshot
           hrc=0; huella_ok || hrc=$?
           [[ "$hrc" != 52 ]] || { echo "::error::Huella del snapshot EleccionesDB ausente o modificada"; exit 52; }
           [[ "$hrc" != 54 ]] || { echo "::error::retrieved_at verificable ausente o inválido en snapshot EleccionesDB"; exit 54; }

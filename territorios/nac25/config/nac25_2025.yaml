@@ -1,3 +1,9 @@
+# PROYECTO: Diputado de Distrito
+# VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# CAMBIOS: 1.0.1 (T-703): retirado el puente 2523401002-2523403001 (Tremp): en el seccionado 2025 la sección 2523403001
+#   es la 2523401002 (tabla INE configuracion/equivalencia_seccionado_ine_2026_a_2023.csv, 1:1, peso 1,0) y las cuatro
+#   secciones del municipio forman una componente (docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json).
+# ANTERIOR: legacy/territorios/nac25/config/nac25_2025_v1.0.0_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito
   territory_id: nac25
@@ -6,9 +12,9 @@ meta:
   year: 2025
   scope: provincial
   schema_version: 1.0.0
-  status: generation_ready
-  source_population_year: 2023
-  source_section_year: 2023
+  status: source_prepared_pending_pre_m04
+  source_population_year: 2025
+  source_section_year: 2025
   schema_family: ddd-territory
   contract_level: production_m01_m06
   contract_schema_version: 1.0.0
@@ -18,7 +24,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2023.zip
+      path: inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -38,7 +44,7 @@ io:
         - Total
         edad_total_values:
         - Todas las edades
-        year_value: 2023
+        year_value: 2025
       container: zip
       materialized_format: csv
       archive_member: 65034.csv
@@ -73,7 +79,7 @@ territory_contract:
   oversized_municipality_rule: split_only_above_hard_cap
   municipality_atomicity_limit_ratio: 1.15
   require_auditable_district_catalogue: true
-  status: generation_ready
+  status: source_prepared_pending_pre_m04
   limits_profile: exception
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
@@ -98,17 +104,7 @@ modulos:
     simplify_m: 0.0
     max_candidates: 0
     log_every: 10000
-    topology_bridges:
-    - u: '2523401002'
-      v: '2523403001'
-      admin_scope: municipality:25234
-      edge_type: administrative_component
-      reason: El seccionado oficial 2024 asigna las cinco secciones a Tremp (25234),
-        pero bajo la adyacencia productiva contact, EPSG:3035 y min_shared_border_m=1.0
-        forman dos componentes [4,1]. 2523403001 sólo toca puntualmente a 2523401002,
-        con 0 m de frontera lineal compartida. La acreditación describe la estructura
-        administrativa de entrada; no añade aristas ni habilita generación.
-      source: componente administrativa acreditada en territorios/aut09/config/aut09_2025.yaml
+    topology_bridges: []
   modulo_03_construir_grafo:
     in_geojson: territorios/nac25/.cache/ddd/preparacion/{run_name}/nac25_2025_m01_secciones_poblacion.geojson.zip
     in_edges_jsonl: territorios/nac25/.cache/ddd/preparacion/{run_name}/nac25_2025_m02_adyacencias.jsonl
@@ -200,13 +196,13 @@ validation:
   source_baseline:
     schema: ddd.source-baseline/1.0
     edition: '2025'
-    population_year: 2023
-    section_year: 2023
-    population_total: 447343
-    target_section_count: 388
-    package_sha256: ea31d474d92b25ee747b1e90b5e7a1fdf55c7c2c147de4468590ebd99db8a59b
-    compatibility_report_sha256: f510789ffa4f364cb99c04e2331537f1a673d809e450397d4bbd5a3ca727797f
-    compatibility_identity_sha256: 243be68d95282a78ea4324b4e2283b0cd399d4832f53bfd42a492b473a151a7e
+    population_year: 2025
+    section_year: 2025
+    population_total: 458226
+    target_section_count: 387
+    package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
+    compatibility_report_sha256: 27cb060875be1d9cdd4aad61b75a529b718060b7830ebd97a08a47c8d4e146f1
+    compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
 resolved_source_contract:
   schema: ddd.resolved-source-contract/1.0
   territory:
@@ -214,15 +210,15 @@ resolved_source_contract:
     territory_name: Congreso Lérida
     project_edition: '2025'
   temporal:
-    population_year: 2023
-    section_year: 2023
+    population_year: 2025
+    section_year: 2025
   sources:
     population:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -237,21 +233,21 @@ resolved_source_contract:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
       artifact:
         path: inputs/65034.csv.zip
-        sha256: d83943a59b0c7da316540c328ab8706a7b27daa4c79b27969c99929ff52b56bd
-        bytes: 6337
+        sha256: fc8d10e781e55c7d00e7f6e006e2677ee088a0c417378f036f874f45a84ba543
+        bytes: 6341
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -262,9 +258,9 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2023.zip
-        sha256: 73ced61b87a7f2bc2f0dd5c02428f531d134525dbe1bf85fbdd0a4ae2067c5ec
-        bytes: 880444
+        path: inputs/seccionado_2025.zip
+        sha256: 3c69c44ecbe3e3b0d25351997842e159a703ddca9fa526adf677a0ad60d48d4c
+        bytes: 882731
   runtime:
     section_id_field: CUSEC_KEY
     population_field: POP_2023
@@ -277,15 +273,15 @@ resolved_source_contract:
   - kind: attach_population
     source_field: sources.population.fields.population
     to: runtime.population_field
-  contract_sha256: e50b1f0f83159633f89b4e9559066057402c6c05f1f1504d7a315527b75af6d5
+  contract_sha256: a92aba3f6e0a1b4418ea124a820b206020127f82a6e220b0bc2b6ed2324ffde1
 generation_state:
   source_prepared: true
-  generation_enabled: true
-  package_sha256: ea31d474d92b25ee747b1e90b5e7a1fdf55c7c2c147de4468590ebd99db8a59b
-  compatibility_identity_sha256: 243be68d95282a78ea4324b4e2283b0cd399d4832f53bfd42a492b473a151a7e
+  generation_enabled: false
+  package_sha256: a5e1028c7592ac923b8d2be18e56ac44ff2c4aa452e140ac9f68d64245fab11d
+  compatibility_identity_sha256: 2d4227122728ec2b05115d14fc85ed291a52a41d1e0bbf11e3a65b3ee762bed9
   source_inputs:
   - path: inputs/65034.csv.zip
-    sha256: d83943a59b0c7da316540c328ab8706a7b27daa4c79b27969c99929ff52b56bd
+    sha256: fc8d10e781e55c7d00e7f6e006e2677ee088a0c417378f036f874f45a84ba543
     role: population
     source_id: poblacion_por_sexo_y_edad
     consumer_contract:
@@ -293,7 +289,7 @@ generation_state:
       source_id: poblacion_por_sexo_y_edad
       role: population
       path: inputs/65034.csv.zip
-      effective_year: 2023
+      effective_year: 2025
       source_kind: static_csv
       source_format: csv
       container: zip
@@ -308,21 +304,21 @@ generation_state:
         sex: Sexo
         age: Edad
       filters:
-        year_value: 2023
+        year_value: 2025
         sex_total_values:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2023.zip
-    sha256: 73ced61b87a7f2bc2f0dd5c02428f531d134525dbe1bf85fbdd0a4ae2067c5ec
+  - path: inputs/seccionado_2025.zip
+    sha256: 3c69c44ecbe3e3b0d25351997842e159a703ddca9fa526adf677a0ad60d48d4c
     role: target_sectioning
     source_id: secciones_censales
     consumer_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
-      effective_year: 2023
+      path: inputs/seccionado_2025.zip
+      effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
       container: zip
@@ -332,6 +328,3 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43773580960
-  pre_m04_source_commit: 97840265d7457c2298603b2f28b2b5ccd02a5840
-  pre_m04_artifact_sha256: 3e210af64206d99bba23257687dba3d4a491521af9d1f8decd0945c36ce78c25
