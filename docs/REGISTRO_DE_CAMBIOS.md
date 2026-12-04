@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.885
+Versión: 1.0.887
 Fecha: 2026-12-04
-Alcance: T-725 — Carrera en el test de nietos de T-717 (main en rojo)
+Alcance: T-714 — La muestra de la población de M01 no corta caracteres (Toledo)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t725-t717-carrera-nietos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9b6fa4fe90ad0cbb999120b56a5d332c2378ccd4
+Cambios/motivo: entrada docs/registro/2026-12-03_t714-lectura-sin-corte.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:342c02b3e895248eeba5f184c878eb7069ec70fd
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:9b6fa4fe90ad0cbb999120b56a5d332c2378ccd4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
+- 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
 - 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
 - 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
 - 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
