@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.902
+Versión: 1.0.903
 Fecha: 2026-12-04
-Alcance: T-687 — menores de la revisión de #1291
+Alcance: T-710 — M05 equilibra entre sí los distritos exentos de suelo
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t687-menores.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:420206e42f0d20d9cb385829e419a33eaca36fa0
+Cambios/motivo: entrada docs/registro/2026-12-03_t710-m05-exentos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b718ccd89c2345ff02600ad54c2fdadef541aaae
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:420206e42f0d20d9cb385829e419a33eaca36fa0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.903 · [2026-12-03 — T-710 — M05 equilibra entre sí los distritos exentos de suelo](registro/2026-12-03_t710-m05-exentos.md)
 - 1.0.902 · [2026-12-04 — T-687 — menores de la revisión de #1291](registro/2026-12-04_t687-menores.md)
 - 1.0.901 · [2026-12-03 — T-697 — P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-03_t697-p80-imagen.md)
 - 1.0.900 · [2026-12-04 — T-734 — P10 imágenes de distritos: reanudar sin descartar fichas, User-Agent y ritmo fijo](registro/2026-12-04_claude-t734-imagenes-reanudar.md)
