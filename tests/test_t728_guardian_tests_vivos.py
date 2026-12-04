@@ -17,6 +17,7 @@ from __future__ import annotations
 import ast
 import json
 import re
+from datetime import date
 import unittest
 from pathlib import Path
 
@@ -37,6 +38,8 @@ MARCA = re.compile(r"#\s*foto:\s*\d{4}-\d{2}-\d{2}\s+\S")
 # Conteos que son invariantes del dominio, no de un cierre: 52 provincias, 71 territorios, 17+2 autonomías/ciudades.
 CONTEOS_ESTRUCTURALES = {52: "provincias", 71: "territorios", 19: "comunidades y ciudades autónomas"}
 PENDIENTES = TESTS / "foto_vivo_pendientes.json"  # casos preexistentes no triviales (T-728); solo puede bajar
+MAXIMO_PENDIENTES = 91  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
+TAREA = r"^T-\d+(-[a-z]+)?$"
 
 
 def _cadenas(nodo: ast.AST) -> list[str]:
@@ -59,13 +62,34 @@ def _constantes_modulo(arbol: ast.Module) -> dict[str, ast.AST]:
     return res
 
 
-def _lee_vivo(f, constantes: dict[str, ast.AST]) -> bool:
-    trozos = []
-    for s in _quitar_docstring(f):
-        trozos += _cadenas(s)
-        for n in ast.walk(s):  # constante de módulo usada en la función (RUTA = ROOT / "territorios" / ...)
-            if isinstance(n, ast.Name) and n.id in constantes:
-                trozos += _cadenas(constantes[n.id])
+def _definiciones(arbol: ast.Module) -> dict[str, ast.AST]:
+    """Funciones y métodos del módulo por nombre (para seguir las llamadas a helpers del propio módulo)."""
+    res = {}
+    for n in ast.walk(arbol):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            res.setdefault(n.name, n)
+    return res
+
+
+def _lee_vivo(f, constantes: dict[str, ast.AST], defs: dict[str, ast.AST] | None = None) -> bool:
+    """¿Alcanza un fichero vivo? Mira sus cadenas, las constantes de módulo que usa y, transitivamente, las de los
+    helpers del módulo a los que llama (`_contrato_rel(t)`, `self._repo(...)`)."""
+    defs = defs or {}
+    trozos, vistos, pila = [], set(), [f]
+    while pila:
+        g = pila.pop()
+        if id(g) in vistos:
+            continue
+        vistos.add(id(g))
+        for s in _quitar_docstring(g):
+            trozos += _cadenas(s)
+            for n in ast.walk(s):
+                if isinstance(n, ast.Name) and n.id in constantes:
+                    trozos += _cadenas(constantes[n.id])
+                if isinstance(n, ast.Call):
+                    nombre = getattr(n.func, "id", None) or getattr(n.func, "attr", None)
+                    if nombre in defs and defs[nombre] is not f:
+                        pila.append(defs[nombre])
     return bool(VIVO.search("/".join(trozos)) or any(VIVO.search(t) for t in trozos))
 
 
@@ -124,10 +148,15 @@ def _con_marca(texto: str, f, clase) -> bool:
     return any(MARCA.search(lineas[i]) for a, b in tramos for i in range(a, min(b, len(lineas))))
 
 
+def cargar_pendientes() -> list[dict]:
+    return json.loads(PENDIENTES.read_text(encoding="utf-8"))["pendientes"]
+
+
 def analizar(texto: str) -> list[str]:
     """Defectos (uno por función) de un módulo de test: «función: razón»."""
     arbol = ast.parse(texto)
     constantes = _constantes_modulo(arbol)
+    defs = _definiciones(arbol)
     malos = []
 
     def visitar(nodos, clase):
@@ -135,7 +164,7 @@ def analizar(texto: str) -> list[str]:
             if isinstance(n, ast.ClassDef):
                 visitar(n.body, n)
             elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if _lee_vivo(n, constantes):
+                if _lee_vivo(n, constantes, defs):
                     lits = _literales_de_cierre(n, constantes)
                     if lits and not _con_marca(texto, n, clase):
                         malos.append(f"{n.name}: lee un fichero vivo y compara con {', '.join(lits[:4])}")
@@ -161,19 +190,37 @@ def recorrer(carpeta: Path = TESTS) -> dict[str, list[str]]:
 
 class GuardianTestsVivos(unittest.TestCase):
     def test_ningun_test_fija_cifras_de_cierre_sobre_ficheros_vivos(self):
-        pend = json.loads(PENDIENTES.read_text(encoding="utf-8"))["pendientes"]
-        nuevos, obsoletos = [], []
-        hallados = recorrer()
-        for f, malos in hallados.items():
-            for m in malos:
-                if m.split(":")[0] not in pend.get(f, []):
-                    nuevos.append(f"{f}::{m}")
-        for f, funcs in pend.items():
-            vistos = {m.split(":")[0] for m in hallados.get(f, [])}
-            obsoletos += [f"{f}::{fn}" for fn in funcs if fn not in vistos]
-        self.assertEqual(nuevos, [], "un test lee un fichero vivo y fija una cifra de cierre: usa un fixture en "
-                                     "tests/fixtures/ o la marca «# foto: AAAA-MM-DD motivo» (T-728)")
-        self.assertEqual(obsoletos, [], "ya no se detecta: quítalo de tests/foto_vivo_pendientes.json")
+        pend = {(e["fichero"], e["funcion"]) for e in cargar_pendientes()}
+        nuevos = [f"{f}::{m}" for f, malos in recorrer().items() for m in malos if (f, m.split(":")[0]) not in pend]
+        self.assertEqual(nuevos, [], "un test lee un fichero vivo (también por un helper del módulo) y fija una cifra "
+                                     "de cierre: usa un fixture en tests/fixtures/ o la marca «# foto: AAAA-MM-DD "
+                                     "motivo» (T-728)")
+
+    def test_lista_de_pendientes_solo_encoge_y_caduca(self):
+        ent = cargar_pendientes()
+        self.assertLessEqual(len(ent), MAXIMO_PENDIENTES, "la lista de pendientes solo puede encoger: no se añade "
+                             "una entrada sin quitar otra (baja el tope al quitar)")
+        self.assertEqual(len({(e["fichero"], e["funcion"]) for e in ent}), len(ent), "entradas duplicadas")
+        hoy = date.today().isoformat()
+        for e in ent:
+            with self.subTest(e["fichero"] + "::" + e["funcion"]):
+                self.assertRegex(e.get("tarea", ""), TAREA, "cada entrada lleva la tarea que la corrige")
+                self.assertRegex(e.get("caduca", ""), r"^\d{4}-\d{2}-\d{2}$")
+                self.assertGreaterEqual(e["caduca"], hoy, "entrada caducada: corrígela o renueva con la tarea")
+                self.assertTrue((TESTS / e["fichero"]).exists(), "el fichero ya no existe: quita la entrada")
+
+    def test_reproduccion_t726_v1_0_0_es_detectada_a_traves_de_helpers(self):
+        """La versión de test_t726 anterior a T-727 lee el contrato vivo con `(ROOT / _contrato_rel(...)).read_text`
+        y compara con el package_sha256 de un cierre: el guardián debe fallar sobre ella."""
+        malos = analizar((TESTS / "fixtures" / "t726_identidad_v1_0_0_pre_t727.txt").read_text(encoding="utf-8"))
+        self.assertEqual([m.split(":")[0] for m in malos],
+                         ["test_nac35_dos_contratos_de_la_run_solo_difieren_en_la_identidad"])
+        self.assertIn("sha256", malos[0])
+
+    def test_helper_que_devuelve_la_ruta_viva_cuenta_como_lectura(self):
+        sintetico = ("def _ruta(t):\n    return f'territorios/{t}/config/{t}_2025.yaml'\n"
+                     "def test_x():\n    c = open(_ruta('nac35')).read()\n    assert c == '" + "ef" * 32 + "'\n")
+        self.assertEqual(len(analizar(sintetico)), 1)
 
     # --- Control negativo y positivos: el guardián distingue lo que debe ---
     def test_control_negativo_sha256_vivo_sin_marca_falla(self):

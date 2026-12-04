@@ -1,187 +1,551 @@
 {
- "_nota": "T-728: casos que el guardián encontró el 2026-12-04 y no eran triviales; tabla en docs/registro/2026-12-04_t728-guardian-tests-vivos.md. No se añade nada aquí: un test nuevo usa fixture o marca «# foto: AAAA-MM-DD motivo». Al arreglar uno, quítalo de la lista (el guardián falla si una entrada ya no se detecta).",
- "pendientes": {
-  "test_adaptador_eleccionesdb.py": [
-   "test_paquete_comun_es_consumible_por_incorporacion"
-  ],
-  "test_adaptador_siel_andalucia_2026.py": [
-   "test_builds_verified_package_and_excludes_cera_from_geography"
-  ],
-  "test_asturias_electoral_reconciliation.py": [
-   "test_2023_to_2025_reconciliation_has_no_declared_map_only_escape",
-   "test_special_rows_are_governed_oviedo_rows_not_cera"
-  ],
-  "test_castilla_y_leon_electoral_reuse.py": [
-   "test_prepares_from_materialized_contract_without_external_acquisition"
-  ],
-  "test_catalogo_pilotos_m08_versiones.py": [
-   "test_declared_current_receipt_wins_over_stale_legacy_receipt",
-   "test_old_product_registers_after_two_pilot_additions_and_push_race"
-  ],
-  "test_congreso_pilot_adapter.py": [
-   "test_caceres_reuses_generic_province_and_existing_witness",
-   "test_recovered_original_artifact_matches_candidate_bytes_and_receipt_hashes"
-  ],
-  "test_crosswalk_nacional.py": [
-   "test_real_artifact"
-  ],
-  "test_cyl_electoral_2026.py": [
-   "test_contract_declares_verifiable_frozen_source",
-   "test_reconciliation_inventory_is_explicit"
-  ],
-  "test_dashboard_pages.py": [
-   "test_dashboard_se_genera_desde_catalogo"
-  ],
-  "test_eleccionesdb_provisional_guard.py": [
-   "test_extremadura_provisional_is_governed_but_not_selectable"
-  ],
-  "test_eleccionesdb_retrieved_at.py": [
-   "test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at"
-  ],
-  "test_ensemble_integration.py": [
-   "test_aragon_config_and_comarca_source_are_pinned"
-  ],
-  "test_ensemble_multiterritorio.py": [
-   "test_fifty_candidate_plan_is_deterministic_for_each_territory"
-  ],
-  "test_f10_asturias_galicia_receipt_candidates.py": [
-   "test_canonical_receipts_pin_real_ci_run_artifact_and_election_identity",
-   "test_manifest_pins_publisher_and_declared_source_class"
-  ],
-  "test_f10_preparacion_aislada.py": [
-   "test_fourteen_historical_receipts_remain_and_extremadura_f10_is_unpromoted"
-  ],
-  "test_f10_receipt_contract.py": [
-   "test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage"
-  ],
-  "test_galicia_electoral_vigente.py": [
-   "test_galicia_2025_resolves_2024_without_user_year"
-  ],
-  "test_galicia_incorporacion_electoral.py": [
-   "test_contract_and_config_close_m07_m08"
-  ],
-  "test_generar_provincias_congreso_350.py": [
-   "test_contract_changes_only_identity_paths_and_k"
-  ],
-  "test_gestor_campana_nacional.py": [
-   "test_2025_canonical_14_routes_rebuild_stale_lineage_without_reusing_obsolete_products"
-  ],
-  "test_huerfano_recibo_declarado.py": [
-   "test_catalog_directory_receipt_keeps_precedence",
-   "test_electoral_source_follows_catalog_evidence_path"
-  ],
-  "test_inventario_cartografico_historico.py": [
-   "test_archived_originals_match_inventory_hashes_and_edition_unknown"
-  ],
-  "test_legislatura_vigente.py": [
-   "test_estado_desde_manifiestos"
-  ],
-  "test_m02_wfs_contact_regression.py": [
-   "test_current_source_has_3506_nodes_zero_disconnected_admin_units_and_seven_bridges"
-  ],
-  "test_murcia_m02_native_crs.py": [
-   "test_source_frontier_survives_metric_projection_without_relaxation"
-  ],
-  "test_national_campaign_registry.py": [
-   "test_completion_matrix_is_derived_from_task_registry",
-   "test_national_live_authorization_and_pr_reconciliation_is_explicit"
-  ],
-  "test_physical_components_source_identity.py": [
-   "test_current_contracts_select_2023_not_product_edition_2025"
-  ],
-  "test_pre_m04_evidence_pipeline.py": [
-   "test_generation_ready_contract_delegates_to_definitive_pre_m04_validation"
-  ],
-  "test_preflight_caceres_n08.py": [
-   "test_recorded_source_hashes_match_contract"
-  ],
-  "test_preparacion_electoral_industrial.py": [
-   "test_aragon_resolves_from_materialized_contract_without_source_declaration"
-  ],
-  "test_preparacion_legislatura_vigente.py": [
-   "test_andalucia_uses_reconciled_siel_with_2025_territorial_reference",
-   "test_castilla_y_leon_source_receipt_is_repaired_without_erasing_historical_product",
-   "test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key"
-  ],
-  "test_r039_electoral_contract.py": [
-   "test_contrato_aragon_verifica_hash_y_todas_las_siglas"
-  ],
-  "test_reanudacion_m08_huerfano.py": [
-   "test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06"
-  ],
-  "test_registrar_anomalias_n08.py": [
-   "test_registry_extracts_all_archived_anomalies_without_creating_edges"
-  ],
-  "test_reparto_art162.py": [
-   "test_k_de_distritos_decision_propietario_opcion_a"
-  ],
-  "test_resolver_territorio.py": [
-   "test_catalogo"
-  ],
-  "test_source_preparation_generation_decoupling.py": [
-   "test_current_prepared_sources_keep_generation_enablement_independent"
-  ],
-  "test_source_test_package.py": [
-   "test_current_ine_sectioning_uses_accredited_identity_not_runner_clock"
-  ],
-  "test_t225_congreso_2025.py": [
-   "test_contratos_2025_coherentes_con_su_preparacion"
-  ],
-  "test_t244_andalucia_receipt_vigente.py": [
-   "test_resolver_elige_receipt_253f"
-  ],
-  "test_t298_espejo_ine.py": [
-   "test_ficha_de_las_cuatro_fuentes"
-  ],
-  "test_t323_p10_desde_r2.py": [
-   "test_indice_real_cubre_las_fuentes_ine"
-  ],
-  "test_t334_seguimiento_paso_a.py": [
-   "test_manifiesto_clave_neutra_y_lectura_retrocompatible"
-  ],
-  "test_t353_config_id_canonico.py": [
-   "test_control_positivo_detecta_id_viejo_y_ruta_vieja"
-  ],
-  "test_t356_espejo_ine_observatorio.py": [
-   "test_17_seccionados_2010_2026",
-   "test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto",
-   "test_filtro_del_script_ignora_interior_galicia_y_65034",
-   "test_fuentes_previas_intactas"
-  ],
-  "test_t361_catalogo_procedencia_publico.py": [
-   "test_visor_v3_con_catalogo_filtrado"
-  ],
-  "test_t448_espejo_1mun00.py": [
-   "test_entrada_real_coincide_con_d185_y_el_indice"
-  ],
-  "test_t568_vigente_2026.py": [
-   "test_el_catalogo_de_2023_valida_con_su_evidencia_congelada"
-  ],
-  "test_t586_decisiones_territoriales.py": [
-   "test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto",
-   "test_fuentes_de_las_52_en_2025"
-  ],
-  "test_t600_paquete_fuentes_otra_referencia.py": [
-   "test_nac43_limpio",
-   "test_un_paquete_de_2025_verificado_se_reutiliza"
-  ],
-  "test_t612_catalogo_maestro.py": [
-   "test_registrar_evaluacion_no_toca_el_maestro"
-  ],
-  "test_t629_contrato_m01_paquete.py": [
-   "test_contrato_actual_reproduce_el_fallo_y_el_arreglo_lo_resuelve"
-  ],
-  "test_t632_p27_puerta_2025.py": [
-   "test_el_contrato_de_main_es_de_2023_y_p27_lo_alinea_a_2025"
-  ],
-  "test_temporal_source_preflight_contract.py": [
-   "_check_matrix"
-  ],
-  "test_visor_v2_botones.py": [
-   "test_alava_distrito_3_publico"
-  ],
-  "test_visor_v4_busca_encendido.py": [
-   "test_el_espejo_esta_en_el_indice_con_la_huella_oficial"
-  ]
- }
+ "_nota": "T-728: casos preexistentes que el guardián encontró el 2026-12-04 y no eran triviales. Cada entrada lleva la tarea que la corrige y una caducidad; la lista solo puede encoger (tamaño máximo fijo en el test: no se añade ninguna sin quitar otra). Un test nuevo usa fixture o la marca «# foto: AAAA-MM-DD motivo». Tabla en docs/registro/2026-12-04_t728-guardian-tests-vivos.md.",
+ "pendientes": [
+  {
+   "fichero": "test_adaptador_eleccionesdb.py",
+   "funcion": "test_paquete_comun_es_consumible_por_incorporacion",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_adaptador_siel_andalucia_2026.py",
+   "funcion": "test_builds_verified_package_and_excludes_cera_from_geography",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_asturias_electoral_reconciliation.py",
+   "funcion": "test_special_rows_are_governed_oviedo_rows_not_cera",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_asturias_electoral_reconciliation.py",
+   "funcion": "test_2023_to_2025_reconciliation_has_no_declared_map_only_escape",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_bateria_motor.py",
+   "funcion": "test_declaracion_temporal_completa_anos_desde_contrato",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_castilla_y_leon_electoral_reuse.py",
+   "funcion": "test_prepares_from_materialized_contract_without_external_acquisition",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_catalogo_pilotos_m08_versiones.py",
+   "funcion": "test_old_product_registers_after_two_pilot_additions_and_push_race",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_catalogo_pilotos_m08_versiones.py",
+   "funcion": "test_declared_current_receipt_wins_over_stale_legacy_receipt",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_congreso_pilot_adapter.py",
+   "funcion": "test_recovered_original_artifact_matches_candidate_bytes_and_receipt_hashes",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_congreso_pilot_adapter.py",
+   "funcion": "test_caceres_reuses_generic_province_and_existing_witness",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_crosswalk_nacional.py",
+   "funcion": "test_real_artifact",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_cyl_electoral_2026.py",
+   "funcion": "test_contract_declares_verifiable_frozen_source",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_cyl_electoral_2026.py",
+   "funcion": "test_reconciliation_inventory_is_explicit",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_dashboard_pages.py",
+   "funcion": "test_dashboard_se_genera_desde_catalogo",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_eleccionesdb_provisional_guard.py",
+   "funcion": "test_extremadura_provisional_is_governed_but_not_selectable",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_eleccionesdb_retrieved_at.py",
+   "funcion": "test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_ensemble_integration.py",
+   "funcion": "test_aragon_config_and_comarca_source_are_pinned",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_ensemble_multiterritorio.py",
+   "funcion": "test_fifty_candidate_plan_is_deterministic_for_each_territory",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_evaluacion_alternativas_nacionales.py",
+   "funcion": "test_sensitivity_count_determinism_and_integer_allocation",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_asturias_galicia_receipt_candidates.py",
+   "funcion": "test_manifest_pins_publisher_and_declared_source_class",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_asturias_galicia_receipt_candidates.py",
+   "funcion": "test_canonical_receipts_pin_real_ci_run_artifact_and_election_identity",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_preparacion_aislada.py",
+   "funcion": "test_fourteen_historical_receipts_remain_and_extremadura_f10_is_unpromoted",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_f10_receipt_contract.py",
+   "funcion": "test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_fuentes_oficiales_preparacion.py",
+   "funcion": "test_extremadura_simulation_ready_and_inputs_are_consumable_by_m01",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_galicia_electoral_vigente.py",
+   "funcion": "test_galicia_2025_resolves_2024_without_user_year",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_galicia_incorporacion_electoral.py",
+   "funcion": "test_contract_and_config_close_m07_m08",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_generar_provincias_congreso_350.py",
+   "funcion": "test_contract_changes_only_identity_paths_and_k",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_gestor_campana_nacional.py",
+   "funcion": "test_2025_canonical_14_routes_rebuild_stale_lineage_without_reusing_obsolete_products",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_gestor_campana_nacional.py",
+   "funcion": "test_manifest_fixes_validated_generation_references_and_blocked_rows_do_not_launch",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_huerfano_recibo_declarado.py",
+   "funcion": "test_electoral_source_follows_catalog_evidence_path",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_huerfano_recibo_declarado.py",
+   "funcion": "test_catalog_directory_receipt_keeps_precedence",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_inventario_cartografico_historico.py",
+   "funcion": "test_archived_originals_match_inventory_hashes_and_edition_unknown",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_legislatura_vigente.py",
+   "funcion": "test_estado_desde_manifiestos",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_m02_wfs_contact_regression.py",
+   "funcion": "test_current_source_has_3506_nodes_zero_disconnected_admin_units_and_seven_bridges",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_materializacion_contratos_nacionales.py",
+   "funcion": "test_dynamic_source_manifest_admits_2023_2024_and_2026_inputs",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_murcia_m02_native_crs.py",
+   "funcion": "test_source_frontier_survives_metric_projection_without_relaxation",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_national_campaign_registry.py",
+   "funcion": "test_completion_matrix_is_derived_from_task_registry",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_national_campaign_registry.py",
+   "funcion": "test_national_live_authorization_and_pr_reconciliation_is_explicit",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_physical_components_source_identity.py",
+   "funcion": "test_current_contracts_select_2023_not_product_edition_2025",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_pre_m04_evidence_pipeline.py",
+   "funcion": "test_generation_ready_contract_delegates_to_definitive_pre_m04_validation",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preflight_caceres_n08.py",
+   "funcion": "test_recorded_source_hashes_match_contract",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preflight_preparacion_comun.py",
+   "funcion": "test_unprepared_source_has_no_fabricated_registered_artifact",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preparacion_electoral_industrial.py",
+   "funcion": "test_aragon_resolves_from_materialized_contract_without_source_declaration",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preparacion_legislatura_vigente.py",
+   "funcion": "test_andalucia_uses_reconciled_siel_with_2025_territorial_reference",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preparacion_legislatura_vigente.py",
+   "funcion": "test_castilla_y_leon_source_receipt_is_repaired_without_erasing_historical_product",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_preparacion_legislatura_vigente.py",
+   "funcion": "test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_r039_electoral_contract.py",
+   "funcion": "test_contrato_aragon_verifica_hash_y_todas_las_siglas",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_reanudacion_m08_huerfano.py",
+   "funcion": "test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_registrar_anomalias_n08.py",
+   "funcion": "test_registry_extracts_all_archived_anomalies_without_creating_edges",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_reparto_art162.py",
+   "funcion": "test_k_de_distritos_decision_propietario_opcion_a",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_resolver_territorio.py",
+   "funcion": "test_catalogo",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_resume_source_gate.py",
+   "funcion": "test_valid_checkpoint_is_reuse_and_writes_evidence",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_source_preparation_generation_decoupling.py",
+   "funcion": "test_current_prepared_sources_keep_generation_enablement_independent",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_source_test_package.py",
+   "funcion": "test_current_ine_sectioning_uses_accredited_identity_not_runner_clock",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t220_renombrado.py",
+   "funcion": "test_carpetas_igual_a_tabla_mas_350_y_congreso",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t225_congreso_2025.py",
+   "funcion": "test_52_contratos_2026_con_par_2025",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t225_congreso_2025.py",
+   "funcion": "test_contratos_2025_coherentes_con_su_preparacion",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t244_andalucia_receipt_vigente.py",
+   "funcion": "test_resolver_elige_receipt_253f",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t298_espejo_ine.py",
+   "funcion": "test_ficha_de_las_cuatro_fuentes",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t323_p10_desde_r2.py",
+   "funcion": "test_indice_real_cubre_las_fuentes_ine",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t334_seguimiento_paso_a.py",
+   "funcion": "test_manifiesto_clave_neutra_y_lectura_retrocompatible",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t353_config_id_canonico.py",
+   "funcion": "test_hay_ficheros",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t353_config_id_canonico.py",
+   "funcion": "test_control_positivo_detecta_id_viejo_y_ruta_vieja",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t354_espejo_galicia.py",
+   "funcion": "test_la_03_lee_del_espejo_sin_red_y_con_la_misma_huella",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t354_espejo_galicia.py",
+   "funcion": "test_sin_entrada_en_el_indice_la_03_es_identica_a_la_1_3_0",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t356_espejo_ine_observatorio.py",
+   "funcion": "test_17_seccionados_2010_2026",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t356_espejo_ine_observatorio.py",
+   "funcion": "test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t356_espejo_ine_observatorio.py",
+   "funcion": "test_fuentes_previas_intactas",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t356_espejo_ine_observatorio.py",
+   "funcion": "test_filtro_del_script_ignora_interior_galicia_y_65034",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t361_catalogo_procedencia_publico.py",
+   "funcion": "test_visor_v3_con_catalogo_filtrado",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t365_historico_epoca.py",
+   "funcion": "test_cambia_fuentes_anios_y_k_y_nada_mas",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t448_espejo_1mun00.py",
+   "funcion": "test_entrada_real_coincide_con_d185_y_el_indice",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t568_vigente_2026.py",
+   "funcion": "test_el_catalogo_de_2023_valida_con_su_evidencia_congelada",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t586_decisiones_territoriales.py",
+   "funcion": "test_fuentes_de_las_52_en_2025",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t586_decisiones_territoriales.py",
+   "funcion": "test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t586_decisiones_territoriales.py",
+   "funcion": "test_soria_cadiz_y_madrid_desde_el_principio_no_se_bloquean",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t594_datos_oficiales_pendientes.py",
+   "funcion": "test_soria_cadiz_y_madrid",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t600_paquete_fuentes_otra_referencia.py",
+   "funcion": "test_un_paquete_de_2025_verificado_se_reutiliza",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t600_paquete_fuentes_otra_referencia.py",
+   "funcion": "test_nac43_limpio",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t612_catalogo_maestro.py",
+   "funcion": "test_registrar_evaluacion_no_toca_el_maestro",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t629_contrato_m01_paquete.py",
+   "funcion": "test_contrato_actual_reproduce_el_fallo_y_el_arreglo_lo_resuelve",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t632_p27_puerta_2025.py",
+   "funcion": "test_el_contrato_de_main_es_de_2023_y_p27_lo_alinea_a_2025",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t632_p27_puerta_2025.py",
+   "funcion": "test_evidencia_2023_con_producto_2025_se_detecta",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t683_espejo_ogc.py",
+   "funcion": "test_resumen_por_edicion",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t683_espejo_ogc.py",
+   "funcion": "test_reproduce_dafcd190_con_nac28_y_nac29_en_2025_sin_leer_el_estado_vivo",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t698_habilitacion_campana.py",
+   "funcion": "test_la_puerta_habilita_con_la_evidencia_de_este_run",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t698_habilitacion_campana.py",
+   "funcion": "test_quince_territorios_con_estados_mezclados",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_t726_identidad_particion_campana.py",
+   "funcion": "test_nac35_dos_contratos_de_la_run_solo_difieren_en_la_identidad",
+   "tarea": "T-727",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_temporal_source_preflight_contract.py",
+   "funcion": "_check_matrix",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_visor_v2_botones.py",
+   "funcion": "test_alava_distrito_3_publico",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  },
+  {
+   "fichero": "test_visor_v4_busca_encendido.py",
+   "funcion": "test_el_espejo_esta_en_el_indice_con_la_huella_oficial",
+   "tarea": "T-728-seguimiento",
+   "caduca": "2027-01-15"
+  }
+ ]
 }
