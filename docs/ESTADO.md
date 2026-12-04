@@ -34,7 +34,7 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** Las 52 regeneradas con 2025, con su copia en R2.
 
 ### 2. Motor de mapas · 🟡
-- **Estado.** Las 52 salieron en real con el motor actual, Madrid y Málaga incluidas, y Las Palmas con su reparto 7/1/2. Los arreglos de la última ronda (lectura sin cortes en Toledo, entradas de Deslinde y una sola fuente de contrato por ejecución) están en `main`.
+- **Estado.** Las 52 salieron en real con el motor actual, Madrid y Málaga incluidas y Las Palmas. Los arreglos de la última ronda (lectura sin cortes en Toledo, entradas de Deslinde y una sola fuente de contrato por ejecución) están en `main`.
 - **Acciones.** (1) Retirar los parches que absorbe el motor general, con su inventario. (2) Pendiente del propietario: el cambio del equilibrio de los distritos exentos de Las Palmas y Santa Cruz de Tenerife.
 - **Verde cuando.** Madrid y Málaga salen con mapa válido o con certificado de imposibilidad, las provincias que hoy pasan dan el mismo mapa, y no quedan en el motor parches de los que absorbe el motor general pendientes de retirar.
 
