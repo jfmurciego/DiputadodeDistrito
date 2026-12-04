@@ -22,6 +22,12 @@ envs() { for n in "${REENVIAR[@]}"; do [[ -n "${!n+x}" ]] && printf -- '-e\n%s\n
 case "${1:-}" in
   arrancar)
     mapfile -t E < <(envs)
+    # La imagen es la de ESTE árbol: lo que COPY . /app metió dentro (sin montar nada) tiene el mismo sha256 que el Dockerfile y el lock del checkout.
+    for f in Dockerfile requirements.lock; do
+      dentro="$(docker run --rm --entrypoint sha256sum "$IMAGEN" "/app/$f" | cut -d' ' -f1)"
+      fuera="$(sha256sum "$f" | cut -d' ' -f1)"
+      [[ -n "$dentro" && "$dentro" == "$fuera" ]] || { echo "::error::P80_IMAGEN_DISTINTA: $f de la imagen $IMAGEN (${dentro:-ilegible}) no es el del árbol (${fuera})"; exit 4; }
+    done
     # aws (CLI v2 del runner, con su propio intérprete) solo lee/baja el paquete de R2; no interviene en el cálculo.
     aws_dir="$(dirname "$(readlink -f "$(command -v aws)")")"
     docker run -d --name "$NOMBRE" -v "$PWD:/app" -w /app -v "$aws_dir:$aws_dir:ro" -v "$(command -v aws):/usr/local/bin/aws:ro" \

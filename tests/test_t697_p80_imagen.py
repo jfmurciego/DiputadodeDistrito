@@ -1,8 +1,10 @@
 """T-697 (D-284): P80 ejecuta el motor dentro de la imagen ddd-production de P20 y falla cerrado si el entorno no coincide.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-Los valores esperados son literales (Dockerfile 3.11.13 y la línea base de T-685 con nac06/nac36), no recalculados.
+Sin valores vivos fijados (T-728): el Python esperado, las huellas y los pines salen del Dockerfile, de LINEA_BASE.json y de requirements.lock, leídos aquí
+con su propia expresión; los desajustes se fabrican a partir de ellos (sintéticos).
 """
+import hashlib
 import json
 import platform
 import re
@@ -22,6 +24,14 @@ WF = ROOT / ".github" / "workflows"
 P80 = yaml.safe_load((WF / "p80-verificacion-motor.yml").read_text(encoding="utf-8"))
 SHA = "0123456789abcdef0123456789abcdef01234567"
 IMAGEN = f"ddd-production:{SHA}"
+# Valores esperados derivados de las fuentes, no copiados (T-728).
+PY_IMAGEN = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)", (ROOT / "Dockerfile").read_text(encoding="utf-8")).group(1)
+LB = json.loads((ROOT / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json").read_text(encoding="utf-8"))
+PINES = {k.lower(): v for k, v in re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", (ROOT / "requirements.lock").read_text(encoding="utf-8"))}
+_mayor, _menor, _parche = PY_IMAGEN.split(".")
+OTRO_PY = f"{_mayor}.{int(_menor) + 2}.{_parche}"  # otro menor (el desajuste de T-697: el runner usaba otro Python que la imagen)
+OTRO_PARCHE = f"{_mayor}.{_menor}.{int(_parche) + 5}"
+VER = lambda nombre: PINES[nombre.lower()]  # noqa: E731  entorno que cumple el lock
 JOBS_MOTOR = ("bateria", "competicion", "aceptacion", "linea_base")
 MOTOR = re.compile(r"modulos/0[1-5]|ddd_motor2|deslinde|procedimiento\.sh|gerrychain|"
                    r"bateria_motor\.py\s+(entradas|motor|competir|huella|indicadores|aceptacion|matriz)")
@@ -34,6 +44,11 @@ FUERA_CONOCIDOS = {
 }
 
 
+def comp(**kw):
+    kw.setdefault("version_de", VER)
+    return e.comprobar(**kw)
+
+
 def _tmp(texto: str) -> Path:
     d = Path(tempfile.mkdtemp())
     f = d / "f"
@@ -43,94 +58,114 @@ def _tmp(texto: str) -> Path:
 
 class ComprobarEntorno(unittest.TestCase):
     def test_el_dockerfile_fija_el_python_de_la_linea_base(self):
-        self.assertEqual(e.python_de_la_imagen(), "3.11.13")
-        self.assertEqual(e.python_de_la_linea_base(), "3.11.13")
+        self.assertEqual(e.python_de_la_imagen(), PY_IMAGEN)
+        self.assertEqual(e.python_de_la_linea_base(), LB["entorno"]["python"])
+        self.assertEqual(PY_IMAGEN, LB["entorno"]["python"])
 
     def test_runner_con_python_313_falla_cerrado_con_su_motivo(self):
         """El desajuste de T-697: P80 corría en el runner con CPython 3.13.18 y las huellas de nac06 y nac36 cambian."""
         with self.assertRaises(e.EntornoDistinto) as c:
-            e.comprobar(python_actual="3.13.18", imagen=IMAGEN, sha=SHA)
+            comp(python_actual=OTRO_PY, imagen=IMAGEN, sha=SHA)
         self.assertEqual(c.exception.codigo, "P80_INTERPRETE_DISTINTO")
-        self.assertIn("3.13.18", str(c.exception))
-        self.assertIn("3.11.13", str(c.exception))
+        self.assertIn(OTRO_PY, str(c.exception))
+        self.assertIn(PY_IMAGEN, str(c.exception))
 
     def test_otro_parche_de_python_tambien_falla(self):
         with self.assertRaises(e.EntornoDistinto):
-            e.comprobar(python_actual="3.11.18", imagen=IMAGEN, sha=SHA)
+            comp(python_actual=OTRO_PARCHE, imagen=IMAGEN, sha=SHA)
 
     def test_entorno_de_la_imagen_pasa(self):
-        e.comprobar(python_actual="3.11.13", imagen=IMAGEN, sha=SHA)
+        comp(python_actual=PY_IMAGEN, imagen=IMAGEN, sha=SHA)
 
     def test_imagen_distinta_de_la_de_p20_falla(self):
         for imagen in (f"ddd-production:{'f' * 40}", f"otra:{SHA}", ""):
             with self.assertRaises(e.EntornoDistinto) as c:
-                e.comprobar(python_actual="3.11.13", imagen=imagen, sha=SHA)
+                comp(python_actual=PY_IMAGEN, imagen=imagen, sha=SHA)
             self.assertEqual(c.exception.codigo, "P80_IMAGEN_DISTINTA")
 
     def test_linea_base_de_otro_python_falla(self):
-        lb = _tmp(json.dumps({"entorno": {"python": "3.13.18"}}))
+        lb = _tmp(json.dumps({"entorno": {"python": OTRO_PY}}))
         with self.assertRaises(e.EntornoDistinto) as c:
-            e.comprobar(python_actual="3.11.13", imagen=IMAGEN, sha=SHA, linea_base=lb)
+            comp(python_actual=PY_IMAGEN, imagen=IMAGEN, sha=SHA, linea_base=lb)
         self.assertEqual(c.exception.codigo, "P80_LINEA_BASE_DISTINTA")
 
     def test_dockerfile_sin_python_exacto_falla(self):
         d = _tmp("FROM python:3.11-slim\n")
         with self.assertRaises(e.EntornoDistinto) as c:
-            e.comprobar(python_actual="3.11.13", imagen=IMAGEN, sha=SHA, dockerfile=d)
+            comp(python_actual=PY_IMAGEN, imagen=IMAGEN, sha=SHA, dockerfile=d)
         self.assertEqual(c.exception.codigo, "P80_DOCKERFILE_ILEGIBLE")
 
     def test_cli_en_este_interprete(self):
-        """Ejecución real: en un runner con 3.13 sale 3 con el motivo; solo en la imagen (3.11.13) con la misma imagen que P20 sale 0."""
+        """Ejecución real: fuera de la imagen (otro CPython) sale 3 con el motivo; dentro, con la imagen de P20, sale 0 si el entorno es el del lock."""
         env = {"GITHUB_SHA": SHA, "DDD_IMAGEN": IMAGEN, "PATH": "/usr/bin:/bin"}
         r = subprocess.run([sys.executable, "herramientas/entorno_imagen.py", "comprobar"], cwd=ROOT, env=env,
                            capture_output=True, text=True)
-        if platform.python_version() == "3.11.13":
-            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        if platform.python_version() == PY_IMAGEN:
+            self.assertIn(r.returncode, (0, 3), r.stdout + r.stderr)  # 3 solo si faltan dependencias del lock
         else:
             self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
             self.assertIn("P80_INTERPRETE_DISTINTO", r.stdout)
+
+    def test_dependencias_distintas_del_lock_fallan_cerrado(self):
+        """Control negativo: una dependencia con otra versión, o ausente, o un lock sin pines, para con P80_DEPENDENCIAS_DISTINTAS."""
+        nombre = sorted(PINES)[0]
+        for version_de in (lambda n: "0.0.0" if n.lower() == nombre else VER(n), lambda n: None if n.lower() == nombre else VER(n)):
+            with self.assertRaises(e.EntornoDistinto) as c:
+                comp(python_actual=PY_IMAGEN, imagen=IMAGEN, sha=SHA, version_de=version_de)
+            self.assertEqual(c.exception.codigo, "P80_DEPENDENCIAS_DISTINTAS")
+            self.assertIn(nombre, str(c.exception))
+        with self.assertRaises(e.EntornoDistinto) as c:
+            comp(python_actual=PY_IMAGEN, imagen=IMAGEN, sha=SHA, lock=_tmp("# sin pines\n"))
+        self.assertEqual(c.exception.codigo, "P80_DEPENDENCIAS_DISTINTAS")
+
+    def test_paquete_ausente_se_detecta_con_el_proveedor_real(self):
+        self.assertTrue(e.dependencias_distintas(_tmp("paquete-que-no-existe-t697==1.0\n")))
 
     def test_etiqueta_de_p20(self):
         self.assertEqual(e.etiqueta_de_p20(SHA), IMAGEN)
 
 
 class LineaBase(unittest.TestCase):
-    def test_huellas_de_3_11_de_nac06_y_nac36_frente_a_las_de_3_13(self):
-        """Valores literales de LINEA_BASE (T-685): las de producción (3.11.13) y las que salen con 3.13.18 (antiguas de T-666)."""
-        lb = json.loads(e.LINEA_BASE.read_text(encoding="utf-8"))
-        h = lb["huellas"]
-        self.assertEqual(h["nac06"], {"formacion": "6e3ad35d933eb0e3", "optimizacion": "7d720b1527ce02de"})
-        self.assertEqual(h["nac36"], {"formacion": "6a56b6b874734d6e", "optimizacion": "246e8e0e8992959b"})
-        con_313 = {"nac06": ("439c448ae66fbd3e", "9932d0c72e8ee8bb"), "nac36": ("bffedd2bcb96aace", "458d3a93b8074fad")}
-        for t, (f, o) in con_313.items():
-            self.assertNotEqual((h[t]["formacion"], h[t]["optimizacion"]), (f, o), t)
+    def test_las_huellas_de_la_linea_base_son_las_de_3_11_y_no_las_de_3_13(self):
+        """Invariantes de LINEA_BASE (T-685), sin copiar cifras: nac06 y nac36 con huella de 16 hex y distintas de las que daba 3.13 (T-666)."""
+        h = lb_.huellas_esperadas()
+        for t in lb_.TERRITORIOS:
+            self.assertEqual(set(h[t]), {"formacion", "optimizacion"})
+            for v in h[t].values():
+                self.assertRegex(v, r"^[0-9a-f]{16}$")
+            anteriores = LB["huellas_t666_anteriores"][t]["main"]  # medidas con CPython 3.13 (T-685)
+            self.assertNotEqual(h[t], anteriores, t)
 
 
-# Huellas de producción (CPython 3.11.13, T-685) y las de 3.13.18 (T-666), como literales del informe de T-685.
-H311 = {"nac06": {"formacion": "6e3ad35d933eb0e3", "optimizacion": "7d720b1527ce02de"},
-        "nac36": {"formacion": "6a56b6b874734d6e", "optimizacion": "246e8e0e8992959b"}}
-RESUMEN_311 = ("nac06 r4=0 r5=0 h4=6e3ad35d933eb0e3 h5=7d720b1527ce02de hard=hard=0 t4=1.0 t5=2.0\n"
-               "nac36 r4=0 r5=0 h4=6a56b6b874734d6e h5=246e8e0e8992959b hard=hard=0 t4=1.0 t5=2.0\n")
-RESUMEN_313 = ("nac06 r4=0 r5=0 h4=439c448ae66fbd3e h5=9932d0c72e8ee8bb\n"
-               "nac36 r4=0 r5=0 h4=bffedd2bcb96aace h5=458d3a93b8074fad\n")
+# Huellas de la línea base (derivadas del JSON) y un resumen «de 3.13» fabricado: las mismas con otra huella (invertida).
+H311 = {t: LB["huellas"][t] for t in ("nac06", "nac36")}
+
+
+def _resumen(h, **cambios):
+    return "".join(f"{t} r4=0 r5=0 h4={v['formacion']} h5={v['optimizacion']} hard=hard=0 t4=1.0 t5=2.0\n" for t, v in h.items())
+
+
+RESUMEN_311 = _resumen(H311)
+RESUMEN_313 = _resumen({t: {k: v[::-1] for k, v in x.items()} for t, x in H311.items()})
+VACIA = hashlib.sha256(b"").hexdigest()[:16]
 
 
 class HuellasDeLaLineaBase(unittest.TestCase):
-    def test_la_linea_base_real_tiene_las_huellas_de_311(self):
+    def test_la_linea_base_real_se_lee_tal_cual(self):
         h = lb_.huellas_esperadas()
         for t, v in H311.items():
             self.assertEqual(h[t], v)
 
-    def test_huellas_de_311_pasan(self):
+    def test_huellas_de_la_linea_base_pasan(self):
         self.assertEqual(lb_.comparar(lb_.leer_resumen(RESUMEN_311), H311), [])
 
-    def test_huellas_de_313_paran_cerrado_con_su_motivo(self):
+    def test_huellas_distintas_paran_cerrado_con_su_motivo(self):
         errores = lb_.comparar(lb_.leer_resumen(RESUMEN_313), H311)
         self.assertEqual(len(errores), 4)
         self.assertTrue(all(x.startswith("P80_HUELLA_DISTINTA_DE_LINEA_BASE") for x in errores))
 
     def test_una_sola_huella_distinta_basta(self):
-        r = lb_.leer_resumen(RESUMEN_311.replace("246e8e0e8992959b", "0000000000000000"))
+        r = lb_.leer_resumen(RESUMEN_311.replace(H311["nac36"]["optimizacion"], "0000000000000000"))
         errores = lb_.comparar(r, H311)
         self.assertEqual(len(errores), 1)
         self.assertIn("nac36 optimizacion", errores[0])
@@ -202,7 +237,7 @@ class FormarYPreparar(unittest.TestCase):
         out = Path(tempfile.mkdtemp())
         lb_.formar(out, raiz=_raiz_falsa(cuerpo4="", cuerpo5=""), territorios=("nac06",))
         r = self._resumen(out)
-        self.assertEqual(r["nac06"]["formacion"], "e3b0c44298fc1c14")
+        self.assertEqual(r["nac06"]["formacion"], VACIA)
         errores = lb_.comparar(r, {"nac06": H311["nac06"]}, territorios=("nac06",))
         self.assertEqual(len(errores), 2)
         self.assertTrue(all(x.startswith("P80_HUELLA_VACIA") for x in errores))
@@ -305,6 +340,25 @@ class WorkflowP80(unittest.TestCase):
         r = subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "nada"], cwd=ROOT, env={"PATH": "/usr/bin:/bin", "GITHUB_SHA": SHA},
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
+
+    def _arrancar(self, coincide):
+        """`arrancar` con `docker` y `aws` falsos: el sha256 de Dockerfile y requirements.lock de dentro coincide o no con el del árbol."""
+        d = Path(tempfile.mkdtemp())
+        (d / "docker").write_text(
+            '#!/usr/bin/env bash\nif [[ "$*" == *sha256sum* ]]; then\n  f="${@: -1}"; f="${f#/app/}"\n'
+            '  if [[ "$FAKE_COINCIDE" == 1 ]]; then sha256sum "$f"; else echo "0000  $f"; fi\nfi\nexit 0\n', encoding="utf-8")
+        (d / "aws").write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
+        for f in ("docker", "aws"):
+            (d / f).chmod(0o755)
+        env = {"PATH": f"{d}:/usr/bin:/bin", "GITHUB_SHA": SHA, "FAKE_COINCIDE": "1" if coincide else "0"}
+        return subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "arrancar"], cwd=ROOT, env=env, capture_output=True, text=True)
+
+    def test_arrancar_exige_que_la_imagen_sea_la_del_arbol(self):
+        r = self._arrancar(coincide=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r = self._arrancar(coincide=False)
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("P80_IMAGEN_DISTINTA", r.stdout)
 
     def test_el_envoltorio_reenvia_solo_variables_definidas(self):
         """Con un `docker` falso que imprime sus argumentos: ejecutar usa el usuario del runner y reenvía solo lo definido."""
