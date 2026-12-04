@@ -7,7 +7,9 @@
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). La puerta lee de R2 producto y auditoría y
 #   certifica la identidad (`artifact_digest` = sha256:<identidad>); sin producto en R2, la ruta de Actions y la copia durable de
-#   siempre. Su evidencia (`ddd-puerta-*`) va a R2. Copias 1.1.0, 1.2.2, 1.2.3 y 1.3.0 podadas de legacy/ (límite de T-585).
+#   siempre. Su evidencia (`ddd-puerta-*`) va a R2; un llamador sin las claves de R2 (P70 Archivo, sin `secrets:`) la deja sin
+#   conservar con PUERTA_EVIDENCIA_SIN_R2 (aviso) y la puerta sigue. Copias 1.1.0, 1.2.2, 1.2.3 y 1.3.0 podadas de legacy/
+#   (límite de T-585; filas en legacy/INDICE_RETIRADOS.tsv).
 # ANTERIOR (1.5.1): legacy/workflows/_reutilizable-puerta-validacion_v1.5.1_20261204.yml
 # ANTERIOR (1.5.0): legacy/workflows/_reutilizable-puerta-validacion_v1.5.0_20261202.yml
 # CAMBIOS 1.5.1: T-695: la fila del producto en su run y el recuento de la auditoría electoral (`audit_count`) se piden por nombre (`artifacts?name=`): con más de 100 artefactos en el run (P00 con matriz) el listado sin nombre dejaba fuera el buscado y la puerta lo daba por ausente o contaba 0. Mismas salidas y códigos.
@@ -243,4 +245,14 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-puerta-${{ inputs.phase }}-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-gate/puerta.json"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: |
+          set -euo pipefail
+          # Sin evidencia, falla como antes (if-no-files-found: error).
+          [[ -s "$PRODUCTO_RUTA" ]] || { echo "::error::PUERTA_SIN_EVIDENCIA: no existe $PRODUCTO_RUTA ($PRODUCTO)."; exit 1; }
+          # T-598b: un llamador que no pasa las claves de R2 (P70 Archivo llama sin `secrets:`) no tiene dónde conservarla: aviso
+          # y sigue. Quien la lee (P30 de la cadena, que pasa `secrets: inherit`) para si falta.
+          if [[ -z "${AWS_ACCESS_KEY_ID:-}" || -z "${AWS_SECRET_ACCESS_KEY:-}" ]]; then
+            echo "::warning::PUERTA_EVIDENCIA_SIN_R2: el llamador no pasa las claves de R2; $PRODUCTO no se conserva (la decisión de la puerta no cambia)."
+            exit 0
+          fi
+          python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error

@@ -444,6 +444,61 @@ class PasosRealesBajoPipefail(R2Simulado):
         r = self._ejecutar(bajada, {"PRODUCTO": "no-existe", "RUN_PRODUCTO": "123", "PRODUCTO_DESTINO": ".x"}, self.tmp)
         self.assertEqual(r.returncode, 44, r.stderr)
 
+    def _llamadores_de_la_puerta(self):
+        """(workflow, job, ¿pasa las claves de R2?) de cada job que llama a la puerta, leídos de los YAML reales."""
+        out = []
+        for w in ("p70-archivo", "p00-cadena"):
+            for jn, job in _doc(w)["jobs"].items():
+                if "_reutilizable-puerta-validacion.yml" in str(job.get("uses", "")):
+                    s = job.get("secrets")
+                    out.append((w, jn, s == "inherit" or (isinstance(s, dict) and "R2_ACCESS_KEY_ID" in s)))
+        return out
+
+    def _evidencia_desde(self, claves: bool, falla_r2: bool = False):
+        trabajo = self.tmp / f"w-{claves}-{falla_r2}-{len(list(self.tmp.iterdir()))}"
+        (trabajo / ".ddd-gate").mkdir(parents=True)
+        (trabajo / ".ddd-gate" / "puerta.json").write_text('{"decision":"VALIDADO"}')
+        subida = self._paso("_reutilizable-puerta-validacion", "validar", "Conservar evidencia de la puerta")
+        extra = {"PRODUCTO": "ddd-puerta-electoral_product-123", "PRODUCTO_RUTA": ".ddd-gate/puerta.json"}
+        if not claves:  # un secreto que el llamador no pasa llega vacío al paso
+            extra.update(AWS_ACCESS_KEY_ID="", AWS_SECRET_ACCESS_KEY="")
+        if falla_r2:
+            extra["FALLA_TAR"] = "1"
+        return self._ejecutar(subida, extra, trabajo)
+
+    def test_p70_llama_a_la_puerta_sin_claves_y_la_puerta_sigue(self):
+        """Revisión de #1205: P70 (validar_m08) llama a la puerta sin `secrets:`; la evidencia no se conserva, con aviso, y
+        el paso no falla (registrar depende de ese job). La cadena pasa `secrets: inherit` y la conserva en R2."""
+        llamadores = self._llamadores_de_la_puerta()
+        p70 = [x for x in llamadores if x[0] == "p70-archivo"]
+        self.assertEqual([(w, j) for w, j, _ in p70], [("p70-archivo", "validar_m08")])
+        self.assertIn("validar_m08", _doc("p70-archivo")["jobs"]["registrar"]["needs"])
+        cadena = [x for x in llamadores if x[0] == "p00-cadena"]
+        self.assertEqual(len(cadena), 4)
+        self.assertTrue(all(c for _, _, c in cadena), cadena)
+        self.assertFalse(p70[0][2], "si P70 pasa ya las claves, este caso deja de existir: revisar el test")
+        clave = self.bucket / "ci-productos/territorial/123/ddd-puerta-electoral_product-123.tar.gz"
+        for w, jn, claves in llamadores:
+            with self.subTest(llamador=f"{w}/{jn}"):
+                for f in [f for f in self.bucket.rglob("*") if f.is_file()]:
+                    f.unlink()
+                r = self._evidencia_desde(claves)
+                self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+                self.assertEqual(clave.exists(), claves)
+                self.assertEqual("PUERTA_EVIDENCIA_SIN_R2" in r.stdout, not claves)
+
+    def test_con_claves_un_fallo_de_r2_no_se_traga(self):
+        r = self._evidencia_desde(True, falla_r2=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertNotIn("PUERTA_EVIDENCIA_SIN_R2", r.stdout)
+
+    def test_sin_claves_y_sin_evidencia_falla_como_antes(self):
+        subida = self._paso("_reutilizable-puerta-validacion", "validar", "Conservar evidencia de la puerta")
+        r = self._ejecutar(subida, {"PRODUCTO": "p", "PRODUCTO_RUTA": "no/existe.json", "AWS_ACCESS_KEY_ID": "",
+                                    "AWS_SECRET_ACCESS_KEY": ""}, self.tmp)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("PUERTA_SIN_EVIDENCIA", r.stdout)
+
     def test_la_subida_falla_sin_fichero(self):
         subida = self._paso("_reutilizable-puerta-validacion", "validar", "Conservar evidencia de la puerta")
         r = self._ejecutar(subida, {"PRODUCTO": "p", "PRODUCTO_RUTA": "no/existe.json"}, self.tmp)
@@ -546,7 +601,8 @@ class CierreSinSilencios(unittest.TestCase):
         """El `territory_id` que P20 compara sale de la tabla maestra: para cada id viejo de la tabla, resolver_id da el canónico."""
         from ddd_core import territorio_ids as ti
         canonicos = ti.ids_nuevos()
-        self.assertGreaterEqual(len([c for c in canonicos if c.startswith("nac")]), 52)
+        # Invariante, sin cifra de la tabla viva (regla T-728): hay ids de los dos ámbitos y todos son canónicos.
+        self.assertTrue(any(c.startswith("nac") for c in canonicos) and any(c.startswith("aut") for c in canonicos))
         for canon in canonicos:
             with self.subTest(id=canon):
                 self.assertRegex(canon, r"^(nac|aut)\d{2}$")

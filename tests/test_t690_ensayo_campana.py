@@ -6,7 +6,8 @@ ANTERIOR (1.1.0): legacy/tests/test_t690_ensayo_campana_v1.1.0_20261204.py
 CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`herramientas/producto_r2.py`), no a Actions. El escenario trae una
   `aws` de prueba sobre una carpeta (bucket); cada artefacto simulado se sube también a R2 (el primero de cada nombre, como el
   `gh` de prueba entrega el primero), los nombres se leen también de los pasos `producto_r2.py subir|bajar --nombre "$PRODUCTO"`
-  y el manifiesto M06 lleva la identidad de R2. Los pasos `run:` siguen siendo los reales.
+  y el manifiesto M06 lleva la identidad de R2; la auditoría de nombres con run_id mira también esos pasos (sin ellos era
+  vacua). Los pasos `run:` siguen siendo los reales.
 ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
 CAMBIOS 1.1.0: T-694: ensayo con DOS territorios en la misma P00 (`DosTerritoriosEnLaMismaP00`): los nombres de artefacto
   se calculan con las expresiones REALES de los YAML (P00 cadena → P20 «acreditar» → P21-P24, y la ruta «generar»), y los
@@ -697,15 +698,19 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
                                     r"generation_preflight_artifact_name|steps\.state\.outputs\.artifact_suffix|"
                                     r"product_artifact_name|audit_artifact_name|steps\.electoral\.outputs\.artifact_name|"
                                     r"needs\.puerta_0[1-4]\.outputs\.artifact_name")  # la puerta devuelve el nombre que recibió
-        sin_territorio = []
+        sin_territorio, vistos = [], 0
         for f in ("p00-cadena.yml", "p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml"):
             doc = _wf(f)
             for jn, job in doc["jobs"].items():
                 for s in job.get("steps") or []:
                     nombre = (s.get("with") or {}).get("name") if "-artifact" in s.get("uses", "") else None
+                    if "producto_r2.py subir" in str(s.get("run", "")):  # T-598b: el mismo nombre, ahora en R2
+                        nombre = (s.get("env") or {}).get("PRODUCTO")
+                    vistos += bool(nombre)
                     if nombre and not por_territorio.search(nombre) and nombre not in legitimos:
                         sin_territorio.append(f"{f}/{jn}: {nombre}")
         self.assertEqual(sin_territorio, [])
+        self.assertGreater(vistos, 40)  # no vacuo: la cadena sube decenas de productos con nombre
         cadena = _wf("p00-cadena.yml")
         for jn, job in cadena["jobs"].items():  # cada llamada de la cadena a P20, P30 o una puerta lleva su espacio
             if any(x in job.get("uses", "") for x in ("p20-distritos", "p30-resultados", "puerta-validacion")):

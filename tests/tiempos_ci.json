@@ -1,5 +1,5 @@
 {
- "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 medido en local (94 tests, ~40 s)",
+ "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~40 s) y test_t598b_ensayo_campana (~25 s) medidos en local",
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
@@ -510,6 +510,7 @@
   "test_t594_datos_oficiales_pendientes": 3.1,
   "test_t596_paut": 1.8,
   "test_t598a_sin_artefactos_r2": 6.3,
+  "test_t598b_ensayo_campana": 25.0,
   "test_t598b_producto_r2": 40.0,
   "test_t600_paquete_fuentes_otra_referencia": 27.7,
   "test_t608_scripts_por_ruta_sin_pythonpath": 0.9,

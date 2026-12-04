@@ -1742,3 +1742,13 @@ d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/wor
 ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/workflows/p90-automatico_v1.2.0_20261123.yml
 # T-726: copia de legacy/workflows/ citada solo en la cabecera de un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.13. Recuperar: git show 0bd23b73036493ad90a9eec98ec2c640c6ca221f:<ruta>.
 925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml
+# T-598b: copias de legacy/workflows/ citadas solo en cabeceras de versión, retiradas para no pasar del límite de T-585 (copias nuevas de P10, P20, P30, P40, cadena y puerta). Recuperar: git show b787fcca3841b18211c5cd09aac847a098d3d767:<ruta>.
+f06e5fbd29628ec6e0bf8bb9354ce3f813fd08d5129b373530da64fc243c06f0	8137	legacy/workflows/_reutilizable-puerta-validacion_v1.1.0.yml
+5c845b12f45eefc0e7d64e6a5fb80f798acac0cf1ab67276387196a351bb4ae1	10073	legacy/workflows/_reutilizable-puerta-validacion_v1.2.2_20261110.yml
+ab378e7581971272a0c04929dad9751812ae3dc7243e67d619599b59fcccf722	10224	legacy/workflows/_reutilizable-puerta-validacion_v1.2.3_20261111.yml
+b96accccd0d1d5f9ecc7c04d2e8ccc691092ba4b6875f2b8895e346248d1b018	11494	legacy/workflows/_reutilizable-puerta-validacion_v1.3.0_20261111.yml
+713091161d91fdcb445f73d08df8fc12bb32a607aca97a051423f38a9195eeb2	12073	legacy/workflows/_reutilizable-puerta-validacion_v1.3.1_20261114.yml
+89397c74cfcfecfb9976bb367ffa30f4a55564f4de81bc66dbe1f550395a0672	134850	legacy/workflows/p20-distritos_v1.0.2_20261129.yml
+7a2ca1a6e2717f0d6607a224c539c55ad8f72372426254fcb8e8b58682165816	141229	legacy/workflows/p20-distritos_v1.0.3_20261201.yml
+3aa18c525bbc0d38ea0c1412cd344e3f4e06e2afb5e298c0b0e6b6fd0b8214bb	145798	legacy/workflows/p20-distritos_v1.0.4_20261201.yml
+cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2	42227	legacy/workflows/p30-resultados-electorales_v1.0.5_20261129.yml
