@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.896
+Versión: 1.0.897
 Fecha: 2026-12-04
-Alcance: T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre
+Alcance: T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t728-guardian-tests-vivos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5cf528a9376f738c3256c7c485015922cb5da7f8
+Cambios/motivo: entrada docs/registro/2026-12-04_claude-t731-p10-429.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:39446d4bf1481b6227f7ba4829a3cf79d29fba65
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:5cf528a9376f738c3256c7c485015922cb5da7f8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.897 · [2026-12-04 — T-731 — P10 imágenes de distritos: reintentos de HTTP 429 con `Retry-After` y ritmo máximo](registro/2026-12-04_claude-t731-p10-429.md)
 - 1.0.896 · [2026-12-04 — T-728 — Guardián: un test que lee un fichero vivo no fija cifras de un cierre](registro/2026-12-04_t728-guardian-tests-vivos.md)
 - 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
 - 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
