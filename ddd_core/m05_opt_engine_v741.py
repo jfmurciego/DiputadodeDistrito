@@ -3,21 +3,21 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 05 — Optimizar distritos
-VERSIÓN: 7.4.6
+VERSIÓN: 7.4.7
 NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto
 FECHA: 2026-12-03
 FUNCIÓN: optimizar población sin cruzar provincias ni romper las unidades municipales/urbanas construidas por M04.
 ENTRADAS: grafo M03 y solución M04 v7.3.1 con ddd_unit_id y ddd_closed_urban.
 SALIDAS: asignación optimizada y reporte.
 REGLAS DURAS: provincia única por distrito; movimientos de unidad completa; distritos urbanos cerrados no reciben ni ceden unidades; contigüidad estricta; suelo/techo poblacional.
-OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos NO exentos fuera de ±12% (desde 7.4.6 los de una
+OBJETIVO CANÓNICO: primero eliminar violaciones duras; después minimizar distritos NO exentos fuera de ±12% (desde 7.4.7 los de una
 partición exenta de suelo con K>1 no cuentan aquí); después máximo desvío y error cuadrático de todos, exentos incluidos (frente a la
 media de su partición).
 ESTADO: candidato R016 — pendiente de ejecución territorial GitHub.
 CAMBIOS: continúa la búsqueda después de la primera solución con fuera_12=0; conserva como ámbito las provincias que eran problemáticas al inicio y registra primera factibilidad frente al óptimo final encontrado.
 MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque el objetivo canónico todavía ordena minimizar máximo desvío y error cuadrático.
 ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.5_20261203.py
-CAMBIO 7.4.6 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
+CAMBIO 7.4.7 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
 también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
 la partición; solo si la partición tiene más de un distrito). Fuera de tolerancia cuenta solo los distritos NO exentos (la
 regla dura va primero); los exentos entran en el equilibrio: máximo desvío y error cuadrático frente a ese objetivo
@@ -25,7 +25,7 @@ local (con la misma tolerancia relativa solo se decide si su partición entra en
 un distrito cerca de la media general y el otro muy bajo (Las Palmas, 35-G01: 0,953 y 0,471). Sin particiones exentas
 de suelo, el objetivo local es el general y nada cambia. La exención municipal (Beniel) no cambia. El informe añade
 floor_exempt_partition_balance con el objetivo local y el desvío declarado de cada partición exenta.
-MOTIVO 7.4.6: decisión del propietario («los distritos exentos también se equilibran entre sí»).
+MOTIVO 7.4.7: decisión del propietario («los distritos exentos también se equilibran entre sí»).
 ANTERIOR 7.4.5: legacy/ddd_core/m05_opt_engine_v7.4.4_20261112.py
 CAMBIO 7.4.5 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions (la misma regla que M04, M06,
 el validador y motor2). Sin validation.population_cap_exempt_partitions el techo es el general y nada cambia; el

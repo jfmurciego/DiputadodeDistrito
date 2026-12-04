@@ -11,7 +11,7 @@ La Graciosa, 2 distritos exentos de suelo, 1,424 cuotas) el reparto de M04 es 0,
 tolerancia general y otro fuera. Cualquier movimiento que acerque los dos deja a ambos fuera de ±15 % del objetivo
 general, así que el recuento «fuera de tolerancia» lo rechazaba antes de mirar el desvío: `greedy=0`, `max_rel_dev=0,529`.
 
-## Qué cambia (motor base 7.4.5 → 7.4.6)
+## Qué cambia (motor base 7.4.5 → 7.4.7; la 7.4.6 es de T-687, #1291)
 
 Los distritos de una partición de `validation.population_floor_exempt_partitions` tienen como objetivo la media de su
 partición (población de la partición / distritos de la partición), si la partición tiene más de un distrito. Con K=1
@@ -32,7 +32,7 @@ general.
 | | distrito 8 | distrito 9 | desvío local máx. |
 |---|---|---|---|
 | antes (7.4.5) | Arrecife, San Bartolomé, Tías: 0,953 | Haría, Teguise, Tinajo, Yaiza: 0,471 | 33,8 % |
-| después (7.4.6) | Arrecife, San Bartolomé: 0,768 | Haría, Teguise, Tías, Tinajo, Yaiza: 0,656 | **7,87 %** |
+| después (7.4.7) | Arrecife, San Bartolomé: 0,768 | Haría, Teguise, Tías, Tinajo, Yaiza: 0,656 | **7,87 %** |
 
 Media de la partición: 0,712. El 0,71/0,71 no es alcanzable: las unidades de M04 son municipios enteros y Arrecife solo
 ya es 0,600. Con municipios enteros y contigüidad (fuerza bruta en el test), 7,87 % es el óptimo. Llegar más cerca

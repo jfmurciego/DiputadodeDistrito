@@ -3,23 +3,28 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 01 — Preparar base territorial
-VERSIÓN: 7.3.0
-NOMBRE DE VERSIÓN: Códigos de sección reconciliados con tabla oficial (Deslinde ENTRADA_CODIGO_CAMBIADO)
+VERSIÓN: 7.3.1
+NOMBRE DE VERSIÓN: Muestra de población sin cortar caracteres
 FECHA: 2026-12-03
 QUÉ HACE: integra cartografía y población oficial bloqueando ausencias, duplicados normalizados, valores inválidos y geometría/CRS no acreditados.
 POR QUÉ ES SEPARADO: es la base estable, costosa y cacheable de todos los módulos posteriores.
 ESTADO: candidato multi-territorio — frontera territorial estricta.
-CAMBIOS: 7.3.0 (T-666c) — una sección de la población sin geometría ya no para con POPULATION_WITHOUT_GEOMETRY sin
+CAMBIOS: 7.3.1 (T-714) — la muestra de 4096 bytes con la que se detecta el separador de la población se decodifica
+  con `ddd_core.lectura_texto.leer_muestra` (incremental y estricta): un carácter multibyte partido por el byte 4096
+  ya no da UnicodeDecodeError; un fichero en otra codificación sigue parando. Mismo texto de muestra en todo fichero
+  que 7.3.0 aceptaba: la salida no cambia.
+  7.3.0 (T-666c) — una sección de la población sin geometría ya no para con POPULATION_WITHOUT_GEOMETRY sin
   más: pasa por `deslinde.entradas.reconciliar_codigos` (ENTRADA_CODIGO_CAMBIADO). Solo se renombra con una fila 1:1
   de la tabla oficial de equivalencias que declare el contrato (`tabla_equivalencias_secciones` de M01: json con
   fuentes y sha256, columna de origen y de destino); sin tabla, sin fila 1:1, con destino sin geometría o con dos
   poblaciones en un destino, para con el código. El informe lista los renombrados. Sin secciones huérfanas (todos los
   contratos de hoy) la salida no cambia.
   7.2.0 — hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
-MOTIVO: 7.3.0 — D-266 punto 1 y D-275: cada defecto de entrada con un código y una sola regla declarada que lo repara
+MOTIVO: 7.3.1 — Toledo (nac45) paraba en M01 (run 47096278205): «sección» partida en los bytes 4092-4096 del recorte.
+  7.3.0 — D-266 punto 1 y D-275: cada defecto de entrada con un código y una sola regla declarada que lo repara
   o que para (T-666b dejó la función en Deslinde 1.5 sin conectar para invalidar la preparación una sola vez).
   7.2.0 — impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
-ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.2.0.py
+ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.3.0.py
 """
 from __future__ import annotations
 
@@ -47,6 +52,7 @@ if str(_DESLINDE) not in sys.path:
 
 from deslinde import entradas as E  # noqa: E402  (ENTRADA_CODIGO_CAMBIADO, T-666c)
 from ddd_core.comarcas import attach_comarcas as attach_comarcas_by_municipality
+from ddd_core.lectura_texto import leer_muestra
 from ddd_core.config import load_params_yaml, module_cfg, require
 from ddd_core.territorial_validation import (
     TerritorialDataError,
@@ -271,7 +277,7 @@ def load_cip(
                     if not member:
                         raise ValueError("ZIP de población sin CSV/TSV/TXT")
                 with z.open(member) as fh:
-                    sample = fh.read(4096).decode(encoding, errors="strict")
+                    sample = leer_muestra(fh, encoding)
                 sep2 = _sniff_sep(sample) if sep == "auto" else sep
                 with z.open(member) as fh:
                     consume(reader_from_binary(fh, effective_sep=sep2))
@@ -280,7 +286,8 @@ def load_cip(
                 raise ValueError(
                     f"Container poblacional no soportado por M01: {container}"
                 )
-            sample = p.open("rb").read(4096).decode(encoding, errors="strict")
+            with p.open("rb") as fh:
+                sample = leer_muestra(fh, encoding)
             sep2 = _sniff_sep(sample) if sep == "auto" else sep
             consume(reader_from_binary(p, effective_sep=sep2))
 
@@ -492,7 +499,7 @@ def main():
             json.dumps(
                 {
                     "module": "01",
-                    "version": "7.3.0",
+                    "version": "7.3.1",
                     "rows_out": len(gdf),
                     "missing_population_rows": missing,
                     "require_non_null_population": require_non_null_population,

@@ -1,10 +1,15 @@
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Core del resolver de ejecución completa
-VERSIÓN: 1.0.6
-NOMBRE DE VERSIÓN: La identidad pre-M04 incluye las entradas de Deslinde que usan M01 y M02
+VERSIÓN: 1.0.7
+NOMBRE DE VERSIÓN: Compatibilidad de la evidencia pre-M04 con M01 7.3.1 (muestra sin cortar caracteres)
 FECHA: 2026-12-03
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: aplica las puertas de compatibilidad y generación territorial.
+CAMBIOS 1.0.7 (T-714): el blob de M01 7.3.0 (T714_M01_V730_BLOB_SHA1) también se acepta, con la misma caducidad
+  que T666C_*: M01 7.3.1 solo cambia cómo se decodifica la muestra de 4096 bytes que elige el separador; en todo fichero
+  que 7.3.0 (o 7.2.0) aceptaba la muestra es el mismo texto y la salida es la misma byte a byte
+  (tests/test_t714_muestra_poblacion.py). El blob 7.2.0 ya se aceptaba (T666C_M01_V720_BLOB_SHA1).
+MOTIVO 1.0.7: sin ella, una preparación hecha con M01 7.3.0 se rehacía sin que cambiase un byte de su base.
 CAMBIOS 1.0.6 (T-666c): `_pre_m04_implementation_binding` añade `deslinde_entradas_git_blob_sha1`
   (paquetes/deslinde/src/deslinde/entradas.py): M01 reconcilia códigos y M02 normaliza huecos (P31) con ese
   fichero; cambiarlo (p. ej. activar TOLERANCIA_HUECO_M) cambia la base y debe invalidar la preparación.
@@ -25,7 +30,7 @@ CAMBIOS 1.0.3: un contrato de componentes físicos admite los puentes declarados
   territorio (grupo de islas en un distrito del Congreso), sólo si coinciden exactamente y cada puente une
   secciones de la misma componente.
 CAMBIOS 1.0.4 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/_resolver_ejecucion_completa_core_v1.0.5_20261203.py
+ANTERIOR: legacy/herramientas/_resolver_ejecucion_completa_core_v1.0.6_20261203.py
 PREDECESOR: copia exacta del archivo de main antes de la primera versión integrada.
 """
 from __future__ import annotations
@@ -60,6 +65,8 @@ PRE_STRICT_TERRITORIAL_M03_BLOB_SHA1 = "776f25060c7668475f6d8ec33a0e2c37a65e4aea
 T666C_M01_V720_BLOB_SHA1 = "b5d8e5885c1603230321dc5815b030de9196f5a6"  # modulos/01 7.2.0
 T666C_M02_V740_BLOB_SHA1 = "bed5df93e4e423198810676344c23b2171c94f19"  # modulos/02 7.4.0
 T666C_ENTRADAS_BLOB_SHA1 = "18365a1f0a82f521d6b31823662420f4eb1b8532"  # deslinde/entradas.py 1.0.0 (P31 sin activar)
+# T-714, misma caducidad: M01 7.3.1 solo decodifica la muestra del separador sin cortar caracteres.
+T714_M01_V730_BLOB_SHA1 = "e3b63c1a6e489fc01f785bc2322f8320764ddf07"  # modulos/01 7.3.0
 
 
 def _sha256_value(value: object) -> bool:
@@ -130,6 +137,7 @@ def _pre_m04_implementation_matches(observed: object, expected: dict, *, hard_pa
                 expected_value,
                 PRE_STRICT_TERRITORIAL_M01_BLOB_SHA1,
                 T666C_M01_V720_BLOB_SHA1,
+                T714_M01_V730_BLOB_SHA1,
             }:
                 return False
             continue

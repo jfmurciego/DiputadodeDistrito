@@ -4,11 +4,11 @@
   "territory_id": "nac29",
   "territory_name": "Congreso Málaga",
   "edition": "2025",
-  "run_id": 43798914850,
-  "artifact_name": "ddd-state-43798914850-M06",
-  "artifact_sha256": "d5f37b4631990f119a066d42597508ffb19ae0637be8b494cda1ee69159a856a",
-  "source_commit": "42fbd328e693883412bf36822d4cfa831e94ff22",
+  "run_id": 47186701552,
+  "artifact_name": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac29",
+  "artifact_sha256": "ebfe4813d7fcab8ed6f281a84edd41999fd6b3a836b69453e4b65a015edf2ee0",
+  "source_commit": "9a0407e5dd3a621e208dd7d8841d1e6f08c354b0",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac29/evidencia/generaciones_m06/43798914850.json"
+  "producer_manifest_path": "territorios/nac29/evidencia/generaciones_m06/47186701552.json"
 }

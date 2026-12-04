@@ -1709,3 +1709,38 @@ a09177a429c25bed5270dfbfc106a7d76d050fe8d78ae7509c9c3ebf53ca45d1	62363	legacy/vi
 a4cf6bc90000161facfa8f587d8173e1622a6343e51786417548a3950ac65b50	80562	legacy/visor/v4/mapa/explorar_v1.8.0_20261128.js
 565baa3220e781768033ee56670db63e5cbfcf69ae846c0920689d8ef50d14b0	81921	legacy/visor/v4/mapa/explorar_v1.9.0_20261129.js
 0cc6c0d33082c69b2b02a77b865fd372a2c01441a7b28a8cda8f85ab53b231d2	1491	legacy/zenodo_json_20261116.json
+# T-705: copias de legacy/workflows/ sin cita funcional (ni test, ni herramienta, ni vigente), retiradas del árbol. Recuperar: git show caf183d3773291c699e55d37a8dcc73cc77264a2:<ruta>.
+e490e2073062cd7194cbc97a9fe3fc924dfc42ede70fae1317439b878bd11744	32172	legacy/workflows/_reutilizable-publicar-sitio_v3.12.1_20261110.yml
+2b5d272564a48973677ef52758d7edccaa6cf253fafa1c15bdddf36be61ffd79	32322	legacy/workflows/_reutilizable-publicar-sitio_v3.12.2_20261111.yml
+937bf55125841c0eb2295e5b49b32836ddff625d264a76d8340e68aa2dad69d5	36329	legacy/workflows/_reutilizable-publicar-sitio_v3.13.0_20261111.yml
+11a7f37d52078e189816f0f55bf14c333e14449658ef5d84639c49367bfba806	39122	legacy/workflows/_reutilizable-publicar-sitio_v3.14.0_20261112.yml
+f9499a25e40fa3e03cb390fafdcaf5c490b830bde6c21120a95a6ad113690263	39853	legacy/workflows/_reutilizable-publicar-sitio_v3.14.1_20261112.yml
+59ae8b4b93e94a1670d839af6ea1fc19b4c81752d55da7ba6aafefa5375e8bfa	40859	legacy/workflows/_reutilizable-publicar-sitio_v3.14.2_20261114.yml
+7177ac46e7f1a10c022a8763217a47d6712e24236bffd937e68cf2e8e92d1ea2	42511	legacy/workflows/_reutilizable-publicar-sitio_v3.15.0_20261114.yml
+1820fa8938b59866c5879e75c5edd6488e963a496f3e6d81a0486c7bcbe8c83c	44416	legacy/workflows/_reutilizable-publicar-sitio_v3.16.0_20261114.yml
+e331e6c09fc1d735addc1ca289762faf38aa3a734802defa89dd2ff138fe8c88	26068	legacy/workflows/_reutilizable-publicar-sitio_v3.5.0_20261108.yml
+e363f046dee56d0956596021833e79651d27ea51a192c0aee232091d3f5d56cf	112932	legacy/workflows/ejecucion-completa-proyecto_v1.10.0_20261116.yml
+2b9aae342c991af014dac9e953a03a405e87bf8de8a9c4cf34c4ba4f7b2ce28c	113232	legacy/workflows/ejecucion-completa-proyecto_v1.11.0_20261116.yml
+62b404fbff5daccd96cffc86ddafc298026fadb4023099808d42d2ddc7222752	113508	legacy/workflows/ejecucion-completa-proyecto_v1.11.1_20261116.yml
+cbb55cadc44a9b0de1a6c7eee8c1a9619b6351b420ccef1a2534cee4535f8c78	114201	legacy/workflows/ejecucion-completa-proyecto_v1.11.3_20261117.yml
+627c852425c934fe7afee05e5bee5a40947080c741277565051b3d05bfbe9d15	114472	legacy/workflows/ejecucion-completa-proyecto_v1.11.4_20261117.yml
+242521ee4ee08693c08c3409b3a542fdb6bc1611e2ec3e4b776ebed371653403	111557	legacy/workflows/ejecucion-completa-proyecto_v1.9.1_20261112.yml
+1a9632ea60ec0bb720b052558a5289bf7d85efb31707a6cb7b52401033bfa98f	35526	legacy/workflows/p00-campana_v1.2.1_20261201.yml
+3e0b7283546f67ede3f24edcf1c325b3fc69d4cef4ad50f78239d739a7369fd5	22175	legacy/workflows/preparacion-legislatura-vigente_v1.0.10_20261110.yml
+e23c2ac856ff95e1f27637be9628ca513a00c482e86411443d55fd802f45888c	11023	legacy/workflows/procedimiento-ddd_v2.7.0.yml
+3290750183e3b42cbf40883ccb520433e9b959e1a7345550c02ac400e58c88f4	6394	legacy/workflows/revisor-pr_v1.0.2_20261114.yml
+633477a46843d21eed0001f3203b7f83819b66bb3b6aac10b743253939da1aed	5590	legacy/workflows/forense-00_v1.0.1_20261110.yml
+86b6a3608b6b4edca1db46e9fbae1fc904f4a20c3fc38715a7137a4fd18382d1	5689	legacy/workflows/forense-00_v1.0.2_20261116.yml
+21b515c9fa5461dc9e3c6fd592b15ed6b4616358f0af34a30eea075b5351a28a	35734	legacy/workflows/pruebas-plataforma_v1.10.0_20261114.yml
+# T-706b: copia de legacy/workflows/ sin ninguna cita (ni test, ni herramienta, ni vigente), retirada para dejar sitio a la copia de p90-automatico 1.7.5. Recuperar: git show 46a44def40ea9a770885b334f1f10cff751fe213:<ruta>.
+d033dbc887bf2c48f0c76655a945f6a7bd44e690dc954b0289f1f855ed226da8	7591	legacy/workflows/auditar-topologia-extremadura_v1.1.0.yml
+# T-677: copias de legacy/workflows/ sin cita viva y no las últimas de su workflow, retiradas del árbol. Recuperar: git show 4d380a313ba0d3ed4126944c74ad96da3c79e1a6:<ruta>.
+4f467e17e3e52f14afe11873d8e609eed4228c47339c3108104a6df52d2c8edb	6310	legacy/workflows/podar-r2_v1.0.0_20261110.yml
+235d128ad03c29a43abdc5af0a25835ebe3004cfafdf721908f7d5ae725e5128	24629	legacy/workflows/recuperar-producto-electoral-durable_v1.0.4_20261110.yml
+# T-713: copias de p90-automatico (1.1.0 y 1.2.0) solo citadas en cabeceras de versión y fixtures de texto, retiradas para dejar sitio a la copia de la 1.8.0. Recuperar: git show f89d411cda42e45ceb60410cdc4e01ccdd5aa5f6:<ruta>.
+473b6bc87f97383fdd412236e7ff3e801ccd3e7e752e65472aa56caf8e7d9a3a	49325	legacy/workflows/p90-automatico_v1.1.0_20261122.yml
+ff42184cb8ca77d5ab19c4ce98530cad104d3aa8119034476f274ef5a2fd9171	50700	legacy/workflows/p90-automatico_v1.2.0_20261123.yml
+# T-726: copia de legacy/workflows/ citada solo en la cabecera de un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p20-distritos 1.0.13. Recuperar: git show 0bd23b73036493ad90a9eec98ec2c640c6ca221f:<ruta>.
+925bd7b335837f9a6da508935d9ac9940b9cba18474de7a7b31a683ebcab02d3	37539	legacy/workflows/pruebas-plataforma_v1.10.3_20261114.yml
+# T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
+ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml

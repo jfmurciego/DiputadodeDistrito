@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.861
-Fecha: 2026-12-03
-Alcance: T-683c — Espejo del INE para todas las ediciones de seccionado
+Versión: 1.0.895
+Fecha: 2026-12-04
+Alcance: Coordinador — Estado tras las 52 provincias
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t683c-espejo-ediciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ce8df60a645eb2831dee549bc888a8e9b94d47d0
+Cambios/motivo: entrada docs/registro/2026-12-04_coordinador-estado-52.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ccaed18f847924fee0dc37e34bc8ebdd43be796d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,40 @@ Anterior: git:ce8df60a645eb2831dee549bc888a8e9b94d47d0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.895 · [2026-12-04 — Coordinador — Estado tras las 52 provincias](registro/2026-12-04_coordinador-estado-52.md)
+- 1.0.894 · [2026-12-03 — T-711b — Índice del espejo del INE: ediciones 2023 y 2024 (104 piezas)](registro/2026-12-03_t711b-indexar-2023-2024.md)
+- 1.0.893 · [2026-12-03 — T-677 — P00 Campaña: la prueba de humo sin claves de R2 (T-552)](registro/2026-12-03_t677-p00-humo-sin-claves.md)
+- 1.0.892 · [2026-12-04 — T-729 — P10 imágenes de distritos: `thumb.wikimedia.org` como host de imagen permitido](registro/2026-12-04_t729-thumb-wikimedia.md)
+- 1.0.891 · [2026-12-04 — T-727 — `test_t726` deja de fijar el paquete vivo de nac35](registro/2026-12-04_t727-test-t726-sin-literal-vivo.md)
+- 1.0.890 · [2026-12-04 — T-726 — En campaña, P24 sella y acredita la partición física con el mismo contrato](registro/2026-12-04_t726-identidad-particion-campana.md)
+- 1.0.889 · [2026-12-04 — T-724c — Espejo de guiones en macOS y Windows dentro de PAUT](registro/2026-12-04_t724c-espejo-en-p90.md)
+- 1.0.888 · [2026-12-03 — T-713 — La CI de PR deja una sola run viva por PR y limita los runners de suite](registro/2026-12-03_t713-ci-concurrencia.md)
+- 1.0.887 · [2026-12-03 — T-714 — La muestra de la población de M01 no corta caracteres (Toledo)](registro/2026-12-03_t714-lectura-sin-corte.md)
+- 1.0.886 · [2026-12-03 — T-666c — Entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2](registro/2026-12-03_t666c-deslinde-m01-m02-p31.md)
+- 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
+- 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
+- 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
+- 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
+- 1.0.881 · [2026-12-04 — T-724b — Referencias vivas al Gestor y a la Legislatura](registro/2026-12-04_t724b-referencias-gestor.md)
+- 1.0.880 · [2026-12-03 — T-706b — Sexto grupo en la batería de la CI (`suite` de 5 a 6 grupos)](registro/2026-12-03_t706b-sexto-grupo.md)
+- 1.0.879 · [2026-12-03 — T-723 — Barrido de tests/: el estado vivo del repositorio solo para invariantes](registro/2026-12-03_t723-tests-estado-vivo.md)
+- 1.0.878 · [2026-12-03 — T-722 — Tests del espejo del INE: solo invariantes del catálogo vivo](registro/2026-12-03_t722-tests-espejo-invariantes.md)
+- 1.0.877 · [2026-12-03 — T-707 — Un test que no comprueba nada no sale en verde](registro/2026-12-03_t707-tests-sin-comprobar.md)
+- 1.0.876 · [2026-12-03 — T-704 (PR A) — P26 de P20 fija Python al parche exacto 3.13.18](registro/2026-12-03_t704-p26-python-fijo.md)
+- 1.0.875 · [2026-12-03 — T-703 — Puentes de los contratos _2025 frente al seccionado 2025](registro/2026-12-03_t703-puentes-2025.md)
+- 1.0.874 · [2026-12-03 — T-718b — nac47: puente del exclave municipal de Herrera de Duero (47175)](registro/2026-12-03_t718b-puente-tudela-nac47.md)
+- 1.0.873 · [2026-12-03 — T-677 — P40 Publicación: permisos por job (T-554)](registro/2026-12-03_t677-p40-permisos.md)
+- 1.0.872 · [2026-12-03 — T-677 — Guía de ajustes del repositorio en GitHub (T-551)](registro/2026-12-03_t677-guia-ajustes-github.md)
+- 1.0.871 · [2026-12-03 — T-711 — Un único guion de espejo para el ordenador del propietario](registro/2026-12-03_t711-espejo-unico.md)
+- 1.0.870 · [2026-12-03 — T-706c — Arreglo de `test_t696`: sha256 desfasado de un módulo tras una carrera de fusiones](registro/2026-12-03_t706c-catalogo-sha.md)
+- 1.0.869 · [2026-12-03 — T-706 — Reparto de la CI: t696 en cinco fragmentos, lista trazada y pesos obligatorios](registro/2026-12-03_t706-ci-reparto.md)
+- 1.0.868 · [2026-12-03 — Coordinador — Tablero: la web pública pasa a verde](registro/2026-12-03_coordinador-estado-web-verde.md)
+- 1.0.867 · [2026-12-03 — T-699b — Regla única del MANIFEST de comunidad: D-17 sin CERA y CERA con D-274 (D-266)](registro/2026-12-03_t699b-manifest-comunidad.md)
+- 1.0.866 · [2026-12-03 — T-709 — P40: respaldo de R2 cuando el run vigente caducó en Actions](registro/2026-12-03_t-709-p40-respaldo-r2.md)
+- 1.0.865 · [2026-12-03 — T-705 — El límite de `legacy/workflows` se vigila también en la imagen de CI, y se poda a 219](registro/2026-12-03_t705-poda-legacy-workflows.md)
+- 1.0.864 · [2026-12-03 — T-708 — La P40 se para si una provincia tiene un mapa más nuevo sin resultados](registro/2026-12-03_t-708-p40-puerta04-pendiente.md)
+- 1.0.863 · [2026-12-03 — Operador — Ficha de campaña «52 provincias 2025, cierre» (D-52)](registro/2026-12-03_operador-ficha-52-provincias.md)
+- 1.0.862 · [2026-12-03 — T-702 — Las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed](registro/2026-12-03_t702-lecturas-r2-reintentan.md)
 - 1.0.861 · [2026-12-03 — T-683c — Espejo del INE para todas las ediciones de seccionado](registro/2026-12-03_t683c-espejo-ediciones.md)
 - 1.0.860 · [2026-12-03 — T-698 — La puerta de generación de P20 lee la habilitación de ESTA campaña](registro/2026-12-03_t698-habilitacion-desde-el-principio.md)
 - 1.0.859 · [2026-12-03 — T-700 — Fichas del histórico por época (cinco elecciones, solo documentación)](registro/2026-12-03_t700-fichas-historico-epoca.md)
