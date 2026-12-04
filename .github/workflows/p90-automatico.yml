@@ -1,6 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.7.4
+# VERSIÓN: 1.7.5
+# CAMBIOS 1.7.5: T-707: el job `guardian` (árbol completo, sin DDD_SKIP_LEGACY_CHECK) corre `test_t585_poda_legacy_workflows`, `test_t545_legacy`
+#   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `legacy/` completo).
+#   Un paso nuevo con PyYAML; disparadores, permisos y el resto de pasos, idénticos.
+# ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
 #   la captura de «P00 Campaña» las admita). Solo restringe: RUTAS_ROBOT y la captura no cambian.
@@ -324,6 +328,10 @@ jobs:
         run: python -m unittest tests.test_reanudacion_m08_huerfano -v
       - name: Verificar geometría original INE 2025 en checkout
         run: python -m unittest tests.test_national_ine_original_parts -v
+      - name: Probar legacy completo (T-707; la imagen de pruebas no lo trae)
+        run: |
+          python -m pip install --disable-pip-version-check PyYAML==6.0.2
+          python -m unittest tests.test_t585_poda_legacy_workflows tests.test_t545_legacy tests.test_workflow_safety tests.test_r038_operacion_limpia -v
 
   suite:
     permissions: {contents: read}

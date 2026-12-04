@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from tests import _t510, _t598a  # T-598a
+from tests import _t510, _t598a, _t677_p40  # T-598a; T-677
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
@@ -61,7 +61,7 @@ class Base(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from tests import _t582  # T-582 (P40 1.9.0): se deshace primero lo posterior a T-510
-        cls.d = _t582.deshacer_p40(carga(WF.read_text(encoding="utf-8")))
+        cls.d = _t582.deshacer_p40(_t677_p40.deshacer_p40(carga(WF.read_text(encoding="utf-8"))))  # T-677: permisos por job, lo más nuevo
         cls.j = cls.d["jobs"]["subir_r2"]
 
 
