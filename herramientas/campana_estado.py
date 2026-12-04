@@ -3,10 +3,12 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0
+VERSIÓN: 1.7.0
 NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS 1.7.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro, presupuesto total por llamada y reintentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702). Cada llamada deja una traza en stderr (`R2 <op> <clave> rc=<n> <s>s`, o FALLO) para distinguir un cuelgue de un cierre lento.
+ANTERIOR (1.6.0): legacy/herramientas/campana_estado_v1.6.0_20261203.py
 CAMBIOS 1.6.0 (T-712): `comprobar --alcance completo|territorial` (por defecto territorial, como hasta ahora). Con «completo»
   («Mapa y resultados»), una elección con `datos_oficiales: PENDIENTES` en el registro electoral aparta ese territorio con
   ELECCION_SIN_DATOS_OFICIALES (rojo, estado `apartado_sin_datos_oficiales`, pendiente de datos y no fallo) y los demás
@@ -88,6 +90,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from ddd_core import territorio_ids as tids  # noqa: E402
+try:  # T-717: copiada sin el paquete `herramientas` (tests, runners) se usa el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 REGISTRO = Path("configuracion/registro_electoral.yaml")
 UNIVERSO_ENSAYO = Path("configuracion/elecciones_generales_2026.yaml")
@@ -203,12 +209,24 @@ RE_AUSENTE = re.compile(r"An error occurred \((?:404|NoSuchKey)\) when calling t
 class AlmacenR2:
     """R2 por la CLI de aws (mismo endpoint que fuente_r2.py). Un objeto ausente es None; cualquier otro fallo, error."""
 
-    def __init__(self, bucket: str, cuenta: str, run=subprocess.run, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
+    def __init__(self, bucket: str, cuenta: str, run=aws_r2.run_grupo, dormir=time.sleep, esperas=ESPERAS_LECTURA_S):
         self.bucket, self.ep, self.run = bucket, f"https://{cuenta}.r2.cloudflarestorage.com", run
         self.dormir, self.esperas = dormir, tuple(esperas)
 
     def _aws(self, args: list[str], entrada: bytes | None = None):
-        return self.run(["aws", *args, "--endpoint-url", self.ep], input=entrada, capture_output=True)
+        """T-717: toda llamada pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro y reintentos acotados); un cuelgue falla
+        cerrado con AWS_TIMEOUT/AWS_RED en vez de agotar el tope del job (run 47096278205)."""
+        objetivo = next((x for x in args if x.startswith("s3://")), args[args.index("--prefix") + 1] if "--prefix" in args else "")
+        t0 = time.monotonic()
+        try:
+            p = aws_r2.ejecutar(args, self.ep, run=self.run, dormir=self.dormir, input=entrada, capture_output=True,
+                                tope_s=aws_r2.TOPE_S, esperas=aws_r2.ESPERAS_S)  # estado pequeño e idempotente: reintentos con espera
+        except aws_r2.AwsFallo as exc:
+            print(f"R2 {args[0]} {args[1]} {objetivo} FALLO {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
+            raise EstadoError(f"CAMPANA_R2_{exc}") from exc
+        # Traza por llamada (stderr): distingue «colgado» (la última línea sin cerrar) de «lento» (muchas líneas) en el cierre
+        print(f"R2 {args[0]} {args[1]} {objetivo} rc={p.returncode} {time.monotonic() - t0:.1f}s", file=sys.stderr, flush=True)
+        return p
 
     def leer(self, clave: str) -> bytes | None:
         """Lee la versión vigente. El CLI descarga con If-Match sobre el ETag: si otro territorio reescribe el objeto entre la

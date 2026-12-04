@@ -218,6 +218,13 @@ class Equivalencia(unittest.TestCase):
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
         d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(copy.deepcopy(nuevo)))))  # T-638; T-591a-1: paridad histórica; T-613
         j = d["jobs"]
+        # T-717: la sonda de R2 de «Hechos de campaña» va por `aws_r2.py` (timeouts); se deshace aquí a la llamada `aws` de la 1.0.0
+        hechos = next(x for x in j["comprobar"]["steps"] if str(x.get("name", "")).startswith("Hechos de campaña"))
+        sonda = 'python3 herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1'
+        self.assertIn(sonda, hechos["run"])
+        hechos["run"] = re.sub(r"(?m)^ *# T-717:.*\n", "", hechos["run"]).replace(
+            sonda, 'aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \\\n'
+                   '      --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" >/dev/null 2>&1')
         for nombre in ("cierre_main", "cierre_rama"):
             p = paso(j[nombre], "cerrar")
             p["run"] = p["run"].replace(' --source-sha "$GITHUB_SHA"', "")
