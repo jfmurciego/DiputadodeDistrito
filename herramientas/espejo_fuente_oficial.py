@@ -3,10 +3,11 @@
 """Espejo de solo lectura en R2 de una fuente oficial que solo se alcanza desde un runner de Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.3.1
 NOMBRE DE VERSIÓN: Espejo de fuente oficial (D-183, D-188)
-FECHA: 2026-11-24
+FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS: 1.3.1 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.3.0 (T-449, decisión del propietario 24-11: la copia de la Wayback del xlsx de 2023 es la fuente de aut08, NO oficial, y va a R2 fuera
   de fuentes/): el modo URL directa admite una entrada `tipo: copia_archivada` (con `url_original` y `captura`): la pieza sale con
   `oficial: false` y `tipo: copia_archivada`. `copias_archivadas_destino` admite `fuentes-archivadas` (además de `no_subir`): con la pieza
@@ -38,7 +39,7 @@ CAMBIOS: 1.3.0 (T-449, decisión del propietario 24-11: la copia de la Wayback d
 MOTIVO: las autonómicas de Castilla-La Mancha 2023 por municipio solo están en el catálogo de datos.gob.es; la sesión cloud no llega
   (proxy 403) y la URL del portal autonómico devuelve la portada en obras. El runner las baja una vez, mide sha256 y bytes y las deja en
   R2 bajo `fuentes/<organismo>/<año>/` (árbol de D-188) con `manifiesto.json`; la huella pasa después, por PR, al calendario.
-ANTERIOR: legacy/herramientas/espejo_fuente_oficial_v1.2.0_20261124.py
+ANTERIOR: legacy/herramientas/espejo_fuente_oficial_v1.3.0_20261124.py
 QUÉ HACE: `espejar --territorio aut08 --salida DIR` (SIN secretos): lee la declaración (`configuracion/espejos_fuentes_oficiales.json`), pide a la
   API de datos.gob.es las distribuciones del conjunto, elige la del año (falla si hay 0 o más de una), la baja solo por https de los hosts
   exactos declarados (también en cada redirección, como mucho 5) y hasta `max_bytes`, rechaza HTML (portada en obras), mide sha256/bytes,
@@ -67,6 +68,13 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DECLARACION = ROOT / "configuracion" / "espejos_fuentes_oficiales.json"
@@ -284,7 +292,7 @@ def volcar_xlsx(datos: bytes, destino: Path) -> list[dict]:
 
 def _aws(args: list[str], capturar: bool = False) -> subprocess.CompletedProcess:
     ep = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    return subprocess.run(["aws", *args, "--endpoint-url", ep], check=False, capture_output=capturar, text=True)
+    return aws_r2.ejecutar(args, ep, capture_output=capturar, text=True)  # T-717: timeouts y reintentos acotados
 
 
 def sha_remoto(clave: str, aws=_aws) -> str | None:

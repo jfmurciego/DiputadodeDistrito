@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-235 (D-83): exención de techo de una partición atómica con K=1 (Lanzarote y La Graciosa, Las Palmas 2026)."""
+"""T-235 (D-83): exención de techo de una partición atómica con K=1 (mecanismo genérico).
+VERSIÓN: 1.1.0 · FECHA: 2026-12-03 · CAMBIOS: 1.1.0 (T-666c, D-268, D-275) — D-268 deroga D-83 en Las Palmas: el
+contrato 2026 ya no exime del techo a Lanzarote y La Graciosa (35-G01); reparte 7/1/2 y la exime de suelo con 2
+distritos (peldaño ①) y vuelve al techo general 1,15 (P08). El mecanismo de exención de techo se sigue probando con contratos sintéticos.
+ANTERIOR: legacy/tests/test_exencion_techo_particion_v1.0.0_20261203.py"""
 from __future__ import annotations
 
 import copy
@@ -66,44 +70,39 @@ class ReglaComun(unittest.TestCase):
 
 
 class ContratoLasPalmas2026(unittest.TestCase):
+    """D-268 deroga D-83 (D-275): 7/1/2, 35-G01 con 2 distritos exentos de suelo y sin exención de techo."""
+
     @classmethod
     def setUpClass(cls):
         cls.cfg = yaml.safe_load(CONTRATO_2026.read_text(encoding="utf-8"))
         cls.val = cls.cfg["validation"]
 
-    def test_solo_lanzarote_y_la_graciosa(self):
-        self.assertEqual(cap_exempt_partitions(self.cfg), frozenset({"35-G01"}))
-        self.assertEqual(self.val["population_cap_exempt_partition_decisions"]["35-G01"]["decision"], "D-83")
+    def test_sin_exencion_de_techo(self):
+        self.assertEqual(cap_exempt_partitions(self.cfg), frozenset())
+        self.assertNotIn("population_cap_exempt_partitions", self.val)
 
-    def test_techo_general_sigue_en_1_40(self):
-        self.assertEqual(self.val["population_cap_ratio"], 1.4)
-        self.assertEqual(self.cfg["territory_contract"]["population_cap_ratio"], 1.4)
+    def test_techo_general_del_congreso(self):
+        # P08 (1,40) retirado: D-268, nunca umbrales por territorio.
+        self.assertEqual(self.val["population_cap_ratio"], 1.15)
+        self.assertEqual(self.cfg["territory_contract"]["population_cap_ratio"], 1.15)
 
-    def test_la_isla_excede_el_techo_y_es_un_distrito(self):
+    def test_reparto_7_1_2_y_lanzarote_exenta_de_suelo(self):
         # Padrón INE 2025 (65034, inputs/partes): 166.878 hab. en 35-G01 y 1.171.547 en la provincia (T-225).
-        self.assertEqual(self.val["partition_populations"]["35-G01"], 166878)
-        self.assertEqual(self.val["source_baseline"]["population_total"], 1171547)
-        self.assertEqual(self.val["province_districts"]["35-G01"], 1)
+        self.assertEqual(self.val["province_districts"], {"35-C01": 7, "35-C02": 1, "35-G01": 2})
+        self.assertEqual(self.val["population_floor_exempt_partitions"], ["35-G01"])
+        self.assertEqual(self.cfg["territory_contract"]["population_floor_exempt_partitions"], ["35-G01"])
         objetivo = 1171547 / 10
-        self.assertAlmostEqual(166878 / objetivo, 1.4244, places=4)
-        self.assertGreater(166878, objetivo * 1.4)
-        # Las demás particiones caben bajo el techo general y no están exentas.
+        self.assertAlmostEqual(166878 / 2 / objetivo, 0.7122, places=4)  # bajo el suelo 0,85: peldaño ①
         for p in ("35-C01", "35-C02"):
             media = self.val["partition_populations"][p] / self.val["province_districts"][p]
-            self.assertLess(media, objetivo * 1.4)
-
-    def test_sin_la_exencion_el_contrato_no_exime(self):
-        cfg = copy.deepcopy(self.cfg)
-        del cfg["validation"]["population_cap_exempt_partitions"]
-        del cfg["validation"]["population_cap_exempt_partition_decisions"]
-        self.assertEqual(cap_exempt_partitions(cfg), frozenset())
+            self.assertTrue(objetivo * 0.85 <= media <= objetivo * 1.15)  # el reparto cabe en el techo general
 
     def test_exenciones_gobernadas(self):
         from herramientas.comprobar_exenciones_gobernadas import check_contract
         self.assertEqual(check_contract("las_palmas_2026", self.cfg), [])
         malo = copy.deepcopy(self.cfg)
-        malo["validation"]["province_districts"]["35-G01"] = 2
-        self.assertTrue(any("K=2" in e for e in check_contract("x", malo)))
+        del malo["validation"]["population_floor_exempt_partition_decisions"]["35-G01"]
+        self.assertTrue(any("35-G01" in e for e in check_contract("x", malo)))
 
 
 class Validador(unittest.TestCase):
