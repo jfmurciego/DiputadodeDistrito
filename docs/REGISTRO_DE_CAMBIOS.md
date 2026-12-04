@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.903
+Versión: 1.0.904
 Fecha: 2026-12-04
-Alcance: T-710 — M05 equilibra entre sí los distritos exentos de suelo
+Alcance: T-733 — P40 de campaña: el mapa se restaura del mínimo M06 de R2 cuando el artefacto caduca en Actions
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t710-m05-exentos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b718ccd89c2345ff02600ad54c2fdadef541aaae
+Cambios/motivo: entrada docs/registro/2026-12-04_t733-p40-minimo-m06-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:efaac24853cc37b56c2fde4e39fbb2111be83a9a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:b718ccd89c2345ff02600ad54c2fdadef541aaae
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.904 · [2026-12-04 — T-733 — P40 de campaña: el mapa se restaura del mínimo M06 de R2 cuando el artefacto caduca en Actions](registro/2026-12-04_t733-p40-minimo-m06-r2.md)
 - 1.0.903 · [2026-12-03 — T-710 — M05 equilibra entre sí los distritos exentos de suelo](registro/2026-12-03_t710-m05-exentos.md)
 - 1.0.902 · [2026-12-04 — T-687 — menores de la revisión de #1291](registro/2026-12-04_t687-menores.md)
 - 1.0.901 · [2026-12-03 — T-697 — P80 ejecuta el motor en la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-03_t697-p80-imagen.md)
