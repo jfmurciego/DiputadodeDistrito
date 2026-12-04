@@ -466,20 +466,19 @@ class PasosRealesBajoPipefail(R2Simulado):
             extra["FALLA_TAR"] = "1"
         return self._ejecutar(subida, extra, trabajo)
 
-    def test_p70_llama_a_la_puerta_sin_claves_y_la_puerta_sigue(self):
-        """Revisión de #1205: P70 (validar_m08) llama a la puerta sin `secrets:`; la evidencia no se conserva, con aviso, y
-        el paso no falla (registrar depende de ese job). La cadena pasa `secrets: inherit` y la conserva en R2."""
+    def test_p70_pasa_las_claves_a_la_puerta_y_sin_ellas_la_puerta_sigue(self):
+        """Revisión de #1205: P70 (validar_m08) pasa `secrets: inherit` (la puerta baja el M08 y la auditoría de R2); sin claves (una
+        PR desde un fork, un repositorio sin secretos) la evidencia no se conserva, con aviso, y el paso no falla (registrar depende de
+        ese job). La cadena también pasa `secrets: inherit`."""
         llamadores = self._llamadores_de_la_puerta()
-        p70 = [x for x in llamadores if x[0] == "p70-archivo"]
-        self.assertEqual([(w, j) for w, j, _ in p70], [("p70-archivo", "validar_m08")])
+        self.assertEqual([x for x in llamadores if x[0] == "p70-archivo"], [("p70-archivo", "validar_m08", True)])
         self.assertIn("validar_m08", _doc("p70-archivo")["jobs"]["registrar"]["needs"])
         cadena = [x for x in llamadores if x[0] == "p00-cadena"]
         self.assertEqual(len(cadena), 4)
         self.assertTrue(all(c for _, _, c in cadena), cadena)
-        self.assertFalse(p70[0][2], "si P70 pasa ya las claves, este caso deja de existir: revisar el test")
         clave = self.bucket / "ci-productos/territorial/123/ddd-puerta-electoral_product-123.tar.gz"
-        for w, jn, claves in llamadores:
-            with self.subTest(llamador=f"{w}/{jn}"):
+        for claves in (True, False):
+            with self.subTest(claves=claves):
                 for f in [f for f in self.bucket.rglob("*") if f.is_file()]:
                     f.unlink()
                 r = self._evidencia_desde(claves)
@@ -848,6 +847,286 @@ fi
         r = self._paso()
         self.assertEqual(r.returncode, 51, r.stdout + r.stderr)
         self.assertFalse(self._en_r2())
+
+
+GH_FALSO = r"""#!PYTHON
+# `gh` falso: Actions servido desde GH_ACTIONS/<run>/<nombre>.zip (solo lectura); cada llamada se anota en LLAMADAS.
+import fnmatch, hashlib, json, os, sys, zipfile
+from pathlib import Path
+a = sys.argv[1:]
+with open(os.environ["LLAMADAS"], "a") as f:
+    f.write("gh " + " ".join(a) + "\n")
+base = Path(os.environ["GH_ACTIONS"])
+def fila(z):
+    run, nombre = z.parent.name, z.stem
+    return {"id": int(hashlib.sha256(f"{run}/{nombre}".encode()).hexdigest()[:8], 16) + 1, "name": nombre, "expired": False,
+            "digest": "sha256:" + hashlib.sha256(z.read_bytes()).hexdigest(), "size_in_bytes": z.stat().st_size,
+            "workflow_run": {"id": int(run)}}
+if a[0] == "api":
+    ruta = next(x for x in a[1:] if x.startswith("repos/"))
+    partes, q = ruta.split("?")[0].split("/"), dict(kv.split("=", 1) for kv in ruta.split("?", 1)[1].split("&")) if "?" in ruta else {}
+    if partes[3:5] == ["actions", "runs"] and len(partes) == 6:
+        print(json.dumps({"id": int(partes[5]), "status": "completed", "head_sha": "a" * 40})); sys.exit(0)
+    if partes[3:5] == ["actions", "runs"] and partes[6:7] == ["artifacts"]:
+        fs = [fila(z) for z in sorted(base.glob(partes[5] + "/*.zip")) if "name" not in q or z.stem == q["name"]]
+        d = {"total_count": len(fs), "artifacts": fs}
+        print(json.dumps([d] if "--slurp" in a else d)); sys.exit(0)
+    if partes[3:5] == ["actions", "artifacts"]:
+        z = next((z for z in base.glob("*/*.zip") if fila(z)["id"] == int(partes[5])), None)
+        if z is None:
+            sys.stderr.write("HTTP 404: Not Found\n"); sys.exit(1)
+        if partes[6:7] == ["zip"]:
+            sys.stdout.buffer.write(z.read_bytes()); sys.exit(0)
+        print(json.dumps(fila(z))); sys.exit(0)
+if a[:2] == ["run", "download"]:
+    if os.environ.get("GH_FALLA"):
+        sys.stderr.write("HTTP 500: Internal Server Error\n"); sys.exit(1)
+    run, d = a[2], Path(a[a.index("--dir") + 1])
+    pats = [a[i + 1] for i, x in enumerate(a) if x == "--pattern"]
+    if pats:
+        zs = [(z, d / z.stem) for z in sorted(base.glob(run + "/*.zip")) if any(fnmatch.fnmatch(z.stem, p) for p in pats)]
+    else:
+        zs = [(z, d) for z in base.glob(run + "/" + a[a.index("--name") + 1] + ".zip")]
+    if not zs:
+        sys.stderr.write("no artifact matches any of the names or patterns provided\n"); sys.exit(1)
+    for z, dd in zs:
+        dd.mkdir(parents=True, exist_ok=True)
+        zipfile.ZipFile(z).extractall(dd)
+    sys.exit(0)
+sys.stderr.write("gh falso: orden no prevista\n"); sys.exit(3)
+"""
+
+PYTHON_FALSO = r"""#!PYTHON
+# `python` de los pasos de P70: resolutor, batería, composición y detector simulados (se anotan en LLAMADAS); lo demás, real.
+import json, os, sys
+from pathlib import Path
+a = sys.argv[1:]
+def anota(t):
+    with open(os.environ["LLAMADAS"], "a") as f:
+        f.write(t + "\n")
+def ficheros(d):
+    return " ".join(sorted(str(x.relative_to(d)) for x in d.rglob("*") if x.is_file()))
+if a[:1] == ["herramientas/p70_resolver.py"]:
+    print(os.environ["RUN_P10"]); sys.exit(0)
+if a[:1] == ["herramientas/bateria_motor.py"]:
+    anota("bateria " + " ".join(a[1:]) + " | " + ficheros(Path(a[a.index("--paquete") + 1]))); sys.exit(0)
+if a[:1] == ["herramientas/composicion_m06.py"]:
+    fs = ficheros(Path(a[a.index("--origen") + 1]))
+    anota("composicion " + fs); print("no recuperados: -" if fs else "no recuperados: t1"); sys.exit(0)
+if a[:2] == ["-m", "herramientas.detectar_producto_electoral_huerfano"]:
+    out = Path(a[a.index("--output") + 1])
+    out.write_text(json.dumps({"status": "CANDIDATES", "candidates": [{"run_id": int(os.environ["RUN_M08"])}]} if a[2] == "scan"
+                              else {"status": "NO_RECOVERY", "reason": "prueba"}))
+    sys.exit(0)
+os.execv(sys.executable, [sys.executable, *a])
+"""
+
+
+class P70LeeDeR2(unittest.TestCase):
+    """Revisión de #1205@c7b6072: los pasos reales de P70 (P71 paquete de fuentes, P72 inventario y acreditación, composición M06)
+    leen de R2 con la identidad; un run anterior a T-598b, de Actions por el envoltorio de T-721, también sin claves de R2. Y la rama
+    «completa» de P40 (un run que no es de campaña) baja por el envoltorio. CLI `aws` simulada, `gh` falso, sin red."""
+    RUN = "777"
+    SIN_CLAVES = {"AWS_ACCESS_KEY_ID": "", "AWS_SECRET_ACCESS_KEY": ""}
+    _paso = PasosRealesBajoPipefail._paso
+    _ejecutar = PasosRealesBajoPipefail._ejecutar
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        b = self.tmp / "bin"
+        b.mkdir()
+        for nombre, cuerpo in (("aws", FAKE_AWS), ("gh", GH_FALSO.replace("PYTHON", sys.executable, 1)),
+                               ("python", PYTHON_FALSO.replace("PYTHON", sys.executable, 1)), ("python3", f'#!/bin/sh\nexec {sys.executable} "$@"\n')):
+            (b / nombre).write_text(cuerpo, encoding="utf-8")
+            (b / nombre).chmod(0o755)
+        for d in ("bucket", "actions", "rt", "w"):
+            (self.tmp / d).mkdir()
+        self.bucket, self.actions, self.w = self.tmp / "bucket", self.tmp / "actions", self.tmp / "w"
+        self.llamadas = self.tmp / "llamadas"
+        self.llamadas.write_text("")
+        self.salida = self.tmp / "out"
+        self.env = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", FAKE_BUCKET=str(self.bucket), AWS_ACCESS_KEY_ID="k",
+                        AWS_SECRET_ACCESS_KEY="s", R2_ACCOUNT_ID="a", R2_BUCKET="b", GITHUB_RUN_ID="1", GITHUB_OUTPUT=str(self.salida),
+                        GH_ACTIONS=str(self.actions), LLAMADAS=str(self.llamadas), GITHUB_REPOSITORY="o/r", GH_TOKEN="x",
+                        RUNNER_TEMP=str(self.tmp / "rt"), PYTHONPATH=str(ROOT))
+        self.env.pop("GITHUB_STEP_SUMMARY", None)
+
+    def _producto(self, nombre, ficheros):
+        d = self.tmp / "prod" / nombre
+        for k, v in ficheros.items():
+            (d / k).parent.mkdir(parents=True, exist_ok=True)
+            (d / k).write_text(v)
+        return d
+
+    def _a_r2(self, run, nombre, d):
+        env = dict(self.env, GITHUB_RUN_ID=str(run), GITHUB_OUTPUT=os.devnull)
+        r = subprocess.run([sys.executable, str(HERR), "subir", "--nombre", nombre, "--dir", str(d)], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return pr.identidad(d)
+
+    def _a_actions(self, run, nombre, d):
+        import hashlib
+        import zipfile
+        z = self.actions / str(run) / f"{nombre}.zip"
+        z.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(z, "w") as zf:
+            for f in sorted(d.rglob("*")):
+                if f.is_file():
+                    zf.write(f, f.relative_to(d).as_posix())
+        return hashlib.sha256(z.read_bytes()).hexdigest()
+
+    def _ll(self):
+        return self.llamadas.read_text()
+
+    # ---- P71: paquete de fuentes de un territorio
+    def _p71(self, identidad_recibo, extra=None):
+        nombre = f"ddd-source-package-aut99-2025-{self.RUN}"
+        rec = self.w / "territorios/aut99/evidencia/fuentes_territoriales/2025/abc" / self.RUN / "receipt.json"
+        rec.parent.mkdir(parents=True, exist_ok=True)
+        rec.write_text(json.dumps({"artifact_name": nombre, "artifact_sha256": identidad_recibo}))
+        paso = self._paso("p70-archivo", "archivar_p10", "Paquete P10 de la fuente y archivado por package_sha256")
+        return self._ejecutar(paso, {"TERRITORIOS": "aut99", "RUN_P10": self.RUN, **(extra or {})}, self.w)
+
+    def test_p71_paquete_de_r2_con_la_identidad_del_recibo(self):
+        d = self._producto("pkg", {"manifest.json": "{}", "datos/a.csv": "x"})
+        r = self._p71(self._a_r2(self.RUN, f"ddd-source-package-aut99-2025-{self.RUN}", d))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"bateria archivar-p10 aut99 --paquete {self.tmp}/rt/paquete/ddd-source-package-aut99-2025-{self.RUN} --run {self.RUN}"
+                      " --out bateria | datos/a.csv manifest.json", self._ll())
+        self.assertNotIn("gh ", self._ll())
+
+    def test_p71_run_anterior_sin_claves_de_actions_por_el_envoltorio(self):
+        d = self._producto("pkg", {"manifest.json": "{}"})
+        r = self._p71(self._a_actions(self.RUN, f"ddd-source-package-aut99-2025-{self.RUN}", d), self.SIN_CLAVES)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("/zip", self._ll())  # descargar_zip de T-721 (verificar_bytes_paquete), no `gh run download`
+        self.assertNotIn("gh run download", self._ll())
+        self.assertIn("| manifest.json", self._ll())
+
+    def test_p71_identidad_distinta_o_ausente_para_sin_archivar(self):
+        d = self._producto("pkg", {"manifest.json": "{}"})
+        self._a_r2(self.RUN, f"ddd-source-package-aut99-2025-{self.RUN}", d)
+        r = self._p71("0" * 64)
+        self.assertEqual(r.returncode, 45, r.stdout + r.stderr)
+        shutil.rmtree(self.bucket / "ci-productos")
+        r = self._p71("0" * 64)
+        self.assertEqual(r.returncode, 44, r.stdout + r.stderr)
+        self.assertNotIn("bateria", self._ll())
+
+    # ---- P72: inventario y acreditación del producto electoral
+    def _electoral(self, destino):
+        run = self.RUN
+        prods = {f"ddd-state-{run}-M08": {"m08/x.txt": "m08"},
+                 f"ddd-audit-electoral-{run}": {"production_status.json": "{}"},
+                 f"ddd-electoral-application-report-{run}": {
+                     "report.json": json.dumps({"status": "SUCCESS", "territory_id": "t1", "workflow_run_id": int(run)}),
+                     "validacion_paquete_electoral.json": json.dumps({"decision": "READY_PACKAGE", "territory_id": "t1", "edition": "2025"})}}
+        return {n: (self._a_r2 if destino == "r2" else self._a_actions)(run, n, self._producto(n, fs)) for n, fs in prods.items()}
+
+    def _acreditar(self, ids, extra=None):
+        paso = self._paso("p70-archivo", "acreditar", "Verificar run, SHA, artefactos y reporte de incorporación")
+        fin = '[[ -n "$audit_status" ]] || { echo "::error::Falta production_status.json de la auditoría electoral"; exit 45; }'
+        run = str(paso["run"])
+        paso = {**paso, "run": run[: run.index(fin) + len(fin)] + "\necho ACREDITADO\n"}  # hasta la auditoría: lo que toca T-598b
+        env = {"TERRITORY_ID": "t1", "EDITION": "2025", "SOURCE_RUN_ID": self.RUN, "ARTIFACT_NAME": f"ddd-state-{self.RUN}-M08",
+               "EXPECTED_DIGEST": "sha256:" + ids[f"ddd-state-{self.RUN}-M08"], "SOURCE_COMMIT": "a" * 40, **(extra or {})}
+        return self._ejecutar(paso, env, self.w)
+
+    def test_p72_acreditar_run_posterior_desde_r2(self):
+        r = self._acreditar(self._electoral("r2"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("ACREDITADO", r.stdout)
+        self.assertNotIn("/zip", self._ll())
+        self.assertNotIn("gh run download", self._ll())
+        for n in ("M08", "ddd-audit-electoral", "ddd-electoral-application-report"):  # cada producto por su nombre (T-695)
+            self.assertIn(n, " ".join(l for l in self._ll().splitlines() if "artifacts?name=" in l))
+
+    def test_p72_acreditar_run_anterior_sin_claves_por_el_envoltorio(self):
+        r = self._acreditar(self._electoral("actions"), self.SIN_CLAVES)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("P72_SIN_R2", r.stdout)
+        self.assertIn("/zip", self._ll())
+        self.assertNotIn("gh run download", self._ll())
+
+    def test_p72_acreditar_falla_cerrado(self):
+        ids = self._electoral("r2")
+        r = self._acreditar(ids, self.SIN_CLAVES)  # sin claves no se ve el run posterior: M08 ausente, como antes
+        self.assertEqual(r.returncode, 43, r.stdout + r.stderr)
+        r = self._acreditar({**ids, f"ddd-state-{self.RUN}-M08": "0" * 64})  # otra identidad del M08
+        self.assertEqual(r.returncode, 43, r.stdout + r.stderr)
+        self.assertNotIn("ACREDITADO", r.stdout)
+
+    def _detectar(self, extra=None):
+        paso = self._paso("p70-archivo", "resolver_producto", "Resolver y acreditar candidato huérfano")
+        return self._ejecutar(paso, {"TERRITORY_ID": "t1", "EDITION": "2025", "RUN_M08": self.RUN, **(extra or {})}, self.w)
+
+    def test_p72_detectar_ve_el_run_posterior_en_r2(self):
+        from herramientas import detectar_producto_electoral_huerfano as det
+        ids = self._electoral("r2")
+        r = self._detectar()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        ev = self.w / ".ddd-orphan-recovery/evidence" / self.RUN
+        for f in ("artifacts.initial.json", "artifacts.confirm.json"):
+            inv = json.loads((ev / f).read_text())
+            filas = det._complete_artifact_inventory(inv, label=f)  # ids enteros y únicos; total_count cuadra
+            self.assertEqual(sorted(x["name"] for x in filas), sorted(ids))
+            for n, ident in ids.items():
+                self.assertEqual([det._digest(x["digest"]) for x in det._artifact_rows(inv, n)], [ident])
+        self.assertTrue((ev / "audit/production_status.json").is_file())
+        self.assertTrue((ev / "report/report.json").is_file())
+        self.assertNotIn("/zip", self._ll())
+
+    def test_p72_detectar_sin_claves(self):
+        ids = self._electoral("actions")  # run anterior: Actions por el envoltorio
+        r = self._detectar(self.SIN_CLAVES)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("P72_SIN_R2", r.stdout)
+        ev = self.w / ".ddd-orphan-recovery/evidence" / self.RUN
+        self.assertEqual(sorted(x["name"] for x in json.loads((ev / "artifacts.initial.json").read_text())["artifacts"]), sorted(ids))
+        self.assertTrue((ev / "report/report.json").is_file())
+        self.assertIn("/zip", self._ll())
+        self.assertNotIn("gh run download", self._ll())
+
+    # ---- P72: composición M06
+    def _composicion(self, extra=None):
+        run = str(self._paso("p70-archivo", "extraer_m06", "Extraer y registrar")["run"])
+        bloque = _bloque(run, 'mkdir -p trabajo; salida=""', "\ndone")
+        (self.w / "candidatos.txt").write_text(f"{self.RUN} t1\n")
+        (self.w / "runs_unicos.txt").write_text(f"{self.RUN}\n")
+        return self._ejecutar({"run": f'sel=t1\n{bloque}\necho "$salida"'}, extra or {}, self.w)
+
+    def test_composicion_m06_de_r2_y_de_actions_sin_claves(self):
+        m06 = self._producto("m06", {"t1_m06_distritos.geojson.zip": "z"})
+        self._a_r2(self.RUN, f"ddd-state-{self.RUN}-M06", m06)
+        r = self._composicion()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("composicion t1_m06_distritos.geojson.zip", self._ll())
+        self.assertNotIn("gh ", self._ll())
+        shutil.rmtree(self.bucket / "ci-productos")
+        self._a_actions(self.RUN, f"ddd-state-{self.RUN}-M06", m06)
+        self.llamadas.write_text("")
+        r = self._composicion(self.SIN_CLAVES)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("composicion t1_m06_distritos.geojson.zip", self._ll())
+        self.assertIn("/zip", self._ll())
+
+    # ---- P40, rama «completa»
+    def test_p40_completa_por_el_envoltorio(self):
+        run = next(p["run"] for j in _doc("p40-publicacion")["jobs"].values() for p in j.get("steps") or []
+                   if "descargar_run.sh <<'SH'" in str(p.get("run", "")))
+        fn = _bloque(run, "bajar_patrones() {", "\n  (( hay ))\n}")
+        self._a_actions(9, "ddd-audit-9", self._producto("a9", {"a.json": "{}"}))
+        for llamada, extra, rc in (('--pattern "ddd-audit-9*" --pattern "ddd-decision-9*"', {}, 0),  # uno trae algo: vale
+                                   ('--pattern "ddd-nada-*"', {}, 1),                                   # ninguno: falla
+                                   ('--pattern "ddd-audit-9*"', {"GH_FALLA": "1"}, 42)):                # otro error: su código
+            with self.subTest(llamada=llamada, extra=extra):
+                self.llamadas.write_text("")
+                r = self._ejecutar({"run": f'run=9; root=r\n{fn}\nrc=0; bajar_patrones {llamada} || rc=$?\necho "rc=$rc"'}, extra, self.w)
+                self.assertIn(f"rc={rc}", r.stdout, r.stderr)
+                self.assertTrue(all("--pattern" in l for l in self._ll().splitlines() if "run download" in l))
+        self.assertTrue((self.w / "r" / "ddd-audit-9" / "a.json").is_file())
+        self.assertEqual(run.count("gh run download"), 1 + run.count("(como `gh run download` con varios)"))  # solo la de campaña (T-733)
 
 
 if __name__ == "__main__":

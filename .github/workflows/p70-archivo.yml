@@ -1,7 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.3.1
-# ANTERIOR: legacy/workflows/p70-archivo_v1.3.0_20261202.yml
+# VERSIÓN: 1.4.0
+# ANTERIOR: legacy/workflows/p70-archivo_v1.3.1_20261204.yml
+# CAMBIOS 1.4.0: T-598b (D-256): P70 lee de R2 lo que P10, P30 y P20 ya no suben a Actions, con la identidad canónica
+#   (herramientas/producto_r2.py `bajar --identidad`, `existe --ficha`) y, para un run anterior a T-598b, de Actions por el envoltorio
+#   de T-721 (`--respaldo-actions`): P71 el paquete de fuentes (nombre e identidad del recibo del catálogo); P72 el inventario
+#   (M08, auditoría e informe de R2 entran como fichas con forma de artefacto), la auditoría y el informe; la composición M06 el
+#   estado M06. Cada producto se pide por su nombre (antes la auditoría y el informe se contaban en el listado del M08 y nunca
+#   estaban). `validar_m08` pasa `secrets: inherit` a la puerta. Sin claves de R2, como antes (solo Actions, con aviso). El resto, idéntico.
+# ANTERIOR (1.3.0): legacy/workflows/p70-archivo_v1.3.0_20261202.yml
 # CAMBIOS 1.3.1: T-695: el M08 del run fuente (recuperación) se pide por nombre (`artifacts?name=`) y no entre las 100 primeras del run; exige uno solo no expirado como antes (exit 43). Sin otros cambios.
 # ANTERIOR (1.2.0): legacy/workflows/p70-archivo_v1.2.0_20261202.yml
 # CAMBIOS 1.3.0: T-670 (D-126, D-198): acción nueva «P76 Subir al archivo las fuentes del índice que faltan» (job `subir_fuentes_r2`, solo lectura sobre git, un solo escritor en R2). Lee `orchestracion/fuentes_r2.json` de main con `herramientas/subir_fuentes_r2.py` (grupo padrón: tabla INE 30832, Censo 2011 por sección y su cartografía): mira en R2 qué hay (igual = salta; otra huella = PARA, D-198), baja del INE lo que falta, verifica sha256 y bytes contra el índice (si no coinciden NO sube), sube con `--metadata sha256` y comprueba en R2. Sin entradas nuevas; mismos secretos de R2 que los demás jobs. Las demás acciones, idénticas.
@@ -20,7 +27,7 @@
 # CAMBIOS 1.1.1: T-418 (D-178): P75 imprime en el log y en el resumen `INFORME_CLAVE=` e `INFORME_SHA256=` (y el sha256 y la clave de cada ZIP): es lo que se fija en
 #   configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
 # NOMBRE DE VERSIÓN: P70 Archivo
-# FECHA: 2026-12-02
+# FECHA: 2026-12-04
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;
@@ -228,7 +235,12 @@ jobs:
           RUN_P10="$(python herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS")"
           echo "Paquete P10 vigente de $TERRITORIOS en el catálogo: run $RUN_P10"
           rm -rf "$RUNNER_TEMP/paquete"; mkdir -p "$RUNNER_TEMP/paquete"
-          gh run download "$RUN_P10" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/paquete" --pattern 'ddd-source-package-*'
+          # T-598b (D-256): el paquete de un run posterior está en R2 con la identidad de su recibo; el de uno anterior, en Actions (envoltorio de T-721).
+          recibo="$(find territorios -path "*/evidencia/fuentes_territoriales/*/$RUN_P10/receipt.json" -type f | sort | sed -n 1p)"
+          NOMBRE_P10="$(jq -r '.artifact_name // empty' "${recibo:-/dev/null}")"; IDENTIDAD_P10="$(jq -r '.artifact_sha256 // empty' "${recibo:-/dev/null}")"
+          [[ "$NOMBRE_P10" == ddd-source-package-* && "$IDENTIDAD_P10" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Sin recibo del paquete P10 del run $RUN_P10 (nombre e identidad)"; exit 1; }
+          GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$RUN_P10" --nombre "$NOMBRE_P10" --identidad "$IDENTIDAD_P10" \
+            --destino "$RUNNER_TEMP/paquete/$NOMBRE_P10" --respaldo-actions
           carpeta="$(find "$RUNNER_TEMP/paquete" -type f -name manifest.json -printf '%h\n' | sort | sed -n 1p)"
           [[ -n "$carpeta" ]] || { echo "::error::El run $RUN_P10 no tiene un artefacto ddd-source-package-* con manifest.json (¿caducó a los 30 días?)"; exit 1; }
           python herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria
@@ -305,6 +317,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TERRITORY_ID: ${{ steps.ctx.outputs.territory_id }}
           EDITION: ${{ steps.ctx.outputs.edition }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -uo pipefail
           mkdir -p .ddd-orphan-recovery/evidence/audit .ddd-orphan-recovery/evidence/report
@@ -332,6 +349,29 @@ jobs:
             exit 0
           fi
 
+          sin_r2=0
+          [[ -n "${AWS_ACCESS_KEY_ID:-}" && -n "${AWS_SECRET_ACCESS_KEY:-}" && -n "${R2_ACCOUNT_ID:-}" && -n "${R2_BUCKET:-}" ]] || {
+            sin_r2=1; echo "::warning::P72_SIN_R2: sin claves de R2 solo se ven los productos de Actions (runs anteriores a T-598b)."; }
+          con_r2() {  # T-598b (D-256): un run posterior tiene M08, auditoría e informe en R2; entran al inventario como fichas de artefacto
+            local n f rc
+            [[ "$sin_r2" == 0 ]] || return 0
+            for n in "ddd-state-$1-M08" "ddd-audit-electoral-$1" "ddd-electoral-application-report-$1"; do
+              jq -e --arg n "$n" 'any(.artifacts[]; .name == $n)' "$2" >/dev/null && continue
+              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$n")" || rc=$?
+              case "$rc" in
+                0) jq --argjson f "$f" '.artifacts += [$f] | .total_count += 1' "$2" > "$2.r2" && mv "$2.r2" "$2" || return 1 ;;
+                44) ;;
+                *) echo "::error::P72_R2_FALLO: no se pudo consultar $n en R2 (rc=$rc)"; return 1 ;;
+              esac
+            done
+          }
+          bajar_evidencia() {  # T-598b: de R2 con la identidad del inventario; de un run anterior, de Actions (envoltorio de T-721)
+            local ident
+            ident="$(jq -r --arg n "$2" '[.artifacts[] | select(.name == $n) | .digest // empty][0] // empty' "$4" | sed 's/^sha256://')"
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --identidad "$ident" \
+              --destino "$3" --respaldo-actions >/dev/null || true
+          }
+
           while IFS= read -r row; do
             run_id="$(jq -r '.run_id' <<<"$row")"
             evidence=".ddd-orphan-recovery/evidence/$run_id"
@@ -343,11 +383,13 @@ jobs:
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.initial.json"
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$audit" --dir "$evidence/audit" || true
-            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$report" --dir "$evidence/report" || true
+            con_r2 "$run_id" "$evidence/artifacts.initial.json" || { printf 'recover=false\nstatus=BLOCKED\nreason=P72_R2_FALLO\n' >> "$GITHUB_OUTPUT"; exit 1; }
+            bajar_evidencia "$run_id" "$audit" "$evidence/audit" "$evidence/artifacts.initial.json"
+            bajar_evidencia "$run_id" "$report" "$evidence/report" "$evidence/artifacts.initial.json"
             gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" \
               | jq '{total_count:(.[0].total_count // 0),artifacts:[.[].artifacts[]]}' \
               > "$evidence/artifacts.confirm.json"
+            con_r2 "$run_id" "$evidence/artifacts.confirm.json" || { printf 'recover=false\nstatus=BLOCKED\nreason=P72_R2_FALLO\n' >> "$GITHUB_OUTPUT"; exit 1; }
           done < <(jq -c '.candidates[]' "$scan")
 
           python -m herramientas.detectar_producto_electoral_huerfano resolve \
@@ -472,6 +514,11 @@ jobs:
           EXPECTED_DIGEST: ${{ (inputs.artifact_sha256 || needs.resolver_producto.outputs.artifact_sha256) }}
           SOURCE_COMMIT: ${{ (inputs.source_commit || needs.resolver_producto.outputs.source_commit) }}
           EXPECTED_CONTEXT: ${{ (inputs.expected_context_fingerprint || needs.resolver_producto.outputs.expected_context_fingerprint) || '' }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::source_run_id inválido"; exit 41; }
@@ -495,7 +542,25 @@ jobs:
             exit 42
           }
 
-          metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?name=$ARTIFACT_NAME&per_page=100")"  # T-695: por nombre
+          # T-598b (D-256): cada producto por su nombre (T-695), a Actions y, si no está (run posterior a T-598b), a R2 (ficha con forma de artefacto).
+          con_r2=0
+          [[ -n "${AWS_ACCESS_KEY_ID:-}" && -n "${AWS_SECRET_ACCESS_KEY:-}" && -n "${R2_ACCOUNT_ID:-}" && -n "${R2_BUCKET:-}" ]] && con_r2=1 ||
+            echo "::warning::P72_SIN_R2: sin claves de R2 solo se ven los productos de Actions (runs anteriores a T-598b)."
+          : > .ddd-recovery-artifacts.jsonl
+          for n in "$ARTIFACT_NAME" "ddd-audit-electoral-$SOURCE_RUN_ID" "ddd-electoral-application-report-$SOURCE_RUN_ID"; do
+            a="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?name=$n&per_page=100")"
+            if [[ "$con_r2" == 1 && "$(jq '.artifacts | length' <<<"$a")" == 0 ]]; then
+              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$SOURCE_RUN_ID" --nombre "$n")" || rc=$?
+              case "$rc" in 0) a="$(jq -n --argjson f "$f" '{artifacts: [$f]}')" ;; 44) ;; *) echo "::error::No se pudo consultar $n en R2 (rc=$rc)"; exit 1 ;; esac
+            fi
+            jq -c '.artifacts[]' <<<"$a" >> .ddd-recovery-artifacts.jsonl
+          done
+          metadata="$(jq -s '{artifacts: .}' .ddd-recovery-artifacts.jsonl)"
+          bajar_r2() {  # T-598b: de R2 con la identidad acreditada aquí; de un run anterior, de Actions (envoltorio de T-721)
+            local ident
+            ident="$(jq -r --arg n "$1" '.artifacts[] | select(.name==$n and (.expired|not)) | .digest // empty' <<<"$metadata" | sed 's/^sha256://')"
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$1" --identidad "$ident" --destino "$2" --respaldo-actions
+          }
           m08_count="$(jq --arg n "$ARTIFACT_NAME" '[.artifacts[] | select(.name==$n and (.expired|not))] | length' <<<"$metadata")"
           [[ "$m08_count" == 1 ]] || {
             echo "::error::El M08 debe existir exactamente una vez y no estar expirado: $ARTIFACT_NAME ($m08_count)"
@@ -523,7 +588,7 @@ jobs:
 
           rm -rf .ddd-recovery-report
           mkdir -p .ddd-recovery-report
-          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$report_name" --dir .ddd-recovery-report
+          bajar_r2 "$report_name" .ddd-recovery-report
           report="$(find .ddd-recovery-report -path '*/report.json' -type f -print -quit)"
           [[ -n "$report" ]] || { echo "::error::Falta report.json de incorporación"; exit 45; }
           [[ "$(jq -r '.status // empty' "$report")" == SUCCESS ]] || {
@@ -555,7 +620,7 @@ jobs:
 
           rm -rf .ddd-recovery-audit
           mkdir -p .ddd-recovery-audit
-          gh run download "$SOURCE_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$audit_name" --dir .ddd-recovery-audit
+          bajar_r2 "$audit_name" .ddd-recovery-audit
           audit_status="$(find .ddd-recovery-audit -name production_status.json -type f -print -quit)"
           [[ -n "$audit_status" ]] || { echo "::error::Falta production_status.json de la auditoría electoral"; exit 45; }
 
@@ -626,6 +691,7 @@ jobs:
     needs: [resolver_producto, acreditar]
     if: ${{ !cancelled() && needs.acreditar.result == 'success' }}
     uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
+    secrets: inherit  # T-598b: la puerta baja el M08 y la auditoría de R2 y conserva su evidencia
     with:
       phase: electoral_product
       territory_id: ${{ (inputs.territory_id || needs.resolver_producto.outputs.territory_id) }}
@@ -884,7 +950,7 @@ jobs:
           mkdir -p trabajo; salida=""
           for run in $(cat runs_unicos.txt); do
             rm -rf "trabajo/$run"; mkdir -p "trabajo/$run"
-            if ! gh run download "$run" -n "ddd-state-$run-M06" -D "trabajo/$run" 2>/dev/null; then
+            if ! GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "ddd-state-$run-M06" --destino "trabajo/$run" --respaldo-actions >/dev/null 2>&1; then  # T-598b: R2; run anterior, Actions (T-721)
               clave="$(awk -v r="$run" '$1==r{print $2; exit}' candidatos.txt)"
               if [[ -n "$clave" && -n "${AWS_ACCESS_KEY_ID:-}" && -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
                 aws s3 cp --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \

@@ -27,7 +27,7 @@ class ListadosDeArtefactos(unittest.TestCase):
         esperados = {
             "_reutilizable-puerta-validacion.yml": ("artifacts?name=$ARTIFACT_NAME&", "artifacts?name=$audit_name&"),
             "p40-publicacion.yml": ("artifacts?name=$2&", "artifacts?name=$nombre&"),
-            "p70-archivo.yml": ("artifacts?name=$ARTIFACT_NAME&",),
+            "p70-archivo.yml": ("artifacts?name=$n&",),  # T-598b (P70 1.4.0): el M08, la auditoría y el informe, cada uno por su nombre
         }
         for nombre, trozos in esperados.items():
             texto = (WF / nombre).read_text(encoding="utf-8")

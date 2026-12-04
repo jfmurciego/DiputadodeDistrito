@@ -1,10 +1,12 @@
-"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.8.0, puerta 1.6.0, P40 1.13.0): deshace los pasos de R2 para
-comparar con las copias congeladas.
+"""T-598b (P10 1.1.0, P20 1.1.0, P30 1.1.0, cadena de P00 1.8.0, puerta 1.6.0, P40 1.14.0, P70 1.4.0): deshace los pasos de R2
+para comparar con las copias congeladas.
 
 Cada paso que toca T-598b (lleva `producto_r2.py` o lee una salida `identidad`) vuelve a ser el paso de la versión anterior en la
 misma posición del job (la copia de `legacy/workflows/` de la raíz, que está en la imagen de CI): T-598b sustituye pasos uno a
 uno, sin añadir ni quitar ninguno. Las salidas de job que leen `outputs.identidad` vuelven a `outputs.artifact-digest`. Idempotente y
 sin efecto en un documento sin pasos de T-598b. `tests/test_t598b_producto_r2.py` lee los workflows reales, sin deshacer nada.
+P70: la anterior (1.3.1) se lee sin T-695 (`tests/_t695.texto`): T-598b reescribe ese listado por nombre y quienes comparan P70 ya
+deshacen T-695 en el texto; y `validar_m08` vuelve a llamar a la puerta sin `secrets:`.
 """
 import copy
 import json
@@ -21,6 +23,7 @@ ANTERIOR = {
     "p30-resultados-electorales": "p30-resultados-electorales_v1.0.9_20261204.yml",
     "p40-publicacion": "p40-publicacion_v1.13.0_20261204.yml",
     "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.1_20261204.yml",
+    "p70-archivo": "p70-archivo_v1.3.1_20261204.yml",
 }
 
 
@@ -33,7 +36,11 @@ def _clave(nombre: str) -> str | None:
 
 @lru_cache(maxsize=None)
 def _anterior(clave: str) -> dict:
-    return yaml.safe_load((ROOT / "legacy" / "workflows" / ANTERIOR[clave]).read_text(encoding="utf-8"))
+    texto = (ROOT / "legacy" / "workflows" / ANTERIOR[clave]).read_text(encoding="utf-8")
+    if clave == "p70-archivo":
+        from tests import _t695
+        texto = _t695.texto(texto)
+    return yaml.safe_load(texto)
 
 
 def tocado(x) -> bool:
@@ -67,6 +74,8 @@ def deshacer(nombre, doc):
         tipo = "p12" if "electorales" in (d.get("jobs") or {}) else "p11"
         viejo = _vistas_anteriores(tipo)
     for jn, job in (d.get("jobs") or {}).items():
+        if clave == "p70-archivo" and "uses" in job and "secrets" not in (viejo["jobs"].get(jn) or {}):
+            job.pop("secrets", None)  # validar_m08: `secrets: inherit` para que la puerta lea R2
         if not tocado(job):
             continue
         antes = _job_anterior(viejo, jn, job)
@@ -187,6 +196,32 @@ P40_VIEJO = r'''  modo_campana=campana
     modo_campana=campana+r2'''
 
 
+# P40 1.14.0, rama «completa» (un run que no es de campaña): las dos descargas de Actions por el envoltorio de T-721.
+P40_COMPLETA_NUEVO = r'''# T-305: orden Actions (selectiva → completa, como siempre) → R2 solo si ninguna da producto → error claro.
+# T-598b: las dos descargas de Actions por el envoltorio de T-721 (cuota reintentada con tope), un patrón por llamada: vale si
+# algún patrón trae algo (como `gh run download` con varios) y falla si uno da otro error que «no está» (44).
+bajar_patrones() {
+  local hay=0 rc
+  while (( $# )); do
+    rc=0; python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run" --pattern "$2" --dir "$root" || rc=$?
+    case "$rc" in 0) hay=1 ;; 44) ;; *) return "$rc" ;; esac
+    shift 2
+  done
+  (( hay ))
+}
+if ! bajar_patrones "${pats[@]}" || ! lista_completa; then
+  echo "::warning::$run: la descarga selectiva falló o no trae estado, decisión, manifiesto, auditoría y producto; descarga completa ddd-*"
+  modo=completa; estado_usado=completo
+  rm -rf "$root"; mkdir -p "$root"
+  if ! bajar_patrones --pattern 'ddd-*'; then'''
+P40_COMPLETA_VIEJO = r'''# T-305: orden Actions (selectiva → completa, como siempre) → R2 solo si ninguna da producto → error claro.
+if ! gh run download "$run" "${pats[@]}" --dir "$root" || ! lista_completa; then
+  echo "::warning::$run: la descarga selectiva falló o no trae estado, decisión, manifiesto, auditoría y producto; descarga completa ddd-*"
+  modo=completa; estado_usado=completo
+  rm -rf "$root"; mkdir -p "$root"
+  if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then'''
+
+
 def texto_p40(t: str) -> str:
-    """Deshace T-598b en el texto del paso de descarga de P40 (idempotente)."""
-    return t.replace(P40_NUEVO, P40_VIEJO)
+    """Deshace T-598b en el texto del paso de descarga de P40 (las dos ramas; idempotente)."""
+    return t.replace(P40_NUEVO, P40_VIEJO).replace(P40_COMPLETA_NUEVO, P40_COMPLETA_VIEJO)

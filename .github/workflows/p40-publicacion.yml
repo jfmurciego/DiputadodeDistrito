@@ -8,7 +8,9 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
 #   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). Si un producto no está (44), el
 #   motivo dice «producto de más de 14 días: rehacer con P00» (regla de ciclo de vida de R2, Planificador 04-12). Sin el M06 en R2
-#   (campaña anterior a T-598b), Actions y, si caducó, el mínimo M06 de T-733 (si tampoco está, la misma línea). El resto, idéntico.
+#   (campaña anterior a T-598b), Actions y, si caducó, el mínimo M06 de T-733 (si tampoco está, la misma línea). En la rama
+#   «completa» (un run que no es de campaña), la selectiva y la completa de Actions pasan por el envoltorio de T-721
+#   (`descargar_artefacto`, un patrón por llamada). El resto, idéntico.
 # ANTERIOR (1.13.0): legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
 # CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `herramientas/p40_respaldo_r2.py
 #   --campana` comprueba por la API que el `ddd-state-<run>-M06-<espacio>` caducó y restaura de R2 `ddd-minimo-<run>-M06-<espacio>`
@@ -587,11 +589,22 @@ jobs:
             exit 0
           fi
           # T-305: orden Actions (selectiva → completa, como siempre) → R2 solo si ninguna da producto → error claro.
-          if ! gh run download "$run" "${pats[@]}" --dir "$root" || ! lista_completa; then
+          # T-598b: las dos descargas de Actions por el envoltorio de T-721 (cuota reintentada con tope), un patrón por llamada: vale si
+          # algún patrón trae algo (como `gh run download` con varios) y falla si uno da otro error que «no está» (44).
+          bajar_patrones() {
+            local hay=0 rc
+            while (( $# )); do
+              rc=0; python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run" --pattern "$2" --dir "$root" || rc=$?
+              case "$rc" in 0) hay=1 ;; 44) ;; *) return "$rc" ;; esac
+              shift 2
+            done
+            (( hay ))
+          }
+          if ! bajar_patrones "${pats[@]}" || ! lista_completa; then
             echo "::warning::$run: la descarga selectiva falló o no trae estado, decisión, manifiesto, auditoría y producto; descarga completa ddd-*"
             modo=completa; estado_usado=completo
             rm -rf "$root"; mkdir -p "$root"
-            if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
+            if ! bajar_patrones --pattern 'ddd-*'; then
               # T-709: run caducado en Actions: el producto archivado en R2 (ddd-minimo-<run>-M08, sha256 verificado) o PARADA P40_PRODUCTO_CADUCADO.
               rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
               python herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?

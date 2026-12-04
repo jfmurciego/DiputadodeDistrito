@@ -3,11 +3,13 @@
 """T-709: la descarga de P40 usa el producto archivado en R2 cuando el run caducó en Actions; si no está, PARA con P40_PRODUCTO_CADUCADO.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
-FECHA: 2026-12-03
+FECHA: 2026-12-04
 ESTADO: candidato
-ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.0_20261203.py
+ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.1_20261204.py
+CAMBIOS 1.0.2: T-598b (P40 1.14.0): la rama «completa» baja por el envoltorio de T-721 (`python3 -m herramientas.descargar_artefacto`):
+  la copia aislada de herramientas incluye `descargar_artefacto.py` y `localizar_artefacto_durable.py`, y `bin/` un `python3` real.
 CAMBIOS 1.0.1: T-717: la copia aislada de herramientas incluye `aws_r2.py`, que `fuente_r2.py` importa.
 MOTIVO: P40 de Ceuta y Melilla (run 47074766323, job 144143867886): LOTE_RECHAZADO; los runs vigentes de aut18 y aut19 (43755466122 y 43755885850)
   habían caducado (404) y la descarga no miraba R2. Los valores esperados (run, clave del paquete, código de parada) son literales del fallo real y
@@ -80,7 +82,8 @@ class _Entorno:
         t = self.tmp
         for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "territorios"):
             (t / sub).mkdir(parents=True, exist_ok=True)
-        for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py"):
+        for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py",
+                  "descargar_artefacto.py", "localizar_artefacto_durable.py"):  # T-598b: la rama «completa» baja por el envoltorio de T-721
             shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
         self.paquete = paquete or _paquete()
         sha = hashlib.sha256(self.paquete).hexdigest()
@@ -125,6 +128,7 @@ cp "{t}/paquete.zip" "$4"
             p = t / "bin" / nombre
             p.write_text(texto, encoding="utf-8")
             p.chmod(p.stat().st_mode | stat.S_IEXEC)
+        os.symlink(sys.executable, t / "bin" / "python3")  # T-598b: el envoltorio de T-721 (en la imagen de CI `python3` no está en /usr/bin)
 
     def ejecutar(self, lote: list[str], antes: bool) -> subprocess.CompletedProcess:
         pasos = _pasos()
