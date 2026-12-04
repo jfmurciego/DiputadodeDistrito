@@ -36,6 +36,8 @@ LISTA_VIEJA = "completa production_status.json && completa decision.json && comp
 
 
 def texto(t: str) -> str:
+    from tests import _t733  # T-733 (P40 1.13.0), posterior: su respaldo del M06 de campaña se deshace antes
+    t = _t733.texto(t)
     return t.replace(NUEVO, VIEJO).replace(LISTA_NUEVA, LISTA_VIEJA).replace(PARAMS_NUEVO, "")
 
 

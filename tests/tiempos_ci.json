@@ -583,6 +583,7 @@
   "test_t724c_espejo_en_p90": 4.0,
   "test_t726_identidad_particion_campana": 8.0,
   "test_t728_guardian_tests_vivos": 3.0,
+  "test_t733_p40_minimo_m06_r2": 1.5,
   "test_t78_rol_herramientas": 23.5,
   "test_t83a_historico_m07": 0.9,
   "test_t91_receipt_tras_archivo": 0.0,
@@ -636,6 +637,7 @@
   "test_workflow_safety": 0.1,
   "test_workflow_shell_syntax": 0.8,
   "test_workflows_principales_ligeros": 0.3,
-  "test_workflows_regresion_manual": 0.0
+  "test_workflows_regresion_manual": 0.0,
+  "test_t710_m05_exentos": 10.0
  }
 }

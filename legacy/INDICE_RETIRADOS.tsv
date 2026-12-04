@@ -1752,3 +1752,5 @@ c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732	134331	legacy/w
 4b535c0adad0688ad61c7d21f6800ba8bd22b6687d305b02532ab1a418751568	12532	legacy/workflows/p80-verificacion-motor_v1.0.1_20261130.yml
 # T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show d042623ae7e702481dd76238720c73cc81ba5ed8:<ruta>.
 ce65f10bbfa229b3b6928bf9e10a3d8393957034a6614dd6ec3a7a90b5025c21	4700	legacy/workflows/auto-merge_v1.1.0_20261107.yml
+# T-733: copia de legacy/workflows/ sin cita viva de un workflow retirado, retirada del árbol (tope 204). Recuperar: git show 6f9e33e6516f891f6e759b833808dc459e2f0e25:<ruta>.
+53a3aadd80eadcdbcad1b3328494a7592f52eb92a19082499a9005493686a920	7686	legacy/workflows/extremadura-window-sweep_v1.0.0.yml
