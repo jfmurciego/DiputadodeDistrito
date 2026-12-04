@@ -1729,3 +1729,5 @@ cbb55cadc44a9b0de1a6c7eee8c1a9619b6351b420ccef1a2534cee4535f8c78	114201	legacy/w
 3e0b7283546f67ede3f24edcf1c325b3fc69d4cef4ad50f78239d739a7369fd5	22175	legacy/workflows/preparacion-legislatura-vigente_v1.0.10_20261110.yml
 e23c2ac856ff95e1f27637be9628ca513a00c482e86411443d55fd802f45888c	11023	legacy/workflows/procedimiento-ddd_v2.7.0.yml
 3290750183e3b42cbf40883ccb520433e9b959e1a7345550c02ac400e58c88f4	6394	legacy/workflows/revisor-pr_v1.0.2_20261114.yml
+# T-677: copia de legacy/workflows/ sin cita viva y no la última de su workflow, retirada del árbol. Recuperar: git show 46a44def40ea9a770885b334f1f10cff751fe213:<ruta>.
+21b515c9fa5461dc9e3c6fd592b15ed6b4616358f0af34a30eea075b5351a28a	35734	legacy/workflows/pruebas-plataforma_v1.10.0_20261114.yml
