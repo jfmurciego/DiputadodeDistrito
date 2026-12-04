@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-12-03T09:20:10.889317+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-12-04T08:13:19.242717+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
@@ -79,34 +79,34 @@ FT = **fuentes territoriales (01)** · G = **generación territorial (02)** · F
 | **Nacional Huesca** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Jaén** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional León** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Lérida** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43784056720 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional La Rioja** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43784360729 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Lérida** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47233763337 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional La Rioja** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47144745368 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Lugo** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Madrid** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43785503828 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Málaga** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43801801527 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Madrid** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47186701552 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Málaga** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47186701552 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Murcia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Navarra** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Orense** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional Asturias** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47056274691 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Palencia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43789454074 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Las Palmas** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43790313521 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Pontevedra** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43789633261 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Salamanca** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43791973018 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Santa Cruz de Tenerife** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43801705986 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Cantabria** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43792749380 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Segovia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793248399 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Sevilla** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793379653 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Soria** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43793874826 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Tarragona** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 46776024414 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Teruel** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43795542897 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Toledo** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43796175523 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Valencia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43798079539 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Valladolid** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43797487792 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Vizcaya** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43804714177 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Zamora** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43804127706 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Zaragoza** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43804263815 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Ceuta** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43803972993 · SUCCESS | — | — | preparar fuentes electorales |
-| **Nacional Melilla** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 43807441438 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Palencia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Las Palmas** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47272988089 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Pontevedra** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Salamanca** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Santa Cruz de Tenerife** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Cantabria** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Segovia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Sevilla** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Soria** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Tarragona** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47215912597 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Teruel** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Toledo** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47259703909 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Valencia** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47144745368 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Valladolid** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47233763337 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Vizcaya** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47144745368 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Zamora** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Zaragoza** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Ceuta** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
+| **Nacional Melilla** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 47096278205 · SUCCESS | — | — | preparar fuentes electorales |
 | **Nacional 350 Álava** | 🟡 | 🟡 | ⚪ | ⚪ | ⚪ | Validación pendiente | — | — | — | preparar fuentes territoriales |
 | **Nacional 350 Albacete** | 🟡 | 🟡 | ⚪ | ⚪ | ⚪ | Validación pendiente | — | — | — | preparar fuentes territoriales |
 | **Nacional 350 Alicante** | 🟡 | 🟡 | ⚪ | ⚪ | ⚪ | Validación pendiente | — | — | — | preparar fuentes territoriales |
