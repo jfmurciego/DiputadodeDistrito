@@ -3,11 +3,12 @@
 """T-709: la descarga de P40 usa el producto archivado en R2 cuando el run caducó en Actions; si no está, PARA con P40_PRODUCTO_CADUCADO.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
 FECHA: 2026-12-03
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.0_20261203.py
+CAMBIOS 1.0.1: T-717: la copia aislada de herramientas incluye `aws_r2.py`, que `fuente_r2.py` importa.
 MOTIVO: P40 de Ceuta y Melilla (run 47074766323, job 144143867886): LOTE_RECHAZADO; los runs vigentes de aut18 y aut19 (43755466122 y 43755885850)
   habían caducado (404) y la descarga no miraba R2. Los valores esperados (run, clave del paquete, código de parada) son literales del fallo real y
   del criterio del Planificador; el paquete de R2 es sintético (la nube no baja R2) y su sha256 se declara en el manifiesto simulado.
@@ -79,7 +80,7 @@ class _Entorno:
         t = self.tmp
         for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "territorios"):
             (t / sub).mkdir(parents=True, exist_ok=True)
-        for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py"):
+        for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py"):
             shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
         self.paquete = paquete or _paquete()
         sha = hashlib.sha256(self.paquete).hexdigest()
