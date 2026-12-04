@@ -1983,25 +1983,25 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43790313521
-        stage: M08
+        run_id: 47272988089
+        stage: M06
       preparation_evidence:
-        run_id: 47010647745
-        artifact_name: ddd-source-package-nac35-2025-47010647745
-        artifact_sha256: df301745bd574125029907740db0282c15c21c57d62e900cf5b26604ab73c440
-        package_sha256: b8af785464ea964e6dc4dfb8ae9d8f15e31c7aec643925effa5d4d9b6ab1ea46
-        receipt_path: territorios/nac35/evidencia/fuentes_territoriales/2025/50859d578ac44d3aeb83efb845961bfbb88a3166f7835f1c6e87e09e522098ee/47010647745/receipt.json
-        territorial_identity_sha256: 50859d578ac44d3aeb83efb845961bfbb88a3166f7835f1c6e87e09e522098ee
-        compatibility_report_sha256: fe96ac24e5ec421042c2601b49a27b560b9fb9f826e933ee334891f6f2f6bffe
-        compatibility_identity_sha256: cb391ef35ef812889fad1f947e4bec1fdd906761eb9138800908bd1d6a146686
+        run_id: 47272988089
+        artifact_name: ddd-source-package-nac35-2025-47272988089
+        artifact_sha256: c543597de99c756ef5305479f360d5a00d0fa11176b9508653859a26d7a6da0e
+        package_sha256: 4774fa9b5f6efde218be9931ba2f71939b5dd97f8a6a68499441c6a9ee068856
+        receipt_path: territorios/nac35/evidencia/fuentes_territoriales/2025/45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2/47272988089/receipt.json
+        territorial_identity_sha256: 45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2
+        compatibility_report_sha256: a65569447db9747cd88ec11d53e589e9df9a99a2dfaf6e35bb0d44eaebc5af8b
+        compatibility_identity_sha256: 9768895145a3e2529ed54484299f1bf56d24dc8ae4f6e6a71ddfb5f3cc820037
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 363e4b5e88616b517e19c9c55e3613df24333062
+        source_commit: 8ebbd649f88c0583a655f6687cea1620694bf379
       evidence:
         territorial_product: territorios/nac35/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac35/evidencia/catalogo/generation_preflight_2025.json
-      generation_enabled: false
+      generation_enabled: true
 - territory_id: nac36
   name: Congreso Pontevedra
   editions:
