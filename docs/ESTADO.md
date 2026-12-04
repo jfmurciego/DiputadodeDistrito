@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-03 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 
@@ -10,11 +10,11 @@ Fecha: 2026-12-03 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 | # | Tema | Semáforo | En una línea |
 |---|---|---|---|
-| 1 | Regeneración de los mapas de 2026 | 🟡 | Tarragona en verde; ola 0 (Barcelona) con fuentes preparadas, a la espera de que la batería de `main` vuelva a verde; Madrid y Málaga esperan al motor general |
-| 2 | Motor de mapas | 🟡 | Tarragona salió bien en real y el mapa se repite igual en 46 de 46 provincias; Madrid y Málaga no caben con el método de hoy: se diseña un motor general sin parches |
+| 1 | Regeneración de los mapas de 2026 | 🟢 | Las 52 provincias tienen su mapa de 2026 en `main` y en R2 (listado del 04-12); sha256 a confirmar con el índice de la P71 de esta noche, se reabre si no cuadra |
+| 2 | Motor de mapas | 🟡 | Las 52 salieron en real con el motor de hoy, Madrid y Málaga incluidas; queda retirar los parches que absorbe el motor general |
 | 3 | Resultados del 29-11-2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
 | 4 | Web pública | 🟢 | Servida desde Cloudflare y «Busca tu distrito» encendido; el propietario lo comprobó con su dirección el 03-12 |
-| 5 | Workflows: uno por número y PAUT | 🟡 | Quitado «Elección» y limpios los formularios; faltan la P00 antigua, el Gestor, la Legislatura, PAUT y dos pasos internos |
+| 5 | Workflows: uno por número y PAUT | 🟡 | Retirados la P00 antigua, el Gestor y la Legislatura; el espejo de guiones ya va dentro de PAUT; falta borrar las ejecuciones de lo retirado |
 | 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha; los artefactos siguen subiendo a GitHub |
 | 7 | Borrado de ejecuciones antiguas | 🟢 | A cero todo lo retirado cuyo fichero ya salió de `main` (confirmado por el Operador el 02-12) |
 | 8 | Histórico: votos sobre los distritos actuales | 🟢 | Las seis generales de 2011 a 2023 se ven en la web sobre los distritos actuales (comprobado por el propietario el 02-12) |
@@ -28,14 +28,14 @@ Fecha: 2026-12-03 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 ## Detalle
 
-### 1. Regeneración de los mapas de 2026 · 🟡
-- **Estado.** Tarragona salió en verde en una ejecución real (02-12). El propietario autorizó la campaña por olas: las fuentes de Barcelona (ola 0) ya están preparadas y se preparan las del resto en tandas de 10. La campaña está parada porque, tras preparar las fuentes de una provincia, una prueba de la batería de `main` daba por error el estado normal «fuentes nuevas, mapa pendiente»; el arreglo de esa prueba está encargado con prioridad 0.
-- **Acciones.** (1) Arreglar la prueba y volver a verde. (2) Operador: comprobar y lanzar Barcelona, y después las olas 1 a 5. (3) Madrid y Málaga esperan al motor general (tema 2).
+### 1. Regeneración de los mapas de 2026 · 🟢
+- **Estado.** Las 52 provincias tienen su mapa de 2026 («solo mapa», con datos de 2025) registrado en `main`. Comprobación: `datos/composicion/runs/` tiene un fichero por provincia de las ejecuciones de campaña del 01-12 al 04-12; las últimas fueron Toledo (04-12, run 47259703909) y Las Palmas (04-12, run 47272988089), ambas en verde. Los resultados esperan al tema 3.
+- **Acciones.** (1) Hecho el 04-12 (P74, run 47295480603): las 52 tienen en R2 su estado y auditoría del mapa; sha256 a confirmar con el índice de la P71 de esta noche (se reabre si no cuadra). Los resultados van en el tema 3. (2) Cuando Interior publique los datos del 29-11, «Mapa y resultados» de las 52 y una P40.
 - **Verde cuando.** Las 52 regeneradas con 2025, con su copia en R2.
 
 ### 2. Motor de mapas · 🟡
-- **Estado.** Tarragona salió bien en una ejecución real. Con datos de 2025, el mapa se repite idéntico en 5 ejecuciones en 46 de 46 provincias medidas (Lérida, Las Palmas y Valladolid fallan antes y se comprobarán con las fuentes reales). Madrid y Málaga no caben con el método de hoy; en Málaga, el cálculo exacto ya demuestra que es imposible con las reglas actuales. El propietario decidió no poner más parches por provincia: se diseña un motor general que resuelve de forma exacta o certifica que no hay solución, y hay un inventario de los 60 parches actuales.
-- **Acciones.** (1) Propietario: aprobar el diseño de una página del motor general. (2) Implementarlo y medirlo en las 52.
+- **Estado.** Las 52 salieron en real con el motor actual, Madrid y Málaga incluidas y Las Palmas. Los arreglos de la última ronda (lectura sin cortes en Toledo, entradas de Deslinde y una sola fuente de contrato por ejecución) están en `main`.
+- **Acciones.** (1) Retirar los parches que absorbe el motor general, con su inventario. (2) Pendiente del propietario: el cambio del equilibrio de los distritos exentos de Las Palmas y Santa Cruz de Tenerife.
 - **Verde cuando.** Madrid y Málaga salen con mapa válido o con certificado de imposibilidad, las provincias que hoy pasan dan el mismo mapa, y no quedan en el motor parches de los que absorbe el motor general pendientes de retirar.
 
 ### 3. Resultados del 29-11-2026 · ⚪
@@ -49,9 +49,9 @@ Fecha: 2026-12-03 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** Cumplido el 03-12: la web servida desde Cloudflare y «Busca tu distrito» encendido y comprobado por el propietario.
 
 ### 5. Workflows: uno por número y PAUT · 🟡
-- **Estado.** Hechos: la retirada de «Elección», los formularios limpios, la poda de las copias antiguas y el test de gobernanza. Comprobado el 01-12 que la regeneración no usa la P00 antigua, el Gestor ni la Legislatura, así que se retiran ya. La unión de los automáticos en PAUT está revisada y espera la orden.
-- **Acciones.** (1) Retirar la P00 antigua, el Gestor y la Legislatura, con prueba de que no se pierde ninguna opción usada. (2) Propietario: orden de fusión de PAUT; después, retirar los ficheros viejos. (3) Tras la regeneración, meter la cadena y la puerta dentro de su número. (4) Propietario: frase para borrar las ejecuciones de lo retirado, porque GitHub sigue mostrándolos mientras tengan ejecuciones.
-- **Verde cuando.** La lista de Actions muestra P00, P10, P20, P30, P40, P50, P70, P80 y PAUT, y nada más.
+- **Estado.** Retirados la P00 antigua, el Gestor y la Legislatura, y limpias sus referencias. El espejo de guiones del Mac ya es un paso de PAUT. La cadena por provincia y la puerta de validación se quedan como «Interno», porque GitHub no permite anidarlas en su número.
+- **Acciones.** (1) Propietario: frase para borrar las ejecuciones de lo retirado, que GitHub sigue mostrando mientras las tengan.
+- **Verde cuando.** La lista de Actions muestra P00, P10, P20, P30, P40, P50, P70, P80 y PAUT, más los dos internos marcados como «Interno», y nada más.
 
 ### 6. R2 y almacenamiento · 🟡
 - **Estado.** La copia duradera de los mapas al generarse y la copia de la web, hechas. Hoy 12 workflows suben artefactos a GitHub, cuyo almacenamiento está al límite (0,5 de 0,5 GB). Las credenciales de R2 están en el repositorio; no hacen falta secretos nuevos.
