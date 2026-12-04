@@ -1,7 +1,17 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P11); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.13
+# VERSIÓN: 1.0.14
+# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
+# MOTIVO 1.0.14: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR (1.0.13): legacy/workflows/p10-fuentes_v1.0.13_20261204.yml
 # CAMBIOS 1.0.13: T-712: «Identificar adaptador de adquisición» (P12) ya no manda la salida de sus resolvers a /dev/null y,
 #   al salir un resolver con código distinto de 3, imprime su causa (y la deja en el resumen del job). La elección con
 #   `datos_oficiales: PENDIENTES` sale con ELECCION_SIN_DATOS_OFICIALES (territorio y election_id) y código 4: parada
@@ -59,14 +69,11 @@
 #   nunca sobrescribe). Sin registro en main y sin la app de registro (sin entorno). El log lleva `ESPEJO_MANIFIESTO` y el volcado CSV de cada hoja.
 #   Solo desde main; bajada y medida en un paso sin secretos, subida condicional (If-None-Match) en otro; grupo de concurrencia propio
 #   `ddd-espejo-fuente-<territorio>`. Los jobs p11_* y p12_*, idénticos a la 1.0.2.
-# ANTERIOR (1.0.2): legacy/workflows/p10-fuentes_v1.0.2_20261123.yml
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p10-fuentes_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   Con campaña, P10 fuerza `persist_state=false` (P11 y P12): sin registro, `p11_resultado`/`p12_resultado` terminan en verde (PERSISTENCE_NOT_REQUIRED).
-# ANTERIOR (1.0.0): legacy/workflows/p10-fuentes_v1.0.0_20261117b.yml
 # FECHA: 2026-11-26
 # ESTADO: candidato
 # CAMBIOS: T-375 (D-136 y D-151, migración paso 6): fichero nuevo; sustituye a preparacion-fuentes.yml 1.4.14 («P10 Fuentes — P11 Territoriales») y preparacion-resultados-electorales.yml 1.0.17 («P10 Fuentes — P12 Electorales»),
@@ -333,7 +340,7 @@ jobs:
           actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"
           [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto territorial no coincide con el registro."; exit 45; }
           rm -rf .ddd-source-package
-          gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$REGISTERED_RUN_ID" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
           rc=0
           python -m herramientas.seleccionar_paquete_fuentes --package .ddd-source-package --territory-id "$TERRITORY_ID" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" || rc=$?
           if [[ "$rc" == 3 ]]; then
@@ -446,6 +453,7 @@ jobs:
     if: ${{ needs.territoriales.result == 'success' && needs.resolver.outputs.persist_state == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     concurrency:
       group: ${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}
       cancel-in-progress: false
@@ -509,10 +517,19 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
+      - name: Recuperar paquete de fuentes de este run (T-721)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ART_RUN_ID: ${{ github.run_id }}
+          ART_DIR: .ddd-source-package
+          ART_NAME: ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$ART_RUN_ID" --name "$ART_NAME" --dir "$ART_DIR"
       - id: register
         name: Registrar preparación territorial
         shell: bash

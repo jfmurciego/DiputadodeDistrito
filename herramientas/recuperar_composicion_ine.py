@@ -3,9 +3,10 @@
 """Recupera la composición sección→distrito de un M06 publicado por geometría (T-71).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-689b): la respuesta OGC de secciones de una provincia (descargada o de la caché) se compara con su huella normalizada en el espejo (`adquirir_fuentes_oficiales.verificar_conjunto_con_espejo`); distinta o sin espejo (edición distinta de las del índice) = ValueError con el motivo: ninguna página del INE entra sin huella.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/recuperar_composicion_ine_v1.0.0_20261112.py
+ANTERIOR: legacy/herramientas/recuperar_composicion_ine_v1.0.1_20261203.py
 QUÉ HACE: cuando el CSV ``*_m06_composicion_distritos.csv`` del run ya caducó (T-67), reconstruye la asignación con la
   fuente de M01: un punto interior de cada sección del seccionado INE (colección Secciones_<año>, OGC) se asigna al
   polígono de distrito del M06 publicado (blob de git, sha256 del registro del visor) y la población por sección sale
@@ -79,15 +80,20 @@ def poblacion_padron(ruta: Path, anio: int, provincias: set[str]) -> dict[str, i
 
 
 def bajar_secciones(provincia: str, anio: int, cache: Path | None) -> bytes:
-    f = cache / f"secciones_{anio}_{provincia}.geojson" if cache else None
-    if f and f.exists():
-        return f.read_bytes()
+    from herramientas.adquirir_fuentes_oficiales import verificar_conjunto_con_espejo  # T-689b (carga tardía: arrastra la adquisición)
     q = urllib.parse.urlencode({"f": "application/geo+json", "filter": f"CPRO='{provincia}'",
                                 "filter-lang": "cql2-text", "limit": "10000"})
-    with urllib.request.urlopen(URL_SECCIONES.format(anio=anio) + "?" + q, timeout=300) as r:
+    url = URL_SECCIONES.format(anio=anio) + "?" + q
+    f = cache / f"secciones_{anio}_{provincia}.geojson" if cache else None
+    if f and f.exists():
+        datos = f.read_bytes()
+        verificar_conjunto_con_espejo(url, [(url, datos)], provincia)  # la caché tampoco entra sin huella
+        return datos
+    with urllib.request.urlopen(url, timeout=300) as r:
         datos = r.read()
     if not json.loads(datos).get("features"):
         raise ValueError(f"INE Secciones_{anio} sin secciones para la provincia {provincia}")
+    verificar_conjunto_con_espejo(url, [(url, datos)], provincia)  # T-689b: sin huella en el espejo = rojo
     if f:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(datos)

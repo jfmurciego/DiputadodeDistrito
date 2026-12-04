@@ -2,13 +2,14 @@
 """T-462: imagen de cada distrito (P18 de Wikidata del municipio, licencia comprobada en Commons, WebP 800 px, R2).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-04 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.2.0_20261204.py
-CAMBIOS: 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
+VERSIÓN: 1.5.0 · FECHA: 2026-12-04 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.4.0_20261204.py
+CAMBIOS: 1.5.0 (T-734): reanudación por ficha (reutiliza fichas de una versión anterior; control negativo con sha alterado, URL cambiada y imagen ya no admisible), ritmo fijo con servidor falso sin dormir (reloj simulado), User-Agent con el nombre del proyecto y sin datos personales. 1.4.0 (T-731): reintentos de HTTP 429 con un servidor HTTP local falso (429 dos veces y luego 200; 429 permanente → `IMG_429`; Retry-After respetado y acotado; ritmo mínimo entre peticiones). 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
 MOTIVO: sin red; la red se simula con respuestas sintéticas con la forma de las de Wikidata y Commons. Cifras de los distritos: T-458 §3.1.
 """
 from __future__ import annotations
 
+import http.server
 import importlib.util
 import io
 import json
@@ -17,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -178,6 +180,105 @@ def _csv(d: Path):
         "territorio,district_id,municipio_principal_codigo,municipio_principal\n"
         "nac22,0,22125,Huesca\nnac22,1,22125,Huesca\nnac01,0,01059,Vitoria\n"
         "nac02,0,02003,Albacete\nnac02,1,02081,Almansa\n", encoding="utf-8")
+
+
+class _Falso(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        srv = self.server
+        srv.peticiones += 1
+        if srv.peticiones <= srv.fallos:
+            self.send_response(429)
+            if srv.retry_after is not None:
+                self.send_header("Retry-After", srv.retry_after)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(srv.cuerpo)))
+        self.end_headers()
+        self.wfile.write(srv.cuerpo)
+
+    def log_message(self, *a):
+        pass
+
+
+class Reintento429(unittest.TestCase):  # T-731
+    def _servidor(self, fallos, retry_after=None):
+        srv = http.server.HTTPServer(("127.0.0.1", 0), _Falso)
+        srv.peticiones, srv.fallos, srv.retry_after, srv.cuerpo = 0, fallos, retry_after, b"IMAGEN"
+        threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        return srv, f"http://127.0.0.1:{srv.server_port}/x.jpg"
+
+    def _parches(self, dormidas):
+        t = [1000.0]
+        self.reloj = t
+
+        def dormir(x):  # sin dormir de verdad: el reloj simulado avanza lo dormido
+            dormidas.append(x)
+            t[0] += x
+        return (mock.patch.object(im, "ESQUEMAS", {"http"}), mock.patch.dict(im.HOSTS, {"127.0.0.1": "imagen"}),
+                mock.patch.object(im, "_dormir", dormir), mock.patch.object(im, "_ultima", {}), mock.patch.object(im, "_reloj", lambda: t[0]))
+
+    def test_429_dos_veces_y_luego_200(self):
+        srv, url = self._servidor(2, retry_after="3")
+        d = []
+        *ps, = self._parches(d)
+        with ps[0], ps[1], ps[2], ps[3], ps[4]:
+            self.assertEqual(im._abrir(url), b"IMAGEN")
+        self.assertEqual(srv.peticiones, 3)
+        self.assertEqual([x for x in d if x >= 1], [3.0, 3.0])  # Retry-After respetado
+
+    def test_429_permanente_error_claro_tras_n_intentos(self):
+        srv, url = self._servidor(10**6)
+        d = []
+        *ps, = self._parches(d)
+        with ps[0], ps[1], ps[2], ps[3], ps[4]:
+            with self.assertRaises(im.ErrorImagenes) as r:
+                im._abrir(url)
+        self.assertEqual(r.exception.codigo, "IMG_429")
+        self.assertIn(str(im.INTENTOS_429), str(r.exception))
+        self.assertEqual(srv.peticiones, im.INTENTOS_429)
+        esperas = [x for x in d if x >= 1]
+        self.assertEqual(esperas, sorted(esperas))  # exponencial, no decreciente
+        self.assertTrue(all(x <= im.ESPERA_429_MAX for x in esperas))
+
+    def test_retry_after_enorme_se_acota(self):
+        srv, url = self._servidor(1, retry_after="99999")
+        d = []
+        *ps, = self._parches(d)
+        with ps[0], ps[1], ps[2], ps[3], ps[4]:
+            im._abrir(url)
+        self.assertEqual(max(d), im.ESPERA_429_MAX)
+
+    def test_429_no_gasta_el_cupo_de_otros_errores(self):
+        srv, url = self._servidor(im.INTENTOS_429 - 1)
+        *ps, = self._parches([])
+        with ps[0], ps[1], ps[2], ps[3], ps[4]:
+            self.assertEqual(im._abrir(url, intentos=1), b"IMAGEN")  # intentos=1 no admite reintento de red, sí los 429
+
+    def test_ritmo_fijo_entre_imagenes_sin_dormir_de_verdad(self):  # T-734
+        srv, url = self._servidor(0)
+        d = []
+        *ps, = self._parches(d)
+        with ps[0], ps[1], ps[2], ps[3], ps[4], mock.patch.object(im, "MIN_INTERVALO_IMAGEN", 1.5):
+            for _ in range(4):
+                im._abrir(url)
+                self.reloj[0] += 0.2  # lo que tarda la descarga
+        self.assertEqual(srv.peticiones, 4)
+        self.assertEqual(len(d), 3)  # la primera no espera
+        for x in d:
+            self.assertAlmostEqual(x, 1.3, places=6)  # intervalo fijo de 1,5 s desde el inicio de la anterior
+
+    def test_ritmo_de_api_mas_corto_que_el_de_imagen(self):
+        d, t = [], [50.0]
+        with mock.patch.object(im, "_dormir", d.append), mock.patch.object(im, "_ultima", {}), mock.patch.object(im, "_reloj", lambda: t[0]):
+            im._ritmo("api")
+            im._ritmo("api")
+            im._ritmo("imagen")  # tipo distinto: no espera por la API
+            im._ritmo("imagen")
+        self.assertEqual(d, [im.MIN_INTERVALO, im.MIN_INTERVALO_IMAGEN])
 
 
 @SIN_PIL
@@ -343,7 +444,9 @@ class Reanudable(unittest.TestCase):  # T-508
             im._leer(Gota(), 10**9, time.monotonic() - 1)
 
     def test_user_agent_generico_y_reintentos_acotados(self):
-        self.assertNotRegex(im.USER_AGENT, r"@|jfmurciego|DiputadodeDistrito|http")
+        self.assertNotRegex(im.USER_AGENT, r"@|jfmurciego|http")
+        self.assertTrue(im.USER_AGENT.startswith(f"DiputadoDeDistrito/{im.VERSION} "))
+        self.assertEqual(im.CONTACTO, "")  # el contacto de la política de Wikimedia lo decide el propietario
         self.assertLessEqual(im.INTENTOS, 3)
         self.assertLessEqual(im.ESPERA_MAX, 30)
 
@@ -378,17 +481,63 @@ class ReanudarValida(unittest.TestCase):  # T-508, revisión de #1036
         c, _ = self._reanudar()
         self.assertEqual(c["totales"]["reanudados"], 2)
 
-    def test_ficha_de_otra_version_o_configuracion_se_descarta_y_se_dice(self):
-        self._tocar("huella", "0" * 64)
-        c, log = self._reanudar()
-        self.assertEqual(c["totales"]["reanudados"], 1)
-        self.assertIn("IMAGENES_REANUDAR_DESCARTA 1 fichas previas: otra versión, territorio o configuración", log)
-        self.assertEqual(c["totales"]["con_imagen"], 2)  # se bajó de nuevo
+    def _como_version_anterior(self):
+        """Artefacto de la 1.1.x: sin `huella_ficha`, con otra versión, huella de configuración y territorio."""
+        for c in ("22125", "01059"):
+            j = self.s / "img" / f"{c}.json"
+            r = json.loads(j.read_text(encoding="utf-8"))
+            for k in ("huella_ficha",):
+                r.pop(k, None)
+            r.update({"herramienta": "1.1.3", "huella": "0" * 64, "territorio_catalogo": "otro"})
+            j.write_text(json.dumps(r), encoding="utf-8")
 
-    def test_ficha_de_otro_territorio_se_descarta(self):
-        self._tocar("territorio_catalogo", "aut08")
-        c, _ = self._reanudar()
+    def _espia(self, base=None):
+        pedidas = []
+        base = base or _red_falsa()
+
+        def espia(url, *a, **k):
+            pedidas.append(url)
+            return base(url, *a, **k)
+        return espia, pedidas
+
+    def test_t734_reutiliza_todas_las_fichas_validas_de_una_version_anterior(self):
+        self._como_version_anterior()
+        espia, pedidas = self._espia()
+        c = im.descargar(self.s, abrir=espia, directorio=self.d, pausa=0)
+        self.assertEqual(c["totales"]["reanudados"], 2)
+        self.assertEqual([u for u in pedidas if "upload.wikimedia.org" in u], [])  # ninguna imagen se vuelve a pedir
+
+    def test_t734_control_negativo_sha_alterado_se_rebaja(self):
+        self._como_version_anterior()
+        (self.s / "img" / "22125.webp").write_bytes(b"alterado")
+        espia, pedidas = self._espia()
+        c = im.descargar(self.s, abrir=espia, directorio=self.d, pausa=0)
         self.assertEqual(c["totales"]["reanudados"], 1)
+        self.assertEqual([u for u in pedidas if "upload.wikimedia.org" in u], ["https://upload.wikimedia.org/h.png"])
+
+    def test_t734_control_negativo_url_de_origen_cambiada_se_rebaja(self):
+        self._como_version_anterior()
+        j = self.s / "img" / "22125.json"
+        r = json.loads(j.read_text(encoding="utf-8"))
+        r["origen_url"] = "https://commons.wikimedia.org/wiki/File:Otra.jpg"  # la ficha viene de otra URL que la actual
+        j.write_text(json.dumps(r), encoding="utf-8")
+        import contextlib
+
+        b = io.StringIO()
+        espia, pedidas = self._espia()
+        with contextlib.redirect_stdout(b):
+            c = im.descargar(self.s, abrir=espia, directorio=self.d, pausa=0)
+        self.assertEqual(c["totales"]["reanudados"], 1)
+        self.assertEqual(len([u for u in pedidas if "upload.wikimedia.org" in u]), 1)
+        self.assertIn("IMAGENES_REANUDAR_DESCARTA 1 fichas previas: la URL de origen cambió", b.getvalue())
+        self.assertEqual(c["totales"]["con_imagen"], 2)
+
+    def test_t734_la_huella_de_ficha_solo_depende_de_url_y_sha(self):
+        h = im.huella_ficha("https://x/1", "a" * 64)
+        with mock.patch.object(im, "VERSION", "9.9.9"), mock.patch.object(im, "ANCHO", 400), mock.patch.dict(im.HOSTS, {"z.org": "api"}):
+            self.assertEqual(im.huella_ficha("https://x/1", "a" * 64), h)
+        self.assertNotEqual(im.huella_ficha("https://x/2", "a" * 64), h)
+        self.assertNotEqual(im.huella_ficha("https://x/1", "b" * 64), h)
 
     def test_huella_cambia_con_el_criterio(self):
         h = im.huella_config()

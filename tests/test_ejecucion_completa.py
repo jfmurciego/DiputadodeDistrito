@@ -1,4 +1,5 @@
-"""Version: 1.0.12; name: full execution planning tests; date: 2026-12-01.
+"""Version: 1.0.13; name: full execution planning tests; date: 2026-12-04.
+CAMBIOS 1.0.13: T-721: la bajada de la evidencia de optimización va por `herramientas.descargar_artefacto` (nombre y run en `env`). Nada más cambia.
 CAMBIOS 1.0.12: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
 Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena incluye `conservar` tras la puerta 02.
@@ -954,8 +955,8 @@ class P00NuevaTests(unittest.TestCase):
         # la cadena la recupera del M06 que acreditó la puerta 02, de esta ejecución.
         pasos = load(CADENA)["jobs"]["cerrar_p20"]["steps"]
         bajada = _paso({"steps": pasos}, "Recuperar evidencia de optimización efectiva (como `manifestar` de la 00)")
-        self.assertEqual(bajada["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
-        self.assertEqual(bajada["with"]["run-id"], "${{ github.run_id }}")
+        self.assertEqual(bajada["env"]["ART_NAME"], "${{ needs.puerta_02.outputs.artifact_name }}")  # T-721: envoltorio único
+        self.assertEqual(bajada["env"]["ART_RUN_ID"], "${{ github.run_id }}")
 
     def test_catalog_source_mode_uses_existing_source_gate_and_never_old_m06(self):
         # «Generar desde fuente territorial acreditada» reutiliza la fuente y genera el M06 de cero.

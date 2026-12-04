@@ -32,7 +32,7 @@ def fijo(nombre):
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
-from tests import _t591a, _t591b, _t613, _t628, _t638, _t677, _t684, _t694, _t712  # noqa: E402
+from tests import _t591a, _t591b, _t613, _t628, _t638, _t677, _t684, _t694, _t712, _t721  # noqa: E402
 
 NS = "campaign-900-1--01--aut11"
 
@@ -137,9 +137,9 @@ class Huellas(unittest.TestCase):
         j = self.jobs["cerrar_p20"]
         nombres = [p.get("id") or p.get("name") for p in j["steps"]]
         self.assertLess(nombres.index("optim"), nombres.index("cerrar"))
-        bajar = next(p for p in j["steps"] if str(p.get("uses", "")).startswith("actions/download-artifact"))
-        self.assertEqual(bajar["with"]["name"], "${{ needs.puerta_02.outputs.artifact_name }}")
-        self.assertEqual(bajar["with"]["run-id"], "${{ github.run_id }}")
+        bajar = next(p for p in j["steps"] if "herramientas.descargar_artefacto" in str(p.get("run", "")))  # T-721: envoltorio único
+        self.assertEqual(bajar["env"]["ART_NAME"], "${{ needs.puerta_02.outputs.artifact_name }}")
+        self.assertEqual(bajar["env"]["ART_RUN_ID"], "${{ github.run_id }}")
         self.assertIn("OPTIMIZATION_EXECUTION.json", paso(j, "optim")["run"])
 
     def test_p30_puertas_03_y_04(self):
@@ -206,7 +206,7 @@ class Equivalencia(unittest.TestCase):
     """Sin lo que añade la 3c-i, los dos workflows son los de la 1.0.0 (fixture con sha256)."""
 
     def test_cadena(self):
-        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(leer(WF / "p00-cadena.yml"))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694
+        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(_t721.deshacer_cadena(leer(WF / "p00-cadena.yml")))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694
         d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]
@@ -231,7 +231,7 @@ class Equivalencia(unittest.TestCase):
         nuevo, viejo = leer(WF / "p00-campana.yml"), leer(fijo("p00-campana_1.0.0.yml"))
         texto = (WF / "p00-campana.yml").read_text(encoding="utf-8").split("\nname: ", 1)[1]
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
-        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(_t677.deshacer_campana(copy.deepcopy(nuevo))))))  # T-677; T-638; T-591a-1: paridad histórica; T-613
+        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(_t677.deshacer_campana(copy.deepcopy(_t721.deshacer_campana(nuevo)))))))  # T-677; T-638; T-591a-1: paridad histórica; T-613; T-721
         j = d["jobs"]
         # T-717: la sonda de R2 de «Hechos de campaña» va por `aws_r2.py` (timeouts); se deshace aquí a la llamada `aws` de la 1.0.0
         hechos = next(x for x in j["comprobar"]["steps"] if str(x.get("name", "")).startswith("Hechos de campaña"))

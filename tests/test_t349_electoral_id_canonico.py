@@ -189,7 +189,7 @@ fi
             env = dict(os.environ, PATH=f"{cwd / 'bin'}:{os.environ['PATH']}", GITHUB_OUTPUT=str(out),
                        GITHUB_STEP_SUMMARY=str(summ), GITHUB_REPOSITORY="o/r", TERRITORY_ID=CANON, EDITION="2025",
                        REGISTERED_RUN_ID=str(RUN), REGISTERED_ARTIFACT_NAME=f"ddd-electoral-package-{artifact_territory}-2025-{RUN}",
-                       REGISTERED_ARTIFACT_SHA256="a" * 64)
+                       REGISTERED_ARTIFACT_SHA256="a" * 64, PYTHONPATH=str(ROOT))  # T-721: la bajada pasa por herramientas.descargar_artefacto
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", _paso("Recuperar paquete electoral registrado")],
                                cwd=cwd, env=env, capture_output=True, text=True)
             return r.returncode, out.read_text(), summ.read_text(), (cwd / ".ddd-electoral-previous").exists(), r.stdout + r.stderr
