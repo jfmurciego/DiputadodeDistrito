@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.884
+Versión: 1.0.885
 Fecha: 2026-12-04
-Alcance: T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible
+Alcance: T-725 — Carrera en el test de nietos de T-717 (main en rojo)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-03_t717-aws-con-tope.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a4090f9f1fec9218f9472105b56e07abd9e2d063
+Cambios/motivo: entrada docs/registro/2026-12-04_t725-t717-carrera-nietos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9b6fa4fe90ad0cbb999120b56a5d332c2378ccd4
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a4090f9f1fec9218f9472105b56e07abd9e2d063
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.885 · [2026-12-04 — T-725 — Carrera en el test de nietos de T-717 (main en rojo)](registro/2026-12-04_t725-t717-carrera-nietos.md)
 - 1.0.884 · [2026-12-03 — T-717 — Toda llamada `aws` de la cadena con tope, y cierre repetible](registro/2026-12-03_t717-aws-con-tope.md)
 - 1.0.883 · [2026-12-03 — T-712 — P12 dice por qué para cuando la elección no tiene datos oficiales](registro/2026-12-03_t712-p12-sin-datos-oficiales.md)
 - 1.0.882 · [2026-12-03 — T-677 — Fusión automática: rutas protegidas y revisor sobre main (T-550)](registro/2026-12-03_t677-fusion-rutas-protegidas.md)
