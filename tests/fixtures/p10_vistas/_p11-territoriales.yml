@@ -11,7 +11,13 @@
 #   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
 #   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
 #   baja de Actions se valida y se siembra en R2 (autosiembra).
-# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261204.yml
+# ANTERIOR (1.0.13): legacy/workflows/p10-fuentes_v1.0.13_20261204.yml
+# CAMBIOS 1.0.13: T-712: «Identificar adaptador de adquisición» (P12) ya no manda la salida de sus resolvers a /dev/null y,
+#   al salir un resolver con código distinto de 3, imprime su causa (y la deja en el resumen del job). La elección con
+#   `datos_oficiales: PENDIENTES` sale con ELECCION_SIN_DATOS_OFICIALES (territorio y election_id) y código 4: parada
+#   explícita, fail-closed (T-594), no un fallo de motor ni de red.
+# MOTIVO 1.0.13: P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13.
+# ANTERIOR (1.0.12): legacy/workflows/p10-fuentes_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-694: el paquete territorial y el electoral registrados se buscan en su run por nombre (`artifacts?name=`):
 #   el run registrado puede ser una P00 con varios territorios y más de 100 artefactos, y el listado de 100 se cortaba
 #   (el paquete salía «caducado o eliminado» y se volvía a adquirir). Los nombres ya llevaban el territorio; no cambian.

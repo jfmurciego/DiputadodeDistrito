@@ -3,10 +3,11 @@
 """Fuentes oficiales permanentes en R2 (ARC-E): bajar y subir con verificación de sha256.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
 NOMBRE DE VERSIÓN: Fuentes de ARC-E en R2
-FECHA: 2026-11-22
+FECHA: 2026-12-03
 ESTADO: candidato
+CAMBIOS: 1.2.1 (T-717): `_cp` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.2.0 (T-443, D-188): transición al árbol nuevo de R2. Una entrada de índice puede llevar `clave_anterior` (la ruta vieja) junto a
   `clave` (la nueva): `bajar` prueba `clave` y, solo si el objeto falta, `clave_anterior`; un sha256 distinto falla cerrado (53) sin probar la
   otra. `claves()` y `cp_primera()` son el mismo respaldo para los demás lectores por índice. Sin `clave_anterior`, todo igual que en 1.1.0.
@@ -14,7 +15,7 @@ CAMBIOS: 1.2.0 (T-443, D-188): transición al árbol nuevo de R2. Una entrada de
   «no disponible» (rc 3). 1.0.0: fichero nuevo (T-299).
 MOTIVO: el ZIP por mesa de Infoelectoral vivía solo en un release del repositorio; pasa a R2 (arc-e/fuentes/interior/) con su sha256 en
   el índice orchestracion/fuentes_r2.json y la 03 lo lee de R2 (el release queda como respaldo hasta confirmación del Operador).
-ANTERIOR: legacy/herramientas/fuente_r2_v1.1.0_20261122.py
+ANTERIOR: legacy/herramientas/fuente_r2_v1.2.0_20261122.py
 QUÉ HACE: `bajar <nombre> <destino>`: baja de R2 la clave del índice y verifica el sha256 (si no cuadra, borra y sale 53; si no hay objeto o
   credenciales, sale 3 sin tocar red externa). `subir <nombre> <fichero>`: verifica el sha256 del índice y sube con metadato sha256.
 USO: python herramientas/fuente_r2.py bajar 02202307_MESA.zip infoelectoral-mesas.zip
@@ -28,6 +29,13 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INDICE = ROOT / "orchestracion" / "fuentes_r2.json"
@@ -47,7 +55,7 @@ def ficha(nombre: str, indice: Path = INDICE) -> dict:
 
 def _cp(origen: str, destino: str, extra: list[str] | None = None) -> None:
     ep = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    subprocess.run(["aws", "s3", "cp", origen, destino, "--endpoint-url", ep, "--only-show-errors", *(extra or [])], check=True)
+    aws_r2.ejecutar(["s3", "cp", origen, destino, "--only-show-errors", *(extra or [])], ep, check=True)  # T-717
 
 
 def claves(entrada: dict, campo: str = "clave") -> list[str]:

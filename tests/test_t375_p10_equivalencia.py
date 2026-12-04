@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.2 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.1_20261202.py
-CAMBIOS 2.0.2: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.3 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.2_20261204.py
+CAMBIOS 2.0.3: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
+CAMBIOS 2.0.2: T-712: tercera diferencia permitida de P12: el paso «Identificar adaptador» ya no manda a /dev/null la salida de sus resolvers y escribe su causa (`neutralizar_p12` la deshace).
 CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t375_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el test
 FALLA (no se salta). P10 lleva los jobs de P11 (`p11_*`) y P12 (`p12_*`); la «vista» de cada tipo (`tests/generar_vistas_p10.py`) les devuelve la forma vieja y se compara
@@ -94,6 +95,11 @@ def neutralizar_p12(w):
     i = run.index(P12_PREVIO_NUEVO_INICIO)
     j = run.index("exit 0; }", i) + len("exit 0; }")
     s["run"] = run[:i] + P12_PREVIO_VIEJO + run[j:]
+    m = paso(w["jobs"]["electorales"], id_="mode")  # T-712
+    r = re.sub(r'(?m)^( *)echo "::error::P12 sin adaptador: [^\n]*?"; exit ', r"\1exit ", m["run"])
+    r = re.sub(r'(?m)^ *echo "::error::P12 sin adaptador: [^\n]*\n *\{ echo "### Preparación electoral[^\n]*\n( *)exit ', r"\1exit ", r)
+    r = re.sub(r"(--output \.ddd-(?:special-acquisition|infoelectoral-contract|minsait-contract)\.json)\n", r"\1 >/dev/null\n", r)
+    m["run"] = r
     return w
 
 

@@ -3,10 +3,11 @@
 """Archivo en origen: el propio run guarda en R2 su M06/M08 y en git la composición y los votos por partido (T-72).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.7
+VERSIÓN: 1.0.9
 NOMBRE DE VERSIÓN: Archivo en origen
-FECHA: 2026-12-02
+FECHA: 2026-12-04
 ESTADO: candidato
+CAMBIOS: 1.0.8 (T-717): `r2_borrador` usa `aws_r2.ejecutar` (timeouts y reintentos acotados). El resto, idéntico.
 CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion/publicaciones_visor.json) y no existe
   datos/composicion/<territorio>.csv (o es de otro run), composicion lo promueve también a canónico con su entrada en
   ``territorios`` del MANIFEST (run_id, blob_sha, sha256_m06, secciones, sha256_csv); subcomando ``canonica`` para
@@ -21,7 +22,7 @@ CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (orchestracion
   M06 y M08; antes solo veían *.geojson sueltos).
   1.0.1 (T-72b): r2 sube el paquete mínimo y no el ZIP de estado (R2 total ≤ 8 GB); --extra; --sustituye-m06-run (el M08 acumulativo retira su M06 de R2) y el check acepta el M08
   que contiene el M06 publicado.
-CAMBIOS 1.0.8 (T-598b, D-256): `r2 --estado-dir DIR` toma el estado ya bajado de R2 (producto de herramientas/producto_r2.py) en
+CAMBIOS 1.0.9 (T-598b, D-256): `r2 --estado-dir DIR` toma el estado ya bajado de R2 (producto de herramientas/producto_r2.py) en
   vez del artefacto de Actions: el artefacto es la ficha del producto (id e identidad del índice canónico) y el ZIP que se
   empaqueta se hace con DIR. Sin `--estado-dir`, como la 1.0.7.
 CAMBIOS 1.0.7 (T-695): `r2` busca el artefacto con `?name=` (exacto) en vez de listar las 100 primeras del run: una P00 con más de 100
@@ -30,7 +31,7 @@ CAMBIOS 1.0.6 (T-443, D-198): `r2` archiva con el árbol nuevo del archivista 1.
   `run` de R2) y localiza su entrada por el id del artefacto, no por la clave (fija por territorio): si un run mayor ya está en `ultimo/` y este
   no es el publicado, falla con ARCHIVO_R2_SUPERADO en vez de devolver la entrada de otro run.
 CAMBIOS 1.0.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/archivo_origen_v1.0.7_20261204.py
+ANTERIOR: legacy/herramientas/archivo_origen_v1.0.8_20261204.py
 QUÉ HACE: cinco subcomandos (r2, composicion, canonica, partidos, comprobar).
   r2          sube a R2 el paquete mínimo (``ddd-minimo-<run>-M06``/M08: GeoJSON distritales, CSV/JSON de M06-M08,
               VALIDACION, manifiestos y ``--extra``; herramientas/archivar_artefactos_r2.empaquetar_minimo) del
@@ -75,6 +76,13 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
+if _RAIZ_T717 not in __import__("sys").path:
+    __import__("sys").path.insert(0, _RAIZ_T717)
+try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
+    from herramientas import aws_r2  # noqa: E402
+except ImportError:
+    import aws_r2  # noqa: E402
 
 COMPOSICION = Path("datos/composicion")
 RESULTADOS = Path("datos/resultados")
@@ -137,9 +145,8 @@ def r2_borrador(bucket: str, cuenta: str):
     ep = f"https://{cuenta}.r2.cloudflarestorage.com"
 
     def borrar(k: str) -> None:
-        ar.con_reintentos(lambda: ar.subprocess.run(
-            ["aws", "s3", "rm", f"s3://{bucket}/{k}", "--endpoint-url", ep, "--only-show-errors"], check=True),
-            f"R2 borrado {k}")
+        ar.con_reintentos(lambda: aws_r2.ejecutar(
+            ["s3", "rm", f"s3://{bucket}/{k}", "--only-show-errors"], ep, check=True), f"R2 borrado {k}")  # T-717
     return borrar
 
 

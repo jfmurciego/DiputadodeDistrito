@@ -16,8 +16,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 ANTERIOR = {
     "p00-cadena": "p00-cadena_v1.7.1_20261204.yml",
-    "p10-fuentes": "p10-fuentes_v1.0.12_20261204.yml",
-    "p20-distritos": "p20-distritos_v1.0.13_20261204.yml",
+    "p10-fuentes": "p10-fuentes_v1.0.13_20261204.yml",
+    "p20-distritos": "p20-distritos_v1.0.14_20261204.yml",
     "p30-resultados-electorales": "p30-resultados-electorales_v1.0.8_20261204.yml",
     "p40-publicacion": "p40-publicacion_v1.12.1_20261204.yml",
     "_reutilizable-puerta-validacion": "_reutilizable-puerta-validacion_v1.5.1_20261204.yml",
