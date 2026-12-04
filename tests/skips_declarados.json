@@ -291,6 +291,10 @@
   "motivo": "sin geopandas u OR-Tools",
   "n": 1
  },
+ "test_t686_puerta_paquete.py": {
+  "motivo": "necesita git, bash y jq (la puerta real se ejecuta con bash -eo pipefail)",
+  "n": 1
+ },
  "test_t690_acreditar_campana.py": {
   "motivo": "git necesario; git y bash necesarios",
   "n": 2
