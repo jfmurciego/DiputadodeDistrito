@@ -1,9 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.2 · FECHA: 2026-12-04 · ESTADO: candidato
-# CAMBIOS 1.4.2: T-677 (T-552): en la prueba de humo (`pull_request`) el paso «Semáforo por territorio» ya no recibe las claves ni el
+# VERSIÓN: 1.4.3 · FECHA: 2026-12-04 · ESTADO: candidato
+# CAMBIOS 1.4.3: T-677 (T-552): en la prueba de humo (`pull_request`) el paso «Semáforo por territorio» ya no recibe las claves ni el
 #   bucket de R2 (usa el almacén local `dir:`). Fuera de la prueba de humo, idéntico.
-# MOTIVO 1.4.2: custodia de llaves (revisión de seguridad T-677).
+# MOTIVO 1.4.3: custodia de llaves (revisión de seguridad T-677).
+# ANTERIOR (1.4.2): legacy/workflows/p00-campana_v1.4.2_20261203.yml
+# CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
 # ANTERIOR (1.4.1): legacy/workflows/p00-campana_v1.4.1_20261203.yml
 # CAMBIOS 1.4.1: T-712: «Semáforo por territorio» pasa `--alcance` a la comprobación previa (completo con «Mapa y resultados»,
 #   territorial con «Solo el mapa»): una elección sin datos oficiales (registro electoral, PENDIENTES) da rojo
@@ -191,8 +193,8 @@ jobs:
           fi
           r2=desconocido
           if [[ -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
-            if aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \
-                --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
+            # T-717: por el envoltorio común (timeouts de la CLI, tope duro y reintentos acotados); si se agota, «fallo»
+            if python3 herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
           fi
           ci_main=()
           if [[ -s .ddd-p00/ci_main.json ]]; then ci_main=(--ci-main .ddd-p00/ci_main.json); fi

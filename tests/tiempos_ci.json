@@ -571,6 +571,7 @@
   "test_t707_skips_declarados": 0.1,
   "test_t709_p40_respaldo_r2": 1.7,
   "test_t711_espejo_unico": 1.5,
+  "test_t717_aws_con_tope": 10.5,
   "test_t718b_nac47_puente_tudela": 5.0,
   "test_t78_rol_herramientas": 23.5,
   "test_t83a_historico_m07": 0.9,
