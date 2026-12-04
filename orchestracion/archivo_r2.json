@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03T23:18:58Z",
+  "actualizado_en": "2026-12-04T01:44:14Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -13192,16 +13192,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/lerida/ultimo/audit.zip"
     },
     "interno/estados/nacionales/lerida/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:32:46Z",
-      "artefacto": "ddd-minimo-43773580960-M06",
-      "artefacto_origen": "ddd-state-43773580960-M06",
-      "artifact_id": 14188312203,
-      "caducidad_original": "2026-11-30T00:31:54Z",
-      "run_id": "43773580960",
-      "sha256": "267ebdf2927439f1f6e0b73261784cb2a2844845213611f5284cd718a0348564",
-      "sha256_estado_original": "3460df99461a18e3f46870124361a36be24b447e7eb251d2fa13a9f624505755",
-      "tamano_bytes": 199600,
-      "tamano_estado_original": 79525076,
+      "archivado_en": "2026-12-04T01:35:12Z",
+      "artefacto": "ddd-minimo-47233763337-M06-campaign-47233763337-1--01--nac25",
+      "artefacto_origen": "ddd-state-47233763337-M06-campaign-47233763337-1--01--nac25",
+      "artifact_id": 15794620496,
+      "caducidad_original": "2026-12-18T01:32:14Z",
+      "run_id": "47233763337",
+      "sha256": "fe19bfa72f5e25970ae18b980ce5131bb494e650daea79ff6ed2936c6d798e20",
+      "sha256_estado_original": "f600bac059d69e02023217c57488b0990f13f26a99bd9a68b0e3178e424381db",
+      "tamano_bytes": 204667,
+      "tamano_estado_original": 93849244,
       "territorio": "nac25",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/lerida/ultimo/minimo-m06.zip"
     },
@@ -14617,16 +14617,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/valladolid/ultimo/audit.zip"
     },
     "interno/estados/nacionales/valladolid/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:39:59Z",
-      "artefacto": "ddd-minimo-43792330350-M06",
-      "artefacto_origen": "ddd-state-43792330350-M06",
-      "artifact_id": 14194522425,
-      "caducidad_original": "2026-11-30T03:08:56Z",
-      "run_id": "43792330350",
-      "sha256": "023c8abd9c11744b6b4bc4659baaac25b0eb54471922dca2721cb927a31eb3a5",
-      "sha256_estado_original": "ec1b851ac2d69a4ec36f7b778f427aa2f7a1a9479704fe512f16ad67b573f125",
-      "tamano_bytes": 187560,
-      "tamano_estado_original": 78646856,
+      "archivado_en": "2026-12-04T01:44:09Z",
+      "artefacto": "ddd-minimo-47233763337-M06-campaign-47233763337-1--01--nac47",
+      "artefacto_origen": "ddd-state-47233763337-M06-campaign-47233763337-1--01--nac47",
+      "artifact_id": 15792768125,
+      "caducidad_original": "2026-12-18T01:41:35Z",
+      "run_id": "47233763337",
+      "sha256": "e05058f320baa4beca61a851f92f62fbcf2695b3f9ace0cffa95ee9b8002d7ca",
+      "sha256_estado_original": "e81b6993af67c3433984c5e247f3439b39feb02985d9c7a9ee28d3845eb1ea3f",
+      "tamano_bytes": 205304,
+      "tamano_estado_original": 92977527,
       "territorio": "nac47",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/valladolid/ultimo/minimo-m06.zip"
     },

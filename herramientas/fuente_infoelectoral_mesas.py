@@ -2,7 +2,11 @@
 """Fuente oficial Infoelectoral por mesa (Ministerio del Interior) para la 03.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS 1.2.0 (T-712): la parada por datos pendientes (salida 4) imprime ELECCION_SIN_DATOS_OFICIALES con territorio y
+  election_id en la salida estándar y como ::error::; antes solo el ::error:: y el paso de la P12 lo mandaba a /dev/null
+  (P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13). Sigue fail-closed.
+ANTERIOR (1.1.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.1.0_20261130.py
 CAMBIOS 1.1.0 (T-586): sin contrato para la elección, la 03 se para con ContratoAusente (subclase de KeyError) y un
   mensaje claro, antes de descargar o escribir nada.
   T-594: una elección marcada en el registro electoral con `datos_oficiales: PENDIENTES` se para antes, con
@@ -241,7 +245,8 @@ def main() -> None:
     except DatosOficialesPendientes as exc:
         if os.environ.get("ENSAYO") == "true":
             raise SystemExit(3)
-        print(f"::error::{exc}")
+        print(f"ELECCION_SIN_DATOS_OFICIALES territorio={ns.territory_id} election_id={ns.election_id}")
+        print(f"::error::ELECCION_SIN_DATOS_OFICIALES territorio={ns.territory_id} election_id={ns.election_id}: {exc}")
         raise SystemExit(4)
     except KeyError:
         raise SystemExit(3)

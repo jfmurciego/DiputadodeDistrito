@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato
+# VERSIÓN: 1.4.1 · FECHA: 2026-12-03 · ESTADO: candidato
+# CAMBIOS 1.4.1: T-712: «Semáforo por territorio» pasa `--alcance` a la comprobación previa (completo con «Mapa y resultados»,
+#   territorial con «Solo el mapa»): una elección sin datos oficiales (registro electoral, PENDIENTES) da rojo
+#   ELECCION_SIN_DATOS_OFICIALES (pendiente de datos, no fallo): se aparta ese territorio, con la lista y «N lanzables de M» en el
+#   resumen, y los demás siguen; sin ninguno lanzable, rojo CAMPANA_NO_LANZABLE. Antes se descubría en P12.
+# MOTIVO 1.4.1: P00 lote A, run 47090607867 (exit 4 mudo en P12 tras 25 min).
+# ANTERIOR (1.4.0): legacy/workflows/p00-campana_v1.4.0_20261202.yml
 # ANTERIOR: legacy/workflows/p00-campana_v1.3.0_20261201.yml
 # CAMBIOS 1.4.0: T-638: la comprobación previa (en «Solo comprobar» y en «Comprobar y lanzar», desde main) consulta la batería de
 #   main antes de nada: paso «CI de main (T-638)» → `campana_estado.py ci-main` (solo lectura; `actions: read`, ya declarado). Si el último
@@ -210,12 +216,13 @@ jobs:
           ELECCION: ${{ github.event_name == 'pull_request' && '2026-11' || 'vigente' }}  # la única opción visible es «legislatura vigente»
           MODO: ${{ github.event_name == 'pull_request' && 'solo comprobar' || (inputs.modo == 'Comprobar y lanzar' && 'comprobar y lanzar' || 'solo comprobar') }}
           PUBLICAR: ${{ inputs.publicar == 'sí' }}
+          ALCANCE: ${{ inputs.alcance == 'Solo el mapa' && 'territorial' || 'completo' }}  # T-712
         run: |
           set -euo pipefail
           almacen=r2
           [[ "$HUMO" == true ]] && almacen="dir:$RUNNER_TEMP/almacen-p00"
           args=(--territorios "$TERRITORIOS" --eleccion "$ELECCION" --hechos .ddd-p00/hechos.json \
-                --almacen "$almacen" --campana "$GITHUB_RUN_ID")
+                --almacen "$almacen" --campana "$GITHUB_RUN_ID" --alcance "$ALCANCE")
           [[ "$PUBLICAR" == true ]] && args+=(--publicar)
           rc=0
           python3 herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
@@ -236,6 +243,8 @@ jobs:
           {
             echo "## Semáforo de la campaña $GITHUB_RUN_ID"
             jq -r '.territorios[] | "- \(.etiqueta): \(.color)\(if (.causas|length) > 0 then " (" + (.causas|join(", ")) + ")" else "" end)"' .ddd-p00/semaforo.json
+            jq -r '"- Lanzables: \(.lanzables) de \(.total)"' .ddd-p00/semaforo.json
+            jq -r 'if (.apartados_sin_datos_oficiales | length) > 0 then "- Apartados por ELECCION_SIN_DATOS_OFICIALES (pendientes de datos, no fallo): \(.apartados_sin_datos_oficiales | join(", "))" else empty end' .ddd-p00/semaforo.json
             jq -r '"- Gasto de Actions de la semana (D-46): \(.gasto_semanal_min // "sin dato") min"' .ddd-p00/semaforo.json
           } >> "$GITHUB_STEP_SUMMARY"
           [[ "$rc" == 0 ]] || { echo "::error::CAMPANA_NO_LANZABLE: $(jq -r '.bloqueos | join(", ")' .ddd-p00/semaforo.json)"; exit 3; }
