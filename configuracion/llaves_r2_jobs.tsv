@@ -23,6 +23,9 @@ p00-campana.yml	cierre_main	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-campana.yml	cierre_rama	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-campana.yml	publicar	-	heredadas
 p00-campana.yml	resultado	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+p00-campana.yml	historico_prueba	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+p00-campana.yml	historico	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+p00-campana.yml	historico_2	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p11_territoriales	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p11_registrar	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p11_generation_pending	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
