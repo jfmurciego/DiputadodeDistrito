@@ -135,5 +135,48 @@ class Territorio(unittest.TestCase):
         self.assertEqual(len(d["candidatos"]), 3)
 
 
+class GuionP80(unittest.TestCase):
+    """El paso del job `comparar_p30` (herramientas/p80_comparar_p30.sh) bajo `bash -eo pipefail`, con la bajada sustituida."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.fuente = _estado(self.tmp / "fuente", {"ponderado-s1": RENOMBRADO, "pulido": MOVIDO, "vigente": PUBLICADO},
+                              ganador="pulido")
+        self.bajar = self.tmp / "bajar.sh"
+        self.bajar.write_text(f'#!/usr/bin/env bash\nset -e\n[[ "$2" == ddd-state-"$1"-M06* ]]\ncp -a "{self.fuente}/." "$4/"\n',
+                              encoding="utf-8")
+        self.bajar.chmod(0o755)
+        # territorio sintético: evidencia y publicado en una raíz temporal que replica las rutas que lee la herramienta
+        self.raiz = self.tmp / "raiz"
+        (self.raiz / "herramientas").mkdir(parents=True)
+        for f in ("comparar_particion_p30.py", "p80_comparar_p30.sh"):
+            (self.raiz / "herramientas" / f).write_bytes((ROOT / "herramientas" / f).read_bytes())
+        ev = self.raiz / "territorios" / "aut99" / "evidencia" / "generaciones_m06"
+        ev.mkdir(parents=True)
+        (ev / "123.json").write_text(json.dumps({"artifacts": {"m06": {"artifact_name": "ddd-state-123-M06-x--aut99",
+                                                                         "artifact_sha256": "a" * 64}}}), encoding="utf-8")
+
+    def _correr(self, pares, publicado=True):
+        import subprocess
+        env = {"PATH": "/usr/bin:/bin", "PARES": pares, "RUNNER_TEMP": str(self.tmp), "P80_BAJAR": str(self.bajar),
+               "GITHUB_STEP_SUMMARY": str(self.tmp / "resumen.md"), "PYTHON": sys.executable}
+        guion = ("cd " + str(self.raiz) + " && " + (f"export P80_PUBLICADO={self.tmp}/publicado.csv && " if publicado else "")
+                 + "bash herramientas/p80_comparar_p30.sh")
+        _escribir_publicado(self.tmp / "publicado.csv", PUBLICADO)
+        return subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, capture_output=True, text=True)
+
+    def test_par_valido_rc0_y_tabla(self):
+        r = self._correr("aut99:123")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        md = (self.tmp / "resumen.md").read_text(encoding="utf-8")
+        self.assertIn("| aut99 | ponderado-s1 | sí | 0 de 6 |", md)
+        self.assertIn("COMPARACION_P30", r.stdout)
+
+    def test_par_invalido_o_sin_evidencia_rc2(self):
+        for pares in ("aut99", "aut99:abc", "aut99:999", ""):
+            with self.subTest(pares):
+                self.assertEqual(self._correr(pares).returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

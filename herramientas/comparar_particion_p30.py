@@ -22,6 +22,8 @@ MOTIVO: la P00 47557396352 (aut02, aut07, aut12) cambió huella_resultado y el m
 ANTERIOR: ninguna (fichero nuevo)
 Uso: python3 herramientas/comparar_particion_p30.py --territorio aut02 --estado DIR [--publicado CSV]
   [--candidatos ponderado,ganador,vigente] [--json SALIDA.jsonl] [--resumen SALIDA.md]
+  python3 herramientas/comparar_particion_p30.py --territorio aut02 --producto RUN   (imprime «nombre sha256» del estado M06
+  del run, de territorios/<t>/evidencia/generaciones_m06/<run>.json; lo usa P80 «comparar con el publicado» antes de bajarlo)
 Salida: 0 si todo se pudo comparar (coincida o no); 2 si falta la competición, un candidato o el publicado (fallo cerrado).
 """
 from __future__ import annotations
@@ -220,15 +222,39 @@ def tabla(resultados: list[dict]) -> str:
     return "\n".join(lin) + "\n"
 
 
+def producto_m06(territorio: str, run: str, root: Path = ROOT) -> tuple[str, str]:
+    """(nombre, sha256) del estado M06 del run, de su evidencia versionada (`territorios/<t>/evidencia/generaciones_m06/<run>.json`)."""
+    if not re.fullmatch(r"(aut|nac)\d{2}", territorio) or not re.fullmatch(r"\d+", str(run)):
+        raise ErrorComparacion(f"territorio o run no válidos: {territorio!r} {run!r}")
+    ev = Path(root) / "territorios" / territorio / "evidencia" / "generaciones_m06" / f"{run}.json"
+    if not ev.is_file():
+        raise ErrorComparacion(f"sin evidencia de la generación M06: {ev.relative_to(root)}")
+    m06 = (json.loads(ev.read_text(encoding="utf-8")).get("artifacts") or {}).get("m06") or {}
+    nombre, sha = str(m06.get("artifact_name") or ""), str(m06.get("artifact_sha256") or "")
+    if not nombre.startswith(f"ddd-state-{run}-M06") or not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise ErrorComparacion(f"{ev.relative_to(root)}: artifacts.m06 sin nombre o sha256 válidos")
+    return nombre, sha
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--territorio", required=True)
-    ap.add_argument("--estado", required=True, type=Path, help="estado M06 del run ya extraído (producto_r2.py bajar)")
+    ap.add_argument("--producto", metavar="RUN", help="solo imprime «nombre sha256» del estado M06 de ese run y sale")
+    ap.add_argument("--estado", type=Path, help="estado M06 del run ya extraído (producto_r2.py bajar)")
     ap.add_argument("--publicado", type=Path, help="CSV del publicado; por defecto, el vigente del visor (datos/composicion/runs)")
     ap.add_argument("--candidatos", default=",".join(POR_DEFECTO))
     ap.add_argument("--json", type=Path, help="añade la línea JSON del territorio a este fichero")
     ap.add_argument("--resumen", type=Path, help="añade la tabla Markdown a este fichero")
     ns = ap.parse_args(argv)
+    if ns.producto:
+        try:
+            print(" ".join(producto_m06(ns.territorio, ns.producto)))
+        except ErrorComparacion as exc:
+            print(f"::error::COMPARACION_P30_SIN_PRODUCTO {ns.territorio}: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if ns.estado is None:
+        ap.error("--estado es obligatorio salvo con --producto")
     rc = 0
     try:
         r = comparar_territorio(ns.territorio, ns.estado, ns.publicado, [x.strip() for x in ns.candidatos.split(",") if x.strip()])
