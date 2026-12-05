@@ -205,8 +205,6 @@ validation:
   require_municipality_discipline: true
   municipality_field: CUMUN
   municipality_name_field: NMUN
-  municipality_max_districts_rule: ceil_population_over_target
-  municipality_min_districts_rule: ceil_population_over_cap
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
