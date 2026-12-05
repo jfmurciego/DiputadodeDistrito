@@ -1,7 +1,9 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: artefactos de diagnóstico de CI desacoplados de la cuota de almacenamiento
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
+CAMBIOS 1.0.3: tarea B, tema 6: P00 Campaña (histórico) pasa a R2; `PRODUCCION` queda vacío y ningún workflow sube artefactos.
+ANTERIOR (1.0.2): legacy/tests/test_artefactos_ci_cuota_v1.0.2_20261205.py
 CAMBIOS 1.0.2: T-598b: P10, P20, P30 y la puerta salen de PRODUCCION (ya no suben artefactos).
 ANTERIOR (1.0.1): legacy/tests/test_artefactos_ci_cuota_v1.0.1_20261202.py
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
@@ -27,9 +29,8 @@ PRUEBAS = set()
 # Workflows de producción que necesitan sus artefactos (entre jobs, R2, publicación): no se tocan.
 # T-598a: P40, P50, P70 y P80 ya no suben artefactos (R2 con sha256); `tests/test_t598a_sin_artefactos_r2.py` lo impide.
 # T-598b: P10, P20, P30 y la puerta ya no suben artefactos (R2 con identidad); `tests/test_t598b_producto_r2.py` lo impide.
-PRODUCCION = {
-    "p00-campana.yml",  # T-591a-1: paso A del histórico (antes en el Gestor, retirado en T-591a-2)
-}
+# Tarea B (tema 6, D-286): el paso A del histórico de P00 Campaña también va a R2 (`producto_r2.py subir`); ya no hay excepciones.
+PRODUCCION = set()
 
 
 def _pasos_subida(path):
@@ -68,14 +69,17 @@ class ArtefactosDiagnosticoCi(unittest.TestCase):
             texto = (WORKFLOWS / nombre).read_text(encoding="utf-8")
             self.assertNotIn("actions/download-artifact@", texto, nombre)
 
-    def test_produccion_conserva_subidas_en_exito(self):
-        for nombre in sorted(PRODUCCION):
-            path = WORKFLOWS / nombre
-            self.assertTrue(path.exists(), nombre)
-            pasos = list(_pasos_subida(path))
-            self.assertTrue(pasos, nombre)
-            en_exito = [p for _, p in pasos if "failure()" not in str(p.get("if", ""))]
-            self.assertTrue(en_exito, f"{nombre} perdió sus subidas en éxito")
+    def test_ningun_workflow_sube_artefactos_de_actions(self):
+        """Tema 6: el almacenamiento de GitHub está al límite; todo producto va a R2 con su productor."""
+        con_subidas = sorted(p.name for p in WORKFLOWS.glob("*.yml") if any(True for _ in _pasos_subida(p)))
+        self.assertEqual([], con_subidas)
+
+    def test_control_negativo_el_detector_ve_una_subida(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "x.yml"
+            f.write_text("jobs:\n  a:\n    steps:\n      - uses: actions/upload-artifact@v7\n        with: {name: n}\n", encoding="utf-8")
+            self.assertEqual(1, len(list(_pasos_subida(f))))
 
 
 if __name__ == "__main__":
