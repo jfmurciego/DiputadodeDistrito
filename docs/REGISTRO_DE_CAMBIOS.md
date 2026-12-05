@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.933
+Versión: 1.0.936
 Fecha: 2026-12-05
-Alcance: T-730 — Lista del guardián T-728, lote 3 (12 de 93)
+Alcance: T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t730-lote3.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2b83cb60e43cc4279451d7d5500643f82f0e6bcc
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t546-retirados-arbol.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:22c3ac8ddcd3a0331d5619b77753124c929bd6c1
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:2b83cb60e43cc4279451d7d5500643f82f0e6bcc
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.936 · [2026-12-05 — T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño](registro/2026-12-05_claude-d1-t546-retirados-arbol.md)
+- 1.0.935 · [2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo](registro/2026-12-05_claude-d1-guia-compat-modelo-autonomo.md)
+- 1.0.934 · [2026-12-05 — T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner](registro/2026-12-05_t738a-revertir-1344.md)
 - 1.0.933 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 3 (12 de 93)](registro/2026-12-05_claude-t730-lote3.md)
 - 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
 - 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
