@@ -3,7 +3,11 @@
 """Resultados electorales ligeros por territorio, versionados en git (T-53).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.6.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.6.0 (T-599 PR 3b, diseño T-395 C15): `generar(..., kind="historico_m08")` y `--kind historico`: resultados ligeros de una elección
+  histórica desde los `historico_m08` del registro, con salida propia datos/resultados/epoca/<AAAA-MM>/ (nunca pisa lo vigente); una elección sin
+  entradas falla cerrado (RESULTADOS_SIN_ENTRADAS). Sin `--kind`, idéntico a 1.5.0.
+ANTERIOR (1.5.0): legacy/herramientas/resultados_ligeros_v1.5.0_20261114.py
 CAMBIOS 1.5.0 (T-291, D-65): `generar(..., eleccion)` y `--eleccion`; con una elección distinta de la por defecto la
   salida es datos/resultados/<elección>/ (salvo --salida explícita): nunca pisa la de 2023.
 ANTERIOR: legacy/herramientas/resultados_ligeros_v1.4.2_20261114.py
@@ -88,9 +92,9 @@ def vigente_por_eleccion(products: list[dict], kind: str, eleccion: str = ELECCI
     return {p["territory_id"]: p for p in prods.values()}
 
 
-def vigentes(registro: Path = REGISTRO_VISOR, eleccion: str = ELECCION_POR_DEFECTO) -> dict[str, dict]:
-    """territorio → producto canonical_m08 de la elección dada (por defecto 2023) con el run más reciente."""
-    prods = vigente_por_eleccion(json.loads(registro.read_text(encoding="utf-8"))["products"], "canonical_m08", eleccion)
+def vigentes(registro: Path = REGISTRO_VISOR, eleccion: str = ELECCION_POR_DEFECTO, kind: str = "canonical_m08") -> dict[str, dict]:
+    """territorio → producto `kind` (canonical_m08 o historico_m08) de la elección dada (por defecto 2023) con el run más reciente."""
+    prods = vigente_por_eleccion(json.loads(registro.read_text(encoding="utf-8"))["products"], kind, eleccion)
     return dict(sorted(prods.items()))
 
 
@@ -123,15 +127,23 @@ def bajar_blob(p: dict) -> bytes:
     return r.stdout
 
 
-def salida_de(eleccion: str, salida: Path | None = None) -> Path:
-    """La elección por defecto escribe en datos/resultados; cualquier otra, en datos/resultados/<elección>/."""
+def salida_de(eleccion: str, salida: Path | None = None, kind: str = "canonical_m08") -> Path:
+    """La elección por defecto escribe en datos/resultados; cualquier otra, en datos/resultados/<elección>/;
+    una elección histórica (`historico_m08`), en datos/resultados/epoca/<AAAA-MM>/."""
     if salida is not None:
         return salida
+    if kind == "historico_m08":
+        return SALIDA / "epoca" / str(eleccion)[:7]
     return SALIDA if eleccion == ELECCION_POR_DEFECTO else SALIDA / eleccion
 
 
 def generar(salida: Path = SALIDA, registro: Path = REGISTRO_VISOR, cache: Path | None = None,
-            m08_dir: Path | None = None, eleccion: str = ELECCION_POR_DEFECTO) -> dict:
+            m08_dir: Path | None = None, eleccion: str = ELECCION_POR_DEFECTO, kind: str = "canonical_m08") -> dict:
+    if kind not in {"canonical_m08", "historico_m08"}:
+        raise ValueError(f"kind no soportado: {kind}")
+    elegidas = vigentes(registro, eleccion, kind)
+    if kind == "historico_m08" and not elegidas:
+        raise ValueError(f"RESULTADOS_SIN_ENTRADAS: el registro no trae historico_m08 de la elección {eleccion}")
     salida.mkdir(parents=True, exist_ok=True)
     anterior = {}
     if (salida / "MANIFEST.json").exists():
@@ -139,7 +151,7 @@ def generar(salida: Path = SALIDA, registro: Path = REGISTRO_VISOR, cache: Path 
     previo = anterior.get("territorios", {})
     ajenas = {k: v for k, v in anterior.items() if k not in {"schema", "origen", "territorios"}}
     terr = {}
-    for t, p in vigentes(registro, eleccion).items():
+    for t, p in elegidas.items():
         ant = previo.get(t)
         csv_ruta = salida / f"{t}.csv"
         if ant and ant["blob_sha"] == p["blob_sha"] and csv_ruta.exists() and sha256(csv_ruta.read_bytes()) == ant["sha256_csv"]:
@@ -156,7 +168,7 @@ def generar(salida: Path = SALIDA, registro: Path = REGISTRO_VISOR, cache: Path 
             csv_ruta.write_bytes(cuerpo)
         terr[t] = {"run_id": p["run_id"], "blob_sha": p["blob_sha"], "sha256_origen": p["sha256"],
                    "distritos": cuerpo.count(b"\n") - 1, "sha256_csv": sha256(cuerpo)}
-    man = {"schema": "ddd.resultados-ligeros/1.0", "origen": "orchestracion/publicaciones_visor.json (canonical_m08)",
+    man = {"schema": "ddd.resultados-ligeros/1.0", "origen": f"orchestracion/publicaciones_visor.json ({kind})",
            "territorios": dict(sorted(terr.items()))}
     man.update(ajenas)  # «partidos», «partidos_runs»…: las escriben otras herramientas
     texto = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
@@ -188,9 +200,12 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--m08-dir", type=Path, help="ZIP <territorio>_<run>.zip ya descargados (sin red)")
     ap.add_argument("--eleccion", default=ELECCION_POR_DEFECTO, help="AAAA-MM-DD (por defecto la legislatura vigente)")
+    ap.add_argument("--kind", choices=["canonical", "historico"], default="canonical",
+                    help="canonical (por defecto: lo vigente) o historico (los mapas por época, T-599)")
     a = ap.parse_args(argv)
-    salida = salida_de(a.eleccion, a.salida)
-    man = generar(salida, a.registro, a.cache, a.m08_dir, eleccion=a.eleccion)
+    kind = "historico_m08" if a.kind == "historico" else "canonical_m08"
+    salida = salida_de(a.eleccion, a.salida, kind)
+    man = generar(salida, a.registro, a.cache, a.m08_dir, eleccion=a.eleccion, kind=kind)
     print(f"{len(man['territorios'])} territorios en {salida}")
     return 0
 
