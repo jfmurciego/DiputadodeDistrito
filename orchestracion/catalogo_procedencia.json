@@ -66,9 +66,9 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 674,
+  "productos": 676,
   "errores": 0,
-  "avisos": 120
+  "avisos": 122
  },
  "territorios": {
   "andalucia": {
@@ -524,7 +524,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43742340201",
-     "vigente": true,
+     "vigente": false,
      "sha256": "985be907d9570593924069551d42049f18c94a0adcb87032edd383641fa37987",
      "copia_git": {
       "blob_sha": "cc6ddffe601ce688d7bb4c15906c4c34e528e92a",
@@ -543,12 +543,27 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut03-47542153579",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47542153579",
+     "vigente": true,
+     "sha256": "77a8896ca3295006cf03aa14a39c3f62660e79b7a98c4ffc015615449a047f9b",
+     "copia_git": {
+      "blob_sha": "037ef816a702eb1064a97c7df72c4923d4ba3b76",
+      "ruta": null
+     },
+     "copias_r2": [],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut03-43742340201",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43742340201",
-     "vigente": true,
+     "vigente": false,
      "sha256": "f2554454ea84b36671a708d9c3b911bdaa960dbc2bae4543780caa384a435478",
      "copia_git": {
       "blob_sha": "15187079d9ca2c62668c2ff447397527d7b8d5c7",
@@ -567,20 +582,35 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut03-47542153579",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47542153579",
+     "vigente": true,
+     "sha256": "b7d95d82de4dd4a9f9c2acbae1adb90f206b08dae32edf5e93ab5f3370e78ad0",
+     "copia_git": {
+      "blob_sha": "2c5dec0c11af1e75ccbb9cdcb69eb01e9ada484d",
+      "ruta": null
+     },
+     "copias_r2": [],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut03",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43742340201",
+     "run_id": "47542153579",
      "vigente": true,
-     "sha256": "feffa92faa169829657e59b6e72ae5b3fd562fa3486e6294077c2bf01988d3e2",
+     "sha256": "0bac673447cfe2eff32e3b7990a45d50cd2200d06eb4c0eb9a5349250d29649a",
      "copia_git": {
       "blob_sha": null,
       "ruta": "datos/resultados/aut03.csv"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "f2554454ea84b36671a708d9c3b911bdaa960dbc2bae4543780caa384a435478"
+     "origen_sha256": "b7d95d82de4dd4a9f9c2acbae1adb90f206b08dae32edf5e93ab5f3370e78ad0"
     }
    ]
   },
@@ -17039,6 +17069,20 @@
    "producto": "201904",
    "codigo": "SIN_CONTRASTE_OFICIAL",
    "detalle": "sin fuente oficial local para contrastar"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "aut03",
+   "producto": "M06",
+   "codigo": "SIN_COPIA_R2",
+   "detalle": "run 47542153579: sin copia en R2 (índice orchestracion/archivo_r2.json)"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "aut03",
+   "producto": "M08",
+   "codigo": "SIN_COPIA_R2",
+   "detalle": "run 47542153579: sin copia en R2 (índice orchestracion/archivo_r2.json)"
   }
  ]
 }
