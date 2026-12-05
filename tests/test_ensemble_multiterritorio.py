@@ -130,6 +130,7 @@ class MultiTerritoryEnsembleContractTests(unittest.TestCase):
                     },
                 )
 
+    # foto: 2026-12-05 50 es el tamaño del plan GerryChain50 (parámetro del algoritmo), no un cierre
     def test_fifty_candidate_plan_is_deterministic_for_each_territory(self):
         for territory_id in TERRITORIES:
             with self.subTest(territory=territory_id):
