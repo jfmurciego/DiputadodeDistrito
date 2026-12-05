@@ -231,6 +231,10 @@
   "motivo": "sin git (imagen de la suite): los topes y el commit de recuperación leen el árbol versionado con git",
   "n": 2
  },
+ "test_t548_codigo_sin_cita.py": {
+  "motivo": "sin git (imagen de la suite): el test lee el árbol versionado con git ls-files",
+  "n": 1
+ },
  "test_t564_contratos_2026.py": {
   "motivo": "ZIP oficial 2023 no disponible (DDD_ZIP_INFOELECTORAL_2023)",
   "n": 1

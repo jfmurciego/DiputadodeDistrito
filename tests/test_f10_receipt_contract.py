@@ -38,6 +38,7 @@ if os.environ.get('DDD_F10_BASELINE') == '1':
 
 
 class F10ReceiptContractTests(unittest.TestCase):
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); recibo de Extremadura con run_id fijo
     def test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage(self):
         receipt_rel = (
             'territorios/extremadura/evidencia/fuentes_territoriales/2025/'

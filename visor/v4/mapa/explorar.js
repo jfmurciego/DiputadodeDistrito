@@ -1,9 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.15.0
- * FECHA: 2026-12-02
+ * VERSIÓN: 1.16.0
+ * FECHA: 2026-12-05
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.14.0_20261202.js (1.14.0: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js)
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.15.0_20261205.js (1.15.0: legacy/visor/v4/mapa/explorar_v1.14.0_20261202.js; 1.14.0: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js)
+ * CAMBIOS: 1.16.0 (T-736): el aviso también lee `excepcion.tipo` de la entrada de la comunidad en el INDEX de P40: `cera_sin_evidencia` → «Voto del extranjero excluido sin documento oficial de participación» (variante suave); la `procedencia` manda si trae aviso propio.
  * CAMBIOS: 1.15.0 (T-671): si al arrancar falla el servidor de datos (`actual` de mapa/datos.json) por red, CORS o formato del índice, o la cartografía base
  *   (provincias y comunidades) no llega o no casa con su huella, el visor no se cae: vuelve entero a los datos del propio sitio (ACT=null, rutas relativas),
  *   lo avisa en el mapa («El servidor de datos no responde; se muestran los datos publicados en este sitio.») y en la consola. Con el índice remoto sano, cada dato
@@ -961,11 +962,12 @@
       "El color de cada distrito es el del bloque que gana con la regla elegida; la ventaja ajustada se indica solo en el texto.";
   }
   const AVISO_FUENTE={archivo:"Fuente no oficial: copia de archivo",secundaria:"Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)"};
+  const AVISO_EXCEPCION={cera_sin_evidencia:"Voto del extranjero excluido sin documento oficial de participación"};
   function renderFuenteAviso(){
     const a=$("fuente-aviso");if(!a)return;
     const t=S.scope==="autonomico"&&S.region&&DVD.indice&&window.DV?DV.entrada(DVD.indice,S.region):null;
-    const txt=t?AVISO_FUENTE[t.procedencia]:null;
-    a.textContent=txt||"";a.hidden=!txt;a.classList?.toggle("fuente-aviso--suave",t?.procedencia==="secundaria");
+    const exc=t?AVISO_EXCEPCION[t.excepcion?.tipo]:null,txt=t?(AVISO_FUENTE[t.procedencia]||exc):null;
+    a.textContent=txt||"";a.hidden=!txt;a.classList?.toggle("fuente-aviso--suave",t?.procedencia==="secundaria"||(!AVISO_FUENTE[t?.procedencia]&&!!exc));
   }
   function refresh(){
     if(!bootstrap)return;renderTimeline();renderFuenteAviso();

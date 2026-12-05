@@ -14,6 +14,7 @@ gh api repos/jfmurciego/DiputadodeDistrito/releases/assets/<id> -H "Accept: appl
 python herramientas/generar_contratos_infoelectoral_2026.py generar --zip zip/02202611_MESA.zip --source-url <URL del paso 1>
 ```
 Sale `52 contratos válidos…` (totales y CERA cuadran con el lector de la 03) o para: código 5 = formato (paso F), 1 = totales o URL. Con `--escribir` añade los 52 bloques a `configuracion/contratos_infoelectoral.yaml` (sube a 1.3.0 y copia en `legacy/`). Se abre PR normal (sin `no-automerge`; CI verde en la PR y en `main`).
+En la **misma PR**, después de `--escribir`: `python herramientas/vigente_congreso_2026.py --escribir` (quita las 52 marcas `datos_oficiales: PENDIENTES` del registro; con marca y contrato a la vez la CI falla, T-594). Toda la secuencia está ensayada en CI con un ZIP sintético de 52 provincias: `tests/test_ensayo_carga_resultados_2026.py`.
 
 ## C. Siglas (implementador)
 `python herramientas/generar_contratos_infoelectoral_2026.py siglas --zip zip/02202611_MESA.zip --source-url <URL>`
