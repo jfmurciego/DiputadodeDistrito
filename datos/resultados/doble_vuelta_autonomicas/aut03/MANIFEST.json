@@ -5,36 +5,46 @@
    "aproximado_en_distrito": true,
    "campos_sin_dato_a_cero": {},
    "cera": {
-    "aceptado": false,
+    "aceptado": true,
     "condiciones": {
      "exclusion_documentada": false,
-     "hasta_2_por_ciento": false,
+     "hasta_2_por_ciento": true,
      "no_negativo": false,
      "participacion_menor_que_mesas": false
     },
+    "excepcion": {
+     "condiciones": [
+      "exclusion_documentada",
+      "no_negativo",
+      "participacion_menor_que_mesas"
+     ],
+     "condiciones_exceptuadas_usadas": [
+      "exclusion_documentada",
+      "no_negativo",
+      "participacion_menor_que_mesas"
+     ],
+     "referencia": "decisión del propietario 05-12, aceptar Asturias sin la evidencia del CERA (docs/registro/2026-12-05_coordinador-estado-lecciones.md, PR #1349)"
+    },
     "origen": "oficial",
-    "sobre_total_oficial": null,
+    "sobre_total_oficial": 0.013335,
     "votos": 7034
    },
    "cera_excluido": [],
-   "defecto_frente_total": null,
+   "defecto_frente_total": 0.0,
    "fuera_de_distritos": {
     "cera": 7034,
     "sin_desglosar": 0
    },
-   "motivo": "sin total oficial independiente con fuente y sha256 verificables: D-17 no se puede medir; CERA no aceptado por D-274, falla: no_negativo, hasta_2_por_ciento, participacion_menor_que_mesas, exclusion_documentada",
    "nivel": "municipio",
    "no_geolocalizado_frente_fuente": 0.0,
-   "ok": false,
+   "ok": true,
    "perdida_frente_fuente": 0.0,
    "perdidos_por_causa": {},
-   "total_oficial": null,
+   "total_oficial": 527500,
    "votos_perdidos": 0
   }
  },
  "huecos": [],
- "no_cuadran": [
-  "202305"
- ],
+ "no_cuadran": [],
  "schema": "ddd.reagregacion-autonomicas/1.0"
 }
