@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.909
+Versión: 1.0.910
 Fecha: 2026-12-05
-Alcance: T-704B — P26 de P20 corre dentro de la imagen de producción y falla cerrada si el entorno no coincide
+Alcance: Coordinador — Estado: tema 1 en verde con T-733
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-04_t704b-p26-imagen.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ddc20778e0e2dc7b30992e35b6ecca32883d9518
+Cambios/motivo: entrada docs/registro/2026-12-05_coordinador-estado-tema1.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2068a2823b09a8979d64126802f73277c6858bba
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ddc20778e0e2dc7b30992e35b6ecca32883d9518
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.910 · [2026-12-05 — Coordinador — Estado: tema 1 en verde con T-733](registro/2026-12-05_coordinador-estado-tema1.md)
 - 1.0.909 · [2026-12-04 — T-704B — P26 de P20 corre dentro de la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-04_t704b-p26-imagen.md)
 - 1.0.908 · [2026-12-02 — T-598b — P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica](registro/2026-12-02_t598b-r2-identidad.md)
 - 1.0.907 · [2026-12-03 — T-686 — La puerta de generación de P20 compara la fuente con el paquete del run, no el catálogo consigo mismo](registro/2026-12-03_t686-puerta-p20-paquete.md)
