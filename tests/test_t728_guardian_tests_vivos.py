@@ -40,7 +40,7 @@ CONTEOS_ESTRUCTURALES = {52: "provincias", 19: "comunidades y ciudades autónoma
                          49: "provincias de la regla de 350 (D-76)"}
 MIN_CONTEO = 10  # por debajo, un len(...) == N es el tamaño de una muestra sintética, no una cifra de cierre
 PENDIENTES = TESTS / "foto_vivo_pendientes.json"  # casos preexistentes no triviales (T-728); solo puede bajar
-MAXIMO_PENDIENTES = 93  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
+MAXIMO_PENDIENTES = 81  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
 TAREA = r"^T-\d+(-[a-z]+)?$"
 
 

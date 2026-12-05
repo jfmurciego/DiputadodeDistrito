@@ -35,6 +35,7 @@ def inputs(cpro):
 
 
 class CongressPilotAdapterTests(unittest.TestCase):
+    # foto: 2026-12-05 evidencia N08 inmutable (docs/ESTUDIOS, sha256 de su ficha), no cambia con un cierre
     def test_recovered_original_artifact_matches_candidate_bytes_and_receipt_hashes(self):
         archive = EVIDENCE / "LEON/leon-original-artifact.zip"
         candidate = EVIDENCE / "LEON/leon-original.json"
@@ -73,6 +74,7 @@ class CongressPilotAdapterTests(unittest.TestCase):
         self.assertIs(result["candidate"]["generation_authorized"], False)
         self.assertEqual(result["candidate"]["product_certification"], "NOT_PERFORMED")
 
+    # foto: 2026-12-05 evidencia N08 inmutable (docs/ESTUDIOS, sha256 de su ficha), no cambia con un cierre
     def test_caceres_reuses_generic_province_and_existing_witness(self):
         unit, contract, bound = inputs("10")
         candidate = json.loads((EVIDENCE / "CACERES/caceres-3-analitico.json").read_text(encoding="utf-8"))
