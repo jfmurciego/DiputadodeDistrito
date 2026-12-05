@@ -2659,6 +2659,13 @@
    "secciones": 723,
    "sha256_csv": "f6a3f38a88477037acdf8c6b093be6c909acec9567d336c057863908952033a8",
    "territorio": "nac35"
+  },
+  "aut03/47528751282": {
+   "run_id": "47528751282",
+   "ruta": "datos/composicion/runs/aut03_47528751282.csv",
+   "secciones": 832,
+   "sha256_csv": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
+   "territorio": "aut03"
   }
  }
 }

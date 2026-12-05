@@ -119,6 +119,7 @@ class F10PreparacionAisladaTests(unittest.TestCase):
         for key, level in producer['permissions'].items():
             self.assertEqual(level, self.workflow['permissions'][key])
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); 14 recibos históricos
     def test_fourteen_historical_receipts_remain_and_extremadura_f10_is_unpromoted(self):
         prior = ROOT / 'docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json'
         rows = json.loads(prior.read_text())['rows']

@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.927
+Versión: 1.0.937
 Fecha: 2026-12-05
-Alcance: Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura
+Alcance: T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:42a4aed3e0aa67805c5749af6ea1122798136a5e
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t548b-aserciones-texto.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4ddf7874f8fce310140a4f52c06c5474bed95e0b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,16 @@ Anterior: git:42a4aed3e0aa67805c5749af6ea1122798136a5e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.937 · [2026-12-05 — T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir](registro/2026-12-05_claude-d1-t548b-aserciones-texto.md)
+- 1.0.936 · [2026-12-05 — T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño](registro/2026-12-05_claude-d1-t546-retirados-arbol.md)
+- 1.0.935 · [2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo](registro/2026-12-05_claude-d1-guia-compat-modelo-autonomo.md)
+- 1.0.934 · [2026-12-05 — T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner](registro/2026-12-05_t738a-revertir-1344.md)
+- 1.0.933 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 3 (12 de 93)](registro/2026-12-05_claude-t730-lote3.md)
+- 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
+- 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
+- 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
+- 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
+- 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
 - 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
 - 1.0.926 · [2026-12-05 — T-599 — PR 1: ids `<t>_hAAAA_MM` y 260 filas del histórico en un fichero lateral del catálogo](registro/2026-12-05_claude-t599-pr1-ids-historico.md)
 - 1.0.925 · [2026-12-05 — Tarea A (tema 2) — Inventario de retirada de parches y retirada de la configuración muerta (P58, P59)](registro/2026-12-05_claude-retirar-parches-motor.md)

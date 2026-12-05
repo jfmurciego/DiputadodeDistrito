@@ -3,12 +3,14 @@
 """Filas del histórico por época en el catálogo de preparación (T-599 PR 1; diseño T-393 §3-§5, D-150/D-152).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Filas `<t>_hAAAA_MM` del catálogo de preparación, generadas de los contratos por elección
 FECHA: 2026-12-05
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+ANTERIOR: legacy/herramientas/catalogo_historico_epoca_v1.0.0_20261205.py
+CAMBIOS: 1.1.0 (decisión del Planificador, 05-12): `production_authorization` de cada fila = el `meta.production_authorization` del contrato vigente de su
+  provincia (el `contrato_base` del contrato por elección), nunca a mano ni según el estado: `territory_contract.py` exige que catálogo y contrato
+  coincidan. El permiso real de lanzar sigue siendo la ficha D-52, no este campo. 1.0.0: fichero nuevo.
 MOTIVO: D-150/D-152 (T-393): una fila por provincia y elección (52 × 5), derivada del contrato de su elección; nunca a mano.
 QUÉ HACE: lee `configuracion/historico_epoca/contrato_AAAA_MM.json` y escribe el fichero lateral
   `configuracion/catalogo_preparacion_historico.yaml` (mismo esquema que el catálogo vivo) con una fila `nacNN_hAAAA_MM` (clave de
@@ -52,6 +54,15 @@ def _nombres_maestro(root: Path) -> dict[str, str]:
     return out
 
 
+def _autorizacion(root: Path, p: dict, rel: str) -> str:
+    """`meta.production_authorization` del contrato vigente de la provincia (el contrato base que declara el contrato por elección)."""
+    ruta = root / str((p.get("contrato_base") or {}).get("ruta") or "")
+    if not ruta.is_file():
+        raise ValueError(f"{rel}: contrato base de {p['territorio']} inexistente: {ruta}")
+    meta = (yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("meta") or {}
+    return str(meta.get("production_authorization") or "NONE")
+
+
 def _generable(p: dict) -> bool:
     """LISTA y sin secciones con población sin geometría (D-126, D-153): lo único que `materializar` acepta."""
     return p.get("estado") == "LISTA" and not (p.get("poblacion") or {}).get("secciones_sin_seccionado")
@@ -92,7 +103,7 @@ def filas(root: Path = ROOT) -> list[dict]:
                     "electoral_source_prepared": False,
                     "electoral_product_available": False,
                     "territorial_certification": "NOT_CERTIFIED",
-                    "production_authorization": "AUTHORIZED" if ok else "NONE",
+                    "production_authorization": _autorizacion(root, p, rel),
                     "last_valid_checkpoint": None,
                     "historico_epoca": {"eleccion": eleccion, "contrato": rel, "contrato_sha256": sha,
                                         "estado": p["estado"], "K": p["K"]},
