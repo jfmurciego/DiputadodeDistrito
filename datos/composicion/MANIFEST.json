@@ -2666,6 +2666,13 @@
    "secciones": 832,
    "sha256_csv": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
    "territorio": "aut03"
+  },
+  "aut03/47542153579": {
+   "run_id": "47542153579",
+   "ruta": "datos/composicion/runs/aut03_47542153579.csv",
+   "secciones": 832,
+   "sha256_csv": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
+   "territorio": "aut03"
   }
  }
 }

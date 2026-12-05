@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-05T15:17:22Z",
+  "actualizado_en": "2026-12-05T17:21:47Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -10867,17 +10867,17 @@
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/audit.zip"
     },
     "interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip": {
-      "archivado_en": "2026-12-05T15:17:17Z",
-      "artefacto": "ddd-minimo-47528751282-M08-campaign-47528751282-1--01--aut03",
-      "artefacto_origen": "ddd-state-47528751282-M08-campaign-47528751282-1--01--aut03",
-      "artifact_id": 1007936604428119,
+      "archivado_en": "2026-12-05T17:21:43Z",
+      "artefacto": "ddd-minimo-47542153579-M08-campaign-47542153579-1--01--aut03",
+      "artefacto_origen": "ddd-state-47542153579-M08-campaign-47542153579-1--01--aut03",
+      "artifact_id": 2667333645137448,
       "caducidad_original": null,
-      "incluye_m06_run": "47528751282",
-      "run_id": "47528751282",
-      "sha256": "eec9ab45ec879183f47753c30f72fbb10dc195cf789dd8b8ecf7678d0a9e7788",
-      "sha256_estado_original": "ce5f79079e9e597d7bac49038c8d0a4222115f9f19f196a421675765945cfc7e",
-      "tamano_bytes": 1196959,
-      "tamano_estado_original": 86855526,
+      "incluye_m06_run": "47542153579",
+      "run_id": "47542153579",
+      "sha256": "6fba564ea612edca92ea33f6d566078b1178dbd8ae431203dde6be89ea2f7632",
+      "sha256_estado_original": "0e4aef2e8d93fab3fb28f2387069d529b66a49856d8c3604861718d5c8698d75",
+      "tamano_bytes": 1196964,
+      "tamano_estado_original": 86855503,
       "territorio": "aut03",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip"
     },
