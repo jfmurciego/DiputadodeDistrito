@@ -20,6 +20,7 @@ class FakeResponse:
     def __exit__(self,*args): return False
 
 class GaliciaElectoralVigente(unittest.TestCase):
+    # foto: 2026-12-05 «2025» es la edición del proyecto (clave), no un cierre; el resto son invariantes de la declaración
     def test_galicia_2025_resolves_2024_without_user_year(self):
         row=resolve("Galicia",root_dir=ROOT)
         self.assertEqual(row["territory_id"],"aut12")
