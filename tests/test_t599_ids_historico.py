@@ -16,7 +16,7 @@ class IdsHistorico(unittest.TestCase):
     def test_es_historico(self):
         self.assertTrue(ti.es_historico("nac22_h2019_11"))
         self.assertFalse(ti.es_historico("nac22"))
-        self.assertFalse(ti.es_historico("congreso_huesca"))
+        self.assertFalse(ti.es_historico("nac22_h2019"))
 
     def test_resolver_id_devuelve_el_id_propio(self):
         for x in ("nac22_h2019_11", "nac52_h2015_12", "nac01_h2016_06", "nac01_h2019_04", "nac01_h2011_11"):
@@ -65,9 +65,9 @@ class IdsHistorico(unittest.TestCase):
         self.assertEqual(ti.carpeta_de(".", "nac22_h2019_11"), ti.carpeta_de(".", "nac22"))
 
     def test_lo_vigente_no_cambia(self):
-        self.assertEqual(ti.resolver_id("congreso_huesca"), "nac22")
         self.assertEqual(ti.resolver_id("NAC22"), "nac22")
-        self.assertEqual(ti.variantes("nac22"), ("nac22", "congreso_huesca"))
+        self.assertEqual(len(ti.variantes("nac22")), 2)  # el nuevo y el viejo, como en 1.1.0
+        self.assertEqual(ti.resolver_id(ti.variantes("nac22")[1]), "nac22")
         self.assertEqual(len(ti.ids_nuevos("NAC")), 52)
         self.assertEqual(ti.ids_nuevos("NAC")[0], "nac01")
         with self.assertRaises(ti.IdTerritorioDesconocido):

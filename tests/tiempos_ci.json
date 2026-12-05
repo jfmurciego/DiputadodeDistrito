@@ -512,6 +512,8 @@
   "test_t598a_sin_artefactos_r2": 6.3,
   "test_t598b_ensayo_campana": 25.0,
   "test_t598b_producto_r2": 55.0,
+  "test_t599_catalogo_historico": 6,
+  "test_t599_ids_historico": 1,
   "test_t600_paquete_fuentes_otra_referencia": 27.7,
   "test_t608_scripts_por_ruta_sin_pythonpath": 0.9,
   "test_t609_p80_referencia": 0.1,

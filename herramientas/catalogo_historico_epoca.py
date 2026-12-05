@@ -10,11 +10,13 @@ ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-150/D-152 (T-393): una fila por provincia y elección (52 × 5), derivada del contrato de su elección; nunca a mano.
-QUÉ HACE: lee `configuracion/historico_epoca/contrato_AAAA_MM.json` y escribe en `configuracion/catalogo_preparacion.yaml` una
-  fila `nacNN_hAAAA_MM` (clave de edición `AAAA-MM`) por provincia y elección. Solo es `territory_declared: true` (y
+QUÉ HACE: lee `configuracion/historico_epoca/contrato_AAAA_MM.json` y escribe el fichero lateral
+  `configuracion/catalogo_preparacion_historico.yaml` (mismo esquema que el catálogo vivo) con una fila `nacNN_hAAAA_MM` (clave de
+  edición `AAAA-MM`) por provincia y elección. Va aparte del catálogo vivo (desvío de T-393 §3, medido: con las filas dentro fallaron
+  11 tests de 8 consumidores que asumen su universo de 120 filas); `catalogo_preparacion.lookup/resolve/validate` lo leen para ids `_h`. Solo es `territory_declared: true` (y
   `READY_INITIAL`) la provincia con `estado == LISTA` y sin `secciones_sin_seccionado`; el resto, `false` y `PENDING_INCORPORATION`.
   Producto, fuentes y evidencias nacen a `false`: los pone a `true` quien las produce (P10, P20, P30), nunca esta herramienta.
-  Idempotente: sustituye todas las filas `_h` y deja las demás intactas (texto, no reserializa el catálogo).
+  Idempotente: el fichero lateral es íntegramente generado.
 USO: python herramientas/catalogo_historico_epoca.py generar|comprobar [--root .]
 SALIDA: `comprobar` devuelve 1 si el catálogo no coincide con los contratos.
 """
@@ -30,12 +32,11 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOGO = "configuracion/catalogo_preparacion.yaml"
+CATALOGO = "configuracion/catalogo_preparacion_historico.yaml"
+CABECERA = "schema: ddd-preparation-catalog/1.1\ndefault_edition: '2025'\nterritories:\n"
 MAESTRO = "configuracion/catalogo_territorios_espana_2025.yaml"
 DIR_CONTRATOS = "configuracion/historico_epoca"
 RE_CONTRATO = re.compile(r"^contrato_(\d{4})_(\d{2})\.json$")
-RE_FILA_H = re.compile(r"^nac\d\d_h\d{4}_\d{2}$")
-INICIO = "- territory_id: "
 
 
 def _sha256(p: Path) -> str:
@@ -106,46 +107,29 @@ def _bloque(fila: dict) -> str:
     return txt if txt.endswith("\n") else txt + "\n"
 
 
-def _partir(texto: str) -> tuple[str, list[str]]:
-    """(cabecera, bloques) de un catálogo: cada bloque empieza en `- territory_id: ` a columna 0."""
-    i = texto.find("\n" + INICIO)
-    if i < 0:
-        raise ValueError("catálogo sin filas")
-    cab, resto = texto[: i + 1], texto[i + 1:]
-    partes = resto.split("\n" + INICIO)
-    bloques = [partes[0] + "\n"] + [INICIO + b + "\n" for b in partes[1:]]
-    return cab, [b if b.endswith("\n") else b + "\n" for b in bloques]
-
-
-def _id_de(bloque: str) -> str:
-    return bloque.split("\n", 1)[0][len(INICIO):].strip()
-
-
-def render(texto_catalogo: str, root: Path = ROOT) -> str:
-    """El catálogo con las filas `_h` sustituidas por las derivadas de los contratos (al final, tras las demás)."""
-    cab, bloques = _partir(texto_catalogo)
-    resto = [b for b in bloques if not RE_FILA_H.match(_id_de(b))]
-    nuevas = [_bloque(f) for f in filas(root)]
-    sal = cab + "".join(resto) + "".join(nuevas)
-    return sal if sal.endswith("\n") else sal + "\n"
+def render(root: Path = ROOT) -> str:
+    """El fichero lateral completo, derivado de los contratos de `root`."""
+    return CABECERA + "".join(_bloque(f) for f in filas(root))
 
 
 def generar(root: Path = ROOT) -> bool:
     ruta = root / CATALOGO
-    antes = ruta.read_text(encoding="utf-8")
-    despues = render(antes, root)
+    antes = ruta.read_text(encoding="utf-8") if ruta.is_file() else ""
+    despues = render(root)
     if despues != antes:
         ruta.write_text(despues, encoding="utf-8")
     return despues != antes
 
 
 def comprobar(root: Path = ROOT) -> list[str]:
-    """Diferencias entre las filas del catálogo y las que salen de los contratos (vacío = coinciden)."""
+    """Diferencias entre el fichero lateral y las filas que salen de los contratos (vacío = coinciden)."""
     ruta = root / CATALOGO
+    if not ruta.is_file():
+        return ["falta el fichero lateral del histórico"]
     antes = ruta.read_text(encoding="utf-8")
-    if render(antes, root) == antes:
+    if render(root) == antes:
         return []
-    actuales = {r["territory_id"]: r for r in (yaml.safe_load(antes).get("territories") or []) if RE_FILA_H.match(str(r.get("territory_id")))}
+    actuales = {r["territory_id"]: r for r in (yaml.safe_load(antes).get("territories") or [])}
     esperadas = {f["territory_id"]: f for f in filas(root)}
     errs = [f"falta {t}" for t in esperadas if t not in actuales] + [f"sobra {t}" for t in actuales if t not in esperadas]
     errs += [f"difiere {t}" for t in esperadas if t in actuales and actuales[t] != esperadas[t]]

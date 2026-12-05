@@ -58,7 +58,7 @@ class Base(unittest.TestCase):
         self.root = Path(self._t.name)
         (self.root / "configuracion/historico_epoca").mkdir(parents=True)
         (self.root / ch.MAESTRO).write_text(MAESTRO, encoding="utf-8")
-        (self.root / ch.CATALOGO).write_text(BASE, encoding="utf-8")
+        (self.root / cp.CATALOG).write_text(BASE, encoding="utf-8")
         self.contrato = {"eleccion": "2019-11", "provincias": {
             "01": _prov("01", "nac01", "LISTA", 4),
             "02": _prov("02", "nac02", "BLOQUEADA_RELLENO", 4),
@@ -117,23 +117,24 @@ class Filas(Base):
 
 
 class Generacion(Base):
-    def test_generar_es_idempotente_y_respeta_lo_vigente(self):
+    def test_generar_es_idempotente_y_no_toca_el_catalogo_vivo(self):
         self.assertTrue(ch.generar(self.root))
-        texto = (self.root / ch.CATALOGO).read_text(encoding="utf-8")
-        self.assertTrue(texto.startswith(BASE))
+        self.assertEqual((self.root / cp.CATALOG).read_text(encoding="utf-8"), BASE)  # el catálogo vivo queda como estaba
+        lateral = (self.root / ch.CATALOGO).read_text(encoding="utf-8")
         self.assertFalse(ch.generar(self.root))
-        self.assertEqual((self.root / ch.CATALOGO).read_text(encoding="utf-8"), texto)
-        ids = [r["territory_id"] for r in yaml.safe_load(texto)["territories"]]
-        self.assertEqual(ids, ["nac01", "nac01_h2019_11", "nac02_h2019_11", "nac03_h2019_11"])
+        self.assertEqual((self.root / ch.CATALOGO).read_text(encoding="utf-8"), lateral)
+        ids = [r["territory_id"] for r in yaml.safe_load(lateral)["territories"]]
+        self.assertEqual(ids, ["nac01_h2019_11", "nac02_h2019_11", "nac03_h2019_11"])
 
-    def test_comprobar_detecta_contrato_alterado(self):
+    def test_comprobar_detecta_contrato_alterado_o_fichero_ausente(self):
+        self.assertEqual(ch.comprobar(self.root), ["falta el fichero lateral del histórico"])
         ch.generar(self.root)
         self.assertEqual(ch.comprobar(self.root), [])
         self.contrato["provincias"]["01"]["K"] = 5
         self._escribir_contrato()
         self.assertTrue(ch.comprobar(self.root))
 
-    def test_regenerar_sustituye_las_filas_h_sin_duplicar(self):
+    def test_regenerar_refleja_el_cambio_de_estado_sin_duplicar(self):
         ch.generar(self.root)
         self.contrato["provincias"]["02"]["estado"] = "LISTA"
         self._escribir_contrato()
@@ -149,10 +150,10 @@ class Validacion(Base):
         ch.generar(self.root)
 
     def _validar(self):
-        return cp.validate_repository(Path(ch.CATALOGO), self.root)
+        return cp.validate_repository(cp.CATALOG, self.root)
 
     def _editar(self, fn):
-        ruta = self.root / ch.CATALOGO
+        ruta = self.root / ch.CATALOGO  # el fichero lateral
         d = yaml.safe_load(ruta.read_text(encoding="utf-8"))
         fn(next(r for r in d["territories"] if r["territory_id"] == "nac01_h2019_11"))
         ruta.write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding="utf-8")
@@ -218,11 +219,11 @@ class ArbolReal(unittest.TestCase):
             with self.subTest(modo=modo), self.assertRaises(SystemExit):
                 cp.resolve(modo, "nac22_h2019_11", "2019-11", ROOT / cp.CATALOG)
 
-    def test_las_filas_del_historico_no_llevan_edicion_vigente(self):
+    def test_el_catalogo_vivo_no_tiene_filas_del_historico(self):
         import re
-        for f in cp.rows_for("preparation", ROOT / cp.CATALOG):
-            if re.search(r"_h\d{4}_\d{2}$", f["territory_id"]):
-                self.assertEqual(f["edition"], f["territory_id"][-7:].replace("_", "-"))
+        ids = [r["territory_id"] for r in yaml.safe_load((ROOT / cp.CATALOG).read_text(encoding="utf-8"))["territories"]]
+        self.assertEqual([i for i in ids if re.search(r"_h\d{4}_\d{2}$", i)], [])
+        self.assertEqual([r["territory_id"] for r in cp.rows_for("preparation", ROOT / cp.CATALOG) if "_h2" in r["territory_id"]], [])
 
 
 if __name__ == "__main__":

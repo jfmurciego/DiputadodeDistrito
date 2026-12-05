@@ -27,6 +27,7 @@ except ModuleNotFoundError:  # ejecución directa como script
     from catalogo_territorios import normalize_territory_input
 
 CATALOG=Path("configuracion/catalogo_preparacion.yaml")
+CATALOG_HISTORICO=Path("configuracion/catalogo_preparacion_historico.yaml")  # T-599: filas `nacNN_hAAAA_MM`, generadas; fuera del universo del catálogo vivo
 MASTER=Path("configuracion/catalogo_territorios_espana_2025.yaml")
 REQUIRED=(
  "territory_declared","preparation_status","contract_path","territorial_source_declaration",
@@ -96,8 +97,19 @@ def _errores_historico(root:Path,tid:str,edition:str,hist:dict,base_tid:str)->li
         if prov.get("estado")!=hist.get("estado"): errs.append(f"{tid}/{edition}: estado del catálogo ≠ estado del contrato")
     return errs
 
+def _lateral(path:Path)->Path|None:
+    """Fichero lateral del histórico que acompaña al catálogo vivo (solo si `path` es el catálogo vivo y existe)."""
+    p=path.with_name(CATALOG_HISTORICO.name)
+    return p if path.name==CATALOG.name and p.is_file() else None
+
+def _filas(path:Path,historico:bool)->list[dict]:
+    rows=list(load_catalog(path)["territories"])
+    lat=_lateral(path) if historico else None
+    return rows+(load_catalog(lat)["territories"] if lat else [])
+
 def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
-    root=root_dir.resolve(); data=load_catalog(path if path.is_absolute() else root/path)
+    root=root_dir.resolve(); path_abs=path if path.is_absolute() else root/path; data=load_catalog(path_abs)
+    data={**data,"territories":_filas(path_abs,True)}  # catálogo vivo + fichero lateral del histórico (T-599)
     master=_yaml(root/MASTER)
     errors=[]
     master_rows={}
@@ -409,10 +421,9 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
     if errors: raise ValueError("\n".join(errors))
     return []
 
-def rows_for(mode:str,path:Path=CATALOG)->list[dict]:
-    data=load_catalog(path)
+def rows_for(mode:str,path:Path=CATALOG,historico:bool=False)->list[dict]:
     out=[]
-    for row in data["territories"]:
+    for row in _filas(path,historico):
         for edition,state in (row.get("editions") or {}).items():
             if not state.get("territory_declared"): continue
             if mode=="preparation":
@@ -441,14 +452,14 @@ def rows_for(mode:str,path:Path=CATALOG)->list[dict]:
 
 def resolve(mode:str,territory:str,edition:str,path:Path=CATALOG)->dict:
     territory=normalize_territory_input(territory)
-    matches=[r for r in rows_for(mode,path) if r["edition"]==str(edition) and territory.strip() in {r["name"],r["territory_id"]}]
+    matches=[r for r in rows_for(mode,path,es_historico(territory.strip())) if r["edition"]==str(edition) and territory.strip() in {r["name"],r["territory_id"]}]
     if len(matches)!=1: raise SystemExit(f"No existe opción {mode} única para territorio={territory!r}, edición={edition!r}")
     return matches[0]
 
 def lookup(territory:str,edition:str,path:Path=CATALOG)->dict:
     territory=normalize_territory_input(territory)
     matches=[]
-    for row in load_catalog(path)["territories"]:
+    for row in _filas(path,es_historico(territory.strip())):
         if territory.strip()!=row["name"] and not _mismo(territory.strip(),row["territory_id"]): continue
         state=(row.get("editions") or {}).get(str(edition))
         if state is not None:
