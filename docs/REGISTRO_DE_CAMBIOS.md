@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.912
+Versión: 1.0.913
 Fecha: 2026-12-05
-Alcance: T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19
+Alcance: Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_t735-rutas-robot-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d445787ca3555d939cef26686d441315b2959451
+Cambios/motivo: entrada docs/registro/2026-12-05_operador-ficha-renovacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8a8be9caba7b92e0421c019e4d26cbe3f429eb91
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d445787ca3555d939cef26686d441315b2959451
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.913 · [2026-12-05 — Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)](registro/2026-12-05_operador-ficha-renovacion.md)
 - 1.0.912 · [2026-12-05 — T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19](registro/2026-12-05_t735-rutas-robot-aut.md)
 - 1.0.911 · [2026-12-05 — Coordinador — Traspaso por relevo de contexto](registro/2026-12-05_coordinador-traspaso.md)
 - 1.0.910 · [2026-12-05 — Coordinador — Estado: tema 1 en verde con T-733](registro/2026-12-05_coordinador-estado-tema1.md)
