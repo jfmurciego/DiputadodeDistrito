@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # FICHERO: herramientas/p80_en_imagen.sh
-# VERSIÓN: 1.0.0
-# ANTERIOR: ninguna (fichero nuevo, T-697)
+# VERSIÓN: 1.1.0
+# CAMBIOS 1.1.0: T-704B: lo usa también P26 de P20 (competición y verificación). `DDD_ETAPA` (P80 por defecto; P26) da el nombre del contenedor
+#   (`ddd-p80`, `ddd-p26`) y el prefijo de los códigos de fallo. Sin DDD_ETAPA, igual que la 1.0.0.
+# ANTERIOR: legacy/herramientas/p80_en_imagen_v1.0.0_20261204.sh
 # FECHA: 2026-12-03
 # ESTADO: candidato
 # QUÉ HACE: P80 ejecuta el motor DENTRO de la imagen ddd-production:${GITHUB_SHA}, la misma que construye P20 (D-284). Un contenedor por job
@@ -11,9 +13,10 @@
 #   ejecutar CMD...   ejecuta CMD en el contenedor con el usuario del runner; ejecutar-root CMD... lo hace como root (solo pip). Reenvía las variables de la lista, solo las definidas.
 #   parar             devuelve la propiedad de lo escrito y borra el contenedor.
 set -euo pipefail
-NOMBRE=ddd-p80
+ETAPA="${DDD_ETAPA:-P80}"
+NOMBRE="ddd-${ETAPA,,}"
 IMAGEN="ddd-production:${GITHUB_SHA:?falta GITHUB_SHA}"
-REENVIAR=(PYTHONHASHSEED T TERRITORIOS FUNCION CADENAS VERSIONES GITHUB_SHA DDD_IMAGEN
+REENVIAR=(DDD_ETAPA PYTHONHASHSEED T TERRITORIOS FUNCION CADENAS VERSIONES GITHUB_SHA DDD_IMAGEN
           AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_DEFAULT_REGION R2_ACCOUNT_ID R2_BUCKET)
 export DDD_IMAGEN="$IMAGEN"
 
@@ -26,14 +29,14 @@ case "${1:-}" in
     for f in Dockerfile requirements.lock; do
       dentro="$(docker run --rm --entrypoint sha256sum "$IMAGEN" "/app/$f" | cut -d' ' -f1)"
       fuera="$(sha256sum "$f" | cut -d' ' -f1)"
-      [[ -n "$dentro" && "$dentro" == "$fuera" ]] || { echo "::error::P80_IMAGEN_DISTINTA: $f de la imagen $IMAGEN (${dentro:-ilegible}) no es el del árbol (${fuera})"; exit 4; }
+      [[ -n "$dentro" && "$dentro" == "$fuera" ]] || { echo "::error::${ETAPA}_IMAGEN_DISTINTA: $f de la imagen $IMAGEN (${dentro:-ilegible}) no es el del árbol (${fuera})"; exit 4; }
     done
     # aws (CLI v2 del runner, con su propio intérprete) solo lee/baja el paquete de R2; no interviene en el cálculo.
     aws_dir="$(dirname "$(readlink -f "$(command -v aws)")")"
     docker run -d --name "$NOMBRE" -v "$PWD:/app" -w /app -v "$aws_dir:$aws_dir:ro" -v "$(command -v aws):/usr/local/bin/aws:ro" \
       --entrypoint sleep "$IMAGEN" infinity >/dev/null
     docker exec "${E[@]}" "$NOMBRE" python herramientas/entorno_imagen.py comprobar
-    docker exec "$NOMBRE" aws --version >/dev/null || { echo "::error::P80_AWS_EN_IMAGEN: el CLI aws del runner no corre dentro de la imagen"; exit 4; }
+    docker exec "$NOMBRE" aws --version >/dev/null || { echo "::error::${ETAPA}_AWS_EN_IMAGEN: el CLI aws del runner no corre dentro de la imagen"; exit 4; }
     ;;
   ejecutar)
     # Como el usuario del runner: lo que se escribe en /app (bateria/…) queda legible y modificable por los pasos del runner.
