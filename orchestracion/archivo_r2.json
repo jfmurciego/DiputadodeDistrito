@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-05T14:31:46Z",
+  "actualizado_en": "2026-12-05T15:17:22Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -10866,31 +10866,18 @@
       "territorio": "aut03",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/audit.zip"
     },
-    "interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:19:04Z",
-      "artefacto": "ddd-minimo-43739230787-M06",
-      "artefacto_origen": "ddd-state-43739230787-M06",
-      "artifact_id": 14171734347,
-      "caducidad_original": "2026-11-29T17:31:26Z",
-      "run_id": "43739230787",
-      "sha256": "d5cea6e9dc632b90d21a3c155644ca3de42eb7b2f41c35ebc4fe4851bf2aa1d5",
-      "sha256_estado_original": "1a5fd752ca464d76acd85da83cc1a8dd8d17cfed6247d5f0d469cfa52105202c",
-      "tamano_bytes": 653214,
-      "tamano_estado_original": 85988246,
-      "territorio": "aut03",
-      "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m06.zip"
-    },
     "interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip": {
-      "archivado_en": "2026-11-23T16:19:41Z",
-      "artefacto": "ddd-minimo-43742340201-M08",
-      "artefacto_origen": "ddd-state-43742340201-M08",
-      "artifact_id": 14172911937,
-      "caducidad_original": "2026-11-29T17:47:19Z",
-      "run_id": "43742340201",
-      "sha256": "7674bf8a6f3b72c83a80fc1af2434070f4c7092aad3659494e711b5ca25a8ff2",
-      "sha256_estado_original": "6f04c7c445daf6f31229b5e16fa5288f7f7000344742e493b157e6b9c23a6ac6",
-      "tamano_bytes": 1203958,
-      "tamano_estado_original": 87790606,
+      "archivado_en": "2026-12-05T15:17:17Z",
+      "artefacto": "ddd-minimo-47528751282-M08-campaign-47528751282-1--01--aut03",
+      "artefacto_origen": "ddd-state-47528751282-M08-campaign-47528751282-1--01--aut03",
+      "artifact_id": 1007936604428119,
+      "caducidad_original": null,
+      "incluye_m06_run": "47528751282",
+      "run_id": "47528751282",
+      "sha256": "eec9ab45ec879183f47753c30f72fbb10dc195cf789dd8b8ecf7678d0a9e7788",
+      "sha256_estado_original": "ce5f79079e9e597d7bac49038c8d0a4222115f9f19f196a421675765945cfc7e",
+      "tamano_bytes": 1196959,
+      "tamano_estado_original": 86855526,
       "territorio": "aut03",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip"
     },
