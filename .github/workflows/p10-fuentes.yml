@@ -1682,8 +1682,8 @@ jobs:
         run: |
           set -euo pipefail
           d="$RUNNER_TEMP/snapshot"
-          curl --fail --silent --show-error --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            --output "$d/descargas.zip" "https://api.github.com/repos/hmeleiro/eleccionesdb-etl/actions/artifacts/${ARTEFACTO_ID}/zip"
+          # T-721: toda descarga de artefactos por el envoltorio único (cuota reintentada); sin respaldo de R2: el artefacto es de otro repositorio.
+          python3 -m herramientas.descargar_artefacto --repo hmeleiro/eleccionesdb-etl --zip-id "$ARTEFACTO_ID" --out "$d/descargas.zip" --sin-respaldo
           python3 -m zipfile -e "$d/descargas.zip" "$d/descargas"
           sqlite_zip="$(find "$d/descargas" -type f -name 'eleccionesdb_sqlite.zip' | sed -n 1p)"
           test -n "$sqlite_zip" || { echo "::error::SNAPSHOT_EXPORT_SIN_SQLITE: el artefacto no trae eleccionesdb_sqlite.zip"; exit 1; }
