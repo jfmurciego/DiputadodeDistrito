@@ -45,6 +45,8 @@ class ReferenciasPorNombre(unittest.TestCase):
                 self.assertIn(r, existentes, f"{f.name} nombra un flujo inexistente: {r!r}")
         esperadas = sorted([
             ("p40-publicacion.yml", NOMBRE_05),
+            ("p40-publicacion.yml", NOMBRE_05),  # T-554: `if` de la puerta `confirmar` (solo el botón de P40, no la 00)
+            ("p40-publicacion.yml", NOMBRE_05),  # T-554: `if` de `preparar` (exige la puerta cuando el botón no simula)
             ("p90-automatico.yml", "P00 Campaña"),  # forense, D-61/D-78 (T-366)
         ])
         self.assertEqual(sorted(encontradas), esperadas, "referencia por nombre nueva o perdida: revisa y actualiza la lista")
