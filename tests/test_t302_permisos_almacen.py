@@ -18,7 +18,7 @@ class PermisosP80(unittest.TestCase):
     def test_ningun_job_escribe_y_no_esta_el_archivado_del_almacen(self):
         wf = yaml.safe_load(WF.read_text(encoding="utf-8"))
         self.assertEqual({"contents": "read"}, wf["permissions"])
-        self.assertEqual(set(wf["jobs"]), {"bateria", "plan", "competicion", "aceptacion", "linea_base"})  # T-697: + linea_base
+        self.assertEqual(set(wf["jobs"]), {"bateria", "plan", "competicion", "aceptacion", "linea_base", "comparar_p30"})  # T-697: + linea_base; T-748: + comparar_p30
         for nombre, job in wf["jobs"].items():
             self.assertNotIn("write", (job.get("permissions") or {}).values(), nombre)
 
