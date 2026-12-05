@@ -13,6 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 ORCH=ROOT/".github/workflows/p00-cadena.yml"
 WF04=ROOT/".github/workflows/p30-resultados-electorales.yml"
 
+# foto: 2026-12-05 raíz sintética en tmp; el sha256 es el de un artefacto ficticio de la prueba
 def fixture(prepared: bool):
     td=tempfile.TemporaryDirectory(); root=Path(td.name)
     (root/"configuracion").mkdir(parents=True)

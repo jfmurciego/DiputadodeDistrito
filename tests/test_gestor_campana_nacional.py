@@ -1,10 +1,11 @@
-"""Regresiones del gestor nacional, versión 0.0.9, 2026-12-01.
+"""Regresiones del gestor nacional, versión 0.0.10, 2026-12-01.
 Cambio/motivo (0.0.9, T-591a-3c PR 2): se retiran las aserciones sobre la 00 llamada por el Gestor (campaign_instance),
   función retirada sin uso en 30 días (D-245 4, decisión 2); apply_explicit_territorial_source se queda.
 Alcance: planificación pura y cierre de acreditación; estado: candidato.
 Cambio/motivo (0.0.8, T-322): los casos de aut12 (ruta y linaje) usan la raíz congelada previa a r3 (tests/fixtures/previo_r3). Antes (0.0.7): el caso histórico de Extremadura (sin par electoral) se evalúa sobre la raíz congelada
 aee8215e; Extremadura ya tiene fuente electoral y par en main.
-Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.8_20261114.py.
+CAMBIOS 0.0.10 (T-730): marca «# foto» / copia congelada.
+Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.9_20261205.py.
 """
 import copy, json, os, re, shutil, subprocess, sys, tempfile, unittest
 import yaml
@@ -178,6 +179,7 @@ class NationalCampaignTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"Procedencia explícita incompleta"):
    apply_explicit_territorial_source({},campaign_instance="campaign-test",reuse_run_id="123")
 
+ # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); caso real de 14 territorios
  def test_2025_canonical_14_routes_rebuild_stale_lineage_without_reusing_obsolete_products(self):
   ROOT = frozen_root()  # caso real congelado en aee8215e
   from herramientas.catalogo_territorios import load_master
@@ -443,6 +445,7 @@ class NationalCampaignTests(unittest.TestCase):
   self.assertEqual(MODES,{"electoral","territorial_only"})
 
 
+ # foto: 2026-12-05 fixture sintético en tmp (generation_fixture); 64 es la longitud de un sha256
  def test_manifest_fixes_validated_generation_references_and_blocked_rows_do_not_launch(self):
   with tempfile.TemporaryDirectory() as td:
    m,_=generation_fixture(Path(td),mode="electoral",with_receipt=False)
