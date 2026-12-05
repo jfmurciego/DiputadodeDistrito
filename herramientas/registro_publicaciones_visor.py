@@ -5,7 +5,14 @@ Los artefactos de Actions sólo pueden actuar como fuente transitoria de una
 promoción. El registro definitivo acepta únicamente activos persistentes con
 ubicación inmutable e integridad SHA-256 verificable.
 
-VERSIÓN: 1.9.0 · FECHA: 2026-11-21 · ESTADO: candidato
+VERSIÓN: 1.10.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.10.0 (T-599 PR 3a, diseño T-395 §3): kinds propios `historico_m06` y `historico_m08` (mapas por época, D-125/D-154), dentro de
+  PRODUCT_KINDS y FUERA de CANONICAL_KINDS (aislamiento: un consumidor que no conoce el kind lo ignora y una publicación histórica no
+  sustituye a la vigente por tener `run_id` mayor). Rama propia de `_validate_entry` (sin `canonical`; `historico_id` válido y coherente con
+  provincia y fecha; `election_date` de ELECCIONES_HISTORICO; `datos_epoca.k_oficial` = distritos; semáforo verde o ámbar con aviso; PUERTA PASS
+  en el M08), `historico_par` (el par M06/M08 de cada provincia, elección y run; lo exige `validate_registry`) y `historico_vigente` (run mayor
+  dentro de su elección). `check_pairs` y `linaje_m06_m08` no cambian y no ven estos kinds. Sin entradas históricas, todo igual que 1.9.0.
+ANTERIOR (1.9.0): legacy/herramientas/registro_publicaciones_visor_v1.9.0_20261121.py
 CAMBIOS 1.9.0 (T-379 3c-ii): `parse_run_ids` admite también `<run>:<espacio de campaña>` (`campaign-<run>-<intento>--<hueco>--<t>`,
   del mismo run): en una campaña de P00 los territorios comparten run y P40 publica un par por territorio. Un run a secas, igual.
 ANTERIOR (1.8.1): legacy/herramientas/registro_publicaciones_visor_v1.8.1_20261121.py
@@ -73,7 +80,11 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 ALLOWED_SOURCES = {"release_asset", "repository_blob"}
 SCENARIO_KINDS = {"scenario_m06", "scenario_m08"}
 CANONICAL_KINDS = {"canonical_m06", "canonical_m08"}
-PRODUCT_KINDS = {"static"} | CANONICAL_KINDS | SCENARIO_KINDS
+HISTORICO_KINDS = {"historico_m06", "historico_m08"}  # T-599: mapas por época; nunca canónicos (T-395 D3)
+PRODUCT_KINDS = {"static"} | CANONICAL_KINDS | SCENARIO_KINDS | HISTORICO_KINDS
+# Fecha de cada elección histórica (BOE; el test las contrasta con el texto de configuracion/resultados_oficiales_congreso_AAAA_MM.json).
+ELECCIONES_HISTORICO = {"2011-11": "2011-11-20", "2015-12": "2015-12-20", "2016-06": "2016-06-26", "2019-04": "2019-04-28", "2019-11": "2019-11-10"}
+SEMAFOROS_HISTORICO = {"verde", "ambar"}  # D-154: las rojas no se publican
 PREFIJO_MAPA_350 = "congreso350_"
 from herramientas.eleccion_por_defecto import ELECCION_POR_DEFECTO  # noqa: E402,F401
 import sys as _sys_t220  # noqa: E402
@@ -145,6 +156,86 @@ def identity_key(entry: dict) -> tuple[str, str, str, str]:
     return territory, kind, identity, eleccion_de(entry)
 
 
+def _validate_historico(entry: dict) -> None:
+    """T-395 §3: una entrada `historico_m06`/`historico_m08` (mapa de una provincia con los datos de su época)."""
+    i = entry["id"]
+    if not entry.get("run_id"):
+        raise ValueError(f"{i}: ejecución obligatoria")
+    if entry.get("canonical") is not None:
+        raise ValueError(f"{i}: un producto histórico no puede llevar canonical (aislamiento del vigente)")
+    if not entry.get("label"):
+        raise ValueError(f"{i}: label obligatorio")
+    if entry.get("publication_status") != "PUBLICABLE":
+        raise ValueError(f"{i}: publication_status debe ser PUBLICABLE")
+    if entry.get("fuente") != "historico_epoca":
+        raise ValueError(f"{i}: fuente debe ser historico_epoca")
+    fecha = entry.get("election_date")
+    if fecha not in ELECCIONES_HISTORICO.values():
+        raise ValueError(f"{i}: election_date {fecha!r} no es de una elección histórica ({sorted(ELECCIONES_HISTORICO.values())})")
+    if not entry.get("election_id"):
+        raise ValueError(f"{i}: election_id obligatorio")
+    hid = str(entry.get("historico_id") or "")
+    try:
+        territorio_ids.resolver_id(hid)
+    except (territorio_ids.IdTerritorioDesconocido, territorio_ids.IdReservado):
+        raise ValueError(f"{i}: historico_id {hid!r} no existe en el contrato de su elección") from None
+    if territorio_ids.base_y_eleccion(hid) != (str(entry["territory_id"]), str(fecha)[:7]):
+        raise ValueError(f"{i}: historico_id {hid} no corresponde a territory_id {entry['territory_id']} y election_date {fecha}")
+    k = (entry.get("datos_epoca") or {}).get("k_oficial")
+    if k is None or k != entry.get("expected_districts"):
+        raise ValueError(f"{i}: datos_epoca.k_oficial ({k}) debe ser expected_districts ({entry.get('expected_districts')})")
+    if entry.get("semaforo") not in SEMAFOROS_HISTORICO:
+        raise ValueError(f"{i}: semaforo {entry.get('semaforo')!r} no publicable (solo verde o ambar, D-154)")
+    if entry["semaforo"] == "ambar" and not entry.get("aviso_epoca"):
+        raise ValueError(f"{i}: un mapa ambar exige aviso_epoca visible")
+    if entry["kind"] == "historico_m08":
+        if (entry.get("puerta") or {}).get("estado") != "PASS":
+            raise ValueError(f"{i}: la puerta del M08 histórico debe ser PASS")
+        if not SHA256_RE.fullmatch(str((entry.get("linaje") or {}).get("m06_sha256") or "")):
+            raise ValueError(f"{i}: linaje.m06_sha256 obligatorio en el M08 histórico")
+
+
+def historico_par(entries: list[dict]) -> list[str]:
+    """Errores del par histórico (T-395 §3): por (territorio, elección, run) debe haber M06 y M08 con el mismo `historico_id`, y el
+    M08 acredita el sha256 del M06 de su par. Lista vacía = todo en orden. No mira los kinds canónicos."""
+    grupos: dict[tuple, dict[str, dict]] = {}
+    for e in entries:
+        if e.get("kind") in HISTORICO_KINDS:
+            grupos.setdefault((str(e.get("territory_id")), eleccion_de(e), str(e.get("run_id"))), {})[e["kind"]] = e
+    errs = []
+    for (territorio, eleccion, run), par in sorted(grupos.items()):
+        m06, m08 = par.get("historico_m06"), par.get("historico_m08")
+        if m06 is None or m08 is None:
+            errs.append(f"{territorio}/{eleccion}/run {run}: falta el {'M06' if m06 is None else 'M08'} del par")
+        elif m06.get("historico_id") != m08.get("historico_id"):
+            errs.append(f"{territorio}/{eleccion}/run {run}: M06 y M08 de distinto historico_id")
+        elif (m08.get("linaje") or {}).get("m06_sha256") != m06.get("sha256"):
+            errs.append(f"{territorio}/{eleccion}/run {run}: el M08 no acredita el sha256 del M06 de su par")
+    return errs
+
+
+def _clave_run(entry: dict) -> tuple:
+    run = str(entry.get("run_id") or "")
+    m = re.match(r"\d+", run)
+    return (int(m.group()) if m else -1, run)
+
+
+def historico_vigente(registry: dict, eleccion: str, kind: str = "historico_m08") -> dict[str, dict]:
+    """Entrada vigente por provincia de una elección histórica (`AAAA-MM`): la de mayor `run_id`. Único punto de lectura (T-395 §11b)."""
+    if kind not in HISTORICO_KINDS:
+        raise ValueError(f"kind histórico desconocido: {kind}")
+    fecha = ELECCIONES_HISTORICO.get(eleccion)
+    if fecha is None:
+        raise ValueError(f"elección histórica desconocida: {eleccion!r}")
+    out: dict[str, dict] = {}
+    for e in registry.get("products", []):
+        if e.get("kind") == kind and eleccion_de(e) == fecha:
+            t = str(e["territory_id"])
+            if t not in out or _clave_run(e) > _clave_run(out[t]):
+                out[t] = e
+    return out
+
+
 def _validate_entry(entry: dict) -> None:
     required = (
         "id",
@@ -171,6 +262,8 @@ def _validate_entry(entry: dict) -> None:
     if kind == "ensemble":
         if not entry.get("ensemble_id"):
             raise ValueError(f"{entry['id']}: ensemble_id obligatorio")
+    elif kind in HISTORICO_KINDS:
+        _validate_historico(entry)
     elif kind in PRODUCT_KINDS:
         if not (entry.get("run_id") or entry.get("execution_id")):
             raise ValueError(f"{entry['id']}: ejecución obligatoria")
@@ -235,6 +328,9 @@ def validate_registry(registry: dict) -> None:
             raise ValueError(f"Activo inmutable duplicado en varias entradas: {location}")
         locations.add(location)
 
+    errores_par = historico_par(registry.get("products", []))
+    if errores_par:
+        raise ValueError("PAR_HISTORICO_INCOMPLETO: " + "; ".join(errores_par))
     canonical_marked: set[tuple[str, str, str]] = set()
     scenario_m06: set[tuple[str, str]] = set()
     for entry in registry.get("products", []):
