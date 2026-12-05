@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.113
-Fecha: 2026-12-03
+Versión: 1.0.114
+Fecha: 2026-12-05
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-277 a D-285 (cadena en campaña: T-689 a T-698; reglas de ensayo previo; noche del 02 al 03-12; tope de gasto; publicación de las 16; Python de producción); filas T-689 a T-701
-Anterior: git:2f1cad7cb2e0:docs/PLAN.md (v1.0.112)
+Cambios/motivo: D-286 (modelo de trabajo autónomo por semana: directrices del propietario, autorización semanal, fusión y relanzamiento sin consulta, excepción: criterios del motor)
+Anterior: git:3ff200cba:docs/PLAN.md (v1.0.113)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -424,6 +424,7 @@ Fase 4 — producto (en el privado):
 - D-283 (03-12, propietario, en el chat del Planificador: «sí, publica ya»; frase en el del Operador). Se publican nac08, las 15 de la noche y Ceuta y Melilla con su versión de motor. Con Deslinde 1.7.0 las 16 dan la misma huella (tablas de #1245, #1263 y #1264), así que no se regeneran.
 - D-284 (03-12, Planificador, por D-243 y T-685). Producción ejecuta el motor en la imagen ddd-production (Python 3.11.13); LINEA_BASE se mide con 3.11.13 y su test falla cerrado si el intérprete no coincide. P80 corre en el runner con 3.13.18 y verifica otro intérprete: T-697 (pendiente del propietario).
 - D-285 (03-12, Planificador, por D-268). Un peldaño de la escalera se prueba si el núcleo contiene unidades de su clase: ① si hay enclave bajo el suelo, ② si hay unidad indivisible sobre el techo. Si no las hay, el certificado lo anota como «no aplicable», con evidencia, y se pasa al siguiente. Que el núcleo sea local o global no decide nada.
+- D-286 (05-12, propietario, en el chat del Planificador: «Sí, la excepción es la que dices y adelante con el nuevo modelo»). Modelo de trabajo autónomo. (1) El propietario da directrices de arquitecto: el Planificador le presenta tres opciones por tema, él elige una y el Planificador le explica en dos líneas el camino; después se lleva hasta el final sin volver a preguntar. (2) Autorización semanal (ficha `docs/autorizaciones/2026-12-05_semana-autonoma.md`, activada con una sola frase en el chat del Operador, D-52): PR, fusión con CI en verde y revisión independiente, ejecuciones y reintentos tras arreglo, y publicación en el visor, sin frase por ejecución. (3) Si algo falla: arreglo, rollback por `git revert` si hace falta y reintento, sin parar a preguntar. (4) Excepción única: cambiar los criterios del motor (qué es un mapa válido) se consulta siempre. (5) Al propietario solo se le escribe por decisión de arquitectura, la excepción o lo que solo él puede hacer (fuentes, Cloudflare, credenciales). (6) La Coordinadora mantiene una comprobación automática: PR en verde se fusiona y chat parado con trabajo se despierta. Sustituye, durante la vigencia de la ficha, la consulta previa de D-216 salvo en la excepción y el «parar tras el primer fallo» de D-52.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.

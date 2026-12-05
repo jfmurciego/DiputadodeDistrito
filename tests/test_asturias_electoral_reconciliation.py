@@ -15,6 +15,7 @@ CROSSWALK = FIX / "territorios/aut03/config/elecciones/asturias_2023_oviedo_spec
 
 
 class AsturiasElectoralReconciliationTests(unittest.TestCase):
+    # foto: 2026-12-05 lee la raíz congelada tests/fixtures/estado_congelado_t253 (raiz())
     def test_special_rows_are_governed_oviedo_rows_not_cera(self):
         data = json.loads(CROSSWALK.read_text(encoding="utf-8"))
         rows = data["rows"]

@@ -1,8 +1,9 @@
-"""Version: 1.0.2; name: F10 Asturias/Galicia receipt candidate regressions; date: 2026-10-28.
+"""Version: 1.0.3; name: F10 Asturias/Galicia receipt candidate regressions; date: 2026-10-28.
 Scope: validate preserved source packages and their canonical CI receipts.
 Status: candidate. Change/reason: exact counts and receipts run on the frozen aee8215e root
 (tests/_raiz_congelada.py), so new full runs do not change the historical case.
-Previous: legacy/tests/test_f10_asturias_galicia_receipt_candidates_v1.0.1_20261028.py.
+CAMBIOS 1.0.3 (T-730): marca «# foto» / copia congelada.
+Previous: legacy/tests/test_f10_asturias_galicia_receipt_candidates_v1.0.2_20261205.py.
 """
 import json
 import shutil
@@ -65,6 +66,7 @@ class F10AsturiasGaliciaReceiptCandidateTests(unittest.TestCase):
                 self.assertEqual(result["package_sha256"], case["sha256"])
                 self.assertTrue(result["provenance_hash_matches_contract"])
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); recibos con run_id fijo
     def test_manifest_pins_publisher_and_declared_source_class(self):
         for territory_id, case in CASES.items():
             with self.subTest(territory=territory_id):
@@ -106,6 +108,7 @@ class F10AsturiasGaliciaReceiptCandidateTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, message):
                         self.validate(territory_id, clone)
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); recibos con run_id fijo
     def test_canonical_receipts_pin_real_ci_run_artifact_and_election_identity(self):
         for territory_id, case in CASES.items():
             with self.subTest(territory=territory_id):

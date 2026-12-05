@@ -193,9 +193,6 @@ def deshacer_auto(doc):
             doc = _t695.deshacer(doc)
         return deshacer(NOMBRES[doc["name"]], doc)
     from tests import _t598b  # T-598b: P10, P20, P30, cadena de P00 y puerta, reconocidos por su `name:`
-    if isinstance(doc, dict) and doc.get("name") == "P20 Distritos":  # T-704B (P20 1.1.1), posterior: P26 vuelve al runner antes de deshacer T-598b
-        from tests import _t704b
-        doc = _t704b.deshacer("p20-distritos", doc)
     if isinstance(doc, dict) and doc.get("name") in _NOMBRES_598B:
         return _t598b.deshacer(_NOMBRES_598B[doc["name"]], doc)
     return doc
