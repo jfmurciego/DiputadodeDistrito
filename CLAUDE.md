@@ -10,7 +10,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `docs/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
-  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar. Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
+  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de los topes de la ficha (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
 - Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).

@@ -17,7 +17,7 @@ ANTERIOR: ninguna (fichero nuevo)
 - **Qué se lanza:** cualquier familia del catálogo de workflows (P00 en todos sus modos, P10, P20, P30, P40, P70, P74, P80) para cerrar los temas de la semana: 2, 3, 5, 6, 9, 10, 11, 13 y 15.
 - **Elección y territorios:** generales 2023 y 29-11-2026, autonómicas e histórico 2011-2023; cualquier territorio del catálogo.
 - **Publica:** sí, en el visor (P40).
-- **Tope de coste:** el gasto semanal de D-281. Al llegar al 90 % se para y se avisa.
+- **Tope de coste:** 20.000 min por semana (frase del propietario del 05-12 en el chat del Operador; D-46/D-281). Aviso al 70 % (14.000 min); parada al 90 % (18.000 min).
 - **Reintentos:** tras un fallo no transitorio, se arregla en una PR, se fusiona y se reintenta. Hasta 3 intentos por territorio y familia; al tercer fallo se para y se informa.
 - **Rollback:** si un cambio fusionado rompe algo, `git revert` de la PR y se reintenta.
 - **FUERA:**
