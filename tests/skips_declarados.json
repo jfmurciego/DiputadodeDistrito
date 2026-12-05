@@ -399,6 +399,10 @@
   "motivo": "sin node",
   "n": 1
  },
+ "test_visor_v4_epoca.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
  "test_visor_v4_explorar_red.py": {
   "motivo": "sin node",
   "n": 1
