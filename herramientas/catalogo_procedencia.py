@@ -3,7 +3,11 @@
 """Catálogo de procedencia único, derivado de los registros existentes (T-74).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.1 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.6.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.6.0 (T-599 PR 5a, diseño T-395 C4): los productos `historico_m06`/`historico_m08` (mapas por época) entran con `producto` = su kind, la elección de
+  su fecha (declarada) y, además, `historico_id`, `semaforo`, `aviso_epoca` y `datos_epoca` (año de seccionado y de padrón, K oficial); `vigente` por
+  (territorio, kind, elección) como el resto. Lo vigente no cambia (el test lo compara con y sin el par histórico).
+  ANTERIOR (1.5.1): legacy/herramientas/catalogo_procedencia_v1.5.1_20261129.py
 CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) en el índice, en la ruta vieja y en la nueva `interno/…` (antes buscaba `ddd-state-<run>`, que ya no se sube: 284 avisos falsos); el M06 cuenta la copia del M08 del mismo run (acumulativo). SIN_COPIA_R2 vuelve a avisar solo si falta de verdad.
   1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
   1.4.1 (T-203): _nuevo captura solo IdTerritorioDesconocido; «eleccion_declarada» distingue election_date del registro de la elección por defecto.
@@ -187,7 +191,10 @@ def generar(raiz: Path = ROOT) -> dict:
             sha_m06.setdefault((tid, _eleccion(p)), set()).add(p.get("sha256"))
         if kind == "canonical_m08":
             m08.setdefault((tid, _eleccion(p)), set()).add((str(run), p.get("blob_sha"), p.get("sha256")))
+        ficha_epoca = ({"historico_id": p.get("historico_id"), "semaforo": p.get("semaforo"), "aviso_epoca": p.get("aviso_epoca"),
+                        "datos_epoca": p.get("datos_epoca")} if kind in ("historico_m06", "historico_m08") else {})
         ter(tid)["productos"].append({
+            **ficha_epoca,
             "producto": producto,
             "id": p["id"],
             "eleccion": _eleccion(p),
