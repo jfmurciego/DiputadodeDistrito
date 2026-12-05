@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.940
+Versión: 1.0.941
 Fecha: 2026-12-05
-Alcance: T-739 — `conservar` copia con `copy-object` y nombra el campo que difiere
+Alcance: T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t739-conservar-copia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:660e1d84643d50ffc32bb5f457ab93d90d077e31
+Cambios/motivo: entrada docs/registro/2026-12-05_t737-snapshot-eleccionesdb.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:818b4798f1f1eb9032844594b2c6325c5c8d1718
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:660e1d84643d50ffc32bb5f457ab93d90d077e31
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.941 · [2026-12-05 — T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)](registro/2026-12-05_t737-snapshot-eleccionesdb.md)
 - 1.0.940 · [2026-12-05 — T-739 — `conservar` copia con `copy-object` y nombra el campo que difiere](registro/2026-12-05_claude-t739-conservar-copia.md)
 - 1.0.939 · [2026-12-05 — T-599 — PR 3a: kinds `historico_m06` y `historico_m08` en el registro de publicaciones del visor](registro/2026-12-05_claude-t599-pr3a-registro-historico.md)
 - 1.0.938 · [2026-12-05 — T-514 — D1: fichas de tareas, tablero generado y test de fichas (sin tocar el plan)](registro/2026-12-05_claude-d1-t514-fichas-tablero.md)
