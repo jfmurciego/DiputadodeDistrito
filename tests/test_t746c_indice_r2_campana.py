@@ -20,8 +20,8 @@ M06_NAC = {"artefacto": "ddd-minimo-46998529785-M06-campaign-46998529785-1--01--
            "territorio": "nac01", "url": "r2://x/nac01/minimo-m06.zip", "sha256": "aa"}
 AUDIT = {"artefacto": "ddd-audit-46998529785-campaign-46998529785-1--01--nac15", "run_id": "46998529785",
          "territorio": "nac15", "url": "r2://x/nac15/audit.zip", "sha256": "bb"}
-VIEJO = {"artefacto": "ddd-minimo-42409764232-M06", "run_id": "42409764232", "territorio": "andalucia",
-         "url": "r2://x/andalucia/minimo-m06.zip", "sha256": "cc"}
+VIEJO = {"artefacto": "ddd-minimo-42409764232-M06", "run_id": "42409764232", "territorio": "aut01",
+         "url": "r2://x/aut01/minimo-m06.zip", "sha256": "cc"}
 
 
 class IndiceR2Campana(unittest.TestCase):
@@ -40,7 +40,7 @@ class IndiceR2Campana(unittest.TestCase):
         self.assertEqual(cp._copias_r2(self.idx, "nac15", "46998529785", "M08"), [])
 
     def test_nombre_viejo_sigue_entrando(self):
-        self.assertEqual(cp._copias_r2(self.idx, "andalucia", "42409764232", "M06"), [{"url": VIEJO["url"], "sha256": "cc"}])
+        self.assertEqual(cp._copias_r2(self.idx, "aut01", "42409764232", "M06"), [{"url": VIEJO["url"], "sha256": "cc"}])
 
 
 if __name__ == "__main__":
