@@ -1,6 +1,6 @@
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: contratos de fuentes oficiales Infoelectoral (Ministerio del Interior) por mesa
-# VERSIÓN: 1.2.4 · FECHA: 2026-12-05 · ESTADO: candidato
+# VERSIÓN: 1.2.5 · FECHA: 2026-12-05 · ESTADO: candidato
 # FUNCIÓN: fija URL, huella, ficheros, provincia y totales de control de cada elección adquirida del
 #   ZIP oficial por mesa. Los totales sin CERA se verificaron sobre el ZIP real el 30-10-2026 y cuadran
 #   con la Resolución de la JEC de 30-08-2023 (BOE) menos el CERA publicado por la JEC.
@@ -9,6 +9,10 @@
 # CAMBIOS 1.2.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.2.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.2.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
+# CAMBIOS 1.2.5 (T-745): alta de `la_rioja_parlamento_2023` (aut17) con `formato: csv_detalle_votos_mesa_larioja`: CSV oficial de resultados por mesa del
+#   Gobierno de La Rioja (datos abiertos; todos los años, se usa 2023). Sustituye al snapshot de EleccionesDB. El fichero lleva el CERA como una
+#   pseudo-sección (municipio 200, fuera del INE; sin geometría) que se aparta, como el 999 de Interior; ordinarias + CERA = reparto oficial por partido
+#   (otro fichero del mismo portal). El CSV no trae blancos, nulos ni censo: no se declaran.
 # CAMBIOS 1.2.4 (T-741): alta de `ceuta_asamblea_local_2023` (aut18) y `melilla_asamblea_local_2023` (aut19) desde el fichero por mesa de las
 #   elecciones locales del 28-05-2023 (04202305_MESA.zip, sha256 20dac696…, espejo en el release fuente-infoelectoral-municipales-202305; recortes y
 #   FICHEROS.doc en fuentes/infoelectoral_asambleas_2023/, T-676). Sustituyen al snapshot de EleccionesDB, cuyo export upstream ya no existe. El CERA no
@@ -16,7 +20,7 @@
 #   las condiciones de D-274 (herramientas/fuente_infoelectoral_mesas.py 1.3.0). `source_url` sigue el patrón de las generales
 #   (`{tipo}{AAAA}{MM}_MESA.zip`, el nombre original del ZIP del release); no se pudo comprobar desde la nube (403 del proxy). P12 baja de R2, luego de la URL y
 #   luego del espejo (release del repositorio, comprobado con la API: 8 503 878 bytes) y verifica el sha256 en los tres casos.
-# ANTERIOR: legacy/configuracion/contratos_infoelectoral_v1.2.3_20261112.yaml
+# ANTERIOR: legacy/configuracion/contratos_infoelectoral_v1.2.4_20261205.yaml
 schema: ddd-infoelectoral-contracts/1.0
 contracts:
   congreso_huesca_2023-07-23:
@@ -2630,3 +2634,32 @@ contracts:
       null_votes_total: 486
       cera: {origen: derivado, census: 5940, voters: 230, candidate_votes: 211, blank_votes: 2, null_votes: 17}
       exclusion_documentada: {path: fuentes/infoelectoral_asambleas_2023/FICHEROS.doc, sha256: b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5, cita: 'no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes'}
+  la_rioja_parlamento_2023:
+    territory_id: aut17
+    election_date: '2023-05-28'
+    publisher: Gobierno de La Rioja — Datos abiertos, resultados electorales por mesa (Parlamento de La Rioja)
+    license: sin acreditar (portal de datos abiertos del Gobierno de La Rioja; texto de la licencia no comprobado desde la nube)
+    source_url: https://ias1.larioja.org/opendata/download?r=Y2Q9NDAwfGNmPTAz
+    source_sha256: 7aab9496af2aaefc4aafcec65509c6f4f9905dcc7645a729ad0a1cb21d9d44a7
+    source_bytes: 2368229
+    formato: csv_detalle_votos_mesa_larioja
+    anio_electoral: 2023
+    province: '26'
+    expected:
+      ccaa: '17'
+      sections: 344
+      polling_stations: 516
+      parties: 10
+      candidate_votes: 164561
+    official_totals:
+      publisher: Gobierno de La Rioja — Datos abiertos, reparto de escaños del Parlamento 2023 (reparto_escanos.csv)
+      url: https://ias1.larioja.org/opendata/download?r=Y2Q9MzkyfGNmPTAz
+      sha256: 0e5f0d807fa594bb3d59a5265ef6593fa8e8df0c6757270bbd519929662cd47e
+      bytes: 3840
+      candidate_votes_total: 165559
+      partidos: {PP: 76205, PSOE: 53562, VOX: 12773, PODEMOS-I.U.: 8543, PR+E: 6016, PLRi: 4349, Cs: 1473, PACMA: 1065, VINEA: 954, ESCAÑOS EN BLANCO: 619}
+      cera:
+        municipio: '200'
+        origen: fichero
+        candidate_votes: 998
+        partidos: {PP: 352, PSOE: 282, VOX: 132, PODEMOS-I.U.: 82, PR+E: 31, PLRi: 34, Cs: 23, PACMA: 38, VINEA: 13, ESCAÑOS EN BLANCO: 11}

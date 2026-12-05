@@ -2,7 +2,13 @@
 """Fuente oficial Infoelectoral por mesa (Ministerio del Interior) para la 03.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.4.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.4.0 (T-745): lectura del CSV oficial de resultados por mesa del Gobierno de La Rioja (`formato: csv_detalle_votos_mesa_larioja`, Parlamento
+  2023): `resolve` pide un contrato propio (año, provincia, totales sin CERA, reparto oficial por partido y el municipio del CERA) y `convert` lee el CSV
+  (ISO-8859-1, «;»), se queda con el año del contrato, aparta la pseudo-sección del CERA (código de municipio fuera del INE, como el 999 de Interior;
+  sin geometría) y exige que ordinarias + CERA sumen el reparto oficial partido a partido (fichero distinto, con su sha256), que el CERA no sea negativo
+  y que no pase del 2 % (D-274). El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
+ANTERIOR (1.3.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.3.0_20261205.py
 CAMBIOS 1.3.0 (T-741): `resolve` valida el CERA DERIVADO de un contrato (`official_totals.cera.origen: derivado`; elecciones locales, cuyo
   fichero por mesa no trae CERA: Asambleas de Ceuta y Melilla 2023). Solo se acepta con las cuatro condiciones de D-274, que se recalculan
   de las cifras del contrato y del fichero guardado, no se toman de un campo declarado: (1) no negativo, (2) ≤ 2 % de los votos oficiales
@@ -46,6 +52,9 @@ SCHEMA = "ddd-infoelectoral-contracts/1.0"
 DEFAULT_PATH = Path("configuracion/contratos_infoelectoral.yaml")
 CERA_MUNICIPALITY = "999"
 TOPE_CERA_DERIVADO = 0.02  # D-274 / Planificador 02-12: como mucho el 2 % de los votos oficiales a candidaturas
+FORMATO_CSV_LARIOJA = "csv_detalle_votos_mesa_larioja"  # T-745
+CABECERA_CSV_LARIOJA = ("ANIO_ELECTORAL", "CODIGO_MUNICIPIO", "MUNICIPIO", "DISTRITO", "SECCION", "MESA", "IDENTIFICADOR_INTERANUAL",
+                        "SIGLAS_PARTIDO", "DENOMINACION_PARTIDO", "VOTOS", "PORC_VOTOS")
 OUTPUT_FIELDS = (
     "codigo_ccaa", "codigo_provincia", "codigo_municipio", "codigo_distrito",
     "codigo_seccion", "codigo_mesa", "partido", "votos",
@@ -119,6 +128,35 @@ def _validar_cera_derivado(election_id: str, official: dict, expected: dict, roo
         raise ValueError(f"CERA_DERIVADO_NO_VALIDO ({election_id}): " + "; ".join(fallos))
 
 
+def _validar_contrato_csv_larioja(election_id: str, row: dict) -> None:
+    """T-745: un contrato de CSV por mesa sin blancos ni nulos. Ordinarias + CERA = reparto oficial por partido (D-274: el total viene de otro fichero)."""
+    expected, official = row["expected"] or {}, row["official_totals"] or {}
+    for key in ("ccaa", "sections", "polling_stations", "candidate_votes", "parties"):
+        if expected.get(key) in (None, ""):
+            raise ValueError(f"Contrato Infoelectoral sin expected.{key}: {election_id}")
+    partidos, cera = official.get("partidos") or {}, official.get("cera") or {}
+    cera_partidos = cera.get("partidos") or {}
+    fallos = []
+    if not partidos or not cera.get("municipio"):
+        fallos.append("falta official_totals.partidos o cera.municipio")
+    else:
+        if sum(int(v) for v in partidos.values()) != int(official.get("candidate_votes_total", -1)):
+            fallos.append("los partidos del reparto no suman candidate_votes_total")
+        if sum(int(v) for v in cera_partidos.values()) != int(cera.get("candidate_votes", -1)):
+            fallos.append("los partidos del CERA no suman cera.candidate_votes")
+        if int(official["candidate_votes_total"]) - int(cera["candidate_votes"]) != int(expected["candidate_votes"]):
+            fallos.append("reparto oficial menos CERA no cuadra con expected.candidate_votes")
+        if len(partidos) != int(expected["parties"]):
+            fallos.append("expected.parties distinto de los partidos del reparto")
+        for p, v in partidos.items():
+            if int(v) - int(cera_partidos.get(p, 0)) < 0 or int(cera_partidos.get(p, 0)) < 0:
+                fallos.append(f"CERA negativo o mayor que el reparto en {p}")
+        if int(cera["candidate_votes"]) > TOPE_CERA_DERIVADO * int(official["candidate_votes_total"]):
+            fallos.append(f"el CERA supera el {TOPE_CERA_DERIVADO:.0%} de los votos oficiales")
+    if fallos:
+        raise ValueError(f"CONTRATO_CSV_INVALIDO ({election_id}): " + "; ".join(fallos))
+
+
 def resolve(*, election_id: str, territory_id: str, election_date: str,
             root_dir: Path = Path("."), contract_path: Path = DEFAULT_PATH, comprobar_registro: bool = True) -> dict:
     # comprobar_registro=False solo para verificar un fichero de contratos sintético antes de registrarlo (generador
@@ -136,14 +174,23 @@ def resolve(*, election_id: str, territory_id: str, election_date: str,
             f"CONTRATO_INFOELECTORAL_AUSENTE: {election_id} no tiene contrato en {contract_path}; la parte electoral "
             "no puede prepararse hasta generarlo con el ZIP real de Interior (herramientas/generar_contratos_infoelectoral_2026.py)"
         )
+    formato = str(row.get("formato") or "")
+    if formato and formato != FORMATO_CSV_LARIOJA:
+        raise ValueError(f"Formato de contrato Infoelectoral desconocido {formato!r}: {election_id}")
     required = {"territory_id", "election_date", "publisher", "source_url", "source_sha256",
                 "election_prefix", "files", "province", "expected"}
+    if formato:
+        required = {"territory_id", "election_date", "publisher", "source_url", "source_sha256", "anio_electoral",
+                    "province", "expected", "official_totals"}
     missing = sorted(required - set(row))
     if missing:
         raise ValueError(f"Contrato Infoelectoral incompleto {election_id}: {missing}")
     if str(row["territory_id"]) != territory_id or str(row["election_date"]) != election_date:
         raise ValueError(f"Contrato Infoelectoral de otra identidad: {election_id}")
     expected = row["expected"] or {}
+    if formato:
+        _validar_contrato_csv_larioja(election_id, row)
+        return {"election_id": election_id, **row}
     for key in ("ccaa", "sections", "polling_stations", "candidate_votes", "blank_votes",
                 "null_votes", "voters", "parties"):
         if expected.get(key) in (None, ""):
@@ -180,6 +227,8 @@ def convert(zip_path: Path, contract: dict, out_csv: Path) -> dict:
     actual_sha = _sha256(zip_path)
     if actual_sha != str(contract["source_sha256"]).lower():
         raise ValueError(f"SHA-256 del ZIP Infoelectoral no coincide: {actual_sha}")
+    if str(contract.get("formato") or "") == FORMATO_CSV_LARIOJA:
+        return _convert_csv_larioja(zip_path, contract, out_csv, actual_sha)
     prefix = str(contract["election_prefix"])
     province = str(contract["province"]).zfill(2)
     files = contract["files"]
@@ -266,6 +315,77 @@ def convert(zip_path: Path, contract: dict, out_csv: Path) -> dict:
                 })
     return {"schema": "ddd.infoelectoral-conversion/1.0", "election_id": contract["election_id"],
             "source_sha256": actual_sha, "province": province, **summary, "cera_excluded": cera,
+            "csv_sha256": _sha256(out_csv)}
+
+
+def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_sha: str) -> dict:
+    """T-745: CSV oficial por mesa de La Rioja (todas las elecciones; se queda con `anio_electoral`) → CSV largo por mesa sin el CERA."""
+    expected, official = contract["expected"], contract["official_totals"]
+    cera_municipio = int(official["cera"]["municipio"])
+    anio, province, ccaa = str(contract["anio_electoral"]), str(contract["province"]).zfill(2), str(expected["ccaa"]).zfill(2)
+    votos: dict[tuple, dict[str, int]] = defaultdict(dict)
+    cera: dict[str, int] = defaultdict(int)
+    cera_filas = 0
+    with csv_path.open("r", encoding="iso-8859-1", newline="") as fh:
+        lector = csv.reader(fh, delimiter=";")
+        cabecera = tuple(c.strip().lstrip("\ufeff") for c in next(lector, ()))
+        if cabecera != CABECERA_CSV_LARIOJA:
+            raise ValueError(f"Cabecera del CSV de La Rioja inesperada: {cabecera}")
+        for fila in lector:
+            if not fila:
+                continue
+            if len(fila) != len(CABECERA_CSV_LARIOJA):
+                raise ValueError(f"Fila con {len(fila)} columnas en el CSV de La Rioja: {fila[:6]}")
+            r = dict(zip(CABECERA_CSV_LARIOJA, (c.strip() for c in fila)))
+            if r["ANIO_ELECTORAL"] != anio:
+                continue
+            partido, n = r["SIGLAS_PARTIDO"], int(r["VOTOS"])
+            if not partido or n < 0:
+                raise ValueError(f"Fila sin partido o con votos negativos: {fila[:10]}")
+            if int(r["CODIGO_MUNICIPIO"]) == cera_municipio:
+                cera[partido] += n
+                cera_filas += 1
+                continue
+            for campo in ("CODIGO_MUNICIPIO", "DISTRITO", "SECCION"):
+                if not r[campo].isdigit() or int(r[campo]) == 0:
+                    raise ValueError(f"{campo} no numérico o cero en una mesa ordinaria: {fila[:7]}")
+            if not r["MESA"]:
+                raise ValueError(f"Mesa vacía: {fila[:7]}")
+            clave = (province, f"{int(r['CODIGO_MUNICIPIO']):03d}", f"{int(r['DISTRITO']):02d}", f"{int(r['SECCION']):03d}", r["MESA"])
+            if partido in votos[clave]:
+                raise ValueError(f"Candidatura repetida en la mesa {clave}: {partido}")
+            votos[clave][partido] = n
+    ordinarias: dict[str, int] = defaultdict(int)
+    for por_partido in votos.values():
+        for partido, n in por_partido.items():
+            ordinarias[partido] += n
+    esperados = {p: int(v) - int(official["cera"]["partidos"].get(p, 0)) for p, v in official["partidos"].items()}
+    if dict(ordinarias) != esperados:
+        dif = {p: (ordinarias.get(p, 0), esperados.get(p)) for p in sorted(set(ordinarias) | set(esperados)) if ordinarias.get(p, 0) != esperados.get(p)}
+        raise ValueError(f"Las mesas ordinarias no suman el reparto oficial menos el CERA (partido: (mesas, oficial−CERA)): {dif}")
+    if dict(cera) != {p: int(v) for p, v in official["cera"]["partidos"].items()}:
+        raise ValueError(f"El CERA del fichero no es el declarado en el contrato: {dict(cera)}")
+    resumen = {
+        "polling_stations": len(votos),
+        "sections": len({k[:4] for k in votos}),
+        "candidate_votes": sum(ordinarias.values()),
+        "parties": len(ordinarias),
+    }
+    for key, value in resumen.items():
+        if int(expected[key]) != value:
+            raise ValueError(f"CSV de La Rioja {key}: {value} != {expected[key]} (contrato)")
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    with out_csv.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=OUTPUT_FIELDS)
+        writer.writeheader()
+        for clave in sorted(votos):
+            prov, muni, dist, sec, mesa = clave
+            for partido in sorted(votos[clave]):
+                writer.writerow({"codigo_ccaa": ccaa, "codigo_provincia": prov, "codigo_municipio": muni, "codigo_distrito": dist,
+                                 "codigo_seccion": sec, "codigo_mesa": mesa, "partido": partido, "votos": votos[clave][partido]})
+    return {"schema": "ddd.infoelectoral-conversion/1.0", "election_id": contract["election_id"], "source_sha256": actual_sha,
+            "province": province, **resumen,
+            "cera_excluded": {"records": cera_filas, "candidate_votes": sum(cera.values()), "municipio": cera_municipio},
             "csv_sha256": _sha256(out_csv)}
 
 
