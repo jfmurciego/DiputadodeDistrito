@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del seguimiento de T-329: manifiesto neutro, puerta con m07/perdidos y tabla verificada (T-334)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-15 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-15 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t334_seguimiento_paso_a_v1.0.0_20261205.py
+CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 FUNCIÓN: (1) `MANIFEST_M07` usa la clave `seccionado` con `mapa` y `tabla`, y las entradas ya escritas (`seccionado_2025`) se siguen
   leyendo; (2) la PUERTA vuelca el estado de M07 tal cual y los votos sin asignar; (3) `registro_tabla` falla cerrado si el sha256 de la
   tabla no es el de su JSON (T-328); (4) el Gestor llama sin `--mapa` y el valor por defecto es 2023.
@@ -30,6 +31,7 @@ except ImportError:  # pragma: no cover
 
 @unittest.skipIf(hc is None, "dependencias no instaladas")
 class Seguimiento(unittest.TestCase):
+    # foto: 2026-12-05 entrada de manifiesto sintética: «2023» es una etiqueta y el sha256 es el de b'x'; la ruta de composición solo se pasa, no se lee
     def test_manifiesto_clave_neutra_y_lectura_retrocompatible(self):
         entrada = {"seccionado_2025": "d" * 64}  # entrada histórica sintética (no el MANIFEST_M07 vivo, que se regenera)
         self.assertIn("seccionado_2025", entrada)  # lo histórico no se reescribe

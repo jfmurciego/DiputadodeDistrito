@@ -81,6 +81,7 @@ class Reparto(unittest.TestCase):
                 malas.append(cod)
         self.assertEqual(malas, [])
 
+    # foto: 2026-12-05 sha256 de la tabla INE 65034 (padrón 1-1-2025), fuente oficial inmutable; decisión del propietario 09-11, opción A
     def test_k_de_distritos_decision_propietario_opcion_a(self):
         # Decisión del propietario (09-11, opción A): el K (N06-OWNER-20261012-K) se fija con la tabla INE 65034
         # (padrón por secciones, 1-1-2025): K_i = max(1, ⌊(P_i + 60.000) / 120.000⌋), total 407, Cádiz 11.

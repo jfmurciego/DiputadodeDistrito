@@ -372,6 +372,7 @@ class EffectiveModeSourceTests(unittest.TestCase):
 
 
 class GeometricReuseTests(unittest.TestCase):
+    # foto: 2026-12-05 recibo histórico inmutable del run 35728613828 de Aragón (su ruta lleva el sha256 de la identidad); no es un cierre vivo
     def test_adopted_m06_does_not_inherit_historical_source_lineage(self):
         # Aragón adoptó el M06 40656036271; el linaje de 36321736287 no puede acreditarlo.
         old_receipt = json.loads((ROOT / (
@@ -387,6 +388,7 @@ class GeometricReuseTests(unittest.TestCase):
         self.assertFalse(reuse["compatible"])
         self.assertEqual(reuse["reason"], "PRODUCT_SOURCE_LINEAGE_MISSING")
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()): Castilla y León 2025 con M06 histórico e id viejo
     def test_historical_castilla_y_leon_reuses_only_matching_identity(self):
         cases = {
             "aut07": (

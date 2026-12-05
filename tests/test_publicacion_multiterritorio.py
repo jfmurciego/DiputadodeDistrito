@@ -270,6 +270,7 @@ class MultiterritoryPublicationTests(unittest.TestCase):
         self.assertIn("group: ddd-pages-prod", publisher)
         self.assertFalse(ENSEMBLE.exists())
 
+    # foto: 2026-12-05 pin deliberado del registro de publicación: blob y sha256 de los productos estáticos de Aragón y Castilla y León
     def test_registry_pins_aragon_and_castilla_y_leon_by_blob_and_sha256(self):
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         validate_registry(registry)
