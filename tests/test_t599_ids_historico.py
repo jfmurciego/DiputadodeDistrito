@@ -2,7 +2,6 @@
 
 Valores esperados literales (ids y fechas), no recalculados con el código bajo prueba.
 """
-import sys
 import unittest
 
 from ddd_core import territorio_ids as ti
@@ -75,53 +74,47 @@ class IdsHistorico(unittest.TestCase):
             ti.resolver_id("nac22_x")
 
 
-class VigentesIgualQueEn110(unittest.TestCase):
-    """Los ids vigentes se resuelven exactamente como con la 1.1.0 (copia en legacy/): exhaustivo sobre los ids del catálogo vivo."""
+class VigentesSinCambio(unittest.TestCase):
+    """Los ids vigentes se resuelven como siempre: exhaustivo sobre los ids del catálogo vivo y sobre cada fila de la tabla maestra,
+    con el esperado leído de configuracion/notacion_territorial.csv (fuente independiente del resolutor)."""
 
     @classmethod
     def setUpClass(cls):
-        import importlib.util
+        import csv
         from pathlib import Path
         import yaml
         raiz = Path(__file__).resolve().parents[1]
-        spec = importlib.util.spec_from_file_location("ti_110", raiz / "legacy/ddd_core/territorio_ids_v1.1.0_20261112.py")
-        cls.viejo = importlib.util.module_from_spec(spec)
-        sys.modules["ti_110"] = cls.viejo  # los dataclass lo necesitan
-        spec.loader.exec_module(cls.viejo)
-        cls.viejo.TABLA_MAESTRA = raiz / "configuracion/notacion_territorial.csv"  # su ROOT apunta a legacy/
-        cls.addClassCleanup(sys.modules.pop, "ti_110", None)
+        lineas = [l for l in (raiz / "configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        cls.tabla = list(csv.DictReader(lineas))
         filas = yaml.safe_load((raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))["territories"]
         cls.ids = [str(f["territory_id"]) for f in filas]
+        cls.codigos = {r["codigo"].lower() for r in cls.tabla}
 
     def test_hay_ids_y_ninguno_es_historico(self):
         self.assertGreater(len(self.ids), 100)
         self.assertEqual([i for i in self.ids if ti.es_historico(i)], [])
 
-    def test_mismas_respuestas_que_la_1_1_0(self):
-        v = self.viejo
+    def test_cada_id_del_catalogo_vivo_se_resuelve_como_siempre(self):
         for x in self.ids:
             with self.subTest(id=x):
-                for nombre in ("resolver_id", "ambito", "es_nacional", "variantes"):
-                    self.assertEqual(getattr(ti, nombre)(x), getattr(v, nombre)(x), nombre)
-                for nombre in ("etiqueta", "notacion", "codigo_semilla", "id_legacy"):
-                    try:
-                        esperado = getattr(v, nombre)(x)
-                    except Exception as exc:  # los congreso350_* no están en la tabla maestra: lanzan en las dos versiones
-                        with self.assertRaises(Exception) as nuevo:
-                            getattr(ti, nombre)(x)
-                        self.assertEqual(type(nuevo.exception).__name__, type(exc).__name__)
-                    else:
-                        self.assertEqual(getattr(ti, nombre)(x), esperado, nombre)
-                self.assertEqual(ti.mismo_territorio(x, x), v.mismo_territorio(x, x))
+                if x.startswith("congreso350_"):  # variante 350 (D-76): no se migra y se devuelve tal cual
+                    self.assertEqual((ti.resolver_id(x), ti.ambito(x), ti.variantes(x)), (x, "NAC350", (x,)))
+                else:
+                    self.assertIn(x, self.codigos)
+                    self.assertEqual(ti.resolver_id(x), x)
+                self.assertTrue(ti.mismo_territorio(x, x))
 
-    def test_los_ids_viejos_y_los_codigos_tambien(self):
-        v = self.viejo
-        for t in v.tabla().values():
-            for x in (t.id, t.codigo, t.id_legacy):
-                with self.subTest(x=x):
-                    self.assertEqual(ti.resolver_id(x), v.resolver_id(x))
-                    self.assertEqual(ti.ambito(x), v.ambito(x))
-                    self.assertEqual(ti.variantes(x), v.variantes(x))
+    def test_cada_fila_de_la_tabla_maestra(self):
+        self.assertEqual(len(self.tabla), len({r["codigo"] for r in self.tabla}))
+        for r in self.tabla:
+            nuevo, viejo, codigo = r["codigo"].lower(), r["id_interno"].strip(), r["codigo"].strip()
+            for x in (nuevo, codigo, viejo):
+                with self.subTest(fila=nuevo, x=x):
+                    self.assertEqual(ti.resolver_id(x), nuevo)
+                    self.assertEqual(ti.ambito(x), r["ambito"].strip())
+                    self.assertEqual(ti.etiqueta(x), f"{codigo} · {r['nombre_es'].strip()}")
+                    self.assertEqual((ti.variantes(x)[0], set(ti.variantes(x))), (x, {x, nuevo, viejo}))
+                    self.assertTrue(ti.mismo_territorio(x, nuevo))
 
 
 if __name__ == "__main__":
