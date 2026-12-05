@@ -5,7 +5,7 @@
 # CAMBIOS 1.4.5: tarea B, tema 6 (orden D-286): los tres `upload-artifact` del paso A del histórico (`historico_prueba`, `historico`,
 #   `historico_2`) pasan a `herramientas/producto_r2.py subir` (mismo nombre `ddd-historico-<clave>-<territorio>`, en
 #   `ci-productos/territorial/<run>/`, con identidad sha256 del índice canónico; sin artefacto de Actions ni retención de 90 días).
-#   Con la salida vacía solo avisa (antes `if-no-files-found: warn`). Ningún workflow de producción sube ya artefactos de Actions.
+#   Con la salida vacía solo avisa (antes `if-no-files-found: warn`); el paso excluye `pull_request` (test de T-552). Ningún workflow de producción sube ya artefactos de Actions.
 # MOTIVO 1.4.5: el almacenamiento de GitHub está al límite (0,5 de 0,5 GB) y la nube no descarga artefactos (D-233, D-242).
 # ANTERIOR de la 1.4.4: legacy/workflows/p00-campana_v1.4.3_20261204.yml
 # CAMBIOS 1.4.4: T-721: toda descarga de artefactos de este workflow (las dos evidencias de «Resolver y acreditar
@@ -376,7 +376,7 @@ jobs:
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
-        if: ${{ always() }}
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -417,7 +417,7 @@ jobs:
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
-        if: ${{ always() }}
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -458,7 +458,7 @@ jobs:
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
-        if: ${{ always() }}
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
