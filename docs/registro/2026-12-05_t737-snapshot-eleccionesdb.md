@@ -19,6 +19,8 @@ existe (la lista por nombre devuelve 0; el 10993947484 que el registro daba hast
   exit 60 sin tocar R2. Esa ejecución (la lanza el Operador) es la siembra; no hace falta acción manual del propietario. El pin no se toca.
   Copia de la 1.1.0 en `legacy/workflows/`; para no pasar de 225 se retira `_reutilizable-generacion-territorial_v1.5.2_20261115.yml`
   (solo la citan las cabeceras de otras copias de `legacy/` y un fixture; no es la última de su workflow), con su fila en `legacy/INDICE_RETIRADOS.tsv`.
+- Llaves de R2 (T-552, D-287): el job nuevo `p15_snapshot` entra en `configuracion/llaves_r2_jobs.tsv` (commit 930fd11 del Coordinador, que cita la
+  aprobación del propietario del 05-12 en su chat; no la he verificado yo). Mismas llaves que `p13_espejo` y `p14_imagenes`, solo en el paso de subida.
 - Otros productos fijos (`ci-productos/fijos/`): solo hay dos, `ddd-eleccionesdb-snapshot` e `imagenes-distritos-ultimo`. El segundo ya
   lo producía P10 (`p14_imagenes`, paso «Caché para reanudar»); su lectura es opcional (sin él, se empieza de cero). No hay más lecturas
   `--fijo` ni claves `ci-productos/fijos` en workflows ni herramientas.
