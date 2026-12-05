@@ -398,7 +398,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     fila.update(aproximado_en_distrito=bool(c_.get("aproximado_en_distrito", man.get("aproximado_en_distrito"))),
                 nivel=c_.get("nivel", man.get("nivel")), sha256_votos=dv.sha256(csvp))
     man_r2 = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man_r2, aut)
+    hallado = rr.buscar(run, "M08", man_r2)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -408,7 +408,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         return fila
     fila["carpeta_r2"], fila["sha256_paquete_entrada"] = clave.rsplit("/", 2)[0], ent.get("sha256")
     estado_dir = trabajo / aut / "estado"
-    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp, territorio=aut)
+    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -479,7 +479,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila = {"territorio": territorio, "run": run, "estado": "ERROR", "trae_m07": None, "sin_casar_pct": None, "sin_bloque_pct": None, "votos_total": None,
             "sha256_paquete_entrada": None, "sha256_salida": None, "carpeta_r2": None}
     man = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man, territorio)
+    hallado = rr.buscar(run, "M08", man)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -490,7 +490,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila["carpeta_r2"] = clave.rsplit("/", 2)[0]
     fila["sha256_paquete_entrada"] = ent.get("sha256")
     estado = trabajo / territorio / "estado"
-    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp, territorio=territorio)
+    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
