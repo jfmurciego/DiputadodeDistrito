@@ -2,7 +2,7 @@
 
 Valores esperados literales (fechas, ids, kinds); las fechas se contrastan además con el texto del BOE de cada elección.
 """
-import copy
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -13,13 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 SHA_A, SHA_B, SHA_C = "a" * 64, "b" * 64, "c" * 64
 
 
+def _blob(*partes):
+    return hashlib.sha1("|".join(partes).encode()).hexdigest()  # un activo distinto por entrada (el registro rechaza repetidos)
+
+
 def _entrada(kind="historico_m08", run="1001", provincia="nac22", eleccion="2019-11", fecha="2019-11-10", sha=SHA_A, **extra):
     stage = "M08" if kind == "historico_m08" else "M06"
+    blob = _blob(kind, run, provincia, eleccion)
     e = {
         "id": f"h{stage.lower()}-{provincia}_h{eleccion.replace('-', '_')}-{run}",
         "kind": kind, "asset_type": "electoral_product" if stage == "M08" else "territorial_product", "stage": stage,
-        "source_type": "repository_blob", "blob_sha": "1" * 40, "repository": "o/r",
-        "immutable_location": f"github-git-blob://o/r/{'1' * 40}", "sha256": sha,
+        "source_type": "repository_blob", "blob_sha": blob, "repository": "o/r",
+        "immutable_location": f"github-git-blob://o/r/{blob}", "sha256": sha,
         "territory_id": provincia, "historico_id": f"{provincia}_h{eleccion.replace('-', '_')}",
         "fuente": "historico_epoca", "run_id": run, "election_date": fecha,
         "election_id": f"generales_{provincia}_{fecha}", "expected_districts": 3,
@@ -35,8 +40,7 @@ def _entrada(kind="historico_m08", run="1001", provincia="nac22", eleccion="2019
 
 
 def _par(run="1001", provincia="nac22", eleccion="2019-11", fecha="2019-11-10"):
-    m06 = _entrada("historico_m06", run, provincia, eleccion, fecha, sha=SHA_B, blob_sha="2" * 40,
-                   immutable_location=f"github-git-blob://o/r/{'2' * 40}")
+    m06 = _entrada("historico_m06", run, provincia, eleccion, fecha, sha=SHA_B)
     m08 = _entrada("historico_m08", run, provincia, eleccion, fecha, sha=SHA_A)
     return [m06, m08]
 
@@ -182,6 +186,44 @@ class Aislamiento(unittest.TestCase):
     def test_dos_elecciones_de_la_misma_provincia_conviven(self):
         r = _registro(_par(eleccion="2019-11", fecha="2019-11-10"), _par(eleccion="2019-04", fecha="2019-04-28"))
         reg.validate_registry(r)
+
+
+class ConsumidoresDeKinds(unittest.TestCase):
+    """T-395 §6.5: los lectores del registro que filtran por kind no ven `historico_*`; si aparece uno nuevo, hay que revisarlo y declararlo aquí."""
+    REVISADOS = [
+        'herramientas/archivar_artefactos_r2.py',
+        'herramientas/catalogo_procedencia.py',
+        'herramientas/composicion_m06.py',
+        'herramientas/espejo_registro_productos.py',
+        'herramientas/evaluar_publicacion_visor.py',
+        'herramientas/g10_materializar_checkpoints.py',
+        'herramientas/g10_public_product_manifest.py',
+        'herramientas/generar_datos_abiertos.py',
+        'herramientas/generar_estado_operativo.py',
+        'herramientas/generar_hemiciclo.py',
+        'herramientas/generar_nombres_comunidades_nacional.py',
+        'herramientas/historico_autonomico.py',
+        'herramientas/inventario_ids_no_canonicos.py',
+        'herramientas/legislatura_vigente.py',
+        'herramientas/linaje_m06_m08.py',
+        'herramientas/p50_resolver.py',
+        'herramientas/p70_resolver.py',
+        'herramientas/p75_doble_vuelta_r2.py',
+        'herramientas/preparar_visor_ejecucion.py',
+        'herramientas/publicar_doble_vuelta.py',
+        'herramientas/reagregacion_autonomicas.py',
+        'herramientas/registro_publicaciones_visor.py',
+        'herramientas/resultados_ligeros.py',
+        'herramientas/resultados_partidos.py',
+    ]
+
+    def test_no_hay_lectores_nuevos_sin_revisar(self):
+        import re
+        patron = re.compile(r'canonical_m08|vigente_por_eleccion|PRODUCTION_KINDS|get\("products"|\["products"\]')
+        hallados = sorted(
+            str(f.relative_to(ROOT)) for d in ("herramientas", "ddd_core") for f in (ROOT / d).rglob("*.py")
+            if patron.search(f.read_text(encoding="utf-8", errors="replace")))
+        self.assertEqual(hallados, self.REVISADOS)
 
 
 if __name__ == "__main__":

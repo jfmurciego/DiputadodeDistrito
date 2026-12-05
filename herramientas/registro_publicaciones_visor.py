@@ -302,7 +302,7 @@ def _validate_entry(entry: dict) -> None:
             )
 
 
-def validate_registry(registry: dict) -> None:
+def validate_registry(registry: dict, pares_historicos: bool = True) -> None:
     if registry.get("schema") != SCHEMA:
         raise ValueError(f"Schema de registro no soportado: {registry.get('schema')}")
     if not isinstance(registry.get("products", []), list) or not isinstance(registry.get("ensembles", []), list):
@@ -328,7 +328,7 @@ def validate_registry(registry: dict) -> None:
             raise ValueError(f"Activo inmutable duplicado en varias entradas: {location}")
         locations.add(location)
 
-    errores_par = historico_par(registry.get("products", []))
+    errores_par = historico_par(registry.get("products", [])) if pares_historicos else []  # `upsert_entry` añade de una en una
     if errores_par:
         raise ValueError("PAR_HISTORICO_INCOMPLETO: " + "; ".join(errores_par))
     canonical_marked: set[tuple[str, str, str]] = set()
@@ -384,7 +384,7 @@ def upsert_entry(registry: dict, entry: dict) -> None:
         collection[matches[0]] = copy.deepcopy(entry)
     else:
         collection.append(copy.deepcopy(entry))
-    validate_registry(registry)
+    validate_registry(registry, pares_historicos=False)  # el par se exige al terminar el lote (make_candidate, save_registry)
 
 
 def _already_registered_reused_m06(registry: dict, entry: dict) -> bool:
