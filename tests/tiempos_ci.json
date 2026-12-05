@@ -488,6 +488,7 @@
   "test_t544_tamano_ficheros": 0.5,
   "test_t545_legacy": 0.0,
   "test_t546_retirados_arbol": 1.0,
+  "test_t548_aserciones_texto": 4.0,
   "test_t548_codigo_sin_cita": 2.0,
   "test_t550_exigir_revision": 0.1,
   "test_t552_llaves_r2": 1.0,
