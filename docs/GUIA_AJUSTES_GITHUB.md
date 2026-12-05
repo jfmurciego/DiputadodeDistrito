@@ -1,9 +1,10 @@
 # Guía de ajustes del repositorio en GitHub
 
-**Versión:** 1.2.0  
+**Versión:** 1.3.0  
 **Fecha:** 2026-12-05  
 **Estado:** candidato  
-**Anterior:** legacy/docs/GUIA_AJUSTES_GITHUB_v1.1.0_20261205.md  
+**Anterior:** legacy/docs/GUIA_AJUSTES_GITHUB_v1.2.0_20261205.md  
+**Cambios 1.3.0:** T-554 implementado: el entorno `irreversible` es una puerta sin secretos (un job vacío que pide tu aprobación); los tokens de borrado y de Zenodo se quedan donde están. El paso 8 se reescribe.  
 **Cambios 1.2.0:** el apartado 7 se contrasta con el modelo autónomo (D-286): qué paso es seguro y cuál puede parar fusiones; «Allow auto-merge» no se desactiva todavía y el bypass de la app queda en «Always».  
 **Cambios 1.1.0:** D-287 (propietario 05-12, chat del Coordinador): excepción a D-127, revisor humano solo en lo irreversible (borrado de R2 y Zenodo real) en un entorno propio `irreversible`; `produccion` sigue sin revisor. Apartado 7 con la lista corta de pasos.
 
@@ -76,8 +77,12 @@ Todo se hace en la web de GitHub y Cloudflare. «Ahora» no necesita código; «
 7. Settings → Collaborators y GitHub Apps: revisar quién escribe y qué apps entran; autenticación en dos pasos obligatoria.
 
 **Tras T-554 (código)**
-8. El borrado de R2 (poda de P70) y el paso «Depositar en Zenodo (real)» de P50 pasan al entorno `irreversible`: cada vez
-   aparece una aprobación pendiente que solo tú das en la web. Guarda ahí el token de borrado y `ZENODO_TOKEN`.
+8. Publicar, borrar de R2 y depositar en Zenodo de verdad esperan una aprobación tuya en el entorno `irreversible`, que debe
+   existir con «Required reviewers» antes de fusionar T-554 (si no existe, GitHub lo crea sin revisor y la puerta no frena
+   nada). Salen en la web con el job «Confirmar…» en espera: P70 «P73 Podar» sin simular (`confirmar_poda`), P50 con destino
+   `Zenodo` (`confirmar`: Release, Sigstore y depósito) y P40 «Publicación» pulsada a mano sin simular (`confirmar`). Simular, el
+   destino `prueba` y las publicaciones desde P00 Campaña no esperan nada (D-127). **No guardes secretos en `irreversible`**:
+   el job es una puerta vacía; los tokens se quedan en `registro`, `publicacion` y `produccion`.
 9. Los jobs con llaves de R2 están listados en `configuracion/llaves_r2_jobs.tsv` (69 hoy; solo puede encoger): un job
    nuevo con llaves falla el test `test_t552_llaves_r2` hasta que lo apruebes.
 

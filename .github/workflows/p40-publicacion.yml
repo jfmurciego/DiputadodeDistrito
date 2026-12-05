@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.14.0
+# VERSIÓN: 1.15.0
+# CAMBIOS 1.15.0: T-554 (D-287, excepción a D-127): publicar desde el botón de P40 Publicación sin simular exige antes la confirmación de un revisor
+#   humano: job nuevo `confirmar` (entorno `irreversible`, sin secretos ni permisos) que `preparar` necesita con `needs.confirmar.result == 'success'`.
+#   Desde P00 Campaña (otro `github.workflow`), y en simulación, no hay puerta nueva (D-52: la frase del propietario es el control de la campaña).
+#   El resto de jobs conserva entorno, llaves y código. Lo vigila tests/test_t554_irreversibles.py.
+# ANTERIOR (1.14.0): legacy/workflows/p40-publicacion_v1.14.0_20261205.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -101,7 +106,7 @@
 #   configuracion/doble_vuelta_publicada.json (sin ese fichero no hace nada), verifica sha256 y escribe `v4/mapa/datos/` en el sitio candidato (datos de la doble vuelta y la geometría de los distritos, que sale del GeoJSON que este mismo P40 materializa en `datos/`, simplificada con tolerancia fija); mismas credenciales R2 que el resto, `contents: read`,
 #   sin datos en git, sin entradas nuevas. Además P40 copia `visor/v4/` completo al sitio candidato (dos líneas, junto al `cp` de V3: copia y borrado de lo listado en visor/v4/NO_PUBLICAR.txt; V2 y V3 no cambian) para que el visor V4 y su
 #   `v4/mapa/datos/` lleguen juntos; la copia no publica nada por sí sola. El resto, idéntico.
-# FECHA: 2026-12-01
+# FECHA: 2026-12-05
 # ESTADO: candidato
 # CAMBIOS 1.1.0: T-377 (D-138, P28 Alternativas retirada sin sustituto): se quitan las entradas `workflow_call` `ensemble_release_tag`, `ensemble_sha256`,
 #   `scenario_id` y `scenario_strategy`, la ruta del ensemble (`resolver` ya no se salta; `publicar` corre si `preparar` terminó bien) y el paso
@@ -253,10 +258,21 @@ jobs:
             [[ "$SIMULAR" != true ]] || echo "- Simulación: no se publica nada."
           } >> "$GITHUB_STEP_SUMMARY"
 
+  confirmar:  # T-554 (D-287): la puerta humana de lo irreversible; sin secretos, sin permisos, sin pasos que cambien nada
+    name: Confirmar la publicación real
+    needs: resolver
+    if: ${{ needs.resolver.outputs.publicar == 'true' && github.workflow == 'P40 Publicación' && inputs.simular != true }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    environment: irreversible
+    steps:
+      - run: echo "Publicación real confirmada por el revisor del entorno irreversible."
+
   preparar:
     name: Preparar promoción web
-    needs: resolver
-    if: ${{ needs.resolver.outputs.publicar == 'true' }}
+    needs: [resolver, confirmar]
+    if: ${{ !cancelled() && needs.resolver.result == 'success' && needs.resolver.outputs.publicar == 'true' && (needs.confirmar.result == 'success' || !(github.workflow == 'P40 Publicación' && inputs.simular != true)) }}
     permissions:  # T-677 (T-554): sin Pages ni id-token, que solo usa `publicar`
       contents: write
       actions: read

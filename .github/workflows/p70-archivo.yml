@@ -1,7 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.4.0
-# ANTERIOR: legacy/workflows/p70-archivo_v1.3.1_20261204.yml
+# VERSIÓN: 1.5.0
+# ANTERIOR: legacy/workflows/p70-archivo_v1.4.0_20261205.yml
+# CAMBIOS 1.5.0: T-554 (D-287, excepción a D-127): el borrado real de R2 («P73 Podar» con `simular` desmarcado) exige antes la confirmación de un
+#   revisor humano: job nuevo `confirmar_poda` (entorno `irreversible`, sin secretos ni permisos) y `podar` lo necesita con `needs.confirmar_poda.result == 'success'`.
+#   La simulación no pasa por la puerta. `podar` conserva su entorno, sus llaves y su código. Lo vigila tests/test_t554_irreversibles.py.
+# ANTERIOR (1.4.0): legacy/workflows/p70-archivo_v1.4.0_20261205.yml
 # CAMBIOS 1.4.0: T-598b (D-256): P70 lee de R2 lo que P10, P30 y P20 ya no suben a Actions, con la identidad canónica
 #   (herramientas/producto_r2.py `bajar --identidad`, `existe --ficha`) y, para un run anterior a T-598b, de Actions por el envoltorio
 #   de T-721 (`--respaldo-actions`): P71 el paquete de fuentes (nombre e identidad del recibo del catálogo); P72 el inventario
@@ -27,7 +31,7 @@
 # CAMBIOS 1.1.1: T-418 (D-178): P75 imprime en el log y en el resumen `INFORME_CLAVE=` e `INFORME_SHA256=` (y el sha256 y la clave de cada ZIP): es lo que se fija en
 #   configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
 # NOMBRE DE VERSIÓN: P70 Archivo
-# FECHA: 2026-12-04
+# FECHA: 2026-12-05
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;
@@ -988,8 +992,18 @@ jobs:
           fi
 
   # ---- P73 podar
+  confirmar_poda:  # T-554 (D-287): la puerta humana del borrado irreversible; sin secretos, sin permisos, sin pasos que cambien nada
+    if: ${{ inputs.accion == 'P73 Podar' && !inputs.simular }}
+    name: Confirmar el borrado real de R2
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    environment: irreversible
+    steps:
+      - run: echo "Borrado real de R2 confirmado por el revisor del entorno irreversible."
   podar:
-    if: ${{ inputs.accion == 'P73 Podar' }}
+    needs: confirmar_poda
+    if: ${{ !cancelled() && inputs.accion == 'P73 Podar' && (inputs.simular || needs.confirmar_poda.result == 'success') }}
     concurrency:
       group: archivar-artefactos-r2
       cancel-in-progress: false
