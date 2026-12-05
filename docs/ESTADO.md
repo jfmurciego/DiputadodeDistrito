@@ -22,7 +22,7 @@ Fecha: 2026-12-05 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
 | 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la hoja de imágenes se cerró con 284 de 295; la segunda espera una ejecución del Operador |
-| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; Asturias con tolerancia aceptada (falta que MANIFEST y web la muestren); Ceuta y Melilla se rehacen; falta Extremadura |
+| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; Asturias aceptada sin evidencia del CERA (falta MANIFEST, aviso en la web y publicación); Ceuta y Melilla se rehacen; falta Extremadura |
 | 14 | Licencia del proyecto | 🟢 | PolyForm Strict 1.0.0 en `LICENSE` |
 | 15 | Plan de mejora de la investigación del 28-11 | 🟡 | 18 de 44 acciones hechas; el resto, por ventanas |
 
@@ -90,7 +90,7 @@ Fecha: 2026-12-05 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 ### 13. Autonómicas (19) · 🟡
 - **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
-- **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 la tolerancia (defecto 1,3 % frente al tope del 0,5 %, SADEI solo da municipios); queda tarea para dejar la excepción documentada en el MANIFEST y mostrar el aviso en la web, sin tocar umbrales, y una publicación. Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
+- **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 el MANIFEST sin la evidencia del CERA (participación y documento de exclusión); queda dejar la excepción documentada en el MANIFEST, mostrar el aviso en la web y publicar. Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
 - **Estado.** PolyForm Strict 1.0.0 en `LICENSE`.
