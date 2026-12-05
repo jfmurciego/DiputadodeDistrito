@@ -1,0 +1,185 @@
+"""T-599 PR 2 (diseño T-395 §4, D-256): producto de un mapa por época en R2: empaquetado, MANIFEST, semáforo, medidas y subida.
+
+Raíz sintética con su propio contrato por elección; sin red ni R2 (la subida usa un `ejecutar` simulado).
+"""
+import hashlib
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from herramientas import historico_epoca_r2 as h
+
+CONTRATO = {"eleccion": "2019-11", "fecha": "2019-11-10", "seccionado": {"anio": 2020}, "poblacion": {"anio_referencia": 2020},
+            "provincias": {
+                "22": {"territorio": "nac22", "K": 3, "estado": "LISTA", "poblacion": {"pct_no_dato": "0.0000"}},
+                "28": {"territorio": "nac28", "K": 3, "estado": "LISTA", "poblacion": {"pct_no_dato": "2.5000", "sin_poblacion_resuelto": {"x": 1}}}}}
+
+
+def _geojson(pobs):
+    return json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "geometry": None, "properties": {"district_id": i, "district_pop": p, "winner_party": "PSOE"}} for i, p in enumerate(pobs)]}).encode()
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self._t = tempfile.TemporaryDirectory()
+        self.addCleanup(self._t.cleanup)
+        self.tmp = Path(self._t.name)
+        self.root = self.tmp / "raiz"
+        (self.root / "configuracion/historico_epoca").mkdir(parents=True)
+        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(CONTRATO), encoding="utf-8")
+        self.src = self.tmp / "src"
+        self.src.mkdir()
+
+    def entradas(self, territorio="nac22", pobs=(1000, 1000, 1000), estado="PASS", k_m08=3):
+        (self.src / "m06.geojson").write_bytes(_geojson(pobs))
+        (self.src / "m08.geojson").write_bytes(_geojson([1] * k_m08))
+        (self.src / "puerta.json").write_text(json.dumps({"estado": estado, "m07": "PASS"}), encoding="utf-8")
+        (self.src / "resumen.csv").write_text("distrito,ganador\n0,PSOE\n", encoding="utf-8")
+        (self.src / "comp.csv").write_text("seccion,distrito\n1,0\n", encoding="utf-8")
+        return dict(m06=self.src / "m06.geojson", m08=self.src / "m08.geojson", puerta=self.src / "puerta.json",
+                    resumen=self.src / "resumen.csv", composicion=self.src / "comp.csv")
+
+    def empaquetar(self, territorio="nac22", run="1001", destino=None, **kw):
+        e = self.entradas(territorio, **kw)
+        return h.empaquetar("2019-11", territorio, run, destino=destino or self.tmp / f"out_{territorio}_{run}", segundos=12.34, root=self.root, **e)
+
+
+class Empaquetado(Base):
+    def test_manifiesto_con_lo_que_pide_el_registro(self):
+        m = self.empaquetar()
+        self.assertEqual((m["historico_id"], m["territory_id"], m["run_id"], m["election_date"], m["clave"]),
+                         ("nac22_h2019_11", "nac22", "1001", "2019-11-10", "productos/nac22_h2019_11/1001/"))
+        self.assertEqual(m["datos_epoca"], {"seccionado": "2020", "padron": "2020", "k_oficial": 3})
+        self.assertEqual((m["expected_districts"], m["semaforo"], m["aviso_epoca"]), (3, "verde", None))
+        self.assertEqual(m["puerta"]["estado"], "PASS")
+        self.assertEqual(sorted(m["ficheros"]), ["PUERTA_nac22_2019_11.json", "composicion_m06.csv", "nac22_h2019_11_m06_distritos.geojson.zip",
+                                                  "nac22_h2019_11_m08_distritos_resultados.geojson.zip", "resumen_electoral.csv"])
+
+    def test_el_zip_lleva_un_geojson_y_el_linaje_es_su_sha256(self):
+        d = self.tmp / "out"
+        m = self.empaquetar(destino=d)
+        z06 = d / "nac22_h2019_11_m06_distritos.geojson.zip"
+        with zipfile.ZipFile(z06) as z:
+            self.assertEqual(z.namelist(), ["nac22_h2019_11_m06_distritos.geojson"])
+        self.assertEqual(m["linaje"]["m06_sha256"], hashlib.sha256(z06.read_bytes()).hexdigest())
+
+    def test_identidad_estable_entre_repeticiones(self):
+        self.assertEqual(self.empaquetar(destino=self.tmp / "a")["identidad"], self.empaquetar(destino=self.tmp / "b")["identidad"])
+
+    def test_medidas_del_ensayo(self):
+        m = self.empaquetar(pobs=(1000, 1100, 900))  # media 1000: desvío máximo 10 %
+        self.assertEqual(m["medidas"], {"segundos": 12.3, "distritos": 3, "desvio_max_pct": 10.0})
+
+    def test_zip_de_entrada_tambien_vale(self):
+        e = self.entradas()
+        z = self.src / "m06.zip"
+        with zipfile.ZipFile(z, "w") as zf:
+            zf.writestr("x.geojson", e["m06"].read_bytes())
+        e["m06"] = z
+        m = h.empaquetar("2019-11", "nac22", "7", destino=self.tmp / "z", root=self.root, **e)
+        self.assertEqual(m["medidas"]["distritos"], 3)
+
+
+class Rechazos(Base):
+    def test_puerta_que_no_es_pass(self):
+        with self.assertRaisesRegex(h.ErrorProducto, "PUERTA_NO_PASS"):
+            self.empaquetar(estado="FAIL")
+
+    def test_distritos_distintos_de_k(self):
+        with self.assertRaisesRegex(h.ErrorProducto, "DISTRITOS_NO_CUADRAN"):
+            self.empaquetar(pobs=(1, 2))
+        with self.assertRaisesRegex(h.ErrorProducto, "DISTRITOS_NO_CUADRAN"):
+            self.empaquetar(k_m08=2)
+
+    def test_territorio_fuera_del_contrato_y_run_invalido(self):
+        with self.assertRaisesRegex(h.ErrorProducto, "no está en el contrato"):
+            self.empaquetar(territorio="nac01")
+        with self.assertRaisesRegex(h.ErrorProducto, "run_id inválido"):
+            self.empaquetar(run="../x")
+
+
+class Semaforo(unittest.TestCase):
+    def test_verde_y_ambar_con_aviso(self):
+        self.assertEqual(h.semaforo({"pct_no_dato": "0.0000"}), ("verde", None))
+        sem, aviso = h.semaforo({"pct_no_dato": "2.5000", "sin_seccionado_resuelto": {"asignadas": [1]}})
+        self.assertEqual(sem, "ambar")
+        self.assertIn("2.50 % de la población sin dato", aviso)
+        self.assertIn("asignadas a la sección que las contiene", aviso)
+
+    def test_ambar_solo_por_marca(self):
+        self.assertEqual(h.semaforo({"pct_no_dato": "0.0000", "sin_cuadre_municipal": [1]})[0], "ambar")
+
+
+class Ambar(Base):
+    def test_provincia_ambar_lleva_aviso_en_el_manifiesto(self):
+        m = self.empaquetar(territorio="nac28")
+        self.assertEqual(m["semaforo"], "ambar")
+        self.assertTrue(m["aviso_epoca"].startswith("Parte de la población de esta época es estimada"))
+
+
+class Relectura(Base):
+    def test_comprobar_acepta_lo_empaquetado_y_rechaza_cambios(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        self.assertEqual(h.comprobar_manifiesto(d)["historico_id"], "nac22_h2019_11")
+        (d / "resumen_electoral.csv").write_text("alterado\n", encoding="utf-8")
+        with self.assertRaisesRegex(h.ErrorProducto, "FICHERO_DISTINTO"):
+            h.comprobar_manifiesto(d)
+
+    def test_resumen_junta_los_manifiestos(self):
+        self.empaquetar(destino=self.tmp / "t" / "a")
+        self.empaquetar(territorio="nac28", destino=self.tmp / "t" / "b")
+        csv_txt, md = h.resumen([self.tmp / "t"])
+        self.assertEqual(csv_txt.splitlines()[0], "eleccion,historico_id,K,puerta,semaforo,segundos,desvio_max_pct")
+        self.assertEqual(csv_txt.splitlines()[1:], ["2019-11,nac22_h2019_11,3,PASS,verde,12.3,0.0", "2019-11,nac28_h2019_11,3,PASS,ambar,12.3,0.0"])
+        self.assertIn("| 2019-11 | nac28_h2019_11 | 3 | PASS | ambar | 12.3 | 0.0 |", md)
+
+
+class Subida(Base):
+    CFG = {"AWS_ACCESS_KEY_ID": "a", "AWS_SECRET_ACCESS_KEY": "b", "R2_ACCOUNT_ID": "c", "R2_BUCKET": "bk"}
+
+    class R:
+        def __init__(self, rc=0, stdout=b""):
+            self.returncode, self.stdout = rc, stdout
+
+    def test_sube_los_ficheros_y_el_manifiesto_el_ultimo(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        llamadas = []
+
+        def ej(args):
+            llamadas.append(args)
+            return self.R(1) if args[1] == "head-object" else self.R(0)
+        clave = h.subir(d, ej, self.CFG)
+        self.assertEqual(clave, "productos/nac22_h2019_11/1001/")
+        destinos = [a[3] for a in llamadas if a[:2] == ["s3", "cp"]]
+        self.assertEqual(destinos[-1], "s3://bk/productos/nac22_h2019_11/1001/MANIFEST.json")
+        self.assertEqual(len(destinos), 6)
+
+    def test_misma_identidad_no_reescribe_y_otra_identidad_falla(self):
+        d = self.tmp / "p"
+        man = self.empaquetar(destino=d)
+        llamadas = []
+
+        def ej_igual(args):
+            llamadas.append(args)
+            return self.R(0, json.dumps({"identidad": man["identidad"]}).encode())
+        self.assertEqual(h.subir(d, ej_igual, self.CFG), man["clave"])
+        self.assertFalse([a for a in llamadas if a[:2] == ["s3", "cp"] and a[2] != f"s3://bk/{man['clave']}MANIFEST.json"])
+        with self.assertRaises(SystemExit) as cm:
+            h.subir(d, lambda a: self.R(0, json.dumps({"identidad": "0" * 64}).encode()), self.CFG)
+        self.assertEqual(cm.exception.code, 45)
+
+    def test_sin_claves_de_r2_es_configuracion(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        with self.assertRaises(SystemExit) as cm:
+            h.subir(d, lambda a: self.R(0), {k: "" for k in self.CFG})
+        self.assertEqual(cm.exception.code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
