@@ -60,7 +60,10 @@ ORD = [  # (municipio, distrito, sección, mesa, {partido: votos})
     (1, 1, 1, "U", {"PP": 120, "PSOE": 80, "VOX": 20, "ESCAÑOS EN BLANCO": 5}),
     (89, 2, 3, "A", {"PP": 300, "PSOE": 250, "VOX": 70, "ESCAÑOS EN BLANCO": 9}),
     (89, 2, 3, "B", {"PP": 310, "PSOE": 240, "VOX": 60, "ESCAÑOS EN BLANCO": 11}),
+    (89, 2, 40, "A", {"PP": 10, "PSOE": 7, "VOX": 3, "ESCAÑOS EN BLANCO": 1}),  # sección ausente del seccionado: va a la 003 (equivalencias_seccion)
 ]
+REMAP = {"2608902040": "2608902003"}
+TABLA_SINTETICA = "seccion_zip,seccion_m06,tipo,peso_area,frac_m06\n2608902040,2608902003,reparto,1.000000,0.500000\n"
 CERA = (200, 1, 1, "U", {"PP": 7, "PSOE": 5, "VOX": 2, "ESCAÑOS EN BLANCO": 1})
 
 
@@ -92,7 +95,9 @@ def _contrato_sintetico(datos: bytes, ord_=ORD, cera=CERA) -> dict:
     ordinarias, cera_p = _suma(ord_), _suma([cera])
     oficial = {p: ordinarias.get(p, 0) + cera_p.get(p, 0) for p in set(ordinarias) | set(cera_p)}
     c["source_sha256"], c["source_bytes"] = _sha(datos), len(datos)
-    c["expected"] = {"ccaa": "17", "sections": len({(m, d, s) for m, d, s, _me, _v in ord_}), "polling_stations": len(ord_),
+    c["equivalencias_seccion"] = {"tabla": {"ruta": "configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
+                                  "secciones": dict(REMAP)}
+    c["expected"] = {"ccaa": "17", "sections": len({(m, d, s) for m, d, s, _me, _v in ord_ if (m, d, s) != (89, 2, 40)}), "polling_stations": len(ord_),
                      "parties": len(ordinarias), "candidate_votes": sum(ordinarias.values())}
     c["official_totals"]["partidos"] = oficial
     c["official_totals"]["candidate_votes_total"] = sum(oficial.values())
@@ -113,7 +118,7 @@ class ContratoReal(unittest.TestCase):
         r = fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=ROOT)
         self.assertEqual(r["official_totals"]["partidos"], OFICIAL_2023)
         self.assertEqual(r["official_totals"]["candidate_votes_total"], 165559)  # 5170 filas, 517 mesas, 345 secciones medidas por el Planificador
-        self.assertEqual(r["expected"], {"ccaa": "17", "sections": 344, "polling_stations": 516, "parties": 10, "candidate_votes": 164561})
+        self.assertEqual(r["expected"], {"ccaa": "17", "sections": 343, "polling_stations": 516, "parties": 10, "candidate_votes": 164561})
 
     def test_reparto_menos_cera_es_la_tabla_sin_cera_de_bloques(self):
         """Fuente independiente: bloques_partidos_autonomicas (suma por sección sin CERA, con su sha256) = reparto oficial − CERA, partido a partido."""
@@ -149,7 +154,7 @@ class Conversion(unittest.TestCase):
     def test_votos_por_seccion_y_partido_sin_cera_ni_otros_anios(self):
         datos = _csv()
         resumen, texto = self._convertir(datos)
-        self.assertEqual((resumen["polling_stations"], resumen["sections"], resumen["parties"], resumen["candidate_votes"]), (3, 2, 4, 1475))
+        self.assertEqual((resumen["polling_stations"], resumen["sections"], resumen["parties"], resumen["candidate_votes"]), (4, 2, 4, 1496))
         self.assertEqual(resumen["cera_excluded"], {"records": 4, "candidate_votes": 15, "municipio": 200})
         filas = list(csv.DictReader(io.StringIO(texto)))
         por_seccion: dict[tuple[str, str], int] = {}
@@ -158,8 +163,10 @@ class Conversion(unittest.TestCase):
             k = (f["codigo_municipio"] + f["codigo_distrito"] + f["codigo_seccion"], f["partido"])
             por_seccion[k] = por_seccion.get(k, 0) + int(f["votos"])
         self.assertEqual(por_seccion[("001" + "01" + "001", "PP")], 120)
-        self.assertEqual(por_seccion[("089" + "02" + "003", "PP")], 610)  # mesas A y B de la misma sección
-        self.assertEqual(por_seccion[("089" + "02" + "003", "ESCAÑOS EN BLANCO")], 20)  # la «Ñ» ISO-8859-1 sale bien
+        self.assertEqual(por_seccion[("089" + "02" + "003", "PP")], 620)  # mesas A y B de la 003 más la 040 llevada a ella (10)
+        self.assertEqual(por_seccion[("089" + "02" + "003", "ESCAÑOS EN BLANCO")], 21)  # la «Ñ» ISO-8859-1 sale bien
+        self.assertEqual(resumen["secciones_llevadas"], {"2608902040": {"a": "2608902003", "votos": 21}})
+        self.assertIn("A~040", {f["codigo_mesa"] for f in filas})  # la mesa conserva su origen: no choca con la A de la 003
         self.assertFalse(any(k[0].startswith("200") for k in por_seccion))  # el CERA no es una sección
         self.assertNotIn(999, [int(f["votos"]) for f in filas])  # 2019 ignorado
 
@@ -180,7 +187,7 @@ class Conversion(unittest.TestCase):
             with (tmp / "paquete/data/resultados_electorales_normalizados.csv").open(encoding="utf-8") as fh:
                 filas = {(f["CUSEC_KEY"], f["party"]): int(f["votes"]) for f in csv.DictReader(fh, delimiter=";")}
             self.assertEqual(filas[("2600101001", "PP")], 120)
-            self.assertEqual(filas[("2608902003", "VOX")], 130)
+            self.assertEqual(filas[("2608902003", "VOX")], 133)
             self.assertEqual(len({k[0] for k in filas}), 2)
             self.assertEqual(json.loads((tmp / "paquete/manifest.json").read_text(encoding="utf-8"))["decision"], "ACQUIRE")
 
@@ -255,6 +262,7 @@ class ContratoInvalido(unittest.TestCase):
             (tmp / "configuracion").mkdir()
             (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            shutil.copy(ROOT / "configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "configuracion/equivalencia_secciones_congreso_2023.csv")
             return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
 
     def test_control_positivo(self):
@@ -301,6 +309,60 @@ class ContratoInvalido(unittest.TestCase):
         self.assertIn("desconocido", str(cm.exception))
 
 
+class EquivalenciaDeSeccion(unittest.TestCase):
+    """La sección del CSV que no está en el seccionado va a su contenedora solo con un par de la tabla gobernada (sha256 fijado, peso de área 1,0)."""
+
+    TABLA = "configuracion/equivalencia_secciones_congreso_2023.csv"
+
+    def test_el_par_real_esta_en_la_tabla_gobernada(self):
+        eq = _contrato_real()["equivalencias_seccion"]
+        self.assertEqual(eq["secciones"], {"2608904040": "2608904034"})
+        lineas = (ROOT / self.TABLA).read_text(encoding="utf-8").splitlines()
+        self.assertIn("2608904040,2608904034,reparto,1.000000,0.456058", lineas)  # literal de la tabla (T-85/T-103), no recalculado
+        self.assertEqual(eq["tabla"]["sha256"], _sha((ROOT / self.TABLA).read_bytes()))
+
+    def _resolver(self, cambio_tabla=None, cambio_contrato=None):
+        cfg = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+        cfg["contracts"] = {EID: copy.deepcopy(cfg["contracts"][EID])}
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "configuracion").mkdir()
+            tabla = (ROOT / self.TABLA).read_text(encoding="utf-8")
+            if cambio_tabla:
+                tabla = cambio_tabla(tabla)
+            (tmp / self.TABLA).write_text(tabla, encoding="utf-8")
+            if cambio_contrato:
+                cambio_contrato(cfg["contracts"][EID])
+            (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+            (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
+
+    def _falla(self, texto, **kw):
+        with self.assertRaises(ValueError) as cm:
+            self._resolver(**kw)
+        self.assertIn("CONTRATO_CSV_INVALIDO", str(cm.exception))
+        self.assertIn(texto, str(cm.exception))
+
+    def test_control_positivo(self):
+        self.assertEqual(self._resolver()["territory_id"], AUT)
+
+    def test_tabla_con_otro_sha256(self):
+        self._falla("sha256", cambio_tabla=lambda t: t + "9999999999,9999999999,1:1,1.000000,1.000000\n")
+
+    def test_par_ausente_de_la_tabla(self):
+        self._falla("no está en la tabla", cambio_contrato=lambda c: c["equivalencias_seccion"].update(secciones={"2608904040": "2608904001"}))
+
+    def test_seccion_no_contenida_entera(self):
+        def parcial(c):
+            t = c["equivalencias_seccion"]["tabla"]
+            c["equivalencias_seccion"]["secciones"] = {"4509901003": "4509901001"}  # fila real con peso_area 0,494896
+            c["equivalencias_seccion"]["tabla"] = t
+        self._falla("no es una sección contenida entera", cambio_contrato=parcial)
+
+    def test_sin_secciones(self):
+        self._falla("sin secciones", cambio_contrato=lambda c: c["equivalencias_seccion"].update(secciones={}))
+
+
 class PasoRealDeLaP12(unittest.TestCase):
     """El `run:` real «Recuperar y convertir…» de P12 bajo `bash -eo pipefail`, con un `curl` de prueba que sirve el CSV sintético."""
 
@@ -319,6 +381,7 @@ class PasoRealDeLaP12(unittest.TestCase):
             cfg = {"schema": "ddd-infoelectoral-contracts/1.0", "contracts": {EID: {k: v for k, v in contrato.items() if k != "election_id"}}}
             (raiz / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (raiz / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            (raiz / "configuracion/equivalencia_secciones_congreso_2023.csv").write_text(TABLA_SINTETICA, encoding="utf-8")
             (Path(tmp) / "servido.csv").write_bytes(datos)
             curl = bin_ / "curl"
             curl.write_text('#!/bin/bash\nwhile [ $# -gt 0 ]; do case "$1" in -o) o="$2"; shift;; esac; shift; done\ncp "%s" "$o"\n' % (Path(tmp) / "servido.csv"))
@@ -340,7 +403,7 @@ class PasoRealDeLaP12(unittest.TestCase):
         datos = _csv()
         r, conv = self._ejecutar(datos, _contrato_sintetico(datos))
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertEqual((conv["sections"], conv["polling_stations"]), (2, 3))
+        self.assertEqual((conv["sections"], conv["polling_stations"]), (2, 4))
         self.assertEqual(conv["cera_excluded"]["candidate_votes"], 15)
 
     def test_el_paso_real_con_otro_sha256_sale_con_53(self):

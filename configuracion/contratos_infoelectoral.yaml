@@ -2647,10 +2647,14 @@ contracts:
     province: '26'
     expected:
       ccaa: '17'
-      sections: 344
+      sections: 343
       polling_stations: 516
       parties: 10
       candidate_votes: 164561
+    equivalencias_seccion:
+      tabla: {ruta: configuracion/equivalencia_secciones_congreso_2023.csv, sha256: 45befb7610aeaf8d0407a06676a2e4d4f79d00a02169d7ac479f5fcea3822bdd}
+      decision: D-17; T-85 y T-103 (sección contenida entera en otra del seccionado 2023; asignación 1:1, igual que en el Congreso de La Rioja)
+      secciones: {'2608904040': '2608904034'}
     official_totals:
       publisher: Gobierno de La Rioja — Datos abiertos, reparto de escaños del Parlamento 2023 (reparto_escanos.csv)
       url: https://ias1.larioja.org/opendata/download?r=Y2Q9MzkyfGNmPTAz

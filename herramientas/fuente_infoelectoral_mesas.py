@@ -8,7 +8,9 @@ CAMBIOS 1.4.0 (T-745): lectura del CSV oficial de resultados por mesa del Gobier
   (ISO-8859-1, «;»), se queda con el año del contrato, aparta la pseudo-sección del CERA (código de municipio fuera del INE, como el 999 de Interior;
   sin geometría) y exige que ordinarias + CERA sumen el reparto oficial partido a partido (fichero distinto, con su sha256), que el CERA no sea negativo
   y que no pase del 2 % (D-274). La exclusión se prueba también por el nombre: las filas de ese código se llaman «Residentes Ausentes» (columna
-  MUNICIPIO) y ninguna fila ordinaria lleva ese nombre. El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
+  MUNICIPIO) y ninguna fila ordinaria lleva ese nombre. Una sección del CSV que no está en el seccionado del mapa (2608904040, Logroño) se lleva a su sección
+  contenedora con la correspondencia ya gobernada del Congreso 2023 (`equivalencia_secciones_congreso_2023.csv`, T-85/T-103: «contenida», peso de área 1,0):
+  `resolve` comprueba el sha256 de la tabla y la fila, y `convert` aplica solo los pares declarados en el contrato (`equivalencias_seccion`). El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
 ANTERIOR (1.3.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.3.0_20261205.py
 CAMBIOS 1.3.0 (T-741): `resolve` valida el CERA DERIVADO de un contrato (`official_totals.cera.origen: derivado`; elecciones locales, cuyo
   fichero por mesa no trae CERA: Asambleas de Ceuta y Melilla 2023). Solo se acepta con las cuatro condiciones de D-274, que se recalculan
@@ -129,7 +131,7 @@ def _validar_cera_derivado(election_id: str, official: dict, expected: dict, roo
         raise ValueError(f"CERA_DERIVADO_NO_VALIDO ({election_id}): " + "; ".join(fallos))
 
 
-def _validar_contrato_csv_larioja(election_id: str, row: dict) -> None:
+def _validar_contrato_csv_larioja(election_id: str, row: dict, root_dir: Path) -> None:
     """T-745: un contrato de CSV por mesa sin blancos ni nulos. Ordinarias + CERA = reparto oficial por partido (D-274: el total viene de otro fichero)."""
     expected, official = row["expected"] or {}, row["official_totals"] or {}
     for key in ("ccaa", "sections", "polling_stations", "candidate_votes", "parties"):
@@ -154,8 +156,34 @@ def _validar_contrato_csv_larioja(election_id: str, row: dict) -> None:
                 fallos.append(f"CERA negativo o mayor que el reparto en {p}")
         if int(cera["candidate_votes"]) > TOPE_CERA_DERIVADO * int(official["candidate_votes_total"]):
             fallos.append(f"el CERA supera el {TOPE_CERA_DERIVADO:.0%} de los votos oficiales")
+    fallos += _validar_equivalencias_seccion(row.get("equivalencias_seccion"), root_dir)
     if fallos:
         raise ValueError(f"CONTRATO_CSV_INVALIDO ({election_id}): " + "; ".join(fallos))
+
+
+def _validar_equivalencias_seccion(eq: dict | None, root_dir: Path) -> list[str]:
+    """Cada par declarado debe estar en la tabla gobernada (sha256 fijado) como sección contenida entera (peso de área 1,0)."""
+    if not eq:
+        return []
+    fallos = []
+    try:
+        tabla = (root_dir / str(eq["tabla"]["ruta"])).resolve()
+        tabla.relative_to(root_dir.resolve())
+        if _sha256(tabla) != str(eq["tabla"]["sha256"]).lower():
+            return ["la tabla de equivalencias no tiene el sha256 del contrato"]
+        with tabla.open(encoding="utf-8", newline="") as fh:
+            filas = {(r["seccion_zip"], r["seccion_m06"]): r for r in csv.DictReader(fh)}
+        for origen, destino in (eq.get("secciones") or {}).items():
+            r = filas.get((str(origen), str(destino)))
+            if r is None:
+                fallos.append(f"el par {origen}→{destino} no está en la tabla de equivalencias")
+            elif float(r["peso_area"]) != 1.0 or r["tipo"] not in ("reparto", "contenida", "1:1"):
+                fallos.append(f"el par {origen}→{destino} no es una sección contenida entera (tipo {r['tipo']}, peso_area {r['peso_area']})")
+        if not eq.get("secciones"):
+            fallos.append("equivalencias_seccion sin secciones")
+    except (KeyError, OSError, ValueError, TypeError) as exc:
+        fallos.append(f"equivalencias_seccion ilegible ({type(exc).__name__}: {exc})")
+    return fallos
 
 
 def resolve(*, election_id: str, territory_id: str, election_date: str,
@@ -190,7 +218,7 @@ def resolve(*, election_id: str, territory_id: str, election_date: str,
         raise ValueError(f"Contrato Infoelectoral de otra identidad: {election_id}")
     expected = row["expected"] or {}
     if formato:
-        _validar_contrato_csv_larioja(election_id, row)
+        _validar_contrato_csv_larioja(election_id, row, root_dir)
         return {"election_id": election_id, **row}
     for key in ("ccaa", "sections", "polling_stations", "candidate_votes", "blank_votes",
                 "null_votes", "voters", "parties"):
@@ -324,6 +352,8 @@ def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_s
     expected, official = contract["expected"], contract["official_totals"]
     cera_municipio = int(official["cera"]["municipio"])
     cera_nombre = str(official["cera"]["nombre"]).strip().casefold()
+    remap = {str(k): str(v) for k, v in ((contract.get("equivalencias_seccion") or {}).get("secciones") or {}).items()}
+    llevadas: dict[str, int] = defaultdict(int)
     anio, province, ccaa = str(contract["anio_electoral"]), str(contract["province"]).zfill(2), str(expected["ccaa"]).zfill(2)
     votos: dict[tuple, dict[str, int]] = defaultdict(dict)
     cera: dict[str, int] = defaultdict(int)
@@ -359,6 +389,11 @@ def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_s
             if not r["MESA"]:
                 raise ValueError(f"Mesa vacía: {fila[:7]}")
             clave = (province, f"{int(r['CODIGO_MUNICIPIO']):03d}", f"{int(r['DISTRITO']):02d}", f"{int(r['SECCION']):03d}", r["MESA"])
+            cusec = "".join(clave[:4])
+            if cusec in remap:  # sección del CSV ausente del seccionado: va a la contenedora con la tabla gobernada; la mesa conserva su origen
+                d = remap[cusec]
+                clave = (d[:2], d[2:5], d[5:7], d[7:10], f"{r['MESA']}~{cusec[7:]}")
+                llevadas[cusec] += n
             if partido in votos[clave]:
                 raise ValueError(f"Candidatura repetida en la mesa {clave}: {partido}")
             votos[clave][partido] = n
@@ -393,6 +428,7 @@ def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_s
     return {"schema": "ddd.infoelectoral-conversion/1.0", "election_id": contract["election_id"], "source_sha256": actual_sha,
             "province": province, **resumen,
             "cera_excluded": {"records": cera_filas, "candidate_votes": sum(cera.values()), "municipio": cera_municipio},
+            "secciones_llevadas": {k: {"a": remap[k], "votos": v} for k, v in sorted(llevadas.items())},
             "csv_sha256": _sha256(out_csv)}
 
 
