@@ -253,7 +253,15 @@ class ManifestComunidadDatos(unittest.TestCase):
         self.assertEqual(e["cera"]["votos"], ausentes)
         self.assertEqual(self._man("aut03")["cuadre"]["votos_entrada"], total - ausentes)
         self.assertFalse(e["ok"])
-        self.assertIn("sin total oficial independiente", e["motivo"])  # el MANIFEST no lleva el total con fuente y sha256
+        # T-736: el MANIFEST lleva el total oficial con la fuente y el sha256 de SADEI (valores literales, no recalculados)
+        c = self._man("aut03")["cuadre"]
+        self.assertEqual(c["total_oficial"], 527500)
+        self.assertEqual(c["total_oficial_fuente"], {"fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+                                                      "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"})
+        self.assertEqual(e["total_oficial"], 527500)
+        self.assertEqual((e["defecto_frente_total"], e["cera"]["sobre_total_oficial"]), (0.0, 0.013335))  # 1,33 % es el peso del CERA, informativo
+        self.assertTrue(e["cera"]["condiciones"]["hasta_2_por_ciento"])
+        self.assertNotIn("sin total oficial independiente", e["motivo"])
         self.assertIn("participacion_menor_que_mesas", e["motivo"])
         self.assertIn("exclusion_documentada", e["motivo"])
         self.assertNotIn("supera D-17", e["motivo"])

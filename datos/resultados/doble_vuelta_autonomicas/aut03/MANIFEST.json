@@ -8,27 +8,27 @@
     "aceptado": false,
     "condiciones": {
      "exclusion_documentada": false,
-     "hasta_2_por_ciento": false,
+     "hasta_2_por_ciento": true,
      "no_negativo": false,
      "participacion_menor_que_mesas": false
     },
     "origen": "oficial",
-    "sobre_total_oficial": null,
+    "sobre_total_oficial": 0.013335,
     "votos": 7034
    },
    "cera_excluido": [],
-   "defecto_frente_total": null,
+   "defecto_frente_total": 0.0,
    "fuera_de_distritos": {
     "cera": 7034,
     "sin_desglosar": 0
    },
-   "motivo": "sin total oficial independiente con fuente y sha256 verificables: D-17 no se puede medir; CERA no aceptado por D-274, falla: no_negativo, hasta_2_por_ciento, participacion_menor_que_mesas, exclusion_documentada",
+   "motivo": "CERA no aceptado por D-274, falla: no_negativo, participacion_menor_que_mesas, exclusion_documentada",
    "nivel": "municipio",
    "no_geolocalizado_frente_fuente": 0.0,
    "ok": false,
    "perdida_frente_fuente": 0.0,
    "perdidos_por_causa": {},
-   "total_oficial": null,
+   "total_oficial": 527500,
    "votos_perdidos": 0
   }
  },
