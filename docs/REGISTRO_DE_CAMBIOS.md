@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.913
+Versión: 1.0.914
 Fecha: 2026-12-05
-Alcance: Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)
+Alcance: Coordinador — Estado, lecciones y decisión sobre Asturias
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_operador-ficha-renovacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8a8be9caba7b92e0421c019e4d26cbe3f429eb91
+Cambios/motivo: entrada docs/registro/2026-12-05_coordinador-estado-lecciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:43b688329048116665a185da749748ea78f4dd3a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:8a8be9caba7b92e0421c019e4d26cbe3f429eb91
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.914 · [2026-12-05 — Coordinador — Estado, lecciones y decisión sobre Asturias](registro/2026-12-05_coordinador-estado-lecciones.md)
 - 1.0.913 · [2026-12-05 — Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)](registro/2026-12-05_operador-ficha-renovacion.md)
 - 1.0.912 · [2026-12-05 — T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19](registro/2026-12-05_t735-rutas-robot-aut.md)
 - 1.0.911 · [2026-12-05 — Coordinador — Traspaso por relevo de contexto](registro/2026-12-05_coordinador-traspaso.md)
