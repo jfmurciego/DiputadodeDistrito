@@ -3,11 +3,12 @@
 """Respaldo de R2 para la descarga de P40 Publicación cuando el run vigente ya caducó en Actions (T-709).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
-FECHA: 2026-12-04
+FECHA: 2026-12-05
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/p40_respaldo_r2_v1.0.0_20261204.py
+ANTERIOR: legacy/herramientas/p40_respaldo_r2_v1.1.0_20261205.py
+CAMBIOS 1.1.1: T-749: el M08 también se busca con el nombre de campaña (`…-M08-campaign-…--<territorio>`) si el territorio del run se conoce.
 CAMBIOS 1.1.0: T-733: `--campana <espacio>` para la descarga de una campaña (`<run>:<espacio>`): si el `ddd-state-<run>-M06-<espacio>` caducó
   en Actions (la API lo da por nombre: 404/410 del run, ninguno con ese nombre o todos caducados), restaura `ddd-minimo-<run>-M06-<espacio>`
   de `orchestracion/archivo_r2.json` y lo comprueba entero antes de escribir nada: sha256 del índice; territorio y `artefacto_origen` del índice;
@@ -101,9 +102,10 @@ def respaldar(run: str, destino: Path, root: Path = ROOT, consulta=consultar_art
         return RC_NO_CADUCADO
     man = manifiesto or root / "orchestracion" / "archivo_r2.json"
     datos = json.loads(man.read_text(encoding="utf-8")) if man.is_file() else {}
-    if r2.buscar(run, "M08", datos) is None:
+    terr = None if t == "desconocido" else t
+    if r2.buscar(run, "M08", datos, terr) is None:
         return _parar(t, run, f"no hay ddd-minimo-{run}-M08 en R2 (orchestracion/archivo_r2.json)")
-    rc = r2.restaurar(run, destino, estados=("M08",), manifiesto=man, cp=cp)
+    rc = r2.restaurar(run, destino, estados=("M08",), manifiesto=man, cp=cp, territorio=terr)
     if rc != 0:
         return _parar(t, run, f"el respaldo de R2 no se pudo usar (restaurar_estado_r2 rc={rc}; motivo en las líneas anteriores)")
     print(f"P40_RESPALDO_R2: {t}: run {run} restaurado desde R2 (ddd-minimo-{run}-M08, sha256 verificado)")

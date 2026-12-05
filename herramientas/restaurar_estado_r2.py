@@ -3,15 +3,17 @@
 """Restaura desde R2 el estado M08/M06 de un run cuyo artefacto de Actions ya no existe (T-305).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Restauración del estado final desde R2
-FECHA: 2026-11-22
+FECHA: 2026-12-05
 ESTADO: candidato
-CAMBIOS: 1.1.0 (T-443, D-188): si la entrada de orchestracion/archivo_r2.json lleva `clave_anterior` (ruta vieja, transición al árbol nuevo), la
+CAMBIOS: 1.2.0 (T-749): `buscar(..., territorio=)` acepta también el artefacto de campaña `ddd-minimo-<run>-<estado>-campaign-<run>-<intento>--<ranura>--<territorio>`
+  (lo que registran las P00 de campaña; antes aut03 daba SIN_PAQUETE_EN_R2): solo con territorio, que debe coincidir (nombre y entrada), y con UNA sola entrada
+  (dos = ambiguo, falla cerrado). `restaurar(..., territorio=)` y `--territorio` lo propagan. 1.1.0 (T-443, D-188): si la entrada de orchestracion/archivo_r2.json lleva `clave_anterior` (ruta vieja, transición al árbol nuevo), la
   prueba cuando falta el objeto de la clave de la entrada; sha256 distinto sigue fallando cerrado (53). 1.0.0: fichero nuevo (T-305).
 MOTIVO: la poda T-278 borró de Actions el ddd-state-<run>-M08 de los runs ya archivados en R2 y la P50 por lotes solo lo buscaba
   allí (LOTE_RECHAZADO «sin producto publicable», run 43617006619).
-ANTERIOR: legacy/herramientas/restaurar_estado_r2_v1.0.0_20261122.py
+ANTERIOR: legacy/herramientas/restaurar_estado_r2_v1.1.0_20261205.py
 QUÉ HACE: busca en orchestracion/archivo_r2.json el paquete ``ddd-minimo-<run>-<estado>`` (por defecto M08 y luego M06), lo baja de R2
   (aws s3 cp, como fuente_r2.py), verifica su sha256 contra el manifiesto y extrae ``estado/`` en
   ``<destino>/ddd-state-<run>-<estado>/``. Salidas: 0 restaurado; 3 no está en el manifiesto o R2 no disponible/sin credenciales
@@ -23,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 import zipfile
@@ -35,12 +38,20 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFIESTO = ROOT / "orchestracion" / "archivo_r2.json"
 
 
-def buscar(run: str, estado: str, manifiesto: dict) -> tuple[str, dict] | None:
+def buscar(run: str, estado: str, manifiesto: dict, territorio: str | None = None) -> tuple[str, dict] | None:
+    """Entrada del paquete `ddd-minimo-<run>-<estado>`. Exacto primero; con `territorio`, también el nombre de campaña
+    `…-campaign-<run>-<intento>--<ranura>--<territorio>` (una sola entrada con ese territorio; si hay dos, None)."""
     nombre = f"ddd-minimo-{run}-{estado}"
-    for clave, e in manifiesto.get("artefactos", {}).items():
+    arts = manifiesto.get("artefactos", {})
+    for clave, e in arts.items():
         if str(e.get("run_id")) == str(run) and e.get("artefacto") == nombre:
             return clave, e
-    return None
+    if not territorio:
+        return None
+    rx = re.compile(re.escape(nombre) + r"-campaign-\d+-\d+--\d+--" + re.escape(str(territorio)) + r"$")
+    hallados = [(c, e) for c, e in arts.items()
+                if str(e.get("run_id")) == str(run) and rx.match(str(e.get("artefacto", ""))) and e.get("territorio", territorio) == territorio]
+    return hallados[0] if len(hallados) == 1 else None
 
 
 def _extraer(archivo: Path, destino: Path) -> int:
@@ -57,11 +68,11 @@ def _extraer(archivo: Path, destino: Path) -> int:
     return n
 
 
-def restaurar(run: str, destino: Path, estados=("M08", "M06"), manifiesto: Path = MANIFIESTO, cp=fuente_r2._cp) -> int:
+def restaurar(run: str, destino: Path, estados=("M08", "M06"), manifiesto: Path = MANIFIESTO, cp=fuente_r2._cp, territorio: str | None = None) -> int:
     man = json.loads(manifiesto.read_text(encoding="utf-8")) if manifiesto.is_file() else {}
     buscadas = []
     for estado in estados:
-        hallado = buscar(run, estado, man)
+        hallado = buscar(run, estado, man, territorio)
         buscadas.append(f"ddd-minimo-{run}-{estado}" + ("" if hallado else " (no está en orchestracion/archivo_r2.json)"))
         if not hallado:
             continue
@@ -95,8 +106,9 @@ def main(argv=None) -> int:
     ap.add_argument("run")
     ap.add_argument("destino")
     ap.add_argument("--estados", default="M08,M06")
+    ap.add_argument("--territorio", default=None, help="id del territorio: admite el paquete de campaña (-campaign-…--<territorio>)")
     a = ap.parse_args(argv)
-    return restaurar(a.run, Path(a.destino), tuple(a.estados.split(",")))
+    return restaurar(a.run, Path(a.destino), tuple(a.estados.split(",")), territorio=a.territorio)
 
 
 if __name__ == "__main__":
