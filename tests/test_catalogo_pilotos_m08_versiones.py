@@ -77,6 +77,7 @@ def _push_pilot(remote: Path, path: Path, territory_id: str, name: str, pilot_co
 
 @unittest.skipUnless(shutil.which("git"), "git executable required")
 class CatalogPilotM08EvolutionTests(unittest.TestCase):
+    # foto: 2026-12-05 repositorio git sintético en tmp; «2025» es la etiqueta de edición, no un cierre
     def test_old_product_registers_after_two_pilot_additions_and_push_race(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
@@ -262,6 +263,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
 
 
 class ElectoralSourceRecoveryPrecedenceTests(unittest.TestCase):
+    # foto: 2026-12-05 raíz sintética en tmp; «2025» es la etiqueta de edición, no un cierre
     def test_declared_current_receipt_wins_over_stale_legacy_receipt(self):
         from herramientas.detectar_producto_electoral_huerfano import _receipt
         with tempfile.TemporaryDirectory() as td:
