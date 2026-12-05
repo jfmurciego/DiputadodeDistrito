@@ -7,7 +7,8 @@ CAMBIOS 1.4.0 (T-745): lectura del CSV oficial de resultados por mesa del Gobier
   2023): `resolve` pide un contrato propio (año, provincia, totales sin CERA, reparto oficial por partido y el municipio del CERA) y `convert` lee el CSV
   (ISO-8859-1, «;»), se queda con el año del contrato, aparta la pseudo-sección del CERA (código de municipio fuera del INE, como el 999 de Interior;
   sin geometría) y exige que ordinarias + CERA sumen el reparto oficial partido a partido (fichero distinto, con su sha256), que el CERA no sea negativo
-  y que no pase del 2 % (D-274). El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
+  y que no pase del 2 % (D-274). La exclusión se prueba también por el nombre: las filas de ese código se llaman «Residentes Ausentes» (columna
+  MUNICIPIO) y ninguna fila ordinaria lleva ese nombre. El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
 ANTERIOR (1.3.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.3.0_20261205.py
 CAMBIOS 1.3.0 (T-741): `resolve` valida el CERA DERIVADO de un contrato (`official_totals.cera.origen: derivado`; elecciones locales, cuyo
   fichero por mesa no trae CERA: Asambleas de Ceuta y Melilla 2023). Solo se acepta con las cuatro condiciones de D-274, que se recalculan
@@ -137,8 +138,8 @@ def _validar_contrato_csv_larioja(election_id: str, row: dict) -> None:
     partidos, cera = official.get("partidos") or {}, official.get("cera") or {}
     cera_partidos = cera.get("partidos") or {}
     fallos = []
-    if not partidos or not cera.get("municipio"):
-        fallos.append("falta official_totals.partidos o cera.municipio")
+    if not partidos or not cera.get("municipio") or not cera.get("nombre"):
+        fallos.append("falta official_totals.partidos o cera.municipio o cera.nombre")
     else:
         if sum(int(v) for v in partidos.values()) != int(official.get("candidate_votes_total", -1)):
             fallos.append("los partidos del reparto no suman candidate_votes_total")
@@ -322,6 +323,7 @@ def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_s
     """T-745: CSV oficial por mesa de La Rioja (todas las elecciones; se queda con `anio_electoral`) → CSV largo por mesa sin el CERA."""
     expected, official = contract["expected"], contract["official_totals"]
     cera_municipio = int(official["cera"]["municipio"])
+    cera_nombre = str(official["cera"]["nombre"]).strip().casefold()
     anio, province, ccaa = str(contract["anio_electoral"]), str(contract["province"]).zfill(2), str(expected["ccaa"]).zfill(2)
     votos: dict[tuple, dict[str, int]] = defaultdict(dict)
     cera: dict[str, int] = defaultdict(int)
@@ -342,10 +344,15 @@ def _convert_csv_larioja(csv_path: Path, contract: dict, out_csv: Path, actual_s
             partido, n = r["SIGLAS_PARTIDO"], int(r["VOTOS"])
             if not partido or n < 0:
                 raise ValueError(f"Fila sin partido o con votos negativos: {fila[:10]}")
+            nombre = r["MUNICIPIO"].strip().casefold()
             if int(r["CODIGO_MUNICIPIO"]) == cera_municipio:
+                if nombre != cera_nombre:
+                    raise ValueError(f"El código {cera_municipio} no se llama {official['cera']['nombre']!r} en el CSV: {r['MUNICIPIO']!r}; no se trata como CERA")
                 cera[partido] += n
                 cera_filas += 1
                 continue
+            if nombre == cera_nombre:
+                raise ValueError(f"Una fila ordinaria lleva el nombre del CERA ({r['MUNICIPIO']!r}) con otro código: {fila[:7]}")
             for campo in ("CODIGO_MUNICIPIO", "DISTRITO", "SECCION"):
                 if not r[campo].isdigit() or int(r[campo]) == 0:
                     raise ValueError(f"{campo} no numérico o cero en una mesa ordinaria: {fila[:7]}")

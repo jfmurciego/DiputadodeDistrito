@@ -2660,6 +2660,7 @@ contracts:
       partidos: {PP: 76205, PSOE: 53562, VOX: 12773, PODEMOS-I.U.: 8543, PR+E: 6016, PLRi: 4349, Cs: 1473, PACMA: 1065, VINEA: 954, ESCAÑOS EN BLANCO: 619}
       cera:
         municipio: '200'
+        nombre: Residentes Ausentes
         origen: fichero
         candidate_votes: 998
         partidos: {PP: 352, PSOE: 282, VOX: 132, PODEMOS-I.U.: 82, PR+E: 31, PLRi: 34, Cs: 23, PACMA: 38, VINEA: 13, ESCAÑOS EN BLANCO: 11}

@@ -71,7 +71,8 @@ def _csv(ord_=ORD, cera=CERA, extra_cabecera=None, tras=None) -> bytes:
     for anio, filas in (("2019", [(1, 1, 1, "U", {"PP": 999, "PSOE": 999})]), ("2023", list(ord_) + [cera])):
         for mun, dis, sec, mesa, votos in filas:
             for p, v in votos.items():
-                w.writerow([anio, mun, f"MUNICIPIO {mun}", f"{dis:02d}", f"{sec:03d}", mesa, f"{p}-id", p, f"DENOMINACIÓN {p}", v, "1.0"])
+                w.writerow([anio, mun, "Residentes Ausentes" if mun == 200 else f"MUNICIPIO {mun}", f"{dis:02d}", f"{sec:03d}", mesa, f"{p}-id", p,
+                            f"DENOMINACIÓN {p}", v, "1.0"])
     if tras:
         tras(w)
     return out.getvalue().encode("iso-8859-1")
@@ -95,7 +96,7 @@ def _contrato_sintetico(datos: bytes, ord_=ORD, cera=CERA) -> dict:
                      "parties": len(ordinarias), "candidate_votes": sum(ordinarias.values())}
     c["official_totals"]["partidos"] = oficial
     c["official_totals"]["candidate_votes_total"] = sum(oficial.values())
-    c["official_totals"]["cera"] = {"municipio": str(cera[0]), "origen": "fichero", "candidate_votes": sum(cera_p.values()), "partidos": cera_p}
+    c["official_totals"]["cera"] = {"municipio": str(cera[0]), "nombre": "Residentes Ausentes", "origen": "fichero", "candidate_votes": sum(cera_p.values()), "partidos": cera_p}
     c["election_id"] = EID
     return c
 
@@ -210,6 +211,15 @@ class Conversion(unittest.TestCase):
         c["source_sha256"] = _sha(mal)
         self._falla(mal, "no es el declarado", c)
 
+    def test_el_codigo_del_cera_con_otro_nombre_no_es_cera(self):
+        datos = _csv().replace(b"Residentes Ausentes", b"Otro Municipio")
+        c = _contrato_sintetico(datos)
+        self._falla(datos, "no se llama", c)
+
+    def test_una_fila_ordinaria_con_el_nombre_del_cera(self):
+        datos = _csv(tras=lambda w: w.writerow(["2023", 7, "Residentes Ausentes", "01", "001", "U", "PP-id", "PP", "DENOMINACIÓN PP", 1, "1.0"]))
+        self._falla(datos, "lleva el nombre del CERA")
+
     def test_cabecera_inesperada(self):
         self._falla(_csv(extra_cabecera=CABECERA[:-1] + ["OTRA"]), "Cabecera")
 
@@ -281,6 +291,9 @@ class ContratoInvalido(unittest.TestCase):
 
     def test_sin_cera_declarado(self):
         self._falla(lambda c: c["official_totals"].pop("cera"), "falta official_totals.partidos o cera.municipio")
+
+    def test_cera_sin_nombre(self):
+        self._falla(lambda c: c["official_totals"]["cera"].pop("nombre"), "cera.nombre")
 
     def test_formato_desconocido(self):
         with self.assertRaises(ValueError) as cm:
