@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.930
+Versión: 1.0.931
 Fecha: 2026-12-05
-Alcance: T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)
+Alcance: T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2fe44b905b9a0265d38636c9b4bf3ea965d873a7
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr1d-autorizacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ff67a006316ed8255a866c7f334398ea5eed319a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:2fe44b905b9a0265d38636c9b4bf3ea965d873a7
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
 - 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
 - 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
 - 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
