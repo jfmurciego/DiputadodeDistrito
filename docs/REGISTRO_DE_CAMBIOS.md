@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.951
+Versión: 1.0.952
 Fecha: 2026-12-05
-Alcance: T-748 — Comparar la partición de los candidatos del P30 con el mapa publicado (herramienta y P80)
+Alcance: T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t748-comparar-particion-p30.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0c17f30d692ead24c9183be610d80b308dcefd26
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:c109cca8b06aa2c423c25665948ccc3c4ab068c5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0c17f30d692ead24c9183be610d80b308dcefd26
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.952 · [2026-12-05 — T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)](registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md)
 - 1.0.951 · [2026-12-05 — T-748 — Comparar la partición de los candidatos del P30 con el mapa publicado (herramienta y P80)](registro/2026-12-05_claude-t748-comparar-particion-p30.md)
 - 1.0.950 · [2026-12-05 — T-749 — `restaurar_estado_r2.buscar` reconoce el paquete de campaña](registro/2026-12-05_claude-t749-buscar-campana.md)
 - 1.0.949 · [2026-12-05 — T-742 — P75 no pisa un informe que el fijado de P40 no conoce](registro/2026-12-05_claude-t742-p75-pin.md)
