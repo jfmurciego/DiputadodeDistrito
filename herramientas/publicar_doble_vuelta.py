@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.8.3 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.2_20261202.py
-CAMBIOS: 1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
+VERSIÓN: 1.9.0 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.3_20261205.py
+CAMBIOS: 1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.
+  1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
   1.8.2 (T-682c): `_promover_ambito` (P40) aplica también `_sin_publicar_si_apartada`: una fila con `apartada_en` no se copia a `mapas/` aunque diga OK y traiga `clave_r2` (simetría con `publicar_aut`; informe antiguo o editado a mano).
   1.8.1 (T-682b): defensa en profundidad: una fila con `apartada_en` se trata como apartada (no publicable: se salta con `::warning` y va a `sin_doble_vuelta`) aunque diga OK y traiga `clave_r2`; si su `apartada_en` no es un estado apartado o no trae motivo, INFORME_INCOMPLETO.
   1.8.0 (T-682, D-266/D-270): una comunidad APARTADA por la P75 (`CUADRE_NO_OK`, `DATOS_ILEGIBLES`, `SIN_ELECCION_VIGENTE`, `COBERTURA_BAJA`, `DISTRITOS_NO_CASAN`,
@@ -369,6 +370,22 @@ def _procedencia(root: Path | None, t: str, eleccion: str | None) -> str:
     return v
 
 
+EXCEPTUABLES_CERA = ("no_negativo", "participacion_menor_que_mesas", "exclusion_documentada")  # = doble_vuelta_votos_aut.EXCEPTUABLES; el 2 % nunca
+
+
+def _excepcion(root: Path | None, t: str, eleccion: str | None) -> dict | None:
+    """T-736: `cuadre.excepcion_cera` del MANIFEST de la elección → {tipo, referencia} para el INDEX; None si no hay. FALLA CERRADO si está mal formada."""
+    man, ruta = _manifest_aut(root, t, eleccion)
+    x = (man.get("cuadre") or {}).get("excepcion_cera") if isinstance(man.get("cuadre"), dict) else None
+    if x is None:
+        return None
+    ref = x.get("referencia") if isinstance(x, dict) else None
+    cond = x.get("condiciones") if isinstance(x, dict) else None
+    if not isinstance(ref, str) or not ref.strip() or not isinstance(cond, list) or not cond or set(cond) - set(EXCEPTUABLES_CERA):
+        raise DobleVueltaError(f"EXCEPCION_INVALIDA: {t}: `cuadre.excepcion_cera` sin referencia o con condiciones que no son de evidencia del CERA {EXCEPTUABLES_CERA} en {ruta}")
+    return {"tipo": "cera_sin_evidencia", "referencia": ref}
+
+
 def _exigir_cuadre(root: Path | None, t: str, eleccion: str | None) -> None:
     """T-676: FALLA CERRADO (`CUADRE_NO_OK`) si el MANIFEST de la comunidad no trae `cuadre.ok` (reagregación, T-426) o `cuadre.exacto` verdadero."""
     man, ruta = _manifest_aut(root, t, eleccion)
@@ -429,13 +446,14 @@ def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None
         ficheros[f"{t}/resultados_doble_vuelta.csv"], ficheros[f"{t}/detalle.csv"] = res, det
         procedencia = _procedencia(root, t, x["eleccion"])
         _exigir_cuadre(root, t, x["eleccion"])
+        excepcion = _excepcion(root, t, x["eleccion"])
         entradas.append({"id": t, "ambito": "AUT", "nombre": nombre, "etiqueta": etiqueta, "clave_visor": _id_visor(t), "eleccion": x["eleccion"],
                          "distritos": k, "run_m08": x["run"], "sin_casar_pct": x.get("sin_casar_pct"),
                          "aproximado_en_distrito": bool(x.get("aproximado_en_distrito")), "nivel": x.get("nivel"),
                          "sha256_paquete_p75": x["sha256_salida"],
                          "resultados": {"ruta": f"{t}/resultados_doble_vuelta.csv", "sha256": sha256_bytes(res)},
                          "detalle": {"ruta": f"{t}/detalle.csv", "sha256": sha256_bytes(det)},
-                         "procedencia": procedencia})
+                         "procedencia": procedencia, **({"excepcion": excepcion} if excepcion else {})})
     return ficheros, entradas, sin, cab
 
 
