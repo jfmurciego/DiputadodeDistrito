@@ -30,6 +30,7 @@ p10-fuentes.yml	p12_electorales	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p12_registrar	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p13_espejo	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p14_imagenes	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+p10-fuentes.yml	p15_snapshot	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p20-distritos.yml	resolver_interfaz	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p20-distritos.yml	resolve	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p20-distritos.yml	official_sources	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
