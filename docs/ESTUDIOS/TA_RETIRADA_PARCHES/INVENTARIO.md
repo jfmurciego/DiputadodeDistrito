@@ -5,14 +5,18 @@ Fecha: 2026-12-05. Base: `origin/main` 3ff200cb. Parte de `T667_INVENTARIO_PARCH
 Solo documentación. Criterio de aceptación de la tarea: tras retirar, las 52 provincias dan la misma huella (ganador de la
 P30, `herramientas/comparar_ganadores_p30.py`) y pasan los tests. Los criterios del motor los decide el propietario.
 
-## Retirable sin tocar criterios ni mapas, pero aplazado
+## Retirados en esta PR (config muerta; decisión del Planificador, opción b)
 
 | parche | qué hace | qué lo absorbe | riesgo | acción |
 |---|---|---|---|---|
-| P58 | `municipality_min/max_districts_rule` en Aragón (aut02) | nada: ningún código la lee (solo YAML y fixtures congelados) | cambia el sha256 del contrato: `resolver_activos_durables.py` (l.176-178) lanza `DURABLE_LINEAGE_INCOMPATIBLE` si no coincide con `m06_manifest.contract`, y la evidencia vigente de `generaciones_m06` fija el sha actual | **aplazar** a la próxima regeneración de aut02 |
-| P59 | `require_closed_core_province_residual_feasibility` en aut07, aut12, aut17 | nada: ningún código la lee | igual que P58 | **aplazar** a la próxima regeneración de cada una |
+| P58 | `municipality_min/max_districts_rule` en Aragón (aut02) | nada: ningún código la lee (solo YAML y fixtures congelados) | cambia el sha256 del contrato | **retirada** |
+| P59 | `require_closed_core_province_residual_feasibility` en aut07, aut12, aut17 | nada: ningún código la lee | igual que P58 | **retirada** |
 
-Retirarlas antes invalida el linaje durable de las cuatro autonómicas sin ganancia en el motor (hallazgo del revisor en #1358).
+Efecto declarado: `resolver_activos_durables.py` (l.176-178) lanza `DURABLE_LINEAGE_INCOMPATIBLE` («SHA del contrato cambió») si el sha256 del
+contrato no coincide con `m06_manifest.contract`; los M06 durables de aut02, aut07, aut12 y aut17 dejan de resolverse. Se
+reponen con la 00 de esas cuatro en «Generar desde fuente territorial acreditada» (no toca M04/M05; si el Operador comprueba que la
+preparación previa no sirve, «Desde el principio»). Criterio de aceptación: el M06 regenerado da la misma huella de distritos que el
+publicado; si alguna cambia, parar y llevarlo al Planificador.
 
 ## Absorbido, pero retirarlo cambia un criterio, una huella o un territorio que hoy sale (no se toca sin decisión)
 
