@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.916
+Versión: 1.0.918
 Fecha: 2026-12-05
-Alcance: T-599 — Diseño de los mapas por época 2011-2019 (solo documento)
+Alcance: T-736 — Asturias (aut03): total oficial con fuente y excepción documentada del CERA, en el INDEX y en el visor
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-diseno-mapas-epoca.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:92bfc3598432eb02b44597a2fe84a29a56a2969e
+Cambios/motivo: entrada docs/registro/2026-12-05_t736-total-oficial-aut03.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2471ff8797dbc79d9927047ed6ee4f5c9060bb62
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:92bfc3598432eb02b44597a2fe84a29a56a2969e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.918 · [2026-12-05 — T-736 — Asturias (aut03): total oficial con fuente y excepción documentada del CERA, en el INDEX y en el visor](registro/2026-12-05_t736-total-oficial-aut03.md)
+- 1.0.917 · [2026-12-05 — T-543 — D1: diseño del ejecutor único (solo diseño)](registro/2026-12-05_claude-d1-t543-diseno-ejecutor.md)
 - 1.0.916 · [2026-12-05 — T-599 — Diseño de los mapas por época 2011-2019 (solo documento)](registro/2026-12-05_claude-t599-diseno-mapas-epoca.md)
 - 1.0.915 · [2026-12-05 — T-509 — D1: inventario de las acciones pendientes del plan del 28-11](registro/2026-12-05_claude-d1-inventario-investigacion.md)
 - 1.0.914 · [2026-12-05 — Coordinador — Estado, lecciones y decisión sobre Asturias](registro/2026-12-05_coordinador-estado-lecciones.md)
