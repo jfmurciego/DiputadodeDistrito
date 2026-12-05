@@ -56,28 +56,28 @@ territories:
       electoral_product_available: true
       evidence:
         territorial_product: territorios/aut02/evidencia/catalogo/territorial_product_2025.json
-        electoral_source: territorios/aut02/evidencia/fuentes_electorales/2025/694cc2dd8d473f26b99cb201e0e567d799e9f56d41af4f40cca675bb1f5b4d71/43733432338/receipt.json
+        electoral_source: territorios/aut02/evidencia/fuentes_electorales/2025/253a74ca0fa01811c79961352a947f354f2653ef8ffeb85ddfcc17b3c481438d/47557396352/receipt.json
         electoral_product: territorios/aut02/evidencia/catalogo/electoral_product_2025.json
-        prepared_source_pair: territorios/aut02/evidencia/pares_fuentes/2025/ab5c48154f4f53fa8d74a9d3d01d6884f63e6c028b5f5b5784483df114829bcd.json
+        prepared_source_pair: territorios/aut02/evidencia/pares_fuentes/2025/aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f.json
         generation_preflight: territorios/aut02/evidencia/catalogo/generation_preflight_2025.json
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43742224175
+        run_id: 47557396352
         stage: M08
       preparation_evidence:
-        run_id: 43728693144
-        artifact_name: ddd-source-package-aut02-2025-43728693144
-        artifact_sha256: 0b93a615e5d8c0354e1932e23280a63e42dfbae042464316f4c7f9779a057940
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut02-2025-47557396352
+        artifact_sha256: e02112f9c9dc0526ca35b8f2ef6e2c748a9715b064b9fa69a8e7aa5db6a03f6c
         package_sha256: 5ccab3dbdc8fd629312e8c91dca8ae4ebf02c1d9ba32c52324d1c3573c7b2c00
-        receipt_path: territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/43728693144/receipt.json
+        receipt_path: territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/47557396352/receipt.json
         territorial_identity_sha256: 2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375
         compatibility_report_sha256: ee4d1b29aec0c213318da413f225e68b9f9b5544648fb7b88b0861688f53f2da
         compatibility_identity_sha256: f00b80419465e89743733da53f35ef3afa02d7a9c6d54161563276834de3070c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 5ed6f37a5e59623480fcd2de88828a60fb3c8095
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
       generation_enabled: true
 - territory_id: aut03
   name: Principado de Asturias
@@ -290,28 +290,28 @@ territories:
       electoral_product_available: true
       evidence:
         territorial_product: territorios/aut07/evidencia/catalogo/territorial_product_2025.json
-        electoral_source: territorios/aut07/evidencia/fuentes_electorales/2025/a8d642505527d4a13f7f10833bc049981ac8786f59a2c63ba31f3a57c12b1c5a/43743911302/receipt.json
-        prepared_source_pair: territorios/aut07/evidencia/pares_fuentes/2025/ad085fe423a7e6a6acd4910629260cef18980ce30e8c48693cc3199b7b207fed.json
+        electoral_source: territorios/aut07/evidencia/fuentes_electorales/2025/2ce63adb3d70109403346060d37d919b0262b55952b9653d3146481d54bc9fec/47557396352/receipt.json
+        prepared_source_pair: territorios/aut07/evidencia/pares_fuentes/2025/905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f.json
         electoral_product: territorios/aut07/evidencia/catalogo/electoral_product_2025.json
         generation_preflight: territorios/aut07/evidencia/catalogo/generation_preflight_2025.json
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43744356991
+        run_id: 47557396352
         stage: M08
       preparation_evidence:
-        run_id: 43739255985
-        artifact_name: ddd-source-package-aut07-2025-43739255985
-        artifact_sha256: b4bf690c260bbc48ae0843f2a42c8b0e60a8fa94bda7dca65986dfa0675947f3
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut07-2025-47557396352
+        artifact_sha256: 27b2ed4d8f20c00538ff610a37d364c4025c10698cc17d5fc6889cd201cbdc10
         package_sha256: 4a2cefd277079ff3f8f8f819735d67c1b8b9aed21aa88055744c3e0b793834c6
-        receipt_path: territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/43739255985/receipt.json
+        receipt_path: territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/47557396352/receipt.json
         territorial_identity_sha256: 0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7
         compatibility_report_sha256: b437a98295b7bcdb20ba597656aeff60070e7283f97c65aa0c2e21b55ea7919c
         compatibility_identity_sha256: de2d2880f45c4e1474caf822acd3b0483eecad2b37b3db98ffe790cccb918f61
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: d4854f740a5bde3835055c2fb7aaf20ed473fbea
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
       generation_enabled: true
 - territory_id: aut09
   name: Cataluña
@@ -447,26 +447,26 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43830877204
+        run_id: 47557396352
         stage: M08
       preparation_evidence:
-        run_id: 43743658384
-        artifact_name: ddd-source-package-aut12-2025-43743658384
-        artifact_sha256: fa26ef18de2ad760a3630dd029bdef88bdee10b111997822dd2aa938da7fcc76
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut12-2025-47557396352
+        artifact_sha256: c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be
         package_sha256: d6fe74cfdb898b5596c2495240f2b6044a99f1733be01e8ab23c2a32d913c0c5
-        receipt_path: territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/43743658384/receipt.json
+        receipt_path: territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/47557396352/receipt.json
         territorial_identity_sha256: 60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669
         compatibility_report_sha256: e655f30e33e88301dfb7079411b7ebba79b92bd8940dc57687b965346cbb45b9
         compatibility_identity_sha256: 345744be12995633bc9c1bb2d2b42dca8d40fbda9bd36bf462e58d053786508c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2024
         section_year: 2024
-        source_commit: 0ab5fa0149431ce6cf31ca50b124e9508674ad83
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
       evidence:
-        electoral_source: territorios/aut12/evidencia/fuentes_electorales/2025/27fe438c92ed502058675247551a2d678550a1e4c6d6cba446ff0aa75a0637c8/43830377594/receipt.json
+        electoral_source: territorios/aut12/evidencia/fuentes_electorales/2025/f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7/47557396352/receipt.json
         territorial_product: territorios/aut12/evidencia/catalogo/territorial_product_2025.json
         electoral_product: territorios/aut12/evidencia/catalogo/electoral_product_2025.json
-        prepared_source_pair: territorios/aut12/evidencia/pares_fuentes/2025/16b0d7861956a9a77b810a3b1446c86fde6660a2ed53838640240046f1f3e8ec.json
+        prepared_source_pair: territorios/aut12/evidencia/pares_fuentes/2025/f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6.json
         generation_preflight: territorios/aut12/evidencia/catalogo/generation_preflight_2025.json
       generation_enabled: true
 - territory_id: aut13
