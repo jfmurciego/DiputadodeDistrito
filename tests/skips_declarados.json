@@ -227,6 +227,10 @@
   "motivo": "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio",
   "n": 1
  },
+ "test_t546_retirados_arbol.py": {
+  "motivo": "sin git (imagen de la suite): los topes y el commit de recuperación leen el árbol versionado con git",
+  "n": 2
+ },
  "test_t564_contratos_2026.py": {
   "motivo": "ZIP oficial 2023 no disponible (DDD_ZIP_INFOELECTORAL_2023)",
   "n": 1
