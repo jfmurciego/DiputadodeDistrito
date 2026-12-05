@@ -1,0 +1,7 @@
+## 2026-12-05 — T-742 — Pin de autonómicas al P75 47049146822
+
+- Causa: la P40 de aut03 (run 47548993712) cayó con `INFORME_SHA256_DISTINTO`: el informe vivo de autonómicas en R2 tiene sha256 `94e14514…` y el fijado seguía en el del 26-11 (`2a77a8f1…`, run 45872763812-1), que ningún P75 posterior emitió.
+- Cambio: `autonomicas.run_p75` = `47049146822-1` y `autonomicas.informe_sha256` = `94e145139cda72778f31f50b3246cf0884c5fe3d7685bba473aa3a273072ae8a`. Fuente: log del job «Doble vuelta desde R2» del run 47049146822 (P70 · P75, workflow_dispatch del 03-12 06:19Z, head f013a295, success): `INFORME_CLAVE=interno/doble-vuelta/autonomicas/informe-doble-vuelta.json`, `INFORME_SHA256` arriba (copiado del log). El P75 46954291671 (02-12, failure) emitió otro sha; ninguno emitió `2a77a8f1…`.
+- Atención: ese P75 procesó solo `aut18,aut19` y su log da `[p75] 2/2 OK`: el informe de R2 con ese sha solo trae esas dos filas (el informe empezó de nuevo). Con este pin P40 pasa la comprobación del sha256, pero las demás comunidades no tienen fila en ese informe: hace falta un P75 `aut` completo y volver a fijar (con la guardia de T-742 #1385, ese P75 solo se deja lanzar con este pin ya fusionado).
+- Verificación: el contenido de R2 no se ha leído desde la nube; la comprobación real es la de P40 (`promover --comprobar`).
+- Pruebas: tests de T-419 y T-443 en local. Sin cambio en M04/M05/huellas ni en workflows.

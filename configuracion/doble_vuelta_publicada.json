@@ -5,8 +5,8 @@
   "informe_clave": "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json",
   "informe_sha256": "650ba13c978a54437a1870baec424b06b865ac4b15c03624e9b70563edad60cc",
   "autonomicas": {
-    "run_p75": "45872763812-1",
+    "run_p75": "47049146822-1",
     "informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json",
-    "informe_sha256": "2a77a8f1bf5a72068cd9e433fe092212c0be46720c7f2e5b9195e3cc9ebbffb9"
+    "informe_sha256": "94e145139cda72778f31f50b3246cf0884c5fe3d7685bba473aa3a273072ae8a"
   }
 }
