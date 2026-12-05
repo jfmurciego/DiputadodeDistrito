@@ -1,4 +1,4 @@
-"""Versión 1.0.0; 2026-10-11; N07; candidato; nuevo sin predecesor.
+"""Versión 1.0.1; 2026-12-05; N07; candidato; ANTERIOR: legacy/tests/test_crosswalk_nacional_v1.0.0_20261011.py (T-730: marca de foto).
 Pruebas positivas y negativas de integridad administrativa nacional.
 """
 import copy
@@ -40,6 +40,7 @@ class CrosswalkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'SECTIONING_REFERENCE_HASH_MISMATCH'):
                 materialize(source,output)
             self.assertFalse(output.exists())
+    # foto: 2026-12-05 estudio N07 inmutable (docs/ESTUDIOS); la edición 2025 es la de su propia evidencia
     def test_real_artifact(self):
         folder=ROOT/'docs/ESTUDIOS/N07_20261011/result'
         evidence=json.loads((folder/'evidence.json').read_text())

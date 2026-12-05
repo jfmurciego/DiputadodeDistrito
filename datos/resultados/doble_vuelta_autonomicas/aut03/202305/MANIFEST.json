@@ -4,6 +4,14 @@
  "composicion_sha256": "256109845b5b00bd4c076a700bb3322a6fc806b5b07f5ce323a7d30144489c19",
  "cuadre": {
   "distritos": 45,
+  "excepcion_cera": {
+   "condiciones": [
+    "exclusion_documentada",
+    "no_negativo",
+    "participacion_menor_que_mesas"
+   ],
+   "referencia": "decisión del propietario 05-12, aceptar Asturias sin la evidencia del CERA (docs/registro/2026-12-05_coordinador-estado-lecciones.md, PR #1349)"
+  },
   "fuera_de_distritos": {
    "votos_ausentes_no_repartidos": {
     "ANDECHA": 28,
@@ -25,6 +33,11 @@
    }
   },
   "ok": true,
+  "total_oficial": 527500,
+  "total_oficial_fuente": {
+   "fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+   "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"
+  },
   "votos_entrada": 520466,
   "votos_salida": 520466
  },

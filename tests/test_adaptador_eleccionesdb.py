@@ -52,7 +52,7 @@ class TestAdaptadorEleccionesDB(unittest.TestCase):
   self.assertTrue((out/'contract/party_dictionary.json').is_file())
   validation=validate_package(
    package=out,
-   params=Path(__file__).resolve().parents[1]/'territorios/aut06/config/aut06_2025.yaml',
+   params=Path(__file__).resolve().parent/'fixtures/t730/aut06_2025.yaml',  # copia congelada (T-730)
    territory_id='aut06',
    edition='2025',
    root=Path(__file__).resolve().parents[1],

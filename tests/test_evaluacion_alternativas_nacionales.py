@@ -49,6 +49,7 @@ class AlternativeMetrics(unittest.TestCase):
             model=self.model();mutate(model)
             with self.assertRaises(ValueError):validate_model(model)
 
+    # foto: 2026-12-05 modelo nacional 2025 inmutable (docs/ESTUDIOS/modelo_nacional_2025_120000); 53 y 20 son tamaños de su rejilla
     def test_sensitivity_count_determinism_and_integer_allocation(self):
         model=self.model();first=sensitivity(model);second=sensitivity(model)
         self.assertEqual(first,second)

@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.914
+Versión: 1.0.934
 Fecha: 2026-12-05
-Alcance: Coordinador — Estado, lecciones y decisión sobre Asturias
+Alcance: T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_coordinador-estado-lecciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:43b688329048116665a185da749748ea78f4dd3a
+Cambios/motivo: entrada docs/registro/2026-12-05_t738a-revertir-1344.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:556a7b825fa94fb7d86badb3fafbc40b6227e830
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,26 @@ Anterior: git:43b688329048116665a185da749748ea78f4dd3a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.934 · [2026-12-05 — T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner](registro/2026-12-05_t738a-revertir-1344.md)
+- 1.0.933 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 3 (12 de 93)](registro/2026-12-05_claude-t730-lote3.md)
+- 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
+- 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
+- 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
+- 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
+- 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
+- 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
+- 1.0.926 · [2026-12-05 — T-599 — PR 1: ids `<t>_hAAAA_MM` y 260 filas del histórico en un fichero lateral del catálogo](registro/2026-12-05_claude-t599-pr1-ids-historico.md)
+- 1.0.925 · [2026-12-05 — Tarea A (tema 2) — Inventario de retirada de parches y retirada de la configuración muerta (P58, P59)](registro/2026-12-05_claude-retirar-parches-motor.md)
+- 1.0.924 · [2026-12-05 — T-548 — D1 lote 1: todo fichero de código tiene cita viva o motivo escrito](registro/2026-12-05_claude-d1-t548a-codigo-sin-cita.md)
+- 1.0.923 · [2026-12-05 — T-513 — D1: el libro de costes falla si un chat pasa de 200.000 tokens o de linaje 6](registro/2026-12-05_claude-d1-t513-limites-chat.md)
+- 1.0.922 · [2026-12-05 — D-286 — Modelo de trabajo autónomo por semana](registro/2026-12-05_planificador-modelo-autonomia-semanal.md)
+- 1.0.921 · [2026-12-05 — D-287 — Criterios de seguridad T-550, T-552 y T-554 aprobados](registro/2026-12-05_coordinador-d287-seguridad.md)
+- 1.0.920 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 1 (12 de 93)](registro/2026-12-05_claude-t730-lote1.md)
+- 1.0.919 · [2026-12-05 — T-547 — D1: medidas de T-547, T-542 y T-539 contra su criterio (sin cambios de código)](registro/2026-12-05_claude-d1-medidas-t547-t542-t539.md)
+- 1.0.918 · [2026-12-05 — T-736 — Asturias (aut03): total oficial con fuente y excepción documentada del CERA, en el INDEX y en el visor](registro/2026-12-05_t736-total-oficial-aut03.md)
+- 1.0.917 · [2026-12-05 — T-543 — D1: diseño del ejecutor único (solo diseño)](registro/2026-12-05_claude-d1-t543-diseno-ejecutor.md)
+- 1.0.916 · [2026-12-05 — T-599 — Diseño de los mapas por época 2011-2019 (solo documento)](registro/2026-12-05_claude-t599-diseno-mapas-epoca.md)
+- 1.0.915 · [2026-12-05 — T-509 — D1: inventario de las acciones pendientes del plan del 28-11](registro/2026-12-05_claude-d1-inventario-investigacion.md)
 - 1.0.914 · [2026-12-05 — Coordinador — Estado, lecciones y decisión sobre Asturias](registro/2026-12-05_coordinador-estado-lecciones.md)
 - 1.0.913 · [2026-12-05 — Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)](registro/2026-12-05_operador-ficha-renovacion.md)
 - 1.0.912 · [2026-12-05 — T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19](registro/2026-12-05_t735-rutas-robot-aut.md)

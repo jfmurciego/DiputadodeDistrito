@@ -3,11 +3,12 @@
 """Votos por distrito de una autonómica vigente para la doble vuelta (P75), desde los adaptadores de T-426.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.3.0 (T-736): `cuadre.excepcion_cera` {condiciones, referencia}: excepción documentada del propietario solo para condiciones D-274 de EVIDENCIA del CERA (`no_negativo`, `participacion_menor_que_mesas`, `exclusion_documentada`); `hasta_2_por_ciento` no se exceptúa y no hay umbral por territorio (D-268). La condición sigue falsa en `cera.condiciones` y el uso queda en `cera.excepcion`; una excepción sin referencia o con otra condición es error. Sin excepción, el mismo hueco sigue rechazando.
 CAMBIOS 1.2.0 (T-699b, D-266): `manifest_comunidad` con esquema cerrado de `fuera_de_distritos` (CERA/ausentes, `otros_votos`, y `votos_a_candidaturas` solo como referencia que debe cuadrar; cualquier otra clave es un error) y un único cálculo de `ok`: D-17 (0,5 %) sobre lo geolocalizable frente al total oficial SIN CERA, y el CERA, oficial o derivado, con las cuatro condiciones de D-274 (no negativo, ≤ 2 % del total oficial, participación menor que la de las mesas, exclusión documentada con sha256); sin esa evidencia, o sin total oficial independiente con fuente y sha256 verificados contra el fichero, la comunidad queda apartada con su motivo. `otros_votos` cuenta para D-17 (solo el CERA queda exento) hasta decisión del propietario.
 CAMBIOS 1.1.0 (T-645): `ok` sigue cuadre_autonomico (defecto y pérdida ≤ TOPE_D17); `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.1.0_20261203.py
+ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.2.0_20261205.py
 MOTIVO: T-426/T-427 (D-183). aut03 (Asturias) solo publica por municipio; aut14 (Murcia), por sección.
 QUÉ HACE: lleva `secciones.csv` (section_id, party, votes; Murcia, nivel sección) o `municipios.csv` (municipio, partido, votos;
   Asturias, nivel municipio) al formato de T-427: `<aut>_partidos.csv` (distrito, partido, votos; distrito = el de la composición
@@ -188,6 +189,21 @@ def condiciones_cera(m: dict, cera: int, total_oficial: int | None, raiz: Path) 
             "exclusion_documentada": exclusion_verificada(m, raiz)}
 
 
+EXCEPTUABLES = ("no_negativo", "participacion_menor_que_mesas", "exclusion_documentada")  # solo evidencia del CERA; el 2 % (hasta_2_por_ciento) nunca
+
+
+def excepcion_cera(c: dict) -> dict | None:
+    """`cuadre.excepcion_cera` {condiciones, referencia} (T-736): decisión documentada del propietario para faltas de EVIDENCIA del CERA. Sin referencia,
+    sin condiciones o con una que no sea de evidencia (p. ej. el tope del 2 %), error."""
+    x = c.get("excepcion_cera")
+    if x is None:
+        return None
+    cond, ref = x.get("condiciones") if isinstance(x, dict) else None, x.get("referencia") if isinstance(x, dict) else None
+    if not isinstance(cond, list) or not cond or not isinstance(ref, str) or not ref.strip() or set(cond) - set(EXCEPTUABLES):
+        raise ValueError(f"excepcion_cera inválida: condiciones {EXCEPTUABLES} y referencia no vacía; recibido {x!r}")
+    return {"condiciones": sorted(set(cond)), "referencia": ref}
+
+
 def evaluar_eleccion(m: dict, raiz: Path = ROOT) -> dict:
     """Único cálculo de `ok` de una elección (D-266): D-17 sobre lo geolocalizable (otros_votos incluido; solo el CERA queda fuera) frente al total
     oficial sin CERA, con total oficial de fuente verificada (sin él, ok=False); y el CERA con las cuatro condiciones de D-274."""
@@ -200,6 +216,9 @@ def evaluar_eleccion(m: dict, raiz: Path = ROOT) -> dict:
     defecto = round((sin_cera - entrada) / sin_cera, 6) if sin_cera else None
     perdida = round(perd / entrada, 6) if entrada else 0.0
     cond = condiciones_cera(m, cera, total, raiz) if cera else {}
+    exc = excepcion_cera(c) if cera else None
+    exentas = set(exc["condiciones"]) if exc else set()
+    fallan = [k for k, v in cond.items() if not v and k not in exentas]
     motivos = []
     if not c["ok"]:
         motivos.append("el cuadre de la elección no es exacto")
@@ -212,13 +231,15 @@ def evaluar_eleccion(m: dict, raiz: Path = ROOT) -> dict:
     sin_geo = round(otros / (entrada + otros), 6) if otros else 0.0  # voto declarado y no geolocalizable (cifra de la propia fuente)
     if sin_geo > TOPE_D17:
         motivos.append(f"{otros} votos declarados sin desglosar y no geolocalizables ({sin_geo}) superan D-17 ({TOPE_D17})")
-    if cera and not all(cond.values()):
-        motivos.append("CERA no aceptado por D-274, falla: " + ", ".join(k for k, v in cond.items() if not v))
+    if cera and fallan:
+        motivos.append("CERA no aceptado por D-274, falla: " + ", ".join(fallan))
     e = {"aproximado_en_distrito": m["aproximado_en_distrito"], "campos_sin_dato_a_cero": {}, "cera_excluido": [],
          "cera": {"votos": cera, "sobre_total_oficial": round(cera / total, 6) if total else None,
-                  "origen": "derivado" if "cera_derivado" in c else "oficial", "condiciones": cond, "aceptado": bool(cera) and all(cond.values())},
+                  "origen": "derivado" if "cera_derivado" in c else "oficial", "condiciones": cond, "aceptado": bool(cera) and not fallan},
          "defecto_frente_total": defecto, "no_geolocalizado_frente_fuente": sin_geo, "fuera_de_distritos": fuera, "nivel": m["nivel"], "ok": not motivos,
          "perdida_frente_fuente": perdida, "perdidos_por_causa": {}, "total_oficial": total, "votos_perdidos": perd}
+    if exc:
+        e["cera"]["excepcion"] = {**exc, "condiciones_exceptuadas_usadas": sorted(k for k, v in cond.items() if not v and k in exentas)}
     if motivos:
         e["motivo"] = "; ".join(motivos)
     return e
