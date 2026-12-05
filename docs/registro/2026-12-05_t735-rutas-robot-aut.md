@@ -20,3 +20,5 @@
   Todos los tests que leen p90 y test_gestor_campanas_2 pasan en local.
 - **Riesgos.** Un robot que solo toque esas rutas de una autonómica entra con guardián y batería completa por T-637 (no más laxo que nac).
   No cambia huellas de motor ni de fuentes: la 00 de aut18/aut19 se relanza «Desde el principio» (lo pide el Operador).
+- **Legacy.** Con `main` fusionado, `legacy/workflows` quedaba en 226 (límite 225 de `test_t585`). Se retira `g10-control_v1.1.0.yml`
+  (ningún fichero vivo ni test la cita; fila con sha256 en `legacy/INDICE_RETIRADOS.tsv`, recuperable del historial de git).
