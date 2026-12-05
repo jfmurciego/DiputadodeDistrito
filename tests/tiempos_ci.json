@@ -477,6 +477,7 @@
   "test_t503_exacto_tamano": 0.0,
   "test_t510_p40_r2_publicacion": 0.2,
   "test_t511_presupuesto_ventana": 0.4,
+  "test_t513_limites_chat": 0.1,
   "test_t516_guion_lanzar": 8.3,
   "test_t527_espejo_registro": 0.7,
   "test_t529_mapa_almacenamiento": 3.6,
