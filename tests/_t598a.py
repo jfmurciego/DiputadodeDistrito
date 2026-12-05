@@ -182,6 +182,9 @@ NOMBRES = {"P40 Publicación": "p40-publicacion", "P50 Publicación académica":
 def deshacer_auto(doc):
     """Como `deshacer`, reconociendo el workflow por su `name:` (para los cargadores comunes de los tests de equivalencia)."""
     if isinstance(doc, dict) and doc.get("name") in NOMBRES:
+        if doc["name"] == "P80 Verificación del motor":  # T-748 (P80 1.4.0), posterior: «comparar con el publicado»
+            from tests import _t748
+            doc = _t748.deshacer(doc)
         if doc["name"] == "P80 Verificación del motor":  # T-697 (P80 1.3.0), posterior: el motor pasa a la imagen
             from tests import _t697
             doc = _t697.deshacer(doc)
