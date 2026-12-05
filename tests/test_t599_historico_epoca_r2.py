@@ -4,6 +4,7 @@ Raíz sintética con su propio contrato por elección; sin red ni R2 (la subida 
 """
 import hashlib
 import json
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -203,10 +204,11 @@ territories:
 
 class Subida(Base):
     CFG = {"AWS_ACCESS_KEY_ID": "a", "AWS_SECRET_ACCESS_KEY": "b", "R2_ACCOUNT_ID": "c", "R2_BUCKET": "bk"}
+    NO_EXISTE = "An error occurred (404) when calling the HeadObject operation: Not Found"
 
     class R:
-        def __init__(self, rc=0, stdout=b""):
-            self.returncode, self.stdout = rc, stdout
+        def __init__(self, rc=0, stdout="", stderr=""):
+            self.returncode, self.stdout, self.stderr = rc, stdout, stderr
 
     def test_sube_los_ficheros_y_el_manifiesto_el_ultimo(self):
         d = self.tmp / "p"
@@ -215,7 +217,7 @@ class Subida(Base):
 
         def ej(args):
             llamadas.append(args)
-            return self.R(1) if args[1] == "head-object" else self.R(0)
+            return self.R(255, stderr=self.NO_EXISTE) if args[1] == "head-object" else self.R(0)
         clave = h.subir(d, ej, self.CFG)
         self.assertEqual(clave, "productos/nac22_h2019_11/1001/")
         destinos = [a[3] for a in llamadas if a[:2] == ["s3", "cp"]]
@@ -229,12 +231,80 @@ class Subida(Base):
 
         def ej_igual(args):
             llamadas.append(args)
-            return self.R(0, json.dumps({"identidad": man["identidad"]}).encode())
+            return self.R(0, json.dumps({"identidad": man["identidad"]}))
         self.assertEqual(h.subir(d, ej_igual, self.CFG), man["clave"])
         self.assertFalse([a for a in llamadas if a[:2] == ["s3", "cp"] and a[2] != f"s3://bk/{man['clave']}MANIFEST.json"])
         with self.assertRaises(SystemExit) as cm:
-            h.subir(d, lambda a: self.R(0, json.dumps({"identidad": "0" * 64}).encode()), self.CFG)
+            h.subir(d, lambda a: self.R(0, json.dumps({"identidad": "0" * 64})), self.CFG)
         self.assertEqual(cm.exception.code, 45)
+
+    def test_por_el_cableado_real_de_aws_r2_la_rama_idempotente_no_revienta(self):
+        """El revisor vio que `.stdout` era None sin captura: aquí pasa por `aws_r2.ejecutar` con un lanzador simulado que exige capture_output y text."""
+        d = self.tmp / "p"
+        man = self.empaquetar(destino=d)
+        vistos = []
+
+        def run(argv, timeout=None, capture_output=False, text=False, **kw):
+            vistos.append((argv[1:3], capture_output, text))
+            if not (capture_output and text):  # sin captura, como antes de la corrección: stdout None
+                return subprocess.CompletedProcess(argv, 0, None, None)
+            if argv[2] == "head-object":
+                return subprocess.CompletedProcess(argv, 0, "{}", "")
+            return subprocess.CompletedProcess(argv, 0, json.dumps({"identidad": man["identidad"]}), "")
+        self.assertEqual(h.subir(d, cfg=self.CFG, run=run), man["clave"])
+        self.assertTrue(vistos and all(v[1] and v[2] for v in vistos))
+        with self.assertRaises(SystemExit) as cm:
+            h.subir(d, cfg=self.CFG, run=lambda argv, **kw: subprocess.CompletedProcess(
+                argv, 0, json.dumps({"identidad": "1" * 64}) if argv[2] != "head-object" else "{}", ""))
+        self.assertEqual(cm.exception.code, 45)
+
+    def test_un_head_object_que_falla_por_otra_causa_no_sobrescribe(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        llamadas = []
+
+        def ej(args):
+            llamadas.append(args)
+            return self.R(255, stderr="An error occurred (403) when calling the HeadObject operation: Forbidden")
+        with self.assertRaisesRegex(h.ErrorProducto, "HEAD_FALLA"):
+            h.subir(d, ej, self.CFG)
+        self.assertEqual([a for a in llamadas if a[:2] == ["s3", "cp"]], [])  # nada subido
+
+    def test_la_lectura_del_manifiesto_existente_que_falla_no_sobrescribe(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        with self.assertRaisesRegex(h.ErrorProducto, "LECTURA_FALLA"):
+            h.subir(d, lambda a: self.R(0) if a[1] == "head-object" else self.R(1, stderr="boom"), self.CFG)
+
+    def test_un_manifiesto_manipulado_no_cambia_la_clave_ni_los_nombres(self):
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        m = json.loads((d / "MANIFEST.json").read_text(encoding="utf-8"))
+        casos = {
+            "clave ajena": dict(m, clave="productos/otro/1001/"),
+            "clave con subida": dict(m, clave="productos/../x/"),
+            "run con barra": dict(m, run_id="1/2"),
+            "historico_id raro": dict(m, historico_id="x_h2019_11"),
+            "nombre con ruta": dict(m, ficheros={**m["ficheros"], "../fuera.json": {"sha256": "0" * 64, "bytes": 1}}),
+        }
+        for nombre, falso in casos.items():
+            (d / "MANIFEST.json").write_text(json.dumps(falso), encoding="utf-8")
+            with self.subTest(nombre), self.assertRaises(h.ErrorProducto):
+                h.subir(d, lambda a: self.R(0), self.CFG)
+
+    def test_un_fallo_de_aws_sale_con_mensaje_de_actions_y_rc_1(self):
+        import io
+        from contextlib import redirect_stderr
+        from unittest import mock
+        from herramientas import aws_r2
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        with mock.patch.dict("os.environ", self.CFG), mock.patch.object(h, "subir", side_effect=aws_r2.AwsFallo("AWS_TIMEOUT", "s3 cp: sin respuesta")):
+            err = io.StringIO()
+            with redirect_stderr(err):
+                rc = h.main(["subir", str(d)])
+        self.assertEqual(rc, 1)
+        self.assertIn("::error::", err.getvalue())
 
     def test_sin_claves_de_r2_es_configuracion(self):
         d = self.tmp / "p"

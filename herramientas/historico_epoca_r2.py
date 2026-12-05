@@ -8,8 +8,7 @@ NOMBRE DE VERSIÓN: Producto histórico por época en R2
 FECHA: 2026-12-05
 ESTADO: candidato (ensayo: no publica)
 ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.0.0_20261205.py
-CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias
-  declaradas del catálogo lateral del histórico y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo.
+CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias declaradas del catálogo lateral y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo (T-599 PR 2a; revisor de #1399: subir con captura real, head-object que distingue «no existe», clave recompuesta y AwsFallo con mensaje de Actions).
 MOTIVO: la cadena `contrato_historico_epoca.py cadena` deja M06, M07/M08 y la PUERTA en carpetas locales del runner; P40 «Histórico» (PR 4)
   necesita leerlos de R2 con un manifiesto que acredite cada fichero, el linaje M06→M08 y el semáforo de D-154.
 QUÉ HACE:
@@ -43,7 +42,9 @@ from ddd_core import territorio_ids  # noqa: E402
 SCHEMA = "ddd.historico-epoca-producto/1.0"
 PREFIJO_R2 = "productos"
 RE_HISTORICO = re.compile(r"^nac\d\d_h\d{4}_\d{2}$")
-RE_RUN = re.compile(r"^[0-9A-Za-z:_.-]{1,80}$")
+RE_RUN = re.compile(r"^[0-9A-Za-z_.-]{1,80}$")  # sin «:» ni «/»: forma parte de la clave de R2
+RE_NOMBRE_PLANO = re.compile(r"^[0-9A-Za-z_][0-9A-Za-z_.-]{0,120}$")
+RE_NO_EXISTE = re.compile(r"\(404\)|Not Found|NoSuchKey")
 
 
 class ErrorProducto(ValueError):
@@ -231,6 +232,14 @@ def comprobar_manifiesto(carpeta: Path) -> dict:
     man = json.loads((carpeta / "MANIFEST.json").read_text(encoding="utf-8"))
     if man.get("schema") != SCHEMA:
         raise ErrorProducto(f"schema no soportado: {man.get('schema')}")
+    # el manifiesto no es de fiar: la clave sale de historico_id y run (nunca de lo que diga), y los nombres, planos
+    if not RE_HISTORICO.fullmatch(str(man.get("historico_id"))) or not RE_RUN.fullmatch(str(man.get("run_id"))):
+        raise ErrorProducto("MANIFIESTO_IDENTIDAD_INVALIDA: historico_id o run_id con forma no admitida")
+    if man.get("clave") != f"{PREFIJO_R2}/{man['historico_id']}/{man['run_id']}/":
+        raise ErrorProducto(f"MANIFIESTO_CLAVE_INCOHERENTE: {man.get('clave')!r}")
+    for n in man["ficheros"]:
+        if not RE_NOMBRE_PLANO.fullmatch(n) or n == "MANIFEST.json":
+            raise ErrorProducto(f"MANIFIESTO_NOMBRE_NO_PLANO: {n!r}")
     fich = {}
     for n, ficha in man["ficheros"].items():
         p = carpeta / n
@@ -247,22 +256,29 @@ def comprobar_manifiesto(carpeta: Path) -> dict:
     return man
 
 
-def subir(carpeta: Path, ejecutar=None, cfg: dict | None = None) -> str:
-    """Sube la carpeta a `productos/<historico_id>/<run>/` y relee cada objeto. `ejecutar(args)` = `aws_r2.ejecutar` (inyectable en pruebas)."""
+def subir(carpeta: Path, ejecutar=None, cfg: dict | None = None, run=None) -> str:
+    """Sube la carpeta a `productos/<historico_id>/<run>/`. `ejecutar(args)` devuelve un CompletedProcess con `stdout` de texto (por defecto,
+    `aws_r2.ejecutar` con captura y texto; `run` es el lanzador de procesos de `aws_r2`, inyectable en pruebas del cableado real).
+    La clave se recompone de historico_id y run; si `head-object` falla por algo que no es «no existe», se falla cerrado (sin sobrescribir)."""
     man = comprobar_manifiesto(carpeta)
     from herramientas import aws_r2
     cfg = cfg or {k: os.environ.get(k, "") for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET")}
     if not all(cfg.values()):
         raise SystemExit(2)
     endpoint = f"https://{cfg['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"
-    ejecutar = ejecutar or (lambda a: aws_r2.ejecutar(a, endpoint))
-    base = man["clave"]
+    ejecutar = ejecutar or (lambda a: aws_r2.ejecutar(a, endpoint, run=run, capture_output=True, text=True))
+    base = f"{PREFIJO_R2}/{man['historico_id']}/{man['run_id']}/"
     previo = ejecutar(["s3api", "head-object", "--bucket", cfg["R2_BUCKET"], "--key", base + "MANIFEST.json"])
     if getattr(previo, "returncode", 1) == 0:
-        actual = json.loads(ejecutar(["s3", "cp", f"s3://{cfg['R2_BUCKET']}/{base}MANIFEST.json", "-"]).stdout)
-        if actual.get("identidad") != man["identidad"]:
+        leido = ejecutar(["s3", "cp", f"s3://{cfg['R2_BUCKET']}/{base}MANIFEST.json", "-"])
+        if getattr(leido, "returncode", 1) != 0:
+            raise ErrorProducto("LECTURA_FALLA MANIFEST.json (no se sobrescribe sin comprobar la identidad)")
+        texto = leido.stdout.decode("utf-8") if isinstance(leido.stdout, (bytes, bytearray)) else (leido.stdout or "")
+        if json.loads(texto).get("identidad") != man["identidad"]:
             raise SystemExit(45)
         return base  # misma identidad: no se reescribe
+    if not RE_NO_EXISTE.search(str(getattr(previo, "stderr", "") or "")):
+        raise ErrorProducto(f"HEAD_FALLA {base}MANIFEST.json: no es «no existe»; no se sube (D-256): {str(getattr(previo, 'stderr', ''))[:200]}")
     for n in [*sorted(man["ficheros"]), "MANIFEST.json"]:  # el MANIFEST el último: sin él, el producto no existe para P43
         r = ejecutar(["s3", "cp", str(carpeta / n), f"s3://{cfg['R2_BUCKET']}/{base}{n}"])
         if getattr(r, "returncode", 1) != 0:
@@ -299,13 +315,6 @@ def main(argv: list[str] | None = None) -> int:
         e.add_argument(f"--{n}", type=Path, required=True)
     e.add_argument("--destino", type=Path, required=True)
     e.add_argument("--segundos", type=float)
-    d = sub.add_parser("desde-cadena")
-    d.add_argument("--eleccion", required=True)
-    d.add_argument("--territorio", required=True)
-    d.add_argument("--run", required=True)
-    d.add_argument("--salida", type=Path, required=True)
-    d.add_argument("--destino", type=Path, required=True)
-    d.add_argument("--segundos", type=float)
     q = sub.add_parser("ids")
     q.add_argument("--territorios", required=True)
     k = sub.add_parser("eleccion-de-clave")
@@ -327,9 +336,6 @@ def main(argv: list[str] | None = None) -> int:
             man = empaquetar(a.eleccion, a.territorio, a.run, m06=a.m06, m08=a.m08, puerta=a.puerta, resumen=a.resumen,
                              composicion=a.composicion, destino=a.destino, segundos=a.segundos)
             print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
-        elif a.cmd == "desde-cadena":
-            man = desde_cadena(a.eleccion, a.territorio, a.run, a.salida, a.destino, a.segundos)
-            print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
         elif a.cmd == "ids":
             print(json.dumps(parse_ids(a.territorios), ensure_ascii=False))
         elif a.cmd == "eleccion-de-clave":
@@ -350,6 +356,12 @@ def main(argv: list[str] | None = None) -> int:
                 a.md.write_text(md, encoding="utf-8")
             print(md)
     except (ErrorProducto, territorio_ids.IdTerritorioDesconocido) as exc:
+        print(f"::error::{exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:  # AwsFallo (tiempo agotado, red, sin CLI): mensaje de Actions y rc 1, no una traza
+        from herramientas import aws_r2
+        if not isinstance(exc, aws_r2.AwsFallo):
+            raise
         print(f"::error::{exc}", file=sys.stderr)
         return 1
     return 0
