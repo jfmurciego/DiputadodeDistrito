@@ -10,7 +10,7 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 | # | Tema | Semáforo | En una línea |
 |---|---|---|---|
-| 1 | Regeneración de los mapas de 2026 | 🟢 | Las 52 provincias tienen su mapa de 2026 en `main` y en R2 (listado del 04-12); sha256 a confirmar con el índice de la P71 de esta noche, se reabre si no cuadra |
+| 1 | Regeneración de los mapas de 2026 | 🟢 | Las 52 provincias tienen su mapa de 2026 en `main` y en R2 (listado del 04-12, índice de la P71 con sha256); la P40 publica el mapa desde la copia mínima de R2 cuando caduque la de Actions (T-733, #1341, ensayo en CI) |
 | 2 | Motor de mapas | 🟡 | Las 52 salieron en real con el motor de hoy, Madrid y Málaga incluidas; queda retirar los parches que absorbe el motor general |
 | 3 | Resultados del 29-11-2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
 | 4 | Web pública | 🟢 | Servida desde Cloudflare y «Busca tu distrito» encendido; el propietario lo comprobó con su dirección el 03-12 |
@@ -30,7 +30,7 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 ### 1. Regeneración de los mapas de 2026 · 🟢
 - **Estado.** Las 52 provincias tienen su mapa de 2026 («solo mapa», con datos de 2025) registrado en `main`. Comprobación: `datos/composicion/runs/` tiene un fichero por provincia de las ejecuciones de campaña del 01-12 al 04-12; las últimas fueron Toledo (04-12, run 47259703909) y Las Palmas (04-12, run 47272988089), ambas en verde. Los resultados esperan al tema 3.
-- **Acciones.** (1) Hecho el 04-12 (P74, run 47295480603): las 52 tienen en R2 su estado y auditoría del mapa; sha256 a confirmar con el índice de la P71 de esta noche (se reabre si no cuadra). Los resultados van en el tema 3. (2) Cuando Interior publique los datos del 29-11, «Mapa y resultados» de las 52 y una P40.
+- **Acciones.** (1) Hecho el 04-12 (P74, run 47295480603): las 52 tienen en R2 su estado y auditoría del mapa; el índice de la P71 tiene el paquete mínimo de cada una con sha256, y desde T-733 (#1341) la P40 lo restaura y publica el mapa si caduca el artefacto (ensayo en CI: mismo GeoJSON byte a byte; sha alterado, falla cerrada). Los resultados van en el tema 3. (2) Cuando Interior publique los datos del 29-11, «Mapa y resultados» de las 52 y una P40.
 - **Verde cuando.** Las 52 regeneradas con 2025, con su copia en R2.
 
 ### 2. Motor de mapas · 🟡
