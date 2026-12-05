@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.910
+Versión: 1.0.912
 Fecha: 2026-12-05
-Alcance: Coordinador — Estado: tema 1 en verde con T-733
+Alcance: T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_coordinador-estado-tema1.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2068a2823b09a8979d64126802f73277c6858bba
+Cambios/motivo: entrada docs/registro/2026-12-05_t735-rutas-robot-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d445787ca3555d939cef26686d441315b2959451
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:2068a2823b09a8979d64126802f73277c6858bba
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.912 · [2026-12-05 — T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19](registro/2026-12-05_t735-rutas-robot-aut.md)
+- 1.0.911 · [2026-12-05 — Coordinador — Traspaso por relevo de contexto](registro/2026-12-05_coordinador-traspaso.md)
 - 1.0.910 · [2026-12-05 — Coordinador — Estado: tema 1 en verde con T-733](registro/2026-12-05_coordinador-estado-tema1.md)
 - 1.0.909 · [2026-12-04 — T-704B — P26 de P20 corre dentro de la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-04_t704b-p26-imagen.md)
 - 1.0.908 · [2026-12-02 — T-598b — P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica](registro/2026-12-02_t598b-r2-identidad.md)
