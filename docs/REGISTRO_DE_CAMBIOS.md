@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.928
+Versión: 1.0.929
 Fecha: 2026-12-05
-Alcance: T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)
+Alcance: T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t730-lote2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e2f38ba77d34f736c23143a3d97c84649e7d3953
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t550-exigir-revision.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:225de229f29962b329d24664702ffb14e67dd5ab
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:e2f38ba77d34f736c23143a3d97c84649e7d3953
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
 - 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
 - 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
 - 1.0.926 · [2026-12-05 — T-599 — PR 1: ids `<t>_hAAAA_MM` y 260 filas del histórico en un fichero lateral del catálogo](registro/2026-12-05_claude-t599-pr1-ids-historico.md)
