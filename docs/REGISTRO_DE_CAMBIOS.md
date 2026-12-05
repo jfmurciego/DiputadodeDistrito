@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.937
+Versión: 1.0.941
 Fecha: 2026-12-05
-Alcance: T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir
+Alcance: T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t548b-aserciones-texto.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4ddf7874f8fce310140a4f52c06c5474bed95e0b
+Cambios/motivo: entrada docs/registro/2026-12-05_t737-snapshot-eleccionesdb.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:818b4798f1f1eb9032844594b2c6325c5c8d1718
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:4ddf7874f8fce310140a4f52c06c5474bed95e0b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.941 · [2026-12-05 — T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)](registro/2026-12-05_t737-snapshot-eleccionesdb.md)
+- 1.0.940 · [2026-12-05 — T-739 — `conservar` copia con `copy-object` y nombra el campo que difiere](registro/2026-12-05_claude-t739-conservar-copia.md)
+- 1.0.939 · [2026-12-05 — T-599 — PR 3a: kinds `historico_m06` y `historico_m08` en el registro de publicaciones del visor](registro/2026-12-05_claude-t599-pr3a-registro-historico.md)
+- 1.0.938 · [2026-12-05 — T-514 — D1: fichas de tareas, tablero generado y test de fichas (sin tocar el plan)](registro/2026-12-05_claude-d1-t514-fichas-tablero.md)
 - 1.0.937 · [2026-12-05 — T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir](registro/2026-12-05_claude-d1-t548b-aserciones-texto.md)
 - 1.0.936 · [2026-12-05 — T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño](registro/2026-12-05_claude-d1-t546-retirados-arbol.md)
 - 1.0.935 · [2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo](registro/2026-12-05_claude-d1-guia-compat-modelo-autonomo.md)
