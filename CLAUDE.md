@@ -1,7 +1,6 @@
 # Diputado de Distrito — memoria de sesiones
 
-Claude Code lee este archivo al abrir cada sesión. Al cerrar una sesión, invoca `/cierre-sesion` para añadir
-lo aprendido. Solo lecciones que hayan costado tiempo descubrir; nada que se deduzca leyendo el código.
+Al cerrar una sesión, invoca `/cierre-sesion` para añadir lo aprendido. Solo lecciones que hayan costado tiempo descubrir; nada que se deduzca leyendo el código.
 Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/` (se carga al tocarlos).
 
 ## Reglas del propietario
@@ -15,8 +14,8 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
 - Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).
 - No fusionar ninguna PR hasta ver la CI en verde en la PR y en `main` («main en verde»: `.claude/rules/workflows.md`; robots solo con guardián + nocturna).
-- Modelo autónomo (D-286): directrices del propietario (3 opciones, elige una); luego se ejecuta, fusiona, revierte y relanza sin consultar. Excepción: criterios del motor.
-- Criterios antes que implementación (D-216): solo para la excepción de D-286; workflows uno por familia (D-129, D-130).
+- Modelo autónomo (D-286): directrices del propietario (3 opciones, elige una); luego se ejecuta, fusiona, revierte y relanza sin consultar. Excepción: criterios del motor. Al propietario solo arquitectura, la excepción o lo que solo él puede hacer.
+- Criterios (D-216): solo para la excepción de D-286. Un plan pedido no incluye acciones. Workflows: uno por familia (D-129, D-130).
 
 ## Mapa
 - Plan y cola de tareas: `docs/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
