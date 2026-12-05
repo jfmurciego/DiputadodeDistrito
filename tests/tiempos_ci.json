@@ -486,6 +486,7 @@
   "test_t541a_reanudacion": 0.6,
   "test_t544_tamano_ficheros": 0.5,
   "test_t545_legacy": 0.0,
+  "test_t548_codigo_sin_cita": 2.0,
   "test_t553_permisos_workflows": 0.6,
   "test_t556_p90_entorno_publicacion": 0.5,
   "test_t557_licencia_polyform": 0.0,
