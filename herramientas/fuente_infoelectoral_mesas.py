@@ -2,7 +2,14 @@
 """Fuente oficial Infoelectoral por mesa (Ministerio del Interior) para la 03.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.3.0 (T-741): `resolve` valida el CERA DERIVADO de un contrato (`official_totals.cera.origen: derivado`; elecciones locales, cuyo
+  fichero por mesa no trae CERA: Asambleas de Ceuta y Melilla 2023). Solo se acepta con las cuatro condiciones de D-274, que se recalculan
+  de las cifras del contrato y del fichero guardado, no se toman de un campo declarado: (1) no negativo, (2) ≤ 2 % de los votos oficiales
+  a candidaturas, (3) participación del CERA menor que la de las mesas, (4) exclusión documentada en un fichero oficial del repositorio
+  (ruta, sha256 y cita). Si falla alguna, ValueError CERA_DERIVADO_NO_VALIDO y la P12 se para (no rellena nada). Sin `origen: derivado`
+  el comportamiento no cambia.
+ANTERIOR (1.2.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.2.0_20261203.py
 CAMBIOS 1.2.0 (T-712): la parada por datos pendientes (salida 4) imprime ELECCION_SIN_DATOS_OFICIALES con territorio y
   election_id en la salida estándar y como ::error::; antes solo el ::error:: y el paso de la P12 lo mandaba a /dev/null
   (P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13). Sigue fail-closed.
@@ -38,6 +45,7 @@ import yaml
 SCHEMA = "ddd-infoelectoral-contracts/1.0"
 DEFAULT_PATH = Path("configuracion/contratos_infoelectoral.yaml")
 CERA_MUNICIPALITY = "999"
+TOPE_CERA_DERIVADO = 0.02  # D-274 / Planificador 02-12: como mucho el 2 % de los votos oficiales a candidaturas
 OUTPUT_FIELDS = (
     "codigo_ccaa", "codigo_provincia", "codigo_municipio", "codigo_distrito",
     "codigo_seccion", "codigo_mesa", "partido", "votos",
@@ -75,6 +83,40 @@ def eleccion_pendiente(root_dir: Path, election_id: str) -> bool:
         raise DatosOficialesPendientes(f"DATOS_OFICIALES_PENDIENTES: registro electoral sin territorios ({path})")
     return any(str((r or {}).get("election_id") or "") == election_id
                and str((r or {}).get("datos_oficiales") or "").upper() == "PENDIENTES" for r in filas.values())
+
+
+def _validar_cera_derivado(election_id: str, official: dict, expected: dict, root_dir: Path) -> None:
+    """T-741 (D-274): un CERA derivado (total oficial − suma de mesas) solo vale con condiciones independientes del propio contrato."""
+    cera = official["cera"]
+    fallos = []
+    try:
+        cand, blank, null = int(cera["candidate_votes"]), int(cera["blank_votes"]), int(cera["null_votes"])
+        census, voters = int(cera["census"]), int(cera["voters"])
+        if int(official["census_total"]) - census != int(expected["census"]):
+            fallos.append("el censo oficial menos el del CERA no cuadra con expected.census")
+        if voters != cand + blank + null:
+            fallos.append("los votantes del CERA no suman candidaturas, blancos y nulos")
+        if min(cand, blank, null) < 0 or census <= 0:
+            fallos.append("CERA negativo o sin censo")
+        elif cand > TOPE_CERA_DERIVADO * int(official["candidate_votes_total"]):
+            fallos.append(f"el CERA supera el {TOPE_CERA_DERIVADO:.0%} de los votos oficiales")
+        elif not voters / census < int(expected["voters"]) / int(expected["census"]):
+            fallos.append("la participación del CERA no es menor que la de las mesas")
+    except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+        fallos.append(f"cifras incompletas o no numéricas ({type(exc).__name__}: {exc})")
+    doc = official.get("exclusion_documentada") or {}
+    try:
+        fichero = (root_dir / str(doc["path"])).resolve()
+        fichero.relative_to(root_dir.resolve())
+        datos = fichero.read_bytes()
+        if hashlib.sha256(datos).hexdigest() != str(doc["sha256"]).lower():
+            fallos.append("el fichero de la exclusión documentada no tiene el sha256 del contrato")
+        elif str(doc["cita"]).encode("cp1252") not in datos:
+            fallos.append("el fichero oficial no trae la cita que excluye el CERA")
+    except (KeyError, OSError, ValueError, UnicodeEncodeError) as exc:
+        fallos.append(f"exclusión del CERA sin documentar en un fichero oficial ({type(exc).__name__})")
+    if fallos:
+        raise ValueError(f"CERA_DERIVADO_NO_VALIDO ({election_id}): " + "; ".join(fallos))
 
 
 def resolve(*, election_id: str, territory_id: str, election_date: str,
@@ -116,6 +158,8 @@ def resolve(*, election_id: str, territory_id: str, election_date: str,
         for total_key, cera_key, expected_key in pairs:
             if int(official[total_key]) - int(cera[cera_key]) != int(expected[expected_key]):
                 raise ValueError(f"Totales oficiales menos CERA no cuadran con expected.{expected_key}: {election_id}")
+        if str(cera.get("origen") or "") == "derivado":
+            _validar_cera_derivado(election_id, official, expected, root_dir)
     return {"election_id": election_id, **row}
 
 
