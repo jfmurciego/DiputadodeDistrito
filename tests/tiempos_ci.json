@@ -115,6 +115,7 @@
   "test_electoral_polling_aggregate_records": 0.1,
   "test_electoral_reconciliation": 0.1,
   "test_ensayo_03_t332": 285.4,
+  "test_ensayo_carga_resultados_2026": 19.0,
   "test_ensemble_codigo_de_salida": 0.0,
   "test_ensemble_exencion_suelo": 0.0,
   "test_ensemble_fallo_en_log": 0.0,
