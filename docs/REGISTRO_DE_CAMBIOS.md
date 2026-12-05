@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.936
+Versión: 1.0.937
 Fecha: 2026-12-05
-Alcance: T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño
+Alcance: T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t546-retirados-arbol.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:22c3ac8ddcd3a0331d5619b77753124c929bd6c1
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t548b-aserciones-texto.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4ddf7874f8fce310140a4f52c06c5474bed95e0b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:22c3ac8ddcd3a0331d5619b77753124c929bd6c1
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.937 · [2026-12-05 — T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir](registro/2026-12-05_claude-d1-t548b-aserciones-texto.md)
 - 1.0.936 · [2026-12-05 — T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño](registro/2026-12-05_claude-d1-t546-retirados-arbol.md)
 - 1.0.935 · [2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo](registro/2026-12-05_claude-d1-guia-compat-modelo-autonomo.md)
 - 1.0.934 · [2026-12-05 — T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner](registro/2026-12-05_t738a-revertir-1344.md)
