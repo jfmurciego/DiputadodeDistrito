@@ -2,9 +2,9 @@
 """T-598b (D-256): identidad canónica del producto territorial y su viaje por R2.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t598b_producto_r2_v1.0.0_20261202.py (fichero nuevo)
+CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y el error nombra el campo que difiere (identidad / ContentLength); la CLI simulada pierde el metadato por encima de 8 MB y hay tres ensayos nuevos. 1.0.0: fichero nuevo.
 MOTIVO: criterio de aceptación de D-256: «un test falla si cambia un fichero y no cambia la identidad». La identidad es el sha256
 del índice canónico («<sha256>  <ruta>\\n» por fichero, ordenado); no depende de la compresión. `herramientas/producto_r2.py` se
 prueba con una CLI `aws` simulada (un directorio hace de bucket).
@@ -53,13 +53,24 @@ if a[:2] == ["s3", "cp"]:
         if src.startswith("s3://"):
             shutil.copyfile(local(ks), p)
             m = Path(str(local(ks)) + ".meta")
-            if m.exists(): shutil.copyfile(m, str(p) + ".meta")
+            # T-739: la CLI copia en multiparte por encima de 8 MB y R2 no devuelve en esa copia el metadato (hipótesis del fallo de aut03)
+            if m.exists() and p.stat().st_size <= 8 * 1024 * 1024: shutil.copyfile(m, str(p) + ".meta")
         else:
             shutil.copyfile(src, p)
             m = meta_de(a)
             if m is not None: Path(str(p) + ".meta").write_text(json.dumps(m))
     else:
         shutil.copyfile(local(ks), dst)
+elif a[:2] == ["s3api", "copy-object"]:  # una sola parte (T-739)
+    ks = a[a.index("--copy-source") + 1].split("/", 1)[1]; k = a[a.index("--key") + 1]; p = local(k)
+    if not local(ks).exists(): sys.stderr.write("An error occurred (404) when calling the CopyObject operation: Not Found\n"); sys.exit(254)
+    p.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(local(ks), p)
+    if os.environ.get("COPY_TRUNCA"): p.write_bytes(p.read_bytes()[:-1])
+    d = a[a.index("--metadata-directive") + 1] if "--metadata-directive" in a else "COPY"
+    m = Path(str(local(ks)) + ".meta")
+    if os.environ.get("COPY_SIN_META"): pass
+    elif d == "REPLACE": Path(str(p) + ".meta").write_text(a[a.index("--metadata") + 1])
+    elif m.exists(): shutil.copyfile(m, str(p) + ".meta")
 elif a[:2] == ["s3api", "list-objects-v2"]:
     pre = a[a.index("--prefix") + 1]
     import datetime as dt
@@ -326,6 +337,50 @@ class R2Simulado(unittest.TestCase):
 
     def test_conservar_sin_producto(self):
         self.assertEqual(self.run_("conservar", "--estado", "e", "--auditoria", "a").returncode, 44)
+
+    # T-739 (aut03, run 47528751282): un estado de más de 8 MB se copia en multiparte y la copia perdía `identidad`.
+    def _estado_grande(self, mb=9):
+        grande = self.tmp / "grande"
+        grande.mkdir()
+        (grande / "estado.bin").write_bytes(os.urandom(mb * 1024 * 1024))  # incompresible: el tar.gz supera 8 MB
+        self.run_("subir", "--nombre", "ddd-state-123-M06-ns", "--dir", str(grande), "--meta", "territorio=aut03")
+        aud = self.tmp / "aud"
+        aud.mkdir()
+        (aud / "a.json").write_text("{}")
+        self.run_("subir", "--nombre", "ddd-audit-123-ns", "--dir", str(aud))
+        self.assertGreater((self.bucket / "ci-productos/territorial/123/ddd-state-123-M06-ns.tar.gz").stat().st_size, 8 * 1024 * 1024)
+        return pr.identidad(grande)
+
+    def _conservar(self, **extra):
+        env, self.env = self.env, dict(self.env, **extra)
+        try:
+            return self.run_("conservar", "--estado", "ddd-state-123-M06-ns", "--auditoria", "ddd-audit-123-ns", "--territorio", "aut03")
+        finally:
+            self.env = env
+
+    def test_conservar_un_estado_de_mas_de_8_mb_conserva_la_identidad(self):
+        ident = self._estado_grande()
+        p = self._conservar()
+        self.assertEqual(p.returncode, 0, p.stderr)
+        dest = self.bucket / f"arc-p/m06/ddd-state-123-M06-ns_{ident[:12]}.tar.gz"
+        self.assertEqual(json.loads(Path(str(dest) + ".meta").read_text())["identidad"], ident)
+        self.assertEqual(json.loads(Path(str(dest) + ".meta").read_text())["territorio"], "aut03")  # los metadatos extra viajan
+        self.assertTrue(Path(str(dest) + ".indice").exists())
+
+    def test_conservar_sin_identidad_en_la_copia_nombra_el_campo(self):  # control negativo
+        self._estado_grande()
+        p = self._conservar(COPY_SIN_META="1")
+        self.assertEqual(p.returncode, 45, p.stderr)
+        self.assertIn("CONSERVAR_COPIA_DISTINTA", p.stderr)
+        self.assertIn("identidad", p.stderr)
+        self.assertNotIn("ContentLength", p.stderr)
+
+    def test_conservar_con_tamano_distinto_nombra_el_campo(self):  # control negativo
+        self._estado_grande()
+        p = self._conservar(COPY_TRUNCA="1")
+        self.assertEqual(p.returncode, 45, p.stderr)
+        self.assertIn("CONSERVAR_COPIA_DISTINTA", p.stderr)
+        self.assertIn("ContentLength", p.stderr)
 
     def test_sin_claves(self):
         env = {k: v for k, v in self.env.items() if k != "R2_BUCKET"}

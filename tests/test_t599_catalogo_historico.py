@@ -48,6 +48,7 @@ territories:
 
 def _prov(cod, nac, estado, k, sin_seccionado=()):
     return {"territorio": nac, "provincia": f"P{cod}", "K": k, "estado": estado,
+            "contrato_base": {"ruta": f"territorios/{nac}/config/{nac}_2025.yaml", "sha256": "0" * 64},
             "poblacion": {"secciones_sin_seccionado": list(sin_seccionado)}}
 
 
@@ -59,6 +60,11 @@ class Base(unittest.TestCase):
         (self.root / "configuracion/historico_epoca").mkdir(parents=True)
         (self.root / ch.MAESTRO).write_text(MAESTRO, encoding="utf-8")
         (self.root / cp.CATALOG).write_text(BASE, encoding="utf-8")
+        # contratos vigentes de cada provincia: la autorización la fija el contrato, nunca el estado de la fila (decisión del Planificador, 05-12)
+        for nac, auth in (("nac01", "AUTHORIZED"), ("nac02", "NONE"), ("nac03", "AUTHORIZED")):
+            f = self.root / f"territorios/{nac}/config/{nac}_2025.yaml"
+            f.parent.mkdir(parents=True)
+            f.write_text(f"meta:\n  territory_id: {nac}\n  production_authorization: {auth}\n", encoding="utf-8")
         self.contrato = {"eleccion": "2019-11", "provincias": {
             "01": _prov("01", "nac01", "LISTA", 4),
             "02": _prov("02", "nac02", "BLOQUEADA_RELLENO", 4),
@@ -95,7 +101,17 @@ class Filas(Base):
                 self.assertEqual((f[t]["territory_declared"], f[t]["preparation_status"], f[t]["territorial_contract_complete"]),
                                  (False, "PENDING_INCORPORATION", False))
                 self.assertIsNone(f[t]["territorial_source_declaration"])
-                self.assertEqual(f[t]["production_authorization"], "NONE")
+
+    def test_la_autorizacion_la_hereda_del_contrato_vigente(self):
+        f = self.filas()
+        # nac02 está BLOQUEADA y su contrato vigente es NONE; nac03 no es generable y su contrato es AUTHORIZED: manda el contrato
+        self.assertEqual([f[t]["production_authorization"] for t in ("nac01_h2019_11", "nac02_h2019_11", "nac03_h2019_11")],
+                         ["AUTHORIZED", "NONE", "AUTHORIZED"])
+
+    def test_sin_contrato_vigente_falla_cerrado(self):
+        (self.root / "territorios/nac01/config/nac01_2025.yaml").unlink()
+        with self.assertRaisesRegex(ValueError, "contrato base"):
+            ch.filas(self.root)
 
     def test_nada_nace_producido(self):
         for t, e in self.filas().items():
@@ -203,6 +219,17 @@ class Validacion(Base):
 class ArbolReal(unittest.TestCase):
     def test_el_catalogo_coincide_con_los_contratos(self):
         self.assertEqual(ch.comprobar(ROOT), [])
+
+    def test_cada_fila_historica_tiene_la_autorizacion_de_su_contrato_vigente(self):
+        # fuente independiente del generador: el YAML vigente de la provincia, leído aquí
+        filas = yaml.safe_load((ROOT / ch.CATALOGO).read_text(encoding="utf-8"))["territories"]
+        self.assertTrue(filas)
+        for r in filas:
+            base = r["territory_id"].split("_h")[0]
+            vigente = yaml.safe_load((ROOT / f"territorios/{base}/config/{base}_2025.yaml").read_text(encoding="utf-8"))["meta"]
+            estado = next(iter(r["editions"].values()))
+            with self.subTest(fila=r["territory_id"]):
+                self.assertEqual(estado["production_authorization"], str(vigente["production_authorization"]))
 
     def test_validate_real_en_verde(self):
         self.assertEqual(cp.validate_repository(Path(cp.CATALOG), ROOT), [])

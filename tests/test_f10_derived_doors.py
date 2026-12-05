@@ -1,8 +1,9 @@
-"""Version: 1.1.6; name: F10 derived doors regressions; date: 2026-10-29.
+"""Version: 1.1.7; name: F10 derived doors regressions; date: 2026-10-29.
 Scope: deterministic failure-closed validation of F10 receipts and task cards.
 Status: candidate. Change/reason: a newer same-year re-download inherits the F10 closure
 (estado_derivado_f10 1.1.4); another year still requires a new audit.
-Previous: legacy/tests/test_f10_derived_doors_v1.1.5_20261029.py.
+CAMBIOS 1.1.7 (T-730): marca «# foto» / copia congelada.
+Previous: legacy/tests/test_f10_derived_doors_v1.1.6_20261205.py.
 """
 from __future__ import annotations
 
@@ -105,6 +106,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
         self.assertEqual("ADMISSIBLE", plan["electoral_admissibility"])
         self.assertIs(plan["blocked"], False)
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); evidencia con run_id y sha256 fijos
     def test_valencia_2023_geometry_evidence_records_full_m02_contract(self):
         evidence = next(
             ROOT.glob("territorios/comunidad_valenciana/evidencia/fuentes_territoriales/2025/94f094a23493448d9ee38f1b51fe6f73dd0f29b6b7a4410eae8bb5a170c38d62/39315133646/evidencia_geometrica.json")

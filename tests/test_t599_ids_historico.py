@@ -74,5 +74,48 @@ class IdsHistorico(unittest.TestCase):
             ti.resolver_id("nac22_x")
 
 
+class VigentesSinCambio(unittest.TestCase):
+    """Los ids vigentes se resuelven como siempre: exhaustivo sobre los ids del catálogo vivo y sobre cada fila de la tabla maestra,
+    con el esperado leído de configuracion/notacion_territorial.csv (fuente independiente del resolutor)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import csv
+        from pathlib import Path
+        import yaml
+        raiz = Path(__file__).resolve().parents[1]
+        lineas = [l for l in (raiz / "configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        cls.tabla = list(csv.DictReader(lineas))
+        filas = yaml.safe_load((raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))["territories"]
+        cls.ids = [str(f["territory_id"]) for f in filas]
+        cls.codigos = {r["codigo"].lower() for r in cls.tabla}
+
+    def test_hay_ids_y_ninguno_es_historico(self):
+        self.assertGreater(len(self.ids), 100)
+        self.assertEqual([i for i in self.ids if ti.es_historico(i)], [])
+
+    def test_cada_id_del_catalogo_vivo_se_resuelve_como_siempre(self):
+        for x in self.ids:
+            with self.subTest(id=x):
+                if x.startswith("congreso350_"):  # variante 350 (D-76): no se migra y se devuelve tal cual
+                    self.assertEqual((ti.resolver_id(x), ti.ambito(x), ti.variantes(x)), (x, "NAC350", (x,)))
+                else:
+                    self.assertIn(x, self.codigos)
+                    self.assertEqual(ti.resolver_id(x), x)
+                self.assertTrue(ti.mismo_territorio(x, x))
+
+    def test_cada_fila_de_la_tabla_maestra(self):
+        self.assertEqual(len(self.tabla), len({r["codigo"] for r in self.tabla}))
+        for r in self.tabla:
+            nuevo, viejo, codigo = r["codigo"].lower(), r["id_interno"].strip(), r["codigo"].strip()
+            for x in (nuevo, codigo, viejo):
+                with self.subTest(fila=nuevo, x=x):
+                    self.assertEqual(ti.resolver_id(x), nuevo)
+                    self.assertEqual(ti.ambito(x), r["ambito"].strip())
+                    self.assertEqual(ti.etiqueta(x), f"{codigo} · {r['nombre_es'].strip()}")
+                    self.assertEqual((ti.variantes(x)[0], set(ti.variantes(x))), (x, {x, nuevo, viejo}))
+                    self.assertTrue(ti.mismo_territorio(x, nuevo))
+
+
 if __name__ == "__main__":
     unittest.main()

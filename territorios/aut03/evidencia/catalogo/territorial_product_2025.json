@@ -4,11 +4,11 @@
   "territory_id": "aut03",
   "territory_name": "Principado de Asturias",
   "edition": "2025",
-  "run_id": 43739230787,
-  "artifact_name": "ddd-state-43739230787-M06",
-  "artifact_sha256": "1a5fd752ca464d76acd85da83cc1a8dd8d17cfed6247d5f0d469cfa52105202c",
-  "source_commit": "d4854f740a5bde3835055c2fb7aaf20ed473fbea",
+  "run_id": 47542153579,
+  "artifact_name": "ddd-state-47542153579-M06-campaign-47542153579-1--01--aut03",
+  "artifact_sha256": "031e1a6c9d2fce474a9a9f79f98c3bb7f6e4bec795c17848d0530811e9376e8e",
+  "source_commit": "b11c0d4f9bc9b2655ebe3580684fbb5215c5650e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut03/evidencia/generaciones_m06/43739230787.json"
+  "producer_manifest_path": "territorios/aut03/evidencia/generaciones_m06/47542153579.json"
 }

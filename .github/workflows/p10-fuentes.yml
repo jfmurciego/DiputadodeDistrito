@@ -1,6 +1,15 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.1.0
+# VERSIÓN: 1.2.0
+# CAMBIOS 1.2.0: T-737: un tipo de botón nuevo, «Snapshot de EleccionesDB y subir a R2» (`territorio` = eleccionesdb), y el job aislado
+#   `p15_snapshot` (solo desde main, sin campaña): productor del snapshot que el P12 lee de `ci-productos/fijos/ddd-eleccionesdb-snapshot`
+#   (sin él, ni R2 ni Actions lo tenían y la P00 de aut18/aut19 salió con 51). Baja el export upstream (hmeleiro/eleccionesdb-etl,
+#   artefacto `eleccionesdb-descargas`: el registrado en la procedencia si sigue vivo, si no el más reciente), reconstruye el snapshot con
+#   `herramientas/regenerar_snapshot_eleccionesdb.py` y compara su sha256 con `ELECCIONESDB_SNAPSHOT_SHA256`. Solo con el mismo sha256 lo
+#   sube con `producto_r2.py subir --fijo` y lo vuelve a bajar para comprobarlo; con otro sha256 no sube nada, sale con 60 y deja el
+#   resumen de diferencias (el pin no se toca sin decisión del propietario). Nada más cambia: el resto de jobs es idéntico a la 1.1.0.
+# MOTIVO 1.2.0: T-737, run 47507292269 (P00 aut18 y aut19): `PRODUCTO_AUSENTE: ddd-eleccionesdb-snapshot no está en R2` y exit 51 en P12.
+# ANTERIOR (1.1.0): legacy/workflows/p10-fuentes_v1.1.0_20261205.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -146,6 +155,7 @@ on:
           - P11 territoriales
           - P12 electorales
           - Espejo de fuente oficial
+          - Snapshot de EleccionesDB y subir a R2
           - Imágenes de distritos (hoja de contactos)
           - Imágenes de distritos y subir a R2
       territorio:
@@ -167,7 +177,7 @@ on:
         type: boolean
 
 concurrency:
-  group: ${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || startsWith(inputs.tipo, 'Imágenes de distritos') && 'ddd-imagenes-distritos' || contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
+  group: ${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || startsWith(inputs.tipo, 'Snapshot de EleccionesDB') && 'ddd-snapshot-eleccionesdb' || startsWith(inputs.tipo, 'Imágenes de distritos') && 'ddd-imagenes-distritos' || contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
   cancel-in-progress: false
   queue: max
 permissions:
@@ -193,7 +203,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TIPO" in
-            territoriales|"P11 territoriales"|electorales|"P12 electorales"|"Espejo de fuente oficial"|"Imágenes de distritos (hoja de contactos)"|"Imágenes de distritos y subir a R2") ;;
+            territoriales|"P11 territoriales"|electorales|"P12 electorales"|"Espejo de fuente oficial"|"Snapshot de EleccionesDB y subir a R2"|"Imágenes de distritos (hoja de contactos)"|"Imágenes de distritos y subir a R2") ;;
             *) echo "::error::Tipo de fuentes no reconocido: $TIPO"; exit 2 ;;
           esac
           case "${ELECCION:-vigente}" in
@@ -208,6 +218,8 @@ jobs:
             [[ "$TERRITORIO" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || {
               echo "::error::Espejo inválido: «$TERRITORIO» (una clave de configuracion/espejos_fuentes_oficiales.json, p. ej. ine-censo2011-1mun00)."; exit 2
             }
+          elif [[ "$TIPO" == "Snapshot de EleccionesDB"* ]]; then
+            [[ "$TERRITORIO" == "eleccionesdb" ]] || { echo "::error::Snapshot de EleccionesDB: «territorio» debe ser «eleccionesdb»."; exit 2; }
           elif [[ "$TIPO" == "Imágenes de distritos"* ]]; then
             [[ "$TERRITORIO" == "congreso" ]] || { echo "::error::Imágenes de distritos: «territorio» debe ser «congreso» (hoy solo el Congreso)."; exit 2; }
           elif [[ -z "$TERRITORIO_LLAMADA" ]]; then
@@ -1636,3 +1648,72 @@ jobs:
         run: |
           set -euo pipefail
           python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar
+
+  p15_snapshot:
+    name: Snapshot de EleccionesDB en R2
+    needs: entrada
+    # Solo desde main: un disparo desde otra rama ejecutaría su propio script con R2 de escritura.
+    if: ${{ startsWith(inputs.tipo, 'Snapshot de EleccionesDB') && github.ref == 'refs/heads/main' && !inputs.campana }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {ref: '${{ github.sha }}', persist-credentials: false}
+      - name: Elegir el export upstream vigente (sin secretos de R2)
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/snapshot"; mkdir -p "$d"
+          urc=0
+          gh api "repos/hmeleiro/eleccionesdb-etl/actions/artifacts?name=eleccionesdb-descargas&per_page=100" > "$d/artefactos.json" || urc=$?
+          [[ "$urc" == 0 ]] || { echo "::error::SNAPSHOT_UPSTREAM_SIN_RESPUESTA: no se pudo listar los artefactos de hmeleiro/eleccionesdb-etl (rc $urc)"; exit 62; }
+          python3 herramientas/regenerar_snapshot_eleccionesdb.py elegir --artefactos "$d/artefactos.json" \
+            --registro configuracion/procedencia_eleccionesdb_legacy.json --pin "$ELECCIONESDB_SNAPSHOT_SHA256"
+      - name: Bajar el export upstream (sin secretos de R2)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTEFACTO_ID: ${{ steps.upstream.outputs.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/snapshot"
+          # T-721: toda descarga de artefactos por el envoltorio único (cuota reintentada); sin respaldo de R2: el artefacto es de otro repositorio.
+          python3 -m herramientas.descargar_artefacto --repo hmeleiro/eleccionesdb-etl --zip-id "$ARTEFACTO_ID" --out "$d/descargas.zip" --sin-respaldo
+          python3 -m zipfile -e "$d/descargas.zip" "$d/descargas"
+          sqlite_zip="$(find "$d/descargas" -type f -name 'eleccionesdb_sqlite.zip' | sed -n 1p)"
+          test -n "$sqlite_zip" || { echo "::error::SNAPSHOT_EXPORT_SIN_SQLITE: el artefacto no trae eleccionesdb_sqlite.zip"; exit 1; }
+          python3 -m zipfile -e "$sqlite_zip" "$d/sqlite"
+          db="$(find "$d/sqlite" -type f -name 'eleccionesdb.sqlite' | sed -n 1p)"
+          test -n "$db" || { echo "::error::SNAPSHOT_EXPORT_SIN_SQLITE: el zip no trae eleccionesdb.sqlite"; exit 1; }
+          mv "$db" "$d/eleccionesdb.sqlite"
+      - name: Reconstruir y comparar con el pin (sin secretos de R2)
+        env:
+          ARTEFACTO_ID: ${{ steps.upstream.outputs.id }}
+          CREADO: ${{ steps.upstream.outputs.created_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/snapshot"
+          python3 herramientas/regenerar_snapshot_eleccionesdb.py construir --source "$d/eleccionesdb.sqlite" --created-at "$CREADO" \
+            --artefacto-id "$ARTEFACTO_ID" --salida "$d/salida" --registro configuracion/procedencia_eleccionesdb_legacy.json \
+            --pin "$ELECCIONESDB_SNAPSHOT_SHA256"
+      - name: Subir a R2 (solo con el sha256 del pin) y comprobar lo sembrado
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/snapshot"
+          python3 herramientas/producto_r2.py subir --fijo ddd-eleccionesdb-snapshot --base "$d/salida/producto" \
+            ddd-eleccionesdb-snapshot.sqlite ddd-eleccionesdb-snapshot.json --si-vacio error
+          python3 herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino "$d/sembrado"
+          python3 herramientas/regenerar_snapshot_eleccionesdb.py verificar --dir "$d/sembrado" --pin "$ELECCIONESDB_SNAPSHOT_SHA256"

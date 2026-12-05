@@ -1,7 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.4.4 · FECHA: 2026-12-04 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.4.3_20261204.yml
+# VERSIÓN: 1.4.5 · FECHA: 2026-12-05 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.4.4_20261205.yml
+# CAMBIOS 1.4.5: tarea B, tema 6 (orden D-286): los tres `upload-artifact` del paso A del histórico (`historico_prueba`, `historico`,
+#   `historico_2`) pasan a `herramientas/producto_r2.py subir` (mismo nombre `ddd-historico-<clave>-<territorio>`, en
+#   `ci-productos/territorial/<run>/`, con identidad sha256 del índice canónico; sin artefacto de Actions ni retención de 90 días).
+#   Con la salida vacía solo avisa (antes `if-no-files-found: warn`); el paso excluye `pull_request` (test de T-552). Ningún workflow de producción sube ya artefactos de Actions.
+# MOTIVO 1.4.5: el almacenamiento de GitHub está al límite (0,5 de 0,5 GB) y la nube no descarga artefactos (D-233, D-242).
+# ANTERIOR de la 1.4.4: legacy/workflows/p00-campana_v1.4.3_20261204.yml
 # CAMBIOS 1.4.4: T-721: toda descarga de artefactos de este workflow (las dos evidencias de «Resolver y acreditar
 #   candidato huérfano») pasa por `herramientas/descargar_artefacto.py` con `--sin-respaldo` (son opcionales): cuota
 #   de Actions reintentada con esperas acotadas y tope de cuota acumulado por job. Sustituye a `gh run download`
@@ -369,13 +375,18 @@ jobs:
           set -euo pipefail
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ always() }}
-        with:
-          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
-          path: salida_historico
-          if-no-files-found: warn
-          retention-days: 90
+      - name: Guardar el producto del histórico en R2 (TB, tema 6)
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          PRODUCTO_RUTA: salida_historico
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   historico:
     name: Histórico ${{ matrix.clave }} ${{ matrix.territorio }}
@@ -405,13 +416,18 @@ jobs:
           set -euo pipefail
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ always() }}
-        with:
-          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
-          path: salida_historico
-          if-no-files-found: warn
-          retention-days: 90
+      - name: Guardar el producto del histórico en R2 (TB, tema 6)
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          PRODUCTO_RUTA: salida_historico
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   historico_2:
     name: Histórico (2) ${{ matrix.clave }} ${{ matrix.territorio }}
@@ -441,13 +457,18 @@ jobs:
           set -euo pipefail
           python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ always() }}
-        with:
-          name: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
-          path: salida_historico
-          if-no-files-found: warn
-          retention-days: 90
+      - name: Guardar el producto del histórico en R2 (TB, tema 6)
+        if: ${{ always() && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
+          PRODUCTO_RUTA: salida_historico
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   cadena:
     name: Cadena
@@ -899,7 +920,7 @@ jobs:
             for r in "$H_RESTO" "$H_RESTO2"; do
               [[ "$r" == success || "$r" == skipped ]] || { echo "::error::Una tanda del histórico no terminó en verde ($r)."; exit 1; }
             done
-            echo "Histórico terminado: artefactos ddd-historico-<clave>-<territorio> de esta ejecución."; exit 0
+            echo "Histórico terminado: productos ddd-historico-<clave>-<territorio> de esta ejecución, en R2."; exit 0
           fi
           if [[ "$LANZAR" != true ]]; then echo "Solo comprobar (o prueba de humo): sin cadena ni cierre."; exit 0; fi
           if [[ "$RECUPERAR" == true ]]; then  # T-613: recuperación del producto electoral (P72), sin cadena ni cierre
