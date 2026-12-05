@@ -526,6 +526,7 @@
   "test_t599_ids_historico": 1,
   "test_t599_registro_historico": 1,
   "test_t599_visor_datos_historico": 1,
+  "test_t599_procedencia_historico": 1,
   "test_t600_paquete_fuentes_otra_referencia": 27.7,
   "test_t608_scripts_por_ruta_sin_pythonpath": 0.9,
   "test_t609_p80_referencia": 0.1,
@@ -660,6 +661,7 @@
   "test_t710_m05_exentos": 10.0,
   "test_t737_snapshot_eleccionesdb": 7.0,
   "test_t741_asambleas_p12": 3.0,
+  "test_t746c_indice_r2_campana": 0.1,
   "test_t748_comparar_particion_p30": 1.0
  }
 }

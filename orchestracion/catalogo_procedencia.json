@@ -68,7 +68,7 @@
   "territorios": 142,
   "productos": 676,
   "errores": 0,
-  "avisos": 122
+  "avisos": 120
  },
  "territorios": {
   "andalucia": {
@@ -546,7 +546,12 @@
       "blob_sha": "037ef816a702eb1064a97c7df72c4923d4ba3b76",
       "ruta": null
      },
-     "copias_r2": [],
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip",
+       "sha256": "6fba564ea612edca92ea33f6d566078b1178dbd8ae431203dde6be89ea2f7632"
+      }
+     ],
      "publicacion": "PUBLICABLE"
     },
     {
@@ -585,7 +590,12 @@
       "blob_sha": "2c5dec0c11af1e75ccbb9cdcb69eb01e9ada484d",
       "ruta": null
      },
-     "copias_r2": [],
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/principado-de-asturias/ultimo/minimo-m08.zip",
+       "sha256": "6fba564ea612edca92ea33f6d566078b1178dbd8ae431203dde6be89ea2f7632"
+      }
+     ],
      "publicacion": "PUBLICABLE"
     },
     {
@@ -17045,20 +17055,6 @@
    "producto": "201904",
    "codigo": "SIN_CONTRASTE_OFICIAL",
    "detalle": "sin fuente oficial local para contrastar"
-  },
-  {
-   "nivel": "AVISO",
-   "territorio": "aut03",
-   "producto": "M06",
-   "codigo": "SIN_COPIA_R2",
-   "detalle": "run 47542153579: sin copia en R2 (índice orchestracion/archivo_r2.json)"
-  },
-  {
-   "nivel": "AVISO",
-   "territorio": "aut03",
-   "producto": "M08",
-   "codigo": "SIN_COPIA_R2",
-   "detalle": "run 47542153579: sin copia en R2 (índice orchestracion/archivo_r2.json)"
   }
  ]
 }
