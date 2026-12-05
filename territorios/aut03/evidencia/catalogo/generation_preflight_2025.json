@@ -4,14 +4,14 @@
   "territory_id": "aut03",
   "territory_name": "Principado de Asturias",
   "edition": "2025",
-  "run_id": 47528751282,
-  "source_commit": "b47e335fa8367f0bdd77b263589504d510d60ea4",
+  "run_id": 47542153579,
+  "source_commit": "b11c0d4f9bc9b2655ebe3580684fbb5215c5650e",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47528751282,
-    "artifact_name": "ddd-source-package-aut03-2025-47528751282",
+    "run_id": 47542153579,
+    "artifact_name": "ddd-source-package-aut03-2025-47542153579",
     "artifact_sha256": "86048bd2a613a7fe255012a3351903635937dc596d35edf883fbb27c805b540c",
     "package_sha256": "5f405e1e8e1f87d76d255f3e9bfa7204f8955824aff89082d3a37b7376ee620d",
     "compatibility_identity_sha256": "344293b407284c1961017578acce6ee02a31f06e7b1a478c1f0192ebd32b7b2e",
@@ -23,9 +23,9 @@
     "allowed": true,
     "route": "validated_pre_m04_topology"
   },
-  "campaign_state_base": "3881f221bd22f93e6dfcb0a488298c7dbc8b39ec",
-  "artifact_name": "ddd-state-47528751282-M03U",
-  "artifact_sha256": "feeb14bbbe6980134d2af8803ef560c19dd31081c5d19a12ef514ad22186c93c",
+  "campaign_state_base": "3cc79d619ecedf4ded1b5257e0ef26019b2e4cac",
+  "artifact_name": "ddd-state-47542153579-M03U",
+  "artifact_sha256": "2f0ff80639200c2a4ff3333d8f5bd5be5b31b454a00d1831af164a2ca1ff599d",
   "implementation": {
     "deslinde_entradas_git_blob_sha1": "18365a1f0a82f521d6b31823662420f4eb1b8532",
     "m01_git_blob_sha1": "0440f26113e503f0e1cf2cfeb6322e761b9856f8",
@@ -44,8 +44,8 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47528751282-M03",
-    "artifact_sha256": "298f63461c88a82f83cad58fa3b70c877a51b863dd1b95c6984a351da69c4b3a",
+    "artifact_name": "ddd-state-47542153579-M03",
+    "artifact_sha256": "cd33689a3eb94b7773ace58a95b26e7ef7ce017ca37c890b5379e27401707e21",
     "edges": 2298,
     "global_components": 1,
     "isolated": 0,
@@ -66,8 +66,8 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/aut03/.cache/ddd/preparacion/{run_name}/{run_name}_m03u_unidades.geojson",
-    "job_artifact_name": "ddd-internal-units-47528751282",
-    "job_artifact_sha256": "9b1157c9b31ad77d6d371e1610af37bc1efd001a2be364fa14f006b3f8490469",
+    "job_artifact_name": "ddd-internal-units-47542153579",
+    "job_artifact_sha256": "eb6af025c5fa57a65c4d0510f9c03cfa93f6fbd1f194a0f32b33f7deb1fc3d15",
     "partition_unit_field": "M04_PARTITION_UNIT",
     "resolved_output_geojson": "territorios/aut03/.cache/ddd/preparacion/aut03_2025/aut03_2025_m03u_unidades.geojson",
     "status": "PREPARED",
