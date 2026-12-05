@@ -1,6 +1,7 @@
 """T-646/T-649 (D-257, D-259): cada entrada AUT del INDEX de la doble vuelta lleva `procedencia` del MANIFEST de la comunidad; sin ella, la publicación falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.4.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.3.0_20261202.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.4.0_20261205.py
+CAMBIOS: 1.5.0 (T-736): `excepcion` {tipo, referencia} en el INDEX cuando el MANIFEST de la elección trae `cuadre.excepcion_cera`; sin ella, la clave no está; mal formada, EXCEPCION_INVALIDA; la aut03 real la lleva.
 CAMBIOS: 1.4.0 (T-676): aut18 y aut19 (Asambleas 2023, Interior) en la tabla como `oficial`.
 CAMBIOS: 1.3.0 (T-651): aut09 (Cataluña) pasa a `oficial` en la tabla (CSV de resultados definitivos de la Generalitat con la huella del original; test_t651_cataluna_oficial).
 CAMBIOS: 1.2.0 (T-651): aut12 (Galicia) pasa a `oficial` en la tabla (votos de los CSV oficiales de la Xunta con su sha256; test_t651_galicia_oficial).
@@ -24,11 +25,11 @@ from test_t427_publicar_aut import con_aut  # noqa: E402
 TABLA = {"aut08": "archivo", "aut03": "oficial", "aut09": "oficial", "aut12": "oficial", "aut14": "oficial", "aut18": "oficial", "aut19": "oficial", **{f"aut{n:02d}": "secundaria" for n in (1, 2, 4, 5, 6, 7, 10, 13, 15, 16, 17)}}
 
 
-def publicar(procedencia):
+def publicar(procedencia, cuadre=None):
     """(INDEX o None, error): aut01 con `procedencia` en su MANIFEST (None = sin MANIFEST)."""
     with mock.patch.object(pdv, "ESPERADOS", 2), tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
         m = Montaje(Path(t), zips_buenos())
-        con_aut(procedencia=procedencia)(m)
+        con_aut(procedencia=procedencia, cuadre=cuadre)(m)
         try:
             return pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-12-02", sitio=Path(t) / "sitio"), ""
         except pdv.DobleVueltaError as exc:
@@ -42,6 +43,28 @@ class ProcedenciaEnElIndice(unittest.TestCase):
                 ind, err = publicar(p)
                 self.assertEqual(err, "")
                 self.assertEqual(next(x for x in ind["territorios"] if x["id"] == "aut01")["procedencia"], p)
+
+    def test_excepcion_del_cera_llega_al_indice_y_solo_si_existe(self):
+        exc = {"condiciones": ["participacion_menor_que_mesas"], "referencia": "decisión del propietario 05-12"}
+        ind, err = publicar("oficial", {"ok": True, "excepcion_cera": exc})
+        self.assertEqual(err, "")
+        self.assertEqual(next(x for x in ind["territorios"] if x["id"] == "aut01")["excepcion"], {"tipo": "cera_sin_evidencia", "referencia": "decisión del propietario 05-12"})
+        ind, err = publicar("oficial")
+        self.assertEqual(err, "")
+        self.assertNotIn("excepcion", next(x for x in ind["territorios"] if x["id"] == "aut01"))
+
+    def test_excepcion_mal_formada_falla_cerrado(self):
+        for exc in ({"condiciones": ["no_negativo"]}, {"condiciones": [], "referencia": "r"}, {"referencia": "r"}, "si"):
+            with self.subTest(exc):
+                ind, err = publicar("oficial", {"ok": True, "excepcion_cera": exc})
+                self.assertIsNone(ind)
+                self.assertIn("EXCEPCION_INVALIDA", err)
+
+    def test_aut03_real_lleva_la_excepcion(self):
+        x = pdv._excepcion(ROOT, "aut03", "202305")
+        self.assertEqual(x["tipo"], "cera_sin_evidencia")
+        self.assertIn("decisión del propietario 05-12", x["referencia"])
+        self.assertIsNone(pdv._excepcion(ROOT, "aut19", "202305"))
 
     def test_sin_manifest_falla_cerrado(self):
         ind, err = publicar(None)
