@@ -33,6 +33,8 @@ def _es_codigo(p):
 
 
 def _es_citador(p):
+    if p == "configuracion/catalogo_preparacion.yaml":
+        return False  # estado vivo que regeneran las campañas; un test que lo abre entra en la repetición de T-696
     if p.startswith((".github/",)):
         return True
     if p.startswith(("tests/", "legacy/", "docs/")) or any(f in p for f in FIXTURES):
