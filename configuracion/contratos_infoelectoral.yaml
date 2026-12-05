@@ -16,8 +16,7 @@
 #   las condiciones de D-274 (herramientas/fuente_infoelectoral_mesas.py 1.3.0). `source_url` sigue el patrón de las generales
 #   (`{tipo}{AAAA}{MM}_MESA.zip`, el nombre original del ZIP del release); no se pudo comprobar desde la nube (403 del proxy). P12 baja de R2, luego de la URL y
 #   luego del espejo (release del repositorio, comprobado con la API: 8 503 878 bytes) y verifica el sha256 en los tres casos.
-# ANTERIOR (1.2.3): legacy/configuracion/contratos_infoelectoral_v1.2.3_20261112.yaml
-# ANTERIOR (1.2.2): legacy/configuracion/contratos_infoelectoral_v1.2.2_20261112.yaml
+# ANTERIOR: legacy/configuracion/contratos_infoelectoral_v1.2.3_20261112.yaml
 schema: ddd-infoelectoral-contracts/1.0
 contracts:
   congreso_huesca_2023-07-23:
