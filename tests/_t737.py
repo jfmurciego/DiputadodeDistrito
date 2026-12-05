@@ -31,7 +31,11 @@ def tocado(d) -> bool:
 def deshacer(nombre, doc):
     if not str(nombre).startswith("p10-fuentes") or not tocado(doc):
         return doc
-    d = copy.deepcopy(doc)
+    return deshacer_en_sitio(copy.deepcopy(doc))
+
+
+def deshacer_en_sitio(d):
+    """Lo mismo sobre `d` (lo usa `_t379_2b.sin_t449`, que muta en sitio y corre antes que la capa de la 3b en la 2a)."""
     (d.get("jobs") or {}).pop("p15_snapshot", None)
     c = d.get("concurrency")
     if isinstance(c, dict):
