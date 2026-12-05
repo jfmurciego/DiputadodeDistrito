@@ -2,7 +2,11 @@
 """Catálogo de preparación territorial.
 
 CAMBIOS 2026-10-30: la validación cruza también con pilot_territories del catálogo maestro.
-ANTERIOR: legacy/herramientas/catalogo_preparacion_pre_pilotos_20261030.py
+CAMBIOS 2026-12-05 (T-599 PR 1, diseño T-393 §2-§5): las filas del histórico por época (`nacNN_hAAAA_MM`, clave de edición `AAAA-MM`,
+campo `historico_epoca`) se validan contra su contrato por elección (`configuracion/historico_epoca/contrato_AAAA_MM.json`: sha256,
+provincia, K y estado) en lugar de exigir el YAML materializado ni la declaración territorial de las ediciones vigentes; el nombre
+del catálogo maestro es el de la provincia más « (AAAA-MM)». Las filas vigentes se validan igual que antes.
+ANTERIOR: legacy/herramientas/catalogo_preparacion_pre_t599_20261205.py (y antes: catalogo_preparacion_pre_pilotos_20261030.py)
 """
 from __future__ import annotations
 import argparse, hashlib, json, re
@@ -11,7 +15,7 @@ import yaml
 import sys as _sys
 _RAIZ=str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path: _sys.path.insert(0,_RAIZ)
-from ddd_core.territorio_ids import mismo_territorio, ruta_existente, variantes, misma_ruta  # noqa: E402  (T-220: evidencia con id viejo o nuevo)
+from ddd_core.territorio_ids import mismo_territorio, ruta_existente, variantes, misma_ruta, base_y_eleccion, es_historico  # noqa: E402  (T-220: evidencia con id viejo o nuevo; T-599: histórico)
 
 
 def _mismo(a,b)->bool:
@@ -67,6 +71,31 @@ def load_catalog(path:Path=CATALOG)->dict:
                 raise ValueError(f"{tid}/{edition}: checkpoint inválido")
     return data
 
+def _errores_historico(root:Path,tid:str,edition:str,hist:dict,base_tid:str)->list[str]:
+    """Una fila `_hAAAA_MM` contra el contrato de su elección: existe, sha256, provincia, K y estado (T-393 §4)."""
+    errs=[]
+    eleccion=base_y_eleccion(tid)[1]
+    if str(edition)!=str(eleccion) or str(hist.get("eleccion"))!=str(eleccion):
+        errs.append(f"{tid}/{edition}: la elección de la fila, la de su id y la de `historico_epoca` no coinciden")
+    rel=str(hist.get("contrato") or "")
+    if rel!=f"configuracion/historico_epoca/contrato_{str(eleccion).replace('-','_')}.json":
+        errs.append(f"{tid}/{edition}: `historico_epoca.contrato` no es el contrato de la elección: {rel!r}")
+        return errs
+    f=root/rel
+    if not f.is_file():
+        errs.append(f"{tid}/{edition}: contrato por elección inexistente: {rel}"); return errs
+    if _sha256(f)!=str(hist.get("contrato_sha256")):
+        errs.append(f"{tid}/{edition}: sha256 del contrato por elección no coincide con el del catálogo")
+    try:
+        prov=next((p for p in (json.loads(f.read_text(encoding="utf-8")).get("provincias") or {}).values() if p.get("territorio")==base_tid),None)
+    except Exception as exc:
+        errs.append(f"{tid}/{edition}: contrato por elección ilegible: {exc}"); return errs
+    if prov is None: errs.append(f"{tid}/{edition}: la provincia no figura en el contrato de {eleccion}")
+    else:
+        if prov.get("K")!=hist.get("K"): errs.append(f"{tid}/{edition}: K del catálogo ({hist.get('K')}) ≠ K del contrato ({prov.get('K')})")
+        if prov.get("estado")!=hist.get("estado"): errs.append(f"{tid}/{edition}: estado del catálogo ≠ estado del contrato")
+    return errs
+
 def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
     root=root_dir.resolve(); data=load_catalog(path if path.is_absolute() else root/path)
     master=_yaml(root/MASTER)
@@ -102,31 +131,44 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
             master_rows[tid]=row
     for row in data["territories"]:
         tid=row["territory_id"]; name=row["name"]
-        m=master_rows.get(tid)
+        historico=es_historico(tid)  # T-599: `nacNN_hAAAA_MM` (el contrato materializado lleva el id de la provincia y el año)
+        base_tid,eleccion_tid=base_y_eleccion(tid)
+        m=master_rows.get(base_tid)
+        esperado=f"{m.get('name')} ({eleccion_tid})" if (m and historico) else (m or {}).get("name")
         if not m: errors.append(f"{tid}: ausente del catálogo territorial maestro")
-        elif str(m.get("name"))!=name: errors.append(f"{tid}: nombre no coincide con catálogo maestro")
+        elif str(esperado)!=name: errors.append(f"{tid}: nombre no coincide con catálogo maestro")
+        if historico and list(row["editions"])!=[eleccion_tid]:
+            errors.append(f"{tid}: una fila del histórico lleva solo la edición {eleccion_tid!r}, no {list(row['editions'])}")
         for edition,state in row["editions"].items():
+            hist=state.get("historico_epoca")
+            if historico!=isinstance(hist,dict):
+                errors.append(f"{tid}/{edition}: `historico_epoca` solo en las filas `_hAAAA_MM` y obligatorio en ellas")
+            if isinstance(hist,dict): errors.extend(_errores_historico(root,tid,edition,hist,base_tid))
             contract_raw=state.get("contract_path")
             contract=ruta_existente(root,contract_raw) if contract_raw else None
             cfg=None
             if contract_raw:
-                if not contract.is_file(): errors.append(f"{tid}/{edition}: contract_path inexistente: {contract_raw}")
+                if not contract.is_file():
+                    if not isinstance(hist,dict): errors.append(f"{tid}/{edition}: contract_path inexistente: {contract_raw}")  # histórico: se materializa en el runner (T-393 §4)
                 else:
                     try: cfg=_yaml(contract)
                     except Exception as exc: errors.append(f"{tid}/{edition}: contrato ilegible: {exc}")
             if cfg is not None:
                 meta=cfg.get("meta") or {}
-                if not mismo_territorio(str(meta.get("territory_id") or ""), str(tid)): errors.append(f"{tid}/{edition}: meta.territory_id no coincide")
-                if str(meta.get("year") or "")!=str(edition): errors.append(f"{tid}/{edition}: meta.year no coincide")
+                if not mismo_territorio(str(meta.get("territory_id") or ""), str(base_tid)): errors.append(f"{tid}/{edition}: meta.territory_id no coincide")
+                if str(meta.get("year") or "")!=(str(edition)[:4] if historico else str(edition)): errors.append(f"{tid}/{edition}: meta.year no coincide")
                 actual_auth=str(meta.get("production_authorization") or "NONE")
                 if actual_auth!=str(state.get("production_authorization")):
                     errors.append(f"{tid}/{edition}: production_authorization catálogo={state.get('production_authorization')} contrato={actual_auth}")
                 if state.get("territorial_contract_complete") and str(meta.get("contract_level"))!="production_m01_m06":
                     errors.append(f"{tid}/{edition}: contrato marcado completo pero contract_level={meta.get('contract_level')}")
-            elif state.get("territorial_contract_complete"):
+            elif state.get("territorial_contract_complete") and not isinstance(hist,dict):
                 errors.append(f"{tid}/{edition}: contrato completo sin fichero materializado")
             src_raw=state.get("territorial_source_declaration")
-            if src_raw:
+            if src_raw and isinstance(hist,dict):  # la declaración del histórico es el contrato por elección (T-393 §5)
+                if str(src_raw)!=str(hist.get("contrato")):
+                    errors.append(f"{tid}/{edition}: la declaración territorial del histórico no es su contrato por elección")
+            elif src_raw:
                 src=ruta_existente(root,src_raw)
                 if not src.is_file(): errors.append(f"{tid}/{edition}: declaración territorial inexistente: {src_raw}")
                 else:
