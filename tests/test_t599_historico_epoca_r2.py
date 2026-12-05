@@ -229,6 +229,20 @@ class Subida(Base):
             with self.subTest(nombre), self.assertRaises(h.ErrorProducto):
                 h.subir(d, lambda a: self.R(0), self.CFG)
 
+    def test_un_fallo_de_aws_sale_con_mensaje_de_actions_y_rc_1(self):
+        import io
+        from contextlib import redirect_stderr
+        from unittest import mock
+        from herramientas import aws_r2
+        d = self.tmp / "p"
+        self.empaquetar(destino=d)
+        with mock.patch.dict("os.environ", self.CFG), mock.patch.object(h, "subir", side_effect=aws_r2.AwsFallo("AWS_TIMEOUT", "s3 cp: sin respuesta")):
+            err = io.StringIO()
+            with redirect_stderr(err):
+                rc = h.main(["subir", str(d)])
+        self.assertEqual(rc, 1)
+        self.assertIn("::error::", err.getvalue())
+
     def test_sin_claves_de_r2_es_configuracion(self):
         d = self.tmp / "p"
         self.empaquetar(destino=d)

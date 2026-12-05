@@ -278,6 +278,12 @@ def main(argv: list[str] | None = None) -> int:
     except ErrorProducto as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 1
+    except Exception as exc:  # AwsFallo (tiempo agotado, red, sin CLI): mensaje de Actions y rc 1, no una traza
+        from herramientas import aws_r2
+        if not isinstance(exc, aws_r2.AwsFallo):
+            raise
+        print(f"::error::{exc}", file=sys.stderr)
+        return 1
     return 0
 
 
