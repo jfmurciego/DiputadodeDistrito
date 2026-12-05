@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.945
+Versión: 1.0.948
 Fecha: 2026-12-05
-Alcance: T-742 — Pin de autonómicas al P75 47049146822
+Alcance: T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t742-pin-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:adce57eb9b5c920f343907154d525dd17518a659
+Cambios/motivo: entrada docs/registro/2026-12-05_t746c-indice-r2-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5a6f9792ee72a33f47ebcaa2e4aa13addb05e96c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:adce57eb9b5c920f343907154d525dd17518a659
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.948 · [2026-12-05 — T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña](registro/2026-12-05_t746c-indice-r2-campana.md)
+- 1.0.947 · [2026-12-05 — T-746 — main en verde: contador del espejo (483) y votos de aut03 sobre el mapa vigente 47542153579](registro/2026-12-05_t746-main-verde-aut03.md)
+- 1.0.946 · [2026-12-05 — T-599 — PR 5a: el catálogo de procedencia, privado y público, admite los mapas por época](registro/2026-12-05_claude-t599-pr5a-procedencia-historico.md)
 - 1.0.945 · [2026-12-05 — T-742 — Pin de autonómicas al P75 47049146822](registro/2026-12-05_claude-t742-pin-aut.md)
 - 1.0.944 · [2026-12-05 — T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)](registro/2026-12-05_claude-t741-asambleas-interior.md)
 - 1.0.943 · [2026-12-05 — B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2](registro/2026-12-05_claude-tb-r2-almacenamiento.md)
