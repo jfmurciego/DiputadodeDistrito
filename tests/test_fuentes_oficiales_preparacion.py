@@ -3,7 +3,7 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: pruebas de fuentes oficiales y preparación territorial
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
 NOMBRE DE VERSIÓN: Inmutabilidad nacional y aislamiento territorial
 FECHA: 2026-11-12
 ESTADO: candidato
@@ -11,7 +11,8 @@ FUNCIÓN: demostrar que las copias oficiales nacionales son inmutables y los rec
 CAMBIOS: añade regresiones origen/destino, huellas nacionales, preparación consecutiva Aragón-Extremadura y consumo desde ddd-official-inputs.
 MOTIVO: impedir que preparar un territorio mutile la fuente nacional compartida o contamine la preparación del siguiente.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_fuentes_oficiales_preparacion_v1.2.0_20261112.py
+CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
+ANTERIOR: legacy/tests/test_fuentes_oficiales_preparacion_v1.2.1_20261205.py
 """
 from __future__ import annotations
 
@@ -649,6 +650,7 @@ class OfficialSourcesTests(unittest.TestCase):
             self.assertEqual(acquisition["decision"], "BLOCKED")
             self.assertIn("mismo fichero", json.dumps(acquisition, ensure_ascii=False).lower())
 
+    # foto: 2026-12-05 964 secciones del seccionado INE 2025 materializado (fuente congelada, sha256 fijo)
     def test_extremadura_simulation_ready_and_inputs_are_consumable_by_m01(self):
         td, root, evidence, dec, resolved, inventory, provenance, acquisition = self.materialize("aut11")
         self.addCleanup(td.cleanup)
