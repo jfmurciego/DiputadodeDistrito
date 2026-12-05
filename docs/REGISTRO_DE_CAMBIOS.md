@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.932
+Versión: 1.0.933
 Fecha: 2026-12-05
-Alcance: T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita
+Alcance: T-730 — Lista del guardián T-728, lote 3 (12 de 93)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d8919a24c0c8142006cf32a803c1f9ba8fbacd8a
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t730-lote3.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2b83cb60e43cc4279451d7d5500643f82f0e6bcc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d8919a24c0c8142006cf32a803c1f9ba8fbacd8a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.933 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 3 (12 de 93)](registro/2026-12-05_claude-t730-lote3.md)
 - 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
 - 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
 - 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
