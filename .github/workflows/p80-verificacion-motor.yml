@@ -1,7 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
-# VERSIÓN: 1.3.0
-# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.2.0_20261203.yml
+# VERSIÓN: 1.4.0
+# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml
+# CAMBIOS 1.4.0: T-748 (D-289): opción nueva del botón `alcance` = «comparar con el publicado» y job `comparar_p30` (solo lectura, contents: read,
+#   sin imagen ni motor): `territorios` lleva pares territorio:run (p. ej. aut02:47557396352,aut07:47557396352). Por cada par baja de R2 el
+#   estado M06 del run con la identidad de su evidencia versionada (`comparar_particion_p30.py --producto`, `producto_r2.py bajar --identidad`)
+#   y compara, sin etiqueta de distrito, la partición de los ponderados, del ganador y del vigente del P30 con la del mapa publicado
+#   (`herramientas/comparar_particion_p30.py`): tabla en el resumen del job y línea `COMPARACION_P30` en el log. No escribe en R2 ni en main;
+#   cualquier fallo (producto ausente, identidad distinta, competición o candidato ausente) deja el job en rojo. Los demás jobs, idénticos.
+# ANTERIOR (1.3.0): legacy/workflows/p80-verificacion-motor_v1.2.0_20261203.yml
 # CAMBIOS 1.3.0: T-697 (D-284): el motor (M01-M05, competición, indicadores, huella y aceptación) corre DENTRO de la imagen ddd-production:${{ github.sha }}, la misma que construye P20 (Dockerfile, CPython 3.11.13), y no en el runner con setup-python 3.13 (T-685: Python cambia las huellas de nac06 y nac36). Cada job construye la imagen, la arranca (`herramientas/p80_en_imagen.sh`) y FALLA CERRADO si el intérprete, LINEA_BASE o la imagen no son los de P20 (`herramientas/entorno_imagen.py`, motivos P80_*). El paso de las cadenas pasa a `herramientas/p80_cadenas.sh` (mismo contenido, dentro de la imagen). R2 (aws) y las subidas siguen en el runner; el job `plan` solo lista territorios con PyYAML (no ejecuta el motor). Pasos, órdenes, permisos, concurrencia y productos, idénticos. Job nuevo `linea_base` (solo «motor vigente»): mide en la imagen las huellas de nac06 y nac36 (entradas con el contrato _2026 y M04/M05 de la línea base de T-666/T-685) y para con `P80_HUELLA_DISTINTA_DE_LINEA_BASE` si difieren de LINEA_BASE.json (`herramientas/p80_linea_base.py`). Tabla de pasos: docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md.
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml
 # CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: los cuatro pasos de subida y la descarga de la aceptación pasan a R2 (`bateria-motor`, `competicion/<territorio>`, `aceptacion`); la aceptación exige tantas competiciones como filas tiene la matriz. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
@@ -32,13 +39,13 @@ on:
   workflow_dispatch:
     inputs:
       alcance:
-        description: 'motor vigente = competición del motor actual y su aceptación; motor anterior = batería de comprobación del motor antiguo'
+        description: 'motor vigente = competición del motor actual y su aceptación; motor anterior = batería de comprobación del motor antiguo; comparar con el publicado = partición de los candidatos del P30 de un run frente al mapa publicado (solo lectura)'
         required: false
         type: choice
-        options: [motor vigente, motor anterior]
+        options: [motor vigente, motor anterior, comparar con el publicado]
         default: motor vigente
       territorios:
-        description: 'Códigos de territorio separados por comas; vacío = los 71'
+        description: 'Códigos de territorio separados por comas; vacío = los 71. Con «comparar con el publicado»: pares territorio:run (aut02:47557396352,…)'
         required: false
         type: string
         default: ''
@@ -318,3 +325,23 @@ jobs:
       - name: Parar la imagen (T-697)
         if: always()
         run: ./herramientas/p80_en_imagen.sh parar
+
+  comparar_p30:
+    permissions: {contents: read}
+    name: Comparar el P30 con el publicado
+    if: ${{ inputs.alcance == 'comparar con el publicado' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PARES: ${{ inputs.territorios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Comparar particiones (solo lectura) (T-748)
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: bash herramientas/p80_comparar_p30.sh
