@@ -62,7 +62,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2011-11
@@ -545,7 +545,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2011-11
@@ -614,7 +614,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2011-11
@@ -729,7 +729,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2011-11
@@ -752,7 +752,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2011-11
@@ -1235,7 +1235,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1281,7 +1281,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1304,7 +1304,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1396,7 +1396,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1511,7 +1511,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1557,7 +1557,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1603,7 +1603,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1626,7 +1626,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1649,7 +1649,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1718,7 +1718,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1741,7 +1741,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1764,7 +1764,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1810,7 +1810,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1856,7 +1856,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1948,7 +1948,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -1971,7 +1971,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2017,7 +2017,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2040,7 +2040,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2109,7 +2109,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2155,7 +2155,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2201,7 +2201,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2247,7 +2247,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2293,7 +2293,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2316,7 +2316,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2339,7 +2339,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2015-12
@@ -2500,7 +2500,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2592,7 +2592,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2661,7 +2661,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2753,7 +2753,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2799,7 +2799,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2822,7 +2822,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2937,7 +2937,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -2983,7 +2983,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3052,7 +3052,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3167,7 +3167,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3213,7 +3213,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3236,7 +3236,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3305,7 +3305,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3328,7 +3328,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3351,7 +3351,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3397,7 +3397,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3466,7 +3466,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3489,7 +3489,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3512,7 +3512,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2016-06
@@ -3604,7 +3604,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3696,7 +3696,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3765,7 +3765,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3788,7 +3788,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3903,7 +3903,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3926,7 +3926,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -3949,7 +3949,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4018,7 +4018,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4087,7 +4087,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4179,7 +4179,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4363,7 +4363,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4432,7 +4432,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4501,7 +4501,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4547,7 +4547,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4593,7 +4593,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4708,7 +4708,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -4731,7 +4731,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-04
@@ -5168,7 +5168,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
@@ -5191,7 +5191,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
@@ -5214,7 +5214,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
@@ -5444,7 +5444,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
@@ -5490,7 +5490,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
@@ -5536,7 +5536,7 @@ territories:
       electoral_source_prepared: false
       electoral_product_available: false
       territorial_certification: NOT_CERTIFIED
-      production_authorization: NONE
+      production_authorization: AUTHORIZED
       last_valid_checkpoint: null
       historico_epoca:
         eleccion: 2019-11
