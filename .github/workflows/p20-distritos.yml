@@ -1,15 +1,6 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.1.1
-# CAMBIOS 1.1.1: T-704B: P26 (competición del motor 2 y verificación del M06) corre DENTRO de la imagen ddd-production (CPython del
-#   Dockerfile, 3.11.13) y no en el runner (setup-python 3.13.18 + pip): la versión de Python cambia las huellas. «P26 entorno del
-#   motor 2» arranca el contenedor con `p80_en_imagen.sh arrancar` (DDD_ETAPA=P26: falla cerrada si el intérprete, la imagen o las
-#   dependencias no son los de producción), «P26 dependencias…» instala las cadenas dentro (`p80_cadenas.sh`, como la batería) y
-#   «P26 parar la imagen» la borra siempre. Mismos comandos de competir y verificar, ahora con `ejecutar`. Puede cambiar el ganador
-#   de las provincias donde 3.13 y 3.11 difieren (tabla de T-704B con `comparar_ganadores_p30.py`): se rehacen en su ronda.
-# MOTIVO 1.1.1: T-704 (D-284): P26 es el único tramo del motor fuera de la imagen; lo decidió el propietario («después de las 52,
-#   ejecutarlo en la imagen de producción»).
-# ANTERIOR (1.1.0): legacy/workflows/p20-distritos_v1.1.0_20261205.yml
+# VERSIÓN: 1.1.0
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -1440,30 +1431,50 @@ jobs:
           -e DDD_REQUIRE_UNIQUE_HASHES="${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' || (needs.entrada.outputs.require_unique_hashes == 'true') }}"
           --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
           2>&1 | tee ".ddd-logs/$STAGE.log"
-      - name: P26 entorno del motor 2 (imagen de producción, T-704B)
+      - name: P26 entorno del motor 2
+        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13.18'
+      - name: P26 dependencias del motor 2 (las de la batería)
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         shell: bash
-        env:
-          DDD_ETAPA: P26
-        run: ./herramientas/p80_en_imagen.sh arrancar
-      - name: P26 dependencias del motor 2 (las de la batería, dentro de la imagen)
-        if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
-        shell: bash
-        env:
-          DDD_ETAPA: P26
-        run: ./herramientas/p80_en_imagen.sh ejecutar-root bash herramientas/p80_cadenas.sh
+        run: |
+          set -euo pipefail
+          python -m pip install --requirement requirements.lock
+          # Como la batería (T-181b): las cadenas se instalan SIN dependencias y no pueden cambiar el entorno base.
+          python -m pip freeze --all | sort > "$RUNNER_TEMP/antes.txt"
+          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
+          python -m pip install --no-deps --requirement "$RUNNER_TEMP/cadenas.txt"
+          # T-297: el candidato exacto (OR-Tools CP-SAT), versión exacta con hashes, sin dependencias (no cambia el entorno base).
+          python -m pip install --no-deps --require-hashes --requirement requirements-exacto.lock
+          python -m pip freeze --all | sort > "$RUNNER_TEMP/despues.txt"
+          cambiados="$(comm -23 "$RUNNER_TEMP/antes.txt" "$RUNNER_TEMP/despues.txt")"
+          [[ -z "$cambiados" ]] || { echo "::error::P30: cambian paquetes del entorno base: $cambiados"; exit 1; }
+          python - <<'PY'
+          import importlib.metadata as m, re
+          def pins(f):
+              return dict(re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", open(f).read()))
+          for nombre, ver in pins("requirements.lock").items():
+              assert m.version(nombre) == ver, (nombre, m.version(nombre), ver)
+          lab = pins("requirements-ensemble.lock")
+          for nombre in ("gerrychain", "networkx", "rustworkx", "scipy"):
+              assert m.version(nombre) == lab[nombre], (nombre, m.version(nombre), lab[nombre])
+          from ddd_motor2.naturalidad_competicion import cadena  # noqa: F401
+          from ortools.sat.python import cp_model  # noqa: F401  (T-297: candidato exacto)
+          print("P30 entorno OK: gerrychain", lab["gerrychain"])
+          PY
       - id: p30
         name: P26 competición del motor 2
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
         shell: bash
         env:
           PYTHONHASHSEED: '0'
-          DDD_ETAPA: P26
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" "$CACHE_DIR" "$RUNS_DIR"
           # N y función: las constantes de ddd_motor2/produccion.py (las mismas que entran en la huella motor2).
-          ./herramientas/p80_en_imagen.sh ejecutar env DDD_RUN_ID="$RUN_ID" python -m ddd_motor2.produccion competir --params "$PARAMS" --runs-dir "$RUNS_DIR" \
+          DDD_RUN_ID="$RUN_ID" python -m ddd_motor2.produccion competir --params "$PARAMS" --runs-dir "$RUNS_DIR" \
             2>&1 | tee ".ddd-logs/P30.log"
           p30="$RUNS_DIR/p30_motor2/P30.json"
           echo "rehacer_m06=$(jq -r '.rehacer_m06' "$p30")" >> "$GITHUB_OUTPUT"
@@ -1484,18 +1495,10 @@ jobs:
       - name: P26 verificar que el M06 es el plan ganador
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}
         shell: bash
-        env:
-          DDD_ETAPA: P26
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" "$CACHE_DIR" "$RUNS_DIR"
-          ./herramientas/p80_en_imagen.sh ejecutar env DDD_RUN_ID="$RUN_ID" python -m ddd_motor2.produccion verificar --params "$PARAMS" --runs-dir "$RUNS_DIR"
-      - name: P26 parar la imagen (T-704B)
-        if: ${{ always() && env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
-        shell: bash
-        env:
-          DDD_ETAPA: P26
-        run: ./herramientas/p80_en_imagen.sh parar
+          DDD_RUN_ID="$RUN_ID" python -m ddd_motor2.produccion verificar --params "$PARAMS" --runs-dir "$RUNS_DIR"
       - name: Publicar final del log de la etapa
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         shell: bash

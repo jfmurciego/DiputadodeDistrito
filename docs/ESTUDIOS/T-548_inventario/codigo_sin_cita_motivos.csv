@@ -77,6 +77,7 @@ herramientas/generar_nombres_distrito.py,SOLO_TEST,manual,herramienta manual (`_
 herramientas/generar_outputs_auditables.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · PROYECTO: Diputado de Distrito
 herramientas/generar_partidos_judiciales.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · Partidos judiciales por municipio desde el Anexo I de la Ley 38/1988 (BOE-A-1988-29622).
 herramientas/generar_read_model_plataforma.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · sin descripción en el fichero
+herramientas/generar_tablero.py,POSTERIOR_AL_INVENTARIO,manual,herramienta manual (`--escribir`/`--comprobar`) de T-514 cuya cita viva es su test; la CI la ejercita al correr la suite · Tablero de tareas generado desde las fichas de docs/tareas
 herramientas/gestor_campana.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) o módulo cuya cita viva es su test, creada tras el inventario del 30-11 · sin descripción en el fichero"
 herramientas/gestor_campana_nacional.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) o módulo cuya cita viva es su test, creada tras el inventario del 30-11 · Gestor de campaña nacional — versión 0.3.0, 2026-11-02."
 herramientas/guarda_territorio_350.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) o módulo cuya cita viva es su test, creada tras el inventario del 30-11 · Rechaza en la 00 los territorios del mapa de 350 (D-76)."

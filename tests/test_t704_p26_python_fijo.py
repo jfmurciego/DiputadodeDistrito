@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ PRUEBA: (PR A: `p00-cadena.yml`, job `conservar`, y P26 de `p20-distritos.yml`; desde T-704B P26 ya no usa setup-python) `setup-python` de «P26 entorno del motor 2» en `p20-distritos.yml` lleva un parche exacto (`3.13.18`, el de
+QUÉ PRUEBA: (PR A cubre `p00-cadena.yml`, job `conservar`, y `p20-distritos.yml`) `setup-python` de «P26 entorno del motor 2» en `p20-distritos.yml` lleva un parche exacto (`3.13.18`, el de
   P00 46998529785, job 143904624432) y no '3.13' (que toma el último parche y cambia las huellas a mitad de campaña).
   Control negativo: la misma comprobación sobre el YAML con '3.13' lo rechaza.
 """
@@ -36,9 +36,10 @@ def flotantes(texto: str) -> list:
 
 
 class P26PythonFijo(unittest.TestCase):
-    def test_p26_ya_no_usa_setup_python_corre_en_la_imagen(self):
-        # T-704B (P20 1.1.1): P26 pasó a la imagen ddd-production; el runner no elige Python (antes: parche fijo 3.13.18, PR A).
-        self.assertEqual(versiones_setup_python(P20.read_text(encoding="utf-8")), [])
+    def test_p26_tiene_el_parche_exacto(self):
+        v = [(n, x) for n, x in versiones_setup_python(P20.read_text(encoding="utf-8")) if n.startswith("P26 entorno")]
+        self.assertTrue(v, "no se encontró el paso P26")  # la lista de pasos se comparte por ancla entre los jobs del motor
+        self.assertEqual({x for _, x in v}, {PARCHE_ESPERADO})
 
     def test_ningun_setup_python_de_p20_es_flotante(self):
         self.assertEqual(flotantes(P20.read_text(encoding="utf-8")), [])
@@ -49,8 +50,10 @@ class P26PythonFijo(unittest.TestCase):
         self.assertEqual([x for _, x in v], [PARCHE_ESPERADO])
 
     def test_control_negativo_detecta_la_version_flotante(self):
-        texto = P00_CADENA.read_text(encoding="utf-8").replace(f"python-version: '{PARCHE_ESPERADO}'", "python-version: '3.13'")
-        self.assertEqual(flotantes(texto), [("", "3.13")])
+        texto = P20.read_text(encoding="utf-8").replace(f"python-version: '{PARCHE_ESPERADO}'", "python-version: '3.13'")
+        f = flotantes(texto)
+        self.assertTrue(f)
+        self.assertEqual({x for x in f}, {("P26 entorno del motor 2", "3.13")})
 
 
 if __name__ == "__main__":
