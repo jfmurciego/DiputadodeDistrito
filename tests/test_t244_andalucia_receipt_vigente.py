@@ -1,4 +1,4 @@
-"""VERSIÓN: 1.0.3
+"""VERSIÓN: 1.0.4
 FECHA: 2026-11-15
 CAMBIOS: T-244 — con el catálogo vivo, Andalucía 2025 resuelve el receipt territorial
 253f…/40946875467 (preparation_evidence) y no el independiente 057a…/38082966768, cuyo
@@ -11,7 +11,8 @@ CAMBIOS 1.0.2 (T-322): lee el receipt de la raíz congelada tests/fixtures/previ
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.0.3 (T-349, D-102): la selección del 253f se comprueba sobre la fila del catálogo congelado; el receipt 253f se
 selló con el id viejo, así que su consumo (validate_territorial_receipt) ya no se acepta: TERRITORIAL_ID_NO_CANONICO.
-ANTERIOR: legacy/tests/test_t244_andalucia_receipt_vigente_v1.0.2.py
+CAMBIOS 1.0.4 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
+ANTERIOR: legacy/tests/test_t244_andalucia_receipt_vigente_v1.0.3_20261205.py
 """
 from __future__ import annotations
 
@@ -35,6 +36,7 @@ RECEIPT_253F = (
 
 
 class AndaluciaReceiptVigenteTests(unittest.TestCase):
+    # foto: 2026-12-05 lee el catálogo y el receipt congelados de tests/fixtures/previo_r3_canonico; 253f es la huella sellada de ese receipt
     def test_resolver_elige_receipt_253f(self):
         raiz = raiz_previo_r3(canonico=True)
         state = _catalog_row(raiz.resolve(), "aut01", "2025")
