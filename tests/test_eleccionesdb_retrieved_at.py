@@ -234,6 +234,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
                     materialize=True,
                 )
 
+    # foto: 2026-12-05 registro histórico inmutable de snapshots (procedencia_eleccionesdb_legacy.json) y recibo de aut08 con run_id fijo
     def test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at(self):
         registry = json.loads(
             (ROOT / "configuracion/procedencia_eleccionesdb_legacy.json").read_text(
