@@ -126,6 +126,35 @@ class ManifestComunidadRegla(unittest.TestCase):
         self.assertEqual((e["defecto_frente_total"], e["cera"]["votos"], e["total_oficial"]), (0.0, 1000, 101000))
         self.assertTrue(e["cera"]["aceptado"])
 
+    def test_excepcion_cera_acepta_solo_la_falta_de_evidencia(self):
+        exc = {"condiciones": ["no_negativo", "participacion_menor_que_mesas", "exclusion_documentada"], "referencia": "decisión del propietario"}
+        m = self._eleccion(evidencia=False)
+        e = self._ev(m)
+        self.assertFalse(e["ok"])  # la misma falta en otra comunidad, sin excepción, sigue rechazada
+        self.assertIn("participacion_menor_que_mesas", e["motivo"])
+        m["cuadre"]["excepcion_cera"] = exc
+        e = self._ev(m)
+        self.assertTrue(e["ok"], e.get("motivo"))
+        self.assertTrue(e["cera"]["aceptado"])
+        self.assertFalse(any(e["cera"]["condiciones"][k] for k in exc["condiciones"]))
+
+    def test_excepcion_cera_no_salva_el_tope_del_2_por_ciento_ni_otros_defectos(self):
+        exc = {"condiciones": ["no_negativo", "participacion_menor_que_mesas", "exclusion_documentada"], "referencia": "decisión del propietario"}
+        m = self._eleccion(cera=3000, evidencia=False, excepcion_cera=exc)  # 3 000 / 103 000 = 2,9 %
+        e = self._ev(m)
+        self.assertFalse(e["ok"])
+        self.assertIn("hasta_2_por_ciento", e["motivo"])
+        e = self._ev(self._eleccion(otros=1000, evidencia=False, excepcion_cera=exc))  # otros_votos al 1 % > D-17
+        self.assertFalse(e["ok"])
+        self.assertIn("supera D-17", e["motivo"])
+
+    def test_excepcion_cera_mal_formada_es_error(self):
+        for x in ({"condiciones": ["no_negativo"]}, {"condiciones": ["no_negativo"], "referencia": " "}, {"condiciones": [], "referencia": "r"},
+                  {"condiciones": ["hasta_2_por_ciento"], "referencia": "r"}, "si"):
+            with self.subTest(x):
+                with self.assertRaises(ValueError):
+                    self._ev(self._eleccion(evidencia=False, excepcion_cera=x))
+
     def test_positivo_sin_cera_no_exige_evidencia_del_cera(self):
         self.assertTrue(self._ev(self._eleccion(cera=0, evidencia=False))["ok"])
 
@@ -241,7 +270,7 @@ class ManifestComunidadDatos(unittest.TestCase):
         import json
         return json.loads((DV / aut / "202305/MANIFEST.json").read_text(encoding="utf-8"))
 
-    def test_aut03_cifras_del_fichero_de_sadei_y_apartada(self):
+    def test_aut03_cifras_del_fichero_de_sadei_y_excepcion_del_cera(self):
         import json
         sadei = ROOT / "fuentes/sadei_asturias_2023/190426_votos_2023.csv"
         self.assertEqual(hashlib.sha256(sadei.read_bytes()).hexdigest(), self._man("aut03")["fuentes"]["fuente"]["sha256"])
@@ -252,12 +281,26 @@ class ManifestComunidadDatos(unittest.TestCase):
         e = self._e("aut03")
         self.assertEqual(e["cera"]["votos"], ausentes)
         self.assertEqual(self._man("aut03")["cuadre"]["votos_entrada"], total - ausentes)
-        self.assertFalse(e["ok"])
-        self.assertIn("sin total oficial independiente", e["motivo"])  # el MANIFEST no lleva el total con fuente y sha256
-        self.assertIn("participacion_menor_que_mesas", e["motivo"])
-        self.assertIn("exclusion_documentada", e["motivo"])
-        self.assertNotIn("supera D-17", e["motivo"])
-        self.assertEqual(json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))["elecciones"]["202305"]["ok"], False)
+        # T-736: el MANIFEST lleva el total oficial con la fuente y el sha256 de SADEI (valores literales, no recalculados)
+        c = self._man("aut03")["cuadre"]
+        self.assertEqual(c["total_oficial"], 527500)
+        self.assertEqual(c["total_oficial_fuente"], {"fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+                                                      "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"})
+        self.assertEqual(e["total_oficial"], 527500)
+        self.assertEqual((e["defecto_frente_total"], e["cera"]["sobre_total_oficial"]), (0.0, 0.013335))  # 1,33 % es el peso del CERA, informativo
+        self.assertTrue(e["cera"]["condiciones"]["hasta_2_por_ciento"])
+        # T-736: decisión del propietario 05-12 (aceptar Asturias sin la evidencia del CERA): excepción acotada a las condiciones de evidencia
+        self.assertTrue(e["ok"], e.get("motivo"))
+        self.assertNotIn("motivo", e)
+        self.assertEqual(e["cera"]["excepcion"]["condiciones_exceptuadas_usadas"], ["exclusion_documentada", "no_negativo", "participacion_menor_que_mesas"])
+        self.assertIn("decisión del propietario 05-12", e["cera"]["excepcion"]["referencia"])
+        self.assertFalse(e["cera"]["condiciones"]["participacion_menor_que_mesas"])  # la condición sigue sin cumplirse: solo se exceptúa
+        self.assertEqual(json.loads((DV / "aut03/MANIFEST.json").read_text(encoding="utf-8"))["elecciones"]["202305"]["ok"], True)
+        sin = self._man("aut03")
+        del sin["cuadre"]["excepcion_cera"]  # la misma aut03 sin excepción sigue fallando
+        e2 = d.evaluar_eleccion(sin, ROOT)
+        self.assertFalse(e2["ok"])
+        self.assertIn("participacion_menor_que_mesas", e2["motivo"])
 
     def test_aut14_total_oficial_de_la_fila_del_crem_y_apartada(self):
         man = self._man("aut14")
