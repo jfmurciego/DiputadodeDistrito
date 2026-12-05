@@ -1,5 +1,5 @@
 {
- "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local · T-737: test_t737_snapshot_eleccionesdb (~7 s) medido en local · T-741: test_t741_asambleas_p12 (~3 s) medido en local",
+ "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local · T-737: test_t737_snapshot_eleccionesdb (~7 s) medido en local · T-741: test_t741_asambleas_p12 (~3 s) medido en local · T-554: test_t554_irreversibles (~1,3 s) medido en local",
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
@@ -494,6 +494,7 @@
   "test_t550_exigir_revision": 0.1,
   "test_t552_llaves_r2": 1.0,
   "test_t553_permisos_workflows": 0.6,
+  "test_t554_irreversibles": 1.5,
   "test_t556_p90_entorno_publicacion": 0.5,
   "test_t557_licencia_polyform": 0.0,
   "test_t561_exacto_modelo": 0.0,
