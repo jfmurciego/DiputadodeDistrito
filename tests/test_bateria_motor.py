@@ -68,6 +68,7 @@ class BateriaMotor(unittest.TestCase):
                 self.assertFalse(r["igual"], r)  # otra partición (la de la canónica) no es igual a la publicada
                 self.assertEqual(r["distritos_iguales"], 0)
 
+    # foto: 2026-12-05 raíz, declaración y contrato sintéticos en tmp; los años son parámetros, no un cierre
     def test_declaracion_temporal_completa_anos_desde_contrato(self):
         # T-723: raíz, declaración y contrato sintéticos (los vivos cambian con cada cierre de lote).
         from unittest import mock

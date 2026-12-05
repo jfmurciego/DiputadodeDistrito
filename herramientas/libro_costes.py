@@ -2,19 +2,22 @@
 """Libro de costes de chats de DDD: una fila por sesión, resumen semanal por rol y por tarea.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-28 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-513, D-217): límites de chat. Una fila nueva con `tokens` > 200.000 o `linaje` > 6 es un error (`--comprobar`,
+  `--resumen`, `--anotar`); `tokens` y `linaje` deben ser enteros ≥ 0; `--anotar` admite `--tokens` y `--linaje`; el resumen por
+  semana da el porcentaje de coordinación y avisa si no baja del 15 %. Las filas históricas no tienen límites.
 CAMBIOS 1.0.0 (T-512, D-217): fichero nuevo. `docs/costes/libro.jsonl` con las 97 partidas del 14 al 28-11 (862,13 USD)
   copiadas a mano en ESTADO.md, TRASPASO_*, docs/traspasos/ y docs/registro/, importadas como `origen=historico`
   (sin id de sesión; cada fila lleva `fuente` fichero:línea) y el guion `--resumen`, `--comprobar`, `--anotar`.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/libro_costes_v1.0.0_20261128.py
 QUÉ HACE: solo biblioteca estándar, sin red ni modelo. Filas JSON, una por línea:
   fecha (AAAA-MM-DD), sesion (id `session_…`), rol, tarea, cost_usd, origen (`historico`|`nuevo`), fuente (histórica) o
-  modelo/pr/tokens (opcionales, nuevas). Una fila nueva exige sesión y rol; las históricas están exentas.
+  modelo/pr/tokens/linaje (opcionales, nuevas). Una fila nueva exige sesión y rol; las históricas están exentas.
 MOTIVO: el coste por rol y por tarea no se podía conocer (prosa en 12 ficheros, sin sesión, 0 partidas de Planificador
   y Operador); hallazgo C-3 de la investigación T-509. Quién anota no cambia: el Coordinador, desde `get_session`.
 Uso: python herramientas/libro_costes.py --resumen [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD]
      python herramientas/libro_costes.py --comprobar
-     python herramientas/libro_costes.py --anotar --sesion session_… --rol R --tarea T --coste 1,23 [--fecha F --modelo M --pr N]
+     python herramientas/libro_costes.py --anotar --sesion session_… --rol R --tarea T --coste 1,23 [--fecha F --modelo M --pr N --tokens N --linaje N]
 Salida: 0 si el libro es válido; 1 con una línea «::error» por fila inválida (también en --resumen); 2 en uso erróneo.
 """
 from __future__ import annotations
@@ -32,6 +35,11 @@ RAIZ = Path(__file__).resolve().parents[1]
 LIBRO = RAIZ / "docs" / "costes" / "libro.jsonl"
 ROLES = ("implementador", "coordinador", "planificador", "operador", "auditoria", "revisor", "motor")
 _SESION = re.compile(r"^session_[A-Za-z0-9]+$")
+# T-513 (D-217, informe T-509 apartado 4): un chat de rol no pasa de 200.000 tokens usados ni de linaje 6, y la
+# coordinación debe costar menos del 15 % del gasto de la semana.
+TOPE_TOKENS = 200_000
+TOPE_LINAJE = 6
+OBJETIVO_COORDINACION_PCT = 15
 
 
 def leer(ruta: Path = LIBRO) -> list[dict]:
@@ -74,6 +82,13 @@ def validar(filas: list[dict]) -> list[str]:
             elif (sesion, f.get("tarea")) in vistas:
                 errores.append(f"línea {n}: sesión {sesion} ya anotada para {f.get('tarea')}")
             vistas.add((sesion, f.get("tarea")))
+            for campo, tope in (("tokens", TOPE_TOKENS), ("linaje", TOPE_LINAJE)):
+                if campo in f:
+                    v = f[campo]
+                    if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                        errores.append(f"línea {n}: {campo} debe ser un entero ≥ 0")
+                    elif v > tope:
+                        errores.append(f"línea {n}: {campo} {v} pasa del tope de {tope} (chat de rol, T-513): relevo antes")
     return errores
 
 
@@ -101,20 +116,26 @@ def resumen(filas: list[dict], desde: str | None = None, hasta: str | None = Non
     for s in sorted(por_semana):
         suma = sum(por_semana[s].values())
         det = " · ".join(f"{r} {v:.2f}" for r, v in sorted(por_semana[s].items(), key=lambda kv: -kv[1]))
-        out.append(f"  {s}  {suma:>9.2f} USD  ({det})")
+        coord = por_semana[s].get("coordinador", Decimal(0)) / suma * 100 if suma else Decimal(0)
+        aviso = f" (por encima del objetivo de {OBJETIVO_COORDINACION_PCT} %)" if coord >= OBJETIVO_COORDINACION_PCT else ""
+        out.append(f"  {s}  {suma:>9.2f} USD  ({det})  coordinación {f'{coord:.1f}'.replace('.', ',')} %{aviso}")
     out += ["", "Por tarea (mayores 15):"]
     out += [f"  {t:<26}{v:>10.2f} USD" for t, v in sorted(por_tarea.items(), key=lambda kv: -kv[1])[:15]]
     return "\n".join(out)
 
 
 def anotar(ruta: Path, sesion: str, rol: str, tarea: str, coste: str, fecha: str | None, modelo: str | None,
-           pr: str | None) -> list[str]:
+           pr: str | None, tokens: int | None = None, linaje: int | None = None) -> list[str]:
     fila = {"fecha": fecha or dt.date.today().isoformat(), "sesion": sesion, "rol": rol, "tarea": tarea,
             "cost_usd": float(coste.replace(",", ".")), "origen": "nuevo"}
     if modelo:
         fila["modelo"] = modelo
     if pr:
         fila["pr"] = pr
+    if tokens is not None:
+        fila["tokens"] = tokens
+    if linaje is not None:
+        fila["linaje"] = linaje
     existentes = leer(ruta) if ruta.exists() else []
     errores = validar(existentes + [dict(fila, _linea=len(existentes) + 1)])
     if not errores:
@@ -139,11 +160,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--fecha")
     p.add_argument("--modelo")
     p.add_argument("--pr")
+    p.add_argument("--tokens", type=int)
+    p.add_argument("--linaje", type=int)
     a = p.parse_args(argv)
     if a.anotar:
         if not (a.rol and a.tarea and a.coste):
             p.error("--anotar exige --rol, --tarea y --coste (y --sesion)")
-        errores = anotar(a.libro, a.sesion or "", a.rol, a.tarea, a.coste, a.fecha, a.modelo, a.pr)
+        errores = anotar(a.libro, a.sesion or "", a.rol, a.tarea, a.coste, a.fecha, a.modelo, a.pr, a.tokens, a.linaje)
     else:
         filas = leer(a.libro)
         errores = validar(filas)

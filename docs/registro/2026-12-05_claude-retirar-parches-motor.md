@@ -1,0 +1,7 @@
+## 2026-12-05 — Tarea A (tema 2) — Inventario de retirada de parches y retirada de la configuración muerta (P58, P59)
+
+- **Causa.** El tema 2 de `docs/ESTADO.md` pide retirar los parches que absorbe el motor general. T-666c ya retiró P20, P08 y el reparto 8/1/1 de Las Palmas; quedaba el inventario de lo pendiente.
+- **Cambio.** (1) `docs/ESTUDIOS/TA_RETIRADA_PARCHES/INVENTARIO.md`: qué parche queda, qué lo absorbe, riesgo y por qué no se retira ya. (2) P58 (`municipality_min/max_districts_rule`, aut02) y P59 (`require_closed_core_province_residual_feasibility`, aut07, aut12, aut17) fuera de los cuatro contratos: ningún código las lee. Decisión del Planificador (opción b).
+- **Efecto declarado.** El sha256 de esos cuatro contratos cambia: `DURABLE_LINEAGE_INCOMPATIBLE` («SHA del contrato cambió») invalida el linaje durable de los M06 de aut02, aut07, aut12 y aut17. Los repone la 00 de esas cuatro en «Generar desde fuente territorial acreditada» (dentro de la ficha semanal; la lanza el Operador tras fusionar). La 00 posterior debe dar la misma huella de distritos; si cambia alguna, parar y llevarlo al Planificador.
+- **Pruebas.** 305 tests de los módulos que citan esos contratos (verde con `geopandas` y `ortools`), `test_r015_invariantes`, `test_t220_renombrado`, `test_exenciones_gobernadas` y guardián. Contratos de las 52 provincias y de `congreso350_*` sin cambio; M04, M05 y `ddd_core` sin tocar.
+- **Riesgos.** Mapas sin cambio esperado; si la 00 diera otra huella, se para.
