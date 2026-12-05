@@ -25,6 +25,7 @@ class CastillaYLeonMaterializedElectionTests(unittest.TestCase):
         self.assertEqual(row["resolution_mode"], "materialized_election_contract")
         self.assertEqual(row["declaration"], "")
 
+    # foto: 2026-12-05 sha256 de la fuente congelada de CyL 2026 (contrato inmutable); prepare necesita el árbol de inputs vivo
     def test_prepares_from_materialized_contract_without_external_acquisition(self):
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
         self.assertEqual(contract["election_id"], "castilla_y_leon_cortes_2026-03-15")
