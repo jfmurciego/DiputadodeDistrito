@@ -54,7 +54,8 @@ class ProcedenciaEnElIndice(unittest.TestCase):
         self.assertNotIn("excepcion", next(x for x in ind["territorios"] if x["id"] == "aut01"))
 
     def test_excepcion_mal_formada_falla_cerrado(self):
-        for exc in ({"condiciones": ["no_negativo"]}, {"condiciones": [], "referencia": "r"}, {"referencia": "r"}, "si"):
+        for exc in ({"condiciones": ["no_negativo"]}, {"condiciones": [], "referencia": "r"}, {"referencia": "r"}, "si",
+                    {"condiciones": ["hasta_2_por_ciento"], "referencia": "r"}, {"condiciones": ["no_negativo", "otra"], "referencia": "r"}):
             with self.subTest(exc):
                 ind, err = publicar("oficial", {"ok": True, "excepcion_cera": exc})
                 self.assertIsNone(ind)

@@ -370,6 +370,9 @@ def _procedencia(root: Path | None, t: str, eleccion: str | None) -> str:
     return v
 
 
+EXCEPTUABLES_CERA = ("no_negativo", "participacion_menor_que_mesas", "exclusion_documentada")  # = doble_vuelta_votos_aut.EXCEPTUABLES; el 2 % nunca
+
+
 def _excepcion(root: Path | None, t: str, eleccion: str | None) -> dict | None:
     """T-736: `cuadre.excepcion_cera` del MANIFEST de la elección → {tipo, referencia} para el INDEX; None si no hay. FALLA CERRADO si está mal formada."""
     man, ruta = _manifest_aut(root, t, eleccion)
@@ -377,8 +380,9 @@ def _excepcion(root: Path | None, t: str, eleccion: str | None) -> dict | None:
     if x is None:
         return None
     ref = x.get("referencia") if isinstance(x, dict) else None
-    if not isinstance(ref, str) or not ref.strip() or not isinstance(x.get("condiciones"), list) or not x["condiciones"]:
-        raise DobleVueltaError(f"EXCEPCION_INVALIDA: {t}: `cuadre.excepcion_cera` sin condiciones o sin referencia en {ruta}")
+    cond = x.get("condiciones") if isinstance(x, dict) else None
+    if not isinstance(ref, str) or not ref.strip() or not isinstance(cond, list) or not cond or set(cond) - set(EXCEPTUABLES_CERA):
+        raise DobleVueltaError(f"EXCEPCION_INVALIDA: {t}: `cuadre.excepcion_cera` sin referencia o con condiciones que no son de evidencia del CERA {EXCEPTUABLES_CERA} en {ruta}")
     return {"tipo": "cera_sin_evidencia", "referencia": ref}
 
 
