@@ -7,7 +7,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from herramientas.adaptador_eleccionesdb import ELECTIONS,sha256
+from herramientas.adaptador_eleccionesdb import ELECTIONS_SNAPSHOT as ELECTIONS,sha256  # T-741: el snapshot (y su sha256) sigue con las 12 elecciones
 
 def build(source:Path,out:Path,meta:Path,retrieved_at:str):
  if not str(retrieved_at or '').strip(): raise ValueError('retrieved_at verificable ausente para snapshot EleccionesDB')
