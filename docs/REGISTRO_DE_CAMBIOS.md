@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.948
+Versión: 1.0.949
 Fecha: 2026-12-05
-Alcance: T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña
+Alcance: T-742 — P75 no pisa un informe que el fijado de P40 no conoce
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_t746c-indice-r2-campana.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5a6f9792ee72a33f47ebcaa2e4aa13addb05e96c
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t742-p75-pin.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:89b10d0a2d224d860770f947df9798c6fc4e33e0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:5a6f9792ee72a33f47ebcaa2e4aa13addb05e96c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.949 · [2026-12-05 — T-742 — P75 no pisa un informe que el fijado de P40 no conoce](registro/2026-12-05_claude-t742-p75-pin.md)
 - 1.0.948 · [2026-12-05 — T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña](registro/2026-12-05_t746c-indice-r2-campana.md)
 - 1.0.947 · [2026-12-05 — T-746 — main en verde: contador del espejo (483) y votos de aut03 sobre el mapa vigente 47542153579](registro/2026-12-05_t746-main-verde-aut03.md)
 - 1.0.946 · [2026-12-05 — T-599 — PR 5a: el catálogo de procedencia, privado y público, admite los mapas por época](registro/2026-12-05_claude-t599-pr5a-procedencia-historico.md)
