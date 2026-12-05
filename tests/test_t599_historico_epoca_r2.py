@@ -138,6 +138,69 @@ class Relectura(Base):
         self.assertIn("| 2019-11 | nac28_h2019_11 | 3 | PASS | ambar | 12.3 | 0.0 |", md)
 
 
+class DesdeCadena(Base):
+    def _montar(self, territorio="nac22"):
+        rn = f"{territorio}_h2019_11"
+        pre = self.root / f"territorios/{territorio}/.cache/ddd/preparacion/{rn}"
+        m07 = self.root / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07"
+        sal = self.tmp / "salida"
+        for d in (pre, m07, sal / "2019-11" / territorio):
+            d.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(pre / f"{rn}_m06_distritos.geojson.zip", "w") as z:
+            z.writestr("x.geojson", _geojson([1000, 1000, 1000]))
+        with zipfile.ZipFile(m07 / "m08_distritos_resultados.geojson.zip", "w") as z:
+            z.writestr("y.geojson", _geojson([1, 1, 1]))
+        (pre / f"{rn}_m06_composicion_distritos.csv").write_text("seccion,distrito\n1,0\n", encoding="utf-8")
+        (sal / "2019-11" / territorio / "resumen_electoral.csv").write_text("distrito,ganador\n0,PSOE\n", encoding="utf-8")
+        (sal / f"PUERTA_{territorio}_2019_11.json").write_text(json.dumps({"estado": "PASS", "m07": "PASS"}), encoding="utf-8")
+        return sal
+
+    def test_localiza_lo_que_deja_la_cadena(self):
+        sal = self._montar()
+        m = h.desde_cadena("2019-11", "nac22", "55", sal, self.tmp / "p", segundos=40.0, root=self.root)
+        self.assertEqual((m["historico_id"], m["clave"], m["medidas"]["segundos"], m["semaforo"]), ("nac22_h2019_11", "productos/nac22_h2019_11/55/", 40.0, "verde"))
+        h.comprobar_manifiesto(self.tmp / "p")
+
+    def test_sin_algo_de_lo_que_deja_la_cadena_falla(self):
+        sal = self._montar()
+        (sal / "PUERTA_nac22_2019_11.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            h.desde_cadena("2019-11", "nac22", "55", sal, self.tmp / "p", root=self.root)
+
+
+class Matriz(Base):
+    LATERAL = """schema: ddd-preparation-catalog/1.1
+default_edition: '2025'
+territories:
+- territory_id: nac22_h2019_11
+  name: Congreso Huesca (2019-11)
+  editions:
+    2019-11:
+      territory_declared: true
+      historico_epoca: {estado: LISTA}
+- territory_id: nac28_h2019_11
+  name: Congreso Madrid (2019-11)
+  editions:
+    2019-11:
+      territory_declared: false
+      historico_epoca: {estado: BLOQUEADA_RELLENO}
+"""
+
+    def test_clave_a_eleccion(self):
+        self.assertEqual(h.eleccion_de_clave("201911"), "2019-11")
+        self.assertEqual(h.eleccion_de_clave("201111"), "2011-11")
+        for mala in ("202307", "2019", "x", "201912"):
+            with self.subTest(mala=mala), self.assertRaises(h.ErrorProducto):
+                h.eleccion_de_clave(mala)
+
+    def test_filtrar_aparta_lo_no_declarado_con_su_causa(self):
+        (self.root / "configuracion/catalogo_preparacion_historico.yaml").write_text(self.LATERAL, encoding="utf-8")
+        filas = [{"territorio": "nac22", "provincia": "22"}, {"territorio": "nac28", "provincia": "28"}, {"territorio": "nac99", "provincia": "99"}]
+        ok, fuera = h.filtrar("201911", filas, root=self.root)
+        self.assertEqual([f["territorio"] for f in ok], ["nac22"])
+        self.assertEqual([(f["territorio"], f["causa"]) for f in fuera], [("nac28", "BLOQUEADA_RELLENO"), ("nac99", "SIN_FILA_EN_EL_CATALOGO_HISTORICO")])
+
+
 class Subida(Base):
     CFG = {"AWS_ACCESS_KEY_ID": "a", "AWS_SECRET_ACCESS_KEY": "b", "R2_ACCOUNT_ID": "c", "R2_BUCKET": "bk"}
 

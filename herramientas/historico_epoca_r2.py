@@ -3,12 +3,13 @@
 """Producto de un mapa por época en R2: empaquetado, MANIFEST con identidad, semáforo y medidas del ensayo (T-599 PR 2; diseño T-395 §4, D-256).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Producto histórico por época en R2
 FECHA: 2026-12-05
 ESTADO: candidato (ensayo: no publica)
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.0.0_20261205.py
+CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias
+  declaradas del catálogo lateral del histórico y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo.
 MOTIVO: la cadena `contrato_historico_epoca.py cadena` deja M06, M07/M08 y la PUERTA en carpetas locales del runner; P40 «Histórico» (PR 4)
   necesita leerlos de R2 con un manifiesto que acredite cada fichero, el linaje M06→M08 y el semáforo de D-154.
 QUÉ HACE:
@@ -164,6 +165,67 @@ def empaquetar(eleccion: str, territorio: str, run_id: str, *, m06: Path, m08: P
     return man
 
 
+def eleccion_de_clave(clave: str) -> str:
+    """`201911` (clave de la matriz de P00) → `2019-11`; solo las cinco generales con contrato."""
+    m = re.fullmatch(r"(\d{4})(\d{2})", str(clave))
+    if not m or not (ROOT / f"configuracion/historico_epoca/contrato_{m.group(1)}_{m.group(2)}.json").is_file():
+        raise ErrorProducto(f"CLAVE_SIN_CONTRATO {clave!r}: solo las generales de configuracion/historico_epoca/")
+    return f"{m.group(1)}-{m.group(2)}"
+
+
+def parse_ids(texto: str) -> dict:
+    """Interpreta el campo «Territorios» de P00: con ids `nacNN_hAAAA_MM` (T-393/D-152) pide los distritos de su época de esa elección;
+    sin ninguno, no es de época. Mezclar ids de época con otros, o con más de una elección, falla cerrado."""
+    fichas = [t for t in re.split(r"[,\s]+", str(texto or "").strip().lower()) if t]
+    de_epoca = [t for t in fichas if re.search(r"_h\d{4}_\d{2}$", t)]
+    if not de_epoca:
+        return {"epoca": False}
+    malos = [t for t in fichas if not RE_HISTORICO.fullmatch(t)]
+    if malos:
+        raise ErrorProducto(f"MEZCLA_EPOCA: {', '.join(malos)} (con ids nacNN_hAAAA_MM, todos los códigos deben serlo)")
+    elecciones = {t.split("_h", 1)[1] for t in fichas}
+    if len(elecciones) != 1:
+        raise ErrorProducto(f"VARIAS_ELECCIONES_EPOCA: {', '.join(sorted(elecciones))} (una elección por campaña)")
+    aamm = next(iter(elecciones))
+    clave = aamm.replace("_", "")
+    eleccion_de_clave(clave)  # sin contrato, falla
+    for t in fichas:
+        territorio_ids.resolver_id(t)  # id válido en su contrato
+    return {"epoca": True, "clave": clave, "territorios": ", ".join(t.split("_h", 1)[0] for t in fichas)}
+
+
+def desde_cadena(eleccion: str, territorio: str, run_id: str, salida: Path, destino: Path, segundos: float | None = None,
+                 root: Path = ROOT) -> dict:
+    """Empaqueta lo que deja `contrato_historico_epoca.py cadena` (rutas fijas de la herramienta: `run_name`, carpeta `.cache` de la provincia)."""
+    rn = f"{territorio}_h{eleccion.replace('-', '_')}"
+    pre = root / f"territorios/{territorio}/.cache/ddd/preparacion/{rn}"
+    return empaquetar(
+        eleccion, territorio, run_id, destino=destino, segundos=segundos, root=root,
+        m06=pre / f"{rn}_m06_distritos.geojson.zip", composicion=pre / f"{rn}_m06_composicion_distritos.csv",
+        m08=root / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07/m08_distritos_resultados.geojson.zip",
+        puerta=salida / f"PUERTA_{territorio}_{eleccion.replace('-', '_')}.json",
+        resumen=salida / eleccion / territorio / "resumen_electoral.csv")
+
+
+def filtrar(clave: str, filas: list[dict], root: Path = ROOT) -> tuple[list[dict], list[dict]]:
+    """(lanzables, apartadas): una fila de la matriz de P00 (`territorio`, `provincia`) solo se lanza si su fila `<t>_hAAAA_MM` del catálogo
+    lateral está declarada (LISTA y sin secciones sin geometría); las demás se apartan con su causa, sin fallar la campaña."""
+    import yaml
+    eleccion = eleccion_de_clave(clave)
+    lateral = root / "configuracion/catalogo_preparacion_historico.yaml"
+    catalogo = {r["territory_id"]: r for r in (yaml.safe_load(lateral.read_text(encoding="utf-8")) or {}).get("territories", [])}
+    ok, apartadas = [], []
+    for f in filas:
+        hid = f"{f['territorio']}_h{eleccion.replace('-', '_')}"
+        fila = catalogo.get(hid)
+        estado = (fila or {}).get("editions", {}).get(eleccion) if fila else None
+        if estado and estado.get("territory_declared"):
+            ok.append(f)
+        else:
+            apartadas.append({**f, "causa": ((estado or {}).get("historico_epoca") or {}).get("estado") or "SIN_FILA_EN_EL_CATALOGO_HISTORICO"})
+    return ok, apartadas
+
+
 def comprobar_manifiesto(carpeta: Path) -> dict:
     """Relee un producto (en disco o bajado de R2): cada fichero con su sha256 y bytes, la identidad y la coherencia del par."""
     man = json.loads((carpeta / "MANIFEST.json").read_text(encoding="utf-8"))
@@ -237,6 +299,22 @@ def main(argv: list[str] | None = None) -> int:
         e.add_argument(f"--{n}", type=Path, required=True)
     e.add_argument("--destino", type=Path, required=True)
     e.add_argument("--segundos", type=float)
+    d = sub.add_parser("desde-cadena")
+    d.add_argument("--eleccion", required=True)
+    d.add_argument("--territorio", required=True)
+    d.add_argument("--run", required=True)
+    d.add_argument("--salida", type=Path, required=True)
+    d.add_argument("--destino", type=Path, required=True)
+    d.add_argument("--segundos", type=float)
+    q = sub.add_parser("ids")
+    q.add_argument("--territorios", required=True)
+    k = sub.add_parser("eleccion-de-clave")
+    k.add_argument("clave")
+    f = sub.add_parser("filtrar")
+    f.add_argument("--clave", required=True)
+    f.add_argument("--filas", type=Path, required=True)
+    f.add_argument("--salida", type=Path, required=True)
+    f.add_argument("--apartadas", type=Path)
     s = sub.add_parser("subir")
     s.add_argument("carpeta", type=Path)
     r = sub.add_parser("resumen")
@@ -249,6 +327,19 @@ def main(argv: list[str] | None = None) -> int:
             man = empaquetar(a.eleccion, a.territorio, a.run, m06=a.m06, m08=a.m08, puerta=a.puerta, resumen=a.resumen,
                              composicion=a.composicion, destino=a.destino, segundos=a.segundos)
             print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
+        elif a.cmd == "desde-cadena":
+            man = desde_cadena(a.eleccion, a.territorio, a.run, a.salida, a.destino, a.segundos)
+            print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
+        elif a.cmd == "ids":
+            print(json.dumps(parse_ids(a.territorios), ensure_ascii=False))
+        elif a.cmd == "eleccion-de-clave":
+            print(eleccion_de_clave(a.clave))
+        elif a.cmd == "filtrar":
+            ok, fuera = filtrar(a.clave, json.loads(a.filas.read_text(encoding="utf-8")))
+            a.salida.write_text(json.dumps(ok), encoding="utf-8")
+            if a.apartadas:
+                a.apartadas.write_text(json.dumps(fuera, ensure_ascii=False), encoding="utf-8")
+            print(json.dumps({"lanzables": len(ok), "apartadas": [(x["territorio"], x["causa"]) for x in fuera]}, ensure_ascii=False))
         elif a.cmd == "subir":
             print("HISTORICO_EPOCA_R2 clave=" + subir(a.carpeta))
         else:
@@ -258,7 +349,7 @@ def main(argv: list[str] | None = None) -> int:
             if a.md:
                 a.md.write_text(md, encoding="utf-8")
             print(md)
-    except ErrorProducto as exc:
+    except (ErrorProducto, territorio_ids.IdTerritorioDesconocido) as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 1
     return 0
