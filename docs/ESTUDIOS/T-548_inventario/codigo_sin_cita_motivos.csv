@@ -41,6 +41,7 @@ herramientas/bloques_autonomicas.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta 
 herramientas/calcular_clave_ensemble.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · sin descripción en el fichero
 herramientas/calcular_clave_preparacion.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · PROYECTO: Diputado de Distrito
 herramientas/campana_estado.py,SOLO_TEST,manual,"herramienta manual (`__main__`) cuya cita viva es su test · Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe."
+herramientas/catalogo_historico_epoca.py,POSTERIOR_AL_INVENTARIO,manual,herramienta nueva de T-599 PR 1 (#1372) cuya cita viva es su test; aún no la llama ningún workflow ni código · Filas del histórico por época en el catálogo de preparación (T-599 PR 1; diseño T-393)
 herramientas/certificar_ejecucion.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · Emite una certificación técnica consolidada desde evidencias ya producidas.
 herramientas/comprobar_exenciones_gobernadas.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · PROYECTO: Diputado de Distrito
 herramientas/consolidar_f10_andalucia_bop_siel_2026.py,SOLO_DOCUMENTO,manual,"herramienta manual documentada, sin workflow ni código que la llame · Independent F10 2026 Cortegana: compare byte-verifiable INE OCE BOP + SIEL original."
