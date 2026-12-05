@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.1.0
-# NOMBRE DE VERSIÓN: Resolutor único de ids de territorio (T-214) con ámbito (T-220)
-# FECHA: 2026-11-12
+# VERSIÓN: 1.2.0
+# NOMBRE DE VERSIÓN: Resolutor único de ids de territorio (T-214) con ámbito (T-220) y elección histórica (T-599)
+# FECHA: 2026-12-05
 # ESTADO: vigente — T-214
 # QUÉ HACE: núcleo del resolutor (CLI en herramientas/resolver_territorio.py). resolver_id(x) acepta el id viejo (`congreso_alava`), el nuevo (`nac01`) o el código de la tabla maestra
 #   (`NAC01`) y devuelve el id nuevo; da también el id viejo, la notación, la etiqueta visible («NAC01 · Álava») y el
@@ -14,12 +14,17 @@
 # CAMBIOS 1.1.0 (T-220): las carpetas ya usan el id nuevo; `ambito(x)` (AUT | NAC | NAC350 | CONGRESO) sustituye
 #   a la detección por prefijo `congreso_` en código y workflows (test_t220_renombrado lo vigila); `es_nacional(x)`.
 #   CLI: `python -m ddd_core.territorio_ids ambito <id>` para los workflows.
-# ANTERIOR: legacy/ddd_core/territorio_ids_v1.0.0_20261112.py
+# CAMBIOS 1.2.0 (T-599 PR 1, diseño T-393 §2): ids propios del histórico por época `<nacNN>_hAAAA_MM` (`nac22_h2019_11`). `resolver_id`,
+#   `territorio`, `ambito`, `etiqueta` y `carpeta_de` los aceptan; `base_y_eleccion` los descompone y `es_historico` los reconoce.
+#   Solo Congreso; exigen `configuracion/historico_epoca/contrato_AAAA_MM.json` con la provincia (si no, IdTerritorioDesconocido).
+#   `mismo_territorio(nac22_h2019_11, nac22)` es False y `variantes` solo devuelve el id propio. Los ids vigentes se resuelven igual que en 1.1.0.
+# ANTERIOR: legacy/ddd_core/territorio_ids_v1.1.0_20261112.py
 """Resolutor único de identificadores de territorio (id viejo ↔ id nuevo ↔ código AUT/NAC)."""
 from __future__ import annotations
 
 import csv
 import io
+import json
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -32,6 +37,8 @@ SUFIJO_350 = "-350"  # RESERVADO (D-76): no se emite ni se resuelve en el corte 
 PREFIJO_350_LEGACY = "congreso350_"
 _RE_CODIGO = re.compile(r"^(aut|nac)(\d\d)$", re.IGNORECASE)
 _RE_350 = re.compile(r"^(aut|nac)\d\d-350$", re.IGNORECASE)
+_RE_HISTORICO = re.compile(r"^(nac\d\d)_h(\d{4})_(\d{2})$")  # T-393 §2: solo minúsculas y solo Congreso
+DIR_CONTRATOS_EPOCA = ROOT / "configuracion" / "historico_epoca"
 
 LECTURAS_LEGACY: Counter = Counter()  # T-170 §2: la retirada de alias exige este contador a cero un ciclo
 
@@ -90,6 +97,38 @@ def _por_legacy() -> dict[str, Territorio]:
     return {t.id_legacy: t for t in tabla().values()}
 
 
+def es_historico(x: str) -> bool:
+    """¿Tiene la forma del id propio del histórico por época (`nac22_h2019_11`)? Solo forma: no mira el contrato."""
+    return bool(_RE_HISTORICO.match(str(x)))
+
+
+@lru_cache(maxsize=None)
+def _provincias_epoca(eleccion: str) -> frozenset:
+    """Ids `nacNN` de las provincias del contrato de la elección `AAAA-MM` (vacío si no hay contrato)."""
+    f = DIR_CONTRATOS_EPOCA / f"contrato_{eleccion.replace('-', '_')}.json"
+    if not f.is_file():
+        return frozenset()
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return frozenset(str(p.get("territorio") or "") for p in (d.get("provincias") or {}).values())
+
+
+def base_y_eleccion(x: str) -> tuple:
+    """`nac22_h2019_11` → (`nac22`, `2019-11`); un id sin elección → (id, None). No valida contra el contrato."""
+    m = _RE_HISTORICO.match(str(x).strip())
+    if not m:
+        return (str(x).strip(), None)
+    return (m.group(1), f"{m.group(2)}-{m.group(3)}")
+
+
+def _historico_valido(s: str) -> tuple:
+    """(base, eleccion) de un id `_h` que existe en el contrato de su elección; IdTerritorioDesconocido si no."""
+    base, eleccion = base_y_eleccion(s)
+    if eleccion is None or base not in _provincias_epoca(eleccion):
+        raise IdTerritorioDesconocido(
+            f"id de territorio desconocido: {s!r} (el histórico exige configuracion/historico_epoca/contrato_AAAA_MM.json con la provincia)")
+    return base, eleccion
+
+
 def es_variante_350(x: str) -> bool:
     return str(x).startswith(PREFIJO_350_LEGACY) or bool(_RE_350.match(str(x)))
 
@@ -99,6 +138,8 @@ def territorio(x: str) -> Territorio:
     s = str(x).strip()
     if _RE_350.match(s):
         raise IdReservado(f"{s}: el sufijo {SUFIJO_350} está reservado y sin uso (D-76)")
+    if es_historico(s):  # T-599: carpeta, nombre, ámbito y código son los de la provincia (id propio: resolver_id)
+        return territorio(_historico_valido(s)[0])
     m = _RE_CODIGO.match(s)
     if m:
         t = tabla().get(s.lower())
@@ -115,6 +156,9 @@ def resolver_id(x: str) -> str:
     """Id nuevo (`nac01`). Los `congreso350_*` no se migran en el corte (D-76) y se devuelven tal cual."""
     if str(x).startswith(PREFIJO_350_LEGACY):
         return str(x)
+    if es_historico(x):  # id propio del histórico (T-393 §2): se devuelve tal cual si existe en su contrato
+        _historico_valido(str(x).strip())
+        return str(x).strip()
     return territorio(x).id
 
 
@@ -156,6 +200,8 @@ def notacion(x: str) -> str:
 
 
 def etiqueta(x: str) -> str:
+    if es_historico(x):
+        return f"{territorio(x).etiqueta} ({base_y_eleccion(x)[1]})"
     return territorio(x).etiqueta
 
 
@@ -182,6 +228,8 @@ def variantes(x: str) -> tuple[str, ...]:
     """Ids con los que puede aparecer un territorio en nombres ya emitidos (artefactos, claves): el dado, el nuevo
     y el viejo, sin repetir. Un id fuera de la tabla maestra solo se tiene a sí mismo."""
     s = str(x)
+    if es_historico(s):  # nombres ya emitidos de un territorio-elección: solo el id propio (no son los de la provincia)
+        return (s,)
     try:
         t = territorio(s)
     except (IdTerritorioDesconocido, IdReservado):
@@ -210,6 +258,8 @@ def en_mapa(d, x: str, defecto=None):
 def carpeta_de(root, x: str) -> str:
     """Nombre de la carpeta `territorios/<…>` de un territorio bajo `root`: la que exista entre el id dado, el nuevo
     y el viejo (raíces históricas y fixtures conservan el viejo). Si no existe ninguna, el id nuevo (o el dado)."""
+    if es_historico(x):  # la carpeta física es la de la provincia (T-393 §2)
+        return carpeta_de(root, territorio(x).id)
     vs = variantes(x)
     base = Path(root) / "territorios"
     existente = next((v for v in vs if (base / v).is_dir()), None)

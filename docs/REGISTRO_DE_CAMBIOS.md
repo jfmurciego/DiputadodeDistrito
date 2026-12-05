@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.922
+Versión: 1.0.931
 Fecha: 2026-12-05
-Alcance: D-286 — Modelo de trabajo autónomo por semana
+Alcance: T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_planificador-modelo-autonomia-semanal.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:7fa83dd2c350cf12e5744124ea10c341e22bdf5d
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr1d-autorizacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ff67a006316ed8255a866c7f334398ea5eed319a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,15 @@ Anterior: git:7fa83dd2c350cf12e5744124ea10c341e22bdf5d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
+- 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
+- 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
+- 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
+- 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
+- 1.0.926 · [2026-12-05 — T-599 — PR 1: ids `<t>_hAAAA_MM` y 260 filas del histórico en un fichero lateral del catálogo](registro/2026-12-05_claude-t599-pr1-ids-historico.md)
+- 1.0.925 · [2026-12-05 — Tarea A (tema 2) — Inventario de retirada de parches y retirada de la configuración muerta (P58, P59)](registro/2026-12-05_claude-retirar-parches-motor.md)
+- 1.0.924 · [2026-12-05 — T-548 — D1 lote 1: todo fichero de código tiene cita viva o motivo escrito](registro/2026-12-05_claude-d1-t548a-codigo-sin-cita.md)
+- 1.0.923 · [2026-12-05 — T-513 — D1: el libro de costes falla si un chat pasa de 200.000 tokens o de linaje 6](registro/2026-12-05_claude-d1-t513-limites-chat.md)
 - 1.0.922 · [2026-12-05 — D-286 — Modelo de trabajo autónomo por semana](registro/2026-12-05_planificador-modelo-autonomia-semanal.md)
 - 1.0.921 · [2026-12-05 — D-287 — Criterios de seguridad T-550, T-552 y T-554 aprobados](registro/2026-12-05_coordinador-d287-seguridad.md)
 - 1.0.920 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 1 (12 de 93)](registro/2026-12-05_claude-t730-lote1.md)
