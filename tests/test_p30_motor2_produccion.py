@@ -190,7 +190,7 @@ class Flujos(unittest.TestCase):
     def test_pasos_p30_solo_con_motor2_en_m06(self):
         jobs = self._wf("p20-distritos.yml")["jobs"]
         pasos = [s for s in jobs["m06"]["steps"] if str(s.get("name", "")).startswith("P26 ")]  # T-377: rotulados P26
-        self.assertEqual(len(pasos), 5)
+        self.assertEqual(len(pasos), 6)  # T-704B: + «P26 parar la imagen» (entorno, dependencias, competición, rehacer, verificar, parar)
         for s in pasos:
             self.assertIn("env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2'", s["if"])
         # el ancla es la misma en todos los jobs de módulo: en M04/M05 los pasos existen pero no se cumplen
@@ -241,10 +241,13 @@ class FlujoFallaCerrado(unittest.TestCase):
         self.assertEqual((h["funcion"], h["cadenas"]), (p30.FUNCION, p30.CADENAS))
 
     def test_dependencias_no_cambian_el_entorno_base(self):
-        dep = next(s for s in self.jobs["m06"]["steps"] if s.get("name") == "P26 dependencias del motor 2 (las de la batería)")
-        self.assertIn("comm -23", dep["run"])
-        self.assertIn("requirements.lock", dep["run"])
-        self.assertIn("--no-deps", dep["run"])
+        # T-704B: el paso instala dentro de la imagen con herramientas/p80_cadenas.sh (el mismo texto de antes, comprobado ahí)
+        dep = next(s for s in self.jobs["m06"]["steps"] if s.get("name") == "P26 dependencias del motor 2 (las de la batería, dentro de la imagen)")
+        self.assertIn("p80_cadenas.sh", dep["run"])
+        script = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
+        self.assertIn("comm -23", script)
+        self.assertIn("requirements.lock", script)
+        self.assertIn("--no-deps", script)
 
 
 class MismaCompeticionQueLaBateria(unittest.TestCase):
@@ -344,7 +347,9 @@ class MismaCompeticionQueLaBateria(unittest.TestCase):
             self.assertIn(m, e)
         wf = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertIn("PYTHONHASHSEED: '0'", wf)
-        self.assertIn('for nombre in ("gerrychain", "networkx", "rustworkx", "scipy")', wf)
+        # T-704B: la comprobación de pines de las cadenas pasó a herramientas/p80_cadenas.sh (dentro de la imagen, como P80)
+        self.assertIn('for nombre in ("gerrychain", "networkx", "rustworkx", "scipy")', (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8"))
+        self.assertIn("p80_cadenas.sh", wf)
 
 
 if __name__ == "__main__":
