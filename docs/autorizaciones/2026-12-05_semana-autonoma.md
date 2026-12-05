@@ -1,5 +1,12 @@
 # Autorización de campaña 2026-12-05_semana-autonoma
 
+VERSIÓN: 1.0.0
+FECHA: 2026-12-05
+ESTADO: PENDIENTE de la frase del propietario en el chat del Operador; vigente hasta 2026-12-12 14:00
+CAMBIOS: ficha nueva
+MOTIVO: D-286 (modelo de trabajo autónomo por semana)
+ANTERIOR: ninguna (fichero nuevo)
+
 - Decisión: D-52 (autorización por campaña) con el modelo autónomo de D-286. Chat del Operador: session_01KQDtFu9x2BwY1fd5PTwrSV.
 - Frase literal del propietario (copiada del chat del Operador, entre comillas): «…» (la añade el Operador al recibirla).
 - Fecha y hora de la frase (Europe/Madrid): pendiente.
