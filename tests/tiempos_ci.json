@@ -661,6 +661,7 @@
   "test_workflows_regresion_manual": 0.0,
   "test_t710_m05_exentos": 10.0,
   "test_t737_snapshot_eleccionesdb": 7.0,
-  "test_t741_asambleas_p12": 3.0
+  "test_t741_asambleas_p12": 3.0,
+  "test_t746c_indice_r2_campana": 0.1
  }
 }
