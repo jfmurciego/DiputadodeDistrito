@@ -147,6 +147,15 @@ class Productor(unittest.TestCase):
         self.assertEqual(meta["retrieved_at"], "2026-09-27T05:22:04Z", "el que acredita el registro de procedencia, no el del nuevo artefacto")
         self.assertEqual(self._tool("verificar", "--dir", str(prod), "--pin", pin).returncode, 0)
 
+    def test_4b_pin_sin_retrieved_at_en_el_registro_no_deja_producto(self):
+        pin = self._pin_de_este_export()
+        sin = self.tmp / "sin.json"
+        sin.write_text(json.dumps({"snapshots": {}}))
+        r = self._tool("construir", "--source", str(self.up), "--created-at", "2026-12-05T00:00:00Z", "--artefacto-id", "42",
+                       "--salida", str(self.tmp / "s"), "--registro", str(sin), "--pin", pin)
+        self.assertEqual(r.returncode, 63, r.stdout + r.stderr)
+        self.assertFalse((self.tmp / "s" / "producto").exists())
+
     def test_5_verificar_rechaza_huella_y_fecha_invalidas(self):
         pin = self._pin_de_este_export()
         self._tool("construir", "--source", str(self.up), "--created-at", "2026-12-05T00:00:00Z", "--artefacto-id", "42",
@@ -196,6 +205,8 @@ class EnsayoP12Aut18(unittest.TestCase):
 
     def _run_paso(self, job: str, nombre: str, **extra):
         run = next(p["run"] for p in self.doc["jobs"][job]["steps"] if p.get("name") == nombre)
+        if "configuracion/procedencia_eleccionesdb_legacy.json" in run:  # el pin del ensayo no es el real: su propio registro de procedencia
+            run = run.replace("configuracion/procedencia_eleccionesdb_legacy.json", str(_registro(self.tmp, self.pin)))
         env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT),
                "ELECCIONESDB_SNAPSHOT_SHA256": self.pin, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": os.devnull,
                "GITHUB_STEP_SUMMARY": str(self.tmp / "resumen"), "RUNNER_TEMP": str(self.tmp / "rt")}
@@ -250,6 +261,46 @@ class EnsayoP12Aut18(unittest.TestCase):
         s = self._sembrar(ELECCIONESDB_SNAPSHOT_SHA256="e" * 64)
         self.assertEqual(s.returncode, 60, s.stdout + s.stderr)
         self.assertFalse((Path(self.r2["FAKE_BUCKET"]) / "ci-productos").exists(), "no debe escribirse nada en R2")
+
+    def _gh_con_export(self, lista: dict | None):
+        """`gh` falso del upstream: la lista de artefactos (o error 1 si `lista` es None) y el zip anidado del export."""
+        import zipfile
+        interno = self.tmp / "eleccionesdb_sqlite.zip"
+        with zipfile.ZipFile(interno, "w") as z:
+            z.write(self.up, "datos/eleccionesdb.sqlite")
+        externo = self.tmp / "descargas.zip"
+        with zipfile.ZipFile(externo, "w") as z:
+            z.write(interno, "x/eleccionesdb_sqlite.zip")
+        (self.tmp / "lista.json").write_text(json.dumps(lista or {}))
+        (self.tmp / "bin-gh" / "gh").write_text(f"""#!/bin/bash
+echo "$*" >> {self.log}
+case "$*" in
+  *"artifacts?name=eleccionesdb-descargas"*) {'exit 1' if lista is None else f"cat {self.tmp / 'lista.json'}"} ;;
+  *"/zip"*) cat {externo} ;;
+  *) exit 1 ;;
+esac
+""")
+
+    def test_6_pasos_de_bajada_del_export_bajo_pipefail(self):
+        """Los pasos «Elegir» y «Bajar» reales (con `gh` falso): el id y la fecha elegidos llegan al paso siguiente y el sqlite queda en su sitio."""
+        self._gh_con_export({"artifacts": [{"id": 31, "name": "eleccionesdb-descargas", "expired": False,
+                                            "created_at": "2026-12-03T00:00:00Z", "size_in_bytes": 9}]})
+        salida = self.tmp / "gh_output"
+        r = self._run_paso("p15_snapshot", "Elegir el export upstream vigente (sin secretos de R2)", GITHUB_OUTPUT=str(salida))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(dict(l.split("=", 1) for l in salida.read_text().split()), {"id": "31", "created_at": "2026-12-03T00:00:00Z"})
+        r = self._run_paso("p15_snapshot", "Bajar el export upstream (sin secretos de R2)", ARTEFACTO_ID="31")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue((self.tmp / "rt" / "snapshot" / "eleccionesdb.sqlite").is_file())
+        self.assertIn("repos/hmeleiro/eleccionesdb-etl/actions/artifacts/31/zip", self.log.read_text())
+
+    def test_7_upstream_sin_respuesta_sale_con_62_y_sin_artefacto_con_61(self):
+        self._gh_con_export(None)
+        r = self._run_paso("p15_snapshot", "Elegir el export upstream vigente (sin secretos de R2)", GITHUB_OUTPUT=str(self.tmp / "o"))
+        self.assertEqual(r.returncode, 62, r.stdout + r.stderr)
+        self._gh_con_export({"artifacts": []})
+        r = self._run_paso("p15_snapshot", "Elegir el export upstream vigente (sin secretos de R2)", GITHUB_OUTPUT=str(self.tmp / "o"))
+        self.assertEqual(r.returncode, 61, r.stdout + r.stderr)
 
     def test_4_el_paso_de_subida_solo_corre_con_el_pin_y_lleva_las_claves_de_r2(self):
         pasos = self.doc["jobs"]["p15_snapshot"]["steps"]

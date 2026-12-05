@@ -25,7 +25,7 @@ QUÉ HACE:
   `verificar --dir D --pin SHA`: lo que comprueba el P12 al recibir el snapshot (el .sqlite y el .json casan con el pin y `retrieved_at`
     es una fecha con zona); sirve para releer lo sembrado en R2. 0 bien; 52 huella; 54 `retrieved_at`.
 CÓDIGOS: 0 bien; 52 huella distinta; 54 retrieved_at inválido; 60 sha256 distinto del pin (resumen de diferencias, nada que subir);
-  61 sin artefacto upstream vigente; 1 otro fallo.
+  61 sin artefacto upstream vigente; 63 el pin no tiene `retrieved_at` en el registro de procedencia (no se sube nada); 1 otro fallo.
 Sin red ni R2: la descarga y la subida (`producto_r2.py subir --fijo`) son pasos del workflow.
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ from herramientas.adaptador_eleccionesdb import sha256  # noqa: E402
 NOMBRE_UPSTREAM = "eleccionesdb-descargas"
 NOMBRE_SQLITE = "ddd-eleccionesdb-snapshot.sqlite"
 NOMBRE_JSON = "ddd-eleccionesdb-snapshot.json"
-DISTINTO, SIN_ARTEFACTO, HUELLA, RETRIEVED = 60, 61, 52, 54
+DISTINTO, SIN_ARTEFACTO, SIN_PROCEDENCIA, HUELLA, RETRIEVED = 60, 61, 63, 52, 54
 _RETRIEVED = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*(Z|[+-][0-9]{2}:[0-9]{2})$")
 
 
@@ -132,9 +132,12 @@ def construir(args) -> int:
         lineas += ["", f"SNAPSHOT_PIN_DISTINTO: no se sube nada; el pin ({args.pin[:12]}…) no se toca sin decisión del propietario."]
         _resumen("\n".join(lineas))
         return DISTINTO
+    if not str(entrada.get("retrieved_at") or "").strip():  # el validador del paquete solo acepta el retrieved_at del registro
+        _resumen("\n".join(lineas + ["", "SNAPSHOT_SIN_PROCEDENCIA: el pin no tiene `retrieved_at` en el registro de procedencia; no se sube nada."]))
+        return SIN_PROCEDENCIA
     producto = salida / "producto"
     producto.mkdir(exist_ok=True)
-    meta["retrieved_at"] = str(entrada.get("retrieved_at") or args.created_at).strip()  # el que acredita el registro de procedencia
+    meta["retrieved_at"] = str(entrada["retrieved_at"]).strip()  # el que acredita el registro de procedencia
     (producto / NOMBRE_SQLITE).write_bytes(sqlite_out.read_bytes())
     (producto / NOMBRE_JSON).write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _resumen("\n".join(lineas + ["", f"Listo para subir: {producto}"]))
