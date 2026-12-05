@@ -1769,3 +1769,5 @@ b96accccd0d1d5f9ecc7c04d2e8ccc691092ba4b6875f2b8895e346248d1b018	11494	legacy/wo
 3aa18c525bbc0d38ea0c1412cd344e3f4e06e2afb5e298c0b0e6b6fd0b8214bb	145798	legacy/workflows/p20-distritos_v1.0.4_20261201.yml
 cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2	42227	legacy/workflows/p30-resultados-electorales_v1.0.5_20261129.yml
 21db0f600ae827a97654806886f62561341473f7c090d7ac2506f6ab365262fe	5594	legacy/workflows/g10-control_v1.1.0.yml
+# T-737: copia de legacy/workflows/ sin cita viva (solo un fixture) y no la última de su workflow, retirada para dejar sitio a la copia de p10-fuentes 1.1.0. Recuperar: git show 3ff200cba2734a06192a7e88fefd0fe4ac1ea35c:<ruta>.
+175577d290339800fcc02785c41a9740564db58894951c535c3591b15b7362b9	98137	legacy/workflows/_reutilizable-generacion-territorial_v1.5.2_20261115.yml
