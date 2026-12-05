@@ -1,14 +1,48 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.0.18
-# CAMBIOS 1.0.18: T-704B: P26 (competición del motor 2 y verificación del M06) corre DENTRO de la imagen ddd-production (CPython del
+# VERSIÓN: 1.1.1
+# CAMBIOS 1.1.1: T-704B: P26 (competición del motor 2 y verificación del M06) corre DENTRO de la imagen ddd-production (CPython del
 #   Dockerfile, 3.11.13) y no en el runner (setup-python 3.13.18 + pip): la versión de Python cambia las huellas. «P26 entorno del
 #   motor 2» arranca el contenedor con `p80_en_imagen.sh arrancar` (DDD_ETAPA=P26: falla cerrada si el intérprete, la imagen o las
 #   dependencias no son los de producción), «P26 dependencias…» instala las cadenas dentro (`p80_cadenas.sh`, como la batería) y
 #   «P26 parar la imagen» la borra siempre. Mismos comandos de competir y verificar, ahora con `ejecutar`. Puede cambiar el ganador
 #   de las provincias donde 3.13 y 3.11 difieren (tabla de T-704B con `comparar_ganadores_p30.py`): se rehacen en su ronda.
-# MOTIVO 1.0.18: T-704 (D-284): P26 es el único tramo del motor fuera de la imagen; lo decidió el propietario («después de las 52,
+# MOTIVO 1.1.1: T-704 (D-284): P26 es el único tramo del motor fuera de la imagen; lo decidió el propietario («después de las 52,
 #   ejecutarlo en la imagen de producción»).
+# ANTERIOR (1.1.0): legacy/workflows/p20-distritos_v1.1.0_20261205.yml
+# CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
+#   pre-M04, diagnósticos y registro leen de R2; el registro usa la ficha del producto (id = 13 primeros hex de la identidad).
+#   Archivo en origen desde el estado bajado de R2 (archivo_origen 1.0.9 `--estado-dir`).
+# ANTERIOR (1.0.17): legacy/workflows/p20-distritos_v1.0.17_20261204.yml
+# CAMBIOS 1.0.17: T-686: «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz), sin artefacto de
+#   evidencia explícito, compara la fuente del catálogo con SOURCE_PACKAGE_RUN_ID/ARTIFACT_NAME/ARTIFACT_SHA256
+#   (herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
+#   GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE. Con artefacto explícito, como la 1.0.16.
+# MOTIVO 1.0.17: nac43 (catálogo con evidencia 2023 frente a paquete 2025): la puerta validaba el catálogo contra sí mismo.
+# ANTERIOR (1.0.16): legacy/workflows/p20-distritos_v1.0.16_20261204.yml
+# CAMBIOS 1.0.16: T-716: en campaña, «Resolver territorio, edición y recorrido necesario» (resolver_interfaz) lee el catálogo
+#   del estado de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24, orden 20) y no el de main:
+#   `resolve --mode generation` exige generación habilitada o producto previo, y un territorio sin producto previo cuyo
+#   catálogo de main está pendiente o sin preparar paraba con «No existe opción generation única» antes de llegar a la
+#   puerta de T-698. El territorio de la P00 llega como nombre; su id (identidad, no estado) sale de `lookup`, que es el
+#   que usa la vista. Mismas funciones que la puerta (campana_registro vista y ruta_en_vista), sin lógica nueva. Sin
+#   campaña, como la 1.0.15; en campaña sin capturas del territorio (orden <21): 26 «P20_VISTA_CAMPANA_VACIA».
+# MOTIVO 1.0.16: ensayo de cadena de T-715 (sin run real: en la campaña real todas las provincias tenían producto);
+#   puede afectar a Toledo (nac45) y Las Palmas (nac35) en la ronda final.
+# ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
+# CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
+# MOTIVO 1.0.15: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
 # ANTERIOR (1.0.14): legacy/workflows/p20-distritos_v1.0.14_20261204.yml
 # CAMBIOS 1.0.14: T-726: en campaña, M01-M03 (paso compartido `*module_steps`, solo STAGE M01/M02/M03) y «Preparar
 #   unidades internas» leen el contrato registrado en ESTA campaña: `campana_registro.py superponer --antes 20` re-aplica
@@ -83,28 +117,26 @@
 #   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
 #   Con contrato y paquete del mismo año, el contrato no cambia.
 # MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2023.zip».
-# ANTERIOR (1.0.4): legacy/workflows/p20-distritos_v1.0.4_20261201.yml
+# ANTERIOR (1.0.4): p20-distritos_v1.0.4_20261201.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
 #   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
 #   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
 #   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Un paquete explícito sin digest sale con 52. El digest verificado
 #   pasa por `entrada` (source_package_artifact_sha256) al motor, que verifica igual los bytes que baja antes de extraerlos.
 #   Sustituye la comprobación que hacía la 00 antigua.
-# ANTERIOR (1.0.3): legacy/workflows/p20-distritos_v1.0.3_20261201.yml
+# ANTERIOR (1.0.3): p20-distritos_v1.0.3_20261201.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.3: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (pre_m04_evidence, pre_m04_diagnostic, registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
 #   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
 #   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. 
 #   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
-# ANTERIOR (1.0.2): copia retirada de legacy (T-704B; consta en legacy/INDICE_RETIRADOS.tsv)
+# ANTERIOR (1.0.2): p20-distritos_v1.0.2_20261129.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p20-distritos_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   `m04` depende también de `pre_m04_evidence` (éxito o saltado; §3, decisión B): hoy nunca corren juntos (preflight_only los separa), así que
 #   sin campaña nada cambia; la serie queda en el grafo y no solo en que se salte el job de registro.
-# ANTERIOR (1.0.0): legacy/workflows/p20-distritos_v1.0.0_20261117b.yml
 # FECHA: 2026-11-16
 # ESTADO: candidato
 # CAMBIOS: T-377 (D-139, migración paso 8): fichero nuevo; sustituye a produccion-distritos.yml 8.3.0 («P20 Base territorial — P30 Distritos») y
@@ -247,6 +279,7 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-24.04
+    timeout-minutes: 120  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       territory_id: ${{ steps.resolve.outputs.territory_id }}
       params: ${{ steps.resolve.outputs.params }}
@@ -275,15 +308,35 @@ jobs:
           UI_TERRITORY: ${{ needs.interfaz.outputs.territory_id }}
           UI_EDITION: ${{ needs.interfaz.outputs.data_edition }}
           UI_PRODUCT: Distritos
+          CAMPANA: ${{ inputs.campana }}  # T-716
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           mkdir -p .ddd-checkpoint-selection
           printf '{"status":"INITIALIZED","run_id":"%s"}\n' "$GITHUB_RUN_ID" > .ddd-checkpoint-selection/resolucion_inicial.json
           python herramientas/catalogo_preparacion.py --root-dir . validate
-          row="$(python herramientas/catalogo_preparacion.py resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+          # T-716: en campaña, el catálogo es el de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24,
+          # orden 20), el mismo que lee la puerta; main no tiene la habilitación ni el contrato de este run hasta el cierre.
+          # El territorio llega como nombre: su id (identidad, no estado) sale de `lookup`, que es el de las capturas.
+          CATALOGO=configuracion/catalogo_preparacion.yaml
+          VISTA_CAMPANA=''
+          if [[ -n "${CAMPANA:-}" ]]; then
+            id_campana="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION" | jq -r '.territory_id')"
+            VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-resolver-$id_campana"
+            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+              --territorio "$id_campana" --antes 21 --destino "$VISTA_CAMPANA")"
+            [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $id_campana anteriores a P24 incluido (orden <21); el recorrido no lee main."; exit 26; }
+          fi
+          vista_de() { python3 -c 'import sys; from pathlib import Path; from herramientas.campana_registro import ruta_en_vista; print(ruta_en_vista(Path("."), sys.argv[1], sys.argv[2]))' "$VISTA_CAMPANA" "$1"; }
+          CATALOGO="$(vista_de "$CATALOGO")"
+          row="$(python herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
-          [[ -n "$params" && -f "$params" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
+          [[ -n "$params" && -f "$(vista_de "$params")" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
           route="$(python herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
           {
             echo "territory_id=$territory_id"
@@ -300,6 +353,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
           PARAMS: ${{ steps.resolve.outputs.params }}
           TO_STAGE: ${{ steps.resolve.outputs.to_stage }}
@@ -310,6 +368,7 @@ jobs:
           DDD_MOTOR: ${{ inputs.motor || 'motor2' }}
         run: |
           set -euo pipefail
+          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           checkpoint_run_id=''
           from_stage=M01
           mode="$EXECUTION_MODE"
@@ -361,10 +420,39 @@ jobs:
               || { echo "::error::No se pudieron consultar los artefactos $2 del run $1."; exit 1; }
             [[ "$(jq --arg n "$2" '[.artifacts[]|select(.name==$n and (.expired|not))]|length' <<<"$lista")" == 1 ]]
           }
+          # T-598b: cada producto se trae de R2 (identidad verificada); un run anterior a T-598b, de Actions como antes.
+          traer() {  # $1 run, $2 nombre, $3 directorio → 0 lo trae; 44 no existe; 1 existe en Actions pero no se pudo traer
+            local r=0
+            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null || r=$?
+            [[ "$r" != 0 ]] || return 0
+            # Solo 44 es «no está en R2». Identidad distinta (45), sin claves (2) o R2 caído (tras los reintentos de la CLI): se
+            # para; reanudar en silencio desde un checkpoint anterior escondería el fallo. Las decisiones de OTRO territorio se
+            # descartan antes, por el metadato `territorio`, sin bajarlas (`ajena`).
+            [[ "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
+            unico "$1" "$2" || return 44  # T-694: en Actions, por nombre y uno solo
+            baja_candidato --repo "$GITHUB_REPOSITORY" --run-id "$1" --name "$2" --dir "$3" || return 1  # T-721: 75 y 45 paran el paso
+          }
+          ajena() {  # $1 run, $2 nombre → 0 si R2 dice que la decisión es de otro territorio (no se baja); 1 si es la nuestra o no se sabe
+            local f="" r=0 t=""
+            f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$2")" || r=$?
+            [[ "$r" == 0 || "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
+            [[ "$r" == 0 ]] || return 1
+            t="$(jq -r '.metadatos.territorio // empty' <<<"$f")"
+            [[ -n "$t" ]] || return 1
+            # Los dos lados, al id canónico de la tabla maestra (un alias o id viejo del mismo territorio no es «ajeno»).
+            # Si no se puede normalizar (id desconocido, fallo de importación), se para: comparar los textos en bruto podría
+            # tomar por ajena una decisión propia.
+            local a="" c=""
+            a="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$t")" \
+              || { echo "::error::CHECKPOINT_TERRITORIO_NO_RESOLUBLE: $t ($2, run $1)"; exit 2; }
+            c="$(python3 -c 'import sys;sys.path.insert(0,".");from ddd_core import territorio_ids as ti;print(ti.resolver_id(sys.argv[1]))' "$TERRITORY_ID")" \
+              || { echo "::error::CHECKPOINT_TERRITORIO_NO_RESOLUBLE: $TERRITORY_ID"; exit 2; }
+            [[ "$a" != "$c" ]]
+          }
           for run_id in "${run_ids[@]}"; do
-            unico "$run_id" "ddd-decision-$run_id" || continue
+            ajena "$run_id" "ddd-decision-$run_id" && continue
             tmp_decision="$(mktemp -d)"
-            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "ddd-decision-$run_id" --dir "$tmp_decision" >/dev/null 2>&1; then
+            if ! traer "$run_id" "ddd-decision-$run_id" "$tmp_decision"; then  # ausente: se salta, como antes
               rm -rf "$tmp_decision"; continue
             fi
             decision="$(find "$tmp_decision" -name decision.json -type f -print -quit)"
@@ -384,10 +472,11 @@ jobs:
             for ((stage_num=search_from; stage_num>=search_to; stage_num--)); do
               stage="M$(printf '%02d' "$stage_num")"
               artifact_name="ddd-state-$run_id-$stage"
-              unico "$run_id" "$artifact_name" || continue
               tmp_state="$(mktemp -d)"
-              if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp_state" >/dev/null 2>&1; then
-                record_discard "$run_id" "$stage" "no se pudo recuperar el checkpoint"
+              trc=0
+              traer "$run_id" "$artifact_name" "$tmp_state" || trc=$?
+              if [[ "$trc" != 0 ]]; then
+                [[ "$trc" == 44 ]] || record_discard "$run_id" "$stage" "no se pudo recuperar el checkpoint"
                 rm -rf "$tmp_state"; continue
               fi
               source_dir="$(find "$tmp_state" -type f -path '*/sources/manifest.json' -printf '%h\n' | sort | head -1)"
@@ -465,22 +554,32 @@ jobs:
             echo "from_stage=$from_stage"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Publicar checkpoint M04 derivado
-        if: ${{ steps.checkpoint.outputs.derived_checkpoint == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-state-${{ github.run_id }}-M04${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
-          path: .ddd-derived-checkpoint
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Publicar checkpoint M04 derivado"
+        if: "${{ steps.checkpoint.outputs.derived_checkpoint == 'true' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ github.run_id }}-M04${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-derived-checkpoint"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
-      - name: Recuperar evidencia pre-M04 explícita
-        if: ${{ inputs.generation_preflight_artifact_name != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ inputs.generation_preflight_artifact_name }}
-          path: .ddd-generation-preflight
+      - name: "Recuperar evidencia pre-M04 explícita"
+        if: "${{ inputs.generation_preflight_artifact_name != '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "${{ inputs.generation_preflight_artifact_name }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-generation-preflight"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
 
       - name: Validar puerta efectiva antes de Formación inicial
         if: ${{ inputs.require_generation_gate }}
@@ -559,6 +658,13 @@ jobs:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
                   evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+              # T-686: sin artefacto explícito la fuente es la del catálogo; se compara con el paquete del run, no consigo misma.
+              from herramientas.puerta_paquete_p20 import motivo_paquete
+              motivo = motivo_paquete(preparation_evidence, run_id=env.get("SOURCE_PACKAGE_RUN_ID", ""),
+                                      artifact_name=env.get("SOURCE_PACKAGE_ARTIFACT_NAME", ""),
+                                      artifact_sha256=env.get("SOURCE_PACKAGE_ARTIFACT_SHA256", ""))
+              if motivo:
+                  raise SystemExit("GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE: " + motivo)
           contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,
@@ -585,6 +691,11 @@ jobs:
         name: Resolver paquete territorial preparado
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           GH_TOKEN: ${{ github.token }}
           TERRITORY_ID: ${{ steps.resolve.outputs.territory_id }}
           EDITION: ${{ needs.interfaz.outputs.data_edition }}
@@ -606,12 +717,13 @@ jobs:
             local run_id="$1" artifact_name="$2" expected="$3" emit="$4" tmp vrc=0 vout=''
             [[ -n "$run_id" && -n "$artifact_name" ]] || return 1
             tmp="$(mktemp -d)"
-            vout="$(python -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$run_id" \
-              --name "$artifact_name" --expected "$expected" --dir "$tmp")" || vrc=$?
+            # T-598b: R2 con la identidad del índice; un paquete anterior, de Actions con el digest de su ZIP.
+            vout="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run_id" --nombre "$artifact_name" \
+              --identidad "$expected" --destino "$tmp" --respaldo-actions)" || vrc=$?
             [[ -z "$vout" ]] || echo "$vout" >&2
             if [[ "$vrc" != 0 ]]; then
               rm -rf "$tmp"
-              [[ "$vrc" == 52 ]] && return 52
+              [[ "$vrc" == 45 ]] && return 52
               return 1
             fi
             read -r source_edition population_year section_year < <(python - "$SOURCE_DECLARATION" <<'PY'
@@ -634,7 +746,7 @@ jobs:
               if [[ "$emit" == 1 ]]; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
-                echo "artifact_sha256=sha256:${vout##*sha256:}" >> "$GITHUB_OUTPUT"
+                echo "artifact_sha256=sha256:${vout##*identidad=}" >> "$GITHUB_OUTPUT"  # T-598b: la identidad de PRODUCTO_R2_RECIBIDO
               fi
               rm -rf "$tmp"
               return 0
@@ -699,15 +811,18 @@ jobs:
           echo "::error::La generación requiere datos territoriales preparados, íntegros y de la misma edición."
           exit 46
 
-      - name: Publicar decisión de reanudación
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-checkpoint-selection-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
-          path: .ddd-checkpoint-selection
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Publicar decisión de reanudación"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-checkpoint-selection-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-checkpoint-selection"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   entrada:
     name: P20 Entrada del motor
@@ -931,13 +1046,20 @@ jobs:
             echo "from_num=$from_num"
             echo "to_num=$to_num"
           } >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: ddd-decision-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: decision.json
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Guardar ddd-decision en R2 (T-598b)"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-decision-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: "decision.json"
+          TERRITORIO_DECISION: ${{ steps.resolve.outputs.territory_id }}
+        # El territorio va como metadato: la búsqueda de checkpoints descarta decisiones ajenas sin bajarlas (revisión de #1205).
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error --meta "territorio=$TERRITORIO_DECISION"
 
   official_sources:
     name: P21 Verificar datos territoriales preparados
@@ -1010,6 +1132,11 @@ jobs:
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
           SOURCE_PACKAGE_ARTIFACT_SHA256: ${{ needs.entrada.outputs.source_package_artifact_sha256 }}
         run: |
           set -euo pipefail
@@ -1017,9 +1144,13 @@ jobs:
           mkdir -p .ddd-prepared-source-package .ddd-state/in/sources
           # T-625: el motor usa exactamente los bytes verificados: el ZIP se compara con el digest que verificó `resolver_interfaz`
           # (o el que declara quien llama); sin ninguno, con el que registró GitHub. Si no casan, sale con 52 antes de extraerlo.
-          [[ -n "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" ]] || echo "::warning::SOURCE_PACKAGE_DIGEST_NOT_DECLARED: sin digest declarado para $SOURCE_PACKAGE_ARTIFACT_NAME; se verifica contra el registrado por GitHub."
-          python3 -m herramientas.verificar_bytes_paquete --repo "$GITHUB_REPOSITORY" --run-id "$SOURCE_PACKAGE_RUN_ID" \
-            --name "$SOURCE_PACKAGE_ARTIFACT_NAME" --expected "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" --dir .ddd-prepared-source-package
+          # T-598b: de R2 con la identidad del índice canónico; un paquete anterior, de Actions con el digest de su ZIP.
+          [[ -n "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" ]] || echo "::warning::SOURCE_PACKAGE_DIGEST_NOT_DECLARED: sin identidad declarada para $SOURCE_PACKAGE_ARTIFACT_NAME; se verifica contra la que registró R2 (o GitHub)."
+          brc=0
+          python3 herramientas/producto_r2.py bajar --run "$SOURCE_PACKAGE_RUN_ID" --nombre "$SOURCE_PACKAGE_ARTIFACT_NAME" \
+            --identidad "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" --destino .ddd-prepared-source-package --respaldo-actions || brc=$?
+          [[ "$brc" != 45 ]] || exit 52
+          [[ "$brc" == 0 ]] || exit "$brc"
           read -r source_edition population_year section_year < <(docker run --rm -i -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} - "$SOURCE_DECLARATION" <<'PY'
           import sys,yaml
           from pathlib import Path
@@ -1045,11 +1176,21 @@ jobs:
       - name: Recuperar paquete de fuentes de checkpoint solicitado
         if: ${{ needs.entrada.outputs.checkpoint_run_id != '' }}
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           rm -rf .ddd-source-resume .ddd-state/in
           mkdir -p .ddd-source-resume .ddd-state/in/sources
-          gh run download "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume
+          # T-598b: de R2; un checkpoint anterior a T-598b, de Actions.
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --run "$CHECKPOINT_RUN_ID" --prefijo "ddd-state-$CHECKPOINT_RUN_ID-" --destino .ddd-source-resume || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || exit "$rrc"
+          [[ "$rrc" == 0 ]] || python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume  # T-721
           source_dir="$(find .ddd-source-resume -type f -path '*/sources/manifest.json' -printf '%h\n' | sort | head -1)"
           if [[ -n "$source_dir" ]]; then
             cp -a "$source_dir/." .ddd-state/in/sources/
@@ -1089,39 +1230,41 @@ jobs:
             --evidence-dir "/app/$EVIDENCE_DIR" \
             --environment production \
             --root-dir /app
-      - name: Publicar evidencia de preparación
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-fuentes-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: |
-            .ddd-sources/inventario_fuentes.json
-            .ddd-sources/manifiesto_procedencia.json
-            .ddd-sources/decision_preparacion.json
-            .ddd-sources/informe_preparacion.md
-            .ddd-sources/declaracion_materializacion.json
-            .ddd-sources/decision_adquisicion.json
-            .ddd-sources/source_execution.json
-          if-no-files-found: error
-          retention-days: 14
-      - name: Publicar entradas consumibles
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-sources/materialized
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 14
-      - name: Publicar paquete durable de fuentes
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-source-package
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Publicar evidencia de preparación"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-fuentes-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-sources inventario_fuentes.json manifiesto_procedencia.json decision_preparacion.json informe_preparacion.md declaracion_materializacion.json decision_adquisicion.json source_execution.json --si-vacio error
+      - name: "Publicar entradas consumibles"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-sources/materialized"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+      - name: "Publicar paquete durable de fuentes"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Aplicar puerta de preparación
         if: always()
         shell: bash
@@ -1204,15 +1347,20 @@ jobs:
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
           } >> "$GITHUB_OUTPUT"
-      - name: Recuperar estado acumulado anterior
-        if: ${{ env.PREVIOUS_STAGE != '' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-${{ env.PREVIOUS_STAGE }}${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+      - name: "Recuperar estado acumulado anterior"
+        if: "${{ env.PREVIOUS_STAGE != '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ steps.state.outputs.run_id }}-${{ env.PREVIOUS_STAGE }}${{ steps.state.outputs.artifact_suffix }}"
+          RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-state/in"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar estado contractual
         if: ${{ env.PREVIOUS_STAGE != '' }}
         shell: bash
@@ -1228,18 +1376,32 @@ jobs:
             cp -a .ddd-state/in/sources/. .ddd-source-package/
           fi
           test -f "$RUNS_DIR/CHAIN_STATE.json"
-      - name: Recuperar fuentes aprobadas para M01
-        if: ${{ env.STAGE == 'M01' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-sources/materialized
-      - name: Recuperar paquete durable para M01
-        if: ${{ env.STAGE == 'M01' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-source-package
+      - name: "Recuperar fuentes aprobadas para M01"
+        if: "${{ env.STAGE == 'M01' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-sources/materialized"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
+      - name: "Recuperar paquete durable para M01"
+        if: "${{ env.STAGE == 'M01' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - name: Instalar fuentes en sus rutas contractuales
         shell: bash
         run: |
@@ -1351,28 +1513,34 @@ jobs:
           -m herramientas.diagnosticar_poblacion_m05
           --params "/app/$PARAMS" --output /app/.ddd-diag-poblacion/diagnostico.json
           || true
-      - name: Publicar diagnóstico de población
-        if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-diag-poblacion-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-diag-poblacion
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 30
+      - name: "Publicar diagnóstico de población"
+        if: "${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-diag-poblacion-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-diag-poblacion"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: Publicar diagnóstico automático (M01, grafo M03 e informe M05)
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         shell: bash
         run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
-      - name: Subir diagnóstico automático (M04/M05)
-        if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-diagnostico-auto
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 30
+      - name: "Subir diagnóstico automático (M04/M05)"
+        if: "${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-diagnostico-auto"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: Conservar fallo explícito de GerryChain 50
         if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
         shell: bash
@@ -1406,15 +1574,18 @@ jobs:
                   report['diagnostic_files'][path.name]=hashlib.sha256(target.read_bytes()).hexdigest()
           output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           PY
-      - name: Publicar diagnóstico GerryChain 50 fallido
-        if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-gerrychain50-diagnostic-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-gerrychain50-diagnostic
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Publicar diagnóstico GerryChain 50 fallido"
+        if: "${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-gerrychain50-diagnostic-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-gerrychain50-diagnostic"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Conservar diagnóstico estructurado de bloqueo M03
         if: ${{ failure() && env.STAGE == 'M03' }}
         shell: bash
@@ -1465,14 +1636,18 @@ jobs:
               encoding="utf-8",
           )
           PY
-      - name: Publicar diagnóstico M03 bloqueado
-        if: ${{ failure() && env.STAGE == 'M03' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-generation-diagnostic-${{ github.run_id }}-M03${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-generation-diagnostic/classification.json
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Publicar diagnóstico M03 bloqueado"
+        if: "${{ failure() && env.STAGE == 'M03' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-generation-diagnostic-${{ github.run_id }}-M03${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-generation-diagnostic/classification.json"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Empaquetar checkpoint acumulado del módulo
         shell: bash
         run: |
@@ -1493,13 +1668,17 @@ jobs:
               --motor "${{ (env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2') && 'motor2' || 'm05' }}" \
               --output .ddd-state/out/compatibility/motor.json
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-state-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-state/out
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Guardar ddd-state en R2 (T-598b)"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-state/out"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   m02:
     name: P22 Adyacencias territoriales
@@ -1576,14 +1755,19 @@ jobs:
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
           } >> "$GITHUB_OUTPUT"
-      - name: Recuperar entrada M03
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-M03${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+      - name: "Recuperar entrada M03"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ steps.state.outputs.run_id }}-M03${{ steps.state.outputs.artifact_suffix }}"
+          RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-state/in"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar entrada contractual
         shell: bash
         run: |
@@ -1642,22 +1826,29 @@ jobs:
           cp -a "$CACHE_DIR/." .ddd-state/out/cache/
           cp -a "$RUNS_DIR/." .ddd-state/out/run/
           cp -a .ddd-source-package/. .ddd-state/out/sources/
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-state-${{ github.run_id }}-M03U${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-state/out
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
-      - name: Publicar preparación de unidades internas
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-internal-units-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-internal-units
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Guardar ddd-state en R2 (T-598b)"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ github.run_id }}-M03U${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-state/out"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+      - name: "Publicar preparación de unidades internas"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-internal-units-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-internal-units"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   pre_m04_evidence:
     name: P24 Acreditar evidencia durable previa a Formación inicial
@@ -1665,6 +1856,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.internal_units.result == 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       enabled_source_ref: ${{ steps.persist.outputs.enabled_source_ref }}
     env:
@@ -1724,22 +1916,34 @@ jobs:
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Recuperar artefactos reales pre-M04
         shell: bash
+        env:  # T-598b: de R2, con su identidad verificada
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
           rm -rf .ddd-pre-m04-m03 .ddd-pre-m04-partition
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-state-$GITHUB_RUN_ID-M03$suffix" --dir .ddd-pre-m04-m03
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "ddd-internal-units-$GITHUB_RUN_ID$suffix" --dir .ddd-pre-m04-partition
+          python3 herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M03$suffix" --destino .ddd-pre-m04-m03
+          python3 herramientas/producto_r2.py bajar --nombre "ddd-internal-units-$GITHUB_RUN_ID$suffix" --destino .ddd-pre-m04-partition
       - id: persist
         name: Vincular fuente, contrato, implementación, grafo y particionado
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
-          # T-694: un artefacto por nombre (`?name=`): con una matriz el run pasa de 100 artefactos y el listado se corta.
-          digest(){
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$1&per_page=100" |
-              jq -r --arg n "$1" '[.artifacts[]|select(.name==$n and (.expired|not))] | if length==1 then .[0].digest else empty end'
+          digest(){  # T-598b: identidad del índice canónico en R2 (vacía si no está)
+            local i=""
+            i="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --nombre "$1")" || return 0
+            echo "sha256:$i"
           }
           m03_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03$suffix")"
           m03u_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03U$suffix")"
@@ -1797,21 +2001,29 @@ jobs:
             --handoff "$handoff" --handoff-metadata "$handoff_meta")"
           [[ "$enabled_source_ref" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Commit habilitado inválido."; exit 58; }
           echo "enabled_source_ref=$enabled_source_ref" >> "$GITHUB_OUTPUT"
-      - name: Publicar diagnóstico de persistencia pre-M04
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-pre-m04-persistence-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/ddd-pre-m04-persistence-${{ github.run_id }}.json
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Publicar evidencia pre-M04 inmutable
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/ddd-pre-m04-evidence-${{ github.run_id }}.json
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Publicar diagnóstico de persistencia pre-M04"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-pre-m04-persistence-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/ddd-pre-m04-persistence-${{ github.run_id }}.json"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+      - name: "Publicar evidencia pre-M04 inmutable"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/ddd-pre-m04-evidence-${{ github.run_id }}.json"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Capturar el registro (campaña)
         if: ${{ success() && inputs.campana }}
         shell: bash
@@ -1835,6 +2047,7 @@ jobs:
     if: ${{ always() && (needs.entrada.outputs.preflight_only == 'true') && (needs.entrada.outputs.persist_state == 'true') && needs.resolve.result == 'success' && needs.pre_m04_evidence.result != 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     outputs:
       evaluation_status: ${{ steps.classify.outputs.evaluation_status }}
       evaluation_source_ref: ${{ steps.persist.outputs.evaluation_source_ref }}
@@ -1898,6 +2111,12 @@ jobs:
       - id: classify
         name: Clasificar bloqueo o error técnico
         shell: bash
+        env:  # T-598b: diagnósticos de R2
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           rm -rf .ddd-generation-diagnostic-download
@@ -1914,7 +2133,7 @@ jobs:
 
           if [[ "$M03_RESULT" == failure ]]; then
             name="ddd-generation-diagnostic-$GITHUB_RUN_ID-M03${suffix}"
-            if gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
+            if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
               status="$(jq -r '.status' .ddd-generation-diagnostic-download/classification.json)"
               stage="$(jq -r '.stage' .ddd-generation-diagnostic-download/classification.json)"
               capability="$(jq -r '.capability' .ddd-generation-diagnostic-download/classification.json)"
@@ -1925,7 +2144,7 @@ jobs:
             fi
           elif [[ "$INTERNAL_RESULT" == failure ]]; then
             name="ddd-internal-units-$GITHUB_RUN_ID${suffix}"
-            if gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$name" --dir .ddd-generation-diagnostic-download >/dev/null 2>&1; then
+            if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1; then
               job="$(find .ddd-generation-diagnostic-download -name job.json -type f | head -1 || true)"
             else
               job=''
@@ -2011,16 +2230,17 @@ jobs:
           }
           echo "evaluation_source_ref=$evaluation_ref" >> "$GITHUB_OUTPUT"
 
-      - name: Publicar diagnóstico de evaluación
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-generation-evaluation-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}
-          path: |
-            .ddd-generation-evaluation.json
-            .ddd-generation-evaluation-persistence.json
-          if-no-files-found: warn
-          retention-days: 30
+      - name: "Publicar diagnóstico de evaluación"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-generation-evaluation-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base . .ddd-generation-evaluation.json .ddd-generation-evaluation-persistence.json --si-vacio aviso
       - name: Capturar el registro (campaña)
         if: ${{ success() && inputs.campana }}
         shell: bash
@@ -2123,14 +2343,19 @@ jobs:
             echo "run_id=$state_run_id"
             echo "artifact_suffix=$artifact_suffix"
           } >> "$GITHUB_OUTPUT"
-      - name: Recuperar estado M06
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-state-${{ steps.state.outputs.run_id }}-M06${{ steps.state.outputs.artifact_suffix }}
-          path: .ddd-state/in
-          github-token: ${{ github.token }}
-          repository: ${{ github.repository }}
-          run-id: ${{ steps.state.outputs.run_id }}
+      - name: "Recuperar estado M06"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-state-${{ steps.state.outputs.run_id }}-M06${{ steps.state.outputs.artifact_suffix }}"
+          RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
+          GH_TOKEN: ${{ github.token }}
+          PRODUCTO_DESTINO: ".ddd-state/in"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar estado M06
         shell: bash
         run: |
@@ -2264,14 +2489,18 @@ jobs:
           Path(output).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           PY
           [[ "$audit_missing" == false ]] || exit 33
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: ddd-audit-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-audit
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+      - name: "Guardar ddd-audit en R2 (T-598b)"
+        if: "always()"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-audit-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-audit"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Aplicar puerta de certificación territorial
         if: always()
         shell: bash
@@ -2287,15 +2516,18 @@ jobs:
         if: ${{ failure() }}
         shell: bash
         run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
-      - name: Subir diagnóstico automático (certificación)
-        if: ${{ failure() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}
-          path: .ddd-diagnostico-auto
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 30
+      - name: "Subir diagnóstico automático (certificación)"
+        if: "${{ failure() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
+          PRODUCTO_RUTA: ".ddd-diagnostico-auto"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   registrar:
     name: P26 Registrar producto territorial
@@ -2303,6 +2535,7 @@ jobs:
     if: ${{ always() && needs.resolve.result == 'success' && needs.auditoria.result == 'success' && (needs.entrada.outputs.persist_state == 'true') }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     env:
       PARAMS: ${{ needs.resolve.outputs.params }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
@@ -2373,8 +2606,8 @@ jobs:
           set -euo pipefail
           suffix=''
           [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
-          gh run download "$GITHUB_RUN_ID" --repo "$GH_REPO" --name "ddd-state-$GITHUB_RUN_ID-M06$suffix" --dir .ddd-m06-state
-          gh run download "$GITHUB_RUN_ID" --repo "$GH_REPO" --name "ddd-audit-$GITHUB_RUN_ID$suffix" --dir .ddd-m06-audit
+          python3 herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M06$suffix" --destino .ddd-m06-state
+          python3 herramientas/producto_r2.py bajar --nombre "ddd-audit-$GITHUB_RUN_ID$suffix" --destino .ddd-m06-audit
       - name: Resolver referencias de artefactos inmutables
         shell: bash
         env:
@@ -2389,7 +2622,11 @@ jobs:
           from herramientas.manifest_generacion_territorial import resolve_checkpoint_source_package
           from urllib.parse import quote
           def artifacts(run_id, name):
-              # T-694: por nombre (`?name=`): con una matriz de territorios el run pasa de 100 artefactos y el listado se corta.
+              # T-598b: el producto de R2 como artefacto (ficha: id e identidad); un run anterior, de la API de Actions.
+              r=subprocess.run(["python3","herramientas/producto_r2.py","existe","--ficha","--run",str(run_id),"--nombre",name],
+                               text=True,capture_output=True,env={**os.environ,"GITHUB_OUTPUT":"/dev/null"})
+              if r.returncode==0: return [json.loads(r.stdout)]
+              if r.returncode!=44: raise SystemExit(f"R2 no responde para {name} (rc {r.returncode}): {r.stderr.strip()[:300]}")
               raw=subprocess.check_output(["gh","api",f"repos/{os.environ['GH_REPO']}/actions/runs/{run_id}/artifacts?name={quote(name)}&per_page=100"],text=True)
               return json.loads(raw)["artifacts"]
           current=int(os.environ["GITHUB_RUN_ID"]); checkpoint=int(os.environ.get("CHECKPOINT_RUN_ID") or 0)
@@ -2526,7 +2763,7 @@ jobs:
           [[ -n "$status" ]] || { echo '::error::Falta production_status.json.'; exit 48; }
           decision="$(jq -r '.decision // empty' "$status")"
           case "$decision" in PASS|PASS_WITH_EXCEPTIONS) ;; *) echo "::error::M06 no certificable: $decision"; exit 48;; esac
-          artifact="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/artifacts?name=$artifact_name&per_page=100" --jq "[.artifacts[] | select(.name==\"$artifact_name\" and (.expired|not))] | if length==1 then .[0] else empty end")"  # T-694: por nombre y único
+          artifact="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --nombre "$artifact_name")"  # T-598b
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           [[ -n "$digest" ]] || { echo "::error::Artefacto M06 sin digest: $artifact_name"; exit 48; }
           manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
@@ -2557,7 +2794,7 @@ jobs:
           suffix=''; [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
           artifact_name="ddd-state-$GITHUB_RUN_ID-M06$suffix"
           python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
-            --extra .ddd-m06-audit --extra "territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
+            --estado-dir .ddd-m06-state --extra .ddd-m06-audit --extra "territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           t1=$(date +%s)
           python herramientas/archivo_origen.py composicion --estado .ddd-m06-state --territorio "$TERRITORY_ID" --run-id "$GITHUB_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s composicion=$(( $(date +%s)-t1 ))s"

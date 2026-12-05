@@ -55,7 +55,8 @@ class FuenteCaducadaTests(unittest.TestCase):
                        REGISTERED_ARTIFACT_NAME=NAME, REGISTERED_ARTIFACT_SHA256=DIGEST,
                        TERRITORY_ID="aut01", EDITION="2025", POPULATION_YEAR="2025", SECTION_YEAR="2025",
                        EXPLICIT_RECOVERY=str(explicit_recovery).lower())
-            result = subprocess.run(["bash", "-c", _step("territoriales", step_id="previous")["run"]],
+            from tests import _t598b  # T-598b: sin R2 configurado, el respaldo de Actions de los registros anteriores
+            result = subprocess.run(["bash", "-c", _t598b.con_ruta_absoluta(_step("territoriales", step_id="previous")["run"])],
                                     cwd=tmp, env=env, capture_output=True, text=True)
             return result, output.read_text(encoding="utf-8")
 
@@ -85,7 +86,7 @@ class FuenteCaducadaTests(unittest.TestCase):
     def test_nombre_ambiguo_sigue_bloqueando(self):
         twin = {"name": NAME, "expired": False, "digest": f"sha256:{DIGEST}"}
         result, output = self._run_previous([twin, dict(twin)])
-        self.assertEqual(result.returncode, 44)
+        self.assertNotEqual(result.returncode, 0)  # T-598b: bloquea (verificar_bytes_paquete exige uno solo), con otro código
         self.assertNotIn("reused_candidate", output)
 
     def test_la_adquisicion_depende_de_reused_candidate(self):

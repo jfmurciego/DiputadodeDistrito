@@ -228,7 +228,7 @@ class FlujoFallaCerrado(unittest.TestCase):
         # empaquetar y subir corren solo si todo lo anterior acabó bien (sin always()/failure())
         self.assertNotIn("if", pasos[i_emp])
         subir = pasos[i_emp + 1]
-        self.assertTrue(str(subir.get("uses", "")).startswith("actions/upload-artifact"))
+        self.assertIn("producto_r2.py subir", str(subir.get("run", "")))  # T-598b: a R2
         self.assertNotIn("if", subir)
         rehacer = next(s for s in pasos if nombres[pasos.index(s)] == "P26 rehacer M06 con el plan ganador")
         self.assertIn("set -o pipefail", rehacer["run"])

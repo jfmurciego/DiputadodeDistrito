@@ -165,6 +165,8 @@ def deshacer_job(nombre, job_nombre, job):
 
 def deshacer(nombre, doc):
     """`doc` = el YAML cargado del workflow `nombre` (sin .yml); devuelve el de antes de T-598a."""
+    from tests import _t598b  # T-598b (P40 1.12.0), posterior: se deshace antes
+    doc = _t598b.deshacer(nombre, doc)
     if not any(k[0] == nombre for k in ANTES):
         return doc
     d = copy.deepcopy(doc)
@@ -190,4 +192,15 @@ def deshacer_auto(doc):
             from tests import _t695
             doc = _t695.deshacer(doc)
         return deshacer(NOMBRES[doc["name"]], doc)
+    from tests import _t598b  # T-598b: P10, P20, P30, cadena de P00 y puerta, reconocidos por su `name:`
+    if isinstance(doc, dict) and doc.get("name") == "P20 Distritos":  # T-704B (P20 1.1.1), posterior: P26 vuelve al runner antes de deshacer T-598b
+        from tests import _t704b
+        doc = _t704b.deshacer("p20-distritos", doc)
+    if isinstance(doc, dict) and doc.get("name") in _NOMBRES_598B:
+        return _t598b.deshacer(_NOMBRES_598B[doc["name"]], doc)
     return doc
+
+
+_NOMBRES_598B = {"P00 Campaña · paso interno (no se lanza)": "p00-cadena", "P10 Fuentes": "p10-fuentes", "P20 Distritos": "p20-distritos",
+                 "P30 Resultados electorales": "p30-resultados-electorales",
+                 "Interno · P40 Puerta de validación": "_reutilizable-puerta-validacion"}

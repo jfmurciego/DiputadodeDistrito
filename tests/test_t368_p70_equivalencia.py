@@ -2,7 +2,8 @@
 """T-368 (D-131/D-132): P70 Archivo sustituye a `podar-r2.yml`, `recuperar-producto-electoral-durable.yml` y `mantenimiento-programado.yml`
 sin cambiar comandos, permisos, entornos ni concurrencia.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t368_p70_equivalencia_v1.0.0_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t368_p70_equivalencia_v1.0.1_20261204.py
+CAMBIOS 1.0.2: T-598b (P70 1.4.0): se deshacen los pasos que leen de R2 y el `secrets: inherit` de `validar_m08` (tests/_t598b.py).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t368_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una copia
 o cambia su huella el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso o un entorno
@@ -96,7 +97,8 @@ class Congelado(unittest.TestCase):
             datos = ruta.read_bytes()
             assert hashlib.sha256(datos).hexdigest() == sha, f"{nombre}: la copia congelada cambió"
             cls.v[k] = cargar_sin_version(datos.decode("utf-8"))
-        cls.p = sin_2a("p70-archivo", cargar_sin_version((WF / "p70-archivo.yml").read_text(encoding="utf-8")))  # sin la 2a (T-379): tests/test_t379_2a_entorno_registro.py
+        from tests import _t598b  # T-598b (P70 1.4.0): sin las lecturas de R2 ni el `secrets: inherit` de validar_m08
+        cls.p = _t598b.deshacer("p70-archivo", sin_2a("p70-archivo", cargar_sin_version((WF / "p70-archivo.yml").read_text(encoding="utf-8"))))  # sin la 2a (T-379): tests/test_t379_2a_entorno_registro.py
 
 
 class Disparadores(Congelado):

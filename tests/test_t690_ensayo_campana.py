@@ -1,8 +1,16 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
-VERSIÓN: 1.1.0
-FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
+VERSIÓN: 1.2.0
+FECHA: 2026-12-04
+ANTERIOR (1.1.1): legacy/tests/test_t690_ensayo_campana_v1.1.1_20261204.py
+CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`herramientas/producto_r2.py`), no a Actions. El escenario trae una
+  `aws` de prueba sobre una carpeta (bucket); cada artefacto simulado se sube también a R2 (el primero de cada nombre, como el
+  `gh` de prueba entrega el primero), los nombres se leen también de los pasos `producto_r2.py subir|bajar --nombre "$PRODUCTO"`
+  y el manifiesto M06 lleva la identidad de R2; la auditoría de nombres con run_id mira también esos pasos (sin ellos era
+  vacua). Los pasos `run:` siguen siendo los reales.
+ANTERIOR (1.1.0): legacy/tests/test_t690_ensayo_campana_v1.1.0_20261204.py
+CAMBIOS 1.1.1: T-721: `_artefactos_de(..., "download")` reconoce también el paso que baja por `herramientas.descargar_artefacto` (nombre en `env.ART_NAME`). Nada más cambia.
+ANTERIOR de la 1.1.0: legacy/tests/test_t690_ensayo_campana_v1.0.0_20261202.py
 CAMBIOS 1.1.0: T-694: ensayo con DOS territorios en la misma P00 (`DosTerritoriosEnLaMismaP00`): los nombres de artefacto
   se calculan con las expresiones REALES de los YAML (P00 cadena → P20 «acreditar» → P21-P24, y la ruta «generar»), y los
   pasos `run:` reales (`entrada`, «Resolver estado anterior», P24) corren con `bash -eo pipefail`. El `gh` de prueba admite,
@@ -51,6 +59,7 @@ from pathlib import Path
 
 import yaml
 
+from tests import _t598b  # T-598b: R2 simulado
 from tests.test_pre_m04_evidence_pipeline import SHA_A, SHA_C, SHA_D, write_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,6 +156,9 @@ class Escenario:
         gh = self.bin / "gh"
         gh.write_text(GH_FALSO.format(python=sys.executable), encoding="utf-8")
         gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
+        # T-598b: los productos van a R2 (`herramientas/producto_r2.py`): `aws` de prueba sobre una carpeta que hace de bucket.
+        self.r2, self.identidades = _t598b.r2_simulado(base), {}
+        os.symlink(Path(self.r2["PATH_R2"]) / "aws", self.bin / "aws")
         self._semilla()
 
     def _semilla(self) -> None:
@@ -210,7 +222,8 @@ class Escenario:
                        PYTHONPATH=str(ROOT), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
                        GITHUB_REF_NAME="main", GITHUB_REPOSITORY="propietario/ddd", GITHUB_RUN_ATTEMPT="1",
                        GITHUB_SHA=self.source_ref, GH_FALSO_DIR=str(self.artefactos), GH_TOKEN="x",
-                       ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID)
+                       ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID,
+                       **{k: v for k, v in self.r2.items() if k != "PATH_R2"})
         entorno.update(env)
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso(workflow, job, nombre, expresiones)], cwd=co,
                            capture_output=True, text=True, env=entorno)
@@ -232,6 +245,10 @@ class Escenario:
                             f"ddd-internal-units-{RUN_P20}": SHA_A}.get(nombre, "0" * 64)
         lista["artifacts"].append({"name": nombre, "expired": False, "digest": f"sha256:{digest}", "dir": carpeta})
         (self.artefactos / "artifacts.json").write_text(json.dumps(lista), encoding="utf-8")
+        if not repes:  # T-598b: también a R2 (el primero, como el `gh` de prueba entrega el primero)
+            if not any(d.iterdir()):  # R2 no guarda un producto vacío: el mínimo del ensayo lleva una marca
+                (d / "vacio.txt").write_text(nombre, encoding="utf-8")
+            self.identidades[nombre] = _t598b.subir_producto(self.r2, RUN, nombre, d)
 
     def existe_en_github(self, sha: str) -> bool:
         return subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=self.github,
@@ -417,8 +434,8 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
         from herramientas.checkout_inmovil import commit_de_codigo
         from herramientas.manifest_generacion_territorial import manifest_sha256
 
-        lista = json.loads((e.artefactos / "artifacts.json").read_text(encoding="utf-8"))["artifacts"]
-        digest = next(a["digest"] for a in lista if a["name"] == f"ddd-state-{RUN}-M06")
+        # T-598b: el digest del M06 es la identidad de su índice canónico en R2 (la salida `identidad` de la subida).
+        digest = f"sha256:{e.identidades[f'ddd-state-{RUN}-M06']}"
         manifiesto = {
             "schema": "ddd.territorial-generation-manifest/1.0",
             "identity": {"territory_id": TID, "edition": EDICION, "workflow_run_id": int(RUN),
@@ -472,9 +489,19 @@ def _wf(nombre: str) -> dict:
 
 
 def _artefactos_de(doc: dict, job: str, accion: str) -> list[tuple[str, str]]:
-    """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job."""
-    return [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in doc["jobs"][job]["steps"]
-            if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+    """(nombre del paso, plantilla de `with.name`) de cada upload/download-artifact del job; T-721: (paso, `env.ART_NAME`) de cada
+    bajada por `herramientas.descargar_artefacto`; T-598b: (paso, `env.PRODUCTO`) de cada `producto_r2.py subir|bajar --nombre
+    "$PRODUCTO"` (el mismo nombre, ahora en R2)."""
+    pasos = doc["jobs"][job]["steps"]
+    orden = {"upload": "subir", "download": "bajar"}[accion]
+    res = [(s.get("name") or s.get("id") or "", s["with"]["name"]) for s in pasos
+           if f"{accion}-artifact" in s.get("uses", "") and "name" in (s.get("with") or {})]
+    if accion == "download":  # T-721: el envoltorio único sustituye a `actions/download-artifact`
+        res += [(s.get("name") or s.get("id") or "", s["env"]["ART_NAME"]) for s in pasos
+                if "herramientas.descargar_artefacto" in str(s.get("run", "")) and "ART_NAME" in (s.get("env") or {})]
+    res += [(s.get("name") or s.get("id") or "", s["env"]["PRODUCTO"]) for s in pasos  # T-598b
+            if f'producto_r2.py {orden} --nombre "$PRODUCTO"' in str(s.get("run", "")) and "PRODUCTO" in (s.get("env") or {})]
+    return res
 
 
 class DosTerritoriosEnLaMismaP00(unittest.TestCase):
@@ -679,15 +706,19 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
                                     r"generation_preflight_artifact_name|steps\.state\.outputs\.artifact_suffix|"
                                     r"product_artifact_name|audit_artifact_name|steps\.electoral\.outputs\.artifact_name|"
                                     r"needs\.puerta_0[1-4]\.outputs\.artifact_name")  # la puerta devuelve el nombre que recibió
-        sin_territorio = []
+        sin_territorio, vistos = [], 0
         for f in ("p00-cadena.yml", "p10-fuentes.yml", "p20-distritos.yml", "p30-resultados-electorales.yml"):
             doc = _wf(f)
             for jn, job in doc["jobs"].items():
                 for s in job.get("steps") or []:
                     nombre = (s.get("with") or {}).get("name") if "-artifact" in s.get("uses", "") else None
+                    if "producto_r2.py subir" in str(s.get("run", "")):  # T-598b: el mismo nombre, ahora en R2
+                        nombre = (s.get("env") or {}).get("PRODUCTO")
+                    vistos += bool(nombre)
                     if nombre and not por_territorio.search(nombre) and nombre not in legitimos:
                         sin_territorio.append(f"{f}/{jn}: {nombre}")
         self.assertEqual(sin_territorio, [])
+        self.assertGreater(vistos, 40)  # no vacuo: la cadena sube decenas de productos con nombre
         cadena = _wf("p00-cadena.yml")
         for jn, job in cadena["jobs"].items():  # cada llamada de la cadena a P20, P30 o una puerta lleva su espacio
             if any(x in job.get("uses", "") for x in ("p20-distritos", "p30-resultados", "puerta-validacion")):

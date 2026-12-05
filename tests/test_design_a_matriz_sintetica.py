@@ -62,7 +62,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertIn("reuse_enabled=true",text)
         self.assertIn("resolver_fuentes_territorio.py declaration",text)
         self.assertIn("Recuperar fuente territorial registrada",text)
-        self.assertIn("gh run download",text)
+        self.assertIn("producto_r2.py bajar",text)  # T-598b: de R2
         self.assertIn("REGISTERED_ARTIFACT_NAME",text)
         self.assertNotIn("Territorio pendiente de incorporación: falta declaración de fuentes territoriales.",text)
 

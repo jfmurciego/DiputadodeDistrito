@@ -1,7 +1,9 @@
-"""Versión 1.2.0; 2026-12-02; candidato. T-14/T-16: empaquetado y publicación del diagnóstico automático.
+"""Versión 1.3.0; 2026-12-04; candidato. T-14/T-16: empaquetado y publicación del diagnóstico automático.
+Cambios 1.3.0 (T-598b): la subida del paquete va a R2 con herramientas/producto_r2.py (no a Actions); caduca con la regla de
+14 días de ci-productos/territorial/ en vez de `retention-days`. El resto de la comprobación (dry-run, sin token, solo si falla) igual.
 Cambios 1.2.0 (T-653): el workflow no empuja a git con un token de solo lectura; el diagnóstico sale como artefacto del job.
 Cambios 1.1.0: linaje por rutas del contrato, PARTIAL, manifiesto con hashes, rebase y DIAG_PUBLISH_FAILED.
-Anterior: legacy/tests/test_publicar_diagnostico_auto_v1.1.0_20261102.py
+Anterior: legacy/tests/test_publicar_diagnostico_auto_v1.2.0_20261204.py
 """
 from __future__ import annotations
 
@@ -10,6 +12,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -205,10 +208,12 @@ class PublicarDiagnosticoAutoTests(unittest.TestCase):
             self.assertIn("--dry-run", step)
             self.assertIn("--stage-dir", step)
             self.assertNotIn("GH_TOKEN", step)
-            subir = block.split("\n      - name: Subir diagnóstico automático", 1)[1].split("\n      - name:")[0].split("\n\n")[0]
-            self.assertIn("actions/upload-artifact", subir)
-            self.assertIn("if: ${{ failure()", subir)
-            self.assertIn("retention-days:", subir)
+            subir = re.split(r'\n      - name: "?Subir diagnóstico automático', block, maxsplit=1)[1].split("\n      - name:")[0].split("\n\n")[0]
+            # T-598b: el paquete va a R2 (producto_r2.py), no a Actions; caduca con la regla de 14 días de ci-productos/territorial/.
+            self.assertIn("producto_r2.py subir", subir)
+            self.assertNotIn("actions/upload-artifact", subir)
+            self.assertRegex(subir, r'if: "?\$\{\{ failure\(\)')
+            self.assertNotIn("GH_TOKEN", subir)
             self.assertNotIn("continue-on-error", step + subir)
 
 

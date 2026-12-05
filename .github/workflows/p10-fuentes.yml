@@ -1,6 +1,26 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.0.13
+# VERSIÓN: 1.1.0
+# CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
+#   la identidad; la reutilización del paquete registrado lo baja de R2 con su identidad.
+#   Espejo (p13) e imágenes (p14) también a R2; el snapshot de EleccionesDB y las imágenes previas (reanudar) se leen de
+#   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
+#   baja de Actions se valida y se siembra en R2 (autosiembra).
+# ANTERIOR (1.0.14): legacy/workflows/p10-fuentes_v1.0.14_20261204.yml
+# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+#   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
+#   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
+#   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
+#   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
+# MOTIVO 1.0.14: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
+#   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
+# ANTERIOR (1.0.13): legacy/workflows/p10-fuentes_v1.0.13_20261204.yml
 # CAMBIOS 1.0.13: T-712: «Identificar adaptador de adquisición» (P12) ya no manda la salida de sus resolvers a /dev/null y,
 #   al salir un resolver con código distinto de 3, imprime su causa (y la deja en el resumen del job). La elección con
 #   `datos_oficiales: PENDIENTES` sale con ELECCION_SIN_DATOS_OFICIALES (territorio y election_id) y código 4: parada
@@ -58,14 +78,11 @@
 #   nunca sobrescribe). Sin registro en main y sin la app de registro (sin entorno). El log lleva `ESPEJO_MANIFIESTO` y el volcado CSV de cada hoja.
 #   Solo desde main; bajada y medida en un paso sin secretos, subida condicional (If-None-Match) en otro; grupo de concurrencia propio
 #   `ddd-espejo-fuente-<territorio>`. Los jobs p11_* y p12_*, idénticos a la 1.0.2.
-# ANTERIOR (1.0.2): legacy/workflows/p10-fuentes_v1.0.2_20261123.yml
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.1): legacy/workflows/p10-fuentes_v1.0.1_20261123.yml
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
 #   Con campaña, P10 fuerza `persist_state=false` (P11 y P12): sin registro, `p11_resultado`/`p12_resultado` terminan en verde (PERSISTENCE_NOT_REQUIRED).
-# ANTERIOR (1.0.0): legacy/workflows/p10-fuentes_v1.0.0_20261117b.yml
 # FECHA: 2026-11-26
 # ESTADO: candidato
 # CAMBIOS: T-375 (D-136 y D-151, migración paso 6): fichero nuevo; sustituye a preparacion-fuentes.yml 1.4.14 («P10 Fuentes — P11 Territoriales») y preparacion-resultados-electorales.yml 1.0.17 («P10 Fuentes — P12 Electorales»),
@@ -317,7 +334,7 @@ jobs:
     needs: p11_resolver
     runs-on: ubuntu-24.04
     outputs:
-      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+      artifact_digest: ${{ steps.upload.outputs.identidad }}
       artifact_name: ${{ steps.meta.outputs.artifact_name }}
     timeout-minutes: 120
     env:
@@ -362,13 +379,20 @@ jobs:
           REGISTERED_ARTIFACT_NAME: ${{ needs.p11_resolver.outputs.registered_artifact_name }}
           REGISTERED_ARTIFACT_SHA256: ${{ needs.p11_resolver.outputs.registered_artifact_sha256 }}
           EXPLICIT_RECOVERY: ${{ needs.p11_resolver.outputs.explicit_recovery }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?name=$REGISTERED_ARTIFACT_NAME&per_page=100")"  # T-694: por nombre
-          named="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '[.artifacts[]|select(.name==$n)]' <<<"$arts")"
-          [[ "$(jq 'length' <<<"$named")" -le 1 ]] || { echo "::error::Artefacto territorial registrado ambiguo: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit 44; }
-          match="$(jq -c '[.[]|select(.expired|not)] | if length==1 then .[0] else empty end' <<<"$named")"
-          if [[ -z "$match" ]]; then
+          # T-598b: el paquete registrado se baja de R2 con su identidad (o, si es anterior, de Actions con su digest).
+          rm -rf .ddd-source-package
+          bajada=0
+          python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" \
+            --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-source-package --respaldo-actions || bajada=$?
+          [[ "$bajada" == 0 || "$bajada" == 44 ]] || { echo "::error::Paquete territorial registrado no utilizable (rc $bajada): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID)"; exit "$bajada"; }
+          if [[ "$bajada" == 44 ]]; then
             # La recuperación exacta solo admite esos bytes. En la reutilización ordinaria,
             # caducado o eliminado no contradice la identidad registrada: se vuelve a adquirir
             # desde la fuente oficial y el registro apuntará al paquete nuevo.
@@ -377,10 +401,6 @@ jobs:
             echo "reused_candidate=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"
-          [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto territorial no coincide con el registro."; exit 45; }
-          rm -rf .ddd-source-package
-          gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-source-package
           rc=0
           python -m herramientas.seleccionar_paquete_fuentes --package .ddd-source-package --territory-id "$TERRITORY_ID" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" || rc=$?
           if [[ "$rc" == 3 ]]; then
@@ -462,26 +482,33 @@ jobs:
         if: ${{ steps.previous.outputs.reused_candidate != 'true' && steps.r2.outputs.desde_r2 != 'true' }}
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-source-preparation:${GITHUB_SHA}             -m herramientas.ejecutar_fuentes_workflow             --declaration "/app/$SOURCE_DECLARATION" --working /app/.ddd-source-package             --checkpoint-out /app/.ddd-source-checkpoint --acquisition-evidence "/app/$EVIDENCE_DIR"             --environment production --acquisition-mode '${{ steps.mode.outputs.mode }}' --root-dir /app
-      - name: Publicar diagnóstico de adquisición fallida
-        if: ${{ failure() && steps.acquire.outcome == 'failure' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-source-diagnostics-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}
-          path: ${{ env.EVIDENCE_DIR }}
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Publicar diagnóstico de adquisición fallida"
+        if: "${{ failure() && steps.acquire.outcome == 'failure' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-diagnostics-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ env.EVIDENCE_DIR }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - id: meta
         name: Identificar paquete territorial
         run: echo "artifact_name=ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-      - id: upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+      - name: "Guardar ddd-source-package en R2 (T-598b)"
+        id: upload
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   p11_registrar:
     name: Registrar fuentes territoriales preparadas
@@ -493,6 +520,7 @@ jobs:
     if: ${{ needs.p11_territoriales.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 60  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
     concurrency:
       group: ${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.p11_resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}
       cancel-in-progress: false
@@ -556,10 +584,18 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}
-          path: .ddd-source-package
+      - name: "Recuperar ddd-source-package de R2 (T-598b)"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}"
+          RUN_PRODUCTO: "${{ github.run_id }}"
+          PRODUCTO_DESTINO: ".ddd-source-package"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - id: register
         name: Registrar preparación territorial
         shell: bash
@@ -815,7 +851,8 @@ jobs:
     name: Preparar resultados electorales
     needs: p12_resolver
     runs-on: ubuntu-24.04
-    outputs: {artifact_digest: '${{ steps.upload.outputs.artifact-digest }}', artifact_name: '${{ steps.meta.outputs.artifact_name }}', adapter: '${{ steps.mode.outputs.adapter }}', source_status: '${{ steps.policy.outputs.source_status }}', production_eligible: '${{ steps.policy.outputs.production_eligible }}', electoral_outcome: '${{ steps.outcome.outputs.electoral_outcome }}', electoral_skip_reason: '${{ steps.outcome.outputs.electoral_skip_reason }}'}
+    timeout-minutes: 120  # T-721: explícito (presupuesto de cuota por job + respaldo de R2 < timeout)
+    outputs: {artifact_digest: '${{ steps.upload.outputs.identidad }}', artifact_name: '${{ steps.meta.outputs.artifact_name }}', adapter: '${{ steps.mode.outputs.adapter }}', source_status: '${{ steps.policy.outputs.source_status }}', production_eligible: '${{ steps.policy.outputs.production_eligible }}', electoral_outcome: '${{ steps.outcome.outputs.electoral_outcome }}', electoral_skip_reason: '${{ steps.outcome.outputs.electoral_skip_reason }}'}
     env: {GH_TOKEN: '${{ github.token }}', TERRITORY_ID: '${{ needs.p12_resolver.outputs.territory_id }}', EDITION: '${{ needs.p12_resolver.outputs.edition }}', PARAMS: '${{ needs.p12_resolver.outputs.contract_path }}', DECLARATION: '${{ needs.p12_resolver.outputs.electoral_declaration }}', ELECTION_ID: '${{ needs.p12_resolver.outputs.election_id }}', ELECTION_DATE: '${{ needs.p12_resolver.outputs.election_date }}', ENSAYO: '${{ needs.p12_resolver.outputs.ensayo }}'}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -824,14 +861,15 @@ jobs:
       - id: previous
         name: Recuperar paquete electoral registrado
         if: ${{ (inputs.reutilizar_si_ya_preparada || (inputs.territorio != '' && !inputs.regenerar)) && needs.p12_resolver.outputs.registered_run_id != '' }}
-        env: {REGISTERED_RUN_ID: '${{ needs.p12_resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.p12_resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.p12_resolver.outputs.registered_artifact_sha256 }}'}
+        env: {REGISTERED_RUN_ID: '${{ needs.p12_resolver.outputs.registered_run_id }}', REGISTERED_ARTIFACT_NAME: '${{ needs.p12_resolver.outputs.registered_artifact_name }}', REGISTERED_ARTIFACT_SHA256: '${{ needs.p12_resolver.outputs.registered_artifact_sha256 }}', AWS_ACCESS_KEY_ID: '${{ secrets.R2_ACCESS_KEY_ID }}', AWS_SECRET_ACCESS_KEY: '${{ secrets.R2_SECRET_ACCESS_KEY }}', AWS_DEFAULT_REGION: auto, R2_ACCOUNT_ID: '${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}', R2_BUCKET: '${{ vars.R2_BUCKET }}'}
         run: |
           set -euo pipefail
-          arts="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REGISTERED_RUN_ID/artifacts?name=$REGISTERED_ARTIFACT_NAME&per_page=100")"; match="$(jq -c --arg n "$REGISTERED_ARTIFACT_NAME" '.artifacts[]|select(.name==$n and (.expired|not))' <<<"$arts" | head -1)"
+          # T-598b: R2 con su identidad; un registro anterior, de Actions con su digest.
+          bajada=0; python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || bajada=$?
+          [[ "$bajada" == 0 || "$bajada" == 44 ]] || { echo "::error::Paquete electoral registrado no utilizable (rc $bajada)."; exit "$bajada"; }
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
-          [[ -n "$match" ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          actual_digest="$(jq -r '.digest // empty' <<<"$match" | sed 's/^sha256://')"; [[ "$actual_digest" == "$REGISTERED_ARTIFACT_SHA256" ]] || { echo "::error::Digest de artefacto electoral no coincide con el registro."; exit 45; }
-          mkdir -p .ddd-electoral-previous; gh run download "$REGISTERED_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$REGISTERED_ARTIFACT_NAME" --dir .ddd-electoral-previous; test -s .ddd-electoral-previous/manifest.json
+          [[ "$bajada" == 0 ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          test -s .ddd-electoral-previous/manifest.json
           # T-349: igualdad EXACTA con el id canónico (sin alias): un paquete registrado con otro id no se reutiliza, se prepara de nuevo.
           declared="$(jq -r '.territory_id // empty' .ddd-electoral-previous/manifest.json)"
           if [[ "$declared" != "$TERRITORY_ID" || "$REGISTERED_ARTIFACT_NAME" != "ddd-electoral-package-$TERRITORY_ID-$EDITION-$REGISTERED_RUN_ID" ]]; then
@@ -919,40 +957,71 @@ jobs:
             --snapshot-out .ddd-official-electoral-snapshot \
             --package-out .ddd-electoral-package \
             --workers "$workers"
-      - name: Conservar checkpoint de adquisición oficial si existe
-        if: ${{ always() && steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ddd-electoral-official-checkpoint-${{ needs.p12_resolver.outputs.territory_id }}-${{ github.run_id }}
-          path: |
-            .ddd-official-electoral-snapshot/.checkpoint-sections
-            .ddd-official-electoral-snapshot/.checkpoint-meta.json
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Conservar snapshot oficial adquirido
-        if: ${{ steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: ddd-electoral-official-snapshot-${{ needs.p12_resolver.outputs.territory_id }}-${{ github.run_id }}
-          path: .ddd-official-electoral-snapshot
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
+      - name: "Conservar checkpoint de adquisición oficial si existe"
+        if: "${{ always() && steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-official-checkpoint-${{ needs.p12_resolver.outputs.territory_id }}-${{ github.run_id }}"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-official-electoral-snapshot .checkpoint-sections .checkpoint-meta.json --si-vacio aviso
+      - name: "Conservar snapshot oficial adquirido"
+        if: "${{ steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-official-snapshot-${{ needs.p12_resolver.outputs.territory_id }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-official-electoral-snapshot"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Recuperar snapshot EleccionesDB durable y verificar huella
         if: ${{ steps.mode.outputs.adapter == 'eleccionesdb' && steps.previous.outputs.run_id == '' }}
+        env:  # T-598b: R2 primero (ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz); Actions solo si no está en R2
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
+          # huella_ok: sqlite y json casan con ELECCIONESDB_SNAPSHOT_SHA256 (52 si no) y retrieved_at es verificable (54 si no).
+          huella_ok() {
+            test -s snapshot/ddd-eleccionesdb-snapshot.sqlite && test -s snapshot/ddd-eleccionesdb-snapshot.json || return 52
+            local declared actual
+            declared="$(jq -r .snapshot_sha256 snapshot/ddd-eleccionesdb-snapshot.json)"; actual="$(sha256sum snapshot/ddd-eleccionesdb-snapshot.sqlite|awk '{print $1}')"
+            [[ "$declared" == "$ELECCIONESDB_SNAPSHOT_SHA256" && "$actual" == "$ELECCIONESDB_SNAPSHOT_SHA256" ]] || return 52
+            retrieved_at="$(jq -r '.retrieved_at // empty' snapshot/ddd-eleccionesdb-snapshot.json)"
+            [[ "$retrieved_at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*(Z|[+-][0-9]{2}:[0-9]{2})$ ]] || return 54
+          }
+          mkdir snapshot
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino snapshot || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Snapshot EleccionesDB en R2 no utilizable (rc $rrc)"; exit "$rrc"; }
+          hrc=0
+          if [[ "$rrc" == 0 ]]; then
+            huella_ok || hrc=$?
+            [[ "$hrc" == 0 ]] && { echo "Snapshot EleccionesDB desde R2 (huella verificada)"; exit 0; }
+            echo "::warning::El snapshot EleccionesDB de R2 no tiene la huella esperada (rc $hrc): se consulta Actions y se vuelve a sembrar."
+            rm -rf snapshot && mkdir snapshot
+          fi
           meta="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=ddd-eleccionesdb-snapshot&per_page=100")"
           art="$(jq -c '.artifacts|map(select(.expired|not))|sort_by(.created_at)|last' <<<"$meta")"
-          [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente"; exit 51; }
-          aid="$(jq -r .id <<<"$art")"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > snapshot.zip
-          mkdir snapshot; unzip -q snapshot.zip -d snapshot
-          test -s snapshot/ddd-eleccionesdb-snapshot.sqlite; test -s snapshot/ddd-eleccionesdb-snapshot.json
-          declared="$(jq -r .snapshot_sha256 snapshot/ddd-eleccionesdb-snapshot.json)"; actual="$(sha256sum snapshot/ddd-eleccionesdb-snapshot.sqlite|awk '{print $1}')"
-          retrieved_at="$(jq -r '.retrieved_at // empty' snapshot/ddd-eleccionesdb-snapshot.json)"
-          [[ "$declared" == "$ELECCIONESDB_SNAPSHOT_SHA256" && "$actual" == "$ELECCIONESDB_SNAPSHOT_SHA256" ]] || { echo "::error::Huella del snapshot EleccionesDB ausente o modificada"; exit 52; }
-          [[ "$retrieved_at" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*(Z|[+-][0-9]{2}:[0-9]{2})$ ]] || { echo "::error::retrieved_at verificable ausente o inválido en snapshot EleccionesDB"; exit 54; }
+          [[ "$art" != "null" && -n "$art" ]] || { echo "::error::Snapshot EleccionesDB durable ausente (ni en R2 ni en Actions)"; exit 51; }
+          aid="$(jq -r .id <<<"$art")"
+          python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --zip-id "$aid" --out snapshot.zip  # T-721
+          python3 -m zipfile -e snapshot.zip snapshot
+          hrc=0; huella_ok || hrc=$?
+          [[ "$hrc" != 52 ]] || { echo "::error::Huella del snapshot EleccionesDB ausente o modificada"; exit 52; }
+          [[ "$hrc" != 54 ]] || { echo "::error::retrieved_at verificable ausente o inválido en snapshot EleccionesDB"; exit 54; }
+          # Autosiembra (Planificador, 02-12): validado, el snapshot de Actions pasa a R2 y la próxima vez se lee de allí.
+          python3 herramientas/producto_r2.py subir --fijo ddd-eleccionesdb-snapshot --base snapshot \
+            ddd-eleccionesdb-snapshot.sqlite ddd-eleccionesdb-snapshot.json --si-vacio error
       - name: Recuperar CSV Minsait provisional gobernado
         if: ${{ steps.mode.outputs.adapter == 'minsait_provisional' && steps.previous.outputs.run_id == '' }}
         run: |
@@ -1217,9 +1286,18 @@ jobs:
           fi
       - id: meta
         run: echo "artifact_name=ddd-electoral-package-${{ needs.p12_resolver.outputs.territory_id }}-${{ needs.p12_resolver.outputs.edition }}-${{ github.run_id }}" >> "$GITHUB_OUTPUT"
-      - id: upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with: {name: 'ddd-electoral-package-${{ needs.p12_resolver.outputs.territory_id }}-${{ needs.p12_resolver.outputs.edition }}-${{ github.run_id }}', path: .ddd-electoral-package, include-hidden-files: true, if-no-files-found: error, retention-days: 30}
+      - name: "Guardar ddd-electoral-package en R2 (T-598b)"
+        id: upload
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "ddd-electoral-package-${{ needs.p12_resolver.outputs.territory_id }}-${{ needs.p12_resolver.outputs.edition }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: ".ddd-electoral-package"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - id: outcome
         name: Aplicar decisión electoral
         shell: bash
@@ -1444,14 +1522,18 @@ jobs:
           python herramientas/espejo_fuente_oficial.py descubrir --territorio "$TERRITORIO" --salida "$salida"
           jq -r '.candidatas[] | "| \(.final) | \(.estado) | \(.es_html) | \(.bytes) | \(.sha256) |"' "$salida/descubrimiento.json" \
             | { echo "### Candidatas $TERRITORIO (solo lectura)"; echo "| URL final | estado | HTML | bytes | sha256 |"; echo "|---|---|---|---|---|"; cat; } >> "$GITHUB_STEP_SUMMARY"
-      - name: Conservar el espejo
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: espejo-fuente-${{ inputs.territorio }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/espejo
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: "Conservar el espejo"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "espejo-fuente-${{ inputs.territorio }}-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/espejo"
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar
 
   p14_imagenes:
     name: Imágenes de distritos (hoja de contactos y R2)
@@ -1470,10 +1552,24 @@ jobs:
       - name: Recuperar lo ya bajado (reanudar)
         env:
           GH_TOKEN: ${{ github.token }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # T-598b: leer «el último» de R2
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           salida="$RUNNER_TEMP/imagenes"
           mkdir -p "$salida/img"
+          # T-598b: R2 primero («el último», identidad verificada); solo si no está, el artefacto de Actions de antes.
+          rrc=0
+          python3 herramientas/producto_r2.py bajar --fijo imagenes-distritos-ultimo --destino "$RUNNER_TEMP/previo-r2" || rrc=$?
+          [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Imágenes previas en R2 no utilizables (rc $rrc)"; exit "$rrc"; }
+          if [[ "$rrc" == 0 ]]; then
+            if [[ -d "$RUNNER_TEMP/previo-r2/img" ]]; then cp -a "$RUNNER_TEMP/previo-r2/img/." "$salida/img/"; fi
+            echo "IMAGENES_REANUDAR desde R2 (identidad verificada): $(ls "$salida/img" | grep -c '\.json$' || true) fichas previas"
+            exit 0
+          fi
           # Todas las páginas del listado; el artefacto se elige por nombre, rama main, no caducado y con digest.
           gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" --jq '.artifacts[]' > "$RUNNER_TEMP/artefactos.jsonl"
           elegido=$(python herramientas/imagenes_distritos.py elegir-previo < "$RUNNER_TEMP/artefactos.jsonl")
@@ -1481,8 +1577,11 @@ jobs:
             echo "IMAGENES_REANUDAR sin artefacto previo válido: se empieza de cero"
           else
             id=${elegido%% *}; digest=${elegido##* }
-            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$RUNNER_TEMP/previo.zip"
-            real="sha256:$(sha256sum "$RUNNER_TEMP/previo.zip" | cut -d' ' -f1)"
+            # T-721: por el envoltorio único; si la cuota y R2 no lo dan, se empieza de cero (como con un digest distinto)
+            real=ausente
+            if python3 -m herramientas.descargar_artefacto --repo "${{ github.repository }}" --zip-id "$id" --out "$RUNNER_TEMP/previo.zip"; then
+              real="sha256:$(sha256sum "$RUNNER_TEMP/previo.zip" | cut -d' ' -f1)"
+            fi
             if [ "$real" != "$digest" ]; then
               echo "IMAGENES_REANUDAR digest del artefacto $id no coincide ($real != $digest): se empieza de cero"
             else
@@ -1510,11 +1609,30 @@ jobs:
         run: |
           set -euo pipefail
           python herramientas/imagenes_distritos.py subir --salida "$RUNNER_TEMP/imagenes"
-      - name: Conservar la hoja de contactos
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: imagenes-distritos-${{ github.run_id }}
-          path: ${{ runner.temp }}/imagenes
-          if-no-files-found: ignore
-          retention-days: 30
+      - name: "Caché para reanudar: imágenes de este run como «la última» (T-598b)"
+        # Caché sin certificación: solo ahorra descargas al reanudar (las fichas de otra versión, territorio o configuración se
+        # descartan al leerlas). Solo si el job va bien, para que un run fallido no la pise.
+        if: ${{ success() }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO_RUTA: ${{ runner.temp }}/imagenes
+        run: python3 herramientas/producto_r2.py subir --fijo imagenes-distritos-ultimo --dir "$PRODUCTO_RUTA" --si-vacio ignorar
+      - name: "Conservar la hoja de contactos"
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          PRODUCTO: "imagenes-distritos-${{ github.run_id }}"
+          PRODUCTO_RUTA: "${{ runner.temp }}/imagenes"
+        run: |
+          set -euo pipefail
+          python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio ignorar

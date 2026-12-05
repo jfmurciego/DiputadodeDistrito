@@ -44,7 +44,7 @@ import yaml
 
 from herramientas.campana_registro import CATALOGO, RegistroError, ruta_en_vista, vista
 from herramientas import campana_estado as ce
-from tests import _t698
+from tests import _t686, _t698
 from tests.test_pre_m04_evidence_pipeline import SHA_A, SHA_B, SHA_C, SHA_D, contract, write_fixture
 from tests.test_t690_ensayo_campana import CAMPANA, EDICION, RUN, WF, Escenario, git
 
@@ -265,7 +265,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _puerta_anterior() -> str:
     """El bloque `run:` de la puerta en la 1.0.11 (main del run 47049380663), por la equivalencia de T-698."""
-    doc = _t698.deshacer("p20-distritos", yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8")))
+    doc = _t698.deshacer("p20-distritos", _t686.deshacer("p20-distritos", yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8"))))
     paso = next(s for s in doc["jobs"]["resolver_interfaz"]["steps"] if s.get("name") == PUERTA)
     assert "VISTA_CAMPANA" not in paso["run"] and "campana" not in str(paso.get("env"))
     return paso["run"]

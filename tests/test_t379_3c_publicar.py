@@ -166,6 +166,9 @@ class Shell(unittest.TestCase):
             m.write_text('{"status": "SUCCESS"}', encoding="utf-8")
         bin_ = td / "bin"
         bin_.mkdir()
+        # T-598b: campaña anterior al cambio: nada en R2 (44), así que se baja de Actions como antes.
+        (td / "herramientas").mkdir()
+        (td / "herramientas" / "producto_r2.py").write_text("import sys\nsys.exit(44)\n", encoding="utf-8")
         gh = bin_ / "gh"
         # gh de prueba: por cada --pattern crea su carpeta con lo que pide lista_completa; registra lo pedido.
         gh.write_text('#!/usr/bin/env bash\nset -eo pipefail\nprintf "%s\\n" "$*" >> "$GH_LOG"\ndir=""; pats=()\n'

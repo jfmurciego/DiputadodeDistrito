@@ -1,6 +1,24 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.12.1
+# VERSIÓN: 1.14.0
+# CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
+#   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
+#   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
+#   (`descargar_run.sh`) baja de R2 los cinco productos del territorio (Actions de respaldo). Si un producto no está (44), el
+#   motivo dice «producto de más de 14 días: rehacer con P00» (regla de ciclo de vida de R2, Planificador 04-12). Sin el M06 en R2
+#   (campaña anterior a T-598b), Actions y, si caducó, el mínimo M06 de T-733 (si tampoco está, la misma línea). En la rama
+#   «completa» (un run que no es de campaña), la selectiva y la completa de Actions pasan por el envoltorio de T-721
+#   (`descargar_artefacto`, un patrón por llamada). El resto, idéntico.
+# ANTERIOR (1.13.0): legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
+# CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `herramientas/p40_respaldo_r2.py
+#   --campana` comprueba por la API que el `ddd-state-<run>-M06-<espacio>` caducó y restaura de R2 `ddd-minimo-<run>-M06-<espacio>`
+#   (sha256 del índice `orchestracion/archivo_r2.json`, MANIFEST_MINIMO y `artifact_digest` del manifiesto de la campaña en git); el
+#   manifiesto se sigue tomando de git y se aplica la misma `lista_completa`. Solo el mapa (sin M08). Cualquier desajuste: el territorio PARA
+#   con P40_PRODUCTO_CADUCADO; un artefacto no caducado conserva el error de siempre. El resto, idéntico.
+# MOTIVO 1.13.0: las 52 provincias nacionales de 2026 tienen su M06 solo en Actions (caduca desde el 16-12, run 46941228328) y su mínimo en R2.
+# ANTERIOR (1.12.1): legacy/workflows/p40-publicacion_v1.12.1_20261204.yml
 # CAMBIOS 1.12.1: T-677 (T-554): permisos por job. El bloque del workflow baja a `contents: read`, `actions: read`; `publicar` declara
 #   los cuatro que heredaba (contents y pages de escritura, actions de lectura, id-token) y `preparar` solo `contents: write` y
 #   `actions: read` (pierde Pages e id-token, que no usa). `resolver` y `subir_r2` ya declaraban los suyos. El resto, idéntico.
@@ -510,21 +528,83 @@ jobs:
             done
             t="$(terr_de "$item")"; man="territorios/$t/evidencia/ejecuciones_completas/$run.json"
             [[ -f "$man" ]] || { echo "sin manifiesto de la campaña $man" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
-            if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
-              echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
+            # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
+            # una campaña anterior a T-598b, de Actions como antes.
+            # Identidad acreditada (artifact_digest de la fase en el manifiesto de la campaña) para el M06 y el M08; el resto, la de R2.
+            # Solo 44 es «no está»: con el M06 en R2 todo lo obligatorio debe estar y no hay respaldo; sin el M06 en R2 (campaña
+            # anterior a T-598b, sin identidad) nada puede estar en R2 y se baja de Actions. 45, R2 caído o una mezcla: falla.
+            desde_r2() {  # $1 nombre → código de producto_r2.py bajar
+              local ident r=0
+              ident="$(jq -r --arg a "$1" '[.phases[]? | select(.artifact == $a) | .artifact_digest // empty][0] // empty' "$man")"
+              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
+                --destino "$root/$1" >/dev/null || r=$?
+              return "$r"
+            }
+            modo_campana=r2
+            m06="ddd-state-$run-M06-$ns"; rc_m06=0
+            desde_r2 "$m06" || rc_m06=$?
+            if [[ "$rc_m06" == 0 ]]; then
+              for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+                rc=0; desde_r2 "$n" || rc=$?
+                case "$n:$rc" in
+                  *:0) ;;
+                  ddd-audit-electoral-*:44|ddd-state-*-M08-*:44) ;;  # sin parte electoral (solo el mapa)
+                  *:44) echo "$n no está en R2 para $ns; producto de más de 14 días: rehacer con P00" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                  *) echo "$n en R2 no utilizable (rc $rc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                esac
+              done
+            elif [[ "$rc_m06" == 44 ]]; then
+              for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
+                erc=0; GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
+                case "$erc" in
+                  44) ;;  # no está: lo esperado en una campaña anterior a T-598b
+                  0) echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                  *) echo "R2 no responde al comprobar $n (rc $erc) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
+                esac
+              done
+              rm -rf "$root"; mkdir -p "$root"
+              modo_campana=campana
+              if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
+                # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
+                # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
+                rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
+                python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+                cat ".ddd-publication/descargas/$k.r2"
+                if (( respaldo_rc == 44 )); then
+                  # Ni en R2 (producto ni mínimo) ni en Actions: se rehace con la P00 (Planificador, 04-12).
+                  { sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p | tr -d '\n'
+                    echo "; producto de más de 14 días: rehacer con P00"; } > ".ddd-publication/descargas/$k.fallo"; exit 1
+                elif (( respaldo_rc != 0 )); then
+                  echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
+                fi
+                modo_campana=campana+r2
+              fi
+            else
+              echo "$m06 en R2 no utilizable (rc $rc_m06) para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
             fi
             mkdir -p "$root/ddd-full-run-manifest-$run-$ns" && cp "$man" "$root/ddd-full-run-manifest-$run-$ns/manifest.json"
             lista_completa || { echo "el run $run no trae estado, decisión, auditoría y producto de $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
-            echo "DESCARGA run=$run espacio=$ns modo=campana segundos=$(( $(date +%s) - inicio )) mb=$(du -sm "$root" | cut -f1)"
+            echo "DESCARGA run=$run espacio=$ns modo=$modo_campana segundos=$(( $(date +%s) - inicio )) mb=$(du -sm "$root" | cut -f1)"
             touch ".ddd-publication/descargas/$k.ok"
             exit 0
           fi
           # T-305: orden Actions (selectiva → completa, como siempre) → R2 solo si ninguna da producto → error claro.
-          if ! gh run download "$run" "${pats[@]}" --dir "$root" || ! lista_completa; then
+          # T-598b: las dos descargas de Actions por el envoltorio de T-721 (cuota reintentada con tope), un patrón por llamada: vale si
+          # algún patrón trae algo (como `gh run download` con varios) y falla si uno da otro error que «no está» (44).
+          bajar_patrones() {
+            local hay=0 rc
+            while (( $# )); do
+              rc=0; python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$run" --pattern "$2" --dir "$root" || rc=$?
+              case "$rc" in 0) hay=1 ;; 44) ;; *) return "$rc" ;; esac
+              shift 2
+            done
+            (( hay ))
+          }
+          if ! bajar_patrones "${pats[@]}" || ! lista_completa; then
             echo "::warning::$run: la descarga selectiva falló o no trae estado, decisión, manifiesto, auditoría y producto; descarga completa ddd-*"
             modo=completa; estado_usado=completo
             rm -rf "$root"; mkdir -p "$root"
-            if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
+            if ! bajar_patrones --pattern 'ddd-*'; then
               # T-709: run caducado en Actions: el producto archivado en R2 (ddd-minimo-<run>-M08, sha256 verificado) o PARADA P40_PRODUCTO_CADUCADO.
               rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
               python herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?

@@ -590,7 +590,7 @@ class ElectoralGapFillerWorkflowDurabilityTests(unittest.TestCase):
         generic = workflow.index(generic_literal)
         accepts_block = workflow.index('[[ "$prepare_rc" != 0 && "$prepare_rc" != 2 ]]', generic)
         verifies_manifest = workflow.index('"BLOCK" ]]', accepts_block)
-        upload = workflow.index("actions/upload-artifact@", verifies_manifest)
+        upload = workflow.index("producto_r2.py subir", verifies_manifest)  # T-598b: a R2
         terminal = workflow.index('Preparación electoral BLOQUEADA', upload)
         self.assertLess(generic, accepts_block)
         self.assertLess(accepts_block, verifies_manifest)

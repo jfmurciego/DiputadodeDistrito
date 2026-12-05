@@ -2,9 +2,14 @@
 """T-573 PR-3: la puerta del producto territorial y la carga de resultados leen la copia durable cuando Actions ya no la tiene.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.3 · FECHA: 2026-12-04 · ESTADO: candidato
+CAMBIOS 1.0.3: T-598b: la puerta y P30 leen primero R2 con `python3 herramientas/producto_r2.py`; el entorno de los pasos trae
+  `python3` (el intérprete real; en la imagen de CI no está en /usr/bin) y la herramienta por ruta absoluta. Sin claves de R2
+  (rc 2) siguen el camino de siempre.
+ANTERIOR (1.0.2): legacy/tests/test_t573_lectura_r2_v1.0.2_20261204.py
 CAMBIOS 1.0.1: T-591a-3c PR 2: se retira la aserción sobre la 00 (CadenaTests); gemelos en test_t591b_cadena_huecos (d) y P30Tests.
-ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.0_20261130.py
+ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.1_20261204.py
+CAMBIOS 1.0.2: T-721: las descargas de P30 pasan por `herramientas.descargar_artefacto` (con el `gh` de prueba debajo): el entorno lleva PYTHONPATH a la raíz del repositorio y el PATH incluye el directorio del Python real (en la imagen de CI `python3` no está en /usr/bin) y el directorio de trabajo un enlace `herramientas` (el paso hace `source herramientas/descargar_candidato.sh`). Nada más cambia.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio de PR-3 de T-573: un producto territorial de más de 14 días (artefacto de Actions borrado) se reutiliza y se
 incorpora el electoral sin regenerar; con el artefacto vivo, como hoy; si la copia no casa con su sha256, se para. Ejecuta de
@@ -23,6 +28,8 @@ import unittest
 from pathlib import Path
 
 import yaml
+
+from tests import _t598b  # T-598b: la herramienta por ruta absoluta
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
@@ -94,7 +101,7 @@ elif mod == "herramientas.validar_puerta_ejecucion":
 
 def _paso(fichero: str, job: str, step_id: str) -> str:
     steps = yaml.safe_load((WF / fichero).read_text(encoding="utf-8"))["jobs"][job]["steps"]
-    return next(s for s in steps if s.get("id") == step_id)["run"]
+    return _t598b.con_ruta_absoluta(next(s for s in steps if s.get("id") == step_id)["run"])
 
 
 class Base(unittest.TestCase):
@@ -103,16 +110,18 @@ class Base(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp)
         self.bin, self.work = self.tmp / "bin", self.tmp / "work"
         self.bin.mkdir(); self.work.mkdir()
+        (self.work / "herramientas").symlink_to(Path(__file__).resolve().parents[1] / "herramientas")  # T-721
         (self.bin / "gh").write_text(FAKE_GH)
         (self.bin / "fake_python.py").write_text(FAKE_PYTHON)
         (self.bin / "python").write_text(f'#!/bin/bash\nexec "{sys.executable}" "{self.bin}/fake_python.py" "$@"\n')
         for f in ("gh", "python"):
             (self.bin / f).chmod((self.bin / f).stat().st_mode | stat.S_IEXEC)
+        os.symlink(sys.executable, self.bin / "python3")  # T-598b: producto_r2.py de verdad (sin claves de R2: rc 2)
         self.log, self.out = self.tmp / "llamadas.log", self.tmp / "github_output"
-        self.env = {"PATH": f"{self.bin}:/usr/bin:/bin", "TMPDIR": str(self.tmp), "FAKE_LOG": str(self.log),
+        self.env = {"PATH": f"{self.bin}:{Path(sys.executable).parent}:/usr/bin:/bin", "TMPDIR": str(self.tmp), "FAKE_LOG": str(self.log),
                     "FAKE_RUN": RUN, "FAKE_PY": str(self.bin / "python"), "FAKE_MATERIALIZE": "materializar",
                     "GITHUB_OUTPUT": str(self.out), "GITHUB_REPOSITORY": "o/r", "TERRITORY_ID": "nac51",
-                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}
+                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a", "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
 
     def _bash(self, script: str, **extra) -> subprocess.CompletedProcess:
         env = dict(self.env, **extra)
