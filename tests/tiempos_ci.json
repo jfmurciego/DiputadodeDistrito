@@ -518,6 +518,7 @@
   "test_t610_p10_r2_referencia": 3.1,
   "test_t612_catalogo_maestro": 0.4,
   "test_t612b_rutas_robot": 0.0,
+  "test_t735_rutas_robot_aut": 1.0,
   "test_t613_funciones_p00": 1.7,
   "test_t613b_cobertura_p00": 1.3,
   "test_t614_escuchas_workflow_run": 1.6,

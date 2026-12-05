@@ -1,6 +1,13 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.8.2
+# VERSIÓN: 1.8.3
+# CAMBIOS 1.8.3: T-735 (orden del propietario en el chat de la tarea, 05-12: «Autorizo ampliar RUTAS_ROBOT a las autonómicas aut01–aut19»):
+#   RUTAS_ROBOT admite, para aut01..aut19, las mismas tres rutas YAML de la preparación territorial de 2025 que T-612b admitió para nac01..nac52:
+#   `config/autNN_2025.yaml` (la retrorreferencia ata el NN del nombre al de la carpeta), `config/fuentes_oficiales.yaml` y
+#   `evidencia/fuentes_territoriales/2025/<sha256>/<run>/fuentes_oficiales.yaml`. Nada más cambia; RUTAS_ROBOT_CON_PRUEBAS (T-637) sigue
+#   haciendo que un push de robot con contrato o declaración corra la batería completa. La captura y el cierre de «P00 Campaña» leen esta lista.
+# MOTIVO 1.8.3: P00 47367120519 (aut18 Ceuta, aut19 Melilla): P11 salió con CAPTURA_RUTA_NO_ROBOT; no es regresión de #1205 (T-612b solo cubrió nac).
+# ANTERIOR (1.8.2): legacy/workflows/p90-automatico_v1.8.2_20261205.yml
 # CAMBIOS 1.8.2: T-724c (Planificador, opción B): `espejo-guiones-so.yml` (1.0.0) sale de la lista de Actions y pasa aquí como dos jobs,
 #   `espejo_macos` y `espejo_windows` (T-724c), con los mismos pasos. Solo en pull_request (opened, synchronize, reopened, como antes) y solo si el diff
 #   toca los guiones del espejo, `herramientas/espejo_unico.py`, sus dos tests o este fichero (el equivalente del `paths:` del workflow retirado, que
@@ -212,7 +219,7 @@ jobs:
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
-          RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos_abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
+          RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos_abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
           RUTAS_ROBOT_CON_PRUEBAS: '^territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
         run: |
           set -uo pipefail

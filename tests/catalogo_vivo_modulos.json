@@ -89,6 +89,7 @@
   "test_t696_estado_final_catalogo",
   "test_t716_resolver_catalogo_campana",
   "test_t728_guardian_tests_vivos",
+  "test_t735_rutas_robot_aut",
   "test_temporal_source_preflight_contract"
  ],
  "no_leen": [
@@ -1164,7 +1165,7 @@
   "test_t609_p80_referencia": "1ea5449757750895945b5bbae8bce5da2c3fc18a5ef1c50b8a85bb5ed37c522d",
   "test_t610_p10_r2_referencia": "5e1c26ada3fe49d184aba1adaf7805809485ddb21548b5a9848a6936678e584e",
   "test_t612_catalogo_maestro": "551fe16ca9fe02edaf8bb4775150a9501e25f51ce544466037f626f8bcba53fb",
-  "test_t612b_rutas_robot": "e193b37471759bb07746d522e83509deaa5923e3aa6378e0ba363a18d662d29f",
+  "test_t612b_rutas_robot": "c1cfb3d83a4c19d3175260f50b4aa675d832f0397b9172a890bade4c204dfdb5",
   "test_t613_funciones_p00": "a181aa0a3bcabee4110fc7a14e8699fe136082a2412f4b60c62b5eeba43c5bcf",
   "test_t613b_cobertura_p00": "d144acaed09bdbe09d412b00b229124787ba7792a9f0d07791fdadc4b4042093",
   "test_t614_escuchas_workflow_run": "d0af780e1a6e02ea10c6126b063ff1613b8472bb2c81b4f8535868cc8013a65c",
@@ -1236,6 +1237,7 @@
   "test_t726_identidad_particion_campana": "6918e9a42ede84022340b19c5a4d48183d6e7155986bbf29c72c5be3ea430140",
   "test_t728_guardian_tests_vivos": "7632acd9b53bd1e8e3a8b4d42299713158262c1cfba8fe6cf79d43aeec686b2f",
   "test_t733_p40_minimo_m06_r2": "a4fefcc5219e34d510b920bdc0d15fcbe1b6293b77b2d049a5542f833552ebbd",
+  "test_t735_rutas_robot_aut": "8711a8a9884927f0b40f9d0b33d35ed91df060ec7a363033d748ea794058d5a4",
   "test_t78_rol_herramientas": "78e84a83b6771c292c459dccda4ba5cfdbbefc54c5e90b9a1445b069b581b65c",
   "test_t83a_historico_m07": "662d83701ca765ac2a59bb34be543fe7248bbe4552ada1f29a85d642bc1cf3c7",
   "test_t91_receipt_tras_archivo": "7b17d97716c38fc986af91b180f0b832a18cbe3faa22adc22ce8a373baa1a0ba",

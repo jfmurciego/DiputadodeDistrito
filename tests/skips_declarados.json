@@ -247,6 +247,10 @@
   "motivo": "sin grep",
   "n": 1
  },
+ "test_t735_rutas_robot_aut.py": {
+  "motivo": "sin grep",
+  "n": 1
+ },
  "test_t621_portada_solape.py": {
   "motivo": "sin node o playwright",
   "n": 1
