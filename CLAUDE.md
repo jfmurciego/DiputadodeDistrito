@@ -10,12 +10,13 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `docs/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
-  ella, caducada o tras el primer fallo no transitorio: parar e informar. Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
+  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar. Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
 - Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).
 - No fusionar ninguna PR hasta ver la CI en verde en la PR y en `main` («main en verde»: `.claude/rules/workflows.md`; robots solo con guardián + nocturna).
-- Criterios antes que implementación (D-216, 26-11): ninguna tarea se implementa sin que el propietario apruebe qué pasa hoy, por qué, qué recibe, qué pasa si no y un criterio de aceptación verificable; el detalle solo se le pide en cambios de motor, CI o publicación. Un plan pedido no incluye acciones. Workflows: uno por familia, opciones dentro, sin parámetros técnicos visibles (D-129, D-130).
+- Modelo autónomo (D-286, 05-12): el propietario da directrices (3 opciones, elige una); después se ejecuta, fusiona, revierte y relanza sin consultar. Única excepción: criterios del motor. Al propietario solo decisiones de arquitectura, la excepción o lo que solo él puede hacer.
+- Criterios antes que implementación (D-216, 26-11; en vigor solo para la excepción de D-286): ninguna tarea se implementa sin que el propietario apruebe qué pasa hoy, por qué, qué recibe, qué pasa si no y un criterio de aceptación verificable; el detalle solo se le pide en cambios de motor, CI o publicación. Un plan pedido no incluye acciones. Workflows: uno por familia, opciones dentro, sin parámetros técnicos visibles (D-129, D-130).
 
 ## Mapa
 - Plan y cola de tareas: `docs/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
