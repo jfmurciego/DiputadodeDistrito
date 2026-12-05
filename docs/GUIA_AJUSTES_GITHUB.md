@@ -1,9 +1,10 @@
 # Guía de ajustes del repositorio en GitHub
 
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 **Fecha:** 2026-12-05  
 **Estado:** candidato  
-**Anterior:** legacy/docs/GUIA_AJUSTES_GITHUB_v1.0.0_20261203.md  
+**Anterior:** legacy/docs/GUIA_AJUSTES_GITHUB_v1.1.0_20261205.md  
+**Cambios 1.2.0:** el apartado 7 se contrasta con el modelo autónomo (D-286): qué paso es seguro y cuál puede parar fusiones; «Allow auto-merge» no se desactiva todavía y el bypass de la app queda en «Always».  
 **Cambios 1.1.0:** D-287 (propietario 05-12, chat del Coordinador): excepción a D-127, revisor humano solo en lo irreversible (borrado de R2 y Zenodo real) en un entorno propio `irreversible`; `produccion` sigue sin revisor. Apartado 7 con la lista corta de pasos.
 
 Tarea T-677 (T-551). Solo documentación: los ajustes los aplica el propietario en GitHub y en Cloudflare. No cambia
@@ -62,8 +63,8 @@ Todo se hace en la web de GitHub y Cloudflare. «Ahora» no necesita código; «
 
 **Ahora**
 1. Settings → Rules → Rulesets: una regla activa sobre la rama por defecto con bloquear borrado, bloquear push forzado,
-   «Require a pull request before merging» y «Require review from Code Owners»; bypass solo para la app de registro (apartado 1).
-2. Settings → General → Pull Requests: solo «Allow squash merging»; «Allow auto-merge» desactivado (apartado 2).
+   «Require a pull request before merging» y «Require review from Code Owners». Bypass: la app de registro en «Always» (empuja a `main` y fusiona para PAUT) y el rol de administrador en «Always» hasta probar el apartado «Compatibilidad» con una PR solo de documentación; entonces, «For pull requests only» (apartado 1).
+2. Settings → General → Pull Requests: solo «Allow squash merging». **No desactives «Allow auto-merge» todavía**: la fusión nativa de las sesiones en la nube (`pulls/<n>/ccr/auto_merge`) la necesita; la fusión automática del proyecto (PAUT) no (apartado 2).
 3. Settings → Actions → General: permisos de workflow en solo lectura, sin «create and approve pull requests», aprobación
    para colaboradores externos (apartado 3).
 4. Settings → Environments: en `registro`, `publicacion`, `produccion` y `github-pages`, «Deployment branches» = solo `main`.
@@ -85,3 +86,14 @@ Todo se hace en la web de GitHub y Cloudflare. «Ahora» no necesita código; «
     siempre por el revisor independiente, con o sin la etiqueta `revisar-ia`, y la fusionas tú.
 
 **Cómo comprobar** (desde una sesión cloud, solo lectura): `gh api repos/<r>/rulesets`, `gh api repos/<r> --jq '{allow_squash_merge,allow_merge_commit,allow_rebase_merge,allow_auto_merge}'` y `gh api repos/<r>/environments --jq '.environments[].name'` (debe listar `irreversible`).
+
+## 8. Compatibilidad del apartado 7 con el modelo autónomo (05-12, D-286)
+Contrastado con `main` y la regla activa `proteger-main` (hoy: borrado, push no rápido y check `veredicto`; bypass del rol de administrador y de la app de registro en «Always»; ninguna regla exige PR ni code owners). «Seguro» = no para ninguna fusión; «rompe X» = qué deja de funcionar.
+1. **Regla de `main` con PR y Code Owners** — seguro para PAUT: `fusionar` fusiona con el token de la app de registro (p90, job `fusionar`), que es bypass «Always». Seguro para las fusiones del Coordinador solo mientras su cuenta (administrador) siga en el bypass: sin él, nadie con aprobación humana las desbloquea (el autor es el propietario y no puede aprobar su propia PR). Rompe los empujes directos a `main` que no usen el token de la app (los de registro, cierre de P00, P40, P50 y P70 lo usan: 8 de los 11 workflows leen `DDD_REGISTRO_APP_ID`); un empuje con `github.token` falla. Comprobar con una PR solo de documentación fusionada por el Coordinador.
+2. **Solo squash** — seguro: PAUT y las sesiones fusionan con `merge_method=squash`. **«Allow auto-merge» desactivado** — rompe la fusión nativa `pulls/<n>/ccr/auto_merge` de las sesiones; PAUT no la usa. Por eso no se desactiva todavía.
+3. **Token por defecto de solo lectura** — seguro: los 11 workflows declaran `permissions:` a nivel de workflow y los jobs que escriben lo repiten. **«Create and approve pull requests» desactivado** — seguro: ningún workflow crea ni aprueba PR. **Aprobación a colaboradores externos de forks** — seguro: las PR salen del propio repositorio.
+4. **Entornos solo `main`** — seguro si se lanza desde `main` (norma del proyecto) y `registro` ya lo exige. Rompe lanzar a mano un workflow con jobs de entorno (`registro`, `publicacion`, `produccion`) desde una rama.
+5. **Entorno `irreversible`** — seguro: ningún workflow lo nombra hasta T-554.
+6. **Tokens de R2 por uso** — seguro mientras no se sustituyan los actuales (esa sustitución sí exige cambiar workflows).
+7. **Colaboradores y dos pasos** — seguro; revisa antes que ninguna app o robot dependa de una cuenta personal.
+8. **Revisión independiente en rutas protegidas (T-550)** — pendiente de enganche en p90; hasta entonces no cambia nada.
