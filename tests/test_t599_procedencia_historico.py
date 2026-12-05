@@ -49,6 +49,7 @@ class Privado(unittest.TestCase):
         self.assertEqual(sin["incoherencias"], [i for i in con["incoherencias"]])
 
     def test_eleccion_declarada_y_datos_de_epoca(self):
+        # foto: 2026-12-05 años y K de la propia entrada sintética que construye este módulo (no se leen de un fichero vivo)
         with tempfile.TemporaryDirectory() as d:
             repo_sintetico(Path(d))
             con_historico(Path(d), semaforo="ambar", aviso_epoca="Población estimada en parte")
