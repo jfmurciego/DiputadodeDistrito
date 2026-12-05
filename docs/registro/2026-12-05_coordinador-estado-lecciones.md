@@ -1,0 +1,3 @@
+## 2026-12-05 — Coordinador — Estado, lecciones y decisión sobre Asturias
+- `docs/ESTADO.md` al día (temas 2, 6, 12 y 13) y lecciones de los implementadores del 04-12 y 05-12 en `.claude/rules/workflows.md` y `huellas.md`.
+- **Decisión (aut03 Asturias).** «Acepto la tolerancia de Asturias»: el MANIFEST de aut03 queda con un defecto del 1,3 % frente al tope del 0,5 % porque SADEI solo da municipios. Dada por el propietario el 05-12 en el chat del Planificador y relatada por él al Coordinador. Se acepta como excepción documentada en el MANIFEST de aut03 con referencia a esta decisión, y la web la muestra como aviso igual que el de Castilla-La Mancha. No se toca ningún umbral en el código (D-268 prohíbe umbrales por territorio). La implementación está pendiente de tarea.

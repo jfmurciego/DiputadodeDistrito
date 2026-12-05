@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-05 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 
@@ -11,18 +11,18 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 | # | Tema | Semáforo | En una línea |
 |---|---|---|---|
 | 1 | Regeneración de los mapas de 2026 | 🟢 | Las 52 provincias tienen su mapa de 2026 en `main` y en R2 (listado del 04-12, índice de la P71 con sha256); la P40 publica el mapa desde la copia mínima de R2 cuando caduque la de Actions (T-733, #1341, ensayo en CI) |
-| 2 | Motor de mapas | 🟡 | Las 52 salieron en real con el motor de hoy, Madrid y Málaga incluidas; queda retirar los parches que absorbe el motor general |
+| 2 | Motor de mapas | 🟡 | Las 52 salieron en real con el motor de hoy, Madrid y Málaga incluidas; la escalera de Deslinde y los distritos exentos ya están en el motor; queda retirar los parches que absorbe el motor general |
 | 3 | Resultados del 29-11-2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
 | 4 | Web pública | 🟢 | Servida desde Cloudflare y «Busca tu distrito» encendido; el propietario lo comprobó con su dirección el 03-12 |
 | 5 | Workflows: uno por número y PAUT | 🟡 | Retirados la P00 antigua, el Gestor y la Legislatura; el espejo de guiones ya va dentro de PAUT; falta borrar las ejecuciones de lo retirado |
-| 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha; los artefactos siguen subiendo a GitHub |
+| 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha, ahora con la identidad de R2 y las imágenes de P80/P26; los artefactos siguen subiendo a GitHub; falta decidir la caducidad de la copia de productos |
 | 7 | Borrado de ejecuciones antiguas | 🟢 | A cero todo lo retirado cuyo fichero ya salió de `main` (confirmado por el Operador el 02-12) |
 | 8 | Histórico: votos sobre los distritos actuales | 🟢 | Las seis generales de 2011 a 2023 se ven en la web sobre los distritos actuales (comprobado por el propietario el 02-12) |
 | 9 | Histórico: mapas por época | 🔴 | Solo el diseño y una prueba de 2019; parado desde el 17-11 |
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
-| 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la segunda espera una ejecución del Operador |
-| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; el aviso de fuente no oficial de Castilla-La Mancha ya se ve en la web; faltan Ceuta, Melilla, Asturias y Extremadura |
+| 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la hoja de imágenes se cerró con 284 de 295; la segunda espera una ejecución del Operador |
+| 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; Asturias con tolerancia aceptada (falta que MANIFEST y web la muestren); Ceuta y Melilla se rehacen; falta Extremadura |
 | 14 | Licencia del proyecto | 🟢 | PolyForm Strict 1.0.0 en `LICENSE` |
 | 15 | Plan de mejora de la investigación del 28-11 | 🟡 | 18 de 44 acciones hechas; el resto, por ventanas |
 
@@ -54,8 +54,8 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** La lista de Actions muestra P00, P10, P20, P30, P40, P50, P70, P80 y PAUT, más los dos internos marcados como «Interno», y nada más.
 
 ### 6. R2 y almacenamiento · 🟡
-- **Estado.** La copia duradera de los mapas al generarse y la copia de la web, hechas. Hoy 12 workflows suben artefactos a GitHub, cuyo almacenamiento está al límite (0,5 de 0,5 GB). Las credenciales de R2 están en el repositorio; no hacen falta secretos nuevos.
-- **Acciones.** (1) Ya: publicación, publicación académica, archivo y verificación del motor guardan en R2, comprobado con una ejecución real de la verificación del motor (frase del propietario). (2) Tras la regeneración: fuentes, distritos, resultados, la cadena y PAUT. (3) Fuentes del histórico: de diez piezas solo faltan dos del Censo 2011 (por sección y su cartografía); se subirán desde GitHub con una opción nueva del archivo, sin claves en el ordenador del propietario.
+- **Estado.** La copia duradera de los mapas al generarse y la copia de la web, hechas. Hoy 12 workflows suben artefactos a GitHub, cuyo almacenamiento está al límite (0,5 de 0,5 GB). Las credenciales de R2 están en el repositorio; no hacen falta secretos nuevos. Medido: 1,45 GB por territorio (unos 103 GB por campaña de 71) y la copia de productos no caduca.
+- **Acciones.** (0) Propietario: decidir la regla de ciclo de vida de 14 días recomendada para la copia de productos. (1) Ya: publicación, publicación académica, archivo y verificación del motor guardan en R2, comprobado con una ejecución real de la verificación del motor (frase del propietario). (2) Tras la regeneración: fuentes, distritos, resultados, la cadena y PAUT. (3) Fuentes del histórico: de diez piezas solo faltan dos del Censo 2011 (por sección y su cartografía); se subirán desde GitHub con una opción nueva del archivo, sin claves en el ordenador del propietario.
 - **Verde cuando.** Ningún workflow guarda en GitHub y una ejecución real de cada familia deja su producto en R2.
 
 ### 7. Borrado de ejecuciones antiguas · 🟢
@@ -85,12 +85,12 @@ Fecha: 2026-12-04 (actualizado por el Coordinador) · Sustituye al tablero anter
 
 ### 12. Nombres e imágenes de los distritos · 🟡
 - **Estado.** Primera parte hecha; la segunda (quitar los distritos sin nombre de capital y las imágenes de Wikimedia) espera una ejecución del Operador.
-- **Acciones.** Después de la regeneración, porque los distritos cambian.
+- **Acciones.** Después de la regeneración, porque los distritos cambian. Propietario: fijar el contacto del agente de usuario hacia Wikimedia.
 - **Verde cuando.** Todos los distritos publicados con nombre e imagen.
 
 ### 13. Autonómicas (19) · 🟡
 - **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
-- **Acciones.** aut03 Asturias sigue 🟡: MANIFEST de comunidad generado; no cuadra (defecto 1,3 % > tope 0,5 %, SADEI solo municipio). Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
+- **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 la tolerancia (defecto 1,3 % frente al tope del 0,5 %, SADEI solo da municipios); queda tarea para dejar la excepción documentada en el MANIFEST y mostrar el aviso en la web, sin tocar umbrales, y una publicación. Filas de Ceuta y Melilla: pendientes de fuente oficial. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
 - **Estado.** PolyForm Strict 1.0.0 en `LICENSE`.
