@@ -25,6 +25,7 @@ class CastillaLeonElectoral2026(unittest.TestCase):
         self.assertEqual(m07["district_field"], "district_id")
         self.assertIn("m06_distritos.geojson.zip", m08["in_district_geojson"])
 
+    # foto: 2026-12-05 lee la raíz congelada tests/fixtures/estado_congelado_t253 (raiz())
     def test_contract_declares_verifiable_frozen_source(self):
         contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
         self.assertEqual(contract["schema_family"], "ddd-election")
@@ -39,6 +40,7 @@ class CastillaLeonElectoral2026(unittest.TestCase):
         self.assertEqual(source["adapter"]["kind"], "long_csv")
         self.assertEqual(contract["reconciliation"]["policy"], "fail_unless_declared")
 
+    # foto: 2026-12-05 lee la raíz congelada tests/fixtures/estado_congelado_t253 (raiz())
     def test_reconciliation_inventory_is_explicit(self):
         data = json.loads(RECON.read_text(encoding="utf-8"))
         self.assertEqual(data["electoral_sections"], 3528)

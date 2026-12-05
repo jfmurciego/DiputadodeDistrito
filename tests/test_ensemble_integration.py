@@ -1,14 +1,15 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: integración ensemble / GerryChain
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
 FECHA: 2026-11-12
 CAMBIO: mantiene GerryChain como capacidad reutilizable interna y comprueba que
 no reaparece como control en la interfaz productiva de cuatro campos.
 MOTIVO: separar producción territorial de la generación de alternativas sin
 modificar el contrato ni la ejecución interna de GerryChain.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_ensemble_integration_v1.2.0_20261112.py
+CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
+ANTERIOR: legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
 """
 from __future__ import annotations
 
@@ -151,6 +152,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             hard_constraint_violations(data, data.initial_assignment, contract),
         )
 
+    # foto: 2026-12-05 COMARCAS.csv es una fuente oficial con sha256 fijo en inputs/MANIFEST.sha256, no cambia con un cierre
     def test_aragon_config_and_comarca_source_are_pinned(self):
         source = ROOT / "inputs/COMARCAS.csv"
         if source.is_file():
