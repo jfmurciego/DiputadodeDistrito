@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.931
+Versión: 1.0.932
 Fecha: 2026-12-05
-Alcance: T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids
+Alcance: T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr1d-autorizacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ff67a006316ed8255a866c7f334398ea5eed319a
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d8919a24c0c8142006cf32a803c1f9ba8fbacd8a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ff67a006316ed8255a866c7f334398ea5eed319a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
 - 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
 - 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
 - 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
