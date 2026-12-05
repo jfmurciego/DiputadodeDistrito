@@ -518,6 +518,7 @@
   "test_t599_catalogo_historico": 6,
   "test_t599_ids_historico": 1,
   "test_t599_registro_historico": 1,
+  "test_t599_visor_datos_historico": 1,
   "test_t600_paquete_fuentes_otra_referencia": 27.7,
   "test_t608_scripts_por_ruta_sin_pythonpath": 0.9,
   "test_t609_p80_referencia": 0.1,
