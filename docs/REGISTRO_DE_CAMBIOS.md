@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.944
+Versión: 1.0.945
 Fecha: 2026-12-05
-Alcance: T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)
+Alcance: T-742 — Pin de autonómicas al P75 47049146822
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t741-asambleas-interior.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2f4f1a58727eac3ce5ad86a44fa1107303ff8bad
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t742-pin-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:adce57eb9b5c920f343907154d525dd17518a659
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:2f4f1a58727eac3ce5ad86a44fa1107303ff8bad
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.945 · [2026-12-05 — T-742 — Pin de autonómicas al P75 47049146822](registro/2026-12-05_claude-t742-pin-aut.md)
 - 1.0.944 · [2026-12-05 — T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)](registro/2026-12-05_claude-t741-asambleas-interior.md)
 - 1.0.943 · [2026-12-05 — B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2](registro/2026-12-05_claude-tb-r2-almacenamiento.md)
 - 1.0.942 · [2026-12-05 — T-599 — PR 3b: el histórico por época llega al sitio y a los resultados ligeros](registro/2026-12-05_claude-t599-pr3b-visor-datos-historico.md)
