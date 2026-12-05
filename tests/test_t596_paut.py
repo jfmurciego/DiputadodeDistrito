@@ -81,13 +81,25 @@ class Estructura(unittest.TestCase):
         self.assertEqual(pasos[2]["with"]["claude_args"], viejo["revisar"]["steps"][1]["with"]["claude_args"])
         self.assertIn("no de la PR", pasos[2]["with"]["prompt"])
         self.assertEqual(self.jobs["revisor"]["permissions"], viejo["revisar"]["permissions"])
-        self.assertEqual(json.dumps(self.jobs["veredicto"]["steps"]),
-                         json.dumps(viejo["veredicto"]["steps"]).replace("needs.revisar.", "needs.revisor."))
+        # T-550 (P90 1.9.0): el veredicto añade el fallo cerrado de la revisión obligatoria (variables y un SHA distinto = error); el resto,
+        # la misma publicación del veredicto que `revisor-pr.yml`: mismo paso, mismas variables y mismo cuerpo desde `marca=`.
+        nuevo_v, viejo_v = self.jobs["veredicto"]["steps"][0], viejo["veredicto"]["steps"][0]
+        self.assertEqual(nuevo_v["name"], viejo_v["name"])
+        self.assertLessEqual(set(viejo_v["env"]), set(nuevo_v["env"]))
+        cola = lambda run: run[run.index('marca="<!-- ddd-revisor -->"'):].replace("needs.revisar.", "needs.revisor.")
+        self.assertEqual(cola(nuevo_v["run"]), cola(viejo_v["run"]))
+        self.assertEqual(len(self.jobs["veredicto"]["steps"]), len(viejo["veredicto"]["steps"]))
         self.assertEqual(self.jobs["veredicto"]["permissions"], {"pull-requests": "write"})
-        self.assertEqual(self.jobs["veredicto"]["needs"], "revisor")
-        self.assertEqual(self.jobs["revisor_comprobar"]["steps"], viejo["comprobar"]["steps"])
+        self.assertEqual(self.jobs["veredicto"]["needs"], ["revisor_comprobar", "revisor"])
+        # La comprobación conserva las salidas y los avisos del paso viejo (token ausente, borrador o fork, `listo=true`), tras el checkout de `main`.
+        nuevo_c = next(x for x in self.jobs["revisor_comprobar"]["steps"] if x.get("id") == "c")
+        self.assertEqual(nuevo_c["env"]["TOKEN"], viejo["comprobar"]["steps"][0]["env"]["TOKEN"])
+        for trozo in ("Sin CLAUDE_CODE_OAUTH_TOKEN: revisor omitido.", 'echo "listo=true" >> "$GITHUB_OUTPUT"'):
+            self.assertIn(trozo, nuevo_c["run"])
         self.assertTrue(self.jobs["revisor_comprobar"]["if"].startswith("github.event_name == 'pull_request' &&"))
-        self.assertIn(viejo["comprobar"]["if"].strip(), self.jobs["revisor_comprobar"]["if"])
+        for trozo in ("github.event.pull_request.draft == false", "github.event.pull_request.user.type != 'Bot'"):
+            self.assertIn(trozo, self.jobs["revisor_comprobar"]["if"])
+            self.assertIn(trozo, viejo["comprobar"]["if"])
 
     def test_labeled_y_ready_for_review_no_lanzan_la_ci(self):
         """Los jobs de P90 sin `needs` que miran `pull_request` exigen opened/synchronize/reopened: con `labeled` o
