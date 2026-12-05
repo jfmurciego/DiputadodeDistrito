@@ -3,9 +3,9 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.3_20261205.py
-CAMBIOS: 1.5.0 (T-742): guardia del fijado. Antes de subir nada, si el informe de R2 de esa clave tiene un sha256 distinto del que fija `configuracion/doble_vuelta_publicada.json`
+VERSIÓN: 1.5.1 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.5.0_20261205.py
+CAMBIOS: 1.5.1 (T-749): pasa el territorio a `restaurar_estado_r2.buscar/restaurar`, que ya reconoce el paquete de campaña `ddd-minimo-<run>-M08-campaign-…--<territorio>` (aut03 daba SIN_PAQUETE_EN_R2). 1.5.0 (T-742): guardia del fijado. Antes de subir nada, si el informe de R2 de esa clave tiene un sha256 distinto del que fija `configuracion/doble_vuelta_publicada.json`
   (mismo `informe_clave`), sale 4 con `P75_PIN_ATRASADO`: un P75 anterior reescribió la clave fija sin que se fijara su sha256 y este lo pisaría de nuevo (P40 caía con INFORME_SHA256_DISTINTO el 26-11 y el 05-12). Hay que fijar el sha256 del último P75 y relanzar.
   1.4.3 (T-692): una comunidad (o territorio) sin filas de bloques de su elección es `SIN_BLOQUES`: apartada con motivo, como CUADRE_NO_OK, y las demás siguen (antes ValueError → `ERROR`, fallo que rompía la P75: aut18 y aut19, run 46954291671).
   1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
@@ -398,7 +398,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     fila.update(aproximado_en_distrito=bool(c_.get("aproximado_en_distrito", man.get("aproximado_en_distrito"))),
                 nivel=c_.get("nivel", man.get("nivel")), sha256_votos=dv.sha256(csvp))
     man_r2 = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man_r2)
+    hallado = rr.buscar(run, "M08", man_r2, aut)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -408,7 +408,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         return fila
     fila["carpeta_r2"], fila["sha256_paquete_entrada"] = clave.rsplit("/", 2)[0], ent.get("sha256")
     estado_dir = trabajo / aut / "estado"
-    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp)
+    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp, territorio=aut)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -479,7 +479,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila = {"territorio": territorio, "run": run, "estado": "ERROR", "trae_m07": None, "sin_casar_pct": None, "sin_bloque_pct": None, "votos_total": None,
             "sha256_paquete_entrada": None, "sha256_salida": None, "carpeta_r2": None}
     man = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man)
+    hallado = rr.buscar(run, "M08", man, territorio)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -490,7 +490,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila["carpeta_r2"] = clave.rsplit("/", 2)[0]
     fila["sha256_paquete_entrada"] = ent.get("sha256")
     estado = trabajo / territorio / "estado"
-    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp)
+    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp, territorio=territorio)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
