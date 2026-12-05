@@ -29,6 +29,11 @@
    "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASU.VectorStatisticalUnit/items"
   },
   "resultados_electorales": {
+   "2023-05-28": {
+    "proveedor": "Ministerio del Interior — Infoelectoral",
+    "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04202305_MESA.zip",
+    "sha256": "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"
+   },
    "2023-07-23": {
     "proveedor": "Ministerio del Interior — Infoelectoral",
     "url": "https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/02202307_MESA.zip",

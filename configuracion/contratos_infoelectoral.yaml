@@ -1,6 +1,6 @@
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: contratos de fuentes oficiales Infoelectoral (Ministerio del Interior) por mesa
-# VERSIÓN: 1.2.3 · FECHA: 2026-11-12 · ESTADO: candidato
+# VERSIÓN: 1.2.4 · FECHA: 2026-12-05 · ESTADO: candidato
 # FUNCIÓN: fija URL, huella, ficheros, provincia y totales de control de cada elección adquirida del
 #   ZIP oficial por mesa. Los totales sin CERA se verificaron sobre el ZIP real el 30-10-2026 y cuadran
 #   con la Resolución de la JEC de 30-08-2023 (BOE) menos el CERA publicado por la JEC.
@@ -9,7 +9,15 @@
 # CAMBIOS 1.2.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.2.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.2.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/configuracion/contratos_infoelectoral_v1.2.2_20261112.yaml
+# CAMBIOS 1.2.4 (T-741): alta de `ceuta_asamblea_local_2023` (aut18) y `melilla_asamblea_local_2023` (aut19) desde el fichero por mesa de las
+#   elecciones locales del 28-05-2023 (04202305_MESA.zip, sha256 20dac696…, espejo en el release fuente-infoelectoral-municipales-202305; recortes y
+#   FICHEROS.doc en fuentes/infoelectoral_asambleas_2023/, T-676). Sustituyen al snapshot de EleccionesDB, cuyo export upstream ya no existe. El CERA no
+#   viene en los ficheros de mesas de las locales: va como DERIVADO (total oficial de los ficheros 07/08 − suma de mesas) y `resolve` solo lo acepta con
+#   las condiciones de D-274 (herramientas/fuente_infoelectoral_mesas.py 1.3.0). `source_url` sigue el patrón de las generales
+#   (`{tipo}{AAAA}{MM}_MESA.zip`, el nombre original del ZIP del release); no se pudo comprobar desde la nube (403 del proxy). P12 baja de R2, luego de la URL y
+#   luego del espejo (release del repositorio, comprobado con la API: 8 503 878 bytes) y verifica el sha256 en los tres casos.
+# ANTERIOR (1.2.3): legacy/configuracion/contratos_infoelectoral_v1.2.3_20261112.yaml
+# ANTERIOR (1.2.2): legacy/configuracion/contratos_infoelectoral_v1.2.2_20261112.yaml
 schema: ddd-infoelectoral-contracts/1.0
 contracts:
   congreso_huesca_2023-07-23:
@@ -2553,3 +2561,73 @@ contracts:
       null_votes: 294
       voters: 27472
       cera_records: 1
+  ceuta_asamblea_local_2023:
+    territory_id: aut18
+    election_date: '2023-05-28'
+    publisher: Ministerio del Interior — Infoelectoral
+    license: 'CC BY 4.0 (datos.gob.es); cita obligatoria: «Origen de los datos: Ministerio del Interior»'
+    source_url: https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04202305_MESA.zip
+    source_sha256: 20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3
+    source_bytes: 8503878
+    mirror: {release_tag: fuente-infoelectoral-municipales-202305, asset: 04202305_MESA.zip}
+    election_prefix: '04202305'
+    files:
+      mesas: 09042305.DAT
+      candidaturas_mesa: 10042305.DAT
+      candidaturas: 03042305.DAT
+    province: '51'
+    expected:
+      ccaa: '18'
+      sections: 56
+      polling_stations: 96
+      parties: 8
+      candidate_votes: 33753
+      blank_votes: 393
+      null_votes: 385
+      voters: 34531
+      census: 60342
+      cera_records: 0
+    official_totals:
+      publisher: Ministerio del Interior — Infoelectoral, totales de comunidad de los ficheros 07 y 08 (elecciones locales 28-05-2023, asamblea de Ceuta)
+      census_total: 63301
+      voters_total: 34685
+      candidate_votes_total: 33888
+      blank_votes_total: 394
+      null_votes_total: 403
+      cera: {origen: derivado, census: 2959, voters: 154, candidate_votes: 135, blank_votes: 1, null_votes: 18}
+      exclusion_documentada: {path: fuentes/infoelectoral_asambleas_2023/FICHEROS.doc, sha256: b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5, cita: 'no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes'}
+  melilla_asamblea_local_2023:
+    territory_id: aut19
+    election_date: '2023-05-28'
+    publisher: Ministerio del Interior — Infoelectoral
+    license: 'CC BY 4.0 (datos.gob.es); cita obligatoria: «Origen de los datos: Ministerio del Interior»'
+    source_url: https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/04202305_MESA.zip
+    source_sha256: 20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3
+    source_bytes: 8503878
+    mirror: {release_tag: fuente-infoelectoral-municipales-202305, asset: 04202305_MESA.zip}
+    election_prefix: '04202305'
+    files:
+      mesas: 09042305.DAT
+      candidaturas_mesa: 10042305.DAT
+      candidaturas: 03042305.DAT
+    province: '52'
+    expected:
+      ccaa: '19'
+      sections: 44
+      polling_stations: 87
+      parties: 8
+      candidate_votes: 29148
+      blank_votes: 392
+      null_votes: 469
+      voters: 30009
+      census: 55198
+      cera_records: 0
+    official_totals:
+      publisher: Ministerio del Interior — Infoelectoral, totales de comunidad de los ficheros 07 y 08 (elecciones locales 28-05-2023, asamblea de Melilla)
+      census_total: 61138
+      voters_total: 30239
+      candidate_votes_total: 29359
+      blank_votes_total: 394
+      null_votes_total: 486
+      cera: {origen: derivado, census: 5940, voters: 230, candidate_votes: 211, blank_votes: 2, null_votes: 17}
+      exclusion_documentada: {path: fuentes/infoelectoral_asambleas_2023/FICHEROS.doc, sha256: b441f5f5f2f3d61943d17f27db8f190b9788cbd1fcaa3976853fb2d98a2d37a5, cita: 'no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes'}
