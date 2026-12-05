@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.929
+Versión: 1.0.930
 Fecha: 2026-12-05
-Alcance: T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)
+Alcance: T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t550-exigir-revision.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:225de229f29962b329d24664702ffb14e67dd5ab
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2fe44b905b9a0265d38636c9b4bf3ea965d873a7
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:225de229f29962b329d24664702ffb14e67dd5ab
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
 - 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
 - 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
 - 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
