@@ -3,12 +3,12 @@
 """Producto territorial en R2 con identidad canónica (T-598b, D-256): P10, P20, P30 y la cadena de P00 sin artefactos de Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Producto territorial en R2
-FECHA: 2026-12-02
+FECHA: 2026-12-05
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+ANTERIOR: legacy/herramientas/producto_r2_v1.0.0_20261202.py (fichero nuevo)
+CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y `CONSERVAR_COPIA_DISTINTA` nombra el campo que difiere (identidad / ContentLength). 1.0.0: fichero nuevo.
 MOTIVO: D-233/D-242/D-253 y D-256. La puerta 02 certificaba el producto por el digest del ZIP de Actions; sin artefacto no había
   identidad. D-256 (propietario vía Planificador, 02-12): la identidad es el sha256 de un ÍNDICE CANÓNICO (una línea
   «<sha256>  <ruta>» por fichero, ordenada por ruta en bytes UTF-8, con «\\n» final); no depende de la compresión ni del orden del
@@ -431,6 +431,30 @@ def existe(args) -> int:
     return 0
 
 
+def _copiar(cfg: dict, origen: str, destino: str, cab: dict | None = None) -> None:
+    """Copia un objeto de R2 a otra clave sin bajarlo, con `copy-object` (una sola parte, hasta 5 GB) y los metadatos del origen
+    escritos de forma explícita. T-739 (aut03, run 47528751282): `aws s3 cp` copia en multiparte por encima de 8 MB y la copia
+    no traía `identidad`. Comprueba después la identidad y el tamaño y dice qué campo difiere."""
+    cab = cab or _cabecera(cfg, origen)
+    if cab is None:
+        raise ProductoError(AUSENTE, f"CONSERVAR_SIN_PRODUCTO: {origen} no está en R2")
+    meta = dict(cab.get("Metadata") or {})
+    orden = ["s3api", "copy-object", "--bucket", cfg["bucket"], "--key", destino, "--copy-source", f"{cfg['bucket']}/{origen}",
+             "--metadata-directive", "REPLACE", "--metadata", json.dumps(meta, sort_keys=True)]
+    if cab.get("ContentType"):
+        orden += ["--content-type", cab["ContentType"]]
+    _aws(orden, cfg)
+    cab2 = _cabecera(cfg, destino) or {}
+    meta2 = cab2.get("Metadata") or {}
+    difiere = []
+    if normalizar(meta2.get("identidad")) != normalizar(meta.get("identidad")):
+        difiere.append(f"identidad (origen {meta.get('identidad')!r}, copia {meta2.get('identidad')!r})")
+    if cab2.get("ContentLength") != cab.get("ContentLength"):
+        difiere.append(f"ContentLength (origen {cab.get('ContentLength')}, copia {cab2.get('ContentLength')})")
+    if difiere:
+        raise ProductoError(DISTINTA, f"CONSERVAR_COPIA_DISTINTA: {destino} difiere en {' y '.join(difiere)}")
+
+
 def conservar(args) -> int:
     run = _run(args)
     cfg = _config()
@@ -448,11 +472,7 @@ def conservar(args) -> int:
         if previo is not None and normalizar((previo.get("Metadata") or {}).get("identidad")) != ident:
             raise ProductoError(DISTINTA, f"CONSERVAR_CLAVE_OCUPADA: {destino} ya existe con otra identidad")
         for suf in ("", ".indice"):
-            _aws(["s3", "cp", f"s3://{cfg['bucket']}/{k}{suf}", f"s3://{cfg['bucket']}/{destino}{suf}",
-                  "--metadata-directive", "COPY", "--only-show-errors"], cfg)
-        cab2 = _cabecera(cfg, destino) or {}
-        if normalizar((cab2.get("Metadata") or {}).get("identidad")) != ident or cab2.get("ContentLength") != cab.get("ContentLength"):
-            raise ProductoError(DISTINTA, f"CONSERVAR_COPIA_DISTINTA: {destino}")
+            _copiar(cfg, k + suf, destino + suf, cab if not suf else None)
         # `artifact_name` y `sha256`: las claves que lee localizar_artefacto_durable (manifiesto 1.0, T-573); aquí sha256 = identidad.
         entradas[papel] = {"nombre": nombre, "clave": destino, "origen": k, "identidad": ident, "artifact_name": nombre, "sha256": ident}
         print(f"CONSERVADO {papel} clave={destino} identidad={ident}")
