@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-12-05T17:39:23.498854+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-12-05T18:46:34.789258+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
