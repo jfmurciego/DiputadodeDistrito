@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.943
+Versión: 1.0.944
 Fecha: 2026-12-05
-Alcance: B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2
+Alcance: T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-tb-r2-almacenamiento.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:52f185796a0e726faf34416b0466f79a19b53203
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t741-asambleas-interior.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2f4f1a58727eac3ce5ad86a44fa1107303ff8bad
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:52f185796a0e726faf34416b0466f79a19b53203
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.944 · [2026-12-05 — T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)](registro/2026-12-05_claude-t741-asambleas-interior.md)
 - 1.0.943 · [2026-12-05 — B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2](registro/2026-12-05_claude-tb-r2-almacenamiento.md)
 - 1.0.942 · [2026-12-05 — T-599 — PR 3b: el histórico por época llega al sitio y a los resultados ligeros](registro/2026-12-05_claude-t599-pr3b-visor-datos-historico.md)
 - 1.0.941 · [2026-12-05 — T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)](registro/2026-12-05_t737-snapshot-eleccionesdb.md)
