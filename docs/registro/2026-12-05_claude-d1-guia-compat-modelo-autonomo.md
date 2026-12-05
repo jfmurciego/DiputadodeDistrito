@@ -1,0 +1,6 @@
+## 2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo
+
+- **Causa.** El Planificador pidió comprobar el apartado 7 de la guía (T-550/552/554, D-287) contra el modelo autónomo antes de pasárselo al propietario: ningún ajuste debe parar las fusiones.
+- **Cambio.** `docs/GUIA_AJUSTES_GITHUB.md` 1.2.0 (copia de la 1.1.0 en `legacy/docs/`): apartado 8 con una línea por paso («seguro» o «rompe X»), contrastado con `main` y la regla activa `proteger-main` (bypass del administrador y de la app de registro en «Always»; PAUT fusiona con el token de la app). Dos correcciones del apartado 7: «Allow auto-merge» no se desactiva todavía (la fusión nativa de las sesiones, `ccr/auto_merge`, la necesita) y el bypass queda en «Always» hasta probar con una PR de documentación.
+- **Pruebas.** `GovernanceHeaders`, `test_t220_renombrado` y el guardián en local. La lectura de la regla activa y de los workflows es de solo lectura; no se ha podido leer desde la nube el permiso por defecto del token de Actions (403 del proxy): se apoya en que los 11 workflows declaran `permissions:`.
+- **Riesgos.** Que la fusión por API del administrador con «Require a pull request» + Code Owners pase por bypass no es comprobable desde la nube: queda como prueba con una PR solo de documentación. Sin cambios en código, workflows ni ajustes.

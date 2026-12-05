@@ -1,0 +1,6 @@
+## 2026-12-05 — T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir
+
+- **Causa.** Criterio de T-548 (informe T-509, apartado 4): aserciones de texto < 10 %. El 30-11 eran el 18,6 %; el 05-12, 3.437 de 19.242 (17,9 %, contadas solo en los tests que se ejecutan, sin `tests/legacy/`). Bajar al 10 % exige reescribir unas 1.600 aserciones; los 25 ficheros con más literales suman el 29 % de ellas. Sin tope, cada PR con tests de workflows las sube.
+- **Cambio.** `tests/test_t548_aserciones_texto.py`: cuenta con el método del inventario (`assertIn/assertNotIn/assertRegex` con literal, o `assert "…" in x`) y falla si el porcentaje pasa de `LIMITE_PORCENTAJE` (18,0); otro test falla si queda más de un punto por debajo, para bajar el tope tras cada lote de reescrituras. Solo tests; no reescribe ni borra ninguno.
+- **Pruebas.** Con el árbol actual, verde en 3 s; con el tope forzado a 17,0 falla y da las cifras. `GovernanceHeaders`, `test_t220_renombrado` y el guardián en local.
+- **Riesgos.** **No cumple el criterio < 10 %**: lo congela en el 18 %. Llegar al 10 % es una serie de reescrituras (comprobación estructural en lugar de literal) fichero a fichero; no se hace sin orden porque debilita la prueba si se hace mal. Sin efecto en motor, workflows ni huellas.

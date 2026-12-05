@@ -1,4 +1,5 @@
-"""Versión 1.0.2; 2026-12-02; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.1_20261202.py.
+"""Versión 1.0.3; 2026-12-05; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.2_20261205.py
+Cambio 1.0.3 (T-730): marca «# foto» en test_contract_changes_only_identity_paths_and_k (guardián T-728).
 Cambio 1.0.2 (T-637): el gemelo se compara con su 407 solo mientras los dos están en la misma referencia temporal. Cuando la
   campaña regenera el 407 con 2025 (D-236; nac43, P00 46776024414), el gemelo (K de los escaños de 2023, D-19) conserva su
   referencia y se comprueba que es coherente con ella (rutas y filtro de año).
@@ -93,6 +94,7 @@ class Congreso350Tests(unittest.TestCase):
                 self.assertEqual(parent_infoe, twin_infoe)
                 self.assertIn(pilot["name"], labels)
 
+    # foto: 2026-12-05 2023 es la referencia de los escaños BOE-A-2023-18907 (D-19); el test ya tolera que el 407 se regenere con otra referencia (T-637)
     def test_contract_changes_only_identity_paths_and_k(self):
         for tid, p in self.twins.items():
             with self.subTest(territory=tid):

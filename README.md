@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-12-05T11:37:45.388863+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-12-05T18:46:34.789258+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
@@ -38,7 +38,7 @@ FT = **fuentes territoriales (01)** · G = **generación territorial (02)** · F
 |---|:---:|:---:|:---:|:---:|:---:|---|---|---|---|---|
 | **01 Andalucía** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43736363274 · SUCCESS | — | — | — |
 | **02 Aragón** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43742224175 · SUCCESS | — | — | — |
-| **03 Principado de Asturias** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43742340201 · SUCCESS | — | — | — |
+| **03 Principado de Asturias** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 47542153579 · SUCCESS | — | — | — |
 | **04 Islas Baleares** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43734347063 · SUCCESS | — | — | — |
 | **05 Canarias** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43733630946 · SUCCESS | — | — | — |
 | **06 Cantabria** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43745191560 · SUCCESS | — | — | — |

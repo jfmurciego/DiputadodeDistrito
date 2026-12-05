@@ -17,11 +17,11 @@
    "sha256_csv": "88a1531ab2a8d317c18a71d00b6e9a82836ff29f445af2a22834ba145e0d5775"
   },
   "aut03": {
-   "run_id": "43742340201",
-   "blob_sha": "15187079d9ca2c62668c2ff447397527d7b8d5c7",
-   "sha256_origen": "f2554454ea84b36671a708d9c3b911bdaa960dbc2bae4543780caa384a435478",
+   "run_id": "47542153579",
+   "blob_sha": "2c5dec0c11af1e75ccbb9cdcb69eb01e9ada484d",
+   "sha256_origen": "b7d95d82de4dd4a9f9c2acbae1adb90f206b08dae32edf5e93ab5f3370e78ad0",
    "distritos": 45,
-   "sha256_csv": "feffa92faa169829657e59b6e72ae5b3fd562fa3486e6294077c2bf01988d3e2"
+   "sha256_csv": "0bac673447cfe2eff32e3b7990a45d50cd2200d06eb4c0eb9a5349250d29649a"
   },
   "aut04": {
    "run_id": "43734347063",

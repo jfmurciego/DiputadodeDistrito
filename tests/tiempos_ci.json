@@ -1,5 +1,5 @@
 {
- "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local",
+ "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local · T-737: test_t737_snapshot_eleccionesdb (~7 s) medido en local · T-741: test_t741_asambleas_p12 (~3 s) medido en local",
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
@@ -479,6 +479,7 @@
   "test_t510_p40_r2_publicacion": 0.2,
   "test_t511_presupuesto_ventana": 0.4,
   "test_t513_limites_chat": 0.1,
+  "test_t514_fichas": 0.1,
   "test_t516_guion_lanzar": 8.3,
   "test_t527_espejo_registro": 0.7,
   "test_t529_mapa_almacenamiento": 3.6,
@@ -487,7 +488,11 @@
   "test_t541a_reanudacion": 0.6,
   "test_t544_tamano_ficheros": 0.5,
   "test_t545_legacy": 0.0,
+  "test_t546_retirados_arbol": 1.0,
+  "test_t548_aserciones_texto": 4.0,
   "test_t548_codigo_sin_cita": 2.0,
+  "test_t550_exigir_revision": 0.1,
+  "test_t552_llaves_r2": 1.0,
   "test_t553_permisos_workflows": 0.6,
   "test_t556_p90_entorno_publicacion": 0.5,
   "test_t557_licencia_polyform": 0.0,
@@ -514,7 +519,9 @@
   "test_t596_paut": 1.8,
   "test_t598a_sin_artefactos_r2": 6.3,
   "test_t598b_ensayo_campana": 25.0,
-  "test_t598b_producto_r2": 55.0,
+  "test_fijos_r2_sin_huecos": 1.0,
+  "test_tb_ensayo_historico_r2": 3.0,
+  "test_t598b_producto_r2": 70.0,
   "test_t599_catalogo_historico": 6,
   "test_t599_ids_historico": 1,
   "test_t599_registro_historico": 1,
@@ -654,7 +661,7 @@
   "test_workflows_principales_ligeros": 0.3,
   "test_workflows_regresion_manual": 0.0,
   "test_t710_m05_exentos": 10.0,
-  "test_t704b_comparar_ganadores": 2,
-  "test_t704b_p26_imagen": 2
+  "test_t737_snapshot_eleccionesdb": 7.0,
+  "test_t741_asambleas_p12": 3.0
  }
 }

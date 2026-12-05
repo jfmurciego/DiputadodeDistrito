@@ -4,7 +4,7 @@
  * Monta el sitio como test_visor_v4_historico.js (visor/v4 en la raíz, visor/v2 en /v2/, datos_abiertos/INDEX.json) y añade a /data/viewer-results.json los `historico_m08` de dos provincias por elección
  * (Álava en verde, Madrid en ámbar con su aviso) con un M08 sintético en /data/results/epoca/<AAAA-MM>/<nacNN>/<run>/m08.geojson (K franjas del recuadro de la provincia; K = escaños del contrato de la elección,
  * leídos de configuracion/historico_epoca/contrato_AAAA_MM.json). Lo que se prueba es la lectura, el color, la etiqueta y el aviso, no la geometría. Para cada una de las cinco elecciones: el botón
- * #epoca-toggle existe, activarlo pinta solo los distritos de esas dos provincias (K álava + K madrid) con ganador y color, la etiqueta es «Distritos de <fecha>, con datos de esa época», sale el aviso ámbar,
+ * #epoca-toggle existe, activarlo pinta solo los distritos de esas dos provincias (K de Álava + K de Madrid) con ganador y color, la etiqueta es «Distritos de <fecha>, con datos de esa época», sale el aviso ámbar,
  * una provincia sin mapa de su época (Teruel) lo dice y desactivarlo vuelve a los 407 distritos de hoy. En 2023 no hay botón. Salida: un JSON por elección. */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
