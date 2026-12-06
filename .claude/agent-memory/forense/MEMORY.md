@@ -48,3 +48,5 @@ estable (`causa_id` de la salida). Causa nueva: añádela aquí en la PR del arr
 | `ensemble_sin_sha256` | Publicación: «sin ensemble_sha256 acreditado» (exit 56) | El despliegue no pasa el sha256 del zip al publicador | `sha256sum` como output · #418 |
 | `ensemble_guarda_proyectado` | Republicación: «No se reconoce la copia analítica proyectada esperada» | La guarda exigía candidatos proyectados y ya vienen en WGS84 | Validación por candidato · #421 |
 | `ensemble_web_por_seccion` | «distritos observados 532 != 3» | La copia web lleva una feature por sección | `dissolve_by_district` · #424 |
+| `ine_sin_intermedio_fnmt` | `curl (60) SSL certificate problem` al bajar de www.ine.es desde la nube | El INE no envía el certificado intermedio FNMT y el proxy bloquea www.cert.fnmt.es | Bajar del espejo R2 con sha256 (`fuente_r2.py bajar`, rc 3 → INE); nunca desactivar TLS |
+| `indice_r2_nombre_campana` | `SIN_COPIA_R2` de campañas con copia en el archivo | El lector `_indice_r2` exigía `-M06\|-M08` al final y los de campaña acaban en `-campaign-<run>-<n>--<ranura>--<id>` | Regex `-(M0[68])(?:-campaign-.*)?$` · T-746c |

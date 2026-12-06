@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.945
-Fecha: 2026-12-05
-Alcance: T-742 — Pin de autonómicas al P75 47049146822
+Versión: 1.0.961
+Fecha: 2026-12-06
+Alcance: Coordinador — lecciones 05-06/12 y estado
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t742-pin-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:adce57eb9b5c920f343907154d525dd17518a659
+Cambios/motivo: entrada docs/registro/2026-12-06_coordinador-lecciones-06-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:270965173b46c35580694d5ad556a4bbacbebbad
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,22 @@ Anterior: git:adce57eb9b5c920f343907154d525dd17518a659
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.961 · [2026-12-06 — Coordinador — lecciones 05-06/12 y estado](registro/2026-12-06_coordinador-lecciones-06-12.md)
+- 1.0.960 · [2026-12-06 — T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo](registro/2026-12-06_t599-pr2d-padron-29005.md)
+- 1.0.959 · [2026-12-06 — T-746d — test_t527: espejo = registro, sin número fijo](registro/2026-12-06_t746d-espejo-487.md)
+- 1.0.958 · [2026-12-06 — T-746e — Ceuta y Melilla (aut18, aut19): votos de la Asamblea sobre el run M08 vigente 47598808416](registro/2026-12-06_t746e-votos-aut18-19.md)
+- 1.0.957 · [2026-12-06 — T-742c — Pin de autonómicas al informe completo 18/19](registro/2026-12-06_t742c-pin-completo.md)
+- 1.0.956 · [2026-12-06 — T-599 — PR 2c: las fuentes del INE del ensayo de época se toman de R2 (el runner no valida el certificado del INE)](registro/2026-12-06_claude-t599-pr2c-fuentes-r2.md)
+- 1.0.955 · [2026-12-06 — T-742c — Pin de autonómicas al informe intermedio 17/19 (no publicable)](registro/2026-12-06_t742c-pin-intermedio.md)
+- 1.0.954 · [2026-12-05 — T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)](registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md)
+- 1.0.953 · [2026-12-05 — T-599 — PR 5b: la V4 pinta los «distritos de su época»](registro/2026-12-05_claude-t599-pr5b-visor-v4-epoca.md)
+- 1.0.952 · [2026-12-05 — T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)](registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md)
+- 1.0.951 · [2026-12-05 — T-748 — Comparar la partición de los candidatos del P30 con el mapa publicado (herramienta y P80)](registro/2026-12-05_claude-t748-comparar-particion-p30.md)
+- 1.0.950 · [2026-12-05 — T-749 — `restaurar_estado_r2.buscar` reconoce el paquete de campaña](registro/2026-12-05_claude-t749-buscar-campana.md)
+- 1.0.949 · [2026-12-05 — T-742 — P75 no pisa un informe que el fijado de P40 no conoce](registro/2026-12-05_claude-t742-p75-pin.md)
+- 1.0.948 · [2026-12-05 — T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña](registro/2026-12-05_t746c-indice-r2-campana.md)
+- 1.0.947 · [2026-12-05 — T-746 — main en verde: contador del espejo (483) y votos de aut03 sobre el mapa vigente 47542153579](registro/2026-12-05_t746-main-verde-aut03.md)
+- 1.0.946 · [2026-12-05 — T-599 — PR 5a: el catálogo de procedencia, privado y público, admite los mapas por época](registro/2026-12-05_claude-t599-pr5a-procedencia-historico.md)
 - 1.0.945 · [2026-12-05 — T-742 — Pin de autonómicas al P75 47049146822](registro/2026-12-05_claude-t742-pin-aut.md)
 - 1.0.944 · [2026-12-05 — T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)](registro/2026-12-05_claude-t741-asambleas-interior.md)
 - 1.0.943 · [2026-12-05 — B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2](registro/2026-12-05_claude-tb-r2-almacenamiento.md)

@@ -184,6 +184,9 @@ def deshacer_auto(doc):
     from tests import _t554  # T-554 (P40 1.15.0, P50 1.6.0, P70 1.5.0), la más nueva: la puerta humana `irreversible`
     doc = _t554.deshacer_auto(doc)
     if isinstance(doc, dict) and doc.get("name") in NOMBRES:
+        if doc["name"] == "P80 Verificación del motor":  # T-748 (P80 1.4.0), posterior: «comparar con el publicado»
+            from tests import _t748
+            doc = _t748.deshacer(doc)
         if doc["name"] == "P80 Verificación del motor":  # T-697 (P80 1.3.0), posterior: el motor pasa a la imagen
             from tests import _t697
             doc = _t697.deshacer(doc)
