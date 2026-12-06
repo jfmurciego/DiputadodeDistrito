@@ -674,6 +674,7 @@
   "test_t748_comparar_particion_p30": 1.0,
   "test_t747a_reagregar_votos_aut": 0.3,
   "test_t747a_job_p77": 0.3,
-  "test_t747c_fuentes_del_repo": 0.3
+  "test_t747c_fuentes_del_repo": 0.3,
+  "test_t746b_p00_resultado": 0.1
  }
 }
