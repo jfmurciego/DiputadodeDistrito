@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.971
+Versión: 1.0.973
 Fecha: 2026-12-06
-Alcance: T-599 — PR 2e: huella nueva del padrón 29005 (el INE cambió la tabla; D-198)
+Alcance: T-730 — Lista del guardián T-728, lote 4 (15 de 57)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t599-2e-padron-29005-huella.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d89f03c1033a1abcfc33e79a173377d97040f866
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t730-lote4.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0905fbc1314d2e61947d7c0bedc64d70c9c60d5d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:d89f03c1033a1abcfc33e79a173377d97040f866
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.973 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 4 (15 de 57)](registro/2026-12-05_claude-t730-lote4.md)
+- 1.0.972 · [2026-12-05 — T-550 — P90: el revisor independiente es obligatorio en las PR que tocan rutas protegidas (enganche)](registro/2026-12-05_claude-t550-enganche-revisor.md)
 - 1.0.971 · [2026-12-06 — T-599 — PR 2e: huella nueva del padrón 29005 (el INE cambió la tabla; D-198)](registro/2026-12-06_t599-2e-padron-29005-huella.md)
 - 1.0.970 · [2026-12-05 — T-745 — P12 de aut17 (La Rioja, Parlamento 2023) desde el CSV oficial por mesa del Gobierno de La Rioja](registro/2026-12-05_claude-t745-larioja-oficial.md)
 - 1.0.969 · [2026-12-06 — T-746b — P40 1.15.0 y P00 1.5.2: el job queda en rojo si la subida a R2 no terminó, y la campaña P00 sale en rojo registrando antes su estado](registro/2026-12-06_t746b-p40-subida-falla.md)
