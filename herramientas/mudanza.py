@@ -94,8 +94,14 @@ def _es_fichero_raiz(n: str, orig: dict) -> bool:
     return "." in n
 
 
+_RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
+
+
 def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
-    """Si el origen va tras `/`, solo vale cuando esa barra cuelga de la raíz del repositorio."""
+    """Si el origen va tras `/`, solo vale cuando esa barra cuelga de la raíz del repositorio.
+    Una URL del sitio publicado (`href="visor/"`, `fetch("dashboard/x.json")`) no es una ruta del repositorio."""
+    if _RE_URL_SITIO.search(texto[max(0, ini - 80):ini]):
+        return False
     if ini == 0 or texto[ini - 1] != "/":
         return True
     m = re.search(r"([\w.${}-]*)$", texto[max(0, ini - 40):ini - 1])
@@ -138,6 +144,11 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
 
         res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", alt), lit_barra, res)
         res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", alt), lit_path, res)
+    if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig:
+        res, k = re.subn(r"(?m)^(\s*)context: \.\n(?!\s*file:)", lambda m: f"{m.group(1)}context: .\n{m.group(1)}file: {orig['Dockerfile']}\n", res)
+        res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)
+        if k + k2:
+            cuenta["Dockerfile (-f / file:)"] += k + k2
     if rel.endswith(".py"):
         for viejo, nuevo in mapa.get("modulos_python", {}).items():
             res, k = re.subn(r"(?m)^(\s*(?:from|import)\s+)" + re.escape(viejo) + r"(?=[\s.])", lambda m: m.group(1) + nuevo, res)
@@ -160,7 +171,7 @@ def profundidad_extra(origen: str, destino: str) -> int:
 
 
 def _exento(rel: str, mapa: dict) -> bool:
-    return _coincide(rel, mapa["no_reescribir"])
+    return _coincide(rel, mapa["no_reescribir"]) and not _coincide(rel, mapa.get("no_reescribir_excepto", []))
 
 
 def _sitio(rel_nuevo: str, mapa: dict) -> bool:

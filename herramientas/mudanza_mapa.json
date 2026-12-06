@@ -62,6 +62,7 @@
     "herramientas/mudanza_mapa.json",
     "tests/test_mudanza.py"
   ],
+  "no_reescribir_excepto": ["legacy/workflows/**"],
   "contenido_sitio": [
     "web/visor/**/*.html", "web/visor/**/*.js", "web/visor/**/*.css",
     "web/dashboard/**/*.html", "web/dashboard/**/*.js", "web/dashboard/**/*.css",
