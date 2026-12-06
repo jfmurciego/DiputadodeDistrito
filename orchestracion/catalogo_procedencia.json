@@ -1862,17 +1862,17 @@
   },
   "aut18": {
    "fuente_territorial": {
-    "run_id": "43749637927",
+    "run_id": "47598808416",
     "package_sha256": "b6d7e221ee86d4760236bf3a901c8f33372bb2fd9c27883ebba980d01eb9d128",
-    "artifact_sha256": "1b9b5e475a37227c4a5c9c6df7d892c61bcfb64bf23401089c0cf216bd961822",
+    "artifact_sha256": "89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde",
     "territorial_identity_sha256": "2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab",
-    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/43749637927/receipt.json",
+    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254/43754815487/receipt.json",
-    "identity_sha256": "e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254"
+    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89/47598808416/receipt.json",
+    "identity_sha256": "91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89"
    },
    "doi": null,
    "productos": [
@@ -1895,10 +1895,6 @@
       },
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/publicado/minimo-m08.zip",
-       "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
-      },
-      {
-       "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
        "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
       }
      ],
@@ -1924,10 +1920,6 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/publicado/minimo-m08.zip",
        "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
-      },
-      {
-       "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
-       "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -1952,17 +1944,17 @@
   },
   "aut19": {
    "fuente_territorial": {
-    "run_id": "43750065634",
+    "run_id": "47598808416",
     "package_sha256": "19d4a84f562a9db9fad5d41e68603ab5269609e280f83d1d5a23d231181d1d61",
-    "artifact_sha256": "3d1100768f781af25db7101df9a837cb42b55c96a99471f82e4bc92b0b4d2e66",
+    "artifact_sha256": "e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e",
     "territorial_identity_sha256": "080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b",
-    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/43750065634/receipt.json",
+    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005/43755195449/receipt.json",
-    "identity_sha256": "d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005"
+    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad/47598808416/receipt.json",
+    "identity_sha256": "6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad"
    },
    "doi": null,
    "productos": [
@@ -1985,10 +1977,6 @@
       },
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/publicado/minimo-m08.zip",
-       "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
-      },
-      {
-       "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
        "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
       }
      ],
@@ -2013,10 +2001,6 @@
       },
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/publicado/minimo-m08.zip",
-       "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
-      },
-      {
-       "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
        "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
       }
      ],
@@ -2822,17 +2806,17 @@
   },
   "ceuta": {
    "fuente_territorial": {
-    "run_id": "43749637927",
+    "run_id": "47598808416",
     "package_sha256": "b6d7e221ee86d4760236bf3a901c8f33372bb2fd9c27883ebba980d01eb9d128",
-    "artifact_sha256": "1b9b5e475a37227c4a5c9c6df7d892c61bcfb64bf23401089c0cf216bd961822",
+    "artifact_sha256": "89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde",
     "territorial_identity_sha256": "2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab",
-    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/43749637927/receipt.json",
+    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254/43754815487/receipt.json",
-    "identity_sha256": "e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254"
+    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89/47598808416/receipt.json",
+    "identity_sha256": "91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89"
    },
    "doi": null,
    "productos": [
@@ -10188,17 +10172,17 @@
   },
   "melilla": {
    "fuente_territorial": {
-    "run_id": "43750065634",
+    "run_id": "47598808416",
     "package_sha256": "19d4a84f562a9db9fad5d41e68603ab5269609e280f83d1d5a23d231181d1d61",
-    "artifact_sha256": "3d1100768f781af25db7101df9a837cb42b55c96a99471f82e4bc92b0b4d2e66",
+    "artifact_sha256": "e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e",
     "territorial_identity_sha256": "080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b",
-    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/43750065634/receipt.json",
+    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005/43755195449/receipt.json",
-    "identity_sha256": "d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005"
+    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad/47598808416/receipt.json",
+    "identity_sha256": "6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad"
    },
    "doi": null,
    "productos": [
