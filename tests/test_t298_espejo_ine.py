@@ -28,6 +28,7 @@ SHA = {
 
 
 class EspejoIne(unittest.TestCase):
+    # foto: 2026-12-05 huellas y bytes oficiales de cuatro fuentes INE históricas en el índice R2: inmutables mientras la fuente no cambie
     def test_ficha_de_las_cuatro_fuentes(self):
         f = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
         f = {k: v for k, v in f.items() if k in SHA}  # T-299 añade el ZIP de Interior al mismo índice

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.2
 # FECHA: 2026-11-12
 # QUÉ HACE: pruebas D y E de T-170 §4 (T-214): resolutor único, catálogo con notacion/id_legacy biyectivo con la tabla
 #   maestra y admisión de contratos con el id viejo o el nuevo.
 # CAMBIOS: fichero nuevo.
 # MOTIVO: D-61; corte 5.0.0 pasos 1-2.
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/tests/test_resolver_territorio_v1.0.0_20261112.py
+# CAMBIOS 1.0.2 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
+# ANTERIOR: legacy/tests/test_resolver_territorio_v1.0.1_20261205.py
 import sys
 import unittest
 from pathlib import Path
@@ -89,6 +90,7 @@ class Resolutor(unittest.TestCase):
 class CatalogoConNotacion(unittest.TestCase):
     """Prueba D: catálogo 71 entradas AUT/NAC con notacion e id_legacy coherentes con la tabla maestra."""
 
+    # foto: 2026-12-05 71 = 52 provincias + 19 autonomías de la tabla maestra (T-220), invariante del catálogo y no un cierre
     def test_catalogo(self):
         data = yaml.safe_load((ROOT / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
         filas = list(data["territories"]) + list(data["pilot_territories"])
