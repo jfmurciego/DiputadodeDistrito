@@ -46,19 +46,21 @@ class AgentesEnCI(unittest.TestCase):
         tipos = disparadores(d)["pull_request"]["types"]
         self.assertEqual(set(tipos), {"opened", "synchronize", "reopened", "ready_for_review", "labeled"})
         cond = " ".join(d["jobs"]["revisor_comprobar"]["if"].split())
-        self.assertIn("contains(github.event.pull_request.labels.*.name, 'revisar-ia')", cond)
-        self.assertIn("github.event.label.name == 'revisar-ia'", cond)
+        # T-550 (P90 1.9.0): la etiqueta ya no es condición de la comprobación; la obligación por rutas protegidas se decide dentro
+        # (tests/test_t550_enganche_revisor.py). Con otra etiqueta (`labeled`) la comprobación sigue saltándose.
+        self.assertNotIn("revisar-ia", cond)  # P90 1.9.0: un `labeled` con otra etiqueta ya no salta la comprobación (decide su paso)
+        self.assertIn("contains(github.event.pull_request.labels.*.name, 'revisar-ia')", d["jobs"]["revisor_comprobar"]["steps"][1]["env"]["ETIQUETA"])
         self.assertIn("github.event.pull_request.draft == false", cond)
         self.assertIn("github.event.pull_request.user.type != 'Bot'", cond)
         self.assertFalse(d["jobs"]["revisor"]["concurrency"]["cancel-in-progress"])  # T-596: concurrencia por PR, en el job
         self.assertEqual(d["jobs"]["revisor"]["needs"], "revisor_comprobar")
-        self.assertEqual(d["jobs"]["veredicto"]["needs"], "revisor")
+        self.assertEqual(d["jobs"]["veredicto"]["needs"], ["revisor_comprobar", "revisor"])  # T-550: falla cerrado si la revisión es obligatoria
 
     def test_sin_secreto_se_salta_limpiamente(self):
         for nombre, (comprobar, agente, publicar, _) in self.CASOS.items():
             with self.subTest(workflow=nombre):
                 jobs = cargar(nombre)["jobs"]
-                paso = jobs[comprobar]["steps"][0]
+                paso = next(s for s in jobs[comprobar]["steps"] if "TOKEN" in (s.get("env") or {}))  # T-550: el revisor lleva antes un checkout
                 self.assertEqual(paso["env"]["TOKEN"], "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}")
                 self.assertIn('if [[ -z "${TOKEN:-}" ]]', paso["run"])
                 self.assertIn("listo=false", paso["run"])
@@ -66,7 +68,8 @@ class AgentesEnCI(unittest.TestCase):
                 self.assertEqual(jobs[agente]["needs"], comprobar)
                 self.assertEqual(jobs[agente]["if"], f"needs.{comprobar}.outputs.listo == 'true'")
                 # el job que publica depende del agente: si este se salta, también se salta (sin fallo)
-                self.assertEqual(jobs[publicar]["needs"], agente)
+                # (el `veredicto` del revisor depende además de la comprobación, T-550: corre sin revisor si la revisión es obligatoria)
+                self.assertEqual(jobs[publicar]["needs"], [comprobar, agente] if agente == "revisor" else agente)
                 subprocess.run(["bash", "-n"], input=paso["run"], text=True, check=True)
 
     def test_el_agente_solo_lee_y_quien_escribe_no_ejecuta_el_agente(self):

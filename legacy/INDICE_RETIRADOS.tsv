@@ -1787,3 +1787,5 @@ d46df760321355bb92db88cfcb701c2b649b96313cf370a57aece70683baa1b2	8679	legacy/wor
 61fa3b0ae1904a4f41e9bbaf6ef51318586ef86ef160daa0238a498315aed07a	4298	legacy/workflows/catalogo-procedencia_v1.0.1_20261110.yml
 # T-747b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p70-archivo 1.6.0. Recuperar: git show <commit>:<ruta>.
 b6c3195cae8b27536a43a1a02d50f988bdb417f8314489172bb84a46137fa56c	7194	legacy/workflows/extraer-composicion-m06_v1.0.1_20261110.yml
+# T-550: una copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada tras fusionar main (la de cataluna-baseline-topologia ya la retiro #1413) para dejar sitio a la copia de p90-automatico 1.8.3. Recuperar: git show 9d592709684c3969d85f92e0b9e4d4cac3bc66a9:<ruta>.
+aa807c7b16e29f38c678ab1a43e12c049d4166627bc3b2b1128d5023a96a1dd2	1404	legacy/workflows/notificar-finalizacion-orquestacion_v1.3.2_20261110.yml
