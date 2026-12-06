@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.966
+Versión: 1.0.967
 Fecha: 2026-12-06
-Alcance: T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado
+Alcance: T-747b — P77: cada par con su resultado (ya no «todo o nada»)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t747c-65034-del-repo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4be622daaeef08e6dfe3483b3c27f91ba72baeba
+Cambios/motivo: entrada docs/registro/2026-12-06_t747b-p77-cada-par.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b5be9282018b4b12da6cd916975cafc999b3ae99
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4be622daaeef08e6dfe3483b3c27f91ba72baeba
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.967 · [2026-12-06 — T-747b — P77: cada par con su resultado (ya no «todo o nada»)](registro/2026-12-06_t747b-p77-cada-par.md)
 - 1.0.966 · [2026-12-06 — T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado](registro/2026-12-06_t747c-65034-del-repo.md)
 - 1.0.965 · [2026-12-06 — T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»](registro/2026-12-06_t747a-job-p77.md)
 - 1.0.964 · [2026-12-05 — T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)](registro/2026-12-05_claude-t543-restricciones-t540.md)
