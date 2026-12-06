@@ -1785,3 +1785,5 @@ d46df760321355bb92db88cfcb701c2b649b96313cf370a57aece70683baa1b2	8679	legacy/wor
 2016e7ced06fd3d4e28297d0a7b79271b6b7194cf4ba91e06712430a435a943c	5142	legacy/workflows/cataluna-baseline-topologia_v2.0.1.yml
 # T-746b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show <commit>:<ruta>.
 61fa3b0ae1904a4f41e9bbaf6ef51318586ef86ef160daa0238a498315aed07a	4298	legacy/workflows/catalogo-procedencia_v1.0.1_20261110.yml
+# T-747b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p70-archivo 1.6.0. Recuperar: git show <commit>:<ruta>.
+b6c3195cae8b27536a43a1a02d50f988bdb417f8314489172bb84a46137fa56c	7194	legacy/workflows/extraer-composicion-m06_v1.0.1_20261110.yml

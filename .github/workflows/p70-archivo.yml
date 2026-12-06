@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.6.0
-# ANTERIOR: legacy/workflows/p70-archivo_v1.5.0_20261206.yml
+# VERSIÓN: 1.6.1
+# ANTERIOR: legacy/workflows/p70-archivo_v1.6.0_20261206.yml
+# CAMBIOS 1.6.1: T-747b (revisor de #1416): en el job `reagregar_votos_aut` el paso de la herramienta ya no corta el job con su código de salida (lo guarda en `steps.reagregar.outputs.rc`): lo que cuadró y se instaló se REGISTRA en main aunque otro par falle, y un paso final (`!cancelled()`) propaga el rojo. Antes, con un par en fallo, el paso de registro no corría y lo instalado se perdía. El resto, idéntico.
+# ANTERIOR (1.6.0): legacy/workflows/p70-archivo_v1.5.0_20261206.yml
 # CAMBIOS 1.6.0: T-747a: acción nueva «P77 Reagregar votos aut con el mapa vigente» (job `reagregar_votos_aut`, entorno `registro`): `herramientas/reagregar_votos_aut.py` baja de R2 por sha256 (orchestracion/fuentes_r2.json) el seccionado y el padrón del INE, reagrega los votos de cada `aut:run` sobre el run M08 vigente y, solo si el cuadre es válido (sin forzar) y todos los pares lo son, los registra en main con la app de registro. Solo lee R2. El resto, idéntico.
 # ANTERIOR (1.5.0): legacy/workflows/p70-archivo_v1.4.0_20261205.yml
 # CAMBIOS 1.5.0: T-554 (D-287, excepción a D-127): el borrado real de R2 («P73 Podar» con `simular` desmarcado) exige antes la confirmación de un
@@ -1302,11 +1304,16 @@ jobs:
             [[ "$par" =~ ^aut[0-9]{2}:[0-9]+$ ]] || { echo "::error::Par no válido «$par»: se espera aut:run (p. ej. aut02:47557396352)."; exit 1; }
           done
       - name: Reagregar los votos (fuentes del INE de R2 por sha256; sin cuadre válido no se escribe nada)
+        id: reagregar
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           read -r -a PARES <<< "${ITEMS//,/ }"
-          python3 herramientas/reagregar_votos_aut.py --items "${PARES[@]}" --trabajo "$RUNNER_TEMP/votos_aut"
+          rc=0
+          python3 herramientas/reagregar_votos_aut.py --items "${PARES[@]}" --trabajo "$RUNNER_TEMP/votos_aut" || rc=$?
+          # T-747b: cada par su resultado; el código de salida no corta el job aquí: lo ya instalado se registra y el último paso propaga el rojo
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          exit 0
       - name: Registrar los votos en main
         shell: bash
         run: |
@@ -1325,3 +1332,12 @@ jobs:
             sleep $((i*3))
           done
           echo "::error::No se pudieron registrar los votos en main."; exit 1
+      - name: Resultado de la reagregación (el job queda rojo si falló algún par)
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          RC_REAGREGAR: ${{ steps.reagregar.outputs.rc }}
+        run: |
+          set -euo pipefail
+          [[ "${RC_REAGREGAR:-1}" == 0 ]] || { echo "::error::Algún par no se regeneró (código ${RC_REAGREGAR:-sin ejecutar}): lo que cuadró ya está registrado en main; revisa el log del paso anterior."; exit 1; }
+          echo "Todos los pares regenerados y registrados."
