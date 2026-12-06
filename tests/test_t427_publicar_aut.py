@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta con los aut (T-427), con el montaje de test_t419 (R2 simulado)
-VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.2.0_20261205.py
+VERSIÓN: 1.4.0 · FECHA: 2026-12-06 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.3.0_20261206.py
+CAMBIOS: 1.4.0 (T-742c): `test_valores_fijados` espera el pin intermedio 17/19 (P75 47576125121-1, sha256 `ef074dfb…` del log del job 145849732016, `intermedio: true`); el control negativo usa el pin sin la marca para seguir probando `INFORME_SHA256_DISTINTO`.
 CAMBIOS: 1.3.0 (T-742): `test_valores_fijados` espera el pin del P75 47049146822 (03-12, 2/2 OK: aut18 y aut19), sha256 `94e14514…` copiado del log del job.
 CAMBIOS: 1.2.0 (T-676): el MANIFEST del montaje lleva `cuadre`; la publicación falla cerrado (`CUADRE_NO_OK`) con `cuadre.ok` falso, sin `cuadre` o con un valor no booleano; `con_aut(cuadre=...)`.
 CAMBIOS: 1.1.0 (T-649): el montaje escribe el MANIFEST de aut01 con `procedencia` (la publicación falla cerrado sin ella); `con_aut(procedencia=...)`.
@@ -139,17 +140,19 @@ class FijadoAut(unittest.TestCase):
         self.pin = json.loads((ROOT / pdv.FIJADO).read_text(encoding="utf-8"))["autonomicas"]
 
     def test_valores_fijados(self):
-        self.assertEqual(sorted(self.pin), ["informe_clave", "informe_sha256", "run_p75"])
-        self.assertEqual(self.pin["run_p75"], "47049146822-1")
+        self.assertEqual(sorted(self.pin), ["informe_clave", "informe_sha256", "intermedio", "nota", "run_p75"])
+        self.assertIs(self.pin["intermedio"], True)
+        self.assertIn("no publicar", self.pin["nota"])
+        self.assertEqual(self.pin["run_p75"], "47576125121-1")
         self.assertEqual(self.pin["informe_clave"], "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json")
-        self.assertEqual(self.pin["informe_sha256"], "94e145139cda72778f31f50b3246cf0884c5fe3d7685bba473aa3a273072ae8a")
+        self.assertEqual(self.pin["informe_sha256"], "ef074dfbb4e8c6491af7206de694ab841897ea56f3f404cedc8843713a4f93c3")
 
     def test_otro_informe_con_ese_nombre_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
             m = Montaje(Path(t), zips_buenos())
             con_aut()(m)  # informe sintético de los aut con su propia huella
             m.objetos[self.pin["informe_clave"]] = m.objetos.pop("doble_vuelta/autonomicas/88-1/INFORME.json")
-            m.pin["autonomicas"] = dict(self.pin)  # el fijado real: su sha256 no es el del informe servido
+            m.pin["autonomicas"] = {k: v for k, v in self.pin.items() if k not in ("intermedio", "nota")}  # el fijado real sin la marca: su sha256 no es el del informe servido
             m.escribir_pin()
             with mock.patch.object(pdv, "ESPERADOS", 2), self.assertRaisesRegex(pdv.DobleVueltaError, "INFORME_SHA256_DISTINTO"):
                 pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-11-20", sitio=Path(t) / "sitio")
