@@ -12,7 +12,7 @@ MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los voto
 QUÉ HACE: por cada `aut:run` (1) baja de R2 (`fuente_r2.bajar`, sha256 verificado) el seccionado de cada año necesario, el de 2025 y el padrón;
   (2) ejecuta `reagregacion_autonomicas.py --mapa-vigente` (Observatorio, procedencia secundaria) o `reagregacion_autonomicas_oficial.py` (aut12,
   Xunta) en una carpeta temporal; (3) FALLA CERRADO si el MANIFEST de la elección no trae `cuadre.ok` verdadero o su `run_m08` no es el pedido, o si
-  aparecen siglas sin homologar: no copia nada; (4) solo entonces copia `<aut>/` a `datos/resultados/doble_vuelta_autonomicas/`. No fuerza el cuadre
+  aparecen siglas sin homologar: no copia nada; (4) solo si TODOS los pares están en regla sustituye cada `<aut>/` de `datos/resultados/doble_vuelta_autonomicas/` por la salida (copia a un directorio de paso y renombra: un fichero viejo no sobrevive y un fallo a medias no deja mezcla); con un fallo parcial no instala ninguno. No fuerza el cuadre
   (D-17/D-274), no escribe en R2 y no publica. Una comunidad con procedencia oficial distinta de aut12 (Interior, SADEI, gencat…) no tiene vía aquí.
 USO: python herramientas/reagregar_votos_aut.py --items aut02:47557396352 aut07:47557396352 aut12:47557396352 --trabajo DIR
 """
@@ -67,19 +67,22 @@ def _correr(cmd: list[str]) -> int:
     return subprocess.run(cmd, cwd=ROOT).returncode
 
 
-def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> dict:
-    """Regenera `aut` sobre `run`; devuelve {aut, run, eleccion, procedencia} o lanza VotosError sin tocar `raiz`."""
+def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> dict:
+    """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
     if proc == "oficial" and aut not in OFICIALES:
         raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta")
     herramienta = OFICIALES.get(aut, OBSERVATORIO)
     tr = trabajo / aut
-    for año in _años(aut, raiz):
-        if bajar(f"seccionado_{año}.zip", tr / "historicos" / f"seccionado_{año}.zip") != 0:
-            raise VotosError(f"FUENTE_R2 seccionado_{año}.zip: sin copia verificada en R2")
-    for nombre, destino in (("seccionado_2025.zip", tr / "seccionado_2025.zip"), ("65034.csv.zip", tr / "65034.csv.zip")):
-        if bajar(nombre, destino) != 0:
-            raise VotosError(f"FUENTE_R2 {nombre}: sin copia verificada en R2")
+    fuentes = [(f"seccionado_{año}.zip", tr / "historicos" / f"seccionado_{año}.zip") for año in _años(aut, raiz)]
+    fuentes += [("seccionado_2025.zip", tr / "seccionado_2025.zip"), ("65034.csv.zip", tr / "65034.csv.zip")]
+    for nombre, destino in fuentes:
+        try:
+            rc = bajar(nombre, destino)
+        except Exception as exc:  # noqa: BLE001 - sin red o sin llaves: cualquier fallo de la bajada es fallo cerrado
+            raise VotosError(f"FUENTE_R2 {nombre}: la bajada lanzó {type(exc).__name__}") from exc
+        if rc != 0:
+            raise VotosError(f"FUENTE_R2 {nombre}: sin copia verificada en R2 (rc {rc}{'; sha256 distinto' if rc == 53 else ''})")
     salida = tr / "salida"
     shutil.rmtree(salida, ignore_errors=True)
     salida.mkdir(parents=True)
@@ -87,7 +90,11 @@ def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
            "--padron", str(tr / "65034.csv.zip"), "--salida", str(salida)]
     if aut not in OFICIALES:
         cmd.append("--mapa-vigente")
-    if correr(cmd) != 0:
+    try:
+        rc = correr(cmd)
+    except Exception as exc:  # noqa: BLE001
+        raise VotosError(f"CUADRE_NO_OK {aut}: la reagregación lanzó {type(exc).__name__}") from exc
+    if rc != 0:
         raise VotosError(f"CUADRE_NO_OK {aut}: la reagregación terminó con error o el cuadre no es válido (no se fuerza)")
     if (salida / "siglas_sin_homologar.json").exists():
         raise VotosError(f"SIGLAS_SIN_HOMOLOGAR {aut}: hay siglas sin homologar; no se copia nada")
@@ -99,9 +106,50 @@ def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
         raise VotosError(f"RUN_NO_ES_EL_VIGENTE {aut}: la reagregación usó el run {m.get('run_m08')} y se pidió {run}")
     if m.get("cuadre", {}).get("ok") is not True:
         raise VotosError(f"CUADRE_NO_OK {aut}: cuadre.ok no es verdadero")
-    destino = raiz / SALIDA / aut
-    shutil.copytree(salida / aut, destino, dirs_exist_ok=True)
-    return {"aut": aut, "run": str(run), "eleccion": mans[0].parent.name, "procedencia": m.get("procedencia")}
+    return {"aut": aut, "run": str(run), "eleccion": mans[0].parent.name, "procedencia": m.get("procedencia"), "origen": salida / aut}
+
+
+def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
+    """Sustituye `<raiz>/<SALIDA>/<aut>/` por `origen` entero: copia a un directorio de paso del mismo disco, aparta el viejo, renombra y borra el viejo.
+    Un fichero del destino anterior que `origen` ya no trae NO sobrevive; si la copia falla, el destino queda como estaba."""
+    base = raiz / SALIDA
+    destino, paso, viejo = base / aut, base / f".{aut}.nuevo", base / f".{aut}.viejo"
+    shutil.rmtree(paso, ignore_errors=True)
+    shutil.rmtree(viejo, ignore_errors=True)
+    shutil.copytree(origen, paso)  # si falla aquí, el destino no se ha tocado
+    try:
+        if destino.exists():
+            destino.rename(viejo)
+        paso.rename(destino)
+    except OSError:
+        if viejo.exists() and not destino.exists():
+            viejo.rename(destino)
+        shutil.rmtree(paso, ignore_errors=True)
+        raise
+    shutil.rmtree(viejo, ignore_errors=True)
+
+
+def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> dict:
+    """Una comunidad: `preparar` + `instalar`. Lanza VotosError sin tocar `raiz` si algo no está en regla."""
+    r = preparar(aut, run, trabajo, raiz, bajar, correr)
+    instalar(aut, r.pop("origen"), raiz)
+    return r
+
+
+def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> tuple[list[dict], list[str]]:
+    """TODO O NADA: prepara todas; solo si ninguna falla las instala. Con un fallo parcial (aut02 bien y aut07 mal) no se copia ninguna (el registro de
+    datos no queda a medias entre dos mapas) y se devuelve el fallo; hay que repetir la acción con los pares que sí cuadran."""
+    listas, fallos = [], []
+    for aut, run in pares:
+        try:
+            listas.append(preparar(aut, run, trabajo, raiz, bajar, correr))
+        except VotosError as e:
+            fallos.append(str(e))
+    if fallos:
+        return [], fallos
+    for r in listas:
+        instalar(r["aut"], r["origen"], raiz)
+    return [{k: v for k, v in r.items() if k != "origen"} for r in listas], []
 
 
 def main(argv=None) -> int:
@@ -115,16 +163,12 @@ def main(argv=None) -> int:
         if not (aut.startswith("aut") and run.isdigit()):
             ap.error(f"elemento no válido: {it!r} (aut:run)")
         pares.append((aut, run))
-    fallos = 0
-    for aut, run in pares:
-        try:
-            r = regenerar(aut, run, a.trabajo)
-            print(f"VOTOS_AUT {r['aut']} run={r['run']} eleccion={r['eleccion']} procedencia={r['procedencia']} ok")
-        except VotosError as e:
-            fallos += 1
-            print(f"::error::{e}")
+    hechos, fallos = procesar(pares, a.trabajo)
+    for r in hechos:
+        print(f"VOTOS_AUT {r['aut']} run={r['run']} eleccion={r['eleccion']} procedencia={r['procedencia']} ok")
+    for f in fallos:
+        print(f"::error::{f}")
     return 1 if fallos else 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
