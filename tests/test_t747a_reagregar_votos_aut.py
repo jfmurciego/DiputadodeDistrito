@@ -163,16 +163,18 @@ class Regenerar(Base):
         self.intacto()
         self.assertEqual(sorted(p.name for p in (self.raiz / rv.SALIDA).iterdir()), ["aut02", "aut07"])
 
-    def test_varios_pares_todo_o_nada(self):
-        def correr(cmd):  # aut02 cuadra; aut07 no
+    def test_varios_pares_cada_uno_su_resultado(self):
+        """T-747b: aut02 cuadra y aut07 no: aut02 se instala, aut07 queda intacto y el fallo se informa (el rc de main será 1)."""
+        def correr(cmd):
             aut = cmd[cmd.index("--comunidad") + 1]
             return self.correr_con(ok=aut == "aut02", aut=aut, mes="202602" if aut == "aut02" else "202603")(cmd)
         hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)
-        self.assertEqual(hechos, [])
+        self.assertEqual([h["aut"] for h in hechos], ["aut02"])
         self.assertEqual(len(fallos), 1)
         self.assertIn("aut07", fallos[0])
-        self.intacto()  # aut02 NO se instala: nada a medias entre dos mapas
-        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "1")
+        self.assertEqual(json.loads((self.dest / "MANIFEST.json").read_text())["run_m08"], "2")  # aut02 instalado
+        self.assertFalse((self.dest / "viejo.csv").exists())
+        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "1")  # aut07 intacto
 
     def test_varios_pares_en_regla_se_instalan_todos(self):
         def correr(cmd):
@@ -197,26 +199,36 @@ class Regenerar(Base):
             rv.shutil.copytree = original
         self.assertTrue((self.raiz / rv.SALIDA / "aut02" / "202602" / "viejo.csv").exists(), "los datos viejos se restauraron, no se borraron")
 
-    def test_falla_la_instalacion_del_segundo_y_se_deshace_el_primero(self):
+    def test_falla_la_instalacion_de_un_par_y_los_demas_se_instalan(self):
         def correr(cmd):
             aut = cmd[cmd.index("--comunidad") + 1]
             return self.correr_con(aut=aut, mes="202602" if aut == "aut02" else "202603")(cmd)
         reales = rv.instalar
 
-        def instalar(aut, origen, raiz=rv.ROOT, conservar=False):
-            if aut == "aut07":
-                raise OSError("segundo rename falla")
-            return reales(aut, origen, raiz, conservar)
+        def instalar(aut, origen, raiz=rv.ROOT):
+            if aut == "aut02":
+                raise OSError("rename falla")
+            return reales(aut, origen, raiz)
         rv.instalar = instalar
         try:
             hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)
         finally:
             rv.instalar = reales
-        self.assertEqual(hechos, [])
-        self.assertIn("INSTALACION_FALLIDA", fallos[0])
-        self.intacto()  # aut02 se instaló y se revirtió: vuelve su MANIFEST viejo y su fichero viejo
-        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "1")
+        self.assertEqual([h["aut"] for h in hechos], ["aut07"])
+        self.assertIn("INSTALACION_FALLIDA aut02", fallos[0])
+        self.intacto()
+        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "2")
         self.assertEqual(sorted(p.name for p in (self.raiz / rv.SALIDA).iterdir()), ["aut02", "aut07"], "sin directorios de paso")
+
+    def test_main_sale_1_si_falla_algun_par_y_0_si_todos_cuadran(self):
+        reales = rv.procesar
+        try:
+            rv.procesar = lambda *a, **k: ([{"aut": "aut02", "run": "2", "eleccion": "202602", "procedencia": "secundaria"}], ["CUADRE_NO_OK aut07: x"])
+            self.assertEqual(rv.main(["--items", "aut02:2", "aut07:2", "--trabajo", "x"]), 1)
+            rv.procesar = lambda *a, **k: ([{"aut": "aut02", "run": "2", "eleccion": "202602", "procedencia": "secundaria"}], [])
+            self.assertEqual(rv.main(["--items", "aut02:2", "--trabajo", "x"]), 0)
+        finally:
+            rv.procesar = reales
 
 
 class AniosReales(unittest.TestCase):
@@ -228,6 +240,71 @@ class AniosReales(unittest.TestCase):
         for malo in ("nac01:5", "aut2:5", "aut02:", "aut02:5x", "aut02:٣٣", "aut０２:5", " aut02:5", "aut02:5\n"):  # incluye dígitos Unicode (isdigit() los aceptaba)
             with self.assertRaises(SystemExit, msg=malo):
                 rv.main(["--items", malo, "--trabajo", "x"])
+
+
+class ViasOficialesReales(unittest.TestCase):
+    """T-747b: aut03 (SADEI) y aut18/aut19 (Interior) con los datos reales del repositorio. Los valores esperados son los de las fuentes oficiales
+    (sus recortes/CSV con sha256 en los MANIFEST), no los que calcula este código."""
+    RUN = {"aut03": "47542153579", "aut18": "47598808416", "aut19": "47598808416"}
+
+    def preparar(self, aut, run=None, **parches):
+        import adaptador_infoelectoral_asambleas_2023 as interior
+        guardado = {k: getattr(rv if k.startswith("EXC") else interior, k) for k in parches}
+        for k, v in parches.items():
+            setattr(rv if k.startswith("EXC") else interior, k, v)
+        try:
+            with tempfile.TemporaryDirectory() as t:
+                r = rv.preparar(aut, run or self.RUN[aut], Path(t))
+                return r, json.loads(next((r["origen"] / "202305").glob("MANIFEST.json")).read_text(encoding="utf-8")), \
+                    ((json.loads((r["origen"] / "MANIFEST.json").read_text(encoding="utf-8"))) if (r["origen"] / "MANIFEST.json").exists() else None)
+        finally:
+            for k, v in guardado.items():
+                setattr(rv if k.startswith("EXC") else interior, k, v)
+
+    def test_los_runs_vigentes_del_registro_son_los_de_la_orden(self):
+        for aut, run in self.RUN.items():
+            self.assertEqual(rv._run_vigente(aut, ROOT), run, aut)
+
+    def test_aut03_sadei_con_total_oficial_excepcion_cera_y_procedencia(self):
+        r, m, comunidad = self.preparar("aut03")
+        self.assertEqual(r["procedencia"], "oficial")
+        c = m["cuadre"]
+        self.assertTrue(c["ok"])
+        self.assertEqual((c["votos_entrada"], c["votos_salida"], c["total_oficial"], c["distritos"]), (520466, 520466, 527500, 45))  # SADEI 190426 (T-736)
+        self.assertEqual(c["total_oficial_fuente"]["sha256"], "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06")
+        self.assertEqual(c["excepcion_cera"]["condiciones"], ["exclusion_documentada", "no_negativo", "participacion_menor_que_mesas"])
+        self.assertEqual(m["run_m08"], "47542153579")
+        self.assertIn("aut03", comunidad["comunidad"])
+        self.assertEqual(comunidad["no_cuadran"], [])
+
+    def test_aut03_sin_la_excepcion_del_cera_no_cuadra(self):
+        sin = {"condiciones": ["no_negativo"], "referencia": "prueba: solo una condición de evidencia"}
+        with self.assertRaises(rv.VotosError) as e:
+            self.preparar("aut03", EXCEPCION_CERA_ASTURIAS=sin)
+        self.assertIn("CUADRE_NO_OK", str(e.exception))
+
+    def test_aut18_y_aut19_interior_con_cera_derivado_dentro_del_2_por_ciento(self):
+        esperado = {"aut18": (33753, 33888, 0.003984), "aut19": (29148, 29359, 0.007187)}  # votos de mesas, total oficial y CERA derivado: FICHEROS 07/08/09/10 de Interior
+        for aut, (votos, total, cera) in esperado.items():
+            r, m, comunidad = self.preparar(aut)
+            c = m["cuadre"]
+            self.assertTrue(c["ok"], aut)
+            self.assertEqual((c["votos_entrada"], c["votos_salida"], c["total_oficial"]), (votos, votos, total), aut)
+            self.assertEqual(c["cera_derivado"]["sobre_total_oficial"], cera, aut)
+            self.assertEqual(m["run_m08"], "47598808416")
+            self.assertIsNone(comunidad)  # aut18/aut19 no llevan MANIFEST de comunidad
+
+    def test_cera_derivado_por_encima_del_tope_falla_cerrado(self):
+        for aut in ("aut18", "aut19"):
+            with self.assertRaises(rv.VotosError) as e:
+                self.preparar(aut, TOPE_CERA_DERIVADO=0.001)  # el CERA derivado real (0,40 % y 0,72 %) ya no cabe: no se fuerza
+            self.assertIn("CUADRE_NO_OK", str(e.exception))
+
+    def test_run_que_no_es_el_vigente_se_rechaza(self):
+        for aut in self.RUN:
+            with self.assertRaises(rv.VotosError) as e:
+                self.preparar(aut, run="12345")
+            self.assertIn("RUN_NO_ES_EL_VIGENTE", str(e.exception))
 
 
 if __name__ == "__main__":
