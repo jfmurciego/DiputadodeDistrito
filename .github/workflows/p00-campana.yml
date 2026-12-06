@@ -4,7 +4,8 @@
 # ANTERIOR: legacy/workflows/p00-campana_v1.5.0_20261205.yml
 # CAMBIOS 1.5.1: T-599 (ensayo de época, run 47591188393 cayó en Huesca): el paso «Distritos de su época (ensayo) - fuentes, cadena y producto» recibe las llaves de R2 para que
 #   bajar_fuentes.sh 1.3.0 tome primero de R2 (fuente_r2.py, sha256 del índice) el seccionado, 30832.csv y el zip del Censo: el runner no valida el certificado del INE (sin el
-#   intermedio FNMT). Nunca se desactiva TLS. Solo cambia el `env` de ese paso (en los tres trabajos); el resto, idéntico a 1.5.0.
+#   intermedio FNMT). Nunca se desactiva TLS. Cambia el `env` de ese paso (en los tres trabajos) y su `if`: añade `&& github.event_name != 'pull_request'`, porque con las llaves de R2 el paso no puede correr en la prueba de humo
+#   (T-552: ninguna clave de R2 en `pull_request`); en `pull_request` el paso ya no se ejecuta (el ensayo de época no se lanza desde una PR). El resto, idéntico a 1.5.0.
 # CAMBIOS 1.5.0: T-599 PR 2b (D-125, D-152, diseño T-599 §5; orden del Planificador 05-12: ENSAYO, no publica). SIN entradas nuevas (el formulario aprobado, D-235, no cambia): con una general
 #   histórica en «Elección» y ids `nacNN_hAAAA_MM` en «Territorios» (p. ej. nac22_h2019_11, nac28_h2019_11), el plan pide los distritos de su época: aparta las provincias no declaradas en
 #   configuracion/catalogo_preparacion_historico.yaml (con su causa; también en «Solo comprobar») y cada provincia lanzada baja sus fuentes (bajar_fuentes.sh de T-365, sha256 contra el
