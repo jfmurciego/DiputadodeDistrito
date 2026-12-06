@@ -56,6 +56,68 @@ class JobP77(unittest.TestCase):
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso], capture_output=True, text=True, env={**env, "ITEMS": items})
             self.assertEqual(r.returncode, rc, (items, r.stdout, r.stderr))
 
+    def _correr_encadenado(self, rc_herramienta, instala):
+        """Ejecuta de verdad los pasos «Reagregar», «Registrar» y «Resultado» sobre un repositorio temporal con un origin local: `python3` es un doble que (si `instala`) deja un fichero
+        nuevo bajo datos/resultados/doble_vuelta_autonomicas y sale con `rc_herramienta`. Aplica la semántica de GitHub: un paso corre si los anteriores terminaron bien (o su `if` lo permite)."""
+        import os
+        import stat
+        import subprocess
+        import tempfile
+        pasos = {x["name"].split(" (")[0]: x for x in JOB["steps"] if "name" in x}
+        reag, reg, res = pasos["Reagregar los votos"], pasos["Registrar los votos en main"], pasos["Resultado de la reagregación"]
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            origen, trabajo = t / "origin.git", t / "w"
+            git = lambda *a, cwd=None: subprocess.run(["git", *a], cwd=cwd or trabajo, check=True, capture_output=True, text=True)  # noqa: E731
+            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origen)], check=True)
+            git("clone", "-q", str(origen), str(trabajo), cwd=t)
+            git("config", "user.name", "t"); git("config", "user.email", "t@t")  # noqa: E702
+            (trabajo / "datos/resultados/doble_vuelta_autonomicas").mkdir(parents=True)
+            (trabajo / "datos/resultados/doble_vuelta_autonomicas/previo.txt").write_text("previo\n")
+            git("add", "-A"); git("commit", "-q", "-m", "base"); git("push", "-q", "origin", "HEAD:main")  # noqa: E702
+            falso = t / "bin/python3"
+            falso.parent.mkdir()
+            nuevo = "datos/resultados/doble_vuelta_autonomicas/aut12/instalado.txt"
+            falso.write_text(f'#!/bin/sh\n{"mkdir -p $(dirname " + nuevo + ") && echo ok > " + nuevo if instala else ":"}\nexit {rc_herramienta}\n')
+            falso.chmod(falso.stat().st_mode | stat.S_IEXEC)
+            salida_gh = t / "gh_output"
+            base = {**os.environ, "PATH": f"{falso.parent}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(salida_gh), "RUNNER_TEMP": str(t), "ITEMS": "aut02:2,aut12:2"}
+            correr = lambda paso, **extra: subprocess.run(["bash", "-c", paso["run"]], cwd=trabajo, env={**base, **extra}, capture_output=True, text=True)  # noqa: E731
+            r1 = correr(reag)
+            rc_salida = dict(l.split("=", 1) for l in salida_gh.read_text().split()) if salida_gh.exists() else {}
+            r2 = correr(reg) if r1.returncode == 0 else None  # sin `if:` propio: corre solo si el paso anterior terminó bien
+            r3 = correr(res, RC_REAGREGAR=rc_salida.get("rc", ""))  # `if: !cancelled()`: corre siempre
+            en_origin = git("show", "origin/main:" + nuevo, cwd=trabajo).stdout if (r2 and r2.returncode == 0 and git("fetch", "-q", "origin", "main") is not None and subprocess.run(["git", "cat-file", "-e", "origin/main:" + nuevo], cwd=trabajo).returncode == 0) else None
+            return r1, r2, r3, rc_salida, en_origin
+
+    def test_fallo_parcial_registra_lo_instalado_y_el_job_termina_rojo(self):
+        """aut12 se instaló y aut02 falló (rc 1): el paso de la herramienta NO corta el job, lo instalado llega a main y el último paso deja el job rojo."""
+        r1, r2, r3, salida, en_origin = self._correr_encadenado(1, instala=True)
+        self.assertEqual((r1.returncode, salida["rc"]), (0, "1"), r1.stderr)
+        self.assertIsNotNone(r2, "el registro debe correr aunque falle un par")
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        self.assertEqual(en_origin, "ok\n", "lo instalado se registró en main")
+        self.assertEqual(r3.returncode, 1)
+        self.assertIn("Algún par no se regeneró", r3.stdout)
+
+    def test_todo_bien_registra_y_el_job_termina_verde(self):
+        r1, r2, r3, salida, en_origin = self._correr_encadenado(0, instala=True)
+        self.assertEqual((r1.returncode, salida["rc"], r2.returncode, r3.returncode), (0, "0", 0, 0))
+        self.assertEqual(en_origin, "ok\n")
+
+    def test_fallo_sin_nada_instalado_no_registra_y_el_job_termina_rojo(self):
+        r1, r2, r3, salida, en_origin = self._correr_encadenado(1, instala=False)
+        self.assertEqual(salida["rc"], "1")
+        self.assertIn("Votos sin cambios", r2.stdout)
+        self.assertIsNone(en_origin)
+        self.assertEqual(r3.returncode, 1)
+
+    def test_el_paso_final_corre_siempre_y_falla_si_no_hay_codigo(self):
+        paso = next(x for x in JOB["steps"] if x.get("name", "").startswith("Resultado de la reagregación"))
+        self.assertEqual(paso["if"], "${{ !cancelled() }}")
+        self.assertEqual(paso["env"]["RC_REAGREGAR"], "${{ steps.reagregar.outputs.rc }}")
+        self.assertEqual(next(x for x in JOB["steps"] if x.get("name", "").startswith("Reagregar los votos"))["id"], "reagregar")
+
     def test_deshacer_quita_exactamente_la_accion_y_el_job_y_falla_si_faltan(self):
         sin = _t747a.deshacer(WF)
         self.assertNotIn("reagregar_votos_aut", sin["jobs"])
