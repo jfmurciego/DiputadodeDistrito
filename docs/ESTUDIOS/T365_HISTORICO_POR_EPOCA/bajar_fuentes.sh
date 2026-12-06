@@ -84,7 +84,7 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # si alguna difiere (el INE habría revisado datos antiguos) se borra lo temporal y se PARA sin resultados parciales.
   CTRL="$(mktemp -d "${TMPDIR:-/tmp}/ddd_control_t364.XXXXXX")"
   trap 'rm -rf "${CTRL:?}"' EXIT
-  # La herramienta verifica 29005.csv contra las sumas (la última manda): las de T-364 fijan la tabla ANTIGUA (8d568dbb…); se añade una línea con la huella ACTUAL del índice,
+  # La herramienta verifica 29005.csv contra las sumas (la última manda): las de T-364 fijan la tabla ANTIGUA; se añade una línea con la huella ACTUAL del índice,
   # sin tocar el histórico de T-364. Sin esto la herramienta para con «sha256 distinto» antes de generar y el control nunca llega a comparar las cinco tablas.
   python3 -c "import json,sys;f=json.load(open(sys.argv[1]))['fuentes']['29005.csv'];print(f['sha256']+'  '+str(f['bytes'])+'  '+f['origen_url'])" "$RAIZ/orchestracion/fuentes_r2.json" > "$CTRL/sumas_29005.txt"
   mkdir "$CTRL/tablas"
