@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.0 · FECHA: 2026-12-06 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.2.0_20261123.sh
-# CAMBIOS: 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
+# VERSIÓN: 1.3.1 · FECHA: 2026-12-06 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh
+# CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Control de identidad: las tablas de población generadas se comparan con las del contrato (= las de T-364, herramienta 1.2.0); si alguna cambia, PARA con el aviso D-198 (decide el propietario). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
 #   fallaba con «unable to get local issuer certificate». Cada fuente que tiene entrada en orchestracion/fuentes_r2.json (el seccionado del año, los de los donantes,
 #   30832.csv y indicadores_seccion_censal_csv.zip) se toma PRIMERO de R2 (herramientas/fuente_r2.py, que verifica el sha256 del índice); solo si R2 no la tiene o no hay
 #   credenciales (rc 3) se prueba el INE, y cualquier otro código falla cerrado. Nunca se desactiva TLS. 29005.csv (padrón municipal) no tiene espejo en R2: sigue yendo al INE.
@@ -73,7 +73,8 @@ fi
 TABLA="$D/$(leer "c['poblacion']['fichero']")"
 if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # T-364 (D-128, #840): padrón municipal 29005 y los seccionados de 2015, 2016, 2019 y 2020 (huellas de T-357/T-364)
-  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" 8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635
+  SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/orchestracion/fuentes_r2.json")"
+  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv
   mkdir -p "$D/seccionados"
   for y in 2015 2016 2019 2020; do
     sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1}' "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt")
@@ -87,5 +88,5 @@ elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then
     --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" --tabla "$TABLA" --informe "$D/informe_provincias.csv"
 fi
 got=$(sha256sum "$TABLA" | cut -d' ' -f1)
-[[ "$got" == "$(leer "c['poblacion']['sha256']")" ]] || { echo "ERROR sha256 tabla de población: $got" >&2; exit 1; }
+[[ "$got" == "$(leer "c['poblacion']['sha256']")" ]] || { echo "ERROR sha256 tabla de población: $got (esperado el del contrato = T-364). D-198: PARAR e informar al Coordinador; si cambia, el INE habrá revisado datos antiguos y lo decide el propietario" >&2; exit 1; }
 echo "Fuentes de $E/$CPRO listas en $D"
