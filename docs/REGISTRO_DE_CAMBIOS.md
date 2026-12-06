@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.962
+Versión: 1.0.968
 Fecha: 2026-12-06
-Alcance: T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256
+Alcance: T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t747a-reagregar-votos-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:cbc4d0f4854984621b43eae93c5ff5cd8b2840fb
+Cambios/motivo: entrada docs/registro/2026-12-06_t747d-homologacion-ids.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:31791c56463fb5b454b694c3bfae10cab5aeef83
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,12 @@ Anterior: git:cbc4d0f4854984621b43eae93c5ff5cd8b2840fb
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.968 · [2026-12-06 — T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026](registro/2026-12-06_t747d-homologacion-ids.md)
+- 1.0.967 · [2026-12-06 — T-747b — P77: cada par con su resultado (ya no «todo o nada»)](registro/2026-12-06_t747b-p77-cada-par.md)
+- 1.0.966 · [2026-12-06 — T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado](registro/2026-12-06_t747c-65034-del-repo.md)
+- 1.0.965 · [2026-12-06 — T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»](registro/2026-12-06_t747a-job-p77.md)
+- 1.0.964 · [2026-12-05 — T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)](registro/2026-12-05_claude-t543-restricciones-t540.md)
+- 1.0.963 · [2026-12-05 — T-554 — Puerta humana `irreversible` para borrar de R2 y depositar en Zenodo real (D-287, alcance de D-290)](registro/2026-12-05_claude-t554-irreversibles-entorno.md)
 - 1.0.962 · [2026-12-06 — T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256](registro/2026-12-06_t747a-reagregar-votos-aut.md)
 - 1.0.961 · [2026-12-06 — Coordinador — lecciones 05-06/12 y estado](registro/2026-12-06_coordinador-lecciones-06-12.md)
 - 1.0.960 · [2026-12-06 — T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo](registro/2026-12-06_t599-pr2d-padron-29005.md)
