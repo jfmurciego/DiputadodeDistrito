@@ -176,6 +176,30 @@ class Regenerar(Base):
         self.assertFalse((self.dest / "viejo.csv").exists())
         self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "1")  # aut07 intacto
 
+    def test_excepcion_inesperada_en_un_par_no_bloquea_a_los_siguientes(self):
+        """JSONDecodeError/KeyError al leer un MANIFEST o el calendario: ese par falla (ERROR_INESPERADO) y el siguiente, válido, se instala."""
+        def correr(cmd):
+            aut = cmd[cmd.index("--comunidad") + 1]
+            if aut == "aut02":
+                raise KeyError("run_m08")  # no es VotosError ni OSError
+            return self.correr_con(aut=aut, mes="202603")(cmd)
+        reales = rv.preparar
+
+        def preparar(aut, run, trabajo, raiz=rv.ROOT, bajar=None, correr_=None):
+            if aut == "aut02":
+                json.loads("{no es json")  # JSONDecodeError inesperado
+            return reales(aut, run, trabajo, raiz, bajar, correr_ or correr)
+        rv.preparar = preparar
+        try:
+            hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)
+        finally:
+            rv.preparar = reales
+        self.assertEqual([h["aut"] for h in hechos], ["aut07"])
+        self.assertEqual(len(fallos), 1)
+        self.assertIn("ERROR_INESPERADO aut02: JSONDecodeError", fallos[0])
+        self.intacto()
+        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "2")
+
     def test_varios_pares_en_regla_se_instalan_todos(self):
         def correr(cmd):
             aut = cmd[cmd.index("--comunidad") + 1]
@@ -229,17 +253,6 @@ class Regenerar(Base):
             self.assertEqual(rv.main(["--items", "aut02:2", "--trabajo", "x"]), 0)
         finally:
             rv.procesar = reales
-
-
-class AniosReales(unittest.TestCase):
-    def test_anios_de_aut02_aut07_y_aut12_son_los_de_sus_manifest_vigentes(self):
-        for aut in ("aut02", "aut07", "aut12"):  # sus MANIFEST declaran historicos {"2024": …}
-            self.assertEqual(rv._años(aut, ROOT), [2024], aut)
-
-    def test_main_rechaza_un_elemento_mal_formado(self):
-        for malo in ("nac01:5", "aut2:5", "aut02:", "aut02:5x", "aut02:٣٣", "aut０２:5", " aut02:5", "aut02:5\n"):  # incluye dígitos Unicode (isdigit() los aceptaba)
-            with self.assertRaises(SystemExit, msg=malo):
-                rv.main(["--items", malo, "--trabajo", "x"])
 
 
 class AniosReales(unittest.TestCase):

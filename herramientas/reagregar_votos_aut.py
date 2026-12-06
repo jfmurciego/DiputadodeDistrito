@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.3 · FECHA: 2026-12-06 · ESTADO: candidato
-CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada: cada par sale con su resultado y se instala si cuadra (instalación atómica por par: sustitución limpia con restauración del `.viejo`); el rc de `main` es 1 si falla alguno, sin bloquear a los demás. Se retiran `conservar` y `revertir`.
+CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción inesperada de un par: `ERROR_INESPERADO`, se cuenta y se sigue): cada par sale con su resultado y se instala si cuadra (instalación atómica por par: sustitución limpia con restauración del `.viejo`); el rc de `main` es 1 si falla alguno, sin bloquear a los demás. Se retiran `conservar` y `revertir`.
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
@@ -145,7 +145,7 @@ def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
 
 def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> tuple[list[dict], list[str]]:
     """CADA PAR SU RESULTADO (T-747b): cada comunidad se prepara y, si cuadra, se instala (atómicamente: sustitución limpia con restauración del `.viejo`);
-    un par que falla (cuadre, fuente, run) no bloquea a los demás. Devuelve (instalados, fallos); el rc de `main` es 1 si hay algún fallo."""
+    un par que falla (cuadre, fuente, run, o cualquier excepción inesperada) no bloquea a los demás. Devuelve (instalados, fallos); el rc de `main` es 1 si hay algún fallo."""
     hechos, fallos = [], []
     for aut, run in pares:
         try:
@@ -156,6 +156,8 @@ def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, baj
             fallos.append(str(e))
         except OSError as exc:
             fallos.append(f"INSTALACION_FALLIDA {aut}: {type(exc).__name__}: {exc}")
+        except Exception as exc:  # noqa: BLE001 - JSON o calendario ilegibles, clave ausente…: ese par falla y los siguientes se procesan
+            fallos.append(f"ERROR_INESPERADO {aut}: {type(exc).__name__}: {exc}")
     return hechos, fallos
 
 
