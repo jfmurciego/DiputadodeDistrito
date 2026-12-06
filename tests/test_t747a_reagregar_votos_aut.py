@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import reagregar_votos_aut as rv  # noqa: E402
 
+PUBLICADO_PARTIDOS = "distrito,partido,votos,porcentaje\n0,PP,100,50\n0,PSOE,60,30\n0,SALF,40,20\n"
+NUEVO_PARTIDOS = "distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,40\n"
 CAL = ("comunidad,cod_ine,mes,en_alcance,vigente\naut02,02,2026-02,si,si\naut07,07,2026-03,si,si\naut09,09,2024-04,si,si\n")
 
 
@@ -44,11 +46,14 @@ class Base(unittest.TestCase):
         self.dest7.mkdir(parents=True)
         (self.dest7 / "MANIFEST.json").write_text(json.dumps({"run_m08": "1", "procedencia": "secundaria", "cuadre": {"ok": True},
                                                               "fuentes": {"observatorio": {k: sha(v) for k, v in self.obs.items() if "07-202603" in k}}}), encoding="utf-8")
-        self.bajadas_obs, self.entorno_en_correr = [], []
+        self.bajadas_obs, self.entorno_en_correr, self.sin_r2, self.fijadas = [], [], set(), []
         real = rv._bajar_obs_r2
         rv._bajar_obs_r2 = self.bajar_obs
         self.addCleanup(lambda: setattr(rv, "_bajar_obs_r2", real))
         (self.dest / "viejo.csv").write_text("viejo\n", encoding="utf-8")
+        for aut, d in (("aut02", self.dest), ("aut07", self.dest7)):  # lo publicado: un distrito, PP 100, PSOE 60, SALF 40 (ganador PP)
+            (d / f"{aut}_partidos.csv").write_text(PUBLICADO_PARTIDOS, encoding="utf-8")
+            (d / f"{aut}.csv").write_text("distrito,ganador\n0,PP\n", encoding="utf-8")
         self.bajadas, self.ordenes = [], []
         self.trabajo = Path(self.tmp.name) / "tr"
 
@@ -58,13 +63,15 @@ class Base(unittest.TestCase):
 
     def bajar_obs(self, ruta, destino):
         self.bajadas_obs.append(ruta)
+        if ruta in self.sin_r2:
+            return rv.RC_AUSENTE_R2
         if ruta not in self.obs:
             return 3
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(self.obs[ruta])
         return 0
 
-    def correr_con(self, run="2", ok=True, siglas=False, aut="aut02", mes="202602"):
+    def correr_con(self, run="2", ok=True, siglas=False, aut="aut02", mes="202602", partidos=NUEVO_PARTIDOS):
         def correr(cmd):
             self.ordenes.append(cmd)
             self.entorno_en_correr.append(os.environ.get("DDD_OBS_SOLO_CACHE"))
@@ -72,7 +79,8 @@ class Base(unittest.TestCase):
             d = salida / aut / mes
             d.mkdir(parents=True)
             (d / "MANIFEST.json").write_text(json.dumps({"run_m08": run, "procedencia": "secundaria", "cuadre": {"ok": ok}}), encoding="utf-8")
-            (d / f"{aut}_partidos.csv").write_text("nuevo\n", encoding="utf-8")
+            (d / f"{aut}_partidos.csv").write_text(partidos, encoding="utf-8")
+            (d / f"{aut}.csv").write_text("distrito,ganador\n0,PP\n", encoding="utf-8")
             if siglas:
                 (salida / "siglas_sin_homologar.json").write_text("[]", encoding="utf-8")
             return 0 if ok else 1
@@ -80,7 +88,7 @@ class Base(unittest.TestCase):
 
     def intacto(self):
         self.assertEqual(json.loads((self.dest / "MANIFEST.json").read_text())["run_m08"], "1")
-        self.assertFalse((self.dest / "aut02_partidos.csv").exists())
+        self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), PUBLICADO_PARTIDOS)
         self.assertTrue((self.dest / "viejo.csv").exists())
 
 
@@ -91,7 +99,7 @@ class Regenerar(Base):
         self.assertEqual(sorted(self.bajadas), ["65034.csv.zip", "seccionado_2024.zip", "seccionado_2025.zip"])
         self.assertIn("--mapa-vigente", self.ordenes[0])
         self.assertEqual(json.loads((self.dest / "MANIFEST.json").read_text())["run_m08"], "2")
-        self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), "nuevo\n")
+        self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), NUEVO_PARTIDOS)
         self.assertFalse((self.dest / "viejo.csv").exists(), "un fichero del destino anterior no sobrevive")
         self.assertEqual(sorted(p.name for p in (self.raiz / rv.SALIDA).iterdir()), ["aut02", "aut07"], "sin directorios de paso")
 
@@ -103,12 +111,45 @@ class Regenerar(Base):
         self.assertEqual(self.entorno_en_correr, ["1"])
         self.assertIsNone(os.environ.get("DDD_OBS_SOLO_CACHE"), "el entorno se restaura")
 
+    def fijar_obs(self, ruta, destino):
+        self.fijadas.append(ruta)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(self.obs[ruta] + b"-version-actual")  # la versión actual del sitio (otra que la del MANIFEST)
+        return 0
+
+    def test_primera_vez_se_fija_la_version_actual_y_se_anotan_las_diferencias(self):
+        """D-291: la copia no está en R2 (rc 4): se fija la versión actual (baja, guarda en R2 con su sha256), se informa de las huellas y de los votos distintos."""
+        self.sin_r2 = {"sekzioa/02-202602/22.json"}
+        rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,44\n"), None, self.fijar_obs)
+        self.assertEqual(self.fijadas, ["sekzioa/02-202602/22.json"])
+        informe = (self.dest.parent / "DIFERENCIAS_OBSERVATORIO_202602.md").read_text(encoding="utf-8")
+        self.assertIn("sekzioa/02-202602/22.json", informe)
+        self.assertIn("SALF: 40 → 44", informe)
+        self.assertIn("Distritos sensibles a los votos nuevos (ganador u orden de los cuatro primeros): 0", informe)
+
+    def test_control_de_sensibilidad_si_los_votos_nuevos_pueden_cambiar_el_orden_para_y_no_instala(self):
+        """D-291: PSOE 60 y SALF 40 pasan a 60 y 55 (Δ = 15 en SALF): la distancia PSOE−SALF (5) ≤ Δ → posible cambio de escaño: fallo cerrado con informe."""
+        with self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n"))
+        self.assertIn("CAMBIO_DE_RESULTADO_POSIBLE", str(e.exception))
+        self.intacto()
+
+    def test_sin_distritos_sensibles_se_instala(self):
+        rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,41\n"))  # Δ = 1; distancias 40 y 19
+        self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), "distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,41\n")
+
+    def test_error_de_r2_que_no_es_ausencia_no_permite_fijar(self):
+        rv._bajar_obs_r2 = lambda ruta, destino: 3  # 403, red o sin credenciales: no se sabe si existe → nunca «primera vez»
+        with self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, self.fijar_obs)
+        self.assertIn("OBSERVATORIO_COPIA_NO_FIJADA", str(e.exception))
+        self.assertEqual((self.fijadas, self.ordenes), ([], []))
+
     def test_copia_fijada_ausente_en_r2_falla_cerrado_sin_usar_la_viva(self):
         del self.obs["sekzioa/02-202602/22.json"]  # R2 no la tiene (el sitio vivo ha cambiado: 18177→18189)
         with self.assertRaises(rv.VotosError) as e:
             rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con())
         self.assertIn("OBSERVATORIO_COPIA_NO_FIJADA", str(e.exception))
-        self.assertIn("decide el Planificador", str(e.exception))
         self.assertEqual(self.ordenes, [])
         self.intacto()
 
@@ -246,10 +287,10 @@ class Regenerar(Base):
             return self.correr_con(aut=aut, mes="202603")(cmd)
         reales = rv.preparar
 
-        def preparar(aut, run, trabajo, raiz=rv.ROOT, bajar=None, correr_=None, bajar_obs=None):
+        def preparar(aut, run, trabajo, raiz=rv.ROOT, bajar=None, correr_=None, bajar_obs=None, fijar_obs=None):
             if aut == "aut02":
                 json.loads("{no es json")  # JSONDecodeError inesperado
-            return reales(aut, run, trabajo, raiz, bajar, correr_ or correr, bajar_obs)
+            return reales(aut, run, trabajo, raiz, bajar, correr_ or correr, bajar_obs, fijar_obs)
         rv.preparar = preparar
         try:
             hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)

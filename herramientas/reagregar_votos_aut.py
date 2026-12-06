@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.4 · FECHA: 2026-12-06 · ESTADO: candidato
-CAMBIOS: 1.0.4 (T-747d, D-198): la vía del Observatorio (aut02, aut07) NO rehace huellas con la copia viva: baja de R2 por sha256 la copia FIJADA (los ficheros `hauteskundea/` y `sekzioa/` que lista `fuentes.observatorio` del MANIFEST vigente, en `fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`) y la reagregación se ejecuta en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`: un fichero fuera de la copia fijada es error, no descarga). Sin esas huellas en el MANIFEST, sin la copia en R2 o con otro sha256: `OBSERVATORIO_COPIA_NO_FIJADA`, fallo cerrado de ese par (el caso va al Planificador: no se usa la copia viva).
+CAMBIOS: 1.0.4 (T-747d, D-198 y D-291): la vía del Observatorio (aut02, aut07) trabaja SIEMPRE con la copia fijada en R2 por sha256 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`; los ficheros son los que lista `fuentes.observatorio` del MANIFEST vigente) y la reagregación corre en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`). Una copia de R2 con otro sha256 que el MANIFEST, un fallo de R2 que no es «no existe» o un MANIFEST sin huellas: `OBSERVATORIO_COPIA_NO_FIJADA` (fallo cerrado). PRIMERA VEZ (decisión del propietario 06-12 vía D-291): si el objeto NO existe en R2 se fija la versión ACTUAL del sitio (baja, guarda en R2 con su sha256 sin pisar nada) y el MANIFEST recoge la huella nueva. Cada par escribe `DIFERENCIAS_OBSERVATORIO_<AAAAMM>.md` (huellas nuevas y votos por partido antes → ahora) y pasa un CONTROL de sensibilidad: si la distancia entre dos partidos consecutivos de los cuatro primeros de un distrito no supera lo que sus votos regionales han cambiado, los votos nuevos podrían cambiar el ganador o el escaño: `CAMBIO_DE_RESULTADO_POSIBLE`, fallo cerrado con informe, nada se instala.
 CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción inesperada de un par: `ERROR_INESPERADO`, se cuenta y se sigue): cada par sale con su resultado y se instala si cuadra (instalación atómica por par: sustitución limpia con restauración del `.viejo`); el rc de `main` es 1 si falla alguno, sin bloquear a los demás. Se retiran `conservar` y `revertir`.
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
@@ -84,35 +84,148 @@ def _huellas_observatorio(aut: str, raiz: Path) -> dict[str, str]:
     raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: el MANIFEST vigente no lista los ficheros del Observatorio con su sha256; no se usa la copia viva (D-198)")
 
 
+BASE_OBS = "https://nazioenbehatokia.eus/data/autonomikoak/"
+RC_AUSENTE_R2 = 4  # `bajar_obs`: el objeto no existe en R2 (primera vez: se permite fijar la versión actual); cualquier otro rc ≠ 0 es fallo (no se fija nada)
+
+
+def _r2():
+    """(bucket, endpoint) de R2 desde el entorno, o None si faltan las credenciales."""
+    bucket, cuenta = os.environ.get("R2_BUCKET"), os.environ.get("R2_ACCOUNT_ID")
+    return (bucket, f"https://{cuenta}.r2.cloudflarestorage.com") if bucket and cuenta else None
+
+
+def _head_obs_r2(ruta: str):
+    """None si no existe (404); dict {bytes, sha256} si existe; VotosError ante cualquier otro fallo (403, red): no se interpreta como «ausente»."""
+    import aws_r2
+    r2 = _r2()
+    if r2 is None:
+        raise VotosError("FUENTE_R2 observatorio: faltan R2_BUCKET o R2_ACCOUNT_ID")
+    p = aws_r2.ejecutar(["s3api", "head-object", "--bucket", r2[0], "--key", PREFIJO_OBS_R2 + ruta], r2[1], capture_output=True, text=True)
+    if p.returncode != 0:
+        err = (p.stderr or "") + (p.stdout or "")
+        if re.search(r"(?i)\b404\b|not\s*found|NoSuchKey", err):
+            return None
+        raise VotosError(f"FUENTE_R2 observatorio {ruta}: head-object rc={p.returncode}: {err.strip()[:200]}")
+    j = json.loads(p.stdout or "{}")
+    meta = {str(k).lower(): v for k, v in (j.get("Metadata") or {}).items()}
+    return {"bytes": int(j.get("ContentLength", -1)), "sha256": meta.get("sha256")}
+
+
 def _bajar_obs_r2(ruta: str, destino: Path) -> int:
-    """Copia fijada del Observatorio en R2 (sin descargar del sitio): 0 si bajó, 3 si no hay objeto o credenciales."""
+    """Copia fijada del Observatorio en R2: 0 si bajó; RC_AUSENTE_R2 (4) si NO existe; 3 si no se puede saber (credenciales, 403, red)."""
     import aws_r2
     destino.parent.mkdir(parents=True, exist_ok=True)
-    bucket = os.environ.get("R2_BUCKET")
-    cuenta = os.environ.get("R2_ACCOUNT_ID")
-    if not bucket or not cuenta:
+    try:
+        h = _head_obs_r2(ruta)
+    except VotosError:
         return 3
-    p = aws_r2.ejecutar(["s3", "cp", f"s3://{bucket}/{PREFIJO_OBS_R2}{ruta}", str(destino), "--endpoint-url", f"https://{cuenta}.r2.cloudflarestorage.com", "--only-show-errors"])
+    if h is None:
+        return RC_AUSENTE_R2
+    r2 = _r2()
+    p = aws_r2.ejecutar(["s3", "cp", f"s3://{r2[0]}/{PREFIJO_OBS_R2}{ruta}", str(destino), "--only-show-errors"], r2[1], capture_output=True, text=True)
     return 0 if p.returncode == 0 and destino.is_file() else 3
 
 
-def _fijar_observatorio(aut: str, tr: Path, raiz: Path, bajar_obs) -> None:
-    """Trae de R2 TODOS los ficheros fijados del MANIFEST y comprueba su sha256; cualquier falta o diferencia es fallo cerrado (D-198)."""
+def _fijar_obs_nuevo(ruta: str, destino: Path) -> int:
+    """PRIMERA VEZ (decisión D-291): baja la versión ACTUAL del Observatorio, la guarda en R2 con su sha256 SIN pisar nada (solo si la clave no existe) y deja el fichero en `destino`.
+    A partir de ahí se usa siempre la copia fijada de R2. 0 si quedó fijada y comprobada; otro rc o VotosError si no."""
+    import urllib.request
+    import aws_r2
+    r2 = _r2()
+    if r2 is None:
+        return 3
+    if _head_obs_r2(ruta) is not None:
+        return 3  # ya existe: nunca se pisa; se debió bajar con `_bajar_obs_r2`
+    req = urllib.request.Request(BASE_OBS + ruta, headers={"User-Agent": "ddd-p77-observatorio"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        datos = r.read()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(datos)
+    sha = hashlib.sha256(datos).hexdigest()
+    p = aws_r2.ejecutar(["s3", "cp", str(destino), f"s3://{r2[0]}/{PREFIJO_OBS_R2}{ruta}", "--metadata", f"sha256={sha}", "--only-show-errors"], r2[1], capture_output=True, text=True)
+    if p.returncode != 0:
+        return 3
+    h = _head_obs_r2(ruta)
+    return 0 if h and h["sha256"] == sha and h["bytes"] == len(datos) else 3
+
+
+def _fijar_observatorio(aut: str, tr: Path, raiz: Path, bajar_obs, fijar_obs) -> list[dict]:
+    """Deja en `tr/obs/` los ficheros del Observatorio. Cada uno: (1) si está en R2, ESA copia, y su sha256 debe ser el del MANIFEST vigente (si no, fallo cerrado D-198);
+    (2) si NO está en R2 (rc 4), es la primera vez: se fija la versión actual (`fijar_obs`: baja, guarda en R2 con su sha256 y la devuelve) y se anota el cambio de huella
+    frente al MANIFEST; (3) cualquier otro fallo de R2 es fallo cerrado, nunca «primera vez». Devuelve las huellas nuevas [{ruta, antes, ahora}]."""
+    nuevas = []
     for ruta, sha in _huellas_observatorio(aut, raiz).items():
         destino = tr / "obs" / ruta
         try:
             rc = bajar_obs(ruta, destino)
         except Exception as exc:  # noqa: BLE001
             raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: la bajada de {ruta} lanzó {type(exc).__name__}") from exc
+        if rc == RC_AUSENTE_R2:
+            try:
+                rc2 = fijar_obs(ruta, destino)
+            except Exception as exc:  # noqa: BLE001
+                raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: no se pudo fijar {ruta}: {type(exc).__name__}: {exc}") from exc
+            if rc2 != 0 or not destino.is_file():
+                raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: no se pudo fijar {ruta} en R2 ({PREFIJO_OBS_R2}{ruta})")
+            ahora = hashlib.sha256(destino.read_bytes()).hexdigest()
+            if ahora != sha:
+                nuevas.append({"ruta": ruta, "antes": sha, "ahora": ahora})
+            continue
         if rc != 0 or not destino.is_file():
-            raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: {ruta} no está en R2 ({PREFIJO_OBS_R2}{ruta}); no se usa la copia viva (D-198): decide el Planificador")
+            raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: {ruta} no se pudo leer de R2 (rc {rc}); no se usa la copia viva (D-198)")
         real = hashlib.sha256(destino.read_bytes()).hexdigest()
         if real != sha:
             destino.unlink(missing_ok=True)
             raise VotosError(f"OBSERVATORIO_COPIA_NO_FIJADA {aut}: {ruta} en R2 tiene sha256 {real} y el MANIFEST fija {sha}; no se usa (D-198)")
+    return nuevas
 
 
-def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None) -> dict:
+def _leer_csv(ruta: Path) -> list[dict]:
+    import csv
+    with ruta.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _comparar(aut: str, eleccion: str, viejo: Path, nuevo: Path) -> dict:
+    """Diferencias frente a lo publicado y CONTROL de sensibilidad (D-291): el mapa vigente cambia los distritos, así que no se compara el ganador distrito a distrito con lo publicado,
+    sino lo que los VOTOS nuevos pueden mover: el voto de un partido en un distrito no cambia más que su diferencia regional total (Δp = |votos nuevos − votos publicados| del partido
+    en toda la comunidad). Un distrito es SENSIBLE si, en el reparto nuevo, la distancia entre dos partidos consecutivos de los cuatro primeros (ganador y los que suelen repartir
+    escaño) no supera Δ del uno + Δ del otro: ahí los votos nuevos podrían cambiar el ganador o el orden. Sin distritos sensibles, ni el ganador ni el escaño dependen de la versión nueva."""
+    def leer(d: Path):
+        porp, por_distrito = {}, {}
+        for r in _leer_csv(d / f"{aut}_partidos.csv"):
+            v = int(float(r["votos"]))
+            porp[r["partido"]] = porp.get(r["partido"], 0) + v
+            por_distrito.setdefault(r["distrito"], {})[r["partido"]] = v
+        return porp, por_distrito
+    pv, _ = leer(viejo)
+    pn, dn = leer(nuevo)
+    delta = {p: abs(pn.get(p, 0) - pv.get(p, 0)) for p in set(pv) | set(pn)}
+    sensibles = []
+    for dis, x in sorted(dn.items(), key=lambda kv: (len(kv[0]), kv[0])):
+        orden = sorted(x.items(), key=lambda kv: (-kv[1], kv[0]))[:4]
+        for (p1, v1), (p2, v2) in zip(orden, orden[1:]):
+            if v1 - v2 <= delta[p1] + delta[p2]:
+                sensibles.append({"distrito": dis, "partidos": [p1, p2], "diferencia": v1 - v2, "delta_posible": delta[p1] + delta[p2]})
+    ganador = lambda d: {r["distrito"]: r["ganador"] for r in _leer_csv(d / f"{aut}.csv")}  # noqa: E731
+    gv, gn = ganador(viejo), ganador(nuevo)
+    return {"votos_por_partido": {p: (pv.get(p, 0), pn.get(p, 0)) for p in sorted(set(pv) | set(pn)) if pv.get(p, 0) != pn.get(p, 0)},
+            "sensibles": sensibles, "distritos_con_otro_ganador_por_el_mapa": sorted(d for d in set(gv) & set(gn) if gv[d] != gn[d]) if len(gv) == len(gn) else "mapa con otro número de distritos"}
+
+
+def _informe(aut: str, eleccion: str, nuevas: list[dict], dif: dict) -> str:
+    l = [f"# Observatorio de {aut} {eleccion}: versión actual fijada en R2 (decisión D-291)", "",
+         "Huellas nuevas respecto al MANIFEST anterior:", ""]
+    l += [f"- `{n['ruta']}`: {n['antes']} → {n['ahora']}" for n in nuevas] or ["- (ninguna)"]
+    l += ["", "Votos por partido frente a lo publicado (antes → ahora):", ""]
+    l += [f"- {p}: {a} → {b}" for p, (a, b) in dif["votos_por_partido"].items()] or ["- (sin diferencias)"]
+    l += ["", f"Distritos sensibles a los votos nuevos (ganador u orden de los cuatro primeros): {len(dif['sensibles'])}."]
+    l += [f"- distrito {x['distrito']}: {x['partidos'][0]} − {x['partidos'][1]} = {x['diferencia']} ≤ {x['delta_posible']}" for x in dif["sensibles"]]
+    l += ["", f"Distritos con otro ganador por el cambio de mapa (no por los votos): {dif['distritos_con_otro_ganador_por_el_mapa']}."]
+    return "\n".join(l) + "\n"
+
+
+def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, fijar_obs=None) -> dict:
     """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
     if proc == "oficial" and aut not in OFICIALES:
@@ -128,8 +241,9 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_
             raise VotosError(f"FUENTE_R2 {nombre}: la bajada lanzó {type(exc).__name__}") from exc
         if rc != 0:
             raise VotosError(f"FUENTE_R2 {nombre}: sin copia verificada en R2 (rc {rc}{'; sha256 distinto' if rc == 53 else ''})")
-    if aut not in OFICIALES:  # vía del Observatorio: copia FIJADA de R2 (D-198), nunca la viva
-        _fijar_observatorio(aut, tr, raiz, bajar_obs or _bajar_obs_r2)
+    nuevas: list[dict] = []
+    if aut not in OFICIALES:  # vía del Observatorio: copia FIJADA de R2 (D-198; la primera vez se fija la versión actual, D-291)
+        nuevas = _fijar_observatorio(aut, tr, raiz, bajar_obs or _bajar_obs_r2, fijar_obs or _fijar_obs_nuevo)
     salida = tr / "salida"
     shutil.rmtree(salida, ignore_errors=True)
     salida.mkdir(parents=True)
@@ -161,6 +275,17 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_
         raise VotosError(f"RUN_NO_ES_EL_VIGENTE {aut}: la reagregación usó el run {m.get('run_m08')} y se pidió {run}")
     if m.get("cuadre", {}).get("ok") is not True:
         raise VotosError(f"CUADRE_NO_OK {aut}: cuadre.ok no es verdadero")
+    if aut not in OFICIALES:  # votos nuevos del Observatorio: informe de diferencias y control de sensibilidad (D-291); el informe viaja con la salida
+        eleccion = mans[0].parent.name
+        publicado = raiz / SALIDA / aut / eleccion
+        if (publicado / f"{aut}_partidos.csv").is_file() and (publicado / f"{aut}.csv").is_file():
+            dif = _comparar(aut, eleccion, publicado, mans[0].parent)
+            informe = _informe(aut, eleccion, nuevas, dif)
+            (salida / aut / f"DIFERENCIAS_OBSERVATORIO_{eleccion}.md").write_text(informe, encoding="utf-8")
+            print(informe)
+            if dif["sensibles"]:
+                raise VotosError(f"CAMBIO_DE_RESULTADO_POSIBLE {aut}: {len(dif['sensibles'])} distrito(s) donde los votos nuevos del Observatorio podrían cambiar el ganador o el escaño; "
+                                 "no se instala nada: decide el Planificador (informe arriba)")
     return {"aut": aut, "run": str(run), "eleccion": mans[0].parent.name, "procedencia": m.get("procedencia"), "origen": salida / aut}
 
 
@@ -187,20 +312,20 @@ def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
     shutil.rmtree(viejo, ignore_errors=True)
 
 
-def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None) -> dict:
+def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, fijar_obs=None) -> dict:
     """Una comunidad: `preparar` + `instalar`. Lanza VotosError sin tocar `raiz` si algo no está en regla."""
-    r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs)
+    r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, fijar_obs)
     instalar(aut, r.pop("origen"), raiz)
     return r
 
 
-def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None) -> tuple[list[dict], list[str]]:
+def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, fijar_obs=None) -> tuple[list[dict], list[str]]:
     """CADA PAR SU RESULTADO (T-747b): cada comunidad se prepara y, si cuadra, se instala (atómicamente: sustitución limpia con restauración del `.viejo`);
     un par que falla (cuadre, fuente, run, o cualquier excepción inesperada) no bloquea a los demás. Devuelve (instalados, fallos); el rc de `main` es 1 si hay algún fallo."""
     hechos, fallos = [], []
     for aut, run in pares:
         try:
-            r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs)
+            r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, fijar_obs)
             instalar(aut, r.pop("origen"), raiz)
             hechos.append(r)
         except VotosError as e:
