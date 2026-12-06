@@ -2673,6 +2673,41 @@
    "secciones": 832,
    "sha256_csv": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
    "territorio": "aut03"
+  },
+  "aut02/47557396352": {
+   "run_id": "47557396352",
+   "ruta": "datos/composicion/runs/aut02_47557396352.csv",
+   "secciones": 1463,
+   "sha256_csv": "2b07bc5cc1e92f45aa4d3ad3cb87c0b730a45a9d71f064bc232933bb8a8f5611",
+   "territorio": "aut02"
+  },
+  "aut07/47557396352": {
+   "run_id": "47557396352",
+   "ruta": "datos/composicion/runs/aut07_47557396352.csv",
+   "secciones": 3506,
+   "sha256_csv": "0cc314720f12deca7934ae1bb885f91184fee5c3fb172f3aa68c98839bb0e659",
+   "territorio": "aut07"
+  },
+  "aut12/47557396352": {
+   "run_id": "47557396352",
+   "ruta": "datos/composicion/runs/aut12_47557396352.csv",
+   "secciones": 2141,
+   "sha256_csv": "e3a4ce5d18f6818ccfd97e38892f367d574931377f9cca4730ff9528d1a67a07",
+   "territorio": "aut12"
+  },
+  "aut18/47598808416": {
+   "run_id": "47598808416",
+   "ruta": "datos/composicion/runs/aut18_47598808416.csv",
+   "secciones": 56,
+   "sha256_csv": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795",
+   "territorio": "aut18"
+  },
+  "aut19/47598808416": {
+   "run_id": "47598808416",
+   "ruta": "datos/composicion/runs/aut19_47598808416.csv",
+   "secciones": 44,
+   "sha256_csv": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560",
+   "territorio": "aut19"
   }
  }
 }

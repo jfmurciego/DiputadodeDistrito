@@ -315,6 +315,10 @@
   "motivo": "git y bash necesarios",
   "n": 1
  },
+ "test_t599_padron_29005.py": {
+  "motivo": "hace falta shasum y sh",
+  "n": 1
+ },
  "test_t691_espejo_censo2011.py": {
   "motivo": "hace falta shasum y sh; zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)",
   "n": 2
@@ -397,6 +401,10 @@
  },
  "test_visor_v4_doi.py": {
   "motivo": "sin node",
+  "n": 1
+ },
+ "test_visor_v4_epoca.py": {
+  "motivo": "sin node o playwright",
   "n": 1
  },
  "test_visor_v4_explorar_red.py": {

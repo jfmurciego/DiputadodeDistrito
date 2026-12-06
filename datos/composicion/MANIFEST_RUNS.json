@@ -15,6 +15,13 @@
    "secciones": 1463,
    "sha256_csv": "9578b8245f691dfd57b8eb6a2de75bef1739d626a16ee395a4d14da7c9a35482"
   },
+  "runs/aut02_47557396352.csv": {
+   "territorio": "aut02",
+   "run_id": "47557396352",
+   "sha256_m06": "e504dce02dc1b6bbb930854568b6218015426607af330e4970731c4dda3563a8",
+   "secciones": 1463,
+   "sha256_csv": "2b07bc5cc1e92f45aa4d3ad3cb87c0b730a45a9d71f064bc232933bb8a8f5611"
+  },
   "runs/aut03_43742340201.csv": {
    "territorio": "aut03",
    "run_id": "43742340201",
@@ -57,6 +64,13 @@
    "secciones": 3506,
    "sha256_csv": "a4e4335cf29a13aaf525a9f161e0e500e976a4f9eba0ab588fd301e2b2832b47"
   },
+  "runs/aut07_47557396352.csv": {
+   "territorio": "aut07",
+   "run_id": "47557396352",
+   "sha256_m06": "a9c498e4d8555a7e6b42c6d93877b95da9d531d30ec41adb09495e6f53e9eee1",
+   "secciones": 3506,
+   "sha256_csv": "0cc314720f12deca7934ae1bb885f91184fee5c3fb172f3aa68c98839bb0e659"
+  },
   "runs/aut08_43745006294.csv": {
    "territorio": "aut08",
    "run_id": "43745006294",
@@ -91,6 +105,13 @@
    "sha256_m06": "770f19dd5196adec663eb62d2e3f97b1a92ca209825bd633f012dd0ab539b252",
    "secciones": 2141,
    "sha256_csv": "536e5eea5f2ea418347954f17f0c40912280fffe407e26f90a738b3ea45776ae"
+  },
+  "runs/aut12_47557396352.csv": {
+   "territorio": "aut12",
+   "run_id": "47557396352",
+   "sha256_m06": "2ee01b00f1a6402d6fcc55e03d8e945527bff070e76f13bea2caebc38796ef52",
+   "secciones": 2141,
+   "sha256_csv": "e3a4ce5d18f6818ccfd97e38892f367d574931377f9cca4730ff9528d1a67a07"
   },
   "runs/aut13_43749008571.csv": {
    "territorio": "aut13",
@@ -134,10 +155,24 @@
    "secciones": 56,
    "sha256_csv": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795"
   },
+  "runs/aut18_47598808416.csv": {
+   "territorio": "aut18",
+   "run_id": "47598808416",
+   "sha256_m06": "ddcddcd91f19bb5c10c4e42e6016cc6320c9e462735e28d4290ec6aefc7e6a1c",
+   "secciones": 56,
+   "sha256_csv": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795"
+  },
   "runs/aut19_43755885850.csv": {
    "territorio": "aut19",
    "run_id": "43755885850",
    "sha256_m06": "2dc91f69a2a85cb9d696b06d30cc49a1bc9bb11fc721e90f6aa1ac2118e8b571",
+   "secciones": 44,
+   "sha256_csv": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560"
+  },
+  "runs/aut19_47598808416.csv": {
+   "territorio": "aut19",
+   "run_id": "47598808416",
+   "sha256_m06": "8a25cfc76f9b019e36e09b11c9974c8a67855173f62a9c2d6db08f41c9191c73",
    "secciones": 44,
    "sha256_csv": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560"
   },

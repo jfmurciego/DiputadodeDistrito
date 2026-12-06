@@ -307,6 +307,17 @@
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
       }
     },
+    "29005.csv": {
+      "clave": "arc-e/fuentes/ine/29005_8d568dbb14ba.csv",
+      "sha256": "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635",
+      "bytes": 27348525,
+      "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv",
+      "estado": "T-599: sha256 y bytes medidos por T-364 (docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, 16-11); lo exige la tabla de población de las generales por época (poblacion_seccion_historica.py --oficial); el runner no valida el certificado del INE: el propietario lo espeja en el release fuente-ine-padron-29005 y P76 lo sube a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
     "indicadores_seccion_censal_csv.zip": {
       "clave": "arc-e/fuentes/ine/indicadores_seccion_censal_csv_305a19f11b87.zip",
       "sha256": "305a19f11b87d4e13d2ea4267774b9b0e3a69a3b7b1ff8e483aad90867628fe7",

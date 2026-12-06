@@ -4,9 +4,9 @@
   "territory_id": "aut18",
   "territory_name": "Ceuta",
   "edition": "2025",
-  "run_id": 43755466122,
-  "artifact_name": "ddd-state-43755466122-M08",
-  "artifact_sha256": "561a4322659bfc90a321928b6e1a8df65d665f8c3292a6ae01c083ccf75cac3a",
-  "source_commit": "f713c62e372fe05e68007c88e5721c1e70ec8486",
+  "run_id": 47598808416,
+  "artifact_name": "ddd-state-47598808416-M08-campaign-47598808416-1--01--aut18",
+  "artifact_sha256": "15dcb7b2d5bf615b74a3678ed11f74111fbca792dde58f26f65c278fcfd850ee",
+  "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
   "stage": "M08"
 }
