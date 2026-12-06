@@ -4,9 +4,9 @@
   "territory_id": "aut02",
   "territory_name": "Aragón",
   "edition": "2025",
-  "run_id": 43742224175,
-  "artifact_name": "ddd-state-43742224175-M08",
-  "artifact_sha256": "dcdc6a92b678906d2f3711ebbd0686544d6f9383248d2777d6ef0ef329e0baa8",
-  "source_commit": "69dc23db27c687847e1a80412718b1b857cb9e13",
+  "run_id": 47557396352,
+  "artifact_name": "ddd-state-47557396352-M08-campaign-47557396352-1--01--aut02",
+  "artifact_sha256": "237c6ce679eb6ffef0517540f1adef71b0ba3ab43df7083125671190760221e6",
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
   "stage": "M08"
 }

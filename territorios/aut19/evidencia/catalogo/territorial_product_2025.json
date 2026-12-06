@@ -4,11 +4,11 @@
   "territory_id": "aut19",
   "territory_name": "Melilla",
   "edition": "2025",
-  "run_id": 43750065634,
-  "artifact_name": "ddd-state-43750065634-M06",
-  "artifact_sha256": "46c79752e4f569d53704db1f7655307247c5ff3d9c40cb4b4507a1abfaf16047",
-  "source_commit": "e1e60501b80c798d2ffdff61fb8d0c817b7dda5f",
+  "run_id": 47598808416,
+  "artifact_name": "ddd-state-47598808416-M06-campaign-47598808416-1--01--aut19",
+  "artifact_sha256": "51fcb7a9d966f607189a86665982e3e3e46b90cd0a0a4782b31aeea4d10ae845",
+  "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut19/evidencia/generaciones_m06/43750065634.json"
+  "producer_manifest_path": "territorios/aut19/evidencia/generaciones_m06/47598808416.json"
 }

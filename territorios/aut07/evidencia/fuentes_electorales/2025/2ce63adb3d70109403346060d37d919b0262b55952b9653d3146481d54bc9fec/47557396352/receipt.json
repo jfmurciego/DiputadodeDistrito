@@ -1,0 +1,17 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_source",
+  "territory_id": "aut07",
+  "territory_name": "Castilla y León",
+  "edition": "2025",
+  "run_id": 47557396352,
+  "artifact_name": "ddd-electoral-package-aut07-2025-47557396352",
+  "artifact_sha256": "ba1a6a9f5f712816d89be962b50f323b017f684cd61cde706bdf7365d56c36e4",
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+  "election_id": "castilla_y_leon_cortes_2026-03-15",
+  "declaration": null,
+  "election_contract": "territorios/aut07/config/elecciones/castilla_y_leon_cortes_2026.json",
+  "election_contract_sha256": "7bb3b406f15a6e54759799d2dc493edbd30525c320363ff6dbffd27061f27e83",
+  "election_date": "2026-03-15",
+  "electoral_identity_sha256": "2ce63adb3d70109403346060d37d919b0262b55952b9653d3146481d54bc9fec"
+}
