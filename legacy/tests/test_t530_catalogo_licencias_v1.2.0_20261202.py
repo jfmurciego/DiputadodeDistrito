@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+PROYECTO: Diputado de Distrito
+COMPONENTE: prueba del catálogo veraz y de las licencias de fuentes (T-530, E-7 y E-8)
+VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.2.0 (T-664): 653 fuentes, 630 sin acreditar (cartografía del Censo 2011). 1.1.0 (T-605): 652 fuentes, 23 acreditadas (callejero del INE). 1.0.0: fichero nuevo.
+ANTERIOR: legacy/tests/test_t530_catalogo_licencias_v1.1.0_20261202.py
+FUNCIÓN: E-7: el catálogo del repositorio no da avisos SIN_COPIA_R2 y avisa si se quita del índice de R2 la copia de un producto.
+  E-8: las 653 fuentes llevan licencia; los totales (23 acreditadas, 630 sin acreditar) son literales contados a mano por proveedor
+  (Interior 1, seccionado INE 17, Xunta 4, callejero INE 1; Observatorio 625, 4 tablas estadísticas y la cartografía del Censo 2011 del INE, sin acreditar).
+"""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "herramientas"))
+import catalogo_procedencia as cp  # noqa: E402
+import licencias_fuentes as lf  # noqa: E402
+
+
+def raiz_con_entradas(tmp: Path) -> Path:
+    for rel in cp.ENTRADAS.values():
+        destino = tmp / rel
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / rel, destino)
+    return tmp
+
+
+class CatalogoVeraz(unittest.TestCase):
+    def test_sin_avisos_falsos_de_copia_r2(self):
+        cat = cp.generar(ROOT)
+        self.assertEqual([i for i in cat["incoherencias"] if i["codigo"] == "SIN_COPIA_R2"], [])
+
+    def test_quitar_la_copia_del_indice_hace_avisar(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = raiz_con_entradas(Path(d))
+            ruta = raiz / cp.ENTRADAS["r2"]
+            idx = json.loads(ruta.read_text(encoding="utf-8"))
+            # aut01 es «andalucia» en la ruta vieja: se quitan las copias de las dos rutas
+            claves = [k for k, v in idx["artefactos"].items() if v["territorio"] in ("aut01", "andalucia")]
+            self.assertTrue(claves)
+            for k in claves:
+                del idx["artefactos"][k]
+            ruta.write_text(json.dumps(idx), encoding="utf-8")
+            avisos = [i for i in cp.generar(raiz)["incoherencias"] if i["codigo"] == "SIN_COPIA_R2" and i["territorio"] == "aut01"]
+            self.assertTrue(avisos)
+
+
+class LicenciasFuentes(unittest.TestCase):
+    FUENTES = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+
+    def test_651_con_licencia_y_conteo_por_estado(self):
+        r = lf.resumen({"fuentes": self.FUENTES})
+        self.assertEqual(r, {"fuentes": 653, "acreditadas": 23, "sin_acreditar": 630, "sin_campo": 0})
+
+    def test_acreditada_cita_fuente_y_sin_acreditar_no_inventa_texto(self):
+        for nombre, f in self.FUENTES.items():
+            lic = f["licencia"]
+            if lic["estado"] == "acreditada":
+                self.assertTrue(lic["texto"] and (ROOT / lic["fuente"]).exists(), nombre)
+            else:
+                self.assertEqual(lic["estado"], "sin acreditar", nombre)
+                self.assertNotIn("texto", lic, nombre)
+
+    def test_literales_por_proveedor(self):
+        self.assertIn("CC BY 4.0", self.FUENTES["02202307_MESA.zip"]["licencia"]["texto"])
+        self.assertEqual(self.FUENTES["seccionado_2023.zip"]["licencia"]["texto"], "CC BY 4.0")
+        self.assertEqual(self.FUENTES["galicia_parlamento_2024_lugo_mesas.csv"]["licencia"]["estado"], "acreditada")
+        self.assertEqual(self.FUENTES["30832.csv"]["licencia"]["estado"], "sin acreditar")
+        self.assertEqual(self.FUENTES["nazioenbehatokia/data/201111/sekzioa/01.json"]["licencia"]["estado"], "sin acreditar")
+
+    def test_indice_al_dia_y_frases_de_acreditacion_presentes(self):
+        self.assertEqual(lf.main(["--comprobar"]), 0)
+        self.assertEqual(lf.evidencias(ROOT), [])
+
+    def test_comprobar_falla_si_la_frase_ya_no_consta(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            for rel in (lf.INDICE, lf.TABLA, lf.CONTRATOS):
+                (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(ROOT / rel, raiz / rel)
+            (raiz / lf.TABLA).write_text("sin licencias", encoding="utf-8")
+            self.assertEqual(lf.main(["--raiz", d, "--comprobar"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
