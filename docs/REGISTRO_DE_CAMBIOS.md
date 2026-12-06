@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.960
+Versión: 1.0.961
 Fecha: 2026-12-06
-Alcance: T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo
+Alcance: Coordinador — lecciones 05-06/12 y estado
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t599-pr2d-padron-29005.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4584bfdce69fdecb53e2e872872788dea5e2c751
+Cambios/motivo: entrada docs/registro/2026-12-06_coordinador-lecciones-06-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:270965173b46c35580694d5ad556a4bbacbebbad
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4584bfdce69fdecb53e2e872872788dea5e2c751
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.961 · [2026-12-06 — Coordinador — lecciones 05-06/12 y estado](registro/2026-12-06_coordinador-lecciones-06-12.md)
 - 1.0.960 · [2026-12-06 — T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo](registro/2026-12-06_t599-pr2d-padron-29005.md)
 - 1.0.959 · [2026-12-06 — T-746d — test_t527: espejo = registro, sin número fijo](registro/2026-12-06_t746d-espejo-487.md)
 - 1.0.958 · [2026-12-06 — T-746e — Ceuta y Melilla (aut18, aut19): votos de la Asamblea sobre el run M08 vigente 47598808416](registro/2026-12-06_t746e-votos-aut18-19.md)
