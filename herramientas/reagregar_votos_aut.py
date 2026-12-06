@@ -3,16 +3,18 @@
 """Regenera los votos de una autonómica vigente sobre el run M08 vigente, con las fuentes del INE bajadas de R2 por sha256 (T-747a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
+CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/reagregar_votos_aut_v1.0.1_20261206.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `orchestracion/fuentes_r2.json`, nunca del INE directo.
 QUÉ HACE: por cada `aut:run` (1) baja de R2 (`fuente_r2.bajar`, sha256 verificado) el seccionado de cada año necesario, el de 2025 y el padrón;
   (2) ejecuta `reagregacion_autonomicas.py --mapa-vigente` (Observatorio, procedencia secundaria) o `reagregacion_autonomicas_oficial.py` (aut12,
   Xunta) en una carpeta temporal; (3) FALLA CERRADO si el MANIFEST de la elección no trae `cuadre.ok` verdadero o su `run_m08` no es el pedido, o si
-  aparecen siglas sin homologar: no copia nada; (4) solo si TODOS los pares están en regla sustituye cada `<aut>/` de `datos/resultados/doble_vuelta_autonomicas/` por la salida (copia a un directorio de paso y renombra: un fichero viejo no sobrevive y un fallo a medias no deja mezcla); con un fallo parcial no instala ninguno. No fuerza el cuadre
+  aparecen siglas sin homologar: no copia nada; (4) solo si TODOS los pares están en regla sustituye cada `<aut>/` de `datos/resultados/doble_vuelta_autonomicas/` por la salida (copia a un directorio de paso y renombra: un fichero viejo no sobrevive y un fallo a medias no deja mezcla); con un fallo parcial no instala ninguno; si falla la instalación de una, deshace las ya instaladas. No fuerza el cuadre
   (D-17/D-274), no escribe en R2 y no publica. Una comunidad con procedencia oficial distinta de aut12 (Interior, SADEI, gencat…) no tiene vía aquí.
 USO: python herramientas/reagregar_votos_aut.py --items aut02:47557396352 aut07:47557396352 aut12:47557396352 --trabajo DIR
 """
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -109,16 +112,21 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_
     return {"aut": aut, "run": str(run), "eleccion": mans[0].parent.name, "procedencia": m.get("procedencia"), "origen": salida / aut}
 
 
-def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
+def instalar(aut: str, origen: Path, raiz: Path = ROOT, conservar: bool = False) -> Path | None:
     """Sustituye `<raiz>/<SALIDA>/<aut>/` por `origen` entero: copia a un directorio de paso del mismo disco, aparta el viejo, renombra y borra el viejo.
-    Un fichero del destino anterior que `origen` ya no trae NO sobrevive; si la copia falla, el destino queda como estaba."""
+    Un fichero del destino anterior que `origen` ya no trae NO sobrevive; si la copia falla, el destino queda como estaba. Si una ejecución anterior murió
+    entre los dos renames (hay `.<aut>.viejo` y falta el destino), restaura primero el viejo. Con `conservar` NO borra el viejo y devuelve su ruta
+    (para el rollback de `procesar`); sin destino anterior devuelve None."""
     base = raiz / SALIDA
     destino, paso, viejo = base / aut, base / f".{aut}.nuevo", base / f".{aut}.viejo"
+    if viejo.exists() and not destino.exists():
+        viejo.rename(destino)
     shutil.rmtree(paso, ignore_errors=True)
     shutil.rmtree(viejo, ignore_errors=True)
     shutil.copytree(origen, paso)  # si falla aquí, el destino no se ha tocado
     try:
-        if destino.exists():
+        existia = destino.exists()
+        if existia:
             destino.rename(viejo)
         paso.rename(destino)
     except OSError:
@@ -126,7 +134,18 @@ def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
             viejo.rename(destino)
         shutil.rmtree(paso, ignore_errors=True)
         raise
+    if conservar:
+        return viejo if existia else None
     shutil.rmtree(viejo, ignore_errors=True)
+    return None
+
+
+def revertir(aut: str, viejo: Path | None, raiz: Path = ROOT) -> None:
+    """Deshace una `instalar(..., conservar=True)`: quita lo instalado y devuelve el destino anterior (o nada, si no lo había)."""
+    destino = raiz / SALIDA / aut
+    shutil.rmtree(destino, ignore_errors=True)
+    if viejo is not None and viejo.exists():
+        viejo.rename(destino)
 
 
 def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr) -> dict:
@@ -147,8 +166,17 @@ def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, baj
             fallos.append(str(e))
     if fallos:
         return [], fallos
-    for r in listas:
-        instalar(r["aut"], r["origen"], raiz)
+    hechas: list[tuple[str, Path | None]] = []
+    try:
+        for r in listas:
+            hechas.append((r["aut"], instalar(r["aut"], r["origen"], raiz, conservar=True)))
+    except OSError as exc:  # la instalación de una falló: deshace las ya instaladas (todo o nada también aquí)
+        for aut, viejo in reversed(hechas):
+            revertir(aut, viejo, raiz)
+        return [], [f"INSTALACION_FALLIDA: {type(exc).__name__}: {exc}; se deshicieron las comunidades ya instaladas ({', '.join(a for a, _ in hechas) or 'ninguna'})"]
+    for _, viejo in hechas:
+        if viejo is not None:
+            shutil.rmtree(viejo, ignore_errors=True)
     return [{k: v for k, v in r.items() if k != "origen"} for r in listas], []
 
 
@@ -160,7 +188,7 @@ def main(argv=None) -> int:
     pares = []
     for it in a.items:
         aut, _, run = it.partition(":")
-        if not (aut.startswith("aut") and run.isdigit()):
+        if not re.fullmatch(r"aut[0-9]{2}:[0-9]+", it):  # ASCII estricto (isdigit() acepta dígitos Unicode)
             ap.error(f"elemento no válido: {it!r} (aut:run)")
         pares.append((aut, run))
     hechos, fallos = procesar(pares, a.trabajo)
