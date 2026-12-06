@@ -3,11 +3,10 @@
 """Votos por sección de las Asambleas de Ceuta (aut18) y Melilla (aut19) 2023, desde el fichero oficial por mesa de Interior (T-676).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato
-CAMBIOS: 1.0.2 (T-747b): `construir(..., run=None)` y `--run`: el run M08 vigente ya no depende de una constante del fichero (la usa `reagregar_votos_aut.py` para cualquier run vigente); sin `run`, el de `COMUNIDADES`, como hasta ahora.
+VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-746e): el run M08 vigente de aut18 y aut19 pasa a 47598808416 (P00 del 06-12; antes 43755466122 y 43755885850); sin otro cambio.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.1_20261206.py
+ANTERIOR: legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.0_20261206.py
 MOTIVO: T-676. Ceuta y Melilla no tienen parlamento autonómico: su Asamblea se elige el día de las elecciones locales (Estatutos,
   LO 1/1995 y LO 2/1995, arts. 7 y 8.3; texto del BOE en fuentes/estatutos_asambleas/). El fichero de municipales de Interior del 28-05-2023
   (04202305_MESA.zip, release `fuente-infoelectoral-municipales-202305`) trae sus mesas como municipios 51001 y 52001.
@@ -178,9 +177,9 @@ def cuadre(d: dict, documentado: bool = False) -> dict:
             "dif_max_partido": max(abs(o - d["por_partido"].get(s, 0)) for s, o in d["oficial_08"].items())}
 
 
-def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = ROOT / SALIDA_DIR, raiz: Path = ROOT, run: str | None = None) -> dict:
+def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = ROOT / SALIDA_DIR, raiz: Path = ROOT) -> dict:
     com = next(c for c, v in COMUNIDADES.items() if v[0] == aut)
-    run = str(run) if run else COMUNIDADES[com][3]
+    _, _, _, run = COMUNIDADES[com]
     d = leer(origen, com)
     c = cuadre(d, exclusion_documentada(origen))
     salida = salida_base / aut / ELECCION
@@ -219,13 +218,12 @@ def main(argv=None) -> int:
     e.add_argument("--destino", type=Path, default=ROOT / ORIGEN_DIR)
     b = sub.add_parser("construir")
     b.add_argument("--aut", nargs="+", default=[v[0] for v in COMUNIDADES.values()])
-    b.add_argument("--run", help="run M08 vigente (por defecto, el de COMUNIDADES)")
     a = ap.parse_args(argv)
     if a.cmd == "extraer":
         print(json.dumps(extraer(a.zip, a.destino)["recortes"], indent=1))
         return 0
     for aut in a.aut:
-        m = construir(aut, run=a.run)
+        m = construir(aut)
         print(aut, json.dumps(m["cuadre"], ensure_ascii=False, sort_keys=True))
     return 0
 
