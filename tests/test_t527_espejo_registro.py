@@ -10,6 +10,7 @@ Los blobs de la prueba son literales (contenido conocido), no recalculados con e
 """
 import collections
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -44,6 +45,22 @@ class RegistroReal(unittest.TestCase):
         self.assertEqual(len(objetos), len(productos))
         self.assertEqual(sorted((o["id"], o["blob_sha"]) for o in objetos), sorted((p["id"], p["blob_sha"]) for p in productos))
         self.assertEqual(collections.Counter(o["kind"] for o in objetos), collections.Counter(p["kind"] for p in productos))
+        # suelo por tipo, sin cifra: ningún tipo esperado puede faltar a la vez en el registro y en el espejo
+        for tipo in ("canonical_m06", "canonical_m08", "static"):
+            self.assertGreaterEqual(sum(1 for p in productos if p["kind"] == tipo), 1, tipo)
+            self.assertGreaterEqual(sum(1 for o in objetos if o["kind"] == tipo), 1, tipo)
+
+    def test_arbol_del_registro_real_tiene_una_entrada_por_producto(self):
+        """El árbol (git mktree --missing, sin los blobs) del registro real: `comprobar_arbol` solo se queja de que los blobs no están en este repo."""
+        objetos = esp.leer_objetos()
+        with tempfile.TemporaryDirectory() as d:
+            _git(d, "init", "-q")
+            lineas = "".join(f"100644 blob {o['blob_sha']}\t{o['id']}\n" for o in sorted(objetos, key=lambda o: o["id"]))
+            arbol = _git(d, "mktree", "--missing", input=lineas.encode()).stdout.decode().strip()
+            commit = _git(d, "commit-tree", arbol, "-m", "t", env={**os.environ, **esp._ENTORNO_COMMIT}).stdout.decode().strip()
+            errores = esp.comprobar_arbol(Path(d), commit, objetos)
+            self.assertEqual(len(errores), len(objetos))  # uno por blob ausente del repositorio vacío, ninguno por id, blob_sha o recuento
+            self.assertTrue(all("cat-file" in e for e in errores), errores[:2])
 
     def test_ensayo_sin_objetos_falla_y_los_nombra(self):
         productos = _productos_del_registro()
