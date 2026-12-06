@@ -1772,6 +1772,8 @@ cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2	42227	legacy/wo
 5cdfd7e036956301e2d3deed9630c4eb30801361cca30d8d7b924232a821c46a	76575	legacy/workflows/p40-publicacion_v1.11.0_20261202.yml
 # T-737: copia de legacy/workflows/ citada solo en cabeceras de otras copias de legacy y en un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p10-fuentes 1.1.0. Recuperar: git show 3ff200cba2734a06192a7e88fefd0fe4ac1ea35c:<ruta>.
 175577d290339800fcc02785c41a9740564db58894951c535c3591b15b7362b9	98137	legacy/workflows/_reutilizable-generacion-territorial_v1.5.2_20261115.yml
+# T-550: una copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada para dejar sitio a la copia de p90-automatico 1.8.3. Recuperar: git show 9fa6cee424bc783c633909a297c8ab22eb9212c4:<ruta>.
+2016e7ced06fd3d4e28297d0a7b79271b6b7194cf4ba91e06712430a435a943c	5142	legacy/workflows/cataluna-baseline-topologia_v2.0.1.yml
 # T-554: dos copias de legacy/workflows/ de workflows retirados que ningun fichero vivo citaba, retiradas para dejar sitio a las copias de p50-publicacion-academica 1.5.0 y p70-archivo 1.4.0. Recuperar: git show 9fa6cee424bc783c633909a297c8ab22eb9212c4:<ruta>.
 1583643095b96b554ca0a873a12d3563955a834f9d193c480012050fdddb240a	6665	legacy/workflows/r027-m04-cataluna-madrid_v1.0.0.yml
 c424bee457a6115789061e756a1739cc093aaea5bc2a4435f6b98eced5b342d3	1826	legacy/workflows/r015-migracion_v1.0.1.yml

@@ -1,6 +1,16 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.8.3
+# VERSIÓN: 1.9.0
+# CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
+#   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
+#   ausente, ilegible o de 3.000 ficheros = obligatoria) y da `listo` si hay etiqueta u obligación; sin `CLAUDE_CODE_OAUTH_TOKEN` o desde un fork, con
+#   obligación, no se omite: `veredicto` falla. `veredicto` corre también cuando el revisor falla o no se ejecuta si la revisión es obligatoria (o si
+#   `revisor_comprobar` falla) y en ese caso exige un veredicto con el SHA COMPLETO del HEAD actual y de tipo PASS o PASS_WITH_EXCEPTIONS (FAIL, BLOCKED o
+#   un SHA vacío o abreviado fallan). La comprobación corre en cualquier `labeled` (otra etiqueta no la salta): la obligación se evalúa en cada evento y `veredicto`
+#   no queda saltado sobre un HEAD obligatorio. Borrador (se re-evalúa en `ready_for_review`) y PR de Bot siguen exentos, a decidir por el propietario. Sin
+#   obligación ni etiqueta no cambia nada (saltado = cumplido).
+#   Disparadores, concurrencia, el resto de jobs y el prompt del revisor, idénticos. Lo vigila tests/test_t550_enganche_revisor.py.
+# ANTERIOR (1.8.3): legacy/workflows/p90-automatico_v1.8.3_20261205.yml
 # CAMBIOS 1.8.3: T-735 (orden del propietario en el chat de la tarea, 05-12: «Autorizo ampliar RUTAS_ROBOT a las autonómicas aut01–aut19»):
 #   RUTAS_ROBOT admite, para aut01..aut19, las mismas tres rutas YAML de la preparación territorial de 2025 que T-612b admitió para nac01..nac52:
 #   `config/autNN_2025.yaml` (la retrorreferencia ata el NN del nombre al de la carpeta), `config/fuentes_oficiales.yaml` y
@@ -1432,28 +1442,55 @@ jobs:
 
   revisor_comprobar:
     # T-596: copia de `revisor-pr.yml` 1.1.4; la concurrencia por PR del workflow viejo pasa al job `revisor`.
-    permissions: {}
+    # T-550 (1.9.0): también sin etiqueta; decide `exigir_revision.py` de `main` con la lista de ficheros de la PR.
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 5
     if: >-
       github.event_name == 'pull_request' &&
-      contains(github.event.pull_request.labels.*.name, 'revisar-ia') &&
-      (github.event.action != 'labeled' || github.event.label.name == 'revisar-ia') &&
       github.event.pull_request.draft == false &&
       github.event.pull_request.user.type != 'Bot'
     outputs:
       listo: ${{ steps.c.outputs.listo }}
+      obligatoria: ${{ steps.c.outputs.obligatoria }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main  # T-550: la herramienta sale de `main`, nunca de la PR
+          persist-credentials: false
       - id: c
         shell: bash
         env:
           TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          DRAFT: ${{ github.event.pull_request.draft }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          ETIQUETA: ${{ contains(github.event.pull_request.labels.*.name, 'revisar-ia') }}
+          ACCION: ${{ github.event.action }}
+          ETIQUETA_NUEVA: ${{ github.event.label.name }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
         run: |
           set -euo pipefail
-          if [[ -z "${TOKEN:-}" ]]; then echo "::notice::Sin CLAUDE_CODE_OAUTH_TOKEN: revisor omitido."; echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [[ "$DRAFT" == "true" || "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then echo "::notice::PR en borrador o de un fork: revisor omitido."; echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Lista completa de ficheros de la PR; si falla la API o llega al tope de 3.000, `exigir_revision.py` la trata como ilegible (obligatoria).
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate | jq -s 'add' > ficheros.json; then echo null > ficheros.json; fi
+          if [[ "$(jq 'if type == "array" then length else 0 end' ficheros.json)" -ge 3000 ]]; then echo null > ficheros.json; fi
+          decision="$(python3 herramientas/exigir_revision.py --ficheros ficheros.json)"
+          echo "$decision"
+          obligatoria="$(jq -r 'if .revision_obligatoria == false then "false" else "true" end' <<<"$decision")"
+          echo "obligatoria=$obligatoria" >> "$GITHUB_OUTPUT"
+          # La etiqueta pide revisión en `opened`/`synchronize`/... y al ponerla (`labeled` con `revisar-ia`); otra etiqueta no la pide, pero la
+          # obligación por rutas protegidas se evalúa en CADA evento (también `labeled` con otra etiqueta): así `veredicto` nunca queda saltado sobre un HEAD obligatorio.
+          activada=false; if [[ "$ETIQUETA" == "true" && ( "$ACCION" != "labeled" || "$ETIQUETA_NUEVA" == "revisar-ia" ) ]]; then activada=true; fi
+          if [[ "$activada" != "true" && "$obligatoria" != "true" ]]; then echo "::notice::Sin etiqueta ni rutas protegidas: revisor omitido."; echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [[ -z "${TOKEN:-}" ]]; then
+            if [[ "$obligatoria" == "true" ]]; then echo "::error::Revisión obligatoria (rutas protegidas) y sin CLAUDE_CODE_OAUTH_TOKEN: el veredicto fallará."; else echo "::notice::Sin CLAUDE_CODE_OAUTH_TOKEN: revisor omitido."; fi
+            echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then
+            if [[ "$obligatoria" == "true" ]]; then echo "::error::Revisión obligatoria en una PR de un fork: el veredicto fallará."; else echo "::notice::PR de un fork: revisor omitido."; fi
+            echo "listo=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           echo "listo=true" >> "$GITHUB_OUTPUT"
 
   revisor:
@@ -1505,7 +1542,9 @@ jobs:
 
   veredicto:
     # Check exigido por el ruleset `proteger-main`: no cambies el id del job.
-    needs: revisor
+    # T-550: con revisión obligatoria (o con `revisor_comprobar` caído) corre aunque el revisor no se ejecute o falle, y entonces exige veredicto del HEAD.
+    needs: [revisor_comprobar, revisor]
+    if: ${{ !cancelled() && needs.revisor_comprobar.result != 'skipped' && (needs.revisor_comprobar.result == 'failure' || needs.revisor_comprobar.outputs.obligatoria == 'true' || needs.revisor.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -1518,11 +1557,23 @@ jobs:
           VEREDICTO: ${{ needs.revisor.outputs.veredicto }}
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          COMPROBAR: ${{ needs.revisor_comprobar.result }}
+          OBLIGATORIA: ${{ needs.revisor_comprobar.outputs.obligatoria }}
         run: |
           set -euo pipefail
-          printf '%s' "$VEREDICTO" | jq -e . > veredicto.json || { echo "::error::El revisor no devolvió JSON."; exit 1; }
+          # T-550: falla cerrado si la comprobación cayó o la revisión es obligatoria y no hay veredicto.
+          exigido=false; [[ "$COMPROBAR" == "failure" || "$OBLIGATORIA" == "true" ]] && exigido=true
+          # Una salida vacía o en blanco no es un veredicto, con cualquier versión de jq (con una entrada vacía `jq -e .` sale 0 en algunas).
+          if [[ -z "${VEREDICTO//[[:space:]]/}" ]] || ! printf '%s' "$VEREDICTO" | jq -e . > veredicto.json; then echo "::error::El revisor no devolvió JSON."; exit 1; fi
           v="$(jq -r .veredicto veredicto.json)"; sha="$(jq -r .sha veredicto.json)"
-          [[ "$HEAD_SHA" == "$sha"* ]] || echo "::warning::El veredicto es de $sha y el HEAD es $HEAD_SHA: no vale para este HEAD."
+          # SHA completo e idéntico al HEAD (un prefijo o un valor vacío no valen: el glob `$sha*` casaba con cualquier HEAD).
+          sha_ok=false; if [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$HEAD_SHA" ]]; then sha_ok=true; fi
+          if [[ "$sha_ok" != "true" ]]; then
+            if [[ "$exigido" == "true" ]]; then echo "::error::Revisión obligatoria: el veredicto es de «$sha» y el HEAD es $HEAD_SHA."; exit 1; fi
+            echo "::warning::El veredicto es de $sha y el HEAD es $HEAD_SHA: no vale para este HEAD."
+          fi
+          # Con revisión obligatoria solo valen PASS y PASS_WITH_EXCEPTIONS: BLOCKED (diff ilegible, SHA ausente) no deja el check en verde.
+          if [[ "$exigido" == "true" && "$v" != "PASS" && "$v" != "PASS_WITH_EXCEPTIONS" ]]; then echo "::error::Revisión obligatoria: veredicto «$v» en ${HEAD_SHA:0:10}."; exit 1; fi
           marca="<!-- ddd-revisor -->"
           {
             echo "$marca"
