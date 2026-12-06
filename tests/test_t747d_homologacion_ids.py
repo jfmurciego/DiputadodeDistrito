@@ -55,5 +55,44 @@ class IdsDeLaTabla(unittest.TestCase):
         self.assertEqual(ra._id_nuevo("castilla_y_leon"), "aut07")
 
 
+class SalfDecididoPorElPropietario(unittest.TestCase):
+    """El propietario decidió el 19-11 SALF → bloque Patriotas (configuracion/bloques_partidos_autonomicas_2026-11-19.csv); la homologación no la deja BAJA sin regla."""
+
+    def test_las_filas_de_salf_son_decididas_con_su_regla(self):
+        filas = [r for r in csv.DictReader(TABLA.open(encoding="utf-8", newline="")) if r["sigla_fuente"] == "SALF"]
+        self.assertTrue(filas)
+        for r in filas:
+            self.assertEqual((r["partido_homologado"], r["nivel_certeza"], r["regla"]), ("SALF", "DECIDIDA", "SIGLA:SALF-DECISION-19-11"), r)
+
+    def test_la_decision_de_bloque_existe_en_la_tabla_de_bloques_para_aut01_aut02_y_aut07(self):
+        bloques = ROOT / "configuracion/bloques_partidos_autonomicas_2026-11-19.csv"
+        salf = {(r["comunidad"], r["eleccion"]): r for r in csv.DictReader(bloques.open(encoding="utf-8", newline="")) if r["siglas"] == "SALF"}
+        for clave in (("aut01", "2026-05"), ("aut02", "2026-02"), ("aut07", "2026-03")):
+            self.assertEqual(salf[clave]["bloque_propuesto"], "Patriotas", clave)
+            self.assertIn("decisión del propietario (19-11)", salf[clave]["motivo"], clave)
+
+    def test_sin_la_regla_vuelve_a_ser_baja_control_negativo(self):
+        import homologacion_siglas_autonomicas as h
+        r = h.reglas()
+        r["siglas"] = [x for x in r["siglas"] if x["id"] != "SALF-DECISION-19-11"]
+        self.assertEqual(h.resolver(r, "aut02", "202602", "SALF", "a66")[1], "BAJA")
+
+
+class ObservatorioSoloCopiaFijada(unittest.TestCase):
+    def test_con_solo_cache_no_descarga_del_sitio_vivo_pero_lee_la_copia_fijada(self):
+        import os
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, {"DDD_OBS_SOLO_CACHE": "1"}):
+            fijada = Path(t) / "sekzioa/02-202602/22.json"
+            fijada.parent.mkdir(parents=True)
+            fijada.write_bytes(b"fijado")
+            with mock.patch.object(ra.urllib.request, "urlopen", side_effect=AssertionError("no debe ir a la red")):
+                self.assertEqual(ra.bajar(ra.BASE + "sekzioa/02-202602/22.json", fijada), b"fijado")
+                with self.assertRaises(SystemExit) as e:
+                    ra.bajar(ra.BASE + "sekzioa/02-202602/44.json", Path(t) / "sekzioa/02-202602/44.json")
+            self.assertIn("OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA", str(e.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
