@@ -234,7 +234,7 @@ class IndiceReal(unittest.TestCase):
         piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / S.INDICE).read_text(encoding="utf-8")))}
         self.assertEqual(len(piezas), 4)  # T-599: más el padrón municipal 29005 (opcional del grupo)
         c = piezas["29005.csv"]
-        self.assertEqual((c.bytes, c.clave, c.sha256), (27348525, "arc-e/fuentes/ine/29005_8d568dbb14ba.csv", "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"))
+        self.assertEqual((c.bytes, c.clave, c.sha256), (28262006, "arc-e/fuentes/ine/29005_82ec11d6a428.csv", "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"))
         a = piezas["indicadores_seccion_censal_csv.zip"]
         b = piezas["cartografia_censo2011_nacional.zip"]
         self.assertEqual((a.bytes, a.clave), (4575186, "arc-e/fuentes/ine/indicadores_seccion_censal_csv_305a19f11b87.zip"))
