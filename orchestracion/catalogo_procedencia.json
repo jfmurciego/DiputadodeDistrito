@@ -66,7 +66,7 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 680,
+  "productos": 686,
   "errores": 0,
   "avisos": 120
  },
@@ -434,7 +434,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43742224175",
-     "vigente": true,
+     "vigente": false,
      "sha256": "34c1c658b50b78d0f42178ea409bc24ddd0ff2793e01cdb9ad5fff4565485116",
      "copia_git": {
       "blob_sha": "1e676907abc0d3b70a762f3a96f8562099a4b2a9",
@@ -453,12 +453,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut02-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "e504dce02dc1b6bbb930854568b6218015426607af330e4970731c4dda3563a8",
+     "copia_git": {
+      "blob_sha": "fca39ab8c8b3ebe27be80eb1b6b45bae410feaf0",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/aragon/ultimo/minimo-m08.zip",
+       "sha256": "1bc62bef9a852c90184cf6d6b4bb9014e8fe59c910f25e16adb7c4194b41f0f0"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut02-43742224175",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43742224175",
-     "vigente": true,
+     "vigente": false,
      "sha256": "f15592f3e4ba08c1b32fd22980bd9e32d05ddb988bb60f9c9a4c5218f9551cba",
      "copia_git": {
       "blob_sha": "2965eee12ecf84a944b9549d691711b42376f56f",
@@ -477,20 +497,40 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut02-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "daa2ea140753c957d5aa380a48c54f9447d176cf4874af2ec4aa1091ed977c4e",
+     "copia_git": {
+      "blob_sha": "ff7ee0f72bde61666c8952294c74052df0178847",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/aragon/ultimo/minimo-m08.zip",
+       "sha256": "1bc62bef9a852c90184cf6d6b4bb9014e8fe59c910f25e16adb7c4194b41f0f0"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut02",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43742224175",
+     "run_id": "47557396352",
      "vigente": true,
-     "sha256": "88a1531ab2a8d317c18a71d00b6e9a82836ff29f445af2a22834ba145e0d5775",
+     "sha256": "a9202077ceded08fd50b56f86b50781243846ea1ffc42da168354620f8f89881",
      "copia_git": {
       "blob_sha": null,
       "ruta": "datos/resultados/aut02.csv"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "f15592f3e4ba08c1b32fd22980bd9e32d05ddb988bb60f9c9a4c5218f9551cba"
+     "origen_sha256": "daa2ea140753c957d5aa380a48c54f9447d176cf4874af2ec4aa1091ed977c4e"
     }
    ]
   },
@@ -908,7 +948,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43744356991",
-     "vigente": true,
+     "vigente": false,
      "sha256": "7dfc6aecd6434f4a3cf4cf31b7a1a0b674adb4f89339161596f3ac5c462ebef0",
      "copia_git": {
       "blob_sha": "b5e26e03660379eef928620aad0a33ab3355d0bb",
@@ -927,12 +967,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut07-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "a9c498e4d8555a7e6b42c6d93877b95da9d531d30ec41adb09495e6f53e9eee1",
+     "copia_git": {
+      "blob_sha": "a6c0eaa9da643e23d8acb2d94b9a92c3801e3a9b",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-y-leon/ultimo/minimo-m08.zip",
+       "sha256": "58167550ea33a8781138acf648c2f388261aa4bbab7c41798045dfa85a67c7bf"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut07-43744356991",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43744356991",
-     "vigente": true,
+     "vigente": false,
      "sha256": "6b21bea1ab3675fa24132243cddb46e6297b910d7a3036a0ec9bfc058c114280",
      "copia_git": {
       "blob_sha": "aef086016252f266124a5f6e1783be15b507ea6c",
@@ -951,20 +1011,40 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut07-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "229cb926c249611f3c22c169ba5e1c83220ed037a7b160ad255fda5eaed84352",
+     "copia_git": {
+      "blob_sha": "b4a8d32b62760ea1fa6b552aa99da2e47f5bdcb1",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-y-leon/ultimo/minimo-m08.zip",
+       "sha256": "58167550ea33a8781138acf648c2f388261aa4bbab7c41798045dfa85a67c7bf"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut07",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43744356991",
+     "run_id": "47557396352",
      "vigente": true,
-     "sha256": "c52129eff49038563911efc229d455b5c69022c9bed93d29cc6caa27db3a694b",
+     "sha256": "992a112eec82ff4a8fcdae908825ef3e668101d68ec237fbc7bb3bde6bcdc781",
      "copia_git": {
       "blob_sha": null,
       "ruta": "datos/resultados/aut07.csv"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "6b21bea1ab3675fa24132243cddb46e6297b910d7a3036a0ec9bfc058c114280"
+     "origen_sha256": "229cb926c249611f3c22c169ba5e1c83220ed037a7b160ad255fda5eaed84352"
     }
    ]
   },
@@ -1350,7 +1430,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43830877204",
-     "vigente": true,
+     "vigente": false,
      "sha256": "770f19dd5196adec663eb62d2e3f97b1a92ca209825bd633f012dd0ab539b252",
      "copia_git": {
       "blob_sha": "c82f90b65ee913e939d6996f3c10a2bbb710e01b",
@@ -1369,12 +1449,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut12-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "2ee01b00f1a6402d6fcc55e03d8e945527bff070e76f13bea2caebc38796ef52",
+     "copia_git": {
+      "blob_sha": "b008e034d353a5f3828c94d1dff40378f056d7e6",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/galicia/ultimo/minimo-m08.zip",
+       "sha256": "3d051edaed0bbb4d8d19f1a35cab12b2eafa44d9c9e0661693ed5bc8886222c7"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut12-43830877204",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43830877204",
-     "vigente": true,
+     "vigente": false,
      "sha256": "6480777a2fdbe4b2f77f1e2d47c0d314b9aaad35e6166d335bb172853a34d2cb",
      "copia_git": {
       "blob_sha": "03a98c270c1b7c6a681ef7cdfd1a174367a814c1",
@@ -1393,20 +1493,40 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut12-47557396352",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47557396352",
+     "vigente": true,
+     "sha256": "eccd76e55211874a97296695b6c55afd401104021a38468c797eb1a9235ef76e",
+     "copia_git": {
+      "blob_sha": "01f276c420c91e4605fdded9c22e3f2bedd973db",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/galicia/ultimo/minimo-m08.zip",
+       "sha256": "3d051edaed0bbb4d8d19f1a35cab12b2eafa44d9c9e0661693ed5bc8886222c7"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut12",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43830877204",
+     "run_id": "47557396352",
      "vigente": true,
-     "sha256": "c9517ac1c17f367e3c68b3ac843e2a9a1a9b9c9a2a59f8e0a6fc673839948c7d",
+     "sha256": "e3e292355c95fa637b5c3081637fd5df263724aec58a6f875f7b09f202034882",
      "copia_git": {
       "blob_sha": null,
       "ruta": "datos/resultados/aut12.csv"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "6480777a2fdbe4b2f77f1e2d47c0d314b9aaad35e6166d335bb172853a34d2cb"
+     "origen_sha256": "eccd76e55211874a97296695b6c55afd401104021a38468c797eb1a9235ef76e"
     }
    ]
   },

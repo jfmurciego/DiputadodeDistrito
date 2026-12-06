@@ -248,7 +248,7 @@ class SinPartir(Base):
 
     def test_p40_y_p70_sin_jobs_nuevos(self):
         antes = {n: yaml.safe_load((FIX / f"{n}_{HUELLAS[n][0]}.yml").read_text(encoding="utf-8")) for n in ("p40-publicacion", "p70-archivo")}
-        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": {"subir_fuentes_r2", "reagregar_votos_aut"}}  # T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push; T-670 (P70 1.3.0): P76 sube fuentes a R2, sin app ni push
+        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": {"subir_fuentes_r2", "confirmar_poda", "reagregar_votos_aut"}}  # T-747a (P70 1.6.0): P77 registra votos con la app  # T-554: `confirmar`/`confirmar_poda` son puertas vacías (sin app ni push); T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push; T-670 (P70 1.3.0): P76 sube fuentes a R2, sin app ni push
         for n, d in antes.items():
             self.assertEqual(set(self.docs[f"{n}.yml"]["jobs"]), set(d["jobs"]) | nuevos[n], n)
         j = self.docs["p40-publicacion.yml"]["jobs"]

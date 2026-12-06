@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.961
+Versión: 1.0.962
 Fecha: 2026-12-06
-Alcance: Coordinador — lecciones 05-06/12 y estado
+Alcance: T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_coordinador-lecciones-06-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:270965173b46c35580694d5ad556a4bbacbebbad
+Cambios/motivo: entrada docs/registro/2026-12-06_t747a-reagregar-votos-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cbc4d0f4854984621b43eae93c5ff5cd8b2840fb
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:270965173b46c35580694d5ad556a4bbacbebbad
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.962 · [2026-12-06 — T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256](registro/2026-12-06_t747a-reagregar-votos-aut.md)
 - 1.0.961 · [2026-12-06 — Coordinador — lecciones 05-06/12 y estado](registro/2026-12-06_coordinador-lecciones-06-12.md)
 - 1.0.960 · [2026-12-06 — T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo](registro/2026-12-06_t599-pr2d-padron-29005.md)
 - 1.0.959 · [2026-12-06 — T-746d — test_t527: espejo = registro, sin número fijo](registro/2026-12-06_t746d-espejo-487.md)

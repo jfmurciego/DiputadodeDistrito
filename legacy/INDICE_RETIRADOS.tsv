@@ -1772,9 +1772,12 @@ cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2	42227	legacy/wo
 5cdfd7e036956301e2d3deed9630c4eb30801361cca30d8d7b924232a821c46a	76575	legacy/workflows/p40-publicacion_v1.11.0_20261202.yml
 # T-737: copia de legacy/workflows/ citada solo en cabeceras de otras copias de legacy y en un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p10-fuentes 1.1.0. Recuperar: git show 3ff200cba2734a06192a7e88fefd0fe4ac1ea35c:<ruta>.
 175577d290339800fcc02785c41a9740564db58894951c535c3591b15b7362b9	98137	legacy/workflows/_reutilizable-generacion-territorial_v1.5.2_20261115.yml
+# T-554: dos copias de legacy/workflows/ de workflows retirados que ningun fichero vivo citaba, retiradas para dejar sitio a las copias de p50-publicacion-academica 1.5.0 y p70-archivo 1.4.0. Recuperar: git show 9fa6cee424bc783c633909a297c8ab22eb9212c4:<ruta>.
+1583643095b96b554ca0a873a12d3563955a834f9d193c480012050fdddb240a	6665	legacy/workflows/r027-m04-cataluna-madrid_v1.0.0.yml
+c424bee457a6115789061e756a1739cc093aaea5bc2a4435f6b98eced5b342d3	1826	legacy/workflows/r015-migracion_v1.0.1.yml
 # T-599: copia de legacy/workflows/ citada solo en la cabecera de otra copia de legacy (la 1.4.5; no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.4.5 (la 1.5.0 la cita como ANTERIOR). Recuperar: git show c109cca8b06aa2c423c25665948ccc3c4ab068c5:<ruta>.
 0c9f19b762cd23bc4eb1ed656d92c5980fc25bae331bc4252152de0f9b53e2b6	50293	legacy/workflows/p00-campana_v1.4.4_20261205.yml
 # T-599: copia de legacy/workflows/ citada solo en la cabecera de otra copia de legacy (la 1.5.0; no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.5.0. Recuperar: git show 2157665b0d4abcf86fe28b32ced1905f7fdc6e2c:<ruta>.
 a5772f77fd1bdd731404632e44c7ddccf10c1a8c19d0939a5acaaf0e8abc7146	52377	legacy/workflows/p00-campana_v1.4.5_20261205.yml
-# T-747a: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p70-archivo 1.4.0. Recuperar: git show <commit>:<ruta>.
+# T-554: una tercera copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show 9eab95e990b01ece7c846c6bc2cd7429723139f8:<ruta>.
 d46df760321355bb92db88cfcb701c2b649b96313cf370a57aece70683baa1b2	8679	legacy/workflows/extremadura-m05-json-probe_v1.2.0.yml
