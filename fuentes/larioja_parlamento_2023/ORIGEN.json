@@ -1,0 +1,15 @@
+{
+ "csv_fuente": {
+  "bytes": 2368229,
+  "sha256": "7aab9496af2aaefc4aafcec65509c6f4f9905dcc7645a729ad0a1cb21d9d44a7",
+  "url": "https://ias1.larioja.org/opendata/download?r=Y2Q9NDAwfGNmPTAz"
+ },
+ "descripcion": "CUSEC (26+municipio 3+distrito 2+sección 3) de las mesas ordinarias del año 2023 de detalle_votos_mesa.csv (sin el municipio 200, «Residentes Ausentes»), ordenados, uno por línea con salto final",
+ "eleccion": "Parlamento de La Rioja 2023-05-28",
+ "fichero": "cusec_ordinarios_2023.txt",
+ "n": 344,
+ "obtenida_por": "Planificador, 2026-12-05 (lectura del CSV real; desde la nube el portal da 403)",
+ "organismo": "Gobierno de La Rioja (datos abiertos)",
+ "schema": "ddd.fuente-lista/1.0",
+ "sha256_lista": "f46beb1763c722b5840562e3249ace759d7d6740f366b5f70e5630d9c1fee8bc"
+}
