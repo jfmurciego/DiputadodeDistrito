@@ -66,7 +66,7 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 676,
+  "productos": 680,
   "errores": 0,
   "avisos": 120
  },
@@ -1882,7 +1882,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755466122",
-     "vigente": true,
+     "vigente": false,
      "sha256": "2cda281878cd963e871cd05e12eeabd632de10cb8fecb4cdda26a151440fbdfa",
      "copia_git": {
       "blob_sha": "2fdfa9f7d203240b412aad32e50b9949a0f95b42",
@@ -1901,12 +1901,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut18-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "ddcddcd91f19bb5c10c4e42e6016cc6320c9e462735e28d4290ec6aefc7e6a1c",
+     "copia_git": {
+      "blob_sha": "fa4bf8ce1f5f55837182f0148cb0f8159ed7209c",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
+       "sha256": "1fe7c1cdf6375305d9079aea011c84072154a2e61905645d9165325a149dd1f7"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut18-43755466122",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755466122",
-     "vigente": true,
+     "vigente": false,
      "sha256": "55897fb495e3311ca441805f0dcd26a9ea152bc95985f40511865e063c2dee91",
      "copia_git": {
       "blob_sha": "0716e68c0d93571cf9d3f2e3cca28fa38198103c",
@@ -1925,11 +1945,31 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut18-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "7c775e5e3356d888b8810f55f6722ddf0c1aea80e6bd60e08bf81bd236c9d490",
+     "copia_git": {
+      "blob_sha": "26016521316a4c85549a1bf7554d7a5ca48c8d6e",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
+       "sha256": "1fe7c1cdf6375305d9079aea011c84072154a2e61905645d9165325a149dd1f7"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut18",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43755466122",
+     "run_id": "47598808416",
      "vigente": true,
      "sha256": "032029f787958c5004db7d830ad6646b29b6cac17c3e12f1f60c1f1264b2a49b",
      "copia_git": {
@@ -1938,7 +1978,7 @@
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "55897fb495e3311ca441805f0dcd26a9ea152bc95985f40511865e063c2dee91"
+     "origen_sha256": "7c775e5e3356d888b8810f55f6722ddf0c1aea80e6bd60e08bf81bd236c9d490"
     }
    ]
   },
@@ -1964,7 +2004,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755885850",
-     "vigente": true,
+     "vigente": false,
      "sha256": "2dc91f69a2a85cb9d696b06d30cc49a1bc9bb11fc721e90f6aa1ac2118e8b571",
      "copia_git": {
       "blob_sha": "aa0a26983cac9a4bc440a1465b0cb561b1d251a3",
@@ -1983,12 +2023,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut19-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "8a25cfc76f9b019e36e09b11c9974c8a67855173f62a9c2d6db08f41c9191c73",
+     "copia_git": {
+      "blob_sha": "f836b695e0d9462313268aa666912b9c8088c30d",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
+       "sha256": "b19c63dc899b9164435de8d2514119c200beea9ee85a467cc24ab6beca5afc88"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut19-43755885850",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755885850",
-     "vigente": true,
+     "vigente": false,
      "sha256": "9407dea1c7a36e1d88f799dd71f0e678b49bc44b1f6844920a2cb3424f6d30f7",
      "copia_git": {
       "blob_sha": "3c1dde9da0e541ffd195aceb2658e65588586cb4",
@@ -2007,11 +2067,31 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut19-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "fbc4abc7d2d760b557baee4f611d528467d6e5bc200e4c6fd59018bd8a58483e",
+     "copia_git": {
+      "blob_sha": "a4e528f71acd62d70a06d2e4e7c813ec28ac6ccb",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
+       "sha256": "b19c63dc899b9164435de8d2514119c200beea9ee85a467cc24ab6beca5afc88"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut19",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43755885850",
+     "run_id": "47598808416",
      "vigente": true,
      "sha256": "4701421bb8851ead100eccc24a1c6c702a4ec9ea8d1a1e9227028b43a4713266",
      "copia_git": {
@@ -2020,7 +2100,7 @@
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "9407dea1c7a36e1d88f799dd71f0e678b49bc44b1f6844920a2cb3424f6d30f7"
+     "origen_sha256": "fbc4abc7d2d760b557baee4f611d528467d6e5bc200e4c6fd59018bd8a58483e"
     }
    ]
   },
