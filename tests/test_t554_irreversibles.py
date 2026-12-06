@@ -1,8 +1,8 @@
-"""T-554 (D-287, propietario 05-12; excepción a D-127): publicar, borrar de R2 y depositar en Zenodo de verdad exigen una confirmación
-que un workflow no puede dar solo.
+"""T-554 (D-287, propietario 05-12; excepción a D-127; D-290, 06-12): borrar de R2 y depositar en Zenodo de verdad exigen una confirmación
+que un workflow no puede dar solo. D-290: la P40 suelta NO pasa por la puerta (va con la ficha D-52, como la de campaña).
 
 Contrato que vigila este test (lee los workflows reales, sin red ni git):
-  1. Todo job que ejecuta una operación irreversible (despliegue de Pages, Release pública, depósito real en Zenodo, poda o borrado en R2)
+  1. Todo job que ejecuta una operación irreversible (Release pública, depósito real en Zenodo, poda o borrado en R2)
      tiene, entre sus `needs` (transitivos), un job puerta: `environment: irreversible` (el entorno con revisor humano que crea el
      propietario), `permissions: {}`, sin secretos ni variables, sin `uses` en sus pasos.
   2. Los jobs que dependen directamente de la puerta citan `needs.<puerta>.result == 'success'` en su `if` (una puerta saltada por
@@ -22,14 +22,12 @@ WF = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 
 # Operaciones irreversibles reconocidas en `run:` / `uses:` de un paso. Lo que no esté aquí no lo vigila este test.
 MARCAS = {
-    "despliegue de Pages": re.compile(r"actions/deploy-pages@"),
     "Release pública": re.compile(r"\bgh release (create|delete|upload)\b"),
     "depósito real en Zenodo": re.compile(r"zenodo_deposito\.py\s+depositar\s+--destino\s+Zenodo\b"),
     "poda de R2": re.compile(r"\bpodar_r2\.py\b"),
     "borrado en R2": re.compile(r"\baws\s+s3\s+rm\b|\bdelete-objects?\b|\baws\s+s3\s+sync\b[^\n]*--delete\b"),
 }
 PUERTAS_ESPERADAS = {
-    ("p40-publicacion.yml", "confirmar"),
     ("p50-publicacion-academica.yml", "confirmar"),
     ("p70-archivo.yml", "confirmar_poda"),
 }
@@ -116,16 +114,15 @@ class IrreversiblesConPuerta(unittest.TestCase):
     def test_el_contrato_se_cumple_en_los_workflows_reales(self):
         self.assertEqual(defectos(self.docs), [])
 
-    def test_las_tres_puertas_existen_y_son_puertas(self):
+    def test_las_dos_puertas_existen_y_son_puertas(self):
         for wf, job in PUERTAS_ESPERADAS:
             with self.subTest(wf=wf, job=job):
                 self.assertTrue(es_puerta(self.docs[wf]["jobs"][job]))
 
     def test_cada_operacion_irreversible_conocida_esta_vigilada(self):
-        """Control de que el test no es vacuo: las marcas aparecen en P40, P50 y P70 y cada una cuelga de su puerta."""
+        """Control de que el test no es vacuo: las marcas aparecen en P50 y P70 y cada una cuelga de su puerta."""
         vistas = {(wf, nombre): marcas_del_job(j) for wf, d in self.docs.items() for nombre, j in (d.get("jobs") or {}).items()}
         con_marca = {k: v for k, v in vistas.items() if v}
-        self.assertIn("despliegue de Pages", con_marca[("p40-publicacion.yml", "publicar")])
         self.assertIn("Release pública", con_marca[("p50-publicacion-academica.yml", "publicar")])
         self.assertIn("depósito real en Zenodo", con_marca[("p50-publicacion-academica.yml", "zenodo")])
         self.assertIn("poda de R2", con_marca[("p70-archivo.yml", "podar")])
@@ -135,9 +132,12 @@ class IrreversiblesConPuerta(unittest.TestCase):
         p70 = self.docs["p70-archivo.yml"]["jobs"]["confirmar_poda"]["if"]
         self.assertIn("!inputs.simular", p70)
         self.assertIn("inputs.destino == 'Zenodo'", self.docs["p50-publicacion-academica.yml"]["jobs"]["confirmar"]["if"])
-        p40 = self.docs["p40-publicacion.yml"]["jobs"]["confirmar"]["if"]
-        self.assertIn("inputs.simular != true", p40)
-        self.assertIn("github.workflow == 'P40 Publicación'", p40)  # desde P00 Campaña (otro workflow) no hay puerta nueva
+
+    def test_la_p40_no_lleva_puerta_d290(self):
+        """D-290: la P40 suelta va con la ficha D-52 (como la de campaña): ningún job de P40 usa `irreversible`."""
+        for nombre, job in self.docs["p40-publicacion.yml"]["jobs"].items():
+            self.assertNotEqual(job.get("environment"), "irreversible", nombre)
+        self.assertNotIn("confirmar", self.docs["p40-publicacion.yml"]["jobs"])
 
     def test_el_paso_siguiente_a_la_puerta_no_se_abre_si_la_puerta_fallo_o_no_corrio_cuando_hacia_falta(self):
         """Las tres condiciones del paso siguiente solo dejan pasar a una puerta saltada cuando no se pedía confirmación."""
@@ -146,8 +146,6 @@ class IrreversiblesConPuerta(unittest.TestCase):
         p50 = self.docs["p50-publicacion-academica.yml"]["jobs"]
         for job in ("publicar", "zenodo"):
             self.assertIn("inputs.destino != 'Zenodo' || needs.confirmar.result == 'success'", p50[job]["if"], job)
-        p40 = self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["if"]
-        self.assertIn("needs.confirmar.result == 'success' || !(github.workflow == 'P40 Publicación' && inputs.simular != true)", p40)
 
     def test_la_puerta_de_p50_espera_al_resolutor(self):
         """Sin resolutor correcto no hay nada que publicar: la puerta no pide aprobación para nada."""
@@ -177,9 +175,9 @@ class ControlesNegativos(unittest.TestCase):
         malos = self.mutar(lambda d: d["p70-archivo.yml"]["jobs"]["podar"].pop("needs"))
         self.assertTrue(any("podar" in m and "sin una puerta" in m for m in malos), malos)
 
-    def test_quitar_la_puerta_de_los_needs_de_preparar_deja_a_publicar_sin_puerta(self):
-        malos = self.mutar(lambda d: d["p40-publicacion.yml"]["jobs"]["preparar"].__setitem__("needs", ["resolver"]))
-        self.assertTrue(any(m.startswith("p40-publicacion.yml:publicar") and "sin una puerta" in m for m in malos), malos)
+    def test_quitar_la_puerta_de_los_needs_de_publicar_p50(self):
+        malos = self.mutar(lambda d: d["p50-publicacion-academica.yml"]["jobs"]["publicar"].__setitem__("needs", ["resolver"]))
+        self.assertTrue(any(m.startswith("p50-publicacion-academica.yml:publicar") and "sin una puerta" in m for m in malos), malos)
 
     def test_puerta_con_entorno_distinto(self):
         malos = self.mutar(lambda d: d["p50-publicacion-academica.yml"]["jobs"]["confirmar"].__setitem__("environment", "registro"))
@@ -192,7 +190,7 @@ class ControlesNegativos(unittest.TestCase):
         self.assertTrue(any("solo vale para un job puerta" in m for m in malos), malos)
 
     def test_puerta_con_permisos(self):
-        malos = self.mutar(lambda d: d["p40-publicacion.yml"]["jobs"]["confirmar"].__setitem__("permissions", {"contents": "write"}))
+        malos = self.mutar(lambda d: d["p70-archivo.yml"]["jobs"]["confirmar_poda"].__setitem__("permissions", {"contents": "write"}))
         self.assertTrue(any("solo vale para un job puerta" in m for m in malos), malos)
 
     def test_if_que_no_exige_el_exito_de_la_puerta(self):

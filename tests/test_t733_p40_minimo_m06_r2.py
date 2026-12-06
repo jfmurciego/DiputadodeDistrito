@@ -39,7 +39,6 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
-from tests import _t554  # noqa: E402  T-554
 from tests import _t733  # noqa: E402
 from tests import _t598b  # noqa: E402  T-598b
 import archivar_artefactos_r2 as arc  # noqa: E402
@@ -273,7 +272,7 @@ class Cabeceras(unittest.TestCase):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
         old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
-        self.assertEqual(_t733.deshacer(_t598b.deshacer("p40-publicacion", _t554.deshacer_p40(cur))["jobs"]), old["jobs"])  # T-554 la primera (la más nueva); T-598b se deshace antes
+        self.assertEqual(_t733.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"]), old["jobs"])  # T-598b se deshace antes
 
 
 if __name__ == "__main__":
