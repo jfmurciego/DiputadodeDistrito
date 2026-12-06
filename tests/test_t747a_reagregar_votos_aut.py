@@ -82,7 +82,7 @@ class Base(unittest.TestCase):
             (d / f"{aut}_partidos.csv").write_text(partidos, encoding="utf-8")
             (d / f"{aut}.csv").write_text("distrito,ganador\n0,PP\n", encoding="utf-8")
             if siglas:
-                (salida / "siglas_sin_homologar.json").write_text("[]", encoding="utf-8")
+                (salida / "siglas_sin_homologar.json").write_text(json.dumps([[aut, mes, "PP"], [aut, mes, "NUEVA-SIGLA"]]), encoding="utf-8")
             return 0 if ok else 1
         return correr
 
@@ -195,10 +195,17 @@ class Regenerar(Base):
         self.assertEqual(self.ordenes, [])
         self.intacto()
 
-    def test_siglas_sin_homologar_no_copia_nada(self):
-        with self.assertRaises(rv.VotosError) as e:
-            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(siglas=True))
+    def test_siglas_sin_homologar_no_copia_nada_y_se_imprimen_antes_de_fallar(self):
+        import contextlib
+        import io
+        salida = io.StringIO()
+        with contextlib.redirect_stdout(salida), self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(siglas=True, partidos="distrito,partido,votos\n0,PP,100\n0,NUEVA-SIGLA,7\n"))
         self.assertIn("SIGLAS_SIN_HOMOLOGAR", str(e.exception))
+        self.assertIn("NUEVA-SIGLA (7)", str(e.exception))
+        log = salida.getvalue()
+        self.assertIn("SIGLA_SIN_HOMOLOGAR comunidad=aut02 eleccion=202602 sigla=NUEVA-SIGLA votos=7", log)
+        self.assertIn("SIGLA_SIN_HOMOLOGAR comunidad=aut02 eleccion=202602 sigla=PP votos=100", log)
         self.intacto()
 
     def test_comunidad_oficial_sin_via_se_rechaza(self):

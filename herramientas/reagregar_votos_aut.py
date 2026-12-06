@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.4 · FECHA: 2026-12-06 · ESTADO: candidato
-CAMBIOS: 1.0.4 (T-747d, D-198 y D-291): la vía del Observatorio (aut02, aut07) trabaja SIEMPRE con la copia fijada en R2 por sha256 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`; los ficheros son los que lista `fuentes.observatorio` del MANIFEST vigente) y la reagregación corre en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`). Una copia de R2 con otro sha256 que el MANIFEST, un fallo de R2 que no es «no existe» o un MANIFEST sin huellas: `OBSERVATORIO_COPIA_NO_FIJADA` (fallo cerrado). PRIMERA VEZ (decisión del propietario 06-12 vía D-291): si el objeto NO existe en R2 se fija la versión ACTUAL del sitio (baja, guarda en R2 con su sha256 sin pisar nada) y el MANIFEST recoge la huella nueva. Cada par escribe `DIFERENCIAS_OBSERVATORIO_<AAAAMM>.md` (huellas nuevas y votos por partido antes → ahora) y pasa un CONTROL de sensibilidad: si la distancia entre dos partidos consecutivos de los cuatro primeros de un distrito no supera lo que sus votos regionales han cambiado, los votos nuevos podrían cambiar el ganador o el escaño: `CAMBIO_DE_RESULTADO_POSIBLE`, fallo cerrado con informe, nada se instala.
+CAMBIOS: 1.0.4 (T-747d, D-198 y D-291; y a petición del Operador, las siglas sin homologar se IMPRIMEN en el log —comunidad, elección, sigla, votos— antes de fallar): la vía del Observatorio (aut02, aut07) trabaja SIEMPRE con la copia fijada en R2 por sha256 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`; los ficheros son los que lista `fuentes.observatorio` del MANIFEST vigente) y la reagregación corre en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`). Una copia de R2 con otro sha256 que el MANIFEST, un fallo de R2 que no es «no existe» o un MANIFEST sin huellas: `OBSERVATORIO_COPIA_NO_FIJADA` (fallo cerrado). PRIMERA VEZ (decisión del propietario 06-12 vía D-291): si el objeto NO existe en R2 se fija la versión ACTUAL del sitio (baja, guarda en R2 con su sha256 sin pisar nada) y el MANIFEST recoge la huella nueva. Cada par escribe `DIFERENCIAS_OBSERVATORIO_<AAAAMM>.md` (huellas nuevas y votos por partido antes → ahora) y pasa un CONTROL de sensibilidad: si la distancia entre dos partidos consecutivos de los cuatro primeros de un distrito no supera lo que sus votos regionales han cambiado, los votos nuevos podrían cambiar el ganador o el escaño: `CAMBIO_DE_RESULTADO_POSIBLE`, fallo cerrado con informe, nada se instala.
 CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción inesperada de un par: `ERROR_INESPERADO`, se cuenta y se sigue): cada par sale con su resultado y se instala si cuadra (instalación atómica por par: sustitución limpia con restauración del `.viejo`); el rc de `main` es 1 si falla alguno, sin bloquear a los demás. Se retiran `conservar` y `revertir`.
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
@@ -225,6 +225,26 @@ def _informe(aut: str, eleccion: str, nuevas: list[dict], dif: dict) -> str:
     return "\n".join(l) + "\n"
 
 
+def _imprimir_siglas_sin_homologar(aut: str, salida: Path) -> str:
+    """Imprime en el log cada sigla sin homologar (comunidad, elección, sigla, votos) ANTES de fallar: el fichero queda en el runner temporal y se perdería. Devuelve ` (sigla n, …)`."""
+    try:
+        lista = json.loads((salida / "siglas_sin_homologar.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        lista = []
+    votos: dict = {}
+    for csvp in (salida / aut).glob("[0-9]*/*_partidos.csv"):
+        for r in _leer_csv(csvp):
+            k = (csvp.parent.name, r["partido"])
+            votos[k] = votos.get(k, 0) + int(float(r["votos"]))
+    partes = []
+    for item in lista:
+        com, ele, sigla = (list(item) + ["?", "?", "?"])[:3] if isinstance(item, (list, tuple)) else ("?", "?", str(item))
+        n = votos.get((str(ele), str(sigla)))
+        print(f"SIGLA_SIN_HOMOLOGAR comunidad={com} eleccion={ele} sigla={sigla} votos={n if n is not None else '?'}")
+        partes.append(f"{sigla} ({n if n is not None else '?'})")
+    return f": {', '.join(partes)}" if partes else ""
+
+
 def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, fijar_obs=None) -> dict:
     """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
@@ -266,7 +286,8 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_
     if rc != 0:
         raise VotosError(f"CUADRE_NO_OK {aut}: la reagregación terminó con error o el cuadre no es válido (no se fuerza)")
     if (salida / "siglas_sin_homologar.json").exists():
-        raise VotosError(f"SIGLAS_SIN_HOMOLOGAR {aut}: hay siglas sin homologar; no se copia nada")
+        resumen = _imprimir_siglas_sin_homologar(aut, salida)
+        raise VotosError(f"SIGLAS_SIN_HOMOLOGAR {aut}: hay siglas sin homologar{resumen}; no se copia nada")
     mans = sorted((salida / aut).glob("[0-9]*/MANIFEST.json"))
     if len(mans) != 1:
         raise VotosError(f"SIN_ELECCION_VIGENTE {aut}: {len(mans)} MANIFEST de elección en la salida (debe haber 1)")
