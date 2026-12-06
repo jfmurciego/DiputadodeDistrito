@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # T-752 (D-293): limpieza de las ramas «REVISAR». Lo ejecuta el propietario; ninguna sesión borra ramas ni crea etiquetas.
+# Para el Mac del propietario (bash + git con permiso de escritura en origen; no usa gh api). El ensayo hace «git fetch origin --prune»: toca refs locales, no origen.
 # Uso:   bash borrar_ramas_revisar.sh                 -> ensayo: solo imprime lo que haría (por defecto)
 #        EJECUTAR=1 BLOQUES="1 2 3" bash borrar_ramas_revisar.sh
 # Cada rama lleva la SHA que vio el inventario: si la rama ya no apunta a ella (alguien empujó después), se SALTA.
@@ -16,7 +17,7 @@ borrar_rama() { # rama sha
   local act; act="$(actual "$1")"
   if [[ -z "$act" ]]; then echo "  ya no existe: $1"; return 0; fi
   if [[ "$act" != "$2" ]]; then echo "  SALTADA $1: ahora apunta a ${act:0:9}, no a ${2:0:9}"; return 0; fi
-  if [[ "$EJECUTAR" == 1 ]]; then git push origin --delete "$1"; else echo "  [ensayo] git push origin --delete $1"; fi
+  if [[ "$EJECUTAR" == 1 ]]; then git push origin --force-with-lease="refs/heads/$1:$2" ":refs/heads/$1"; else echo "  [ensayo] git push origin --force-with-lease=refs/heads/$1:${2:0:9} :refs/heads/$1"; fi
 }
 archivar() { # rama sha motivo
   local rama="$1" sha="$2" et="archive/$1" act; act="$(actual "$rama")"
@@ -25,9 +26,9 @@ archivar() { # rama sha motivo
   if [[ "$act" != "$sha" ]]; then echo "  SALTADA $rama: ahora apunta a ${act:0:9}, no a ${sha:0:9}"; return 0; fi
   if [[ "$EJECUTAR" == 1 ]]; then
     git tag "$et" "$sha"; git push origin "refs/tags/$et"
-    [[ -n "$(git ls-remote origin "refs/tags/$et")" ]] || { echo "  ERROR: la etiqueta $et no llegó a origen; no se borra"; return 1; }
-    git push origin --delete "$rama"
-  else echo "  [ensayo] git tag $et ${sha:0:9} && git push origin refs/tags/$et && git push origin --delete $rama"; fi
+    [[ "$(git ls-remote origin "refs/tags/$et" | cut -f1)" == "$sha" ]] || { echo "  ERROR: la etiqueta $et no apunta a ${sha:0:9} en origen; no se borra"; return 1; }
+    git push origin --force-with-lease="refs/heads/$rama:$sha" ":refs/heads/$rama"
+  else echo "  [ensayo] git tag $et ${sha:0:9} && git push origin refs/tags/$et && git push origin --force-with-lease=refs/heads/$rama:${sha:0:9} :refs/heads/$rama"; fi
 }
 borrar() { echo "$1  ($3)"; borrar_rama "$1" "$2"; }
 

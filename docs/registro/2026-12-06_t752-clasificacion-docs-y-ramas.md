@@ -3,7 +3,7 @@
 **Causa.** D-293: T-750 moverá la documentación a `documentacion/` y lo histórico a `archivo/`; antes hace falta saber qué es vigente, qué es histórico y qué
 citan workflows, `.claude/rules` o tests. Además, el propietario no borra las 93 ramas «REVISAR» y pidió una lista con guion para borrarlas él.
 
-**Cambio.** Solo ficheros nuevos en `docs/ESTUDIOS/T752_CLASIFICACION_DOCS_Y_RAMAS/`: `mapa_docs.tsv` (355 filas, 3084 ficheros: clase, confianza, estado
+**Cambio.** Solo ficheros nuevos en `docs/ESTUDIOS/T752_CLASIFICACION_DOCS_Y_RAMAS/`: `mapa_docs.tsv` (363 filas, 3166 ficheros sobre la base `e94e4ad`: clase, confianza, estado
 `mover_con_T750`/`mover`/`anclado`, destino y anclas por tipo), `ramas_revisar.tsv`, `borrar_ramas_revisar.sh` (ensayo por defecto; etiqueta `archive/<rama>`
 y borra solo si hay trabajo no integrado) y `LEEME.md` (lo que T-750 debe reescribir antes de mover). No se mueve ni se borra nada; las ramas y etiquetas las toca el
 propietario.

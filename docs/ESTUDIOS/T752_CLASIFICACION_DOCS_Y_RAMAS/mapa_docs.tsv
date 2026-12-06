@@ -102,11 +102,12 @@ docs/EJECUCIONES/GITHUB_RUN_0008_2026-09-11.md	1	historico	alta	mover	archivo/do
 docs/EJECUCIONES/GITHUB_RUN_0009_2026-09-11.md	1	historico	alta	mover	archivo/docs/EJECUCIONES/GITHUB_RUN_0009_2026-09-11.md		
 docs/EJECUCIONES/PUERTA_GEOMETRICA_214_2026-10-04.md	1	historico	alta	mover	archivo/docs/EJECUCIONES/PUERTA_GEOMETRICA_214_2026-10-04.md		
 docs/ENSEMBLES_GERRYCHAIN.md	1	vigente	alta	mover_con_T750	documentacion/ENSEMBLES_GERRYCHAIN.md	doc_raiz	doc_raiz:README.md
-docs/ESTADO.md	1	vigente	alta	mover_con_T750	documentacion/ESTADO.md	claude,doc_raiz	claude:.claude/skills/coordinador/SKILL.md|.claude/skills/planificador/SKILL.md; doc_raiz:README.md
+docs/ESTADO.md	1	vigente	alta	mover_con_T750	documentacion/ESTADO.md	claude,doc_raiz,test	claude:.claude/skills/coordinador/SKILL.md|.claude/skills/planificador/SKILL.md; doc_raiz:README.md; test:tests/test_ensayo_carga_resultados_2026.py
 docs/ESTADO_MAESTRO_PROYECTO.md	1	historico	alta	anclado	archivo/docs/ESTADO_MAESTRO_PROYECTO.md	test	test:tests/test_r015_invariantes.py
 docs/ESTUDIOS/CAMPANA_NACIONAL_20261013/	351	historico	alta	anclado	archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013/	codigo,config,test	codigo:herramientas/auditar_contiguedad_piloto_congreso.py|herramientas/diagnosticar_desconexiones_congreso_n08.py; config:configuracion/excepciones_tamano_ficheros.tsv; test:tests/test_cnig_official_inquiry.py|tests/test_congreso_pilot_adapter.py
 docs/ESTUDIOS/CARTOGRAFIA_Y_ALTERNATIVAS_NACIONALES_2026-10-08.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/CARTOGRAFIA_Y_ALTERNATIVAS_NACIONALES_2026-10-08.md		
 docs/ESTUDIOS/CIERRE_LOCAL_MODELO_NACIONAL_2026-10-08.json	1	historico	alta	mover	archivo/docs/ESTUDIOS/CIERRE_LOCAL_MODELO_NACIONAL_2026-10-08.json		
+docs/ESTUDIOS/D1_INVENTARIO_INVESTIGACION_2026-12-05.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/D1_INVENTARIO_INVESTIGACION_2026-12-05.md		
 docs/ESTUDIOS/FUENTES_NACIONALES_INE_2025/	1	historico	alta	mover	archivo/docs/ESTUDIOS/FUENTES_NACIONALES_INE_2025/		
 docs/ESTUDIOS/MODELO_NACIONAL_120000_2026-10-08.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/MODELO_NACIONAL_120000_2026-10-08.md		
 docs/ESTUDIOS/N06_CONTRATO_20261012/	6	historico	alta	mover	archivo/docs/ESTUDIOS/N06_CONTRATO_20261012/		
@@ -125,8 +126,8 @@ docs/ESTUDIOS/N09_PILOTO_CONGRESO_HUESCA_20261030/	1	historico	alta	mover	archiv
 docs/ESTUDIOS/PRUEBAS_MODELO_NACIONAL_2026-10-08.txt	1	historico	alta	mover	archivo/docs/ESTUDIOS/PRUEBAS_MODELO_NACIONAL_2026-10-08.txt		
 docs/ESTUDIOS/SUBSANACION_C1_C2_C3_2026-10-10.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/SUBSANACION_C1_C2_C3_2026-10-10.md		
 docs/ESTUDIOS/T-316_DISENO_FONDO_MAPA_PROPIO.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T-316_DISENO_FONDO_MAPA_PROPIO.md		
-docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md		
-docs/ESTUDIOS/T-548_inventario/	2	historico	alta	mover	archivo/docs/ESTUDIOS/T-548_inventario/		
+docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md	1	historico	alta	anclado	archivo/docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md	test	test:tests/test_t548_aserciones_texto.py|tests/test_t548_codigo_sin_cita.py
+docs/ESTUDIOS/T-548_inventario/	3	historico	alta	anclado	archivo/docs/ESTUDIOS/T-548_inventario/	test	test:tests/test_t548_codigo_sin_cita.py
 docs/ESTUDIOS/T-83A_DISENO_HISTORICO_M07.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T-83A_DISENO_HISTORICO_M07.md		
 docs/ESTUDIOS/T102_CONGRESO_350_DISENO_20261108.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T102_CONGRESO_350_DISENO_20261108.md		
 docs/ESTUDIOS/T104_VALENCIA_SECCIONADO_20261108.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T104_VALENCIA_SECCIONADO_20261108.md		
@@ -168,10 +169,10 @@ docs/ESTUDIOS/T302_LISTA_BORRADO_ALMACEN_M06.md	1	historico	alta	mover	archivo/d
 docs/ESTUDIOS/T306_HISTORICO/	1	historico	alta	anclado	archivo/docs/ESTUDIOS/T306_HISTORICO/	test	test:tests/test_t356_espejo_ine_observatorio.py
 docs/ESTUDIOS/T313_MIGRACION_FASES/	2	historico	alta	mover	archivo/docs/ESTUDIOS/T313_MIGRACION_FASES/		
 docs/ESTUDIOS/T314_LINAJE_DURABLE/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T314_LINAJE_DURABLE/		
-docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/	6	historico	alta	anclado	archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/	codigo,config	codigo:herramientas/contrato_historico_epoca.py|herramientas/poblacion_seccion_historica.py; config:orchestracion/fuentes_r2.json
+docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/	6	historico	alta	anclado	archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/	codigo,config,test	codigo:herramientas/contrato_historico_epoca.py|herramientas/poblacion_seccion_historica.py; config:orchestracion/fuentes_r2.json; test:tests/test_t599_control_t364.py|tests/test_t599_padron_29005.py
 docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/	4	historico	alta	mover	archivo/docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/		
-docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/	3	historico	alta	anclado	archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/	codigo,config,test	codigo:herramientas/contrato_historico_epoca.py|herramientas/poblacion_seccion_historica.py; config:orchestracion/fuentes_r2.json; test:tests/test_t365_historico_epoca.py
-docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/	14	historico	alta	anclado	archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/	codigo,test	codigo:herramientas/contrato_historico_epoca.py; test:tests/test_t365_historico_epoca.py
+docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/	3	historico	alta	anclado	archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/	codigo,config,test	codigo:herramientas/contrato_historico_epoca.py|herramientas/poblacion_seccion_historica.py; config:orchestracion/fuentes_r2.json; test:tests/test_t365_historico_epoca.py|tests/test_t599_control_t364.py
+docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/	14	historico	alta	anclado	archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/	codigo,test,workflow	codigo:herramientas/contrato_historico_epoca.py; test:tests/test_t365_historico_epoca.py|tests/test_t599_bajar_fuentes_r2.py; workflow:.github/workflows/p00-campana.yml
 docs/ESTUDIOS/T374_REVISOR_P90/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T374_REVISOR_P90/		
 docs/ESTUDIOS/T378_P00_CAMPANA/	2	historico	alta	mover	archivo/docs/ESTUDIOS/T378_P00_CAMPANA/		
 docs/ESTUDIOS/T393_HISTORICO_IDS/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T393_HISTORICO_IDS/		
@@ -209,6 +210,7 @@ docs/ESTUDIOS/T507_EXACTO_K5/	2	historico	alta	mover	archivo/docs/ESTUDIOS/T507_
 docs/ESTUDIOS/T521A_REPETIBILIDAD/	2	historico	alta	mover	archivo/docs/ESTUDIOS/T521A_REPETIBILIDAD/		
 docs/ESTUDIOS/T528_SEGUNDA_COPIA_BLOQUEO_Y_SIMULACRO_2026-11-29.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T528_SEGUNDA_COPIA_BLOQUEO_Y_SIMULACRO_2026-11-29.md		
 docs/ESTUDIOS/T535_PUBLICAR_CON_COMPROBACION_Y_VUELTA_ATRAS_2026-11-29.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T535_PUBLICAR_CON_COMPROBACION_Y_VUELTA_ATRAS_2026-11-29.md		
+docs/ESTUDIOS/T543_EJECUTOR_UNICO/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T543_EJECUTOR_UNICO/		
 docs/ESTUDIOS/T547_CI_POR_NIVELES_2026-11-30.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T547_CI_POR_NIVELES_2026-11-30.md		
 docs/ESTUDIOS/T559_DISENO_MEJORA_LOCAL/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T559_DISENO_MEJORA_LOCAL/		
 docs/ESTUDIOS/T561_DISENO_HILOS1/	1	historico	alta	anclado	archivo/docs/ESTUDIOS/T561_DISENO_HILOS1/	codigo,test	codigo:paquetes/deslinde/src/deslinde/exacto.py; test:tests/test_t561_exacto_modelo.py
@@ -216,6 +218,8 @@ docs/ESTUDIOS/T566_eleccion_2026_en_la_03.md	1	historico	alta	anclado	archivo/do
 docs/ESTUDIOS/T573_ESTADO_M06_DURABLE_2026-11-30.md	1	historico	alta	mover	archivo/docs/ESTUDIOS/T573_ESTADO_M06_DURABLE_2026-11-30.md		
 docs/ESTUDIOS/T577_CADENA_LOCAL/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T577_CADENA_LOCAL/		
 docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/	5	historico	alta	anclado	archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/	test	test:tests/test_t585_lista_workflows.py|tests/test_t585_poda_legacy_workflows.py
+docs/ESTUDIOS/T599_ESPEJO_PADRON_29005/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T599_ESPEJO_PADRON_29005/		
+docs/ESTUDIOS/T599_MAPAS_POR_EPOCA/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T599_MAPAS_POR_EPOCA/		
 docs/ESTUDIOS/T599a_FUENTES_HISTORICO_R2/	1	historico	alta	anclado	archivo/docs/ESTUDIOS/T599a_FUENTES_HISTORICO_R2/	config	config:orchestracion/fuentes_r2.json
 docs/ESTUDIOS/T615_PORTADA/	5	historico	alta	mover	archivo/docs/ESTUDIOS/T615_PORTADA/		
 docs/ESTUDIOS/T621_PORTADA/	9	historico	alta	mover	archivo/docs/ESTUDIOS/T621_PORTADA/		
@@ -237,6 +241,7 @@ docs/ESTUDIOS/T710_M05_EXENTOS/	6	historico	alta	mover	archivo/docs/ESTUDIOS/T71
 docs/ESTUDIOS/T711_ESPEJO_UNICO/	3	historico	alta	anclado	archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO/	codigo,fixture,test,workflow	codigo:herramientas/espejo_unico.py; fixture:tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml; test:tests/test_t711_espejo_unico.py; workflow:.github/workflows/p90-automatico.yml|p90-automatico.yml (espejo_so: docs/ESTUDIOS/(.+/)?espejo_*)
 docs/ESTUDIOS/T724_WORKFLOWS_INTERNOS/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T724_WORKFLOWS_INTERNOS/		
 docs/ESTUDIOS/T81_INVENTARIO_FUENTES_HISTORICO/	1	historico	alta	mover	archivo/docs/ESTUDIOS/T81_INVENTARIO_FUENTES_HISTORICO/		
+docs/ESTUDIOS/TA_RETIRADA_PARCHES/	1	historico	alta	mover	archivo/docs/ESTUDIOS/TA_RETIRADA_PARCHES/		
 docs/ESTUDIOS/cartografia_nacional_20261008/	15	historico	alta	anclado	archivo/docs/ESTUDIOS/cartografia_nacional_20261008/	codigo,config,test	codigo:herramientas/crosswalk_nacional.py|herramientas/evidencia_continuidad_nacional.py; config:configuracion/excepciones_tamano_ficheros.tsv; test:tests/test_evidencia_continuidad_nacional.py|tests/test_inventario_cartografico_historico.py
 docs/ESTUDIOS/modelo_nacional_2025_120000/	5	historico	alta	anclado	archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/	codigo,test	codigo:herramientas/evidencia_continuidad_nacional.py|receta_cierre.py; test:tests/test_cierre_c1_c2_c3.py|tests/test_evaluacion_alternativas_nacionales.py
 docs/G10_GUIA_BAJO_NIVEL.md	1	vigente	media	mover_con_T750	documentacion/G10_GUIA_BAJO_NIVEL.md		
@@ -264,7 +269,7 @@ docs/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md	1	vigente	alta	mover_con_T750	docu
 docs/MODULOS/M07_AGREGACION_ELECTORAL.md	1	vigente	alta	mover_con_T750	documentacion/MODULOS/M07_AGREGACION_ELECTORAL.md	config	config:documentacion_publica/evidencias/source-index.json
 docs/MODULOS/M08_PRODUCTO_FINAL.md	1	vigente	alta	mover_con_T750	documentacion/MODULOS/M08_PRODUCTO_FINAL.md	config	config:documentacion_publica/evidencias/source-index.json
 docs/MODULOS/README.md	1	vigente	alta	mover_con_T750	documentacion/MODULOS/README.md	config	config:documentacion_publica/evidencias/source-index.json
-docs/NOCHE_29-11_HOJA_OPERADOR.md	1	historico	alta	anclado	archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md	codigo	codigo:herramientas/generar_contratos_infoelectoral_2026.py
+docs/NOCHE_29-11_HOJA_OPERADOR.md	1	historico	alta	anclado	archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md	codigo,test	codigo:herramientas/generar_contratos_infoelectoral_2026.py; test:tests/test_ensayo_carga_resultados_2026.py
 docs/NOMBRES_Y_COMUNIDADES_NACIONAL.md	1	historico	alta	mover	archivo/docs/NOMBRES_Y_COMUNIDADES_NACIONAL.md		
 docs/NOTA_T129_CENSO_Y_REPARTO_2026.md	1	historico	alta	mover	archivo/docs/NOTA_T129_CENSO_Y_REPARTO_2026.md		
 docs/OLEADA_C_C1_FUNDACIONES.md	1	historico	alta	mover	archivo/docs/OLEADA_C_C1_FUNDACIONES.md		
@@ -326,6 +331,7 @@ docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md	1	hist
 docs/SALIDAS_CHATGPT/RESULTADO_CONTIGUIDAD_GEOMETRICA_2026-09-15.md	1	historico	alta	mover	archivo/docs/SALIDAS_CHATGPT/RESULTADO_CONTIGUIDAD_GEOMETRICA_2026-09-15.md		
 docs/SALIDAS_CHATGPT/RESULTADO_LIMPIEZA_INTERFAZ_2026-09-15.md	1	historico	alta	mover	archivo/docs/SALIDAS_CHATGPT/RESULTADO_LIMPIEZA_INTERFAZ_2026-09-15.md		
 docs/SALIDAS_CHATGPT/SALIDA_MAESTRA.md	1	historico	alta	mover	archivo/docs/SALIDAS_CHATGPT/SALIDA_MAESTRA.md		
+docs/TABLERO.md	1	historico	alta	anclado	archivo/docs/TABLERO.md	codigo	codigo:herramientas/generar_tablero.py
 docs/TRASPASO_COORDINADOR_2026-11-16.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-16.md		
 docs/TRASPASO_COORDINADOR_2026-11-17.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-17.md		
 docs/TRASPASO_COORDINADOR_2026-11-20.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-20.md		
@@ -333,6 +339,7 @@ docs/TRASPASO_COORDINADOR_2026-11-21.md	1	historico	alta	mover	archivo/docs/TRAS
 docs/TRASPASO_COORDINADOR_2026-11-23.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-23.md		
 docs/TRASPASO_COORDINADOR_2026-11-26.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-26.md		
 docs/TRASPASO_COORDINADOR_2026-11-28.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-11-28.md		
+docs/TRASPASO_COORDINADOR_2026-12-05.md	1	historico	alta	mover	archivo/docs/TRASPASO_COORDINADOR_2026-12-05.md		
 docs/TRASPASO_OPERADOR_2026-11-20.md	1	historico	alta	mover	archivo/docs/TRASPASO_OPERADOR_2026-11-20.md		
 docs/TRASPASO_OPERADOR_2026-11-30.md	1	historico	alta	mover	archivo/docs/TRASPASO_OPERADOR_2026-11-30.md		
 docs/TRASPASO_OPERADOR_2026-11-30b.md	1	historico	alta	mover	archivo/docs/TRASPASO_OPERADOR_2026-11-30b.md		
@@ -345,12 +352,13 @@ docs/TRASPASO_PLANIFICADOR_2026-11-28.md	1	historico	alta	mover	archivo/docs/TRA
 docs/TRASPASO_PLANIFICADOR_2026-11-30.md	1	historico	alta	mover	archivo/docs/TRASPASO_PLANIFICADOR_2026-11-30.md		
 docs/TRASPASO_PLANIFICADOR_2026-12-01.md	1	historico	alta	mover	archivo/docs/TRASPASO_PLANIFICADOR_2026-12-01.md		
 docs/auditorias/	3	historico	alta	anclado	archivo/docs/auditorias/	config	config:.ignore
-docs/autorizaciones/	16	vigente	alta	mover_con_T750	documentacion/autorizaciones/	claude,codigo,fixture,test	claude:.claude/skills/operador/SKILL.md|.claude/skills/publicar-visor/SKILL.md; codigo:herramientas/guion_lanzar.py; fixture:tests/fixtures/guion_lanzar/2026-11-29_noche-generales.md|tests/fixtures/guion_lanzar/2026-11-29_regeneracion-exacto-un-hilo.md; test:tests/test_t403_relevo_skills.py
+docs/autorizaciones/	17	vigente	alta	mover_con_T750	documentacion/autorizaciones/	claude,codigo,fixture,test	claude:.claude/skills/operador/SKILL.md|.claude/skills/publicar-visor/SKILL.md; codigo:herramientas/guion_lanzar.py; fixture:tests/fixtures/guion_lanzar/2026-11-29_noche-generales.md|tests/fixtures/guion_lanzar/2026-11-29_regeneracion-exacto-un-hilo.md; test:tests/test_t403_relevo_skills.py
 docs/capturas/	10	historico	alta	mover	archivo/docs/capturas/		
 docs/costes/	1	vigente	alta	mover_con_T750	documentacion/costes/	codigo	codigo:herramientas/libro_costes.py
 docs/diagnostico/	2	vigente	alta	mover_con_T750	documentacion/diagnostico/	codigo,fixture,test	codigo:herramientas/inventario_ids_no_canonicos.py; fixture:tests/fixtures/t349_flujo/_generar_fixture.py; test:tests/test_t349_electoral_id_canonico.py
 docs/evidencia/	7	vigente	alta	mover_con_T750	documentacion/evidencia/	test	test:tests/test_electoral_gap_filler_real_evidence.py
-docs/registro/	804	vigente	alta	mover_con_T750	documentacion/registro/	claude,codigo,config,doc_raiz,fixture,test,workflow	claude:.claude/agents/revisor.md|.claude/rules/gobernanza.md; codigo:herramientas/anios_evidencia_generacion.py|herramientas/comprobar_guardian_main.py; config:configuracion/contratos_minsait_provisionales.yaml|orchestracion/metricas_proceso.json; doc_raiz:CONTRIBUTING.md|dashboard/metricas_proceso.json; fixture:tests/fixtures/t349_flujo/raiz/configuracion/ensemble/nac11.json|tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml; test:tests/foto_vivo_pendientes.json|tests/test_ahorro_ci_pruebas.py; workflow:.github/workflows/p80-verificacion-motor.yml|.github/workflows/p90-automatico.yml
+docs/registro/	869	vigente	alta	mover_con_T750	documentacion/registro/	claude,codigo,config,doc_raiz,fixture,test,workflow	claude:.claude/agents/revisor.md|.claude/rules/gobernanza.md; codigo:herramientas/anios_evidencia_generacion.py|herramientas/comprobar_guardian_main.py; config:configuracion/contratos_minsait_provisionales.yaml|datos/resultados/doble_vuelta_autonomicas/aut03/202305/MANIFEST.json; doc_raiz:CONTRIBUTING.md|dashboard/metricas_proceso.json; fixture:tests/fixtures/t349_flujo/raiz/configuracion/ensemble/nac11.json|tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml; test:tests/foto_vivo_pendientes.json|tests/test_ahorro_ci_pruebas.py; workflow:.github/workflows/p80-verificacion-motor.yml|.github/workflows/p90-automatico.yml
 docs/registro_pi/	2	vigente	alta	mover_con_T750	documentacion/registro_pi/	codigo,config,test	codigo:herramientas/preparar_paquete_pi.py; config:propiedad_intelectual/README.md; test:tests/test_preparar_paquete_pi.py
+docs/tareas/	8	historico	alta	anclado	archivo/docs/tareas/	codigo,test	codigo:herramientas/generar_tablero.py; test:tests/test_t514_fichas.py
 docs/traspasos/	3	historico	alta	anclado	archivo/docs/traspasos/	codigo	codigo:herramientas/libro_costes.py
 docs/zenodo/	2	vigente	alta	mover_con_T750	documentacion/zenodo/	fixture,workflow	fixture:tests/fixtures/t434_workflows/p50-publicacion-academica_1.1.0.yml|tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml; workflow:.github/workflows/p50-publicacion-academica.yml
