@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.9.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.8.3_20261205.py
-CAMBIOS: 1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.
+VERSIÓN: 1.9.1 · FECHA: 2026-12-06 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.9.0_20261206.py
+CAMBIOS: 1.9.1 (T-742c): un fijado `autonomicas` con `intermedio: true` (informe parcial, p. ej. 17/19) NO se publica ni se promueve: `publicar_aut` y `_promover_ambito` fallan con `PIN_INTERMEDIO` antes de leer R2. Sirve para fijar el sha256 vivo (y no bloquear al P75) sin que una P40 lo publique.
+  1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.
   1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
   1.8.2 (T-682c): `_promover_ambito` (P40) aplica también `_sin_publicar_si_apartada`: una fila con `apartada_en` no se copia a `mapas/` aunque diga OK y traiga `clave_r2` (simetría con `publicar_aut`; informe antiguo o editado a mano).
   1.8.1 (T-682b): defensa en profundidad: una fila con `apartada_en` se trata como apartada (no publicable: se salta con `::warning` y va a `sin_doble_vuelta`) aunque diga OK y traiga `clave_r2`; si su `apartada_en` no es un estado apartado o no trae motivo, INFORME_INCOMPLETO.
@@ -406,8 +407,16 @@ def _sin_publicar_si_apartada(x: dict) -> dict:
     return y
 
 
+def _rechazar_intermedio(pin: dict) -> None:
+    """T-742c: un fijado marcado `intermedio` solo ancla el sha256 vivo de R2; no es publicable."""
+    if pin.get("intermedio"):
+        raise DobleVueltaError(f"PIN_INTERMEDIO: el fijado autonomicas (run_p75 {pin.get('run_p75')}) está marcado intermedio ({pin.get('nota', 'sin nota')}); "
+                               f"fija el informe completo en {FIJADO} antes de publicar")
+
+
 def publicar_aut(pin: dict, cp, bucket: str, nom: dict, root: Path | None = None) -> tuple[dict[str, bytes], list[dict], list[dict], dict]:
     """(ficheros, entradas, sin_doble_vuelta, cabecera) de los aut del P75 fijado; todo validado en memoria."""
+    _rechazar_intermedio(pin)
     for k in ("run_p75", "informe_clave", "informe_sha256"):
         if not pin.get(k):
             raise DobleVueltaError(f"FIJADO_INVALIDO: falta autonomicas.{k} en {FIJADO}")
@@ -588,6 +597,8 @@ def _manifiesto(cp, bucket: str, carpeta: str) -> dict:
 def _promover_ambito(pin: dict, ambito: str, cp, cab, subir, bucket: str, fecha: str, carpetas: dict, comprobar: bool = False) -> dict:
     """Copia a `mapas/` los ZIP OK y el informe del P75 fijado de un ámbito; devuelve el resumen. Todo se valida antes de escribir."""
     aut = ambito == "aut"
+    if aut:
+        _rechazar_intermedio(pin)
     eleccion = None if aut else pin["eleccion"]
     for k in ("run_p75", "informe_clave", "informe_sha256"):
         if not pin.get(k):

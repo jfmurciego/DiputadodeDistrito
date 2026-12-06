@@ -445,6 +445,7 @@
   "test_t409_enganche_p30": 0.3,
   "test_t418_p75": 0.2,
   "test_t419_publicar_doble_vuelta": 0.2,
+  "test_t742c_pin_intermedio": 0.1,
   "test_t420_duplicidades_r2": 0.0,
   "test_t420b_p74_duplicados": 0.2,
   "test_t421_bloques_autonomicas": 0.1,
