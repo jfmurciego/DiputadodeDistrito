@@ -48,7 +48,7 @@ class AgentesEnCI(unittest.TestCase):
         cond = " ".join(d["jobs"]["revisor_comprobar"]["if"].split())
         # T-550 (P90 1.9.0): la etiqueta ya no es condición de la comprobación; la obligación por rutas protegidas se decide dentro
         # (tests/test_t550_enganche_revisor.py). Con otra etiqueta (`labeled`) la comprobación sigue saltándose.
-        self.assertIn("github.event.label.name == 'revisar-ia'", cond)
+        self.assertNotIn("revisar-ia", cond)  # P90 1.9.0: un `labeled` con otra etiqueta ya no salta la comprobación (decide su paso)
         self.assertIn("contains(github.event.pull_request.labels.*.name, 'revisar-ia')", d["jobs"]["revisor_comprobar"]["steps"][1]["env"]["ETIQUETA"])
         self.assertIn("github.event.pull_request.draft == false", cond)
         self.assertIn("github.event.pull_request.user.type != 'Bot'", cond)

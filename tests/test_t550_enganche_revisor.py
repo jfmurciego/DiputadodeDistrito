@@ -41,7 +41,7 @@ def paso_comprobar(doc=None):
     return next(s for s in doc["jobs"]["revisor_comprobar"]["steps"] if s.get("id") == "c")
 
 
-def ejecutar(ficheros_paginas, etiqueta="false", token="t", head_repo="o/r", falla=False, repo="o/r", doc=None):
+def ejecutar(ficheros_paginas, etiqueta="false", token="t", head_repo="o/r", falla=False, repo="o/r", doc=None, accion="synchronize", nueva=""):
     """Ejecuta el `run:` real del paso con `gh` simulado; devuelve las salidas escritas en GITHUB_OUTPUT."""
     paso = paso_comprobar(doc)
     with tempfile.TemporaryDirectory() as t:
@@ -57,7 +57,7 @@ def ejecutar(ficheros_paginas, etiqueta="false", token="t", head_repo="o/r", fal
         salida = t / "out.txt"
         salida.write_text("", encoding="utf-8")
         env = {"PATH": f"{t / 'bin'}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(salida), "GITHUB_REPOSITORY": repo,
-               "TOKEN": token, "GH_TOKEN": "x", "PR": "7", "ETIQUETA": etiqueta, "HEAD_REPO": head_repo,
+               "TOKEN": token, "GH_TOKEN": "x", "PR": "7", "ETIQUETA": etiqueta, "HEAD_REPO": head_repo, "ACCION": accion, "ETIQUETA_NUEVA": nueva,
                "GH_FICHEROS": str(t / "paginas.txt"), "GH_FALLA": "1" if falla else "0"}
         p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=trabajo, env=env, capture_output=True, text=True)
         out = dict(l.split("=", 1) for l in salida.read_text(encoding="utf-8").splitlines() if "=" in l)
@@ -79,6 +79,19 @@ class PasoComprobar(unittest.TestCase):
 
     def test_etiqueta_sin_rutas_protegidas_sigue_lanzando_el_revisor(self):
         rc, out, _ = ejecutar([fichs("docs/a.md")], etiqueta="true")
+        self.assertEqual((rc, out), (0, {"obligatoria": "false", "listo": "true"}))
+
+    def test_labeled_con_otra_etiqueta_sigue_obligando_a_revisar_rutas_protegidas(self):
+        """Bloqueante 1 del revisor: `no-automerge` sobre una PR con workflows no deja `veredicto` saltado sobre el mismo HEAD."""
+        rc, out, _ = ejecutar([fichs(".github/workflows/x.yml")], etiqueta="false", accion="labeled", nueva="no-automerge")
+        self.assertEqual((rc, out), (0, {"obligatoria": "true", "listo": "true"}))
+
+    def test_labeled_con_otra_etiqueta_no_lanza_el_revisor_si_no_hay_obligacion(self):
+        rc, out, _ = ejecutar([fichs("docs/a.md")], etiqueta="true", accion="labeled", nueva="no-automerge")
+        self.assertEqual((rc, out), (0, {"obligatoria": "false", "listo": "false"}))
+
+    def test_labeled_con_revisar_ia_lanza_el_revisor(self):
+        rc, out, _ = ejecutar([fichs("docs/a.md")], etiqueta="true", accion="labeled", nueva="revisar-ia")
         self.assertEqual((rc, out), (0, {"obligatoria": "false", "listo": "true"}))
 
     def test_cada_ruta_protegida_obliga(self):
@@ -122,10 +135,18 @@ class Estructura(unittest.TestCase):
         cls.doc = cargar()
         cls.j = cls.doc["jobs"]
 
-    def test_la_comprobacion_ya_no_exige_la_etiqueta_en_su_if(self):
-        cond = self.j["revisor_comprobar"]["if"]
-        self.assertNotIn("revisar-ia", cond.replace("github.event.label.name == 'revisar-ia'", ""))
+    def test_la_comprobacion_ya_no_se_salta_por_la_etiqueta_en_su_if(self):
+        cond = " ".join(self.j["revisor_comprobar"]["if"].split())
+        self.assertNotIn("revisar-ia", cond)  # ni exige la etiqueta ni se salta con otra: decide el paso (bloqueante 1)
+        self.assertNotIn("labeled", cond)
         self.assertIn("github.event.pull_request.draft == false", cond)
+
+    def test_borrador_y_bot_siguen_exentos_decision_del_propietario(self):
+        """Un borrador no se puede fusionar y `ready_for_review` re-evalúa; las PR de Bot (Dependabot, sin secretos) quedan a decidir por el propietario."""
+        cond = " ".join(self.j["revisor_comprobar"]["if"].split())
+        self.assertIn("github.event.pull_request.draft == false", cond)
+        self.assertIn("github.event.pull_request.user.type != 'Bot'", cond)
+        self.assertIn("ready_for_review", cargar()["on"]["pull_request"]["types"] if "on" in cargar() else cargar()[True]["pull_request"]["types"])
 
     def test_la_herramienta_sale_de_main_y_sin_credenciales_persistentes(self):
         co = self.j["revisor_comprobar"]["steps"][0]
@@ -145,7 +166,9 @@ class Estructura(unittest.TestCase):
     def test_veredicto_exige_el_head_cuando_la_revision_es_obligatoria(self):
         run = next(s for s in self.j["veredicto"]["steps"] if s.get("name") == "Publicar el veredicto en la PR")["run"]
         self.assertIn('[[ "$COMPROBAR" == "failure" || "$OBLIGATORIA" == "true" ]] && exigido=true', run)
-        self.assertIn("Revisión obligatoria: el veredicto es de $sha y el HEAD es $HEAD_SHA", run)
+        self.assertIn("Revisión obligatoria: el veredicto es de «$sha» y el HEAD es $HEAD_SHA", run)
+        self.assertIn('[[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$HEAD_SHA" ]]', run)  # SHA completo, no el glob de prefijo
+        self.assertIn('"$v" != "PASS" && "$v" != "PASS_WITH_EXCEPTIONS"', run)
 
     def test_el_job_revisor_y_el_nombre_del_check_no_cambian(self):
         self.assertEqual(self.j["revisor"]["if"], "needs.revisor_comprobar.outputs.listo == 'true'")
@@ -164,7 +187,10 @@ class Estructura(unittest.TestCase):
                     self.assertEqual(p.returncode, 0, (job, p.stderr))
 
 
-def veredicto_simulado(obligatoria, comprobar, veredicto_json, head="abcdef1234567890"):
+HEAD40 = "abcdef0123456789abcdef0123456789abcdef01"
+
+
+def veredicto_simulado(obligatoria, comprobar, veredicto_json, head=HEAD40):
     """Ejecuta el `run:` real del paso de `veredicto` con `gh` y `GITHUB_STEP_SUMMARY` simulados."""
     run = next(s for s in cargar()["jobs"]["veredicto"]["steps"] if s.get("name") == "Publicar el veredicto en la PR")["run"]
     with tempfile.TemporaryDirectory() as t:
@@ -195,7 +221,27 @@ class VeredictoFallaCerrado(unittest.TestCase):
         self.assertIn("Revisión obligatoria: el veredicto es de", log)
 
     def test_obligatoria_con_veredicto_del_head_pasa(self):
-        rc, log = veredicto_simulado("true", "success", veredicto("PASS", "abcdef1234567890"))
+        rc, log = veredicto_simulado("true", "success", veredicto("PASS", HEAD40))
+        self.assertEqual(rc, 0, log)
+
+    def test_obligatoria_con_sha_vacio_o_prefijo_corto_falla(self):
+        """Bloqueante 2: el glob `$sha*` casaba un sha vacío o un prefijo con cualquier HEAD."""
+        for sha in ("", "a", HEAD40[:7], HEAD40[:39], HEAD40.upper()):
+            with self.subTest(sha=sha):
+                rc, log = veredicto_simulado("true", "success", veredicto("PASS", sha), head=HEAD40)
+                self.assertNotEqual(rc, 0, log)
+                self.assertIn("Revisión obligatoria: el veredicto es de", log)
+
+    def test_obligatoria_con_blocked_falla_y_con_pass_with_exceptions_pasa(self):
+        """Bloqueante 3: BLOCKED (diff ilegible, SHA ausente) no deja el check en verde con revisión obligatoria."""
+        rc, log = veredicto_simulado("true", "success", veredicto("BLOCKED", HEAD40), head=HEAD40)
+        self.assertNotEqual(rc, 0, log)
+        self.assertIn("veredicto «BLOCKED»", log)
+        rc, log = veredicto_simulado("true", "success", veredicto("PASS_WITH_EXCEPTIONS", HEAD40), head=HEAD40)
+        self.assertEqual(rc, 0, log)
+
+    def test_sin_obligacion_blocked_no_falla_como_antes(self):
+        rc, log = veredicto_simulado("false", "success", veredicto("BLOCKED", HEAD40), head=HEAD40)
         self.assertEqual(rc, 0, log)
 
     def test_comprobacion_caida_cuenta_como_obligatoria(self):
@@ -208,7 +254,7 @@ class VeredictoFallaCerrado(unittest.TestCase):
         self.assertIn("::warning::El veredicto es de", log)
 
     def test_fail_sigue_fallando(self):
-        rc, _ = veredicto_simulado("false", "success", veredicto("FAIL", "abcdef1234567890"))
+        rc, _ = veredicto_simulado("false", "success", veredicto("FAIL", HEAD40))
         self.assertNotEqual(rc, 0)
 
 
