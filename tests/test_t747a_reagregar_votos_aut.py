@@ -46,7 +46,7 @@ class Base(unittest.TestCase):
         self.dest7.mkdir(parents=True)
         (self.dest7 / "MANIFEST.json").write_text(json.dumps({"run_m08": "1", "procedencia": "secundaria", "cuadre": {"ok": True},
                                                               "fuentes": {"observatorio": {k: sha(v) for k, v in self.obs.items() if "07-202603" in k}}}), encoding="utf-8")
-        self.bajadas_obs, self.entorno_en_correr, self.sin_r2, self.fijadas = [], [], set(), []
+        self.bajadas_obs, self.entorno_en_correr, self.sin_r2, self.vivas, self.subidas = [], [], set(), [], []
         real = rv._bajar_obs_r2
         rv._bajar_obs_r2 = self.bajar_obs
         self.addCleanup(lambda: setattr(rv, "_bajar_obs_r2", real))
@@ -111,28 +111,102 @@ class Regenerar(Base):
         self.assertEqual(self.entorno_en_correr, ["1"])
         self.assertIsNone(os.environ.get("DDD_OBS_SOLO_CACHE"), "el entorno se restaura")
 
-    def fijar_obs(self, ruta, destino):
-        self.fijadas.append(ruta)
+    def vivo_obs(self, ruta, destino):
+        self.vivas.append(ruta)
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(self.obs[ruta] + b"-version-actual")  # la versión actual del sitio (otra que la del MANIFEST)
         return 0
 
-    def test_primera_vez_se_fija_la_version_actual_y_se_anotan_las_diferencias(self):
-        """D-291: la copia no está en R2 (rc 4): se fija la versión actual (baja, guarda en R2 con su sha256), se informa de las huellas y de los votos distintos."""
+    def subir_obs(self, ruta, origen):
+        self.subidas.append((ruta, origen.read_bytes()))
+        return 0
+
+    def regenerar_primera_vez(self, partidos, **kw):
         self.sin_r2 = {"sekzioa/02-202602/22.json"}
-        rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,44\n"), None, self.fijar_obs)
-        self.assertEqual(self.fijadas, ["sekzioa/02-202602/22.json"])
+        return rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos=partidos), None, self.vivo_obs, self.subir_obs, **kw)
+
+    def test_primera_vez_se_toma_la_version_actual_se_fija_en_r2_tras_el_control_y_se_anotan_las_diferencias(self):
+        """D-291: la copia no está en R2 (rc 4): se toma la versión actual, se informa de huellas y votos y SOLO tras superar el control se guarda en R2 con su contenido."""
+        self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,44\n")
+        self.assertEqual(self.vivas, ["sekzioa/02-202602/22.json"])
+        self.assertEqual(self.subidas, [("sekzioa/02-202602/22.json", b"fijado-s22-version-actual")])
         informe = (self.dest.parent / "DIFERENCIAS_OBSERVATORIO_202602.md").read_text(encoding="utf-8")
         self.assertIn("sekzioa/02-202602/22.json", informe)
         self.assertIn("SALF: 40 → 44", informe)
         self.assertIn("Distritos sensibles a los votos nuevos (ganador u orden de los cuatro primeros): 0", informe)
 
-    def test_control_de_sensibilidad_si_los_votos_nuevos_pueden_cambiar_el_orden_para_y_no_instala(self):
-        """D-291: PSOE 60 y SALF 40 pasan a 60 y 55 (Δ = 15 en SALF): la distancia PSOE−SALF (5) ≤ Δ → posible cambio de escaño: fallo cerrado con informe."""
+    def test_control_de_sensibilidad_para_sin_instalar_y_sin_escribir_en_r2(self):
+        """PSOE 60 y SALF 40 pasan a 60 y 55 (Δ = 15 en SALF): distancia PSOE−SALF (5) ≤ Δ → posible cambio de escaño: fallo cerrado y NADA se guarda en R2."""
         with self.assertRaises(rv.VotosError) as e:
-            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n"))
+            self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n")
         self.assertIn("CAMBIO_DE_RESULTADO_POSIBLE", str(e.exception))
+        self.assertIn("informe_sha256=", str(e.exception))
+        self.assertEqual(self.subidas, [], "un rechazo no deja objetos nuevos en R2")
         self.intacto()
+
+    def test_reintento_tras_el_control_no_queda_bloqueado(self):
+        """El bloqueante del revisor: tras CAMBIO_DE_RESULTADO_POSIBLE, R2 sigue sin objetos nuevos y el reintento vuelve a ver el mismo caso (no OBSERVATORIO_COPIA_NO_FIJADA)."""
+        for _ in range(2):
+            with self.assertRaises(rv.VotosError) as e:
+                self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n")
+            self.assertIn("CAMBIO_DE_RESULTADO_POSIBLE", str(e.exception))
+        self.assertEqual(self.subidas, [])
+
+    def test_decision_registrada_acepta_el_informe_sensible_y_entonces_se_fija_e_instala(self):
+        csv_nuevo = "distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n"
+        with self.assertRaises(rv.VotosError) as e:
+            self.regenerar_primera_vez(csv_nuevo)
+        sha = str(e.exception).split("informe_sha256=")[1].split(";")[0].split(",")[0].strip()
+        (self.raiz / "configuracion").mkdir(exist_ok=True)
+        (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": sha, "decision": "aceptado por el Planificador (prueba)"}]}), encoding="utf-8")
+        self.regenerar_primera_vez(csv_nuevo)
+        self.assertEqual([r for r, _ in self.subidas], ["sekzioa/02-202602/22.json"])
+        self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), csv_nuevo)
+
+    def test_decision_registrada_de_otro_informe_no_vale(self):
+        (self.raiz / "configuracion").mkdir(exist_ok=True)
+        (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": "0" * 64, "decision": "x"}]}), encoding="utf-8")
+        with self.assertRaises(rv.VotosError):
+            self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n")
+        self.assertEqual(self.subidas, [])
+
+    def test_objeto_de_r2_distinto_del_manifest_solo_se_acepta_si_es_la_version_actual(self):
+        """Un intento anterior fijó el objeto y no llegó a instalar: R2 tiene otro sha que el MANIFEST pero igual a la versión actual del sitio → se acepta sin volver a subir."""
+        self.obs["sekzioa/02-202602/22.json"] = b"fijado-s22-version-actual"  # lo que hay en R2
+        # el MANIFEST fija el sha de b"fijado-s22" (otra versión)
+        (self.dest / "MANIFEST.json").write_text(json.dumps({"run_m08": "1", "procedencia": "secundaria", "cuadre": {"ok": True}, "fuentes": {"observatorio": {
+            "hauteskundea/02-202602.json": hashlib.sha256(self.obs["hauteskundea/02-202602.json"]).hexdigest(), "sekzioa/02-202602/22.json": hashlib.sha256(b"fijado-s22").hexdigest()}}}), encoding="utf-8")
+
+        def vivo(ruta, destino):  # el sitio sirve hoy exactamente lo que hay en R2
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            destino.write_bytes(self.obs[ruta])
+            return 0
+        rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, vivo, self.subir_obs)
+        self.assertEqual(self.subidas, [])
+
+    def test_objeto_de_r2_distinto_del_manifest_y_de_la_version_actual_falla_cerrado(self):
+        self.obs["sekzioa/02-202602/22.json"] = b"otra-version-en-r2"
+        (self.dest / "MANIFEST.json").write_text(json.dumps({"run_m08": "1", "procedencia": "secundaria", "cuadre": {"ok": True}, "fuentes": {"observatorio": {
+            "sekzioa/02-202602/22.json": hashlib.sha256(b"fijado-s22").hexdigest()}}}), encoding="utf-8")
+        with self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, self.vivo_obs, self.subir_obs)
+        self.assertIn("OBSERVATORIO_COPIA_NO_FIJADA", str(e.exception))
+        self.assertEqual((self.subidas, self.ordenes), ([], []))
+
+    def test_si_falla_guardar_en_r2_no_se_instala(self):
+        self.sin_r2 = {"sekzioa/02-202602/22.json"}
+        with self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, self.vivo_obs, lambda ruta, origen: 3)
+        self.assertIn("OBSERVATORIO_COPIA_NO_FIJADA", str(e.exception))
+        self.intacto()
+
+    def test_sin_lo_publicado_para_comparar_falla_cerrado(self):
+        (self.dest / "aut02.csv").unlink()
+        with self.assertRaises(rv.VotosError) as e:
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con())
+        self.assertIn("SIN_PUBLICADO_PARA_COMPARAR", str(e.exception))
+        self.assertTrue((self.dest / "aut02_partidos.csv").exists())
+        self.assertEqual(json.loads((self.dest / "MANIFEST.json").read_text())["run_m08"], "1")
 
     def test_sin_distritos_sensibles_se_instala(self):
         rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(partidos="distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,41\n"))  # Δ = 1; distancias 40 y 19
@@ -141,9 +215,9 @@ class Regenerar(Base):
     def test_error_de_r2_que_no_es_ausencia_no_permite_fijar(self):
         rv._bajar_obs_r2 = lambda ruta, destino: 3  # 403, red o sin credenciales: no se sabe si existe → nunca «primera vez»
         with self.assertRaises(rv.VotosError) as e:
-            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, self.fijar_obs)
+            rv.regenerar("aut02", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(), None, self.vivo_obs, self.subir_obs)
         self.assertIn("OBSERVATORIO_COPIA_NO_FIJADA", str(e.exception))
-        self.assertEqual((self.fijadas, self.ordenes), ([], []))
+        self.assertEqual((self.vivas, self.subidas, self.ordenes), ([], [], []))
 
     def test_copia_fijada_ausente_en_r2_falla_cerrado_sin_usar_la_viva(self):
         del self.obs["sekzioa/02-202602/22.json"]  # R2 no la tiene (el sitio vivo ha cambiado: 18177→18189)
@@ -294,10 +368,10 @@ class Regenerar(Base):
             return self.correr_con(aut=aut, mes="202603")(cmd)
         reales = rv.preparar
 
-        def preparar(aut, run, trabajo, raiz=rv.ROOT, bajar=None, correr_=None, bajar_obs=None, fijar_obs=None):
+        def preparar(aut, run, trabajo, raiz=rv.ROOT, bajar=None, correr_=None, bajar_obs=None, vivo_obs=None, subir_obs=None):
             if aut == "aut02":
                 json.loads("{no es json")  # JSONDecodeError inesperado
-            return reales(aut, run, trabajo, raiz, bajar, correr_ or correr, bajar_obs, fijar_obs)
+            return reales(aut, run, trabajo, raiz, bajar, correr_ or correr, bajar_obs, vivo_obs, subir_obs)
         rv.preparar = preparar
         try:
             hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)
