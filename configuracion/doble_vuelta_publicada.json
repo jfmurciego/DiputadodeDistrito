@@ -5,10 +5,8 @@
   "informe_clave": "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json",
   "informe_sha256": "650ba13c978a54437a1870baec424b06b865ac4b15c03624e9b70563edad60cc",
   "autonomicas": {
-    "run_p75": "47576125121-1",
+    "run_p75": "47595174772-1",
     "informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json",
-    "informe_sha256": "ef074dfbb4e8c6491af7206de694ab841897ea56f3f404cedc8843713a4f93c3",
-    "intermedio": true,
-    "nota": "intermedio 17/19, no publicar: informe parcial del P75 47576125121 (T-742c); sustituir por el del P75 completo 18/19 antes de cualquier P40 de autonómicas"
+    "informe_sha256": "4a2c952588d7c70763ecf306c06bd1fa317d233ed0fbec755c572a6f1dc372c9"
   }
 }
