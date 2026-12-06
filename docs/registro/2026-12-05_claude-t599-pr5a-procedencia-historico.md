@@ -1,0 +1,6 @@
+## 2026-12-05 — T-599 — PR 5a: el catálogo de procedencia, privado y público, admite los mapas por época
+
+Causa: con `historico_m06`/`historico_m08` en el registro (PR 3a), el catálogo público (`catalogo_procedencia_publico.py`, lista blanca cerrada de productos) habría hecho fallar cerrado la construcción del sitio de P40 en cuanto se registrase el primer producto histórico (diseño T-395 C4).
+Cambio: `herramientas/catalogo_procedencia.py` 1.6.0 (copia 1.5.1 en `legacy/`): el producto histórico lleva además `historico_id`, `semaforo`, `aviso_epoca` y `datos_epoca`; `herramientas/catalogo_procedencia_publico.py` 1.1.0 (copia 1.0.1): admite `historico_m06`/`historico_m08` y, solo en ellos, `semaforo` (verde o ámbar), `aviso_epoca` (sin rutas internas; obligatorio en ámbar) y `datos_epoca` (años y K oficial), sin `run_id` ni `historico_id`. Sin esos productos, la salida es idéntica. Test nuevo `test_t599_procedencia_historico` (5).
+Pruebas: 5 nuevos; `test_catalogo_procedencia`, `test_t361_catalogo_procedencia_publico`, `--comprobar` del catálogo vivo y GovernanceHeaders en verde. Queda para la PR 5b el visor (`loadEpoca`, etiqueta y aviso ámbar).
+Riesgos: depende de #1375 y de la PR 3b (kinds en el registro). `no-automerge`.

@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta con los aut (T-427), con el montaje de test_t419 (R2 simulado)
-VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.2.0_20261205.py
+VERSIÓN: 1.5.0 · FECHA: 2026-12-06 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.4.0_20261206.py
+CAMBIOS: 1.5.0 (T-742c, PR 2): `test_valores_fijados` espera el pin completo 18/19 (P75 47595174772-1, sha256 `4a2c9525…` del log del job, sin `intermedio` ni nota); el control negativo sigue falla-cerrado.
+CAMBIOS: 1.4.0 (T-742c): `test_valores_fijados` espera el pin intermedio 17/19 (P75 47576125121-1, sha256 `ef074dfb…` del log del job 145849732016, `intermedio: true`); el control negativo usa el pin sin la marca para seguir probando `INFORME_SHA256_DISTINTO`.
 CAMBIOS: 1.3.0 (T-742): `test_valores_fijados` espera el pin del P75 47049146822 (03-12, 2/2 OK: aut18 y aut19), sha256 `94e14514…` copiado del log del job.
 CAMBIOS: 1.2.0 (T-676): el MANIFEST del montaje lleva `cuadre`; la publicación falla cerrado (`CUADRE_NO_OK`) con `cuadre.ok` falso, sin `cuadre` o con un valor no booleano; `con_aut(cuadre=...)`.
 CAMBIOS: 1.1.0 (T-649): el montaje escribe el MANIFEST de aut01 con `procedencia` (la publicación falla cerrado sin ella); `con_aut(procedencia=...)`.
@@ -140,9 +142,9 @@ class FijadoAut(unittest.TestCase):
 
     def test_valores_fijados(self):
         self.assertEqual(sorted(self.pin), ["informe_clave", "informe_sha256", "run_p75"])
-        self.assertEqual(self.pin["run_p75"], "47049146822-1")
+        self.assertEqual(self.pin["run_p75"], "47595174772-1")
         self.assertEqual(self.pin["informe_clave"], "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json")
-        self.assertEqual(self.pin["informe_sha256"], "94e145139cda72778f31f50b3246cf0884c5fe3d7685bba473aa3a273072ae8a")
+        self.assertEqual(self.pin["informe_sha256"], "4a2c952588d7c70763ecf306c06bd1fa317d233ed0fbec755c572a6f1dc372c9")
 
     def test_otro_informe_con_ese_nombre_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
