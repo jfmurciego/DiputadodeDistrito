@@ -63,7 +63,7 @@ class Ensayo(unittest.TestCase):
             pasos = {p.get("name"): p for p in _wf()["jobs"][job]["steps"] if p.get("name")}
             cadena = pasos["Distritos de su época (ensayo) - fuentes, cadena y producto"]
             subida = pasos["Distritos de su época (ensayo) - subir el producto a R2"]
-            self.assertEqual(cadena["if"], "${{ env.EPOCA == 'true' }}")
+            self.assertEqual(cadena["if"], "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}")
             self.assertEqual(subida["if"], "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}")  # T-552: sin llaves de R2 en la prueba de humo
             self.assertEqual(set(subida["env"]), {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION", "R2_ACCOUNT_ID", "R2_BUCKET"})
             run = cadena["run"]
