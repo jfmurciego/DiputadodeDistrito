@@ -1781,5 +1781,9 @@ c424bee457a6115789061e756a1739cc093aaea5bc2a4435f6b98eced5b342d3	1826	legacy/wor
 a5772f77fd1bdd731404632e44c7ddccf10c1a8c19d0939a5acaaf0e8abc7146	52377	legacy/workflows/p00-campana_v1.4.5_20261205.yml
 # T-554: una tercera copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show 9eab95e990b01ece7c846c6bc2cd7429723139f8:<ruta>.
 d46df760321355bb92db88cfcb701c2b649b96313cf370a57aece70683baa1b2	8679	legacy/workflows/extremadura-m05-json-probe_v1.2.0.yml
+# T-746b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p00-campana 1.5.1. Recuperar: git show <commit>:<ruta>.
+2016e7ced06fd3d4e28297d0a7b79271b6b7194cf4ba91e06712430a435a943c	5142	legacy/workflows/cataluna-baseline-topologia_v2.0.1.yml
+# T-746b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show <commit>:<ruta>.
+61fa3b0ae1904a4f41e9bbaf6ef51318586ef86ef160daa0238a498315aed07a	4298	legacy/workflows/catalogo-procedencia_v1.0.1_20261110.yml
 # T-747b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p70-archivo 1.6.0. Recuperar: git show <commit>:<ruta>.
 b6c3195cae8b27536a43a1a02d50f988bdb417f8314489172bb84a46137fa56c	7194	legacy/workflows/extraer-composicion-m06_v1.0.1_20261110.yml

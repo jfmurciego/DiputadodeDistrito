@@ -272,7 +272,8 @@ class Cabeceras(unittest.TestCase):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
         old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
-        self.assertEqual(_t733.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"]), old["jobs"])  # T-598b se deshace antes
+        from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
+        self.assertEqual(_t733.deshacer(_t746b.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"])), old["jobs"])  # T-598b se deshace antes
 
 
 if __name__ == "__main__":
