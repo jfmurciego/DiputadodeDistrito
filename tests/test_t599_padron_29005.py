@@ -57,7 +57,8 @@ class IndiceYGrupo(unittest.TestCase):
         txt = (ROOT / "herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
         self.assertIn("VERSIÓN: 1.2.0", txt)
         self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py", txt)
-        self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
+        if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
+            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
 
 
 class Releases:
