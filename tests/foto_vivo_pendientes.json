@@ -108,65 +108,10 @@
    "caduca": "2027-01-15"
   },
   {
-   "fichero": "test_prepared_source_pair_execution.py",
-   "funcion": "test_adopted_m06_does_not_inherit_historical_source_lineage",
-   "literales": [
-    "sha256 4ec21d6470c2…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_prepared_source_pair_execution.py",
-   "funcion": "test_historical_castilla_y_leon_reuses_only_matching_identity",
-   "literales": [
-    "sha256 380dc48849ae…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_publicacion_multiterritorio.py",
-   "funcion": "test_registry_pins_aragon_and_castilla_y_leon_by_blob_and_sha256",
-   "literales": [
-    "sha256 493f0d9c09ed…",
-    "sha256 902f3b5d79f1…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_r039_electoral_contract.py",
-   "funcion": "test_contrato_aragon_verifica_hash_y_todas_las_siglas",
-   "literales": [
-    "conteo len(...) == 15"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
    "fichero": "test_reanudacion_m08_huerfano.py",
    "funcion": "test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06",
    "literales": [
     "año 2025"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_reparto_art162.py",
-   "funcion": "test_k_de_distritos_decision_propietario_opcion_a",
-   "literales": [
-    "sha256 6a5f16d1bf35…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_resolver_territorio.py",
-   "funcion": "test_catalogo",
-   "literales": [
-    "conteo len(...) == 71"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -216,76 +161,6 @@
    "literales": [
     "año 2023",
     "año 2025"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t244_andalucia_receipt_vigente.py",
-   "funcion": "test_resolver_elige_receipt_253f",
-   "literales": [
-    "sha256 253f7c0dc827…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t298_espejo_ine.py",
-   "funcion": "test_ficha_de_las_cuatro_fuentes",
-   "literales": [
-    "sha256 55c9da7e34d3…",
-    "sha256 7a15e700a459…",
-    "sha256 91d3ff9a90ba…",
-    "sha256 df931fa0d372…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t323_p10_desde_r2.py",
-   "funcion": "test_indice_real_cubre_las_fuentes_ine",
-   "literales": [
-    "sha256 1938833dea5c…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t334_seguimiento_paso_a.py",
-   "funcion": "test_manifiesto_clave_neutra_y_lectura_retrocompatible",
-   "literales": [
-    "año 2023",
-    "sha256 2d711642b726…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t349_electoral_id_canonico.py",
-   "funcion": "test_recibo_m06_con_id_viejo_no_es_compatible_aunque_el_linaje_case",
-   "literales": [
-    "sha256 380dc48849ae…"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t353_config_id_canonico.py",
-   "funcion": "test_hay_ficheros",
-   "literales": [
-    "conteo len(...) == 50"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t354_espejo_galicia.py",
-   "funcion": "test_huellas_del_propietario_casan_con_los_4_ids_de_la_declaracion",
-   "literales": [
-    "sha256 89afa88e7e9e…",
-    "sha256 9e7992fc0665…",
-    "sha256 aa5be16cb070…",
-    "sha256 b763e5648136…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -354,15 +229,6 @@
     "año 2020",
     "año 2023",
     "año 2025"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_t448_espejo_1mun00.py",
-   "funcion": "test_entrada_real_coincide_con_d185_y_el_indice",
-   "literales": [
-    "sha256 ad95479c07ce…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
@@ -531,15 +397,6 @@
    "funcion": "test_alava_distrito_3_publico",
    "literales": [
     "conteo len(...) == 64"
-   ],
-   "tarea": "T-730",
-   "caduca": "2027-01-15"
-  },
-  {
-   "fichero": "test_visor_v4_busca_encendido.py",
-   "funcion": "test_el_espejo_esta_en_el_indice_con_la_huella_oficial",
-   "literales": [
-    "sha256 1f17e473ae5b…"
    ],
    "tarea": "T-730",
    "caduca": "2027-01-15"
