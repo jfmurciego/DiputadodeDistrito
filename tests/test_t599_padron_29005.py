@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.1
-# CAMBIOS: 1.0.1: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
-# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.0_20261206.py
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
+# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.1_20261206.py
 """T-599 PR2d: `29005.csv` (padrón municipal del INE) en `orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
 Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
@@ -49,9 +49,9 @@ class IndiceYGrupo(unittest.TestCase):
     def test_el_grupo_padron_la_toma_y_no_la_exige(self):
         piezas = {p.nombre: p for p in S.seleccionar_piezas({"fuentes": FUENTES})}
         self.assertEqual(piezas["29005.csv"].url, URL)
-        self.assertEqual(len(piezas), 4)
+        self.assertEqual(len(piezas), 5)  # T-747c: 30832, las dos del Censo 2011, 29005 y 65034.csv.zip
         sin = {k: v for k, v in FUENTES.items() if k != "29005.csv"}
-        self.assertEqual(len(S.seleccionar_piezas({"fuentes": sin})), 3)  # un índice sin ella sigue valiendo
+        self.assertEqual(len(S.seleccionar_piezas({"fuentes": sin})), 4)  # un índice sin ella sigue valiendo
         con_falta = {k: v for k, v in FUENTES.items() if v.get("origen_url") != S.URLS_PADRON[1]}
         with self.assertRaises(S.FuentesError):  # lo obligatorio sigue siendo obligatorio
             S.seleccionar_piezas({"fuentes": con_falta})
@@ -61,12 +61,12 @@ class IndiceYGrupo(unittest.TestCase):
         self.assertEqual(S.tag_de("cartografia_censo2011_nacional.zip"), "fuente-ine-censo2011-2011")
         self.assertEqual(S.RELEASE_TAG, "fuente-ine-censo2011-2011")
 
-    def test_cabecera_1_2_0_con_copia_anterior(self):
+    def test_cabecera_1_3_0_con_copia_anterior(self):
         txt = (ROOT / "herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
-        self.assertIn("VERSIÓN: 1.2.0", txt)
-        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py", txt)
+        self.assertIn("VERSIÓN: 1.3.0", txt)
+        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py", txt)
         if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
-            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
+            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py").is_file())
 
 
 class Releases:
