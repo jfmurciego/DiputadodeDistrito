@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.964
+Versión: 1.0.965
 Fecha: 2026-12-06
-Alcance: T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)
+Alcance: T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t543-restricciones-t540.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0cea1109ae8ca6c0dc9dba3e15996ebeff729208
+Cambios/motivo: entrada docs/registro/2026-12-06_t747a-job-p77.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f003a7440c3f5128f293d4a76a6dd69cfde931b8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0cea1109ae8ca6c0dc9dba3e15996ebeff729208
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.965 · [2026-12-06 — T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»](registro/2026-12-06_t747a-job-p77.md)
 - 1.0.964 · [2026-12-05 — T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)](registro/2026-12-05_claude-t543-restricciones-t540.md)
 - 1.0.963 · [2026-12-05 — T-554 — Puerta humana `irreversible` para borrar de R2 y depositar en Zenodo real (D-287, alcance de D-290)](registro/2026-12-05_claude-t554-irreversibles-entorno.md)
 - 1.0.962 · [2026-12-06 — T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256](registro/2026-12-06_t747a-reagregar-votos-aut.md)

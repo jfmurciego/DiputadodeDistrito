@@ -183,6 +183,41 @@ class Regenerar(Base):
         self.assertEqual(fallos, [])
         self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "2")
 
+    def test_restaura_el_viejo_si_el_proceso_murio_entre_los_dos_renames(self):
+        viejo = self.raiz / rv.SALIDA / ".aut02.viejo"
+        self.dest.parent.rename(viejo)  # estado tras morir entre `destino.rename(viejo)` y `paso.rename(destino)`: hay viejo y no destino
+        origen = self.trabajo / "origen"
+        origen.mkdir(parents=True)
+        (origen / "MANIFEST.json").write_text(json.dumps({"run_m08": "2"}), encoding="utf-8")
+        rv.shutil.copytree, original = (lambda *a, **k: (_ for _ in ()).throw(OSError("falla"))), rv.shutil.copytree
+        try:
+            with self.assertRaises(OSError):
+                rv.instalar("aut02", origen, self.raiz)
+        finally:
+            rv.shutil.copytree = original
+        self.assertTrue((self.raiz / rv.SALIDA / "aut02" / "202602" / "viejo.csv").exists(), "los datos viejos se restauraron, no se borraron")
+
+    def test_falla_la_instalacion_del_segundo_y_se_deshace_el_primero(self):
+        def correr(cmd):
+            aut = cmd[cmd.index("--comunidad") + 1]
+            return self.correr_con(aut=aut, mes="202602" if aut == "aut02" else "202603")(cmd)
+        reales = rv.instalar
+
+        def instalar(aut, origen, raiz=rv.ROOT, conservar=False):
+            if aut == "aut07":
+                raise OSError("segundo rename falla")
+            return reales(aut, origen, raiz, conservar)
+        rv.instalar = instalar
+        try:
+            hechos, fallos = rv.procesar([("aut02", "2"), ("aut07", "2")], self.trabajo, self.raiz, self.bajar, correr)
+        finally:
+            rv.instalar = reales
+        self.assertEqual(hechos, [])
+        self.assertIn("INSTALACION_FALLIDA", fallos[0])
+        self.intacto()  # aut02 se instaló y se revirtió: vuelve su MANIFEST viejo y su fichero viejo
+        self.assertEqual(json.loads((self.dest7 / "MANIFEST.json").read_text())["run_m08"], "1")
+        self.assertEqual(sorted(p.name for p in (self.raiz / rv.SALIDA).iterdir()), ["aut02", "aut07"], "sin directorios de paso")
+
 
 class AniosReales(unittest.TestCase):
     def test_anios_de_aut02_aut07_y_aut12_son_los_de_sus_manifest_vigentes(self):
@@ -190,8 +225,9 @@ class AniosReales(unittest.TestCase):
             self.assertEqual(rv._años(aut, ROOT), [2024], aut)
 
     def test_main_rechaza_un_elemento_mal_formado(self):
-        with self.assertRaises(SystemExit):
-            rv.main(["--items", "nac01:5", "--trabajo", "x"])
+        for malo in ("nac01:5", "aut2:5", "aut02:", "aut02:5x", "aut02:٣٣", "aut０２:5", " aut02:5", "aut02:5\n"):  # incluye dígitos Unicode (isdigit() los aceptaba)
+            with self.assertRaises(SystemExit, msg=malo):
+                rv.main(["--items", malo, "--trabajo", "x"])
 
 
 if __name__ == "__main__":
