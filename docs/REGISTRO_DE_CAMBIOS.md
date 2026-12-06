@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.954
+Versión: 1.0.955
 Fecha: 2026-12-06
-Alcance: T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)
+Alcance: T-742c — Pin de autonómicas al informe intermedio 17/19 (no publicable)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:566bacb9816aec48d5ae27580f8bc6135e1ed316
+Cambios/motivo: entrada docs/registro/2026-12-06_t742c-pin-intermedio.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8bddd1b50ee78f677e436728a1dbf85daa11dbdc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:566bacb9816aec48d5ae27580f8bc6135e1ed316
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.955 · [2026-12-06 — T-742c — Pin de autonómicas al informe intermedio 17/19 (no publicable)](registro/2026-12-06_t742c-pin-intermedio.md)
 - 1.0.954 · [2026-12-05 — T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)](registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md)
 - 1.0.953 · [2026-12-05 — T-599 — PR 5b: la V4 pinta los «distritos de su época»](registro/2026-12-05_claude-t599-pr5b-visor-v4-epoca.md)
 - 1.0.952 · [2026-12-05 — T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)](registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md)
