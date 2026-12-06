@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: la P12 de aut17 (La Rioja, Parlamento 2023) sale del CSV oficial por mesa del Gobierno de La Rioja, no del snapshot de EleccionesDB (T-745)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS 1.0.1 (T-745, revisor): la lista de secciones ordinarias va fijada en el contrato y `convert` exige igualdad exacta (pruebas con sección de más, de menos y cambiada).
+ANTERIOR: legacy/tests/test_t745_larioja_p12_v1.0.0_20261205.py
 FUNCIÓN: (1) el contrato real: URL, sha256 y bytes de los dos ficheros (literales medidos por el Planificador, 05-12), reparto oficial coherente y
   «reparto − CERA = suma sin CERA de bloques_partidos_autonomicas» (otra tabla gobernada, con su sha256); (2) conversión con un CSV sintético del MISMO formato
   (ISO-8859-1, «;», CRLF, varios años, pseudo-sección del CERA) con los valores esperados puestos a mano: votos por sección y partido, CERA fuera, años
@@ -95,6 +96,8 @@ def _contrato_sintetico(datos: bytes, ord_=ORD, cera=CERA) -> dict:
     ordinarias, cera_p = _suma(ord_), _suma([cera])
     oficial = {p: ordinarias.get(p, 0) + cera_p.get(p, 0) for p in set(ordinarias) | set(cera_p)}
     c["source_sha256"], c["source_bytes"] = _sha(datos), len(datos)
+    cus = sorted({"26%03d%02d%03d" % (m, d, sec) for m, d, sec, _me, _v in ord_})
+    c["secciones_ordinarias"] = {"n": len(cus), "sha256": _sha("".join(x + "\n" for x in cus).encode())}
     c["equivalencias_seccion"] = {"tabla": {"ruta": "configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
                                   "secciones": dict(REMAP)}
     c["expected"] = {"ccaa": "17", "sections": len({(m, d, s) for m, d, s, _me, _v in ord_ if (m, d, s) != (89, 2, 40)}), "polling_stations": len(ord_),
@@ -129,6 +132,19 @@ class ContratoReal(unittest.TestCase):
         self.assertEqual(sum(bloques.values()), 164561)
         self.assertEqual(c["cera"]["candidate_votes"], 998)  # la mayor mesa del fichero (200|01|001|U), segun el Planificador
         self.assertLessEqual(998 / 165559, 0.02)
+
+    def test_lista_de_secciones_ordinarias_fijada(self):
+        lista = _contrato_real()["secciones_ordinarias"]
+        datos = (ROOT / lista["lista"]).read_bytes()
+        cus = datos.decode("utf-8").split()
+        self.assertEqual((lista["n"], len(cus), len(set(cus))), (344, 344, 344))
+        self.assertEqual(_sha(datos), lista["sha256"])
+        self.assertTrue(lista["sha256"].startswith("f46beb17"))  # huella de la lista dada por el Planificador (05-12) al leer el CSV real
+        self.assertEqual(cus, sorted(cus))
+        self.assertTrue(all(len(c) == 10 and c.isdigit() and c.startswith("26") for c in cus))
+        self.assertIn("2608904040", cus)  # la ajena al seccionado, llevada a la 2608904034 por la tabla gobernada
+        self.assertNotIn("2608904016", cus)  # no existe en el CSV (hueco real entre la 015 y la 017)
+        self.assertFalse(any(c.startswith("26200") for c in cus))  # el CERA no está entre las ordinarias
 
     def test_siglas_homologadas(self):
         with (ROOT / "configuracion/alias_partidos_autonomicas.csv").open(encoding="utf-8", newline="") as fh:
@@ -207,7 +223,7 @@ class Conversion(unittest.TestCase):
     def test_una_mesa_que_no_suma_el_reparto_oficial(self):
         ok = _csv()
         c = _contrato_sintetico(ok)  # el contrato dice una cosa …
-        mal = _csv(ord_=[ORD[0], ORD[1], (89, 2, 3, "B", {"PP": 311, "PSOE": 240, "VOX": 60, "ESCAÑOS EN BLANCO": 11})])  # … y el fichero otra
+        mal = _csv(ord_=[ORD[0], ORD[1], (89, 2, 3, "B", {"PP": 311, "PSOE": 240, "VOX": 60, "ESCAÑOS EN BLANCO": 11}), ORD[3]])  # … y el fichero otra
         c["source_sha256"] = _sha(mal)
         self._falla(mal, "no suman el reparto oficial", c)
 
@@ -226,6 +242,29 @@ class Conversion(unittest.TestCase):
     def test_una_fila_ordinaria_con_el_nombre_del_cera(self):
         datos = _csv(tras=lambda w: w.writerow(["2023", 7, "Residentes Ausentes", "01", "001", "U", "PP-id", "PP", "DENOMINACIÓN PP", 1, "1.0"]))
         self._falla(datos, "lleva el nombre del CERA")
+
+    def test_seccion_cambiada_con_los_mismos_totales_falla_cerrado(self):
+        """El caso del revisor: otra sección, mismos votos, mismas mesas, mismo número de secciones."""
+        ok = _csv()
+        c = _contrato_sintetico(ok)
+        cambiada = [(1, 1, 2, "U", ORD[0][4])] + list(ORD[1:])  # la 001/01/001 pasa a la 001/01/002
+        mal = _csv(ord_=cambiada)
+        c["source_sha256"] = _sha(mal)
+        self._falla(mal, "no son las fijadas", c)
+
+    def test_seccion_de_mas(self):
+        ok = _csv()
+        c = _contrato_sintetico(ok)
+        mal = _csv(tras=lambda w: w.writerow(["2023", 9, "MUNICIPIO 9", "01", "001", "U", "PP-id", "PP", "DENOMINACIÓN PP", 0, "0"]))
+        c["source_sha256"] = _sha(mal)
+        self._falla(mal, "no son las fijadas", c)
+
+    def test_seccion_de_menos(self):
+        ok = _csv()
+        c = _contrato_sintetico(ok)
+        cus = sorted({"26%03d%02d%03d" % (m, d, sec) for m, d, sec, _me, _v in ORD} | {"2600900101"})
+        c["secciones_ordinarias"] = {"n": len(cus), "sha256": _sha("".join(x + "\n" for x in cus).encode())}  # el contrato espera una más que el CSV
+        self._falla(ok, "no son las fijadas", c)
 
     def test_cabecera_inesperada(self):
         self._falla(_csv(extra_cabecera=CABECERA[:-1] + ["OTRA"]), "Cabecera")
@@ -263,6 +302,8 @@ class ContratoInvalido(unittest.TestCase):
             (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
             shutil.copy(ROOT / "configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "configuracion/equivalencia_secciones_congreso_2023.csv")
+            (tmp / "fuentes/larioja_parlamento_2023").mkdir(parents=True)
+            shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
 
     def test_control_positivo(self):
@@ -303,6 +344,12 @@ class ContratoInvalido(unittest.TestCase):
     def test_cera_sin_nombre(self):
         self._falla(lambda c: c["official_totals"]["cera"].pop("nombre"), "cera.nombre")
 
+    def test_sin_lista_de_secciones(self):
+        self._falla(lambda c: c.pop("secciones_ordinarias"), "falta secciones_ordinarias")
+
+    def test_lista_guardada_que_no_es_la_fijada(self):
+        self._falla(lambda c: c["secciones_ordinarias"].update(sha256="0" * 64), "no es la fijada")
+
     def test_formato_desconocido(self):
         with self.assertRaises(ValueError) as cm:
             self._resolver(lambda c: c.update(formato="otro"))
@@ -331,6 +378,8 @@ class EquivalenciaDeSeccion(unittest.TestCase):
             if cambio_tabla:
                 tabla = cambio_tabla(tabla)
             (tmp / self.TABLA).write_text(tabla, encoding="utf-8")
+            (tmp / "fuentes/larioja_parlamento_2023").mkdir(parents=True)
+            shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             if cambio_contrato:
                 cambio_contrato(cfg["contracts"][EID])
             (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
