@@ -1563,7 +1563,8 @@ jobs:
           set -euo pipefail
           # T-550: falla cerrado si la comprobación cayó o la revisión es obligatoria y no hay veredicto.
           exigido=false; [[ "$COMPROBAR" == "failure" || "$OBLIGATORIA" == "true" ]] && exigido=true
-          printf '%s' "$VEREDICTO" | jq -e . > veredicto.json || { echo "::error::El revisor no devolvió JSON."; exit 1; }
+          # Una salida vacía o en blanco no es un veredicto, con cualquier versión de jq (con una entrada vacía `jq -e .` sale 0 en algunas).
+          if [[ -z "${VEREDICTO//[[:space:]]/}" ]] || ! printf '%s' "$VEREDICTO" | jq -e . > veredicto.json; then echo "::error::El revisor no devolvió JSON."; exit 1; fi
           v="$(jq -r .veredicto veredicto.json)"; sha="$(jq -r .sha veredicto.json)"
           # SHA completo e idéntico al HEAD (un prefijo o un valor vacío no valen: el glob `$sha*` casaba con cualquier HEAD).
           sha_ok=false; if [[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$HEAD_SHA" ]]; then sha_ok=true; fi

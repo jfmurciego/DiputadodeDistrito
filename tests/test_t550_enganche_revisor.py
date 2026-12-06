@@ -169,6 +169,7 @@ class Estructura(unittest.TestCase):
         self.assertIn("Revisión obligatoria: el veredicto es de «$sha» y el HEAD es $HEAD_SHA", run)
         self.assertIn('[[ "$sha" =~ ^[0-9a-f]{40}$ && "$sha" == "$HEAD_SHA" ]]', run)  # SHA completo, no el glob de prefijo
         self.assertIn('"$v" != "PASS" && "$v" != "PASS_WITH_EXCEPTIONS"', run)
+        self.assertIn('[[ -z "${VEREDICTO//[[:space:]]/}" ]]', run)  # vacío o en blanco = sin veredicto, con cualquier jq
 
     def test_el_job_revisor_y_el_nombre_del_check_no_cambian(self):
         self.assertEqual(self.j["revisor"]["if"], "needs.revisor_comprobar.outputs.listo == 'true'")
@@ -243,6 +244,15 @@ class VeredictoFallaCerrado(unittest.TestCase):
     def test_sin_obligacion_blocked_no_falla_como_antes(self):
         rc, log = veredicto_simulado("false", "success", veredicto("BLOCKED", HEAD40), head=HEAD40)
         self.assertEqual(rc, 0, log)
+
+    def test_veredicto_en_blanco_o_no_json_falla_con_o_sin_obligacion(self):
+        """La CI usa otro jq que el local: con entrada vacía `jq -e .` puede salir 0; el paso lo trata como «no devolvió JSON» siempre."""
+        for entrada in ("", "   ", "\n", "no es json", "null", "false"):
+            for obligatoria in ("true", "false"):
+                with self.subTest(entrada=entrada, obligatoria=obligatoria):
+                    rc, log = veredicto_simulado(obligatoria, "success", entrada)
+                    self.assertNotEqual(rc, 0, log)
+                    self.assertIn("El revisor no devolvió JSON", log)
 
     def test_comprobacion_caida_cuenta_como_obligatoria(self):
         rc, _ = veredicto_simulado("", "failure", veredicto("PASS", "1111111aaaaaaaa"))
