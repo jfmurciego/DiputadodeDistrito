@@ -1,8 +1,8 @@
 """T-527 (E-1 de T-509): el espejo de los productos del registro del visor lista N de N objetos y falla si falta uno.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t527_espejo_registro_v1.0.0_20261205.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t527_espejo_registro_v1.0.1_20261206.py
 
-(1) Registro real: N sale del propio registro (483 = 246 M06 + 235 M08 + 2 estáticos; el informe de T-509 cuenta 479 sin los estáticos).
+(1) Registro real: N sale del propio registro (487 = 248 M06 + 237 M08 + 2 estáticos; el informe de T-509 cuenta 479 sin los estáticos).
 (2) Repositorio temporal con los N blobs: ensayo = 0, árbol y commit deterministas, sin referencia; cada objeto pasa `git cat-file -e`.
 (3) Control negativo: con un blob ausente falla y nombra el objeto. (4) `--ref` crea solo una referencia local bajo refs/ddd/.
 (5) `traer` repone el ausente desde un `gh` de prueba y rechaza un contenido con otro sha256.
@@ -32,15 +32,15 @@ def _git(repo, *a, **k):
 class RegistroReal(unittest.TestCase):
     def test_cuenta_n_desde_el_registro(self):
         objetos = esp.leer_objetos()
-        self.assertEqual(len(objetos), 483)
+        self.assertEqual(len(objetos), 487)
         self.assertEqual(collections.Counter(o["kind"] for o in objetos),
-                         {"canonical_m06": 246, "canonical_m08": 235, "static": 2})
+                         {"canonical_m06": 248, "canonical_m08": 237, "static": 2})
 
     def test_ensayo_sin_objetos_falla_y_los_nombra(self):
         with tempfile.TemporaryDirectory() as d:
             _git(d, "init", "-q")
             self.assertEqual(esp.main(["--repo", d]), 1)
-            self.assertEqual(len(esp.faltan(Path(d), esp.leer_objetos())), 483)
+            self.assertEqual(len(esp.faltan(Path(d), esp.leer_objetos())), 487)
 
 
 class Espejo(unittest.TestCase):
