@@ -4,7 +4,7 @@
 **Fecha:** 2026-12-05  
 **Estado:** candidato  
 **Anterior:** legacy/docs/GUIA_AJUSTES_GITHUB_v1.2.0_20261205.md  
-**Cambios 1.3.0:** T-554 implementado: el entorno `irreversible` es una puerta sin secretos (un job vacío que pide tu aprobación); los tokens de borrado y de Zenodo se quedan donde están. El paso 8 se reescribe.  
+**Cambios 1.3.0:** T-554 implementado: el entorno `irreversible` es una puerta sin secretos (un job vacío que pide tu aprobación); los tokens de borrado y de Zenodo se quedan donde están. El paso 8 se reescribe y el apartado «Compatibilidad» (entorno `irreversible`) ya no dice que ningún workflow lo nombra.  
 **Cambios 1.2.0:** el apartado 7 se contrasta con el modelo autónomo (D-286): qué paso es seguro y cuál puede parar fusiones; «Allow auto-merge» no se desactiva todavía y el bypass de la app queda en «Always».  
 **Cambios 1.1.0:** D-287 (propietario 05-12, chat del Coordinador): excepción a D-127, revisor humano solo en lo irreversible (borrado de R2 y Zenodo real) en un entorno propio `irreversible`; `produccion` sigue sin revisor. Apartado 7 con la lista corta de pasos.
 
@@ -47,7 +47,7 @@ Para `registro`, `publicacion`, `produccion` y `github-pages`:
 2. Claves de R2, una por uso y con el mínimo permiso en Cloudflare (R2 → Manage API tokens), limitadas a su bucket:
    - lectura (comprobaciones y pruebas);
    - escritura sin borrado (la cadena);
-   - borrado (solo la poda y, cuando exista, el entorno `irreversible`).
+   - borrado (solo la poda, tras la puerta del entorno `irreversible`).
 3. El paso de las claves de la cadena a entornos exige cambiar los workflows de la cadena. Es un cambio aparte, con su
    tarea y fuera de una campaña en vuelo.
 4. Rotar una clave cuando cambie quién tiene escritura en el repositorio o tras un incidente.
@@ -98,7 +98,7 @@ Contrastado con `main` y la regla activa `proteger-main` (hoy: borrado, push no 
 2. **Solo squash** — seguro: PAUT y las sesiones fusionan con `merge_method=squash`. **«Allow auto-merge» desactivado** — rompe la fusión nativa `pulls/<n>/ccr/auto_merge` de las sesiones; PAUT no la usa. Por eso no se desactiva todavía.
 3. **Token por defecto de solo lectura** — seguro: los 11 workflows declaran `permissions:` a nivel de workflow y los jobs que escriben lo repiten. **«Create and approve pull requests» desactivado** — seguro: ningún workflow crea ni aprueba PR. **Aprobación a colaboradores externos de forks** — seguro: las PR salen del propio repositorio.
 4. **Entornos solo `main`** — seguro si se lanza desde `main` (norma del proyecto) y `registro` ya lo exige. Rompe lanzar a mano un workflow con jobs de entorno (`registro`, `publicacion`, `produccion`) desde una rama.
-5. **Entorno `irreversible`** — seguro: ningún workflow lo nombra hasta T-554.
+5. **Entorno `irreversible`** — con T-554 (PR #1391) tres workflows lo nombran (P40 `confirmar`, P50 `confirmar`, P70 `confirmar_poda`), así que debe existir con «Required reviewers» y solo `main` antes de fusionarla: un job que nombra un entorno inexistente lo crea GitHub sin revisor y no frena nada. Sin secretos en él.
 6. **Tokens de R2 por uso** — seguro mientras no se sustituyan los actuales (esa sustitución sí exige cambiar workflows).
 7. **Colaboradores y dos pasos** — seguro; revisa antes que ninguna app o robot dependa de una cuenta personal.
 8. **Revisión independiente en rutas protegidas (T-550)** — pendiente de enganche en p90; hasta entonces no cambia nada.

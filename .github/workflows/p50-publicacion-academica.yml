@@ -131,6 +131,7 @@ jobs:
 
   confirmar:  # T-554 (D-287): la puerta humana de lo irreversible; sin secretos, sin permisos, sin pasos que cambien nada
     name: Confirmar la publicación real
+    needs: resolver  # no pide aprobación si el resolutor falla (nada que publicar)
     if: ${{ inputs.destino == 'Zenodo' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

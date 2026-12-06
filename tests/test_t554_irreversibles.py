@@ -149,6 +149,10 @@ class IrreversiblesConPuerta(unittest.TestCase):
         p40 = self.docs["p40-publicacion.yml"]["jobs"]["preparar"]["if"]
         self.assertIn("needs.confirmar.result == 'success' || !(github.workflow == 'P40 Publicación' && inputs.simular != true)", p40)
 
+    def test_la_puerta_de_p50_espera_al_resolutor(self):
+        """Sin resolutor correcto no hay nada que publicar: la puerta no pide aprobación para nada."""
+        self.assertEqual(self.docs["p50-publicacion-academica.yml"]["jobs"]["confirmar"]["needs"], "resolver")
+
     def test_irreversible_no_cambia_los_entornos_de_las_llaves(self):
         """Las llaves y secretos siguen en sus entornos; la puerta no lleva ninguno (D-127: `produccion` sin revisor)."""
         jobs = self.docs["p70-archivo.yml"]["jobs"]
