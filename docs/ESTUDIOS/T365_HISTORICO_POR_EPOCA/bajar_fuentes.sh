@@ -2,10 +2,10 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.3.1 · FECHA: 2026-12-06 · ESTADO: candidato
 # ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh
-# CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Control de identidad: las tablas de población generadas se comparan con las del contrato (= las de T-364, herramienta 1.2.0); si alguna cambia, PARA con el aviso D-198 (decide el propietario). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
+# CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Control de identidad ANTES de dejar nada en la carpeta destino: las tablas se generan en un directorio temporal y se comparan las CINCO con las de los contratos (= las de T-364, herramienta 1.2.0); si alguna cambia, se borra lo temporal y PARA (exit 1) con el aviso D-198 (decide el propietario), sin resultados parciales. Corre en la primera ejecución real del ensayo (el test con los insumos reales se salta en CI). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
 #   fallaba con «unable to get local issuer certificate». Cada fuente que tiene entrada en orchestracion/fuentes_r2.json (el seccionado del año, los de los donantes,
 #   30832.csv y indicadores_seccion_censal_csv.zip) se toma PRIMERO de R2 (herramientas/fuente_r2.py, que verifica el sha256 del índice); solo si R2 no la tiene o no hay
-#   credenciales (rc 3) se prueba el INE, y cualquier otro código falla cerrado. Nunca se desactiva TLS. 29005.csv (padrón municipal) no tiene espejo en R2: sigue yendo al INE.
+#   credenciales (rc 3) se prueba el INE, y cualquier otro código falla cerrado. Nunca se desactiva TLS. (1.3.1: 29005.csv ya va también primero a R2.)
 # CAMBIOS: 1.2.0: T-448 (D-202): 1mun00.csv se baja primero de R2 (herramientas/fuente_r2.py, clave e índice de
 #   orchestracion/fuentes_r2.json) en vez de la Release; sin objeto o sin credenciales (rc 3), del INE; huella igual.
 #   1.1.0: T-448 (D-185/D-197): en 2011-11 baja también 1mun00.csv (total municipal del Censo 2011, para
@@ -80,9 +80,22 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
     sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1}' "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt")
     bajar "https://www.ine.es/prodyser/cartografia/seccionado_$y.zip" "$D/seccionados/seccionado_$y.zip" "$sha" "seccionado_$y.zip"
   done
+  # Control de identidad (D-198) ANTES de dejar nada en $D: se genera en un directorio temporal y se comparan las CINCO tablas con las de los contratos (= T-364);
+  # si alguna difiere (el INE habría revisado datos antiguos) se borra lo temporal y se PARA sin resultados parciales.
+  CTRL="$(mktemp -d "${TMPDIR:-/tmp}/ddd_control_t364.XXXXXX")"
+  trap 'rm -rf "${CTRL:?}"' EXIT
   python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
-    "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" --salida "$D"
+    "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" --salida "$CTRL"
+  for cj in "$RAIZ"/configuracion/historico_epoca/contrato_20*.json; do
+    [[ "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['origen'])" "$cj")" == T-364* ]] || continue
+    fich="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['fichero'])" "$cj")"
+    esp="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['sha256'])" "$cj")"
+    real="$(sha256sum "$CTRL/$fich" 2>/dev/null | cut -d' ' -f1 || true)"
+    [[ "$real" == "$esp" ]] || { echo "ERROR control D-198: $fich da ${real:-ausente}, el contrato (T-364) $esp. PARAR e informar al Coordinador (decide el propietario); no se deja ningún resultado" >&2; exit 1; }
+  done
+  cp -p "$CTRL"/* "$D"/
+  rm -rf "${CTRL:?}"; trap - EXIT
 elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then
   python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" --tabla "$TABLA" --informe "$D/informe_provincias.csv"
