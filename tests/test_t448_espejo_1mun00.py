@@ -2,7 +2,7 @@
 """T-448 (D-202): espejo de 1mun00.csv (INE, Censo 2011) en R2 con el «Espejo de fuente oficial» de P10, modo URL directa.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
 ANTERIOR: legacy/tests/test_t448_espejo_1mun00_v1.0.0_20261205.py
 CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 CAMBIOS: 1.0.0: fichero nuevo.

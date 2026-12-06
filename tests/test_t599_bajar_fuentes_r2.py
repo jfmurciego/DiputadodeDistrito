@@ -1,4 +1,4 @@
-"""T-599: `bajar_fuentes.sh` 1.3.0 toma las fuentes del INE de R2 antes que del INE (el runner no valida su certificado) y nunca desactiva TLS.
+"""T-599: `bajar_fuentes.sh` 1.3.x toma las fuentes del INE de R2 antes que del INE (el runner no valida su certificado) y nunca desactiva TLS.
 
 Árbol sintético con el script copiado, un contrato mínimo, un `fuente_r2.py` simulado (sirve de una carpeta o devuelve el código que se pida) y un `curl`
 simulado que anota lo que se le pide. Valores esperados literales (nombres de fuente, URLs).
@@ -132,6 +132,16 @@ class BajarFuentes(unittest.TestCase):
         self.assertNotRegex(texto, r"curl[^\n]*\s(-k|--insecure)\b")
         _, log = self.correr()
         self.assertNotIn("INSEGURO", log)
+
+    def test_el_29005_va_a_r2_con_la_huella_del_indice_y_el_control_para_con_aviso(self):
+        """T-599 2e (D-198): sin huella fija en el script; el 29005 sale del índice y de R2; una tabla distinta de T-364 para y avisa."""
+        texto = SCRIPT.read_text(encoding="utf-8")
+        self.assertNotIn("8d568dbb", texto)
+        self.assertIn("['fuentes']['29005.csv']['sha256']", texto)
+        self.assertRegex(texto, r'29005\.csv "\$D/29005\.csv" "\$SHA29005" 29005\.csv')
+        self.assertIn("D-198: PARAR e informar", texto)
+        self.assertIn("VERSIÓN: 1.3.1", texto)
+        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh", texto)
 
 
 if __name__ == "__main__":

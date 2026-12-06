@@ -25,7 +25,9 @@ ELECTIONS_SNAPSHOT={
 # T-741: el export upstream de EleccionesDB ya no existe y Ceuta y Melilla salen de su fuente oficial por mesa (Interior, locales 2023-05; contratos de
 # configuracion/contratos_infoelectoral.yaml). La P12 las decide por ELECTIONS, así que dejan de ir por el snapshot; este sigue conteniéndolas.
 SERVIDAS_POR_INTERIOR=frozenset({'ceuta_asamblea_local_2023','melilla_asamblea_local_2023'})
-ELECTIONS={k:v for k,v in ELECTIONS_SNAPSHOT.items() if k not in SERVIDAS_POR_INTERIOR}
+# T-745: La Rioja sale del CSV oficial por mesa del Gobierno de La Rioja (contrato de contratos_infoelectoral.yaml, `formato: csv_detalle_votos_mesa_larioja`).
+SERVIDAS_POR_FUENTE_OFICIAL=SERVIDAS_POR_INTERIOR|{'la_rioja_parlamento_2023'}
+ELECTIONS={k:v for k,v in ELECTIONS_SNAPSHOT.items() if k not in SERVIDAS_POR_FUENTE_OFICIAL}
 
 def sha256(path:Path)->str:
  h=hashlib.sha256()
