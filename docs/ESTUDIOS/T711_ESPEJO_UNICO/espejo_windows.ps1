@@ -1,6 +1,6 @@
 <#
-PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.1 - 2026-12-06 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.0_20261203.ps1
-CAMBIOS 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
+PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.2 - 2026-12-06 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.1_20261206.ps1
+CAMBIOS 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
 orchestracion/espejo_ine_ogc_secciones.json y orchestracion/fuentes_r2.json. Todo lo hace herramientas/espejo_unico.py; este guion lo trae de main con gh, comprueba su sha256 (el de abajo) y lo ejecuta.
 MOTIVO: Interior, el INE y otros portales rechazan la nube.
 Necesita: gh con sesion (y permiso de escritura para subir), curl.exe (Windows 10 1803+) y Python 3.8+ (py -3 o python). No usa WSL.
@@ -20,7 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $REPO = 'jfmurciego/DiputadodeDistrito'
-$UNICO_SHA256 = '9f48c80db8730b62b8011b1cccc32ddebd7675d652efd7a9eb2a2855fb3277b0'
+$UNICO_SHA256 = '80483030717a2e234d08798de0358b55657683e975f3de4cd9f2abf4eadf77b6'
 
 function Fallo([string]$m) { Write-Host "ERROR: $m"; exit 1 }
 
