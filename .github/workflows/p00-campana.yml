@@ -1,7 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.4.5_20261205.yml
+# VERSIÓN: 1.5.1 · FECHA: 2026-12-06 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.5.0_20261205.yml
+# CAMBIOS 1.5.1: T-599 (ensayo de época, run 47591188393 cayó en Huesca): el paso «Distritos de su época (ensayo) - fuentes, cadena y producto» recibe las llaves de R2 para que
+#   bajar_fuentes.sh 1.3.0 tome primero de R2 (fuente_r2.py, sha256 del índice) el seccionado, 30832.csv y el zip del Censo: el runner no valida el certificado del INE (sin el
+#   intermedio FNMT). Nunca se desactiva TLS. Solo cambia el `env` de ese paso (en los tres trabajos); el resto, idéntico a 1.5.0.
 # CAMBIOS 1.5.0: T-599 PR 2b (D-125, D-152, diseño T-599 §5; orden del Planificador 05-12: ENSAYO, no publica). SIN entradas nuevas (el formulario aprobado, D-235, no cambia): con una general
 #   histórica en «Elección» y ids `nacNN_hAAAA_MM` en «Territorios» (p. ej. nac22_h2019_11, nac28_h2019_11), el plan pide los distritos de su época: aparta las provincias no declaradas en
 #   configuracion/catalogo_preparacion_historico.yaml (con su causa; también en «Solo comprobar») y cada provincia lanzada baja sus fuentes (bajar_fuentes.sh de T-365, sha256 contra el
@@ -392,8 +395,14 @@ jobs:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Distritos de su época (ensayo) - fuentes, cadena y producto
-        if: ${{ env.EPOCA == 'true' }}
+        if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # fuente_r2.py: las fuentes del INE se toman de R2 con su sha256 (sin llaves, rc 3 y se prueba el INE)
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
@@ -464,8 +473,14 @@ jobs:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Distritos de su época (ensayo) - fuentes, cadena y producto
-        if: ${{ env.EPOCA == 'true' }}
+        if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # fuente_r2.py: las fuentes del INE se toman de R2 con su sha256 (sin llaves, rc 3 y se prueba el INE)
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
@@ -536,8 +551,14 @@ jobs:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
       - name: Distritos de su época (ensayo) - fuentes, cadena y producto
-        if: ${{ env.EPOCA == 'true' }}
+        if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}  # fuente_r2.py: las fuentes del INE se toman de R2 con su sha256 (sin llaves, rc 3 y se prueba el INE)
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
