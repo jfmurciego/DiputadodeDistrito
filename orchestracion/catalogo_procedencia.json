@@ -66,7 +66,7 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 676,
+  "productos": 680,
   "errores": 0,
   "avisos": 120
  },
@@ -1862,17 +1862,17 @@
   },
   "aut18": {
    "fuente_territorial": {
-    "run_id": "43749637927",
+    "run_id": "47598808416",
     "package_sha256": "b6d7e221ee86d4760236bf3a901c8f33372bb2fd9c27883ebba980d01eb9d128",
-    "artifact_sha256": "1b9b5e475a37227c4a5c9c6df7d892c61bcfb64bf23401089c0cf216bd961822",
+    "artifact_sha256": "89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde",
     "territorial_identity_sha256": "2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab",
-    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/43749637927/receipt.json",
+    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254/43754815487/receipt.json",
-    "identity_sha256": "e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254"
+    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89/47598808416/receipt.json",
+    "identity_sha256": "91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89"
    },
    "doi": null,
    "productos": [
@@ -1882,7 +1882,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755466122",
-     "vigente": true,
+     "vigente": false,
      "sha256": "2cda281878cd963e871cd05e12eeabd632de10cb8fecb4cdda26a151440fbdfa",
      "copia_git": {
       "blob_sha": "2fdfa9f7d203240b412aad32e50b9949a0f95b42",
@@ -1896,10 +1896,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/publicado/minimo-m08.zip",
        "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
-      },
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M06",
+     "id": "m06-aut18-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "ddcddcd91f19bb5c10c4e42e6016cc6320c9e462735e28d4290ec6aefc7e6a1c",
+     "copia_git": {
+      "blob_sha": "fa4bf8ce1f5f55837182f0148cb0f8159ed7209c",
+      "ruta": null
+     },
+     "copias_r2": [
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
-       "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
+       "sha256": "1fe7c1cdf6375305d9079aea011c84072154a2e61905645d9165325a149dd1f7"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -1910,7 +1926,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755466122",
-     "vigente": true,
+     "vigente": false,
      "sha256": "55897fb495e3311ca441805f0dcd26a9ea152bc95985f40511865e063c2dee91",
      "copia_git": {
       "blob_sha": "0716e68c0d93571cf9d3f2e3cca28fa38198103c",
@@ -1924,10 +1940,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/publicado/minimo-m08.zip",
        "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
-      },
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M08",
+     "id": "m08-aut18-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "7c775e5e3356d888b8810f55f6722ddf0c1aea80e6bd60e08bf81bd236c9d490",
+     "copia_git": {
+      "blob_sha": "26016521316a4c85549a1bf7554d7a5ca48c8d6e",
+      "ruta": null
+     },
+     "copias_r2": [
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/ceuta/ultimo/minimo-m08.zip",
-       "sha256": "89b39252240a426b7fbf67859f067bbc9cb0b50742f5d64e2e07cb934870f841"
+       "sha256": "1fe7c1cdf6375305d9079aea011c84072154a2e61905645d9165325a149dd1f7"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -1937,7 +1969,7 @@
      "id": "resultados-aut18",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43755466122",
+     "run_id": "47598808416",
      "vigente": true,
      "sha256": "032029f787958c5004db7d830ad6646b29b6cac17c3e12f1f60c1f1264b2a49b",
      "copia_git": {
@@ -1946,23 +1978,23 @@
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "55897fb495e3311ca441805f0dcd26a9ea152bc95985f40511865e063c2dee91"
+     "origen_sha256": "7c775e5e3356d888b8810f55f6722ddf0c1aea80e6bd60e08bf81bd236c9d490"
     }
    ]
   },
   "aut19": {
    "fuente_territorial": {
-    "run_id": "43750065634",
+    "run_id": "47598808416",
     "package_sha256": "19d4a84f562a9db9fad5d41e68603ab5269609e280f83d1d5a23d231181d1d61",
-    "artifact_sha256": "3d1100768f781af25db7101df9a837cb42b55c96a99471f82e4bc92b0b4d2e66",
+    "artifact_sha256": "e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e",
     "territorial_identity_sha256": "080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b",
-    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/43750065634/receipt.json",
+    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005/43755195449/receipt.json",
-    "identity_sha256": "d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005"
+    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad/47598808416/receipt.json",
+    "identity_sha256": "6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad"
    },
    "doi": null,
    "productos": [
@@ -1972,7 +2004,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755885850",
-     "vigente": true,
+     "vigente": false,
      "sha256": "2dc91f69a2a85cb9d696b06d30cc49a1bc9bb11fc721e90f6aa1ac2118e8b571",
      "copia_git": {
       "blob_sha": "aa0a26983cac9a4bc440a1465b0cb561b1d251a3",
@@ -1986,10 +2018,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/publicado/minimo-m08.zip",
        "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
-      },
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M06",
+     "id": "m06-aut19-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "8a25cfc76f9b019e36e09b11c9974c8a67855173f62a9c2d6db08f41c9191c73",
+     "copia_git": {
+      "blob_sha": "f836b695e0d9462313268aa666912b9c8088c30d",
+      "ruta": null
+     },
+     "copias_r2": [
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
-       "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
+       "sha256": "b19c63dc899b9164435de8d2514119c200beea9ee85a467cc24ab6beca5afc88"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -2000,7 +2048,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43755885850",
-     "vigente": true,
+     "vigente": false,
      "sha256": "9407dea1c7a36e1d88f799dd71f0e678b49bc44b1f6844920a2cb3424f6d30f7",
      "copia_git": {
       "blob_sha": "3c1dde9da0e541ffd195aceb2658e65588586cb4",
@@ -2014,10 +2062,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/publicado/minimo-m08.zip",
        "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
-      },
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M08",
+     "id": "m08-aut19-47598808416",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47598808416",
+     "vigente": true,
+     "sha256": "fbc4abc7d2d760b557baee4f611d528467d6e5bc200e4c6fd59018bd8a58483e",
+     "copia_git": {
+      "blob_sha": "a4e528f71acd62d70a06d2e4e7c813ec28ac6ccb",
+      "ruta": null
+     },
+     "copias_r2": [
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/melilla/ultimo/minimo-m08.zip",
-       "sha256": "ec1299eda72c19a98c2bcf476e39ae6a732c75ffdf14afd87cc13480ca598428"
+       "sha256": "b19c63dc899b9164435de8d2514119c200beea9ee85a467cc24ab6beca5afc88"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -2027,7 +2091,7 @@
      "id": "resultados-aut19",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43755885850",
+     "run_id": "47598808416",
      "vigente": true,
      "sha256": "4701421bb8851ead100eccc24a1c6c702a4ec9ea8d1a1e9227028b43a4713266",
      "copia_git": {
@@ -2036,7 +2100,7 @@
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "9407dea1c7a36e1d88f799dd71f0e678b49bc44b1f6844920a2cb3424f6d30f7"
+     "origen_sha256": "fbc4abc7d2d760b557baee4f611d528467d6e5bc200e4c6fd59018bd8a58483e"
     }
    ]
   },
@@ -2822,17 +2886,17 @@
   },
   "ceuta": {
    "fuente_territorial": {
-    "run_id": "43749637927",
+    "run_id": "47598808416",
     "package_sha256": "b6d7e221ee86d4760236bf3a901c8f33372bb2fd9c27883ebba980d01eb9d128",
-    "artifact_sha256": "1b9b5e475a37227c4a5c9c6df7d892c61bcfb64bf23401089c0cf216bd961822",
+    "artifact_sha256": "89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde",
     "territorial_identity_sha256": "2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab",
-    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/43749637927/receipt.json",
+    "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254/43754815487/receipt.json",
-    "identity_sha256": "e5f75042af2d0d9e2b2fc187020ad91f0561e4c6c5d864736a09b9b149c06254"
+    "receipt_path": "territorios/aut18/evidencia/fuentes_electorales/2025/91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89/47598808416/receipt.json",
+    "identity_sha256": "91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89"
    },
    "doi": null,
    "productos": [
@@ -10188,17 +10252,17 @@
   },
   "melilla": {
    "fuente_territorial": {
-    "run_id": "43750065634",
+    "run_id": "47598808416",
     "package_sha256": "19d4a84f562a9db9fad5d41e68603ab5269609e280f83d1d5a23d231181d1d61",
-    "artifact_sha256": "3d1100768f781af25db7101df9a837cb42b55c96a99471f82e4bc92b0b4d2e66",
+    "artifact_sha256": "e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e",
     "territorial_identity_sha256": "080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b",
-    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/43750065634/receipt.json",
+    "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
    "fuente_electoral": {
-    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005/43755195449/receipt.json",
-    "identity_sha256": "d7ed9810d900c5f6130df8d8261e4011b22bca439e487a7bdbbd4d18a96df005"
+    "receipt_path": "territorios/aut19/evidencia/fuentes_electorales/2025/6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad/47598808416/receipt.json",
+    "identity_sha256": "6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad"
    },
    "doi": null,
    "productos": [
