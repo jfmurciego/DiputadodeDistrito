@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.968
+Versión: 1.0.969
 Fecha: 2026-12-06
-Alcance: T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026
+Alcance: T-746b — P40 1.15.0 y P00 1.5.2: el job queda en rojo si la subida a R2 no terminó, y la campaña P00 sale en rojo registrando antes su estado
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t747d-homologacion-ids.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:31791c56463fb5b454b694c3bfae10cab5aeef83
+Cambios/motivo: entrada docs/registro/2026-12-06_t746b-p40-subida-falla.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9d592709684c3969d85f92e0b9e4d4cac3bc66a9
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:31791c56463fb5b454b694c3bfae10cab5aeef83
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.969 · [2026-12-06 — T-746b — P40 1.15.0 y P00 1.5.2: el job queda en rojo si la subida a R2 no terminó, y la campaña P00 sale en rojo registrando antes su estado](registro/2026-12-06_t746b-p40-subida-falla.md)
 - 1.0.968 · [2026-12-06 — T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026](registro/2026-12-06_t747d-homologacion-ids.md)
 - 1.0.967 · [2026-12-06 — T-747b — P77: cada par con su resultado (ya no «todo o nada»)](registro/2026-12-06_t747b-p77-cada-par.md)
 - 1.0.966 · [2026-12-06 — T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado](registro/2026-12-06_t747c-65034-del-repo.md)
