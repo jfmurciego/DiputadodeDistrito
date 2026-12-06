@@ -44,7 +44,7 @@ def _tabla(e: str) -> bytes:
     return ("tabla " + e).encode()
 
 
-class ControlT364(unittest.TestCase):
+class Arbol(unittest.TestCase):
     def setUp(self):
         self._t = tempfile.TemporaryDirectory()
         self.addCleanup(self._t.cleanup)
@@ -58,7 +58,8 @@ class ControlT364(unittest.TestCase):
         shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
         (self.raiz / "herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLAS, encoding="utf-8")
-        (self.raiz / "orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"])}}}), encoding="utf-8")
+        (self.raiz / "orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"]), "bytes": len(CONTENIDO["29005.csv"]),
+                                                                                                "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"}}}), encoding="utf-8")
         sumas = "".join(f"{_sha(CONTENIDO[f'seccionado_{y}.zip'])}  1  https://x/seccionado_{y}.zip\n" for y in (2015, 2016, 2019, 2020))
         (self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
         for n, b in CONTENIDO.items():
@@ -85,6 +86,7 @@ class ControlT364(unittest.TestCase):
                            capture_output=True, text=True, env=env)
         return r, destino
 
+class ControlT364(Arbol):
     def test_tablas_iguales_a_las_de_t364_pasan_y_quedan_en_destino(self):
         r, d = self.correr()
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -103,6 +105,41 @@ class ControlT364(unittest.TestCase):
                 self.assertIn("PARAR e informar", r.stderr)
                 self.assertEqual(sorted(p.name for p in d.glob("poblacion_seccion_*.csv")) + sorted(p.name for p in d.glob("informe_*.csv")), [])
                 self.assertEqual(list(self.tmp.iterdir()), [])  # sin restos temporales
+
+
+class ConHerramientaReal(Arbol):
+    """La herramienta REAL (1.2.0) con las sumas REALES de T-364 (que fijan el 29005 antiguo, 8d568dbb…) y un 29005 de otra huella: el script debe llegar
+    a la lectura de los insumos (aquí sintéticos, no válidos) sin parar antes con «sha256 distinto» (revisor de #1415)."""
+
+    def setUp(self):
+        super().setUp()
+        shutil.copy(ROOT / "herramientas/poblacion_seccion_historica.py", self.raiz / "herramientas/poblacion_seccion_historica.py")
+        shutil.copy(ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
+                    self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt")
+        extra = "".join(f"{_sha(CONTENIDO[n])}  1  https://x/{n}\n" for n in ("30832.csv", "indicadores_seccion_censal_csv.zip"))
+        f = self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
+        f.write_text(f.read_text(encoding="utf-8") + extra, encoding="utf-8")
+
+    def test_no_para_por_la_huella_antigua_del_29005_y_llega_a_leer_los_insumos(self):
+        self.assertNotEqual(_sha(CONTENIDO["29005.csv"]), "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635")  # foto: 2026-12-06 huella histórica de T-364
+        r, d = self.correr()
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("sha256 distinto", r.stderr)
+        self.assertIn("ERROR:", r.stderr)  # falla después, al leer el seccionado sintético (no es un zip)
+        self.assertEqual(list(d.glob("poblacion_seccion_*.csv")), [])
+
+    def test_control_negativo_sin_la_linea_del_indice_la_herramienta_para_con_sha256_distinto(self):
+        d = self.raiz / "ctl"
+        d.mkdir()
+        for n in ("30832.csv", "indicadores_seccion_censal_csv.zip", "29005.csv"):
+            shutil.copy(self.r2 / n, d / n)
+        r = subprocess.run(["python3", "-I", str(self.raiz / "herramientas/poblacion_seccion_historica.py"), "--atlas", str(d / "30832.csv"),
+                            "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"), "--seccionados", str(d),
+                            "--sumas", str(self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
+                            str(self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", str(d / "o")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("29005.csv: sha256 distinto", r.stderr)
 
 
 if __name__ == "__main__":
