@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "datos/composicion/runs/aut12_43830877204.csv",
+ "composicion_ruta": "datos/composicion/runs/aut12_47557396352.csv",
  "comunidad": "aut12",
  "cuadre": {
   "aproximado_en_distrito": false,
@@ -33,8 +33,8 @@
    "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto",
    "secciones": 0
   },
-  "calendario": "f6c1176ad69fd865dff3ba284c475b2080f47aa69b2761ea5ba8ab64f04a4cc8",
-  "composicion": "536e5eea5f2ea418347954f17f0c40912280fffe407e26f90a738b3ea45776ae",
+  "calendario": "7103c96d100b3c7b274ad04cbb810f6ee81cb9cada7fdb9465a678b42a6ab120",
+  "composicion": "e3a4ce5d18f6818ccfd97e38892f367d574931377f9cca4730ff9528d1a67a07",
   "declaracion": {
    "ruta": "territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
    "sha256": "310507daea35d26934300b1a6b3f351b9c036bb66d5b8a7388edead5ccae4555"
@@ -81,7 +81,7 @@
  },
  "peso": "poblacion (D-13)",
  "procedencia": "oficial",
- "run_m08": "43830877204",
+ "run_m08": "47557396352",
  "schema": "ddd.reagregacion-autonomicas/1.0",
  "seccionado_historico": 2024,
  "territorio": "aut12"

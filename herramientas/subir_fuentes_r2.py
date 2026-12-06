@@ -3,11 +3,12 @@
 """Sube a R2 las fuentes del índice que faltan (T-670; D-126, D-198): el equivalente en Python del .ps1 del espejo, para P70.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Subir a R2 las fuentes del índice que faltan
 FECHA: 2026-12-06
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py
+ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py
+CAMBIOS: 1.3.0 (T-747c): (1) `65034.csv.zip` (padrón por sección del INE, tabla 65034) entra como pieza opcional del grupo `padron` y se toma PRIMERO del repositorio: las partes `inputs/partes/<nombre>.part00…` se concatenan en orden y la unión debe tener el sha256 y los bytes del índice (cada parte se contrasta además con `MANIFEST_PARTES.sha256` si está, y falta alguna que el manifiesto liste: FUENTES_PARTE_AUSENTE); un 403 o error de red al mirar R2 o el release de una pieza deja fallida esa pieza y no corta las demás; solo si no hay partes se va al release de espejo y, al final, al INE (nunca con TLS desactivado). (2) Cada pieza con su resultado: una pieza que choca con D-198 (clave de R2 con otra huella o sin huella verificable, o release de espejo con otra huella que el índice) ya no PARA todo: esa pieza queda `fallida` (y nunca se pisa) y las demás se procesan; el código sigue siendo 3 si alguna es D-198, 1 si falla otra, 0 si ninguna. Los demás efectos, idénticos.
 CAMBIOS: 1.2.0 (T-599): `29005.csv` (padrón municipal del INE, tabla de población de las generales por época) entra en el grupo `padron` y se toma de su propio release de espejo `fuente-ine-padron-29005`
   (`ReleasesEspejo` elige el release por asset; el del Censo 2011 sigue siendo `fuente-ine-censo2011-2011`). Mismas garantías que T-691 (D-198: huella distinta del índice PARA con código 3).
   1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
@@ -60,7 +61,7 @@ URLS_PADRON = (
     "https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip",
 )
 # T-599: piezas que el grupo toma SI el índice las trae (no son obligatorias: un índice sin ellas sigue valiendo): el padrón municipal 29005 de la tabla de población por época.
-URLS_PADRON_OPCIONALES = ("https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv",)
+URLS_PADRON_OPCIONALES = ("https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv", "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv")  # T-747c: 65034 (padrón por sección, ZIP del repo)
 GRUPOS = {"padron": URLS_PADRON}
 OPCIONALES = {"padron": URLS_PADRON_OPCIONALES}
 REPOSITORIO = "jfmurciego/DiputadodeDistrito"
@@ -304,37 +305,85 @@ def _asset(p: Pieza) -> str:
     return p.url.rsplit("/", 1)[-1]
 
 
-def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str, Path], tuple[str, int]] = descargar_http, log: Callable[[str], None] = print, release=None) -> Informe:
+RAIZ = Path(__file__).resolve().parents[1]
+PARTES_DIR = "inputs/partes"  # T-747c: fuentes del repositorio en partes de <100 MB (`<nombre>.part00…`, con MANIFEST_PARTES.sha256)
+
+
+def partes_del_repo(nombre: str, raiz: Path = RAIZ) -> list[Path]:
+    """Partes `<nombre>.partNN` de `inputs/partes/` ordenadas; vacío si no hay."""
+    return sorted((raiz / PARTES_DIR).glob(f"{nombre}.part[0-9][0-9]"))
+
+
+def bajar_del_repo(p: "Pieza", destino: Path, raiz: Path = RAIZ) -> tuple[str, int] | None:
+    """T-747c: une las partes del repositorio en `destino` (en orden) y devuelve (sha256, bytes) de la unión; None si el repo no trae partes de la pieza.
+    Cada parte se contrasta con `MANIFEST_PARTES.sha256` si la lista: una parte alterada es FuentesError (código 1) y no se sube nada de esa pieza."""
+    partes = partes_del_repo(p.nombre, raiz)
+    if not partes:
+        return None
+    lista = {}
+    manifiesto = raiz / PARTES_DIR / "MANIFEST_PARTES.sha256"
+    if manifiesto.is_file():
+        for linea in manifiesto.read_text(encoding="utf-8").splitlines():
+            if linea.strip():
+                huella, _, fichero = linea.partition("  ")
+                lista[fichero.strip()] = huella.strip()
+    esperadas = sorted(f for f in lista if f.startswith(f"{p.nombre}.part"))
+    ausentes = [f for f in esperadas if f not in {x.name for x in partes}]
+    if ausentes:
+        raise FuentesError(SALIDA_FALLO, f"FUENTES_PARTE_AUSENTE: el manifiesto de partes lista {', '.join(ausentes)} y no están en {PARTES_DIR}; NO se sube.")
+    h, n = hashlib.sha256(), 0
+    with open(destino, "wb") as out:
+        for parte in partes:
+            datos = parte.read_bytes()
+            esperado = lista.get(parte.name)
+            if esperado is not None and hashlib.sha256(datos).hexdigest() != esperado:
+                raise FuentesError(SALIDA_FALLO, f"FUENTES_PARTE_ALTERADA: {parte.name} no coincide con MANIFEST_PARTES.sha256; NO se sube.")
+            out.write(datos)
+            h.update(datos)
+            n += len(datos)
+    return h.hexdigest(), n
+
+
+def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str, Path], tuple[str, int]] = descargar_http, log: Callable[[str], None] = print, release=None, raiz: Path = RAIZ) -> Informe:
+    """Cada pieza con su resultado (T-747c): una pieza que choca con D-198 queda `fallida` (y no se pisa) y las demás se procesan; código 3 si alguna es D-198,
+    1 si falla otra, 0 si ninguna. Orden de fuentes de una pieza que falta: partes del repositorio, release de espejo, INE."""
     inf = Informe()
-    # Fase 1: solo head-object. Una clave con otra huella para todo antes de bajar o subir nada (D-198).
-    estados = {p.nombre: estado_en_r2(r2, p) for p in piezas}
-    # T-691: el release de espejo, si declara para una pieza que falta otra huella que el índice, también PARA (D-198), sin leer R2 ni bajar nada más.
-    release_distinto: dict[str, str] = {}
-    if release is not None:
-        for p in piezas:
-            d = release.declara(_asset(p)) if estados[p.nombre] == "falta" else None
+    # Fase 1: solo head-object. Una clave con otra huella NO se toca (D-198), pero ya no bloquea a las demás piezas.
+    estados: dict[str, str] = {}
+    errores_previos: dict[str, str] = {}  # un 403/red al mirar R2 o el release de UNA pieza no corta las demás
+    for p in piezas:
+        try:
+            estados[p.nombre] = estado_en_r2(r2, p)
+        except FuentesError as ex:
+            estados[p.nombre], errores_previos[p.nombre] = "error", str(ex)
+        except Exception as ex:  # noqa: BLE001
+            estados[p.nombre], errores_previos[p.nombre] = "error", f"FUENTES_ERROR_INESPERADO: {type(ex).__name__}: {ex}"
+    # T-691: el release de espejo, si declara para una pieza que falta otra huella que el índice, también bloquea ESA pieza (D-198).
+    bloqueo: dict[str, str] = {}
+    for p in piezas:
+        e = estados[p.nombre]
+        if e == "sin_huella":
+            bloqueo[p.nombre] = "objeto en R2 sin huella verificable: verificar a mano (D-198: no se salta ni se resube)"
+        elif e == "distinta":
+            bloqueo[p.nombre] = f"D-198: la clave ya existe en R2 con otro sha256 o bytes (índice: {p.sha256}, {p.bytes} bytes); fuentes inmutables, no se resube"
+        elif release is not None and e == "falta":
+            try:
+                d = release.declara(_asset(p))
+            except FuentesError as ex:
+                errores_previos[p.nombre] = str(ex)
+                continue
             if d is not None and (d["sha256"] != p.sha256 or d["bytes"] != p.bytes):
-                release_distinto[p.nombre] = f"D-198: el MANIFIESTO.json del release {_tag_del_release(release, p)} declara sha256={d['sha256']} bytes={d['bytes']} y el índice sha256={p.sha256} bytes={p.bytes}; no se sube nada"
-    distintas = [p for p in piezas if estados[p.nombre] in ("distinta", "sin_huella") or p.nombre in release_distinto]
-    if distintas:
-        for p in piezas:
-            if p in distintas:
-                if p.nombre in release_distinto:
-                    det = release_distinto[p.nombre]
-                elif estados[p.nombre] == "sin_huella":
-                    det = "objeto en R2 sin huella verificable: verificar a mano (D-198: no se salta ni se resube)"
-                else:
-                    det = f"D-198: la clave ya existe en R2 con otro sha256 o bytes (índice: {p.sha256}, {p.bytes} bytes); fuentes inmutables, no se resube"
-                inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", det, p.sha256, p.bytes))
-            else:
-                inf.resultados.append(Resultado(p.nombre, p.clave, "no_procesada", "PARADA por D-198 en otra pieza", p.sha256, p.bytes))
-        inf.codigo = SALIDA_INMUTABLE
-        return inf
+                bloqueo[p.nombre] = (f"D-198: el MANIFIESTO.json del release {_tag_del_release(release, p)} declara sha256={d['sha256']} bytes={d['bytes']} y el índice "
+                                     f"sha256={p.sha256} bytes={p.bytes}; fuentes inmutables, no se sube")
     trabajo.mkdir(parents=True, exist_ok=True)
     inmutable = False
     for p in piezas:
-        if inmutable:  # un fichero del release no cuadra con el índice: no se toca nada más
-            inf.resultados.append(Resultado(p.nombre, p.clave, "no_procesada", "PARADA por D-198 en otra pieza", p.sha256, p.bytes))
+        if p.nombre in bloqueo:
+            inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", bloqueo[p.nombre], p.sha256, p.bytes))
+            inmutable = True
+            continue
+        if p.nombre in errores_previos:
+            inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", errores_previos[p.nombre], p.sha256, p.bytes))
             continue
         e = estados[p.nombre]
         if e == "igual":
@@ -342,8 +391,13 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
             continue
         destino = trabajo / (p.nombre.replace("/", "_") + ".part")
         try:
-            del_release = release is not None and release.declara(_asset(p)) is not None
-            if del_release:
+            medido = bajar_del_repo(p, destino, raiz)
+            if medido is not None:
+                log(f"{p.nombre}: se toma de las partes del repositorio ({PARTES_DIR})")
+                sha, n = medido
+                if sha != p.sha256 or n != p.bytes:
+                    raise FuentesError(SALIDA_FALLO, f"FUENTES_HUELLA_DISTINTA: la unión de las partes del repositorio de {p.nombre} no coincide con el índice; NO se sube. medido sha256={sha} bytes={n}; índice sha256={p.sha256} bytes={p.bytes}")
+            elif release is not None and release.declara(_asset(p)) is not None:
                 log(f"{p.nombre}: se toma del release {_tag_del_release(release, p)}")
                 sha, n = release.bajar(_asset(p), destino)
                 if sha != p.sha256 or n != p.bytes:
@@ -360,6 +414,8 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
             inf.resultados.append(Resultado(p.nombre, p.clave, "subida", "subida y comprobada en R2", p.sha256, p.bytes))
         except FuentesError as ex:
             inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", str(ex), p.sha256, p.bytes))
+        except Exception as ex:  # noqa: BLE001 - red, disco o aws: esa pieza falla y las demás siguen
+            inf.resultados.append(Resultado(p.nombre, p.clave, "fallida", f"FUENTES_ERROR_INESPERADO: {type(ex).__name__}: {ex}", p.sha256, p.bytes))
         finally:
             destino.unlink(missing_ok=True)
     inf.codigo = SALIDA_INMUTABLE if inmutable else (SALIDA_FALLO if inf.cuenta("fallida") else 0)
