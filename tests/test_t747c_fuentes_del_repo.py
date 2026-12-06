@@ -45,6 +45,7 @@ class R2Falso:
 
 class PartesReales(unittest.TestCase):
     def test_la_union_de_las_partes_del_repositorio_es_la_del_indice_y_la_del_encargo(self):
+        # foto: 2026-12-06 sha256 y bytes del ZIP 65034 del INE: contenido inmutable de una fuente (D-198), no un cierre del proyecto; los fija el encargo
         ficha = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["65034.csv.zip"]
         self.assertEqual((ficha["sha256"], ficha["bytes"]), (SHA_65034, BYTES_65034))
         p = S.Pieza("65034.csv.zip", ficha["clave"], ficha["sha256"], ficha["bytes"], ficha["origen_url"])
@@ -107,6 +108,27 @@ class Sinteticas(unittest.TestCase):
         self.assertIn("FUENTES_PARTE_ALTERADA", next(r.detalle for r in inf.resultados if r.pieza == "x.zip"))
         self.assertNotIn("fuentes/ine/x.zip", r2.puestos)
         self.assertEqual(inf.codigo, S.SALIDA_FALLO)
+
+    def test_parte_ausente_segun_el_manifiesto_no_se_sube(self):
+        (self.raiz / "inputs/partes/x.zip.part01").unlink()  # el manifiesto lista las tres: falta la del medio
+        r2 = R2Falso()
+        inf = self.correr(r2)
+        self.assertEqual(self.estados(inf), {"x.zip": "fallida", "b.csv": "subida", "c.csv": "subida"})
+        self.assertIn("FUENTES_PARTE_AUSENTE", next(r.detalle for r in inf.resultados if r.pieza == "x.zip"))
+        self.assertNotIn("fuentes/ine/x.zip", r2.puestos)
+
+    def test_un_403_al_mirar_r2_en_una_pieza_no_corta_las_demas(self):
+        class R2Con403(R2Falso):
+            def head(self, clave):
+                if clave == "fuentes/ine/b.csv":
+                    raise S.FuentesError(S.SALIDA_FALLO, "FUENTES_R2_HEAD_FALLO: b.csv rc=255: AccessDenied 403")
+                return super().head(clave)
+        r2 = R2Con403()
+        inf = self.correr(r2)
+        self.assertEqual(self.estados(inf), {"x.zip": "subida", "b.csv": "fallida", "c.csv": "subida"})
+        self.assertIn("FUENTES_R2_HEAD_FALLO", next(r.detalle for r in inf.resultados if r.pieza == "b.csv"))
+        self.assertEqual(inf.codigo, S.SALIDA_FALLO)
+        self.assertNotIn("fuentes/ine/b.csv", r2.puestos)
 
     def test_union_distinta_del_indice_no_se_sube(self):
         piezas = [S.Pieza("x.zip", "fuentes/ine/x.zip", "0" * 64, len(self.todo), "https://ine.test/x"), *self.piezas[1:]]

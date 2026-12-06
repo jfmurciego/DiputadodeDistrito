@@ -48,7 +48,7 @@ UA = "DiputadoDeDistrito/2.1 (+espejo INE)"
 # sha256 de los ayudantes que se descargan fuera del repositorio; un test comprueba que son los de los ficheros (cambiar un ayudante obliga a regenerar el guion)
 AYUDANTES = {
     "herramientas/espejo_ine_ogc.py": "585bb7dad3f16551f4a49d14b30cf301fe8af3847cf9d7b85bd52ef58b60f27f",
-    "herramientas/subir_fuentes_r2.py": "ba1b03df8e65dd9a98abb62902d7ef59ba23ddd96b05e531f8b62ca4bc125c1f",
+    "herramientas/subir_fuentes_r2.py": "49c4f2618df5de69e0ed69cf694054132db75255c459d0be8cf7dd2c457c040c",
 }
 INDICES = ("orchestracion/espejo_ine_ogc_secciones.json", "orchestracion/fuentes_r2.json")
 MAX_SEG = {"ogc": 600, "fuente": 1800, "padron": 7200}

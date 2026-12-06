@@ -20,7 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $REPO = 'jfmurciego/DiputadodeDistrito'
-$UNICO_SHA256 = '80483030717a2e234d08798de0358b55657683e975f3de4cd9f2abf4eadf77b6'
+$UNICO_SHA256 = '7bc8c119561a21be13b8ce010bb328f25b9879dedef267ffa244541e4c0a14c3'
 
 function Fallo([string]$m) { Write-Host "ERROR: $m"; exit 1 }
 
