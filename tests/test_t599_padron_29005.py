@@ -1,7 +1,6 @@
-# VERSIÓN: 1.0.1
-# CAMBIOS: 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional del grupo (5 piezas, 4 sin 29005); la cabecera de `subir_fuentes_r2.py` es la 1.3.0 con copia de la 1.2.0.
-# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.0_20261206.py
-# CAMBIOS 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
+# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.1_20261206.py
 """T-599 PR2d: `29005.csv` (padrón municipal del INE) en `orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
 Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
@@ -24,9 +23,11 @@ from tests.test_t670_subir_fuentes_r2 import R2Falso, Descargas, sha  # noqa: E4
 from tests.test_t691_espejo_censo2011 import FAKE_CURL, FAKE_GH  # noqa: E402
 
 URL = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"
-SHA = "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"
-BYTES = 27348525
-CLAVE = "arc-e/fuentes/ine/29005_8d568dbb14ba.csv"
+SHA = "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"
+BYTES = 28262006
+CLAVE = "arc-e/fuentes/ine/29005_82ec11d6a428.csv"
+SHA_T364 = "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"
+BYTES_T364 = 27348525
 TAG = "fuente-ine-padron-29005"
 DIR = ROOT / "docs" / "ESTUDIOS" / "T599_ESPEJO_PADRON_29005"
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
@@ -34,6 +35,12 @@ FUENTES = json.loads((ROOT / "orchestracion" / "fuentes_r2.json").read_text(enco
 
 
 class IndiceYGrupo(unittest.TestCase):
+    # foto: 2026-12-06 la huella de T-364 es histórica por definición (medida el 16-11, ya no cambia)
+    def test_la_huella_de_t364_queda_como_historica(self):
+        h = FUENTES["29005.csv"]["huella_historica"]
+        self.assertEqual((h["sha256"], h["bytes"]), (SHA_T364, BYTES_T364))
+        self.assertNotEqual(FUENTES["29005.csv"]["sha256"], SHA_T364)
+
     def test_la_ficha_del_indice(self):
         f = FUENTES["29005.csv"]
         self.assertEqual((f["origen_url"], f["sha256"], f["bytes"], f["clave"]), (URL, SHA, BYTES, CLAVE))
@@ -136,8 +143,8 @@ class GuionMac(unittest.TestCase):
     def test_valores_del_guion_son_los_del_indice_y_los_de_p76(self):
         for v in (URL, SHA, str(BYTES), f'TAG="{TAG}"', f'REPO="{S.REPOSITORIO}"'):
             self.assertIn(v, SH)
-        self.assertIn("VERSIÓN: 1.0.0", SH)
-        self.assertIn("ANTERIOR: ninguna (fichero nuevo)", SH)
+        self.assertIn("VERSIÓN: 1.0.1", SH)
+        self.assertIn("ANTERIOR: legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh", SH)
         self.assertNotRegex(SH, r"(?i)clobber|-X PATCH|-X DELETE|-X PUT")
         for c in ("NO_DETERMINISTA", "HUELLA_DISTINTA_DEL_INDICE", "ASSET_DISTINTO_DEL_INDICE", "ASSET_DISTINTO_DEL_MANIFIESTO", "ESPEJO_ES_HTML"):
             self.assertIn(c, SH)
@@ -219,3 +226,38 @@ class GuionMac(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LectorYControlDeIdentidad(unittest.TestCase):
+    """T-599 2e: la tabla nueva trae BOM UTF-8; el lector la lee sin tocar el fichero. El control de identidad (D-198) exige que las
+    tablas por época con la tabla nueva den el MISMO sha256 que las de T-364 (README «Tablas completas», herramienta 1.2.0)."""
+
+    TABLAS = {"2011-11": "45aa3552592a8819beab26b2a885551fbe1e8ccba0ec68ac3ccbb7621f0496a3",
+              "2015-12": "7d8a67dccaca7dd87fbde6bec8b4a13abed808dd8c028a6a429e00324c7909b3",
+              "2016-06": "6941ae4af6b8b58ef31dfd7e1aca56d10632b864d59b8b92c55e3838100cd9a5",
+              "2019-04": "55048fe207e6ddc97653aa237f700bfa42800846848682aa59d17119f60677e7",
+              "2019-11": "aef26748a31f9500efa8d9c30f9cf7b2e3a7312c41d214906a96141454acf56d"}
+
+    def test_el_lector_acepta_bom_y_crlf(self):
+        import poblacion_seccion_historica as P
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "29005.csv"
+            f.write_bytes("\ufeffMunicipios;Sexo;Periodo;Total\r\n44001 Ababuj;Total;2020;80\r\n44001 Ababuj;Total;2026;81\r\n44001 Ababuj;Hombres;2020;40\r\n".encode("utf-8"))
+            self.assertEqual(P.leer_oficial(f, [2020]), {2020: {"44001": 80}})
+
+    @unittest.skipUnless(__import__("os").environ.get("DDD_CONTROL_T364_DIR"),
+                         "control de identidad T-599 2e: define DDD_CONTROL_T364_DIR con 29005.csv (82ec11d6…), 30832.csv, indicadores_seccion_censal_csv.zip y seccionado_AAAA.zip (de R2/CI o del Mac)")
+    # foto: 2026-12-06 los sha256 de las cinco tablas son los de T-364 (README), no del contrato vivo
+    def test_las_cinco_tablas_dan_el_sha256_de_t364(self):
+        import os
+        d = Path(os.environ["DDD_CONTROL_T364_DIR"])
+        self.assertEqual(sha((d / "29005.csv").read_bytes()), SHA)  # falla cerrado: sin la huella del índice no hay control
+        with tempfile.TemporaryDirectory() as out:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "herramientas" / "poblacion_seccion_historica.py"),
+                                "--atlas", str(d / "30832.csv"), "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"),
+                                "--seccionados", str(d), "--sumas", str(ROOT / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
+                                str(ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", out],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr[-800:])
+            real = {e: sha((Path(out) / f"poblacion_seccion_{e}.csv").read_bytes()) for e in self.TABLAS}
+        self.assertEqual(real, self.TABLAS, "el INE habría revisado datos antiguos: PARAR e informar al propietario (D-198)")

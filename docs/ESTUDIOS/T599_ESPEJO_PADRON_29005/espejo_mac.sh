@@ -1,10 +1,10 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
 # FECHA: 2026-12-06
 # ESTADO: candidato
-# ANTERIOR: ninguna (fichero nuevo)
-# CAMBIOS: 1.0.0: fichero nuevo (T-599, PR2d). Espejo en un release de la tabla 29005 del INE (padrón municipal, `29005.csv`), que la tabla de población de las generales por época
+# ANTERIOR: legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh
+# CAMBIOS: 1.0.1: huella fijada = la nueva tabla del INE (82ec11d6…, 28.262.006 B; D-198); la de T-364 (8d568dbb…) queda como histórica en el índice. 1.0.0: fichero nuevo (T-599, PR2d). Espejo en un release de la tabla 29005 del INE (padrón municipal, `29005.csv`), que la tabla de población de las generales por época
 #   (poblacion_seccion_historica.py --oficial) necesita y que los runners no pueden bajar del INE (no envía el certificado intermedio de la FNMT; nunca se desactiva la verificación TLS).
 #   Mismo patrón que T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh), con una sola pieza. El espejo único de T-711 salta las tablas csv_bdsc, por eso este guion aparte.
 # MOTIVO: P76 (herramientas/subir_fuentes_r2.py 1.2.0) toma `29005.csv` del release `fuente-ine-padron-29005` y lo sube a R2 si su huella es la del índice (orchestracion/fuentes_r2.json; D-198).
@@ -31,8 +31,8 @@ TRABAJO="$HOME/ddd-espejo-padron29005"
 NOMBRE="29005.csv"
 ASSET="29005.csv"
 URL="https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"
-ESP_SHA="8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"
-ESP_BYTES="27348525"
+ESP_SHA="82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"
+ESP_BYTES="28262006"
 
 fallo() { echo "ERROR: $1" >&2; exit 1; }
 sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
