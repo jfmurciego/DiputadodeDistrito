@@ -75,7 +75,7 @@ def carga(p):
     if p == WF:  # T-379 PR 2a: el workflow vigente, sin el entorno `registro` (su equivalencia: test_t379_2a_entorno_registro)
         from tests._t379_2a import deshacer as sin_2a
         d = sin_2a("p70-archivo", d)
-        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.5.0): sin la P77
+        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
         d = _t670.deshacer(_t747a.deshacer(d))
     return d
 

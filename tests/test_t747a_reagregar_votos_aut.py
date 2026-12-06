@@ -225,8 +225,9 @@ class AniosReales(unittest.TestCase):
             self.assertEqual(rv._años(aut, ROOT), [2024], aut)
 
     def test_main_rechaza_un_elemento_mal_formado(self):
-        with self.assertRaises(SystemExit):
-            rv.main(["--items", "nac01:5", "--trabajo", "x"])
+        for malo in ("nac01:5", "aut2:5", "aut02:", "aut02:5x", "aut02:٣٣", "aut０２:5", " aut02:5", "aut02:5\n"):  # incluye dígitos Unicode (isdigit() los aceptaba)
+            with self.assertRaises(SystemExit, msg=malo):
+                rv.main(["--items", malo, "--trabajo", "x"])
 
 
 if __name__ == "__main__":

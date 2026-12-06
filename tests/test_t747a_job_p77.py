@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-747a (p70-archivo 1.5.0): la acción «P77 Reagregar votos aut con el mapa vigente» y su job `reagregar_votos_aut` hacen solo lo que dicen.
+"""T-747a (p70-archivo 1.6.0): la acción «P77 Reagregar votos aut con el mapa vigente» y su job `reagregar_votos_aut` hacen solo lo que dicen.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 
@@ -45,6 +45,16 @@ class JobP77(unittest.TestCase):
         self.assertEqual(TEXTO.count("git add "), 1)
         self.assertIn("git add datos/resultados/doble_vuelta_autonomicas", TEXTO)
         self.assertIn("git push origin HEAD:main", TEXTO)
+
+    def test_validacion_estricta_de_los_pares_ejecutada_de_verdad(self):
+        import os
+        import subprocess
+        paso = next(s for s in JOB["steps"] if s.get("name") == "Validar configuración de R2")["run"]
+        env = {**os.environ, "AWS_ACCESS_KEY_ID": "x", "AWS_SECRET_ACCESS_KEY": "x", "R2_ACCOUNT_ID": "x", "R2_BUCKET": "x"}
+        for items, rc in (("aut02:47557396352", 0), ("aut02:47557396352,aut07:47557396352", 0), ("aut02:47557396352 aut12:5", 0),
+                          ("", 1), (" , ", 1), ("nac01:5", 1), ("aut02:", 1), ("aut02:5x", 1), ("aut02:47557396352,xx", 1), ("aut02:٣٣", 1), ("aut*", 1), ("aut02:5;ls", 1)):
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso], capture_output=True, text=True, env={**env, "ITEMS": items})
+            self.assertEqual(r.returncode, rc, (items, r.stdout, r.stderr))
 
     def test_deshacer_quita_exactamente_la_accion_y_el_job_y_falla_si_faltan(self):
         sin = _t747a.deshacer(WF)

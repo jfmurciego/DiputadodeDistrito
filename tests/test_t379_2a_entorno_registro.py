@@ -107,7 +107,7 @@ class Huellas(Base):
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
                     from tests import _t443
-                    from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.5.0): sin la P77
+                    from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
                     ahora = _t443.deshacer(_t670.deshacer(_t747a.deshacer(ahora)))
                 if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
                     from tests import _t582, _t677_p40  # T-677 (P40 1.12.1): permisos por job, aún antes

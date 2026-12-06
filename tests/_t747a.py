@@ -1,4 +1,4 @@
-"""T-747a (p70-archivo 1.5.0): deshace en memoria SOLO la acción nueva «P77 Reagregar votos aut con el mapa vigente» (su opción del botón y el
+"""T-747a (p70-archivo 1.6.0): deshace en memoria SOLO la acción nueva «P77 Reagregar votos aut con el mapa vigente» (su opción del botón y el
 job `reagregar_votos_aut`) para comparar el P70 vigente con las copias congeladas anteriores. Si no está exactamente una vez, falla (control
 negativo). Su detalle lo fija tests/test_t747a_job_p77.py."""
 import copy

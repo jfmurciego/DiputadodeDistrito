@@ -3,10 +3,11 @@
 """Regenera los votos de una autonómica vigente sobre el run M08 vigente, con las fuentes del INE bajadas de R2 por sha256 (T-747a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/reagregar_votos_aut_v1.0.0_20261206.py
+ANTERIOR: legacy/herramientas/reagregar_votos_aut_v1.0.1_20261206.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `orchestracion/fuentes_r2.json`, nunca del INE directo.
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -186,7 +188,7 @@ def main(argv=None) -> int:
     pares = []
     for it in a.items:
         aut, _, run = it.partition(":")
-        if not (aut.startswith("aut") and run.isdigit()):
+        if not re.fullmatch(r"aut[0-9]{2}:[0-9]+", it):  # ASCII estricto (isdigit() acepta dígitos Unicode)
             ap.error(f"elemento no válido: {it!r} (aut:run)")
         pares.append((aut, run))
     hechos, fallos = procesar(pares, a.trabajo)

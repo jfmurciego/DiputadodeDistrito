@@ -369,7 +369,7 @@ class Workflow(unittest.TestCase):
     def setUpClass(cls):
         import yaml
         from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
-        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.5.0): sin la P77
+        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
         cls.wf = _t670.deshacer(_t747a.deshacer(sin_2a("p70-archivo", _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))))))
         f = ROOT / "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml"  # copia congelada (en CI no hay legacy/)
         assert f.is_file(), f
