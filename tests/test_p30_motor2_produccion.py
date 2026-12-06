@@ -243,7 +243,7 @@ class FlujoFallaCerrado(unittest.TestCase):
     def test_dependencias_no_cambian_el_entorno_base(self):
         dep = next(s for s in self.jobs["m06"]["steps"] if s.get("name") == "P26 dependencias del motor 2 (las de la batería)")
         self.assertIn("comm -23", dep["run"])
-        self.assertIn("requirements.lock", dep["run"])
+        self.assertIn("operacion/requirements.lock", dep["run"])
         self.assertIn("--no-deps", dep["run"])
 
 

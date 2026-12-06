@@ -11,8 +11,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p90-automatico.yml"
 ZEROS = "0" * 40
-# Un test lee la web si cita «visor/v4», la compone por partes (ROOT / "visor" / "v4") o recorre visor/ (rglob, glob, walk).
-LEE_LA_WEB = re.compile(r"""visor/v4|["']visor["']\s*/\s*["']v4["']|["']visor["'][^\n]*\b(rglob|walk|glob)\b|\b(rglob|walk)\b[^\n]*["']visor["']""")
+# Un test lee la web si cita «web/visor/v4», la compone por partes (ROOT / "web/visor" / "v4") o recorre web/visor/ (rglob, glob, walk).
+LEE_LA_WEB = re.compile(r"""web/visor/v4|["']visor["']\s*/\s*["']v4["']|["']visor["'][^\n]*\b(rglob|walk|glob)\b|\b(rglob|walk)\b[^\n]*["']visor["']""")
 
 
 def cargar():
@@ -139,17 +139,17 @@ class ClasificacionRobot(unittest.TestCase):
             return dict(l.split("=", 1) for l in out.read_text().splitlines() if "=" in l)
 
     def test_pr_solo_de_la_web_usa_el_atajo_y_lo_demas_no(self):
-        # T-430 3b (D-194, P6): solo PR, solo ficheros de la web y al menos uno de visor/v4/
-        for ficheros in (["visor/v4/index.html"], ["visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
+        # T-430 3b (D-194, P6): solo PR, solo ficheros de la web y al menos uno de web/visor/v4/
+        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
             self.assertEqual(self.clasificar("pull_request", "persona", ficheros)["web"], "true", ficheros)
         for nombre, (evento, ficheros) in {
-            "push a main": ("push", ["visor/v4/index.html"]),
-            "web + código": ("pull_request", ["visor/v4/index.html", "herramientas/x.py"]),
-            "web + otro test": ("pull_request", ["visor/v4/index.html", "tests/test_otro.py"]),
-            "web + workflow": ("pull_request", ["visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
+            "push a main": ("push", ["web/visor/v4/index.html"]),
+            "web + código": ("pull_request", ["web/visor/v4/index.html", "herramientas/x.py"]),
+            "web + otro test": ("pull_request", ["web/visor/v4/index.html", "tests/test_otro.py"]),
+            "web + workflow": ("pull_request", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
             "solo registro": ("pull_request", ["docs/registro/2026-11-23_x.md"]),
             "solo tests de la V4": ("pull_request", ["tests/test_visor_v4_base.py"]),
-            "visor v3": ("pull_request", ["visor/v3/v3.js"]),
+            "visor v3": ("pull_request", ["web/visor/v3/v3.js"]),
         }.items():
             with self.subTest(nombre):
                 self.assertEqual(self.clasificar(evento, "persona", ficheros)["web"], "false")
@@ -162,16 +162,16 @@ class ClasificacionRobot(unittest.TestCase):
         for t in ("test_t428_v4_raiz", "test_t429_textos_v4", "test_t419_publicar_doble_vuelta", "test_visor_analitica",
                   "test_visor_sin_terceros", "test_t220_renombrado", "test_t430_pruebas_web"):
             self.assertIn("tests." + t, run)
-        # control: ningún test fuera de la lista lee visor/v4 (si aparece uno nuevo, hay que añadirlo al job)
+        # control: ningún test fuera de la lista lee web/visor/v4 (si aparece uno nuevo, hay que añadirlo al job)
         lectores = sorted(p.stem for p in (Path(__file__).parent).glob("test_*.py") if LEE_LA_WEB.search(p.read_text(encoding="utf-8")))
         fuera = [t for t in lectores if not t.startswith("test_visor_v4") and "tests." + t not in run
                  and t not in ("test_ahorro_ci_pruebas", "test_t372_p40_equivalencia", "test_t377_p20_equivalencia")]
-        self.assertEqual(fuera, [], "tests que leen visor/v4 fuera del job web")
+        self.assertEqual(fuera, [], "tests que leen web/visor/v4 fuera del job web")
 
     def test_detector_de_lectores_de_la_web(self):
-        # revisor de #987: además del literal, la ruta por partes y los recorridos de visor/ (control negativo incluido)
-        for t in ('ROOT / "visor/v4" / "index.html"', "ROOT / 'visor' / 'v4' / 'app.js'", 'for p in (ROOT / "visor").rglob("*.js"):',
-                  'os.walk(ROOT / "visor")', 'sorted((RAIZ / "visor").glob("**/*.html"))'):
+        # revisor de #987: además del literal, la ruta por partes y los recorridos de web/visor/ (control negativo incluido)
+        for t in ('ROOT / "web/visor/v4" / "index.html"', "ROOT / 'web/visor' / 'v4' / 'app.js'", 'for p in (ROOT / "web/visor").rglob("*.js"):',
+                  'os.walk(ROOT / "web/visor")', 'sorted((RAIZ / "web/visor").glob("**/*.html"))'):
             self.assertRegex(t, LEE_LA_WEB)
         for t in ('ROOT / "visor_v3.md"', 'ROOT / "docs" / "v4"', '"visores"', "ROOT.rglob('*.py')"):
             self.assertNotRegex(t, LEE_LA_WEB)

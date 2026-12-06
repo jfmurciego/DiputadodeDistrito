@@ -35,7 +35,7 @@ paths:
   Los ficheros que escribe docker son root: `sudo chown -R` antes de escribirlos desde Python.
 - **Entorno de la batería**: instalar el lock del ensemble sube pandas/geopandas y rompe el canónico. Se instala solo
   gerrychain `--no-deps` + networkx/rustworkx/scipy/tqdm/six con pines del lock del laboratorio, y un paso falla si cambia
-  el `pip freeze` base. En sesión limpia `requirements.lock` no instala gerrychain.
+  el `pip freeze` base. En sesión limpia `operacion/requirements.lock` no instala gerrychain.
 - **Reproducir en local** (barato): `bateria_motor.py entradas <t> [--seccionado shapefile]` (~2 min, rc≠0 si falla un
   territorio: no encadenar con `&&`) + `competir --cadenas 1` + `indicadores`. Madrid falla la adquisición en cloud.
   `test_t212_forma_con_la_m01_de_las_entradas` y R015 `M05Determinism` fallan en local sin geopandas (también en main).

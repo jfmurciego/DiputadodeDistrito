@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class CongressViewerContractTests(unittest.TestCase):
     def test_both_provinces_auto_load_with_explicit_scope(self):
-        html = (ROOT / "visor/congreso/index.html").read_text(encoding="utf-8")
-        script = (ROOT / "visor/congreso/congreso.js").read_text(encoding="utf-8")
+        html = (ROOT / "web/visor/congreso/index.html").read_text(encoding="utf-8")
+        script = (ROOT / "web/visor/congreso/congreso.js").read_text(encoding="utf-8")
         for expected in ("value=\"24\"", "value=\"10\"", "PILOTO ANALÍTICO", "NO CERTIFICADO"):
             self.assertIn(expected, html)
         for expected in ('"24":{name:"León"', '"10":{name:"Cáceres"',
@@ -26,7 +26,7 @@ class CongressViewerContractTests(unittest.TestCase):
 
     def test_pages_excludes_congress_route_by_default_and_requires_opt_in(self):
         workflow = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
-        home = (ROOT / "visor/index.html").read_text(encoding="utf-8")
+        home = (ROOT / "web/visor/index.html").read_text(encoding="utf-8")
         self.assertNotIn('href="congreso/"', home)
         self.assertIn("include_congreso_analytical_preview", workflow)
         self.assertIn("default: false", workflow)

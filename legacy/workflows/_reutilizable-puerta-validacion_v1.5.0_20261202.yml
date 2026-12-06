@@ -78,7 +78,7 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
       - name: Instalar runtime fijado de validación
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar runtime geoespacial de la puerta
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
       - id: gate

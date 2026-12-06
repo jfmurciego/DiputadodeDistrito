@@ -17,7 +17,7 @@ import json
 
 # Frontera interno/público (T-135). INTERNOS (0..K-1, no se tocan; los leen herramientas y huellas):
 #   datos/composicion/*.csv, datos/resultados/*.csv (M08 ligero), datos/resultados/historico/**, datos/distritos/nombres_*.csv,
-#   GeoJSON M06 (district_id), inputs y huellas M04-M06. PÚBLICOS (1..K): datos_abiertos/** (CSV, fichas, INDEX.json, GeoJSON
+#   GeoJSON M06 (district_id), inputs y huellas M04-M06. PÚBLICOS (1..K): datos/datos_abiertos/** (CSV, fichas, INDEX.json, GeoJSON
 #   derivado con propiedad `distrito`) y los datos del visor (rotacion/territorial/secciones.json, `d`). Ningún fichero es mixto.
 INTERNOS = ("datos/composicion", "datos/resultados", "datos/distritos")
 

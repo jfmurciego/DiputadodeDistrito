@@ -64,13 +64,13 @@ class ClasificacionWebNavegador(unittest.TestCase):
             return out.read_text().strip()
 
     def test_corre_en_la_web_el_test_del_solape_el_workflow_y_la_nocturna(self):
-        for files in ("visor/" + "v4/styles.css\nherramientas/x.py", "tests/test_t621_portada_solape.py", "tests/test_visor_v4_busca.py\nx.py",
+        for files in ("web/visor/" + "v4/styles.css\nherramientas/x.py", "tests/test_t621_portada_solape.py", "tests/test_visor_v4_busca.py\nx.py",
                       ".github/workflows/p90-automatico.yml\ndocs/x.md", "todo"):
             with self.subTest(files):
                 self.assertEqual(self._salida(files), "web_navegador=true")
 
     def test_no_corre_sin_nada_de_la_web(self):
-        for files in ("herramientas/x.py\ndocs/x.md", "tests/test_otro.py", "", "visor/v3/v3.js", ".github/workflows/p10-fuentes.yml"):
+        for files in ("herramientas/x.py\ndocs/x.md", "tests/test_otro.py", "", "web/visor/v3/v3.js", ".github/workflows/p10-fuentes.yml"):
             with self.subTest(files):
                 self.assertEqual(self._salida(files), "web_navegador=false")
 

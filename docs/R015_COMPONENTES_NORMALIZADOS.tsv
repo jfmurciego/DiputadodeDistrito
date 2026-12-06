@@ -15,4 +15,4 @@ modulos/05_optimizar_distritos.py	7.3.0	7.3.1
 modulos/06_consolidar_distritos.py	7.0.0	7.0.1
 modulos/07_agregar_resultados_electorales.py	7.0.0	7.0.1
 modulos/08_integrar_resultados.py	7.0.1	7.0.2
-procedimiento.sh	2.1.0	2.1.1
+operacion/procedimiento.sh	2.1.0	2.1.1

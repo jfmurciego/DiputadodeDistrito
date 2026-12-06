@@ -43,7 +43,7 @@ class AutomaticCatalogPromotionTests(unittest.TestCase):
         run="\n".join(step.get("run","") for step in register["steps"])
         install_steps = [step for step in register["steps"] if step.get("name") == "Instalar entorno geoespacial de registro"]
         self.assertEqual(len(install_steps), 1)
-        self.assertIn("-r requirements.lock", install_steps[0]["run"])
+        self.assertIn("-r operacion/requirements.lock", install_steps[0]["run"])
         verify_steps = [step for step in register["steps"] if step.get("name") == "Verificar entorno geoespacial de registro"]
         self.assertEqual(len(verify_steps), 1)
         self.assertIn("import geopandas", verify_steps[0]["run"])

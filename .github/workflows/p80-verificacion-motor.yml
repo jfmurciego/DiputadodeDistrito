@@ -68,6 +68,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -134,7 +135,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$CADENAS" =~ ^[0-9]+$ && "$CADENAS" -ge 1 ]] || { echo "::error::cadenas debe ser un entero >= 1"; exit 2; }
-          python -m pip install "$(grep -i '^PyYAML==' requirements.lock)"
+          python -m pip install "$(grep -i '^PyYAML==' operacion/requirements.lock)"
           read -ra ts <<<"${TERRITORIOS//,/ }"
           echo "matriz=$(python herramientas/bateria_motor.py lista "${ts[@]}")" >> "$GITHUB_OUTPUT"
 
@@ -159,6 +160,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -231,6 +233,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -286,6 +289,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}

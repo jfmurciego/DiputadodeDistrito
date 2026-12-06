@@ -9,7 +9,7 @@ La primera publicación R010 daba visibilidad nominal pero no completud: M01-M03
 Cada módulo debe materializar el **estado completo que produce**. Los informes son metadatos del producto, nunca sustitutos del producto.
 
 ## Implementación
-Se añade `herramientas/generar_outputs_auditables.py` v1.0.0 y workflow 2.7.0. Cada ejecución genera `auditoria/M01..M08`; las tablas/JSON/JSONL se publican en `resultados/ejecuciones/<run_id>/`; las geometrías se publican en ocho artefactos de Actions separados. `PRODUCTOS.json` registra ruta, tamaño y SHA-256 de cada producto pesado.
+Se añade `herramientas/generar_outputs_auditables.py` v1.0.0 y workflow 2.7.0. Cada ejecución genera `auditoria/M01..M08`; las tablas/JSON/JSONL se publican en `datos/ejecuciones_registradas/ejecuciones/<run_id>/`; las geometrías se publican en ocho artefactos de Actions separados. `PRODUCTOS.json` registra ruta, tamaño y SHA-256 de cada producto pesado.
 
 ## Contrato especial M06
 Se introduce catálogo distrital rico: población y desviaciones; cumplimiento; secciones; municipios; provincias; superficie; perímetro; compacidad; centroide; bounding box. Se añade composición completa sección→distrito con CUSEC y contexto administrativo.

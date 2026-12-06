@@ -73,7 +73,7 @@ Recuento: VIVA 31, HECHA 11, ESPERA_PROPIETARIO 11, EN_CURSO 9, HECHA_EN_PARTE 7
 
 | Tarea | Evidencia | Falta |
 |---|---|---|
-| T-424 | docs/ESTUDIOS/T424_DATOS_FUENTES/DISENO.md (#950), sin paginas Datos/Fuentes en visor/v4. Plan: APARCADA por D-184 | Decision del propietario para reactivarla y aprobar el diseno (8 preguntas). T-531 cubre solo el paquete de datos |
+| T-424 | docs/ESTUDIOS/T424_DATOS_FUENTES/DISENO.md (#950), sin paginas Datos/Fuentes en web/visor/v4. Plan: APARCADA por D-184 | Decision del propietario para reactivarla y aprobar el diseno (8 preguntas). T-531 cubre solo el paquete de datos |
 | T-513 | Sin referencias en main. Cambia D-160 (relevo): D-217 dice que no queda aprobado con el «si a todo» | Si expreso del propietario a cambiar D-160. Luego: guion del libro de costes (herramientas libro_costes.py existe, #1041) que falle si un chat pasa de 200.000 tokens o linaje 6 |
 | T-532 | Sin referencias en main. Choca con D-188 y D-146 | Si expreso a reabrir D-188 y D-146, luego diseno publicado/<sha256> y paquete de fuentes con DOI |
 | T-534 | PR #1079 abierta (no en main), propone no retirar Pages en el corte, cambia D-194 | Revision y decision del propietario sobre D-194, fusion, y que T-533 (#1083) este en main |
@@ -107,7 +107,7 @@ Recuento: VIVA 31, HECHA 11, ESPERA_PROPIETARIO 11, EN_CURSO 9, HECHA_EN_PARTE 7
 | T-421 | dado por el solicitante | Extremadura |
 | T-430 | p40-publicacion.yml 1.8.0 job subir_r2 con entorno publicacion (#1042, #957, #973...) sube la web a R2, upload-pages-artifact/deploy-pages siguen en p40-publicacion.yml:715 | R2 recibe credenciales vacias (traspaso del Operador 30-11 pto 3), ensayo del corte (#1083 T-533, #1079 T-534, #1071 T-535 abiertas) y retirar Pages (D-194: T-534 propone no retirarlo, decide el propietario) |
 | T-491 | herramientas/medir_fallos_repetidos.py, tests/test_t491..., docs/ESTUDIOS/T491_A_LA_PRIMERA/MEDICION.md (#1077): 15,2 % de minutos en runs fallidos, 53 de 75 territorios a la primera | La reduccion: puerta de relanzamiento y comprobaciones previas por causa, esperan aprobacion del propietario (diseno) |
-| T-531 | herramientas/paquete_datos_abiertos.py (empaquetar/validar), herramientas/pintar_provincia.py, tests/test_t531_paquete_datos_abiertos.py (#1087). En main datos_abiertos/index.html NO tiene application/ld+json ni hay datapackage.json | Ejecutar empaquetar sobre el paquete materializado, publicarlo (JSON-LD en la pagina) y asignar DOI. Es publicacion: frase del propietario |
+| T-531 | herramientas/paquete_datos_abiertos.py (empaquetar/validar), herramientas/pintar_provincia.py, tests/test_t531_paquete_datos_abiertos.py (#1087). En main datos/datos_abiertos/index.html NO tiene application/ld+json ni hay datapackage.json | Ejecutar empaquetar sobre el paquete materializado, publicarlo (JSON-LD en la pagina) y asignar DOI. Es publicacion: frase del propietario |
 | T-538 | herramientas/metricas_proceso.py 1.2.0 con motor_por_territorio (#1082), 22 tests. Pero orchestracion/metricas_proceso.json en main sigue con generado=2026-11-09 y sin motor_por_territorio | Que el job semanal de P90 regenere el fichero (proximo lunes 7-12 segun el registro) y comprobar fecha posterior y % motor por territorio |
 | T-548 | docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md y T-548_inventario/ (#1089): 18,6 % aserciones de texto, 104 de 398 ficheros de codigo sin cita | Bajar aserciones de texto a <10 % y 0 ficheros de codigo sin cita ni motivo (criterio T-509): cambios de tests y retiradas |
 

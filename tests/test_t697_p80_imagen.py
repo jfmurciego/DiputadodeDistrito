@@ -1,7 +1,7 @@
 """T-697 (D-284): P80 ejecuta el motor dentro de la imagen ddd-production de P20 y falla cerrado si el entorno no coincide.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-Sin valores vivos fijados (T-728): el Python esperado, las huellas y los pines salen del Dockerfile, de LINEA_BASE.json y de requirements.lock, leídos aquí
+Sin valores vivos fijados (T-728): el Python esperado, las huellas y los pines salen del Dockerfile, de LINEA_BASE.json y de operacion/requirements.lock, leídos aquí
 con su propia expresión; los desajustes se fabrican a partir de ellos (sintéticos).
 """
 import hashlib
@@ -25,9 +25,9 @@ P80 = yaml.safe_load((WF / "p80-verificacion-motor.yml").read_text(encoding="utf
 SHA = "0123456789abcdef0123456789abcdef01234567"
 IMAGEN = f"ddd-production:{SHA}"
 # Valores esperados derivados de las fuentes, no copiados (T-728).
-PY_IMAGEN = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)", (ROOT / "Dockerfile").read_text(encoding="utf-8")).group(1)
+PY_IMAGEN = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)", (ROOT / "operacion/Dockerfile").read_text(encoding="utf-8")).group(1)
 LB = json.loads((ROOT / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json").read_text(encoding="utf-8"))
-PINES = {k.lower(): v for k, v in re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", (ROOT / "requirements.lock").read_text(encoding="utf-8"))}
+PINES = {k.lower(): v for k, v in re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", (ROOT / "operacion/requirements.lock").read_text(encoding="utf-8"))}
 _mayor, _menor, _parche = PY_IMAGEN.split(".")
 OTRO_PY = f"{_mayor}.{int(_menor) + 2}.{_parche}"  # otro menor (el desajuste de T-697: el runner usaba otro Python que la imagen)
 OTRO_PARCHE = f"{_mayor}.{_menor}.{int(_parche) + 5}"
@@ -342,7 +342,7 @@ class WorkflowP80(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
 
     def _arrancar(self, coincide):
-        """`arrancar` con `docker` y `aws` falsos: el sha256 de Dockerfile y requirements.lock de dentro coincide o no con el del árbol."""
+        """`arrancar` con `docker` y `aws` falsos: el sha256 de Dockerfile y operacion/requirements.lock de dentro coincide o no con el del árbol."""
         d = Path(tempfile.mkdtemp())
         (d / "docker").write_text(
             '#!/usr/bin/env bash\nif [[ "$*" == *sha256sum* ]]; then\n  f="${@: -1}"; f="${f#/app/}"\n'

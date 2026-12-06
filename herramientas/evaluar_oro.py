@@ -8,9 +8,9 @@ FECHA: 2026-11-07
 ESTADO: candidato
 CAMBIOS: versión inicial.
 MOTIVO: §8 del framework de agentes: un agente no se da por listo hasta cazar los defectos históricos.
-QUÉ HACE: valida los casos de `evals/oro/casos/*.json`, prepara la entrada de cada caso sin la respuesta
+QUÉ HACE: valida los casos de `pruebas/evals/oro/casos/*.json`, prepara la entrada de cada caso sin la respuesta
   (`--preparar`), puntúa la salida JSON de un agente (revisor, forense o calibración) contra lo esperado y, con
-  `--anotar`, añade una fila a `evals/oro/LIBRO_DE_COSTES.md`.
+  `--anotar`, añade una fila a `pruebas/evals/oro/LIBRO_DE_COSTES.md`.
 NO HACE: llamar a modelos, descargar artefactos ni leer la red. Solo biblioteca estándar.
 ANTERIOR: ninguna (fichero nuevo)
 
@@ -32,8 +32,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CASOS_DIR = ROOT / "evals" / "oro" / "casos"
-LIBRO = ROOT / "evals" / "oro" / "LIBRO_DE_COSTES.md"
+CASOS_DIR = ROOT / "pruebas/evals" / "oro" / "casos"
+LIBRO = ROOT / "pruebas/evals" / "oro" / "LIBRO_DE_COSTES.md"
 ESQUEMA = "ddd.oro/1.0"
 
 TIPOS = {"revision": "revisor", "forense": "forense", "calibracion": "cualquiera"}

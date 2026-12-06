@@ -37,7 +37,7 @@ def construir(site: Path, hasta_v3=False):
     """Copias del paso «Construir sitio candidato completo» (visor raíz, v2, v3, v4 y NO_PUBLICAR) y los pasos de portada."""
     run = _pasos()["Construir sitio candidato completo"]["run"]
     lineas = [l.split("  #")[0].strip() for l in run.splitlines()
-              if l.strip().startswith(("rm -rf /tmp/site-candidate &&", "cp visor/", "cp -R visor/v2/", "mkdir -p /tmp/site-candidate/v4", "while IFS="))]
+              if l.strip().startswith(("rm -rf /tmp/site-candidate &&", "cp web/visor/", "cp -R web/visor/v2/", "mkdir -p /tmp/site-candidate/v4", "while IFS="))]
     assert len(lineas) == 7, lineas  # mkdir, raíz, nacional, v2, v3, v4 y NO_PUBLICAR: si cambian, este test se revisa
     for l in lineas:
         subprocess.run(["bash", "-eo", "pipefail", "-c", l.replace("/tmp/site-candidate", str(site))], cwd=ROOT, check=True)
@@ -82,9 +82,9 @@ class Sitio(unittest.TestCase):
 
     def test_raiz_es_la_portada_v4(self):
         self.assertIn("url=v3/", (self.antes / "index.html").read_text(encoding="utf-8"))  # guardia: antes la raíz redirigía a la V3
-        self.assertEqual((self.site / "index.html").read_bytes(), (ROOT / "visor/v4/index.html").read_bytes())
+        self.assertEqual((self.site / "index.html").read_bytes(), (ROOT / "web/visor/v4/index.html").read_bytes())
         for f in ("comprender.html", "mapa/index.html", "mapa/explorar.js", "app.js", "styles.css", "assets/logotipo_espana.webp"):
-            self.assertEqual((self.site / f).read_bytes(), (ROOT / "visor/v4" / f).read_bytes(), f)
+            self.assertEqual((self.site / f).read_bytes(), (ROOT / "web/visor/v4" / f).read_bytes(), f)
         for e in ("NO_PUBLICAR.txt", "cabecera.html", "auditoria-registro.html", "mapa/ejemplo"):
             self.assertFalse((self.site / e).exists(), e)  # lo no publicable tampoco llega a la raíz
 
@@ -96,8 +96,8 @@ class Sitio(unittest.TestCase):
     def test_ningun_href_visible_acaba_en_index_html(self):
         paginas = ["index.html", "comprender.html", "mapa/index.html", "v4/index.html", "v4/comprender.html", "v4/mapa/index.html"]
         textos = {p: self.html(p) for p in paginas}
-        textos["docs (Zensical)"] = (ROOT / "documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
-        textos["docs/index.md"] = (ROOT / "documentacion_publica/docs/index.md").read_text(encoding="utf-8")
+        textos["docs (Zensical)"] = (ROOT / "documentacion/documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
+        textos["docs/index.md"] = (ROOT / "documentacion/documentacion_publica/docs/index.md").read_text(encoding="utf-8")
         mal = re.compile(r'(?:href="|\]\()[^")]*index\.html')
         self.assertIsNotNone(mal.search('<a href="../index.html">'))  # guardia
         for p, t in textos.items():
@@ -114,7 +114,7 @@ class Sitio(unittest.TestCase):
         abs_ = re.compile(r'(?:href|src|action)="/(?!/)')
         self.assertIsNotNone(abs_.search('<a href="/">'))  # guardia
         self.assertIsNone(abs_.search('<a href="//cdn.example">'))  # «//» es otra cosa (protocolo relativo) y aquí no lo hay
-        fuentes = sorted((ROOT / "visor/v4").rglob("*.html")) + [ROOT / "documentacion_publica/overrides/main.html"]
+        fuentes = sorted((ROOT / "web/visor/v4").rglob("*.html")) + [ROOT / "documentacion/documentacion_publica/overrides/main.html"]
         fuentes += [self.site / p for p in ("v4/index.html", "v4/comprender.html", "v4/mapa/index.html")]
         for p in fuentes:
             self.assertIsNone(abs_.search(p.read_text(encoding="utf-8")), p)
@@ -125,7 +125,7 @@ class Sitio(unittest.TestCase):
             nav = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', self.html(p), re.S).group(1)
             got = {t: resolver(p, h) for h, t in re.findall(r'<a href="([^"]*)"[^>]*>([^<]+)</a>', nav)}
             self.assertEqual(got, esperado, p)
-        zens = (ROOT / "documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
+        zens = (ROOT / "documentacion/documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
         nav = re.search(r'<nav class="main-nav"[^>]*>(.*?)</nav>', zens, re.S).group(1)
         got = {t: resolver("docs/metodo.html", h) for h, t in re.findall(r'<a href="([^"]*)"[^>]*>([^<]+)</a>', nav)}
         self.assertEqual(got, esperado)
@@ -151,7 +151,7 @@ class Sitio(unittest.TestCase):
                          "/data/viewer-results.json", "/datos/catalogo_procedencia.json", "/v2/datos/territorial.json"):
             self.assertIn(esperado, publicas.values())
         for r in ("/v2/datos/provincias.json", "/v2/datos/comunidades.json"):
-            self.assertTrue((self.site / r.lstrip("/")).is_file(), r)  # salen de visor/v2, copiado entero
+            self.assertTrue((self.site / r.lstrip("/")).is_file(), r)  # salen de web/visor/v2, copiado entero
 
     def test_v4_redirige_a_la_raiz(self):
         esperado = {"v4/index.html": "/", "v4/comprender.html": "/comprender.html", "v4/mapa/index.html": "/mapa/"}
@@ -168,7 +168,7 @@ class Sitio(unittest.TestCase):
         v1 = self.html("v1/index.html")
         self.assertIn('<base href="../">', v1)
         for n in ("app.js", "escenarios.js", "styles.css"):
-            self.assertEqual((self.site / "v1" / n).read_bytes(), (ROOT / "visor" / n).read_bytes(), n)
+            self.assertEqual((self.site / "v1" / n).read_bytes(), (ROOT / "web/visor" / n).read_bytes(), n)
             self.assertIn(f'"v1/{n}"', v1)  # con base ../ → /v1/<n>, sin chocar con los de la V4 en la raíz
 
     def test_no_se_promociona_dos_veces(self):
@@ -187,7 +187,7 @@ class Workflow(unittest.TestCase):
         validar = _pasos()["Validar sitio candidato completo"]["run"]
         self.assertNotIn("url=v3/", validar)
         self.assertIn("<title>Diputado de Distrito | Portada</title>", validar)
-        self.assertEqual(preparar_portada_v4.MARCA_V4 in (ROOT / "visor/v4/index.html").read_text(encoding="utf-8"), True)
+        self.assertEqual(preparar_portada_v4.MARCA_V4 in (ROOT / "web/visor/v4/index.html").read_text(encoding="utf-8"), True)
 
     def test_paso_nuevo_pasa_bash_n(self):
         subprocess.run(["bash", "-n", "-c", _pasos()["Promocionar la V4 como portada oficial (T-428)"]["run"]], check=True)

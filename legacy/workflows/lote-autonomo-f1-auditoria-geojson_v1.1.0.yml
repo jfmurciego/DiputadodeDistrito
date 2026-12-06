@@ -85,7 +85,7 @@ jobs:
           for k,p in [("aragon",r/"territorios/aragon/config/aragon_2025.yaml"),("castilla_y_leon",r/"territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"),("extremadura",r/"territorios/extremadura/config/extremadura_2025.yaml")]:
             lines=p.read_text(encoding="utf-8").splitlines()
             out["contracts"][k]={x.strip().split(":",1)[0]:x.strip().split(":",1)[1].strip() for x in lines if x.strip().startswith(("population_floor_ratio:","population_cap_ratio:","target_tolerance_ratio:","municipality_atomicity_limit_ratio:"))}
-          a=r/"resultados/ejecuciones";b=r/"territorios/aragon/resultados/ejecuciones"
+          a=r/"datos/ejecuciones_registradas/ejecuciones";b=r/"territorios/aragon/resultados/ejecuciones"
           if a.exists() and b.exists():
             common={p.relative_to(a) for p in a.rglob("*") if p.is_file()} & {p.relative_to(b) for p in b.rglob("*") if p.is_file()}
             out["findings"].append({"id":"duplicate_root_aragon_evidence","files":len(common),"equal":sum((a/p).read_bytes()==(b/p).read_bytes() for p in common)})
@@ -123,7 +123,7 @@ jobs:
             s.append(json.loads(p.read_text()))
           pathlib.Path("lote-final/RUN_SUMMARY.json").write_text(json.dumps({"run_id":os.environ["GITHUB_RUN_ID"],"statuses":s},ensure_ascii=False,indent=2))
           PY
-          dest=resultados/lotes_autonomos/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          dest=datos/ejecuciones_registradas/lotes_autonomos/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           mkdir -p "$dest"; cp -R lote-recibido lote-final "$dest/"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$dest"; git diff --cached --quiet || git commit -m "data: lote autónomo F1 $GITHUB_RUN_ID"; git push

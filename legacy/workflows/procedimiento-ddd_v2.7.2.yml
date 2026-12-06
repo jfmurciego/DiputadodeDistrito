@@ -201,7 +201,7 @@ jobs:
           set -euo pipefail
           src="ejecuciones/$DDD_RUN_ID"
           test -d "$src/auditoria" || exit 0
-          dst="resultados/ejecuciones/$DDD_RUN_ID"
+          dst="datos/ejecuciones_registradas/ejecuciones/$DDD_RUN_ID"
           mkdir -p "$dst"
           cp -R "$src/auditoria/"* "$dst/"
           cp "$src/VALIDACION.json" "$dst/" 2>/dev/null || true

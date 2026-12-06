@@ -2,7 +2,7 @@
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
  * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.0.0_20261202.js
  * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
- * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
+ * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = web/visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
  * Castilla y León `secundaria` (aviso suave), Andalucía `oficial` y Canarias sin el campo (sin aviso). Salida: un JSON por ancho.
  * CAPTURAS_DIR (opcional) guarda una captura de escritorio (1366) y una de móvil (390), deviceScaleFactor 2. */
 "use strict";
@@ -20,15 +20,15 @@ const ent = (id, clave, procedencia) => ({ id, ambito: "AUT", nombre: clave, eti
   ...(procedencia === undefined ? {} : { procedencia }) });
 const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
   territorios: [ent("aut01", AND, "oficial"), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
-const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos_abiertos/INDEX.json") };
+const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos/datos_abiertos/INDEX.json") };
 function ruta(u) {
   if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
   if (u === "/mapa/datos.json") return { cuerpo: "{}", tipo: "application/json" }; // sin origen remoto: rutas relativas al sitio
   if (u === "/data/viewer-results.json") return { cuerpo: JSON.stringify({ results: [] }), tipo: "application/json" };
   let f = FUENTES[u];
-  if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "visor/v4", u);
+  if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "web/visor/v4", u);
   if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "visor", u);
-  if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "visor/v4", u);
+  if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "web/visor/v4", u);
   if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
   return { cuerpo: fs.readFileSync(f), tipo: TIPOS[path.extname(f)] || "application/octet-stream" };
 }

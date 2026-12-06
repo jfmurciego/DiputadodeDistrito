@@ -9,7 +9,7 @@ FECHA: 2026-12-02
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.
-QUÉ HACE: `anadir --informe informe_zenodo.json --sumas SHA256SUMS [--ruta visor/v4/doi_versiones.json]` añade una fila por versión
+QUÉ HACE: `anadir --informe informe_zenodo.json --sumas SHA256SUMS [--ruta web/visor/v4/doi_versiones.json]` añade una fila por versión
   depositada (versión, etiqueta, entorno, DOI de versión y de concepto, fecha, paquetes con su sha256). Solo añade: si la versión ya
   está en ese entorno con otro DOI, falla; si es idéntica, no hace nada. `comprobar --version V --entorno E` falla si falta la fila.
   `faltantes(versiones, filas)` devuelve las versiones publicadas con paquete que no tienen fila (lo usa el test).
@@ -24,7 +24,7 @@ import re
 import sys
 from pathlib import Path
 
-RUTA = Path(__file__).resolve().parents[1] / "visor" / "v4" / "doi_versiones.json"
+RUTA = Path(__file__).resolve().parents[1] / "web/visor" / "v4" / "doi_versiones.json"
 SERIE = "10.5281/zenodo.24448721"  # DOI de concepto de la serie (README y CITATION.cff)
 DOI = {"Zenodo": re.compile(r"^10\.5281/zenodo\.\d+$"), "prueba": re.compile(r"^10\.5072/zenodo\.\d+$")}
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")

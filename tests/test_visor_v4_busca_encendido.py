@@ -28,8 +28,8 @@ class Encendido(unittest.TestCase):
     def test_bandera_apagada_no_sube_nada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "visor/v4/mapa").mkdir(parents=True)
-            (raiz / "visor/v4/mapa/explorar.js").write_text("const BUSCA_TU_DISTRITO=false;", encoding="utf-8")
+            (raiz / "web/visor/v4/mapa").mkdir(parents=True)
+            (raiz / "web/visor/v4/mapa/explorar.js").write_text("const BUSCA_TU_DISTRITO=false;", encoding="utf-8")
             sitio = Path(t) / "sitio"
             self.assertFalse(pb.preparar(sitio, raiz=raiz))
             self.assertFalse((sitio / "datos").exists())
@@ -48,7 +48,7 @@ class Encendido(unittest.TestCase):
         self.assertIn("python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate", wf)
 
     def test_cita_del_ine_con_la_formula_del_aviso_legal(self):
-        js = (ROOT / "visor/v4/mapa/buscar.js").read_text(encoding="utf-8")
+        js = (ROOT / "web/visor/v4/mapa/buscar.js").read_text(encoding="utf-8")
         self.assertIn(FORMULA_INE + " (Callejero del Censo Electoral, 30-06-2023)", js)
         self.assertIn("ATRIBUCION", re.search(r'var ayuda = el\("small".*', js).group(0))
 
@@ -58,7 +58,7 @@ def sitio_falso(t):
     s = Path(t) / "sitio"
     (s / "mapa").mkdir(parents=True)
     for n in ("explorar.js", "buscar.js"):
-        (s / "mapa" / n).write_bytes((ROOT / "visor/v4/mapa" / n).read_bytes())
+        (s / "mapa" / n).write_bytes((ROOT / "web/visor/v4/mapa" / n).read_bytes())
     return s
 
 

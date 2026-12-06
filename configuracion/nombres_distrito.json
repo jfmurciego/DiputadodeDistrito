@@ -8,6 +8,6 @@
     "aut07": "territorios/aut07/resultados/ejecuciones/gh-34701897922-1/M06/composicion_distritos.csv",
     "aut11": "territorios/aut11/resultados/ejecuciones/gh-34703213474-1/M06/composicion_distritos.csv"
   },
-  "output_csv": "resultados/fase1/NOMBRES_DISTRITO.csv",
-  "output_report": "resultados/fase1/NOMBRES_DISTRITO_INFORME.json"
+  "output_csv": "datos/ejecuciones_registradas/fase1/NOMBRES_DISTRITO.csv",
+  "output_report": "datos/ejecuciones_registradas/fase1/NOMBRES_DISTRITO_INFORME.json"
 }

@@ -11,7 +11,7 @@ Diputado de Distrito (DDD) es un **motor modular y reproducible** que construye,
 
 La geometría de los distritos nunca depende de los resultados electorales: estos se incorporan después, sobre el mapa ya generado.
 
-El estado operativo por territorio no está en este documento: lo genera el sistema en `docs/ESTADO.md` y en el dashboard (`dashboard/`).
+El estado operativo por territorio no está en este documento: lo genera el sistema en `docs/ESTADO.md` y en el dashboard (`web/dashboard/`).
 
 <!-- DDD:ESTADO:INICIO -->
 # Estado operativo del proyecto
@@ -201,27 +201,27 @@ El visor solo muestra lo registrado en `orchestracion/publicaciones_visor.json`.
 | `ddd_ensemble/` | Ensembles de planes alternativos |
 | `herramientas/` | Scripts de operación, auditoría y baterías |
 | `territorios/` | Contrato, entradas, resultados y evidencias por territorio |
-| `configuracion/`, `schemas/` | Política de generación, tablas maestras y esquemas |
+| `configuracion/`, `pruebas/schemas/` | Política de generación, tablas maestras y esquemas |
 | `fuentes/`, `inputs/` | Catálogo de fuentes oficiales y entradas con sha256 |
 | `datos/` | Composición del mapa vigente y resultados electorales |
-| `datos_abiertos/` | Paquete de datos abiertos (ver abajo) |
+| `datos/datos_abiertos/` | Paquete de datos abiertos (ver abajo) |
 | `orchestracion/` | Campañas, catálogo de procedencia, registro de publicaciones |
-| `visor/`, `dashboard/` | Visor público y dashboard |
-| `documentacion_publica/` | Sitio de documentación |
+| `web/visor/`, `web/dashboard/` | Visor público y dashboard |
+| `documentacion/documentacion_publica/` | Sitio de documentación |
 | `docs/` | Arquitectura, guías, estudios y registro de cambios |
-| `tests/`, `evals/` | Pruebas y conjunto de oro |
+| `tests/`, `pruebas/evals/` | Pruebas y conjunto de oro |
 | `legacy/` | Copias anteriores de los ficheros versionados |
 
 ## Datos abiertos
 
-`datos_abiertos/` contiene, por territorio, los distritos en GeoJSON, el ganador por distrito de las generales de 2023 en CSV y una ficha estática de cada distrito. `datos_abiertos/INDEX.json` recoge run de origen y sha256 de cada fichero. Detalle y licencia: `datos_abiertos/README.md`.
+`datos/datos_abiertos/` contiene, por territorio, los distritos en GeoJSON, el ganador por distrito de las generales de 2023 en CSV y una ficha estática de cada distrito. `datos/datos_abiertos/INDEX.json` recoge run de origen y sha256 de cada fichero. Detalle y licencia: `datos/datos_abiertos/README.md`.
 
 ## Cómo reproducir
 
 1. Las dependencias están fijadas en los ficheros `requirements*.lock` y el entorno en el `Dockerfile`.
-2. En local, con Docker: `./ddd-local.sh comprobar` y `./ddd-local.sh construir`; el resto de operaciones están en `docs/INSTALACION_LOCAL.md`.
+2. En local, con Docker: `./operacion/ddd-local.sh comprobar` y `./operacion/ddd-local.sh construir`; el resto de operaciones están en `docs/INSTALACION_LOCAL.md`.
 3. La ejecución territorial se lanza con «P00 Campaña» o con el Gestor (arriba). El motor se ejecuta con `PYTHONHASHSEED=0`; sin él, `competir` falla cerrado.
-4. Los datos abiertos se verifican con `sha256sum` contra `datos_abiertos/INDEX.json`.
+4. Los datos abiertos se verifican con `sha256sum` contra `datos/datos_abiertos/INDEX.json`.
 5. Pruebas: `python -m unittest discover tests`.
 
 ## Fuentes oficiales y licencias
@@ -234,8 +234,8 @@ El visor solo muestra lo registrado en `orchestracion/publicaciones_visor.json`.
 
 Las fuentes oficiales conservan sus propias condiciones de reutilización.
 
-- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026: se puede leer y ejecutar sin fines comerciales (investigación, comprobación); no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió la licencia propia 1.1.0 (`legacy/licencias/`); lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Material de terceros y demás avisos: `AVISOS_LICENCIA.md`.
-- **Datos** (`datos_abiertos/`): CC BY 4.0, citando «Diputado de Distrito» y el run de procedencia.
+- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026: se puede leer y ejecutar sin fines comerciales (investigación, comprobación); no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió la licencia propia 1.1.0 (`legacy/licencias/`); lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Material de terceros y demás avisos: `archivo/AVISOS_LICENCIA.md`.
+- **Datos** (`datos/datos_abiertos/`): CC BY 4.0, citando «Diputado de Distrito» y el run de procedencia.
 
 ## Cómo citar
 

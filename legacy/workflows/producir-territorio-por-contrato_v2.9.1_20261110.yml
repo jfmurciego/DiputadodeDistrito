@@ -62,7 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash

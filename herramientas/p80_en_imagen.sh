@@ -23,7 +23,7 @@ case "${1:-}" in
   arrancar)
     mapfile -t E < <(envs)
     # La imagen es la de ESTE árbol: lo que COPY . /app metió dentro (sin montar nada) tiene el mismo sha256 que el Dockerfile y el lock del checkout.
-    for f in Dockerfile requirements.lock; do
+    for f in Dockerfile operacion/requirements.lock; do
       dentro="$(docker run --rm --entrypoint sha256sum "$IMAGEN" "/app/$f" | cut -d' ' -f1)"
       fuera="$(sha256sum "$f" | cut -d' ' -f1)"
       [[ -n "$dentro" && "$dentro" == "$fuera" ]] || { echo "::error::P80_IMAGEN_DISTINTA: $f de la imagen $IMAGEN (${dentro:-ilegible}) no es el del árbol (${fuera})"; exit 4; }

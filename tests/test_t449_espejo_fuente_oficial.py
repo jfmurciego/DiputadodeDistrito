@@ -385,7 +385,7 @@ class Descubrir(unittest.TestCase):
             "https://datosabiertos.castillalamancha.es/": (301, {"location": "/system/404"}, b""),
             "https://datosabiertos.castillalamancha.es/system/404": (404, {}, b"<html>404</html>"),
             "https://elecciones.castillalamancha.es/": (200, {"content-type": "text/html"},
-                b'<a href="/resultados/2023">Resultados 2023</a><a href="https://otro.invalid/2023.xlsx">fuera</a>'
+                b'<a href="/datos/ejecuciones_registradas/2023">Resultados 2023</a><a href="https://otro.invalid/2023.xlsx">fuera</a>'
                 b'<a href="/files/otra-cosa.xlsx">sin a\xc3\xb1o</a>'),
             "https://elecciones.castillalamancha.es/resultados/2023": (200, {"content-type": "text/html"},
                 b'<a href="/sites/default/files/2023-06/Resultados_municipios_2023.xlsx">Excel</a>'

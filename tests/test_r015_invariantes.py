@@ -273,7 +273,7 @@ class GovernanceHeaders(unittest.TestCase):
         "herramientas/generar_outputs_auditables.py",
         "herramientas/registrar_ejecucion.py",
         "herramientas/validar_ejecucion.py",
-        "procedimiento.sh",
+        "operacion/procedimiento.sh",
     ]
     CANONICAL_VERSIONED_DOCS = [
         "README.md",

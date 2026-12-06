@@ -14,7 +14,7 @@ REUSABLE=ROOT/".github/workflows/p40-publicacion.yml"
 
 class DashboardPages(unittest.TestCase):
     def test_dashboard_fuente_y_snapshot_publicado_existen(self):
-        for base in (ROOT/"dashboard",ROOT/"publicado/dashboard"):
+        for base in (ROOT/"web/dashboard",ROOT/"publicado/dashboard"):
             for name in ("index.html","app.js","styles.css"):
                 self.assertTrue((base/name).is_file())
         self.assertTrue((ROOT/"publicado/dashboard/status.json").is_file())
@@ -83,7 +83,7 @@ class DashboardPages(unittest.TestCase):
         reusable=REUSABLE.read_text(encoding="utf-8")
         self.assertIn("cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/",reusable)
         self.assertIn("path: /tmp/site-candidate",reusable)  # T-454: `with:` multilínea (nombre de artefacto por intento)
-        self.assertNotIn("cp dashboard/index.html",reusable)
+        self.assertNotIn("cp web/dashboard/index.html",reusable)
 
     def test_promocion_dashboard_serializa_solo_la_escritura_compartida(self):
         manual=MANUAL.read_text(encoding="utf-8")
@@ -93,7 +93,7 @@ class DashboardPages(unittest.TestCase):
         self.assertNotIn("git pull --rebase origin main",manual.split("  publicar:")[0])  # el publicador (job `publicar`) conserva su sincronización propia
 
     def test_visor_enlaza_dashboard(self):
-        html=(ROOT/"visor/index.html").read_text(encoding="utf-8")
+        html=(ROOT/"web/visor/index.html").read_text(encoding="utf-8")
         self.assertIn('href="dashboard/"',html)
 
     def test_evidencia_oculta_de_publicacion_se_sube(self):
@@ -103,7 +103,7 @@ class DashboardPages(unittest.TestCase):
         self.assertNotIn("upload-artifact",reusable)
 
     def test_dashboard_conserva_estado_operativo_y_anade_activacion_completa(self):
-        html=(ROOT/"dashboard/index.html").read_text(encoding="utf-8")
+        html=(ROOT/"web/dashboard/index.html").read_text(encoding="utf-8")
         self.assertIn('data-view="operational"',html)
         self.assertIn('data-view="activation"',html)
         self.assertIn('id="view-operational"',html)
@@ -113,7 +113,7 @@ class DashboardPages(unittest.TestCase):
         self.assertIn("Cuadro maestro de Activación",html)
 
     def test_activacion_presenta_solo_su_fase(self):
-        html=(ROOT/"dashboard/index.html").read_text(encoding="utf-8")
+        html=(ROOT/"web/dashboard/index.html").read_text(encoding="utf-8")
         activation=html.split('id="view-activation"',1)[1]
         for forbidden in ("M04","M06","Generación territorial","Publicación opcional"):
             self.assertNotIn(forbidden,activation)
@@ -128,7 +128,7 @@ class DashboardPages(unittest.TestCase):
             self.assertIn(expected,activation)
 
     def test_activacion_tiene_seis_tarjetas_mapa_ficha_y_embudo(self):
-        js=(ROOT/"dashboard/app.js").read_text(encoding="utf-8")
+        js=(ROOT/"web/dashboard/app.js").read_text(encoding="utf-8")
         for label in (
             "Activadas",
             "Activables ahora",
@@ -156,7 +156,7 @@ class DashboardPages(unittest.TestCase):
             self.assertIn(step,js)
 
     def test_dashboard_activacion_solo_presenta_dictamen_y_par_durable(self):
-        js=(ROOT/"dashboard/app.js").read_text(encoding="utf-8")
+        js=(ROOT/"web/dashboard/app.js").read_text(encoding="utf-8")
         self.assertIn("data.source_readiness",js)
         self.assertIn("row.activation",js)
         self.assertIn("row.territorial",js)
@@ -169,14 +169,14 @@ class DashboardPages(unittest.TestCase):
     def test_assets_fuente_y_publicados_del_dashboard_estan_sincronizados(self):
         for name in ("index.html","app.js","styles.css"):
             self.assertEqual(
-                (ROOT/"dashboard"/name).read_text(encoding="utf-8"),
+                (ROOT/"web/dashboard"/name).read_text(encoding="utf-8"),
                 (ROOT/"publicado/dashboard"/name).read_text(encoding="utf-8"),
                 name,
             )
 
     def test_dashboard_no_expone_preflight(self):
-        html=(ROOT/"dashboard/index.html").read_text(encoding="utf-8").lower()
-        js=(ROOT/"dashboard/app.js").read_text(encoding="utf-8").lower()
+        html=(ROOT/"web/dashboard/index.html").read_text(encoding="utf-8").lower()
+        js=(ROOT/"web/dashboard/app.js").read_text(encoding="utf-8").lower()
         self.assertNotIn("preflight",html); self.assertNotIn("preflight",js); self.assertIn("validación",js)
 
 if __name__=="__main__":

@@ -9,7 +9,7 @@ ANTERIOR: ninguna (fichero nuevo)
 QUÉ PRUEBA: (criterio 4) pulido.py no usa max_time_in_seconds ni lee el reloj; los topes están en la huella;
   (criterio 5) NO_APLICA con su motivo con K = 1, función ≠ D8 y exacto en óptimo demostrado; el pulido mejora una
   semilla mala, se repite, no sube el desvío máximo de la semilla y no empeora nunca.
-Sin skip: ortools es dependencia de Deslinde (requirements-exacto.lock), como en test_t297.
+Sin skip: ortools es dependencia de Deslinde (operacion/requirements-exacto.lock), como en test_t297.
 """
 from __future__ import annotations
 

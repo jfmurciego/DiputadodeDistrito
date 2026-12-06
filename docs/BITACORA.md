@@ -34,7 +34,7 @@ Seguir afinando Aragón entra ya en grano fino. La siguiente prueba de madurez e
 - rutas raíz históricas de Aragón se mantienen temporalmente como compatibilidad hasta generalizar el workflow.
 
 ### Cambios técnicos
-`procedimiento.sh` pasa a v2.2.0 y deriva `run_name` desde el YAML; elimina la caché codificada como `aragon_2025` y acepta cualquier `DDD_PARAMS` compatible. No cambia ningún algoritmo territorial.
+`operacion/procedimiento.sh` pasa a v2.2.0 y deriva `run_name` desde el YAML; elimina la caché codificada como `aragon_2025` y acepta cualquier `DDD_PARAMS` compatible. No cambia ningún algoritmo territorial.
 
 Se crean `docs/ARQUITECTURA_MULTI_TERRITORIO.md`, `docs/CONTRATO_TERRITORIO.md` y `docs/CONTINUIDAD_CASTILLA_Y_LEON.md`.
 

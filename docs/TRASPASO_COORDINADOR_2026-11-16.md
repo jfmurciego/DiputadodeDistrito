@@ -63,13 +63,13 @@ Pendiente: contrastar el extracto con un paquete real aut11 r4 antes de la P50. 
 1. La 00 en «Generar desde fuente»/«Desde el principio» no pasa por validate_durable_assets: lee recibos en crudo; el filtro de id va en build_plan antes de planificar, para todos los modos.
 2. Descarta solo alias conocidos (variantes()): un recibo sin territory_id (fixture sintética) no es alias.
 3. territorial_identity con esperado devuelve territory_id=variante: comparar identity["territory_id"]==canónico reconoce la huella vieja sin habilitar reuso.
-4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin inputs/ ni resultados/, ~140 MB→4 MB) + enlaces a modulos/herramientas/ddd_core en raíz temporal.
+4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin inputs/ ni datos/ejecuciones_registradas/, ~140 MB→4 MB) + enlaces a modulos/herramientas/ddd_core en raíz temporal.
 5. Antes de atribuirte un fallo, compáralo con el commit anterior y con main en worktrees aparte.
 6. Suite como CI local: repartir_tests.py --grupos 5 --grupo N en paralelo con DDD_EN_PR=1 (~8 min).
 ## T-325 (#820@d44c371)
 1. Commons/Wikipedia dan 429 (Retry-After ~30 s) desde IP compartida: batch y esperar. wikidata.org y thumb.wikimedia.org bloqueados; upload.wikimedia.org sí (/thumb/<ruta>/960px-<nombre>).
 2. pageimages de es.wikipedia da banderas y prop=images sale alfabético: usar generator=search en Commons + extmetadata, filtro por título y hoja de contactos.
-3. El workflow de publicación copia visor/v2/ entero y de v3 solo 4 ficheros: recursos nuevos en visor/v2/.
+3. El workflow de publicación copia web/visor/v2/ entero y de v3 solo 4 ficheros: recursos nuevos en web/visor/v2/.
 4. CC BY/BY-SA exigen indicar cambios: guardar `cambios` por imagen, mostrarlos en el pie, créditos y NOTICE; LICENSE solo con decisión del propietario.
 5. Tests JS no corren en la CI de unittest (sin Node).
 6. `git checkout <fichero>` tras una mutación de prueba pierde la edición sin commitear.
@@ -89,7 +89,7 @@ Pendiente: contrastar el extracto con un paquete real aut11 r4 antes de la P50. 
 ## T-323b (#797 fusionada)
 Probar con python3.11 (el de la CI), no el 3.13 local (f-string con backslash en la expresión = SyntaxError en 3.11); tests que fijan `if:` exactos de preparacion-fuentes.yml: caducada, reutilizacion (+ huerfana/preflight por `in`); la copia R2 del padrón va con tabulador y el INE sirve ';': comparar en forma canónica.
 ## T-362 hotfix (#836)
-Un test que afirma sobre INDEX.json o un MANIFEST vivo con ids concretos se rompe al registrar ids nuevos: dict sintético. En el contenedor cloud: pip install -r requirements.lock --ignore-installed PyYAML (+ shapely).
+Un test que afirma sobre INDEX.json o un MANIFEST vivo con ids concretos se rompe al registrar ids nuevos: dict sintético. En el contenedor cloud: pip install -r operacion/requirements.lock --ignore-installed PyYAML (+ shapely).
 ## T-360 (#839, en revisión)
 Quitar un grupo único exige re-derivar, no rebasar (pull --rebase sobre YAML/JSON compartidos choca): delta JSON por claves + reaplicar desde el HEAD vigente; test de concurrencia con barrera antes del primer push y backoff con la misma forma que el de producción (con backoff lineal fijo, una cadena se quedó sin turno 10 veces); los bloques run: pierden la sangría al extraerlos en tests.
 ## T-360 cierre (#839 fusionada 5bad36c)
@@ -123,7 +123,7 @@ Todo workflow nuevo con upload-artifact se clasifica en tests/test_artefactos_ci
 ## T-387/T-379/T-388 (diseño P00, estado de campaña, Zenodo)
 Reutilizable no puede subir permisos del llamador (startup_failure aunque el job tenga if falso): llamar con contents: read y registro en reutilizable propio. Los secretos de repositorio los lee cualquier rama lanzada por API: «la rama no escribe en main» solo es firme con secretos de ENTORNO limitado a main; un job con environment lanzado desde rama no permitida falla, no se salta. Una PR creada con GITHUB_TOKEN no lanza workflows (sin veredicto). `queue: max` y su 100 solo bajo actions-nga; la cola por defecto sustituye a la que espera: «rechazar una segunda campaña» exige comprobarlo en un job, no con concurrency. Una salida numérica no basta para clasificar una causa (el exit 75 tiene 3 orígenes, uno no transitorio): exige el código impreso. Sanear en lugar de rechazar mantiene «rojo por territorio» sin inyección en el issue. Un 400/422 genérico no autoriza una acción irreversible (serie de DOI): discriminar por campo y exigir input explícito. `a && secrets.X || secrets.Y` cruza secretos: un paso por destino. Criterio de recuento explícito (25 usos de la app = líneas con secrets.DDD_REGISTRO_APP_ID fuera de comentarios). El ruleset proteger-main exige solo `veredicto`; `pruebas` existe en toda PR (comprobado en 60).
 ## T-389 (#865) / T-377 / Operador
-Las 5 tablas T-364b se regeneran en ~6 min desde la nube (INE baja sin R2). El test de contratos asumía BLOQUEADA_SIN_DATO ⇔ secciones_sin_dato; con provincias apartadas es también «0 filas». `pip install -r requirements.lock` choca con PyYAML de Debian: --ignore-installed PyYAML. Un workflow no puede llamarse a sí mismo (doc: «Loops in the workflow tree are not permitted», reuse-workflows.md l.195): matriz de cadenas de jobs exige reutilizable; D-148: botón de P20/P30 = un territorio por ejecución, varios = P00. La sesión cloud no puede crear/editar releases (403 del proxy): el propietario los crea en la web con los ficheros que entrega el Operador (SendUserFile); un fichero de ensayo debe llegar con LF (CRLF cambia la huella).
+Las 5 tablas T-364b se regeneran en ~6 min desde la nube (INE baja sin R2). El test de contratos asumía BLOQUEADA_SIN_DATO ⇔ secciones_sin_dato; con provincias apartadas es también «0 filas». `pip install -r operacion/requirements.lock` choca con PyYAML de Debian: --ignore-installed PyYAML. Un workflow no puede llamarse a sí mismo (doc: «Loops in the workflow tree are not permitted», reuse-workflows.md l.195): matriz de cadenas de jobs exige reutilizable; D-148: botón de P20/P30 = un territorio por ejecución, varios = P00. La sesión cloud no puede crear/editar releases (403 del proxy): el propietario los crea en la web con los ficheros que entrega el Operador (SendUserFile); un fichero de ensayo debe llegar con LF (CRLF cambia la huella).
 
 ## 6. Qué vigilar
 - «main en verde» tras fusiones seguidas (varias PR probadas contra una base anterior).

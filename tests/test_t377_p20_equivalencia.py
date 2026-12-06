@@ -484,9 +484,9 @@ class Retirada(Congelado):
         a = copy.deepcopy(self.p40v["jobs"]["publicar"])
         b = _t510.deshacer_p40(_t582.deshacer_p40(_t677_p40.deshacer_p40(carga(WF / "p40-publicacion.yml"))))["jobs"]["publicar"]  # T-510 (P40 1.8.0): subir_r2 vuelve a publicar; T-582 (P40 1.9.0): se deshace primero (salidas, pasos y condiciones de la vuelta atrás)
         b["steps"] = _t428.deshacer(_t430.deshacer(_t430b.deshacer(_t443.deshacer_p40_pasos(_t454.deshacer_p40_pasos(_t379_3c.deshacer(b["steps"]))))))  # T-428 (P40 1.3.0) y T-430 (1.4.0): y T-379 3c-ii: se deshace solo eso
-        # T-409 (P40 1.2.0): el paso de la doble vuelta y las 2 líneas que copian visor/v4/ son lo único nuevo; se ignoran SOLO esos (nombre del paso y líneas exactas)
-        v4 = {"mkdir -p /tmp/site-candidate/v4 && cp -R visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)",
-              'while IFS= read -r f; do [[ -z "$f" || "$f" == \\#* || "$f" == /* || "$f" == *..* ]] || rm -rf "/tmp/site-candidate/v4/$f"; done < visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica'}
+        # T-409 (P40 1.2.0): el paso de la doble vuelta y las 2 líneas que copian web/visor/v4/ son lo único nuevo; se ignoran SOLO esos (nombre del paso y líneas exactas)
+        v4 = {"mkdir -p /tmp/site-candidate/v4 && cp -R web/visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)",
+              'while IFS= read -r f; do [[ -z "$f" || "$f" == \\#* || "$f" == /* || "$f" == *..* ]] || rm -rf "/tmp/site-candidate/v4/$f"; done < web/visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica'}
         b["steps"] = [{**s, "run": "\n".join(l for l in s["run"].split("\n") if l.strip() not in v4)} if "run" in s else s
                       for s in b["steps"] if s.get("name") != "Doble vuelta de los territorios del Congreso para la V4 (D-172)"]
         a["steps"] = [s for s in a["steps"] if s.get("name") != "Resolver ensemble persistente solicitado"]

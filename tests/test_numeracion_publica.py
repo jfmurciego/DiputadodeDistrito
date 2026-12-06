@@ -38,7 +38,7 @@ class ProductosPublicos(unittest.TestCase):
     """Cada zona publicada se añade aquí; falla si aparece un distrito 0."""
 
     def test_datos_abiertos_sin_distrito_cero(self):
-        base = ROOT / "datos_abiertos"
+        base = ROOT / "datos/datos_abiertos"
         csvs = sorted(base.glob("*/resultados.csv"))
         self.assertTrue(csvs)
         for c in csvs:
@@ -59,7 +59,7 @@ class ProductosPublicos(unittest.TestCase):
             if "site-candidate" in linea and not linea.lstrip().startswith("#"):
                 for i in n.INTERNOS:
                     self.assertNotIn(i + "/", linea.replace(i + "/historico/rotacion", ""), linea[:120])
-        for js in ("visor/v2/v2.js", "visor/nacional/nacional.js"):
+        for js in ("web/visor/v2/v2.js", "web/visor/nacional/nacional.js"):
             t = (ROOT / js).read_text(encoding="utf-8")
             self.assertNotIn("datos/resultados", t)
             self.assertNotIn("datos/composicion", t)
@@ -68,7 +68,7 @@ class ProductosPublicos(unittest.TestCase):
         for f in ("generar_rotacion_visor", "generar_territorial_visor", "generar_secciones_visor"):
             t = (ROOT / "herramientas" / f"{f}.py").read_text(encoding="utf-8")
             self.assertTrue("numero_publico" in t or 'p["distrito"]' in t, f)
-        for js in ("visor/v2/v2.js",):
+        for js in ("web/visor/v2/v2.js",):
             self.assertNotRegex((ROOT / js).read_text(encoding="utf-8"), r"\.d\s*\)?\s*\+\s*1")
 
 

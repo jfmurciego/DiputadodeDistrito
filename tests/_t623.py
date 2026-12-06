@@ -19,7 +19,7 @@ fi
 BLOQUE = """# T-623: el job `web` (tests de navegador) corre también aunque la PR toque más ficheros, si toca la web, el test del solape o este
 # workflow; y siempre en la nocturna (`todo`). Sin esto, el test Playwright solo corría en PR de solo web.
 web_navegador=false
-if [[ "$files" == "todo" ]] || grep -qE '^(visor/v4/|tests/test_t621_portada_solape\\.|tests/test_visor_v4|\\.github/workflows/p90-automatico\\.yml$)' <<<"$files"; then web_navegador=true; fi
+if [[ "$files" == "todo" ]] || grep -qE '^(web/visor/v4/|tests/test_t621_portada_solape\\.|tests/test_visor_v4|\\.github/workflows/p90-automatico\\.yml$)' <<<"$files"; then web_navegador=true; fi
 echo "web_navegador=$web_navegador" >> "$GITHUB_OUTPUT"
 echo "web_navegador=$web_navegador"
 """

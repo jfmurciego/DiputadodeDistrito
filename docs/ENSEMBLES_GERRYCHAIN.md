@@ -48,8 +48,8 @@ como release borrador. La página solo se despliega cuando todas las
 alternativas cumplen las restricciones. Un lote parcial conserva la matriz de
 reintento y puede diagnosticarse sin publicar una galería incompleta.
 
-El entorno se instala desde `requirements-ensemble.lock`, separado del
-`requirements.lock` canónico para no modificar las dependencias de producción.
+El entorno se instala desde `operacion/requirements-ensemble.lock`, separado del
+`operacion/requirements.lock` canónico para no modificar las dependencias de producción.
 
 ## Primera ejecución autorizada
 

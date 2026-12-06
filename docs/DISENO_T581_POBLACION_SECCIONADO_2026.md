@@ -26,7 +26,7 @@ cambia la identidad electoral de esas filas, pero no lo territorial (lo dice su 
 - Conclusión con D-231: **año de población = 2025 (referencia 1-1-2025).**
 
 ## 2. Qué hay de 2025 en el repositorio y en R2
-| Dato | Repositorio | R2 (`datos_abiertos/INDEX.json`) | Fuente oficial y acceso desde la nube (comprobado 30-11) |
+| Dato | Repositorio | R2 (`datos/datos_abiertos/INDEX.json`) | Fuente oficial y acceso desde la nube (comprobado 30-11) |
 |---|---|---|---|
 | Cifras oficiales por provincia 1-1-2025 | Sí, CSV con sha256 del BOE | No aplica | boe.es, accesible |
 | Población por sección 2025 (INE 65034, «Censo anual de población») | No para las nacNN (sus paquetes son 2023). Solo recortes autonómicos en `docs/AUDITORIAS/F04_F10_20261009/*/65034.csv.zip` | No: solo distritos y resultados de 2023 | `https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv`, HTTP 200 (más de 632 MB). Trae los periodos 2025 **y ya también 2026** (total 2025: 49.128.297; 2026: 49.618.622). La preparación la descarga en vivo y guarda la huella en el recibo |
@@ -78,10 +78,10 @@ datos (ver duda B).
 ## 4. Textos de la web
 Los cuatro sitios dicen hoy: «Los distritos de las generales de 2026 están trazados con el padrón y el seccionado de
 2023; se actualizarán con el padrón de 2025.»
-- `visor/nacional/nacional.js:18` (`NOTAS_ELECCION`)
-- `visor/v2/v2.js:88` (`NOTAS_ELECCION`)
-- `visor/v3/index.html:68` (`#padron-note`)
-- `visor/v4/mapa/index.html:82` (`#padron-note`)
+- `web/visor/nacional/nacional.js:18` (`NOTAS_ELECCION`)
+- `web/visor/v2/v2.js:88` (`NOTAS_ELECCION`)
+- `web/visor/v3/index.html:68` (`#padron-note`)
+- `web/visor/v4/mapa/index.html:82` (`#padron-note`)
 
 `tests/test_t206_texto_padron_2026.py` fija ese literal: cambia en la misma PR. Texto propuesto (decide el
 propietario): «Los distritos de las generales de 2026 están trazados con la población por sección del INE a 1 de enero
@@ -90,7 +90,7 @@ publica a la vez que los mapas nuevos, no antes.
 
 ## 5. Efecto en los mapas
 Cambian los 52 mapas de distritos: otra población y otras secciones. Con ellos cambian los nombres y comunidades de
-interés de cada provincia, los resultados por distrito, los GeoJSON de `datos_abiertos/` y el visor. Todo entra en
+interés de cada provincia, los resultados por distrito, los GeoJSON de `datos/datos_abiertos/` y el visor. Todo entra en
 la **misma regeneración** que los resultados de 2026: una campaña de 52 ejecuciones completas desde fuente, con su
 ficha D-52. La ficha `2026-11-29_noche-generales.md` usa «Reutilizar» sobre los mapas de 2023 y no cubre esto.
 

@@ -16,7 +16,7 @@ from herramientas.preparar_portada_v2 import preparar_portada
 from herramientas.preparar_portada_v3 import preparar_portada_v3
 
 ROOT = Path(__file__).resolve().parents[1]
-V3 = ROOT / "visor" / "v3"
+V3 = ROOT / "web/visor" / "v3"
 
 
 class PortadaV3Tests(unittest.TestCase):
@@ -25,7 +25,7 @@ class PortadaV3Tests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.site = Path(self.temp.name)
         (self.site / "index.html").write_text(
-            (ROOT / "visor" / "index.html").read_text(encoding="utf-8"), encoding="utf-8"
+            (ROOT / "web/visor" / "index.html").read_text(encoding="utf-8"), encoding="utf-8"
         )
         for name in ("v2/index.html", "v3/index.html", "v3/v3.js", "v3/v3.css",
                      "v3/calendario.json"):
@@ -70,7 +70,7 @@ class PortadaV3Tests(unittest.TestCase):
         self.assertLess(build, v2)
         self.assertLess(v2, v3)
         self.assertLess(v3, valid)
-        self.assertIn("cp visor/v3/index.html visor/v3/v3.css visor/v3/v3.js visor/v3/calendario.json", wf)
+        self.assertIn("cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json", wf)
         self.assertIn("node --check /tmp/site-candidate/v3/v3.js", wf)
         self.assertEqual(wf.count("--site /tmp/site-candidate"), 1)
 
@@ -78,7 +78,7 @@ class PortadaV3Tests(unittest.TestCase):
         # El contenedor reproducible de la suite Python no incluye Node.
         # El guardián de CI ejecuta la prueba interactiva en ubuntu-24.04.
         workflow = (ROOT / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
-        self.assertIn("node --check visor/v3/v3.js", workflow)
+        self.assertIn("node --check web/visor/v3/v3.js", workflow)
         self.assertIn("node tests/test_visor_v3_ui.js", workflow)
 
     def test_paneles_y_selectores_completos(self):

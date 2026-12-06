@@ -174,10 +174,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python herramientas/metricas_proceso.py --espejo dashboard/metricas_proceso.json
+          python herramientas/metricas_proceso.py --espejo web/dashboard/metricas_proceso.json
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
-          git add orchestracion/metricas_proceso.json dashboard/metricas_proceso.json
+          git add orchestracion/metricas_proceso.json web/dashboard/metricas_proceso.json
           if git diff --cached --quiet; then echo "Sin cambios en las métricas."; exit 0; fi
           git commit -m "datos: métricas del proceso"
           for intento in 1 2 3; do

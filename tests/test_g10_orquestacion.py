@@ -3,7 +3,7 @@
 from __future__ import annotations
 import tempfile,unittest
 from pathlib import Path
-from g10.core import TaskStatus,admission_matrix,compute_fingerprint,merge_successful_state,normalized_task,validate_plan
+from archivo.g10.core import TaskStatus,admission_matrix,compute_fingerprint,merge_successful_state,normalized_task,validate_plan
 class G10Orquestacion(unittest.TestCase):
  def task(self):return {"task_id":"t1","territory":"aut02","stage":"M05","depends_on":[],"max_attempts":2,"timeout_minutes":10,"estimated_runner_minutes":3,"success_contract":"c.json","action":"territory_m01_m06"}
  def test_compatibilidad_m05(self):

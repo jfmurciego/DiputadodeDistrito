@@ -130,7 +130,7 @@ class CardinalityTests(unittest.TestCase):
 
 class CanonicalSeedWiringTests(unittest.TestCase):
     def test_procedure_builds_repaired_canonical_seed_before_gerrychain(self):
-        procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        procedure = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         self.assertIn("_semilla_canonica.geojson.zip", procedure)
         self.assertIn('--initial "$canonical_seed"', procedure)
         self.assertIn('"${initial_args[@]}"', procedure)

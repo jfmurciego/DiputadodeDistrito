@@ -14,23 +14,23 @@ on:
   pull_request:
     paths:
       - '.github/workflows/g10-control.yml'
-      - 'g10/**'
+      - 'archivo/g10/**'
       - 'herramientas/g10_orquestar.py'
       - 'herramientas/validar_contrato_territorial.py'
       - 'ddd_core/territory_contract.py'
       - 'orchestracion/**'
-      - 'schemas/g10-*.schema.json'
+      - 'pruebas/schemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   push:
     branches: [main]
     paths:
       - '.github/workflows/g10-control.yml'
-      - 'g10/**'
+      - 'archivo/g10/**'
       - 'herramientas/g10_orquestar.py'
       - 'herramientas/validar_contrato_territorial.py'
       - 'ddd_core/territory_contract.py'
       - 'orchestracion/**'
-      - 'schemas/g10-*.schema.json'
+      - 'pruebas/schemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   workflow_dispatch:
     inputs:

@@ -11,7 +11,7 @@ QUÉ HACE: por provincia, copia del M06 publicado (distritos.geojson del paquete
   (suelo 0 en el M06), nº de secciones y municipios (con topónimo español de datos/distritos/toponimos_es.csv; si no hay,
   nombre INE de municipios_ine_2025.csv). El nombre del distrito sale de datos/distritos/nombres_<territorio>.csv.
   Escribe un único JSON; no usa resultados ni votos y funciona donde no hay M08.
-Uso: python herramientas/generar_territorial_visor.py --datos DIR_DATOS_ABIERTOS --salida visor/v2/datos/territorial.json
+Uso: python herramientas/generar_territorial_visor.py --datos DIR_DATOS_ABIERTOS --salida web/visor/v2/datos/territorial.json
   [--distritos datos/distritos]
 """
 from __future__ import annotations

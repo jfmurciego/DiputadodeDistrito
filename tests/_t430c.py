@@ -2,12 +2,12 @@
 equivalencia con pruebas-plataforma siga comparando todo lo demás (si algo no está exactamente una vez, falla: control negativo)."""
 import copy
 
-BLOQUE_CAMBIOS = """# T-430 3b (D-194, P6): PR que solo toca la web (y toca visor/v4/): pruebas de la web en vez de la batería completa.
+BLOQUE_CAMBIOS = """# T-430 3b (D-194, P6): PR que solo toca la web (y toca web/visor/v4/): pruebas de la web en vez de la batería completa.
 web=false
 if [[ "$EVENTO" == "pull_request" && "$files" != "todo" && -n "$files" ]]; then
   ajeno="$(grep -vE "$RUTAS_WEB" <<<"$files")"; rc=$?  # 0: hay ajenos; 1: ninguno; >1: error de grep -> batería completa
   if (( rc > 1 )); then echo "::notice::No se pudo clasificar la PR como solo web (grep rc=$rc): batería completa."
-  elif [[ -z "$ajeno" ]] && grep -qE '^visor/v4/' <<<"$files"; then web=true; fi
+  elif [[ -z "$ajeno" ]] && grep -qE '^web/visor/v4/' <<<"$files"; then web=true; fi
 fi
 echo "web=$web" >> "$GITHUB_OUTPUT"
 echo "web=$web"
@@ -36,7 +36,7 @@ def deshacer(p90):
     c = p["jobs"]["cambios"]
     assert c["outputs"].pop("web") == "${{ steps.f.outputs.web }}", "falta la salida web"
     paso = next(s for s in c["steps"] if s.get("id") == "f")
-    assert paso["env"].pop("RUTAS_WEB").startswith("^(visor/v4/"), "falta RUTAS_WEB"
+    assert paso["env"].pop("RUTAS_WEB").startswith("^(web/visor/v4/"), "falta RUTAS_WEB"
     paso["run"] = _uno(paso["run"], BLOQUE_CAMBIOS, "", "el bloque de cambios")
     pr = p["jobs"]["pruebas"]
     assert pr["needs"][-1] == "web", "falta web en needs"

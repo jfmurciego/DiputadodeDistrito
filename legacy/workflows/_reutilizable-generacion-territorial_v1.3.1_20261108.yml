@@ -107,7 +107,7 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash

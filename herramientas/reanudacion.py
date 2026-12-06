@@ -25,7 +25,7 @@ DISEÑO:
     de los parámetros de ejecución de esa etapa, completos: esquema cerrado PARAMETROS con los que pasa P20 al motor
     —algoritmo, motor, punto de entrada de GerryChain, hashes únicos—; el omitido toma su valor por defecto declarado, el
     desconocido falla y el que no tiene valor por defecto es obligatorio; la semilla va en el contrato) y, solo en M01, `@fuentes`
-    (package_sha256 del paquete P11 que sustituye la 01; obligatorio, nunca el del contrato, que es el del paquete local) y `@entorno` (sha256 de requirements.lock). Por la cadena, lo
+    (package_sha256 del paquete P11 que sustituye la 01; obligatorio, nunca el del contrato, que es el del paquete local) y `@entorno` (sha256 de operacion/requirements.lock). Por la cadena, lo
     que entra en una etapa invalida esa y las siguientes: cambiar M02 cambia la huella de M02 a M06 y no la de M01.
   - Clave: `ci-productos/reanudacion/<territorio>/<edición>/<huella_contrato[:12]>/<etapa>/<huella_etapa>.json`.
   - Regla: una etapa se salta si su clave está en el almacén; la primera que falta y todas las siguientes se ejecutan.
@@ -63,7 +63,7 @@ ETAPAS = {
     "M06": "modulos/06_consolidar_distritos.py",
 }
 DINAMICOS = {"M04": ("ddd_core/m04_*.py", "configuracion/m04_engine.json"), "M05": ("ddd_core/m05_gerrychain_*.py",)}
-ENTORNO = "requirements.lock"
+ENTORNO = "operacion/requirements.lock"
 SALTAR, EJECUTAR = "saltar", "ejecutar"
 OBLIGATORIO = object()
 # Esquema cerrado de parámetros de ejecución por etapa: nombre → valor por defecto (el de p20-distritos.yml, job `entrada`)

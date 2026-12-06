@@ -18,8 +18,8 @@ Variante «Congreso 350» (`congreso350_*`, 49 ids, `pilot_code` Rnn): no tiene 
 | `orchestracion/publicaciones_visor.json` (197 productos: `territory_id`, id `m06-<id>-<run>`) | registro de solo adición | No se puede reescribir sin romper la regla de solo adición; el visor busca por este id |
 | `orchestracion/archivo_r2.json` y claves R2 `r2://ddd-research-archive/<id>/<run>/…` | archivo de artefactos; campo `territorio` | Renombrar claves en R2 = copiar y borrar; los sha256 se conservan, las rutas no |
 | `orchestracion/estado_operativo.json`, `catalogo_procedencia.json`, `publicado/dashboard/` | tablero y procedencia | Se regeneran, pero el histórico del dashboard usa ids |
-| `datos_abiertos/<id>/` (52 carpetas) e `INDEX.json`, `index.html` | URL pública y claves del índice | Enlaces externos y DOI/citas rotos; cambia el sha256 del índice |
-| `visor/` (`app.js`, `v2/`, `nacional/`) y `web/` | lee el registro y `datos_abiertos` por id | Rutas de datos y selector; los textos públicos usan la etiqueta, no el id |
+| `datos/datos_abiertos/<id>/` (52 carpetas) e `INDEX.json`, `index.html` | URL pública y claves del índice | Enlaces externos y DOI/citas rotos; cambia el sha256 del índice |
+| `web/visor/` (`app.js`, `v2/`, `nacional/`) y `web/` | lee el registro y `datos_abiertos` por id | Rutas de datos y selector; los textos públicos usan la etiqueta, no el id |
 | `datos/composicion`, `datos/distritos`, `datos/resultados` (incluye `MANIFEST*.json`) | ficheros y manifiestos por id | Manifiestos con sha256 por ruta |
 | Huellas M05/N08 y checkpoints M04 (`.claude/rules/huellas.md`) | el id forma parte de la entrada del contrato; el motor lee `meta.territory_id` | Cambia la huella: invalida checkpoints; 00 «Generar desde fuente» obligatoria. Motor vedado |
 | Histórico: `legacy/`, `docs/REGISTRO_DE_CAMBIOS.md`, `docs/AUDITORIAS/` | texto | No se toca (inmutable) |
@@ -28,8 +28,8 @@ Variante «Congreso 350» (`congreso350_*`, 49 ids, `pilot_code` Rnn): no tiene 
 
 ## Capa visible (paso 3): propuesta de alcance
 Etiqueta «AUT01 · Andalucía» / «NAC01 · Álava» tomada de la tabla maestra por id interno (lookup, alias = id actual, sin tocar claves). Ficheros afectados, a coordinar con sus dueños:
-Gestor (`gestor_campana_nacional.py`, `gestor-campanas.yml` — resúmenes), dashboard (`generar_estado_operativo.py`), `visor/v2` y `visor/nacional`, `datos_abiertos` (fichas e `INDEX.json`, regenerable) y documentación/`docs/ESTADO.md`.
+Gestor (`gestor_campana_nacional.py`, `gestor-campanas.yml` — resúmenes), dashboard (`generar_estado_operativo.py`), `web/visor/v2` y `web/visor/nacional`, `datos_abiertos` (fichas e `INDEX.json`, regenerable) y documentación/`docs/ESTADO.md`.
 El workflow del Gestor y la 00 no se tocan en esta tarea.
 
 ## Paso 4 (no ejecutado): migración de ids internos
-Orden de dificultad y riesgos: (a) alias en catálogo (`notacion: AUT01`), reversible, sin huella; (b) renombrar carpetas `territorios/<id>` y `datos_abiertos/<id>`: cambia huellas y enlaces; (c) claves del registro del visor (solo adición: habría que añadir entradas nuevas y dejar las antiguas como alias); (d) claves R2: copiar+verificar sha256, mantener las antiguas hasta migrar `archivo_r2.json`; (e) checkpoints M04/M05 y huellas: rehacer con 00 «Generar desde fuente» por territorio (coste de 71 ejecuciones). Recomendación: no migrar; mantener ids internos estables y usar AUT/NAC como notación de cara al exterior. Decide el propietario.
+Orden de dificultad y riesgos: (a) alias en catálogo (`notacion: AUT01`), reversible, sin huella; (b) renombrar carpetas `territorios/<id>` y `datos/datos_abiertos/<id>`: cambia huellas y enlaces; (c) claves del registro del visor (solo adición: habría que añadir entradas nuevas y dejar las antiguas como alias); (d) claves R2: copiar+verificar sha256, mantener las antiguas hasta migrar `archivo_r2.json`; (e) checkpoints M04/M05 y huellas: rehacer con 00 «Generar desde fuente» por territorio (coste de 71 ejecuciones). Recomendación: no migrar; mantener ids internos estables y usar AUT/NAC como notación de cara al exterior. Decide el propietario.

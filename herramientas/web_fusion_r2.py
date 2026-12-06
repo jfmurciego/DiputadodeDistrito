@@ -7,18 +7,18 @@ CAMBIOS 1.1.0 (T-674): desde `publicar_sitio_r2.py` 1.3.0 el bucket del sitio ll
   `mapa/datos/`, salvo `datos/calles/`), y el montaje los baja con el resto del índice. Si el índice aún no lista lo mínimo (`DATOS_MINIMOS_PLAN_B`: el bucket es anterior a la
   primera P40 con 1.3.0) avisa con `::warning::`, no monta nada y sale 0 (el job `publicar_web` ya sale limpio sin `index.html` en el destino): la web sola espera a esa P40
   y nunca se publica un sitio sin plan B (fallo cerrado), sin dejar `main` en rojo.
-MOTIVO: D-194 (pregunta 7 de REDISENO_R2): al fusionar una PR que solo toca la web (`visor/v4/`), publicarla sin datos y sin P40 completa.
+MOTIVO: D-194 (pregunta 7 de REDISENO_R2): al fusionar una PR que solo toca la web (`web/visor/v4/`), publicarla sin datos y sin P40 completa.
 QUÉ HACE (sin calcular nada ni tocar datos):
   (1) lee el índice del sitio `_sitio/actual.json` del bucket del sitio (lo escribe P40); sin índice no monta nada y sale 0 (la primera
       publicación del sitio en R2 es de P40, que monta el sitio entero);
   (2) baja el sitio (`aws s3 sync`, sin `_sitio/`), exige el sha256 de CADA fichero del índice y quita lo que no está en él;
-  (3) quita lo que es de la V4 (todo `v4/` y, en la raíz, cada nombre de primer nivel de `visor/v4/` de antes o de ahora, `--previos`);
-  (4) pone la V4 de ahora como la deja P40 (`preparar_portada_v4.py`): `visor/v4/` sin lo de `NO_PUBLICAR.txt` en la raíz y `v4/` con
+  (3) quita lo que es de la V4 (todo `v4/` y, en la raíz, cada nombre de primer nivel de `web/visor/v4/` de antes o de ahora, `--previos`);
+  (4) pone la V4 de ahora como la deja P40 (`preparar_portada_v4.py`): `web/visor/v4/` sin lo de `NO_PUBLICAR.txt` en la raíz y `v4/` con
       una redirección por página;
   (5) comprueba lo mismo que P40 de la V4 y que siguen la V1, la V2, la V3 y la documentación.
   Abortan sin montar (como la guarda de choques de `preparar_portada_v4.py`): un nombre de la V4 en `RESERVADOS`, un nombre NUEVO de
   primer nivel (no está en `--previos`) que ya existe en el sitio (salvo `index.html` y los recursos de la V1, que la V4 ya ocupa), y
-  un enlace simbólico en `visor/v4/`. Sin `--previos` todo nombre es nuevo: no se publica (fallo cerrado). Los árboles de datos propios (plan B del mapa, desde `publicar_sitio_r2.py` 1.3.0)
+  un enlace simbólico en `web/visor/v4/`. Sin `--previos` todo nombre es nuevo: no se publica (fallo cerrado). Los árboles de datos propios (plan B del mapa, desde `publicar_sitio_r2.py` 1.3.0)
   van en el índice del sitio y se bajan con él; `datos/calles/` no está en el bucket. El borrado y su tope son los de `publicar_sitio_r2.py`, que publica después el montaje.
 USO: python herramientas/web_fusion_r2.py --destino D [--previos n1,n2,…] [--raiz .] [--bucket B]
 """
@@ -66,7 +66,7 @@ def ficheros_v4(v4: Path) -> dict[str, Path]:
     for p in sorted(v4.rglob("*")):
         rel = p.relative_to(v4).as_posix()
         if p.is_symlink():
-            raise DatosWebError(f"V4_CON_ENLACE: visor/v4/{rel} es un enlace simbólico; no se monta nada")
+            raise DatosWebError(f"V4_CON_ENLACE: web/visor/v4/{rel} es un enlace simbólico; no se monta nada")
         if p.is_file() and not any(rel == f or rel.startswith(f + "/") for f in fuera):
             out[rel] = p
     return out
@@ -83,7 +83,7 @@ def montar(destino: Path, r2, raiz: Path = RAIZ, previos: set[str] = frozenset()
     if any(r not in indice for r in DATOS_MINIMOS_PLAN_B):  # T-674: bucket anterior a la primera P40 con publicar_sitio_r2 1.3.0
         print("::warning::el bucket aún no lleva datos propios; la web sola espera a la primera P40 con publicar_sitio_r2 1.3.0")
         return 0
-    v4 = raiz / "visor" / "v4"
+    v4 = raiz / "web/visor" / "v4"
     nuevos = ficheros_v4(v4)
     nombres = {r.split("/", 1)[0] for r in nuevos} | set(previos)
     choques = sorted(nombres & RESERVADOS)
@@ -130,7 +130,7 @@ def montar(destino: Path, r2, raiz: Path = RAIZ, previos: set[str] = frozenset()
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--destino", type=Path, required=True)
-    ap.add_argument("--previos", default="", help="nombres de primer nivel de visor/v4/ antes de la fusión, separados por comas")
+    ap.add_argument("--previos", default="", help="nombres de primer nivel de web/visor/v4/ antes de la fusión, separados por comas")
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--bucket", default=os.environ.get("R2_SITIO_BUCKET", ""))
     a = ap.parse_args(argv)

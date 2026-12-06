@@ -8,13 +8,13 @@ __pycache__/
 andalucia-section-locator.csv
 siel-andalucia-2026.zip
 .ddd-electoral-package/
-visor/v2/datos/secciones/
-visor/v2/datos/rotacion.json
-visor/v2/datos/territorial.json
+web/visor/v2/datos/secciones/
+web/visor/v2/datos/rotacion.json
+web/visor/v2/datos/territorial.json
 inputs/reconstruido/
 capturas_t119/
 
 # T-281: paquete de propiedad intelectual (ZIP y PDF se generan fuera de git; solo se versiona el README)
-propiedad_intelectual/*
-!propiedad_intelectual/README.md
+documentacion/propiedad_intelectual/*
+!documentacion/propiedad_intelectual/README.md
 territorios/*/config/*_h20[0-9][0-9]_[0-9][0-9].yaml

@@ -20,7 +20,7 @@
 
 ## Fuente factual
 
-`resultados/fase1/ESTADO_FACTUAL.json`
+`datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json`
 
 ## Orquestación asíncrona
 

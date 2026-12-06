@@ -17,31 +17,31 @@ Docker Desktop debe estar instalado y abierto. El lanzador no instala software, 
 Desde la raíz del repositorio:
 
 ```bash
-chmod +x ddd-local.sh
-./ddd-local.sh comprobar
-./ddd-local.sh construir
+chmod +x operacion/ddd-local.sh
+./operacion/ddd-local.sh comprobar
+./operacion/ddd-local.sh construir
 ```
 
-La construcción descarga la imagen base y las dependencias fijadas en `requirements.lock`. Solo es necesaria de nuevo cuando cambien el Dockerfile o las dependencias.
+La construcción descarga la imagen base y las dependencias fijadas en `operacion/requirements.lock`. Solo es necesaria de nuevo cuando cambien el Dockerfile o las dependencias.
 
 ## Operaciones sin cálculo territorial
 
 Comprobar la admisión de un contrato:
 
 ```bash
-./ddd-local.sh admitir aragon
+./operacion/ddd-local.sh admitir aragon
 ```
 
 Ejecutar la suite automática:
 
 ```bash
-./ddd-local.sh probar
+./operacion/ddd-local.sh probar
 ```
 
 ## Ejecución explícita
 
 ```bash
-./ddd-local.sh ejecutar aragon M01 M08 --autorizar
+./operacion/ddd-local.sh ejecutar aragon M01 M08 --autorizar
 ```
 
 También se puede pasar una ruta YAML relativa al repositorio. Los resultados se escriben en la ruta `io.runs.dir` declarada por el contrato.

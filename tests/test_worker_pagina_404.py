@@ -17,7 +17,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-W = Path(__file__).resolve().parents[1] / "workers" / "pagina_404"
+W = Path(__file__).resolve().parents[1] / "web/workers" / "pagina_404"
 PROHIBIDO = re.compile(r"console\.|cookie|localStorage|CF-Connecting-IP|User-Agent|Referer\b|X-Forwarded", re.I)
 
 

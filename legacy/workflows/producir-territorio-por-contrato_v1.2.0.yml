@@ -49,7 +49,7 @@ jobs:
           runs_dir="$(python -c 'import json; print(json.load(open("decision.json"))["runs_dir"])')"
           echo "runs_dir=$runs_dir" >> "$GITHUB_OUTPUT"
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - name: Prohibir cálculo sin autorización explícita
         if: ${{ inputs.mode == 'execute' }}
         shell: bash

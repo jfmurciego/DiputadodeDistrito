@@ -96,8 +96,8 @@ class Calculos(unittest.TestCase):
 
     def test_costes_desde_libro(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "evals").mkdir()
-            (Path(d) / "evals/LIBRO_DE_COSTES.md").write_text(
+            (Path(d) / "pruebas/evals").mkdir()
+            (Path(d) / "pruebas/evals/LIBRO_DE_COSTES.md").write_text(
                 "- 2026-11-07 · revisor · PR #425: 92.390 tokens.\n- 2026-11-07 · forense · sin cifra\n"
                 "| Fecha | Agente | Modelo | Etiqueta | Casos | Aciertos | % | Tokens | A la primera |\n|---|---|---|---|---|---|---|---|---|\n"
                 "| 2026-11-08 | revisor | sonnet | v2 | 24 | 20 | 83 | 1.500 | 10/12 |\n", encoding="utf-8")
@@ -247,8 +247,8 @@ class Entrega(unittest.TestCase):
         self.assertIn("herramientas/metricas_proceso.py", texto)
 
     def test_pagina_enlazada_desde_el_indice(self):
-        self.assertIn('href="metricas.html"', (ROOT / "dashboard/index.html").read_text(encoding="utf-8"))
-        self.assertIn("metricas_proceso.json", (ROOT / "dashboard/metricas.html").read_text(encoding="utf-8"))
+        self.assertIn('href="metricas.html"', (ROOT / "web/dashboard/index.html").read_text(encoding="utf-8"))
+        self.assertIn("metricas_proceso.json", (ROOT / "web/dashboard/metricas.html").read_text(encoding="utf-8"))
 
 
 class NombreV5(unittest.TestCase):

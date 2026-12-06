@@ -3,7 +3,7 @@
 T-579 · «Busca tu distrito»: índice calle→distrito de los municipios repartidos entre varios distritos.
 
 QUÉ HACE: lee el Callejero del Censo Electoral del INE (ZIP nacional, huella comprobada), la composición sección→distrito del mapa
-  PUBLICADO de cada provincia (`ddd_motor2.vigente.vigente_publicado`, validada contra `datos_abiertos/INDEX.json`: población exacta por
+  PUBLICADO de cada provincia (`ddd_motor2.vigente.vigente_publicado`, validada contra `datos/datos_abiertos/INDEX.json`: población exacta por
   distrito) y escribe, en `--salida`, `municipios.json`, `<cod5>.json` por municipio repartido y `MANIFEST.json` (sha256 de cada pieza).
   Un municipio cuyas secciones caen todas en un distrito no necesita calle y no se emite. Numeración pública 1..K (T-135).
 FORMATO DEL INE (posiciones 0-based, comprobadas con las líneas reales; el PDF `dis_registro.pdf` solo documenta VIAS y PSEU):
@@ -60,7 +60,7 @@ def composicion_publicada(raiz: Path) -> tuple[dict[str, tuple[str, int]], dict]
     """sección(10) → (nacNN, distrito público 1..K) de los mapas publicados; falla si la población por distrito no cuadra con INDEX.json."""
     sys.path.insert(0, str(raiz))
     from ddd_motor2.vigente import vigente_publicado  # noqa: E402
-    idx = json.loads((raiz / "datos_abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
+    idx = json.loads((raiz / "datos/datos_abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
     secc: dict[str, tuple[str, int]] = {}
     huellas = {}
     for t, v in sorted(idx.items()):

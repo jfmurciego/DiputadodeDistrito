@@ -161,7 +161,7 @@ class Generador(unittest.TestCase):
     def test_escribir_exige_contratos_2026_y_regenera_la_vigente(self):
         with tempfile.TemporaryDirectory() as td:
             r = raiz_2023(Path(td))
-            ajenos = [r / "orchestracion/publicaciones_visor.json", r / "datos_abiertos/INDEX.json"]
+            ajenos = [r / "orchestracion/publicaciones_visor.json", r / "datos/datos_abiertos/INDEX.json"]
             huellas = [hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos]
             reg0 = (r / v.REGISTRO).read_bytes()
             self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 3)  # sin contratos 2026: nada cambia

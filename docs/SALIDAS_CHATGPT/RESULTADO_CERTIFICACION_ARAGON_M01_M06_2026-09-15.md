@@ -159,7 +159,7 @@ Antes de cada escritura se releyó el estado del fichero objetivo. Durante la in
 
 ## 9. Fallos e incidencias
 
-El único fallo operativo previo a la certificación fue el run `34959925108`: el bind mount del checkout sobre `/app` ocultaba el `procedimiento.sh` de la imagen al que se había aplicado `chmod +x`, y el contenedor intentaba ejecutar directamente una copia sin permiso ejecutable. El workflow se corrigió para invocar el script mediante `/bin/bash`. La CI de esa corrección quedó verde antes de lanzar la certificación válida.
+El único fallo operativo previo a la certificación fue el run `34959925108`: el bind mount del checkout sobre `/app` ocultaba el `operacion/procedimiento.sh` de la imagen al que se había aplicado `chmod +x`, y el contenedor intentaba ejecutar directamente una copia sin permiso ejecutable. El workflow se corrigió para invocar el script mediante `/bin/bash`. La CI de esa corrección quedó verde antes de lanzar la certificación válida.
 
 Ese primer run abortó antes de M01 y, por tanto, no constituye una ejecución territorial fallida ni evidencia contra M01–M06.
 

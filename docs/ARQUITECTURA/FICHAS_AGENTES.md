@@ -58,7 +58,7 @@ Comunes a todos los chats, salvo que se diga otra cosa:
 | Herramientas | Local: Read, Grep, Glob, Bash. CI: `Bash(git diff/show/log)`, `gh pr diff/view` | Local: Read, Grep, Glob, Bash. CI: `Bash(gh api:*)`, `gh run view`, `git fetch/show/log`; token `contents: read, actions: read` |
 | Autoridad | Ninguna; el job `veredicto` falla con FAIL pero **no es check obligatorio** | Ninguna; el job siguiente abre issue (`issues: write`) |
 | Recursos | Sonnet, `--max-turns 30`, 20 min | Sonnet, `--max-turns 25`, 15 min |
-| Aceptación | Oro 23/24 (T-39) | Oro 20/20 (T-40) — `evals/oro/LIBRO_DE_COSTES.md` |
+| Aceptación | Oro 23/24 (T-39) | Oro 20/20 (T-40) — `pruebas/evals/oro/LIBRO_DE_COSTES.md` |
 | Recuperación | Sin secreto `CLAUDE_CODE_OAUTH_TOKEN`, se salta limpio | Ídem |
 | Límite | En local, `Bash` sin filtro: solo lectura por instrucción, no por runtime | Ídem; el oro mide causas conocidas, no nuevas (libro de costes) |
 

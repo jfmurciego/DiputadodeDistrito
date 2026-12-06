@@ -1,6 +1,6 @@
-"""T-604 (R3 de la lista de corte a Cloudflare): `visor/v4/mapa/datos.json` nunca queda con `actual` vacío en `main`, y P40 para si lo está.
+"""T-604 (R3 de la lista de corte a Cloudflare): `web/visor/v4/mapa/datos.json` nunca queda con `actual` vacío en `main`, y P40 para si lo está.
 
-Nombre `test_visor_v4_*`: lo recoge el job «web» de P90 sin tocar su lista (lee `visor/v4`).
+Nombre `test_visor_v4_*`: lo recoge el job «web» de P90 sin tocar su lista (lee `web/visor/v4`).
 El valor esperado es literal: la dirección del índice que escribe `publicar_datos_web.py` en `ddd-web-datos` (`web/actual/actual.json`;
 P40 del 30-11, run 46423835988, job «Subir datos y sitio a R2») bajo el dominio de datos (registro T-533).
 """
@@ -14,7 +14,7 @@ from herramientas import preparar_portada_v4, publicar_sitio_r2 as s
 from herramientas.publicar_datos_web import DatosWebError
 
 RAIZ = Path(__file__).resolve().parents[1]
-DATOS_JSON = RAIZ / "visor/v4/mapa/datos.json"
+DATOS_JSON = RAIZ / "web/visor/v4/mapa/datos.json"
 ESPERADA = "https://datos.diputadodedistrito.es/web/actual/actual.json"
 REGLA_EXPLORAR = r"^https://[a-z0-9.-]+/[^?#]*actual\.json$"  # la de `cargarActual` en mapa/explorar.js
 
@@ -70,7 +70,7 @@ class PortadaV4ParaSiEstaVacio(unittest.TestCase):
             construir(sitio, hasta_v3=True)
             antes = Path(d) / "antes"
             shutil.copytree(sitio, antes)
-            preparar_portada_v4.preparar_portada_v4(sitio)  # visor/v4 real: pasa
+            preparar_portada_v4.preparar_portada_v4(sitio)  # web/visor/v4 real: pasa
             self.assertEqual(json.loads((sitio / "mapa/datos.json").read_text(encoding="utf-8")), {"actual": ESPERADA})
             (antes / "v4/mapa/datos.json").write_text('{"actual": ""}\n', encoding="utf-8")
             with self.assertRaisesRegex(DatosWebError, "DATOS_JSON_SITIO"):

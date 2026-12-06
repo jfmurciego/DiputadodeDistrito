@@ -6,7 +6,7 @@ paths:
   - "herramientas/**"
   - "configuracion/**"
   - "docs/**"
-  - "procedimiento.sh"
+  - "operacion/procedimiento.sh"
 ---
 
 # Gobernanza de ficheros versionados

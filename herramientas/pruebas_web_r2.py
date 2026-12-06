@@ -7,7 +7,7 @@ CAMBIOS: T-556: `aws s3 ls` no admite `--only-show-errors` (falla con «Unknown 
   `_aws` solo se lo añade a `sync`, `cp`, `rm`, `mv`.
 MOTIVO: D-193/D-194: ver cada cambio de la web antes de publicarlo, en `https://pruebas.diputadodedistrito.es/<rama>/`.
 QUÉ HACE:
-  montar  — copia `visor/v4/` (sin lo de `NO_PUBLICAR.txt`) como raíz y `visor/v2/vendor/` y `visor/v2/galeria/` (que Explorar usa con
+  montar  — copia `web/visor/v4/` (sin lo de `NO_PUBLICAR.txt`) como raíz y `web/visor/v2/vendor/` y `web/visor/v2/galeria/` (que Explorar usa con
             `../v2/…`); añade `<meta name="robots" content="noindex">` a cada página; si se da la dirección del índice de datos
             (`--datos-actual`), la pone en `mapa/datos.json` (Explorar lee los datos de producción de `datos.`). No calcula nada.
   subir   — `aws s3 sync --delete` del montaje a `s3://<bucket>/<rama>/` (solo esa carpeta; `--delete` no sale de ella), sin caché.
@@ -50,8 +50,8 @@ def rama_a_carpeta(rama: str) -> str:
 
 
 def montar(destino: Path, raiz: Path = RAIZ, datos_actual: str = "") -> int:
-    """`raiz`: el repositorio cuya `visor/` se monta (en el job, la copia de la PR; el script viene de `main`)."""
-    v4 = raiz / "visor" / "v4"
+    """`raiz`: el repositorio cuya `web/visor/` se monta (en el job, la copia de la PR; el script viene de `main`)."""
+    v4 = raiz / "web/visor" / "v4"
     if destino.exists():
         shutil.rmtree(destino)
     shutil.copytree(v4, destino)
@@ -61,7 +61,7 @@ def montar(destino: Path, raiz: Path = RAIZ, datos_actual: str = "") -> int:
             p = destino / f
             shutil.rmtree(p) if p.is_dir() else p.unlink(missing_ok=True)
     for sub in ("vendor", "galeria"):
-        shutil.copytree(raiz / "visor" / "v2" / sub, destino / "v2" / sub)
+        shutil.copytree(raiz / "web/visor" / "v2" / sub, destino / "v2" / sub)
     n = 0
     for p in destino.rglob("*.html"):
         t = p.read_text(encoding="utf-8")
@@ -126,7 +126,7 @@ def main(argv=None) -> int:
     m = sub.add_parser("montar")
     m.add_argument("--destino", type=Path, required=True)
     m.add_argument("--datos-actual", default=os.environ.get("DATOS_WEB_ACTUAL", ""))
-    m.add_argument("--raiz", type=Path, default=RAIZ, help="repositorio cuya visor/ se monta")
+    m.add_argument("--raiz", type=Path, default=RAIZ, help="repositorio cuya web/visor/ se monta")
     s = sub.add_parser("subir")
     s.add_argument("--origen", type=Path, required=True)
     s.add_argument("--rama", required=True)

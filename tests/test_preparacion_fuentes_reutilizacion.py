@@ -440,7 +440,7 @@ class PreparedSourceReuseTests(unittest.TestCase):
             if s.get("name") == "Instalar entorno geoespacial para reutilización"
         )
         self.assertEqual(reuse_install["if"], territorial_previous["if"])
-        self.assertIn("-r requirements.lock", reuse_install["run"])
+        self.assertIn("-r operacion/requirements.lock", reuse_install["run"])
         reuse_verify = next(
             s for s in territorial_steps
             if s.get("name") == "Verificar entorno geoespacial para reutilización"

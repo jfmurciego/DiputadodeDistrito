@@ -34,10 +34,10 @@ la propiedad intelectual.
 | `README.md` | Repite lo anterior: código propietario desde el 14-11; lo anterior conserva la Apache-2.0; datos en CC BY 4.0. |
 | `CITATION.cff` | Tipo «software», título «motor reproducible de distritos uninominales», enlace a `LICENSE`. Dos DOI de Zenodo: la serie de mapas (10.5281/zenodo.24448721, «solo mapas, CC BY 4.0») y el mapa de Huesca 1.0.0 del 9-11 (10.5281/zenodo.24093968). |
 | `README.md`, línea 6 | «Cada depósito contiene el código fuente del repositorio en esa versión». |
-| `datos_abiertos/README.md` | CC BY 4.0, también con fines comerciales, citando la fuente. |
-| Web (portada `visor/v4/index.html`) | Rótulo «INVESTIGACIÓN VERIFICABLE»; la descripción para buscadores dice «la investigación verificable». |
+| `datos/datos_abiertos/README.md` | CC BY 4.0, también con fines comerciales, citando la fuente. |
+| Web (portada `web/visor/v4/index.html`) | Rótulo «INVESTIGACIÓN VERIFICABLE»; la descripción para buscadores dice «la investigación verificable». |
 | Web (pie de todas las páginas) | «© 2026 … Todos los derechos reservados» y la reserva de acciones legales frente a plagio, reproducción no autorizada y falsa atribución. |
-| Web, «Metodología» (`documentacion_publica/docs/metodo.md` 2.0.1) | Ya corregida (T-463): el código «se puede leer en GitHub, para que cualquiera pueda revisarlo. Su uso, copia o modificación requiere permiso escrito del autor». |
+| Web, «Metodología» (`documentacion/documentacion_publica/docs/metodo.md` 2.0.1) | Ya corregida (T-463): el código «se puede leer en GitHub, para que cualquiera pueda revisarlo. Su uso, copia o modificación requiere permiso escrito del autor». |
 | `paquetes/deslinde/README.md` y `pyproject.toml` | «Paquete privado (D-94). La licencia la fija #744; hasta entonces, sin licencia de uso.» |
 | Registro de la propiedad intelectual (T-281, #995) | Presentado el 23-11 como «Programa de ordenador» (Deslinde 1.0), con copia identificativa, memoria y declaración de uso de IA (`docs/PLAN.md`). El paquete se genera con `herramientas/preparar_paquete_pi.py`; los ficheros presentados no se guardan en el proyecto. |
 | D-196 (22-11) | El proyecto sigue público en GitHub; Deslinde se protege con la licencia propietaria y el registro. El código de Deslinde y su definición formal son públicos, también en el historial; las versiones antiguas siguen bajo Apache-2.0. Se cancela el proyecto aparte «de publicación» (T-445). |
@@ -52,7 +52,7 @@ es accesible desde la sesión en la nube). Conviene mirarlo en la web de Zenodo 
    lo mismo que comprobar el resultado. La página de Metodología ya lo dice con honradez; la portada no.
 2. **Las excepciones apuntan a un sitio que no existe.** El apartado 3 abre cosas «en el repositorio público de
    publicación», que se canceló el 22-11 (D-196, T-445). Queda en el aire si los mismos ficheros, aquí, están abiertos o
-   cerrados. Los datos se salvan porque `datos_abiertos/README.md` declara su propia licencia; las reglas y el
+   cerrados. Los datos se salvan porque `datos/datos_abiertos/README.md` declara su propia licencia; las reglas y el
    validador, no.
 3. **«Reglas y validador en CC BY 4.0», pero nadie sabe cuáles son.** Ningún fichero dice que esté bajo esa excepción, y
    las reglas viven dentro del paquete de Deslinde (`paquetes/deslinde/src/deslinde/reglas/`), que su propio README

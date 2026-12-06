@@ -23,7 +23,7 @@ Un informe responde «¿cómo fue el módulo?». Un producto responde «¿qué e
 Las geometrías comprimidas no se versionan repetidamente dentro del historial Git porque multiplicarían decenas de MB por ejecución. Se conservan como artefactos M01–M08 de la ejecución de Actions. En Git queda la proyección tabular completa y `PRODUCTOS.json` con ruta, tamaño y SHA-256, de modo que el binario descargado puede verificarse byte a byte.
 
 ## Regla de preparación reutilizada
-M01-M03 no se atribuyen falsamente a cada ejecución iterativa. Si se restauran desde caché, la ejecución conserva su copia/proyección auditable y referencia la `preparation_key`. La preparación vigente `a9d5cbb1...069d4` fue producida por GitHub Run #3; su expediente está en `resultados/preparaciones/<preparation_key>/REFERENCIA.json`.
+M01-M03 no se atribuyen falsamente a cada ejecución iterativa. Si se restauran desde caché, la ejecución conserva su copia/proyección auditable y referencia la `preparation_key`. La preparación vigente `a9d5cbb1...069d4` fue producida por GitHub Run #3; su expediente está en `datos/ejecuciones_registradas/preparaciones/<preparation_key>/REFERENCIA.json`.
 
 ## Documentos
 - `M01_BASE_TERRITORIAL.md`

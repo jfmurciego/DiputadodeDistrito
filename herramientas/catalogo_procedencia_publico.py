@@ -8,7 +8,7 @@ CAMBIOS: 1.0.1: valida también los VALORES permitidos (tipo y formato; url http
   1.0.0: fichero nuevo.
 MOTIVO: la P50 publicaba el catálogo entero (run_id, receipt_path, blob_sha, copias R2…); el público solo ve lo que lee el visor V3 (D-92, T-273).
 ANTERIOR: ninguno
-QUÉ HACE: lee orchestracion/catalogo_procedencia.json y escribe el JSON público con SOLO estas claves (las que lee visor/v3/v3.js,
+QUÉ HACE: lee orchestracion/catalogo_procedencia.json y escribe el JSON público con SOLO estas claves (las que lee web/visor/v3/v3.js,
   provenanceHtml): motor{nombre,version}; fuentes_oficiales{poblacion_por_sexo_y_edad|secciones_censales{proveedor,url},
   resultados_electorales[fecha]{proveedor,url}}; territorios[id]{fuente_territorial{population_year,section_year},
   productos[]{producto,eleccion,eleccion_declarada,vigente,sha256,generado}}. La huella sha256 se conserva tal cual (el visor la abrevia).

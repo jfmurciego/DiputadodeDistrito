@@ -4,7 +4,7 @@ VERSIÓN: 1.1.2 · FECHA: 2026-12-01
 CAMBIOS: 1.1.2 (T-591a-3c): `gestor_campanas_2 lanzar` ya no existe (se retiró con el Gestor): argparse lo rechaza con 2.
 ANTERIOR (1.1.1): legacy/tests/test_t113_gestor_historico_v1.1.1_20261112.py
 CAMBIOS: 1.1.0 (T-247): el plan se evalúa sobre una raíz con el INDEX de M06 publicados congelado (52 circunscripciones,
-  tests/fixtures/t247_m06_publicados_52.json) y composiciones presentes; antes leía datos_abiertos/INDEX.json vivo, que
+  tests/fixtures/t247_m06_publicados_52.json) y composiciones presentes; antes leía datos/datos_abiertos/INDEX.json vivo, que
   reescribe la 05 del bot (9c0cab12 lo dejó en 17 territorios, sin Huesca) y ponía main en rojo sin tocar este código.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/tests/test_t113_gestor_historico_v1.1.0_20261112.py
@@ -42,7 +42,7 @@ def raiz_congelada(m06: list[str], tmp: Path) -> Path:
         for e in (REPO / sub).iterdir():
             if e.name not in {"composicion", "INDEX.json"}:
                 (tmp / sub / e.name).symlink_to(e)
-    (tmp / "datos_abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
+    (tmp / "datos/datos_abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
     (tmp / "datos/composicion").mkdir()
     for t in m06:
         (tmp / f"datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
@@ -60,7 +60,7 @@ class Plan(unittest.TestCase):
         self.assertTrue(all(es_nacional(t) for t in M06_PUBLICADOS))
 
     def test_sin_m06_en_el_index_se_omite(self):
-        # Invariante: un territorio fuera de datos_abiertos/INDEX.json no entra en el plan aunque tenga composición.
+        # Invariante: un territorio fuera de datos/datos_abiertos/INDEX.json no entra en el plan aunque tenga composición.
         with tempfile.TemporaryDirectory() as td:
             root = raiz_congelada([t for t in M06_PUBLICADOS if not mismo_territorio(t, "nac22")], Path(td))
             (root / "datos/composicion/congreso_huesca.csv").write_text("x\n", encoding="utf-8")

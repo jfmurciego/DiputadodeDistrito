@@ -3,7 +3,7 @@
  * CAMBIOS: el reproductor se ve desplegado sin pulsar nada (controles, primer fotograma o póster), sin reproducción automática ni sonido. */
 "use strict";
 const assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
-const src = fs.readFileSync(path.join(__dirname, "../visor/v4/app.js"), "utf8");
+const src = fs.readFileSync(path.join(__dirname, "../web/visor/v4/app.js"), "utf8");
 function nodo(tag) { return { tag, children: [], attrs: {}, textContent: "", appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; },
   addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, classList: { add() {}, toggle() {}, remove() {}, contains() { return false; } } }; }
 async function correr(cfg) {
