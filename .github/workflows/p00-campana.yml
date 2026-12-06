@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.1 · FECHA: 2026-12-06 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.5.0_20261205.yml
+# VERSIÓN: 1.5.2 · FECHA: 2026-12-06 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.5.1_20261206.yml
+# CAMBIOS 1.5.2: T-746b (decisión del Planificador): el job `resultado` ya no sale antes de registrar el estado cuando la publicación falla: ejecuta primero `campana_estado.py resultado --almacen r2` (el estado de la campaña queda en el log) y después sale con `exit 1` si `publicar` falló, dejándolo dicho en el resumen del run. La campaña sigue saliendo ROJA con la publicación a medias (que se vea es el objetivo); la IA de cierre de P90 puede dispararse. Sin publicación fallida, idéntico. El resto, idéntico.
+# ANTERIOR (1.5.1): legacy/workflows/p00-campana_v1.5.0_20261205.yml
 # CAMBIOS 1.5.1: T-599 (ensayo de época, run 47591188393 cayó en Huesca): el paso «Distritos de su época (ensayo) - fuentes, cadena y producto» recibe las llaves de R2 para que
 #   bajar_fuentes.sh 1.3.0 tome primero de R2 (fuente_r2.py, sha256 del índice) el seccionado, 30832.csv y el zip del Censo: el runner no valida el certificado del INE (sin el
 #   intermedio FNMT). Nunca se desactiva TLS. Cambia el `env` de ese paso (en los tres trabajos) y su `if`: añade `&& github.event_name != 'pull_request'`, porque con las llaves de R2 el paso no puede correr en la prueba de humo
@@ -1065,8 +1067,14 @@ jobs:
             [[ "$REC_P72" == success ]] || { echo "::error::La recuperación (P72) no terminó en verde ($REC_P72)."; exit 1; }
             echo "Producto electoral recuperado y registrado por P72."; exit 0
           fi
-          [[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \
             || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."
-          python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
+          rc_estado=0
+          python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID" || rc_estado=$?  # T-746b: el estado se registra SIEMPRE, también con la publicación fallida
+          if [[ "$PUBLICAR" == failure ]]; then
+            echo "::error::La publicación falló (quedó a medias): la campaña sale en rojo; su estado ya está registrado arriba."
+            echo "- **Publicación fallida:** la campaña queda en rojo con la publicación a medias; el estado (resultado, cierre) está registrado en el log del paso." >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 1
+          fi
+          (( rc_estado == 0 )) || exit "$rc_estado"
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]]

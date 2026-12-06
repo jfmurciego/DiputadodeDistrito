@@ -672,6 +672,7 @@
   "test_t746c_indice_r2_campana": 0.1,
   "test_t749_buscar_campana": 0.1,
   "test_t748_comparar_particion_p30": 1.0,
-  "test_t747a_reagregar_votos_aut": 0.3
+  "test_t747a_reagregar_votos_aut": 0.3,
+  "test_t746b_p00_resultado": 0.1
  }
 }
