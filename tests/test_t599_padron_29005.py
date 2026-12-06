@@ -35,6 +35,7 @@ FUENTES = json.loads((ROOT / "orchestracion" / "fuentes_r2.json").read_text(enco
 
 
 class IndiceYGrupo(unittest.TestCase):
+    # foto: 2026-12-06 la huella de T-364 es histórica por definición (medida el 16-11, ya no cambia)
     def test_la_huella_de_t364_queda_como_historica(self):
         h = FUENTES["29005.csv"]["huella_historica"]
         self.assertEqual((h["sha256"], h["bytes"]), (SHA_T364, BYTES_T364))
@@ -246,6 +247,7 @@ class LectorYControlDeIdentidad(unittest.TestCase):
 
     @unittest.skipUnless(__import__("os").environ.get("DDD_CONTROL_T364_DIR"),
                          "control de identidad T-599 2e: define DDD_CONTROL_T364_DIR con 29005.csv (82ec11d6…), 30832.csv, indicadores_seccion_censal_csv.zip y seccionado_AAAA.zip (de R2/CI o del Mac)")
+    # foto: 2026-12-06 los sha256 de las cinco tablas son los de T-364 (README), no del contrato vivo
     def test_las_cinco_tablas_dan_el_sha256_de_t364(self):
         import os
         d = Path(os.environ["DDD_CONTROL_T364_DIR"])
