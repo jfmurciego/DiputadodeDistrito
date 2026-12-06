@@ -3,12 +3,14 @@
 """Sube a R2 las fuentes del índice que faltan (T-670; D-126, D-198): el equivalente en Python del .ps1 del espejo, para P70.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Subir a R2 las fuentes del índice que faltan
-FECHA: 2026-12-02
+FECHA: 2026-12-06
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.0.0_20261202.py
-CAMBIOS: 1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
+ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py
+CAMBIOS: 1.2.0 (T-599): `29005.csv` (padrón municipal del INE, tabla de población de las generales por época) entra en el grupo `padron` y se toma de su propio release de espejo `fuente-ine-padron-29005`
+  (`ReleasesEspejo` elige el release por asset; el del Censo 2011 sigue siendo `fuente-ine-censo2011-2011`). Mismas garantías que T-691 (D-198: huella distinta del índice PARA con código 3).
+  1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
   del release, o el fichero bajado de él, no tiene el sha256 y los bytes del índice, PARA con código 3 (D-198): antes de subir nada si el manifiesto no cuadra, y en cuanto un fichero bajado del release no cuadra (las piezas siguientes quedan sin procesar); si el release no tiene la pieza, vuelve al INE como antes. 1.0.0: fichero nuevo (T-670).
 MOTIVO: subir fuentes del índice (`orchestracion/fuentes_r2.json`) solo se podía desde un ordenador con las claves de R2
   (`herramientas/espejo_ine_observatorio_r2.ps1`, PowerShell). Ahora lo hace P70 con los secretos de R2 que ya usan sus jobs.
@@ -57,9 +59,19 @@ URLS_PADRON = (
     "https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip",
     "https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip",
 )
+# T-599: piezas que el grupo toma SI el índice las trae (no son obligatorias: un índice sin ellas sigue valiendo): el padrón municipal 29005 de la tabla de población por época.
+URLS_PADRON_OPCIONALES = ("https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv",)
 GRUPOS = {"padron": URLS_PADRON}
+OPCIONALES = {"padron": URLS_PADRON_OPCIONALES}
 REPOSITORIO = "jfmurciego/DiputadodeDistrito"
 RELEASE_TAG = "fuente-ine-censo2011-2011"  # espejo de las dos piezas del Censo 2011 (T-691); sus assets se llaman como el último tramo de la URL de origen
+RELEASE_PADRON_29005 = "fuente-ine-padron-29005"  # espejo de 29005.csv (T-599): un release por fuente, como en T-683 y T-711
+TAG_POR_ASSET = {"29005.csv": RELEASE_PADRON_29005}  # cualquier otro asset va al release del Censo 2011
+
+
+def tag_de(asset: str) -> str:
+    """Release de espejo de un asset (el último tramo de su URL de origen)."""
+    return TAG_POR_ASSET.get(asset, RELEASE_TAG)
 
 
 class FuentesError(Exception):
@@ -102,10 +114,11 @@ def seleccionar_piezas(indice: dict, grupo: str = "padron") -> list[Pieza]:
     if grupo not in GRUPOS:
         raise FuentesError(SALIDA_CONFIG, f"FUENTES_GRUPO_DESCONOCIDO: {grupo!r} (grupos: {', '.join(GRUPOS)})")
     urls = GRUPOS[grupo]
+    admitidas = (*urls, *OPCIONALES.get(grupo, ()))
     piezas: list[Pieza] = []
     for nombre, ficha in (indice.get("fuentes") or {}).items():
         url = str(ficha.get("origen_url", ""))
-        if url not in urls:
+        if url not in admitidas:
             continue
         clave, sha, nbytes = ficha.get("clave"), ficha.get("sha256"), ficha.get("bytes")
         if not (clave and sha and nbytes):
@@ -115,7 +128,7 @@ def seleccionar_piezas(indice: dict, grupo: str = "padron") -> list[Pieza]:
         if not str(clave).startswith(PREFIJOS_CLAVE) or ".." in str(clave).split("/") or str(clave).startswith("/"):
             raise FuentesError(SALIDA_CONFIG, f"FUENTES_CLAVE_FUERA_DE_FUENTES: {nombre}: {clave!r} (prefijos válidos: {', '.join(PREFIJOS_CLAVE)})")
         piezas.append(Pieza(nombre, str(clave), str(sha), int(nbytes), url))
-    if sorted(p.url for p in piezas) != sorted(urls):
+    if sorted(p.url for p in piezas if p.url in urls) != sorted(urls):
         raise FuentesError(SALIDA_CONFIG, f"FUENTES_PIEZAS_INCOMPLETAS: el índice trae {len(piezas)} de {len(urls)} piezas del grupo {grupo}; no se continúa.")
     return piezas
 
@@ -249,7 +262,34 @@ class ReleaseEspejo:
         return h.hexdigest(), n
 
 
+class ReleasesEspejo:
+    """Varios releases de espejo (uno por fuente): `declara`, `bajar` y `tag_de` eligen el release del asset (T-599). Interfaz de `ReleaseEspejo`."""
+
+    def __init__(self, repo: str = REPOSITORIO, abrir: Callable | None = None):
+        self._por_tag: dict[str, ReleaseEspejo] = {}
+        self._repo, self._abrir = repo, abrir
+
+    def tag_de(self, asset: str) -> str:
+        return tag_de(asset)
+
+    def _de(self, asset: str) -> "ReleaseEspejo":
+        t = tag_de(asset)
+        if t not in self._por_tag:
+            self._por_tag[t] = ReleaseEspejo(self._repo, t, self._abrir)
+        return self._por_tag[t]
+
+    def declara(self, asset: str) -> dict | None:
+        return self._de(asset).declara(asset)
+
+    def bajar(self, asset: str, destino: Path) -> tuple[str, int]:
+        return self._de(asset).bajar(asset, destino)
+
+
 # --- lógica ---------------------------------------------------------------------------------------------------------------
+def _tag_del_release(release, p: "Pieza") -> str:
+    return release.tag_de(_asset(p)) if hasattr(release, "tag_de") else RELEASE_TAG
+
+
 def estado_en_r2(r2, p: Pieza) -> str:
     """falta | igual | distinta | sin_huella (la comparación que manda es la del índice; sin metadato sha256 no se salta)."""
     h = r2.head(p.clave)
@@ -274,7 +314,7 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
         for p in piezas:
             d = release.declara(_asset(p)) if estados[p.nombre] == "falta" else None
             if d is not None and (d["sha256"] != p.sha256 or d["bytes"] != p.bytes):
-                release_distinto[p.nombre] = f"D-198: el MANIFIESTO.json del release {RELEASE_TAG} declara sha256={d['sha256']} bytes={d['bytes']} y el índice sha256={p.sha256} bytes={p.bytes}; no se sube nada"
+                release_distinto[p.nombre] = f"D-198: el MANIFIESTO.json del release {_tag_del_release(release, p)} declara sha256={d['sha256']} bytes={d['bytes']} y el índice sha256={p.sha256} bytes={p.bytes}; no se sube nada"
     distintas = [p for p in piezas if estados[p.nombre] in ("distinta", "sin_huella") or p.nombre in release_distinto]
     if distintas:
         for p in piezas:
@@ -304,7 +344,7 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
         try:
             del_release = release is not None and release.declara(_asset(p)) is not None
             if del_release:
-                log(f"{p.nombre}: se toma del release {RELEASE_TAG}")
+                log(f"{p.nombre}: se toma del release {_tag_del_release(release, p)}")
                 sha, n = release.bajar(_asset(p), destino)
                 if sha != p.sha256 or n != p.bytes:
                     inmutable = True
@@ -360,7 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     try:
         piezas = seleccionar_piezas(json.loads(Path(a.indice).read_text(encoding="utf-8")), a.grupo)
-        inf = subir_faltantes(piezas, R2Aws.desde_entorno(), Path(a.trabajo), release=ReleaseEspejo())
+        inf = subir_faltantes(piezas, R2Aws.desde_entorno(), Path(a.trabajo), release=ReleasesEspejo())
     except FuentesError as ex:
         print(f"::error::{ex}")
         return ex.codigo
