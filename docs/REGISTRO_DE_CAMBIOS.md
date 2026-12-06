@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.957
+Versión: 1.0.958
 Fecha: 2026-12-06
-Alcance: T-742c — Pin de autonómicas al informe completo 18/19
+Alcance: T-746e — Ceuta y Melilla (aut18, aut19): votos de la Asamblea sobre el run M08 vigente 47598808416
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t742c-pin-completo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c2aab3ce137023c65954238f5b50d4727c6b7a18
+Cambios/motivo: entrada docs/registro/2026-12-06_t746e-votos-aut18-19.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:40b0f33ea8481ecfb902b5e28822db94a89595b8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c2aab3ce137023c65954238f5b50d4727c6b7a18
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.958 · [2026-12-06 — T-746e — Ceuta y Melilla (aut18, aut19): votos de la Asamblea sobre el run M08 vigente 47598808416](registro/2026-12-06_t746e-votos-aut18-19.md)
 - 1.0.957 · [2026-12-06 — T-742c — Pin de autonómicas al informe completo 18/19](registro/2026-12-06_t742c-pin-completo.md)
 - 1.0.956 · [2026-12-06 — T-599 — PR 2c: las fuentes del INE del ensayo de época se toman de R2 (el runner no valida el certificado del INE)](registro/2026-12-06_claude-t599-pr2c-fuentes-r2.md)
 - 1.0.955 · [2026-12-06 — T-742c — Pin de autonómicas al informe intermedio 17/19 (no publicable)](registro/2026-12-06_t742c-pin-intermedio.md)
