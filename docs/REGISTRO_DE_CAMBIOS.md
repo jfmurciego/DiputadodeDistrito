@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.953
+Versión: 1.0.954
 Fecha: 2026-12-06
-Alcance: T-599 — PR 5b: la V4 pinta los «distritos de su época»
+Alcance: T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr5b-visor-v4-epoca.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8bcd880a96c35084e62cecbc11155a3960d3da74
+Cambios/motivo: entrada docs/registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:566bacb9816aec48d5ae27580f8bc6135e1ed316
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:8bcd880a96c35084e62cecbc11155a3960d3da74
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.954 · [2026-12-05 — T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)](registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md)
 - 1.0.953 · [2026-12-05 — T-599 — PR 5b: la V4 pinta los «distritos de su época»](registro/2026-12-05_claude-t599-pr5b-visor-v4-epoca.md)
 - 1.0.952 · [2026-12-05 — T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)](registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md)
 - 1.0.951 · [2026-12-05 — T-748 — Comparar la partición de los candidatos del P30 con el mapa publicado (herramienta y P80)](registro/2026-12-05_claude-t748-comparar-particion-p30.md)
