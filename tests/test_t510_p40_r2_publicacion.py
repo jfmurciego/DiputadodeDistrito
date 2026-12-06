@@ -179,6 +179,15 @@ class ScriptsDeVerdad(Base):
             self.assertIn("R2_SUBIDA_FALLIDA", md)
             self.assertIn("Pages está publicada y NO se ve afectada", md)
 
+    def test_deshacer_t746b_quita_solo_el_exit_y_falla_si_falta(self):
+        from tests import _t746b
+        sin = _t746b.deshacer(self.d["jobs"])
+        run = paso(sin["subir_r2"], "Resumen de la subida a R2 (T-510)")["run"]
+        self.assertNotIn("exit 1", run)
+        self.assertIn("R2_SUBIDA_FALLIDA", run)
+        with self.assertRaises(AssertionError):
+            _t746b.deshacer(sin)
+
     def test_resumen_correcto_y_sin_bucket(self):
         r, md = self.resumen()
         self.assertEqual(r.returncode, 0, r.stderr)
