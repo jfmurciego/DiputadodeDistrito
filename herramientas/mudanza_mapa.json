@@ -16,7 +16,7 @@
     {"origen": "documentacion_publica", "destino": "documentacion/documentacion_publica"},
     {"origen": "propiedad_intelectual", "destino": "documentacion/propiedad_intelectual"},
     {"origen": "datos_abiertos", "destino": "datos/datos_abiertos"},
-    {"origen": "resultados", "destino": "datos/resultados"},
+    {"origen": "resultados", "destino": "datos/ejecuciones_registradas"},
     {"origen": "g10", "destino": "archivo/g10"},
     {"origen": "N1-CANDIDATO.md", "destino": "archivo/N1-CANDIDATO.md"},
     {"origen": "SUBSANACION_N1.md", "destino": "archivo/SUBSANACION_N1.md"},

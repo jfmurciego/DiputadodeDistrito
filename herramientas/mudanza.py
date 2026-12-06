@@ -109,7 +109,7 @@ def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
     return previo in raices or previo == ""
 
 
-_RE_LITERAL_BARRA = re.compile(r"""(/\s*)(["'])(?P<n>{alt})\2""")
+_RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2""")
 _RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2""")
 _RE_YAML_RUTA = re.compile(r"""(?m)^(?P<p>\s*(?:-\s+)?(?:working-directory|directory|context|file|path|cwd)\s*:\s*["']?)(?P<n>{alt})(?P<s>["']?\s*(?:#.*)?)$""")
 
@@ -191,6 +191,10 @@ def planificar(mapa: dict, trabajo: Path = RAIZ) -> dict:
     ficheros = ficheros_versionados()
     pares = movimientos(mapa, ficheros)
     nuevo_de = dict(pares)
+    existentes = set(ficheros)
+    choques = [nf for _f, nf in pares if nf in existentes]
+    if choques:
+        raise SystemExit("el destino ya existe: " + ", ".join(choques[:5]))
     orig = origenes(mapa, ficheros)
     cambios: dict[str, tuple[str, Counter]] = {}
     for f in ficheros:
