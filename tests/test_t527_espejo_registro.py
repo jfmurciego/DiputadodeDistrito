@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t527_espejo_registro_v1.0.1_20261206.py
 
-(1) Registro real: N sale del propio registro (487 = 248 M06 + 237 M08 + 2 estáticos; el informe de T-509 cuenta 479 sin los estáticos).
+(1) Registro real: el espejo tiene exactamente las entradas del registro, contadas desde el propio fichero y sin número fijo (T-746d; antes 481→483→487 se rompía con cada P00/P40).
 (2) Repositorio temporal con los N blobs: ensayo = 0, árbol y commit deterministas, sin referencia; cada objeto pasa `git cat-file -e`.
 (3) Control negativo: con un blob ausente falla y nombra el objeto. (4) `--ref` crea solo una referencia local bajo refs/ddd/.
 (5) `traer` repone el ausente desde un `gh` de prueba y rechaza un contenido con otro sha256.
@@ -29,18 +29,29 @@ def _git(repo, *a, **k):
     return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, check=True, **k)
 
 
+def _productos_del_registro():
+    """Los productos tal como están en el fichero del registro (lectura directa, sin pasar por el espejo)."""
+    return json.loads((ROOT / "orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))["products"]
+
+
 class RegistroReal(unittest.TestCase):
-    def test_cuenta_n_desde_el_registro(self):
+    """Invariante sin cifra fija (T-746d): el espejo tiene las mismas entradas que el registro del que deriva, contadas desde el propio fichero."""
+
+    def test_espejo_lista_las_mismas_entradas_que_el_registro(self):
+        productos = _productos_del_registro()
         objetos = esp.leer_objetos()
-        self.assertEqual(len(objetos), 487)
-        self.assertEqual(collections.Counter(o["kind"] for o in objetos),
-                         {"canonical_m06": 248, "canonical_m08": 237, "static": 2})
+        self.assertGreater(len(productos), 0)
+        self.assertEqual(len(objetos), len(productos))
+        self.assertEqual(sorted((o["id"], o["blob_sha"]) for o in objetos), sorted((p["id"], p["blob_sha"]) for p in productos))
+        self.assertEqual(collections.Counter(o["kind"] for o in objetos), collections.Counter(p["kind"] for p in productos))
 
     def test_ensayo_sin_objetos_falla_y_los_nombra(self):
+        productos = _productos_del_registro()
         with tempfile.TemporaryDirectory() as d:
             _git(d, "init", "-q")
             self.assertEqual(esp.main(["--repo", d]), 1)
-            self.assertEqual(len(esp.faltan(Path(d), esp.leer_objetos())), 487)
+            faltan = esp.faltan(Path(d), esp.leer_objetos())
+            self.assertEqual(sorted(o["id"] for o in faltan), sorted(p["id"] for p in productos))
 
 
 class Espejo(unittest.TestCase):
@@ -81,6 +92,16 @@ class Espejo(unittest.TestCase):
         objs = esp.leer_objetos(self.registro)
         self.assertEqual([o["blob_sha"] for o in esp.faltan(self.repo, objs)], [ausente])
         self.assertEqual(esp.ejecutar(self.registro, self.repo), 1)
+
+    def test_arbol_con_un_objeto_de_mas_o_de_menos_falla(self):
+        objs = esp.leer_objetos(self.registro)
+        _, commit = esp.construir(self.repo, objs)
+        self.assertEqual(esp.comprobar_arbol(self.repo, commit, objs), [])
+        de_menos = esp.comprobar_arbol(self.repo, commit, objs[:-1])  # el árbol tiene uno que el registro ya no lista
+        self.assertTrue(de_menos and "entradas" in de_menos[-1], de_menos)
+        extra = {"id": "m08-extra", "blob_sha": "0" * 39 + "2", "kind": "canonical_m08"}
+        de_mas = esp.comprobar_arbol(self.repo, commit, objs + [extra])  # el registro lista uno que el árbol no tiene
+        self.assertTrue(any("m08-extra" in e for e in de_mas), de_mas)
 
     def test_ref_local_solo_bajo_refs_ddd(self):
         self.assertEqual(esp.ejecutar(self.registro, self.repo, ref="refs/ddd/productos"), 0)
