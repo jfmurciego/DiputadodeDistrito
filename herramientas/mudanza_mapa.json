@@ -818,10 +818,6 @@
       "destino": "archivo/docs/ESTUDIOS/T396_SIN_SECCIONADO"
     },
     {
-      "origen": "docs/ESTUDIOS/T399_2011_SIN_POBLACION",
-      "destino": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION"
-    },
-    {
       "origen": "docs/ESTUDIOS/T399_SIN_POBLACION",
       "destino": "archivo/docs/ESTUDIOS/T399_SIN_POBLACION"
     },
@@ -1551,7 +1547,7 @@
     "herramientas": "modulos/05 invoca herramientas/validar_ejecucion.py; el verificador N08 vive aqui",
     "tests": "tests/test_preflight_caceres_n08.py (N08) y el verificador N08 monta tests/",
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
-    "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows)",
+    "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows); docs/ESTUDIOS/T399_2011_SIN_POBLACION (el contrato 2011-11 de configuracion/historico_epoca, con sha256 fijado, cita su CSV)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
     "visor/v2": "visor/v2 (vendor, galeria, datos) lo usan ddd_ensemble/gallery.py (_VENDOR) y p40; se agrupa en web/ en la fase 2 (decisión del Planificador)"
   },

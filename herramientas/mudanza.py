@@ -3,11 +3,11 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.1.0 (T-750b): `solo_hijos` (carpetas homónimas de claves de R2: `fuentes/`, `publicado/` solo se reescriben si la ruta sigue con un hijo LOCAL), `lineas_sin_tocar`
+CAMBIOS: 1.2.0 (T-750b2): `ajuste_profundidad` (scripts que suben a la raíz con `parents[k]`/`dirname`/`..` suben una más al pasar a `archivo/docs/`), cadenas `ROOT / "docs" / …` reescritas trozo a trozo, `RAIZ` entre las raíces conocidas, `.py`/`.sh` de docs con rutas reescritas. 1.1.0 (T-750b): `solo_hijos` (carpetas homónimas de claves de R2: `fuentes/`, `publicado/` solo se reescriben si la ruta sigue con un hijo LOCAL), `lineas_sin_tocar`
   (`prefijos_r2`, `s3://`), regla de RUTAS_ROBOT de P90, `generados`/`no_mecanicos`/`huellas` del mapa y `mudanza.py huellas`. Corrige el texto de 1.0.1: la guarda de un fichero listado que
   cambia después SIN subir VERSIÓN no es de máquina (GovernanceHeaders solo mira unos ficheros fijos y t545 solo las citas a `legacy/`): la hace cumplir la revisión (`veredicto`).
   1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y pasa a la regla
