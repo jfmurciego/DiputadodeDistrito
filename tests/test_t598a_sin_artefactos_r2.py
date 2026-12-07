@@ -29,7 +29,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
-HERR = ROOT / "herramientas" / "producto_ci_r2.py"
+HERR = ROOT / "motor/herramientas" / "producto_ci_r2.py"
 CUATRO = ("p40-publicacion", "p50-publicacion-academica", "p70-archivo", "p80-verificacion-motor")
 SIN_DESCARGA = ("p50-publicacion-academica", "p80-verificacion-motor")
 ENV_R2 = {
@@ -148,7 +148,7 @@ class SinArtefactosDeActions(unittest.TestCase):
 
     def test_el_paso_de_la_poda_apunta_a_r2(self):
         run = next(p["run"] for _, _, p in pasos_r2(self.docs["p70-archivo"]) if "poda-r2-informe" in p["run"])
-        self.assertIn("orchestracion/archivo_r2.json", run)
+        self.assertIn("motor/orchestracion/archivo_r2.json", run)
         self.assertIn("PODA_SIN_REGISTRAR", self.textos["p70-archivo"])
         self.assertNotIn("del artefacto poda-r2-informe", self.textos["p70-archivo"])
 
@@ -245,7 +245,7 @@ class ProductoCiR2(unittest.TestCase):
 
     def test_pasos_reales_bajo_bash_eo_pipefail(self):
         doc = yaml.safe_load((WF / "p80-verificacion-motor.yml").read_text(encoding="utf-8"))
-        run = next(p["run"] for _, _, p in pasos_r2(doc) if "competicion/$T" in p["run"]).replace("herramientas/producto_ci_r2.py", str(HERR))
+        run = next(p["run"] for _, _, p in pasos_r2(doc) if "competicion/$T" in p["run"]).replace("motor/herramientas/producto_ci_r2.py", str(HERR))
         (self.origen / "bateria" / "competicion" / "nac42").mkdir(parents=True)
         (self.origen / "bateria" / "competicion" / "nac42" / "RESULTADO.json").write_text("{}", encoding="utf-8")
         (self.origen / "bateria" / "entradas" / "nac42").mkdir()

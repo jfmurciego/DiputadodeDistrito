@@ -1,10 +1,10 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato (sin generación)
 # QUÉ ES: contrato M01-M06 de la edición 2026 (legislatura de la elección general del 29-11-2026) con la pareja
-#   INE 2025/2025 (configuracion/decisiones/congreso_referencia_territorial_2025_2026.json; D-65, D-80).
-#   Materializado en local por la ruta de producción (adquisición OGC Secciones_2025 + 65034 de inputs/partes y
-#   herramientas/materializar_contrato_generacion.py); package_sha256 es el del paquete local: lo sustituye la 01.
-# CAMBIOS 1.0.1 (T-220): carpeta y fichero renombrados al id nuevo de la tabla maestra (territorios/nac22/, meta.territory_id); semilla y contenido sin cambios.
+#   INE 2025/2025 (motor/configuracion/decisiones/congreso_referencia_territorial_2025_2026.json; D-65, D-80).
+#   Materializado en local por la ruta de producción (adquisición OGC Secciones_2025 + 65034 de motor/inputs/partes y
+#   motor/herramientas/materializar_contrato_generacion.py); package_sha256 es el del paquete local: lo sustituye la 01.
+# CAMBIOS 1.0.1 (T-220): carpeta y fichero renombrados al id nuevo de la tabla maestra (motor/territorios/nac22/, meta.territory_id); semilla y contenido sin cambios.
 # ANTERIOR: legacy/territorios/nac22/congreso_huesca_2026_v1.0.0.yaml
 meta:
   procedure_name: Diputado de Distrito
@@ -26,7 +26,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -34,7 +34,7 @@ io:
       archive_member: ''
     population_cip:
       paths:
-      - inputs/65034.csv.zip
+      - motor/inputs/65034.csv.zip
       sep: ;
       section_key_col: Secciones
       pop_col: Total
@@ -52,9 +52,9 @@ io:
       archive_member: 65034.csv
       encoding: utf-8-sig
   cache:
-    dir: territorios/nac22/.cache/ddd/preparacion/{run_name}
+    dir: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}
   runs:
-    dir: territorios/nac22/resultados/ejecuciones/{run_id}
+    dir: motor/territorios/nac22/resultados/ejecuciones/{run_id}
 territory_contract:
   unit_id_role: census_section
   admin_level_1_role: province
@@ -86,8 +86,8 @@ territory_contract:
   limits_exception_rationale: 'Reglas del Congreso aprobadas por el propietario: suelo 85
     %, techo 115 %, y un municipio que cabe bajo el techo no se divide. Piloto autorizado
     el 30-10-2026.'
-  limits_exception_evidence: 'territorios/congreso/contrato_congreso_2026.json (K=407, decisión
-    N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv
+  limits_exception_evidence: 'motor/territorios/congreso/contrato_congreso_2026.json (K=407, decisión
+    N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv
     (Huesca: 1 componente, 0 solapes); referencia temporal 2023 contemporánea de la elección
     general de 2023'
   limits_exception_decided_at: '2026-10-30'
@@ -95,12 +95,12 @@ modulos:
   modulo_01_preparar_base_territorial:
     province_codes: *id001
     drop_missing_population: false
-    out_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
-    out_report: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_informe.json
+    out_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
+    out_report: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_informe.json
   modulo_02_construir_adyacencias:
-    in_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
+    in_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
-    out_edges_jsonl: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m02_adyacencias.jsonl
+    out_edges_jsonl: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m02_adyacencias.jsonl
     predicate: contact
     working_crs: EPSG:3035
     min_shared_border_m: 1.0
@@ -111,15 +111,15 @@ modulos:
     log_every: 10000
     topology_bridges: []
   modulo_03_construir_grafo:
-    in_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
-    in_edges_jsonl: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m02_adyacencias.jsonl
+    in_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
+    in_edges_jsonl: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m02_adyacencias.jsonl
     id_field: CUSEC_KEY
     pop_field: POP_2025
-    out_graph_json: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
-    out_report: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_informe.json
+    out_graph_json: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
+    out_report: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_informe.json
   modulo_04_generar_semillas:
-    in_graph_json: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
-    in_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
+    in_graph_json: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
+    in_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2025
     province_field: CPRO
@@ -130,11 +130,11 @@ modulos:
     municipality_atomicity_limit_ratio: 1.15
     preserve_province_residual_feasibility: true
     seed: 12345
-    out_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_semillas.geojson.zip
-    out_report: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_informe.json
+    out_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_semillas.geojson.zip
+    out_report: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_informe.json
   modulo_05_optimizar_distritos:
-    in_graph_json: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
-    in_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_semillas.geojson.zip
+    in_graph_json: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m03_grafo.json
+    in_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m04_semillas.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2025
     district_field: district_id
@@ -150,10 +150,10 @@ modulos:
     anneal_temp_start: 0.02
     anneal_temp_end: 0.0005
     swap_polish_max: 0
-    out_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_distritos_optimizados.geojson.zip
-    out_report: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_informe.json
+    out_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_distritos_optimizados.geojson.zip
+    out_report: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_informe.json
   modulo_06_consolidar_distritos:
-    in_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_distritos_optimizados.geojson.zip
+    in_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m05_distritos_optimizados.geojson.zip
     id_field: CUSEC_KEY
     district_field: district_id
     pop_field: POP_2025
@@ -165,11 +165,11 @@ modulos:
     metric_crs: EPSG:3035
     expected_districts: 2
     strict_expected_k: true
-    out_summary_csv: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_resumen_distritos.csv
-    out_catalog_csv: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_catalogo_distritos.csv
-    out_composition_csv: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_composicion_distritos.csv
-    out_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_secciones.geojson.zip
-    out_district_geojson: territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_distritos.geojson.zip
+    out_summary_csv: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_resumen_distritos.csv
+    out_catalog_csv: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_catalogo_distritos.csv
+    out_composition_csv: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_composicion_distritos.csv
+    out_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_secciones.geojson.zip
+    out_district_geojson: motor/territorios/nac22/.cache/ddd/preparacion/{run_name}/nac22_2026_m06_distritos.geojson.zip
 validation:
   expected_province_codes: *id001
   require_unique_section_id: true
@@ -222,7 +222,7 @@ resolved_source_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -244,14 +244,14 @@ resolved_source_contract:
         age_total_values:
         - Todas las edades
       artifact:
-        path: inputs/65034.csv.zip
+        path: motor/inputs/65034.csv.zip
         sha256: 338d5cfcd91ce17036c9b624b8cc04bec85b774f85efd67d209a0c6ab6b250bd
         bytes: 4907
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
@@ -263,7 +263,7 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2025.zip
+        path: motor/inputs/seccionado_2025.zip
         sha256: d8710ee50e7185c942e1e2a79f99bf599752ec695e58e138aa8468412b40d853
         bytes: 959714
   runtime:
@@ -285,7 +285,7 @@ generation_state:
   package_sha256: 095e5649ce2ac8ce8ecf9cbdb971fa47d0b7af61e461f419d8bda942d2db5056
   compatibility_identity_sha256: 5346d93a828f10c291a15ec2fac182a9648a9d59bf88eb977ae20f8dca8f8800
   source_inputs:
-  - path: inputs/65034.csv.zip
+  - path: motor/inputs/65034.csv.zip
     sha256: 338d5cfcd91ce17036c9b624b8cc04bec85b774f85efd67d209a0c6ab6b250bd
     role: population
     source_id: poblacion_por_sexo_y_edad
@@ -293,7 +293,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -314,7 +314,7 @@ generation_state:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2025.zip
+  - path: motor/inputs/seccionado_2025.zip
     sha256: d8710ee50e7185c942e1e2a79f99bf599752ec695e58e138aa8468412b40d853
     role: target_sectioning
     source_id: secciones_censales
@@ -322,7 +322,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson

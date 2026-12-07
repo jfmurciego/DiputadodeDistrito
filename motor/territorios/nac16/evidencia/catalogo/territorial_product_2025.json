@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac16",
+  "territory_name": "Congreso Cuenca",
+  "edition": "2025",
+  "run_id": 46998529785,
+  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac16",
+  "artifact_sha256": "7c44fc7d4be23fe1953e39405e1e8877b1dd8621b91f979e8c668268f46435a3",
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac16/evidencia/generaciones_m06/46998529785.json"
+}

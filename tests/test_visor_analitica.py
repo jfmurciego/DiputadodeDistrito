@@ -62,7 +62,7 @@ class Contador(unittest.TestCase):
             self.assertNotIn("OpenStreetMap", (RAIZ / p).read_text(encoding="utf-8"), p)
 
     def test_rutas_servidas_estan_en_la_lista_blanca(self):
-        rutas = re.search(r"RUTAS = \[(.*?)\]", (RAIZ / "herramientas/contador_worker/worker.js").read_text(encoding="utf-8")).group(1)
+        rutas = re.search(r"RUTAS = \[(.*?)\]", (RAIZ / "motor/herramientas/contador_worker/worker.js").read_text(encoding="utf-8")).group(1)
         for r in ('"/v1/"', '"/v2/"', '"/v3/"'):
             self.assertIn(r, rutas)
 

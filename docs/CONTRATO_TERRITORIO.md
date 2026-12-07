@@ -7,7 +7,7 @@
 
 Todo territorio debe satisfacer este contrato antes de considerarse una implantación DDD.
 
-La especificación ya no es sólo documental. Antes de cualquier M01–M06, CI/G10 debe ejecutar `herramientas/validar_contrato_territorial.py --params <yaml> --territory <id>`. Sólo `status=ADMITTED` abre la cadena; `REJECTED` consume cero cálculo territorial.
+La especificación ya no es sólo documental. Antes de cualquier M01–M06, CI/G10 debe ejecutar `motor/herramientas/validar_contrato_territorial.py --params <yaml> --territory <id>`. Sólo `status=ADMITTED` abre la cadena; `REJECTED` consume cero cálculo territorial.
 
 ## 1. Identidad
 

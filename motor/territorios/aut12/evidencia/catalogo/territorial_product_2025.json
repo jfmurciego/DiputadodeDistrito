@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut12",
+  "territory_name": "Galicia",
+  "edition": "2025",
+  "run_id": 47557396352,
+  "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut12",
+  "artifact_sha256": "18d8e1bd3714d389114493086b889b5ab306eab7af9a879f68ff159edbbeb081",
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/aut12/evidencia/generaciones_m06/47557396352.json"
+}

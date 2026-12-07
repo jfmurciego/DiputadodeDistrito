@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T-368: resolutores de P70 Archivo (`herramientas/p70_resolver.py`) y listado de R2 (`herramientas/listar_r2.py`).
+"""T-368: resolutores de P70 Archivo (`motor/herramientas/p70_resolver.py`) y listado de R2 (`motor/herramientas/listar_r2.py`).
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 Los valores esperados son literales; los datos de entrada son sintéticos (sin estado vivo del repositorio salvo la lista de poda aprobada).
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import listar_r2 as lr  # noqa: E402
 import p70_resolver as pr  # noqa: E402
@@ -23,8 +23,8 @@ class Resolutores(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.d)
-        (self.d / "orchestracion").mkdir()
-        (self.d / "configuracion").mkdir()
+        (self.d / "motor/orchestracion").mkdir()
+        (self.d / "motor/configuracion").mkdir()
 
     def catalogo(self, filas):
         (self.d / pr.CATALOGO).write_text(json.dumps({"territorios": filas}), encoding="utf-8")
@@ -51,7 +51,7 @@ class Resolutores(unittest.TestCase):
 
     def test_edicion_caso_feliz_y_respaldo_id_legacy(self):
         (self.d / pr.REGISTRO).write_text("territories:\n  aut01: {election_date: '2026-05-17'}\n", encoding="utf-8")
-        cat = self.d / "territorios" / "aut01" / "evidencia" / "catalogo"
+        cat = self.d / "motor/territorios" / "aut01" / "evidencia" / "catalogo"
         cat.mkdir(parents=True)
         (cat / "electoral_product_2025.json").write_text("{}", encoding="utf-8")
         import ddd_core.territorio_ids as ti

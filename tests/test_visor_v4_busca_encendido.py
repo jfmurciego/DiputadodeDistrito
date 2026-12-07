@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import preparar_busca_distrito as pb  # noqa: E402
 
 FORMULA_INE = "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es"
@@ -46,7 +46,7 @@ class Encendido(unittest.TestCase):
         orden = [wf.index("- name: " + n) for n in ("Promocionar la V4 como portada oficial (T-428)", "Datos de «Busca tu distrito» (T-605)",
                                        "Doble vuelta de los territorios del Congreso para la V4 (D-172)")]
         self.assertEqual(orden, sorted(orden))
-        self.assertIn("python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate", wf)
+        self.assertIn("python motor/herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate", wf)
 
     def test_cita_del_ine_con_la_formula_del_aviso_legal(self):
         js = (ROOT / "web/visor/v4/mapa/buscar.js").read_text(encoding="utf-8")
@@ -88,7 +88,7 @@ class Degradacion(unittest.TestCase):
                 pb.preparar(sitio_falso(t), estricto=True)
 
     def test_lo_baja_de_r2_con_su_nombre_y_no_de_ine(self):
-        fuente = (ROOT / "herramientas/preparar_busca_distrito.py").read_text(encoding="utf-8")
+        fuente = (ROOT / "motor/herramientas/preparar_busca_distrito.py").read_text(encoding="utf-8")
         self.assertNotIn("urllib", fuente)
         with tempfile.TemporaryDirectory() as t, mock.patch.object(pb.fuente_r2, "bajar", return_value=3) as b:
             with redirect_stdout(StringIO()):
@@ -97,7 +97,7 @@ class Degradacion(unittest.TestCase):
 
     # foto: 2026-12-05 huella oficial del ZIP caj_esp_072023.zip (INE); fuente histórica inmutable
     def test_el_espejo_esta_en_el_indice_con_la_huella_oficial(self):
-        f = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["caj_esp_072023.zip"]
+        f = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["caj_esp_072023.zip"]
         self.assertEqual(f["sha256"], "1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3")
         self.assertTrue(f["clave"].startswith("arc-e/fuentes/ine/"))
 

@@ -13,7 +13,7 @@ on:
       params:
         description: YAML territorial admitido dentro del repositorio
         required: true
-        default: territorios/aragon/config/aragon_2025.yaml
+        default: motor/territorios/aragon/config/aragon_2025.yaml
         type: string
       from_stage:
         description: Primera etapa semántica
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           params="${{ inputs.params }}"
-          python herramientas/resolver_ejecucion_territorial.py --params "$params" --output decision.json
+          python motor/herramientas/resolver_ejecucion_territorial.py --params "$params" --output decision.json
           case "${{ inputs.mode }}" in
             verify_only|execute) ;;
             *) echo "Modo no autorizado"; exit 21 ;;
@@ -66,7 +66,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/g10_materializar_checkpoints.py --index orchestracion/checkpoints_fase1.json --territory "${{ steps.setup.outputs.territory }}" --from-stage "${{ inputs.from_stage }}" --cache-dir "${{ steps.setup.outputs.cache_dir }}" --run-dir "${{ steps.setup.outputs.run_dir }}" --report "${{ steps.setup.outputs.run_dir }}/MATERIALIZACION_G10.json"
+          python motor/herramientas/g10_materializar_checkpoints.py --index motor/orchestracion/checkpoints_fase1.json --territory "${{ steps.setup.outputs.territory }}" --from-stage "${{ inputs.from_stage }}" --cache-dir "${{ steps.setup.outputs.cache_dir }}" --run-dir "${{ steps.setup.outputs.run_dir }}" --report "${{ steps.setup.outputs.run_dir }}/MATERIALIZACION_G10.json"
           manifest="$(jq -r '.job.checkpoints[0].products_manifest' "${{ steps.setup.outputs.run_dir }}/MATERIALIZACION_G10.json")"
           echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
       - name: Construir contenedor

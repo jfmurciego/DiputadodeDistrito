@@ -8,7 +8,7 @@
     {
       "territory_id": "aragon",
       "status": "validated",
-      "source": "territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M04/aragon_2025_m04_informe.json",
+      "source": "motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M04/aragon_2025_m04_informe.json",
       "k_districts": 67,
       "total_population": 1364621,
       "territory_mean_population_per_district": 20367.47761194,
@@ -50,7 +50,7 @@
     {
       "territory_id": "castilla_y_leon",
       "status": "m06_validated",
-      "source": "territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
+      "source": "motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
       "k_districts": 82,
       "total_population": 2401221,
       "territory_mean_population_per_district": 29283.182926829,
@@ -152,7 +152,7 @@
     {
       "territory_id": "extremadura",
       "status": "EXPERIMENTAL_BLOCKED",
-      "source": "territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
+      "source": "motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
       "k_districts": 65,
       "total_population": 1053345,
       "territory_mean_population_per_district": 16205.307692308,

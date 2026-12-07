@@ -19,7 +19,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
 MANIFEST = ROOT / "docs/AUDITORIAS/F10_RECIBOS_2025_20261012/VERIFICACION.json"
-CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
 
 
 # Preparaciones históricas sustituidas por una ejecución de producción posterior (no por el

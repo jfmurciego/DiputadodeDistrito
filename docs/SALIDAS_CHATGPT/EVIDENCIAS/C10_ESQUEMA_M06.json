@@ -4,7 +4,7 @@
   "audit_finding": "C-10",
   "catalogs": [
     {
-      "path": "territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",
+      "path": "motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",
       "rows": 67,
       "contract_version": "1.0.0",
       "canonical_fields": [
@@ -42,7 +42,7 @@
       "schema_status": "PASS_LEGACY_ADAPTED"
     },
     {
-      "path": "territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
+      "path": "motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
       "rows": 82,
       "contract_version": "1.0.0",
       "canonical_fields": [
@@ -86,7 +86,7 @@
       "schema_status": "PASS_LEGACY_ADAPTED"
     },
     {
-      "path": "territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
+      "path": "motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
       "rows": 65,
       "contract_version": "1.0.0",
       "canonical_fields": [

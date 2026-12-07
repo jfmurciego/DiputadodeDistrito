@@ -37,7 +37,7 @@ from ddd_core.m05_gerrychain_strategy import (
 GALICIA = Path(os.environ.get("DDD_GALICIA_M06_DIR", "/mnt/data/galicia_m06/cache"))
 GRAPH = GALICIA / "aut12_2025_m03_grafo.json"
 M04 = GALICIA / "aut12_2025_m04_semillas.geojson.zip"
-ENGINE = ROOT / "ddd_core/m05_gerrychain_strategy.py"
+ENGINE = ROOT / "motor/ddd_core/m05_gerrychain_strategy.py"
 
 
 class ContractTests(unittest.TestCase):
@@ -84,7 +84,7 @@ class ContractTests(unittest.TestCase):
     def test_asturias_contract_uses_declared_internal_partition_unit(self):
         import yaml
         cfg = yaml.safe_load(
-            (ROOT / "territorios/aut03/config/aut03_2025.yaml")
+            (ROOT / "motor/territorios/aut03/config/aut03_2025.yaml")
             .read_text(encoding="utf-8")
         ) or {}
         contract = contract_from_yaml(cfg)
@@ -97,19 +97,19 @@ class ContractTests(unittest.TestCase):
     def test_resolve_paths_honours_project_root(self):
         with tempfile.TemporaryDirectory() as td:
             repo = Path(td)
-            params = repo / "territorios/x/config/x_2025.yaml"
+            params = repo / "motor/territorios/x/config/x_2025.yaml"
             params.parent.mkdir(parents=True)
             cfg = {
                 "meta": {"year": 2025, "run_name": "x_2025"},
                 "io": {"project_root": {"path": "../../.."}},
                 "modulos": {
-                    "modulo_03_construir_grafo": {"out_graph_json": "territorios/x/.cache/g.json"},
-                    "modulo_04_generar_semillas": {"out_geojson": "territorios/x/.cache/m04.zip"},
+                    "modulo_03_construir_grafo": {"out_graph_json": "motor/territorios/x/.cache/g.json"},
+                    "modulo_04_generar_semillas": {"out_geojson": "motor/territorios/x/.cache/m04.zip"},
                     "modulo_05_optimizar_distritos": {
-                        "in_graph_json": "territorios/x/.cache/g.json",
-                        "in_geojson": "territorios/x/.cache/m04.zip",
-                        "out_geojson": "territorios/x/.cache/m05.zip",
-                        "out_report": "territorios/x/.cache/m05.json",
+                        "in_graph_json": "motor/territorios/x/.cache/g.json",
+                        "in_geojson": "motor/territorios/x/.cache/m04.zip",
+                        "out_geojson": "motor/territorios/x/.cache/m05.zip",
+                        "out_report": "motor/territorios/x/.cache/m05.json",
                     },
                 },
             }
@@ -118,7 +118,7 @@ class ContractTests(unittest.TestCase):
             # macOS may expose the same temporary path through both /var and
             # /private/var; compare canonical paths rather than spellings.
             self.assertEqual(paths["graph"].resolve(),
-                             (repo / "territorios/x/.cache/g.json").resolve())
+                             (repo / "motor/territorios/x/.cache/g.json").resolve())
 
     def test_invalid_strategy_config_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -131,7 +131,7 @@ class ContractTests(unittest.TestCase):
         dockerfile = (ROOT / "operacion/Dockerfile").read_text(encoding="utf-8")
         self.assertIn('m05.get("optimization_strategy") or "canonical"', procedure)
         self.assertIn("gerrychain_recom)", procedure)
-        self.assertIn("/opt/ddd-gerrychain/bin/python ddd_core/m05_gerrychain_strategy.py", procedure)
+        self.assertIn("/opt/ddd-gerrychain/bin/python motor/ddd_core/m05_gerrychain_strategy.py", procedure)
         self.assertIn("PYTHONHASHSEED=0", procedure)
         self.assertIn("python -m venv /opt/ddd-gerrychain", dockerfile)
         self.assertIn("operacion/requirements-gerrychain-m05.lock", dockerfile)
@@ -576,8 +576,8 @@ class ContractTests(unittest.TestCase):
             "min_shared_border_m": 1.0,
         }
         expected_surcharge = {
-            "territorios/aut02/config/aut02_2025.yaml": 0.30,
-            "territorios/aut12/config/aut12_2025.yaml": 0.0,
+            "motor/territorios/aut02/config/aut02_2025.yaml": 0.30,
+            "motor/territorios/aut12/config/aut12_2025.yaml": 0.0,
         }
         for relative, surcharge in expected_surcharge.items():
             cfg = yaml.safe_load((ROOT / relative).read_text(encoding="utf-8")) or {}
@@ -588,7 +588,7 @@ class ContractTests(unittest.TestCase):
             self.assertIn("comarca_surcharge", gerry, f"{relative}: falta comarca_surcharge")
             self.assertEqual(gerry["comarca_surcharge"], surcharge, f"{relative}: comarca_surcharge")
         galicia = yaml.safe_load(
-            (ROOT / "territorios/aut12/config/aut12_2025.yaml").read_text(encoding="utf-8")
+            (ROOT / "motor/territorios/aut12/config/aut12_2025.yaml").read_text(encoding="utf-8")
         ) or {}
         note = galicia["modulos"]["modulo_05_optimizar_distritos"]["gerrychain"].get("comarca_surcharge_note")
         self.assertIn("no tiene datos comarcales cargados", note)
@@ -596,7 +596,7 @@ class ContractTests(unittest.TestCase):
     def test_positive_comarca_surcharge_requires_full_coverage_in_m01(self):
         import yaml
         offenders = []
-        for params in sorted((ROOT / "territorios").glob("*/config/*_2025.yaml")):
+        for params in sorted((ROOT / "motor/territorios").glob("*/config/*_2025.yaml")):
             cfg = yaml.safe_load(params.read_text(encoding="utf-8")) or {}
             gerry = (
                 ((cfg.get("modulos") or {}).get("modulo_05_optimizar_distritos") or {})

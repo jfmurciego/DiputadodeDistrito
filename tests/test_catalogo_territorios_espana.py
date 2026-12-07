@@ -4,7 +4,7 @@ from pathlib import Path
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
-CAT=yaml.safe_load((ROOT/"configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))["territories"]
+CAT=yaml.safe_load((ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))["territories"]
 
 class CatalogoTerritoriosEspana(unittest.TestCase):
     def test_catalogo_ids_y_codigos_unicos(self):

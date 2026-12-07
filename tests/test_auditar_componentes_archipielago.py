@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-S=importlib.util.spec_from_file_location("arch",ROOT/"herramientas/auditar_componentes_archipielago.py")
+S=importlib.util.spec_from_file_location("arch",ROOT/"motor/herramientas/auditar_componentes_archipielago.py")
 M=importlib.util.module_from_spec(S);S.loader.exec_module(M)
 
 class AuditarComponentesArchipielago(unittest.TestCase):

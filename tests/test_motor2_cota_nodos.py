@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-261: la cota de nodos (ddd_motor2/reglas/cota.py) nunca supera los nodos reales de enumerar(), y si supera el
+"""T-261: la cota de nodos (motor/ddd_motor2/reglas/cota.py) nunca supera los nodos reales de enumerar(), y si supera el
 presupuesto, enumerar() con ese presupuesto no acaba. enumerar_exacto(plan=…) solo cambia cuando la cota lo demuestra.
 
 VERSIÓN: 1.0.0

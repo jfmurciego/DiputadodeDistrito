@@ -4,7 +4,7 @@
 
 La preparación territorial conserva la respuesta oficial sin modificar y, cuando la política común lo permite, produce un derivado geométrico trazable. La capacidad no contiene reglas por territorio, año ni identificador seccional.
 
-La política ejecutable está en `configuracion/politica_normalizacion_geometrica.yaml`. Su huella SHA-256 se incorpora a la evidencia de cada ejecución.
+La política ejecutable está en `motor/configuracion/politica_normalizacion_geometrica.yaml`. Su huella SHA-256 se incorpora a la evidencia de cada ejecución.
 
 ## Etapas y atribución del defecto
 

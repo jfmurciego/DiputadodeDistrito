@@ -19,14 +19,14 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import resultados_oficiales_boe as b  # noqa: E402
 
 ELECCIONES = ("2011_11", "2015_12", "2016_06", "2019_04")
 
 
 def leer(e):
-    ruta = ROOT / f"configuracion/resultados_oficiales_congreso_{e}.csv"
+    ruta = ROOT / f"motor/configuracion/resultados_oficiales_congreso_{e}.csv"
     with open(ruta, encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     return ruta, filas, json.loads(ruta.with_suffix(".json").read_text(encoding="utf-8"))
@@ -68,13 +68,13 @@ class Convocatorias(unittest.TestCase):
         self.assertEqual({k: (a[k], c[k]) for k in a if a[k] != c[k]}, {"24": (5, 4), "46": (15, 16)})
 
     def test_fuente_con_sha256_y_toponimos_en_espanol(self):
-        ident = json.loads((ROOT / "configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))["elecciones"]
+        ident = json.loads((ROOT / "motor/configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))["elecciones"]
         for e in ELECCIONES:
             _, filas, meta = leer(e)
             clave = e.replace("_", "-")
             self.assertEqual(meta["boe"], ident[clave]["boe"])
             self.assertEqual(meta["sha256_xml"], ident[clave]["sha256_xml"])
-            self.assertEqual(ident[clave]["csv_resultados"], f"configuracion/resultados_oficiales_congreso_{e}.csv")
+            self.assertEqual(ident[clave]["csv_resultados"], f"motor/configuracion/resultados_oficiales_congreso_{e}.csv")
             self.assertEqual({r["provincia"] for r in filas} & {"Girona", "Lleida", "Bizkaia", "Gipuzkoa", "Ourense"}, set())
         self.assertIn("sha256_pdf", ident["2016-06"])
         self.assertEqual(leer("2016_06")[2]["sha256_pdf"], ident["2016-06"]["sha256_pdf"])

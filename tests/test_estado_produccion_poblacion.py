@@ -248,7 +248,7 @@ class ProductionPopulationGateTests(unittest.TestCase):
             termination="PRIMARY_BUDGET_RESERVED_FOR_FOCAL",
         )
         result = build_production_status(
-            territory_id="aut12", params="territorios/aut12/config/aut12_2025.yaml",
+            territory_id="aut12", params="motor/territorios/aut12/config/aut12_2025.yaml",
             run_id="production-35502232253-1", from_stage="M01", to_stage="M06",
             execution_outcome="success", geometric_outcome="success",
             geometric_decision="PASS_WITH_EXCEPTIONS", m05_report=report,

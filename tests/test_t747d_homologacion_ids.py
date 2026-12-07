@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import reagregacion_autonomicas as ra  # noqa: E402
 
@@ -56,7 +56,7 @@ class IdsDeLaTabla(unittest.TestCase):
 
 
 class SalfDecididoPorElPropietario(unittest.TestCase):
-    """El propietario decidió el 19-11 SALF → bloque Patriotas (configuracion/bloques_partidos_autonomicas_2026-11-19.csv); la homologación no la deja BAJA sin regla."""
+    """El propietario decidió el 19-11 SALF → bloque Patriotas (motor/configuracion/bloques_partidos_autonomicas_2026-11-19.csv); la homologación no la deja BAJA sin regla."""
 
     def test_las_filas_de_salf_son_decididas_con_su_regla(self):
         filas = [r for r in csv.DictReader(TABLA.open(encoding="utf-8", newline="")) if r["sigla_fuente"] == "SALF"]
@@ -65,7 +65,7 @@ class SalfDecididoPorElPropietario(unittest.TestCase):
             self.assertEqual((r["partido_homologado"], r["nivel_certeza"], r["regla"]), ("SALF", "DECIDIDA", "SIGLA:SALF-DECISION-19-11"), r)
 
     def test_la_decision_de_bloque_existe_en_la_tabla_de_bloques_para_aut01_aut02_y_aut07(self):
-        bloques = ROOT / "configuracion/bloques_partidos_autonomicas_2026-11-19.csv"
+        bloques = ROOT / "motor/configuracion/bloques_partidos_autonomicas_2026-11-19.csv"
         salf = {(r["comunidad"], r["eleccion"]): r for r in csv.DictReader(bloques.open(encoding="utf-8", newline="")) if r["siglas"] == "SALF"}
         for clave in (("aut01", "2026-05"), ("aut02", "2026-02"), ("aut07", "2026-03")):
             self.assertEqual(salf[clave]["bloque_propuesto"], "Patriotas", clave)

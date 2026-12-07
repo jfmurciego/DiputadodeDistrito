@@ -1,7 +1,7 @@
 # VERSIÓN: 1.0.3
 # CAMBIOS: 1.0.3: T-599 (ensayo 47727356252): subir_fuentes_r2 1.3.1 toma el 29005 de su release aunque no tenga MANIFIESTO.json (el real solo trae el asset) y comprueba la huella del índice; +2 pruebas. 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
 # ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.2_20261207.py
-"""T-599 PR2d: `29005.csv` (padrón municipal del INE) en `orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
+"""T-599 PR2d: `29005.csv` (padrón municipal del INE) en `motor/orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
 Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
 """
@@ -17,7 +17,7 @@ import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import subir_fuentes_r2 as S  # noqa: E402
 from tests.test_t670_subir_fuentes_r2 import R2Falso, Descargas, sha  # noqa: E402
 from tests.test_t691_espejo_censo2011 import FAKE_CURL, FAKE_GH  # noqa: E402
@@ -31,7 +31,7 @@ BYTES_T364 = 27348525
 TAG = "fuente-ine-padron-29005"
 DIR = ROOT / "docs" / "ESTUDIOS" / "T599_ESPEJO_PADRON_29005"
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
-FUENTES = json.loads((ROOT / "orchestracion" / "fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+FUENTES = json.loads((ROOT / "motor/orchestracion" / "fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 
 
 class IndiceYGrupo(unittest.TestCase):
@@ -62,7 +62,7 @@ class IndiceYGrupo(unittest.TestCase):
         self.assertEqual(S.RELEASE_TAG, "fuente-ine-censo2011-2011")
 
     def test_cabecera_1_3_1_con_copia_anterior(self):
-        txt = (ROOT / "herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
+        txt = (ROOT / "motor/herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
         self.assertIn("VERSIÓN: 1.3.1", txt)
         self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
         if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
@@ -266,7 +266,7 @@ class LectorYControlDeIdentidad(unittest.TestCase):
         d = Path(os.environ["DDD_CONTROL_T364_DIR"])
         self.assertEqual(sha((d / "29005.csv").read_bytes()), SHA)  # falla cerrado: sin la huella del índice no hay control
         with tempfile.TemporaryDirectory() as out:
-            r = subprocess.run([sys.executable, "-I", str(ROOT / "herramientas" / "poblacion_seccion_historica.py"),
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "motor/herramientas" / "poblacion_seccion_historica.py"),
                                 "--atlas", str(d / "30832.csv"), "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"),
                                 "--seccionados", str(d), "--sumas", str(ROOT / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
                                 str(ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", out],

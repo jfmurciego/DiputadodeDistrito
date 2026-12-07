@@ -37,8 +37,8 @@ def _state(tid: str, *, with_product: bool = False) -> dict:
     state = {
         "territory_declared": True,
         "preparation_status": "READY",
-        "contract_path": f"territorios/{tid}/config/{tid}_2025.yaml",
-        "territorial_source_declaration": f"territorios/{tid}/config/fuentes.yaml",
+        "contract_path": f"motor/territorios/{tid}/config/{tid}_2025.yaml",
+        "territorial_source_declaration": f"motor/territorios/{tid}/config/fuentes.yaml",
         "electoral_source_declaration": None,
         "territorial_sources_prepared": True,
         "territorial_contract_complete": True,
@@ -55,10 +55,10 @@ def _state(tid: str, *, with_product: bool = False) -> dict:
     if with_product:
         state["evidence"] = {
             "territorial_product": (
-                f"territorios/{tid}/evidencia/catalogo/territorial_product_2025.json"
+                f"motor/territorios/{tid}/evidencia/catalogo/territorial_product_2025.json"
             ),
             "territorial_product_source_lineage": (
-                f"territorios/{tid}/evidencia/catalogo/"
+                f"motor/territorios/{tid}/evidencia/catalogo/"
                 "territorial_product_source_lineage_2025.json"
             ),
         }
@@ -66,8 +66,8 @@ def _state(tid: str, *, with_product: bool = False) -> dict:
 
 
 def write_fixture(root: Path, *, with_product: bool = False) -> None:
-    (root / "configuracion").mkdir(parents=True)
-    (root / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+    (root / "motor/configuracion").mkdir(parents=True)
+    (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
         "territories:\n"
         "  - {territory_id: alpha, name: Alpha, status: source_prepared_pending_pre_m04}\n"
         "  - {territory_id: beta, name: Beta, status: source_prepared_pending_pre_m04}\n",
@@ -89,14 +89,14 @@ def write_fixture(root: Path, *, with_product: bool = False) -> None:
             },
         ],
     }
-    (root / "configuracion/catalogo_preparacion.yaml").write_text(
+    (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
         yaml.safe_dump(catalog, allow_unicode=True, sort_keys=False),
         encoding="utf-8",
     )
 
     for tid in ("alpha", "beta"):
-        config = root / f"territorios/{tid}/config"
-        evidence = root / f"territorios/{tid}/evidencia/catalogo"
+        config = root / f"motor/territorios/{tid}/config"
+        evidence = root / f"motor/territorios/{tid}/evidencia/catalogo"
         config.mkdir(parents=True)
         evidence.mkdir(parents=True)
         (config / "fuentes.yaml").write_text(
@@ -135,7 +135,7 @@ def write_fixture(root: Path, *, with_product: bool = False) -> None:
         )
 
     if with_product:
-        base = root / "territorios/alpha/evidencia/catalogo"
+        base = root / "motor/territorios/alpha/evidencia/catalogo"
         (base / "territorial_product_2025.json").write_text(
             json.dumps({"schema": "ddd.catalog-evidence/1.0", "run_id": 7}) + "\n",
             encoding="utf-8",
@@ -246,7 +246,7 @@ def persist(
         territory_id=tid,
         edition="2025",
         run_id=run_id,
-        contract_path=f"territorios/{tid}/config/{tid}_2025.yaml",
+        contract_path=f"motor/territorios/{tid}/config/{tid}_2025.yaml",
         candidate_evidence=candidate_path,
         source_commit=source_sha,
         target_branch="main",
@@ -258,7 +258,7 @@ def persist(
 
 def state(root: Path, tid: str) -> dict:
     catalog = yaml.safe_load(
-        (root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+        (root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
     )
     return next(
         row["editions"]["2025"]
@@ -287,7 +287,7 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
             run_script,
         )
 
-        production_catalog = ROOT / "configuracion/catalogo_preparacion.yaml"
+        production_catalog = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
         production_before = production_catalog.read_bytes()
         fake_source_sha = "1" * 40
         run_id = 909
@@ -332,7 +332,7 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
                 encoding="utf-8",
             )
             evidence_rel = (
-                "territorios/alpha/evidencia/catalogo/"
+                "motor/territorios/alpha/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
             evidence_path = checkout / evidence_rel
@@ -346,18 +346,18 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
                 territory_id="alpha",
                 edition="2025",
                 evidence_path=evidence_rel,
-                contract_path="territorios/alpha/config/alpha_2025.yaml",
+                contract_path="motor/territorios/alpha/config/alpha_2025.yaml",
                 evidence=candidate_payload,
             )
 
             # Sólo el código procede del checkout de la PR; todos los datos que
             # se validan/mutan viven dentro del directorio temporal.
-            (checkout / "herramientas").symlink_to(
-                ROOT / "herramientas",
+            (checkout / "motor/herramientas").symlink_to(
+                ROOT / "motor/herramientas",
                 target_is_directory=True,
             )
-            (checkout / "ddd_core").symlink_to(
-                ROOT / "ddd_core",
+            (checkout / "motor/ddd_core").symlink_to(
+                ROOT / "motor/ddd_core",
                 target_is_directory=True,
             )
 
@@ -415,7 +415,7 @@ esac
                     "TERRITORY_ID": "alpha",
                     "EDITION": "2025",
                     "RUN_ID": str(run_id),
-                    "CONTRACT_PATH": "territorios/alpha/config/alpha_2025.yaml",
+                    "CONTRACT_PATH": "motor/territorios/alpha/config/alpha_2025.yaml",
                     "SOURCE_COMMIT": fake_source_sha,
                     "TARGET_BRANCH": "main",
                     "GITHUB_OUTPUT": str(github_output),
@@ -519,13 +519,13 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
             self.assertTrue(state(verify, "beta")["generation_enabled"])
             self.assertEqual(
                 json.loads(
-                    (verify / "territorios/alpha/evidencia/catalogo/generation_preflight_2025.json").read_text()
+                    (verify / "motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json").read_text()
                 )["run_id"],
                 101,
             )
             self.assertEqual(
                 json.loads(
-                    (verify / "territorios/beta/evidencia/catalogo/generation_preflight_2025.json").read_text()
+                    (verify / "motor/territorios/beta/evidencia/catalogo/generation_preflight_2025.json").read_text()
                 )["run_id"],
                 202,
             )
@@ -649,7 +649,7 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
 
             contender = base / "contender-protected"
             clone(remote, contender)
-            catalog_path = contender / "configuracion/catalogo_preparacion.yaml"
+            catalog_path = contender / "motor/configuracion/catalogo_preparacion.yaml"
             catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
             alpha = next(
                 row["editions"]["2025"]
@@ -663,7 +663,7 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
             )
             git(contender, "config", "user.name", "test")
             git(contender, "config", "user.email", "test@example.invalid")
-            git(contender, "add", "configuracion/catalogo_preparacion.yaml")
+            git(contender, "add", "motor/configuracion/catalogo_preparacion.yaml")
             git(contender, "commit", "-m", "advance protected alpha state")
             git(contender, "push", "origin", "HEAD:main")
 
@@ -783,7 +783,7 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
             self.assertFalse(
                 (
                     verify
-                    / "territorios/alpha/evidencia/catalogo/generation_preflight_2025.json"
+                    / "motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json"
                 ).exists()
             )
 
@@ -804,16 +804,16 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
             self.assertEqual(alpha["last_valid_checkpoint"], {"run_id": 7, "stage": "M06"})
             self.assertEqual(
                 alpha["evidence"]["territorial_product"],
-                "territorios/alpha/evidencia/catalogo/territorial_product_2025.json",
+                "motor/territorios/alpha/evidencia/catalogo/territorial_product_2025.json",
             )
             self.assertEqual(
                 alpha["evidence"]["territorial_product_source_lineage"],
-                "territorios/alpha/evidencia/catalogo/territorial_product_source_lineage_2025.json",
+                "motor/territorios/alpha/evidencia/catalogo/territorial_product_source_lineage_2025.json",
             )
             self.assertTrue(
                 (
                     verify
-                    / "territorios/alpha/evidencia/catalogo/territorial_product_2025.json"
+                    / "motor/territorios/alpha/evidencia/catalogo/territorial_product_2025.json"
                 ).is_file()
             )
 
@@ -829,7 +829,7 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
             remote, _ = make_remote(base)
             setup = base / "setup-pilot"
             clone(remote, setup)
-            master_path = setup / "configuracion/catalogo_territorios_espana_2025.yaml"
+            master_path = setup / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             master_text = master_path.read_text(encoding="utf-8")
             # Mantener la representación inline del catálogo productivo.
             pilot_line = "  - {territory_id: alpha, name: Alpha, status: source_prepared_pending_pre_m04}"
@@ -866,11 +866,11 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
             clone(remote, verify)
             self.assertFalse(state(verify, "alpha")["generation_enabled"])
             self.assertEqual(state(verify, "beta"), _state("beta"))
-            current_master = yaml.safe_load((verify / "configuracion/catalogo_territorios_espana_2025.yaml").read_text())
+            current_master = yaml.safe_load((verify / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text())
             self.assertEqual([r["territory_id"] for r in current_master["pilot_territories"]], ["alpha"])
             self.assertEqual([r["territory_id"] for r in current_master["territories"]], ["beta"])
             self.assertEqual(current_master["pilot_territories"][0]["status"], "source_prepared_pending_pre_m04")
-            self.assertEqual(json.loads((verify / "territorios/alpha/evidencia/catalogo/generation_preflight_2025.json").read_text())["evaluation_status"], "PENDING")
+            self.assertEqual(json.loads((verify / "motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json").read_text())["evaluation_status"], "PENDING")
 
             again = base / "again"
             clone(remote, again, source_sha=source_sha)
@@ -884,7 +884,7 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             write_fixture(root)
-            path = root / "configuracion/catalogo_territorios_espana_2025.yaml"
+            path = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             path.write_text(
                 "- {territory_id: alpha, name: Alpha, status: source_prepared_pending_pre_m04}\n",
                 encoding="utf-8",
@@ -896,8 +896,8 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "YAML inválido"):
                 register_evidence_path(
                     root_dir=root, territory_id="alpha", edition="2025",
-                    evidence_path="territorios/alpha/evidencia/catalogo/generation_preflight_2025.json",
-                    contract_path="territorios/alpha/config/alpha_2025.yaml",
+                    evidence_path="motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json",
+                    contract_path="motor/territorios/alpha/config/alpha_2025.yaml",
                     evidence={"evaluation_status": "PENDING"},
                 )
 
@@ -906,7 +906,7 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             write_fixture(root)
-            p = root / "configuracion/catalogo_territorios_espana_2025.yaml"
+            p = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             doc = yaml.safe_load(p.read_text())
             doc["pilot_territories"] = [dict(doc["territories"][0], pilot_code="C22")]
             p.write_text(yaml.safe_dump(doc), encoding="utf-8")

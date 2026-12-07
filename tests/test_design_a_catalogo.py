@@ -6,7 +6,7 @@ from herramientas.resolver_fuentes_territorio import territories
 
 ROOT=Path(__file__).resolve().parents[1]
 WF=ROOT/".github/workflows"
-CAT=ROOT/"configuracion/catalogo_preparacion.yaml"
+CAT=ROOT/"motor/configuracion/catalogo_preparacion.yaml"
 
 def load(path):
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -70,7 +70,7 @@ class DesignA(unittest.TestCase):
                         self.assertTrue(q.is_file() and q.stat().st_size>0,(row["territory_id"],key))
 
     def test_preparation_uses_common_registry_and_generation_keeps_readiness_gate(self):
-        expected=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")
+        expected=selector_labels(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")
         generable=[r["name"] for r in rows_for("generation",CAT)]
         electoral_ready=[r["name"] for r in rows_for("electoral_application",CAT)]
         self.assertNotIn("territory_id",triggers(WF/"p10-fuentes.yml")["workflow_dispatch"]["inputs"])  # T-375

@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - herramientas/r016_patch_m05.py
+      - motor/herramientas/r016_patch_m05.py
       - .github/workflows/r016-aplicar.yml
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Aplicar R016
-        run: python herramientas/r016_patch_m05.py
+        run: python motor/herramientas/r016_patch_m05.py
       - name: Normalizar whitespace activo
         shell: bash
         run: |

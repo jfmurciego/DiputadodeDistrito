@@ -10,7 +10,7 @@ from pathlib import Path
 from herramientas.validar_paquete_electoral import validate_package
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTER = ROOT / "herramientas/adaptador_siel_andalucia_2026.py"
+ADAPTER = ROOT / "motor/herramientas/adaptador_siel_andalucia_2026.py"
 
 PROVINCES = ("4", "11", "14", "18", "21", "23", "29", "41")
 SECTIONS = 6044

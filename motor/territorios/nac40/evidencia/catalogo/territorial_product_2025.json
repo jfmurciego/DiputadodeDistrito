@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac40",
+  "territory_name": "Congreso Segovia",
+  "edition": "2025",
+  "run_id": 47096278205,
+  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac40",
+  "artifact_sha256": "cccd018b7020b815fc9ca88cdedc8b70e093205b84c02b8eedd195a8875f50a1",
+  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac40/evidencia/generaciones_m06/47096278205.json"
+}

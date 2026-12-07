@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "datos/composicion/runs/aut01_43736363274.csv",
+ "composicion_ruta": "motor/datos/composicion/runs/aut01_43736363274.csv",
  "comunidad": "aut01",
  "cuadre": {
   "aproximado_en_distrito": false,

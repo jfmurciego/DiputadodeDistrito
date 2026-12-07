@@ -17,7 +17,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import publicar_doble_vuelta as pdv  # noqa: E402
 from test_t419_publicar_doble_vuelta import Montaje, zips_buenos  # noqa: E402
 from test_t427_publicar_aut import con_aut  # noqa: E402

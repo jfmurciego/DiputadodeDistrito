@@ -61,10 +61,10 @@ El adaptador realmente usado por `03` gobierna qué procedencia puede registrars
 
 En el catálogo operativo de esta rama sólo cuatro territorios tienen `electoral_source_prepared: true` con evidencia durable existente:
 
-- **Aragón** — `territorios/aragon/evidencia/catalogo/electoral_source_2025.json`, run `36136639133`, elección `aragon_cortes_2026-02-08`.
-- **Principado de Asturias** — `territorios/principado_de_asturias/evidencia/catalogo/electoral_source_2025.json`, run `36136631352`, elección `asturias_jgpa_2023`.
-- **Castilla y León** — `territorios/castilla_y_leon/evidencia/fuente_electoral_2026_procedencia.json`, elección `castilla_y_leon_cortes_2026-03-15`.
-- **Galicia** — `territorios/galicia/evidencia/catalogo/electoral_source_2025.json`, run `36136559051`, elección `galicia_parlamento_2024`.
+- **Aragón** — `motor/territorios/aragon/evidencia/catalogo/electoral_source_2025.json`, run `36136639133`, elección `aragon_cortes_2026-02-08`.
+- **Principado de Asturias** — `motor/territorios/principado_de_asturias/evidencia/catalogo/electoral_source_2025.json`, run `36136631352`, elección `asturias_jgpa_2023`.
+- **Castilla y León** — `motor/territorios/castilla_y_leon/evidencia/fuente_electoral_2026_procedencia.json`, elección `castilla_y_leon_cortes_2026-03-15`.
+- **Galicia** — `motor/territorios/galicia/evidencia/catalogo/electoral_source_2025.json`, run `36136559051`, elección `galicia_parlamento_2024`.
 
 Para los otros quince territorios, cualquier paquete o registro producido por las pruebas de #147 es **registro en copia de trabajo**, no producción. La PR no debe alterar esa distinción.
 

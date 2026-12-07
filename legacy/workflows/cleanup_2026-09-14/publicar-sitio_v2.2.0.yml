@@ -65,7 +65,7 @@ jobs:
           ids = open("/tmp/ids.txt").read().split()
           for t in ids:
               f = sorted(glob.glob(
-                  f"territorios/{t}/resultados/ejecuciones/*/M06/composicion_distritos.csv"))[-1]
+                  f"motor/territorios/{t}/resultados/ejecuciones/*/M06/composicion_distritos.csv"))[-1]
               c = pd.read_csv(f, dtype=str)
               # el nombre de la columna de población difiere entre territorios
               pc = [x for x in c.columns if x.startswith("POP_") or x == "section_pop"][0]
@@ -94,9 +94,9 @@ jobs:
         run: |
           set -euo pipefail
           for T in $(cat /tmp/ids.txt); do
-            CAT=$(ls -1 territorios/$T/resultados/ejecuciones/*/M06/catalogo_distritos.csv | tail -1)
+            CAT=$(ls -1 motor/territorios/$T/resultados/ejecuciones/*/M06/catalogo_distritos.csv | tail -1)
             cp "$CAT" "site/datos/${T}_catalogo.csv"
-            VAL=$(ls -1 territorios/$T/resultados/ejecuciones/*/VALIDACION.json | tail -1)
+            VAL=$(ls -1 motor/territorios/$T/resultados/ejecuciones/*/VALIDACION.json | tail -1)
             cp "$VAL" "site/datos/${T}_validacion.json"
           done
           cp datos/resultados/fase1/ESTADO_FACTUAL.json site/datos/estado_factual.json || true

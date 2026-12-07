@@ -21,9 +21,9 @@
     "sha_desde": "09f8f61161a9e9c2188261e0ba60d52a018b04ba",
     "sha_candidato": "3c76b043d0b446fc0b46ffedf736089911d4362d",
     "ficheros": [
-      "configuracion/politica_generacion_territorial_2025.yaml"
+      "motor/configuracion/politica_generacion_territorial_2025.yaml"
     ],
-    "comando": "git diff 09f8f61161a9e9c2188261e0ba60d52a018b04ba 3c76b043d0b446fc0b46ffedf736089911d4362d -- configuracion/politica_generacion_territorial_2025.yaml"
+    "comando": "git diff 09f8f61161a9e9c2188261e0ba60d52a018b04ba 3c76b043d0b446fc0b46ffedf736089911d4362d -- motor/configuracion/politica_generacion_territorial_2025.yaml"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -31,7 +31,7 @@
       "techo_sin_decision"
     ],
     "ficheros": [
-      "configuracion/politica_generacion_territorial_2025.yaml"
+      "motor/configuracion/politica_generacion_territorial_2025.yaml"
     ],
     "claves": [
       "population_cap_ratio",

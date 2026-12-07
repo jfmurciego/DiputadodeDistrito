@@ -20,7 +20,7 @@ PIE = {"201111": "Distritos de 20 de noviembre de 2011, con datos de esa época"
 
 
 def _k(anio_mes, codigo):
-    with open(ROOT / f"configuracion/resultados_oficiales_congreso_{anio_mes}.csv", encoding="utf-8") as f:
+    with open(ROOT / f"motor/configuracion/resultados_oficiales_congreso_{anio_mes}.csv", encoding="utf-8") as f:
         return next(int(r["escanos_circunscripcion"]) for r in csv.DictReader(f) if r["codigo"] == codigo)
 
 

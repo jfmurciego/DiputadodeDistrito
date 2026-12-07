@@ -11,7 +11,7 @@ from herramientas.resolver_ejecucion_completa import build_plan
 
 
 def _write_contract(root: Path) -> None:
-    path = root / "territorios/demo/config/demo_2025.yaml"
+    path = root / "motor/territorios/demo/config/demo_2025.yaml"
     path.parent.mkdir(parents=True)
     path.write_text(yaml.safe_dump({
         "meta": {"territory_id": "demo", "status": "generation_ready", "contract_level": "production_m01_m06"},
@@ -41,8 +41,8 @@ def _catalog(root: Path, *, digest: str, with_evidence: bool) -> Path:
     catalog.write_text(yaml.safe_dump({
         "schema": "ddd-preparation-catalog/1.1", "default_edition": "2025",
         "territories": [{"territory_id": "demo", "name": "Demo", "editions": {"2025": {
-            "territory_declared": True, "preparation_status": "READY", "contract_path": "territorios/demo/config/demo_2025.yaml",
-            "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml", "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
+            "territory_declared": True, "preparation_status": "READY", "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
+            "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml", "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
             "territorial_contract_complete": True, "production_authorization": "AUTHORIZED", "last_valid_checkpoint": {"run_id": 101 if with_evidence else 10, "stage": "M06"},
             "territorial_sources_prepared": True, "territorial_product_available": True, "electoral_source_prepared": True, "electoral_product_available": True,
             "territorial_certification": "PASS_WITH_GOVERNED_EXCEPTIONS" if with_evidence else "PASS",

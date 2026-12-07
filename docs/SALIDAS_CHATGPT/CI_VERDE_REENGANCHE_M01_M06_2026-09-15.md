@@ -6,7 +6,7 @@
 
 ## Incidencias cerradas
 
-1. `tests/test_ensemble_integration.py` ya no interpreta la ausencia deliberada de `inputs/COMARCAS.csv` dentro de Docker como pérdida de gobierno. Cuando el fichero existe verifica SHA-256, 731 municipios y 33 comarcas; cuando Docker lo excluye exige la misma huella canónica en `inputs/MANIFEST.sha256`.
+1. `tests/test_ensemble_integration.py` ya no interpreta la ausencia deliberada de `motor/inputs/COMARCAS.csv` dentro de Docker como pérdida de gobierno. Cuando el fichero existe verifica SHA-256, 731 municipios y 33 comarcas; cuando Docker lo excluye exige la misma huella canónica en `motor/inputs/MANIFEST.sha256`.
 2. `tests/test_workflow_safety.py` mantiene obligatoria la ausencia de workflows retirados en `.github/workflows/`. La existencia histórica bajo `legacy/` se verifica cuando `legacy/` está materializado; dentro de Docker la omisión solo se admite con `DDD_SKIP_LEGACY_CHECK=1`, después de la auditoría exterior del checkout.
 3. Las versiones anteriores de ambas pruebas están preservadas en `legacy/tests/`.
 

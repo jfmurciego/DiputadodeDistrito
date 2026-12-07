@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac30",
+  "territory_name": "Congreso Murcia",
+  "edition": "2025",
+  "run_id": 47056274691,
+  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac30",
+  "artifact_sha256": "8581efd2a89ad39b937135ae277d70c60740d95a661685d25ae8eb5592056f41",
+  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac30/evidencia/generaciones_m06/47056274691.json"
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "generation_preflight",
+  "territory_id": "aut07",
+  "territory_name": "Castilla y León",
+  "edition": "2025",
+  "run_id": 47557396352,
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+  "decision": "READY_FOR_FIRST_GENERATION",
+  "evaluation_status": "ENABLED",
+  "stage": "M03U",
+  "source": {
+    "run_id": 47557396352,
+    "artifact_name": "ddd-source-package-aut07-2025-47557396352",
+    "artifact_sha256": "27b2ed4d8f20c00538ff610a37d364c4025c10698cc17d5fc6889cd201cbdc10",
+    "package_sha256": "4a2cefd277079ff3f8f8f819735d67c1b8b9aed21aa88055744c3e0b793834c6",
+    "compatibility_identity_sha256": "de2d2880f45c4e1474caf822acd3b0483eecad2b37b3db98ffe790cccb918f61",
+    "territorial_identity_sha256": "0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7",
+    "population_year": 2025,
+    "section_year": 2025
+  },
+  "effective_gate": {
+    "allowed": true,
+    "route": "validated_pre_m04_topology"
+  },
+  "campaign_state_base": "b5070bfdb7f4337342dd4b1f4bc99475b5245e50",
+  "artifact_name": "ddd-state-47557396352-M03U",
+  "artifact_sha256": "edcb99e1607ff2293d4758555aaeff28542d529bf4199f35fbb9cc435f47c13f",
+  "implementation": {
+    "deslinde_entradas_git_blob_sha1": "18365a1f0a82f521d6b31823662420f4eb1b8532",
+    "m01_git_blob_sha1": "0440f26113e503f0e1cf2cfeb6322e761b9856f8",
+    "m02_git_blob_sha1": "0869442c07f32e1231b3d75788d025ba19bb1bcf",
+    "m03_git_blob_sha1": "7bb009eae5e7eae90b489ce4f6dbc4203e7c26f5",
+    "partition_builder_git_blob_sha1": "7375713c412c633b7489b691c93b8a3c09885ecb",
+    "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f"
+  },
+  "adjacency": {
+    "buffer_m": 0.0,
+    "max_precision_overlap_area_m2": 1.0,
+    "min_shared_border_m": 1.0,
+    "predicate": "contact",
+    "simplify_m": 0.0,
+    "topology_bridges": [
+      {
+        "admin_scope": "province:09",
+        "edge_type": "administrative_enclave",
+        "u": "0910901001",
+        "v": "0921904001"
+      },
+      {
+        "admin_scope": "province:09",
+        "edge_type": "cartographic_gap",
+        "u": "0922301001",
+        "v": "0941401001"
+      },
+      {
+        "admin_scope": "province:09",
+        "edge_type": "cartographic_gap",
+        "u": "0915401001",
+        "v": "0933001001"
+      },
+      {
+        "admin_scope": "province:34",
+        "edge_type": "administrative_exclave",
+        "u": "3403201001",
+        "v": "3413501001"
+      },
+      {
+        "admin_scope": "province:34",
+        "edge_type": "administrative_exclave",
+        "u": "3424201001",
+        "v": "3412101001"
+      },
+      {
+        "admin_scope": "province:47",
+        "edge_type": "administrative_exclave",
+        "u": "4713401001",
+        "v": "4718301001"
+      },
+      {
+        "admin_scope": "municipality:47175",
+        "edge_type": "municipal_exclave",
+        "u": "4717501004",
+        "v": "4717501003"
+      }
+    ],
+    "working_crs": null
+  },
+  "graph": {
+    "artifact_name": "ddd-state-47557396352-M03",
+    "artifact_sha256": "edcb99e1607ff2293d4758555aaeff28542d529bf4199f35fbb9cc435f47c13f",
+    "edges": 10053,
+    "global_components": 1,
+    "isolated": 0,
+    "module_version": "7.6.0",
+    "municipality_admitted_disconnected": 0,
+    "municipality_disconnected": 0,
+    "municipality_unresolved": 0,
+    "nodes": 3506,
+    "population": 2401221,
+    "province_disconnected": 0,
+    "topology_accreditation": {
+      "administrative_components": {
+        "accepted": [],
+        "rejected": []
+      },
+      "valid": true
+    }
+  },
+  "partitioning": {
+    "contract_output_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip",
+    "job_artifact_name": "ddd-internal-units-47557396352",
+    "job_artifact_sha256": "eccd0aa6a7f93695164f6b5fb7a47fb79d07fc0e7369dd40a746ccc28e11489f",
+    "resolved_output_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/aut07_2025/aut07_2025_m01_secciones_poblacion.geojson.zip",
+    "status": "NOOP",
+    "strategy": null
+  },
+  "contract_binding": {
+    "contract_level": "production_m01_m06",
+    "edition": 2025,
+    "expected_districts": 82,
+    "k_districts": 82,
+    "m01_output_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip",
+    "m03_output_graph_json": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json",
+    "m04_input_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip",
+    "m04_input_graph_json": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json",
+    "m04_municipality_field": "CUMUN",
+    "m04_output_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m04_semillas.geojson.zip",
+    "m05_input_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m04_semillas.geojson.zip",
+    "m05_input_graph_json": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json",
+    "m05_municipality_field": "CUMUN",
+    "m05_output_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m05_distritos_optimizados.geojson.zip",
+    "m06_input_geojson": "motor/territorios/aut07/.cache/ddd/preparacion/{run_name}/{run_name}_m05_distritos_optimizados.geojson.zip",
+    "m06_municipality_field": "CUMUN",
+    "municipality_atomicity_limit_ratio": 1.12,
+    "oversized_municipality_rule": "closed_target_cores_plus_open_residual",
+    "population_cap_ratio": 1.75,
+    "population_floor_ratio": 0.8,
+    "population_year": 2025,
+    "require_graph_contiguity": true,
+    "require_municipality_discipline": true,
+    "section_year": 2025,
+    "source_baseline": {
+      "compatibility_identity_sha256": "de2d2880f45c4e1474caf822acd3b0483eecad2b37b3db98ffe790cccb918f61",
+      "compatibility_report_sha256": "b437a98295b7bcdb20ba597656aeff60070e7283f97c65aa0c2e21b55ea7919c",
+      "edition": "2025",
+      "package_sha256": "4a2cefd277079ff3f8f8f819735d67c1b8b9aed21aa88055744c3e0b793834c6",
+      "population_total": 2401221,
+      "population_year": 2025,
+      "schema": "ddd.source-baseline/1.0",
+      "section_year": 2025,
+      "target_section_count": 3506
+    },
+    "target_tolerance_ratio": 0.12,
+    "topology_accreditation": null,
+    "validation_municipality_field": "CUMUN"
+  }
+}

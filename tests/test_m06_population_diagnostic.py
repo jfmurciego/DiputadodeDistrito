@@ -88,7 +88,7 @@ class M06PopulationDiagnosticTests(unittest.TestCase):
         params = root / "params.yaml"
         params.write_text(yaml.safe_dump(config(root, input_path), sort_keys=False), encoding="utf-8")
         completed = subprocess.run(
-            [sys.executable, str(ROOT / "modulos/06_consolidar_distritos.py"), "--params", str(params)],
+            [sys.executable, str(ROOT / "motor/modulos/06_consolidar_distritos.py"), "--params", str(params)],
             cwd=ROOT,
             text=True,
             stdout=subprocess.PIPE,

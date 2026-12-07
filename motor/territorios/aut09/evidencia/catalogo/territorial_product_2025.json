@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut09",
+  "territory_name": "Cataluña",
+  "edition": "2025",
+  "run_id": 43743381120,
+  "artifact_name": "ddd-state-43743381120-M06",
+  "artifact_sha256": "bb6738aa14284a36406a335f33f39effa9e96ebb179dbb54d071c8245c97e720",
+  "source_commit": "17ecd3e86f7046a4a1cca4dc2b6e97c3bed1f79a",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/aut09/evidencia/generaciones_m06/43743381120.json"
+}

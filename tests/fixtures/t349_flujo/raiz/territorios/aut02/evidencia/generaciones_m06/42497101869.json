@@ -54,7 +54,7 @@
   },
   "contract": {
     "path": "territorios/aragon/config/aragon_2025.yaml",
-    "sha256": "cd4afc63a691fbe89cf790de456a5e3ec41b715442ab84901d66f8e7c84c9900"
+    "sha256": "7f5784614ec084aa819523dc9618bc79515fe8d2c26d9c3d01232e22319c9bee"
   },
   "execution": {
     "candidate_count": 0,

@@ -21,7 +21,7 @@ on:
       plan_path:
         description: Plan de orquestación versionado
         required: true
-        default: orchestracion/plan_lote_g10_fase1_cierre.json
+        default: motor/orchestracion/plan_lote_g10_fase1_cierre.json
         type: string
 permissions:
   contents: write
@@ -32,7 +32,7 @@ concurrency:
   queue: max
 env:
   PLAN_PATH: ${{ inputs.plan_path }}
-  STATE_PATH: orchestracion/estado_tareas.json
+  STATE_PATH: motor/orchestracion/estado_tareas.json
 jobs:
   admitir:
     runs-on: ubuntu-24.04
@@ -44,8 +44,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/g10_orquestar.py validate-plan --plan "$PLAN_PATH"
-          python herramientas/g10_orquestar.py admit --plan "$PLAN_PATH" --state "$STATE_PATH" --root . > admission.json
+          python motor/herramientas/g10_orquestar.py validate-plan --plan "$PLAN_PATH"
+          python motor/herramientas/g10_orquestar.py admit --plan "$PLAN_PATH" --state "$STATE_PATH" --root . > admission.json
           echo "matrix=$(jq -c '{include:.include}' admission.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -82,7 +82,7 @@ jobs:
             python -m unittest tests.test_g10_orquestacion -v > "$out/task.log" 2>&1; code=$?
           elif [ "$ADMISSION" = "ADMITTED" ] && [ "$ACTION" = "verify_existing_evidence" ]; then
             printf '%s\n' "$ARTIFACT_PATHS" | sed '/^$/d' > "$out/artifacts.list"
-            python herramientas/g10_orquestar.py verify-evidence $(cat "$out/artifacts.list") > "$out/evidence.json" 2> "$out/task.log"; code=$?
+            python motor/herramientas/g10_orquestar.py verify-evidence $(cat "$out/artifacts.list") > "$out/evidence.json" 2> "$out/task.log"; code=$?
           else
             echo "$ADMISSION / $ACTION no ejecutable." > "$out/task.log"; code=20
           fi
@@ -131,22 +131,22 @@ jobs:
           set -euo pipefail
           find g10-results -name resumen.json -type f | sort > summaries.list
           test -s summaries.list
-          python herramientas/g10_orquestar.py aggregate --output RESUMEN_LOTE_G10.json $(cat summaries.list)
-          python herramientas/g10_orquestar.py merge-state --state "$STATE_PATH" --output ESTADO_TAREAS_ACTUALIZADO.json --run-id "$GITHUB_RUN_ID" $(cat summaries.list)
-          python herramientas/g10_informe_operativo.py --state ESTADO_TAREAS_ACTUALIZADO.json --factual datos/resultados/fase1/ESTADO_FACTUAL.json --output-json ESTADO_OPERATIVO_G10.json --output-md ESTADO_OPERATIVO_G10.md
+          python motor/herramientas/g10_orquestar.py aggregate --output RESUMEN_LOTE_G10.json $(cat summaries.list)
+          python motor/herramientas/g10_orquestar.py merge-state --state "$STATE_PATH" --output ESTADO_TAREAS_ACTUALIZADO.json --run-id "$GITHUB_RUN_ID" $(cat summaries.list)
+          python motor/herramientas/g10_informe_operativo.py --state ESTADO_TAREAS_ACTUALIZADO.json --factual datos/resultados/fase1/ESTADO_FACTUAL.json --output-json ESTADO_OPERATIVO_G10.json --output-md ESTADO_OPERATIVO_G10.md
       - name: Persistir estado durable
         shell: bash
         run: |
           set -euo pipefail
           changed=0
-          for item in "$STATE_PATH:ESTADO_TAREAS_ACTUALIZADO.json" "orchestracion/estado_operativo_g10.json:ESTADO_OPERATIVO_G10.json" "docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md:ESTADO_OPERATIVO_G10.md"; do
+          for item in "$STATE_PATH:ESTADO_TAREAS_ACTUALIZADO.json" "motor/orchestracion/estado_operativo_g10.json:ESTADO_OPERATIVO_G10.json" "docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md:ESTADO_OPERATIVO_G10.md"; do
             target="${item%%:*}"; source="${item#*:}"
             if ! cmp -s "$target" "$source"; then cp "$source" "$target"; changed=1; fi
           done
           if [ "$changed" -eq 0 ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$STATE_PATH" orchestracion/estado_operativo_g10.json docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md
+          git add "$STATE_PATH" motor/orchestracion/estado_operativo_g10.json docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md
           git commit -m "orquestacion: registrar estado e informe $GITHUB_RUN_ID"
           git pull --rebase origin main
           git push origin HEAD:main

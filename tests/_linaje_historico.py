@@ -17,7 +17,7 @@ FIXTURES = ROOT / "tests/fixtures/linaje_historico"
 
 
 def historical_catalog(output: Path, territory_id: str) -> Path:
-    live = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+    live = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
     row = yaml.safe_load((FIXTURES / f"{id_legacy(territory_id)}_catalog_row_2025.yaml").read_text(encoding="utf-8"))
     row = copy.deepcopy(row)
     row["editions"]["2025"]["evidence"]["territorial_product"] = (

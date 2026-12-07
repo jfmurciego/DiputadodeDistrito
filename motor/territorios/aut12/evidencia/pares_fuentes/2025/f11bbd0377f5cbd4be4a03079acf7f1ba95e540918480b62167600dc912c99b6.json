@@ -1,0 +1,77 @@
+{
+  "schema": "ddd.prepared-source-pair/1.0",
+  "territory_id": "aut12",
+  "territory_name": "Galicia",
+  "edition": "2025",
+  "election": {
+    "election_id": "galicia_parlamento_2024",
+    "election_date": "2024-02-18"
+  },
+  "references": {
+    "population": {
+      "required_year": 2024,
+      "year": 2024,
+      "reference_date": "2024-01-01"
+    },
+    "sectioning": {
+      "required_year": 2024,
+      "year": 2024,
+      "reference_label": "Secciones_2024"
+    }
+  },
+  "temporal_evidence": {
+    "path": "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json",
+    "sha256": "e4aeacec819e402977064971859b5f363b01917c1b73d7b68e9bc925d0be8b86",
+    "provider": "Instituto Nacional de Estadística",
+    "checked_at": "2026-09-30T10:51:00+02:00"
+  },
+  "territorial_source": {
+    "run_id": 47557396352,
+    "artifact_name": "ddd-source-package-aut12-2025-47557396352",
+    "artifact_sha256": "c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be",
+    "package_sha256": "d6fe74cfdb898b5596c2495240f2b6044a99f1733be01e8ab23c2a32d913c0c5",
+    "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+    "source_declaration": "motor/territorios/aut12/config/fuentes_oficiales.yaml",
+    "receipt_path": "motor/territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/47557396352/receipt.json",
+    "population_year": 2024,
+    "section_year": 2024,
+    "territorial_identity_sha256": "60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669",
+    "compatibility_report_member": "compatibilidad_poblacion_seccionado.json",
+    "compatibility_report_sha256": "e655f30e33e88301dfb7079411b7ebba79b92bd8940dc57687b965346cbb45b9",
+    "compatibility_identity_sha256": "345744be12995633bc9c1bb2d2b42dca8d40fbda9bd36bf462e58d053786508c",
+    "remote_verification": {
+      "run_id": 47557396352,
+      "artifact_id": 3525951459990973,
+      "artifact_name": "ddd-source-package-aut12-2025-47557396352",
+      "artifact_sha256": "c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be",
+      "expired": false
+    }
+  },
+  "electoral_source": {
+    "run_id": 47557396352,
+    "artifact_name": "ddd-electoral-package-aut12-2025-47557396352",
+    "artifact_sha256": "4cf35f5476a6edc0deada7a6d2b508a6243c5bf66ea17d97152789209752e6b0",
+    "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+    "receipt_path": "motor/territorios/aut12/evidencia/fuentes_electorales/2025/f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7/47557396352/receipt.json",
+    "provenance_reference": "motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
+    "election_id": "galicia_parlamento_2024",
+    "election_date": "2024-02-18",
+    "electoral_identity_sha256": "f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7",
+    "remote_verification": {
+      "run_id": 47557396352,
+      "artifact_id": 1353730562157166,
+      "artifact_name": "ddd-electoral-package-aut12-2025-47557396352",
+      "artifact_sha256": "4cf35f5476a6edc0deada7a6d2b508a6243c5bf66ea17d97152789209752e6b0",
+      "expired": false
+    }
+  },
+  "geometric_compatibility_key": "60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669",
+  "electoral_compatibility_key": "f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7",
+  "territorial_product_reuse": {
+    "available": true,
+    "geometric_reuse_compatible": false,
+    "reason": "PRODUCT_SOURCE_LINEAGE_MISSING",
+    "product_receipt_path": "motor/territorios/aut12/evidencia/catalogo/territorial_product_2025.json"
+  },
+  "pair_sha256": "f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6"
+}

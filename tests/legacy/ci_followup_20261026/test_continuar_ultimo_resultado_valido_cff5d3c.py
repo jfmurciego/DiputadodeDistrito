@@ -39,7 +39,7 @@ def phase(name: str, run_id: int, artifact: str, digest: str, *, result: str = "
 
 def write_manifest(root: Path, run_id: int, phases: list[dict]) -> None:
     write_json(
-        root / f"territorios/demo/evidencia/ejecuciones_completas/{run_id}.json",
+        root / f"motor/territorios/demo/evidencia/ejecuciones_completas/{run_id}.json",
         {
             "schema": "ddd.full-run-manifest/2.1",
             "territory_id": "demo",
@@ -63,7 +63,7 @@ def prepare_root(
     invalid: bool = False,
     incompatible: bool = False,
 ) -> Path:
-    contract = root / "territorios/demo/config/demo_2025.yaml"
+    contract = root / "motor/territorios/demo/config/demo_2025.yaml"
     contract.parent.mkdir(parents=True, exist_ok=True)
     contract.write_text(
         yaml.safe_dump(
@@ -113,7 +113,7 @@ def prepare_root(
         ),
         encoding="utf-8",
     )
-    declaration = root / "territorios/demo/config/fuentes_oficiales.yaml"
+    declaration = root / "motor/territorios/demo/config/fuentes_oficiales.yaml"
     declaration.write_text(
         yaml.safe_dump(
             {
@@ -124,7 +124,7 @@ def prepare_root(
         ),
         encoding="utf-8",
     )
-    registry = root / "configuracion/registro_electoral.yaml"
+    registry = root / "motor/configuracion/registro_electoral.yaml"
     registry.parent.mkdir(parents=True, exist_ok=True)
     registry.write_text(
         yaml.safe_dump(
@@ -238,8 +238,8 @@ def prepare_root(
     state = {
         "territory_declared": True,
         "preparation_status": "READY",
-        "contract_path": "territorios/demo/config/demo_2025.yaml",
-        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
+        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
         "electoral_source_declaration": None,
         "territorial_sources_prepared": source,
         "territorial_contract_complete": True,
@@ -257,7 +257,7 @@ def prepare_root(
     elif m06:
         state["last_valid_checkpoint"] = {"run_id": m06_run, "stage": "M06"}
 
-    catalog = root / "configuracion/catalogo_preparacion.yaml"
+    catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
     catalog.write_text(
         yaml.safe_dump(
             {
@@ -343,7 +343,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             catalog = prepare_root(root, m06=True)
-            manifest_path = root / "territorios/demo/evidencia/ejecuciones_completas/201.json"
+            manifest_path = root / "motor/territorios/demo/evidencia/ejecuciones_completas/201.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             producer = next(p for p in manifest["phases"] if p["name"].startswith("02 ·"))
             producer["result"] = "failure"
@@ -364,7 +364,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             catalog = prepare_root(root, m06=True)
-            manifest_path = root / "territorios/demo/evidencia/ejecuciones_completas/201.json"
+            manifest_path = root / "motor/territorios/demo/evidencia/ejecuciones_completas/201.json"
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             producer = next(p for p in manifest["phases"] if p["name"].startswith("02 ·"))
             producer["validation_decision"] = "BLOQUEADO"
@@ -385,7 +385,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
             territory="Castilla-La Mancha",
             edition="2025",
             execution_mode="reuse",
-            catalog=ROOT / "configuracion/catalogo_preparacion.yaml",
+            catalog=ROOT / "motor/configuracion/catalogo_preparacion.yaml",
             root_dir=ROOT,
             optimization_algorithm="Canónico",
             force_selected_algorithm=True,

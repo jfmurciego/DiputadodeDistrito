@@ -24,7 +24,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import campana_estado as ce  # noqa: E402
 import campana_registro as cr  # noqa: E402
 import p40_resolver  # noqa: E402
@@ -161,14 +161,14 @@ class Shell(unittest.TestCase):
         item = f"900:{NS['aut11']}"
         (td / ".ddd-publication" / "run-ids.txt").write_text(f"{item}\n", encoding="utf-8")
         if con_manifiesto:
-            m = td / "territorios/aut11/evidencia/ejecuciones_completas/900.json"
+            m = td / "motor/territorios/aut11/evidencia/ejecuciones_completas/900.json"
             m.parent.mkdir(parents=True)
             m.write_text('{"status": "SUCCESS"}', encoding="utf-8")
         bin_ = td / "bin"
         bin_.mkdir()
         # T-598b: campaña anterior al cambio: nada en R2 (44), así que se baja de Actions como antes.
-        (td / "herramientas").mkdir()
-        (td / "herramientas" / "producto_r2.py").write_text("import sys\nsys.exit(44)\n", encoding="utf-8")
+        (td / "motor/herramientas").mkdir()
+        (td / "motor/herramientas" / "producto_r2.py").write_text("import sys\nsys.exit(44)\n", encoding="utf-8")
         gh = bin_ / "gh"
         # gh de prueba: por cada --pattern crea su carpeta con lo que pide lista_completa; registra lo pedido.
         gh.write_text('#!/usr/bin/env bash\nset -eo pipefail\nprintf "%s\\n" "$*" >> "$GH_LOG"\ndir=""; pats=()\n'

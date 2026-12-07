@@ -1,0 +1,16 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_source",
+  "territory_id": "aut19",
+  "territory_name": "Melilla",
+  "edition": "2025",
+  "run_id": 47598808416,
+  "artifact_name": "ddd-electoral-package-aut19-2025-47598808416",
+  "artifact_sha256": "90be79dede1c11ecf113784ea0ad5bc8ba6275ae679fdbc2d4aa8edf579aaa57",
+  "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
+  "election_id": "melilla_asamblea_local_2023",
+  "declaration": null,
+  "election_registry": "motor/configuracion/registro_electoral.yaml",
+  "election_date": "2023-05-28",
+  "electoral_identity_sha256": "6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad"
+}

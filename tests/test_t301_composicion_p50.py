@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import composicion_m06 as cm  # noqa: E402
 from ddd_core import territorio_ids as ti  # noqa: E402
@@ -89,7 +89,7 @@ class PublicarComposicion(unittest.TestCase):
         self.assertFalse((self.salida / "runs" / "aut01_555.csv").exists())
 
     def test_el_vigente_lee_la_composicion_escrita_con_id_nuevo_o_viejo(self):
-        reg = self.tmp / "orchestracion"
+        reg = self.tmp / "motor/orchestracion"
         reg.mkdir()
         (reg / "publicaciones_visor.json").write_text(json.dumps({"products": [
             {"kind": "canonical_m06", "territory_id": ti.id_legacy("aut01"), "run_id": "555"}]}), encoding="utf-8")
@@ -102,7 +102,7 @@ class PublicarComposicion(unittest.TestCase):
 
 class FlujoP50(unittest.TestCase):
     def test_workflow_extrae_antes_de_crear_blobs_y_persiste(self):
-        self.assertIn("herramientas/composicion_m06.py --descriptores", WORKFLOW)
+        self.assertIn("motor/herramientas/composicion_m06.py --descriptores", WORKFLOW)
         self.assertLess(WORKFLOW.index("composicion_m06.py --descriptores"), WORKFLOW.index("Promover productos a blob persistente"))
         self.assertIn('datos/abiertos datos/composicion)', WORKFLOW)
         self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion', WORKFLOW)

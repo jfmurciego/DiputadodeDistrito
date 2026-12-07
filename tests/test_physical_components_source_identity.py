@@ -19,7 +19,7 @@ from herramientas.preparar_particiones_fisicas_m04 import prepare
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOOKUP = ROOT / "configuracion/particiones_insulares_2025.json"
+LOOKUP = ROOT / "motor/configuracion/particiones_insulares_2025.json"
 
 EXPECTED = {
     "aut04": {
@@ -116,7 +116,7 @@ def _identity(*, territory_id: str, population_year: int, section_year: int,
 
 
 def _contract_for_inventory(territory_id: str, year: int) -> dict:
-    contract_path = ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml"
+    contract_path = ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml"
     contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
     lookup = json.loads(LOOKUP.read_text(encoding="utf-8"))
     inventory = next(
@@ -146,7 +146,7 @@ def _contract_for_inventory(territory_id: str, year: int) -> dict:
     else:
         state.pop("compatibility_identity_sha256", None)
     state["source_inputs"] = [{
-        "path": f"inputs/seccionado_{year}.zip",
+        "path": f"motor/inputs/seccionado_{year}.zip",
         "sha256": inventory["sectioning_sha256"],
         "role": "target_sectioning",
         "source_id": "secciones_censales",
@@ -281,7 +281,7 @@ def _demo_contract(root: Path, ids: list[str]) -> tuple[dict, Path, Path]:
             "package_sha256": package_sha,
             "compatibility_identity_sha256": compatibility_sha,
             "source_inputs": [{
-                "path": "inputs/seccionado_2023.zip",
+                "path": "motor/inputs/seccionado_2023.zip",
                 "sha256": sectioning_sha,
                 "role": "target_sectioning",
                 "source_id": "secciones_censales",
@@ -335,7 +335,7 @@ class PhysicalComponentsSourceIdentityTests(unittest.TestCase):
     def test_current_contracts_select_2023_not_product_edition_2025(self):
         for territory_id in ("aut04", "aut05"):
             contract = yaml.safe_load(
-                (ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(encoding="utf-8")
+                (ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(encoding="utf-8")
             )
             hard = _hard_partition_spec(contract, ROOT)
             self.assertEqual("secciones_2023", hard["inventory_id"], territory_id)

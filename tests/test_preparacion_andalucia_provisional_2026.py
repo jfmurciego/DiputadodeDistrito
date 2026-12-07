@@ -17,7 +17,7 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
     def test_preparation_workflow_uses_common_governed_minsait_contracts(self):
         text = (ROOT / "tests/fixtures/p10_vistas/_p12-electorales.yml").read_text(encoding="utf-8")
         contracts = yaml.safe_load(
-            (ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")
+            (ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")
         )["contracts"]
         self.assertIn("resolver_contrato_minsait_provisional.py", text)
         self.assertIn("adapter=minsait_provisional", text)
@@ -45,10 +45,10 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
     def test_andalucia_can_register_package_in_working_copy_via_common_registry(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            (root / "territorios/aut01/evidencia/catalogo").mkdir(parents=True)
-            (root / "territorios/aut01/config").mkdir(parents=True)
-            (root / "territorios/aut01/config/aut01_2025.yaml").write_text(
+            (root / "motor/configuracion").mkdir()
+            (root / "motor/territorios/aut01/evidencia/catalogo").mkdir(parents=True)
+            (root / "motor/territorios/aut01/config").mkdir(parents=True)
+            (root / "motor/territorios/aut01/config/aut01_2025.yaml").write_text(
                 yaml.safe_dump({"modulos": {}}, sort_keys=False),
                 encoding="utf-8",
             )
@@ -61,8 +61,8 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "territorios/aut01/config/aut01_2025.yaml",
-                        "territorial_source_declaration": "territorios/aut01/config/fuentes_oficiales.yaml",
+                        "contract_path": "motor/territorios/aut01/config/aut01_2025.yaml",
+                        "territorial_source_declaration": "motor/territorios/aut01/config/fuentes_oficiales.yaml",
                         "electoral_source_declaration": None,
                         "territorial_sources_prepared": True,
                         "territorial_contract_complete": True,
@@ -87,10 +87,10 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
                     }
                 },
             }
-            (root / "configuracion/catalogo_preparacion.yaml").write_text(
+            (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
                 yaml.safe_dump(catalog, allow_unicode=True, sort_keys=False), encoding="utf-8"
             )
-            (root / "configuracion/registro_electoral.yaml").write_text(
+            (root / "motor/configuracion/registro_electoral.yaml").write_text(
                 yaml.safe_dump(registry, allow_unicode=True, sort_keys=False), encoding="utf-8"
             )
             result = promote(

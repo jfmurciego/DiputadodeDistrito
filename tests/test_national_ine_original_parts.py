@@ -12,7 +12,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PARTS = ROOT / "inputs" / "partes"
+PARTS = ROOT / "motor/inputs" / "partes"
 ZIP_SHA = "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4"
 NAMES = tuple(f"seccionado_2025.zip.part{i:02d}" for i in range(3))
 

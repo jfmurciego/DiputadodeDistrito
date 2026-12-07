@@ -136,7 +136,7 @@ class Territorio(unittest.TestCase):
 
 
 class GuionP80(unittest.TestCase):
-    """El paso del job `comparar_p30` (herramientas/p80_comparar_p30.sh) bajo `bash -eo pipefail`, con la bajada sustituida."""
+    """El paso del job `comparar_p30` (motor/herramientas/p80_comparar_p30.sh) bajo `bash -eo pipefail`, con la bajada sustituida."""
 
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -148,10 +148,10 @@ class GuionP80(unittest.TestCase):
         self.bajar.chmod(0o755)
         # territorio sintético: evidencia y publicado en una raíz temporal que replica las rutas que lee la herramienta
         self.raiz = self.tmp / "raiz"
-        (self.raiz / "herramientas").mkdir(parents=True)
+        (self.raiz / "motor/herramientas").mkdir(parents=True)
         for f in ("comparar_particion_p30.py", "p80_comparar_p30.sh"):
-            (self.raiz / "herramientas" / f).write_bytes((ROOT / "herramientas" / f).read_bytes())
-        ev = self.raiz / "territorios" / "aut99" / "evidencia" / "generaciones_m06"
+            (self.raiz / "motor/herramientas" / f).write_bytes((ROOT / "motor/herramientas" / f).read_bytes())
+        ev = self.raiz / "motor/territorios" / "aut99" / "evidencia" / "generaciones_m06"
         ev.mkdir(parents=True)
         (ev / "123.json").write_text(json.dumps({"artifacts": {"m06": {"artifact_name": "ddd-state-123-M06-x--aut99",
                                                                          "artifact_sha256": "a" * 64}}}), encoding="utf-8")
@@ -161,7 +161,7 @@ class GuionP80(unittest.TestCase):
         env = {"PATH": "/usr/bin:/bin", "PARES": pares, "RUNNER_TEMP": str(self.tmp), "P80_BAJAR": str(self.bajar),
                "GITHUB_STEP_SUMMARY": str(self.tmp / "resumen.md"), "PYTHON": sys.executable}
         guion = ("cd " + str(self.raiz) + " && " + (f"export P80_PUBLICADO={self.tmp}/publicado.csv && " if publicado else "")
-                 + "bash herramientas/p80_comparar_p30.sh")
+                 + "bash motor/herramientas/p80_comparar_p30.sh")
         _escribir_publicado(self.tmp / "publicado.csv", PUBLICADO)
         return subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, capture_output=True, text=True)
 

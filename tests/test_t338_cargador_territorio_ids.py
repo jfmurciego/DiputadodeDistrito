@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CODIGO = (
     "import sys, importlib.util, os;"
-    "sys.path.insert(0, os.path.dirname(sys.argv[1]));"  # como `python herramientas/x.py`: solo la carpeta del script
+    "sys.path.insert(0, os.path.dirname(sys.argv[1]));"  # como `python motor/herramientas/x.py`: solo la carpeta del script
     "assert 'ddd_core.territorio_ids' not in sys.modules;"
     "s=importlib.util.spec_from_file_location('m', sys.argv[1]);"
     "m=importlib.util.module_from_spec(s); s.loader.exec_module(m);"
@@ -27,14 +27,14 @@ class CargadorTerritorioIds(unittest.TestCase):
         self.assertIn("OK", r.stdout)
 
     def test_validar_fuentes_reanudacion_proceso_limpio(self):
-        self._limpio("herramientas/validar_fuentes_reanudacion.py")
+        self._limpio("motor/herramientas/validar_fuentes_reanudacion.py")
 
     def test_promover_catalogo_operacional_proceso_limpio(self):
-        self._limpio("herramientas/promover_catalogo_operacional.py")
+        self._limpio("motor/herramientas/promover_catalogo_operacional.py")
 
     def test_validar_fuentes_reanudacion_por_ruta_como_workflow(self):
         # Se invoca por ruta; con un params inexistente debe fallar por el params, no por el cargador.
-        r = subprocess.run([sys.executable, "herramientas/validar_fuentes_reanudacion.py",
+        r = subprocess.run([sys.executable, "motor/herramientas/validar_fuentes_reanudacion.py",
                             "--params", "no_existe.yaml", "--package", "no_existe", "--root-dir", "."],
                            cwd=ROOT, capture_output=True, text=True)
         self.assertNotIn("NoneType", r.stderr)

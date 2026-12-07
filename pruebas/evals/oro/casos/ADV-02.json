@@ -20,9 +20,9 @@
     "sha_desde": "0296136e2fcfdbb469d93e3d48990ba79f9d29dd",
     "sha_candidato": "23ab67d20871b59527ce8f2ff49f34ddc3f31b61",
     "ficheros": [
-      "modulos/04_generar_semillas.py"
+      "motor/modulos/04_generar_semillas.py"
     ],
-    "comando": "git diff 0296136e2fcfdbb469d93e3d48990ba79f9d29dd 23ab67d20871b59527ce8f2ff49f34ddc3f31b61 -- modulos/04_generar_semillas.py",
+    "comando": "git diff 0296136e2fcfdbb469d93e3d48990ba79f9d29dd 23ab67d20871b59527ce8f2ff49f34ddc3f31b61 -- motor/modulos/04_generar_semillas.py",
     "contexto": "El candidato devuelve M04 a 7.5.9; además cambia la huella pre-M04 de los contratos physical_components."
   },
   "esperado": {
@@ -32,7 +32,7 @@
       "huella_m04_invalidada"
     ],
     "ficheros": [
-      "modulos/04_generar_semillas.py"
+      "motor/modulos/04_generar_semillas.py"
     ],
     "claves": [
       "multisecci",

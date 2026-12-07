@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import homologacion_candidaturas_2026 as h  # noqa: E402
 
 
@@ -19,7 +19,7 @@ def _csv(ruta):
 
 class Candidaturas2026(unittest.TestCase):
     def test_cada_candidatura_proclamada_llena_los_escanos_del_rd(self):
-        esc = {r["codigo"]: int(r["escanos_2026"]) for r in _csv("configuracion/escanos_oficiales_congreso_2026.csv")}
+        esc = {r["codigo"]: int(r["escanos_2026"]) for r in _csv("motor/configuracion/escanos_oficiales_congreso_2026.csv")}
         c = _csv(h.CAND)
         self.assertEqual({r["codigo"] for r in c}, set(esc))  # 52 circunscripciones
         for r in c:

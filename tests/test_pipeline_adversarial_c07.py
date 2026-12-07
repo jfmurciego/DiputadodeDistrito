@@ -96,7 +96,7 @@ class AdversarialPipelineC07(unittest.TestCase):
             ]
             for number, name in enumerate(names, 1):
                 completed = subprocess.run(
-                    [sys.executable, str(ROOT / "modulos" / f"{number:02d}_{name}.py"), "--params", str(params)],
+                    [sys.executable, str(ROOT / "motor/modulos" / f"{number:02d}_{name}.py"), "--params", str(params)],
                     cwd=ROOT,
                     env=environment,
                     text=True,

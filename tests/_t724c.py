@@ -3,7 +3,7 @@
 Lo aplica `tests/_t583.deshacer` antes que nada (es lo más reciente). Si lo añadido no está exactamente, falla."""
 import copy
 
-AÑADIDO = '          # T-724c: guiones del espejo en macOS y Windows (antes espejo-guiones-so.yml): solo en PR y solo si el diff toca sus rutas o este fichero.\n          if [[ "$EVENTO" == "pull_request" ]]; then marca espejo_so \'^(docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|herramientas/espejo_unico\\.py|tests/test_t683e_guiones_so\\.py|tests/test_t711_espejo_unico\\.py)$\'; else echo "espejo_so=false" >> "$GITHUB_OUTPUT"; fi\n'
+AÑADIDO = '          # T-724c: guiones del espejo en macOS y Windows (antes espejo-guiones-so.yml): solo en PR y solo si el diff toca sus rutas o este fichero.\n          if [[ "$EVENTO" == "pull_request" ]]; then marca espejo_so \'^(docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|motor/herramientas/espejo_unico\\.py|tests/test_t683e_guiones_so\\.py|tests/test_t711_espejo_unico\\.py)$\'; else echo "espejo_so=false" >> "$GITHUB_OUTPUT"; fi\n'
 
 
 def deshacer(p90):

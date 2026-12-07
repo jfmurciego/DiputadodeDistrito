@@ -28,24 +28,24 @@ jobs:
       - name: Fuentes y entorno
         run: |
           set -euo pipefail
-          bash inputs/partes/reconstruir_fuentes.sh
+          bash motor/inputs/partes/reconstruir_fuentes.sh
           docker build --pull -t ddd-r023:${GITHUB_SHA} .
       - name: Ejecutar M01-M03 observable
         run: |
           set -euo pipefail
-          mkdir -p "territorios/$TID/config"
-          CFG="territorios/$TID/config/.generated_bootstrap_2025.yaml"
-          python herramientas/generar_config_bootstrap.py --territory "$TID" --edition 2025 --population-year 2025 --section-year 2025 --out "$CFG"
+          mkdir -p "motor/territorios/$TID/config"
+          CFG="motor/territorios/$TID/config/.generated_bootstrap_2025.yaml"
+          python motor/herramientas/generar_config_bootstrap.py --territory "$TID" --edition 2025 --population-year 2025 --section-year 2025 --out "$CFG"
           docker run --rm -v "$PWD:/app" --entrypoint bash ddd-r023:${GITHUB_SHA} -lc "
-            python modulos/01_preparar_base_territorial.py --params '$CFG'
-            python modulos/02_construir_adyacencias.py --params '$CFG'
-            python modulos/03_construir_grafo.py --params '$CFG'"
-          sudo chown -R "$(id -u):$(id -g)" "territorios/$TID/.cache/ddd"
+            python motor/modulos/01_preparar_base_territorial.py --params '$CFG'
+            python motor/modulos/02_construir_adyacencias.py --params '$CFG'
+            python motor/modulos/03_construir_grafo.py --params '$CFG'"
+          sudo chown -R "$(id -u):$(id -g)" "motor/territorios/$TID/.cache/ddd"
       - name: Explicar componentes
         run: |
           set -euo pipefail
-          RUN="${TID}_2025"; BASE="territorios/$TID/.cache/ddd/preparacion/$RUN"
-          docker run --rm -v "$PWD:/app" --entrypoint python ddd-r023:${GITHUB_SHA} herramientas/auditar_geometria_componentes.py             --geojson "$BASE/${RUN}_m01_secciones_poblacion.geojson.zip"             --graph "$BASE/${RUN}_m03_grafo.json"             --out "$BASE/RELACIONES_GEOMETRICAS.json" --nearest 8
+          RUN="${TID}_2025"; BASE="motor/territorios/$TID/.cache/ddd/preparacion/$RUN"
+          docker run --rm -v "$PWD:/app" --entrypoint python ddd-r023:${GITHUB_SHA} motor/herramientas/auditar_geometria_componentes.py             --geojson "$BASE/${RUN}_m01_secciones_poblacion.geojson.zip"             --graph "$BASE/${RUN}_m03_grafo.json"             --out "$BASE/RELACIONES_GEOMETRICAS.json" --nearest 8
           sudo chown -R "$(id -u):$(id -g)" "$BASE"
       - name: Resumen ligero
         run: |
@@ -62,14 +62,14 @@ jobs:
         with:
           name: r023-${{ inputs.territory_id }}-summary-${{ github.run_id }}
           path: |
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_DIAGNOSTICO.json
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m01_informe.json
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_informe.json
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_DIAGNOSTICO.json
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m01_informe.json
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_informe.json
       - name: Publicar geometría
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: r023-${{ inputs.territory_id }}-geometry-${{ github.run_id }}
           path: |
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RELACIONES_GEOMETRICAS.json
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
-            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_grafo.json
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RELACIONES_GEOMETRICAS.json
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
+            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_grafo.json

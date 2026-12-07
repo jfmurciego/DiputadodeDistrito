@@ -11,7 +11,7 @@ Las etapas territoriales se identifican por `stage_id` y nombre humano. `M01–M
 
 ## Garantía de no repetición
 
-Un producto histórico existente no pasa automáticamente a `REUSED`: primero se verifica como evidencia canónica histórica. Al cerrar el lote se guarda una huella SHA-256 de las entradas declaradas en `orchestracion/estado_tareas.json`. Sólo una ejecución posterior con la misma huella se omite como `REUSED`.
+Un producto histórico existente no pasa automáticamente a `REUSED`: primero se verifica como evidencia canónica histórica. Al cerrar el lote se guarda una huella SHA-256 de las entradas declaradas en `motor/orchestracion/estado_tareas.json`. Sólo una ejecución posterior con la misma huella se omite como `REUSED`.
 
 ## Lote inicial
 

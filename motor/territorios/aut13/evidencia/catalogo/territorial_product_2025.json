@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut13",
+  "territory_name": "Comunidad de Madrid",
+  "edition": "2025",
+  "run_id": 43743669986,
+  "artifact_name": "ddd-state-43743669986-M06",
+  "artifact_sha256": "4c059d21452b98bca7aef04339b8df137b851a49df7e53395b3a366383cd9d6c",
+  "source_commit": "7b90812fa08e2d3fec23e5e5ba16871d985d5891",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/aut13/evidencia/generaciones_m06/43743669986.json"
+}

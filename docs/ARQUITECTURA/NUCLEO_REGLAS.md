@@ -6,12 +6,12 @@ Inventario de partida: `docs/ESTUDIOS/T137_NUCLEO_REGLAS/INVENTARIO_DIVERGENCIAS
 ## Objetivo
 
 Una sola definición ejecutable de «plan válido» que usen la batería (T-132), los generadores del motor 2 y, tras el
-relevo, la validación de producción. El motor 2 vive al lado (`ddd_motor2/`); M04/M05/`ddd_core` y sus huellas no se
+relevo, la validación de producción. El motor 2 vive al lado (`motor/ddd_motor2/`); M04/M05/`ddd_core` y sus huellas no se
 tocan hasta que el propietario decida el relevo.
 
 ## Diseño
 
-Paquete `ddd_motor2/reglas/`, Python puro (sin pandas, geopandas ni shapely; solo stdlib), dos capas:
+Paquete `motor/ddd_motor2/reglas/`, Python puro (sin pandas, geopandas ni shapely; solo stdlib), dos capas:
 
 1. **Datos declarativos** (`modelo.py`, dataclasses congeladas):
    - `Unidad(id, poblacion:int, municipio, particion, provincia, nucleo_cerrado:str|None)`: unidad atómica; la sección
@@ -43,7 +43,7 @@ Decisiones de criterio que **no** fija esta PR (opciones para el propietario):
 ## Enumerador exacto (criterio del propietario: cadena solo donde el espacio es grande)
 
 Donde el espacio de planes cabe (K≤3 o pocas unidades; p. ej. Álava, con cadena degenerada según
-`ddd_ensemble/statistical_quality.py`: `unique_state_ratio<0,10` y `self_loop_rate>0,90`), se enumeran todos los
+`motor/ddd_ensemble/statistical_quality.py`: `unique_state_ratio<0,10` y `self_loop_rate>0,90`), se enumeran todos los
 planes en vez de muestrear. No se rebajan umbrales de calidad ni se tocan tolerancias por territorio.
 
 Qué usa del núcleo (la misma definición de plan válido, sin copia):
@@ -68,7 +68,7 @@ Umbral entre cadena y enumeración (opciones para decidir; T-136 mide cuántos p
 ## Migración sin invalidar huellas
 
 1. **F0 (esta tarea)**: documento + inventario.
-2. **F1**: `ddd_motor2/reglas/` + tests unitarios con planes sintéticos de cada divergencia del inventario; sin
+2. **F1**: `motor/ddd_motor2/reglas/` + tests unitarios con planes sintéticos de cada divergencia del inventario; sin
    importarlo desde producción. Huellas intactas.
 3. **F2 · sombra**: la batería T-132 evalúa cada plan con VAL **y** con el núcleo; un informe de discrepancias por
    territorio (71). Toda discrepancia se explica por una decisión de criterio o se corrige en el núcleo.
@@ -84,6 +84,6 @@ Umbral entre cadena y enumeración (opciones para decidir; T-136 mide cuántos p
   (mayor K) antes de F3.
 - **Puentes topológicos**: hoy el ensemble no los admite; el núcleo los modela, pero el generador debe respetarlos.
 - **Copias que reaparecen**: regla de revisión: ningún módulo nuevo define suelo/techo/R012; un test busca
-  `population_floor_ratio` fuera de `ddd_motor2/reglas/` y de los módulos de producción congelados.
+  `population_floor_ratio` fuera de `motor/ddd_motor2/reglas/` y de los módulos de producción congelados.
 - **Datos de entrada**: el formato de `ddd_unit_id` no se interpreta; el municipio va como campo de la unidad
   (corrige la divergencia 4).

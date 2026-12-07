@@ -18,13 +18,13 @@
 
 ## 2. Diseño
 
-**Unidad.** Sección censal del INE, seccionado y padrón 2025, verificados por SHA-256 contra `inputs/partes/reconstruir_fuentes.sh`.
+**Unidad.** Sección censal del INE, seccionado y padrón 2025, verificados por SHA-256 contra `motor/inputs/partes/reconstruir_fuentes.sh`.
 
 **Número de distritos.** K = 67, igual al número de escaños de las Cortes de Aragón. *Decisión política declarada.*
 
 **Reparto provincial.** Proporcional a población por el método de Hamilton: Huesca 11, Teruel 7, Zaragoza 49. *Decisión política declarada:* difiere deliberadamente del reparto por circunscripción de las Cortes (Huesca 18, Teruel 14, Zaragoza 35), que sobrerrepresenta a las provincias menos pobladas.
 
-**Restricciones duras** (un mapa que incumpla cualquiera se descarta): las doce de `configuracion/controles_obligatorios.yaml` en el commit registrado, incluida `geometric_contiguity`.
+**Restricciones duras** (un mapa que incumpla cualquiera se descarta): las doce de `motor/configuracion/controles_obligatorios.yaml` en el commit registrado, incluida `geometric_contiguity`.
 
 **Límites de población.** Tolerancia objetivo ±12 % sobre la media (20.367 hab.); suelo 0,80; techo 1,75.
 

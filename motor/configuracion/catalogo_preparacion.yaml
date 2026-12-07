@@ -1,0 +1,3515 @@
+schema: ddd-preparation-catalog/1.1
+default_edition: '2025'
+territories:
+- territory_id: aut01
+  name: Andalucía
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut01/config/aut01_2025.yaml
+      territorial_source_declaration: motor/territorios/aut01/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43736363274
+        stage: M08
+      preparation_evidence:
+        run_id: 43728682179
+        artifact_name: ddd-source-package-aut01-2025-43728682179
+        artifact_sha256: def8a7f43e8a7b2f005c51ca93ce8f95de376015aed789e3c847740830f32af6
+        package_sha256: dd360c50e2cc1f9b850fe3b270ffe612e80abbd39dd530eb97f96f3f75e1a5f2
+        receipt_path: motor/territorios/aut01/evidencia/fuentes_territoriales/2025/f12696831d1fe7b40f7635040fa8886d3be44bc3ea90be84fd3fd83a1b1af94b/43728682179/receipt.json
+        territorial_identity_sha256: f12696831d1fe7b40f7635040fa8886d3be44bc3ea90be84fd3fd83a1b1af94b
+        compatibility_report_sha256: 697b310fdfc2dc9b7da04670e5f89281c3c04da6428f55d8b76c2b0e6e035091
+        compatibility_identity_sha256: 23e2a4a7f79b8d6a28255095036b5ca7d54e8e3556c167f43720051015e08435
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5ed6f37a5e59623480fcd2de88828a60fb3c8095
+      evidence:
+        electoral_source: motor/territorios/aut01/evidencia/fuentes_electorales/2025/31c9fd18a6409c7b7cd034792c685e1111aa71f310fe44c27bc4d8b36d70a5a3/43734490307/receipt.json
+        prepared_source_pair: motor/territorios/aut01/evidencia/pares_fuentes/2025/d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6.json
+        territorial_product: motor/territorios/aut01/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut01/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut01/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut02
+  name: Aragón
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut02/config/aut02_2025.yaml
+      territorial_source_declaration: motor/territorios/aut02/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      evidence:
+        territorial_product: motor/territorios/aut02/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut02/evidencia/fuentes_electorales/2025/253a74ca0fa01811c79961352a947f354f2653ef8ffeb85ddfcc17b3c481438d/47557396352/receipt.json
+        electoral_product: motor/territorios/aut02/evidencia/catalogo/electoral_product_2025.json
+        prepared_source_pair: motor/territorios/aut02/evidencia/pares_fuentes/2025/aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f.json
+        generation_preflight: motor/territorios/aut02/evidencia/catalogo/generation_preflight_2025.json
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47557396352
+        stage: M08
+      preparation_evidence:
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut02-2025-47557396352
+        artifact_sha256: e02112f9c9dc0526ca35b8f2ef6e2c748a9715b064b9fa69a8e7aa5db6a03f6c
+        package_sha256: 5ccab3dbdc8fd629312e8c91dca8ae4ebf02c1d9ba32c52324d1c3573c7b2c00
+        receipt_path: motor/territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/47557396352/receipt.json
+        territorial_identity_sha256: 2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375
+        compatibility_report_sha256: ee4d1b29aec0c213318da413f225e68b9f9b5544648fb7b88b0861688f53f2da
+        compatibility_identity_sha256: f00b80419465e89743733da53f35ef3afa02d7a9c6d54161563276834de3070c
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+      generation_enabled: true
+- territory_id: aut03
+  name: Principado de Asturias
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut03/config/aut03_2025.yaml
+      territorial_source_declaration: motor/territorios/aut03/config/fuentes_oficiales.yaml
+      electoral_source_declaration: motor/territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47542153579
+        stage: M08
+      preparation_evidence:
+        run_id: 47542153579
+        artifact_name: ddd-source-package-aut03-2025-47542153579
+        artifact_sha256: 86048bd2a613a7fe255012a3351903635937dc596d35edf883fbb27c805b540c
+        package_sha256: 5f405e1e8e1f87d76d255f3e9bfa7204f8955824aff89082d3a37b7376ee620d
+        receipt_path: motor/territorios/aut03/evidencia/fuentes_territoriales/2025/0d5ae802e3fcc3e1d9759b401ba6eb9dd6cc1ab3d33a4fb2ec67a1888287d127/47542153579/receipt.json
+        territorial_identity_sha256: 0d5ae802e3fcc3e1d9759b401ba6eb9dd6cc1ab3d33a4fb2ec67a1888287d127
+        compatibility_report_sha256: 53aeb204c6ad39689ddb678dd1b5b9df8051702ab994565baa4445691799f5a0
+        compatibility_identity_sha256: 344293b407284c1961017578acce6ee02a31f06e7b1a478c1f0192ebd32b7b2e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: b11c0d4f9bc9b2655ebe3580684fbb5215c5650e
+      evidence:
+        territorial_product: motor/territorios/aut03/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut03/evidencia/fuentes_electorales/2025/af27b746ddf3804db3cb381da9fac47cc090750cdf822c0385a38fbc80ffe84d/47542153579/receipt.json
+        electoral_product: motor/territorios/aut03/evidencia/catalogo/electoral_product_2025.json
+        prepared_source_pair: motor/territorios/aut03/evidencia/pares_fuentes/2025/e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee.json
+        generation_preflight: motor/territorios/aut03/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut04
+  name: Islas Baleares
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut04/config/aut04_2025.yaml
+      territorial_source_declaration: motor/territorios/aut04/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43734347063
+        stage: M08
+      preparation_evidence:
+        run_id: 43728716862
+        artifact_name: ddd-source-package-aut04-2025-43728716862
+        artifact_sha256: 427e2aafe5585003ea9b9e2dbf0e6decf14b72f0cbab0600eb918ded94d15dcf
+        package_sha256: 37fedf19c46fe104bfa8cc2bd5bd09f6814a372572c48f7a09258862396e31e2
+        receipt_path: motor/territorios/aut04/evidencia/fuentes_territoriales/2025/973d194ff2a9ab0c2fb47a8d1b5cc639bc9177163bdc5733af983995d6e8d4e3/43728716862/receipt.json
+        territorial_identity_sha256: 973d194ff2a9ab0c2fb47a8d1b5cc639bc9177163bdc5733af983995d6e8d4e3
+        compatibility_report_sha256: e4a3f29ba30f0dd652963865de3a4971ef2e45f92ef3a4b5a1dcf8c390450913
+        compatibility_identity_sha256: a9bc3ad35460c7a49e84e6437647cc0a15ff8556c119a4fdbfc2ced7eb196b0e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 5ed6f37a5e59623480fcd2de88828a60fb3c8095
+      evidence:
+        electoral_source: motor/territorios/aut04/evidencia/fuentes_electorales/2025/ee0f98b0e3c83a3afaec58ea3af7b02c584d3693925ec942ad34f2a5c35ee92c/43734079638/receipt.json
+        prepared_source_pair: motor/territorios/aut04/evidencia/pares_fuentes/2025/966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5.json
+        territorial_product: motor/territorios/aut04/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut04/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut04/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut05
+  name: Canarias
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut05/config/aut05_2025.yaml
+      territorial_source_declaration: motor/territorios/aut05/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43733630946
+        stage: M08
+      preparation_evidence:
+        run_id: 43728972913
+        artifact_name: ddd-source-package-aut05-2025-43728972913
+        artifact_sha256: e37f07d9a16a959e874ba5af02275b0341749a80975a7d046ea7ad8a08cead22
+        package_sha256: 72cb7a1d310535b2b2dbcb015ffbd347dd4ea4ebc7f1474a354ae11566ee8c03
+        receipt_path: motor/territorios/aut05/evidencia/fuentes_territoriales/2025/e55994f20501ba6463607c3c7313f2edfdb998d066846b8035cc8d0aa5eefe9d/43728972913/receipt.json
+        territorial_identity_sha256: e55994f20501ba6463607c3c7313f2edfdb998d066846b8035cc8d0aa5eefe9d
+        compatibility_report_sha256: bf48f30a20145bfff7e7c9088928d8a9579b4af8bc2b0ee747e778df06d5d80f
+        compatibility_identity_sha256: dbf7583d0af6dbf0676453929e7476819902c545a083b401f57dcda4379f2b0e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: f61adbc4a23e024149ca34748512a53e605aa348
+      evidence:
+        electoral_source: motor/territorios/aut05/evidencia/fuentes_electorales/2025/4fc00ad3cf8c3c2b3a1d56a7687c799033ad5f39aac7f8e3ff0bb5f7828bca9c/43733315026/receipt.json
+        prepared_source_pair: motor/territorios/aut05/evidencia/pares_fuentes/2025/2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5.json
+        territorial_product: motor/territorios/aut05/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut05/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut05/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut06
+  name: Cantabria
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut06/config/aut06_2025.yaml
+      territorial_source_declaration: motor/territorios/aut06/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43745191560
+        stage: M08
+      preparation_evidence:
+        run_id: 43739243350
+        artifact_name: ddd-source-package-aut06-2025-43739243350
+        artifact_sha256: 4fe119c80f7f560ea05313a528c8c66508ce6f8b1ba7dffe458092befcfedfee
+        package_sha256: 4ff7e260f1cadbed52ebead13d071e1b7c80f326ae82d9b6d7f75d16957fd469
+        receipt_path: motor/territorios/aut06/evidencia/fuentes_territoriales/2025/0bc278cfc61ea05b6c9f644c6584315f3eb00df1a45e1b764a1ba6e8ecbf8467/43739243350/receipt.json
+        territorial_identity_sha256: 0bc278cfc61ea05b6c9f644c6584315f3eb00df1a45e1b764a1ba6e8ecbf8467
+        compatibility_report_sha256: 91e660f2ba1640c4e49326147ca066338e43cf583cb284b915d200afbe429345
+        compatibility_identity_sha256: ef6989421523f38146038cfb36dc2908e1412f7640a27aa30e1e11d65f594e14
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: d4854f740a5bde3835055c2fb7aaf20ed473fbea
+      evidence:
+        electoral_source: motor/territorios/aut06/evidencia/fuentes_electorales/2025/3d820c26a47aec84a89560e5bc2502d485260d66d48b824b2f7a15a7a793150f/43744681477/receipt.json
+        prepared_source_pair: motor/territorios/aut06/evidencia/pares_fuentes/2025/f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0.json
+        territorial_product: motor/territorios/aut06/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut06/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut06/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut08
+  name: Castilla-La Mancha
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut08/config/aut08_2025.yaml
+      territorial_source_declaration: motor/territorios/aut08/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43745006294
+        stage: M08
+      preparation_evidence:
+        run_id: 43739268213
+        artifact_name: ddd-source-package-aut08-2025-43739268213
+        artifact_sha256: 136841157a7e2c79a7492a4dfeb2febe628e86bf95ef84ad3bf9ff791284de25
+        package_sha256: e62101619ef64614ab9008271ce67ce85075ca26a1b8608b2ee2e658ac4e3ccc
+        receipt_path: motor/territorios/aut08/evidencia/fuentes_territoriales/2025/00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba/43739268213/receipt.json
+        territorial_identity_sha256: 00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba
+        compatibility_report_sha256: 9910b7344511a04429ac92dd8078bcf5d78e2d7e32a111fd8740219c5f2a02f8
+        compatibility_identity_sha256: 6f989c32c532162c4942651454d6868e63d15f881383896398b242c152df7bff
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: d4854f740a5bde3835055c2fb7aaf20ed473fbea
+      evidence:
+        territorial_product: motor/territorios/aut08/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut08/evidencia/fuentes_electorales/2025/02f3ae1c4a4a857bfba600e8da04e802ce776e9abb2092b46f6d43c31415f42d/43744542164/receipt.json
+        prepared_source_pair: motor/territorios/aut08/evidencia/pares_fuentes/2025/956c61fe6cb070bd13c687bf7f4f3150b96c53cc11b05224e30c37bcb0ceeead.json
+        electoral_product: motor/territorios/aut08/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut08/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut07
+  name: Castilla y León
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut07/config/aut07_2025.yaml
+      territorial_source_declaration: motor/territorios/aut07/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      evidence:
+        territorial_product: motor/territorios/aut07/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut07/evidencia/fuentes_electorales/2025/2ce63adb3d70109403346060d37d919b0262b55952b9653d3146481d54bc9fec/47557396352/receipt.json
+        prepared_source_pair: motor/territorios/aut07/evidencia/pares_fuentes/2025/905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f.json
+        electoral_product: motor/territorios/aut07/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut07/evidencia/catalogo/generation_preflight_2025.json
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47557396352
+        stage: M08
+      preparation_evidence:
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut07-2025-47557396352
+        artifact_sha256: 27b2ed4d8f20c00538ff610a37d364c4025c10698cc17d5fc6889cd201cbdc10
+        package_sha256: 4a2cefd277079ff3f8f8f819735d67c1b8b9aed21aa88055744c3e0b793834c6
+        receipt_path: motor/territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/47557396352/receipt.json
+        territorial_identity_sha256: 0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7
+        compatibility_report_sha256: b437a98295b7bcdb20ba597656aeff60070e7283f97c65aa0c2e21b55ea7919c
+        compatibility_identity_sha256: de2d2880f45c4e1474caf822acd3b0483eecad2b37b3db98ffe790cccb918f61
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+      generation_enabled: true
+- territory_id: aut09
+  name: Cataluña
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut09/config/aut09_2025.yaml
+      territorial_source_declaration: motor/territorios/aut09/config/fuentes_oficiales.yaml
+      electoral_source_declaration: motor/territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43748279920
+        stage: M08
+      preparation_evidence:
+        run_id: 43743381120
+        artifact_name: ddd-source-package-aut09-2025-43743381120
+        artifact_sha256: 1d9ef69359050274e8d591039616386de720d1e703d35786b3ce287a71f65bde
+        package_sha256: 592e7aad90860c38dcea9dd2cecf7a1e3ec05dce7c92bdc8e2245696b4e11f3f
+        receipt_path: motor/territorios/aut09/evidencia/fuentes_territoriales/2025/4467259ac1b7751bfd6be682888faa651d6acb2a422f6f8236a27bdb40548367/43743381120/receipt.json
+        territorial_identity_sha256: 4467259ac1b7751bfd6be682888faa651d6acb2a422f6f8236a27bdb40548367
+        compatibility_report_sha256: f7e143f13b02ee34c75bea30a6c38231fadf47fa46106478ab2b7a61468fdd28
+        compatibility_identity_sha256: 4371dba21869acb7deac9d05a69f48c39bad3b00f48bf9028f17633d57da89fc
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2024
+        section_year: 2024
+        source_commit: bb6605a9ad5e3148256f44074ad119324b8ebc99
+      evidence:
+        electoral_source: motor/territorios/aut09/evidencia/fuentes_electorales/2025/1a2a1f2c19014b68164d716489292a680799b3b6f2144ba5a04269ec8e6caf16/43747840900/receipt.json
+        prepared_source_pair: motor/territorios/aut09/evidencia/pares_fuentes/2025/7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf.json
+        territorial_product: motor/territorios/aut09/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut09/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut09/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut10
+  name: Comunidad Valenciana
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut10/config/aut10_2025.yaml
+      territorial_source_declaration: motor/territorios/aut10/evidencia/fuentes_territoriales/2025/8be18d02817391c77e1150ba4151facec286df79330c13b368d7e859f2cffef0/40956462986/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43748866318
+        stage: M08
+      preparation_evidence:
+        run_id: 43743635181
+        artifact_name: ddd-source-package-aut10-2025-43743635181
+        artifact_sha256: 4b9c5b1389159cd4e4f401a796ecb96de6fdc940533af86f0443681c920f5557
+        package_sha256: 6f6958ad89d1596ef60b94c82f0e2a0e88200d3a298a07facba93acb91132dcc
+        receipt_path: motor/territorios/aut10/evidencia/fuentes_territoriales/2025/93b23d341ad215dd9e3c7f03c9bf3e60c45759dbf79f08208450b7c9b1a980b1/43743635181/receipt.json
+        territorial_identity_sha256: 93b23d341ad215dd9e3c7f03c9bf3e60c45759dbf79f08208450b7c9b1a980b1
+        compatibility_report_sha256: 6cbc5087b439cea6dfc335f29194440604e167e1dbe7ea587f3a049f5f78c3fa
+        compatibility_identity_sha256: f9d9d803f3317bce0f8e81faa0ee795e98aac0ba247271d159d1006c3d505c1e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 477b3d3817e79c7ff4c912a80dd5160c8eb030f7
+      evidence:
+        electoral_source: motor/territorios/aut10/evidencia/fuentes_electorales/2025/20734bd19b8274ef5d833f5c2fcfff0de28a6e00b8804f6ea3d7d640cf23b93c/43748557626/receipt.json
+        territorial_product: motor/territorios/aut10/evidencia/catalogo/territorial_product_2025.json
+        prepared_source_pair: motor/territorios/aut10/evidencia/pares_fuentes/2025/805e3ce3471495a65eb897b83de722e6d067837ff155c189844eceba0c23687f.json
+        electoral_product: motor/territorios/aut10/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut10/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut11
+  name: Extremadura
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut11/config/aut11_2025.yaml
+      territorial_source_declaration: motor/territorios/aut11/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43746572251
+        stage: M08
+      preparation_evidence:
+        run_id: 43698495438
+        artifact_name: ddd-source-package-aut11-2025-43698495438
+        artifact_sha256: 8ec38155757ede187ca2e1c3e9af5da77deadb6c6455d6343f44f1f6939a4236
+        package_sha256: 8e6e46097ff67e2155c605b3c8d36561ff564293c55824e69dc6fa2645e005e4
+        receipt_path: motor/territorios/aut11/evidencia/fuentes_territoriales/2025/6148e69fd3c6a1761307a646f8a66a42d5643c98acae14c40332988d3ee820ae/43698495438/receipt.json
+        territorial_identity_sha256: 6148e69fd3c6a1761307a646f8a66a42d5643c98acae14c40332988d3ee820ae
+        compatibility_report_sha256: 1435dcc91dc00865ad82ab976e6b69304943a40cef6872f91d01367e0e74a111
+        compatibility_identity_sha256: 7a20b26ebfeaf5847fedf90889d371a1bea1755ddb8701b1c6893ea954439e7d
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: ca3e45c00f441e3cd8bb1fc2e379fbf0dfda5412
+      evidence:
+        territorial_product: motor/territorios/aut11/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut11/evidencia/fuentes_electorales/2025/10705a74a46083ba1822515fc2b38606772d7a49585ce476f2eaf0dc870b4eb3/43722308210/receipt.json
+        prepared_source_pair: motor/territorios/aut11/evidencia/pares_fuentes/2025/43ef065fb2acae0b9b942454a30ae94b25b670aba8f2c6e68c9c17b560934c6b.json
+        electoral_product: motor/territorios/aut11/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut11/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut12
+  name: Galicia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut12/config/aut12_2025.yaml
+      territorial_source_declaration: motor/territorios/aut12/config/fuentes_oficiales.yaml
+      electoral_source_declaration: motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47557396352
+        stage: M08
+      preparation_evidence:
+        run_id: 47557396352
+        artifact_name: ddd-source-package-aut12-2025-47557396352
+        artifact_sha256: c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be
+        package_sha256: d6fe74cfdb898b5596c2495240f2b6044a99f1733be01e8ab23c2a32d913c0c5
+        receipt_path: motor/territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/47557396352/receipt.json
+        territorial_identity_sha256: 60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669
+        compatibility_report_sha256: e655f30e33e88301dfb7079411b7ebba79b92bd8940dc57687b965346cbb45b9
+        compatibility_identity_sha256: 345744be12995633bc9c1bb2d2b42dca8d40fbda9bd36bf462e58d053786508c
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2024
+        section_year: 2024
+        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+      evidence:
+        electoral_source: motor/territorios/aut12/evidencia/fuentes_electorales/2025/f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7/47557396352/receipt.json
+        territorial_product: motor/territorios/aut12/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut12/evidencia/catalogo/electoral_product_2025.json
+        prepared_source_pair: motor/territorios/aut12/evidencia/pares_fuentes/2025/f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6.json
+        generation_preflight: motor/territorios/aut12/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut13
+  name: Comunidad de Madrid
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut13/config/aut13_2025.yaml
+      territorial_source_declaration: motor/territorios/aut13/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43749008571
+        stage: M08
+      preparation_evidence:
+        run_id: 43743669986
+        artifact_name: ddd-source-package-aut13-2025-43743669986
+        artifact_sha256: 87d20358dcb437eadabf2288f0c278f0637b9d6c46736818ff0c5c11e31f1b2e
+        package_sha256: 2754ffc7a0987a3cc7f292e1ee90e400eecbd7918e0f2a7a84e93f45137f4f8f
+        receipt_path: motor/territorios/aut13/evidencia/fuentes_territoriales/2025/c6e0a91aa9086a1aa84576d0ce048e8e07556a104a1226d0e1581796ec94556d/43743669986/receipt.json
+        territorial_identity_sha256: c6e0a91aa9086a1aa84576d0ce048e8e07556a104a1226d0e1581796ec94556d
+        compatibility_report_sha256: da331c93ce0d8649a688e06306de05fb71ad23cf235c33062bd2feeb33a7032a
+        compatibility_identity_sha256: eeae7fd40e59ee40e36b52f3559db884b299b2a99f4e07574323ed023b5632a4
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 0ab5fa0149431ce6cf31ca50b124e9508674ad83
+      evidence:
+        electoral_source: motor/territorios/aut13/evidencia/fuentes_electorales/2025/27d7c89e6c8fa1f5ef1f3acabed516b15725e2432fe59b3d95498f7338f493f3/43748651616/receipt.json
+        prepared_source_pair: motor/territorios/aut13/evidencia/pares_fuentes/2025/51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12.json
+        territorial_product: motor/territorios/aut13/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut13/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut13/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut14
+  name: Región de Murcia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut14/config/aut14_2025.yaml
+      territorial_source_declaration: motor/territorios/aut14/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43752744562
+        stage: M08
+      preparation_evidence:
+        run_id: 43747068843
+        artifact_name: ddd-source-package-aut14-2025-43747068843
+        artifact_sha256: 9a90eb1b8ce385c736dba65d07cd17263885a00cbaa6434015352c18b170a433
+        package_sha256: d2b63491275a270210ee326443d3ce9d7223ab3a6155a2d58e58ffc7b67e3046
+        receipt_path: motor/territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/43747068843/receipt.json
+        territorial_identity_sha256: d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3
+        compatibility_report_sha256: b7466c524a98b6a9c9c558df4fcb9e35ce024680c08831efdae3775fee4e78dd
+        compatibility_identity_sha256: cd7b42fbf1abd21607d7c7383b2e686dd35c220c3953c837b7e3e1c4a507f17f
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 23aeea46e7844e71f429dd94ba5ab21c2b3a828b
+      evidence:
+        electoral_source: motor/territorios/aut14/evidencia/fuentes_electorales/2025/c52f86091c47dac058dfe5e665fe5143ab1f4c38691bc1a4878272cd3601358d/43752454884/receipt.json
+        prepared_source_pair: motor/territorios/aut14/evidencia/pares_fuentes/2025/5ab3ee5bfdca7541e6c6c7d81551ef193b75b73ce0c755fcd18b99c5a033744b.json
+        territorial_product: motor/territorios/aut14/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut14/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut14/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut15
+  name: Comunidad Foral de Navarra
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut15/config/aut15_2025.yaml
+      territorial_source_declaration: motor/territorios/aut15/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43753347645
+        stage: M08
+      preparation_evidence:
+        run_id: 43747078883
+        artifact_name: ddd-source-package-aut15-2025-43747078883
+        artifact_sha256: ea178fea08564203e5fcb0d58befa0d10a90dadf8223eecda1090f73c9db455d
+        package_sha256: f2727d9ece68f5bf7904718f918c3a4cabe0eff9dde2040fbea9dba343725a92
+        receipt_path: motor/territorios/aut15/evidencia/fuentes_territoriales/2025/403ba02207370216c69e84eb8ecb1ef8b9599a18562b17d2e4f9dcb38526863e/43747078883/receipt.json
+        territorial_identity_sha256: 403ba02207370216c69e84eb8ecb1ef8b9599a18562b17d2e4f9dcb38526863e
+        compatibility_report_sha256: 0844c0d56e814ad8d8c2cb7b16e8b821a9b2d7914c489bfb7cfd7802bec14e8c
+        compatibility_identity_sha256: 55db71f8c6e2aec5276a53c457b07026adc0dbb01304162b483aeae47986579f
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 23aeea46e7844e71f429dd94ba5ab21c2b3a828b
+      evidence:
+        electoral_source: motor/territorios/aut15/evidencia/fuentes_electorales/2025/b0ded67fd94bf85cdef3d976532bb0d5bf568f87d74037b993dd4546a27fa610/43752986224/receipt.json
+        prepared_source_pair: motor/territorios/aut15/evidencia/pares_fuentes/2025/e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4.json
+        territorial_product: motor/territorios/aut15/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut15/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut15/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut16
+  name: País Vasco
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut16/config/aut16_2025.yaml
+      territorial_source_declaration: motor/territorios/aut16/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 43752121775
+        stage: M08
+      preparation_evidence:
+        run_id: 43747089801
+        artifact_name: ddd-source-package-aut16-2025-43747089801
+        artifact_sha256: 2a82c96399054be8fb2553e0ab19d5bfad24855904eb23c2ea2cd0945860f49b
+        package_sha256: 8d487ba8cc73c393a03638b3bb908772d1d427692eb674d82e5480642fe8b228
+        receipt_path: motor/territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/43747089801/receipt.json
+        territorial_identity_sha256: 02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922
+        compatibility_report_sha256: 52a66295b4b22a6217b78b06dee8096b6d67384b06a0b8eaa10ed626ea5920d3
+        compatibility_identity_sha256: 66bfd2ad3354a1ae6ddbb6a9da37335a38e680538a1173007c657d2d6315613d
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2024
+        section_year: 2024
+        source_commit: 23aeea46e7844e71f429dd94ba5ab21c2b3a828b
+      evidence:
+        electoral_source: motor/territorios/aut16/evidencia/fuentes_electorales/2025/832897e0caeadcac133c221a4b07b2d41c90b75f9f72ef151f2f39b0c9c9aae5/43751710017/receipt.json
+        prepared_source_pair: motor/territorios/aut16/evidencia/pares_fuentes/2025/b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164.json
+        territorial_product: motor/territorios/aut16/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut16/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut16/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut17
+  name: La Rioja
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut17/config/aut17_2025.yaml
+      territorial_source_declaration: motor/territorios/aut17/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47713023418
+        stage: M08
+      preparation_evidence:
+        run_id: 47713023418
+        artifact_name: ddd-source-package-aut17-2025-47713023418
+        artifact_sha256: 60dde571962e510e4156ee2cc995a140831c4a95123196cd3cc12b9935d69c2a
+        package_sha256: 5097f01bd80e2af393d36e52cfd60716b4cf7984154e4326be38777c84102f62
+        receipt_path: motor/territorios/aut17/evidencia/fuentes_territoriales/2025/1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff/47713023418/receipt.json
+        territorial_identity_sha256: 1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff
+        compatibility_report_sha256: fb1c7a6b7efbeaf36af54a540105aba3acd880c0490a2d71e15afcef305caf98
+        compatibility_identity_sha256: 368e61e6052d92c47ddc23c358a0be630f5bf10dab5220e646777128ba905a98
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d
+      evidence:
+        electoral_source: motor/territorios/aut17/evidencia/fuentes_electorales/2025/8a5b4c286951c4d66c5326ab7f395fa43cba5ce0e4ce4af74009f6a58ce66420/47713023418/receipt.json
+        prepared_source_pair: motor/territorios/aut17/evidencia/pares_fuentes/2025/6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a.json
+        territorial_product: motor/territorios/aut17/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut17/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut17/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut18
+  name: Ceuta
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut18/config/aut18_2025.yaml
+      territorial_source_declaration: motor/territorios/aut18/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47598808416
+        stage: M08
+      preparation_evidence:
+        run_id: 47598808416
+        artifact_name: ddd-source-package-aut18-2025-47598808416
+        artifact_sha256: 89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde
+        package_sha256: b6d7e221ee86d4760236bf3a901c8f33372bb2fd9c27883ebba980d01eb9d128
+        receipt_path: motor/territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json
+        territorial_identity_sha256: 2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab
+        compatibility_report_sha256: 996b0fce85ade978249d75d22280c433aa3954ef0d81716078bf242b76e90032
+        compatibility_identity_sha256: 560b731ce04f614b1a53a936009eb4bcd0a8025f4f6bdacbdf8a98a0004826f8
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 30f07c95aa7e2034ba486332409a79d9801f5cd5
+      evidence:
+        territorial_product: motor/territorios/aut18/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/aut18/evidencia/fuentes_electorales/2025/91cf1e6884b01709a52f79937f92a668fec67ba63e4b21b33e7f4ed2f3ec6c89/47598808416/receipt.json
+        prepared_source_pair: motor/territorios/aut18/evidencia/pares_fuentes/2025/be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722.json
+        electoral_product: motor/territorios/aut18/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut18/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: aut19
+  name: Melilla
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/aut19/config/aut19_2025.yaml
+      territorial_source_declaration: motor/territorios/aut19/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47598808416
+        stage: M08
+      preparation_evidence:
+        run_id: 47598808416
+        artifact_name: ddd-source-package-aut19-2025-47598808416
+        artifact_sha256: e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e
+        package_sha256: 19d4a84f562a9db9fad5d41e68603ab5269609e280f83d1d5a23d231181d1d61
+        receipt_path: motor/territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json
+        territorial_identity_sha256: 080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b
+        compatibility_report_sha256: 3c8b19b0caa23cd82093287971be6de775e54858caa69e37e87c9dc89b072e5e
+        compatibility_identity_sha256: a1c8a6ff857de2b819eadcc388e2c4199e4c6359c6f8824415f3f5de00e391a5
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 30f07c95aa7e2034ba486332409a79d9801f5cd5
+      evidence:
+        electoral_source: motor/territorios/aut19/evidencia/fuentes_electorales/2025/6af2f6abdbd28321aca42d63d52657b7b21652327c88a083d54a3b801435a5ad/47598808416/receipt.json
+        prepared_source_pair: motor/territorios/aut19/evidencia/pares_fuentes/2025/ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e.json
+        territorial_product: motor/territorios/aut19/evidencia/catalogo/territorial_product_2025.json
+        electoral_product: motor/territorios/aut19/evidencia/catalogo/electoral_product_2025.json
+        generation_preflight: motor/territorios/aut19/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac01
+  name: Congreso Álava
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac01/config/nac01_2025.yaml
+      territorial_source_declaration: motor/territorios/nac01/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac01-2025-46998529785
+        artifact_sha256: 96f2e1766848ca470e99411569da4445f9c5360a1a6b86e5d89665687177c331
+        package_sha256: f4f8d0953c1b11b7ceabe5a098ad5b7019f0faa491d9d9bb2173d46dc1ed4122
+        receipt_path: motor/territorios/nac01/evidencia/fuentes_territoriales/2025/8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9/46998529785/receipt.json
+        territorial_identity_sha256: 8e0747a6155b4535ccad65cb6056d66bf754b6ea69a41e9e992bde23a28245b9
+        compatibility_report_sha256: c179c24c812bd84563c4b4b95bc195a718dd27ba3c05849e7f213da591a46497
+        compatibility_identity_sha256: 24d40b4bba504d2cd189a9b2b3a6ee2800ca40a8843871927288bd0b19a5d10a
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac01/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac01/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac02
+  name: Congreso Albacete
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac02/config/nac02_2025.yaml
+      territorial_source_declaration: motor/territorios/nac02/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac02-2025-46998529785
+        artifact_sha256: 92d732441771595796a221652470448633f3c6e285199de114bc443d3cea87cf
+        package_sha256: c2297e59338106cd94d5d5e18dfb61f570eb83fd1974c0fb518fabb510350ef5
+        receipt_path: motor/territorios/nac02/evidencia/fuentes_territoriales/2025/ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2/46998529785/receipt.json
+        territorial_identity_sha256: ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2
+        compatibility_report_sha256: df063f168257b27daeed4733e542d0a16b7df465467c946385f236e4949d5ef3
+        compatibility_identity_sha256: 53e194efe7885f343997c6dd0b02a1f4dd5141a861f5c8d59e13dbe404005f5c
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac02/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac02/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac03
+  name: Congreso Alicante
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac03/config/nac03_2025.yaml
+      territorial_source_declaration: motor/territorios/nac03/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac03-2025-46998529785
+        artifact_sha256: 38e6fff5cd6a9dfa95834dc955b8a2bef2cadd7f3e396cbed06c9b101a4ad4de
+        package_sha256: 7e856a4e3f527fd15d48991a37ca0ffd5c56fd90963cf9f29a3076b877c05d63
+        receipt_path: motor/territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/46998529785/receipt.json
+        territorial_identity_sha256: 0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e
+        compatibility_report_sha256: a7717cd6efd46339dcd0cc121f98fe3f480a21b368d3cea505240a1705ab5d17
+        compatibility_identity_sha256: 4e22a2cb7cddbd06b4f63cb10ff252d0820b3adba4e2f04f87feab1212812add
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac03/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac03/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac04
+  name: Congreso Almería
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac04/config/nac04_2025.yaml
+      territorial_source_declaration: motor/territorios/nac04/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac04-2025-46998529785
+        artifact_sha256: cf537ef2b3444688a8d843ff6256490e28899f8cf4dcfb638851232ad48af67e
+        package_sha256: 351e6a40008e4d5d0b4171ba8d4d16f17f170dd163977aff291dd932a031811e
+        receipt_path: motor/territorios/nac04/evidencia/fuentes_territoriales/2025/5292b79f43c2ae2e028c021712aa95718a86c38cc4b1e42181ef57169afaf7c7/46998529785/receipt.json
+        territorial_identity_sha256: 5292b79f43c2ae2e028c021712aa95718a86c38cc4b1e42181ef57169afaf7c7
+        compatibility_report_sha256: 991bb1d12eeb084b4bb46fddafd35713ff5859ebdb63bbf3fdeccc498a635cbd
+        compatibility_identity_sha256: 595463ad7263e385384b63c8cb0c8c7c83fa7c8c3f7bbfe4fec7e23c4d431655
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac04/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac04/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac05
+  name: Congreso Ávila
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac05/config/nac05_2025.yaml
+      territorial_source_declaration: motor/territorios/nac05/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac05-2025-46998529785
+        artifact_sha256: 05dfee075286453c18750eb669c4b5df50a8b3aeea67373046a628c58b32a4a3
+        package_sha256: c6d23f231a776b4fb5550ae472beb3905f02975748d0706cf4b2eb4922d41531
+        receipt_path: motor/territorios/nac05/evidencia/fuentes_territoriales/2025/7ef275419148b012eb14cf8ac95c92382eb027afdbd03a69c7bdded9fffdbb1f/46998529785/receipt.json
+        territorial_identity_sha256: 7ef275419148b012eb14cf8ac95c92382eb027afdbd03a69c7bdded9fffdbb1f
+        compatibility_report_sha256: 9ee5694dd2e7206200ad435b37e5ee7afa10cc16b6454b33d9339d1510482443
+        compatibility_identity_sha256: b2b16781c18ffc0687866c02cb49adaf8f71a3ec3a352278a0dd33b54dc18e29
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac05/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac05/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac06
+  name: Congreso Badajoz
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac06/config/nac06_2025.yaml
+      territorial_source_declaration: motor/territorios/nac06/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac06-2025-46998529785
+        artifact_sha256: 004a633c7d44a1d4faed26f93e81a51cf154fcc30e01ff2434fa338c02c4fe74
+        package_sha256: fb6dec30dd123393d4fbcf713231a5a9afb98f5906207e39b9b1ceb53b0e4cd7
+        receipt_path: motor/territorios/nac06/evidencia/fuentes_territoriales/2025/64cbb566df2396c56c0edbd214b7504f25f83bc7880ce68e34056388477a1e10/46998529785/receipt.json
+        territorial_identity_sha256: 64cbb566df2396c56c0edbd214b7504f25f83bc7880ce68e34056388477a1e10
+        compatibility_report_sha256: 47e9fdfbd8e787181e95c0fd5658bcbf244fd1db1f622f814f5907ec895b73d1
+        compatibility_identity_sha256: 6beb14eb5a8a45c5599f289ca4d5a2f9e7df16af4338eef42ef3b892c0727b76
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac06/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac06/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac07
+  name: Congreso Baleares
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac07/config/nac07_2025.yaml
+      territorial_source_declaration: motor/territorios/nac07/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac07-2025-46998529785
+        artifact_sha256: 3c30237fc16c128426a37d1ae93780d300a16598e122a3c5a9af2c7ce002b5e9
+        package_sha256: 325ea9318eafd942458c649af2b46cd4aae9cb9a87a51e6408f7991f2f879c40
+        receipt_path: motor/territorios/nac07/evidencia/fuentes_territoriales/2025/aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299/46998529785/receipt.json
+        territorial_identity_sha256: aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299
+        compatibility_report_sha256: 76bc06b920b6f75fdadadc049159d3f268b36e1b3a20531943c6ae6ca28e5ceb
+        compatibility_identity_sha256: 7cc396aaea12e8cf612e284c53c227c70791db5764624e5a02770f75f3d23cf4
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac07/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac07/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac08
+  name: Congreso Barcelona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac08/config/nac08_2025.yaml
+      territorial_source_declaration: motor/territorios/nac08/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46941228328
+        stage: M06
+      preparation_evidence:
+        run_id: 46941228328
+        artifact_name: ddd-source-package-nac08-2025-46941228328
+        artifact_sha256: a53473b7ad255149bc2fbe20b7dad40dcf777bf2934b58569a6a92a4c25681b2
+        package_sha256: 9b94f6b275423a7209a93dc9e48777dfd2422d82cefc52067164061c0b0a9dae
+        receipt_path: motor/territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46941228328/receipt.json
+        territorial_identity_sha256: 6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a
+        compatibility_report_sha256: 6775eb164b1ee5191ca75c03c32bbb09d8f770079da716d42d49e1fcda10eb40
+        compatibility_identity_sha256: 089c56cf270f9ea663ff236f3ee81a75c8a6c13083b1047cc8b714533c03e9dc
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: cffa8e00b44991918e1841d4392be5f7251f429d
+      evidence:
+        territorial_product: motor/territorios/nac08/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac08/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac09
+  name: Congreso Burgos
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac09/config/nac09_2025.yaml
+      territorial_source_declaration: motor/territorios/nac09/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac09-2025-46998529785
+        artifact_sha256: f21ae67f34da86cafac76bffd48af9df09bb9ef2fcefdae13dd3d4d38e607e2d
+        package_sha256: f936dacacd6d982f911768bdc28a8b7584b9e7b4b7e927ea2e69eeb6fe79ccec
+        receipt_path: motor/territorios/nac09/evidencia/fuentes_territoriales/2025/2cbda4f789ba54865ba4f62695479eaff9299b852d4920937bcf9bd768a6f40f/46998529785/receipt.json
+        territorial_identity_sha256: 2cbda4f789ba54865ba4f62695479eaff9299b852d4920937bcf9bd768a6f40f
+        compatibility_report_sha256: 1884a43d0103f724d6ca6ec932aa721b5a1a6c3c3d9ed475df24325579420272
+        compatibility_identity_sha256: 9a10cb8df40f8e252b3acb23a0651eaaa1ab0b8b550caffaf27078777b4f965f
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac09/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac09/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac10
+  name: Congreso Cáceres
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac10/config/nac10_2025.yaml
+      territorial_source_declaration: motor/territorios/nac10/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac10-2025-46998529785
+        artifact_sha256: 9a8fe8f0fff275062acb85867d260d178388788e3e617f31c9b0ce7a1a76a36e
+        package_sha256: fc8e6c7af6594e302317e5f26371ba1b38ebf66fbf994eda893bb3380b43a6d8
+        receipt_path: motor/territorios/nac10/evidencia/fuentes_territoriales/2025/12e9ee7968f5f3aa59422a40571a547dfa672893f832fc448496e24ca78f1f95/46998529785/receipt.json
+        territorial_identity_sha256: 12e9ee7968f5f3aa59422a40571a547dfa672893f832fc448496e24ca78f1f95
+        compatibility_report_sha256: 5e118d0e908a0b3d83afc959c16fd4edf67b5a03f3e57d838795dbcae9a1436d
+        compatibility_identity_sha256: 9e3f2a71c7962ccc71a71cf9526cfc1ae86fa091672a4cad21aa03ab9fe5231e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac10/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac10/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac11
+  name: Congreso Cádiz
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac11/config/nac11_2025.yaml
+      territorial_source_declaration: motor/territorios/nac11/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac11-2025-46998529785
+        artifact_sha256: e91cc970526360c0086cfc69ee702a4a718460dc03564d1421b03a70b29ca5fc
+        package_sha256: 17d632dffca2adbadb41591a76f97ec5fc883f6d8bab80d72cea7c10068e6bc3
+        receipt_path: motor/territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/46998529785/receipt.json
+        territorial_identity_sha256: 6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756
+        compatibility_report_sha256: 953aea91d70faea2cab976b533b06cb75c2e588c04b263fc9ff4a8ab3febec60
+        compatibility_identity_sha256: 647f4e9517871fea0f018dc167f388a5a567677e9ad0b9a72052e73d28965f71
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac11/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac11/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac12
+  name: Congreso Castellón
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac12/config/nac12_2025.yaml
+      territorial_source_declaration: motor/territorios/nac12/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac12-2025-47056274691
+        artifact_sha256: 4b22aae3f14ecd110b5712affb44a2a561988dcdbbfe9682460ae3dc68f41aee
+        package_sha256: 09dd330d4eb6d34add7fc86b1414f369a71bd43c4a584b67bfb3329eab7a25da
+        receipt_path: motor/territorios/nac12/evidencia/fuentes_territoriales/2025/d41f8379ff05525f8022644f9c86a07e2bc9154e3183e9f5c13d37bbe90f49b2/47056274691/receipt.json
+        territorial_identity_sha256: d41f8379ff05525f8022644f9c86a07e2bc9154e3183e9f5c13d37bbe90f49b2
+        compatibility_report_sha256: d3dfb5dd8e3c8be5dc4edab9a34bcb3e8fbf9473f509d15cd60a4611bfc872e1
+        compatibility_identity_sha256: 216a58d48c53a45e7e31a4c5563f8ccb601f35ebb008912e48269e1a25940794
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac12/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac12/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac13
+  name: Congreso Ciudad Real
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac13/config/nac13_2025.yaml
+      territorial_source_declaration: motor/territorios/nac13/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac13-2025-46998529785
+        artifact_sha256: 4e884471f52b633dfbc45409ab15afc18f21e4e73e36a467d7ee6af06f119ce3
+        package_sha256: f8bd35022de06659f8eab29d817b7e4d3f02017bfc006dcc525ef7b558c3d4bd
+        receipt_path: motor/territorios/nac13/evidencia/fuentes_territoriales/2025/3e745d0ebb3c86537bf8779f657aa052322ebd9df5d79e6916122125716d18b6/46998529785/receipt.json
+        territorial_identity_sha256: 3e745d0ebb3c86537bf8779f657aa052322ebd9df5d79e6916122125716d18b6
+        compatibility_report_sha256: 5300938d9b6c56bde663cbde7b9b1a9af278b678b5a6a8925682a60490d9b6fb
+        compatibility_identity_sha256: 430bac8d4ba58038a1f7aaeb8a1f3163d1162c8ecb6e45a881b33a8fa7b0e4ac
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac13/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac13/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac14
+  name: Congreso Córdoba
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac14/config/nac14_2025.yaml
+      territorial_source_declaration: motor/territorios/nac14/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac14-2025-46998529785
+        artifact_sha256: 9f53b71795109097748deeb992e35b56d8f44f3fffdaf18171c33607838c7190
+        package_sha256: fcb32cab2083222f49859a47dd6ef80aed2633e4fa0b1c6c24112898ff6cd5b8
+        receipt_path: motor/territorios/nac14/evidencia/fuentes_territoriales/2025/488a806e20019761246072ec4d58166589c6a36a7f641d386a437ccdcececc41/46998529785/receipt.json
+        territorial_identity_sha256: 488a806e20019761246072ec4d58166589c6a36a7f641d386a437ccdcececc41
+        compatibility_report_sha256: b359789cfcd4d21a4bdc14dda331041a43b96bfbc3c4b82f81e266332c66fdaa
+        compatibility_identity_sha256: 0ebb69de2b08464cd14be0b911f5a0fad369e4f23118de25ed3aded7c19bbd9e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac14/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac14/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac15
+  name: Congreso La Coruña
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac15/config/nac15_2025.yaml
+      territorial_source_declaration: motor/territorios/nac15/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac15-2025-46998529785
+        artifact_sha256: f59e4b2408c0c5f225962b268e3c3d745809def57136b2c036d1686696c92b16
+        package_sha256: 98d7936e853249d62cc29ec27d0656387227205c54e4e01100e715eedeb003ea
+        receipt_path: motor/territorios/nac15/evidencia/fuentes_territoriales/2025/00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e/46998529785/receipt.json
+        territorial_identity_sha256: 00353ac071b2e423bf201f79a7dc04097d0583b0f886ccf97fe404e3235a017e
+        compatibility_report_sha256: 006aece1ac8027a8c30d1852680eb2b058bc99d1a64f16d21edcbedbd5ecdeec
+        compatibility_identity_sha256: 978ba271caf9af16f5f9dae223a8b12e03d389401d3f778c0bfa8e4c7070f514
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac15/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac15/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac16
+  name: Congreso Cuenca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac16/config/nac16_2025.yaml
+      territorial_source_declaration: motor/territorios/nac16/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac16-2025-46998529785
+        artifact_sha256: fc66255d5611ebe4911915dcc73f11d7e0865fd9da76b494dbd7e881bb142e63
+        package_sha256: c5c819f24d1ca199e9977dd51443b8cb9ced33271cac98caf9cd5094a11b317e
+        receipt_path: motor/territorios/nac16/evidencia/fuentes_territoriales/2025/46247be89464aeaaf1e1485269f16a7a28ab6ee61e28eac7e795eafd2e5b553f/46998529785/receipt.json
+        territorial_identity_sha256: 46247be89464aeaaf1e1485269f16a7a28ab6ee61e28eac7e795eafd2e5b553f
+        compatibility_report_sha256: 7126d660ead083d4106f393cf83e7efe3a19f643a639f13a58211285756a5b2a
+        compatibility_identity_sha256: 92136c3a0f2e499f83fa059e493070b25ca3766ceb25c43c78beef2b994d79cb
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac16/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac16/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac17
+  name: Congreso Gerona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac17/config/nac17_2025.yaml
+      territorial_source_declaration: motor/territorios/nac17/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac17-2025-47056274691
+        artifact_sha256: 14d3ec244598184e342e516226bbec99a313cb96413e7482266792835ec10f8d
+        package_sha256: ea917d33cdcb965a3b7ab56dbf7c5bd47d0092a07e289a02ae016a095631e742
+        receipt_path: motor/territorios/nac17/evidencia/fuentes_territoriales/2025/1b9ee93f24f1b6121c4cae889107973ea7a048a0dba229465ce1407a8687d1ce/47056274691/receipt.json
+        territorial_identity_sha256: 1b9ee93f24f1b6121c4cae889107973ea7a048a0dba229465ce1407a8687d1ce
+        compatibility_report_sha256: dbf3fd59619fc5d7912937046d4d75c84234c47f69a9a0518a3f40cdc76ff0e5
+        compatibility_identity_sha256: 9aec6c293eac52d701729d202d889911aa48cea3d45a21934b2d3c645ac7b9e5
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac17/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac17/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac18
+  name: Congreso Granada
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac18/config/nac18_2025.yaml
+      territorial_source_declaration: motor/territorios/nac18/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac18-2025-47056274691
+        artifact_sha256: 494b93146d1df07754b80e996f8bd71eba30f88688ac6a4e36d416848613ad01
+        package_sha256: 2fe8a74833676e8be41b1233b8d0a91a9abf156516b04cd0f794065e56b8df1d
+        receipt_path: motor/territorios/nac18/evidencia/fuentes_territoriales/2025/f738abdb3c7ebba1fceb4f3a1fc9e5efc68e55ed6b23ce565a39eef596488d11/47056274691/receipt.json
+        territorial_identity_sha256: f738abdb3c7ebba1fceb4f3a1fc9e5efc68e55ed6b23ce565a39eef596488d11
+        compatibility_report_sha256: 2e47d42bc3f20a29bc895ca452dd8053365eced58099dc215a73ec3a193d9612
+        compatibility_identity_sha256: 98ab1bb0ef88b24307c62316e8e5898816666682ec789856b028b891b22d9d84
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac18/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac18/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac19
+  name: Congreso Guadalajara
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac19/config/nac19_2025.yaml
+      territorial_source_declaration: motor/territorios/nac19/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 46998529785
+        stage: M06
+      preparation_evidence:
+        run_id: 46998529785
+        artifact_name: ddd-source-package-nac19-2025-46998529785
+        artifact_sha256: eff6e78a407f20049d48ecd736efd692b85c8d41297484288579d267eb805dd8
+        package_sha256: a2a3090e9c08469ab7157272d580dfd25fe0bd2748c790222b2d2cefe9dff267
+        receipt_path: motor/territorios/nac19/evidencia/fuentes_territoriales/2025/427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b/46998529785/receipt.json
+        territorial_identity_sha256: 427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b
+        compatibility_report_sha256: 1d1bb6025482a761bcd5f0caee530d2ab1f00d4c775ca9d61c087f6a7bce1b71
+        compatibility_identity_sha256: 32240ac4457804a07d95d4be03c1e4344da00a2997580e5a2a55a75203c902b3
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+      evidence:
+        territorial_product: motor/territorios/nac19/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac19/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac20
+  name: Congreso Guipúzcoa
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac20/config/nac20_2025.yaml
+      territorial_source_declaration: motor/territorios/nac20/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac20-2025-47056274691
+        artifact_sha256: 7212dc33775800668e47bbb0b91c09a03f43684fa163d72f0d03753d66cd0072
+        package_sha256: 3d112c7ee4114e8dee79031c2639db3ebe856d4788635ca8ba0f4c3822b81a94
+        receipt_path: motor/territorios/nac20/evidencia/fuentes_territoriales/2025/836e5352e28576859c7d5e83d4f9e6e6a89e17fd5a31e1e307ed4918d21b02a7/47056274691/receipt.json
+        territorial_identity_sha256: 836e5352e28576859c7d5e83d4f9e6e6a89e17fd5a31e1e307ed4918d21b02a7
+        compatibility_report_sha256: db3b71b5a8627751c53b34a3d2ea564d1c5201bad561728498992e45eee03f80
+        compatibility_identity_sha256: 4b77d994ae4bd5e246473a49fb31dbae5e954d1253e1c3cd2b91b67ce9b6ec28
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac20/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac20/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac21
+  name: Congreso Huelva
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac21/config/nac21_2025.yaml
+      territorial_source_declaration: motor/territorios/nac21/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac21-2025-47056274691
+        artifact_sha256: e69cc793884ebd2975f8e088374e4ef9d0c1bcc43ab583ca1767c5d252873232
+        package_sha256: bd1dfda137b5b7762d06da64029b30cc4384a52670bb3a70ada09d3b9c627b2a
+        receipt_path: motor/territorios/nac21/evidencia/fuentes_territoriales/2025/9f6a85717720b6814172ce2e9e0cfb2d3fd419d7cfef5d14dc4f56077539d5b8/47056274691/receipt.json
+        territorial_identity_sha256: 9f6a85717720b6814172ce2e9e0cfb2d3fd419d7cfef5d14dc4f56077539d5b8
+        compatibility_report_sha256: c1113a78e8560a05e31177a9c5c9bd046c61cb7fad22c87a097038c684ff1ac8
+        compatibility_identity_sha256: 331956f3bdc8d25c48617dbb094c1bfdf4d91796ade727190cf59c4e86b5c5ec
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac21/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac21/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac22
+  name: Congreso Huesca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac22/config/nac22_2025.yaml
+      territorial_source_declaration: motor/territorios/nac22/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac22-2025-47056274691
+        artifact_sha256: 5e5536d32692145bfd3a506bba85ef3dca5fa5f510a885312b8d080dcc3ea302
+        package_sha256: 116c720b20d4aaef518d398bd78dfe318599af15a7bd108bb20ea21e392ffe4a
+        receipt_path: motor/territorios/nac22/evidencia/fuentes_territoriales/2025/dff830a9a17bd8889dae7d0ebf2661c1bd971a30df9de3bafc166d53c8b8f526/47056274691/receipt.json
+        territorial_identity_sha256: dff830a9a17bd8889dae7d0ebf2661c1bd971a30df9de3bafc166d53c8b8f526
+        compatibility_report_sha256: cfb3a05e025bffa55992ffcf4f448d7a42d2a62a59a0397f52a704d3e68aa554
+        compatibility_identity_sha256: b6e2ecee59bfb74ff8e3c6213f057da0df6ab5d533d2f0ddd350f74c3d35b354
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      generation_enabled: true
+      evidence:
+        territorial_product: motor/territorios/nac22/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac22/evidencia/catalogo/generation_preflight_2025.json
+- territory_id: nac23
+  name: Congreso Jaén
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac23/config/nac23_2025.yaml
+      territorial_source_declaration: motor/territorios/nac23/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac23-2025-47056274691
+        artifact_sha256: 935a72a0c7a3eca148f6a658057b51dd38d3c39824a105c92f57f5fe768c3fa2
+        package_sha256: 68203fcc0c1b3cc951bd72bbe6f5b57b4ac278192029211638fe5b82431455b3
+        receipt_path: motor/territorios/nac23/evidencia/fuentes_territoriales/2025/612264a1614152c82b622fbf1f5d1f683f680ab5b68b7fa77611fb7b0bcb997e/47056274691/receipt.json
+        territorial_identity_sha256: 612264a1614152c82b622fbf1f5d1f683f680ab5b68b7fa77611fb7b0bcb997e
+        compatibility_report_sha256: 979658178d9caad62a69d4cf1ceb964fcefcd5e29b77eaacc76382c65963f0cd
+        compatibility_identity_sha256: f352ddbfe5cb7b9c2683714c6c53aec46116bad21cb094fc24278a49fd665bd2
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac23/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac23/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac24
+  name: Congreso León
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac24/config/nac24_2025.yaml
+      territorial_source_declaration: motor/territorios/nac24/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac24-2025-47056274691
+        artifact_sha256: f5265c50e6c1270f78fee3e24badf6dc2f58eeb6830bfd86369612c1dd5a3301
+        package_sha256: ba7daadb61e4cf96d62a443140c212adbca7f6bf14a8d6b69c11b9ee9c63f81b
+        receipt_path: motor/territorios/nac24/evidencia/fuentes_territoriales/2025/4c88a6036381260b38fa763794f0653af716bd31f2de85377d44b57a14a2f2af/47056274691/receipt.json
+        territorial_identity_sha256: 4c88a6036381260b38fa763794f0653af716bd31f2de85377d44b57a14a2f2af
+        compatibility_report_sha256: 47915f549b8398ad6c555bb10b923fe0109ea85b3dfb969270040883f7809267
+        compatibility_identity_sha256: 0f24da027defc0869da3b0915bd0bef0680538a5fd1936a7821db389d4ed048c
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac24/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac24/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac25
+  name: Congreso Lérida
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac25/config/nac25_2025.yaml
+      territorial_source_declaration: motor/territorios/nac25/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47233763337
+        stage: M06
+      preparation_evidence:
+        run_id: 47233763337
+        artifact_name: ddd-source-package-nac25-2025-47233763337
+        artifact_sha256: 3a250053c3b64db5bf5eae6df1dee5a842286f8c7abdecb88acf99b57e884bb4
+        package_sha256: 5ba3eae80a018f9935e8580a1d449a02b4947a7be68fe41fb73e04a18a0f5bca
+        receipt_path: motor/territorios/nac25/evidencia/fuentes_territoriales/2025/58fc600a1547fb5c055d53b7dca8a2497dcd59bd8db19f52b645e30cc629e51e/47233763337/receipt.json
+        territorial_identity_sha256: 58fc600a1547fb5c055d53b7dca8a2497dcd59bd8db19f52b645e30cc629e51e
+        compatibility_report_sha256: 1f11958a69c71b3f50c7c09f2287688625edcf9213ee33b785cd89bf6d5dfcc3
+        compatibility_identity_sha256: 3bd943c3fa421e158f111e91473fe0f03a6155592eb748c48a5b5ea8d6d632ae
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 46a44def40ea9a770885b334f1f10cff751fe213
+      evidence:
+        territorial_product: motor/territorios/nac25/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac25/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac26
+  name: Congreso La Rioja
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac26/config/nac26_2025.yaml
+      territorial_source_declaration: motor/territorios/nac26/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47144745368
+        stage: M06
+      preparation_evidence:
+        run_id: 47144745368
+        artifact_name: ddd-source-package-nac26-2025-47144745368
+        artifact_sha256: 474db160cc9271a802cae268817bacdcfd903b4a982ccb06adbe81e9e03318c1
+        package_sha256: a44b2fa0d246e22c74f1e629d488bd591787bfa9bb6e0966f64045093dc6a982
+        receipt_path: motor/territorios/nac26/evidencia/fuentes_territoriales/2025/2d4fcec6c7c27898e04a9207b9810b7107ec1c0db673016e7a381dbb71a15f64/47144745368/receipt.json
+        territorial_identity_sha256: 2d4fcec6c7c27898e04a9207b9810b7107ec1c0db673016e7a381dbb71a15f64
+        compatibility_report_sha256: befe4247ae269f99fda1feb69998208c07e2c99ef4cbed33c905019d8d6f2ee3
+        compatibility_identity_sha256: 8e51346ba0299607c8f2ed06be76ccba9c62707173390398628604c8cbdebd5d
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: e0c609600d3c000813bf23ae02abac3353280231
+      evidence:
+        territorial_product: motor/territorios/nac26/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac26/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac27
+  name: Congreso Lugo
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac27/config/nac27_2025.yaml
+      territorial_source_declaration: motor/territorios/nac27/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac27-2025-47056274691
+        artifact_sha256: a0f4c35330321c5fb6c9affe36805709c4062aad562e19f5b74dfc3843a4d7c8
+        package_sha256: 7ce6c22eb6f033fd33f4bfced6fc44f333150287b3d4b545991f43caeb95e27e
+        receipt_path: motor/territorios/nac27/evidencia/fuentes_territoriales/2025/fbb8c53aa1435d274276112dd77786c5e55dcea7a14e85a8e01c9be57d4b1f3a/47056274691/receipt.json
+        territorial_identity_sha256: fbb8c53aa1435d274276112dd77786c5e55dcea7a14e85a8e01c9be57d4b1f3a
+        compatibility_report_sha256: 429136395f8d9cb83cd01d9965d4adbc7b9dd40afa718ead19cbae0e10d85006
+        compatibility_identity_sha256: ab183572b2969bf2f34d6b203fd649034e95a79b8732d99e61f3c710e4661256
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac27/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac27/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac28
+  name: Congreso Madrid
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac28/config/nac28_2025.yaml
+      territorial_source_declaration: motor/territorios/nac28/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47186701552
+        stage: M06
+      preparation_evidence:
+        run_id: 47186701552
+        artifact_name: ddd-source-package-nac28-2025-47186701552
+        artifact_sha256: c5f18205698661ebde3e3c812b203bab0284522717ad685ea015b61697ea63ea
+        package_sha256: f9b9ce6828160543c12f212f3feb3c7c7c0a1b45fa9d0fb22d4dee2b7613cf1d
+        receipt_path: motor/territorios/nac28/evidencia/fuentes_territoriales/2025/cb048ed1efaef038c0a8911de0ee82f21532edda9c5ce2d5cedc83314e7abaf8/47186701552/receipt.json
+        territorial_identity_sha256: cb048ed1efaef038c0a8911de0ee82f21532edda9c5ce2d5cedc83314e7abaf8
+        compatibility_report_sha256: c66676dfee25116dccd7ea85a48a4680880046ce27769714d55ac1ecaeaa234b
+        compatibility_identity_sha256: 27c28ce4456c06bc73a8537115e8f6e1b231909ad7fbc2db887f6746f02a9be8
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 9a0407e5dd3a621e208dd7d8841d1e6f08c354b0
+      evidence:
+        territorial_product: motor/territorios/nac28/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac28/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac29
+  name: Congreso Málaga
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac29/config/nac29_2025.yaml
+      territorial_source_declaration: motor/territorios/nac29/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47186701552
+        stage: M06
+      preparation_evidence:
+        run_id: 47186701552
+        artifact_name: ddd-source-package-nac29-2025-47186701552
+        artifact_sha256: 62bd166fad1b894aa0df1c8d051786d1a5afeac85d3f0ba0c77f041cb5afda28
+        package_sha256: eeaab02da5571fef1f45d03b986d2e36f538d6011c793e794929dde4adc56ad8
+        receipt_path: motor/territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/47186701552/receipt.json
+        territorial_identity_sha256: 6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e
+        compatibility_report_sha256: c22f96a561d3348923b9696ff2c490dc374ccbb8cad4b5eeba48371b827fe4ed
+        compatibility_identity_sha256: 4d1e0b6eae031ddc4a2f01ec88b6792144204b4b7d358234c60a560424b3e655
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 9a0407e5dd3a621e208dd7d8841d1e6f08c354b0
+      evidence:
+        territorial_product: motor/territorios/nac29/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac29/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac30
+  name: Congreso Murcia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac30/config/nac30_2025.yaml
+      territorial_source_declaration: motor/territorios/nac30/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac30-2025-47056274691
+        artifact_sha256: e5db36976174c2086b754134706f658cb14d232a5c21708425535aee868b93a0
+        package_sha256: 007f3d30f2835b68d1c438027c5ceb140cc078832ba5e7f59d7babc18cd59564
+        receipt_path: motor/territorios/nac30/evidencia/fuentes_territoriales/2025/174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483/47056274691/receipt.json
+        territorial_identity_sha256: 174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483
+        compatibility_report_sha256: 1852f84769a6e8e625391d4fae76dc41ef4cb9e2ffb95daa5f4918b0f1ac56da
+        compatibility_identity_sha256: 5f892e3b89152a043d7fdc985c6bfb62f11b2a37df741841daba04cd6c447ddf
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac30/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac30/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac31
+  name: Congreso Navarra
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac31/config/nac31_2025.yaml
+      territorial_source_declaration: motor/territorios/nac31/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac31-2025-47056274691
+        artifact_sha256: cce1a2fce20da92a7663f45615073555693284fed719d1c896f63fef7df47c9e
+        package_sha256: 1559e531b8ad41f704ba396b2a4602cdc724ce2d86ca229ca0a612de5a868e77
+        receipt_path: motor/territorios/nac31/evidencia/fuentes_territoriales/2025/1aef19287d1b4c16c1d9cd09d0754ef66cd2c94c0dbf950bf86d0e9e083049eb/47056274691/receipt.json
+        territorial_identity_sha256: 1aef19287d1b4c16c1d9cd09d0754ef66cd2c94c0dbf950bf86d0e9e083049eb
+        compatibility_report_sha256: 583ff50841491d6223085c208ab191eadcd2e0d04212446aec2467af64908a08
+        compatibility_identity_sha256: 4821ec2c7e481e10b4a95667a2a358614ed98cffde5ef98e6f4b0b92bedf25ef
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac31/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac31/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac32
+  name: Congreso Orense
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac32/config/nac32_2025.yaml
+      territorial_source_declaration: motor/territorios/nac32/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac32-2025-47056274691
+        artifact_sha256: 5ba1638d4b80d2e1c458d41b8c38c95fd478b0942d8b12d2f136c06dc65a9b55
+        package_sha256: f733e68fc96d2380a44f3c22defd8dfdc69c4e4c4051d04a3d3fd49e83597c83
+        receipt_path: motor/territorios/nac32/evidencia/fuentes_territoriales/2025/dea4566134c519b1f7a9ebbfbf504dc1f78e5ba02b4e29892078ee6a8a568011/47056274691/receipt.json
+        territorial_identity_sha256: dea4566134c519b1f7a9ebbfbf504dc1f78e5ba02b4e29892078ee6a8a568011
+        compatibility_report_sha256: aee24fdd47914c9cf2741304696735f37b1c196bd70c8823333e49d0ed84416d
+        compatibility_identity_sha256: 7f08a101c2e4c42d17aab87abdfe73e6df72b9b22dca4f8db9ab0399f1436bb1
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac32/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac32/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac33
+  name: Congreso Asturias
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac33/config/nac33_2025.yaml
+      territorial_source_declaration: motor/territorios/nac33/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47056274691
+        stage: M06
+      preparation_evidence:
+        run_id: 47056274691
+        artifact_name: ddd-source-package-nac33-2025-47056274691
+        artifact_sha256: 663ce25c249831cfe73e1b6bf3df98252e9e69fcbe1214ed688980c95dd862b2
+        package_sha256: 52f6dfb4dd919a22064cb79a885233bb0f58f6b73b0db4fbd39c71014bf010ad
+        receipt_path: motor/territorios/nac33/evidencia/fuentes_territoriales/2025/f3d8eaa05a22b6c379bf21c67f0b12da16dade7e5590a03d993530e053f0c6ed/47056274691/receipt.json
+        territorial_identity_sha256: f3d8eaa05a22b6c379bf21c67f0b12da16dade7e5590a03d993530e053f0c6ed
+        compatibility_report_sha256: 71fe30578b088cf9d1fdda6078c68df6bd332cb3ac83515871b7c995a63695ca
+        compatibility_identity_sha256: e2eab33c334b5792ecf4e0d4d416b4670f2bfc646b1944cc696ec451de805cef
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+      evidence:
+        territorial_product: motor/territorios/nac33/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac33/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac34
+  name: Congreso Palencia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac34/config/nac34_2025.yaml
+      territorial_source_declaration: motor/territorios/nac34/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac34-2025-47096278205
+        artifact_sha256: a33feca621a49b61f6c8fed54dba06013183d8661e5d846cc0b67572b2b83a32
+        package_sha256: 2a1264552c72cad5a5e203283fade6122d6f35f3a0cdc1fcf4de34a7815ef07b
+        receipt_path: motor/territorios/nac34/evidencia/fuentes_territoriales/2025/f085a531f4f32af261dabc9d906192d98568902b4920486ec42cbfe3b4013cb2/47096278205/receipt.json
+        territorial_identity_sha256: f085a531f4f32af261dabc9d906192d98568902b4920486ec42cbfe3b4013cb2
+        compatibility_report_sha256: 07cfcde6012d4fa466eef77d252816087e61f5ae25b4567c0c7bc95883bc9693
+        compatibility_identity_sha256: 31d3f49e41ccc92933f8efaefc624cd43405c49325d3e907269cd6cc943ebba2
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac34/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac34/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac35
+  name: Congreso Las Palmas
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac35/config/nac35_2025.yaml
+      territorial_source_declaration: motor/territorios/nac35/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47272988089
+        stage: M06
+      preparation_evidence:
+        run_id: 47272988089
+        artifact_name: ddd-source-package-nac35-2025-47272988089
+        artifact_sha256: c543597de99c756ef5305479f360d5a00d0fa11176b9508653859a26d7a6da0e
+        package_sha256: 4774fa9b5f6efde218be9931ba2f71939b5dd97f8a6a68499441c6a9ee068856
+        receipt_path: motor/territorios/nac35/evidencia/fuentes_territoriales/2025/45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2/47272988089/receipt.json
+        territorial_identity_sha256: 45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2
+        compatibility_report_sha256: a65569447db9747cd88ec11d53e589e9df9a99a2dfaf6e35bb0d44eaebc5af8b
+        compatibility_identity_sha256: 9768895145a3e2529ed54484299f1bf56d24dc8ae4f6e6a71ddfb5f3cc820037
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 8ebbd649f88c0583a655f6687cea1620694bf379
+      evidence:
+        territorial_product: motor/territorios/nac35/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac35/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac36
+  name: Congreso Pontevedra
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac36/config/nac36_2025.yaml
+      territorial_source_declaration: motor/territorios/nac36/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac36-2025-47096278205
+        artifact_sha256: c028fa8a9877d9ae655654c47cdc594695569dff4fa55ee8b04b4579ebf9b49e
+        package_sha256: d1199244393c06e9ecd74701986dddbfb18e0978ab4e3116cd545186c32162d9
+        receipt_path: motor/territorios/nac36/evidencia/fuentes_territoriales/2025/240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7/47096278205/receipt.json
+        territorial_identity_sha256: 240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7
+        compatibility_report_sha256: edae2e8f8696428806adf41a3ba0c1ad1e3a78cd0790a069bf2289c9baf5c60f
+        compatibility_identity_sha256: b4fe98450cd3efb31c823344d6bb9ca9191398a2b413bcff185fec6564510541
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac36/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac36/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac37
+  name: Congreso Salamanca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac37/config/nac37_2025.yaml
+      territorial_source_declaration: motor/territorios/nac37/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac37-2025-47096278205
+        artifact_sha256: 59122b7f55fe525aa7bbc08e93cf3a603772ddae7223778c9cc08b6fec9bd5af
+        package_sha256: a3265a792f181b7feb618b587be9a3183faa2830ea822517c222cb703fc76e1b
+        receipt_path: motor/territorios/nac37/evidencia/fuentes_territoriales/2025/026a0f15ebfdf9b55314bd0846507646d944accb44637b6f451ba32a35a76f9d/47096278205/receipt.json
+        territorial_identity_sha256: 026a0f15ebfdf9b55314bd0846507646d944accb44637b6f451ba32a35a76f9d
+        compatibility_report_sha256: 98972d11500041b1067ace1afcf780f4e73b31dee650b982d76071c6887b4f54
+        compatibility_identity_sha256: 2e8b7c60dcf5eafab9294fbda58c8f611296b1adf4cc73935a12085ed4a8af08
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac37/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac37/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac38
+  name: Congreso Santa Cruz de Tenerife
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac38/config/nac38_2025.yaml
+      territorial_source_declaration: motor/territorios/nac38/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac38-2025-47096278205
+        artifact_sha256: a3df42d0ca46c13b8b5038edd6264150c7552dc6cab2d831369762a28bf9213f
+        package_sha256: 4b38fc1df2a557663ae782ff0eef122cd8a6d28935643d53da72c4d99d444061
+        receipt_path: motor/territorios/nac38/evidencia/fuentes_territoriales/2025/684a84b56a44d9055e259d8c9688b4f7c0025c664eb4ffb43c4b922a073f0066/47096278205/receipt.json
+        territorial_identity_sha256: 684a84b56a44d9055e259d8c9688b4f7c0025c664eb4ffb43c4b922a073f0066
+        compatibility_report_sha256: 56ccb95f87e04ca23d089c5139aaa3e0f61a88a5cdfe6c8a41d27297ec3c4a42
+        compatibility_identity_sha256: 9d68bb4982fa6fdd2ef2d5695357cc4708099140f3f8a08f87622348fca71c87
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac38/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac38/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac39
+  name: Congreso Cantabria
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac39/config/nac39_2025.yaml
+      territorial_source_declaration: motor/territorios/nac39/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac39-2025-47096278205
+        artifact_sha256: 519e598b555fbe1f50bb98588a4e7e52050275a4d2126230d388651e15bc8e3a
+        package_sha256: 9aff30cea301725cb42f2755ef3593d90e6f17a5438082d12e6e9dcd17c123b1
+        receipt_path: motor/territorios/nac39/evidencia/fuentes_territoriales/2025/12144be006aa9dfaa72e6e9d3e3c101870596ee4d81a6c171b930f1bee8f2f51/47096278205/receipt.json
+        territorial_identity_sha256: 12144be006aa9dfaa72e6e9d3e3c101870596ee4d81a6c171b930f1bee8f2f51
+        compatibility_report_sha256: adfe0e318534d9fc3393150e51bc22403f2dd43e12a0266ba6bf163e356a5131
+        compatibility_identity_sha256: a7856627a4fb62fae3878eb76a4932b4aa0d86dd552cea315d1367a84e50b085
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac39/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac39/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac40
+  name: Congreso Segovia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac40/config/nac40_2025.yaml
+      territorial_source_declaration: motor/territorios/nac40/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac40-2025-47096278205
+        artifact_sha256: 8c124b555c79bf56df82b937387f422b1f22f6e5f4498e85886935caca5e2c15
+        package_sha256: 91c80e1fcb11e46dd504d082146a53e2db7b7c8e436cf26447b6a5ef438649c2
+        receipt_path: motor/territorios/nac40/evidencia/fuentes_territoriales/2025/ddd30e26a63d74ebd3d7f401fe68411d65207703688cc047efa4a9da99052c7d/47096278205/receipt.json
+        territorial_identity_sha256: ddd30e26a63d74ebd3d7f401fe68411d65207703688cc047efa4a9da99052c7d
+        compatibility_report_sha256: d8e238087810f2b169cd8cc33b0f98a9e2f2dacd77ecffb4c2363a2d5d595b98
+        compatibility_identity_sha256: 9dde59dc9287843eeca0fe41f8ac5138efa6768f8c81abb42d44877a6b644856
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac40/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac40/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac41
+  name: Congreso Sevilla
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac41/config/nac41_2025.yaml
+      territorial_source_declaration: motor/territorios/nac41/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac41-2025-47096278205
+        artifact_sha256: 254453c70705dd94e79c96acf129b6a17367d54bb994761aeefd65422720a89f
+        package_sha256: 0e29d639c64eed266505eab5fa9f27d1514b56eb0eae3840014176f432ca20d7
+        receipt_path: motor/territorios/nac41/evidencia/fuentes_territoriales/2025/fdf506b7110f76e318610885ae74648a1bc325d030aa6455ccbab640e8e1cecb/47096278205/receipt.json
+        territorial_identity_sha256: fdf506b7110f76e318610885ae74648a1bc325d030aa6455ccbab640e8e1cecb
+        compatibility_report_sha256: 1c31e3c1452c04eb4799ff0f23727be48a7eea714b17c669f69edcb7cf99f914
+        compatibility_identity_sha256: a5d80a66c489b4666d842ef033e33882aa39ef5360acacad549dc0529b34122e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac41/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac41/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac42
+  name: Congreso Soria
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac42/config/nac42_2025.yaml
+      territorial_source_declaration: motor/territorios/nac42/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac42-2025-47096278205
+        artifact_sha256: 456703d6513209e72782fc0be43811abe0cc7f9ddd4ed3fce631df25fd9027cc
+        package_sha256: ad546df59cc464896cd55d04f9f48bdf48db709a3f8ebb9dbd86c9e6cdfda14c
+        receipt_path: motor/territorios/nac42/evidencia/fuentes_territoriales/2025/c5610323bd9da4c579e2429c91b7dc1dea866969cf88a97c5cf77edf725285eb/47096278205/receipt.json
+        territorial_identity_sha256: c5610323bd9da4c579e2429c91b7dc1dea866969cf88a97c5cf77edf725285eb
+        compatibility_report_sha256: 8de52a4ae811777272061eb6f6f1963da4eec2eeb22c4702bc3ffe0b1524d6a1
+        compatibility_identity_sha256: 916466adae5e392359827c0d7cb62dd5e5cc21f3dba94ee3c43415a8dc26fe93
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac42/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac42/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac43
+  name: Congreso Tarragona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac43/config/nac43_2025.yaml
+      territorial_source_declaration: motor/territorios/nac43/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47215912597
+        stage: M06
+      preparation_evidence:
+        run_id: 47215912597
+        artifact_name: ddd-source-package-nac43-2025-47215912597
+        artifact_sha256: 81a5e3f37cb48a2c9a07cc5a2bd6b48b0d7f6455afccb360b8154f16bb9dcc81
+        package_sha256: 5f329a150837faedecb8c60e6442f0415a93390ac8d2ac77f48d479f5997c82a
+        receipt_path: motor/territorios/nac43/evidencia/fuentes_territoriales/2025/9c388d02c0b2a8184dbae05c2d050a080efd6be7bad3874de742c6c99e66f325/47215912597/receipt.json
+        territorial_identity_sha256: 9c388d02c0b2a8184dbae05c2d050a080efd6be7bad3874de742c6c99e66f325
+        compatibility_report_sha256: 51c9d3d8608bcddf2fc2715a0e16225351d7e2b1283750d43773fb8580eb5ed3
+        compatibility_identity_sha256: a72d2b3a0a28ade57a45f59afe60869441cb7ba23a3156114c7a08f42042721f
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 35f67174826670b706a727fb02109651741db4c1
+      evidence:
+        territorial_product: motor/territorios/nac43/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac43/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac44
+  name: Congreso Teruel
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac44/config/nac44_2025.yaml
+      territorial_source_declaration: motor/territorios/nac44/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac44-2025-47096278205
+        artifact_sha256: 2d01ffaff0e32a02289aef8687ca783d7d4a1358901af51a91177511dfa51571
+        package_sha256: 3e606f8081e099eed5876f73cde7365adafac370bd3887af74113ecfbb8dbca2
+        receipt_path: motor/territorios/nac44/evidencia/fuentes_territoriales/2025/65d5f8784887e0df02b6cf25d12280321b5a574a1a5d0384002c04f1fa862dc2/47096278205/receipt.json
+        territorial_identity_sha256: 65d5f8784887e0df02b6cf25d12280321b5a574a1a5d0384002c04f1fa862dc2
+        compatibility_report_sha256: 0496f1f3ba5b5431a33863f3d79c69946f37092c8b284136e8f0bf4420980e86
+        compatibility_identity_sha256: 0162675b85027f46c071ba03eba6a50199ae39158bf232fdd915f4c6003be928
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac44/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac44/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac45
+  name: Congreso Toledo
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac45/config/nac45_2025.yaml
+      territorial_source_declaration: motor/territorios/nac45/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47259703909
+        stage: M06
+      preparation_evidence:
+        run_id: 47259703909
+        artifact_name: ddd-source-package-nac45-2025-47259703909
+        artifact_sha256: ef9a8ae964a7c86aef312613afb8250b1eb822df87fe0daf55fba44ba316321f
+        package_sha256: 5845d9d87107660f70fb2e980ae9ff2f22bcf8740e7f2e520cb6a5b9be23a379
+        receipt_path: motor/territorios/nac45/evidencia/fuentes_territoriales/2025/957c86e625c1ef441fb2bc9459b2688bbf9fa3bdbf3955fe7e88563641e9290f/47259703909/receipt.json
+        territorial_identity_sha256: 957c86e625c1ef441fb2bc9459b2688bbf9fa3bdbf3955fe7e88563641e9290f
+        compatibility_report_sha256: 5f3374bcc8905c568883486fb25157e08009db2b300a2650ee589774071ad4fe
+        compatibility_identity_sha256: f45275dc8d971e09d2aaa63345b81a1829bdf4c3b1d9aedacaca3e1eb9e712ef
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 342c02b3e895248eeba5f184c878eb7069ec70fd
+      evidence:
+        territorial_product: motor/territorios/nac45/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac45/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac46
+  name: Congreso Valencia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac46/config/nac46_2025.yaml
+      territorial_source_declaration: motor/territorios/nac46/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47144745368
+        stage: M06
+      preparation_evidence:
+        run_id: 47144745368
+        artifact_name: ddd-source-package-nac46-2025-47144745368
+        artifact_sha256: f347dfd8a3b037ebccecb1cd3fa6bfa2759714f55e785d0f2477fd3eba9655df
+        package_sha256: 65e94aaa6559975544a952b2e064249e1fb48595ae29f4e9bdba83430f2f7e1a
+        receipt_path: motor/territorios/nac46/evidencia/fuentes_territoriales/2025/fc604782e976b9a09ae470d5fafdda6c2609e7570f07d700fba75a8f45ec22ad/47144745368/receipt.json
+        territorial_identity_sha256: fc604782e976b9a09ae470d5fafdda6c2609e7570f07d700fba75a8f45ec22ad
+        compatibility_report_sha256: adfb6faf53deed5d5493d919b9773cf165d08cfeb96da62de69f6eeb793aeec9
+        compatibility_identity_sha256: e76c160886759064077f0c626bb4a838d10ec1ddbcdbaffe05c9fb1ae52e9962
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: e0c609600d3c000813bf23ae02abac3353280231
+      evidence:
+        territorial_product: motor/territorios/nac46/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac46/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac47
+  name: Congreso Valladolid
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac47/config/nac47_2025.yaml
+      territorial_source_declaration: motor/territorios/nac47/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47233763337
+        stage: M06
+      preparation_evidence:
+        run_id: 47233763337
+        artifact_name: ddd-source-package-nac47-2025-47233763337
+        artifact_sha256: d33e1e8988cab04492bebabdf187d42903bd47eb656e3278e5cf6cb2aac742b0
+        package_sha256: a50c9df87eb55872d900de2ad04ac7c24381486444d0ff371d8917d198509404
+        receipt_path: motor/territorios/nac47/evidencia/fuentes_territoriales/2025/8231e2f2b8dfafef1f60eb8a9de78dfc9a5ba78a344a288f1e0a8cd6d13a0e52/47233763337/receipt.json
+        territorial_identity_sha256: 8231e2f2b8dfafef1f60eb8a9de78dfc9a5ba78a344a288f1e0a8cd6d13a0e52
+        compatibility_report_sha256: 7326c276425cb64bbb8823b4217c6f7e0e1ee574fac3e9030bef81f91b72dd9b
+        compatibility_identity_sha256: ba725716583d79e65d6fc8eba9a1d70adfb2c905562b1fe593c056003fb0b66c
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 46a44def40ea9a770885b334f1f10cff751fe213
+      evidence:
+        territorial_product: motor/territorios/nac47/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac47/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac48
+  name: Congreso Vizcaya
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac48/config/nac48_2025.yaml
+      territorial_source_declaration: motor/territorios/nac48/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47144745368
+        stage: M06
+      preparation_evidence:
+        run_id: 47144745368
+        artifact_name: ddd-source-package-nac48-2025-47144745368
+        artifact_sha256: d6024c78652933f012412a634cec425f273da0d0fb24a87267264d85fa0a98ed
+        package_sha256: 8667b71c78ceabafc717441eb51d817b3264fee8233fd28faf9b82457571bd0c
+        receipt_path: motor/territorios/nac48/evidencia/fuentes_territoriales/2025/0a2437798ac1334686bcaa1e776d1e745bcc6a6a053cc3e8fc758be997be086b/47144745368/receipt.json
+        territorial_identity_sha256: 0a2437798ac1334686bcaa1e776d1e745bcc6a6a053cc3e8fc758be997be086b
+        compatibility_report_sha256: 7ff756d7e7b99c83d883bd00d4e097675eb07702d77baf36e0817da9d6d9413f
+        compatibility_identity_sha256: c763ccf3b33314d7440bde5ddb9fc4fd4ce94104bc96a7795d2b1348c039a948
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: e0c609600d3c000813bf23ae02abac3353280231
+      evidence:
+        territorial_product: motor/territorios/nac48/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac48/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac49
+  name: Congreso Zamora
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac49/config/nac49_2025.yaml
+      territorial_source_declaration: motor/territorios/nac49/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac49-2025-47096278205
+        artifact_sha256: cc9a3e6f4f1e30422d7b742c4714a1b15fc067c154a5c8b211647f8af0a0b66a
+        package_sha256: 000ffc684235c91db7f6ae13d77c084997d24bb6e57cfff11651adc8a2f182cd
+        receipt_path: motor/territorios/nac49/evidencia/fuentes_territoriales/2025/66df528530c950ece9485fad84835189dc4fd657c9c72c05c2135559bcfbaa02/47096278205/receipt.json
+        territorial_identity_sha256: 66df528530c950ece9485fad84835189dc4fd657c9c72c05c2135559bcfbaa02
+        compatibility_report_sha256: 8779076491dec63ba5540b0202eb92f46c28b4594b867bccfa1e20a7ad8fa0a7
+        compatibility_identity_sha256: 3e48f1cf3898a6121b395ad15d70bab6f50d93719186991898bc0778377aaf35
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac49/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac49/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac50
+  name: Congreso Zaragoza
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac50/config/nac50_2025.yaml
+      territorial_source_declaration: motor/territorios/nac50/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac50-2025-47096278205
+        artifact_sha256: 528c92fb0c513c800b8c7ae28529b50b077805aa2617a952162131f18445b842
+        package_sha256: aecc01d6ee3ef0261311268605270a6740c06d83ec3c67710c0c7c26de6fd04e
+        receipt_path: motor/territorios/nac50/evidencia/fuentes_territoriales/2025/2c5c482b7598f862db1d223d2fe4cd71e7d6e3a675c61929b1d7d84c3d91d396/47096278205/receipt.json
+        territorial_identity_sha256: 2c5c482b7598f862db1d223d2fe4cd71e7d6e3a675c61929b1d7d84c3d91d396
+        compatibility_report_sha256: a5ad235b803e1a97f4bafe92a7c95eb9d7c952100020db73c9f8a19a51479511
+        compatibility_identity_sha256: 76087ff32a9be6604883947101d4c201885b2da1bcbc1c3fa289f4fb0428cc11
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac50/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac50/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac51
+  name: Congreso Ceuta
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac51/config/nac51_2025.yaml
+      territorial_source_declaration: motor/territorios/nac51/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac51-2025-47096278205
+        artifact_sha256: 4b47b4efcc54d99ee85879d3e28e14491169c4e1f275e1e86b8cbbf4c1a24332
+        package_sha256: eef35f4b84412d85467727b038e6056ac3422c085686e704613b41e66cb1c7c8
+        receipt_path: motor/territorios/nac51/evidencia/fuentes_territoriales/2025/41f2b0fedf17495a820955336198c0a1b237d96634f8c2dda695ebde4092303e/47096278205/receipt.json
+        territorial_identity_sha256: 41f2b0fedf17495a820955336198c0a1b237d96634f8c2dda695ebde4092303e
+        compatibility_report_sha256: 7c51a1303c83472b659eb78fbb9ff098e2d2a25a2d1d16e89ffd17a187b0fbd7
+        compatibility_identity_sha256: ffe4961ded309ea721f7d170df47020153285465bd656965105f7bdd7c39fa5e
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac51/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac51/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: nac52
+  name: Congreso Melilla
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/nac52/config/nac52_2025.yaml
+      territorial_source_declaration: motor/territorios/nac52/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: PASS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 47096278205
+        stage: M06
+      preparation_evidence:
+        run_id: 47096278205
+        artifact_name: ddd-source-package-nac52-2025-47096278205
+        artifact_sha256: b62eaf9378bc91b15d50cdce192a9b5a92558d122a7cd8f5fffb63f91ca7ad6f
+        package_sha256: 7a7ddae912792f37412948fe67fa19cff3e03c42fa3d95fee41a8a1f09cc6d0e
+        receipt_path: motor/territorios/nac52/evidencia/fuentes_territoriales/2025/27e727786bfa4f8b2d676cbc9cccc160c487be64bd664517e799c7d7f16c0e53/47096278205/receipt.json
+        territorial_identity_sha256: 27e727786bfa4f8b2d676cbc9cccc160c487be64bd664517e799c7d7f16c0e53
+        compatibility_report_sha256: 1047dec49c8b8c0fa338ad83d44ac632f247ebfff8f82aecc980027611ae589d
+        compatibility_identity_sha256: 867bd611bdfb7b539c1cb9ef47f4ee6ab805a1921a00b02b57e1f014fa90f8aa
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2025
+        section_year: 2025
+        source_commit: 906811119c73db32f52df6e09a8e17e48dadc762
+      evidence:
+        territorial_product: motor/territorios/nac52/evidencia/catalogo/territorial_product_2025.json
+        generation_preflight: motor/territorios/nac52/evidencia/catalogo/generation_preflight_2025.json
+      generation_enabled: true
+- territory_id: congreso350_alava
+  name: Congreso 350 Álava
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_alava/config/congreso350_alava_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_alava/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_albacete
+  name: Congreso 350 Albacete
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_albacete/config/congreso350_albacete_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_albacete/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_alicante
+  name: Congreso 350 Alicante
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_alicante/config/congreso350_alicante_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_alicante/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_almeria
+  name: Congreso 350 Almería
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_almeria/config/congreso350_almeria_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_almeria/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_avila
+  name: Congreso 350 Ávila
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_avila/config/congreso350_avila_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_avila/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_badajoz
+  name: Congreso 350 Badajoz
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_badajoz/config/congreso350_badajoz_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_badajoz/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_barcelona
+  name: Congreso 350 Barcelona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_barcelona/config/congreso350_barcelona_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_barcelona/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_burgos
+  name: Congreso 350 Burgos
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_burgos/config/congreso350_burgos_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_burgos/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_caceres
+  name: Congreso 350 Cáceres
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_caceres/config/congreso350_caceres_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_caceres/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_cadiz
+  name: Congreso 350 Cádiz
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_cadiz/config/congreso350_cadiz_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_cadiz/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_castellon
+  name: Congreso 350 Castellón
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_castellon/config/congreso350_castellon_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_castellon/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_ciudad_real
+  name: Congreso 350 Ciudad Real
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_ciudad_real/config/congreso350_ciudad_real_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_ciudad_real/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_cordoba
+  name: Congreso 350 Córdoba
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_cordoba/config/congreso350_cordoba_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_cordoba/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_la_coruna
+  name: Congreso 350 La Coruña
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_la_coruna/config/congreso350_la_coruna_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_la_coruna/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_cuenca
+  name: Congreso 350 Cuenca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_cuenca/config/congreso350_cuenca_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_cuenca/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_gerona
+  name: Congreso 350 Gerona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_gerona/config/congreso350_gerona_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_gerona/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_granada
+  name: Congreso 350 Granada
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_granada/config/congreso350_granada_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_granada/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_guadalajara
+  name: Congreso 350 Guadalajara
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_guadalajara/config/congreso350_guadalajara_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_guadalajara/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_guipuzcoa
+  name: Congreso 350 Guipúzcoa
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_guipuzcoa/config/congreso350_guipuzcoa_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_guipuzcoa/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_huelva
+  name: Congreso 350 Huelva
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_huelva/config/congreso350_huelva_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_huelva/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_huesca
+  name: Congreso 350 Huesca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_huesca/config/congreso350_huesca_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_huesca/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_jaen
+  name: Congreso 350 Jaén
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_jaen/config/congreso350_jaen_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_jaen/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_leon
+  name: Congreso 350 León
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_leon/config/congreso350_leon_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_leon/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_lerida
+  name: Congreso 350 Lérida
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_lerida/config/congreso350_lerida_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_lerida/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_la_rioja
+  name: Congreso 350 La Rioja
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_la_rioja/config/congreso350_la_rioja_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_la_rioja/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_lugo
+  name: Congreso 350 Lugo
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_lugo/config/congreso350_lugo_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_lugo/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_madrid
+  name: Congreso 350 Madrid
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/congreso350_madrid/config/congreso350_madrid_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_madrid/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 42599356804
+        stage: M08
+      preparation_evidence:
+        run_id: 42588623702
+        artifact_name: ddd-source-package-congreso350_madrid-2025-42588623702
+        artifact_sha256: 254f17c4d773d57d5102a06f05c112f3c27440d5474ee523e4cfdde752da14ad
+        package_sha256: 0e6ac72561d08d35ca634f7f573c2cb3b9c62c9d1a942234bd0ba7373adef1db
+        receipt_path: motor/territorios/congreso350_madrid/evidencia/fuentes_territoriales/2025/11cff2d317ee9ae109043998447fb855f27d739dbe0e5c0f957a826e2aaf5876/42588623702/receipt.json
+        territorial_identity_sha256: 11cff2d317ee9ae109043998447fb855f27d739dbe0e5c0f957a826e2aaf5876
+        compatibility_report_sha256: bc4116f4a2d00070c27a28a363989360f3aac6b49d904779579c50a6f65ec9b3
+        compatibility_identity_sha256: 003cae276322bd77a07df6c2f2a112198a05141063eb20f92a899ff90be8bcff
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 07362b09124ae40bc208a18a4946a59b640660d5
+      generation_enabled: true
+      evidence:
+        generation_preflight: motor/territorios/congreso350_madrid/evidencia/catalogo/generation_preflight_2025.json
+        territorial_product: motor/territorios/congreso350_madrid/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/congreso350_madrid/evidencia/fuentes_electorales/2025/5e1dc31ea678f2fa1f3da2dc31e9ca1fecd10452808434fe10c1cf474b869ca7/42588623702/receipt.json
+        prepared_source_pair: motor/territorios/congreso350_madrid/evidencia/pares_fuentes/2025/2a7eadbe4577da15caf3453026c028e731ea2b1a48b4640fb4a95432fdccf3a2.json
+        electoral_product: motor/territorios/congreso350_madrid/evidencia/catalogo/electoral_product_2025.json
+- territory_id: congreso350_malaga
+  name: Congreso 350 Málaga
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_malaga/config/congreso350_malaga_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_malaga/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_murcia
+  name: Congreso 350 Murcia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_murcia/config/congreso350_murcia_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_murcia/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_navarra
+  name: Congreso 350 Navarra
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_navarra/config/congreso350_navarra_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_navarra/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_orense
+  name: Congreso 350 Orense
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_orense/config/congreso350_orense_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_orense/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_asturias
+  name: Congreso 350 Asturias
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_asturias/config/congreso350_asturias_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_asturias/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_palencia
+  name: Congreso 350 Palencia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_palencia/config/congreso350_palencia_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_palencia/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_pontevedra
+  name: Congreso 350 Pontevedra
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_pontevedra/config/congreso350_pontevedra_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_pontevedra/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_salamanca
+  name: Congreso 350 Salamanca
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_salamanca/config/congreso350_salamanca_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_salamanca/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_cantabria
+  name: Congreso 350 Cantabria
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_cantabria/config/congreso350_cantabria_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_cantabria/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_segovia
+  name: Congreso 350 Segovia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_segovia/config/congreso350_segovia_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_segovia/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_sevilla
+  name: Congreso 350 Sevilla
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_sevilla/config/congreso350_sevilla_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_sevilla/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_soria
+  name: Congreso 350 Soria
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/congreso350_soria/config/congreso350_soria_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_soria/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 42612579208
+        stage: M08
+      preparation_evidence:
+        run_id: 42601453125
+        artifact_name: ddd-source-package-congreso350_soria-2025-42601453125
+        artifact_sha256: ca48dd070bffab9e093ee22a64c6b04661d76e1cf108625e2cfe835f765566e8
+        package_sha256: 40bbca033a215821a746c6662931926acc6d9249ffc1e208d3350b90dbe96b1f
+        receipt_path: motor/territorios/congreso350_soria/evidencia/fuentes_territoriales/2025/e60bb05f1ee5909b06919ed9d1028a06cec658392e2377867d10249be5b30024/42601453125/receipt.json
+        territorial_identity_sha256: e60bb05f1ee5909b06919ed9d1028a06cec658392e2377867d10249be5b30024
+        compatibility_report_sha256: 10867fe668bf00ff292d2752105ce09bc039f672e56dc6d8845e23335aac0d65
+        compatibility_identity_sha256: 6a22f8fcb72e50c64ee44c089a0ae0114ba8e51757d22902fecd90da4e7a8db0
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 38e1494e500e276612b7e27a5bcd6078b3e0f413
+      generation_enabled: true
+      evidence:
+        generation_preflight: motor/territorios/congreso350_soria/evidencia/catalogo/generation_preflight_2025.json
+        territorial_product: motor/territorios/congreso350_soria/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/congreso350_soria/evidencia/fuentes_electorales/2025/4dd1135d4c4dc3c48f04eb07155406749b85e3c72270a6ca5434258ce0e1ba13/42601453125/receipt.json
+        prepared_source_pair: motor/territorios/congreso350_soria/evidencia/pares_fuentes/2025/a4f08c8f46a4cd133c236b329d3dea9babdc25bcd4242d708b65697cfedadeb9.json
+        electoral_product: motor/territorios/congreso350_soria/evidencia/catalogo/electoral_product_2025.json
+- territory_id: congreso350_tarragona
+  name: Congreso 350 Tarragona
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_tarragona/config/congreso350_tarragona_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_tarragona/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_teruel
+  name: Congreso 350 Teruel
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_teruel/config/congreso350_teruel_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_teruel/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_toledo
+  name: Congreso 350 Toledo
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_toledo/config/congreso350_toledo_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_toledo/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_valencia
+  name: Congreso 350 Valencia
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_valencia/config/congreso350_valencia_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_valencia/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_valladolid
+  name: Congreso 350 Valladolid
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY
+      contract_path: motor/territorios/congreso350_valladolid/config/congreso350_valladolid_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_valladolid/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: true
+      territorial_contract_complete: true
+      territorial_product_available: true
+      electoral_source_prepared: true
+      electoral_product_available: true
+      territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint:
+        run_id: 42613899978
+        stage: M08
+      preparation_evidence:
+        run_id: 42601455862
+        artifact_name: ddd-source-package-congreso350_valladolid-2025-42601455862
+        artifact_sha256: efa57a1a34568c313790f7ee16abb3418690cb55af99a2da77904fe1cd1d5552
+        package_sha256: 0e55a4f1cc392e9c46cda5b37012a9f0fd3da837b743ccff41a594335e52db79
+        receipt_path: motor/territorios/congreso350_valladolid/evidencia/fuentes_territoriales/2025/d38c47effcb222b76e8749f71f9ff86930cdc27969883e7a35314321573c4b42/42601455862/receipt.json
+        territorial_identity_sha256: d38c47effcb222b76e8749f71f9ff86930cdc27969883e7a35314321573c4b42
+        compatibility_report_sha256: 0795f9ddc06733983b8a452e2a22c35f21d362fdf0f9e5451cc1402f1416c5b0
+        compatibility_identity_sha256: 68ec9c6e78020c6d8761a19f66f596eadcfdbf880c08199e5f8a146a38c31535
+        compatibility_report_member: compatibilidad_poblacion_seccionado.json
+        population_year: 2023
+        section_year: 2023
+        source_commit: 38e1494e500e276612b7e27a5bcd6078b3e0f413
+      generation_enabled: true
+      evidence:
+        generation_preflight: motor/territorios/congreso350_valladolid/evidencia/catalogo/generation_preflight_2025.json
+        territorial_product: motor/territorios/congreso350_valladolid/evidencia/catalogo/territorial_product_2025.json
+        electoral_source: motor/territorios/congreso350_valladolid/evidencia/fuentes_electorales/2025/3f250f3d3fd31e70c958889c081ed8e54fff0bc72258ae5685fb761c4e65d69b/42601455862/receipt.json
+        prepared_source_pair: motor/territorios/congreso350_valladolid/evidencia/pares_fuentes/2025/94406f6259254e89a210e32a59bcda52689894f0ac45860871ffa2de0dd84c86.json
+        electoral_product: motor/territorios/congreso350_valladolid/evidencia/catalogo/electoral_product_2025.json
+- territory_id: congreso350_vizcaya
+  name: Congreso 350 Vizcaya
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_vizcaya/config/congreso350_vizcaya_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_vizcaya/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_zamora
+  name: Congreso 350 Zamora
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_zamora/config/congreso350_zamora_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_zamora/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_zaragoza
+  name: Congreso 350 Zaragoza
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_zaragoza/config/congreso350_zaragoza_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_zaragoza/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_ceuta
+  name: Congreso 350 Ceuta
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_ceuta/config/congreso350_ceuta_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_ceuta/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null
+- territory_id: congreso350_melilla
+  name: Congreso 350 Melilla
+  editions:
+    '2025':
+      territory_declared: true
+      preparation_status: READY_INITIAL
+      contract_path: motor/territorios/congreso350_melilla/config/congreso350_melilla_2025.yaml
+      territorial_source_declaration: motor/territorios/congreso350_melilla/config/fuentes_oficiales.yaml
+      electoral_source_declaration: null
+      territorial_sources_prepared: false
+      territorial_contract_complete: false
+      territorial_product_available: false
+      electoral_source_prepared: false
+      electoral_product_available: false
+      territorial_certification: NOT_CERTIFIED
+      production_authorization: AUTHORIZED
+      last_valid_checkpoint: null

@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac25",
+  "territory_name": "Congreso Lérida",
+  "edition": "2025",
+  "run_id": 47233763337,
+  "artifact_name": "ddd-state-47233763337-M06-campaign-47233763337-1--01--nac25",
+  "artifact_sha256": "f600bac059d69e02023217c57488b0990f13f26a99bd9a68b0e3178e424381db",
+  "source_commit": "46a44def40ea9a770885b334f1f10cff751fe213",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac25/evidencia/generaciones_m06/47233763337.json"
+}

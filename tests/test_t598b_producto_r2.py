@@ -6,7 +6,7 @@ VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
 ANTERIOR: legacy/tests/test_t598b_producto_r2_v1.0.0_20261202.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y el error nombra el campo que difiere (identidad / ContentLength); la CLI simulada pierde el metadato por encima de 8 MB y hay tres ensayos nuevos. 1.0.0: fichero nuevo.
 MOTIVO: criterio de aceptación de D-256: «un test falla si cambia un fichero y no cambia la identidad». La identidad es el sha256
-del índice canónico («<sha256>  <ruta>\\n» por fichero, ordenado); no depende de la compresión. `herramientas/producto_r2.py` se
+del índice canónico («<sha256>  <ruta>\\n» por fichero, ordenado); no depende de la compresión. `motor/herramientas/producto_r2.py` se
 prueba con una CLI `aws` simulada (un directorio hace de bucket).
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from herramientas import producto_r2 as pr  # noqa: E402
 
-HERR = ROOT / "herramientas" / "producto_r2.py"
+HERR = ROOT / "motor/herramientas" / "producto_r2.py"
 # Literal calculado a mano con sha256sum (no con la herramienta): «.oculto» vacío y «b/c.txt» = «hola\n».
 IDENTIDAD_LITERAL = "2e7e12cdd69eda63cef30b4bd3c5a442d143c1c42e23d5d2fe0c2cfd678533d5"
 
@@ -477,7 +477,7 @@ class PasosRealesBajoPipefail(R2Simulado):
             if "${{" not in str(v):
                 env[k] = str(v)
         env.update(extra_env)
-        script = str(paso["run"]).replace("herramientas/producto_r2.py", str(HERR))
+        script = str(paso["run"]).replace("motor/herramientas/producto_r2.py", str(HERR))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", script], env=env, cwd=cwd, capture_output=True, text=True)
 
     def test_subir_la_evidencia_de_la_puerta_y_bajarla_en_p30(self):
@@ -791,7 +791,7 @@ class PuenteConLaCopiaConservada(R2Simulado):
 
     def test_localizar_lee_la_copia_y_su_auditoria(self):
         ident_aud = self._conservado()
-        loc = ROOT / "herramientas" / "localizar_artefacto_durable.py"
+        loc = ROOT / "motor/herramientas" / "localizar_artefacto_durable.py"
         p = subprocess.run([sys.executable, str(loc), "--repo", "o/r", "--run-id", "123", "--name", "ddd-state-123-M06-ns",
                             "--sha256", IDENTIDAD_LITERAL, "--out-dir", str(self.tmp / "e"), "--extract"],
                            env=self.env, capture_output=True, text=True)
@@ -808,7 +808,7 @@ class PuenteConLaCopiaConservada(R2Simulado):
         self._conservado()
         k = next((self.bucket / "arc-p" / "m06").glob("ddd-state-*.tar.gz.indice"))
         k.write_text(k.read_text().replace("b/c.txt", "b/x.txt"))
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "localizar_artefacto_durable.py"), "--repo", "o/r",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "localizar_artefacto_durable.py"), "--repo", "o/r",
                             "--run-id", "123", "--name", "ddd-state-123-M06-ns", "--sha256", IDENTIDAD_LITERAL,
                             "--out-dir", str(self.tmp / "e"), "--extract"], env=self.env, capture_output=True, text=True)
         self.assertEqual(p.returncode, 45, p.stderr)
@@ -961,11 +961,11 @@ def anota(t):
         f.write(t + "\n")
 def ficheros(d):
     return " ".join(sorted(str(x.relative_to(d)) for x in d.rglob("*") if x.is_file()))
-if a[:1] == ["herramientas/p70_resolver.py"]:
+if a[:1] == ["motor/herramientas/p70_resolver.py"]:
     print(os.environ["RUN_P10"]); sys.exit(0)
-if a[:1] == ["herramientas/bateria_motor.py"]:
+if a[:1] == ["motor/herramientas/bateria_motor.py"]:
     anota("bateria " + " ".join(a[1:]) + " | " + ficheros(Path(a[a.index("--paquete") + 1]))); sys.exit(0)
-if a[:1] == ["herramientas/composicion_m06.py"]:
+if a[:1] == ["motor/herramientas/composicion_m06.py"]:
     fs = ficheros(Path(a[a.index("--origen") + 1]))
     anota("composicion " + fs); print("no recuperados: -" if fs else "no recuperados: t1"); sys.exit(0)
 if a[:2] == ["-m", "herramientas.detectar_producto_electoral_huerfano"]:
@@ -1037,7 +1037,7 @@ class P70LeeDeR2(unittest.TestCase):
     # ---- P71: paquete de fuentes de un territorio
     def _p71(self, identidad_recibo, extra=None):
         nombre = f"ddd-source-package-aut99-2025-{self.RUN}"
-        rec = self.w / "territorios/aut99/evidencia/fuentes_territoriales/2025/abc" / self.RUN / "receipt.json"
+        rec = self.w / "motor/territorios/aut99/evidencia/fuentes_territoriales/2025/abc" / self.RUN / "receipt.json"
         rec.parent.mkdir(parents=True, exist_ok=True)
         rec.write_text(json.dumps({"artifact_name": nombre, "artifact_sha256": identidad_recibo}))
         paso = self._paso("p70-archivo", "archivar_p10", "Paquete P10 de la fuente y archivado por package_sha256")

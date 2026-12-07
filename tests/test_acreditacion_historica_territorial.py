@@ -23,7 +23,7 @@ from herramientas.resolver_activos_durables import DurableAssetBlock, validate_d
 from herramientas.resolver_ejecucion_completa import build_plan
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
 EXPECTED = {
     "aut02": {
         "run_id": 36321736287,
@@ -108,7 +108,7 @@ def _receipt(territory_id: str, root: Path = ROOT) -> dict:
 
 
 def _accreditation_rel(territory_id: str, run_id: int) -> str:
-    return f"territorios/{territory_id}/evidencia/acreditaciones_historicas/{run_id}.json"
+    return f"motor/territorios/{territory_id}/evidencia/acreditaciones_historicas/{run_id}.json"
 
 
 def _copy_file(root: Path, rel: str) -> None:
@@ -175,7 +175,7 @@ def _copy_case(territory_id: str) -> tuple[Path, tempfile.TemporaryDirectory, st
     record = json.loads((root / acc_rel).read_text(encoding="utf-8"))
     for name in ("gate", "audit"):
         _copy_file(root, record["sealed_evidence"][name]["path"])
-    manifest_rel = f"territorios/{territory_id}/evidencia/ejecuciones_completas/{run_id}.json"
+    manifest_rel = f"motor/territorios/{territory_id}/evidencia/ejecuciones_completas/{run_id}.json"
     if (CONGELADO / manifest_rel).is_file():
         _copy_file(root, manifest_rel)
     # T-349 (D-102): la cadena solo reutiliza un M06 registrado con id canónico exacto. Estos tests ejercitan la acreditación
@@ -304,7 +304,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
                 )
                 self.assertFalse(plan["run_generate"])
                 receipt = json.loads(
-                    (root / f"territorios/{territory_id}/evidencia/catalogo/territorial_product_2025.json")
+                    (root / f"motor/territorios/{territory_id}/evidencia/catalogo/territorial_product_2025.json")
                     .read_text(encoding="utf-8")
                 )
                 self.assertEqual(entry["m06_run_id"], int(receipt["run_id"]))
@@ -437,7 +437,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
     def test_materialization_verifies_actions_archive_identity_and_exact_member_bytes(self):
         source_bytes = (
             CONGELADO
-            / "territorios/aut02/evidencia/acreditaciones_historicas/36321736287/originales/puerta.json"
+            / "motor/territorios/aut02/evidencia/acreditaciones_historicas/36321736287/originales/puerta.json"
         ).read_bytes()
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -546,7 +546,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
 
         manifest_path = (
             root
-            / "territorios/aut07/evidencia/ejecuciones_completas"
+            / "motor/territorios/aut07/evidencia/ejecuciones_completas"
             / f"{run_id}.json"
         )
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -637,7 +637,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
         bad_state["electoral_product_available"] = False
         bad_state["evidence"] = {"territorial_product": receipt_rel}
         bad_state["last_valid_checkpoint"] = {"run_id": int(asset["run_id"]), "stage": "M06"}
-        catalog = root / "configuracion/catalogo_preparacion.yaml"
+        catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(
             yaml.safe_dump(

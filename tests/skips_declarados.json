@@ -124,7 +124,7 @@
   "n": 1
  },
  "test_nombres_comunidades_nacional.py": {
-  "motivo": "sin M06 en caché local (python herramientas/... --descargar)",
+  "motivo": "sin M06 en caché local (python motor/herramientas/... --descargar)",
   "n": 1
  },
  "test_pre_m04_persistencia_concurrente.py": {
@@ -340,7 +340,7 @@
   "n": 1
  },
  "test_t710_m05_exentos.py": {
-  "motivo": "la imagen de CI excluye inputs/* y legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
+  "motivo": "la imagen de CI excluye motor/inputs/* y legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
   "n": 2
  },
  "test_t718b_nac47_puente_tudela.py": {

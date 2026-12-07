@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac28",
+  "territory_name": "Congreso Madrid",
+  "edition": "2025",
+  "run_id": 47186701552,
+  "artifact_name": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac28",
+  "artifact_sha256": "6fccc53a7ce0a8287c0078f543b7b840a36cee6a13faac5c5ad679375379d15c",
+  "source_commit": "9a0407e5dd3a621e208dd7d8841d1e6f08c354b0",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac28/evidencia/generaciones_m06/47186701552.json"
+}

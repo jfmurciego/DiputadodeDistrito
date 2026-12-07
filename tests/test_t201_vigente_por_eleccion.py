@@ -18,7 +18,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas import registro_publicaciones_visor as rpv  # noqa: E402
 import generar_datos_abiertos as da  # noqa: E402
 import generar_hemiciclo as gh  # noqa: E402
@@ -93,7 +93,7 @@ class VigentePorEleccion(unittest.TestCase):
         gh.REGISTRO_VISOR = mixto
         g26, r26 = gh.cargar_m08(self.d / "c", self.zips, "2026-11-29")
         self.assertEqual(sorted(r26.values()), ["900", "901"])
-        gh.REGISTRO_VISOR = ROOT / "orchestracion/publicaciones_visor.json"
+        gh.REGISTRO_VISOR = ROOT / "motor/orchestracion/publicaciones_visor.json"
 
     def test_legislatura_vigente(self):
         today = date(2026, 11, 10)
@@ -112,7 +112,7 @@ class VigentePorEleccion(unittest.TestCase):
         self.assertEqual(cm.m06_vigentes(mixto, "2026-11-29")["congreso_teruel"]["run_id"], "901")
         # nombres: descargar() usa el registro real del repo; se comprueba con un RAIZ temporal y gh simulado
         raiz = self.d / "raiz"
-        (raiz / "orchestracion").mkdir(parents=True)
+        (raiz / "motor/orchestracion").mkdir(parents=True)
         (raiz / gn.REGISTRO).write_text(mixto.read_text())
         pedidos = []
 
@@ -124,10 +124,10 @@ class VigentePorEleccion(unittest.TestCase):
                 gn.descargar(self.d / "dest")
         self.assertEqual(pedidos, ["repos/%s/git/blobs/%s" % (gn.REPO, "bm06" + "20")])
         # batería: composición publicada del run 2023 aunque exista un run 2026 mayor
-        runs = self.d / "datos/composicion/runs"
+        runs = self.d / "motor/datos/composicion/runs"
         runs.mkdir(parents=True)
-        (self.d / "orchestracion").mkdir()
-        (self.d / "orchestracion/publicaciones_visor.json").write_text(mixto.read_text())
+        (self.d / "motor/orchestracion").mkdir()
+        (self.d / "motor/orchestracion/publicaciones_visor.json").write_text(mixto.read_text())
         for r in (20, 900):
             (runs / f"congreso_soria_{r}.csv").write_text("x")
         with mock.patch.object(bm, "ROOT", self.d):
@@ -137,7 +137,7 @@ class VigentePorEleccion(unittest.TestCase):
         raiz = self.d / "cat"
         tcp.repo_sintetico(raiz)
         antes = cp.generar(raiz)["territorios"]["t1"]["productos"]
-        ruta = raiz / "orchestracion/publicaciones_visor.json"
+        ruta = raiz / "motor/orchestracion/publicaciones_visor.json"
         reg = json.loads(ruta.read_text())
         reg["products"] += [dict(reg["products"][0], id="m06-t1-99", run_id="99", blob_sha="b99", election_date="2026-11-29"),
                             dict(reg["products"][1], id="m08-t1-99", run_id="99", blob_sha="c99", election_date="2026-11-29")]
@@ -166,7 +166,7 @@ class VigentePorEleccion(unittest.TestCase):
         self.assertEqual(rl.ELECCION_POR_DEFECTO, rpv.ELECCION_POR_DEFECTO)
 
     def test_registro_real_sin_cambios(self):
-        reg = json.loads((ROOT / "orchestracion/publicaciones_visor.json").read_text("utf-8"))
+        reg = json.loads((ROOT / "motor/orchestracion/publicaciones_visor.json").read_text("utf-8"))
         antes = copy.deepcopy(reg)
         mixto = self.reg("real.json", reg["products"] + self.p26)
         solo = self.reg("real0.json", reg["products"])

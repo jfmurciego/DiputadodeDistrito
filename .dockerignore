@@ -13,10 +13,10 @@
 # ANTERIOR: legacy/dockerignore_v1.4.6
 # Evita duplicar datos y resultados dentro de cada imagen Docker.
 .git
-inputs/*
-!inputs/MANIFEST.sha256
+motor/inputs/*
+!motor/inputs/MANIFEST.sha256
 # Regresión electoral materializada: verifica REUSE real de Castilla y León sin red.
-!inputs/cyl_2026_secciones_partidos.csv
+!motor/inputs/cyl_2026_secciones_partidos.csv
 .cache
 ejecuciones
 # Mantener excluido el archivo histórico excepto fixtures mínimas de regresión.

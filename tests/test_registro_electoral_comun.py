@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TestRegistroElectoralComun(unittest.TestCase):
     def setUp(self):
-        self.registry=yaml.safe_load((ROOT/"configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
+        self.registry=yaml.safe_load((ROOT/"motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
     def test_registry_follows_canonical_codauto_order(self):
         expected=[
             "aut01",
@@ -32,14 +32,14 @@ class TestRegistroElectoralComun(unittest.TestCase):
             "aut17",
             "aut18",
             "aut19",
-        ]+[row["territory_id"] for row in load_pilot_territories(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")]
+        ]+[row["territory_id"] for row in load_pilot_territories(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")]
         self.assertEqual(list(self.registry["territories"]),expected)
         # Las 19 autonómicas llevan CODAUTO 01–19; los territorios piloto, pilot_code.
         self.assertEqual(
             [row["codauto"] for row in self.registry["territories"].values() if "codauto" in row],
             [f"{i:02d}" for i in range(1,20)],
         )
-        self.assertEqual([row.get("pilot_code") for row in self.registry["territories"].values() if "codauto" not in row],[row["pilot_code"] for row in load_pilot_territories(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")])
+        self.assertEqual([row.get("pilot_code") for row in self.registry["territories"].values() if "codauto" not in row],[row["pilot_code"] for row in load_pilot_territories(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")])
 
     def test_workflow_selector_matches_registry_codauto_order(self):
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00 (T-591a-3c): la 00 era el único selector por nombre; la P00 recibe códigos).
@@ -65,10 +65,10 @@ class TestRegistroElectoralComun(unittest.TestCase):
         self.assertNotIn("adapter=siel_andalucia",workflow)
         self.assertIn("needs.electorales.outputs.production_eligible == 'true'",workflow)
         minsait_contracts=yaml.safe_load(
-            (ROOT/"configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")
+            (ROOT/"motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")
         )["contracts"]
         infoelectoral_contracts=yaml.safe_load(
-            (ROOT/"configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8")
+            (ROOT/"motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8")
         )["contracts"]
         self.assertIn("adapter=infoelectoral_mesas",workflow)
         filas=[]
@@ -125,8 +125,8 @@ class TestRegistroElectoralComun(unittest.TestCase):
     def test_governed_override_rejects_mismatched_declaration_identity(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"configuracion").mkdir()
-            declaration=root/"territorios/prueba/config/elecciones/prueba.yaml"
+            (root/"motor/configuracion").mkdir()
+            declaration=root/"motor/territorios/prueba/config/elecciones/prueba.yaml"
             declaration.parent.mkdir(parents=True)
             declaration.write_text(yaml.safe_dump({
                 "schema":"ddd-election-official-source-declaration/1.0",
@@ -137,14 +137,14 @@ class TestRegistroElectoralComun(unittest.TestCase):
                 "allowed_official_hosts":["example.test"],
                 "sources":[{"id":"x","url":"https://example.test/x.csv","access":"public","declared_resolution":"section"}],
             },sort_keys=False),encoding="utf-8")
-            (root/"configuracion/elecciones_vigentes.yaml").write_text(yaml.safe_dump({
+            (root/"motor/configuracion/elecciones_vigentes.yaml").write_text(yaml.safe_dump({
                 "territories":[{
                     "territory_id":"prueba",
                     "name":"Prueba",
                     "territorial_edition":"2025",
                     "election_id":"eleccion_gobernada",
                     "election_date":"2025-01-01",
-                    "declaration":"territorios/prueba/config/elecciones/prueba.yaml",
+                    "declaration":"motor/territorios/prueba/config/elecciones/prueba.yaml",
                 }]
             },sort_keys=False),encoding="utf-8")
             with self.assertRaisesRegex(SystemExit,"election_id de declaración vigente no coincide"):
@@ -153,8 +153,8 @@ class TestRegistroElectoralComun(unittest.TestCase):
     def test_same_date_auto_discovered_declarations_are_ambiguous(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"configuracion").mkdir()
-            (root/"configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
+            (root/"motor/configuracion").mkdir()
+            (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
                 "default_edition":"2025",
                 "territories":[{
                     "territory_id":"prueba",
@@ -162,7 +162,7 @@ class TestRegistroElectoralComun(unittest.TestCase):
                     "editions":{"2025":{}},
                 }],
             },sort_keys=False),encoding="utf-8")
-            folder=root/"territorios/prueba/config/elecciones"
+            folder=root/"motor/territorios/prueba/config/elecciones"
             folder.mkdir(parents=True)
             for election_id,name in (("eleccion_a","a.yaml"),("eleccion_b","b.yaml")):
                 (folder/name).write_text(yaml.safe_dump({

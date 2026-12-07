@@ -46,10 +46,10 @@ ANTERIOR: ninguna (fichero nuevo; el traspaso previo es docs/TRASPASO_OPERADOR_2
 | 46423835988 | Publicación «Solo el sitio» para probar las claves R2 de la web | en vuelo; Pages bien, subida a R2 en curso |
 
 ## Lecciones (las duraderas van también a CLAUDE.md y a `.claude/rules/` en esta PR)
-- **Caducidad del mapa.** La puerta 02 solo acepta el artefacto vivo o la copia de `localizar_artefacto_durable`, y la incorporación de resultados lo baja de Actions con el run de origen. El archivo de R2 solo guarda un paquete mínimo. Antes de planear nada sobre mapas existentes, mirar `caducidad_original` en `orchestracion/archivo_r2.json`.
+- **Caducidad del mapa.** La puerta 02 solo acepta el artefacto vivo o la copia de `localizar_artefacto_durable`, y la incorporación de resultados lo baja de Actions con el run de origen. El archivo de R2 solo guarda un paquete mínimo. Antes de planear nada sobre mapas existentes, mirar `caducidad_original` en `motor/orchestracion/archivo_r2.json`.
 - **Plan en seco sin lanzar.** Con la receta de `tests/test_t568_vigente_2026.py` (raíz temporal con enlaces y las 104 filas) se ejecuta `python -m herramientas.resolver_ejecucion_completa` por modo y `gestor_campanas_2.build` para el Gestor. Con el registro en 2026, «Ejecutar desde el principio» daba `TEMPORAL_CONTRACT_BLOCK` y Huesca no se podía regenerar; lo aborda T-581.
-- **Guion de lanzar (T-516).** `python herramientas/guion_lanzar.py <ficha> --workflow 00 --territorio nacNN` compone el dispatch; sin la frase en la ficha sale con 3 y no imprime nada.
+- **Guion de lanzar (T-516).** `python motor/herramientas/guion_lanzar.py <ficha> --workflow 00 --territorio nacNN` compone el dispatch; sin la frase en la ficha sale con 3 y no imprime nada.
 - **GitHub desde la nube.** El MCP de GitHub está retirado: todo con `gh api` REST. El dispatch de la publicación funcionó así; el run nuevo se localiza filtrando por `created_at` posterior al dispatch.
-- **Gasto semanal.** `orchestracion/metricas_proceso.json` no traía `gasto_semanal`; se mide con `python herramientas/metricas_proceso.py --dias 1 --max-logs 0 --presupuesto-min 5 --salida <fichero fuera del repo>`.
+- **Gasto semanal.** `motor/orchestracion/metricas_proceso.json` no traía `gasto_semanal`; se mide con `python motor/herramientas/metricas_proceso.py --dias 1 --max-logs 0 --presupuesto-min 5 --salida <fichero fuera del repo>`.
 - **Rama de la sesión.** Solo se puede empujar a la rama asignada; tras el squash de su PR se fusiona `origin/main` en ella (sin forzar).
-- **Consumo.** Este chat corrió con un modelo grande a esfuerzo máximo y gastó el 66 % del contexto en 14 horas. El rol tiene asignado `sonnet` y `medium` en `configuracion/presupuesto_ventana.json`.
+- **Consumo.** Este chat corrió con un modelo grande a esfuerzo máximo y gastó el 66 % del contexto en 14 horas. El rol tiene asignado `sonnet` y `medium` en `motor/configuracion/presupuesto_ventana.json`.

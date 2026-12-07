@@ -51,7 +51,7 @@ search={'found':found,'origin':'hash-verified archived inputs; portable restored
 report=out/'busqueda.json';report.write_text(json.dumps(search,indent=2))
 section=out/'seccionado_2025.zip'
 with section.open('wb') as sink:
- for part in sorted((root/'inputs/partes').glob('seccionado_2025.zip.part*')):
+ for part in sorted((root/'motor/inputs/partes').glob('seccionado_2025.zip.part*')):
   with part.open('rb') as source:
    while chunk:=source.read(1024*1024):sink.write(chunk)
 print(incorporate(report,out/'inventory',section,SECTIONING_2025_BASELINE_SHA256))

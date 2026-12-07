@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac48",
+  "territory_name": "Congreso Vizcaya",
+  "edition": "2025",
+  "run_id": 47144745368,
+  "artifact_name": "ddd-state-47144745368-M06-campaign-47144745368-1--01--nac48",
+  "artifact_sha256": "86d1c2e94b7aac1a9120fbbac99238b3bd591fdd9137ba3049697a0f52d2e5b0",
+  "source_commit": "e0c609600d3c000813bf23ae02abac3353280231",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "motor/territorios/nac48/evidencia/generaciones_m06/47144745368.json"
+}

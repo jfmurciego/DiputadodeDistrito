@@ -1,0 +1,16 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "electoral_source",
+  "territory_id": "aut17",
+  "territory_name": "La Rioja",
+  "edition": "2025",
+  "run_id": 47713023418,
+  "artifact_name": "ddd-electoral-package-aut17-2025-47713023418",
+  "artifact_sha256": "316af8311e95d16e93e3c98393c4628fec09b489fca682b9ea495ec4ed354ec8",
+  "source_commit": "e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d",
+  "election_id": "la_rioja_parlamento_2023",
+  "declaration": null,
+  "election_registry": "motor/configuracion/registro_electoral.yaml",
+  "election_date": "2023-05-28",
+  "electoral_identity_sha256": "8a5b4c286951c4d66c5326ab7f395fa43cba5ce0e4ce4af74009f6a58ce66420"
+}

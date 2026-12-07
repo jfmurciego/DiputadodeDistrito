@@ -19,7 +19,7 @@ from tests.test_t568_vigente_2026 import raiz_2023  # T-594: la vigente de 2023 
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-electorales.yml"
-# Votos: literales del ZIP oficial Infoelectoral 2023 (configuracion/contratos_infoelectoral.yaml, sha e78fc231…), que el reparto
+# Votos: literales del ZIP oficial Infoelectoral 2023 (motor/configuracion/contratos_infoelectoral.yaml, sha e78fc231…), que el reparto
 # a claves de sección 2026 conserva. Secciones y mesas: recuentos del fixture de ensayo (MANIFEST de #801, T-333).
 ESPERADO = {
     "nac22": ("congreso_huesca", "02", 285, 401, 117735, "Congreso Huesca"),
@@ -77,8 +77,8 @@ class ContratosDeEnsayo(unittest.TestCase):
 
     def test_sha256_de_ensayo_es_la_del_manifest_sin_pendientes(self):
         # T-391: contrato <-> MANIFEST sin red. El contraste contra el release es del Operador (docs/registro/2026-11-16_t391-sha-ensayo.md).
-        man = json.loads((ROOT / "configuracion/ensayo_congreso_2026-11-29_MANIFEST.json").read_text(encoding="utf-8"))
-        raw = yaml.safe_load((ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
+        man = json.loads((ROOT / "motor/configuracion/ensayo_congreso_2026-11-29_MANIFEST.json").read_text(encoding="utf-8"))
+        raw = yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
         por_id = {f["election_id_ensayo"]: f["sha256"] for f in man["files"].values()}
         self.assertEqual(len(por_id), 3)
         for eid, sha in por_id.items():
@@ -86,7 +86,7 @@ class ContratosDeEnsayo(unittest.TestCase):
         self.assertFalse([k for k, c in raw["contracts"].items() if c.get("source_sha256") == "PENDIENTE_T333"])
 
     def test_control_negativo_huella_distinta_o_pendiente_falla(self):
-        man = json.loads((ROOT / "configuracion/ensayo_congreso_2026-11-29_MANIFEST.json").read_text(encoding="utf-8"))
+        man = json.loads((ROOT / "motor/configuracion/ensayo_congreso_2026-11-29_MANIFEST.json").read_text(encoding="utf-8"))
         esperada = man["files"]["nac22"]["sha256"]
         for malo in ("0" * 64, "PENDIENTE_T333"):
             with self.assertRaises(AssertionError, msg=malo):
@@ -97,7 +97,7 @@ class ContratosDeEnsayo(unittest.TestCase):
         self.assertFalse(row["rehearsal"])
 
     def test_un_contrato_de_ensayo_con_excepcion_o_estado_distinto_se_rechaza(self):
-        raw = yaml.safe_load((ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
+        raw = yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
         base = raw["contracts"]["congreso_huesca_2026-11-29"]
         casos = {
             "estado": {**base, "source_status": "DEFINITIVE"},
@@ -117,7 +117,7 @@ class ContratosDeEnsayo(unittest.TestCase):
 
 class ResolverSha256(unittest.TestCase):
     def _con_sha(self, sha):
-        raw = yaml.safe_load((ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
+        raw = yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
         row = {**raw["contracts"]["congreso_huesca_2026-11-29"], "source_sha256": sha}
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -295,7 +295,7 @@ class TerminalDelEnsayo(unittest.TestCase):
 
 
 FIXTURE_MAIN = ROOT / "tests" / "fixtures" / "preparacion_resultados_electorales_main_1.0.16.yml"
-FIXTURE_MAIN_SHA256 = "593d43b831df003a8c7aa382f36c631df8342a04027cc6cbf7f3aa375f5c72f3"
+FIXTURE_MAIN_SHA256 = "451641edacc75f912ae2eb605cee0583061477b681fdaf040949c8a7482a70f9"
 BLOQUE_MINSAIT = """    # T-332: el ensayo se etiqueta como tal en el paquete y nunca es elegible.
     if [[ "$(jq -r '.rehearsal|tostring' .ddd-minsait-contract.json)" == true ]]; then
       eligible_args=(--source-class rehearsal --adapter-label minsait_provisional/ensayo/1.0)

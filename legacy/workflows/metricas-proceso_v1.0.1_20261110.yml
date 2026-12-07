@@ -6,8 +6,8 @@
 # NOMBRE DE VERSIÓN: Métricas del proceso
 # FECHA: 2026-11-08
 # ESTADO: candidato
-# QUÉ HACE: cada lunes y por workflow_dispatch regenera orchestracion/metricas_proceso.json (y su espejo
-#   web/dashboard/metricas_proceso.json) con herramientas/metricas_proceso.py y lo registra con la app ddd-registro.
+# QUÉ HACE: cada lunes y por workflow_dispatch regenera motor/orchestracion/metricas_proceso.json (y su espejo
+#   web/dashboard/metricas_proceso.json) con motor/herramientas/metricas_proceso.py y lo registra con la app ddd-registro.
 #   Solo lee la API; no lanza ni publica.
 # CAMBIOS: versión inicial (T-65).
 # MOTIVO: medir % de 00 a la primera, minutos de Actions, PR y coste de agentes sin modelo (FRAMEWORK §8).
@@ -60,10 +60,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python herramientas/metricas_proceso.py --espejo web/dashboard/metricas_proceso.json
+          python motor/herramientas/metricas_proceso.py --espejo web/dashboard/metricas_proceso.json
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
-          git add orchestracion/metricas_proceso.json web/dashboard/metricas_proceso.json
+          git add motor/orchestracion/metricas_proceso.json web/dashboard/metricas_proceso.json
           if git diff --cached --quiet; then echo "Sin cambios en las métricas."; exit 0; fi
           git commit -m "datos: métricas del proceso"
           for intento in 1 2 3; do
