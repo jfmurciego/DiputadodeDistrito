@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
@@ -92,7 +92,7 @@ def _verify_remote(candidate: dict, observed: dict, *, label: str) -> dict:
 
 def _historical_product_reuse(root: Path, *, plan: dict, current_identity: str) -> dict:
     import yaml
-    catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+    catalog = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
     row = next(
         (r for r in catalog.get("territories") or [] if str(r.get("territory_id") or "") == str(plan["territory_id"])),  # T-349: exacto
         None,
@@ -558,8 +558,8 @@ def register_pair(
     remote = _json(remote_verification_path)
     pair = build_pair(root_dir=root, territory=territory, remote_verification=remote)
     pair_path = (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / pair["territory_id"]
         / "evidencia"
         / "pares_fuentes"
@@ -581,7 +581,7 @@ def register_pair(
         existing = pair
     pair_rel = pair_path.relative_to(root).as_posix()
     _set_pair_pointer(
-        root / "motor/configuracion/catalogo_preparacion.yaml",
+        raiz_motor(root) / "configuracion/catalogo_preparacion.yaml",
         territory_id=pair["territory_id"],
         edition=pair["edition"],
         pair_rel=pair_rel,

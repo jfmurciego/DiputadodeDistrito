@@ -49,8 +49,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 INDICE = ROOT / "motor/orchestracion" / "fuentes_r2.json"
 SALIDA_CAMBIADA = 54
 SALIDA_CORRUPTO = 53

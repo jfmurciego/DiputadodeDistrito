@@ -71,7 +71,7 @@ class BajarFuentes(unittest.TestCase):
         self.raiz = Path(self._t.name) / "raiz"
         (self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA").mkdir(parents=True)
         (self.raiz / "motor/configuracion/historico_epoca").mkdir(parents=True)
-        (self.raiz / "motor/herramientas").mkdir()
+        (self.raiz / "motor/herramientas").mkdir(parents=True)
         shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         contrato = {
             "seccionado": {"origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2020.zip", "fichero": "seccionado_2020.zip",

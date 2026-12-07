@@ -173,7 +173,7 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_siel_provider_requires_exact_validated_snapshot_and_marks_package_eligible(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",
@@ -237,7 +237,7 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_siel_prepare_fails_if_embedded_contract_is_invalid(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",
@@ -294,7 +294,7 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_snapshot_hash_drift_blocks_before_adapter(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",

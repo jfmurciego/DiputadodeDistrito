@@ -29,7 +29,7 @@ class Equivalencia(unittest.TestCase):
         import shutil
         import tempfile
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "motor/configuracion").mkdir()
+            (Path(d) / "motor/configuracion").mkdir(parents=True)
             for suf in (".csv", ".json"):
                 shutil.copy(ROOT / f"motor/configuracion/equivalencia_secciones_congreso_2023{suf}", Path(d) / "motor/configuracion")
             c = Path(d) / "motor/configuracion/equivalencia_secciones_congreso_2023.csv"

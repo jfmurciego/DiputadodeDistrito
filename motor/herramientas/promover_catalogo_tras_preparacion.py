@@ -19,8 +19,9 @@ from herramientas.catalogo_preparacion import validate_repository
 from herramientas.persistir_estado_operativo_compartido import persist_rederived_tree
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
@@ -399,8 +400,8 @@ def promote(
     )
     identity_sha = identity["territorial_identity_sha256"]
     version_root = (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / carpeta_de(root, territory_id)
         / "evidencia"
         / "fuentes_territoriales"
@@ -440,7 +441,7 @@ def promote(
     receipt_path.write_text(rendered_receipt, encoding="utf-8")
 
     src_raw = state.get("territorial_source_declaration")
-    durable_declaration = root / str(src_raw) if src_raw else root / "motor/territorios" / carpeta_de(root, territory_id) / "config" / "fuentes_oficiales.yaml"
+    durable_declaration = root / str(src_raw) if src_raw else raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "config" / "fuentes_oficiales.yaml"
     durable_declaration.parent.mkdir(parents=True, exist_ok=True)
     if source_declaration_abs.resolve() != durable_declaration.resolve():
         shutil.copy2(source_declaration_abs, durable_declaration)

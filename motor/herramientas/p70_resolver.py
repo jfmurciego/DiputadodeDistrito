@@ -21,10 +21,11 @@ import json
 import re
 import sys
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 
 CATALOGO = "motor/orchestracion/catalogo_procedencia.json"
 REGISTRO = "motor/configuracion/registro_electoral.yaml"
@@ -56,7 +57,7 @@ def run_p10(root: Path, territorio: str) -> str:
 
 def _edicion_catalogo(root: Path, t: str) -> str:
     from ddd_core.territorio_ids import carpeta_de
-    cat = root / "motor/territorios" / carpeta_de(root, t) / "evidencia" / "catalogo"
+    cat = raiz_motor(root) / "territorios" / carpeta_de(root, t) / "evidencia" / "catalogo"
     ed = sorted({m.group(1) for p in cat.glob("electoral_product_*.json") if (m := re.search(r"_(\d{4})\.json$", p.name))})
     if len(ed) != 1:
         raise ValueError(f"P70_EDICION_NO_UNICA: {t} tiene producto electoral en las ediciones {ed}")

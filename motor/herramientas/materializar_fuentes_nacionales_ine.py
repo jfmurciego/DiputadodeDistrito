@@ -23,7 +23,7 @@ import geopandas as gpd
 from shapely.validation import explain_validity
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.crosswalk_nacional import FIELDS, validate_rows
 
 POPULATION_URL = "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv"

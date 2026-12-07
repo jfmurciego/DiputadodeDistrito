@@ -155,7 +155,7 @@ class ArchivoOrigen(unittest.TestCase):
         from herramientas import archivo_origen as ao
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/orchestracion").mkdir()
+            (root / "motor/orchestracion").mkdir(parents=True)
             from herramientas import rutas_r2
             k = rutas_r2.ruta_estado("aut06", "ddd-audit-1")
             r2 = {k: {"sha256": "f" * 64, "run": "41037133399", "bytes": 1}}

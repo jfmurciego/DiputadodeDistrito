@@ -110,7 +110,7 @@ class Principal(Base):
         from unittest import mock
         (self.td / "docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         (self.td / pr.LISTA).write_bytes(self.lista.read_bytes())
-        (self.td / "motor/orchestracion").mkdir()
+        (self.td / "motor/orchestracion").mkdir(parents=True)
         (self.td / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
         self.r2[TOP] = "otro"
         sha = hashlib.sha256(self.lista.read_bytes()).hexdigest()
@@ -219,7 +219,7 @@ class ArbolNuevo(unittest.TestCase):
 
     def catalogo(self, ediciones):
         td = Path(tempfile.mkdtemp())
-        (td / "motor/configuracion").mkdir()
+        (td / "motor/configuracion").mkdir(parents=True)
         import yaml
         (td / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
         return td
@@ -239,7 +239,7 @@ class ArbolNuevo(unittest.TestCase):
             w = csv.writer(fh)
             w.writerow(CAB)
             w.writerow([P10_B, "", "", "P10", 5, "zb", "m", "", "", ""])
-        (td / "motor/orchestracion").mkdir()
+        (td / "motor/orchestracion").mkdir(parents=True)
         (td / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
         borradas = []
         with mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}), mock.patch.object(

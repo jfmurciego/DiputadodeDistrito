@@ -42,7 +42,7 @@ class ParadaSoloPublicacion(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(estado._published_territories(root), set())
-            (root / "motor/orchestracion").mkdir()
+            (root / "motor/orchestracion").mkdir(parents=True)
             (root / "motor/orchestracion/publicaciones_visor.json").write_text(
                 json.dumps({"products": [{"territory_id": "nac27"}, {"id": "sin-territorio"}]}),
                 encoding="utf-8",

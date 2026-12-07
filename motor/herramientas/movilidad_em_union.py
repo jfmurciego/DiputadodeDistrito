@@ -28,7 +28,7 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 import sys as _sys
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path:
     _sys.path.insert(0, _RAIZ)
 from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito e ids por el resolutor, nunca por prefijo)
@@ -38,8 +38,8 @@ sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from numeracion_publica import numero_publico  # noqa: E402  (distritos 1..K en lo que sale del módulo)
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
 DIR = ROOT / "datos" / "movilidad"
 AREAS_CSV = DIR / "areas_movilidad_2019.csv"

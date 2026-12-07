@@ -54,8 +54,8 @@ def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.eleccion_por_defecto import ELECCION_POR_DEFECTO  # noqa: E402,F401
 from ddd_core import territorio_ids  # noqa: E402  (T-220: lectura con id viejo o nuevo)
 

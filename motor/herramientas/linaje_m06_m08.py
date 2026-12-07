@@ -24,14 +24,15 @@ sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import resultados_ligeros as rl  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 
 def m06_run_acreditado(m08_run: object, territorio: str, root: Path = ROOT) -> str | None:
     """Run del M06 que consumió la 04 del run `m08_run`, según su manifiesto; None si no lo acredita."""
-    ruta = root / "motor/territorios" / carpeta_de(root, territorio) / "evidencia" / "ejecuciones_completas" / f"{m08_run}.json"
+    ruta = raiz_motor(root) / "territorios" / carpeta_de(root, territorio) / "evidencia" / "ejecuciones_completas" / f"{m08_run}.json"
     try:
         man = json.loads(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError):

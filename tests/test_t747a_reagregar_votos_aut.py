@@ -157,14 +157,14 @@ class Regenerar(Base):
         with self.assertRaises(rv.VotosError) as e:
             self.regenerar_primera_vez(csv_nuevo)
         sha = str(e.exception).split("informe_sha256=")[1].split(";")[0].split(",")[0].strip()
-        (self.raiz / "motor/configuracion").mkdir(exist_ok=True)
+        (self.raiz / "motor/configuracion").mkdir(parents=True, exist_ok=True)
         (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": sha, "decision": "aceptado por el Planificador (prueba)"}]}), encoding="utf-8")
         self.regenerar_primera_vez(csv_nuevo)
         self.assertEqual([r for r, _ in self.subidas], ["sekzioa/02-202602/22.json"])
         self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), csv_nuevo)
 
     def test_decision_registrada_de_otro_informe_no_vale(self):
-        (self.raiz / "motor/configuracion").mkdir(exist_ok=True)
+        (self.raiz / "motor/configuracion").mkdir(parents=True, exist_ok=True)
         (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": "0" * 64, "decision": "x"}]}), encoding="utf-8")
         with self.assertRaises(rv.VotosError):
             self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n")

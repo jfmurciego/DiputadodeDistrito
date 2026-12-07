@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path: sys.path.insert(0, str(ROOT / "motor"))
 from ddd_core.congreso_feasibility import evaluate_national
 
 DOC = ROOT/'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012'

@@ -56,7 +56,7 @@ class Archivista(unittest.TestCase):
     def setUp(self):
         self.td = tempfile.TemporaryDirectory()
         self.root = Path(self.td.name)
-        (self.root / "motor/orchestracion").mkdir()
+        (self.root / "motor/orchestracion").mkdir(parents=True)
         (self.root / arc.CATALOGO).write_text(json.dumps({"t": {"cantabria": {
             "territory_id": "cantabria",
             "x": {"artifact_name": "ddd-state-41037133327-M06"},
@@ -316,7 +316,7 @@ class PaqueteMinimo(unittest.TestCase):
         self.assertFalse(arc.es_del_publicado("ddd-audit-300", "cantabria", "300", pub))
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/orchestracion").mkdir()
+            (root / "motor/orchestracion").mkdir(parents=True)
             (root / arc.VISOR).write_text(json.dumps({"products": [
                 {"kind": "canonical_m06", "territory_id": "aut06", "run_id": "100"},
                 {"kind": "canonical_m08", "territory_id": "aut06", "run_id": "200"},

@@ -27,14 +27,14 @@ from pathlib import Path
 # debe conservar acceso a los paquetes del repositorio (herramientas, ddd_core).
 # Al ejecutar un fichero, Python pone motor/herramientas/ en sys.path[0], no la raíz.
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
+if str(_REPO_ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT / "motor"))
 
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, variantes, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 from ddd_core import territorio_ids as _ti  # noqa: E402
@@ -740,7 +740,7 @@ def _source_next_steps(
 
 def _decision_pair(root: Path, rel: str) -> dict:
     """Una decisión registrada del propietario: territorios y par de años salen del JSON, no del código."""
-    if not rel.startswith("motor/configuracion/decisiones/") or not rel.endswith(".json"):
+    if not rel.startswith("configuracion/decisiones/") or not rel.endswith(".json"):
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_PATH_MISSING_OR_INVALID")
     path = ruta_existente(raiz_motor(root), rel)
     if not path.is_file():

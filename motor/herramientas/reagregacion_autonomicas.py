@@ -46,14 +46,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 import equivalencia_seccionados as eqs  # noqa: E402
 import fuente_nazioenbehatokia as fnb  # noqa: E402
 import reagregacion_historico as rh  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id, resolver_id  # noqa: E402  (T-220: id viejo o nuevo)
 
 SCHEMA = "ddd.reagregacion-autonomicas/1.0"
@@ -128,7 +129,7 @@ def leer_calendario(raiz: Path = ROOT) -> dict[str, list[dict]]:
 
 def leer_composicion(comunidad: str, raiz: Path = ROOT) -> dict[str, str]:
     """{cusec vigente: distrito} de motor/datos/composicion/<comunidad>.csv."""
-    with open(fichero_por_id(raiz / "motor/datos/composicion", "{}.csv", comunidad), encoding="utf-8", newline="") as f:
+    with open(fichero_por_id(raiz_motor(raiz) / "datos/composicion", "{}.csv", comunidad), encoding="utf-8", newline="") as f:
         return {r["seccion"]: r["distrito"] for r in csv.DictReader(f)}
 
 
@@ -146,7 +147,7 @@ def composicion_vigente(aut: str, raiz: Path = ROOT) -> tuple[Path, str]:
     c = [k for k, v in fich.items() if v["territorio"] == aut and str(v["run_id"]) == run]
     if len(c) != 1:
         raise SystemExit(f"SIN_COMPOSICION_DEL_RUN {aut} run {run}: {c}")
-    ruta = raiz / "motor/datos/composicion" / c[0]
+    ruta = raiz_motor(raiz) / "datos/composicion" / c[0]
     if eqs.sha256(ruta) != fich[c[0]]["sha256_csv"]:
         raise SystemExit(f"COMPOSICION_SHA_DISTINTO {ruta}")
     return ruta, run

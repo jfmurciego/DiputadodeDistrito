@@ -87,8 +87,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from ddd_core import territorio_ids as tids  # noqa: E402
 try:  # T-717: copiada sin el paquete `herramientas` (tests, runners) se usa el módulo vecino
     from herramientas import aws_r2  # noqa: E402

@@ -31,9 +31,10 @@ import json
 import re
 import sys
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 
 _TERR = re.compile(r"^[a-z0-9_]+$")
@@ -54,7 +55,7 @@ def elemento_lote(r: dict, territorio: str) -> str:
 
 
 def _candidatos(root: Path, territorio: str) -> list[str]:
-    d = root / "motor/territorios" / territorio / "evidencia" / "ejecuciones_completas"
+    d = raiz_motor(root) / "territorios" / territorio / "evidencia" / "ejecuciones_completas"
     return sorted((p.stem for p in d.glob("*.json") if p.stem.isdigit()), key=int, reverse=True)
 
 
@@ -62,7 +63,7 @@ def _mapa_sin_puerta_04(root: Path, run: str, territorio: str) -> bool:
     """00 (SUCCESS o no) con M06 validado y sin puerta 04 validada: un producto más nuevo que aún no se puede publicar."""
     from resolver_cadena_publicacion import _fase, _validada
     try:
-        rec = json.loads((root / "motor/territorios" / territorio / "evidencia" / "ejecuciones_completas" / f"{run}.json").read_text(encoding="utf-8"))
+        rec = json.loads((raiz_motor(root) / "territorios" / territorio / "evidencia" / "ejecuciones_completas" / f"{run}.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return False
     return _validada(_fase(rec, "02")) and not _validada(_fase(rec, "04"))  # sea cual sea el status: si hay mapa nuevo, no se cae al viejo

@@ -31,10 +31,11 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 
 
 
@@ -45,7 +46,7 @@ def _anios(d: dict[str, Any]) -> tuple[int | None, int | None]:
 
 
 def desajuste(root: Path, territory_id: str, edition: str) -> dict[str, Any] | None:
-    catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+    catalog = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
     # Igualdad exacta, como la puerta de P20 (`r.get("territory_id") == territory_id`): se mira la misma fila que acredita.
     rows = [r for r in catalog.get("territories") or [] if r.get("territory_id") == territory_id]
     if len(rows) != 1:

@@ -60,6 +60,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 import fuente_nazioenbehatokia as fnb  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ELECCIONES = {"201111": "2011_11", "201512": "2015_12", "201606": "2016_06", "201904": "2019_04", "201911": "2019_11", "202307": "2023"}
 ACREDITADOS = "motor/configuracion/alias_siglas_boe_espejo.csv"
@@ -118,7 +119,7 @@ def prueba_etiqueta(b: str, s: str) -> str | None:
 
 def _leer_boe(raiz: Path, rel: str) -> dict:
     out: dict = collections.defaultdict(dict)
-    with (raiz / f"motor/configuracion/resultados_oficiales_congreso_{rel}.csv").open(encoding="utf-8", newline="") as fh:
+    with (raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{rel}.csv").open(encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
             out[r["codigo"]][r["partido"]] = int(r["votos"])
     return out
@@ -151,7 +152,7 @@ def _parrafos(xml: str) -> list:
 
 def _cpro_por_junta(raiz: Path, rel: str) -> dict:
     nombres = {}
-    with (raiz / f"motor/configuracion/resultados_oficiales_congreso_{rel}.csv").open(encoding="utf-8", newline="") as fh:
+    with (raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{rel}.csv").open(encoding="utf-8", newline="") as fh:
         for r in csv.DictReader(fh):
             nombres[norm(r["provincia"])] = r["codigo"]
     return nombres
@@ -309,8 +310,8 @@ def generar(espejo: Path, raiz: Path = ROOT, manifiesto: dict | None = None, ele
     ok, no = [], []
     pendientes: list = []
     for k, rel in (elecciones or ELECCIONES).items():
-        ficha = json.loads((raiz / f"motor/configuracion/resultados_oficiales_congreso_{rel}.json").read_text(encoding="utf-8"))
-        fuente = {"boe": ficha["boe"], "doc": ficha["sha256_xml"], "csv": sha256(raiz / f"motor/configuracion/resultados_oficiales_congreso_{rel}.csv")}
+        ficha = json.loads((raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{rel}.json").read_text(encoding="utf-8"))
+        fuente = {"boe": ficha["boe"], "doc": ficha["sha256_xml"], "csv": sha256(raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{rel}.csv")}
         boe = _leer_boe(raiz, rel)
         comp = _composicion(raiz, k)
         decision = _decision(raiz)
@@ -398,7 +399,7 @@ def comprobar(raiz: Path = ROOT) -> list:
         err.append("CABECERA_ACREDITADOS")
     claves = collections.Counter((f[0], f[1], f[2]) for f in filas)
     err += [f"CLAVE_REPETIDA {k}" for k, n in claves.items() if n > 1]
-    fichas = {k: json.loads((raiz / f"motor/configuracion/resultados_oficiales_congreso_{rel}.json").read_text(encoding="utf-8"))
+    fichas = {k: json.loads((raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{rel}.json").read_text(encoding="utf-8"))
               for k, rel in ELECCIONES.items()}
     for f in filas:
         d = dict(zip(CAB, f))
@@ -420,7 +421,7 @@ def comprobar(raiz: Path = ROOT) -> list:
                 err.append(f"ROTULO_FUERA_DEL_EXTRACTO {d['eleccion']} {d['provincia']} {d['sigla_boe']}")
         elif (d["fuente_boe"], d["sha256_documento_boe"]) != (fi["boe"], fi["sha256_xml"]):
             err.append(f"FUENTE_BOE {d['eleccion']} {d['sigla_boe']}")
-        if d["sha256_csv_boe"] != sha256(raiz / f"motor/configuracion/resultados_oficiales_congreso_{ELECCIONES[d['eleccion']]}.csv"):
+        if d["sha256_csv_boe"] != sha256(raiz_motor(raiz) / f"configuracion/resultados_oficiales_congreso_{ELECCIONES[d['eleccion']]}.csv"):
             err.append(f"SHA_CSV_BOE {d['eleccion']}")
         if not d["regla"].split(":")[0] in ("ETIQUETA", "FAMILIA", "COMPOSICION_BOE", "DECISION_PROPIETARIO") or not d["prueba"] or not d["siglas_espejo"]:
             err.append(f"SIN_PRUEBA {d['eleccion']} {d['provincia']} {d['sigla_boe']}")

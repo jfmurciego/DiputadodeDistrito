@@ -184,7 +184,7 @@ class Comprobar(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
-        (self.root / "motor/orchestracion").mkdir()
+        (self.root / "motor/orchestracion").mkdir(parents=True)
         prods = [{"kind": "canonical_m06", "territory_id": t, "run_id": r, "blob_sha": "b", "sha256": "s"}
                  for t, r in (("a", "10"), ("b", "20"), ("c", "30"), ("c", "5"), ("d", "40"))]
         (self.root / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}))
@@ -200,7 +200,7 @@ class Comprobar(unittest.TestCase):
 
     def test_rojo_si_falta_y_verde_con_excepcion(self):
         self.assertEqual(ao.comprobar(self.root)["faltan"], ["c"])  # c publica el run 30; R2 solo tiene el 5
-        (self.root / "motor/configuracion").mkdir()
+        (self.root / "motor/configuracion").mkdir(parents=True)
         (self.root / ao.EXCEPCIONES).write_text(json.dumps({"territorios": ["c", "a"]}))
         r = ao.comprobar(self.root)
         self.assertEqual(r, {"faltan": [], "sobran_excepciones": ["a"]})

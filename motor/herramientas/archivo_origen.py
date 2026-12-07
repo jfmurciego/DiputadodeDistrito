@@ -73,10 +73,10 @@ import archivar_artefactos_r2 as ar  # noqa: E402
 import composicion_m06 as cm  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
-_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[2])
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 if _RAIZ_T717 not in __import__("sys").path:
     __import__("sys").path.insert(0, _RAIZ_T717)
 try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino

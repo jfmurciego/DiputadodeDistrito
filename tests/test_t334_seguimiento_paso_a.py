@@ -73,7 +73,7 @@ class Seguimiento(unittest.TestCase):
                          json.loads(origen.with_suffix(".json").read_text("utf-8"))["csv"]["sha256"])
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "motor/configuracion").mkdir()
+            (raiz / "motor/configuracion").mkdir(parents=True)
             tabla = raiz / "motor/configuracion" / origen.name
             shutil.copy(origen, tabla)
             shutil.copy(origen.with_suffix(".json"), tabla.with_suffix(".json"))

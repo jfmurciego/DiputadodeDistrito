@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 ELECTORAL_SKIP_ACTIVATIONS = {
@@ -94,11 +95,11 @@ def optimization_lineage(
 
 def registered_election(root_dir: Path, territory_id: str) -> dict:
     """T-576: elección del registro vigente (`election_id`, `election_date`) del territorio; None si no figura (p. ej. un id de prueba)."""
-    path = root_dir / "motor/configuracion" / "registro_electoral.yaml"
+    path = raiz_motor(root_dir) / "configuracion" / "registro_electoral.yaml"
     row = None
     if path.is_file():
         territories = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories") or {}
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
             from ddd_core.territorio_ids import en_mapa
             row = en_mapa(territories, territory_id)

@@ -10,10 +10,11 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]  # T-608: por ruta (promover_catalogo_operacional.py) `herramientas.*` se importa en funciones
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 
 SHARED_PATHS = (
     "motor/orchestracion/estado_operativo.json",
@@ -161,7 +162,7 @@ def _regenerate(root: Path, edition: str, *, sync_dashboard_assets: bool) -> Non
     state = build(root, edition)
     write_state(
         state,
-        root / "motor/orchestracion/estado_operativo.json",
+        raiz_motor(root) / "orchestracion/estado_operativo.json",
         root / "datos/publicado/dashboard/status.json",
     )
     if (root / "README.md").is_file():  # T-751: no-op si el README no lleva marcadores de estado

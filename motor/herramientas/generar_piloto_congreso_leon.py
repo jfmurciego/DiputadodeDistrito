@@ -22,6 +22,7 @@ from ddd_core.congreso_pilot_adapter import (
     split_inventory, state_from_candidate,
 )
 from herramientas.diagnosticar_factibilidad_congreso_k_multiple import _node_ordering
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ORDERS = ("cusec", "degree_desc", "population_desc", "hash_order",
           "degree_asc", "population_asc", "degree_pop_asc",
@@ -57,8 +58,8 @@ def write_json(path: Path, value):
 
 def _load_bound_inputs(root: Path, cpro: str):
     preflight = root / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
-    product = root / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
-    contract_path = root / "motor/territorios/congreso/contrato_congreso_2026.json"
+    product = raiz_motor(root) / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
+    contract_path = raiz_motor(root) / "territorios/congreso/contrato_congreso_2026.json"
     unit_path = product / "unidades" / f"{cpro}.json.gz"
     bound = evaluate_unit(preflight_path=preflight / "PREFLIGHT.json",
                           checkpoint_path=preflight / "CHECKPOINT.json",

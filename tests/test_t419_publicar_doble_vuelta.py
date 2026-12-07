@@ -84,8 +84,8 @@ class Montaje:
                 indice[t] = {"geojson": {"sha256": sha(g)}}
         sitio.mkdir(parents=True, exist_ok=True)
         (sitio / "INDEX.json").write_text(json.dumps({"territorios": indice}), encoding="utf-8")
-        (td / "motor/orchestracion").mkdir()
-        (td / "motor/configuracion").mkdir()
+        (td / "motor/orchestracion").mkdir(parents=True)
+        (td / "motor/configuracion").mkdir(parents=True)
         (td / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
             {"kind": "canonical_m08", "territory_id": t, "territory_label": f"Congreso {n}"} for t, n in (("nac01", "Álava"), ("nac02", "Albacete"))]}), encoding="utf-8")
         filas = []
@@ -247,7 +247,7 @@ class Publicar(unittest.TestCase):
 
     def test_sin_fijado_no_hace_nada(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
-            Path(t, "motor/configuracion").mkdir()
+            Path(t, "motor/configuracion").mkdir(parents=True)
             self.assertIsNone(pdv.publicar(Path(t), Path(d), lambda *a: 1 / 0, "b"))
             self.assertEqual(list(Path(d).iterdir()), [])
 

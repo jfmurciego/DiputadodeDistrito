@@ -40,7 +40,7 @@ import zipfile
 from collections import defaultdict
 from pathlib import Path
 import sys as _sys
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path:
     _sys.path.insert(0, _RAIZ)
 from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito e ids por el resolutor, nunca por prefijo)
@@ -48,8 +48,9 @@ from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito e ids por el 
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -168,8 +169,8 @@ def _bootstrap_contract(root: Path, p: dict) -> None:
     try:
         (work / "motor/configuracion").mkdir(parents=True)
         (work / "motor/inputs").mkdir()
-        shutil.copy2(root / "motor/configuracion/politica_generacion_territorial_2025.yaml", work / "motor/configuracion")
-        shutil.copy2(root / "motor/configuracion/particiones_insulares_2025.json", work / "motor/configuracion")
+        shutil.copy2(raiz_motor(root) / "configuracion/politica_generacion_territorial_2025.yaml", work / "motor/configuracion")
+        shutil.copy2(raiz_motor(root) / "configuracion/particiones_insulares_2025.json", work / "motor/configuracion")
         (work / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
             f"territories:\n  - {{territory_id: {p['territory_id']}, name: {p['label']}, province_codes: ['{p['code']}'], "
             "batch: piloto_congreso, status: bootstrap, contract_level: bootstrap_m01_m03}\n", encoding="utf-8")
@@ -230,12 +231,12 @@ def sort_by_province_code(root: Path) -> None:
     ids.update({f"{p['territory_id']}," : p["code"] for p in rows})
     ids.update({f"{p['territory_id']}\n": p["code"] for p in rows})
     labels = {f"{p['label']}\n": p["code"] for p in rows}
-    _sort_lines(root / "motor/configuracion/catalogo_territorios_espana_2025.yaml",
+    _sort_lines(raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml",
                 lambda l: l.startswith("  - {territory_id: nac"), ids)
     _sort_lines(root / "datos/fuentes/territorios_espana.yaml", lambda l: l.startswith("  - {id: nac"), ids)
-    _sort_lines(root / "motor/configuracion/registro_electoral.yaml", lambda l: l.startswith("  nac"), ids)
-    _sort_blocks(root / "motor/configuracion/preparacion_legislatura_vigente.yaml", "  - territory_id: nac", ids)
-    _sort_blocks(root / "motor/configuracion/catalogo_preparacion.yaml", "- territory_id: nac", ids)
+    _sort_lines(raiz_motor(root) / "configuracion/registro_electoral.yaml", lambda l: l.startswith("  nac"), ids)
+    _sort_blocks(raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml", "  - territory_id: nac", ids)
+    _sort_blocks(raiz_motor(root) / "configuracion/catalogo_preparacion.yaml", "- territory_id: nac", ids)
     for workflow in WORKFLOWS:
         path = root / ".github/workflows" / workflow
         _sort_lines(path, lambda l: l.startswith("          - Congreso ") and not l.startswith("          - Congreso 350 "),
@@ -271,11 +272,11 @@ def _scope_province(scope: str) -> str:
 
 def regional_bridges(root: Path, code: str) -> list[dict]:
     """Puentes gobernados en los contratos autonómicos cuyo ámbito cae en la provincia `code`."""
-    master = yaml.safe_load((root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
+    master = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
     found: list[dict] = []
     for row in master["territories"]:
         tid = row["territory_id"]
-        path = root / f"motor/territorios/{tid}/config/{tid}_2025.yaml"
+        path = raiz_motor(root) / f"territorios/{tid}/config/{tid}_2025.yaml"
         if code not in [str(c).zfill(2) for c in row.get("province_codes") or []] or not path.is_file():
             continue
         cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -301,7 +302,7 @@ def inherit_bridges(root: Path, zip_path: Path) -> dict[str, list[str]]:
     known = sections_2023(zip_path)
     report: dict[str, list[str]] = {}
     for p in provinces(root):
-        path = root / f"motor/territorios/{p['territory_id']}/config/{p['territory_id']}_2025.yaml"
+        path = raiz_motor(root) / f"territorios/{p['territory_id']}/config/{p['territory_id']}_2025.yaml"
         if p["code"] in INSULAR or not path.is_file():
             continue
         bridges = [b for b in regional_bridges(root, p["code"]) if b["u"] in known and b["v"] in known]
@@ -318,15 +319,15 @@ def inherit_bridges(root: Path, zip_path: Path) -> dict[str, list[str]]:
 
 
 def generate(root: Path, zip_path: Path) -> list[str]:
-    master_path = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+    master_path = raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml"
     existing = {row["territory_id"] for row in yaml.safe_load(master_path.read_text(encoding="utf-8")).get("pilot_territories") or []}
     zip_sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-    template = (yaml.safe_load((root / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+    template = (yaml.safe_load((raiz_motor(root) / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
                 ["contracts"][f"{territorio_ids.id_legacy(TEMPLATE)}_{ELECTION_DATE}"])
     if zip_sha != template["source_sha256"]:
         raise ValueError("El ZIP no es el oficial declarado en el contrato de Huesca")
     stats = electoral_stats(zip_path)
-    sources_template = (root / f"motor/territorios/{TEMPLATE}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8")
+    sources_template = (raiz_motor(root) / f"territorios/{TEMPLATE}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8")
     added: list[str] = []
     for p in provinces(root):
         if p["territory_id"] in existing or (p["code"] in INSULAR and not _partition(root, p["territory_id"])):
@@ -339,7 +340,7 @@ def generate(root: Path, zip_path: Path) -> list[str]:
                 f"name: {label}, province_codes: ['{code}'], batch: congreso_provincias, status: generation_ready, "
                 f"contract_level: production_m01_m06, production_authorization: AUTHORIZED, k_districts: {k}, "
                 f"k_source: formula, k_rationale: \"{_rationale(p)}\"}}")
-        _insert_before(root / "motor/configuracion/politica_generacion_territorial_2025.yaml", "\narchipelago:", f"""
+        _insert_before(raiz_motor(root) / "configuracion/politica_generacion_territorial_2025.yaml", "\narchipelago:", f"""
   {tid}:
     k: {k}
     k_source: formula
@@ -354,18 +355,18 @@ def generate(root: Path, zip_path: Path) -> list[str]:
       evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.{TEMPLATE}.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 """)
-        _append(root / "motor/configuracion/preparacion_legislatura_vigente.yaml", f"""  - territory_id: {tid}
+        _append(raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml", f"""  - territory_id: {tid}
     pilot_code: {p['pilot_code']}
     name: {label}
     election_id: {election_id}
     election_date: '{ELECTION_DATE}'
     territorial: {{population_required_year: 2023, population_current_year: 2025, population_selected_year: 2023, population_lag_years: 0, population_reference_date: '2023-01-01', section_required_year: 2023, section_current_year: 2025, section_selected_year: 2023, section_lag_years: 0, section_reference_label: 'Secciones_2023', temporal_evidence: motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json, action: ACQUIRE_WRONG_YEAR, reason: 'Congreso: elección general del 23-07-2023; población por sección y seccionado oficial 2023, contemporáneos de la elección.'}}
     electoral: {{source: 'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 23-07-2023', granularity: section_party, action: ACQUIRE, definitive_gap_status: NOT_EVALUATED}}""")
-        _append(root / "motor/configuracion/registro_electoral.yaml",
+        _append(raiz_motor(root) / "configuracion/registro_electoral.yaml",
                 f"  {tid}: {{pilot_code: {p['pilot_code']}, name: {label}, election_id: {election_id}, "
                 f"election_date: '{ELECTION_DATE}', title: Congreso de los Diputados 2023 — {p['name']}}}")
         _append(root / "datos/fuentes/territorios_espana.yaml", f"  - {{id: {tid}, name: {label}, province_codes: ['{code}']}}")
-        _append(root / "motor/configuracion/catalogo_preparacion.yaml", f"""- territory_id: {tid}
+        _append(raiz_motor(root) / "configuracion/catalogo_preparacion.yaml", f"""- territory_id: {tid}
   name: {label}
   editions:
     '2025':
@@ -383,7 +384,7 @@ def generate(root: Path, zip_path: Path) -> list[str]:
       production_authorization: AUTHORIZED
       last_valid_checkpoint: null""")
         expected = "\n".join(f"      {key}: {repr(value) if key == 'ccaa' else value}" for key, value in e.items())
-        _append(root / "motor/configuracion/contratos_infoelectoral.yaml", f"""  {election_id}:
+        _append(raiz_motor(root) / "configuracion/contratos_infoelectoral.yaml", f"""  {election_id}:
     territory_id: {tid}
     election_date: '{ELECTION_DATE}'
     publisher: {template['publisher']}
@@ -401,7 +402,7 @@ def generate(root: Path, zip_path: Path) -> list[str]:
     expected:
 {expected}""")
         sources = sources_template.replace(TEMPLATE, tid).replace("Congreso Huesca", label).replace("'22'", f"'{code}'")
-        target = root / f"motor/territorios/{tid}/config/fuentes_oficiales.yaml"
+        target = raiz_motor(root) / f"territorios/{tid}/config/fuentes_oficiales.yaml"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(sources, encoding="utf-8")
         for workflow in WORKFLOWS:

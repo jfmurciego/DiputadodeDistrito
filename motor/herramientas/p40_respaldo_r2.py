@@ -46,6 +46,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import restaurar_estado_r2 as r2  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 RC_CADUCADO = 44
 RC_NO_CADUCADO = 75
@@ -76,9 +77,9 @@ def caducado(run: str, consulta=consultar_artefactos) -> bool:
 
 def territorio(root: Path, run: str) -> str:
     """Territorio del run: su registro durable en git; si no, el del archivo de R2; si no, `desconocido`."""
-    for p in sorted((root / "motor/territorios").glob(f"*/evidencia/ejecuciones_completas/{run}.json")):
+    for p in sorted((raiz_motor(root) / "territorios").glob(f"*/evidencia/ejecuciones_completas/{run}.json")):
         return p.parents[3].name
-    man = root / "motor/orchestracion" / "archivo_r2.json"
+    man = raiz_motor(root) / "orchestracion" / "archivo_r2.json"
     try:
         for e in json.loads(man.read_text(encoding="utf-8")).get("artefactos", {}).values():
             if str(e.get("run_id")) == str(run) and e.get("territorio"):
@@ -99,7 +100,7 @@ def respaldar(run: str, destino: Path, root: Path = ROOT, consulta=consultar_art
     if not caducado(run, consulta):
         print(f"P40_RESPALDO_R2: {t}: el run {run} no figura como caducado en Actions; no se usa R2", file=sys.stderr)
         return RC_NO_CADUCADO
-    man = manifiesto or root / "motor/orchestracion" / "archivo_r2.json"
+    man = manifiesto or raiz_motor(root) / "orchestracion" / "archivo_r2.json"
     datos = json.loads(man.read_text(encoding="utf-8")) if man.is_file() else {}
     if r2.buscar(run, "M08", datos) is None:
         return _parar(t, run, f"no hay ddd-minimo-{run}-M08 en R2 (motor/orchestracion/archivo_r2.json)")
@@ -167,7 +168,7 @@ def respaldar_campana(run: str, ns: str, destino: Path, root: Path = ROOT, consu
     if not caducado_artefacto(run, origen, consulta):
         print(f"P40_RESPALDO_R2: {t}: {origen} no figura como caducado en Actions; no se usa R2", file=sys.stderr)
         return RC_NO_CADUCADO
-    man = manifiesto or root / "motor/orchestracion" / "archivo_r2.json"
+    man = manifiesto or raiz_motor(root) / "orchestracion" / "archivo_r2.json"
     try:
         indice = json.loads(man.read_text(encoding="utf-8")) if man.is_file() else {}
     except ValueError:
@@ -178,7 +179,7 @@ def respaldar_campana(run: str, ns: str, destino: Path, root: Path = ROOT, consu
     clave, e = hallado
     if e.get("territorio") != t or e.get("artefacto_origen") != origen:
         return _parar(t, run, f"la entrada {clave} del índice es de {e.get('territorio')}/{e.get('artefacto_origen')}, no de {t}/{origen}")
-    git = root / "motor/territorios" / t / "evidencia" / "ejecuciones_completas" / f"{run}.json"
+    git = raiz_motor(root) / "territorios" / t / "evidencia" / "ejecuciones_completas" / f"{run}.json"
     try:
         fases = json.loads(git.read_text(encoding="utf-8")).get("phases") or []
         digests = {str(f.get("artifact_digest") or "") for f in fases if isinstance(f, dict) and f.get("artifact") == origen}

@@ -46,9 +46,9 @@ def _repo(td: Path, catalogo: bool = False) -> Path:
     semilla = td / "semilla"
     git(td, "clone", "--quiet", str(remoto), str(semilla))
     git(semilla, "config", "user.name", "t"); git(semilla, "config", "user.email", "t@t")
-    (semilla / "motor/orchestracion").mkdir()
+    (semilla / "motor/orchestracion").mkdir(parents=True)
     _r2(semilla, {"schema": "x", "artefactos": {"base/1": {"sha256": "0" * 64}}})
-    (semilla / "motor/configuracion").mkdir()
+    (semilla / "motor/configuracion").mkdir(parents=True)
     (semilla / "motor/configuracion/catalogo.yaml").write_text("territorios: {}\n", encoding="utf-8")
     if catalogo:  # catálogo real, regenerado con la herramienta sobre la semilla
         from herramientas import catalogo_procedencia as cp

@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 def _territorio_ids_t220():
     """T-220: resolutor sin tocar sys.path (la herramienta se ejecuta también por ruta y en árboles mínimos)."""
     import importlib.util
@@ -89,7 +90,7 @@ def _state(catalog: dict, territory_id: str, edition: str) -> tuple[dict, str]:
 
 
 def _receipt_path(root: Path, territory_id: str, kind: str, edition: str) -> Path:
-    return root / "motor/territorios" / carpeta_de(root, territory_id) / "evidencia" / "catalogo" / f"{kind}_{edition}.json"
+    return raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "catalogo" / f"{kind}_{edition}.json"
 
 
 def _write_receipt(path: Path, payload: dict) -> str:
@@ -237,7 +238,7 @@ def promote(
         receipt_payload["election_date"] = election_date
         receipt_payload["electoral_identity_sha256"] = identity["electoral_identity_sha256"]
         receipt = (
-            root / "motor/territorios" / carpeta_de(root, territory_id) / "evidencia" / "fuentes_electorales"
+            raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "fuentes_electorales"
             / str(edition) / identity["electoral_identity_sha256"] / str(run_id) / "receipt.json"
         )
         rendered = json.dumps(receipt_payload, ensure_ascii=False, indent=2) + "\n"

@@ -22,8 +22,8 @@ H = "a" * 64
 
 class Inventario(unittest.TestCase):
     def raiz(self, tmp):
-        (tmp / "motor/orchestracion").mkdir()
-        (tmp / "motor/configuracion").mkdir()
+        (tmp / "motor/orchestracion").mkdir(parents=True)
+        (tmp / "motor/configuracion").mkdir(parents=True)
         man = {"copia_r2_prefijo": "fuentes/x/",
                "elecciones": [{"clave": "201111", "seccionado": 2012}, {"clave": "202307", "seccionado": 2024}],
                "contraste": {"202307": {"comparadas": 3, "defecto_max": 0.05, "errores": []}},

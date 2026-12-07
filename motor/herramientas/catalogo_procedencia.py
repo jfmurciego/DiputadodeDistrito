@@ -46,8 +46,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.eleccion_por_defecto import ELECCION_POR_DEFECTO  # noqa: E402
 from ddd_core.territorio_ids import IdTerritorioDesconocido, resolver_id  # noqa: E402
 

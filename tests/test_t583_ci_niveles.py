@@ -44,7 +44,7 @@ class Clasificador(unittest.TestCase):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "motor/herramientas").mkdir()
+            (repo / "tests").mkdir(parents=True); (repo / "motor/herramientas").mkdir(parents=True)
             if repartidor:
                 shutil.copy(ROOT / "motor/herramientas" / "repartir_tests.py", repo / "motor/herramientas" / "repartir_tests.py")
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
@@ -169,7 +169,7 @@ class ControlLectores(Clasificador):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "motor/herramientas").mkdir()
+            (repo / "tests").mkdir(parents=True); (repo / "motor/herramientas").mkdir(parents=True)
             for p in reales:
                 shutil.copy(p, repo / "tests" / p.name)
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")

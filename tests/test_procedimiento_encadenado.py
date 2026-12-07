@@ -21,8 +21,8 @@ class ModularChainIntegrationTests(unittest.TestCase):
         root = Path(raw)
         (root / "operacion").mkdir()
         shutil.copy2(ROOT / "operacion/procedimiento.sh", root / "operacion/procedimiento.sh")
-        (root / "motor/modulos").mkdir()
-        (root / "motor/herramientas").mkdir()
+        (root / "motor/modulos").mkdir(parents=True)
+        (root / "motor/herramientas").mkdir(parents=True)
         shutil.copy2(ROOT / "motor/herramientas/validar_fuentes_reanudacion.py", root / "motor/herramientas/validar_fuentes_reanudacion.py")
         shutil.copy2(ROOT / "motor/herramientas/politica_reutilizacion_fuentes.py", root / "motor/herramientas/politica_reutilizacion_fuentes.py")
         for stage in range(1, 9):

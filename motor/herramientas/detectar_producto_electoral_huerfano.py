@@ -15,8 +15,9 @@ from pathlib import Path
 from herramientas.validar_puerta_ejecucion import PASS_DECISIONS
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 
@@ -59,8 +60,8 @@ def _receipt(root: Path, territory_id: str, edition: str, kind: str) -> dict:
         return _json(root / declared)
 
     path = (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / carpeta_de(root, territory_id)
         / "evidencia"
         / "catalogo"
@@ -77,7 +78,7 @@ def _catalog_evidence_path(root: Path, territory_id: str, edition: str, kind: st
     import yaml
 
     try:
-        catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+        catalog = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
     except Exception:
         return ""
     row = next((r for r in catalog.get("territories") or [] if mismo_territorio(str(r.get("territory_id") or ""), str(territory_id))), {})
@@ -95,7 +96,7 @@ def _phase(manifest: dict, prefix: str) -> dict:
 def _registered_election(root: Path, territory_id: str) -> str | None:
     import yaml
 
-    path = root / "motor/configuracion" / "registro_electoral.yaml"
+    path = raiz_motor(root) / "configuracion" / "registro_electoral.yaml"
     if not path.is_file():
         return None
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -174,8 +175,8 @@ def _candidate_state(
     current_electoral_run = current_electoral.get("run_id")
 
     manifest_dir = (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / carpeta_de(root, territory_id)
         / "evidencia"
         / "ejecuciones_completas"

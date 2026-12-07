@@ -135,7 +135,7 @@ def raiz_motor(root: Path) -> Path:
     al paso 2 o copias de prueba planas). Las rutas que guardan los datos del motor (contratos, catálogos, evidencias) son
     relativas a ella (project_root `../../..` del contrato)."""
     root = Path(root)
-    return root / "motor" if (root / "motor" / "configuracion").is_dir() else root
+    return root / "motor" if (root / "motor").is_dir() else root
 
 
 def ruta(root: Path, logico_: str, mapa: dict[str, str] | None = None) -> Path:

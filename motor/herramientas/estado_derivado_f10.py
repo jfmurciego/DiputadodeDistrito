@@ -23,10 +23,11 @@ from typing import Any
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, en_mapa  # noqa: E402  (T-220: id viejo o nuevo)
 from ddd_core import territorio_ids as _ti  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 def _id(x) -> str:
@@ -277,8 +278,8 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
     )
     from herramientas.identidad_fuentes_legislatura import electoral_identity
 
-    catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
-    prep_path = root / "motor/configuracion/preparacion_legislatura_vigente.yaml"
+    catalog_path = raiz_motor(root) / "configuracion/catalogo_preparacion.yaml"
+    prep_path = raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml"
     matrix_path = root / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json"
     if not all(path.is_file() for path in (catalog_path, prep_path, matrix_path)):
         raise ValueError("Faltan catálogo, preparación vigente o matriz de seguimiento F10")
@@ -314,8 +315,8 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
         })
     pilot_ids = {
         _id(row.get("territory_id"))
-        for row in (yaml.safe_load((root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")) or {}).get("pilot_territories") or []
-    } if (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").is_file() else set()
+        for row in (yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")) or {}).get("pilot_territories") or []
+    } if (raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").is_file() else set()
     # T-220: catálogo, preparación y matriz pueden venir de raíces con el id viejo o el nuevo.
     source_rows = {str(row["territory_id"]): row for row in catalog["territories"] if _id(row["territory_id"]) not in pilot_ids}
     prep_rows = {str(row["territory_id"]): row for row in config["territories"] if _id(row["territory_id"]) not in pilot_ids}

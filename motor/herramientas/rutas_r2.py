@@ -33,8 +33,8 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from ddd_core import territorio_ids as ti  # noqa: E402
 
 CALENDARIO_AUT = ROOT / "motor/configuracion" / "calendario_autonomicas.csv"

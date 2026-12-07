@@ -21,15 +21,16 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "motor"))
 
 from ddd_core.config import load_params_yaml, module_cfg, require
 from ddd_core.topology_preflight import evaluate_topology_preflight, validate_topology_accreditation_binding
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 def _load_m02_module(root: Path):
-    path = root / "motor/modulos" / "02_construir_adyacencias.py"
+    path = raiz_motor(root) / "modulos" / "02_construir_adyacencias.py"
     spec = importlib.util.spec_from_file_location("ddd_m02_preflight", path)
     if spec is None or spec.loader is None:
         raise SystemExit(f"No se puede cargar M02 desde {path}")

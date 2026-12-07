@@ -60,8 +60,8 @@ def _primer_id(suite) -> str | None:
 def unidades() -> dict[str, unittest.TestSuite]:
     """Un TestSuite por fichero descubierto, con nombre único (módulo del primer test)."""
     os.chdir(ROOT)
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
+    if str(ROOT / "motor") not in sys.path:
+        sys.path.insert(0, str(ROOT / "motor"))
     suite = unittest.defaultTestLoader.discover(start_dir="tests", pattern="test_*.py")
     salida: dict[str, unittest.TestSuite] = {}
     for i, hijo in enumerate(suite):

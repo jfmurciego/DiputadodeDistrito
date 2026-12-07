@@ -24,8 +24,8 @@ from typing import Any, Mapping
 ROOT = Path(__file__).resolve().parents[2]
 # Keep both documented invocation modes working: `python -m ...` and direct
 # script execution put different directories at sys.path[0].
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 CONTRACT = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
 SOURCES = ROOT / "motor/territorios/congreso/fuentes/ine_2025_2025"
 PRODUCT = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"

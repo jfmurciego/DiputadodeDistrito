@@ -35,6 +35,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 FUENTE_DIR = "datos/fuentes/observatorio_autonomicas"
@@ -131,7 +132,7 @@ def construir(raiz: Path = ROOT) -> list[dict]:
     por_clave = {}
     for f in it:
         por_clave.setdefault((f["etiqueta"], f["mes"]), []).append(f)
-    vig = yaml.safe_load((raiz / "motor/configuracion/legislatura_vigente.yaml").read_text(encoding="utf-8"))
+    vig = yaml.safe_load((raiz_motor(raiz) / "configuracion/legislatura_vigente.yaml").read_text(encoding="utf-8"))
     dias = {t["territory_id"]: str(t["fecha"]) for t in vig["territorios"] if t.get("ambito") != "nacional"}
     meses: dict[str, list[str]] = {}
     for dia in idx["egunak"]:

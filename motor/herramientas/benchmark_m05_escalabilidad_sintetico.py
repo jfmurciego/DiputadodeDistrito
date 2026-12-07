@@ -15,7 +15,7 @@ import sys
 import time
 import tracemalloc
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.m05_population_repair import SearchLimits, repair
 
 

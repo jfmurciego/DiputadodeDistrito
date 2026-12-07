@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 SALIDA = ROOT / "motor/orchestracion" / "inventario_fuentes_historico.json"
@@ -26,9 +27,9 @@ FECHA_ESPEJO = "2026-11-07"  # fecha del manifiesto T-89 (commit que lo añadió
 
 
 def construir(raiz: Path = ROOT) -> dict:
-    man = json.loads((raiz / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))
+    man = json.loads((raiz_motor(raiz) / "orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))
     ficheros = man["ficheros"]
-    contratos = yaml.safe_load((raiz / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
+    contratos = yaml.safe_load((raiz_motor(raiz) / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
     info = {c["province"]: c for c in contratos.values() if c["election_date"] == "2023-07-23"}
     prov = sorted({k.rsplit("/", 1)[1][:2] for k in ficheros if "/sekzioa/" in k})
     oficiales = {"202307": "motor/configuracion/resultados_oficiales_congreso_2023.csv",

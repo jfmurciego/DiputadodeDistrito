@@ -15,7 +15,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
     def test_build_requires_durable_receipts_for_green_chain(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir()
+            (root/"motor/configuracion").mkdir(parents=True)
             ev=root/"motor/territorios/demo/evidencia/catalogo"; ev.mkdir(parents=True)
             digest="a"*64
             for kind,stage in (("territorial_product","M06"),("electoral_source",None),("electoral_product","M08")):
@@ -57,7 +57,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
 
     def test_catalog_flag_without_receipt_is_not_green(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td); (root/"motor/configuracion").mkdir()
+            root=Path(td); (root/"motor/configuracion").mkdir(parents=True)
             catalog={"territories":[{"territory_id":"demo","name":"Demo","editions":{"2025":{
                 "contract_path":"motor/territorios/demo/config/demo.yaml",
                 "territorial_sources_prepared":True,"territorial_product_available":True,

@@ -55,13 +55,14 @@ from ddd_core.official_geometry import (
 from ddd_core.territorial_validation import parse_population_value, validate_geodataframe
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import IdReservado, IdTerritorioDesconocido, carpeta_de, resolver_id  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: los datos guardan rutas relativas a motor/)
 
 FetchBytes = Callable[[str], bytes]
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-PREPARATION_MATRIX = Path("motor/configuracion/preparacion_legislatura_vigente.yaml")
+PREPARATION_MATRIX = Path("configuracion/preparacion_legislatura_vigente.yaml")  # relativa a la raíz del motor (T-754)
 CORE_FIELDS = ("source_id", "path", "sha256", "bytes", "urls", "edition")
 SNAPSHOT_REQUIRED = ("path", "expected_sha256", "official_origin_url", "edition", "acquired_at")
 
@@ -257,7 +258,7 @@ def _territorial_destination(evidence_dir: Path, configured_path: str) -> Path:
 
 
 def _section_publication_identity(*, policy_root: Path | None = None) -> dict:
-    root = (policy_root or PROJECT_ROOT).resolve()
+    root = raiz_motor((policy_root or PROJECT_ROOT).resolve())  # T-754: los datos guardan rutas relativas a motor/
     matrix_path = (root / PREPARATION_MATRIX).resolve()
     if not matrix_path.is_file():
         raise ValueError(
@@ -1546,8 +1547,8 @@ def resolve_runtime_bindings(
     """
     explicit = declaration.get("runtime_bindings") or {}
     contract_path = (
-        root_dir
-        / "motor/territorios"
+        raiz_motor(root_dir)
+        / "territorios"
         / carpeta_de(root_dir, territory_id)
         / "config"
         / f"{territory_id}_{edition}.yaml"

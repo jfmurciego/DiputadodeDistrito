@@ -45,7 +45,7 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
     def test_andalucia_can_register_package_in_working_copy_via_common_registry(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/territorios/aut01/evidencia/catalogo").mkdir(parents=True)
             (root / "motor/territorios/aut01/config").mkdir(parents=True)
             (root / "motor/territorios/aut01/config/aut01_2025.yaml").write_text(

@@ -214,7 +214,7 @@ class DiagnosticoUsaCommitDeCodigoTests(unittest.TestCase):
         return next(l for l in run.splitlines() if l.startswith("code_commit="))
 
     def _ejecutar(self, runner: Path, source_ref: str) -> subprocess.CompletedProcess:
-        (runner / "motor/herramientas").mkdir(exist_ok=True)
+        (runner / "motor/herramientas").mkdir(parents=True, exist_ok=True)
         for f in ("checkout_inmovil.py", "campana_estado.py"):
             shutil.copy(ROOT / "motor/herramientas" / f, runner / "motor/herramientas" / f)
         env = dict(os.environ, SOURCE_REF=source_ref, PYTHONPATH=str(ROOT))

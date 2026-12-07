@@ -298,7 +298,7 @@ class ContratoInvalido(unittest.TestCase):
         cambio(cfg["contracts"][EID])
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "motor/configuracion").mkdir()
+            (tmp / "motor/configuracion").mkdir(parents=True)
             (tmp / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (tmp / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
             shutil.copy(ROOT / "motor/configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "motor/configuracion/equivalencia_secciones_congreso_2023.csv")
@@ -373,7 +373,7 @@ class EquivalenciaDeSeccion(unittest.TestCase):
         cfg["contracts"] = {EID: copy.deepcopy(cfg["contracts"][EID])}
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "motor/configuracion").mkdir()
+            (tmp / "motor/configuracion").mkdir(parents=True)
             tabla = (ROOT / self.TABLA).read_text(encoding="utf-8")
             if cambio_tabla:
                 tabla = cambio_tabla(tabla)
@@ -426,7 +426,7 @@ class PasoRealDeLaP12(unittest.TestCase):
             bin_.mkdir()
             for d in ("herramientas", "orchestracion"):
                 os.symlink(ROOT / d, raiz / d)
-            (raiz / "motor/configuracion").mkdir()
+            (raiz / "motor/configuracion").mkdir(parents=True)
             cfg = {"schema": "ddd-infoelectoral-contracts/1.0", "contracts": {EID: {k: v for k, v in contrato.items() if k != "election_id"}}}
             (raiz / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (raiz / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")

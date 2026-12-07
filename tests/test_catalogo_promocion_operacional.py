@@ -12,7 +12,7 @@ from herramientas.catalogo_preparacion import validate_repository
 
 class CatalogOperationalPromotionTests(unittest.TestCase):
     def fixture(self, root: Path):
-        (root / "motor/configuracion").mkdir()
+        (root / "motor/configuracion").mkdir(parents=True)
         (root / "motor/territorios/demo/config/elecciones").mkdir(parents=True)
         (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
             "schema": "ddd-preparation-catalog/1.1",

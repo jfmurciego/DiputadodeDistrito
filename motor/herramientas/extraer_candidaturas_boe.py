@@ -21,6 +21,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 SALIDA = "motor/configuracion/candidaturas_congreso_2026.csv"
@@ -45,7 +46,7 @@ def _sin_tildes(s: str) -> str:
 
 def provincias(root: Path = ROOT) -> dict[str, tuple[str, str]]:
     d = {}
-    with (root / "motor/configuracion/escanos_oficiales_congreso_2026.csv").open(encoding="utf-8", newline="") as fh:
+    with (raiz_motor(root) / "configuracion/escanos_oficiales_congreso_2026.csv").open(encoding="utf-8", newline="") as fh:
         rd = csv.DictReader(l for l in fh if not l.startswith("#"))
         for r in rd:
             d[_sin_tildes(r["provincia"])] = (r["codigo"], r["provincia"])

@@ -195,7 +195,7 @@ def evaluate_publication(
 
 def _mismo(a: str, b: str) -> bool:
     import sys
-    raiz = str(Path(__file__).resolve().parents[2])
+    raiz = str(Path(__file__).resolve().parents[1])
     if raiz not in sys.path:
         sys.path.insert(0, raiz)
     from ddd_core.territorio_ids import mismo_territorio

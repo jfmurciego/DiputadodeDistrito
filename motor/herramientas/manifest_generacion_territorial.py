@@ -30,8 +30,9 @@ from typing import Any
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 SCHEMA = "ddd.territorial-generation-manifest/1.0"
@@ -146,7 +147,7 @@ def resolve_checkpoint_source_package(
         raise GenerationManifestError("CHECKPOINT_SOURCE_UNPROVEN: falta sources/manifest.json")
     try:
         source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
-        catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+        catalog = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
     except (OSError, ValueError, yaml.YAMLError) as exc:
         raise GenerationManifestError("CHECKPOINT_SOURCE_UNPROVEN: manifiesto/catálogo ilegible") from exc
     if not isinstance(source_manifest, dict) or not isinstance(catalog, dict):

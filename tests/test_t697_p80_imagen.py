@@ -207,7 +207,7 @@ with zipfile.ZipFile(c / f"{{t}}_2026_{nombre}.geojson.zip", "w") as z:
 def _raiz_falsa(t="nac06", cuerpo4="formacion", cuerpo5="optimizacion"):
     """Árbol mínimo con los dos módulos como scripts que escriben un zip real pequeño en la caché del territorio."""
     raiz = Path(tempfile.mkdtemp())
-    (raiz / "motor/modulos").mkdir()
+    (raiz / "motor/modulos").mkdir(parents=True)
     (raiz / "motor/modulos/04_generar_semillas.py").write_text(ESCRITOR.format(t=t, nombre="m04_semillas", contenido=cuerpo4), encoding="utf-8")
     (raiz / "motor/modulos/05_optimizar_distritos.py").write_text(ESCRITOR.format(t=t, nombre="m05_distritos_optimizados", contenido=cuerpo5), encoding="utf-8")
     (raiz / "motor/territorios" / t / "config").mkdir(parents=True)

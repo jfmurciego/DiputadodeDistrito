@@ -44,11 +44,12 @@ from pathlib import Path
 import yaml
 
 from herramientas.catalogo_preparacion import lookup
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 from ddd_core.topology_preflight import validate_topology_accreditation_binding
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, variantes  # noqa: E402  (T-220: id viejo o nuevo)
 
 PASS_CERTIFICATIONS = {"PASS", "PASS_WITH_EXCEPTIONS", "PASS_WITH_GOVERNED_EXCEPTIONS"}
@@ -74,7 +75,7 @@ def _sha256_value(value: object) -> bool:
 
 
 def _registered_election_id(root_dir: Path, territory_id: str) -> str | None:
-    path = root_dir / "motor/configuracion" / "registro_electoral.yaml"
+    path = raiz_motor(root_dir) / "configuracion" / "registro_electoral.yaml"
     if not path.is_file():
         return None
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -96,19 +97,19 @@ def _git_blob_sha1(path: Path) -> str | None:
 
 def _pre_m04_implementation_binding(root_dir: Path, contract: dict | None = None) -> dict:
     binding = {
-        "m01_git_blob_sha1": _git_blob_sha1(root_dir / "motor/modulos/01_preparar_base_territorial.py"),
-        "m02_git_blob_sha1": _git_blob_sha1(root_dir / "motor/modulos/02_construir_adyacencias.py"),
-        "m03_git_blob_sha1": _git_blob_sha1(root_dir / "motor/modulos/03_construir_grafo.py"),
-        "deslinde_entradas_git_blob_sha1": _git_blob_sha1(root_dir / "motor/paquetes/deslinde/src/deslinde/entradas.py"),
-        "partition_preparer_git_blob_sha1": _git_blob_sha1(root_dir / "motor/herramientas/preparar_unidades_internas.py"),
-        "partition_builder_git_blob_sha1": _git_blob_sha1(root_dir / "motor/herramientas/construir_unidades_internas_m04.py"),
+        "m01_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "modulos/01_preparar_base_territorial.py"),
+        "m02_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "modulos/02_construir_adyacencias.py"),
+        "m03_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "modulos/03_construir_grafo.py"),
+        "deslinde_entradas_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "paquetes/deslinde/src/deslinde/entradas.py"),
+        "partition_preparer_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "herramientas/preparar_unidades_internas.py"),
+        "partition_builder_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "herramientas/construir_unidades_internas_m04.py"),
     }
     if contract and ((contract.get("validation") or {}).get("hard_partition_mode") == "physical_components"):
         binding.update({
             "physical_partition_preparer_git_blob_sha1": _git_blob_sha1(
-                root_dir / "motor/herramientas/preparar_particiones_fisicas_m04.py"
+                raiz_motor(root_dir) / "herramientas/preparar_particiones_fisicas_m04.py"
             ),
-            "m04_entrypoint_git_blob_sha1": _git_blob_sha1(root_dir / "motor/modulos/04_generar_semillas.py"),
+            "m04_entrypoint_git_blob_sha1": _git_blob_sha1(raiz_motor(root_dir) / "modulos/04_generar_semillas.py"),
         })
     return binding
 
@@ -282,7 +283,7 @@ def _hard_partition_spec(contract: dict, root_dir: Path) -> dict | None:
     if (m04.get("province_field") != validation.get("province_field")
             or m04.get("municipality_field") != validation.get("municipality_field")):
         raise ValueError("campos físicos de Formación inicial no coinciden con validación")
-    lookup_path = root_dir / str(lookup_raw)
+    lookup_path = raiz_motor(root_dir) / str(lookup_raw)
     if not lookup_path.is_file():
         raise ValueError("lookup físico durable inexistente")
     try:
@@ -811,7 +812,7 @@ def generation_enablement(*, root_dir: Path, contract_path: str | None, territor
     vinculada a esa misma identidad, salvo que la adquisición/reacreditación
     esté explícitamente planificada para el run actual.
     """
-    path = root_dir / contract_path if contract_path else None
+    path = raiz_motor(root_dir) / contract_path if contract_path else None
     if path is None or not path.is_file():
         return _blocked("CAP_CONTRACT", "contrato territorial efectivo ausente")
     try:
@@ -869,7 +870,7 @@ def generation_enablement(*, root_dir: Path, contract_path: str | None, territor
 def _load_json(path: str | None, root: Path) -> dict:
     if not path:
         return {}
-    p = root / path
+    p = raiz_motor(root) / path
     if not p.is_file():
         return {}
     try:

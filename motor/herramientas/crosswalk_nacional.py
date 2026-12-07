@@ -17,7 +17,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.inventariar_cartografia_historica import (
     SECTIONING_2025_BASELINE_SHA256, sectioning_reference,
 )

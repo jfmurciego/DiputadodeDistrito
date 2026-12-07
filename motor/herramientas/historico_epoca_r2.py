@@ -35,9 +35,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from ddd_core import territorio_ids  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 SCHEMA = "ddd.historico-epoca-producto/1.0"
 PREFIJO_R2 = "productos"
@@ -120,7 +121,7 @@ def empaquetar(eleccion: str, territorio: str, run_id: str, *, m06: Path, m08: P
     hid = f"{territorio}_h{eleccion.replace('-', '_')}"
     if not RE_HISTORICO.fullmatch(hid):
         raise ErrorProducto(f"id histórico inválido: {hid}")
-    contrato_ruta = root / f"motor/configuracion/historico_epoca/contrato_{eleccion.replace('-', '_')}.json"
+    contrato_ruta = raiz_motor(root) / f"configuracion/historico_epoca/contrato_{eleccion.replace('-', '_')}.json"
     contrato = json.loads(contrato_ruta.read_text(encoding="utf-8"))
     prov = next((p for p in contrato["provincias"].values() if p["territorio"] == territorio), None)
     if prov is None:
@@ -199,11 +200,11 @@ def desde_cadena(eleccion: str, territorio: str, run_id: str, salida: Path, dest
                  root: Path = ROOT) -> dict:
     """Empaqueta lo que deja `contrato_historico_epoca.py cadena` (rutas fijas de la herramienta: `run_name`, carpeta `.cache` de la provincia)."""
     rn = f"{territorio}_h{eleccion.replace('-', '_')}"
-    pre = root / f"motor/territorios/{territorio}/.cache/ddd/preparacion/{rn}"
+    pre = raiz_motor(root) / f"territorios/{territorio}/.cache/ddd/preparacion/{rn}"
     return empaquetar(
         eleccion, territorio, run_id, destino=destino, segundos=segundos, root=root,
         m06=pre / f"{rn}_m06_distritos.geojson.zip", composicion=pre / f"{rn}_m06_composicion_distritos.csv",
-        m08=root / f"motor/territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07/m08_distritos_resultados.geojson.zip",
+        m08=raiz_motor(root) / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07/m08_distritos_resultados.geojson.zip",
         puerta=salida / f"PUERTA_{territorio}_{eleccion.replace('-', '_')}.json",
         resumen=salida / eleccion / territorio / "resumen_electoral.csv")
 
@@ -213,7 +214,7 @@ def filtrar(clave: str, filas: list[dict], root: Path = ROOT) -> tuple[list[dict
     lateral está declarada (LISTA y sin secciones sin geometría); las demás se apartan con su causa, sin fallar la campaña."""
     import yaml
     eleccion = eleccion_de_clave(clave)
-    lateral = root / "motor/configuracion/catalogo_preparacion_historico.yaml"
+    lateral = raiz_motor(root) / "configuracion/catalogo_preparacion_historico.yaml"
     catalogo = {r["territory_id"]: r for r in (yaml.safe_load(lateral.read_text(encoding="utf-8")) or {}).get("territories", [])}
     ok, apartadas = [], []
     for f in filas:

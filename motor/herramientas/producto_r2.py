@@ -57,8 +57,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.producto_ci_r2 import ProductoError, _aws, _config, _extraer, _resumen, sha256_de  # noqa: E402
 
 RAIZ = "ci-productos/territorial"

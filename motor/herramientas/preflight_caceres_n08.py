@@ -20,8 +20,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 PRODUCT = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
 CONTRACT = ROOT / 'motor/territorios/congreso/contrato_congreso_2026.json'
 SOURCES = ROOT / 'motor/territorios/congreso/fuentes/ine_2025_2025'

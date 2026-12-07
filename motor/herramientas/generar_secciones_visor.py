@@ -25,7 +25,7 @@ import json
 import sys
 from pathlib import Path
 import sys as _sys
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path:
     _sys.path.insert(0, _RAIZ)
 from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito e ids por el resolutor, nunca por prefijo)

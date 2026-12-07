@@ -34,6 +34,7 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 HOMOLOGACION = Path("datos/homologacion_siglas/homologacion_siglas_generales.csv")
@@ -95,7 +96,7 @@ def universo(root: Path = ROOT) -> list[tuple]:
     out = []
     for e, f in BOE.items():
         por = defaultdict(int)
-        for r in csv.DictReader(open(root / f"motor/configuracion/resultados_oficiales_congreso_{f}.csv", encoding="utf-8", newline="")):
+        for r in csv.DictReader(open(raiz_motor(root) / f"configuracion/resultados_oficiales_congreso_{f}.csv", encoding="utf-8", newline="")):
             por[r["partido"]] += int(r["votos"] or 0)
         out += [(e, p, v, "BOE") for p, v in por.items()]
     por = defaultdict(int)

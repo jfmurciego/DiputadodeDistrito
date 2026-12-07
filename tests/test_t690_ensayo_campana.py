@@ -190,7 +190,7 @@ class Escenario:
         """Otro commit llega a main en GitHub entre dos jobs (un robot de registro y un cambio ajeno)."""
         tmp = self.base / f"avance-{n}"
         git(self.base, "clone", "-q", "--branch", "main", str(self.github), str(tmp))
-        (tmp / "motor/orchestracion").mkdir(exist_ok=True)
+        (tmp / "motor/orchestracion").mkdir(parents=True, exist_ok=True)
         (tmp / f"motor/orchestracion/robot_{n}.json").write_text(json.dumps({"avance": n}) + "\n", encoding="utf-8")
         (tmp / f"ajeno_{n}.txt").write_text(f"{n}\n", encoding="utf-8")
         git(tmp, "add", ".")

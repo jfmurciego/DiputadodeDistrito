@@ -48,8 +48,9 @@ from herramientas._resolver_ejecucion_completa_core import (
 from herramientas.resolver_ejecucion_completa import generation_enablement
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
@@ -464,7 +465,7 @@ def register_evidence_path(
     if evaluation_status not in GENERATION_EVALUATION_STATUSES:
         raise ValueError(f"GENERATION_EVALUATION_STATUS_INVALID: {evaluation_status!r}")
 
-    master_path = root_dir / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+    master_path = raiz_motor(root_dir) / "configuracion/catalogo_territorios_espana_2025.yaml"
     if not master_path.is_file():
         raise ValueError("falta catálogo territorial maestro antes de registrar evaluación")
     # Resolver la identidad en ambos universos, no por coincidencias textuales.
@@ -531,8 +532,8 @@ def main() -> int:
         source_commit=args.source_commit,
     )
     out = args.output or (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / args.territory_id
         / "evidencia"
         / "catalogo"

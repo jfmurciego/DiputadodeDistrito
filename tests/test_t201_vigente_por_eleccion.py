@@ -126,7 +126,7 @@ class VigentePorEleccion(unittest.TestCase):
         # batería: composición publicada del run 2023 aunque exista un run 2026 mayor
         runs = self.d / "motor/datos/composicion/runs"
         runs.mkdir(parents=True)
-        (self.d / "motor/orchestracion").mkdir()
+        (self.d / "motor/orchestracion").mkdir(parents=True)
         (self.d / "motor/orchestracion/publicaciones_visor.json").write_text(mixto.read_text())
         for r in (20, 900):
             (runs / f"congreso_soria_{r}.csv").write_text("x")

@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import resultados_partidos as rp  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 CAUSAS = {"2026-11-29": "seccionado electoral 2026 y correspondencia 2025→2026 sin acreditar "
                         "(BLOCKED_PENDING_OFFICIAL_EVIDENCE); el ZIP de Interior sale tras el 29-11-2026"}
@@ -27,7 +28,7 @@ CAUSAS = {"2026-11-29": "seccionado electoral 2026 y correspondencia 2025→2026
 
 def ruta(fecha: str, root: Path = ROOT) -> Path:
     sufijo = "2023" if fecha == "2023-07-23" else fecha.replace("-", "")
-    return root / f"motor/configuracion/equivalencia_secciones_congreso_{sufijo}.csv"
+    return raiz_motor(root) / f"configuracion/equivalencia_secciones_congreso_{sufijo}.csv"
 
 
 def cargar(fecha: str, root: Path = ROOT) -> dict[str, list[dict]]:

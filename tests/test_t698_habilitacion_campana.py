@@ -164,7 +164,7 @@ class EscenarioLote(Escenario):
             (seed / f"motor/territorios/{t}/config/fuentes_oficiales.yaml").write_text(
                 yaml.safe_dump({"territory": {"id": t, "edition": EDICION}}), encoding="utf-8")
         self.catalogo_main = _yaml(self._catalogo([fila_en_main(t, s) for t, s in self.territorios.items()]))
-        (seed / "motor/configuracion").mkdir()
+        (seed / "motor/configuracion").mkdir(parents=True)
         (seed / CATALOGO).write_text(self.catalogo_main, encoding="utf-8")
         (seed / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
             "territories:\n" + "".join(f"  - {{territory_id: {t}, name: {t.upper()}}}\n" for t in self.territorios),

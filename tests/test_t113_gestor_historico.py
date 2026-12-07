@@ -47,7 +47,7 @@ def raiz_congelada(m06: list[str], tmp: Path) -> Path:
         if e.name != "INDEX.json":
             (tmp / "datos/abiertos" / e.name).symlink_to(e)
     (tmp / "datos/abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
-    (tmp / "motor/datos/composicion").mkdir()
+    (tmp / "motor/datos/composicion").mkdir(parents=True)
     for t in m06:
         (tmp / f"motor/datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
     return tmp

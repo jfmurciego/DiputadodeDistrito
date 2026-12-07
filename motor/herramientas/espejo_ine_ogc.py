@@ -100,8 +100,8 @@ def _edicion_de(doc: dict, edicion: int) -> dict:
 
 def _piezas_provincias(edicion: int) -> list[dict]:
     """Solo en el repositorio (necesita las dependencias del motor): las 52 URL salen de la misma función que usa la adquisición."""
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
+    if str(ROOT / "motor") not in sys.path:
+        sys.path.insert(0, str(ROOT / "motor"))
     from herramientas import adquirir_fuentes_oficiales as aq
     catalogo = aq.load_yaml(ROOT / "datos/fuentes" / "catalogo_oficial.yaml")
     urls = aq._source_urls(catalogo["sources"]["secciones_censales"], edicion, [{"code": c} for c in PROVINCIAS])
@@ -130,8 +130,8 @@ def cobertura(catalogo: Path | None = None, indice: Path = INDICE) -> list[dict]
     """Tabla territorio → edición de seccionado → provincias → presente. `catalogo` = motor/orchestracion/catalogo_procedencia.json (`section_year` de cada territorio; el id viejo y el nuevo
     de un mismo territorio deben dar la misma edición). Una fila: territorio, edicion, provincias, declarada (todas las provincias tienen pieza en el índice de esa edición),
     subida (todas con sha256) y huecos (provincias sin pieza; todas si la edición no está en el índice)."""
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
+    if str(ROOT / "motor") not in sys.path:
+        sys.path.insert(0, str(ROOT / "motor"))
     from ddd_core import territorio_ids as ti
     catalogo = catalogo or ROOT / "motor/orchestracion" / "catalogo_procedencia.json"
     territorios = json.loads(catalogo.read_text(encoding="utf-8"))["territorios"]

@@ -38,10 +38,11 @@ import sys
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.espejo_ine_ogc import ediciones  # noqa: E402  (lectura compartida del manifiesto del espejo)
 
 MANIFIESTO_ESPEJO = ROOT / "motor/orchestracion/espejo_ine_ogc_secciones.json"
@@ -160,7 +161,7 @@ def clase_de(tipo: str | None) -> dict:
 
 def contratos_2025(root: Path) -> list[Path]:
     """Todos los contratos de la edición 2025 (nac*, aut* y congreso350_*), en orden estable."""
-    return sorted((root / "motor/territorios").glob("*/config/*_2025.yaml"), key=lambda p: (p.name.startswith("congreso350"),
+    return sorted((raiz_motor(root) / "territorios").glob("*/config/*_2025.yaml"), key=lambda p: (p.name.startswith("congreso350"),
                   p.name.startswith("nac"), p.name))
 
 
@@ -238,7 +239,7 @@ def contacto_conexo(espejo_dir: Path, cumun: str) -> dict:
 
 def evidencia_parte(root: Path, codigo: str) -> dict | None:
     """Área y centroide registrados en un contrato para una sección de la edición anterior (section_correspondence)."""
-    for ruta in sorted((root / "motor/territorios").glob("*/config/*_2025.yaml")):
+    for ruta in sorted((raiz_motor(root) / "territorios").glob("*/config/*_2025.yaml")):
         txt = ruta.read_text(encoding="utf-8")
         if "section_correspondence" not in txt or codigo not in txt:
             continue

@@ -278,8 +278,8 @@ class WorkflowP70(unittest.TestCase):
         paso = next(s for s in self.wf["jobs"]["subir_fuentes_r2"]["steps"] if "subir_fuentes_r2.py" in s.get("run", ""))
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            (d / "motor/herramientas").mkdir()
-            (d / "motor/orchestracion").mkdir()
+            (d / "motor/herramientas").mkdir(parents=True)
+            (d / "motor/orchestracion").mkdir(parents=True)
             for rc in (0, 1, 3):
                 (d / "motor/herramientas/subir_fuentes_r2.py").write_text(f"import sys\nsys.exit({rc})\n", encoding="utf-8")
                 p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=d, env=dict(os.environ, RUNNER_TEMP=str(d)), capture_output=True, text=True)

@@ -63,7 +63,7 @@ class CerrojoCargaDeResultados(unittest.TestCase):
     def test_la_03_se_para_sin_leer_contratos_ni_escribir(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
-            (r / "motor/configuracion").mkdir()
+            (r / "motor/configuracion").mkdir(parents=True)
             shutil.copyfile(ROOT / "motor/configuracion/registro_electoral.yaml", r / "motor/configuracion/registro_electoral.yaml")
             antes = sorted(p.relative_to(r) for p in r.rglob("*"))  # sin contratos: si los leyera, fallaría de otro modo
             out = r / "contrato.json"
@@ -80,7 +80,7 @@ class CerrojoCargaDeResultados(unittest.TestCase):
     def test_sin_registro_legible_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
-            (r / "motor/configuracion").mkdir()
+            (r / "motor/configuracion").mkdir(parents=True)
             shutil.copyfile(ROOT / "motor/configuracion/contratos_infoelectoral.yaml", r / "motor/configuracion/contratos_infoelectoral.yaml")
             with self.assertRaisesRegex(fim.DatosOficialesPendientes, "registro electoral ilegible"):
                 fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=r)

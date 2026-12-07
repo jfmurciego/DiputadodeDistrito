@@ -19,7 +19,7 @@ import zipfile
 from pyproj import CRS
 
 if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from herramientas.comparar_cartografia_nacional import metadata, inspect_geojson, workbook_summary, compare_maps, identity, province, population
 
 NAMES={"spain-districts-selected.json", "assembled_districts_spain.xlsm", "map.geojson"}

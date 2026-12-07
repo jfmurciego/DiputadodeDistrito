@@ -29,8 +29,8 @@ from herramientas.resolver_activos_durables import DurableAssetBlock, validate_d
 from herramientas.resolver_preparacion_legislatura import resolve as resolve_current_legislature
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import variantes, mismo_territorio, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
@@ -43,7 +43,7 @@ def _authoritative_preparation_years(
     territory_id: str,
     edition: str,
 ) -> tuple[int | None, int | None]:
-    matrix = root_dir / "motor/configuracion/preparacion_legislatura_vigente.yaml"
+    matrix = raiz_motor(root_dir) / "configuracion/preparacion_legislatura_vigente.yaml"
     if not matrix.is_file():
         # Los fixtures unitarios pueden modelar contratos aislados sin la matriz
         # nacional. El workflow 00 exige los años antes de lanzar 01.
@@ -901,7 +901,7 @@ def replan_generation_for_incompatible_product(
         territory=str(plan["territory_name"]),
         edition=str(plan["edition"]),
         execution_mode="catalog_source",
-        catalog=catalog or root_dir / "motor/configuracion/catalogo_preparacion.yaml",
+        catalog=catalog or raiz_motor(root_dir) / "configuracion/catalogo_preparacion.yaml",
         root_dir=root_dir,
         optimization_algorithm=str(plan["optimization_algorithm"]),
     )

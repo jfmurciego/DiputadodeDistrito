@@ -12,13 +12,13 @@ import hashlib
 import json
 from pathlib import Path
 import sys as _sys_t220  # noqa: E402
-if str(Path(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(Path(__file__).resolve().parents[2]))
+if str(Path(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import yaml
 
@@ -175,7 +175,7 @@ def validate(root: Path, task_id: str, cards_path: Path = CARDS,
             raise ValueError("Total o delta Extremadura no reconcilia con el expediente")
         computed.append(actual)
     elif task_id == "F10-AND-CROSSWALK-2025-2026":
-        contract_path = root / "motor/configuracion/adquisiciones_electorales_especiales.yaml"
+        contract_path = raiz_motor(root) / "configuracion/adquisiciones_electorales_especiales.yaml"
         contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
         acquisition = contract["acquisitions"]["andalucia_parlamento_2026"]
         actual = {"source_status": acquisition["source_status"],

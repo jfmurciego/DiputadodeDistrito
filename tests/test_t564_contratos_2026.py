@@ -97,7 +97,7 @@ def _disfrazar(origen: Path, destino: Path) -> Path:
 
 
 def _raiz_temporal(td: Path) -> Path:
-    (td / "motor/configuracion").mkdir()
+    (td / "motor/configuracion").mkdir(parents=True)
     shutil.copyfile(ROOT / g.CONTRATOS, td / g.CONTRATOS)
     # T-594: la carga falla cerrado sin registro; aquí, el registro con los datos ya llegados (sin la marca de pendiente).
     (td / "motor/configuracion/registro_electoral.yaml").write_text(

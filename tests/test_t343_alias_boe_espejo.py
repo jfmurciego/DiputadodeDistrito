@@ -149,8 +149,8 @@ class PuertaConAlias(unittest.TestCase):
     def test_comprobar_detecta_sigla_de_espejo_duplicada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "motor/orchestracion").mkdir()
-            (raiz / "motor/configuracion").mkdir()
+            (raiz / "motor/orchestracion").mkdir(parents=True)
+            (raiz / "motor/configuracion").mkdir(parents=True)
             shutil.copy(ROOT / ab.MANIFIESTO, raiz / ab.MANIFIESTO)
             for rel in ab.ELECCIONES.values():
                 for ext in ("csv", "json"):

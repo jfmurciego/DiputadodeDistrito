@@ -15,6 +15,7 @@ import tempfile
 import zipfile
 from collections import defaultdict, deque
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 def sha256_file(path):
@@ -36,7 +37,7 @@ def _pairs(pairs):
 
 def _components(root, expected_zip_sha):
     import geopandas as gpd
-    parts_dir = root / "motor/inputs/partes"
+    parts_dir = raiz_motor(root) / "inputs/partes"
     source_manifest = parts_dir / "MANIFEST_PARTES.sha256"
     expected = {}
     for line in source_manifest.read_text(encoding="utf-8").splitlines():
@@ -159,11 +160,11 @@ def audit(candidate_path: Path, root: Path, output: Path):
             or candidate.get("product_certification") != "NOT_PERFORMED"):
         raise ValueError("CANDIDATE_CONTRACT_INVALID")
     cpro, k = candidate["cpro"], candidate["k"]
-    contract_path = root / "motor/territorios/congreso/contrato_congreso_2026.json"
+    contract_path = raiz_motor(root) / "territorios/congreso/contrato_congreso_2026.json"
     contract = json.loads(contract_path.read_text())
     expected_zip_sha = contract["sources"]["geometry"]["sha256"]
     preflight = root / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
-    product_dir = root / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
+    product_dir = raiz_motor(root) / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     unit_path = product_dir / "unidades" / f"{cpro}.json.gz"
     bound = evaluate_unit(preflight_path=preflight / "PREFLIGHT.json",
                           checkpoint_path=preflight / "CHECKPOINT.json",

@@ -23,9 +23,10 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 RAIZ = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(RAIZ / "motor"))
 from ddd_core.territorio_ids import carpeta_de  # noqa: E402  (como la batería)
 ESTUDIO = RAIZ / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion"
 LINEA_BASE = ESTUDIO / "LINEA_BASE.json"
@@ -112,7 +113,7 @@ def formar(salida: Path, raiz: Path = RAIZ, territorios=TERRITORIOS) -> int:
     destino.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONHASHSEED": "0"}
     for t in territorios:
-        carpeta = raiz / "motor/territorios" / carpeta_de(raiz, t)
+        carpeta = raiz_motor(raiz) / "territorios" / carpeta_de(raiz, t)
         params = carpeta / "config" / f"{t}_2026.yaml"
         cache = carpeta / ".cache" / "ddd" / "preparacion" / f"{t}_2026"
         r4 = r5 = "NA"

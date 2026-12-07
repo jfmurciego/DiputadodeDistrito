@@ -49,6 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import archivar_artefactos_r2 as ar  # noqa: E402
 import rutas_r2  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 LISTA = "docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
 _ESTADO = re.compile(r"^[a-z0-9_]+/\d+/ddd-state-\d+-(M0\d[A-Z]?)\.zip$")
@@ -242,11 +243,11 @@ def clave_paquete_p10(territorio: str, root: Path = ROOT) -> Optional[str]:
     """Clave R2 del paquete P10 de la fuente del territorio (id viejo o nuevo): ``arc-e/paquetes-p10/<package_sha256>.zip``; None sin contrato
     o sin package_sha256."""
     import yaml
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
+    if str(ROOT / "motor") not in sys.path:
+        sys.path.insert(0, str(ROOT / "motor"))
     from ddd_core.territorio_ids import carpeta_de, resolver_id
     nuevo = resolver_id(territorio)
-    ruta = root / "motor/territorios" / carpeta_de(root, nuevo) / "config" / f"{nuevo}_2025.yaml"
+    ruta = raiz_motor(root) / "territorios" / carpeta_de(root, nuevo) / "config" / f"{nuevo}_2025.yaml"
     if not ruta.is_file():
         return None
     h = ((yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("generation_state") or {}).get("package_sha256")

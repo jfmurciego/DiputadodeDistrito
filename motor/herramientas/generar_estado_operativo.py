@@ -27,7 +27,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 import sys as _sys
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path:
     _sys.path.insert(0, _RAIZ)
 from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito por el resolutor, nunca por prefijo)
@@ -35,8 +35,9 @@ from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito por el resolu
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 try:
@@ -273,8 +274,8 @@ def _source_readiness_row(
 
 def _build_source_readiness(root: Path, master: dict) -> dict:
     required_inputs = (
-        root / "motor/configuracion/preparacion_legislatura_vigente.yaml",
-        root / "motor/configuracion/registro_electoral.yaml",
+        raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml",
+        raiz_motor(root) / "configuracion/registro_electoral.yaml",
         root / "datos/fuentes/catalogo_oficial.yaml",
         root / "datos/fuentes/territorios_espana.yaml",
     )
@@ -307,7 +308,7 @@ def _build_source_readiness(root: Path, master: dict) -> dict:
         }
 
     resolved = resolve_current_legislature(root, "Todos")
-    catalog = load_yaml(root / "motor/configuracion/catalogo_preparacion.yaml")
+    catalog = load_yaml(raiz_motor(root) / "configuracion/catalogo_preparacion.yaml")
     catalog_states = {
         row["territory_id"]: ((row.get("editions") or {}).get(str(resolved.get("project_edition") or "2025")) or {})
         for row in catalog.get("territories") or []
@@ -414,7 +415,7 @@ def _build_source_readiness(root: Path, master: dict) -> dict:
 
 def _latest_run(root: Path, tid: str, edition: str) -> dict:
     """Última ejecución completa registrada: dónde se paró y por qué, sin leer logs."""
-    folder = root / "motor/territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas"
+    folder = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas"
     runs = sorted((int(p.stem), p) for p in folder.glob("*.json") if p.stem.isdigit()) if folder.is_dir() else []
     if not runs:
         return {}
@@ -431,7 +432,7 @@ def _latest_run(root: Path, tid: str, edition: str) -> dict:
     stopped = failed[0] if failed else None
     reason = None
     if stopped and stopped.startswith("02"):
-        preflight = root / "motor/territorios" / carpeta_de(root, tid) / "evidencia" / "catalogo" / f"generation_preflight_{edition}.json"
+        preflight = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "catalogo" / f"generation_preflight_{edition}.json"
         try:
             gate = (json.loads(preflight.read_text(encoding="utf-8")).get("effective_gate") or {})
         except (OSError, json.JSONDecodeError):
@@ -460,7 +461,7 @@ def _latest_run(root: Path, tid: str, edition: str) -> dict:
 def _published_territories(root: Path) -> set[str]:
     """Territorios con algún producto en el registro de publicaciones del visor."""
     try:
-        registry = json.loads((root / "motor/orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))
+        registry = json.loads((raiz_motor(root) / "orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
     return {str(p.get("territory_id")) for p in registry.get("products") or [] if p.get("territory_id")}
@@ -480,7 +481,7 @@ def _clear_publication_only_stop(last_run: dict, complete: bool, published: bool
 
 def _m08_consumed_current_m06(root: Path, tid: str, electoral_run: object, territorial_run: object) -> bool:
     """El manifiesto del run M08 acredita que su 04 terminó consumiendo el M06 vigente."""
-    path = root / "motor/territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas" / f"{electoral_run}.json"
+    path = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas" / f"{electoral_run}.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -579,8 +580,8 @@ def derive(root: Path, row: dict, edition: str) -> dict:
 
 
 def build(root: Path, edition: str) -> dict:
-    catalog = load_yaml(root / "motor/configuracion/catalogo_preparacion.yaml")
-    master_path = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+    catalog = load_yaml(raiz_motor(root) / "configuracion/catalogo_preparacion.yaml")
+    master_path = raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml"
     use_canonical_display = master_path.is_file()
     if use_canonical_display:
         master = master_index(master_path)

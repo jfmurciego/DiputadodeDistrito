@@ -31,12 +31,13 @@ import hashlib
 import re
 from pathlib import Path
 import sys as _sys
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path:
     _sys.path.insert(0, _RAIZ)
 from ddd_core import territorio_ids  # noqa: E402  (T-220: ámbito e ids por el resolutor, nunca por prefijo)
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 SEATS = Path("motor/configuracion/resultados_oficiales_congreso_2023.csv")
@@ -76,7 +77,7 @@ def twin_label(label: str) -> str:
 
 def provinces(root: Path = ROOT) -> list[dict]:
     """Gemelos 350 de las provincias peninsulares, Ceuta y Melilla (49), en orden INE."""
-    master = yaml.safe_load((root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
+    master = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
     seats = seats_2023(root)
     rows = []
     for row in master.get("pilot_territories") or []:
@@ -111,7 +112,7 @@ def _rename(text: str, p: dict) -> str:
 
 def twin_contract(root: Path, p: dict, csv_sha: str) -> dict:
     """Contrato M01–M06 del gemelo: el del 407 con identidad, rutas y K cambiados."""
-    src = root / f"motor/territorios/{p['source_id']}/config/{p['source_id']}_2025.yaml"
+    src = raiz_motor(root) / f"territorios/{p['source_id']}/config/{p['source_id']}_2025.yaml"
     contract = yaml.safe_load(_rename(src.read_text(encoding="utf-8"), p))
     k, code = p["k"], p["code"]
     tc = contract["territory_contract"]
@@ -155,7 +156,7 @@ def _block_of(path: Path, start: str) -> str:
 
 
 def _policy_block(root: Path, p: dict, csv_sha: str) -> str:
-    path = root / "motor/configuracion/politica_generacion_territorial_2025.yaml"
+    path = raiz_motor(root) / "configuracion/politica_generacion_territorial_2025.yaml"
     block = _rename(_block_of(path, f"  {p['source_id']}:"), p)
     block = re.sub(r"(?m)^    k: \d+$", f"    k: {p['k']}", block)
     # El materializador (01) reconstruye estos campos del contrato desde la política.
@@ -167,7 +168,7 @@ def _policy_block(root: Path, p: dict, csv_sha: str) -> str:
 
 
 def _master_line(root: Path, p: dict, csv_sha: str) -> str:
-    line = _line_of(root / "motor/configuracion/catalogo_territorios_espana_2025.yaml", f"territory_id: {p['source_id']},")
+    line = _line_of(raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml", f"territory_id: {p['source_id']},")
     line = re.sub(r", notacion: '[A-Z]{3}\d\d', id_legacy: [a-z0-9_]+\}$", "}", line)
     line = _rename(line, p)
     line = re.sub(r"pilot_code: '\w+'", f"pilot_code: '{p['pilot_code']}'", line)
@@ -179,7 +180,7 @@ def _master_line(root: Path, p: dict, csv_sha: str) -> str:
 
 
 def declared(root: Path) -> set[str]:
-    master = yaml.safe_load((root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
+    master = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
     return {str(r["territory_id"]) for r in master.get("pilot_territories") or []}
 
 
@@ -190,22 +191,22 @@ def generate(root: Path = ROOT, only: list[str] | None = None) -> list[str]:
             and (not only or p["territory_id"] in only or p["code"] in only)]
     for p in todo:
         tid = p["territory_id"]
-        _append(root / "motor/configuracion/catalogo_territorios_espana_2025.yaml", _master_line(root, p, csv_sha))
-        policy = root / "motor/configuracion/politica_generacion_territorial_2025.yaml"
+        _append(raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml", _master_line(root, p, csv_sha))
+        policy = raiz_motor(root) / "configuracion/politica_generacion_territorial_2025.yaml"
         text = policy.read_text(encoding="utf-8")
         cut = text.index("\narchipelago:")
         policy.write_text(text[:cut].rstrip("\n") + "\n\n" + _policy_block(root, p, csv_sha) + "\n" + text[cut:], encoding="utf-8")
-        prep = root / "motor/configuracion/preparacion_legislatura_vigente.yaml"
+        prep = raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml"
         block = _rename(_block_of(prep, f"  - territory_id: {p['source_id']}"), p)
         _append(prep, re.sub(r"(?m)^    pilot_code: \w+$", f"    pilot_code: {p['pilot_code']}", block))
-        reg = root / "motor/configuracion/registro_electoral.yaml"
+        reg = raiz_motor(root) / "configuracion/registro_electoral.yaml"
         line = _rename(_line_of(reg, f"  {p['source_id']}: {{"), p)
         _append(reg, re.sub(r"pilot_code: \w+", f"pilot_code: {p['pilot_code']}", line))
         _append(root / "datos/fuentes/territorios_espana.yaml", _rename(_line_of(root / "datos/fuentes/territorios_espana.yaml",
                                                                              f"{{id: {p['source_id']},"), p))
-        infoe = root / "motor/configuracion/contratos_infoelectoral.yaml"
+        infoe = raiz_motor(root) / "configuracion/contratos_infoelectoral.yaml"
         _append(infoe, _rename(_block_of(infoe, f"  {p['source_id']}_2023-07-23:"), p))
-        _append(root / "motor/configuracion/catalogo_preparacion.yaml", f"""- territory_id: {tid}
+        _append(raiz_motor(root) / "configuracion/catalogo_preparacion.yaml", f"""- territory_id: {tid}
   name: {p['label']}
   editions:
     '2025':
@@ -222,10 +223,10 @@ def generate(root: Path = ROOT, only: list[str] | None = None) -> list[str]:
       territorial_certification: NOT_CERTIFIED
       production_authorization: AUTHORIZED
       last_valid_checkpoint: null""")
-        cfg = root / f"motor/territorios/{tid}/config"
+        cfg = raiz_motor(root) / f"territorios/{tid}/config"
         cfg.mkdir(parents=True, exist_ok=True)
         (cfg / "fuentes_oficiales.yaml").write_text(
-            _rename((root / f"motor/territorios/{p['source_id']}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"), p),
+            _rename((raiz_motor(root) / f"territorios/{p['source_id']}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"), p),
             encoding="utf-8")
         (cfg / f"{tid}_2025.yaml").write_text(
             yaml.safe_dump(twin_contract(root, p, csv_sha), allow_unicode=True, sort_keys=False, width=120),

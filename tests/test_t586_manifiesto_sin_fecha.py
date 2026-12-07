@@ -39,7 +39,7 @@ class HuescaConManifiestoSinFecha(unittest.TestCase):
         a_2026(cls.r)
         # Hermético: `raiz_temporal` enlaza `motor/territorios/` al repositorio real; se sustituye por un directorio propio.
         (cls.r / "motor/territorios").unlink()
-        (cls.r / "motor/territorios").mkdir()
+        (cls.r / "motor/territorios").mkdir(parents=True)
         escribir(cls.r, "nac22", MANIFIESTO_2023)
 
     @classmethod

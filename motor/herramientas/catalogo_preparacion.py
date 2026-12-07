@@ -13,7 +13,7 @@ import argparse, hashlib, json, re
 from pathlib import Path
 import yaml
 import sys as _sys
-_RAIZ=str(Path(__file__).resolve().parents[2])
+_RAIZ=str(Path(__file__).resolve().parents[1])
 if _RAIZ not in _sys.path: _sys.path.insert(0,_RAIZ)
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, variantes, misma_ruta, base_y_eleccion, es_historico  # noqa: E402  (T-220: evidencia con id viejo o nuevo; T-599: histórico)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/

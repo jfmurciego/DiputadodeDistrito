@@ -73,6 +73,7 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 for _p in (ROOT, ROOT / "motor/herramientas"):
@@ -631,7 +632,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
             raise ErrorContrato(f"VOTOS_SIN_HUELLA {ruta}")
         if rv.get("sha256") not in (None, fv["sha256"]):
             raise ErrorContrato(f"VOTOS_HUELLA_R2_DISTINTA {ruta}")
-        base = root / f"motor/territorios/{t}/config/{t}_2025.yaml"
+        base = raiz_motor(root) / f"territorios/{t}/config/{t}_2025.yaml"
         pob_c = {k: x for k, x in pob.items() if k[:2] == c}
         rs = {k: r for k, r in resueltas.items() if k[:2] == c}
         asig = [{"seccion": k, "sucesora": r["sucesora"], "donante_anio": r["donante_anio"], "punto": r["punto"],
@@ -1024,7 +1025,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
     base = yaml.safe_load(base_path.read_text(encoding="utf-8"))
     puentes = _puentes_de_epoca(root, c, eleccion, cpro, base, geo, secc)
     rn = run_name(territorio, eleccion)
-    cache = root / f"motor/territorios/{territorio}/.cache/ddd/historico_epoca/{rn}"
+    cache = raiz_motor(root) / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}"
     cache.mkdir(parents=True, exist_ok=True)
     # T-402: no se copia el crudo; se escribe el de la provincia con la normalización auditada de la adquisición
     secc_local, geometria = _normalizar_seccionado(secc, cpro, cache, c["seccionado"]["sha256"])
@@ -1039,7 +1040,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
                "contrato_base": p["contrato_base"]["sha256"], "votos": p["votos"]["sha256"], "escanos": c["escanos"]["sha256"]}
     topologia = _topologia_declarada(root, c, eleccion, cpro, secc)
     cfg = contrato_provincia(base, c, cpro, eleccion, rel(secc_local), rel(pob_local), huellas, sha256(cpath), geometria, topologia, puentes, _reparto_particiones(root, base, territorio, p["K"], pob, eleccion, cpro, c))
-    out = root / f"motor/territorios/{territorio}/config/{rn}.yaml"
+    out = raiz_motor(root) / f"territorios/{territorio}/config/{rn}.yaml"
     out.write_text("# Generado por motor/herramientas/contrato_historico_epoca.py (T-365, D-125); no versionado: se regenera desde "
                    f"{rel(cpath)}.\n" + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return out
@@ -1117,10 +1118,10 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     _exigir_lista(p, territorio, eleccion)
     espejo = _fuente(fuentes, f"nazioenbehatokia/{p['votos']['ruta']}", p["votos"]["sha256"])
     rn = run_name(territorio, eleccion)
-    params = root / f"motor/territorios/{territorio}/config/{rn}.yaml"
+    params = raiz_motor(root) / f"territorios/{territorio}/config/{rn}.yaml"
     from ddd_core.config import load_params_yaml
     m06 = load_params_yaml(str(params))["modulos"]["modulo_06_consolidar_distritos"]
-    trabajo = root / f"motor/territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07"
+    trabajo = raiz_motor(root) / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07"
     trabajo.mkdir(parents=True, exist_ok=True)
     votos = fnb.leer_provincia(json.loads(espejo.read_text(encoding="utf-8")))
     sec = {s: {"votos": r["votos"], **{k: int(r[k]) for k in rh.CAMPOS}} for s, r in votos.items()}
@@ -1175,7 +1176,7 @@ def cadena(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Pa
     if adm["status"] != "ADMITTED":
         raise ErrorContrato(f"CONTRATO_NO_ADMITIDO {params}: {adm['errors']}")
     for n in range(1, 7):
-        mod = sorted((root / "motor/modulos").glob(f"0{n}_*.py"))[0]
+        mod = sorted((raiz_motor(root) / "modulos").glob(f"0{n}_*.py"))[0]
         r = subprocess.run([sys.executable, str(mod), "--params", str(params)], cwd=root, capture_output=True, text=True)
         if r.returncode != 0:
             sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])

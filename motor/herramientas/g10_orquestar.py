@@ -4,7 +4,8 @@ from __future__ import annotations
 import argparse,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+if str(ROOT / "motor") not in sys.path:sys.path.insert(0,str(ROOT / "motor"))
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))  # T-754: archivo/ sigue en la raíz del repositorio
 from archivo.g10.core import admission_matrix,aggregate_summaries,atomic_write_json,classify_failure,compute_fingerprint,merge_successful_state,validate_plan
 
 def read_json(path:str):return json.loads(Path(path).read_text(encoding="utf-8"))

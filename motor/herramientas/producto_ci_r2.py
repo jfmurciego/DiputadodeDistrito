@@ -36,7 +36,7 @@ import sys
 import tarfile
 import tempfile
 from pathlib import Path
-_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[2])
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 if _RAIZ_T717 not in __import__("sys").path:
     __import__("sys").path.insert(0, _RAIZ_T717)
 try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino

@@ -120,7 +120,7 @@ class EnsayoDeLaCadena(unittest.TestCase):
         repo = td / nombre
         (repo / _contrato_rel(t)).parent.mkdir(parents=True)
         shutil.copy2(ROOT / _contrato_rel(t), repo / _contrato_rel(t))
-        (repo / "motor/configuracion").mkdir()
+        (repo / "motor/configuracion").mkdir(parents=True)
         shutil.copy2(ROOT / LOOKUP, repo / LOOKUP)
         (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         _git(repo, "init", "-q")

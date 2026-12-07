@@ -28,8 +28,8 @@ from pathlib import Path
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, variantes, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
@@ -238,7 +238,7 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
         if data.get("schema") == "ddd-election-source-provenance/1.0":
             if not mismo_territorio(str(data.get("territory_id") or ""), str(tid)):
                 raise ValueError(f"{tid}/{edition}: procedencia electoral histórica pertenece a otro territorio")
-            registry_path = root / "motor/configuracion" / "registro_electoral.yaml"
+            registry_path = raiz_motor(root) / "configuracion" / "registro_electoral.yaml"
             if registry_path.is_file():
                 registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
                 registered_election = (registry.get("territories") or {}).get(tid)
@@ -262,7 +262,7 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             raise ValueError(f"{tid}/{edition}: registro no es electoral_source")
         if not mismo_territorio(str(data.get("territory_id") or ""), str(tid)) or str(data.get("edition") or "") != str(edition):
             raise ValueError(f"{tid}/{edition}: identidad del registro electoral no coincide")
-        registry_path = root / "motor/configuracion" / "registro_electoral.yaml"
+        registry_path = raiz_motor(root) / "configuracion" / "registro_electoral.yaml"
         if registry_path.is_file():
             registry = yaml.safe_load(registry_path.read_text(encoding="utf-8")) or {}
             registered_election = (registry.get("territories") or {}).get(tid)

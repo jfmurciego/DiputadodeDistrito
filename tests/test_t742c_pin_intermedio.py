@@ -38,7 +38,7 @@ class PinIntermedio(unittest.TestCase):
     def test_p75_sigue_leyendo_el_sha_de_un_fijado_intermedio(self):
         with tempfile.TemporaryDirectory() as td:
             raiz = Path(td)
-            (raiz / "motor/configuracion").mkdir()
+            (raiz / "motor/configuracion").mkdir(parents=True)
             (raiz / "motor/configuracion/doble_vuelta_publicada.json").write_text(json.dumps({"autonomicas": PIN}), encoding="utf-8")
             self.assertIsNone(p75.pin_atrasado(raiz, CLAVE, "a" * 64))
             self.assertIsNotNone(p75.pin_atrasado(raiz, CLAVE, "d" * 64))

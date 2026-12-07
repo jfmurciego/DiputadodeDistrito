@@ -55,7 +55,7 @@ def _catalog_row(root: Path, territory: str, edition: str) -> dict:
     return catalogo_preparacion.lookup(
         territory,
         str(edition),
-        root / "motor/configuracion/catalogo_preparacion.yaml",
+        raiz_motor(root) / "configuracion/catalogo_preparacion.yaml",
     )
 
 

@@ -21,8 +21,9 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 POLITICA = ROOT / "motor/configuracion" / "politica_generacion_territorial_2025.yaml"
@@ -97,9 +98,9 @@ def _policy_view(dec):
 
 def check_all(root: Path = ROOT) -> list[str]:
     errs: list[str] = []
-    for f in sorted((root / "motor/territorios").glob("*/config/*_2025.yaml")):
+    for f in sorted((raiz_motor(root) / "territorios").glob("*/config/*_2025.yaml")):
         errs += check_contract(f.parent.parent.name, yaml.safe_load(f.read_text(encoding="utf-8")))
-    pol = root / "motor/configuracion" / "politica_generacion_territorial_2025.yaml"
+    pol = raiz_motor(root) / "configuracion" / "politica_generacion_territorial_2025.yaml"
     errs += check_policy(yaml.safe_load(pol.read_text(encoding="utf-8")))
     return errs
 

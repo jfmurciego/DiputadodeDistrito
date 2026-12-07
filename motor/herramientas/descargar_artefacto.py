@@ -44,7 +44,7 @@ from pathlib import Path
 from typing import Callable, Sequence
 from urllib.parse import quote
 
-_RAIZ = str(Path(__file__).resolve().parents[2])
+_RAIZ = str(Path(__file__).resolve().parents[1])
 if _RAIZ not in sys.path:
     sys.path.insert(0, _RAIZ)
 try:  # copiada sin el paquete (tests, runners): el módulo vecino

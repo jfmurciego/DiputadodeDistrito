@@ -128,7 +128,7 @@ class ElectoralSinContratos(unittest.TestCase):
         from herramientas import fuente_infoelectoral_mesas as fim
         with tempfile.TemporaryDirectory() as td:  # sin la marca de pendiente (T-594) y sin contrato
             r = Path(td)
-            (r / "motor/configuracion").mkdir()
+            (r / "motor/configuracion").mkdir(parents=True)
             (r / "motor/configuracion/contratos_infoelectoral.yaml").write_bytes((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_bytes())
             (r / "motor/configuracion/registro_electoral.yaml").write_text(
                 (ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),

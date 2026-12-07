@@ -17,8 +17,8 @@ from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 
 EXPECTED_PART_SHA256 = (
     "5e675666a42207681d62fc4cc412bf6153a6e206de395020f73ad0f56d227cba",

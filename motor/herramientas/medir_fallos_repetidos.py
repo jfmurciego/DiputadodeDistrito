@@ -34,6 +34,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = "jfmurciego/DiputadodeDistrito"
@@ -135,7 +136,7 @@ def minutos(run: dict) -> float:
 def evidencia_territorios(raiz: Path = ROOT) -> dict[str, str]:
     """run id → territorio, de las evidencias que la propia 00 conserva."""
     salida = {}
-    for f in glob.glob(str(raiz / "motor/territorios" / "*" / "evidencia" / "ejecuciones_completas" / "*.json")):
+    for f in glob.glob(str(raiz_motor(raiz) / "territorios" / "*" / "evidencia" / "ejecuciones_completas" / "*.json")):
         salida[os.path.basename(f)[:-5]] = f.replace("\\", "/").split("/territorios/")[1].split("/")[0]
     return salida
 

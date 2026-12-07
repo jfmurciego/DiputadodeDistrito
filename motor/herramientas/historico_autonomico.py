@@ -36,13 +36,14 @@ import sys
 from pathlib import Path
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, fichero_por_id, en_mapa  # noqa: E402  (T-220: id viejo o nuevo)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 
 CALENDARIO = "motor/configuracion/calendario_autonomicas.csv"
 INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
@@ -91,7 +92,7 @@ def requisitos(comunidad: str, root: Path = ROOT) -> list[str]:
     """Lo que falta para el paso A de una comunidad (vacío si se puede ejecutar)."""
     falta = []
     comp = en_mapa(_json(root, COMPOSICION_MANIFEST)["territorios"], comunidad)
-    if comp is None or not fichero_por_id(root / "motor/datos/composicion", "{}.csv", comunidad).is_file():
+    if comp is None or not fichero_por_id(raiz_motor(root) / "datos/composicion", "{}.csv", comunidad).is_file():
         falta.append("sin composición (motor/datos/composicion/)")
     elif not any(p.get("kind") == "canonical_m06" and mismo_territorio(str(p.get("territory_id") or ""), str(comunidad))
                  and p.get("blob_sha") == comp["blob_sha"] and p.get("sha256") == comp["sha256_m06"]

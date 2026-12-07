@@ -40,7 +40,7 @@ try:
     from herramientas.localizar_artefacto_durable import (RELEASE_PREFIX, INDICE_R2, gh_api, gh_download,
                                                           clave_determinista, clave_manifiesto)
 except ImportError:  # ejecución directa
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from herramientas.localizar_artefacto_durable import (RELEASE_PREFIX, INDICE_R2, gh_api, gh_download,
                                                           clave_determinista, clave_manifiesto)
 

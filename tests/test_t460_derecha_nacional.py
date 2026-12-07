@@ -93,7 +93,7 @@ class AmbitoDeLaTabla(unittest.TestCase):
     def test_la_vigente_nacional_cambia_con_una_fecha_nueva_pero_nunca_a_la_autonomica(self):
         import shutil, tempfile
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "motor/configuracion").mkdir()
+            (Path(d) / "motor/configuracion").mkdir(parents=True)
             for n in ("bloques_partidos_2026-11-25.csv", "bloques_partidos_autonomicas_2027-01-01.csv"):
                 shutil.copy(CONF / n.replace("2027-01-01", "2026-11-25"), Path(d) / "motor/configuracion" / n)
             self.assertEqual(p75.bloques_vigente(Path(d)).name, "bloques_partidos_2026-11-25.csv")

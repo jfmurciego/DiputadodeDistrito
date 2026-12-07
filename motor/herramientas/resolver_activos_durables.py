@@ -334,7 +334,7 @@ def _manifest(
                 _block("DURABLE_LINEAGE_UNPROVEN", f"run {run_id}: ruta de manifiesto fuera del repositorio")
             path = candidate
         else:
-            path = root / "motor/territorios" / carpeta_de(root, territory_id) / "evidencia" / "generaciones_m06" / f"{run_id}.json"
+            path = raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "generaciones_m06" / f"{run_id}.json"
         standalone = True
     if not path.is_file():
         _block("DURABLE_LINEAGE_UNPROVEN", f"run {run_id}: manifiesto durable ausente")

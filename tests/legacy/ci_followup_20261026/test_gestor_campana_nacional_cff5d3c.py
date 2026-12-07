@@ -26,7 +26,7 @@ def generation_fixture(root, mode="territorial_only", with_receipt=True):
  state=row["editions"]["2025"]
  contract=yaml.safe_load((ROOT/state["contract_path"]).read_text())
  evidence=json.loads((ROOT/"motor/territorios/cantabria/evidencia/catalogo/generation_preflight_2025.json").read_text())
- (root/"motor/configuracion").mkdir()
+ (root/"motor/configuracion").mkdir(parents=True)
  shutil.copy(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml", root/"motor/configuracion")
  for rel in ("motor/modulos/01_preparar_base_territorial.py", "motor/modulos/02_construir_adyacencias.py",
              "motor/modulos/03_construir_grafo.py", "motor/herramientas/preparar_unidades_internas.py",

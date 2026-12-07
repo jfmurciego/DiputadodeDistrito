@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 def _territorio_ids_t220():
     """T-220: resolutor sin tocar sys.path (la herramienta se ejecuta también por ruta y en árboles mínimos)."""
     import importlib.util
@@ -68,7 +69,7 @@ def validate_resume_sources(*, params: Path, package: Path, root_dir: Path = Pat
     if not territory_id:
         raise RuntimeError("Fuentes BLOQUEADAS: el contrato no declara meta.territory_id")
 
-    declaration = root_dir / "motor/territorios" / carpeta_de(root_dir, territory_id) / "config" / "fuentes_oficiales.yaml"
+    declaration = raiz_motor(root_dir) / "territorios" / carpeta_de(root_dir, territory_id) / "config" / "fuentes_oficiales.yaml"
     if not declaration.is_file():
         raise RuntimeError(f"Fuentes BLOQUEADAS: no existe declaración de fuentes: {declaration}")
     source_cfg = _read_yaml(declaration)

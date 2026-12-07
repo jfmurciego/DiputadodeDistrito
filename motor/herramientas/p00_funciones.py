@@ -25,7 +25,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # se llama como script desde la cadena
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # se llama como script desde la cadena
 
 ALCANCES = ("completo", "territorial")
 MODO_P20 = {"reuse": "Reutilizar progreso existente", "catalog_source": "Ejecutar desde el principio",

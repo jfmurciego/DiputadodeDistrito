@@ -18,6 +18,7 @@ from pathlib import Path
 
 from ddd_core.congreso_constructive_witness import evaluate_unit
 from ddd_core.congreso_pilot_adapter import audit_candidate
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 def _unique_object(pairs):
     result = {}
@@ -61,9 +62,9 @@ def make_geojson(candidate, root, output, *, execution_id, candidate_file_sha256
     groups=candidate["districts"]
     cpro=candidate["cpro"]
     preflight=root/"docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"/f"PREFLIGHT_CPRO{cpro}"
-    product=root/"motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
+    product=raiz_motor(root)/"docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     unit_path=product/"unidades"/f"{cpro}.json.gz"
-    contract_path=root/"motor/territorios/congreso/contrato_congreso_2026.json"
+    contract_path=raiz_motor(root)/"territorios/congreso/contrato_congreso_2026.json"
     bound=evaluate_unit(preflight_path=preflight/"PREFLIGHT.json",
         checkpoint_path=preflight/"CHECKPOINT.json",unit_path=unit_path,
         product_manifest_path=product/"manifest.json",contract_path=contract_path)
@@ -78,7 +79,7 @@ def make_geojson(candidate, root, output, *, execution_id, candidate_file_sha256
     assigned=[c for d in groups for c in d["cusecs"]]
     if len(groups)!=candidate["k"] or len(assigned)!=len(set(assigned)):
         raise ValueError("CANDIDATE_DUPLICATE_OR_K_INVALID")
-    parts=root/"motor/inputs/partes"
+    parts=raiz_motor(root)/"inputs/partes"
     with tempfile.TemporaryDirectory(prefix="ddd-leon-visor-") as tmp:
         archive_path=Path(tmp)/"seccionado_2025.zip"
         with archive_path.open("wb") as out:

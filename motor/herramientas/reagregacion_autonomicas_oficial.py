@@ -32,10 +32,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 import equivalencia_seccionados as eqs  # noqa: E402
 import reagregacion_autonomicas as ra  # noqa: E402
 import reagregacion_historico as rh  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 PAQUETE = "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia"
 MESA = re.compile(r"^(?P<d>\d{2})-(?P<s>\d{3})-[A-Z0-9]+$")
@@ -44,7 +45,7 @@ CERA_MUNICIPIO = "990"  # «Residentes ausentes-<provincia>»: voto CERA, sin se
 
 def declaracion(aut: str, raiz: Path = ROOT) -> dict:
     import yaml
-    (p,) = sorted((raiz / "motor/territorios" / aut / "config" / "elecciones").glob("*_vigente.yaml"))
+    (p,) = sorted((raiz_motor(raiz) / "territorios" / aut / "config" / "elecciones").glob("*_vigente.yaml"))
     return yaml.safe_load(p.read_text(encoding="utf-8")) | {"_ruta": str(p.relative_to(raiz))}
 
 

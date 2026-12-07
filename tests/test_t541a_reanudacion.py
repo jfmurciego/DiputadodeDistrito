@@ -22,8 +22,8 @@ FUENTE_NAC43 = "f36561673844a23192795d1f39b836286a20191131c12bec2a18412c3901ea42
 
 def _arbol(base: Path) -> Path:
     """Árbol mínimo: seis módulos, un ddd_core compartido por M04 y M05, y el contrato de `tx` 2026."""
-    (base / "motor/modulos").mkdir()
-    (base / "motor/ddd_core").mkdir()
+    (base / "motor/modulos").mkdir(parents=True)
+    (base / "motor/ddd_core").mkdir(parents=True)
     (base / "motor/ddd_core" / "comun.py").write_text("X = 1\n", encoding="utf-8")
     for etapa, rel in R.ETAPAS.items():
         cuerpo = f"# {etapa}\n" + ("from ddd_core import comun\n" if etapa in ("M04", "M05") else "")
@@ -150,7 +150,7 @@ class Reanudacion(unittest.TestCase):
                 self._plan(R.AlmacenMemoria(), parametros=malos)
 
     def test_motor2_codigo_y_datos_repiten_m05_y_m06(self):
-        (self.root / "motor/ddd_motor2").mkdir()
+        (self.root / "motor/ddd_motor2").mkdir(parents=True)
         (self.root / "motor/ddd_motor2" / "gen.py").write_text("A = 1\n", encoding="utf-8")
         (self.root / "datos" / "composicion").mkdir(parents=True)
         (self.root / "datos" / "composicion" / "tx.csv").write_text("s,d\n1,0\n", encoding="utf-8")

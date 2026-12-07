@@ -54,7 +54,7 @@ class EstadoPorEleccion(unittest.TestCase):
 class EscritorDelManifiesto(unittest.TestCase):
     def escribir(self, tid: str) -> dict:
         with tempfile.TemporaryDirectory() as td:
-            (Path(td) / "motor/configuracion").mkdir()
+            (Path(td) / "motor/configuracion").mkdir(parents=True)
             (Path(td) / "motor/configuracion" / "registro_electoral.yaml").write_text(
                 "territories:\n  nac22:\n    election_id: congreso_huesca_2026-11-29\n    election_date: '2026-11-29'\n", encoding="utf-8")
             out = Path(td) / "m.json"

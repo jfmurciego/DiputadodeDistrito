@@ -177,7 +177,7 @@ class CeraDerivadoD274(unittest.TestCase):
         cfg["contracts"] = {k: copy.deepcopy(v) for k, v in cfg["contracts"].items() if k in {e[0] for e in ELECCIONES.values()}}
         if cambio:
             cambio(cfg["contracts"]["ceuta_asamblea_local_2023"])
-        (tmp / "motor/configuracion").mkdir()
+        (tmp / "motor/configuracion").mkdir(parents=True)
         (tmp / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
         (tmp / "motor/configuracion/registro_electoral.yaml").write_text(
             "territories:\n  aut18: {election_id: ceuta_asamblea_local_2023}\n", encoding="utf-8")

@@ -11,8 +11,8 @@ from typing import Any
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, carpeta_de, misma_ruta  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 from ddd_core import territorio_ids  # noqa: E402
@@ -403,8 +403,8 @@ def derive_historical_territorial_producer(
     carpeta = carpeta_de(root, territory_id)  # carpeta viva (o la vieja en raíces históricas)
     territory_id = _historico_y_carpeta(territory_id)[0]  # identidad sellada con el id de entonces
     path = (
-        root
-        / "motor/territorios"
+        raiz_motor(root)
+        / "territorios"
         / carpeta
         / "evidencia"
         / "acreditaciones_historicas"
@@ -530,7 +530,7 @@ def derive_historical_territorial_producer(
         _block("HISTORICAL_ACCREDITATION_MISSING", "tratamiento histórico del manifiesto ausente")
     mode = str(historical.get("mode") or "")
     manifest_path = (
-        root / "motor/territorios" / carpeta / "evidencia" / "ejecuciones_completas" / f"{run_id}.json"
+        raiz_motor(root) / "territorios" / carpeta / "evidencia" / "ejecuciones_completas" / f"{run_id}.json"
     )
 
     if mode == "missing_durable_manifest":

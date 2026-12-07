@@ -22,7 +22,7 @@ class DeclaredReceiptTests(unittest.TestCase):
             rel = "territorios/demo/evidencia/fuentes_electorales/2025/x/123/receipt.json"
             (root / rel).parent.mkdir(parents=True)
             (root / rel).write_text(json.dumps({"run_id": 123}), encoding="utf-8")
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [
                 {"territory_id": "demo", "editions": {"2025": {"evidence": {"electoral_source": rel}}}},
             ]}), encoding="utf-8")

@@ -18,8 +18,9 @@ from typing import Any
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 CONFIRMATION = "EXECUTE_CAMPAIGN_CONFIRMED"
@@ -259,7 +260,7 @@ def validate_reuse_metadata(
 
 def _catalog_entry(root: Path, territory_id: str, edition: str) -> dict[str, Any]:
     catalog = yaml.safe_load(
-        (root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+        (raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
     ) or {}
     for territory in catalog.get("territories", []):
         if mismo_territorio(str(territory.get("territory_id") or ""), str(territory_id)):

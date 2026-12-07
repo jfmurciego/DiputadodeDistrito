@@ -335,7 +335,7 @@ def nombres(root: Path) -> dict[str, tuple[str, str]]:
 
 
 def _id_visor(t: str) -> str:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from ddd_core import territorio_ids
     return territorio_ids.id_legacy(t)
 

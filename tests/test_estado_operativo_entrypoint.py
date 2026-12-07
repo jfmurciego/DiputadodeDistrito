@@ -33,7 +33,7 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             (fixture / "motor/configuracion").symlink_to(ROOT / "motor/configuracion", target_is_directory=True)
             (fixture / "motor/territorios").symlink_to(ROOT / "motor/territorios", target_is_directory=True)
             shutil.copy2(ROOT / "README.md", fixture / "README.md")
-            (fixture / "motor/orchestracion").mkdir()
+            (fixture / "motor/orchestracion").mkdir(parents=True)
             (fixture / "datos/publicado" / "dashboard").mkdir(parents=True)
 
             fake_bin = tmp / "bin"

@@ -34,10 +34,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "motor"))
 import equivalencia_seccionados as eqs  # noqa: E402
 import reagregacion_autonomicas as ra  # noqa: E402
 import reagregacion_historico as rh  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ORIGINAL = "https://www.gencat.cat/eleccions/resultatsparlament2024/descarregues/epc_2024.csv"
 SIGLAS = {"CAT-JUNTS+": "JUNTS+", "F.N.C": "F.N.C."}  # las de T-421 (alias y bloques aprobados); el resto coincide
@@ -47,7 +48,7 @@ NO_PARTIDO = {"Vots nuls", "Vots en blanc", "Vots a candidatures", "Vots vàlids
 
 def declaracion(aut: str, raiz: Path = ROOT) -> dict:
     import yaml
-    (p,) = sorted((raiz / "motor/territorios" / aut / "config" / "elecciones").glob("*_vigente.yaml"))
+    (p,) = sorted((raiz_motor(raiz) / "territorios" / aut / "config" / "elecciones").glob("*_vigente.yaml"))
     return yaml.safe_load(p.read_text(encoding="utf-8")) | {"_ruta": str(p.relative_to(raiz))}
 
 

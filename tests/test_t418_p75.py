@@ -51,8 +51,8 @@ def paquete(con_csv=True, votos=VOTOS) -> bytes:
 
 
 def montar(td: Path, paquetes: dict, territorios=(("nac01", RUN), (LEG, RUN), ("nac02", "1002"), ("aut01", "1003"))) -> Path:
-    (td / "motor/orchestracion").mkdir()
-    (td / "motor/configuracion").mkdir()
+    (td / "motor/orchestracion").mkdir(parents=True)
+    (td / "motor/configuracion").mkdir(parents=True)
     prods = [{"kind": "canonical_m08", "territory_id": t, "run_id": r} for t, r in territorios]
     prods += [{"kind": "canonical_m08", "territory_id": "nac01", "run_id": "9999", "election_date": "2026-11-29"},  # run mayor de OTRA elección: se ignora
               {"kind": "canonical_m06", "territory_id": "nac03", "run_id": "5"}]
@@ -258,7 +258,7 @@ class P75(unittest.TestCase):
     def test_pin_atrasado_compara_con_el_fijado_del_repo(self):
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
-            (r / "motor/configuracion").mkdir()
+            (r / "motor/configuracion").mkdir(parents=True)
             (r / "motor/configuracion/doble_vuelta_publicada.json").write_text(json.dumps({
                 "informe_clave": "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json", "informe_sha256": "aa", "run_p75": "1-1",
                 "autonomicas": {"informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json", "informe_sha256": "bb", "run_p75": "2-1"}}), encoding="utf-8")

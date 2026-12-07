@@ -1056,8 +1056,8 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
     def test_physical_preparer_materializes_verifiable_m04_input_without_running_seed_engine(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root/"motor/modulos").mkdir()
-            (root/"motor/configuracion").mkdir()
+            (root/"motor/modulos").mkdir(parents=True)
+            (root/"motor/configuracion").mkdir(parents=True)
             (root/"motor/modulos/04_generar_semillas.py").symlink_to(
                 ROOT/"motor/modulos/04_generar_semillas.py"
             )

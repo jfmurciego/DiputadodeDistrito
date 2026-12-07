@@ -76,8 +76,9 @@ import clave_eleccion as ce  # noqa: E402
 import resultados_ligeros as rl  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 CONFIG = Path("motor/configuracion/legislatura_vigente.yaml")
@@ -217,7 +218,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
     if m08:
         return {"estado": "PUBLICADO", "run_id": str(max(m08, key=lambda p: int(p.get("run_id") or 0)).get("run_id"))}
     manifests = []
-    for f in (root / "motor/territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas").glob("*.json"):
+    for f in (raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas").glob("*.json"):
         try:
             manifests.append(json.loads(f.read_text(encoding="utf-8")))
         except (OSError, ValueError):

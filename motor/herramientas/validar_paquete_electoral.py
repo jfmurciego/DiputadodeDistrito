@@ -12,8 +12,8 @@ import sys
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "motor"))
 
 
 from ddd_core.electoral_contract import (
@@ -25,8 +25,8 @@ from herramientas.preparar_fuente_electoral import (
 )
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
@@ -112,7 +112,7 @@ def _verified_eleccionesdb_retrieved_at(
             "ELECCIONESDB_RETRIEVED_AT_BLOCK: procedencia upstream verificable ausente"
         )
 
-    registry_path = root / "motor/configuracion/procedencia_eleccionesdb_legacy.json"
+    registry_path = raiz_motor(root) / "configuracion/procedencia_eleccionesdb_legacy.json"
     if not registry_path.is_file():
         raise ValueError(
             "ELECCIONESDB_RETRIEVED_AT_BLOCK: evidencia temporal legacy durable ausente"

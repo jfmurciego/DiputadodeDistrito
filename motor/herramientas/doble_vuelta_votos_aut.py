@@ -26,6 +26,7 @@ import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 TOPE_D17 = 0.005  # el de reagregacion_autonomicas.TOPE_D17 (D-17)
@@ -46,7 +47,7 @@ def mayor_resto(valores: dict) -> dict:
 
 def construir(aut: str, eleccion: str, run: str, entrada: Path, nivel: str, salida: Path,
               fuentes: dict | None = None, fuera: dict | None = None, raiz: Path = ROOT) -> dict:
-    comp_path = raiz / f"motor/datos/composicion/runs/{aut}_{run}.csv"
+    comp_path = raiz_motor(raiz) / f"datos/composicion/runs/{aut}_{run}.csv"
     with comp_path.open(encoding="utf-8", newline="") as f:
         comp = [(r["seccion"], r["distrito"], int(r["poblacion"])) for r in csv.DictReader(f)]
     dist_de = {s: d for s, d, _ in comp}

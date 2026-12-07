@@ -17,8 +17,9 @@ import yaml
 from herramientas import catalogo_preparacion
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
-if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
-    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
+    _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, variantes, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -42,7 +43,7 @@ def _normalise_digest(value: str | None) -> str:
 
 
 def _registry_identity(root_dir: Path, territory_id: str, edition: str) -> dict:
-    path = root_dir / "motor/configuracion/registro_electoral.yaml"
+    path = raiz_motor(root_dir) / "configuracion/registro_electoral.yaml"
     if not path.is_file():
         raise ValueError("registro electoral común ausente")
     registry = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -95,7 +96,7 @@ def resolve_eligibility(
     if not explicit:
         row = catalogo_preparacion.resolve(
             "electoral_application", territory, str(edition),
-            root_dir / "motor/configuracion/catalogo_preparacion.yaml",
+            raiz_motor(root_dir) / "configuracion/catalogo_preparacion.yaml",
         )
         params = str(row.get("contract_path") or "")
         if not params or not (root_dir / params).is_file():
@@ -111,7 +112,7 @@ def resolve_eligibility(
     # La identidad territorial y el contrato se fijan por el SHA inmutable.
     row = catalogo_preparacion.lookup(
         territory, str(edition),
-        root_dir / "motor/configuracion/catalogo_preparacion.yaml",
+        raiz_motor(root_dir) / "configuracion/catalogo_preparacion.yaml",
     )
     territory_id = str(row.get("territory_id") or "")
     params = str(row.get("contract_path") or "")

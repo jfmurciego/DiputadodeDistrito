@@ -45,7 +45,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 from typing import Callable
-_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[2])
+_RAIZ_T717 = str(__import__("pathlib").Path(__file__).resolve().parents[1])
 if _RAIZ_T717 not in __import__("sys").path:
     __import__("sys").path.insert(0, _RAIZ_T717)
 try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el módulo vecino
@@ -372,7 +372,7 @@ def main(argv: list[str] | None = None) -> int:
         if ns.estado_sha256 and not r2_configurado():
             raise LocationError(EXIT_NOT_FOUND, "--estado-sha256 exige R2 configurado (R2_BUCKET y R2_ACCOUNT_ID)")
         if r2_configurado():
-            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # ejecución directa
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # ejecución directa
             from herramientas.archivar_artefactos_r2 import r2_cliente
             r2_head = r2_cliente(os.environ["R2_BUCKET"], os.environ["R2_ACCOUNT_ID"])[0]
             if ns.estado_sha256:

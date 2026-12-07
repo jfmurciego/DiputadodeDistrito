@@ -34,8 +34,8 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 
 from herramientas.materializar_contrato_generacion import materialize, resolved_source_contract  # noqa: E402
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402

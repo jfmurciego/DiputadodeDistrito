@@ -15,8 +15,8 @@ from pathlib import Path
 
 import yaml
 
-if str(Path(__file__).resolve().parents[2]) not in sys.path:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402
 
 UNIVERSE = Path("motor/configuracion/elecciones_generales_2026.yaml")

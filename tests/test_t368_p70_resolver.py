@@ -23,8 +23,8 @@ class Resolutores(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.d)
-        (self.d / "motor/orchestracion").mkdir()
-        (self.d / "motor/configuracion").mkdir()
+        (self.d / "motor/orchestracion").mkdir(parents=True)
+        (self.d / "motor/configuracion").mkdir(parents=True)
 
     def catalogo(self, filas):
         (self.d / pr.CATALOGO).write_text(json.dumps({"territorios": filas}), encoding="utf-8")

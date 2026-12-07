@@ -163,7 +163,7 @@ territories:
     def test_electoral_source_can_be_promoted_from_materialized_contract_without_declaration(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir()
+            (root/"motor/configuracion").mkdir(parents=True)
             (root/"motor/territorios/demo/config/elecciones").mkdir(parents=True)
             (root/"motor/territorios/demo/evidencia/catalogo").mkdir(parents=True)
             election_contract=root/"motor/territorios/demo/config/elecciones/demo_2026.json"

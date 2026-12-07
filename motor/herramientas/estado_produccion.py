@@ -15,8 +15,8 @@ from typing import Any
 # desde la raíz del repositorio, igual que hace GitHub Actions. Python sitúa
 # `motor/herramientas/` en sys.path en ese modo, no la raíz que contiene motor/ddd_core/.
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "motor"))
 
 from ddd_core.config import load_params_yaml
 

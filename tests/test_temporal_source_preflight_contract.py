@@ -616,7 +616,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_failed_enablement_does_not_flip_catalog_or_master(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.write_text(
                 "schema: ddd-preparation-catalog/1.1\n"
@@ -674,7 +674,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_missing_master_blocks_before_contract_enablement(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.write_text(
                 "schema: ddd-preparation-catalog/1.1\n"

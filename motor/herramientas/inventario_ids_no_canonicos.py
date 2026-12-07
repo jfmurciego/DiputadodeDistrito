@@ -29,12 +29,13 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 
 from ddd_core import territorio_ids  # noqa: E402
 from herramientas import resolver_preparacion_legislatura as rpl  # noqa: E402
 from herramientas.identidad_fuentes_legislatura import territorial_identity  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 # Rama de reutilización → política del código de esta rama (D-102). ESTRICTA: lo que la cadena de la r4 prepara, reutiliza o
 # consume exige igualdad exacta con el id canónico (rechaza y vuelve a generar). SOLO_LECTURA_PUBLICADO: se lee lo ya
@@ -92,9 +93,9 @@ def _fila(tid, rama, objeto, ident, run, fecha, canonico, politica):
 
 def construir(root: Path = ROOT, activacion: bool = True) -> dict:
     tabla = territorio_ids.tabla()
-    catalogo = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+    catalogo = yaml.safe_load((raiz_motor(root) / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
     estados = {r["territory_id"]: (r.get("editions") or {}).get("2025") or {} for r in catalogo["territories"]}
-    visor = _json(root / "motor/orchestracion/publicaciones_visor.json") or {}
+    visor = _json(raiz_motor(root) / "orchestracion/publicaciones_visor.json") or {}
     filas = []
     for tid in sorted(tabla):
         legacy = tabla[tid].id_legacy

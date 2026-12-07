@@ -24,8 +24,8 @@ from pathlib import Path
 
 import yaml
 
-if str(Path(__file__).resolve().parents[2]) not in sys.path:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+if str(Path(__file__).resolve().parents[1]) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 
 ENSAYO_DATE = "2026-11-29"

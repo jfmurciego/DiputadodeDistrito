@@ -67,7 +67,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import archivar_artefactos_r2 as ar  # noqa: E402
 import doble_vuelta as dv  # noqa: E402
 import doble_vuelta_cobertura as cob  # noqa: E402
@@ -77,6 +77,7 @@ import restaurar_estado_r2 as rr  # noqa: E402
 import rutas_r2  # noqa: E402
 import resultados_ligeros as rl  # noqa: E402
 from ddd_core import territorio_ids  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLICACIONES = Path("motor/orchestracion/publicaciones_visor.json")
@@ -245,7 +246,7 @@ def run_p75_de_entorno(env=None) -> str:
 
 
 def bloques_vigente(root: Path) -> Path:
-    c = sorted((root / "motor/configuracion").glob("bloques_partidos_2*.csv"))
+    c = sorted((raiz_motor(root) / "configuracion").glob("bloques_partidos_2*.csv"))
     if not c:
         raise FileNotFoundError("Sin motor/configuracion/bloques_partidos_2*.csv")
     return c[-1]
@@ -595,7 +596,7 @@ def lineas_para_log(inf: dict, sha_informe: str, clave_informe: str) -> list[str
 
 def pin_de_clave(root: Path, k_inf: str) -> dict | None:
     """Entrada del fijado de P40 (`motor/configuracion/doble_vuelta_publicada.json`) que apunta a `k_inf`, o None si no hay fijado de esa clave."""
-    ruta = root / "motor/configuracion/doble_vuelta_publicada.json"
+    ruta = raiz_motor(root) / "configuracion/doble_vuelta_publicada.json"
     if not ruta.is_file():
         return None
     pin = json.loads(ruta.read_text(encoding="utf-8"))

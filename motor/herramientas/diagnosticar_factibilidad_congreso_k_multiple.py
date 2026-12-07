@@ -19,7 +19,7 @@ from typing import Mapping, Sequence
 import sys
 
 if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ddd_core.congreso_constructive_witness import evaluate_unit
 from ddd_core.congreso_exact_feasibility import solve_bounded_connected_partition

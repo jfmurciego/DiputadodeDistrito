@@ -46,7 +46,7 @@ class BateriaMotor(unittest.TestCase):
         from unittest import mock
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/orchestracion").mkdir()
+            (root / "motor/orchestracion").mkdir(parents=True)
             (root / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
                 {"kind": "canonical_m06", "territory_id": "congreso_demo", "run_id": "7"},
                 {"kind": "canonical_m06", "territory_id": "congreso_demo", "run_id": "9"}]}), encoding="utf-8")

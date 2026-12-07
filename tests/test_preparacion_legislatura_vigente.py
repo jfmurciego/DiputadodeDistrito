@@ -136,7 +136,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_2026_temporal_decision_fails_closed_without_approval(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
             shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
             shutil.copy2(TEMPORAL, root / "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json")
@@ -175,7 +175,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_temporal_substitution_without_preserved_evidence_blocks(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
             shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
             with self.assertRaisesRegex(ValueError, "TEMPORAL_EVIDENCE_MISSING"):
@@ -184,7 +184,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_temporal_response_digest_mismatch_blocks(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
             shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
             evidence = json.loads(TEMPORAL.read_text(encoding="utf-8"))
@@ -647,7 +647,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_failed_source_promotion_preserves_previous_product_receipt(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             (root / "motor/territorios/demo/config").mkdir(parents=True)
             product = root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json"
             product.parent.mkdir(parents=True)
@@ -694,7 +694,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
+            (root / "motor/configuracion").mkdir(parents=True)
             temporal = root / "motor/configuracion/temporal.json"
             temporal.write_text('{"ok":true}\n', encoding="utf-8")
             temporal_sha = hashlib.sha256(temporal.read_bytes()).hexdigest()

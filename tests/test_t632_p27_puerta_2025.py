@@ -90,7 +90,7 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
     def _raiz(self, evid: tuple[int, int], decl: tuple[int, int]) -> tempfile.TemporaryDirectory:
         td = tempfile.TemporaryDirectory()
         root = Path(td.name)
-        (root / "motor/configuracion").mkdir()
+        (root / "motor/configuracion").mkdir(parents=True)
         (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [{
             "territory_id": "nac43", "editions": {"2025": {"preparation_evidence": {
                 "run_id": 43788811870, "population_year": evid[0], "section_year": evid[1]}}}}]}), encoding="utf-8")

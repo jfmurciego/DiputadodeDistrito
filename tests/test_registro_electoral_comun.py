@@ -125,7 +125,7 @@ class TestRegistroElectoralComun(unittest.TestCase):
     def test_governed_override_rejects_mismatched_declaration_identity(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir()
+            (root/"motor/configuracion").mkdir(parents=True)
             declaration=root/"motor/territorios/prueba/config/elecciones/prueba.yaml"
             declaration.parent.mkdir(parents=True)
             declaration.write_text(yaml.safe_dump({
@@ -153,7 +153,7 @@ class TestRegistroElectoralComun(unittest.TestCase):
     def test_same_date_auto_discovered_declarations_are_ambiguous(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir()
+            (root/"motor/configuracion").mkdir(parents=True)
             (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
                 "default_edition":"2025",
                 "territories":[{

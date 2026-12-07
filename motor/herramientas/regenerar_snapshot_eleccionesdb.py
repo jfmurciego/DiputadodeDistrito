@@ -39,8 +39,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+if str(ROOT / "motor") not in sys.path:
+    sys.path.insert(0, str(ROOT / "motor"))
 from herramientas import construir_snapshot_eleccionesdb as construir_mod  # noqa: E402
 from herramientas.adaptador_eleccionesdb import sha256  # noqa: E402
 
