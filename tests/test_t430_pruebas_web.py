@@ -37,6 +37,65 @@ class PruebasWeb(unittest.TestCase):
         with self.assertRaises(p.PruebasError):
             p.rama_a_carpeta("  ")
 
+    def test_montar_acepta_el_visor_en_web_visor_y_en_visor(self):
+        """T-750a: el script de `main` monta el árbol de la PR con la mudanza (`web/visor/`) y con el árbol anterior (`visor/`)."""
+        for base, base_v2 in (("web/visor", "visor"), ("web/visor", "web/visor"), ("visor", "visor")):
+            with tempfile.TemporaryDirectory() as d:
+                raiz = Path(d) / "repo"
+                v4 = raiz / base / "v4"
+                v4.mkdir(parents=True)
+                (v4 / "index.html").write_text("<html><head></head></html>", encoding="utf-8")
+                (v4 / "NO_PUBLICAR.txt").write_text("interno.html\n", encoding="utf-8")
+                (v4 / "interno.html").write_text("<html><head></head></html>", encoding="utf-8")
+                for sub in ("vendor", "galeria"):
+                    (raiz / base_v2 / "v2" / sub).mkdir(parents=True)
+                    (raiz / base_v2 / "v2" / sub / "x.js").write_text("1", encoding="utf-8")
+                destino = Path(d) / "m"
+                self.assertGreaterEqual(p.montar(destino, raiz=raiz), 1, (base, base_v2))
+                self.assertIn(p.NOINDEX, (destino / "index.html").read_text(encoding="utf-8"), base)
+                self.assertFalse((destino / "interno.html").exists(), base)
+                self.assertTrue((destino / "v2/vendor/x.js").is_file(), base)
+
+    def test_montar_con_ambas_disposiciones_gana_web_visor(self):
+        """T-750a: si conviven `web/visor/v4` y `visor/v4` (con contenido distinto), se monta el de `web/visor`."""
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            for base, marca in (("web/visor", "NUEVO"), ("visor", "VIEJO")):
+                v4 = raiz / base / "v4"
+                v4.mkdir(parents=True)
+                (v4 / "index.html").write_text(f"<html><head></head><body>{marca}</body></html>", encoding="utf-8")
+                (v4 / "NO_PUBLICAR.txt").write_text("", encoding="utf-8")
+            for sub in ("vendor", "galeria"):
+                (raiz / "visor" / "v2" / sub).mkdir(parents=True)
+                (raiz / "visor" / "v2" / sub / "x.js").write_text("1", encoding="utf-8")
+            destino = Path(d) / "m"
+            p.montar(destino, raiz=raiz)
+            html = (destino / "index.html").read_text(encoding="utf-8")
+            self.assertIn("NUEVO", html)
+            self.assertNotIn("VIEJO", html)
+
+    def test_montar_sin_v4_falla_cerrado(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            (raiz / "web" / "visor").mkdir(parents=True)
+            with self.assertRaises(FileNotFoundError):
+                p.montar(Path(d) / "m", raiz=raiz)
+            self.assertFalse((Path(d) / "m").exists())
+
+    def test_montar_v2_con_ambas_disposiciones_gana_visor_v2(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            v4 = raiz / "web/visor/v4"
+            v4.mkdir(parents=True)
+            (v4 / "index.html").write_text("<html><head></head></html>", encoding="utf-8")
+            (v4 / "NO_PUBLICAR.txt").write_text("", encoding="utf-8")
+            for base, marca in (("visor/v2", "RAIZ"), ("web/visor/v2", "WEB")):
+                for sub in ("vendor", "galeria"):
+                    (raiz / base / sub).mkdir(parents=True)
+                    (raiz / base / sub / "x.js").write_text(marca, encoding="utf-8")
+            p.montar(Path(d) / "m", raiz=raiz)
+            self.assertEqual((Path(d) / "m/v2/vendor/x.js").read_text(encoding="utf-8"), "RAIZ")
+
     def test_montar_v4_real_sin_buscadores_ni_paginas_internas(self):
         with tempfile.TemporaryDirectory() as d:
             dst = Path(d) / "m"
