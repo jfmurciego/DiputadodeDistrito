@@ -6,7 +6,7 @@ import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=ROOT/"configuracion/comunidades_interes.json"
-EVIDENCE=ROOT/"datos/ejecuciones_registradas/fase1/EVIDENCIA_PUBLICABILIDAD.json"
+EVIDENCE=ROOT/"datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json"
 
 class ComunidadesInteresContract(unittest.TestCase):
     def test_c13_declara_metrica_y_bloqueo_sin_fuente(self):

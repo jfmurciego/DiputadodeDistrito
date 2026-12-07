@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 Lanza tests/test_visor_v4_historico.js (Chromium de Playwright; con DDD_EXIGE_PLAYWRIGHT=1, el job `web` de P90, su falta FALLA; si no, se omite).
 Esperados literales, de datos/resultados/historico/rotacion/congreso_alava.csv (Álava, distritos 1..3), congreso_madrid.csv (Cs en 7 distritos, abr. 2019) y congreso_teruel.csv (EXISTE, nov. 2019) y de los colores de la paleta del visor:
-PP #1d6fb8, PSOE #d32b2b, EAJ-PNV #2c5e36, EH Bildu #0f7a52, Podemos–Sumar (familia Sumar) #cf2a7b, Cs #e8650f, Teruel Existe #8c5a2b. 2023 sale de datos/datos_abiertos/INDEX.json.
+PP #1d6fb8, PSOE #d32b2b, EAJ-PNV #2c5e36, EH Bildu #0f7a52, Podemos–Sumar (familia Sumar) #cf2a7b, Cs #e8650f, Teruel Existe #8c5a2b. 2023 sale de datos/abiertos/INDEX.json.
 """
 import json
 import os

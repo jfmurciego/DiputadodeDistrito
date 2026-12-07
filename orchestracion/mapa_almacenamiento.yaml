@@ -35,7 +35,7 @@ buckets_r2:
 clases:
   # ---- git ----
   - id: git_arbol_main
-    descripcion: "código, contratos, política, índices, datos/, datos/datos_abiertos/ (sin GeoJSON), composición por run, evidencia"
+    descripcion: "código, contratos, política, índices, datos/, datos/abiertos/ (sin GeoJSON), composición por run, evidencia"
     donde: [git]
     copias: 2
     repetible: "no"

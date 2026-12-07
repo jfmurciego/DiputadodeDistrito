@@ -38,9 +38,9 @@ No se ha lanzado ningún workflow, M01–M08 ni GerryChain durante esta verifica
 - `orchestracion/productos_publicos.json`
   - Aragón: `publication_status: BLOCKED`.
   - Castilla y León: `publication_status: BLOCKED`.
-- `datos/ejecuciones_registradas/fase1/EVIDENCIA_PUBLICABILIDAD.json`
+- `datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json`
   - Aragón, Castilla y León y Extremadura: `publication_status: BLOCKED`.
-- `datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json`
+- `datos/resultados/fase1/ESTADO_FACTUAL.json`
   - Aragón: `publication_status: BLOCKED`.
   - El mismo fichero usa estados específicos distintos para los otros territorios (`BLOCKED_SHAPE`, `BLOCKED_TECHNICAL`) y un estado global `NO_PUBLICABLE_MAPS`; no se normalizan ni modifican.
 

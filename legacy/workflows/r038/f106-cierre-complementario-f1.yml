@@ -37,8 +37,8 @@ jobs:
           for n,p in enumerate(cfgs,1):
             text=p.read_text(); ck(f"C{n:02d}","contrato explícito "+p.parent.parent.name,lambda text=text:all(x in text for x in ["population_floor_ratio:","population_cap_ratio:","target_tolerance_ratio:"]))
           geo=[
-            r/"datos/ejecuciones_registradas/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_distritos.geojson",
-            r/"datos/ejecuciones_registradas/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson"]
+            r/"datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_distritos.geojson",
+            r/"datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson"]
           for n,p in enumerate(geo,10):
             ck(f"C{n:02d}","GeoJSON "+p.stem,lambda p=p:json.loads(p.read_text())["type"]=="FeatureCollection")
           cats=[r/"territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",r/"territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv"]
@@ -46,7 +46,7 @@ jobs:
           for p in cats:
             rows=list(csv.DictReader(p.open())); vals=[float(x.get("polsby_popper",x.get("compactness_polsby_popper"))) for x in rows]
             compactness[p.parts[1]]={"n":len(vals),"median":statistics.median(vals),"minimum":min(vals),"below_0_15":sum(x<.15 for x in vals)}
-          root=r/"datos/ejecuciones_registradas/ejecuciones"; ar=r/"territorios/aragon/resultados/ejecuciones"
+          root=r/"datos/resultados/ejecuciones"; ar=r/"territorios/aragon/resultados/ejecuciones"
           common=[p.relative_to(root) for p in root.rglob("*") if p.is_file() and (ar/p.relative_to(root)).is_file()]
           exact=sum((root/p).read_bytes()==(ar/p).read_bytes() for p in common)
           ck("C20","duplicación Aragón cuantificada",lambda:len(common)>=0)
@@ -115,8 +115,8 @@ jobs:
         run: |
           set +e
           mkdir -p salida/visualizacion
-          cp datos/ejecuciones_registradas/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_distritos.geojson salida/visualizacion/
-          cp datos/ejecuciones_registradas/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson salida/visualizacion/
+          cp datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_distritos.geojson salida/visualizacion/
+          cp datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson salida/visualizacion/
           python3 - <<'PY'
           import json,pathlib
           o={}
@@ -149,7 +149,7 @@ jobs:
           s=[json.loads(p.read_text()) for p in pathlib.Path("recibido").rglob("estado.json")]
           pathlib.Path("cierre/RUN_SUMMARY.json").write_text(json.dumps({"run_id":os.environ["GITHUB_RUN_ID"],"statuses":s},ensure_ascii=False,indent=2))
           PY
-          dest=datos/ejecuciones_registradas/cierres_f1/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          dest=datos/resultados/cierres_f1/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           mkdir -p "$dest"; cp -R recibido cierre "$dest/"
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "$dest"; git diff --cached --quiet || git commit -m "data: cierre complementario F1 $GITHUB_RUN_ID"; git push

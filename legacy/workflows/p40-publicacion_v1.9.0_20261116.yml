@@ -361,7 +361,7 @@ jobs:
           test -f publicado/dashboard/styles.css
           test -f publicado/dashboard/status.json
           test -f web/dashboard/hemiciclo.html
-          test -f datos/datos_abiertos/INDEX.json
+          test -f datos/abiertos/INDEX.json
           python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
           test -f "$PUBLICATION_REGISTRY"
           python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py

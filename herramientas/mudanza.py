@@ -33,11 +33,13 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 MAPA = Path(__file__).with_name("mudanza_mapa.json")
+MAPA_ACTIVO = MAPA  # `--mapa` lo sustituye (ajustes sobre un árbol ya mudado)
 BINARIAS = (".gz", ".zip", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".parquet", ".gpkg", ".shp", ".dbf", ".shx",
             ".woff", ".woff2", ".ttf", ".xlsx", ".pbf", ".mbtiles", ".7z", ".tar", ".bz2", ".xz", ".webp", ".cpg", ".prj")
 
 
-def cargar_mapa(ruta: Path = MAPA) -> dict:
+def cargar_mapa(ruta: Path | None = None) -> dict:
+    ruta = ruta or MAPA_ACTIVO
     return json.loads(ruta.read_text(encoding="utf-8"))
 
 
@@ -91,7 +93,7 @@ def _regex(orig: dict[str, str]) -> re.Pattern:
 
 
 def _es_fichero_raiz(n: str, orig: dict) -> bool:
-    return "." in n
+    return "." in n or n[:1].isupper()  # ddd-local.sh, requirements*.lock, Dockerfile…
 
 
 _RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
@@ -252,6 +254,46 @@ def cmd_seco(args) -> int:
     return 0
 
 
+def refijar_fixtures(mapa: dict) -> int:
+    """Copias congeladas de workflows de `tests/fixtures`: se reescriben y se actualiza el sha256 que las fija en los tests."""
+    import hashlib
+    orig = origenes(mapa, ficheros_versionados())
+    cambios: dict[str, str] = {}
+    for f in ficheros_versionados():
+        if not (f.startswith("tests/fixtures/") and f.endswith((".yml", ".yaml"))):
+            continue
+        t = _leer(RAIZ / f)
+        if t is None:
+            continue
+        nt, _ = reescribir(t, ".github/workflows/" + Path(f).name, mapa, orig)
+        if nt != t:
+            cambios[hashlib.sha256(t.encode("utf-8")).hexdigest()] = hashlib.sha256(nt.encode("utf-8")).hexdigest()
+            (RAIZ / f).write_text(nt, encoding="utf-8", newline="")
+    for f in ficheros_versionados():
+        if f.startswith("tests/") and f.endswith((".py", ".json", ".tsv", ".txt")) and not f.startswith("tests/fixtures/raiz_congelada"):
+            t = _leer(RAIZ / f)
+            if t and any(v in t for v in cambios):
+                for viejo, nuevo in cambios.items():
+                    t = t.replace(viejo, nuevo)
+                (RAIZ / f).write_text(t, encoding="utf-8", newline="")
+    return len(cambios)
+
+
+def cmd_refijar(_args) -> int:
+    print(f"fixtures de workflows refijados: {refijar_fixtures(cargar_mapa())}")
+    return 0
+
+
+def cmd_reescribir(_args) -> int:
+    """Reescribe referencias sin mover nada (segunda pasada tras un ajuste)."""
+    mapa = cargar_mapa()
+    plan = planificar(mapa)
+    for f, (nt, _c) in plan["cambios"].items():
+        (RAIZ / f).write_text(nt, encoding="utf-8", newline="")
+    print(f"reescritos {len(plan['cambios'])}")
+    return 0
+
+
 def cmd_aplicar(_args) -> int:
     mapa = cargar_mapa()
     plan = planificar(mapa)
@@ -262,7 +304,7 @@ def cmd_aplicar(_args) -> int:
     for f, (nt, _c) in plan["cambios"].items():
         (RAIZ / nuevo_de.get(f, f)).write_text(nt, encoding="utf-8", newline="")
     print(f"movidos {len(plan['pares'])} ficheros; reescritos {len(plan['cambios'])}")
-    return 0
+    return cmd_refijar(_args)
 
 
 def rutas_viejas(mapa: dict | None = None) -> list[str]:
@@ -298,8 +340,13 @@ def main() -> int:
     s.add_argument("--informe")
     s.set_defaults(f=cmd_seco)
     sp.add_parser("aplicar").set_defaults(f=cmd_aplicar)
+    sp.add_parser("reescribir").set_defaults(f=cmd_reescribir)
+    sp.add_parser("refijar").set_defaults(f=cmd_refijar)
     sp.add_parser("verificar").set_defaults(f=cmd_verificar)
+    ap.add_argument("--mapa", type=Path, help="mapa alternativo (ajuste sobre un árbol ya mudado)")
     a = ap.parse_args()
+    if a.mapa:
+        globals()["MAPA_ACTIVO"] = a.mapa
     return a.f(a)
 
 

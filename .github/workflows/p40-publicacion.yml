@@ -398,7 +398,7 @@ jobs:
           test -f publicado/dashboard/styles.css
           test -f publicado/dashboard/status.json
           test -f web/dashboard/hemiciclo.html
-          test -f datos/datos_abiertos/INDEX.json
+          test -f datos/abiertos/INDEX.json
           python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
           test -f "$PUBLICATION_REGISTRY"
           python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py
@@ -1037,13 +1037,13 @@ jobs:
           }
           cp /tmp/publicaciones_visor.candidate.json "$PUBLICATION_REGISTRY"
           # Registro, resultados ligeros y datos abiertos van juntos: INDEX.json nunca queda desfasado del registro.
-          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos datos/composicion)" ]] && exit 0
+          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion)" ]] && exit 0
           [[ "$GITHUB_REF_NAME" == "main" ]] || {
             echo "::error::Las promociones publicables sólo pueden persistirse desde main."; exit 45;
           }
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos datos/composicion
+          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion
           git commit -m "chore: registrar activos persistentes del visor"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then

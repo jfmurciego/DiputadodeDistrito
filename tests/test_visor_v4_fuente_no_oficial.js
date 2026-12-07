@@ -20,7 +20,7 @@ const ent = (id, clave, procedencia) => ({ id, ambito: "AUT", nombre: clave, eti
   ...(procedencia === undefined ? {} : { procedencia }) });
 const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
   territorios: [ent("aut01", AND, "oficial"), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
-const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos/datos_abiertos/INDEX.json") };
+const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos/abiertos/INDEX.json") };
 function ruta(u) {
   if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
   if (u === "/mapa/datos.json") return { cuerpo: "{}", tipo: "application/json" }; // sin origen remoto: rutas relativas al sitio

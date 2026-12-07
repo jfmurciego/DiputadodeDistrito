@@ -16,5 +16,5 @@ V3 integra en un único espacio cartográfico cuatro ejes de navegación:
 - El filtro de población/desviación se calcula sobre atributos de población publicados; no se inventan densidad, renta, mesa ni participación.
 
 ## Compatibilidad
-No modifica `web/visor/`, `web/visor/v2/`, registros electorales ni GeoJSON canónicos. P50 copia el frontend a `/v3/`, conserva V1 en `/v1/`, V2 en `/v2/`, y redirige `/` a `/v3/`. Cuando falle la precondición o la prueba, NO despliega.
+No modifica `visor/`, `visor/v2/`, registros electorales ni GeoJSON canónicos. P50 copia el frontend a `/v3/`, conserva V1 en `/v1/`, V2 en `/v2/`, y redirige `/` a `/v3/`. Cuando falle la precondición o la prueba, NO despliega.
 No activar el nuevo despliegue hasta CI y revisor aprobados. La publicación P50 debe ejecutarse explícitamente en modo «solo sitio» y comprobando el dominio HTTPS.

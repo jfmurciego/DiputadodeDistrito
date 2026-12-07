@@ -19,12 +19,12 @@ CAMBIOS 1.1.0 (T-135): distritos numerados de 1 a K en CSV, fichas, INDEX.json, 
 QUÉ HACE: por cada circunscripción del Congreso (ámbito NAC del resolutor) con M08 vigente y el M06 de su linaje en orchestracion/publicaciones_visor.json:
   - lee el M06 (blob inmutable, verificado con su sha256) y toma población, secciones y municipios de cada distrito;
   - copia el CSV de resultados de datos/resultados/ (T-53) comprobando que su manifiesto acredita ese M08;
-  - escribe datos/datos_abiertos/<territorio>/resultados.csv, una ficha estática distrito-<n>.html por distrito y un
-    índice por provincia; escribe datos/datos_abiertos/INDEX.json (licencia, run, blob_sha, sha256 del ZIP de origen, del
-    GeoJSON y del CSV), datos/datos_abiertos/README.md (licencia CC BY 4.0) y datos/datos_abiertos/index.html.
+  - escribe datos/abiertos/<territorio>/resultados.csv, una ficha estática distrito-<n>.html por distrito y un
+    índice por provincia; escribe datos/abiertos/INDEX.json (licencia, run, blob_sha, sha256 del ZIP de origen, del
+    GeoJSON y del CSV), datos/abiertos/README.md (licencia CC BY 4.0) y datos/abiertos/index.html.
   El GeoJSON (~50 MB en total) no se versiona: `--materializar DIR` lo extrae del blob del registro, comprueba su sha256
   contra INDEX.json y lo deja en DIR/<territorio>/distritos.geojson junto al resto del paquete (lo usa el publicador).
-  Nombres de distrito: opcionales, en datos/datos_abiertos/nombres.json ({territorio: {"0": "nombre"}}); sin ellos la ficha
+  Nombres de distrito: opcionales, en datos/abiertos/nombres.json ({territorio: {"0": "nombre"}}); sin ellos la ficha
   muestra «Distrito N» y el campo nombre queda vacío en INDEX.json (T-59 los rellenará).
   Salida determinista e idempotente: un fichero que no cambia no se reescribe; un territorio con el mismo blob_sha y todos
   sus ficheros presentes no baja el blob.
@@ -48,7 +48,7 @@ from linaje_m06_m08 import m06_del_m08  # noqa: E402
 from numeracion_publica import csv_publico, geojson_publico, numero_publico  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-SALIDA = ROOT / "datos/datos_abiertos"
+SALIDA = ROOT / "datos/abiertos"
 RESULTADOS = ROOT / "datos/resultados"
 REGISTRO = rl.REGISTRO_VISOR
 ESQUEMA = "ddd.datos-abiertos/1.1"
@@ -291,7 +291,7 @@ def materializar(destino: Path, salida: Path = SALIDA, registro: Path = REGISTRO
     for t, e in idx["territorios"].items():
         p = prods.get(t)
         if not p or p["blob_sha"] != e["blob_sha"]:
-            raise ValueError(f"INDEX.json desfasado respecto al registro en {t}; regenera datos/datos_abiertos/")
+            raise ValueError(f"INDEX.json desfasado respecto al registro en {t}; regenera datos/abiertos/")
         f = (m06_dir or cache or Path("/nonexistent")) / f"{t}_{p['run_id']}.zip"
         datos = f.read_bytes() if f.exists() else rl.bajar_blob(p)
         if sha(datos) != p["sha256"]:

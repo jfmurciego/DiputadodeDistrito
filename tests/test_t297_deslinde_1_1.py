@@ -49,7 +49,7 @@ def rejilla():
 
 
 class Exacto(unittest.TestCase):
-    """Sin skip: ortools es dependencia de Deslinde 1.1 (operacion/requirements-exacto.lock, imagen de CI con Dockerfile 1.3.0);
+    """Sin skip: ortools es dependencia de Deslinde 1.1 (operacion/requirements-exacto.lock, imagen de CI con operacion/Dockerfile 1.3.0);
     si falta donde debe estar, estos tests fallan en vez de saltarse."""
     def _resolver(self, nat, **kw):
         from deslinde.exacto import resolver
@@ -187,7 +187,7 @@ class InstalacionOrtools(unittest.TestCase):
 
     def test_workflows_y_dockerfile_lo_instalan_sin_dependencias_y_con_hashes(self):
         for f in (".github/workflows/p80-verificacion-motor.yml", ".github/workflows/p20-distritos.yml",
-                  "Dockerfile"):
+                  "operacion/Dockerfile"):
             texto = (ROOT / f).read_text()
             if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a herramientas/p80_cadenas.sh (dentro de la imagen)
                 texto = (ROOT / "herramientas/p80_cadenas.sh").read_text()

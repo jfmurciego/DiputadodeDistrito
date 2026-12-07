@@ -63,7 +63,7 @@ Pendiente: contrastar el extracto con un paquete real aut11 r4 antes de la P50. 
 1. La 00 en «Generar desde fuente»/«Desde el principio» no pasa por validate_durable_assets: lee recibos en crudo; el filtro de id va en build_plan antes de planificar, para todos los modos.
 2. Descarta solo alias conocidos (variantes()): un recibo sin territory_id (fixture sintética) no es alias.
 3. territorial_identity con esperado devuelve territory_id=variante: comparar identity["territory_id"]==canónico reconoce la huella vieja sin habilitar reuso.
-4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin inputs/ ni datos/ejecuciones_registradas/, ~140 MB→4 MB) + enlaces a modulos/herramientas/ddd_core en raíz temporal.
+4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin inputs/ ni datos/resultados/, ~140 MB→4 MB) + enlaces a modulos/herramientas/ddd_core en raíz temporal.
 5. Antes de atribuirte un fallo, compáralo con el commit anterior y con main en worktrees aparte.
 6. Suite como CI local: repartir_tests.py --grupos 5 --grupo N en paralelo con DDD_EN_PR=1 (~8 min).
 ## T-325 (#820@d44c371)

@@ -1,30 +1,130 @@
 {
   "version": 1,
   "mover": [
-    {"origen": "dashboard", "destino": "web/dashboard"},
-    {"origen": "visor", "destino": "web/visor"},
-    {"origen": "workers", "destino": "web/workers"},
-    {"origen": "infraestructura", "destino": "operacion/infraestructura"},
-    {"origen": "scripts", "destino": "operacion/scripts"},
-    {"origen": "procedimiento.sh", "destino": "operacion/procedimiento.sh"},
-    {"origen": "ddd-local.sh", "destino": "operacion/ddd-local.sh"},
-    {"origen": "receta_cierre.py", "destino": "operacion/receta_cierre.py"},
-    {"origen": "Dockerfile", "destino": "operacion/Dockerfile"},
-    {"origen": "requirements*.lock", "destino": "operacion/"},
-    {"origen": "schemas", "destino": "pruebas/schemas"},
-    {"origen": "evals", "destino": "pruebas/evals"},
-    {"origen": "documentacion_publica", "destino": "documentacion/documentacion_publica"},
-    {"origen": "propiedad_intelectual", "destino": "documentacion/propiedad_intelectual"},
-    {"origen": "datos_abiertos", "destino": "datos/datos_abiertos"},
-    {"origen": "resultados", "destino": "datos/ejecuciones_registradas"},
-    {"origen": "g10", "destino": "archivo/g10"},
-    {"origen": "N1-CANDIDATO.md", "destino": "archivo/N1-CANDIDATO.md"},
-    {"origen": "SUBSANACION_N1.md", "destino": "archivo/SUBSANACION_N1.md"},
-    {"origen": "PR_BODY.md", "destino": "archivo/PR_BODY.md"},
-    {"origen": "LEEME_KIT.md", "destino": "archivo/LEEME_KIT.md"},
-    {"origen": "AVISOS_LICENCIA.md", "destino": "archivo/AVISOS_LICENCIA.md"},
-    {"origen": "CODE_OF_CONDUCT.md", "destino": ".github/CODE_OF_CONDUCT.md"},
-    {"origen": "CONTRIBUTING.md", "destino": ".github/CONTRIBUTING.md"}
+    {
+      "origen": "dashboard",
+      "destino": "web/dashboard"
+    },
+    {
+      "origen": "visor",
+      "destino": "web/visor"
+    },
+    {
+      "origen": "workers",
+      "destino": "web/workers"
+    },
+    {
+      "origen": "infraestructura",
+      "destino": "operacion/infraestructura"
+    },
+    {
+      "origen": "scripts",
+      "destino": "operacion/scripts"
+    },
+    {
+      "origen": "procedimiento.sh",
+      "destino": "operacion/procedimiento.sh"
+    },
+    {
+      "origen": "ddd-local.sh",
+      "destino": "operacion/ddd-local.sh"
+    },
+    {
+      "origen": "receta_cierre.py",
+      "destino": "operacion/receta_cierre.py"
+    },
+    {
+      "origen": "Dockerfile",
+      "destino": "operacion/Dockerfile"
+    },
+    {
+      "origen": "requirements.lock",
+      "destino": "operacion/requirements.lock"
+    },
+    {
+      "origen": "requirements-banco-motor.lock",
+      "destino": "operacion/requirements-banco-motor.lock"
+    },
+    {
+      "origen": "requirements-cartografia-nacional.lock",
+      "destino": "operacion/requirements-cartografia-nacional.lock"
+    },
+    {
+      "origen": "requirements-congreso-piloto.lock",
+      "destino": "operacion/requirements-congreso-piloto.lock"
+    },
+    {
+      "origen": "requirements-ensemble.lock",
+      "destino": "operacion/requirements-ensemble.lock"
+    },
+    {
+      "origen": "requirements-exacto.lock",
+      "destino": "operacion/requirements-exacto.lock"
+    },
+    {
+      "origen": "requirements-f10-electoral.lock",
+      "destino": "operacion/requirements-f10-electoral.lock"
+    },
+    {
+      "origen": "requirements-gerrychain-m05.lock",
+      "destino": "operacion/requirements-gerrychain-m05.lock"
+    },
+    {
+      "origen": "schemas",
+      "destino": "datos/esquemas"
+    },
+    {
+      "origen": "evals",
+      "destino": "pruebas/evals"
+    },
+    {
+      "origen": "documentacion_publica",
+      "destino": "documentacion/documentacion_publica"
+    },
+    {
+      "origen": "propiedad_intelectual",
+      "destino": "documentacion/propiedad_intelectual"
+    },
+    {
+      "origen": "datos_abiertos",
+      "destino": "datos/abiertos"
+    },
+    {
+      "origen": "resultados",
+      "destino": "datos/resultados"
+    },
+    {
+      "origen": "g10",
+      "destino": "archivo/g10"
+    },
+    {
+      "origen": "N1-CANDIDATO.md",
+      "destino": "archivo/N1-CANDIDATO.md"
+    },
+    {
+      "origen": "SUBSANACION_N1.md",
+      "destino": "archivo/SUBSANACION_N1.md"
+    },
+    {
+      "origen": "PR_BODY.md",
+      "destino": "archivo/PR_BODY.md"
+    },
+    {
+      "origen": "LEEME_KIT.md",
+      "destino": "archivo/LEEME_KIT.md"
+    },
+    {
+      "origen": "AVISOS_LICENCIA.md",
+      "destino": "documentacion/AVISOS_LICENCIA.md"
+    },
+    {
+      "origen": "CODE_OF_CONDUCT.md",
+      "destino": ".github/CODE_OF_CONDUCT.md"
+    },
+    {
+      "origen": "CONTRIBUTING.md",
+      "destino": ".github/CONTRIBUTING.md"
+    }
   ],
   "se_quedan": {
     "modulos": "huella M05/M04 y evidencias N08 (no renombrar modulos/0X_*)",
@@ -44,29 +144,55 @@
     "fuentes": "homonimo de la raiz de claves R2 `fuentes/`; no se puede separar por texto sin riesgo de cambiar claves de R2",
     "publicado": "homonimo de la clave R2 `publicado/` (rutas_r2: hueco publicado); misma razon que fuentes"
   },
-  "modulos_python": {"g10": "archivo.g10"},
+  "modulos_python": {
+    "g10": "archivo.g10"
+  },
   "no_reescribir": [
     "legacy/**",
     "docs/registro/**",
     "docs/REGISTRO_DE_CAMBIOS.md",
     "docs/AUDITORIAS/**",
     "docs/ESTUDIOS/**",
+    "web/visor/v3/**",
     "tests/fixtures/**",
     "modulos/**",
     "ddd_core/**",
     "ddd_motor2/**",
-    "ddd_ensemble/**",
     "tests/test_preflight_caceres_n08.py",
     "herramientas/verificar_evidencia_n08_readonly.py",
     "herramientas/mudanza.py",
     "herramientas/mudanza_mapa.json",
     "tests/test_mudanza.py"
   ],
-  "no_reescribir_excepto": ["legacy/workflows/**"],
+  "no_reescribir_excepto": [
+    "legacy/workflows/**"
+  ],
   "contenido_sitio": [
-    "web/visor/**/*.html", "web/visor/**/*.js", "web/visor/**/*.css",
-    "web/dashboard/**/*.html", "web/dashboard/**/*.js", "web/dashboard/**/*.css",
+    "web/visor/**/*.html",
+    "web/visor/**/*.js",
+    "web/visor/**/*.css",
+    "web/dashboard/**/*.html",
+    "web/dashboard/**/*.js",
+    "web/dashboard/**/*.css",
     "web/workers/**"
   ],
-  "raices_conocidas": ["ROOT", "root", "REPO_ROOT", "REPO", "repo", "raiz", "BASE", "base", "GITHUB_WORKSPACE", "workspace", "main", "HEAD", "PROJECT_ROOT", "project_root", "repo_root", "..", "."]
+  "raices_conocidas": [
+    "ROOT",
+    "root",
+    "REPO_ROOT",
+    "REPO",
+    "repo",
+    "raiz",
+    "BASE",
+    "base",
+    "GITHUB_WORKSPACE",
+    "workspace",
+    "main",
+    "HEAD",
+    "PROJECT_ROOT",
+    "project_root",
+    "repo_root",
+    "..",
+    "."
+  ]
 }

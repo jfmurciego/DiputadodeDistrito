@@ -11,4 +11,4 @@
 | Diagnóstico de Extremadura | SUCCESS | [JSON](EXTREMADURA_DIAGNOSTICO.json) |
 | Preparación de visualización | SUCCESS | publicados en [resultados finales](../../finales/README.md) |
 
-No se recalcula ningún GeoJSON existente. La ruta de consumo única es `datos/ejecuciones_registradas/finales/<territorio>/distritos.geojson`.
+No se recalcula ningún GeoJSON existente. La ruta de consumo única es `datos/resultados/finales/<territorio>/distritos.geojson`.

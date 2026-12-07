@@ -27,8 +27,8 @@ SHA_TABLA = "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee"  
 # config/elecciones: contratos electorales con sha256 anclado en evidencias electorales (no cambian de contenido).
 # Rutas donde un id viejo es histórico o trazabilidad (se leen vía ddd_core.territorio_ids.resolver_id).
 EXENTOS = (
-    "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/datos_abiertos/",
-    "datos/ejecuciones_registradas/", "publicado/", "pruebas/evals/", "diagnostico/", "fuentes/observatorio_autonomicas/",
+    "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
+    "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "fuentes/observatorio_autonomicas/",
     "web/dashboard/", "operacion/infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
     "configuracion/notacion_territorial.csv", "configuracion/equivalencias_territorios.csv",
     "configuracion/equivalencia_secciones_congreso_2023.json",  # derivado de datos/ (equivalencia_congreso_2023.py)
@@ -69,7 +69,7 @@ EXENTOS = (
     "tests/test_f10_derived_doors.py",
     "tests/test_f10_valencia_2023_durable_receipt.py",
     "tests/test_f10_interannual_correspondence.py",
-    # Visor V3 (T-292): lee datos/datos_abiertos/INDEX.json y las URL públicas, que conservan ids viejos (D-61); convivencia un ciclo.
+    # Visor V3 (T-292): lee datos/abiertos/INDEX.json y las URL públicas, que conservan ids viejos (D-61); convivencia un ciclo.
     "web/visor/v3/", "tests/test_visor_v3_ui.js", "tests/test_preparar_portada_v3.py",
 )
 # Ficheros donde la palabra es otra cosa (slug de provincia, clave de un informe de población, zona del mapa).
@@ -198,7 +198,7 @@ class SinIdsViejos(unittest.TestCase):
         token = re.compile(rf"(?<![A-Za-z0-9_.\-])({alt})(?![A-Za-z0-9_\-])")
         # URL, rutas públicas o de datos derivados (no se renombran, D-61) y claves R2 `<id>/<run>/…`.
         # y nombres de fichero de datos derivados (`congreso_soria.csv`, `<id>.zip` de un M06 publicado).
-        url = re.compile(r"\w+://\S+|(site/data|datos/ejecuciones_registradas/finales|diagnostico/auto)/\w+|\bdatos(_abiertos)?/[\w/.\-]+"
+        url = re.compile(r"\w+://\S+|(site/data|datos/resultados/finales|diagnostico/auto)/\w+|\bdatos(_abiertos)?/[\w/.\-]+"
                          r"|(?<![\w/])(docs|resultados|data)/[\w/.\-]+|\b\w+\.(csv|zip)\b|(?<![\w/])\w+/\d+(?=[/\"'])")
         alias = re.compile(r"\b(aut|nac)\d\d\b")  # una línea que nombra el id viejo y el nuevo documenta el alias
         malos = []

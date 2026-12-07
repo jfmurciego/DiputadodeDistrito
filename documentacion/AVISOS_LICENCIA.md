@@ -21,7 +21,7 @@ comprobación; no se puede distribuir ni modificar. Para otros usos, pide autori
 
 ## Lo que no es código
 
-- Datos abiertos (`datos/datos_abiertos/`) y mapas y resultados por distrito publicados: CC BY 4.0, según `datos/datos_abiertos/README.md`.
+- Datos abiertos (`datos/abiertos/`) y mapas y resultados por distrito publicados: CC BY 4.0, según `datos/abiertos/README.md`.
 - Plan y arquitectura publicados: CC BY-NC 4.0.
 - Material de terceros. Las fotografías de la galería territorial del visor (`web/visor/v2/galeria/`) no son obra del titular.
   Se rigen por su propia licencia Creative Commons (CC BY, CC BY-SA o CC0), indicada para cada una en

@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2b_workflows"
 HUELLAS = {
-    "p10-fuentes": "bfffcdb3986093c65d7d6aa80f4f3b9634ec821665dc5940e185f6026bd575c4",
-    "p20-distritos": "20234a06c6785a018731b736524e23aef31d796cb7de046f8134266c87a2aaa8",
-    "p30-resultados-electorales": "18cd270112b9aa4dd3537456067faa5fdcbd9ff912222975118d5b759119e4b5",
+    "p10-fuentes": "7158168671f75febb32cdf593cd817d369f01e8e2796ea65c7997be3935bb010",
+    "p20-distritos": "ea352f8006e6834306adfb50b59bb94d372072e6375147cb98ec2ff501e2432e",
+    "p30-resultados-electorales": "2009875c66d6a6aaed26dbe8aeb4a9a98051f9cf1a7095c02698cb0ebb3294b5",
 }
 REGISTRO = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
                       r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|"

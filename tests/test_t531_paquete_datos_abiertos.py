@@ -8,7 +8,7 @@ CAMBIOS: 1.0.0: fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: un paquete mínimo (Álava real, 3 distritos; GeoJSON sintético de tres cuadrados) se empaqueta y se valida; un byte
   cambiado, un JSON-LD roto o una columna de menos dan error; el guion de 10 líneas pinta los tres distritos.
-  El sha256 de resultados.csv de nac01 es el literal de datos/datos_abiertos/INDEX.json (b9e37ca0…), no recalculado.
+  El sha256 de resultados.csv de nac01 es el literal de datos/abiertos/INDEX.json (b9e37ca0…), no recalculado.
 """
 import json
 import shutil
@@ -35,7 +35,7 @@ class PaqueteMinimo(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
-        real = ROOT / "datos/datos_abiertos"
+        real = ROOT / "datos/abiertos"
         gj = json.dumps({"type": "FeatureCollection", "features": [cuadrado(1), cuadrado(2), cuadrado(3)]}).encode()
         (self.tmp / "nac01").mkdir()
         (self.tmp / "nac01" / "distritos.geojson").write_bytes(gj)
@@ -87,8 +87,8 @@ class PaqueteMinimo(unittest.TestCase):
 
 class DescriptorReal(unittest.TestCase):
     def test_recursos_de_las_52_provincias(self):
-        idx = json.loads((ROOT / "datos/datos_abiertos" / "INDEX.json").read_text(encoding="utf-8"))
-        d = pq.construir_descriptor(ROOT / "datos/datos_abiertos", idx)
+        idx = json.loads((ROOT / "datos/abiertos" / "INDEX.json").read_text(encoding="utf-8"))
+        d = pq.construir_descriptor(ROOT / "datos/abiertos", idx)
         self.assertEqual(len(d["resources"]), 52 * 2)  # sin votos/: no están en el árbol
         self.assertEqual({s["license"].split(" (")[0] for s in d["sources"]}, {"CC BY 4.0"})
 

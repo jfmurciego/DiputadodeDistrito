@@ -21,9 +21,9 @@ Run [34703213474](https://github.com/jfmurciego/DiputadodeDistrito/actions/runs/
 - 65 distritos; cuotas 41/24; hard=0; contigüidad 65/65.
 - 2 distritos fuera de ±10 %; máximo desvío 13,3000109 %.
 - Estado: `EXPERIMENTAL_BLOCKED`; no promovido.
-- Evidencia: `datos/ejecuciones_registradas/ejecuciones/gh-34703213474-1/`.
+- Evidencia: `datos/resultados/ejecuciones/gh-34703213474-1/`.
 
-EXT-19 se conserva bajo `datos/ejecuciones_registradas/experimentos/ext19-gh-34652238246/` y se descarta como promoción: fue dirigido, no aplicado y dejaba un outlier.
+EXT-19 se conserva bajo `datos/resultados/experimentos/ext19-gh-34652238246/` y se descarta como promoción: fue dirigido, no aplicado y dejaba un outlier.
 
 ## Regla de reapertura
 

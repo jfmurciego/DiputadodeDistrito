@@ -22,7 +22,7 @@ class LicenciaPolyform(unittest.TestCase):
         self.assertTrue(b.startswith(b"# PolyForm Strict License 1.0.0\n"))
 
     def test_mencionan_la_licencia(self):
-        for rel in ("README.md", ".github/CONTRIBUTING.md", "archivo/AVISOS_LICENCIA.md", "paquetes/deslinde/README.md",
+        for rel in ("README.md", ".github/CONTRIBUTING.md", "documentacion/AVISOS_LICENCIA.md", "paquetes/deslinde/README.md",
                     "documentacion/documentacion_publica/docs/metodo.md"):
             self.assertIn(MENCION, (R / rel).read_text(encoding="utf-8"), rel)
         cff = (R / "CITATION.cff").read_text(encoding="utf-8")
@@ -31,7 +31,7 @@ class LicenciaPolyform(unittest.TestCase):
         self.assertIn('license = {text = "PolyForm-Strict-1.0.0"}', py)
 
     def test_fechas_de_cada_licencia_en_avisos(self):
-        a = re.sub(r"\s+", " ", (R / "archivo/AVISOS_LICENCIA.md").read_text(encoding="utf-8"))
+        a = re.sub(r"\s+", " ", (R / "documentacion/AVISOS_LICENCIA.md").read_text(encoding="utf-8"))
         for frag in ("Hasta el 14 de noviembre de 2026", "Del 14 al 28 de noviembre de 2026", "Desde el 28 de noviembre de 2026"):
             self.assertIn(frag, a)
         self.assertNotIn("a partir del 14 de noviembre de 2026", a)
@@ -40,7 +40,7 @@ class LicenciaPolyform(unittest.TestCase):
     def test_ningun_fichero_declara_otra_licencia_para_el_codigo(self):
         prohibidos = re.compile(r"licencia propietaria|sin licencia de uso|\*\*Código\*\*: Apache|license:\s*Apache|"
                                 r"Recomendaci[óo]n:\s*\*\*Apache")
-        for rel in ("README.md", ".github/CONTRIBUTING.md", "CITATION.cff", "archivo/AVISOS_LICENCIA.md", "paquetes/deslinde/README.md",
+        for rel in ("README.md", ".github/CONTRIBUTING.md", "CITATION.cff", "documentacion/AVISOS_LICENCIA.md", "paquetes/deslinde/README.md",
                     "paquetes/deslinde/pyproject.toml", "documentacion/documentacion_publica/docs/metodo.md"):
             self.assertIsNone(prohibidos.search((R / rel).read_text(encoding="utf-8")), rel)
 

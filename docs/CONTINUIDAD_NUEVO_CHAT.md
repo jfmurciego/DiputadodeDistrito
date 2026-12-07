@@ -8,7 +8,7 @@
 
 1. Leer `docs/SALIDAS_CHATGPT/SALIDA_MAESTRA.md`.
 2. Leer `docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F105_CERRADA.md`.
-3. Leer `datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json`.
+3. Leer `datos/resultados/fase1/ESTADO_FACTUAL.json`.
 4. Comprobar únicamente runs y commits posteriores al HEAD allí registrado.
 
 ## Estado

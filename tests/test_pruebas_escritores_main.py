@@ -55,7 +55,7 @@ class EscritoresDeMain(unittest.TestCase):
         paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")["run"]
         esperado = {
             "catalogo": ["orchestracion/publicaciones_visor", "orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)",
-                         "datos/datos_abiertos/INDEX", "datos/(composicion|resultados)/MANIFEST"],
+                         "datos/abiertos/INDEX", "datos/(composicion|resultados)/MANIFEST"],
             "resultados": ["orchestracion/publicaciones_visor", "datos/composicion/MANIFEST"],
             "numeracion": ["docs/registro/"],
         }

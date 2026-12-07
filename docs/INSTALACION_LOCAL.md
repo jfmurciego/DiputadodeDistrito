@@ -22,7 +22,7 @@ chmod +x operacion/ddd-local.sh
 ./operacion/ddd-local.sh construir
 ```
 
-La construcción descarga la imagen base y las dependencias fijadas en `operacion/requirements.lock`. Solo es necesaria de nuevo cuando cambien el Dockerfile o las dependencias.
+La construcción descarga la imagen base y las dependencias fijadas en `operacion/requirements.lock`. Solo es necesaria de nuevo cuando cambien el operacion/Dockerfile o las dependencias.
 
 ## Operaciones sin cálculo territorial
 

@@ -7,10 +7,10 @@
 # ESTADO: candidato
 # QUÉ HACE: falla cerrada si el entorno donde corre P80 no es el que produce los mapas (D-284). Comprueba tres cosas y sale con código 3
 #   y el motivo impreso (`P80_...`) si alguna no coincide:
-#   1. el CPython que ejecuta esto es EXACTAMENTE el de `FROM python:X.Y.Z-…` del Dockerfile (la imagen ddd-production de P20);
+#   1. el CPython que ejecuta esto es EXACTAMENTE el de `FROM python:X.Y.Z-…` del operacion/Dockerfile (la imagen ddd-production de P20);
 #   2. ese mismo Python es el de LINEA_BASE.json (las huellas buenas, T-685: con 3.13 cambian nac06 y nac36);
 #   3. la imagen que usa P80 (`DDD_IMAGEN`) es la que construye P20 (`ddd-production:${{ github.sha }}`; esta comparación solo vigila que nadie
-#      cambie la etiqueta en P80: que la imagen sea de ESTE árbol lo comprueba `p80_en_imagen.sh arrancar` con el sha256 de Dockerfile y operacion/requirements.lock de dentro);
+#      cambie la etiqueta en P80: que la imagen sea de ESTE árbol lo comprueba `p80_en_imagen.sh arrancar` con el sha256 de operacion/Dockerfile y operacion/requirements.lock de dentro);
 #   4. las dependencias instaladas son exactamente las de `operacion/requirements.lock` (`P80_DEPENDENCIAS_DISTINTAS`).
 # USO: dentro de la imagen, `python herramientas/entorno_imagen.py comprobar`. Sin dependencias (solo la biblioteca estándar).
 from __future__ import annotations
@@ -39,7 +39,7 @@ class EntornoDistinto(Exception):
 def python_de_la_imagen(dockerfile: Path = RAIZ / "operacion/Dockerfile") -> str:
     m = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)(?:[-\s]|$)", dockerfile.read_text(encoding="utf-8"))
     if not m:
-        raise EntornoDistinto("P80_DOCKERFILE_ILEGIBLE", "el Dockerfile no fija `FROM python:X.Y.Z` exacto")
+        raise EntornoDistinto("P80_DOCKERFILE_ILEGIBLE", "el operacion/Dockerfile no fija `FROM python:X.Y.Z` exacto")
     return m.group(1)
 
 
@@ -82,7 +82,7 @@ def comprobar(python_actual: str | None = None, imagen: str | None = None, sha: 
     esperado = python_de_la_imagen(dockerfile)
     if actual != esperado:
         raise EntornoDistinto("P80_INTERPRETE_DISTINTO",
-                              f"CPython {actual} no es el de la imagen de producción ({esperado}, Dockerfile); las huellas cambian con el Python "
+                              f"CPython {actual} no es el de la imagen de producción ({esperado}, operacion/Dockerfile); las huellas cambian con el Python "
                               "(T-685: nac06 y nac36). El motor de P80 solo corre dentro de la imagen ddd-production.")
     base = python_de_la_linea_base(linea_base)
     if base != esperado:

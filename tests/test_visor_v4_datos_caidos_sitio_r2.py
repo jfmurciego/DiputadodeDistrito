@@ -26,7 +26,7 @@ def sitio_candidato(destino: Path) -> Path:
     shutil.copytree(ROOT / "web/visor/v4", destino)
     shutil.copytree(ROOT / "web/visor/v2", destino / "v2")
     (destino / "datos").mkdir()
-    shutil.copy(ROOT / "datos/datos_abiertos/INDEX.json", destino / "datos/INDEX.json")
+    shutil.copy(ROOT / "datos/abiertos/INDEX.json", destino / "datos/INDEX.json")
     (destino / "datos/calles").mkdir()
     (destino / "datos/calles/municipios.json").write_text("{}", encoding="utf-8")  # Busca tu distrito: no es plan B del mapa
     (destino / "mapa/datos.json").write_text(json.dumps({"actual": ACTUAL}), encoding="utf-8")

@@ -9,7 +9,7 @@
 # CAMBIOS 1.5.3 (T-336): «Resolver y materializar fuentes declaradas» devuelve al usuario del runner la evidencia que escribe docker
 #   (root) ANTES del cp, y un cp fallido ya no pasa en silencio (dejaba source_execution.json viejo); «Aplicar puerta de preparación» falla si steps.acquire falló (tras publicar la evidencia); un paquete de fuentes
 #   cuyo territory_id no es EXACTAMENTE el canónico se rechaza/re-adquiere en las herramientas (sin alias ni reescritura).
-# CAMBIOS 1.5.2 (T-297, Deslinde 1.1): el P30 instala además ortools y sus dependencias (requirements-exacto.lock,
+# CAMBIOS 1.5.2 (T-297, Deslinde 1.1): el P30 instala además ortools y sus dependencias (operacion/requirements-exacto.lock,
 #   versión exacta con hashes) SIN dependencias, para el candidato exacto; el entorno base no cambia.
 # CAMBIOS 1.5.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # ANTERIOR: legacy/workflows/_reutilizable-generacion-territorial_v1.5.2_20261115.yml
@@ -21,7 +21,7 @@
 #   evidencia de población del plan ganador (p30_motor2/P30.json), no la del informe M05 canónico. Con m05, idéntica.
 # CAMBIOS 1.4.0: T-216 (corte 5.0.0, paso 3): entrada `motor` (m05 por defecto | motor2). Con motor2, en el job M06,
 #   tras el M06 canónico: P30 del motor 2 (ddd_motor2/produccion.py: competición D8 con 10 cadenas «ponderado», el
-#   canónico es el M06 del run), con el entorno de la batería (Python 3.13, requirements.lock y cadenas sin dependencias);
+#   canónico es el M06 del run), con el entorno de la batería (Python 3.13, operacion/requirements.lock y cadenas sin dependencias);
 #   si gana otro plan, se reescribe la entrada de M06 y se rehace M06 en el contenedor, y se verifica que es el ganador.
 #   El checkpoint M06 lleva la capa `motor2` en compatibility/motor.json y p30_motor2/ en run/. Con m05 los pasos nuevos
 #   se saltan y el checkpoint es idéntico (huella_checkpoint_motor --motor m05 = salida de 1.0.0). motor2 exige
@@ -136,7 +136,7 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash
@@ -237,6 +237,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -413,6 +414,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -520,13 +522,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --requirement requirements.lock
+          python -m pip install --requirement operacion/requirements.lock
           # Como la batería (T-181b): las cadenas se instalan SIN dependencias y no pueden cambiar el entorno base.
           python -m pip freeze --all | sort > "$RUNNER_TEMP/antes.txt"
-          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
+          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' operacion/requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
           python -m pip install --no-deps --requirement "$RUNNER_TEMP/cadenas.txt"
           # T-297: el candidato exacto (OR-Tools CP-SAT), versión exacta con hashes, sin dependencias (no cambia el entorno base).
-          python -m pip install --no-deps --require-hashes --requirement requirements-exacto.lock
+          python -m pip install --no-deps --require-hashes --requirement operacion/requirements-exacto.lock
           python -m pip freeze --all | sort > "$RUNNER_TEMP/despues.txt"
           cambiados="$(comm -23 "$RUNNER_TEMP/antes.txt" "$RUNNER_TEMP/despues.txt")"
           [[ -z "$cambiados" ]] || { echo "::error::P30: cambian paquetes del entorno base: $cambiados"; exit 1; }
@@ -534,9 +536,9 @@ jobs:
           import importlib.metadata as m, re
           def pins(f):
               return dict(re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", open(f).read()))
-          for nombre, ver in pins("requirements.lock").items():
+          for nombre, ver in pins("operacion/requirements.lock").items():
               assert m.version(nombre) == ver, (nombre, m.version(nombre), ver)
-          lab = pins("requirements-ensemble.lock")
+          lab = pins("operacion/requirements-ensemble.lock")
           for nombre in ("gerrychain", "networkx", "rustworkx", "scipy"):
               assert m.version(nombre) == lab[nombre], (nombre, m.version(nombre), lab[nombre])
           from ddd_motor2.naturalidad_competicion import cadena  # noqa: F401
@@ -778,6 +780,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -1226,6 +1229,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}

@@ -5,13 +5,13 @@
   "status": "CLOSED_WITH_EXTREMADURA_EXPERIMENTAL_BLOCKED",
   "publication_status": "NO_PUBLICABLE_MAPS",
   "publication_policy": "docs/POLITICA_PUBLICABILIDAD.md",
-  "publication_evidence": "datos/ejecuciones_registradas/fase1/EVIDENCIA_PUBLICABILIDAD.json",
+  "publication_evidence": "datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json",
   "audited_head": "e0585c6c3173fea6b7f12e726b1e98836bcb158c",
   "evidence_policy": {
-    "canonical_root": "territorios/<territorio>/datos/ejecuciones_registradas/ejecuciones/",
+    "canonical_root": "territorios/<territorio>/datos/resultados/ejecuciones/",
     "root_duplicate_removed": true,
-    "removed_legacy_root": "datos/ejecuciones_registradas/ejecuciones/",
-    "verification": "Los cinco árboles históricos de datos/ejecuciones_registradas/ejecuciones/ de Aragón coincidían exactamente con sus homólogos territoriales; se conserva exclusivamente la copia territorial."
+    "removed_legacy_root": "datos/resultados/ejecuciones/",
+    "verification": "Los cinco árboles históricos de datos/resultados/ejecuciones/ de Aragón coincidían exactamente con sus homólogos territoriales; se conserva exclusivamente la copia territorial."
   },
   "territories": {
     "aragon": {

@@ -29,6 +29,7 @@ def _arbol(base: Path) -> Path:
         (base / rel).write_text(cuerpo, encoding="utf-8")
     (base / "territorios" / "tx" / "config").mkdir(parents=True)
     (base / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 1\n", encoding="utf-8")
+    (base / "operacion").mkdir()
     (base / "operacion/requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
     (base / "territorios" / "tx" / "config" / "tx_2026.yaml").write_text(
         "meta: {territory_id: tx}\nsource: {package_sha256: " + FUENTE_A + "}\n", encoding="utf-8")

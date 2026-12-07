@@ -14,7 +14,7 @@ const ROOT=path.resolve(__dirname,"..");
 const source=fs.readFileSync(path.join(ROOT,"web/visor/v3/v3.js"),"utf8");
 const provincias=JSON.parse(fs.readFileSync(path.join(ROOT,"web/visor/v2/datos/provincias.json"),"utf8"));
 const comunidades=JSON.parse(fs.readFileSync(path.join(ROOT,"web/visor/v2/datos/comunidades.json"),"utf8"));
-const index=JSON.parse(fs.readFileSync(path.join(ROOT,"datos/datos_abiertos/INDEX.json"),"utf8"));
+const index=JSON.parse(fs.readFileSync(path.join(ROOT,"datos/abiertos/INDEX.json"),"utf8"));
 const catalogo=JSON.parse(fs.readFileSync(path.join(ROOT,"orchestracion/catalogo_procedencia.json"),"utf8"));
 const madrid=provincias.features.find(f=>f.properties.cod==="28");
 const madridEntry=Object.entries(index.territorios).find(([id,v])=>v.provincia==="Madrid");

@@ -17,7 +17,7 @@ Diputado de Distrito (DDD) es un motor abierto y reproducible que divide cada ci
 Los votos por sección de las generales de 2023 (Ministerio del Interior) se agregan por distrito (M07/M08). Por ahora se publica **solo el ganador por distrito**, no los votos de cada partido. Los escaños oficiales provienen del BOE-A-2023-18907.
 
 ## Alcance actual (08-11-2026)
-- 49 de 52 circunscripciones publicadas en `datos/datos_abiertos/`: 325 distritos, 38.580.009 habitantes (media 118.708 por distrito; extremos 36.684 y 166.927). Faltan Alicante, Barcelona y Málaga, en generación.
+- 49 de 52 circunscripciones publicadas en `datos/abiertos/`: 325 distritos, 38.580.009 habitantes (media 118.708 por distrito; extremos 36.684 y 166.927). Faltan Alicante, Barcelona y Málaga, en generación.
 - Solo generales de 2023. Otras elecciones, rotación y participación aún no están.
 
 ## Límites
@@ -26,4 +26,4 @@ Los votos por sección de las generales de 2023 (Ministerio del Interior) se agr
 - La población es del padrón de 2025; los votos, de 2023.
 
 ## Reutilización y verificación
-Datos con licencia **CC-BY-4.0** (atribución: «Diputado de Distrito»); las fuentes oficiales (INE, Interior, BOE) mantienen sus condiciones. `datos/datos_abiertos/INDEX.json` da, por provincia, run de origen y sha256 del producto, del GeoJSON y del CSV. Cita: [DOI de Zenodo: pendiente].
+Datos con licencia **CC-BY-4.0** (atribución: «Diputado de Distrito»); las fuentes oficiales (INE, Interior, BOE) mantienen sus condiciones. `datos/abiertos/INDEX.json` da, por provincia, run de origen y sha256 del producto, del GeoJSON y del CSV. Cita: [DOI de Zenodo: pendiente].

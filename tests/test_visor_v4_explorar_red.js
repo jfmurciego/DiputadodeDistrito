@@ -11,7 +11,7 @@ const source = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/explorar.js"),
 const dvSource = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/dv.js"), "utf8");
 const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/provincias.json"), "utf8"));
 const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/comunidades.json"), "utf8"));
-const index = JSON.parse(fs.readFileSync(path.join(ROOT, "datos/datos_abiertos/INDEX.json"), "utf8"));
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, "datos/abiertos/INDEX.json"), "utf8"));
 const NAC = Object.keys(index.territorios).filter(k => /^nac\d{2}$/.test(k)).sort();
 assert.equal(NAC.length, 52);
 const sq = (x, y) => ({ type: "Polygon", coordinates: [[[x, y], [x + .01, y], [x + .01, y + .01], [x, y + .01], [x, y]]] });

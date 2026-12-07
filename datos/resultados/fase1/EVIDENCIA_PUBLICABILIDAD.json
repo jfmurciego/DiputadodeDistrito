@@ -20,7 +20,7 @@
   "district_names": {
     "criterion": "P08",
     "contract": "configuracion/nombres_distrito.json",
-    "evidence": "datos/ejecuciones_registradas/fase1/NOMBRES_DISTRITO_INFORME.json",
+    "evidence": "datos/resultados/fase1/NOMBRES_DISTRITO_INFORME.json",
     "status": "PASS_TECHNICAL"
   },
   "criteria": [

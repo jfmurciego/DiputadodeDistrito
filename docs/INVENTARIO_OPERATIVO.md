@@ -60,6 +60,6 @@ Se conservaron sin pérdida en `legacy/`:
   retirados del árbol operativo durante la consolidación.
 - `legacy/workflows/g10/`: workflows G10 sustituidos por la cadena actual.
 - `legacy/publication/sitio_geometria/`: copias de publicación que duplicaban
-  la fuente canónica de `datos/ejecuciones_registradas/finales/`.
+  la fuente canónica de `datos/resultados/finales/`.
 
 El archivado no cambia resultados certificados ni ejecuta territorios.

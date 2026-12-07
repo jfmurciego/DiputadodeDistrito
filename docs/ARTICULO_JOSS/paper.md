@@ -27,7 +27,7 @@ Diputado de Distrito (DDD) is a modular Python engine that builds, optimises, va
 
 Spain elects the Congress by proportional representation in multi-member provincial constituencies. Studying what a single-member system would look like therefore requires building the districts from scratch, and the result depends on choices (number of districts, population tolerance, treatment of municipalities, islands and exclaves) that are rarely documented in a form others can re-run. General-purpose redistricting libraries provide the Markov-chain machinery [@deford2021recom; @gerrychain] but not the national data pipeline, the legal-territorial constraints of one country, or a trail that lets a reader verify that a published map comes from a stated source and configuration.
 
-DDD targets researchers in political science and geography, and civic-data practitioners, who need to (i) regenerate a district map from public INE inputs, (ii) change one assumption and see which downstream products are invalidated, and (iii) check a published map against its evidence. The repository also publishes open data for 49 provincial scenarios for the 2023 general election, with 325 districts in total and per-file hashes in `datos/datos_abiertos/INDEX.json` (CC-BY-4.0).
+DDD targets researchers in political science and geography, and civic-data practitioners, who need to (i) regenerate a district map from public INE inputs, (ii) change one assumption and see which downstream products are invalidated, and (iii) check a published map against its evidence. The repository also publishes open data for 49 provincial scenarios for the 2023 general election, with 325 districts in total and per-file hashes in `datos/abiertos/INDEX.json` (CC-BY-4.0).
 
 # State of the field
 

@@ -24,7 +24,7 @@ jobs:
           mkdir -p salida/aragon
           python3 - <<'PY'
           import json,pathlib
-          root=pathlib.Path("datos/ejecuciones_registradas/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-aragon"); out=[]
+          root=pathlib.Path("datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-aragon"); out=[]
           def ck(n,label,fn):
             try: out.append({"id":f"C{n:02d}","label":label,"status":"PASS" if fn() else "FAIL"})
             except Exception as e: out.append({"id":f"C{n:02d}","label":label,"status":"FAIL","detail":str(e)})
@@ -51,7 +51,7 @@ jobs:
           mkdir -p salida/cyl
           python3 - <<'PY'
           import json,pathlib
-          root=pathlib.Path("datos/ejecuciones_registradas/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-cyl"); out=[]
+          root=pathlib.Path("datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-cyl"); out=[]
           def ck(n,label,fn):
             try: out.append({"id":f"C{n:02d}","label":label,"status":"PASS" if fn() else "FAIL"})
             except Exception as e: out.append({"id":f"C{n:02d}","label":label,"status":"FAIL","detail":str(e)})
@@ -92,7 +92,7 @@ jobs:
             ck(24+i,"compacidad registrada "+str(i),lambda q=q:len(q)>0)
           ck(27,"CyL margen al techo calculable",lambda:len(list(csv.DictReader(cats[1].open())))==82)
           ck(28,"Extremadura bloqueo documentado",lambda:"EXPERIMENTAL_BLOCKED" in (r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/VALIDACION.json").read_text())
-          ck(29,"estado factual existe",lambda:(r/"datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json").exists())
+          ck(29,"estado factual existe",lambda:(r/"datos/resultados/fase1/ESTADO_FACTUAL.json").exists())
           ck(30,"contratos no silenciosos",lambda:all("population_cap_ratio" in p.read_text() for p in configs))
           pathlib.Path("salida/contratos/CONTROLES.json").write_text(json.dumps({"checks":out,"compactness":metrics},ensure_ascii=False,indent=2))
           PY
@@ -113,7 +113,7 @@ jobs:
           def ck(n,label,fn):
             try: out.append({"id":f"C{n:02d}","label":label,"status":"PASS" if fn() else "FAIL"})
             except Exception as e: out.append({"id":f"C{n:02d}","label":label,"status":"FAIL","detail":str(e)})
-          a=r/"datos/ejecuciones_registradas/ejecuciones";b=r/"territorios/aragon/resultados/ejecuciones"
+          a=r/"datos/resultados/ejecuciones";b=r/"territorios/aragon/resultados/ejecuciones"
           ck(31,"copia raíz detectada",lambda:a.exists());ck(32,"evidencia territorial existe",lambda:b.exists())
           common=[p.relative_to(a) for p in a.rglob("*") if p.is_file() and (b/p.relative_to(a)).is_file()]
           ck(33,"solapamiento cuantificado",lambda:len(common)>0);ck(34,"duplicados byte exactos",lambda:sum((a/p).read_bytes()==(b/p).read_bytes() for p in common)>0)
@@ -136,7 +136,7 @@ jobs:
         with: {pattern: auditoria-*, path: controles}
       - name: Consolidar y persistir
         run: |
-          dest=datos/ejecuciones_registradas/auditorias_integrales/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          dest=datos/resultados/auditorias_integrales/gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
           mkdir -p "$dest"; cp -R controles "$dest/"
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "$dest"; git diff --cached --quiet || git commit -m "audit: 40 controles F1 $GITHUB_RUN_ID"; git push

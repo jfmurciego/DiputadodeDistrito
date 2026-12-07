@@ -22,8 +22,8 @@ envs() { for n in "${REENVIAR[@]}"; do [[ -n "${!n+x}" ]] && printf -- '-e\n%s\n
 case "${1:-}" in
   arrancar)
     mapfile -t E < <(envs)
-    # La imagen es la de ESTE árbol: lo que COPY . /app metió dentro (sin montar nada) tiene el mismo sha256 que el Dockerfile y el lock del checkout.
-    for f in Dockerfile operacion/requirements.lock; do
+    # La imagen es la de ESTE árbol: lo que COPY . /app metió dentro (sin montar nada) tiene el mismo sha256 que el operacion/Dockerfile y el lock del checkout.
+    for f in operacion/Dockerfile operacion/requirements.lock; do
       dentro="$(docker run --rm --entrypoint sha256sum "$IMAGEN" "/app/$f" | cut -d' ' -f1)"
       fuera="$(sha256sum "$f" | cut -d' ' -f1)"
       [[ -n "$dentro" && "$dentro" == "$fuera" ]] || { echo "::error::P80_IMAGEN_DISTINTA: $f de la imagen $IMAGEN (${dentro:-ilegible}) no es el del árbol (${fuera})"; exit 4; }

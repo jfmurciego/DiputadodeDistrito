@@ -133,7 +133,7 @@ jobs:
           test -s summaries.list
           python herramientas/g10_orquestar.py aggregate --output RESUMEN_LOTE_G10.json $(cat summaries.list)
           python herramientas/g10_orquestar.py merge-state --state "$STATE_PATH" --output ESTADO_TAREAS_ACTUALIZADO.json --run-id "$GITHUB_RUN_ID" $(cat summaries.list)
-          python herramientas/g10_informe_operativo.py --state ESTADO_TAREAS_ACTUALIZADO.json --factual datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json --output-json ESTADO_OPERATIVO_G10.json --output-md ESTADO_OPERATIVO_G10.md
+          python herramientas/g10_informe_operativo.py --state ESTADO_TAREAS_ACTUALIZADO.json --factual datos/resultados/fase1/ESTADO_FACTUAL.json --output-json ESTADO_OPERATIVO_G10.json --output-md ESTADO_OPERATIVO_G10.md
       - name: Persistir estado durable
         shell: bash
         run: |

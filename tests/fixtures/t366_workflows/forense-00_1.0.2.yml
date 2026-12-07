@@ -12,7 +12,7 @@
 #   con anthropics/claude-code-action y abre un issue con la causa en cinco líneas. No relanza nada.
 #   Sin el secreto CLAUDE_CODE_OAUTH_TOKEN se salta limpiamente.
 # CAMBIOS: versión inicial (T-48).
-# MOTIVO: §12 del framework de agentes: diagnóstico sistemático de las 00 fallidas; calibración en evals/oro (T-40).
+# MOTIVO: §12 del framework de agentes: diagnóstico sistemático de las 00 fallidas; calibración en pruebas/evals/oro (T-40).
 # ANTERIOR: ninguna (fichero nuevo)
 name: _Interno — Forense de la 00
 on:

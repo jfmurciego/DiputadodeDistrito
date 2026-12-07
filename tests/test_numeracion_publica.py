@@ -38,7 +38,7 @@ class ProductosPublicos(unittest.TestCase):
     """Cada zona publicada se añade aquí; falla si aparece un distrito 0."""
 
     def test_datos_abiertos_sin_distrito_cero(self):
-        base = ROOT / "datos/datos_abiertos"
+        base = ROOT / "datos/abiertos"
         csvs = sorted(base.glob("*/resultados.csv"))
         self.assertTrue(csvs)
         for c in csvs:

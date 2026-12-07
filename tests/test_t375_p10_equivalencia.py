@@ -38,7 +38,7 @@ import generar_vistas_p10 as vistas  # noqa: E402
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t375_workflows"
 SHAS = {
-    "preparacion-fuentes_1.4.14.yml": "dfdf81addc11a342d1a15640848926e454fa8c0924a7b8a8aef27ec0f09bafb3",
+    "preparacion-fuentes_1.4.14.yml": "95ea27d421600d3eb882095ddcd05743fd51343067f3240d015622a42b313feb",
     "preparacion-resultados-electorales_1.0.17.yml": "efe7637d042707f5e266edb71d6899b940d9d5baaf2763adf385c8ac3dacbd4d",
 }
 # Diferencias de comandos permitidas dentro de los jobs (todo lo demás, idéntico paso a paso). Con la sangría que deja el YAML al leer `run: |`.

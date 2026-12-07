@@ -35,7 +35,7 @@ redactor y **debe confirmarse en las páginas «Submitting», «Paper format» y
 10. Compilar el paper con el flujo de JOSS (Docker `openjournals/inara`) — no probado aquí.
 
 ## 3. Origen de las cifras del paper
-- 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/datos_abiertos/INDEX.json` (licencia CC-BY-4.0 en el mismo fichero).
+- 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json` (licencia CC-BY-4.0 en el mismo fichero).
 - Límites 0.80 / 1.75 / 0.12: `docs/POLITICA_K_LIMITES_Y_ESQUEMA.md` y `docs/CONTRATO_TERRITORIO.md`.
 - GerryChain 1.0.0 y NetworkX 3.6.1: `operacion/requirements-gerrychain-m05.lock`.
 - Líneas y tests: recuento local del 2026-11-08 (`ddd_core`, `modulos`, `herramientas`; `tests/*.py`).

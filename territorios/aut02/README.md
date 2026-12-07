@@ -11,7 +11,7 @@
 
 - `config/aragon_2025.yaml`: copia canónica territorial de la configuración validada.
 - `inputs/`: mismas fuentes Git congeladas que la ruta histórica `inputs/`.
-- `datos/ejecuciones_registradas/`: referencia estructural a datos/ejecuciones_registradas/preparaciones existentes.
+- `datos/resultados/`: referencia estructural a datos/resultados/preparaciones existentes.
 - documentación global de runs: `docs/EJECUCIONES/`.
 
 ## Compatibilidad

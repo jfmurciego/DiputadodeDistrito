@@ -1286,7 +1286,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         cases = {
             "aut04": {
                 "k": 59,
-                "r026": ROOT/"datos/ejecuciones_registradas/archipielagos/gh-34688874092/illes_balears.json",
+                "r026": ROOT/"datos/resultados/archipielagos/gh-34688874092/illes_balears.json",
                 "population_by_partition": {
                     "07-C01":971068,"07-C02":102821,"07-C03":11690,"07-C04":164265,
                 },
@@ -1295,7 +1295,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             },
             "aut05": {
                 "k": 70,
-                "r026": ROOT/"datos/ejecuciones_registradas/archipielagos/gh-34688874092/canarias.json",
+                "r026": ROOT/"datos/resultados/archipielagos/gh-34688874092/canarias.json",
                 "population_by_partition": {
                     "35-C01":875589,"35-C02":129080,"35-C03":166146,"35-C04":732,
                     "38-C01":966469,"38-C02":22560,"38-C03":86297,"38-C04":11993,

@@ -6,7 +6,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.3.1 · FECHA: 2026-11-12 · ESTADO: candidato
 CAMBIOS: 1.3.0 (T-113): `--elecciones CLAVE…` limita las elecciones procesadas (Gestor 2.0, histórico por elección);
   sin él, todas las del espejo. Las geometrías de los seccionados de todos los años se siguen cargando
-  (completar_geometrias), así que el resultado de una elección es idéntico al de la pasada completa. 1.2.0 (T-110): `--lote DIR` procesa las provincias con M06 (zip del blob, sha256 de datos/datos_abiertos/INDEX.json o de DIR/EXTRA.json) cargando
+  (completar_geometrias), así que el resultado de una elección es idéntico al de la pasada completa. 1.2.0 (T-110): `--lote DIR` procesa las provincias con M06 (zip del blob, sha256 de datos/abiertos/INDEX.json o de DIR/EXTRA.json) cargando
   una vez los seccionados, y escribe `rotacion/<t>.csv` con el ganador homologado (T-97 + D-20: se suman las siglas de
   la misma familia antes de elegir ganador) y `siglas_sin_homologar.json`. 1.1.0 (T-83 A): `--paquete DIR` escribe además, por elección, el paquete M07 sobre la sección vigente
   (votos enteros por mayor resto partido a partido, diccionario de partidos y contrato electoral long_csv; la
@@ -359,7 +359,7 @@ def main(argv=None) -> int:
     ap.add_argument("--territorio", help="p. ej. nac22 (con --provincia y --distritos)")
     ap.add_argument("--provincia", help="código INE de dos cifras")
     ap.add_argument("--distritos", type=Path, help="GeoJSON M06 del territorio")
-    ap.add_argument("--lote", type=Path, help="carpeta con <territorio>.zip (blob M06, sha256 de datos/datos_abiertos/INDEX.json): "
+    ap.add_argument("--lote", type=Path, help="carpeta con <territorio>.zip (blob M06, sha256 de datos/abiertos/INDEX.json): "
                     "procesa todos y escribe la rotación homologada de España")
     ap.add_argument("--solo", nargs="*", help="con --lote: limita a estos territorios")
     ap.add_argument("--salida", type=Path, default=ROOT / "datos/resultados/historico")
@@ -377,7 +377,7 @@ def main(argv=None) -> int:
              for e in espejo["elecciones"]}
     hom, sin_hom = cargar_homologacion(), set()
     if a.lote:
-        indice = json.loads((ROOT / "datos/datos_abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
+        indice = json.loads((ROOT / "datos/abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
         extra = a.lote / "EXTRA.json"  # territorios fuera de datos_abiertos: {t: {provincia, sha256, run_id}}
         indice = {**indice, **(json.loads(extra.read_text(encoding="utf-8")) if extra.exists() else {})}
         trabajo = [(t, None, a.lote / f"{t}.zip") for t in sorted(indice) if not a.solo or t in a.solo]

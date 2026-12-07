@@ -21,7 +21,7 @@ on:
       - 'orchestracion/publicaciones_visor.json'
       - 'orchestracion/archivo_r2.json'
       - 'orchestracion/productos_publicos.json'
-      - 'datos/datos_abiertos/INDEX.json'
+      - 'datos/abiertos/INDEX.json'
       - 'fuentes/catalogo_oficial.yaml'
       - 'configuracion/catalogo_preparacion.yaml'
       - 'configuracion/publicaciones.yaml'

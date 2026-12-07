@@ -26,7 +26,7 @@ from tests import _t510, _t598a, _t677_p40  # T-598a; T-677
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
 FIX = ROOT / "tests" / "fixtures" / "t510" / "p40-publicacion_1.7.0.yml"
-SHA_FIX = "99f8188dd0c41d790ca4eda60d41956774c6b21025abb562b66eca81085893eb"
+SHA_FIX = "bf4d25c5fc31fabded8c93ef8dc0742f52898ed5161145030629b0dd2ed2e049"
 WEB = re.compile(r"\b(?:secrets|vars)\.R2_(?:WEB|SITIO)_\w+")
 R2_SECRETO = re.compile(r"\bsecrets\.R2_\w+")
 

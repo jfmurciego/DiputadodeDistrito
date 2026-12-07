@@ -201,8 +201,8 @@ class PaqueteReal(unittest.TestCase):
         self.assertNotIn(-1, posiciones)
         self.assertEqual(sorted(posiciones), posiciones)
         persistir = next(r for r in runs if 'git commit -m "chore: registrar activos persistentes del visor"' in r)
-        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos', persistir)
-        self.assertTrue(any("test -f datos/datos_abiertos/INDEX.json" in r for r in runs))
+        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos', persistir)
+        self.assertTrue(any("test -f datos/abiertos/INDEX.json" in r for r in runs))
 
 
 if __name__ == "__main__":

@@ -611,7 +611,7 @@ agent-system/
     orchestrator.md
     specialist-<purpose>.md
     reviewer.md
-  pruebas/schemas/
+  datos/esquemas/
     run.schema.json
     agent.schema.json
     task.schema.json

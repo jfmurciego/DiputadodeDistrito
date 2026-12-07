@@ -19,5 +19,5 @@
   "districts": 214,
   "unique_names": 214,
   "partisan_fields_used": [],
-  "output_csv": "datos/ejecuciones_registradas/fase1/NOMBRES_DISTRITO.csv"
+  "output_csv": "datos/resultados/fase1/NOMBRES_DISTRITO.csv"
 }

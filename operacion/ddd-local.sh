@@ -49,7 +49,7 @@ command_name="${1:-}"
 case "$command_name" in
   comprobar)
     need_docker
-    test -f Dockerfile || die "Falta Dockerfile"
+    test -f operacion/Dockerfile || die "Falta operacion/Dockerfile"
     test -f operacion/requirements.lock || die "Falta operacion/requirements.lock"
     test -f operacion/procedimiento.sh || die "Falta operacion/procedimiento.sh"
     bash -n operacion/procedimiento.sh

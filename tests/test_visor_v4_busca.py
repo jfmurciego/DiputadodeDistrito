@@ -76,7 +76,7 @@ class TodosLosTramos(unittest.TestCase):
             r = c.construir(Path(ZIP), RAIZ, tmp / "calles")
             c.construir(Path(ZIP), RAIZ, tmp / "con_codigos", con_codigos=True)  # mismo índice con el código de cada vía, para casar tramos
             # composición publicada leída aquí por separado: sección → distrito público (id interno + 1)
-            idx = json.loads((RAIZ / "datos/datos_abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
+            idx = json.loads((RAIZ / "datos/abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
             dist, por_mun = {}, collections.defaultdict(set)
             for t in idx:
                 with open(vigente_publicado(t, RAIZ).ruta, encoding="utf-8") as fh:

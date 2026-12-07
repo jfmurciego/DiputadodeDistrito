@@ -19,7 +19,7 @@ on:
       - 'herramientas/validar_contrato_territorial.py'
       - 'ddd_core/territory_contract.py'
       - 'orchestracion/**'
-      - 'pruebas/schemas/g10-*.schema.json'
+      - 'datos/esquemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   push:
     branches: [main]
@@ -30,7 +30,7 @@ on:
       - 'herramientas/validar_contrato_territorial.py'
       - 'ddd_core/territory_contract.py'
       - 'orchestracion/**'
-      - 'pruebas/schemas/g10-*.schema.json'
+      - 'datos/esquemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   workflow_dispatch:
     inputs:

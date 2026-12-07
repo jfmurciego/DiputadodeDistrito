@@ -28,7 +28,7 @@ class CandidateManifestTests(unittest.TestCase):
         )
 
     def test_manifest_is_strict_and_generation_disabled(self):
-        schema = json.loads((ROOT / "pruebas/schemas/congreso_candidate_product.schema.json").read_text())
+        schema = json.loads((ROOT / "datos/esquemas/congreso_candidate_product.schema.json").read_text())
         self.assertEqual(schema["$id"], SCHEMA)
         self.assertEqual(set(schema["properties"]["source_binding"]["required"]),
                          {"geometry", "population"})

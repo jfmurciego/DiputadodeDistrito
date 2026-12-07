@@ -2,7 +2,7 @@
 paths:
   - ".github/workflows/**"
   - ".dockerignore"
-  - "Dockerfile"
+  - "operacion/Dockerfile"
 ---
 
 # Workflows y CI

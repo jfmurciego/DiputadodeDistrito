@@ -18,8 +18,8 @@ QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --mater
   que los sha256 y bytes del descriptor y del JSON-LD sean los de INDEX.json y los del disco, que los CSV tengan las
   columnas de su esquema, que cada GeoJSON tenga tantos distritos 1..K como dice INDEX.json y que los votos cuadren con
   los distritos. `frictionless validate datapackage.json` sobre el mismo directorio debe salir también sin errores.
-  No toca `generar_datos_abiertos.py` ni la P40: trabaja sobre una copia del paquete, no sobre `datos/datos_abiertos/` del árbol
-  (que no lleva los GeoJSON). Que el bloque JSON-LD y el descriptor salgan en `datos/datos_abiertos/` de main exige tocar el
+  No toca `generar_datos_abiertos.py` ni la P40: trabaja sobre una copia del paquete, no sobre `datos/abiertos/` del árbol
+  (que no lleva los GeoJSON). Que el bloque JSON-LD y el descriptor salgan en `datos/abiertos/` de main exige tocar el
   generador y la P40: queda fuera de esta tarea.
 USO: python herramientas/paquete_datos_abiertos.py empaquetar DIR [--votos docs/ESTUDIOS/T476/votos] [--url-base URL]
      python herramientas/paquete_datos_abiertos.py validar DIR

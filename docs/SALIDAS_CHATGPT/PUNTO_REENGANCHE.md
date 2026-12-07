@@ -15,7 +15,7 @@ Anterior: versión 1.35.0 en historial Git
 
 ## Estado de ingeniería
 
-R034, R035, R036, R037, R038 y R039 están cerrados. La auditoría crítica C-01–C-14 ya no debe recorrerse como backlog lineal: sus paquetes fueron resueltos y la evidencia queda en `docs/AUDITORIA_*`, `docs/SALIDAS_CHATGPT/HITOS/`, `datos/ejecuciones_registradas/fase1/` y `docs/REGISTRO_DE_CAMBIOS.md`.
+R034, R035, R036, R037, R038 y R039 están cerrados. La auditoría crítica C-01–C-14 ya no debe recorrerse como backlog lineal: sus paquetes fueron resueltos y la evidencia queda en `docs/AUDITORIA_*`, `docs/SALIDAS_CHATGPT/HITOS/`, `datos/resultados/fase1/` y `docs/REGISTRO_DE_CAMBIOS.md`.
 
 C-01 conserva el resultado auditado `FAIL_ROBUSTNESS`; eso no invalida los candidatos técnicos válidos, pero impide tratar la robustez como aprobada o escalar automáticamente a un lote mayor.
 

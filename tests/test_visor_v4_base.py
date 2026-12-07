@@ -220,7 +220,7 @@ class PortadaV4(unittest.TestCase):
         import shutil, subprocess
         if not shutil.which("node"):
             self.skipTest("sin node")
-        r = subprocess.run(["node", str(V4.parent.parent / "tests/test_visor_v4_video.js")], capture_output=True, text=True)
+        r = subprocess.run(["node", str(V4.parent.parent.parent / "tests/test_visor_v4_video.js")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_doble_vuelta_en_comprender(self):

@@ -166,7 +166,7 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
       - name: Instalar entorno geoespacial para selección de fuentes
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar entorno geoespacial para selección de fuentes
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
       - id: resolve
@@ -689,7 +689,7 @@ jobs:
         with:
           ref: ${{ needs.entrada.outputs.source_ref || github.sha }}
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash
@@ -794,6 +794,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -974,6 +975,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -1081,13 +1083,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --requirement requirements.lock
+          python -m pip install --requirement operacion/requirements.lock
           # Como la batería (T-181b): las cadenas se instalan SIN dependencias y no pueden cambiar el entorno base.
           python -m pip freeze --all | sort > "$RUNNER_TEMP/antes.txt"
-          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
+          grep -iE '^(gerrychain|networkx|rustworkx|scipy|tqdm|six)==' operacion/requirements-ensemble.lock > "$RUNNER_TEMP/cadenas.txt"
           python -m pip install --no-deps --requirement "$RUNNER_TEMP/cadenas.txt"
           # T-297: el candidato exacto (OR-Tools CP-SAT), versión exacta con hashes, sin dependencias (no cambia el entorno base).
-          python -m pip install --no-deps --require-hashes --requirement requirements-exacto.lock
+          python -m pip install --no-deps --require-hashes --requirement operacion/requirements-exacto.lock
           python -m pip freeze --all | sort > "$RUNNER_TEMP/despues.txt"
           cambiados="$(comm -23 "$RUNNER_TEMP/antes.txt" "$RUNNER_TEMP/despues.txt")"
           [[ -z "$cambiados" ]] || { echo "::error::P30: cambian paquetes del entorno base: $cambiados"; exit 1; }
@@ -1095,9 +1097,9 @@ jobs:
           import importlib.metadata as m, re
           def pins(f):
               return dict(re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", open(f).read()))
-          for nombre, ver in pins("requirements.lock").items():
+          for nombre, ver in pins("operacion/requirements.lock").items():
               assert m.version(nombre) == ver, (nombre, m.version(nombre), ver)
-          lab = pins("requirements-ensemble.lock")
+          lab = pins("operacion/requirements-ensemble.lock")
           for nombre in ("gerrychain", "networkx", "rustworkx", "scipy"):
               assert m.version(nombre) == lab[nombre], (nombre, m.version(nombre), lab[nombre])
           from ddd_motor2.naturalidad_competicion import cadena  # noqa: F401
@@ -1351,6 +1353,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}
@@ -1815,6 +1818,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-production:${{ github.sha }}

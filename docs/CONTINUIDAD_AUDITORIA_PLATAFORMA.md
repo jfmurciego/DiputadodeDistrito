@@ -54,7 +54,7 @@ Leer, en este orden:
 1. `docs/CIERRE_INGENIERIA_PRODUCCION.md`.
 2. `docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md`.
 3. `docs/REGISTRO_DE_CAMBIOS.md`.
-4. `datos/ejecuciones_registradas/fase1/ESTADO_FACTUAL.json` para el cierre histórico de Fase 1.
+4. `datos/resultados/fase1/ESTADO_FACTUAL.json` para el cierre histórico de Fase 1.
 5. Runs y commits posteriores al HEAD citado por el punto de reenganche.
 
 La regla de seguridad prevalece: **R040 no se ejecuta por inferencia ni por una tarea de publicación; sólo por autorización explícita.**

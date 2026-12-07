@@ -50,5 +50,5 @@ docs/REGISTRO_DE_CAMBIOS.md
 docs/AUDITORIAS/
 docs/auditorias/
 docs/SALIDAS_CHATGPT/
-datos/ejecuciones_registradas/lotes_autonomos/
+datos/resultados/lotes_autonomos/
 tests/fixtures/

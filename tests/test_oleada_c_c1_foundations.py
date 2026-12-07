@@ -105,9 +105,9 @@ territories:
 
     def test_foundation_schemas_are_versioned(self):
         expected={
-            "pruebas/schemas/ddd-platform-read-model.schema.json":"ddd-platform-read-model/1.0",
-            "pruebas/schemas/ddd-campaign.schema.json":"ddd-campaign/1.0",
-            "pruebas/schemas/ddd-community-interest-policy.schema.json":"ddd-community-interest-policy/1.0",
+            "datos/esquemas/ddd-platform-read-model.schema.json":"ddd-platform-read-model/1.0",
+            "datos/esquemas/ddd-campaign.schema.json":"ddd-campaign/1.0",
+            "datos/esquemas/ddd-community-interest-policy.schema.json":"ddd-community-interest-policy/1.0",
         }
         for rel,value in expected.items():
             data=json.loads((ROOT/rel).read_text(encoding="utf-8"))

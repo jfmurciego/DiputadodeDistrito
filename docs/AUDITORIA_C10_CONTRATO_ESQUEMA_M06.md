@@ -8,7 +8,7 @@
 ## Decisión
 
 El nombre canónico de la métrica es `polsby_popper`. El contrato completo de
-fila se publica en `pruebas/schemas/m06-district-catalog.schema.json` y se resuelve en
+fila se publica en `datos/esquemas/m06-district-catalog.schema.json` y se resuelve en
 `ddd_core/m06_schema.py`. Ningún consumidor debe volver a elegir campos por
 territorio.
 

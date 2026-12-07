@@ -22,7 +22,7 @@ on:
       - 'ddd_core/territory_contract.py'
       - '.dockerignore'
       - 'orchestracion/**'
-      - 'pruebas/schemas/g10-*.schema.json'
+      - 'datos/esquemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   push:
     branches: [main]
@@ -34,7 +34,7 @@ on:
       - 'ddd_core/territory_contract.py'
       - '.dockerignore'
       - 'orchestracion/**'
-      - 'pruebas/schemas/g10-*.schema.json'
+      - 'datos/esquemas/g10-*.schema.json'
       - 'tests/test_g10_orquestacion.py'
   workflow_call:
     inputs:

@@ -1,7 +1,7 @@
 """T-697 (D-284): P80 ejecuta el motor dentro de la imagen ddd-production de P20 y falla cerrado si el entorno no coincide.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-Sin valores vivos fijados (T-728): el Python esperado, las huellas y los pines salen del Dockerfile, de LINEA_BASE.json y de operacion/requirements.lock, leídos aquí
+Sin valores vivos fijados (T-728): el Python esperado, las huellas y los pines salen del operacion/Dockerfile, de LINEA_BASE.json y de operacion/requirements.lock, leídos aquí
 con su propia expresión; los desajustes se fabrican a partir de ellos (sintéticos).
 """
 import hashlib
@@ -342,7 +342,7 @@ class WorkflowP80(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
 
     def _arrancar(self, coincide):
-        """`arrancar` con `docker` y `aws` falsos: el sha256 de Dockerfile y operacion/requirements.lock de dentro coincide o no con el del árbol."""
+        """`arrancar` con `docker` y `aws` falsos: el sha256 de operacion/Dockerfile y operacion/requirements.lock de dentro coincide o no con el del árbol."""
         d = Path(tempfile.mkdtemp())
         (d / "docker").write_text(
             '#!/usr/bin/env bash\nif [[ "$*" == *sha256sum* ]]; then\n  f="${@: -1}"; f="${f#/app/}"\n'
