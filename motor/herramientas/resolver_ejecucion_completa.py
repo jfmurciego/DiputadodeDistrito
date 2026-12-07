@@ -223,7 +223,7 @@ def generation_ready_contract(*, root_dir: Path, state: dict, territory_id: str)
             "generation_enabled no está registrado en el contrato efectivo",
         )
 
-    evidence_file = root_dir / evidence_path
+    evidence_file = raiz_motor(root_dir) / evidence_path
     import hashlib
     return {
         "allowed": True,

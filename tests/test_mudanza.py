@@ -75,7 +75,9 @@ class Mudanza(unittest.TestCase):
         lista = (RAIZ / "motor/herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
         self.assertEqual(lista, sorted(set(lista)))
         self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
-        for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
+        # T-754 (paso 2): la base se rehízo desde main con las reglas del paso 2; Dockerfile, ddd-local.sh y test_t297 son ya pura
+        # reescritura (PYTHONPATH con motor/ por `_pythonpath_motor`). procedimiento.sh lleva cambios a mano (PYTHONPATH y PARAMS).
+        for f in ("operacion/procedimiento.sh",):
             self.assertNotIn(f, lista)
 
     def test_control_negativo_de_la_excepcion(self):

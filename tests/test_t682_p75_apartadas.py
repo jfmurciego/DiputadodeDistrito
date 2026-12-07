@@ -37,7 +37,7 @@ def aut02_cuadre_roto(td: Path, ok: bool = False):
     c = td / "datos/resultados/doble_vuelta_autonomicas/aut02/202602"
     c.mkdir(parents=True)
     (c / "aut02_partidos.csv").write_text(t427.VOTOS, encoding="utf-8")
-    (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut02", "run_m08": "2002", "composicion_ruta": "motor/datos/composicion/runs/aut02_2002.csv",
+    (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut02", "run_m08": "2002", "composicion_ruta": "datos/composicion/runs/aut02_2002.csv",
                                                  "fuentes": {"composicion": t427.sha(comp.encode())},
                                                  "cuadre": {"ok": ok, "aproximado_en_distrito": False, "nivel": "seccion"}}), encoding="utf-8")
 

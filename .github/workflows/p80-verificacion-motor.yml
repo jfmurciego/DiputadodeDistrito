@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
 # VERSIÓN: 1.5.0
-# CAMBIOS: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» y job `huellas_motor` (condición c, solo lectura: volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# CAMBIOS: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» en el job de solo lectura `comparar_p30` (condición c; sin job ni llaves nuevas: pasos condicionados al alcance; volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.4.0_20261207.yml
 # ANTERIOR (1.4.0): legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml
 # CAMBIOS 1.4.0: T-748 (D-289): opción nueva del botón `alcance` = «comparar con el publicado» y job `comparar_p30` (solo lectura, contents: read,
@@ -338,14 +338,17 @@ jobs:
   comparar_p30:
     permissions: {contents: read}
     name: Comparar el P30 con el publicado
-    if: ${{ inputs.alcance == 'comparar con el publicado' }}
+    if: ${{ inputs.alcance == 'comparar con el publicado' || inputs.alcance == 'huellas del motor' }}  # T-754: «huellas del motor» reutiliza este job de solo lectura (sin llaves nuevas)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       PARES: ${{ inputs.territorios }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # T-754: el worktree de origin/main de «huellas del motor»
       - name: Comparar particiones (solo lectura) (T-748)
+        if: ${{ inputs.alcance == 'comparar con el publicado' }}
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -354,24 +357,15 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: bash motor/herramientas/p80_comparar_p30.sh
-
-  huellas_motor:
-    permissions: {contents: read}
-    name: Huellas del motor (solo lectura) (T-754)
-    if: ${{ inputs.alcance == 'huellas del motor' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        if: ${{ inputs.alcance == 'huellas del motor' }}
         with:
           python-version: '3.11'
       - name: Dependencias del motor (T-754)
+        if: ${{ inputs.alcance == 'huellas del motor' }}
         run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Volcar las huellas de la rama y de main y compararlas (T-754)
+        if: ${{ inputs.alcance == 'huellas del motor' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -383,6 +377,7 @@ jobs:
           python motor/herramientas/mudanza.py huellas --ref origin/main
           python motor/herramientas/mudanza.py blobs --ref origin/main --arbol HEAD
       - name: Checkpoints de R2 frente a los dos volcados (solo lectura) (T-754)
+        if: ${{ inputs.alcance == 'huellas del motor' }}
         shell: bash
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

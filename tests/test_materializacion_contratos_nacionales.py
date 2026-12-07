@@ -1181,7 +1181,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                         "--job-report",
                         str(report),
                     ],
-                    cwd=ROOT,
+                    cwd=ROOT / "motor",  # T-754: como P20 (`docker run -w /app/motor`): la herramienta toma cwd como raíz del motor
                     text=True,
                     capture_output=True,
                     check=False,

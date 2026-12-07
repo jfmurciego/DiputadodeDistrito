@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-"""CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 T-579 · «Busca tu distrito»: índice calle→distrito de los municipios repartidos entre varios distritos.
 
 QUÉ HACE: lee el Callejero del Censo Electoral del INE (ZIP nacional, huella comprobada), la composición sección→distrito del mapa

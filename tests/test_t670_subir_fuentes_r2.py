@@ -233,7 +233,7 @@ class IndiceReal(unittest.TestCase):
     """El índice versionado trae las piezas esperadas: las dos que faltan, con los bytes del encargo."""
 
     def test_las_dos_piezas_que_faltan_tienen_clave_y_bytes_del_encargo(self):
-        piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / S.INDICE).read_text(encoding="utf-8")))}
+        piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / "motor" / S.INDICE).read_text(encoding="utf-8")))}
         self.assertEqual(len(piezas), 5)  # T-599: más el padrón municipal 29005; T-747c: y 65034.csv.zip (opcionales del grupo)
         c = piezas["29005.csv"]
         self.assertEqual((c.bytes, c.clave, c.sha256), (28262006, "arc-e/fuentes/ine/29005_82ec11d6a428.csv", "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"))

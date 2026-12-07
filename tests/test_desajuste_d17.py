@@ -133,7 +133,7 @@ class Tolerancia(unittest.TestCase):
         rc.parent.mkdir(parents=True)
         rc.write_text("seccion,distrito,poblacion\n" + "".join(f"{s},{d},{POB[s]}\n" for s, d in COMP.items()))
         (root / "motor/datos/composicion/MANIFEST.json").write_text(json.dumps({"runs": {"congreso_huesca/77": {
-            "ruta": "motor/datos/composicion/runs/congreso_huesca_77.csv", "sha256_csv": ao.cm.sha256(rc.read_bytes())}}}))
+            "ruta": "datos/composicion/runs/congreso_huesca_77.csv", "sha256_csv": ao.cm.sha256(rc.read_bytes())}}}))
         eq = self.d / "eq.csv"
         eq.write_text("seccion_zip,seccion_m06,tipo,peso_area,frac_m06\n2200301009,2200301001,reparto,1.000000,0.700000\n")
         est8 = self.d / "est8"

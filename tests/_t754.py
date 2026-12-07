@@ -124,10 +124,18 @@ P90_PASO = "Guardián de la mudanza del motor — huellas y blobs por nombre ló
 
 
 def _sin_condiciones_c_d(d):
-    """Condición (c): el alcance «huellas del motor» y el job `huellas_motor` de P80. Condición (d): el paso del guardián de P90."""
+    """Condición (c): el alcance «huellas del motor» (pasos del job `comparar_p30`) de P80. Condición (d): el paso del guardián de P90."""
     jobs = d.get("jobs") or {}
-    if d.get("name") == "P80 Verificación del motor" and "huellas_motor" in jobs:
-        jobs.pop("huellas_motor")
+    cp = jobs.get("comparar_p30") if d.get("name") == "P80 Verificación del motor" else None
+    if isinstance(cp, dict) and "huellas del motor" in str(cp.get("if")):
+        cp["if"] = "${{ inputs.alcance == 'comparar con el publicado' }}"
+        solo = "${{ inputs.alcance == 'huellas del motor' }}"
+        cp["steps"] = [s for s in cp["steps"] if s.get("if") != solo]
+        for s in cp["steps"]:
+            if s.get("if") == "${{ inputs.alcance == 'comparar con el publicado' }}":
+                del s["if"]
+            if str(s.get("uses", "")).startswith("actions/checkout") and s.get("with") == {"fetch-depth": 0}:
+                del s["with"]
         ent = d.get("on", d.get(True))["workflow_dispatch"]["inputs"]["alcance"]
         ent["options"] = [o for o in ent["options"] if o != P80_OPCION]
         ent["description"] = ent["description"].replace(P80_DESC_SUFIJO, "")

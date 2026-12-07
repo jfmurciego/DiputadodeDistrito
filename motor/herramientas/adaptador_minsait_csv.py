@@ -19,6 +19,9 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+if str(Path(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/ (se ejecuta por ruta)
+    _sys_t754.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]

@@ -231,7 +231,8 @@ def comprobar(salida: Path = SALIDA) -> list[str]:
         if sha(salida / f) != h:
             err.append(f"sha256 de la salida {f} distinto del manifiesto")
     for p, h in {**man["entradas"], **man["configuracion"]}.items():
-        if not (ROOT / p).exists() or sha(ROOT / p) != h:
+        q = (raiz_motor(ROOT) if p.startswith(("configuracion/", "datos/composicion/", "orchestracion/")) else ROOT) / p  # T-754: las del motor, contra motor/
+        if not q.exists() or sha(q) != h:
             err.append(f"sha256 de la entrada {p} distinto del manifiesto")
     vig = vigentes()
     for nac, v in vig.items():  # entradas 2023 contra el MANIFEST de resultados y de composición
