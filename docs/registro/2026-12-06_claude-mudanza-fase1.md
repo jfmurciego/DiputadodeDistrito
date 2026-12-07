@@ -25,7 +25,7 @@ Sin reescribir (historial/huellas): `legacy/` (salvo `legacy/workflows`), `docs/
 
 Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador, 09:57Z): solo los ficheros con cambio mecánico de ruta no suben VERSIÓN ni
 llevan copia en `legacy/`. La lista exacta (449 ficheros) está en `herramientas/mudanza_ficheros_reescritos.txt` y `herramientas/mudanza_base.json` guarda, por
-fichero, su ruta y contenido base y el sha256 resultante (commit base `origen/main` del momento). `mudanza.py base` la genera: solo entra un fichero cuyo contenido es
+fichero, su ruta y contenido base y el sha256 resultante (commit base `origin/main` del momento). `mudanza.py base` la genera: solo entra un fichero cuyo contenido es
 EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (reescritura de rutas, `parents[]` y, en fixtures de workflows, `refijar`). `tests/test_mudanza.py` la
 hace cumplir: con `.git` y el commit base recalcula cada fichero y lo compara; sin ellos (imagen de CI) un sha256 distinto al registrado falla (un cambio posterior no es
 mecánico), y un control negativo prueba que un eximido con cambio no mecánico, uno cambiado después o uno no registrado hacen fallar. Todo lo demás sigue la regla normal
