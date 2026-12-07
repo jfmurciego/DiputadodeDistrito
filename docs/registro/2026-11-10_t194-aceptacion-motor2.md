@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-10_t194-aceptacion-motor2.md

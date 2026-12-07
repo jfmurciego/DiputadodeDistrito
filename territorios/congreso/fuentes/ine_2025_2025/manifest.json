@@ -1,7 +1,7 @@
 {
   "authority": "Instituto Nacional de Estadística (INE)",
   "crosswalk": {
-    "evidence_path": "archivo/docs/ESTUDIOS/N07_20261011/result/evidence.json",
+    "evidence_path": "docs/ESTUDIOS/N07_20261011/result/evidence.json",
     "evidence_sha256": "90fa8b451cfc98ec23e4d6f5fc7f88a188c57520b7ed22f72ff3e32d541f277b",
     "path": "crosswalk_n07_2025.csv",
     "sha256": "0ceb2cab2b7843a9ab042e5130a66762ffa958983ced91220e18d2bb38f14d54"
@@ -340,7 +340,7 @@
   },
   "quotas_created": false,
   "reproduction": {
-    "command": "python herramientas/materializar_fuentes_nacionales_ine.py --parts-dir inputs/partes --crosswalk archivo/docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
+    "command": "python herramientas/materializar_fuentes_nacionales_ine.py --parts-dir inputs/partes --crosswalk docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
     "geometry_validation_scope": "per-feature nonempty and valid; N07 topology limitations remain",
     "n07_geometry_replay": "crosswalk protected input; member and identity hashes compared",
     "network": "not used",

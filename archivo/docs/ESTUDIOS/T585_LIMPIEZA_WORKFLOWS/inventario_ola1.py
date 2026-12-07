@@ -14,7 +14,7 @@ los que la API marca «deleted» o cuyo fichero ya no está en `.github/workflow
 ola 2 retirará más tarde se listan aparte y NO cuentan en el total de la ola 1.
 
 Uso (desde la raíz del repositorio, con `gh` autenticado):
-    python docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py [repo] [salida_dir]
+    python archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py [repo] [salida_dir]
 Salida: INVENTARIO_OLA1.csv e INVENTARIO_OLA1.md en `salida_dir` (por defecto, junto al guion).
 """
 import csv
@@ -27,7 +27,7 @@ from pathlib import Path
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else "jfmurciego/DiputadodeDistrito"
 SALIDA = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 # Procesos activos que la ola 2 retirará (DISENO.md §E2/§E4); solo se marcan, no suman.
 OLA2 = {
     "ejecucion-completa-proyecto.yml", "gestor-campanas.yml",
@@ -138,7 +138,7 @@ def main():
     ]
     for f in filas:
         md.append("| {nombre_visible} | `{fichero}` | {estado} | {ejecuciones} | {ultima} | {ola} |".format(**f))
-    md += ["", "Reproducir: `python docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py`.", ""]
+    md += ["", "Reproducir: `python archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py`.", ""]
     (SALIDA / "INVENTARIO_OLA1.md").write_text("\n".join(md), encoding="utf-8")
     print(f"ola1={n1} procesos_retirados={len(ola1)} ola2={ola2} suma={suma} repo={total_repo}")
 

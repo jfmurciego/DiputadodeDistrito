@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md

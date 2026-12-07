@@ -5,7 +5,7 @@ Does not change builders, consumption gates, datasets, or existing evidence.
 """
 from pathlib import Path
 import sys,json,csv,io,zipfile,hashlib
-OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[2];sys.path.insert(0,str(ROOT));sys.dont_write_bytecode=True
+OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[3];sys.path.insert(0,str(ROOT));sys.dont_write_bytecode=True
 from herramientas.compatibilidad_poblacion_seccionado import reconcile_population_sectioning,normalize_geometry_frames,_geometry_frame_from_zip,validate_report_bindings,normalize_section_key,_geometry_audit_context
 from ddd_core.territorial_validation import parse_population_value,TerritorialDataError
 def sha(b):return hashlib.sha256(b).hexdigest()

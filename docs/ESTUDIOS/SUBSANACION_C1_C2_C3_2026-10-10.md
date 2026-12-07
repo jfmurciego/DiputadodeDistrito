@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/SUBSANACION_C1_C2_C3_2026-10-10.md

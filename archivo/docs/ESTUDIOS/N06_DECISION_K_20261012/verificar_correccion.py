@@ -12,7 +12,7 @@ from corregir import allocate, build, HERE, ROOT
 class CorrectionTests(unittest.TestCase):
     def test_allocation_against_exact_quota_and_n05(self):
         rows, summary=build()
-        model=json.loads((ROOT/'docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
+        model=json.loads((ROOT/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
         previous=next(a for a in model['alternatives'] if a['rule']=='nearest_half_up_independiente')
         self.assertEqual({r['province_code']:r['k_province'] for r in rows},
                          {r['province_code']:r['k_assigned'] for r in previous['rows']})
@@ -39,7 +39,7 @@ class CorrectionTests(unittest.TestCase):
         with self.assertRaises(ValueError): allocate({'01':100})
 
     def test_determinism_and_preserved_artifact(self):
-        rows, s=build(); self.assertEqual(s,json.loads((HERE/'resultados/correccion_ddd.json').read_text()))
+        rows, s=build(); self.assertEqual(s,json.loads((HERE/'datos/resultados/correccion_ddd.json').read_text()))
         p={r['province_code']:r['population_2025'] for r in rows}
         self.assertEqual(allocate(p),allocate(dict(reversed(list(p.items())))))
         legacy=ROOT/'legacy/docs/ESTUDIOS/N06_DECISION_K_20261012_v1.0.0'

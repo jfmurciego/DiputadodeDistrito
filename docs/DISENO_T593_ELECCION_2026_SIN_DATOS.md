@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/DISENO_T593_ELECCION_2026_SIN_DATOS.md

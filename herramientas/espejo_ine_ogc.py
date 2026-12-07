@@ -7,11 +7,11 @@ VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Espejo del INE por ediciones de seccionado y tabla de cobertura (T-683c)
 FECHA: 2026-12-03
 ESTADO: candidato
-CAMBIOS: 1.3.0 (T-683c): el índice (schema 1.3) declara además de la edición 2025 las `ediciones_adicionales` (una por release `fuente-ine-ogc-secciones-<edición>`, las 52 provincias, sin padrón); `añadir-edicion` crea la de una edición nueva (todo `sha256: null` = pendiente) y se niega a pisar una ya declarada; `indexar` y `traer` eligen la edición por el `edicion` del MANIFIESTO (o `--edicion`); `cobertura` genera desde `orchestracion/catalogo_procedencia.json` la tabla territorio → edición → provincias → presente en el índice (`--escribir` la deja en archivo/docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md, `--exigir-subido` falla mientras haya piezas sin huella) y `ediciones_de_guion` da las ediciones y provincias que deben llevar los guiones. Un hueco (territorio sin edición o provincia sin pieza) es un error.
+CAMBIOS: 1.3.0 (T-683c): el índice (schema 1.3) declara además de la edición 2025 las `ediciones_adicionales` (una por release `fuente-ine-ogc-secciones-<edición>`, las 52 provincias, sin padrón); `añadir-edicion` crea la de una edición nueva (todo `sha256: null` = pendiente) y se niega a pisar una ya declarada; `indexar` y `traer` eligen la edición por el `edicion` del MANIFIESTO (o `--edicion`); `cobertura` genera desde `orchestracion/catalogo_procedencia.json` la tabla territorio → edición → provincias → presente en el índice (`--escribir` la deja en docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md, `--exigir-subido` falla mientras haya piezas sin huella) y `ediciones_de_guion` da las ediciones y provincias que deben llevar los guiones. Un hueco (territorio sin edición o provincia sin pieza) es un error.
   1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE
   añade un `timeStamp` distinto a cada respuesta. `indexar` la escribe en el índice (`sha256_normalizado`) a partir de los assets del release, sin depender de la serialización de PowerShell. `indexar` copia al índice `comparacion_excluye` (timeStamp) cuando el manifiesto lo anota (regla de determinismo: dos descargas que solo difieren en el valor del timeStamp de primer nivel; se indexa la primera tal cual).
   1.2.0: `indexar` exige además que cada provincia esté COMPLETA (ESPEJO_INCOMPLETO): sin enlace `rel=next` en `links` y con `numberMatched` y `numberReturned` (si vienen) iguales al nº de features recibidas; el guion del Mac pasa a 1.0.2 y el de Windows lo trae desde 1.0.0.
-  1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (archivo/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
+  1.1.0: el espejo se genera con un guion de un solo paso para el Mac del propietario (docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh: curl, shasum, gzip y gh; sin repositorio local), que baja las 52
   respuestas OGC (dos veces cada una) y el padrón 65034 vivo, escribe `MANIFIESTO.json` y lo sube al release sin sobrescribir. Esta herramienta queda del lado del repositorio y de la nube, solo con la
   biblioteca estándar: `traer` (baja el release), `indexar` (rellena el índice desde lo traído tras recomprobar cada sha256 contra el MANIFIESTO) y `generar-indice`. Entra el padrón como pieza 53
   (`cpro: padron`, gzip -n de los bytes tal como los sirve el INE, `compresion: gzip`, `contenido_sha256` = sha256 de esos bytes). Se retiran `bajar` y `subir` de la 1.0.0 (solo existió en la PR #1237). 1.0.0: fichero nuevo.
@@ -39,7 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDICE = ROOT / "orchestracion" / "espejo_ine_ogc_secciones.json"
-TABLA = ROOT / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
+TABLA = ROOT / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
 REPOSITORIO = "jfmurciego/DiputadodeDistrito"
 PROVINCIAS = [f"{n:02d}" for n in range(1, 53)]
 URL_PADRON = "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv"

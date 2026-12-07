@@ -1,6 +1,6 @@
 """T-585 PR 2 · guion de la poda de legacy/workflows/ (regla del diseño, §B5, D-235).
 
-Uso (desde la raíz, con .git): python docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/PODA_LEGACY_GUION.py [--borrar]
+Uso (desde la raíz, con .git): python archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/PODA_LEGACY_GUION.py [--borrar]
 Sin --borrar solo cuenta. Se conserva una copia si cumple UNA de estas condiciones:
   (a) la cita una línea «ANTERIOR:» o «ANTERIOR (x.y.z):» de la cabecera de un workflow vigente (.github/workflows);
   (b) la cita por nombre de fichero cualquier fichero versionado fuera de legacy/ y de .github/
@@ -12,7 +12,7 @@ Las carpetas de archivo por fecha (congelados_…, extremadura_…, etc.) solo s
 """
 import collections, os, re, subprocess, sys
 
-RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 os.chdir(RAIZ)
 PREFIJO = "legacy/workflows/"
 tracked = [t for t in subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0") if t]

@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-20_coordinador-traspaso-2026-11-20.md

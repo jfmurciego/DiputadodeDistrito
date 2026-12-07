@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-12_t268-guarda-congreso350.md

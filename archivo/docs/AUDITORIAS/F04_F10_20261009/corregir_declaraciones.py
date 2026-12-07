@@ -5,7 +5,7 @@ No numerical recalculation: input bytes and report bindings remain identical.
 from pathlib import Path
 import sys, json, shutil, hashlib, zipfile, datetime, copy
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[2]
+ROOT = OUT.parents[3]
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 from herramientas.seleccionar_paquete_fuentes import validate_prepared_package

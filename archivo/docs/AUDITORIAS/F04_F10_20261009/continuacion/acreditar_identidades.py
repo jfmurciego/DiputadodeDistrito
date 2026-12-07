@@ -4,8 +4,8 @@ Patch: tracked evidence path; criteria/results unchanged; predecessor legacy/doc
 """
 from pathlib import Path
 import sys,json,hashlib,yaml
-OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[3]
-prior_path=ROOT/'docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json'
+OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[4]
+prior_path=ROOT/'archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json'
 prior=json.loads(prior_path.read_text());rows=[]
 for territory in ['cataluna','region_de_murcia']:
     previous=next(row for row in prior['rows'] if row['territory_id']==territory)

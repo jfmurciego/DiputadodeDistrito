@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # T-710: huella M05 de la base y de la rama con las mismas entradas (M04 una vez).
 # Uso, desde la raíz del repositorio de la rama:
-#   docs/ESTUDIOS/T710_M05_EXENTOS/medir.sh CONTRATO SECCIONADO BASE SALIDA TERRITORIO...
+#   archivo/docs/ESTUDIOS/T710_M05_EXENTOS/medir.sh CONTRATO SECCIONADO BASE SALIDA TERRITORIO...
 #   CONTRATO 2026|2025, SECCIONADO shapefile|ogc (ver entradas.py), BASE = git worktree de la base
 #   (git worktree add BASE 2af7afab), SALIDA = carpeta de trabajo de la batería.
 # Escribe por territorio: territorio,m05_base,m05_rama,igual (sha256 del GeoJSON M05 descomprimido, 16 caracteres).
@@ -11,7 +11,7 @@ R=$(git rev-parse --show-toplevel)
 export PYTHONHASHSEED=0
 for t in "$@"; do
   cd "$R"
-  python docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py --contrato "$CONTRATO" --seccionado "$SECC" --salida "$SALIDA" "$t" \
+  python archivo/docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py --contrato "$CONTRATO" --seccionado "$SECC" --salida "$SALIDA" "$t" \
     > "$SALIDA/ent_$t.log" 2>&1 || { echo "$t,FALLO_ENTRADAS,,"; continue; }
   C=territorios/$t/.cache/ddd/preparacion/${t}_$CONTRATO
   P=territorios/$t/config/${t}_$CONTRATO.yaml

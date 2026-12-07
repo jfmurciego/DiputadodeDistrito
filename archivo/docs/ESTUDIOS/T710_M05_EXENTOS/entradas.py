@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T-710: monta M01-M03 de los territorios con la batería del motor, sin R2.
 
-Uso (desde la raíz del repositorio): python docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py --contrato 2026|2025
+Uso (desde la raíz del repositorio): python archivo/docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py --contrato 2026|2025
   --seccionado shapefile|ogc --salida DIR TERRITORIO...
 - Provincias: --contrato 2026 --seccionado shapefile (par INE 2025 de inputs/partes; antes, inputs/partes/reconstruir_fuentes.sh).
 - aut04/aut05: --contrato 2025 --seccionado ogc (seccionado 2023 del espejo OGC; sus piezas deben estar indexadas en
@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(RAIZ))
 import herramientas.bateria_motor as b  # noqa: E402
 

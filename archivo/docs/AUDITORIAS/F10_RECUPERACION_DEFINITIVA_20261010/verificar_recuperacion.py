@@ -14,7 +14,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from herramientas.almacen_fuentes_local import inspect_zip
@@ -50,7 +50,7 @@ def verify():
         assert d['backend_status'] == 'FILE_REFERENCE_RETURNED' and d['file_id']
         assert d['local_bytes_verified'] is False
 
-    prior = ROOT / 'docs/AUDITORIAS/F04_F10_20261009'
+    prior = ROOT / 'archivo/docs/AUDITORIAS/F04_F10_20261009'
     historical = load(prior / 'artifact-metadata.json')
     rows = []
     verified_artifacts = set()

@@ -8,7 +8,7 @@ Origen: checkpoint 2af7d0d6acd15b05ad382f1afc12a75a59ddbf76; predecesor: ninguno
 from pathlib import Path
 import argparse,json,socket,sys,tempfile
 from unittest.mock import patch
-ROOT=Path(__file__).resolve().parents[3]
+ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
 from herramientas.almacen_fuentes_local import consume,sha256
 from herramientas.consumir_par_fuentes_legislatura import validate_territorial_receipt,validate_effective_territorial_package,PreparedPairExecutionBlock

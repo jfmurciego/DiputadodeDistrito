@@ -1,6 +1,6 @@
 """T-211: cifras del laboratorio T-179 que cita el README (unidades, fuera de tolerancia del vigente, planes únicos)."""
 import json, glob
-R = "docs/ESTUDIOS/T179_naturalidad_nacional/autonomicas/resultados/"
+R = "archivo/docs/ESTUDIOS/T179_naturalidad_nacional/autonomicas/resultados/"
 for t in ("madrid", "comunidad_foral_de_navarra"):
     r = json.load(open(f"{R}{t}/RESULTADO.json"))
     un = [c["unicos"] for c in r["cadenas"]["ponderado"]]

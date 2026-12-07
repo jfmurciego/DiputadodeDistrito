@@ -19,7 +19,7 @@ QUÉ HACE:
   Por cada estado distinto se calcula la clave D8 oficial (Natural.clave) y se guarda la mejor y el paso en que aparece.
   Semillas públicas 1..N; presupuesto en pasos (los cortes intermedios se informan sin repetir la cadena).
 SALIDA: JSON por territorio en --salida: por semilla, mejor clave D8 por corte, tasa de autobucles, CPU (process_time).
-USO: PYTHONHASHSEED=0 python docs/ESTUDIOS/T465_BANCO_PILOTO/gerrychain_puro.py --out /ruta/bateria \
+USO: PYTHONHASHSEED=0 python archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/gerrychain_puro.py --out /ruta/bateria \
        --semillas 1 2 3 --pasos 100000 --salida /ruta/gc nac09
 """
 from __future__ import annotations
@@ -31,10 +31,10 @@ import time
 from fractions import Fraction
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
-sys.path.insert(0, str(ROOT / "docs" / "ESTUDIOS" / "T296_OPTIMO_D8"))
+sys.path.insert(0, str(ROOT / "archivo/docs/ESTUDIOS/T296_OPTIMO_D8"))
 
 import optimo_d8 as od  # noqa: E402
 from certificador_exacto import construir_atomos  # noqa: E402

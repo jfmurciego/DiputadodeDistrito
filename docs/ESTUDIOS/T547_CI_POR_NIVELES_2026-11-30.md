@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T547_CI_POR_NIVELES_2026-11-30.md

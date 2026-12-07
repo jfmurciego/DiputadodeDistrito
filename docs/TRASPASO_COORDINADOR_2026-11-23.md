@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/TRASPASO_COORDINADOR_2026-11-23.md

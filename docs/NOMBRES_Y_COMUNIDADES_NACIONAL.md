@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/NOMBRES_Y_COMUNIDADES_NACIONAL.md

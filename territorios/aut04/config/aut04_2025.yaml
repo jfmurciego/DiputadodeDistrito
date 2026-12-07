@@ -226,7 +226,7 @@ validation:
       decided_by: 'regla: componente pequeño'
       reason: 'Formentera: componente de un solo distrito bajo el suelo (regla de
         componente pequeño).'
-      evidence: documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-28 — M05 — bloqueos de población
+      evidence: docs/REGISTRO_DE_CAMBIOS.md «2026-10-28 — M05 — bloqueos de población
         de Madrid y Baleares»
     07-C04:
       decided_at: '2026-10-29'

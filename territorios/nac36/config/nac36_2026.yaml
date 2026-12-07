@@ -222,7 +222,7 @@ validation:
       decided_by: propietario
       reason: Tras la reparación más profunda sin mejora, exención municipal del suelo para
         el distrito del municipio 36008 (T-02b).
-      evidence: documentacion/REGISTRO_DE_CAMBIOS.md «2026-11-01 — T-02b»; documentacion/PLAN.md T-02b (Pontevedra
+      evidence: docs/REGISTRO_DE_CAMBIOS.md «2026-11-01 — T-02b»; docs/PLAN.md T-02b (Pontevedra
         resuelta por decisión del propietario)
   partition_apportionment_audit: {}
   source_baseline:

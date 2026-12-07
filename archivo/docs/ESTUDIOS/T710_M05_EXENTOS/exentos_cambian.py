@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T-710: distritos (de particiones exentas de suelo y del resto) cuya población cambia entre la base y la rama.
 
-Uso, tras medir.sh: python docs/ESTUDIOS/T710_M05_EXENTOS/exentos_cambian.py BASE CONTRATO TERRITORIO...
+Uso, tras medir.sh: python archivo/docs/ESTUDIOS/T710_M05_EXENTOS/exentos_cambian.py BASE CONTRATO TERRITORIO...
 Escribe: territorio,particion,exenta,distrito,ratio_base,ratio_rama (ratio = población / media general).
 """
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-RAIZ = Path(__file__).resolve().parents[3]
+RAIZ = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(RAIZ))
 from ddd_core.m04_seed_engine_v7411 import load_geo  # noqa: E402
 

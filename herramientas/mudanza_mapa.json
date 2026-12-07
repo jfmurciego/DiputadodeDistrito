@@ -978,10 +978,6 @@
       "destino": "archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS"
     },
     {
-      "origen": "docs/ESTUDIOS/T599_ESPEJO_PADRON_29005",
-      "destino": "archivo/docs/ESTUDIOS/T599_ESPEJO_PADRON_29005"
-    },
-    {
       "origen": "docs/ESTUDIOS/T599_MAPAS_POR_EPOCA",
       "destino": "archivo/docs/ESTUDIOS/T599_MAPAS_POR_EPOCA"
     },
@@ -1022,16 +1018,8 @@
       "destino": "archivo/docs/ESTUDIOS/T681_MELILLA_211"
     },
     {
-      "origen": "docs/ESTUDIOS/T683_ESPEJO_INE",
-      "destino": "archivo/docs/ESTUDIOS/T683_ESPEJO_INE"
-    },
-    {
       "origen": "docs/ESTUDIOS/T687_ESCALERA_CERTIFICADO",
       "destino": "archivo/docs/ESTUDIOS/T687_ESCALERA_CERTIFICADO"
-    },
-    {
-      "origen": "docs/ESTUDIOS/T691_ESPEJO_CENSO2011",
-      "destino": "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011"
     },
     {
       "origen": "docs/ESTUDIOS/T697_P80_IMAGEN",
@@ -1052,10 +1040,6 @@
     {
       "origen": "docs/ESTUDIOS/T710_M05_EXENTOS",
       "destino": "archivo/docs/ESTUDIOS/T710_M05_EXENTOS"
-    },
-    {
-      "origen": "docs/ESTUDIOS/T711_ESPEJO_UNICO",
-      "destino": "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO"
     },
     {
       "origen": "docs/ESTUDIOS/T724_WORKFLOWS_INTERNOS",
@@ -1567,7 +1551,7 @@
     "herramientas": "modulos/05 invoca herramientas/validar_ejecucion.py; el verificador N08 vive aqui",
     "tests": "tests/test_preflight_caceres_n08.py (N08) y el verificador N08 monta tests/",
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
-    "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2)",
+    "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
     "visor/v2": "visor/v2 (vendor, galeria, datos) lo usan ddd_ensemble/gallery.py (_VENDOR) y p40; se agrupa en web/ en la fase 2 (decisión del Planificador)"
   },
@@ -1607,11 +1591,23 @@
     "configuracion/notacion_territorial.csv",
     "documentacion/registro/**",
     "documentacion/REGISTRO_DE_CAMBIOS.md",
-    "archivo/docs/**"
+    "archivo/docs/**",
+    "territorios/**",
+    "configuracion/contratos_minsait_provisionales.yaml",
+    "configuracion/alias_siglas_boe_espejo.csv",
+    "configuracion/decisiones_propietario/**",
+    "datos/homologacion_siglas/**",
+    "datos/resultados/**",
+    "configuracion/historico_epoca/**",
+    "configuracion/decisiones/**"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
-    "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv"
+    "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv",
+    "docs/ESTUDIOS/*.py",
+    "docs/AUDITORIAS/*.py",
+    "docs/ESTUDIOS/T365_*/*.sh",
+    "docs/ESTUDIOS/T710_*/*.sh"
   ],
   "contenido_sitio": [
     "web/visor/**/*.html",
@@ -1640,7 +1636,8 @@
     "project_root",
     "repo_root",
     "..",
-    "."
+    ".",
+    "RAIZ"
   ],
   "no_mover": [
     "visor/v2/**"

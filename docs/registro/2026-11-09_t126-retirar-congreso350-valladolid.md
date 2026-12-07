@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-09_t126-retirar-congreso350-valladolid.md

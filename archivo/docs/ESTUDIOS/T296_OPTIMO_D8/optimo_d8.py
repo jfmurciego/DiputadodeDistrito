@@ -37,8 +37,8 @@ QUÉ HACE:
   el modelo sería más estricto que el núcleo y su «óptimo» no probaría nada).
 SALIDA: JSON en --salida (por territorio): claves del ganador, del canónico y del óptimo/cota, hueco por término,
   tiempos y estado de cada etapa.
-USO (venv fuera del repo: requirements.lock + ortools del lock del banco; ver README):
-  PYTHONHASHSEED=0 python docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py --out /ruta/bateria --tiempo 120 nac22
+USO (venv fuera del repo: operacion/requirements.lock + ortools del lock del banco; ver README):
+  PYTHONHASHSEED=0 python archivo/docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py --out /ruta/bateria --tiempo 120 nac22
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
 
@@ -461,7 +461,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True, help="directorio de la batería (entradas + competicion)")
     ap.add_argument("--tiempo", type=float, default=120, help="tope por etapa (s)")
     ap.add_argument("--hilos", type=int, default=4)
-    ap.add_argument("--salida", type=Path, default=Path(__file__).parent / "resultados")
+    ap.add_argument("--salida", type=Path, default=Path(__file__).parent / "datos/resultados")
     ap.add_argument("--exportar", type=Path, default=None, help="escribe la instancia neutra (redist / GerryChain)")
     a = ap.parse_args(argv)
     a.salida.mkdir(parents=True, exist_ok=True)

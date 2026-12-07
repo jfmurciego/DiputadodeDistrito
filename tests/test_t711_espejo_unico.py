@@ -1,7 +1,7 @@
 # VERSIÓN: 1.0.0
 # CAMBIOS: 1.0.0: fichero nuevo (T-711): espejo único con un índice falso (faltan unas piezas y otras no; una huella no coincide), ensayo en seco con los índices reales y el guion del Mac ejecutado con `gh` falso.
 # ANTERIOR: ninguna (fichero nuevo)
-"""T-711: herramientas/espejo_unico.py y los guiones de archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO.
+"""T-711: herramientas/espejo_unico.py y los guiones de docs/ESTUDIOS/T711_ESPEJO_UNICO.
 
 Los valores esperados salen de literales de la prueba (cuerpos y sha256 calculados aquí con hashlib sobre texto escrito a mano), no del código bajo prueba.
 """
@@ -23,7 +23,7 @@ from herramientas import espejo_ine_ogc as esp  # noqa: E402
 from herramientas import espejo_unico as U  # noqa: E402
 from herramientas import subir_fuentes_r2 as S  # noqa: E402
 
-DIR = ROOT / "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO"
+DIR = ROOT / "docs/ESTUDIOS/T711_ESPEJO_UNICO"
 MAC = DIR / "espejo_mac.sh"
 WIN = DIR / "espejo_windows.ps1"
 
@@ -341,7 +341,7 @@ exit 1
         return env, log
 
     def test_los_guiones_vigentes_del_mac_crean_el_release_y_no_meten_el_json_de_error_en_la_url(self):
-        for guion in (ROOT / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
+        for guion in (ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
             with self.subTest(guion=guion.parent.name):
                 shutil.rmtree(self.tmp / "bin", ignore_errors=True)
                 env, log = self._stub("ok")
@@ -356,7 +356,7 @@ exit 1
 
     def test_si_no_puede_crear_el_release_para_con_su_motivo_sin_usar_el_json(self):
         for post in ("error", "sinid"):
-            for guion in (ROOT / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
+            for guion in (ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh", ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh"):
                 with self.subTest(post=post, guion=guion.parent.name):
                     shutil.rmtree(self.tmp / "bin", ignore_errors=True)
                     env, log = self._stub(post)

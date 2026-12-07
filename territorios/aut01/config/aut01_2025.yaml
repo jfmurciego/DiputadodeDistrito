@@ -251,7 +251,7 @@ validation:
       reason: 'Distrito de municipio rural bajo el suelo que no admite reparación
         (Andalucía en NO_FEASIBLE_REPAIR_FOUND con atomicidad 1,25): 52.719 hab.,
         0,66 de la media.'
-      evidence: 'run 40952332904; documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
+      evidence: 'run 40952332904; docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
         — exención de suelo por municipio en Andalucía»; mecanismo #343'
     '11002':
       decided_at: '2026-10-29'
@@ -259,7 +259,7 @@ validation:
       reason: 'Distrito de municipio rural bajo el suelo que no admite reparación
         (Andalucía en NO_FEASIBLE_REPAIR_FOUND con atomicidad 1,25): 20.261 hab.,
         0,25 de la media.'
-      evidence: 'run 40952332904; documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
+      evidence: 'run 40952332904; docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
         — exención de suelo por municipio en Andalucía»; mecanismo #343'
     '11005':
       decided_at: '2026-10-29'
@@ -267,7 +267,7 @@ validation:
       reason: 'Distrito de municipio rural bajo el suelo que no admite reparación
         (Andalucía en NO_FEASIBLE_REPAIR_FOUND con atomicidad 1,25): 35.805 hab.,
         0,45 de la media.'
-      evidence: 'run 40952332904; documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
+      evidence: 'run 40952332904; docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
         — exención de suelo por municipio en Andalucía»; mecanismo #343'
     '41001':
       decided_at: '2026-10-29'
@@ -275,7 +275,7 @@ validation:
       reason: 'Distrito de municipio rural bajo el suelo que no admite reparación
         (Andalucía en NO_FEASIBLE_REPAIR_FOUND con atomicidad 1,25): 55.814 hab.,
         0,70 de la media.'
-      evidence: 'run 40952332904; documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
+      evidence: 'run 40952332904; docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — Población
         — exención de suelo por municipio en Andalucía»; mecanismo #343'
   source_baseline:
     schema: ddd.source-baseline/1.0

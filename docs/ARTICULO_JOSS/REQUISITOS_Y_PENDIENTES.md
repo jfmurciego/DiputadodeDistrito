@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/ARTICULO_JOSS/REQUISITOS_Y_PENDIENTES.md

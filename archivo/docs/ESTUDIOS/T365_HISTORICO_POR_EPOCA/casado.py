@@ -14,7 +14,7 @@ geo = collections.defaultdict(set)
 for x in gpd.read_file(f"zip://{z}!{shp}", columns=["CUSEC"], ignore_geometry=True)["CUSEC"]:
     geo[x[:2]].add(x)
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "herramientas"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "herramientas"))
 from contrato_historico_epoca import leer_tabla  # noqa: E402
 pob = collections.defaultdict(set)
 for k in leer_tabla(Path(t), c["eleccion"]):

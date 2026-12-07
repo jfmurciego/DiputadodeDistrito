@@ -15,8 +15,8 @@ QUÉ HACE: solo mide; no cambia el motor. Envuelve (monkeypatch en este proceso)
   repetición, la media y la desviación típica por fase, y la huella de cada mapa (sha256 de cada composición) para
   comprobar después que una optimización no cambia nada bit a bit.
 REQUISITOS: entradas en bateria/entradas/<t> (`python3 herramientas/bateria_motor.py entradas <t> --seccionado shapefile`),
-  requirements.lock + gerrychain 1.0.0 --no-deps (.claude/rules/motor2.md).
-USO: PYTHONHASHSEED=0 python3 docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py --rep 3 --p30 la_rioja congreso_la_rioja
+  operacion/requirements.lock + gerrychain 1.0.0 --no-deps (.claude/rules/motor2.md).
+USO: PYTHONHASHSEED=0 python3 archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py --rep 3 --p30 la_rioja congreso_la_rioja
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 T: dict[str, float] = defaultdict(float)
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
     ap.add_argument("--rep", type=int, default=3)
     ap.add_argument("--cadenas", type=int, default=10)
     ap.add_argument("--out", default=str(ROOT / "bateria"))
-    ap.add_argument("--salida", default=str(Path(__file__).resolve().parent / "resultados"))
+    ap.add_argument("--salida", default=str(Path(__file__).resolve().parent / "datos/resultados"))
     ap.add_argument("--p30", action="store_true")
     a = ap.parse_args(argv)
     out, dest = Path(a.out), Path(a.salida)

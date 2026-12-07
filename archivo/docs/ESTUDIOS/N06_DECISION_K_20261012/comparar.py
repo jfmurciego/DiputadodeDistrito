@@ -11,16 +11,16 @@ import hashlib
 import json
 import sys
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from herramientas.modelo_cuantitativo_nacional import largest_remainder
 from herramientas.evaluar_alternativas_nacionales import validate_model, provincial_metrics
 
-BASE = 'docs/ESTUDIOS/modelo_nacional_2025_120000/'
+BASE = 'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/'
 INPUTS = [BASE+'fuente_poblacion.json', BASE+'modelo.json', BASE+'MANIFEST.json',
-          'docs/ESTUDIOS/cartografia_nacional_20261008/atributos_historicos.json',
+          'archivo/docs/ESTUDIOS/cartografia_nacional_20261008/atributos_historicos.json',
           'territorios/congreso/contrato_congreso_2026.json',
-          'docs/ESTUDIOS/N07_20261011/result/evidence.json',
+          'archivo/docs/ESTUDIOS/N07_20261011/result/evidence.json',
           'herramientas/modelo_cuantitativo_nacional.py',
           'herramientas/evaluar_alternativas_nacionales.py']
 SPANISH = {'01':'Álava','03':'Alicante','07':'Islas Baleares','12':'Castellón','15':'La Coruña','17':'Gerona',

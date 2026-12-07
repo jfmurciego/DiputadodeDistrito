@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T302_LISTA_BORRADO_ALMACEN_M06.md

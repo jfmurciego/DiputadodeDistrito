@@ -190,7 +190,7 @@ class IndiceReal(unittest.TestCase):
         self.assertLessEqual(modulos, set(sys.stdlib_module_names))
 
 
-SCRIPT = Path(esp.__file__).resolve().parents[1] / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE" / "espejo_mac.sh"
+SCRIPT = Path(esp.__file__).resolve().parents[1] / "docs/ESTUDIOS/T683_ESPEJO_INE" / "espejo_mac.sh"
 
 CURL = r"""#!/bin/sh
 E="$STUB_ESTADO"
@@ -791,7 +791,7 @@ class TraerEIndexar(unittest.TestCase):
 
 class Ediciones(unittest.TestCase):
     """T-683c: todas las ediciones de seccionado que usa algún territorio están en el espejo, sin huecos."""
-    TABLA = Path(esp.__file__).resolve().parents[1] / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
+    TABLA = Path(esp.__file__).resolve().parents[1] / "docs/ESTUDIOS/T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
 
     @classmethod
     def setUpClass(cls):

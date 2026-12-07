@@ -2,7 +2,7 @@
 # VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
 # CAMBIOS: 1.0.1 (T-703): retirado el puente 2523401002-2523403001 (Tremp): en el seccionado 2025 la sección 2523403001
 #   es la 2523401002 (tabla INE configuracion/equivalencia_seccionado_ine_2026_a_2023.csv, 1:1, peso 1,0; parte de 1,5835 km²
-#   comprobada en el espejo) y las cuatro secciones del municipio forman una componente (archivo/docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json).
+#   comprobada en el espejo) y las cuatro secciones del municipio forman una componente (docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json).
 # ANTERIOR: legacy/territorios/congreso350_lerida/config/congreso350_lerida_2025_v1.0.0_20261203.yaml
 meta:
   procedure_name: Diputado de Distrito

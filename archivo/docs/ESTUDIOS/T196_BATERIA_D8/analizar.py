@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T-196: agregados de la batería r3 (motor 2, D8, N=10; run 42886114842) y comparación con el laboratorio T-179 (D8 frente a A).
 
-Uso: python analizar.py   (desde cualquier carpeta; lee datos/filas.json y las TABLA.csv de docs/ESTUDIOS/T179_naturalidad_nacional;
+Uso: python analizar.py   (desde cualquier carpeta; lee datos/filas.json y las TABLA.csv de archivo/docs/ESTUDIOS/T179_naturalidad_nacional;
 escribe datos/COMPARACION.csv e imprime las tablas del README). Sin red: todas las cifras salen de ficheros versionados.
 
 Definiciones. `frente_al_canonico` lo calcula competir.comparar: clave de naturalidad del ganador < = > la del canónico

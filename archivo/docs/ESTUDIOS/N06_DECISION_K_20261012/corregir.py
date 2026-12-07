@@ -10,8 +10,8 @@ from fractions import Fraction as F
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-SOURCE = ROOT / 'docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json'
+ROOT = HERE.parents[3]
+SOURCE = ROOT / 'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json'
 
 def allocate(populations):
     if set(populations) != {f'{i:02d}' for i in range(1, 53)}:
@@ -56,7 +56,7 @@ def build():
 
 if __name__ == '__main__':
     rows, summary = build()
-    (HERE/'resultados/correccion_ddd.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n')
-    with (HERE/'resultados/reparto_ddd_52.csv').open('w', newline='') as stream:
+    (HERE/'datos/resultados/correccion_ddd.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n')
+    with (HERE/'datos/resultados/reparto_ddd_52.csv').open('w', newline='') as stream:
         writer=csv.DictWriter(stream, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
     print(f"K={summary['k_total']}; 52 circunscripciones; WAIT_OWNER")

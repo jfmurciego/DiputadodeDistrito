@@ -8,7 +8,7 @@ import importlib.util
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 import tests.test_f10_interannual_correspondence as regressions
 import herramientas.adquirir_fuentes_oficiales as acquisition

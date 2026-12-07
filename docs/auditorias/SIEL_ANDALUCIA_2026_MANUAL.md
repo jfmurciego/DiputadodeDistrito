@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/auditorias/SIEL_ANDALUCIA_2026_MANUAL.md

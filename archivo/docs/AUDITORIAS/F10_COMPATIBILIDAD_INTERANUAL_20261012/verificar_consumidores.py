@@ -16,7 +16,7 @@ import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 
 
 def verify(store: Path) -> dict:
@@ -26,7 +26,7 @@ def verify(store: Path) -> dict:
         "territorios/extremadura/evidencia/fuentes_territoriales/2025/"
         "70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/"
         "38091144559/receipt.json",
-        "docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json",
+        "archivo/docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json",
     ]
     lineage = []
     for rel in protected:
@@ -39,7 +39,7 @@ def verify(store: Path) -> dict:
             raise ValueError(f"HISTORICAL_LINEAGE_CHANGED: {rel}")
         lineage.append({"path": rel, "sha256": hashlib.sha256(current).hexdigest()})
     verifier = runpy.run_path(str(
-        ROOT / "docs/AUDITORIAS/CIERRE_FUENTES_20261011/verificar_cierre.py"
+        ROOT / "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261011/verificar_cierre.py"
     ))
     with patch.object(socket, "create_connection", side_effect=AssertionError("OFFLINE")), \
          patch.object(socket.socket, "connect", side_effect=AssertionError("OFFLINE")), \

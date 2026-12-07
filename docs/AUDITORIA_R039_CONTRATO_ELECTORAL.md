@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/AUDITORIA_R039_CONTRATO_ELECTORAL.md

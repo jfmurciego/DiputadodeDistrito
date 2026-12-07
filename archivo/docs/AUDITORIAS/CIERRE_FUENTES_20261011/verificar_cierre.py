@@ -17,9 +17,9 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
-PRIOR = ROOT / 'docs/AUDITORIAS/F04_F10_20261009'
+PRIOR = ROOT / 'archivo/docs/AUDITORIAS/F04_F10_20261009'
 sys.path.insert(0, str(ROOT))
 from herramientas.almacen_fuentes_local import consume, require, sha256
 from herramientas.catalogo_preparacion import lookup

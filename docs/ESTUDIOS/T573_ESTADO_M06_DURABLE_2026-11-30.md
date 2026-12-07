@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T573_ESTADO_M06_DURABLE_2026-11-30.md

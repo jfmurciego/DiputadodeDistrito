@@ -6,13 +6,13 @@
 # CAMBIOS: fichero nuevo.
 # MOTIVO: D-60/D-61: el cambio de id no puede cambiar el mapa.
 # ANTERIOR: ninguna (fichero nuevo)
-# USO: python docs/ESTUDIOS/T214_PRUEBA_A/prueba_a.py <id_viejo> <m01.geojson.zip> <m03_grafo.json[.gz]> [--salida informe.json]
+# USO: python archivo/docs/ESTUDIOS/T214_PRUEBA_A/prueba_a.py <id_viejo> <m01.geojson.zip> <m03_grafo.json[.gz]> [--salida informe.json]
 #   Se ejecuta desde la raíz del repo. Crea territorios/<id_nuevo>/ temporal (copia del contrato con el id sustituido)
 #   y lo borra al acabar. Las entradas se copian a .cache (ignorado por git).
 import argparse, gzip, hashlib, json, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from ddd_core.territorio_ids import resolver_id  # noqa: E402
 

@@ -12,7 +12,7 @@ from pathlib import Path
 import unittest
 
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parents[2]
+ROOT=HERE.parents[3]
 spec=importlib.util.spec_from_file_location('n06_comparar',HERE/'comparar.py')
 module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 
@@ -38,9 +38,9 @@ class EvidenceTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source=json.loads((ROOT/(module.BASE+'fuente_poblacion.json')).read_text())
         cls.pops={r['province_code']:r['population'] for r in cls.source['rows']}
-        with (HERE/'resultados/repartos_52.csv').open(encoding='utf-8',newline='') as stream:
+        with (HERE/'datos/resultados/repartos_52.csv').open(encoding='utf-8',newline='') as stream:
             cls.rows=list(csv.DictReader(stream))
-        cls.evidence=json.loads((HERE/'resultados/comparaciones.json').read_text())
+        cls.evidence=json.loads((HERE/'datos/resultados/comparaciones.json').read_text())
         cls.groups={s['scenario']:[r for r in cls.rows if r['scenario']==s['scenario']] for s in cls.evidence['scenarios']}
 
     def test_fixed_allocations_with_independent_integer_oracle(self):

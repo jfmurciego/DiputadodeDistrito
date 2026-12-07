@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from herramientas.consumir_par_fuentes_legislatura import validate_territorial_receipt  # noqa: E402

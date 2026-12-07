@@ -12,8 +12,8 @@ import subprocess
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[4]
-PREFIX = 'docs/AUDITORIAS/F04_F10_20261009/continuacion/'
+ROOT = Path(__file__).resolve().parents[5]
+PREFIX = 'archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/'
 OLD = 'docs/AUDITORIAS/verificacion_F02_F03_2026-10-09.json'
 NEW = PREFIX + 'evidencia-previa-reutilizada.json'
 FILES = ['acreditar_identidades.py', 'verificar_offline.py',

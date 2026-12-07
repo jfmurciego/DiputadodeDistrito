@@ -26,4 +26,4 @@ Castilla y León no tendrá un motor propio. Este paquete aportará configuraci�
 
 ## Continuidad
 
-Abrir el nuevo chat leyendo `documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md`.
+Abrir el nuevo chat leyendo `docs/CONTINUIDAD_CASTILLA_Y_LEON.md`.

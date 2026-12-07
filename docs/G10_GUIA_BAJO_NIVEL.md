@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/G10_GUIA_BAJO_NIVEL.md

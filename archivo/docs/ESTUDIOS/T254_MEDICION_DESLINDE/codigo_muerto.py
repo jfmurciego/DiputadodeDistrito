@@ -10,7 +10,7 @@ QUÉ HACE: (1) cierre de imports desde los puntos de entrada de producción (mod
   ddd_motor2/competir.py, herramientas/*.py citadas en .github/workflows) y, para cada módulo de ddd_core/ y ddd_motor2/,
   quién lo importa por categoría (producción, herramientas, tests, legacy); (2) para cada función/clase de nivel
   superior de esos paquetes y de modulos/04*, 05*, si su nombre aparece fuera de su propio fichero, por categoría.
-USO: python3 docs/ESTUDIOS/T254_MEDICION_DESLINDE/codigo_muerto.py > codigo_muerto.json
+USO: python3 archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/codigo_muerto.py > codigo_muerto.json
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 PAQ = ("ddd_core", "ddd_motor2", "ddd_ensemble")
 INFORMA = ("ddd_core", "ddd_motor2")
 

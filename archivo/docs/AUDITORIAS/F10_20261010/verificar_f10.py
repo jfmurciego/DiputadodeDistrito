@@ -15,15 +15,15 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from herramientas.almacen_fuentes_local import inspect_zip, require
 from herramientas.compatibilidad_poblacion_seccionado import REPORT_NAME, validate_compatibility_package
 from herramientas.consumir_par_fuentes_legislatura import PreparedPairExecutionBlock, validate_territorial_receipt
 from herramientas.identidad_fuentes_legislatura import territorial_identity
 
-PRIOR = Path('docs/AUDITORIAS/F04_F10_20261009')
-HERE = Path('docs/AUDITORIAS/F10_20261010')
+PRIOR = Path('archivo/docs/AUDITORIAS/F04_F10_20261009')
+HERE = Path('archivo/docs/AUDITORIAS/F10_20261010')
 TERRITORIES = ('andalucia', 'comunidad_valenciana', 'extremadura', 'aragon', 'castilla_y_leon')
 
 

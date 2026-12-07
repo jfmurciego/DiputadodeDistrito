@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/RONDAS/R008_2026-09-11_fuentes_congeladas_desarrollo.md

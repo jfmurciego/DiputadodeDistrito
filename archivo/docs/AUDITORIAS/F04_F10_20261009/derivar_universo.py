@@ -5,7 +5,7 @@ Origin: explicit work order permits traceable transformations; no predecessor.
 """
 from pathlib import Path
 import sys,json,csv,io,zipfile,hashlib,copy,datetime
-OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[2];sys.path.insert(0,str(ROOT));sys.dont_write_bytecode=True
+OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[3];sys.path.insert(0,str(ROOT));sys.dont_write_bytecode=True
 from herramientas.compatibilidad_poblacion_seccionado import build_materialized_report,_geometry_frame_from_zip,normalize_section_key
 from herramientas.seleccionar_paquete_fuentes import validate_prepared_package
 from herramientas.identidad_fuentes_legislatura import territorial_identity

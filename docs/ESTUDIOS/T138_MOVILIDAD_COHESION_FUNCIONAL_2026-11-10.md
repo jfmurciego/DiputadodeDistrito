@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T138_MOVILIDAD_COHESION_FUNCIONAL_2026-11-10.md

@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas-r2.md

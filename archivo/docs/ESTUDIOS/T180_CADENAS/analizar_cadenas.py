@@ -13,11 +13,11 @@ MOTIVO: T-180: con UNA tanda de 20 cadenas por territorio (semillas públicas an
   (A) y con la función B de naturalidad (selección a posteriori sobre los mismos candidatos).
 ANTERIOR: ninguna (fichero nuevo)
 USO: (1) desde la tanda local, calculando B con la geometría y guardando los datos para el repo:
-       python docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py --out bateria --seccionado-dir <dir con s2023/ s2024/ s2025/> \
-         --guardar-datos docs/ESTUDIOS/T180_CADENAS/datos [--reproducibilidad bateria_rep]
+       python archivo/docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py --out bateria --seccionado-dir <dir con s2023/ s2024/ s2025/> \
+         --guardar-datos archivo/docs/ESTUDIOS/T180_CADENAS/datos [--reproducibilidad bateria_rep]
      (2) desde el repo, sin geometría ni tanda (regenera las mismas tablas):
-       python docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py --out docs/ESTUDIOS/T180_CADENAS/datos \
-         --naturalidad-b docs/ESTUDIOS/T180_CADENAS/datos/NATURALIDAD_B.csv [--salida <dir>]
+       python archivo/docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py --out archivo/docs/ESTUDIOS/T180_CADENAS/datos \
+         --naturalidad-b archivo/docs/ESTUDIOS/T180_CADENAS/datos/NATURALIDAD_B.csv [--salida <dir>]
   Lee <out>/competicion/<t>/COMPETICION.json (ddd_motor2.competir --cadenas 20). Si un territorio no tiene B (sin
   geometría o con error), su fila de TERRITORIOS.csv lo dice en B_estado y no entra en la curva B. Escribe CURVA.csv (territorio × N × función),
   TIEMPOS.csv (por candidato) y TERRITORIOS.csv (resumen por territorio)
@@ -39,7 +39,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
 NS = (1, 2, 3, 5, 10, 15, 20)

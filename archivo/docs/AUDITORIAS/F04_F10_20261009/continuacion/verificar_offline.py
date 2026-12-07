@@ -48,14 +48,14 @@ with patch.object(socket.socket,'connect',side_effect=AssertionError('network fo
                 'negative_checks':negatives,'canonical_territorial_consumer':canonical,
                 'production_promotion':'NONE'}
         results.append(result);print(json.dumps(result,ensure_ascii=False))
-prior=json.loads((ROOT/'docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json').read_text())
+prior=json.loads((ROOT/'archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json').read_text())
 for row in prior['rows']:
     assert row['controls']['F03_consumer_receipt']=='PASS'
     assert row['controls']['F03_effective_consumer']=='PASS'
     results.append({'territory_id':row['territory_id'],'package_sha256':row['package_sha256'],
                     'territorial_identity_sha256':row['territorial_identity_sha256'],
                     'canonical_territorial_consumer':{'result':'PASS_REUSED','evidence':
-                       'docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json',
+                       'archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json',
                        'controls':['F03_consumer_receipt','F03_effective_consumer'],
                        'condition':'Same unchanged canonical files and contract at base HEAD; no rerun'},
                     'production_promotion':'UNCHANGED'})

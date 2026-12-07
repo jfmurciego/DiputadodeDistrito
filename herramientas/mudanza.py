@@ -254,6 +254,21 @@ def profundidad_extra(origen: str, destino: str) -> int:
     return destino.count("/") - origen.count("/")
 
 
+def ajuste_profundidad(texto: str, origen: str, destino: str) -> str:
+    """Un script que sube N carpetas desde su sitio hasta la raíz sube una más si el destino es una carpeta más profunda
+    (`docs/X/s.py` → `archivo/docs/X/s.py`): solo se tocan las formas que llegan a la RAÍZ (`__file__...parents[k-1]`,
+    `OUT.parents[k-2]` con OUT = carpeta del script, `dirname "$0"/../..`, `join(dirname(__file__), "..", ...)`)."""
+    extra = profundidad_extra(origen, destino)
+    if extra <= 0 or not origen.endswith((".py", ".sh")):
+        return texto
+    k = origen.count("/") + 1
+    res = re.sub(r"(__file__[^\n]*?\.parents\[)" + str(k - 1) + r"\]", lambda m: f"{m.group(1)}{k - 1 + extra}]", texto)
+    res = re.sub(r"\b((?:OUT|HERE|AQUI)\.parents\[)" + str(k - 2) + r"\]", lambda m: f"{m.group(1)}{k - 2 + extra}]", res)
+    res = re.sub(r'(dirname "\$0"\)/)((?:\.\./){' + str(k - 2) + r'}\.\.)', lambda m: m.group(1) + m.group(2) + "/.." * extra, res)
+    res = re.sub(r'(os\.path\.dirname\(__file__\)(?:\))?, )((?:"\.\.", ){' + str(k - 2) + r'}"\.\.")', lambda m: m.group(1) + m.group(2) + ', ".."' * extra, res)
+    return res
+
+
 def _exento(rel: str, mapa: dict) -> bool:
     return _coincide(rel, mapa["no_reescribir"]) and not _coincide(rel, mapa.get("no_reescribir_excepto", []))
 
@@ -284,6 +299,9 @@ def planificar(mapa: dict, trabajo: Path = RAIZ) -> dict:
     for f in ficheros:
         rel_nuevo = nuevo_de.get(f, f)
         if _exento(f, mapa) or _sitio(rel_nuevo, mapa):
+            t = _leer(trabajo / f) if f in nuevo_de else None
+            if t is not None and (nt := ajuste_profundidad(t, f, rel_nuevo)) != t:
+                cambios[f] = (nt, Counter({"profundidad": 1}))
             continue
         t = _leer(trabajo / f)
         if t is None:
@@ -394,6 +412,8 @@ def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: di
     if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith("tests/fixtures/") and ruta_nueva.endswith((".yml", ".yaml")):
         return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
     texto = viejo if _exento(ruta_vieja, mapa) else reescribir(viejo, ruta_nueva, mapa, orig)[0]
+    if _exento(ruta_vieja, mapa):
+        return ajuste_profundidad(texto, ruta_vieja, ruta_nueva)
     if ruta_vieja != ruta_nueva and ruta_nueva.endswith(".py"):
         extra = profundidad_extra(ruta_vieja, ruta_nueva)
         texto = re.sub(r"\.parents\[(\d+)\]", lambda m: f".parents[{int(m.group(1)) + extra}]", texto)

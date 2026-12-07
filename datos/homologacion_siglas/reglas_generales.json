@@ -6,7 +6,7 @@
   "ALTA": "mismo partido: sigla idéntica, variante gráfica o federada ya homologada en el repositorio (HOMOLOGACION_2019 / hemiciclo)",
   "MEDIA": "coalición o marca territorial con el partido como cabeza, o sucesión directa; criterio razonado, falta corroborar con Interior",
   "BAJA": "sucesión con fusión o escisión, o la familia de la fuente discrepa del criterio: decisión del propietario",
-  "DECIDIDA": "resuelta por el propietario en D-20 (08-11, documentacion/PLAN.md): antes BAJA"
+  "DECIDIDA": "resuelta por el propietario en D-20 (08-11, docs/PLAN.md): antes BAJA"
  },
  "familias": {
   "a0": {

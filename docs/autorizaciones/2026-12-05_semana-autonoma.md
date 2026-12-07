@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/autorizaciones/2026-12-05_semana-autonoma.md

@@ -158,7 +158,7 @@ class AnteriorGit(Base):
     def test_clon_superficial_pide_el_sha_a_origin_y_pasa(self):
         origen = self.raiz / "origen"
         origen.mkdir()
-        (origen / "docs").mkdir()
+        (origen / "documentacion").mkdir()
         (origen / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
         def git(cwd, *a):
             return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,

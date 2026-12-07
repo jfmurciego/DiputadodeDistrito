@@ -8,7 +8,7 @@ HISTÓRICO (T-364): reproduce el estudio de T-358 y solo funciona con la herrami
 herramientas/ (copia en legacy/herramientas/poblacion_seccion_historica_v1.0.0_20261115.py). Con la 1.1.0 aborta con un aviso."""
 import csv, io, struct, sys, zipfile, collections
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from herramientas import poblacion_seccion_historica as ph  # noqa: E402
 
 def dbf_cusec(zpath):

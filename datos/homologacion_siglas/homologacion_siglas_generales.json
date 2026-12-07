@@ -23,7 +23,7 @@
  "niveles_certeza": {
   "ALTA": "mismo partido: sigla idéntica, variante gráfica o federada ya homologada en el repositorio (HOMOLOGACION_2019 / hemiciclo)",
   "BAJA": "sucesión con fusión o escisión, o la familia de la fuente discrepa del criterio: decisión del propietario",
-  "DECIDIDA": "resuelta por el propietario en D-20 (08-11, documentacion/PLAN.md): antes BAJA",
+  "DECIDIDA": "resuelta por el propietario en D-20 (08-11, docs/PLAN.md): antes BAJA",
   "MEDIA": "coalición o marca territorial con el partido como cabeza, o sucesión directa; criterio razonado, falta corroborar con Interior"
  },
  "reglas": {
@@ -227,6 +227,6 @@
   "ruta": "datos/homologacion_siglas/homologacion_siglas_generales.csv",
   "sha256": "58a179fa41655572fa92b88eb9985963a0685ecc97839a6f520f613fdb5b43a3"
  },
- "uso": "Resuelta por D-20 (documentacion/PLAN.md); la aplicación a la rotación (T-84) es otra tarea.",
+ "uso": "Resuelta por D-20 (docs/PLAN.md); la aplicación a la rotación (T-84) es otra tarea.",
  "version": "1.1.0"
 }

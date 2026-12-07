@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/RONDAS/R014_2026-09-11_escape_minimo_local_m05.md

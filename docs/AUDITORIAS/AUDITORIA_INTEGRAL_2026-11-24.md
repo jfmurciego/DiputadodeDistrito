@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/AUDITORIAS/AUDITORIA_INTEGRAL_2026-11-24.md

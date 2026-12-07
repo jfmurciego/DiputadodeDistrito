@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/SALIDAS_CHATGPT/OUTPUT_CHATGPT_2026-09-12_CIERRE_F1_G10.md

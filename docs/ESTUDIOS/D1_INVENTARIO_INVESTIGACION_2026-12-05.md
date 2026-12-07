@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/D1_INVENTARIO_INVESTIGACION_2026-12-05.md

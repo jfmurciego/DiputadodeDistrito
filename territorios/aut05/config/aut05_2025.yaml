@@ -249,21 +249,21 @@ validation:
       decided_by: 'regla: componente pequeño'
       reason: 'Regla de componente pequeño (small_component_exception_policy: one_contiguous_district_floor_exception):
         componente con un solo distrito bajo el suelo.'
-      evidence: documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
+      evidence: docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
         Canarias y Baleares»
     38-C02:
       decided_at: '2026-10-29'
       decided_by: 'regla: componente pequeño'
       reason: 'Regla de componente pequeño (small_component_exception_policy: one_contiguous_district_floor_exception):
         componente con un solo distrito bajo el suelo.'
-      evidence: documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
+      evidence: docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
         Canarias y Baleares»
     38-C04:
       decided_at: '2026-10-29'
       decided_by: 'regla: componente pequeño'
       reason: 'Regla de componente pequeño (small_component_exception_policy: one_contiguous_district_floor_exception):
         componente con un solo distrito bajo el suelo.'
-      evidence: documentacion/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
+      evidence: docs/REGISTRO_DE_CAMBIOS.md «2026-10-29 — M02/M03 y M05 — Cataluña,
         Canarias y Baleares»
   partition_apportionment_audit:
     35-C01:

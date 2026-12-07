@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/SALIDAS_CHATGPT/MANIFIESTO_LIMPIEZA_WORKFLOWS_2026-09-16.md

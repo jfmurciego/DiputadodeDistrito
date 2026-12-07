@@ -45,7 +45,7 @@ Mayores ratios observados:
 ## Implicación de arquitectura
 Andalucía demuestra que la cuestión de municipios sobredimensionados no es una excepción extremeña: el motor debe soportar ciudades equivalentes a 8–9 distritos internos sin perder identidad municipal ni crear fragmentación arbitraria.
 
-El diseño candidato está en `documentacion/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md`: separar `municipality_field` real de una identidad/unidad de partición interna de M04. No se ejecutará el M04 masivo andaluz hasta que EXT-03 determine si esa granularidad debe ser por sección, por piezas conectas mayores o acompañada de operadores compuestos M05.
+El diseño candidato está en `docs/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md`: separar `municipality_field` real de una identidad/unidad de partición interna de M04. No se ejecutará el M04 masivo andaluz hasta que EXT-03 determine si esa granularidad debe ser por sección, por piezas conectas mayores o acompañada de operadores compuestos M05.
 
 ## Dependencia activa
 EXT-03 ha demostrado que granularizar por sección desbloquea M04, pero el primer M05 mantiene 2 outliers y puede fragmentar demasiado los grandes municipios. La herramienta `auditar_bloqueos_m05.py` debe explicar esos dos bloqueos. Solo después se promoverá una política M04 común y se lanzará AND-03 M04.

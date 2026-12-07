@@ -1,0 +1,1 @@
+/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/SALIDAS_CHATGPT/RESULTADO_LIMPIEZA_INTERFAZ_2026-09-15.md
