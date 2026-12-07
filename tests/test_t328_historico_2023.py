@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 try:
     from shapely.geometry import box
     import equivalencia_historico_2023 as h
@@ -45,10 +45,10 @@ class Tablas(unittest.TestCase):
     def test_para_sin_escribir_si_falta_un_zip(self):
         with tempfile.TemporaryDirectory() as d:
             vacio = Path(d)
-            antes = {p.name for p in (ROOT / "motor/configuracion").iterdir()}
+            antes = {p.name for p in (ROOT / "configuracion").iterdir()}
             rc = h.main(["--historicos", str(vacio), "--s2023", str(vacio / "x.zip"), "--padron", str(vacio / "p.zip")])
             self.assertEqual(rc, 2)
-            self.assertEqual(antes, {p.name for p in (ROOT / "motor/configuracion").iterdir()})
+            self.assertEqual(antes, {p.name for p in (ROOT / "configuracion").iterdir()})
 
 
 @unittest.skipIf(h is None, "shapely no instalado")
@@ -67,7 +67,7 @@ class TablasEscritas(unittest.TestCase):
 
 class IdentificadoresBoe(unittest.TestCase):
     def test_cuatro_elecciones_con_huella_y_titulo(self):
-        d = json.loads((ROOT / "motor/configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))
+        d = json.loads((ROOT / "configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))
         esperado = {"2011-11": "20 de noviembre de 2011", "2015-12": "20 de diciembre de 2015",
                     "2016-06": "26 de junio de 2016", "2019-04": "28 de abril de 2019"}
         self.assertEqual(set(d["elecciones"]), set(esperado))

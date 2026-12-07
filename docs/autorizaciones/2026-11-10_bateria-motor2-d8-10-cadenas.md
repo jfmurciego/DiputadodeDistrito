@@ -5,7 +5,7 @@
 - Fecha y hora de la frase (Europe/Madrid): 2026-11-10 17:33 (aprox.)
 - Estado de la ficha: ACEPTADA. T-208 en `main` (#678); entradas: `motor=motor2`, `funcion=D8`, `cadenas=10`.
 - Caducidad: 2026-11-13 17:33 (72 h desde la frase).
-- Gasto semanal al autorizar: se mide al recibir la frase (`motor/herramientas/metricas_proceso.py`) y se anota aquí; tope 15.000 min/semana, aviso al 70 %.
+- Gasto semanal al autorizar: se mide al recibir la frase (`herramientas/metricas_proceso.py`) y se anota aquí; tope 15.000 min/semana, aviso al 70 %.
 
 ## Límites
 | Campo | Contenido |

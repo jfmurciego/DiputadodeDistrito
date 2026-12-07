@@ -19,7 +19,7 @@ from herramientas.resolver_ejecucion_completa import build_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 FX = ROOT / "tests/fixtures/t166_encadenado_m08"
-CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
+CATALOGO = "configuracion/catalogo_preparacion.yaml"
 CASOS = {
     "cantabria_42651881625": "Cantabria",
     "cantabria_42720255020": "Cantabria",
@@ -45,7 +45,7 @@ class HijaReutilizarPlanificaTests(unittest.TestCase):
 
 
 CASO_BASE = "cantabria_42720255020"
-EV = "motor/territorios/cantabria/evidencia/"
+EV = "territorios/cantabria/evidencia/"
 M08_VIEJO = 41037133327
 NUEVO_RUN = 99999999999
 

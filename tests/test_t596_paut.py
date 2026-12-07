@@ -149,7 +149,7 @@ class Estructura(unittest.TestCase):
 class Metricas(unittest.TestCase):
     def test_metricas_cuentan_los_runs_de_paut(self):
         import sys
-        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        sys.path.insert(0, str(ROOT / "herramientas"))
         import metricas_proceso
         self.assertIn("PAUT Automáticos", metricas_proceso.NOMBRES_PRUEBAS)
         self.assertIn("P90 Automático", metricas_proceso.NOMBRES_PRUEBAS)  # runs anteriores
@@ -171,7 +171,7 @@ class Guiones(unittest.TestCase):
             p = self.bin / nombre
             p.write_text(cuerpo)
             p.chmod(p.stat().st_mode | stat.S_IEXEC)
-        (self.t / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
+        (self.t / "herramientas").symlink_to(ROOT / "herramientas")
         self.jobs = cargar("p90-automatico.yml")["jobs"]
 
     def tearDown(self):
@@ -232,7 +232,7 @@ class Guiones(unittest.TestCase):
 
     def test_no_fusiona_si_toca_rutas_protegidas(self):
         """T-677: una PR que toca workflows o la herramienta de fusión la fusiona el propietario."""
-        for f in (".github/workflows/p90-automatico.yml", "motor/herramientas/decidir_auto_merge.py"):
+        for f in (".github/workflows/p90-automatico.yml", "herramientas/decidir_auto_merge.py"):
             self.datos(ficheros=("docs/a.md", f))
             r, llamadas = self.ejecutar("fusionar", GH_TOKEN="x", RUN_ID=RUN, APP_ID="1", APP_KEY="k")
             self.assertEqual(r.returncode, 0, r.stderr)

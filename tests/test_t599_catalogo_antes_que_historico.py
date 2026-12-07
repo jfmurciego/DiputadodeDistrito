@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 import catalogo_procedencia_publico as pub  # noqa: E402
 from tests.test_catalogo_procedencia import repo_sintetico  # noqa: E402
@@ -19,7 +19,7 @@ from tests.test_t599_procedencia_historico import con_historico  # noqa: E402
 
 
 def _version(modulo: str) -> tuple:
-    txt = (ROOT / "motor/herramientas" / modulo).read_text(encoding="utf-8")
+    txt = (ROOT / "herramientas" / modulo).read_text(encoding="utf-8")
     return tuple(int(x) for x in re.search(r"VERSIÓN: (\d+)\.(\d+)\.(\d+)", txt).groups())
 
 
@@ -47,7 +47,7 @@ class CatalogoAntesQueHistorico(unittest.TestCase):
     def test_p40_sigue_pasando_por_el_catalogo_publico(self):
         # la red de seguridad: P40 construye el catálogo público con el filtro que falla cerrado
         p40 = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertIn("python motor/herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json", p40)
+        self.assertIn("python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json", p40)
 
     def test_sin_la_lista_blanca_ampliada_el_historico_no_pasa(self):
         # control negativo: con la lista blanca de 1.0.1 el producto histórico se rechaza (por eso la 5a va antes)

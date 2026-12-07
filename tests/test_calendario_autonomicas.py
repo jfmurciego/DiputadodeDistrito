@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import calendario_autonomicas as cal  # noqa: E402
 
 

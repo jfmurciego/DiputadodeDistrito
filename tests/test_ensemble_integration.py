@@ -26,9 +26,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = ROOT / "motor/herramientas" / "exportar_matriz_ensemble.py"
-RUN_KEY = ROOT / "motor/herramientas" / "calcular_clave_ensemble.py"
-PREPARE_M04 = ROOT / "motor/herramientas" / "preparar_m04_ensemble.py"
+MATRIX = ROOT / "herramientas" / "exportar_matriz_ensemble.py"
+RUN_KEY = ROOT / "herramientas" / "calcular_clave_ensemble.py"
+PREPARE_M04 = ROOT / "herramientas" / "preparar_m04_ensemble.py"
 EXPECTED_COMARCA_HASH = "ac750499cc180c1241465a42b089044cd3095850b078113bc900b1a33538899a"
 
 
@@ -152,9 +152,9 @@ class IntegratedRunnerTests(unittest.TestCase):
             hard_constraint_violations(data, data.initial_assignment, contract),
         )
 
-    # foto: 2026-12-05 COMARCAS.csv es una fuente oficial con sha256 fijo en motor/inputs/MANIFEST.sha256, no cambia con un cierre
+    # foto: 2026-12-05 COMARCAS.csv es una fuente oficial con sha256 fijo en inputs/MANIFEST.sha256, no cambia con un cierre
     def test_aragon_config_and_comarca_source_are_pinned(self):
-        source = ROOT / "motor/inputs/COMARCAS.csv"
+        source = ROOT / "inputs/COMARCAS.csv"
         if source.is_file():
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), EXPECTED_COMARCA_HASH)
             with source.open(encoding="utf-8-sig", newline="") as handle:
@@ -163,12 +163,12 @@ class IntegratedRunnerTests(unittest.TestCase):
             self.assertEqual(len({row["Municipio código"] for row in rows}), 731)
             self.assertEqual(len({row["Comarca código"] for row in rows}), 33)
         else:
-            manifest = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
-            self.assertIn(f"{EXPECTED_COMARCA_HASH}  motor/inputs/COMARCAS.csv", manifest)
+            manifest = (ROOT / "inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+            self.assertIn(f"{EXPECTED_COMARCA_HASH}  inputs/COMARCAS.csv", manifest)
 
-        # T-377 (D-141 d): motor/configuracion/ensemble/aut02.json se retiró a legacy/ con P28; queda la fuente comarcal.
+        # T-377 (D-141 d): configuracion/ensemble/aut02.json se retiró a legacy/ con P28; queda la fuente comarcal.
         self.assertTrue(
-            (ROOT / "motor/territorios/aut02/config/continuidad_geometrica_2025.json").is_file()
+            (ROOT / "territorios/aut02/config/continuidad_geometrica_2025.json").is_file()
         )
 
     @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "GerryChain no instalado")

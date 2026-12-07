@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LISTA = ROOT / "motor/configuracion" / "excepciones_tamano_ficheros.tsv"
+LISTA = ROOT / "configuracion" / "excepciones_tamano_ficheros.tsv"
 LIMITE = 1_000_000  # bytes
 
 
@@ -104,7 +104,7 @@ class GuardiaTamanoFicheros(unittest.TestCase):
     def test_imagen_sin_git_no_confunde_ausente_con_borrado(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)  # sin .git ni el fichero de la lista: lo que ve la imagen de la CI
-            self.assertEqual([], infracciones(raiz, {"motor/inputs/partes/x.zip.part00": 1_500_000}))
+            self.assertEqual([], infracciones(raiz, {"inputs/partes/x.zip.part00": 1_500_000}))
 
     def test_lista_bien_formada(self):
         excepciones = leer_excepciones(LISTA)

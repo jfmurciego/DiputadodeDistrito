@@ -3,7 +3,7 @@
 ## Versión vigente
 **7.2.5 — Catálogo con comunidades de interés opcionales · escalera D-268 con certificado**.
 
-**7.2.5 (T-687, D-268).** Con el certificado de la escalera que M04 deja junto a su salida (`motor/ddd_core/escalera_d268.py`), el distrito que contiene el municipio del peldaño ② queda sin techo (`population_cap_exempt=True`); el diagnóstico lleva `escalera_d268`. Sin certificado nada cambia; uno mal formado o ligado a otro plan para M06.
+**7.2.5 (T-687, D-268).** Con el certificado de la escalera que M04 deja junto a su salida (`ddd_core/escalera_d268.py`), el distrito que contiene el municipio del peldaño ② queda sin techo (`population_cap_exempt=True`); el diagnóstico lleva `escalera_d268`. Sin certificado nada cambia; uno mal formado o ligado a otro plan para M06.
 
 ## Propósito
 M06 transforma la asignación interna producida por M05 en **entidades distritales auditables**. No optimiza, no mueve secciones y no cambia `district_id`. Su responsabilidad es materializar, medir, describir y validar una solución ya cerrada antes de incorporar resultados electorales u otros atributos posteriores.

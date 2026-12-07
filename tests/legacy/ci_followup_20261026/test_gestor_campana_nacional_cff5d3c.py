@@ -21,16 +21,16 @@ def generation_fixture(root, mode="territorial_only", with_receipt=True):
  # Local evidence uses the common validator with current implementation bytes.
  # No live catalog entry is assumed to authorize a new generation.
  from herramientas._resolver_ejecucion_completa_core import _contract_generation_binding, _pre_m04_implementation_binding
- catalog=yaml.safe_load((ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text())
+ catalog=yaml.safe_load((ROOT/"configuracion/catalogo_preparacion.yaml").read_text())
  row=copy.deepcopy(next(r for r in catalog["territories"] if r["territory_id"]=="cantabria"))
  state=row["editions"]["2025"]
  contract=yaml.safe_load((ROOT/state["contract_path"]).read_text())
- evidence=json.loads((ROOT/"motor/territorios/cantabria/evidencia/catalogo/generation_preflight_2025.json").read_text())
- (root/"motor/configuracion").mkdir()
- shutil.copy(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml", root/"motor/configuracion")
- for rel in ("motor/modulos/01_preparar_base_territorial.py", "motor/modulos/02_construir_adyacencias.py",
-             "motor/modulos/03_construir_grafo.py", "motor/herramientas/preparar_unidades_internas.py",
-             "motor/herramientas/construir_unidades_internas_m04.py"):
+ evidence=json.loads((ROOT/"territorios/cantabria/evidencia/catalogo/generation_preflight_2025.json").read_text())
+ (root/"configuracion").mkdir()
+ shutil.copy(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml", root/"configuracion")
+ for rel in ("modulos/01_preparar_base_territorial.py", "modulos/02_construir_adyacencias.py",
+             "modulos/03_construir_grafo.py", "herramientas/preparar_unidades_internas.py",
+             "herramientas/construir_unidades_internas_m04.py"):
   (root/rel).parent.mkdir(exist_ok=True)
   shutil.copy(ROOT/rel,root/rel)
  prep={"run_id":7,"artifact_name":"ddd-source-package-cantabria-2025-7",
@@ -65,7 +65,7 @@ def generation_fixture(root, mode="territorial_only", with_receipt=True):
      "territorial_source":{"territorial_identity_sha256":"1"*64},
      "electoral_source":{"electoral_identity_sha256":"3"*64}}}
   (root/("pair.json" if mode=="electoral" else "receipt.json")).write_text(json.dumps(receipt))
- (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"schema":"ddd-preparation-catalog/1.1","default_edition":"2025","territories":[row]}))
+ (root/"configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"schema":"ddd-preparation-catalog/1.1","default_edition":"2025","territories":[row]}))
  m=build_manifest(selected=["cantabria"],publication_mode=mode,source_sha="a"*40,
                   strategy="GerryChain 50",campaign_instance="fixture",root=root)
  r=m["territories"][0]
@@ -232,7 +232,7 @@ class NationalCampaignTests(unittest.TestCase):
  def test_2025_canonical_14_routes_rebuild_stale_lineage_without_reusing_obsolete_products(self):
   from herramientas.catalogo_territorios import load_master
   selected_codes={"03","04","05","06","08","09","12","13","14","15","16","17","18","19"}
-  selected=[r["territory_id"] for r in load_master(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")
+  selected=[r["territory_id"] for r in load_master(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")
             if str(r["autonomous_community_code_ine"]) in selected_codes]
   m=build_manifest(selected=selected,publication_mode="electoral",source_sha="a"*40,
                    strategy="Canónico",campaign_instance="regression14",root=ROOT)
@@ -256,14 +256,14 @@ class NationalCampaignTests(unittest.TestCase):
   self.assertEqual(aggregate(m,[])["status"],"FAIL")
 
  def test_obsolete_galicia_ceuta_products_are_deaccredited_from_producer_proof(self):
-  catalog=yaml.safe_load((ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text())
+  catalog=yaml.safe_load((ROOT/"configuracion/catalogo_preparacion.yaml").read_text())
   by_id={r["territory_id"]:r["editions"]["2025"] for r in catalog["territories"]}
   galicia=by_id["galicia"]
   self.assertTrue(galicia["territorial_product_available"])
   self.assertFalse(galicia["electoral_product_available"])
   territorial=json.loads((ROOT/galicia["evidence"]["territorial_product"]).read_text())
   electoral=json.loads((ROOT/galicia["evidence"]["electoral_product"]).read_text())
-  producer=json.loads((ROOT/f"motor/territorios/galicia/evidencia/ejecuciones_completas/{electoral['run_id']}.json").read_text())
+  producer=json.loads((ROOT/f"territorios/galicia/evidencia/ejecuciones_completas/{electoral['run_id']}.json").read_text())
   phase=next(p for p in producer["phases"] if p["name"].startswith("02 ·"))
   self.assertNotEqual(phase["run_id"],territorial["run_id"])
   self.assertNotEqual(phase["artifact_digest"].removeprefix("sha256:"),territorial["artifact_sha256"])
@@ -271,7 +271,7 @@ class NationalCampaignTests(unittest.TestCase):
   self.assertTrue(ceuta["territorial_sources_prepared"])
   self.assertFalse(ceuta["territorial_product_available"])
   obsolete=json.loads((ROOT/ceuta["evidence"]["territorial_product"]).read_text())
-  producer=json.loads((ROOT/f"motor/territorios/ceuta/evidencia/ejecuciones_completas/{obsolete['run_id']}.json").read_text())
+  producer=json.loads((ROOT/f"territorios/ceuta/evidencia/ejecuciones_completas/{obsolete['run_id']}.json").read_text())
   phase=next(p for p in producer["phases"] if p["name"].startswith("01 ·"))
   self.assertNotEqual(phase["run_id"],ceuta["preparation_evidence"]["run_id"])
   self.assertNotEqual(phase["artifact_digest"].removeprefix("sha256:"),ceuta["preparation_evidence"]["artifact_sha256"])
@@ -362,7 +362,7 @@ class NationalCampaignTests(unittest.TestCase):
  def test_ceuta_stale_m06_is_not_reused_and_new_generation_requires_accreditation(self):
   from herramientas.resolver_ejecucion_completa import build_plan
   p=build_plan(territory="ceuta",edition="2025",execution_mode="reuse",
-               catalog=ROOT/"motor/configuracion/catalogo_preparacion.yaml",root_dir=ROOT,
+               catalog=ROOT/"configuracion/catalogo_preparacion.yaml",root_dir=ROOT,
                explicit_territorial_source={})
   self.assertFalse(p["catalog_state"]["territorial_product_available"])
   self.assertTrue(p["run_generate"])
@@ -393,7 +393,7 @@ class NationalCampaignTests(unittest.TestCase):
  def test_common_resolver_decision_is_authoritative_for_every_territory(self):
   from herramientas.catalogo_territorios import load_master
   from herramientas.gestor_campana_nacional import campaign_execution_plan, execution_route
-  ids=[r["territory_id"] for r in load_master(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")]
+  ids=[r["territory_id"] for r in load_master(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")]
   for strategy in ("Canónico","GerryChain 50"):
    m=build_manifest(selected=ids,publication_mode="territorial_only",source_sha="a"*40,
                     strategy=strategy,campaign_instance="regression",root=ROOT)
@@ -507,7 +507,7 @@ class NationalCampaignTests(unittest.TestCase):
    changed=copy.deepcopy(m); changed["territories"][0]["generation_contract"]["source"]["package_sha256"]="0"*64
    with self.assertRaisesRegex(ValueError,"manifest_sha256"):
     build_matrix(changed,"EXECUTE_CAMPAIGN_CONFIRMED")
-   catalog=root/"motor/configuracion/catalogo_preparacion.yaml"
+   catalog=root/"configuracion/catalogo_preparacion.yaml"
    data=yaml.safe_load(catalog.read_text()); data["territories"][0]["editions"]["2025"]["generation_enabled"]=False
    catalog.write_text(yaml.safe_dump(data))
    with self.assertRaisesRegex(ValueError,"CAMPAIGN_GENERATION_CONTRACT_BLOCK"):
@@ -578,7 +578,7 @@ class NationalCampaignTests(unittest.TestCase):
   text=(ROOT/".github/workflows/gestor-campanas.yml").read_text(encoding="utf-8")
   summary=text[text.index("  resumen:"):]
   self.assertIn("python -m herramientas.gestor_campana_nacional aggregate",summary)
-  self.assertNotIn("python motor/herramientas/gestor_campana_nacional.py aggregate",summary)
+  self.assertNotIn("python herramientas/gestor_campana_nacional.py aggregate",summary)
   self.assertIn("needs: [preparar, territorios]",summary)
   self.assertIn("always()",summary)
   self.assertIn("if-no-files-found: error",summary)

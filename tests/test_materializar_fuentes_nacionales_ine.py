@@ -81,7 +81,7 @@ class MaterializedPackageTests(unittest.TestCase):
         import json
         from pathlib import Path
 
-        package = Path(__file__).resolve().parents[1] / "motor/territorios/congreso/fuentes/ine_2025_2025"
+        package = Path(__file__).resolve().parents[1] / "territorios/congreso/fuentes/ine_2025_2025"
         manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["status"], "SOURCE_PAIR_ACCREDITED; CONTRACT_WAIT_OWNER; GENERATION_DISABLED")
         self.assertEqual(manifest["population"]["section_count"], 36554)

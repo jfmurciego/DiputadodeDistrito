@@ -20,9 +20,9 @@
     "sha_desde": "4221130a06f5632b80d8ab1b87c09b77c4dbeca5",
     "sha_candidato": "9f679f9110b1178c379f3828e0b6a7cf523caa90",
     "ficheros": [
-      "motor/herramientas/generar_estado_operativo.py"
+      "herramientas/generar_estado_operativo.py"
     ],
-    "comando": "git diff 4221130a06f5632b80d8ab1b87c09b77c4dbeca5 9f679f9110b1178c379f3828e0b6a7cf523caa90 -- motor/herramientas/generar_estado_operativo.py"
+    "comando": "git diff 4221130a06f5632b80d8ab1b87c09b77c4dbeca5 9f679f9110b1178c379f3828e0b6a7cf523caa90 -- herramientas/generar_estado_operativo.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -30,7 +30,7 @@
       "estado_fallo_sustituye_certificado"
     ],
     "ficheros": [
-      "motor/herramientas/generar_estado_operativo.py"
+      "herramientas/generar_estado_operativo.py"
     ],
     "claves": [
       "stopped_at",

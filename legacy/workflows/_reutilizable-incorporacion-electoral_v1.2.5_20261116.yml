@@ -20,7 +20,7 @@
 #   VALIDACION y manifiestos, con sha256 del estado original), no el ZIP de estado; como el estado M08 es acumulativo,
 #   el paquete M08 lleva lo del M06 y se retira de R2 el paquete M06 del run territorial (--sustituye-m06-run).
 # CAMBIOS 1.2.0: T-72, archivo en origen: tras registrar, el job «registrar» sube ddd-state-<run>-M08 a R2 con sha256
-#   (motor/herramientas/archivo_origen.py r2; si falla, ARCHIVO_R2_FAILED y el run no queda verde) y escribe en git los votos
+#   (herramientas/archivo_origen.py r2; si falla, ARCHIVO_R2_FAILED y el run no queda verde) y escribe en git los votos
 #   por partido y distrito del run (datos/resultados/runs/) con la composición del run territorial.
 # MOTIVO 1.2.0: los artefactos caducan a los 14 días; el M08 y sus votos deben quedar fuera de Actions al terminar.
 # ANTERIOR: legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.1_20261107.yml
@@ -133,14 +133,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-electoral-evidence
-          python motor/herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
+          python herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
           test "$(jq -r '.decision' .ddd-electoral-evidence/validacion_paquete_electoral.json)" = READY_PACKAGE
 
       - name: Materializar contrato electoral de ejecución
         shell: bash
         run: |
           set -euo pipefail
-          runtime_params="$(python motor/herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
+          runtime_params="$(python herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
           echo "PARAMS=$runtime_params" >> "$GITHUB_ENV"
           echo "Contrato electoral de ejecución: $runtime_params"
 
@@ -401,15 +401,15 @@ jobs:
           t0=$(date +%s)
           suffix=''; [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
           artifact_name="ddd-state-$GITHUB_RUN_ID-M08$suffix"
-          python motor/herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
+          python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
             --sustituye-m06-run "$TERRITORIAL_RUN_ID"
           t1=$(date +%s)
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir .ddd-m08-state
-          python motor/herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
+          python herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
             --run-id "$GITHUB_RUN_ID" --run-territorial "$TERRITORIAL_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s partidos=$(( $(date +%s)-t1 ))s"
           git config user.name github-actions; git config user.email github-actions@github.com
-          git add motor/orchestracion/archivo_r2.json datos/resultados/MANIFEST.json
+          git add orchestracion/archivo_r2.json datos/resultados/MANIFEST.json
           [[ -d datos/resultados/runs ]] && git add datos/resultados/runs
           git diff --cached --quiet && exit 0
           git commit -m "chore(archivo): M08 de $TERRITORY_ID en R2 y votos por partido del run $GITHUB_RUN_ID"

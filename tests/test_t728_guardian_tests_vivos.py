@@ -3,8 +3,8 @@
 Tres veces en 24 h (T-722 cuentas por edición, T-723 años, T-727 package_sha256) un test con valores vivos puso `main` en
 rojo tras un cierre de campaña. Este guardián lo comprueba con análisis estático (ast + regex), sin ejecutar los tests:
 falla si UNA función de `tests/test_*.py`
-  (a) lee un fichero vivo (motor/territorios/*/config/*.yaml, motor/configuracion/catalogo_*.yaml, motor/orchestracion/*.json,
-      motor/datos/composicion/**, motor/territorios/*/evidencia/**, docs/ESTUDIOS/**), y
+  (a) lee un fichero vivo (territorios/*/config/*.yaml, configuracion/catalogo_*.yaml, orchestracion/*.json,
+      datos/composicion/**, territorios/*/evidencia/**, docs/ESTUDIOS/**), y
   (b) compara en ella contra un literal de cierre: sha256 (64 hex), año/edición (20xx) o conteo fijo `len(...) == N`,
   (c) sin la marca de foto congelada: un comentario `# foto: <fecha> <motivo>` dentro de la función, en la línea previa
       a su `def`/decorador, o en la cabecera de su clase (cubre la clase entera). Alternativa: leer de tests/fixtures/.
@@ -26,9 +26,9 @@ PROPIO = Path(__file__).name
 
 # Ficheros vivos (sobre el texto unido de las constantes de cadena de la función, con «/» entre ellas).
 VIVO = re.compile(
-    r"motor/territorios/[^\s'\"]*(?:config|evidencia)"
-    r"|motor/configuracion/catalogo_[A-Za-z0-9_]*\.ya?ml|\bcatalogo_[A-Za-z0-9_]*\.ya?ml"
-    r"|motor/orchestracion/[^\s'\"]*\.json"
+    r"territorios/[^\s'\"]*(?:config|evidencia)"
+    r"|configuracion/catalogo_[A-Za-z0-9_]*\.ya?ml|\bcatalogo_[A-Za-z0-9_]*\.ya?ml"
+    r"|orchestracion/[^\s'\"]*\.json"
     r"|datos/composicion"
     r"|docs/ESTUDIOS"
 )
@@ -302,7 +302,7 @@ class GuardianTestsVivos(unittest.TestCase):
         self.assertIn("sha256", malos[0])
 
     def test_helper_que_devuelve_la_ruta_viva_cuenta_como_lectura(self):
-        sintetico = ("def _ruta(t):\n    return f'motor/territorios/{t}/config/{t}_2025.yaml'\n"
+        sintetico = ("def _ruta(t):\n    return f'territorios/{t}/config/{t}_2025.yaml'\n"
                      "def test_x():\n    c = open(_ruta('nac35')).read()\n    assert c == '" + "ef" * 32 + "'\n")
         self.assertEqual(len(analizar(sintetico)), 1)
 
@@ -312,7 +312,7 @@ class GuardianTestsVivos(unittest.TestCase):
             "import yaml\n"
             "class T:\n"
             "    def test_x(self):\n"
-            "        c = yaml.safe_load(open('motor/territorios/nac35/config/contrato.yaml'))\n"
+            "        c = yaml.safe_load(open('territorios/nac35/config/contrato.yaml'))\n"
             "        self.assertEqual(c['package_sha256'], '" + "ab" * 32 + "')\n"
         )
         self.assertEqual(len(analizar(sintetico)), 1)
@@ -320,25 +320,25 @@ class GuardianTestsVivos(unittest.TestCase):
     def test_control_negativo_anio_y_conteo_sin_marca_fallan(self):
         sintetico = (
             "def test_a():\n"
-            "    d = open('motor/configuracion/catalogo_preparacion.yaml').read()\n"
+            "    d = open('configuracion/catalogo_preparacion.yaml').read()\n"
             "    assert anio(d) == 2023\n"
             "def test_b():\n"
-            "    d = open('motor/configuracion/catalogo_preparacion.yaml').read()\n"
+            "    d = open('configuracion/catalogo_preparacion.yaml').read()\n"
             "    assert len(d) == 14\n"
         )
         self.assertEqual(len(analizar(sintetico)), 2)
 
     def test_marca_de_foto_en_funcion_o_en_clase_lo_permite(self):
-        base = "def test_x():\n    {m}\n    open('motor/orchestracion/estado.json')\n    assert h == '" + "cd" * 32 + "'\n"
+        base = "def test_x():\n    {m}\n    open('orchestracion/estado.json')\n    assert h == '" + "cd" * 32 + "'\n"
         self.assertEqual(len(analizar(base.format(m=""))), 1)
         self.assertEqual(analizar(base.format(m="# foto: 2026-12-04 cierre de nac35, valor de ficha")), [])
         en_clase = ("# foto: 2026-12-04 literales de ficha\nclass T:\n    def test_x(self):\n"
-                    "        open('motor/datos/composicion/x.csv')\n        assert n == 2023\n")
+                    "        open('datos/composicion/x.csv')\n        assert n == 2023\n")
         self.assertEqual(analizar(en_clase), [])
         self.assertEqual(len(analizar(en_clase.replace("# foto: 2026-12-04", "# sin marca"))), 1)
 
     def test_invariantes_y_ficheros_no_vivos_no_fallan(self):
-        self.assertEqual(analizar("def test_x():\n    open('motor/territorios/nac35/config/c.yaml')\n"
+        self.assertEqual(analizar("def test_x():\n    open('territorios/nac35/config/c.yaml')\n"
                                   "    assert len(provs) == 52\n    assert len(t) == 19\n"), [])
         self.assertEqual(analizar("def test_x():\n    open('tests/fixtures/c.yaml')\n    assert a == 2023\n"), [])
         self.assertEqual(analizar("def test_x():\n    '''2023 en el docstring'''\n    open('docs/ESTUDIOS/a.md')\n"), [])
@@ -347,7 +347,7 @@ class GuardianTestsVivos(unittest.TestCase):
         """Una función listada con el sha A sigue fallando si gana un literal B: la clave incluye los literales."""
         def fuente(*lits):
             cmp = "".join(f"    assert h == '{l * 32}'\n" for l in lits)
-            return "def test_x():\n    open('motor/orchestracion/e.json')\n" + cmp
+            return "def test_x():\n    open('orchestracion/e.json')\n" + cmp
         antes = analizar_literales(fuente("ab"))[0]
         despues = analizar_literales(fuente("ab", "cd"))[0]
         listada = {("test_s.py", antes[0], tuple(sorted(antes[1])))}
@@ -373,27 +373,27 @@ class GuardianTestsVivos(unittest.TestCase):
         self.assertEqual(len(problemas_lista([dict(e, caduca="2026-12-03")], 1, "2026-12-04")), 1)
 
     def test_control_negativo_literal_en_variable_local(self):
-        src = ("def test_x():\n    open('motor/orchestracion/e.json')\n    esperado = '" + "ab" * 32 + "'\n"
+        src = ("def test_x():\n    open('orchestracion/e.json')\n    esperado = '" + "ab" * 32 + "'\n"
                "    self.assertEqual(x, esperado)\n")
         self.assertEqual(len(analizar(src)), 1)
 
     def test_control_negativo_sha256_como_argumento_de_helper(self):
-        src = "def test_x():\n    open('motor/orchestracion/e.json')\n    _verifica(x, '" + "cd" * 32 + "')\n"
+        src = "def test_x():\n    open('orchestracion/e.json')\n    _verifica(x, '" + "cd" * 32 + "')\n"
         self.assertEqual(len(analizar(src)), 1)
 
     def test_control_negativo_conteo_en_coleccion(self):
-        src = "def test_x():\n    open('motor/datos/composicion/a.csv')\n    assert len(x) in (14, 15)\n"
+        src = "def test_x():\n    open('datos/composicion/a.csv')\n    assert len(x) in (14, 15)\n"
         self.assertEqual(len(analizar(src)), 1)
-        src2 = "def test_x():\n    open('motor/datos/composicion/a.csv')\n    n = len(x)\n    assert n == 14\n"
+        src2 = "def test_x():\n    open('datos/composicion/a.csv')\n    n = len(x)\n    assert n == 14\n"
         self.assertEqual(len(analizar(src2)), 1)
 
     def test_71_no_es_invariante_estructural(self):
         self.assertNotIn(71, CONTEOS_ESTRUCTURALES)
-        src = "def test_x():\n    open('motor/configuracion/catalogo_preparacion.yaml')\n    assert len(x) == 71\n"
+        src = "def test_x():\n    open('configuracion/catalogo_preparacion.yaml')\n    assert len(x) == 71\n"
         self.assertEqual(len(analizar(src)), 1)
 
     def test_muestras_pequenas_no_son_cifras_de_cierre(self):
-        self.assertEqual(analizar("def test_x():\n    open('motor/territorios/a/config/c.yaml')\n    assert len(m) == 2\n"), [])
+        self.assertEqual(analizar("def test_x():\n    open('territorios/a/config/c.yaml')\n    assert len(m) == 2\n"), [])
 
     def test_lista_blanca_corta(self):
         self.assertLessEqual(len(CONTEOS_ESTRUCTURALES), 4)

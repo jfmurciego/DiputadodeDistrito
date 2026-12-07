@@ -44,10 +44,10 @@
 
 ### Arquitectura / herramientas
 - M06 v7.1.0 pasa a baseline multi-territorio.
-- `motor/herramientas/auditar_geometria_componentes.py`: auditoría reusable de componentes desconectadas.
-- `motor/herramientas/auditar_conectividad_m04.py`: auditoría reusable de dependencias territoriales antes de M04.
+- `herramientas/auditar_geometria_componentes.py`: auditoría reusable de componentes desconectadas.
+- `herramientas/auditar_conectividad_m04.py`: auditoría reusable de dependencias territoriales antes de M04.
 - M04 v7.4.8 congelado en legacy antes de experimentos 7.5.x.
-- `motor/territorios/README.md` actualizado a v3.0.0 con cuatro implantaciones activas.
+- `territorios/README.md` actualizado a v3.0.0 con cuatro implantaciones activas.
 
 ## Regla de uso
 

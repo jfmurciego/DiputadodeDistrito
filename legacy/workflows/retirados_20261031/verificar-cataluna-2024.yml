@@ -5,11 +5,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/verificar-cataluna-2024.yml'
-      - 'motor/territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml'
-      - 'motor/herramientas/preparar_fuente_electoral.py'
-      - 'motor/herramientas/comprobar_fuente_electoral_oficial.py'
-      - 'motor/herramientas/promover_catalogo_operacional.py'
-      - 'motor/herramientas/preflight_preparacion_fuente.py'
+      - 'territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml'
+      - 'herramientas/preparar_fuente_electoral.py'
+      - 'herramientas/comprobar_fuente_electoral_oficial.py'
+      - 'herramientas/promover_catalogo_operacional.py'
+      - 'herramientas/preflight_preparacion_fuente.py'
       - 'tests/test_cataluna_electoral_vigente.py'
 
 permissions:
@@ -25,16 +25,16 @@ jobs:
       - name: Adquirir, reconciliar y construir paquete real
         run: |
           set -euo pipefail
-          python -m herramientas.preparar_fuente_electoral             --territory-id cataluna --edition 2025             --declaration motor/territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml             --package-out .ddd-cataluna-package --root-dir .
+          python -m herramientas.preparar_fuente_electoral             --territory-id cataluna --edition 2025             --declaration territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml             --package-out .ddd-cataluna-package --root-dir .
           test "$(jq -r .decision .ddd-cataluna-package/manifest.json)" = ACQUIRE
           test "$(jq -r .election_id .ddd-cataluna-package/manifest.json)" = cataluna_parlament_2024
           test "$(jq -r .selected_source.transform.source_verification_status .ddd-cataluna-package/manifest.json)" = VERIFIED_EXACT
           test "$(jq -r .selected_source.transform.official_candidate_votes .ddd-cataluna-package/manifest.json)" = 3120503
           test "$(jq -r .selected_source.transform.cera_candidate_votes .ddd-cataluna-package/manifest.json)" = 20490
           test -s .ddd-cataluna-package/contract/election_contract.json
-          python motor/herramientas/validar_paquete_electoral.py \
+          python herramientas/validar_paquete_electoral.py \
             --package .ddd-cataluna-package \
-            --params motor/territorios/cataluna/config/cataluna_2025.yaml \
+            --params territorios/cataluna/config/cataluna_2025.yaml \
             --territory-id cataluna --edition 2025 --root-dir . \
             --output .ddd-cataluna-validacion.json
           test "$(jq -r .decision .ddd-cataluna-validacion.json)" = READY_PACKAGE
@@ -45,8 +45,8 @@ jobs:
           cp -a configuracion territorios herramientas .ddd-registry-copy/
           digest="$(sha256sum .ddd-cataluna-package/manifest.json|awk '{print $1}')"
           artifact="ddd-electoral-package-cataluna-2025-147024"
-          (cd .ddd-registry-copy && python motor/herramientas/promover_catalogo_operacional.py             --kind electoral_source --territory-id cataluna --edition 2025 --run-id 147024             --artifact-name "$artifact" --artifact-sha256 "$digest"             --election-id cataluna_parlament_2024 --source-commit "$GITHUB_SHA"             --declaration motor/territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml)
-          durable="$(cd .ddd-registry-copy && python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory cataluna --edition 2025)"
+          (cd .ddd-registry-copy && python herramientas/promover_catalogo_operacional.py             --kind electoral_source --territory-id cataluna --edition 2025 --run-id 147024             --artifact-name "$artifact" --artifact-sha256 "$digest"             --election-id cataluna_parlament_2024 --source-commit "$GITHUB_SHA"             --declaration territorios/cataluna/config/elecciones/cataluna_parlament_2024_vigente.yaml)
+          durable="$(cd .ddd-registry-copy && python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory cataluna --edition 2025)"
           test "$(jq -r .registered <<<"$durable")" = true
           python - <<'PY'
           import csv,hashlib,json

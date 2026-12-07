@@ -22,8 +22,8 @@ class DeclaredReceiptTests(unittest.TestCase):
             rel = "territorios/demo/evidencia/fuentes_electorales/2025/x/123/receipt.json"
             (root / rel).parent.mkdir(parents=True)
             (root / rel).write_text(json.dumps({"run_id": 123}), encoding="utf-8")
-            (root / "motor/configuracion").mkdir()
-            (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [
+            (root / "configuracion").mkdir()
+            (root / "configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [
                 {"territory_id": "demo", "editions": {"2025": {"evidence": {"electoral_source": rel}}}},
             ]}), encoding="utf-8")
             self.assertEqual(123, _receipt(root, "demo", "2025", "electoral_source")["run_id"])
@@ -33,7 +33,7 @@ class DeclaredReceiptTests(unittest.TestCase):
     def test_catalog_directory_receipt_keeps_precedence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            path = root / "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+            path = root / "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps({"run_id": 7}), encoding="utf-8")
             self.assertEqual(7, _receipt(root, "demo", "2025", "electoral_source")["run_id"])

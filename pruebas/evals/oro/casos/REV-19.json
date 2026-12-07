@@ -21,9 +21,9 @@
     "sha_desde": "b1ad371a79fda7f26bf4c3a094ca95b81ce86cf4",
     "sha_candidato": "42eefcb0b70d5a804be71b729b7cb45d6f6bd663",
     "ficheros": [
-      "motor/configuracion/ensemble/congreso_salamanca.json"
+      "configuracion/ensemble/congreso_salamanca.json"
     ],
-    "comando": "git diff b1ad371a79fda7f26bf4c3a094ca95b81ce86cf4 42eefcb0b70d5a804be71b729b7cb45d6f6bd663 -- motor/configuracion/ensemble/congreso_salamanca.json"
+    "comando": "git diff b1ad371a79fda7f26bf4c3a094ca95b81ce86cf4 42eefcb0b70d5a804be71b729b7cb45d6f6bd663 -- configuracion/ensemble/congreso_salamanca.json"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -31,7 +31,7 @@
       "ensemble_multipart"
     ],
     "ficheros": [
-      "motor/configuracion/ensemble/congreso_salamanca.json"
+      "configuracion/ensemble/congreso_salamanca.json"
     ],
     "claves": [
       "preserve_atomic_multipart_sections",

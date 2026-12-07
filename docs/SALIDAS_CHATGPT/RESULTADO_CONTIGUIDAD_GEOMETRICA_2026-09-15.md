@@ -5,7 +5,7 @@
 
 ## 1. Motivo y diseño
 
-La puerta existente `motor/herramientas/auditar_topologia_geometrica.py` comprueba que las aristas de M03 correspondan a fronteras compartidas métricas y que cada distrito sea conexo sobre ese grafo. Esa comprobación es necesaria, pero no demuestra por sí sola que la **geometría disuelta real** de cada distrito forme una única pieza territorial.
+La puerta existente `herramientas/auditar_topologia_geometrica.py` comprueba que las aristas de M03 correspondan a fronteras compartidas métricas y que cada distrito sea conexo sobre ese grafo. Esa comprobación es necesaria, pero no demuestra por sí sola que la **geometría disuelta real** de cada distrito forme una única pieza territorial.
 
 M06, por contrato, no cambia `district_id` y publica un GeoJSON de secciones finales y otro GeoJSON disuelto por distrito. La auditoría nueva se coloca conceptualmente después de M06, pero reconstruye el dissolve desde las secciones para no confiar ni en el grafo M03 ni en el dissolve ya publicado por M06.
 
@@ -13,7 +13,7 @@ M06, por contrato, no cambia `district_id` y publica un GeoJSON de secciones fin
 
 Se añaden exclusivamente:
 
-- `motor/herramientas/auditar_componentes_geometricos.py`
+- `herramientas/auditar_componentes_geometricos.py`
 - `tests/test_auditar_componentes_geometricos.py`
 
 No se modifica la herramienta topológica existente. Al ser una herramienta nueva, no existe versión previa que deba preservarse en `legacy/`.
@@ -153,7 +153,7 @@ Estado factual:
 Sin excepciones territoriales:
 
 ```bash
-python motor/herramientas/auditar_componentes_geometricos.py \
+python herramientas/auditar_componentes_geometricos.py \
   --sections ejecuciones/<RUN_ID>/aragon_2025_m06_secciones.geojson.zip \
   --section-field CUSEC_KEY \
   --district-field district_id \

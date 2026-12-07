@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-REGISTRY=ROOT/"motor/configuracion/m04_engine.json"
-PUBLIC_ENTRYPOINTS=(ROOT/"motor/modulos/04_generar_semillas.py",ROOT/"motor/herramientas/construir_unidades_internas_m04.py")
-CANONICAL_FACADE=ROOT/"motor/ddd_core/m04_seed_engine.py"
+REGISTRY=ROOT/"configuracion/m04_engine.json"
+PUBLIC_ENTRYPOINTS=(ROOT/"modulos/04_generar_semillas.py",ROOT/"herramientas/construir_unidades_internas_m04.py")
+CANONICAL_FACADE=ROOT/"ddd_core/m04_seed_engine.py"
 
 class M04EngineContract(unittest.TestCase):
     def test_unico_motor_m04_declarado_y_existente(self):

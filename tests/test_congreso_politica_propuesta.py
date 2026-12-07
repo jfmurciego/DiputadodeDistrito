@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
-N08 = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012"
-CONTRACT = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
+N08 = ROOT / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012"
+CONTRACT = ROOT / "territorios/congreso/contrato_congreso_2026.json"
 REQUIRED = {
     "minimum_unit", "contiguity", "population_limits",
     "municipal_indivisibility", "islands", "enclaves",

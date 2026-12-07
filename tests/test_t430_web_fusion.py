@@ -1,4 +1,4 @@
-"""T-430 paso 3c (D-194, P7): `motor/herramientas/web_fusion_r2.py` monta el sitio de R2 vigente con la V4 de `main` (sin datos ni P40) y
+"""T-430 paso 3c (D-194, P7): `herramientas/web_fusion_r2.py` monta el sitio de R2 vigente con la V4 de `main` (sin datos ni P40) y
 `publicar_sitio_r2.py` lo publica; el job `publicar_web` de P90 solo corre en push a main de una fusión solo de la web."""
 import contextlib
 import hashlib
@@ -176,7 +176,7 @@ class JobPublicarWeb(unittest.TestCase):
             self.assertEqual((c["publicar_web"], c["web"]), ("true", "false"), ficheros)  # en main, batería completa igualmente
         for nombre, (evento, ficheros) in {
             "PR solo web": ("pull_request", ["web/visor/v4/index.html"]),
-            "web + código": ("push", ["web/visor/v4/index.html", "motor/herramientas/x.py"]),
+            "web + código": ("push", ["web/visor/v4/index.html", "herramientas/x.py"]),
             "web + workflow": ("push", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
             "solo registro": ("push", ["docs/registro/2026-11-23_x.md"]),
             "visor v3": ("push", ["web/visor/v3/v3.js"]),
@@ -197,8 +197,8 @@ class JobPublicarWeb(unittest.TestCase):
         paso = j["steps"][-1]
         self.assertTrue(paso["env"]["AWS_ACCESS_KEY_ID"].startswith("${{ secrets.R2_SITIO_"))
         self.assertIn('if [[ -z "${R2_SITIO_BUCKET:-}" ]]', paso["run"])
-        self.assertIn("motor/herramientas/web_fusion_r2.py", paso["run"])
-        self.assertIn("motor/herramientas/publicar_sitio_r2.py", paso["run"])
+        self.assertIn("herramientas/web_fusion_r2.py", paso["run"])
+        self.assertIn("herramientas/publicar_sitio_r2.py", paso["run"])
         self.assertNotIn("--permitir-borrado", paso["run"])
         self.assertIn("node --check", paso["run"])
         # orden: la comprobación de una V4 posterior en main va justo antes de publicar
@@ -214,7 +214,7 @@ class JobPublicarWeb(unittest.TestCase):
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
             (repo / "base.txt").write_text("0"); run("git", "add", "-A"); run("git", "commit", "-qm", "0")
-            for f in ("web/visor/v4/index.html", "motor/herramientas/x.py"):
+            for f in ("web/visor/v4/index.html", "herramientas/x.py"):
                 (repo / f).parent.mkdir(parents=True, exist_ok=True); (repo / f).write_text("1")
             run("git", "add", "-A"); run("git", "commit", "-qm", "1")
             out = repo / "salida.txt"; out.write_text("")

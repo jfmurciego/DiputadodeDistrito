@@ -13,8 +13,8 @@ QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de 
   5. el paso del motor «Recuperar datos territoriales preparados» usa solo bytes verificados: alterado → 52 sin extraer nada
      ni llamar a docker; correcto → copia en .ddd-state/in/sources (docker falso que ejecuta el python local).
   El digest esperado es un literal fijado aquí (sha256 de los bytes que se declaran), no se recalcula como el código.
-  Nada escribe en motor/territorios/: todo va a directorios temporales.
-CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `motor/herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
+  Nada escribe en territorios/: todo va a directorios temporales.
+CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
   el digest de su ZIP): se ejecutan con la herramienta por ruta absoluta (el directorio de trabajo es temporal).
 ANTERIOR (1.0.0): legacy/tests/test_t625_p20_bytes_paquete_v1.0.0_20261204.py
 ANTERIOR: ninguna (fichero nuevo)
@@ -178,7 +178,7 @@ class P20BytesPaquete(unittest.TestCase):
     def _motor(self, *, zip_servido: Path, digest: str) -> tuple[int, list[str], str, str]:
         with tempfile.TemporaryDirectory(prefix="ddd_t625_motor_") as td:
             cwd = Path(td)
-            shutil.copy(ROOT / "motor/territorios/aut17/config/fuentes_oficiales.yaml", cwd / "declaracion.yaml")
+            shutil.copy(ROOT / "territorios/aut17/config/fuentes_oficiales.yaml", cwd / "declaracion.yaml")
             log_docker = cwd / "docker.log"
             env = {**os.environ,
                    "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",

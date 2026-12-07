@@ -39,9 +39,9 @@ Andalucía 2026 está registrada antes de su votación. Cómo queda cada garant�
   sigue comprobando que las elecciones con datos no cambian.
 - **Publicación.** La publicación rechaza cualquier producto cuya elección esté pendiente, aunque se pida a mano.
 
-Ficheros: `motor/configuracion/registro_electoral.yaml`, `motor/herramientas/resolver_eleccion_vigente.py`,
-`motor/herramientas/fuente_infoelectoral_mesas.py`, `motor/herramientas/catalogo_preparacion.py` (y el catálogo regenerado),
-`motor/herramientas/legislatura_vigente.py`, el comprobador de la publicación y los cuatro tests más uno nuevo. Son ficheros
+Ficheros: `configuracion/registro_electoral.yaml`, `herramientas/resolver_eleccion_vigente.py`,
+`herramientas/fuente_infoelectoral_mesas.py`, `herramientas/catalogo_preparacion.py` (y el catálogo regenerado),
+`herramientas/legislatura_vigente.py`, el comprobador de la publicación y los cuatro tests más uno nuevo. Son ficheros
 compartidos: hay que coordinarlo con la sesión que arregla el Gestor.
 Riesgo: medio (herramientas compartidas). Qué podría publicarse mal: mapas de 2023 o resultados de 2023 bajo la clave
 de 2026. Lo impiden tres cerrojos independientes: el Gestor no lo ofrece, la 03 se para y la publicación lo rechaza.
@@ -59,7 +59,7 @@ no se regenera y que los resultados de 2023 no se trasladan al seccionado de 202
 - aun en «solo los mapas», los mapas con población de 2025 quedarían guardados como «Congreso 2023», la legislatura
   que D-80 da por cerrada, y podrían sustituir a los mapas de 2023 ya publicados.
 Para evitarlo haría falta separar la clave de edición de la clave de elección, que es la opción A con otro nombre.
-Ficheros: la decisión registrada, la comprobación de años de `motor/herramientas/resolver_preparacion_legislatura.py` y la
+Ficheros: la decisión registrada, la comprobación de años de `herramientas/resolver_preparacion_legislatura.py` y la
 matriz de preparación. Riesgo: alto; debilita la comprobación que ata la referencia territorial a su elección.
 Podría publicarse mal: mapas de 2025 rotulados como 2023, o resultados de 2023 en secciones de 2025; nada lo impide
 salvo no lanzar la ejecución completa. Vuelta atrás: revertir, y republicar 2023 si algo salió. Tarda: media sesión,

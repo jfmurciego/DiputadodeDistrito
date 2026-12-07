@@ -31,7 +31,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas import adaptador_eleccionesdb as edb  # noqa: E402
 from herramientas import adaptador_minsait_csv as minsait  # noqa: E402
 from herramientas import fuente_infoelectoral_mesas as fuente  # noqa: E402
@@ -52,7 +52,7 @@ def _sha(b: bytes) -> str:
 
 
 def _contrato_real() -> dict:
-    raiz = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+    raiz = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
     return raiz["contracts"][EID]
 
 
@@ -98,7 +98,7 @@ def _contrato_sintetico(datos: bytes, ord_=ORD, cera=CERA) -> dict:
     c["source_sha256"], c["source_bytes"] = _sha(datos), len(datos)
     cus = sorted({"26%03d%02d%03d" % (m, d, sec) for m, d, sec, _me, _v in ord_})
     c["secciones_ordinarias"] = {"n": len(cus), "sha256": _sha("".join(x + "\n" for x in cus).encode())}
-    c["equivalencias_seccion"] = {"tabla": {"ruta": "motor/configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
+    c["equivalencias_seccion"] = {"tabla": {"ruta": "configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
                                   "secciones": dict(REMAP)}
     c["expected"] = {"ccaa": "17", "sections": len({(m, d, s) for m, d, s, _me, _v in ord_ if (m, d, s) != (89, 2, 40)}), "polling_stations": len(ord_),
                      "parties": len(ordinarias), "candidate_votes": sum(ordinarias.values())}
@@ -126,7 +126,7 @@ class ContratoReal(unittest.TestCase):
     def test_reparto_menos_cera_es_la_tabla_sin_cera_de_bloques(self):
         """Fuente independiente: bloques_partidos_autonomicas (suma por sección sin CERA, con su sha256) = reparto oficial − CERA, partido a partido."""
         c = _contrato_real()["official_totals"]
-        with (ROOT / "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv").open(encoding="utf-8", newline="") as fh:
+        with (ROOT / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv").open(encoding="utf-8", newline="") as fh:
             bloques = {r[2]: int(r[6]) for r in csv.reader(fh) if r and r[0] == AUT and r[1] == "2023-05"}
         self.assertEqual(bloques, {p: v - c["cera"]["partidos"][p] for p, v in c["partidos"].items()})
         self.assertEqual(sum(bloques.values()), 164561)
@@ -147,7 +147,7 @@ class ContratoReal(unittest.TestCase):
         self.assertFalse(any(c.startswith("26200") for c in cus))  # el CERA no está entre las ordinarias
 
     def test_siglas_homologadas(self):
-        with (ROOT / "motor/configuracion/alias_partidos_autonomicas.csv").open(encoding="utf-8", newline="") as fh:
+        with (ROOT / "configuracion/alias_partidos_autonomicas.csv").open(encoding="utf-8", newline="") as fh:
             tabla = {(r["comunidad"], r["eleccion"], r["id_fuente"]) for r in csv.DictReader(fh)}
         for p in OFICIAL_2023:
             self.assertIn((AUT, "202305", p), tabla, p)
@@ -293,15 +293,15 @@ class ContratoInvalido(unittest.TestCase):
     """`resolve` para (CONTRATO_CSV_INVALIDO) si el contrato no cuadra consigo mismo."""
 
     def _resolver(self, cambio):
-        cfg = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
         cfg["contracts"] = {EID: copy.deepcopy(cfg["contracts"][EID])}
         cambio(cfg["contracts"][EID])
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "motor/configuracion").mkdir()
-            (tmp / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
-            (tmp / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
-            shutil.copy(ROOT / "motor/configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "motor/configuracion/equivalencia_secciones_congreso_2023.csv")
+            (tmp / "configuracion").mkdir()
+            (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+            (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            shutil.copy(ROOT / "configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "configuracion/equivalencia_secciones_congreso_2023.csv")
             (tmp / "fuentes/larioja_parlamento_2023").mkdir(parents=True)
             shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
@@ -359,7 +359,7 @@ class ContratoInvalido(unittest.TestCase):
 class EquivalenciaDeSeccion(unittest.TestCase):
     """La sección del CSV que no está en el seccionado va a su contenedora solo con un par de la tabla gobernada (sha256 fijado, peso de área 1,0)."""
 
-    TABLA = "motor/configuracion/equivalencia_secciones_congreso_2023.csv"
+    TABLA = "configuracion/equivalencia_secciones_congreso_2023.csv"
 
     def test_el_par_real_esta_en_la_tabla_gobernada(self):
         eq = _contrato_real()["equivalencias_seccion"]
@@ -369,11 +369,11 @@ class EquivalenciaDeSeccion(unittest.TestCase):
         self.assertEqual(eq["tabla"]["sha256"], _sha((ROOT / self.TABLA).read_bytes()))
 
     def _resolver(self, cambio_tabla=None, cambio_contrato=None):
-        cfg = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
         cfg["contracts"] = {EID: copy.deepcopy(cfg["contracts"][EID])}
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            (tmp / "motor/configuracion").mkdir()
+            (tmp / "configuracion").mkdir()
             tabla = (ROOT / self.TABLA).read_text(encoding="utf-8")
             if cambio_tabla:
                 tabla = cambio_tabla(tabla)
@@ -382,8 +382,8 @@ class EquivalenciaDeSeccion(unittest.TestCase):
             shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             if cambio_contrato:
                 cambio_contrato(cfg["contracts"][EID])
-            (tmp / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
-            (tmp / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+            (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
             return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
 
     def _falla(self, texto, **kw):
@@ -426,11 +426,11 @@ class PasoRealDeLaP12(unittest.TestCase):
             bin_.mkdir()
             for d in ("herramientas", "orchestracion"):
                 os.symlink(ROOT / d, raiz / d)
-            (raiz / "motor/configuracion").mkdir()
+            (raiz / "configuracion").mkdir()
             cfg = {"schema": "ddd-infoelectoral-contracts/1.0", "contracts": {EID: {k: v for k, v in contrato.items() if k != "election_id"}}}
-            (raiz / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
-            (raiz / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
-            (raiz / "motor/configuracion/equivalencia_secciones_congreso_2023.csv").write_text(TABLA_SINTETICA, encoding="utf-8")
+            (raiz / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+            (raiz / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
+            (raiz / "configuracion/equivalencia_secciones_congreso_2023.csv").write_text(TABLA_SINTETICA, encoding="utf-8")
             (Path(tmp) / "servido.csv").write_bytes(datos)
             curl = bin_ / "curl"
             curl.write_text('#!/bin/bash\nwhile [ $# -gt 0 ]; do case "$1" in -o) o="$2"; shift;; esac; shift; done\ncp "%s" "$o"\n' % (Path(tmp) / "servido.csv"))
@@ -440,7 +440,7 @@ class PasoRealDeLaP12(unittest.TestCase):
             for k in ("R2_BUCKET", "R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
                 env.pop(k, None)
             # el paso empieza con `test -s .ddd-infoelectoral-contract.json`: lo deja la fase de resolver (comando real)
-            previo = subprocess.run([sys.executable, "motor/herramientas/fuente_infoelectoral_mesas.py", "resolve", "--root-dir", ".", "--election-id", EID,
+            previo = subprocess.run([sys.executable, "herramientas/fuente_infoelectoral_mesas.py", "resolve", "--root-dir", ".", "--election-id", EID,
                                      "--territory-id", AUT, "--election-date", "2023-05-28", "--output", ".ddd-infoelectoral-contract.json"],
                                     cwd=raiz, env=env, capture_output=True, text=True)
             self.assertEqual(previo.returncode, 0, previo.stdout + previo.stderr)

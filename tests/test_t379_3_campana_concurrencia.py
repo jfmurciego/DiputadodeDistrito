@@ -10,10 +10,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import campana_estado as ce  # noqa: E402
 
-CLI = [sys.executable, str(ROOT / "motor/herramientas" / "campana_estado.py")]
+CLI = [sys.executable, str(ROOT / "herramientas" / "campana_estado.py")]
 
 
 def run(i, status="in_progress", event="workflow_dispatch"):

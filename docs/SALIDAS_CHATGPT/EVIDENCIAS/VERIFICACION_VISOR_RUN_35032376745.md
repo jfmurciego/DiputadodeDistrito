@@ -31,11 +31,11 @@ No se ha lanzado ningún workflow, M01–M08 ni GerryChain durante esta verifica
 
 ### Establecimiento activo
 
-- `motor/herramientas/preparar_visor_ejecucion.py`
+- `herramientas/preparar_visor_ejecucion.py`
   - `add_production()`: fija literalmente `"publication_status": "BLOCKED"` para M06/M08 publicados.
   - `add_ensemble()`: fija literalmente `"publication_status": "BLOCKED"` para candidatos ensemble.
   - `add_static()`: hereda `product["publication_status"]` y usa `"BLOCKED"` como valor por defecto.
-- `motor/orchestracion/productos_publicos.json`
+- `orchestracion/productos_publicos.json`
   - Aragón: `publication_status: BLOCKED`.
   - Castilla y León: `publication_status: BLOCKED`.
 - `datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json`

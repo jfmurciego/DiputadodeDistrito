@@ -76,7 +76,7 @@ class IdsHistorico(unittest.TestCase):
 
 class VigentesSinCambio(unittest.TestCase):
     """Los ids vigentes se resuelven como siempre: exhaustivo sobre los ids del catálogo vivo y sobre cada fila de la tabla maestra,
-    con el esperado leído de motor/configuracion/notacion_territorial.csv (fuente independiente del resolutor)."""
+    con el esperado leído de configuracion/notacion_territorial.csv (fuente independiente del resolutor)."""
 
     @classmethod
     def setUpClass(cls):
@@ -84,9 +84,9 @@ class VigentesSinCambio(unittest.TestCase):
         from pathlib import Path
         import yaml
         raiz = Path(__file__).resolve().parents[1]
-        lineas = [l for l in (raiz / "motor/configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+        lineas = [l for l in (raiz / "configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
         cls.tabla = list(csv.DictReader(lineas))
-        filas = yaml.safe_load((raiz / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))["territories"]
+        filas = yaml.safe_load((raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))["territories"]
         cls.ids = [str(f["territory_id"]) for f in filas]
         cls.codigos = {r["codigo"].lower() for r in cls.tabla}
 

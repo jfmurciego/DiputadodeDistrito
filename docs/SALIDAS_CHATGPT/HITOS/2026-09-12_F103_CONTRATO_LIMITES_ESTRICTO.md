@@ -6,7 +6,7 @@
 ## Acción
 
 - Se centraliza el cálculo de objetivo, suelo, techo y tolerancia en `ddd_core.config.hard_limits()`.
-- Se eliminan los valores por defecto territoriales de 18 consumidores en `motor/ddd_core/`, `motor/modulos/` y `motor/herramientas/`.
+- Se eliminan los valores por defecto territoriales de 18 consumidores en `ddd_core/`, `modulos/` y `herramientas/`.
 - Una configuración que omita cualquiera de los tres ratios falla explícitamente conforme a `CONTRATO_TERRITORIO.md §5`.
 
 ## Verificación previa al push

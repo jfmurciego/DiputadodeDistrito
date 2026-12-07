@@ -50,17 +50,17 @@
       "bytes": 15861
     },
     {
-      "path": "motor/configuracion/catalogo_preparacion.yaml",
+      "path": "configuracion/catalogo_preparacion.yaml",
       "sha256": "490ea02b0065ce103c234abd18b47ab2d8589b9ed9d8be77487e22ba6fc17158",
       "bytes": 173271
     },
     {
-      "path": "motor/ddd_core/m05_gerrychain_engine.py",
+      "path": "ddd_core/m05_gerrychain_engine.py",
       "sha256": "d76cdb2507f0b5b9f83423bf525102032c2adcb2d4ca2eda9ce140e97b415d10",
       "bytes": 35288
     },
     {
-      "path": "motor/ddd_core/m05_gerrychain_strategy.py",
+      "path": "ddd_core/m05_gerrychain_strategy.py",
       "sha256": "8770b04ab2fc5cb0665a69378d2063484e808d089f9383305a263a86465055bf",
       "bytes": 60089
     },
@@ -130,97 +130,97 @@
       "bytes": 1824
     },
     {
-      "path": "motor/herramientas/almacen_fuentes_local.py",
+      "path": "herramientas/almacen_fuentes_local.py",
       "sha256": "6fd4584af55f21efbfaee845aa59419d342f28328acf6b7186cfbb38d2d049ec",
       "bytes": 14956
     },
     {
-      "path": "motor/herramientas/escribir_manifest_ejecucion_completa.py",
+      "path": "herramientas/escribir_manifest_ejecucion_completa.py",
       "sha256": "4ee0dad243813de6a903d5f1c82a0fad1cfe8ba5a82c3faedbc242eebb9eb4aa",
       "bytes": 15125
     },
     {
-      "path": "motor/herramientas/huella_checkpoint_m05.py",
+      "path": "herramientas/huella_checkpoint_m05.py",
       "sha256": "a68467cb34dda3f4f37805cf1302d76a990367e0fcbf396a9bcbf5aed9816918",
       "bytes": 2159
     },
     {
-      "path": "motor/herramientas/localizar_artefacto_durable.py",
+      "path": "herramientas/localizar_artefacto_durable.py",
       "sha256": "7c0fb5d7b05655798ea78aae1656ada7be2c9123c8e31046919f4b95234fc849",
       "bytes": 7752
     },
     {
-      "path": "motor/herramientas/manifest_generacion_territorial.py",
+      "path": "herramientas/manifest_generacion_territorial.py",
       "sha256": "0108e914ebd254702564c4c73d19550d8cc0aeeacaf60b608d5f78446fdf8d9a",
       "bytes": 25516
     },
     {
-      "path": "motor/herramientas/persistir_producto_electoral_operacional.py",
+      "path": "herramientas/persistir_producto_electoral_operacional.py",
       "sha256": "303700e6cda172784641c16a5d3a8ceb0d822435726ab4c877d3582949a5bb1a",
       "bytes": 15847
     },
     {
-      "path": "motor/herramientas/registro_publicaciones_visor.py",
+      "path": "herramientas/registro_publicaciones_visor.py",
       "sha256": "164dd1f1ed8338a68e554ba342278a0a21d1ed1da2b95a14f90648594b56f139",
       "bytes": 19582
     },
     {
-      "path": "motor/herramientas/resolver_activos_durables.py",
+      "path": "herramientas/resolver_activos_durables.py",
       "sha256": "a0dd151b0c088c06b267b50e1662ff661b1f98a4d9a90879b4bfad94c34e9d27",
       "bytes": 28298
     },
     {
-      "path": "motor/herramientas/resolver_release_asset.py",
+      "path": "herramientas/resolver_release_asset.py",
       "sha256": "93307fdc473c6783aeb95766a6cca15604f561c29bb15791a9b1fcee3b0e0366",
       "bytes": 3927
     },
     {
-      "path": "motor/herramientas/validar_portfolio_gerrychain50.py",
+      "path": "herramientas/validar_portfolio_gerrychain50.py",
       "sha256": "0c234476744c462e9e399f46636e02de45dd5cd65351b2eac2027560d4ef04f1",
       "bytes": 4137
     },
     {
-      "path": "motor/herramientas/validar_republicacion_ensemble.py",
+      "path": "herramientas/validar_republicacion_ensemble.py",
       "sha256": "293f128927578c702a36cd0357fecddf8b3f9a9455f3c88681c39f01cbfc8711",
       "bytes": 6024
     },
     {
-      "path": "motor/modulos/01_preparar_base_territorial.py",
+      "path": "modulos/01_preparar_base_territorial.py",
       "sha256": "77c507823f70d76ce7db3204e1603399cc05480ef7ec7416ac141ddcc1c8a422",
       "bytes": 18243
     },
     {
-      "path": "motor/modulos/02_construir_adyacencias.py",
+      "path": "modulos/02_construir_adyacencias.py",
       "sha256": "aa7784f306bf91d1f47024ae59aabce83a98d93452ccee5f5af866bb5248c4a7",
       "bytes": 9659
     },
     {
-      "path": "motor/modulos/03_construir_grafo.py",
+      "path": "modulos/03_construir_grafo.py",
       "sha256": "69673f457a63707caf38fef20d8cb8626b7ef5a24743abcb4221b2abba827daf",
       "bytes": 13467
     },
     {
-      "path": "motor/modulos/04_generar_semillas.py",
+      "path": "modulos/04_generar_semillas.py",
       "sha256": "ace92f4f50775e232a754d16996ce460b808ed4811ceea4216b7395017ad7428",
       "bytes": 16164
     },
     {
-      "path": "motor/modulos/05_optimizar_distritos.py",
+      "path": "modulos/05_optimizar_distritos.py",
       "sha256": "d52dbc6bbe9c102371700ca7d35fd2f41b9d68f56ede02c8efc21898b25529aa",
       "bytes": 28896
     },
     {
-      "path": "motor/modulos/06_consolidar_distritos.py",
+      "path": "modulos/06_consolidar_distritos.py",
       "sha256": "9eb22787d88f9572ea5da292072902e74e31637479c95c2ec004f8f403deca1e",
       "bytes": 14646
     },
     {
-      "path": "motor/modulos/07_agregar_resultados_electorales.py",
+      "path": "modulos/07_agregar_resultados_electorales.py",
       "sha256": "1b8f0c3c0961dd4a6ec19d498464887990bd88c357f8e387617a0f38cc753479",
       "bytes": 63611
     },
     {
-      "path": "motor/modulos/08_integrar_resultados.py",
+      "path": "modulos/08_integrar_resultados.py",
       "sha256": "d074743fc6951bdb28ca6a162ede3d68dbaa97530034e2ece36388c1c6eb69c2",
       "bytes": 9124
     }

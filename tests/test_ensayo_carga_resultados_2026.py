@@ -35,7 +35,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 from herramientas import generar_contratos_infoelectoral_2026 as g  # noqa: E402
 from herramientas import homologacion_candidaturas_2026 as hc  # noqa: E402
@@ -115,15 +115,15 @@ def sha256(p: Path) -> str:
 
 
 def raiz_temporal(td: Path) -> Path:
-    """Enlaces al repositorio salvo `motor/configuracion/` (copias de lo que se reescribe) y `legacy/` (vacío)."""
+    """Enlaces al repositorio salvo `configuracion/` (copias de lo que se reescribe) y `legacy/` (vacío)."""
     r = td / "r"
-    (r / "motor/configuracion").mkdir(parents=True)
+    (r / "configuracion").mkdir(parents=True)
     (r / "legacy").mkdir()
     for p in ROOT.iterdir():
         if p.name not in {"configuracion", "legacy", ".git"}:
             os.symlink(p, r / p.name)
-    for p in (ROOT / "motor/configuracion").iterdir():
-        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "motor/configuracion" / p.name)
+    for p in (ROOT / "configuracion").iterdir():
+        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "configuracion" / p.name)
     return r
 
 
@@ -159,7 +159,7 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
 
     def test_paso_0_antes_de_cargar_la_03_se_para_con_4_sin_escribir(self):
         out = self.raiz / "c.json"
-        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/fuente_infoelectoral_mesas.py"), "resolve",
+        p = subprocess.run([sys.executable, str(ROOT / "herramientas/fuente_infoelectoral_mesas.py"), "resolve",
                             "--root-dir", str(self.raiz), "--election-id", "congreso_soria_2026-11-29", "--territory-id", "nac42",
                             "--election-date", "2026-11-29", "--output", str(out)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 4, p.stderr)
@@ -195,7 +195,7 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
         self.assertEqual(errores_ruta_03(filas_registro(raiz), set(contratos)), [])
         # La 03 por línea de órdenes (como P12) en una provincia, y en proceso las 52 con los totales de la especificación.
         csv_soria = raiz / "soria.csv"
-        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/fuente_infoelectoral_mesas.py"), "convert",
+        p = subprocess.run([sys.executable, str(ROOT / "herramientas/fuente_infoelectoral_mesas.py"), "convert",
                             "--root-dir", str(raiz), "--election-id", "congreso_soria_2026-11-29", "--territory-id", "nac42",
                             "--election-date", "2026-11-29", "--zip", str(z), "--csv", str(csv_soria)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout[-300:] + p.stderr[-300:])

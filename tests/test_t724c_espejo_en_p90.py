@@ -14,19 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github/workflows"
 P90 = WF / "p90-automatico.yml"
 FIJA = ROOT / "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml"  # copia congelada de la 1.0.0 retirada
-SHA256_FIJA = "c98556fc6f8068cb31524dca334530fbbab2fe3ee771fefb87f78799638fc0dd"
+SHA256_FIJA = "56675af28056581a4c97df209c5e685e78b2dcc3d7f3c6cc81b6e691f57e615d"
 
 # Las seis rutas del `paths:` del workflow retirado (con `**` = cero o más directorios) y una ruta cualquiera de cada tipo.
 DISPARAN = [
     "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh",
     "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_windows.ps1",
     "docs/ESTUDIOS/espejo_mac.sh",
-    "motor/herramientas/espejo_unico.py",
+    "herramientas/espejo_unico.py",
     "tests/test_t683e_guiones_so.py",
     "tests/test_t711_espejo_unico.py",
     ".github/workflows/p90-automatico.yml",  # el retirado se vigilaba a sí mismo
 ]
-NO_DISPARAN = ["motor/herramientas/otra_cosa.py", "tests/test_t712_otra.py", "docs/ESTUDIOS/T683_ESPEJO_INE/LEEME.md", "datos/otro.csv"]
+NO_DISPARAN = ["herramientas/otra_cosa.py", "tests/test_t712_otra.py", "docs/ESTUDIOS/T683_ESPEJO_INE/LEEME.md", "datos/otro.csv"]
 
 
 def cargar():
@@ -84,7 +84,7 @@ class Disparo(unittest.TestCase):
     def test_push_y_otros_eventos_nunca_los_lanzan(self):
         for evento in ("push", "schedule", "workflow_run"):
             with self.subTest(evento=evento):
-                self.assertEqual(ensayar_ruta("motor/herramientas/espejo_unico.py", evento), "false")
+                self.assertEqual(ensayar_ruta("herramientas/espejo_unico.py", evento), "false")
 
     def test_sin_base_comparable_en_pr_corren(self):
         paso = paso_decidir(cargar())

@@ -9,7 +9,7 @@ import pandas as pd
 from shapely.geometry import Point
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULE=ROOT/"motor/modulos/07_agregar_resultados_electorales.py"
+MODULE=ROOT/"modulos/07_agregar_resultados_electorales.py"
 spec=importlib.util.spec_from_file_location("m07_agregar_resultados_electorales",MODULE)
 m07=importlib.util.module_from_spec(spec)
 assert spec and spec.loader

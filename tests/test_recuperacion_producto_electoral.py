@@ -171,13 +171,13 @@ class DurableElectoralProductRecoveryCasTests(unittest.TestCase):
             alpha = json.loads(
                 (
                     verify
-                    / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
+                    / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
                 ).read_text(encoding="utf-8")
             )
             beta = json.loads(
                 (
                     verify
-                    / "motor/territorios/beta/evidencia/catalogo/electoral_product_2025.json"
+                    / "territorios/beta/evidencia/catalogo/electoral_product_2025.json"
                 ).read_text(encoding="utf-8")
             )
             self.assertEqual(alpha["run_id"], 501)
@@ -241,7 +241,7 @@ class DurableElectoralProductRecoveryCasTests(unittest.TestCase):
             receipt = json.loads(
                 (
                     verify
-                    / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
+                    / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
                 ).read_text(encoding="utf-8")
             )
             self.assertEqual(receipt["run_id"], 602)

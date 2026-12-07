@@ -48,7 +48,7 @@ class FakeResponse:
 
 class ResolverIndustrialTests(unittest.TestCase):
     def test_asturias_resolves_without_manual_current_election_row(self):
-        catalog = yaml.safe_load((ROOT / "motor/configuracion/elecciones_vigentes.yaml").read_text(encoding="utf-8"))
+        catalog = yaml.safe_load((ROOT / "configuracion/elecciones_vigentes.yaml").read_text(encoding="utf-8"))
         self.assertNotIn("aut03", [r["territory_id"] for r in catalog["territories"]])
         row = resolve("Principado de Asturias", root_dir=ROOT, edition="2025")
         self.assertEqual(row["territory_id"], "aut03")
@@ -58,7 +58,7 @@ class ResolverIndustrialTests(unittest.TestCase):
         self.assertEqual(row["resolution_mode"], "auto_discovered_declaration")
 
     def test_aragon_resolves_from_materialized_contract_without_source_declaration(self):
-        catalog = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         aragon = next(r for r in catalog["territories"] if r["territory_id"] == "aut02")
         self.assertIsNone(aragon["editions"]["2025"]["electoral_source_declaration"])
         row = resolve("Aragón", root_dir=ROOT, edition="2025")
@@ -69,16 +69,16 @@ class ResolverIndustrialTests(unittest.TestCase):
         self.assertEqual(row["resolution_mode"], "materialized_election_contract")
         self.assertEqual(
             row["election_contract"],
-            "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json",
+            "territorios/aut02/config/elecciones/aragon_cortes_2026.json",
         )
 
     def test_aragon_materialized_contract_is_pinned_for_reuse(self):
-        params = ROOT / "motor/territorios/aut02/config/aut02_2025.yaml"
+        params = ROOT / "territorios/aut02/config/aut02_2025.yaml"
         cfg = yaml.safe_load(params.read_text(encoding="utf-8")) or {}
         m07 = (cfg.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}
         self.assertEqual(
             m07.get("election_contract"),
-            "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json",
+            "territorios/aut02/config/elecciones/aragon_cortes_2026.json",
         )
         self.assertFalse((cfg.get("meta") or {}).get("electoral_sources_declaration"))
         contract_path = ROOT / m07["election_contract"]
@@ -87,7 +87,7 @@ class ResolverIndustrialTests(unittest.TestCase):
         self.assertEqual(contract["election_id"], "aragon_cortes_2026-02-08")
         self.assertEqual(contract["election_date"], "2026-02-08")
         source = contract["sources"][0]
-        manifest = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+        manifest = (ROOT / "inputs/MANIFEST.sha256").read_text(encoding="utf-8")
         self.assertIn(
             f'{source["sha256"]}  {source["path"]}',
             manifest,
@@ -355,11 +355,11 @@ class EmbeddedContractTests(unittest.TestCase):
             params = root / "params.yaml"
             params.write_text(yaml.safe_dump({
                 "meta": {"territory_id": "demo", "year": 2025, "run_name": "demo_2025"},
-                "io": {"cache": {"dir": "motor/territorios/demo/.cache/{run_name}"}},
+                "io": {"cache": {"dir": "territorios/demo/.cache/{run_name}"}},
                 "modulos": {
                     "modulo_06_consolidar_distritos": {
-                        "out_geojson": "motor/territorios/demo/.cache/{run_name}/{run_name}_m06_secciones.geojson.zip",
-                        "out_district_geojson": "motor/territorios/demo/.cache/{run_name}/{run_name}_m06_distritos.geojson.zip",
+                        "out_geojson": "territorios/demo/.cache/{run_name}/{run_name}_m06_secciones.geojson.zip",
+                        "out_district_geojson": "territorios/demo/.cache/{run_name}/{run_name}_m06_distritos.geojson.zip",
                         "id_field": "CUSEC_KEY",
                         "district_field": "district_id",
                     }
@@ -974,8 +974,8 @@ class StructuralProvenancePackagingTests(unittest.TestCase):
 class DirectEntrypointTests(unittest.TestCase):
     def test_electoral_tools_run_by_direct_path(self):
         for relative in (
-            "motor/herramientas/preparar_fuente_electoral.py",
-            "motor/herramientas/validar_paquete_electoral.py",
+            "herramientas/preparar_fuente_electoral.py",
+            "herramientas/validar_paquete_electoral.py",
         ):
             with self.subTest(tool=relative):
                 result = subprocess.run(

@@ -19,7 +19,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-W = ROOT / "motor/herramientas" / "contador_worker"
+W = ROOT / "herramientas" / "contador_worker"
 PROHIBIDO = re.compile(r"console\.|cookie|localStorage|sessionStorage|credentials|CF-Connecting-IP|User-Agent|Referer|X-Forwarded", re.I)
 
 

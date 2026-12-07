@@ -2,13 +2,13 @@
 
 Las regresiones que fijan recuentos, receipts y linajes exactos de territorios reales se evalúan
 sobre esta raíz. Código y fixtures se enlazan al repositorio vivo; las zonas de estado que
-reescribe cada ejecución completa (motor/configuracion/, motor/orchestracion/, publicado/dashboard/ y
+reescribe cada ejecución completa (configuracion/, orchestracion/, publicado/dashboard/ y
 config/ y evidencia/ de cada territorio) contienen sólo los ficheros que existían en aee8215e:
 los idénticos se enlazan, los reescritos después se toman de
 tests/fixtures/raiz_congelada_aee8215e/overlay y los añadidos después no aparecen.
 
-T-220: en aee8215e las carpetas llevaban el id viejo (`motor/territorios/galicia`); la raíz congelada las conserva con ese
-nombre y enlaza cada carpeta viva renombrada (`motor/territorios/aut12`) bajo su id viejo. Un fichero de aee8215e se busca
+T-220: en aee8215e las carpetas llevaban el id viejo (`territorios/galicia`); la raíz congelada las conserva con ese
+nombre y enlaza cada carpeta viva renombrada (`territorios/aut12`) bajo su id viejo. Un fichero de aee8215e se busca
 en su ruta viva (id nuevo, `config/<nuevo>_AAAA.yaml`) y solo se enlaza si su sha256 coincide.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 from ddd_core import territorio_ids  # noqa: E402
 
 FIXTURE = ROOT / "tests/fixtures/raiz_congelada_aee8215e"
-FROZEN = re.compile(r"^(configuracion|orchestracion|publicado/dashboard|motor/territorios/[^/]+/(config|evidencia))$")
+FROZEN = re.compile(r"^(configuracion|orchestracion|publicado/dashboard|territorios/[^/]+/(config|evidencia))$")
 
 
 def _sha(path: Path) -> str:
@@ -77,7 +77,7 @@ def _materialize_frozen(relative: str, files: dict[str, str], root: Path) -> Non
 def _mirror(src: Path, dst: Path, files: dict[str, str], root: Path, rel_src: str | None = None) -> None:
     dst.mkdir(parents=True, exist_ok=True)
     viejos = {}
-    if src == ROOT / "motor/territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
+    if src == ROOT / "territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
         viejos = {t.id: t.id_legacy for t in territorio_ids.tabla().values()}
     for entry in src.iterdir():
         if entry.name == ".git":
@@ -85,7 +85,7 @@ def _mirror(src: Path, dst: Path, files: dict[str, str], root: Path, rel_src: st
         nombre = viejos.get(entry.name, entry.name)
         rel = f"{rel_src}/{nombre}" if rel_src else entry.relative_to(ROOT).as_posix()
         if nombre != entry.name:
-            rel = f"motor/territorios/{nombre}"
+            rel = f"territorios/{nombre}"
         if FROZEN.match(rel):
             (root / rel).mkdir(parents=True, exist_ok=True)
             _materialize_frozen(rel, files, root)
@@ -98,17 +98,17 @@ def _mirror(src: Path, dst: Path, files: dict[str, str], root: Path, rel_src: st
 
 # T-297 (Deslinde 1.1): la evidencia pre-M04 de aee8215e se acreditó con M02 7.3.3 y M03 7.5.0; desde M02 7.4.0 /
 # M03 7.6.0 (shared_border_m) su binding ya no casa con el código vivo. La raíz congelada monta esas dos versiones
-# archivadas (como motor/herramientas/verificar_evidencia_n08_readonly con las suyas), salvo con codigo_vivo=True.
+# archivadas (como herramientas/verificar_evidencia_n08_readonly con las suyas), salvo con codigo_vivo=True.
 MODULOS_DE_LA_EPOCA = {"02_construir_adyacencias.py": "legacy/modulo02/02_construir_adyacencias_v7.3.3.py",
                        "03_construir_grafo.py": "legacy/modulo03/03_construir_grafo_v7.5.0.py"}
 
 
 def _modulos_de_la_epoca(tmp: Path) -> None:
-    destino = tmp / "motor/modulos"
+    destino = tmp / "modulos"
     if destino.is_symlink():
         destino.unlink()
     destino.mkdir(exist_ok=True)
-    for item in sorted((ROOT / "motor/modulos").iterdir()):
+    for item in sorted((ROOT / "modulos").iterdir()):
         if (destino / item.name).exists() or (destino / item.name).is_symlink():
             continue
         archivado = MODULOS_DE_LA_EPOCA.get(item.name)

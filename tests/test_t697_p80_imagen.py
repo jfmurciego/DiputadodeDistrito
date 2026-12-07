@@ -33,7 +33,7 @@ OTRO_PY = f"{_mayor}.{int(_menor) + 2}.{_parche}"  # otro menor (el desajuste de
 OTRO_PARCHE = f"{_mayor}.{_menor}.{int(_parche) + 5}"
 VER = lambda nombre: PINES[nombre.lower()]  # noqa: E731  entorno que cumple el lock
 JOBS_MOTOR = ("bateria", "competicion", "aceptacion", "linea_base")
-MOTOR = re.compile(r"motor/modulos/0[1-5]|ddd_motor2|deslinde|procedimiento\.sh|gerrychain|"
+MOTOR = re.compile(r"modulos/0[1-5]|ddd_motor2|deslinde|procedimiento\.sh|gerrychain|"
                    r"bateria_motor\.py\s+(entradas|motor|competir|huella|indicadores|aceptacion|matriz)")
 # Pasos de OTROS workflows que llaman al motor fuera de la imagen: hallazgo documentado en la tabla B, no corregido aquí (T-697).
 FUERA_CONOCIDOS = {
@@ -98,7 +98,7 @@ class ComprobarEntorno(unittest.TestCase):
     def test_cli_en_este_interprete(self):
         """Ejecución real: fuera de la imagen (otro CPython) sale 3 con el motivo; dentro, con la imagen de P20, sale 0 si el entorno es el del lock."""
         env = {"GITHUB_SHA": SHA, "DDD_IMAGEN": IMAGEN, "PATH": "/usr/bin:/bin"}
-        r = subprocess.run([sys.executable, "motor/herramientas/entorno_imagen.py", "comprobar"], cwd=ROOT, env=env,
+        r = subprocess.run([sys.executable, "herramientas/entorno_imagen.py", "comprobar"], cwd=ROOT, env=env,
                            capture_output=True, text=True)
         if platform.python_version() == PY_IMAGEN:
             self.assertIn(r.returncode, (0, 3), r.stdout + r.stderr)  # 3 solo si faltan dependencias del lock
@@ -179,9 +179,9 @@ class HuellasDeLaLineaBase(unittest.TestCase):
     def test_cli_comparar_codigos_de_salida(self):
         for texto, rc in ((RESUMEN_311, 0), (RESUMEN_313, 5)):
             f = _tmp(texto)
-            r = subprocess.run([sys.executable, "motor/herramientas/p80_linea_base.py", "comparar", str(f)], cwd=ROOT, capture_output=True, text=True)
+            r = subprocess.run([sys.executable, "herramientas/p80_linea_base.py", "comparar", str(f)], cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(r.returncode, rc, r.stdout)
-        self.assertEqual(subprocess.run([sys.executable, "motor/herramientas/p80_linea_base.py", "comparar", "/no/existe"], cwd=ROOT,
+        self.assertEqual(subprocess.run([sys.executable, "herramientas/p80_linea_base.py", "comparar", "/no/existe"], cwd=ROOT,
                                         capture_output=True, text=True).returncode, 5)
 
     def test_el_job_linea_base_de_p80(self):
@@ -197,7 +197,7 @@ class HuellasDeLaLineaBase(unittest.TestCase):
 ESCRITOR = """
 import zipfile, pathlib
 t = {t!r}
-c = pathlib.Path("motor/territorios") / t / ".cache/ddd/preparacion" / f"{{t}}_2026"
+c = pathlib.Path("territorios") / t / ".cache/ddd/preparacion" / f"{{t}}_2026"
 c.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(c / f"{{t}}_2026_{nombre}.geojson.zip", "w") as z:
     z.writestr("x.geojson", {contenido!r})
@@ -207,10 +207,10 @@ with zipfile.ZipFile(c / f"{{t}}_2026_{nombre}.geojson.zip", "w") as z:
 def _raiz_falsa(t="nac06", cuerpo4="formacion", cuerpo5="optimizacion"):
     """Árbol mínimo con los dos módulos como scripts que escriben un zip real pequeño en la caché del territorio."""
     raiz = Path(tempfile.mkdtemp())
-    (raiz / "motor/modulos").mkdir()
-    (raiz / "motor/modulos/04_generar_semillas.py").write_text(ESCRITOR.format(t=t, nombre="m04_semillas", contenido=cuerpo4), encoding="utf-8")
-    (raiz / "motor/modulos/05_optimizar_distritos.py").write_text(ESCRITOR.format(t=t, nombre="m05_distritos_optimizados", contenido=cuerpo5), encoding="utf-8")
-    (raiz / "motor/territorios" / t / "config").mkdir(parents=True)
+    (raiz / "modulos").mkdir()
+    (raiz / "modulos/04_generar_semillas.py").write_text(ESCRITOR.format(t=t, nombre="m04_semillas", contenido=cuerpo4), encoding="utf-8")
+    (raiz / "modulos/05_optimizar_distritos.py").write_text(ESCRITOR.format(t=t, nombre="m05_distritos_optimizados", contenido=cuerpo5), encoding="utf-8")
+    (raiz / "territorios" / t / "config").mkdir(parents=True)
     return raiz
 
 
@@ -244,7 +244,7 @@ class FormarYPreparar(unittest.TestCase):
 
     def test_modulo_que_falla_no_deja_huella(self):
         raiz = _raiz_falsa()
-        (raiz / "motor/modulos/04_generar_semillas.py").write_text("import sys; sys.exit(3)\n", encoding="utf-8")
+        (raiz / "modulos/04_generar_semillas.py").write_text("import sys; sys.exit(3)\n", encoding="utf-8")
         out = Path(tempfile.mkdtemp())
         lb_.formar(out, raiz=raiz, territorios=("nac06",))
         r = self._resumen(out)
@@ -253,7 +253,7 @@ class FormarYPreparar(unittest.TestCase):
 
     def test_herramienta_ausente_para_con_su_codigo(self):
         raiz = _raiz_falsa()
-        (raiz / "motor/modulos/05_optimizar_distritos.py").unlink()
+        (raiz / "modulos/05_optimizar_distritos.py").unlink()
         self.assertEqual(lb_.formar(Path(tempfile.mkdtemp()), raiz=raiz, territorios=("nac06",)), lb_.SALIDA_HERRAMIENTA)
 
     def test_huella_zip_de_un_zip_real_y_ausente(self):
@@ -329,15 +329,15 @@ class WorkflowP80(unittest.TestCase):
 
     def test_los_scripts_son_bash_valido_y_ejecutables(self):
         for f in ("p80_en_imagen.sh", "p80_cadenas.sh"):
-            ruta = ROOT / "motor/herramientas" / f
+            ruta = ROOT / "herramientas" / f
             self.assertEqual(subprocess.run(["bash", "-n", str(ruta)]).returncode, 0, f)
-        self.assertTrue((ROOT / "motor/herramientas" / "p80_en_imagen.sh").stat().st_mode & 0o111)
+        self.assertTrue((ROOT / "herramientas" / "p80_en_imagen.sh").stat().st_mode & 0o111)
 
     def test_el_envoltorio_falla_cerrado_sin_sha_ni_orden(self):
-        r = subprocess.run(["bash", "motor/herramientas/p80_en_imagen.sh", "parar"], cwd=ROOT, env={"PATH": "/usr/bin:/bin"},
+        r = subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "parar"], cwd=ROOT, env={"PATH": "/usr/bin:/bin"},
                            capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
-        r = subprocess.run(["bash", "motor/herramientas/p80_en_imagen.sh", "nada"], cwd=ROOT, env={"PATH": "/usr/bin:/bin", "GITHUB_SHA": SHA},
+        r = subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "nada"], cwd=ROOT, env={"PATH": "/usr/bin:/bin", "GITHUB_SHA": SHA},
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
 
@@ -351,7 +351,7 @@ class WorkflowP80(unittest.TestCase):
         for f in ("docker", "aws"):
             (d / f).chmod(0o755)
         env = {"PATH": f"{d}:/usr/bin:/bin", "GITHUB_SHA": SHA, "FAKE_COINCIDE": "1" if coincide else "0"}
-        return subprocess.run(["bash", "motor/herramientas/p80_en_imagen.sh", "arrancar"], cwd=ROOT, env=env, capture_output=True, text=True)
+        return subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "arrancar"], cwd=ROOT, env=env, capture_output=True, text=True)
 
     def test_arrancar_exige_que_la_imagen_sea_la_del_arbol(self):
         r = self._arrancar(coincide=True)
@@ -366,7 +366,7 @@ class WorkflowP80(unittest.TestCase):
         (d / "docker").write_text('#!/usr/bin/env bash\nprintf "%s\\n" "$@"\n', encoding="utf-8")
         (d / "docker").chmod(0o755)
         env = {"PATH": f"{d}:/usr/bin:/bin", "GITHUB_SHA": SHA, "T": "nac06"}
-        r = subprocess.run(["bash", "motor/herramientas/p80_en_imagen.sh", "ejecutar", "python", "x.py"], cwd=ROOT, env=env, capture_output=True, text=True)
+        r = subprocess.run(["bash", "herramientas/p80_en_imagen.sh", "ejecutar", "python", "x.py"], cwd=ROOT, env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         args = r.stdout.split()
         self.assertIn("T", args)

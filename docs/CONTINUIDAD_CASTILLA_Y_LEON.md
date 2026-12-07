@@ -26,7 +26,7 @@ No reconstruir el estado desde conversaciones si estos documentos y GitHub Actio
 
 ## 3. Estado territorial Castilla y León
 
-Configuración activa: `motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml`, versión 0.9.0, estado `candidate_m06` en el momento de CYL-05.
+Configuración activa: `territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml`, versión 0.9.0, estado `candidate_m06` en el momento de CYL-05.
 
 Datos estructurales certificados:
 - 3.506 secciones censales;
@@ -99,7 +99,7 @@ M06 no cambia `district_id`; materializa y audita la solución M05.
 
 M07 **no está bloqueado por ingeniería**. Está bloqueado por fuente de datos.
 
-El repositorio contiene actualmente una fuente electoral seccional explícita: `motor/inputs/rtve_aragon_2026_secciones.json`, correspondiente a Aragón. No existe en el repositorio una fuente electoral validada de Castilla y León que pueda usarse honestamente para M07.
+El repositorio contiene actualmente una fuente electoral seccional explícita: `inputs/rtve_aragon_2026_secciones.json`, correspondiente a Aragón. No existe en el repositorio una fuente electoral validada de Castilla y León que pueda usarse honestamente para M07.
 
 No reutilizar, extrapolar ni adaptar silenciosamente los datos de Aragón. Para abrir CYL-06/M07 se requiere incorporar una fuente electoral territorial adecuada, con origen, elección, nivel de detalle, claves de sección/mesa y checksum documentados.
 

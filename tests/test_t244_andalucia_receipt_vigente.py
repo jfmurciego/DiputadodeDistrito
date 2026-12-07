@@ -30,7 +30,7 @@ from herramientas.consumir_par_fuentes_legislatura import (
 
 ROOT = Path(__file__).resolve().parents[1]
 RECEIPT_253F = (
-    "motor/territorios/aut01/evidencia/fuentes_territoriales/2025/"
+    "territorios/aut01/evidencia/fuentes_territoriales/2025/"
     "253f7c0dc82793977197c5dad117d30f1cd96ceaf0d8cab696c0c36bb6111b09/40946875467/receipt.json"
 )
 

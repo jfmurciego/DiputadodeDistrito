@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import doble_vuelta_votos_aut as d  # noqa: E402
 
 DV = ROOT / "datos/resultados/doble_vuelta_autonomicas"
@@ -21,8 +21,8 @@ class MayorResto(unittest.TestCase):
 
 class Cuadre(unittest.TestCase):
     def _comp(self, raiz: Path):
-        (raiz / "motor/datos/composicion/runs").mkdir(parents=True)
-        (raiz / "motor/datos/composicion/runs/autXX_1.csv").write_text(
+        (raiz / "datos/composicion/runs").mkdir(parents=True)
+        (raiz / "datos/composicion/runs/autXX_1.csv").write_text(
             "seccion,distrito,poblacion\n3300101001,0,100\n3300101002,1,300\n", encoding="utf-8")
 
     def test_municipio_se_reparte_sin_perder_votos(self):

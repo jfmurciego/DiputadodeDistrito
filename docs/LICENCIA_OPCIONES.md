@@ -38,8 +38,8 @@ la propiedad intelectual.
 | Web (portada `web/visor/v4/index.html`) | Rótulo «INVESTIGACIÓN VERIFICABLE»; la descripción para buscadores dice «la investigación verificable». |
 | Web (pie de todas las páginas) | «© 2026 … Todos los derechos reservados» y la reserva de acciones legales frente a plagio, reproducción no autorizada y falsa atribución. |
 | Web, «Metodología» (`documentacion/documentacion_publica/docs/metodo.md` 2.0.1) | Ya corregida (T-463): el código «se puede leer en GitHub, para que cualquiera pueda revisarlo. Su uso, copia o modificación requiere permiso escrito del autor». |
-| `motor/paquetes/deslinde/README.md` y `pyproject.toml` | «Paquete privado (D-94). La licencia la fija #744; hasta entonces, sin licencia de uso.» |
-| Registro de la propiedad intelectual (T-281, #995) | Presentado el 23-11 como «Programa de ordenador» (Deslinde 1.0), con copia identificativa, memoria y declaración de uso de IA (`docs/PLAN.md`). El paquete se genera con `motor/herramientas/preparar_paquete_pi.py`; los ficheros presentados no se guardan en el proyecto. |
+| `paquetes/deslinde/README.md` y `pyproject.toml` | «Paquete privado (D-94). La licencia la fija #744; hasta entonces, sin licencia de uso.» |
+| Registro de la propiedad intelectual (T-281, #995) | Presentado el 23-11 como «Programa de ordenador» (Deslinde 1.0), con copia identificativa, memoria y declaración de uso de IA (`docs/PLAN.md`). El paquete se genera con `herramientas/preparar_paquete_pi.py`; los ficheros presentados no se guardan en el proyecto. |
 | D-196 (22-11) | El proyecto sigue público en GitHub; Deslinde se protege con la licencia propietaria y el registro. El código de Deslinde y su definición formal son públicos, también en el historial; las versiones antiguas siguen bajo Apache-2.0. Se cancela el proyecto aparte «de publicación» (T-445). |
 
 **No comprobado desde aquí:** la licencia que muestran en Zenodo los dos depósitos y qué ficheros contienen (Zenodo no
@@ -55,7 +55,7 @@ es accesible desde la sesión en la nube). Conviene mirarlo en la web de Zenodo 
    cerrados. Los datos se salvan porque `datos/abiertos/README.md` declara su propia licencia; las reglas y el
    validador, no.
 3. **«Reglas y validador en CC BY 4.0», pero nadie sabe cuáles son.** Ningún fichero dice que esté bajo esa excepción, y
-   las reglas viven dentro del paquete de Deslinde (`motor/paquetes/deslinde/src/deslinde/reglas/`), que su propio README
+   las reglas viven dentro del paquete de Deslinde (`paquetes/deslinde/src/deslinde/reglas/`), que su propio README
    declara «sin licencia de uso». Además, CC BY 4.0 dice expresamente que no da derechos de patente («Patent and
    trademark rights are not licensed under this Public License»): es una licencia pensada para obras, no para código.
 4. **El README de Deslinde está desfasado.** Habla de «paquete privado (D-94)» y de una licencia pendiente (#744), cuando

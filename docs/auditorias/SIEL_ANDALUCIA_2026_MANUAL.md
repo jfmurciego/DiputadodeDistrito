@@ -87,7 +87,7 @@ test "$(shasum -a 256 andalucia-section-locator.csv | awk '{print $1}')" = "13ff
 ```bash
 rm -rf .ddd-siel-andalucia-2026
 
-python motor/herramientas/adquirir_siel_andalucia_2026.py \
+python herramientas/adquirir_siel_andalucia_2026.py \
   --out .ddd-siel-andalucia-2026 \
   --workers 32 \
   --section-index andalucia-section-locator.csv \
@@ -128,7 +128,7 @@ No aceptar un snapshot parcial ni sustituir votos SIEL por los votos del índice
 ```bash
 rm -rf .ddd-electoral-package
 
-python motor/herramientas/adaptador_siel_andalucia_2026.py \
+python herramientas/adaptador_siel_andalucia_2026.py \
   --snapshot .ddd-siel-andalucia-2026 \
   --out .ddd-electoral-package \
   --sections-sha256 "$(jq -r .sections_sha256 .ddd-siel-andalucia-2026/manifest.json)" \

@@ -1,7 +1,7 @@
-"""T-721: toda descarga de la cadena pasa por motor/herramientas/descargar_artefacto.py: cuota reintentada y respaldo en R2 con sha256.
+"""T-721: toda descarga de la cadena pasa por herramientas/descargar_artefacto.py: cuota reintentada y respaldo en R2 con sha256.
 
 Respuestas de `gh`, de la API y de R2 simuladas; sin red ni esperas reales. Cada caso con su control negativo.
-T-598b (P20 1.1.0): los productos de la cadena van a R2 (`motor/herramientas/producto_r2.py`). El paso de P20 del ensayo ya no baja de
+T-598b (P20 1.1.0): los productos de la cadena van a R2 (`herramientas/producto_r2.py`). El paso de P20 del ensayo ya no baja de
 Actions: el ensayo con las provincias comprueba que lo lee de R2 y falla cerrado sin él (44), sin ir a Actions; los diagnósticos de
 P20 también se leen de R2 (0 descargas `--sin-respaldo`). Los respaldos de Actions que quedan (runs anteriores) van por el envoltorio.
 """
@@ -202,7 +202,7 @@ class EnsayoCadena(unittest.TestCase):
 
     def _territorios(self):
         import csv
-        filas = [l for l in (self.RAIZ / "motor/configuracion" / "notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
+        filas = [l for l in (self.RAIZ / "configuracion" / "notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
                  if not l.startswith("#")]
         return [r["codigo"].lower() for r in csv.DictReader(filas) if r["ambito"] == "NAC"]
 
@@ -294,7 +294,7 @@ class BuclesDeCandidatos(unittest.TestCase):
             cmd.write_text('#!/bin/bash\necho "$@" >> "$LOG"\nn=$(wc -l < "$LOG"); '
                            'case "$n" in ' + " ".join(f"{i + 1}) echo causa-{c} >&2; exit {c};;" for i, c in enumerate(codigos)) + ' esac\n', encoding="utf-8")
             cmd.chmod(0o755)
-            script = ('set -euo pipefail\nsource motor/herramientas/descargar_candidato.sh\nelegido=ninguno\n'
+            script = ('set -euo pipefail\nsource herramientas/descargar_candidato.sh\nelegido=ninguno\n'
                       'for run in 301 302 303; do\n  if ! baja_candidato --repo o/r --run-id "$run" --name "ddd-x-$run" --dir "$TMPD/$run"; then continue; fi\n'
                       '  elegido=$run; break\ndone\necho "elegido=$elegido"\n')
             env = dict(os.environ, DDD_DESCARGA_CMD=str(cmd), LOG=f"{td}/log", TMPD=td)
@@ -328,7 +328,7 @@ class BuclesDeCandidatos(unittest.TestCase):
             # T-598b: los 2 diagnósticos de P20 (antes `--sin-respaldo`) se leen de R2 con producto_r2.py: ninguna queda aquí
             self.assertEqual(re.findall(r"descargar_artefacto[^\n]*>/dev/null 2>&1", texto).__len__(), 0, nombre)
             self.assertIn("baja_candidato", texto)
-            self.assertIn("source motor/herramientas/descargar_candidato.sh", texto)
+            self.assertIn("source herramientas/descargar_candidato.sh", texto)
 
 
 class PresupuestoPorJob(unittest.TestCase):

@@ -28,4 +28,4 @@ Aprobada por el propietario el 08-11. Maqueta navegable: https://claude.ai/artif
 ## Límites
 - `provincias.json` y `comunidades.json` son geometría de la maqueta (INE CC BY 4.0, vía el espejo del Observatorio, D-8,
   con nombres en español). En producción se usa la geometría propia del proyecto.
-- Votos y escaños: `motor/configuracion/resultados_oficiales_congreso_2023.csv` (BOE-A-2023-18907, sha256 c7a636f2…).
+- Votos y escaños: `configuracion/resultados_oficiales_congreso_2023.csv` (BOE-A-2023-18907, sha256 c7a636f2…).

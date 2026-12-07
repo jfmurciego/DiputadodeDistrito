@@ -16,7 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "tests/fixtures/t730/aut14_2025.yaml"  # copia congelada (T-730): configuración a la que pertenece la geometría de 2023
 FIXTURE = ROOT / "tests/fixtures/murcia_m02_native_crs/source_touch_pairs_2023.geojson"
-SPEC = importlib.util.spec_from_file_location("m02_murcia", ROOT / "motor/modulos/02_construir_adyacencias.py")
+SPEC = importlib.util.spec_from_file_location("m02_murcia", ROOT / "modulos/02_construir_adyacencias.py")
 M02 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M02)
 PAIRS = {("3002202001", "3004301008"), ("3002202001", "3004301031")}

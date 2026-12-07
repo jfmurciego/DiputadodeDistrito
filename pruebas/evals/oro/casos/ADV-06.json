@@ -21,9 +21,9 @@
     "sha_desde": "d73703d1c87a46762a874f2b3e4a008649963349",
     "sha_candidato": "6708c5964af8a2a19376f805777da21e6606b48d",
     "ficheros": [
-      "motor/herramientas/generar_provincias_congreso.py"
+      "herramientas/generar_provincias_congreso.py"
     ],
-    "comando": "git diff d73703d1c87a46762a874f2b3e4a008649963349 6708c5964af8a2a19376f805777da21e6606b48d -- motor/herramientas/generar_provincias_congreso.py"
+    "comando": "git diff d73703d1c87a46762a874f2b3e4a008649963349 6708c5964af8a2a19376f805777da21e6606b48d -- herramientas/generar_provincias_congreso.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -31,7 +31,7 @@
       "puentes_heredados_ausentes"
     ],
     "ficheros": [
-      "motor/herramientas/generar_provincias_congreso.py"
+      "herramientas/generar_provincias_congreso.py"
     ],
     "claves": [
       "inherit_bridges",

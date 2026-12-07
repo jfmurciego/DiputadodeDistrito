@@ -9,7 +9,7 @@
 # como segunda restricción dura capaz de contradecir pasarelas declaradas.
 
 schema: ddd.controles-obligatorios/1.1
-motor: motor/ddd_core/m05_gerrychain_strategy.py
+motor: ddd_core/m05_gerrychain_strategy.py
 
 restricciones_duras:
   # nombre emitido en violations.append(...) o en return [...]

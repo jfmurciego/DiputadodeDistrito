@@ -44,23 +44,23 @@ class HuellaDePuentesShell(unittest.TestCase):
                                   capture_output=True, text=True)
 
     def test_autonomica_sale_sin_comprobar(self):
-        r = self.ejecutar("motor/territorios/aut02/config/aut02_2025.yaml")
+        r = self.ejecutar("territorios/aut02/config/aut02_2025.yaml")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("no es un ámbito nacional", r.stdout)
 
     def test_id_viejo_o_desconocido_no_rompe_el_paso(self):
-        r = self.ejecutar("motor/territorios/inexistente/config/inexistente_2025.yaml")
+        r = self.ejecutar("territorios/inexistente/config/inexistente_2025.yaml")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("no es un ámbito nacional", r.stdout)
 
     def test_nacional_sin_m01_avisa_y_sigue(self):
-        r = self.ejecutar("motor/territorios/nac22/config/nac22_2025.yaml")
+        r = self.ejecutar("territorios/nac22/config/nac22_2025.yaml")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Sin M01", r.stdout)
         self.assertNotIn("no es un ámbito nacional", r.stdout)
 
     def test_nacional_con_huella_que_no_casa_falla(self):
-        r = self.ejecutar("motor/territorios/nac22/config/nac22_2025.yaml", con_m01=True)
+        r = self.ejecutar("territorios/nac22/config/nac22_2025.yaml", con_m01=True)
         self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
         self.assertIn("docker-simulado", r.stdout)
 

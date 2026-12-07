@@ -9,8 +9,8 @@ from herramientas import registrar_anomalias_n08 as registry
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
-COMPONENTS = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/COMPONENTES_POBLACION.csv"
+PRODUCT = ROOT / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
+COMPONENTS = ROOT / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/COMPONENTES_POBLACION.csv"
 
 
 def test_registry_extracts_all_archived_anomalies_without_creating_edges(tmp_path):

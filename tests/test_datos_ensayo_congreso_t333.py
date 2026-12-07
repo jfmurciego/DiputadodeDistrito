@@ -25,7 +25,7 @@ PARTIDAS = {"nac22": ["2221301002"], "nac42": [], "nac52": ["5200108002"]}  # So
 
 
 def _m07():
-    spec = importlib.util.spec_from_file_location("ddd_m07_t333", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
+    spec = importlib.util.spec_from_file_location("ddd_m07_t333", ROOT / "modulos/07_agregar_resultados_electorales.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -77,7 +77,7 @@ class Manifest(unittest.TestCase):
 
     def test_cuadra_con_los_contratos_de_ensayo_si_estan(self):
         # Con #800 (T-332) fusionada, expected del contrato = totales del MANIFEST y la huella es la del MANIFEST (T-391: sin pendientes).
-        contratos = (yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")) or {})["contracts"]
+        contratos = (yaml.safe_load((ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")) or {})["contracts"]
         for tid, f in self.m["files"].items():
             c = contratos.get(f["election_id_ensayo"])
             if c is None:

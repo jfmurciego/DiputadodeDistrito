@@ -25,8 +25,8 @@ SHA_P, SHA_S = "a" * 64, "b" * 64
 
 def cfg(p=SHA_P, s=SHA_S):
     c = json.loads(json.dumps(CFG))
-    c["generation_state"] = {"source_inputs": [{"path": "motor/inputs/65034.csv.zip", "sha256": p, "role": "population"},
-                                               {"path": "motor/inputs/seccionado_2025.zip", "sha256": s,
+    c["generation_state"] = {"source_inputs": [{"path": "inputs/65034.csv.zip", "sha256": p, "role": "population"},
+                                               {"path": "inputs/seccionado_2025.zip", "sha256": s,
                                                 "role": "target_sectioning"}]}
     return c
 
@@ -75,8 +75,8 @@ class CodigoOficial(unittest.TestCase):
         for viejo, nuevo, cod in (("congreso_alava", "nac01", "NAC01"), ("la_rioja", "aut17", "AUT17"),
                                   ("congreso_la_rioja", "nac26", "NAC26"), ("melilla", "aut19", "AUT19")):
             with self.subTest(t=viejo):
-                a = _territorio(Path(f"motor/territorios/{viejo}/config/{viejo}_2025.yaml"))
-                b = _territorio(Path(f"motor/territorios/{nuevo}/config/{nuevo}_2025.yaml"))
+                a = _territorio(Path(f"territorios/{viejo}/config/{viejo}_2025.yaml"))
+                b = _territorio(Path(f"territorios/{nuevo}/config/{nuevo}_2025.yaml"))
                 self.assertNotEqual(a, b)  # la carpeta cambia…
                 self.assertEqual(codigo(a), cod)
                 self.assertEqual(semillas(cfg(), a, 10), semillas(cfg(), b, 10))  # …y la semilla no
@@ -95,9 +95,9 @@ class CodigoOficial(unittest.TestCase):
 
     def test_descripcion_registra_codigo_y_tabla(self):
         d = descripcion(cfg(), "congreso_alava", 3)
-        tabla = ROOT / "motor/configuracion" / "notacion_territorial.csv"
+        tabla = ROOT / "configuracion" / "notacion_territorial.csv"
         self.assertEqual((d["esquema"], d["codigo"]), ("ddd-semilla-publica/2", "NAC01"))
-        self.assertEqual(d["tabla_maestra"], {"ruta": "motor/configuracion/notacion_territorial.csv",
+        self.assertEqual(d["tabla_maestra"], {"ruta": "configuracion/notacion_territorial.csv",
                                               "sha256": hashlib.sha256(tabla.read_bytes()).hexdigest()})
         self.assertIn("codigo_semilla", d["derivacion"])
 
@@ -110,8 +110,8 @@ class CodigoOficial(unittest.TestCase):
     def test_huella_motor2_incluye_la_tabla_maestra(self):
         from ddd_motor2.produccion import huella_motor
         ficheros = huella_motor()["engine_files"]
-        self.assertIn("motor/configuracion/notacion_territorial.csv", ficheros)
-        self.assertIn("motor/ddd_core/territorio_ids.py", ficheros)
+        self.assertIn("configuracion/notacion_territorial.csv", ficheros)
+        self.assertIn("ddd_core/territorio_ids.py", ficheros)
 
 
 class Reproducibilidad(unittest.TestCase):

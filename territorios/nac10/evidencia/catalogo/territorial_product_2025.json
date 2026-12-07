@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac10",
+  "territory_name": "Congreso Cáceres",
+  "edition": "2025",
+  "run_id": 46998529785,
+  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac10",
+  "artifact_sha256": "fbeb4a7f019d45dd4abb6c1139354c9fd8a97724b59e5a767dce0fb638bb9327",
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac10/evidencia/generaciones_m06/46998529785.json"
+}

@@ -23,7 +23,7 @@ import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT))
 from herramientas import aws_r2  # noqa: E402
 import campana_estado as ce  # noqa: E402
@@ -72,7 +72,7 @@ class AwsColgadoDeVerdad(unittest.TestCase):
 
     def test_cli_para_los_yaml_sale_124(self):
         env = dict(os.environ, R2_ACCOUNT_ID="c", DDD_AWS_ESPERAS_S="0,0")  # sin dormir de verdad
-        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/aws_r2.py"), "s3api", "list-objects-v2", "--bucket", "b"],
+        r = subprocess.run([sys.executable, str(ROOT / "herramientas/aws_r2.py"), "s3api", "list-objects-v2", "--bucket", "b"],
                            env=env, capture_output=True, text=True, timeout=120)
         # tres intentos de 1 s, sin esperas: el tope total es acotado, nunca el del job
         self.assertEqual(r.returncode, 124)
@@ -283,8 +283,8 @@ class CierreRepetible(BaseCierre):
         self.assertEqual((r2["sha"], int(git(self.remoto, "rev-list", "--count", "main"))), (sha, antes + 1))
         self.assertEqual(json.loads(self.alm.leer("campanas/900/cierre.json"))["sha"], sha)
         ficheros = git(self.remoto, "show", "--name-only", "--format=", "main").split()
-        for f in ("datos/a.json", "datos/n.json", "motor/territorios/aut11/evidencia/ejecuciones_completas/900.json",
-                  "motor/territorios/nac22/evidencia/ejecuciones_completas/900.json"):
+        for f in ("datos/a.json", "datos/n.json", "territorios/aut11/evidencia/ejecuciones_completas/900.json",
+                  "territorios/nac22/evidencia/ejecuciones_completas/900.json"):
             self.assertIn(f, ficheros)  # no se pierde ningún sano
 
     def test_colgado_al_empezar_no_deja_commit(self):
@@ -305,7 +305,7 @@ class AuditoriaDeLlamadas(unittest.TestCase):
 
     def test_ninguna_llamada_de_la_cadena_usa_aws_sin_el_envoltorio(self):
         for f in self.CADENA_PY:
-            txt = (ROOT / "motor/herramientas" / f"{f}.py").read_text(encoding="utf-8")
+            txt = (ROOT / "herramientas" / f"{f}.py").read_text(encoding="utf-8")
             self.assertIn("aws_r2", txt, f)
             crudas = re.findall(r'subprocess\.run\(\s*\[\s*"aws"|\.run\(\s*\[\s*"aws"|\["aws", \*args', txt)
             self.assertEqual(crudas, [], f"{f}: llamada aws sin el envoltorio")

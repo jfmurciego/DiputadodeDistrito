@@ -3,7 +3,7 @@ no reutiliza nada con id no canónico y prepara todo de nuevo con el id canónic
 
 Fixture congelada SIN TOCAR: `tests/fixtures/t349_flujo/raiz`, copiada byte a byte con `git show <BASE>:<ruta>` por
 `tests/fixtures/t349_flujo/_generar_fixture.py` (configuración, fuentes y territorios aut11, nac01 y aut01). Ningún test lee el
-estado vivo de `motor/territorios/`, `motor/orchestracion/` ni del catálogo: el código se enlaza a una copia temporal de la fixture.
+estado vivo de `territorios/`, `orchestracion/` ni del catálogo: el código se enlaza a una copia temporal de la fixture.
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def _raiz_temporal() -> Path:
 
 
 def _fila(raiz: Path, tid: str) -> dict:
-    cat = yaml.safe_load((raiz / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+    cat = yaml.safe_load((raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
     return next(r for r in cat["territories"] if r["territory_id"] == tid)
 
 
@@ -61,7 +61,7 @@ class FlujoR4SobreEstadoR3(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.raiz = _raiz_temporal()
-        cls.cat = cls.raiz / "motor/configuracion/catalogo_preparacion.yaml"
+        cls.cat = cls.raiz / "configuracion/catalogo_preparacion.yaml"
 
     @classmethod
     def tearDownClass(cls):
@@ -125,13 +125,13 @@ class FlujoR4SobreEstadoR3(unittest.TestCase):
     def test_m06_viejo_con_linaje_sellado_que_casa_no_habilita_reuso(self):
         """B2: aunque el linaje producto→fuente (sellado) case con la identidad vigente, el recibo M06 con id viejo no entra."""
         tid = "nac01"
-        cat_path = self.raiz / "motor/configuracion/catalogo_preparacion.yaml"
+        cat_path = self.raiz / "configuracion/catalogo_preparacion.yaml"
         cat_original = cat_path.read_text(encoding="utf-8")
         cat = yaml.safe_load(cat_original)
         fila = next(r for r in cat["territories"] if r["territory_id"] == tid)
         ev = fila["editions"]["2025"]
         ident = ev["preparation_evidence"]["territorial_identity_sha256"]
-        rel = f"motor/territorios/{tid}/evidencia/catalogo/linaje_t349_flujo.json"
+        rel = f"territorios/{tid}/evidencia/catalogo/linaje_t349_flujo.json"
         for linaje_id in (territorio_ids.tabla()[tid].id_legacy, tid):
             (self.raiz / rel).write_text(json.dumps({
                 "schema": "ddd.territorial-product-source-lineage/1.0", "territory_id": linaje_id, "edition": "2025",
@@ -263,10 +263,10 @@ class ReconciliacionReconoceNoHabilita(unittest.TestCase):
         original = (self.raiz / rel).read_text(encoding="utf-8")
         try:
             (self.raiz / rel).write_text(json.dumps(recibo), encoding="utf-8")
-            cat = yaml.safe_load((self.raiz / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            cat = yaml.safe_load((self.raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             fila = next(r for r in cat["territories"] if r["territory_id"] == tid)
             fila["editions"]["2025"]["preparation_evidence"]["territorial_identity_sha256"] = sellada
-            cat_path = self.raiz / "motor/configuracion/catalogo_preparacion.yaml"
+            cat_path = self.raiz / "configuracion/catalogo_preparacion.yaml"
             cat_original = cat_path.read_text(encoding="utf-8")
             cat_path.write_text(yaml.safe_dump(cat, allow_unicode=True, sort_keys=False), encoding="utf-8")
             try:

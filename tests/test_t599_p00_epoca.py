@@ -93,7 +93,7 @@ class Ensayo(unittest.TestCase):
 
 class Herramienta(unittest.TestCase):
     def _cli(self, *args):
-        return subprocess.run([sys.executable, str(ROOT / "motor/herramientas/historico_epoca_r2.py"), *args], capture_output=True, text=True, cwd=ROOT)
+        return subprocess.run([sys.executable, str(ROOT / "herramientas/historico_epoca_r2.py"), *args], capture_output=True, text=True, cwd=ROOT)
 
     def test_ids_de_epoca_por_la_linea_de_ordenes(self):
         r = self._cli("ids", "--territorios", "nac22_h2019_11, nac28_h2019_11")

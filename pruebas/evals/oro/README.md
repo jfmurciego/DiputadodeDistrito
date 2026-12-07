@@ -2,7 +2,7 @@
 
 Casos con fuente verificable para que el revisor (T-39) y el forense (T-40) no se den por listos hasta cazar los
 defectos históricos sobre el diff original (framework §8). Un JSON por caso en `casos/`; el evaluador es
-`motor/herramientas/evaluar_oro.py` (biblioteca estándar, determinista) y sus tests, `tests/test_evaluar_oro.py`.
+`herramientas/evaluar_oro.py` (biblioteca estándar, determinista) y sus tests, `tests/test_evaluar_oro.py`.
 
 ## Casos (43)
 
@@ -56,10 +56,10 @@ Las claves se comparan sin tildes ni mayúsculas. Un caso sin salida es fallo.
 ## Uso
 
 ```bash
-python motor/herramientas/evaluar_oro.py --validar
-python motor/herramientas/evaluar_oro.py --esperadas --agente revisor > /tmp/ideal.json
-python motor/herramientas/evaluar_oro.py --preparar /tmp/entradas --agente revisor   # entrada de cada caso, sin respuesta
-python motor/herramientas/evaluar_oro.py --salidas salidas.json --agente revisor --umbral 0.8 --anotar --modelo sonnet --etiqueta "T-39 v1"
+python herramientas/evaluar_oro.py --validar
+python herramientas/evaluar_oro.py --esperadas --agente revisor > /tmp/ideal.json
+python herramientas/evaluar_oro.py --preparar /tmp/entradas --agente revisor   # entrada de cada caso, sin respuesta
+python herramientas/evaluar_oro.py --salidas salidas.json --agente revisor --umbral 0.8 --anotar --modelo sonnet --etiqueta "T-39 v1"
 ```
 
 `--anotar` añade una fila a `LIBRO_DE_COSTES.md` (tokens, aciertos y a la primera).

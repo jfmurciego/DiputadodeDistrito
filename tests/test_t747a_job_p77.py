@@ -41,7 +41,7 @@ class JobP77(unittest.TestCase):
     def test_solo_lee_r2_y_solo_escribe_votos_en_main(self):
         for escritura in ("aws s3 cp", "aws s3 sync", "aws s3 rm", "subir_", "producto_ci_r2", "fuente_r2.py subir"):
             self.assertNotIn(escritura, TEXTO)
-        self.assertIn("motor/herramientas/reagregar_votos_aut.py", TEXTO)
+        self.assertIn("herramientas/reagregar_votos_aut.py", TEXTO)
         self.assertEqual(TEXTO.count("git add "), 1)
         self.assertIn("git add datos/resultados/doble_vuelta_autonomicas", TEXTO)
         self.assertIn("git push origin HEAD:main", TEXTO)

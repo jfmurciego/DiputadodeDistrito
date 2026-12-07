@@ -8,7 +8,7 @@ NOMBRE DE VERSIÓN: Contrato de Aragón gobernado por su manifiesto M06
 FECHA: 2026-11-12
 ESTADO: candidato
 FUNCIÓN: proteger las invariantes territoriales R012/R014, el determinismo de M05 y la trazabilidad activa hacia legacy.
-CAMBIOS: retira motor/territorios/aut02/config/aut02_2025.yaml de las cabeceras obligatorias; no cambia invariantes.
+CAMBIOS: retira territorios/aut02/config/aut02_2025.yaml de las cabeceras obligatorias; no cambia invariantes.
 MOTIVO: el contrato lo materializa 01 y el M06 durable del run 40656036271 fija su SHA-256; una cabecera añadida invalidaría ese producto. Su trazabilidad la acreditan el manifiesto M06 y test_m06_product_reuse_integration.
 CAMBIOS 1.2.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/tests/test_r015_invariantes_v1.2.2_20261112.py
@@ -28,7 +28,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN8 = ROOT / "motor/territorios" / "aut02" / "resultados" / "ejecuciones" / "gh-34592470470-1"
+RUN8 = ROOT / "territorios" / "aut02" / "resultados" / "ejecuciones" / "gh-34592470470-1"
 M04_CSV = RUN8 / "M04" / "asignacion_inicial.csv"
 M05_CSV = RUN8 / "M05" / "asignacion_optimizada.csv"
 GRAPH_JSON = RUN8 / "M03" / "grafo.json"
@@ -221,7 +221,7 @@ class M05Determinism(unittest.TestCase):
     def run_case(self, cfg: Path):
         env = dict(os.environ)
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "motor/modulos" / "05_optimizar_distritos.py"), "--params", str(cfg)],
+            [sys.executable, str(ROOT / "modulos" / "05_optimizar_distritos.py"), "--params", str(cfg)],
             cwd=ROOT,
             env=env,
             stdout=subprocess.PIPE,
@@ -254,25 +254,25 @@ class M05Determinism(unittest.TestCase):
             self.assertEqual(ass["s1"], ass["s2"], "una ddd_unit_id multisección debe permanecer atómica")
 
 
-@unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1" or (ROOT / "motor/herramientas/r015_patch_components.py").exists(), "legacy se valida tras completar la migración R015")
+@unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1" or (ROOT / "herramientas/r015_patch_components.py").exists(), "legacy se valida tras completar la migración R015")
 class GovernanceHeaders(unittest.TestCase):
     TARGETS = [
-        "motor/modulos/01_preparar_base_territorial.py",
-        "motor/modulos/02_construir_adyacencias.py",
-        "motor/modulos/03_construir_grafo.py",
-        "motor/modulos/04_generar_semillas.py",
-        "motor/modulos/05_optimizar_distritos.py",
-        "motor/modulos/06_consolidar_distritos.py",
-        "motor/modulos/07_agregar_resultados_electorales.py",
-        "motor/modulos/08_integrar_resultados.py",
-        "motor/ddd_core/config.py",
-        "motor/herramientas/_resolver_ejecucion_completa_core.py",
-        "motor/herramientas/materializar_evidencia_pre_m04.py",
-        "motor/herramientas/adquirir_fuentes_ine.py",
-        "motor/herramientas/calcular_clave_preparacion.py",
-        "motor/herramientas/generar_outputs_auditables.py",
-        "motor/herramientas/registrar_ejecucion.py",
-        "motor/herramientas/validar_ejecucion.py",
+        "modulos/01_preparar_base_territorial.py",
+        "modulos/02_construir_adyacencias.py",
+        "modulos/03_construir_grafo.py",
+        "modulos/04_generar_semillas.py",
+        "modulos/05_optimizar_distritos.py",
+        "modulos/06_consolidar_distritos.py",
+        "modulos/07_agregar_resultados_electorales.py",
+        "modulos/08_integrar_resultados.py",
+        "ddd_core/config.py",
+        "herramientas/_resolver_ejecucion_completa_core.py",
+        "herramientas/materializar_evidencia_pre_m04.py",
+        "herramientas/adquirir_fuentes_ine.py",
+        "herramientas/calcular_clave_preparacion.py",
+        "herramientas/generar_outputs_auditables.py",
+        "herramientas/registrar_ejecucion.py",
+        "herramientas/validar_ejecucion.py",
         "operacion/procedimiento.sh",
     ]
     CANONICAL_VERSIONED_DOCS = [
@@ -318,7 +318,7 @@ class GovernanceHeaders(unittest.TestCase):
 
     def test_contrato_m05_distingue_version_activa_y_logica_validada(self):
         contract = (ROOT / "docs/MODULOS/M05_OPTIMIZACION.md").read_text(encoding="utf-8")
-        executable = (ROOT / "motor/modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")[:3000]
+        executable = (ROOT / "modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")[:3000]
         m = re.search(r"(?m)^VERSIÓN:\s*(\d+\.\d+\.\d+)\s*$", executable)
         self.assertIsNotNone(m, "M05 activo no declara VERSIÓN SemVer")
         self.assertIn(f"**Código activo:** M05 v{m.group(1)}", contract)

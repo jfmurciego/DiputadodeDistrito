@@ -23,9 +23,9 @@
 #   `max_paralelo` del Gestor que se retira. El lote de prueba sigue siendo una sola fila. El resto, idéntico.
 # CAMBIOS 1.2.0: T-591a-1 (D-241, T-585 §E3): paridad histórica con el Gestor. La Elección admite «generales 2019-11»,
 #   «generales 2019-04», «generales 2016», «generales 2015» y «generales 2011». Con una de ellas no hay semáforo ni cadena:
-#   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (motor/herramientas/gestor_campanas_2.py, tipo nacional,
+#   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (herramientas/gestor_campanas_2.py, tipo nacional,
 #   mapa 407, sin publicar) y, con «Comprobar y lanzar» desde main, los jobs «Histórico prueba» y «Histórico» ejecutan el
-#   paso A por provincia (motor/herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
+#   paso A por provincia (herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
 #   como el Gestor (con GH_TOKEN, como el Gestor). «resultado» cuenta esos jobs. Con «legislatura vigente», todo idéntico a 1.1.0.
 # CAMBIOS 1.1.0: T-590 (D-235, T-585 §E3): formulario limpio con las cinco opciones aprobadas y nombre visible en castellano llano
 #   (Territorios, Elección, Cómo empezar, Qué hacer, Publicar al terminar). «2026-11 (ensayo)» sale de la Elección (solo queda
@@ -45,7 +45,7 @@
 #   2. cadena: matriz de territorios (verde y ámbar), 15 a la vez, fail-fast false → p00-cadena.yml con `contents: read`.
 #   3. cierre_main (ref main, app de registro) / cierre_rama (otra ref, GITHUB_TOKEN a p00-cierre/<run> + PR en borrador):
 #      informe en el issue → UN commit que re-aplica sobre main lo registrado en ensayo por los sanos → objeto «cierre»
-#      en R2 (motor/herramientas/campana_registro.py cerrar; 3b).
+#      en R2 (herramientas/campana_registro.py cerrar; 3b).
 #   4. publicar: P40 solo si se pidió, no es ensayo, no hay parada y el cierre hizo commit en main.
 #   5. resultado: en rojo si hay ≥1 apartado, parada o cierre pendiente (dispara la IA de cierre de P90, §7).
 # NO HACE: lanzar ejecuciones por la API, grupo de concurrencia de workflow (la segunda campaña se rechaza, no se
@@ -111,7 +111,7 @@ on:
     paths:
       - '.github/workflows/p00-campana.yml'
       - '.github/workflows/p00-cadena.yml'
-      - 'motor/herramientas/campana_estado.py'
+      - 'herramientas/campana_estado.py'
 
 permissions:
   contents: read
@@ -152,7 +152,7 @@ jobs:
               --jq '.workflow_runs[] | {id, status, event}' >> .ddd-p00/runs.jsonl
           done
           jq -s '{workflow_runs: .}' .ddd-p00/runs.jsonl > .ddd-p00/runs.json
-          python3 motor/herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
       - name: CI de main (T-638)
         if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         shell: bash
@@ -160,7 +160,7 @@ jobs:
           set -euo pipefail
           mkdir -p .ddd-p00
           # rc 3 (CI_MAIN_ROJO / CI_MAIN_EN_CURSO) para la campaña; en curso espera hasta 900 s; sin lectura solo avisa (T-246).
-          python3 motor/herramientas/campana_estado.py ci-main --repo "$GITHUB_REPOSITORY" --tope 900 --intervalo 30 \
+          python3 herramientas/campana_estado.py ci-main --repo "$GITHUB_REPOSITORY" --tope 900 --intervalo 30 \
             --salida .ddd-p00/ci_main.json
       - name: Hechos de campaña (CI de esta versión, R2, gasto semanal)
         if: ${{ github.event_name != 'pull_request' }}
@@ -186,8 +186,8 @@ jobs:
           fi
           ci_main=()
           if [[ -s .ddd-p00/ci_main.json ]]; then ci_main=(--ci-main .ddd-p00/ci_main.json); fi
-          python3 motor/herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
-            --metricas motor/orchestracion/metricas_proceso.json "${ci_main[@]}" > .ddd-p00/hechos.json
+          python3 herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
+            --metricas orchestracion/metricas_proceso.json "${ci_main[@]}" > .ddd-p00/hechos.json
           cat .ddd-p00/hechos.json
       - name: Hechos sintéticos (prueba de humo)
         if: ${{ github.event_name == 'pull_request' }}
@@ -218,7 +218,7 @@ jobs:
                 --almacen "$almacen" --campana "$GITHUB_RUN_ID")
           [[ "$PUBLICAR" == true ]] && args+=(--publicar)
           rc=0
-          python3 motor/herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
+          python3 herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
           cat .ddd-p00/semaforo.json
           [[ "$rc" == 0 || "$rc" == 3 ]] || exit "$rc"
           if [[ "$HUMO" == true ]]; then
@@ -300,7 +300,7 @@ jobs:
           # El histórico es solo de generales al Congreso: «todos» y «congreso» son todas las provincias.
           t="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
           [[ "$t" == congreso ]] && TERRITORIOS=todos
-          python motor/herramientas/gestor_campanas_2.py plan --eleccion "histórico: $ELECCION" --tipo nacional \
+          python herramientas/gestor_campanas_2.py plan --eleccion "histórico: $ELECCION" --tipo nacional \
             --territorios "$TERRITORIOS" --inicio "reutilizar progreso" --publicar "$PUBLICAR" --ensemble ninguno \
             --mapa 407 --solo-plan true --sin-api --salida plan.json --resumen plan.md
           cat plan.md >> "$GITHUB_STEP_SUMMARY"
@@ -343,7 +343,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
@@ -379,7 +379,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
@@ -415,7 +415,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() }}
@@ -483,7 +483,7 @@ jobs:
             echo "::error::RECUPERACION_UN_TERRITORIO: «Recuperar resultados ya calculados» es de un territorio por campaña ($MATRIZ)."; exit 2;
           }
           territorio="$(jq -r '.[0]' <<<"$MATRIZ")"
-          edicion="$(python3 motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$territorio" \
+          edicion="$(python3 herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$territorio" \
             | jq -re '.plans | if length == 1 then .[0].project_edition else error("se esperaba un territorio") end')"
           { echo "territory_id=$territorio"; echo "edition=$edicion"; } | tee -a "$GITHUB_OUTPUT"
       - id: detect
@@ -678,7 +678,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -700,7 +700,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" --source-sha "$GITHUB_SHA" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -763,7 +763,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -785,7 +785,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" --source-sha "$GITHUB_SHA" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -887,5 +887,5 @@ jobs:
           [[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \
             || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."
-          python3 motor/herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]]

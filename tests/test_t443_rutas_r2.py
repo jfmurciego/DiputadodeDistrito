@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T-443: árbol nuevo de R2 (D-188, D-190). Fija el árbol y la regla de nombres de motor/herramientas/rutas_r2.py.
+"""T-443: árbol nuevo de R2 (D-188, D-190). Fija el árbol y la regla de nombres de herramientas/rutas_r2.py.
 
 Los valores esperados son literales de docs/ESTUDIOS/T435_ESTRUCTURA_R2/CRUCE_claves.csv (cruce clave a clave del P74, run 44871986746),
 salvo las dos decisiones del 22-11 (Coordinador, criterio técnico): nombre completo de la tabla maestra en todas las carpetas

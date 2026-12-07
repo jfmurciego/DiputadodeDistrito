@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac41",
+  "territory_name": "Congreso Sevilla",
+  "edition": "2025",
+  "run_id": 47096278205,
+  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac41",
+  "artifact_sha256": "e2ff7ae55e40217d8db386303456996dc3f67968031eba2bc54b74e43e709d1f",
+  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac41/evidencia/generaciones_m06/47096278205.json"
+}

@@ -1,4 +1,4 @@
-"""T-709 (P40 1.12.0): deshace en memoria SOLO el respaldo de R2 de la descarga completa (`motor/herramientas/p40_respaldo_r2.py`).
+"""T-709 (P40 1.12.0): deshace en memoria SOLO el respaldo de R2 de la descarga completa (`herramientas/p40_respaldo_r2.py`).
 
 Devuelve el paso al texto de la 1.11.1 (la descarga completa fallida salía con «no se pudo descargar» sin mirar R2). Sirve a los tests de
 equivalencia con copias anteriores; `tests/test_t709_p40_respaldo_r2.py` lee el workflow real, sin deshacer nada.
@@ -10,7 +10,7 @@ from __future__ import annotations
 NUEVO = r'''  if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
     # T-709: run caducado en Actions: el producto archivado en R2 (ddd-minimo-<run>-M08, sha256 verificado) o PARADA P40_PRODUCTO_CADUCADO.
     rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-    python motor/herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?
+    python herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?
     cat ".ddd-publication/descargas/$run.r2"
     if (( respaldo_rc != 0 )); then
       if (( respaldo_rc == 44 )); then sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$run.r2" | sed -n 1p > ".ddd-publication/descargas/$run.fallo"
@@ -19,7 +19,7 @@ NUEVO = r'''  if ! gh run download "$run" --pattern 'ddd-*' --dir "$root"; then
     fi
     modo=r2; estado_usado=R2
     # Una sola lista (lista_completa: lo que leen los pasos siguientes), la misma que con Actions: si el paquete de R2 no la cumple, el territorio PARA.
-    lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python motor/herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
+    lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
   fi
   if [[ "$modo" != r2 ]] && ! lista_completa; then'''
 VIEJO = r'''  gh run download "$run" --pattern 'ddd-*' --dir "$root" || { echo "el run $run no se pudo descargar" > ".ddd-publication/descargas/$run.fallo"; exit 1; }

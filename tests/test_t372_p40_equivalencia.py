@@ -31,9 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t372_workflows"
 SHAS = {
-    "desplegar-visor-publico_3.6.0.yml": "0d947f4980c6bda373f6bd8aad13ea8de4a053c2e4af5f6d9b42e46aa647dc91",
-    "cadena-publicacion_1.1.0.yml": "ba2e556b2d851b38365896cfaf89c7f4585c831580b6701f0d6f6fc2695d531d",
-    "reutilizable-publicar-sitio_3.17.0.yml": "54561b0e02a9c5f122bb5a2b3d8d944e9371e38887d0e657273672bdfe17d5c5",
+    "desplegar-visor-publico_3.6.0.yml": "2fc437f9fd91cc1eedff2e12fa4326ef525c638e727cab1d21128704595f9ae7",
+    "cadena-publicacion_1.1.0.yml": "e790d97be0e65fb9966b8d6cc6910a9fb2c815830900ea492e87cac5370c0ca2",
+    "reutilizable-publicar-sitio_3.17.0.yml": "bc07f72132e0acec121cf6506906c05eba8472433c0eb113e8992a467ebd628a",
 }
 # Las únicas sustituciones permitidas en el cuerpo del publicador: sus entradas pasan a salidas del job `preparar` (o del propio `inputs` del workflow_call).
 SUSTITUCIONES = [
@@ -195,7 +195,7 @@ class Equivalencia(Congelado):
         ra, rb = paso(va, "Regenerar promoción compartida desde el HEAD vigente"), paso(nb, "Regenerar promoción compartida desde el HEAD vigente")
         self.assertIn("python -m herramientas.persistir_estado_operativo_compartido", rb["run"])
         self.assertIn("--root-dir . --edition 2025 --target-branch main --sync-dashboard-assets", rb["run"])
-        self.assertIn("cp motor/orchestracion/estado_operativo.json .ddd-publication/status.json", rb["run"])
+        self.assertIn("cp orchestracion/estado_operativo.json .ddd-publication/status.json", rb["run"])
         self.assertEqual(rb["env"]["PRODUCTION_RUN_ID_OVERRIDE"], "${{ needs.resolver.outputs.production_run_id }}")
         self.assertNotIn("SOURCE_SHA", json.dumps(rb))  # la cadena ya no existe: sin comprobación de ancestro
 
@@ -242,7 +242,7 @@ class Negativos(Congelado):
 
 # ---------------------------------------------------------------- el paso «Resolver y comprobar», ejecutado de verdad
 def registro_00(root, terr, run, ok04=True, ok=True, repo=None):
-    d = root / "motor/territorios" / terr / "evidencia" / "ejecuciones_completas"
+    d = root / "territorios" / terr / "evidencia" / "ejecuciones_completas"
     d.mkdir(parents=True, exist_ok=True)
     fase = lambda n, r: {"name": n, "validation_decision": "VALIDADO", "phase_decision": "PASS", "run_id": r, "artifact": f"ddd-state-{r}-{n[:2]}"}
     f04 = fase("04 · I", repo or run) if ok04 else {"name": "04 · I", "validation_decision": "BLOQUEADO", "phase_decision": None, "run_id": run, "artifact": None}
@@ -355,7 +355,7 @@ class PasoResolver(Congelado):
 
 class Resolutor(unittest.TestCase):
     def setUp(self):
-        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        sys.path.insert(0, str(ROOT / "herramientas"))
         import p40_resolver
         self.m = p40_resolver
 
@@ -406,10 +406,10 @@ class Resolutor(unittest.TestCase):
                     self.m.territorios(Path(tmp), malo)
 
     def test_cli_help_rc0_y_errores_a_stderr(self):
-        h = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "p40_resolver.py"), "--help"], capture_output=True, text=True)
+        h = subprocess.run([sys.executable, str(ROOT / "herramientas" / "p40_resolver.py"), "--help"], capture_output=True, text=True)
         self.assertEqual(h.returncode, 0)
         with tempfile.TemporaryDirectory() as tmp:
-            r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "p40_resolver.py"), "territorios", "--root", tmp, "--territorios", "aut01"],
+            r = subprocess.run([sys.executable, str(ROOT / "herramientas" / "p40_resolver.py"), "territorios", "--root", tmp, "--territorios", "aut01"],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 1)
             self.assertEqual(r.stdout, "")

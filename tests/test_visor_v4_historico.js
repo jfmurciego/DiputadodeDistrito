@@ -2,7 +2,7 @@
  * CLASE: prueba de navegador del Explorar de la V4 con las seis generales (T-644, D-254; se llama test_visor_v4_* para que la lista RUTAS_WEB y el job `web` de P90 la recojan)
  * VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
  * Monta el sitio como lo hace P40 (web/visor/v4 en la raíz, visor/v2/ en /v2/, datos/ de datos/abiertos/INDEX.json, rotacion.json generado por
- * motor/herramientas/generar_rotacion_visor.py de datos/resultados/historico/rotacion) y abre /mapa/ en Chromium (Playwright). Los GeoJSON de distritos
+ * herramientas/generar_rotacion_visor.py de datos/resultados/historico/rotacion) y abre /mapa/ en Chromium (Playwright). Los GeoJSON de distritos
  * (M06, 50 MB, no versionados) se sustituyen por K franjas del recuadro de cada provincia: lo que se prueba es la lectura y el color del histórico, no la geometría.
  * Para cada elección (2011, 2015, 2016, 2019-04, 2019-11, 2023) y en cuatro vistas (España entera, Álava, Madrid y Teruel): la capa de distritos existe, todos sus distritos llevan ganador
  * y color, y no sale «no está materializada». Salida: un JSON por elección. CAPTURAS_DIR (opcional): capturas de escritorio y de móvil (deviceScaleFactor 2). */
@@ -30,7 +30,7 @@ function servidor(tmp) {
   const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "datos/abiertos/INDEX.json"), "utf8"));
   const prov = JSON.parse(fs.readFileSync(path.join(RAIZ, "visor/v2/datos/provincias.json"), "utf8"));
   const rot = path.join(tmp, "rotacion.json");
-  execFileSync("python3", [path.join(RAIZ, "motor/herramientas/generar_rotacion_visor.py"), "--salida", rot], { stdio: "pipe" });
+  execFileSync("python3", [path.join(RAIZ, "herramientas/generar_rotacion_visor.py"), "--salida", rot], { stdio: "pipe" });
   const envia = (res, cuerpo, tipo) => { res.writeHead(200, { "content-type": tipo }); res.end(cuerpo); };
   return http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split("?")[0]);

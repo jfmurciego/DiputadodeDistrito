@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 
-(1) Con las partes reales de `motor/inputs/partes/`: la unión mide 75 489 355 bytes y sha256 `91d3ff9a…57f3` (valores del encargo y de la tabla 65034 del INE, literales de esta prueba).
+(1) Con las partes reales de `inputs/partes/`: la unión mide 75 489 355 bytes y sha256 `91d3ff9a…57f3` (valores del encargo y de la tabla 65034 del INE, literales de esta prueba).
 (2) Con partes sintéticas y un R2 simulado: la pieza se sube desde el repositorio sin ir al INE; con una parte alterada o una unión distinta del índice, NO se sube; sin partes se
 vuelve al INE como antes. (3) Una pieza que falla (red, huella, D-198) no impide subir las demás y el código es el de su fallo. Sin red ni llaves.
 """
@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import subir_fuentes_r2 as S  # noqa: E402
 
 SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"
@@ -46,17 +46,17 @@ class R2Falso:
 class PartesReales(unittest.TestCase):
     def test_la_union_de_las_partes_del_repositorio_es_la_del_indice_y_la_del_encargo(self):
         # foto: 2026-12-06 sha256 y bytes del ZIP 65034 del INE: contenido inmutable de una fuente (D-198), no un cierre del proyecto; los fija el encargo
-        ficha = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["65034.csv.zip"]
+        ficha = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["65034.csv.zip"]
         self.assertEqual((ficha["sha256"], ficha["bytes"]), (SHA_65034, BYTES_65034))
         p = S.Pieza("65034.csv.zip", ficha["clave"], ficha["sha256"], ficha["bytes"], ficha["origen_url"])
         with tempfile.TemporaryDirectory() as t:
-            if (ROOT / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva motor/inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
+            if (ROOT / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
                 self.assertEqual(S.bajar_del_repo(p, Path(t) / "x"), (SHA_65034, BYTES_65034))
             else:
                 self.assertIsNone(S.bajar_del_repo(p, Path(t) / "x"))
 
     def test_65034_es_pieza_opcional_del_grupo_padron(self):
-        idx = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))
+        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))
         self.assertIn("65034.csv.zip", {p.nombre for p in S.seleccionar_piezas(idx)})
 
 
@@ -68,14 +68,14 @@ class Sinteticas(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         t = Path(self.tmp.name)
         self.raiz = t / "raiz"
-        (self.raiz / "motor/inputs/partes").mkdir(parents=True)
+        (self.raiz / "inputs/partes").mkdir(parents=True)
         self.partes = [b"parte-cero-", b"parte-uno-", b"parte-dos"]
         self.todo = b"".join(self.partes)
         manifiesto = []
         for i, d in enumerate(self.partes):
-            (self.raiz / f"motor/inputs/partes/x.zip.part0{i}").write_bytes(d)
+            (self.raiz / f"inputs/partes/x.zip.part0{i}").write_bytes(d)
             manifiesto.append(f"{sha(d)}  x.zip.part0{i}")
-        (self.raiz / "motor/inputs/partes/MANIFEST_PARTES.sha256").write_text("\n".join(manifiesto) + "\n", encoding="utf-8")
+        (self.raiz / "inputs/partes/MANIFEST_PARTES.sha256").write_text("\n".join(manifiesto) + "\n", encoding="utf-8")
         self.piezas = [S.Pieza("x.zip", "fuentes/ine/x.zip", sha(self.todo), len(self.todo), "https://ine.test/x"),
                        S.Pieza("b.csv", "fuentes/ine/b.csv", sha(self.B), len(self.B), "https://ine.test/b"),
                        S.Pieza("c.csv", "fuentes/ine/c.csv", sha(self.C), len(self.C), "https://ine.test/c")]
@@ -104,7 +104,7 @@ class Sinteticas(unittest.TestCase):
         self.assertNotIn("https://ine.test/x", self.pedidas)  # nunca fue al INE para esa pieza
 
     def test_parte_alterada_no_se_sube_y_las_demas_si(self):
-        (self.raiz / "motor/inputs/partes/x.zip.part01").write_bytes(b"parte-uno-ALTERADA")
+        (self.raiz / "inputs/partes/x.zip.part01").write_bytes(b"parte-uno-ALTERADA")
         r2 = R2Falso()
         inf = self.correr(r2)
         self.assertEqual(self.estados(inf), {"x.zip": "fallida", "b.csv": "subida", "c.csv": "subida"})
@@ -113,7 +113,7 @@ class Sinteticas(unittest.TestCase):
         self.assertEqual(inf.codigo, S.SALIDA_FALLO)
 
     def test_parte_ausente_segun_el_manifiesto_no_se_sube(self):
-        (self.raiz / "motor/inputs/partes/x.zip.part01").unlink()  # el manifiesto lista las tres: falta la del medio
+        (self.raiz / "inputs/partes/x.zip.part01").unlink()  # el manifiesto lista las tres: falta la del medio
         r2 = R2Falso()
         inf = self.correr(r2)
         self.assertEqual(self.estados(inf), {"x.zip": "fallida", "b.csv": "subida", "c.csv": "subida"})
@@ -143,7 +143,7 @@ class Sinteticas(unittest.TestCase):
         self.assertNotIn("https://ine.test/x", self.pedidas, "con partes en el repositorio no se prueba el INE")
 
     def test_sin_partes_vuelve_al_ine_como_antes(self):
-        for f in (self.raiz / "motor/inputs/partes").glob("x.zip.part*"):
+        for f in (self.raiz / "inputs/partes").glob("x.zip.part*"):
             f.unlink()
         self.web["https://ine.test/x"] = self.todo
         r2 = R2Falso()

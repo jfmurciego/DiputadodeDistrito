@@ -68,7 +68,7 @@ class _CierreConserva:
         claves, conservar = pasos
         self.assertIn("CONSERVAR_SIN_CLAVES_R2", claves["run"])
         self.assertIn("exit 1", claves["run"])
-        self.assertIn("python3 motor/herramientas/producto_r2.py conservar", conservar["run"])  # T-598b
+        self.assertIn("python3 herramientas/producto_r2.py conservar", conservar["run"])  # T-598b
         self.assertIn('--run "$GITHUB_RUN_ID"', conservar["run"])
         env = conservar["env"]
         self.assertEqual(self.ESTADO, env["ESTADO"])
@@ -106,7 +106,7 @@ class _CierreConserva:
     def test_los_bloques_run_pasan_con_las_variables(self):
         res, log = self._ejecutar({})
         self.assertEqual(0, res.returncode, res.stdout + res.stderr)
-        self.assertEqual(["motor/herramientas/producto_r2.py", "conservar", "--run", "123",
+        self.assertEqual(["herramientas/producto_r2.py", "conservar", "--run", "123",
                           "--estado", "ddd-state-123-M06", "--auditoria", "ddd-audit-123", "--territorio", "nac51",
                           "--edicion", "2025", "--commit", "abc"], log.read_text().splitlines())
 

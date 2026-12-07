@@ -15,7 +15,7 @@ Principios, en orden de importancia:
 
 1. **Lo más pequeño que funcione.** Un agente solo existe donde hace falta juicio. Lo mecánico va a CI o a scripts.
 2. **Quien construye no certifica.** La verificación la hace otro contexto, con el diff y la especificación.
-3. **Determinista primero.** Reglas repetibles en CI, hooks y `motor/herramientas/`; el modelo solo juzga.
+3. **Determinista primero.** Reglas repetibles en CI, hooks y `herramientas/`; el modelo solo juzga.
 4. **Evidencia antes que confianza.** Cada afirmación de estado (diseñado, implementado, probado, verificado) lleva su prueba.
 5. **Humano en lo irreversible.** Lanzar, fusionar y publicar se aprueban fuera de los chats, ligados al HEAD exacto.
 6. **Estado en ficheros, no en chats largos.** Cada sesión arranca ligera desde `PLAN.md`, el registro, las skills y este documento.
@@ -44,7 +44,7 @@ Una sola tubería. Autonómico (AUT) y Nacional (NAC) no son tuberías distintas
 La numeración P21 a P25 es ajustable. La decisión sobre GerryChain es del propietario: es **parte de la producción territorial (P25)**, no una rama aparte; los ensembles (muchos candidatos) van en P30.
 
 **Avisos**
-- **No renombrar ficheros** `motor/modulos/0X_*`: están en las huellas M05 y en las evidencias N08, y en los tests de gobernanza (R015, R016). El cambio es primero de nombre visible (workflows, visor, docs) y los ficheros se renombran en una migración propia.
+- **No renombrar ficheros** `modulos/0X_*`: están en las huellas M05 y en las evidencias N08, y en los tests de gobernanza (R015, R016). El cambio es primero de nombre visible (workflows, visor, docs) y los ficheros se renombran en una migración propia.
 - Los workflows «Generación de Distritos Autonómicos» y «Incorporar Resultados Electorales» procesan también provincias: dejar de nombrarlos por universo.
 - Cargar fuentes regionales no debe invalidar las nacionales (y al revés): se guardan por `universo` y `edición`.
 
@@ -85,9 +85,9 @@ CLAUDE.local.md            notas personales (ignorado por git)
   settings.json            permisos allow/ask/deny, entorno, hooks
   settings.local.json      ajustes personales (ignorado)
   rules/                   un tema por fichero; con paths: se cargan solo al tocar esos ficheros
-    gobernanza.md          paths: motor/modulos/**, motor/ddd_core/**, motor/herramientas/**  (cabecera VERSIÓN + copia legacy)
+    gobernanza.md          paths: modulos/**, ddd_core/**, herramientas/**  (cabecera VERSIÓN + copia legacy)
     registro.md            paths: docs/REGISTRO_DE_CAMBIOS.md  (numeración, sin marcas de conflicto)
-    huellas.md             paths: motor/modulos/05*, docs/ESTUDIOS/N08_*  (huellas M05 y evidencias N08)
+    huellas.md             paths: modulos/05*, docs/ESTUDIOS/N08_*  (huellas M05 y evidencias N08)
     workflows.md           paths: .github/workflows/**  (lista de lanzables, diseño A)
   skills/                  una carpeta por skill, con SKILL.md (solo nombre y descripción en el arranque)
   agents/                  un .md por subagente (nombre, descripción, herramientas, modelo, memoria)
@@ -204,7 +204,7 @@ resultado_esperado: |
   3) .claude/hooks/: bloquear commit con marcas de conflicto y git push --force.
   4) .claude/skills/: planificador, operador, implementador, lanzar-00, diagnosticar-run, revisar-pr, publicar-visor, presupuesto, diseñar-agente.
 entorno: "Repo jfmurciego/DiputadodeDistrito, sesión cloud. Lee CLAUDE.md, docs/PLAN.md y docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md primero."
-autorizacion: "Crear rama y abrir PR (las fusiona el propietario). SIN lanzar 00, SIN publicar, SIN fusionar, sin cambiar suelo/techo/K/atomicidad, sin renombrar motor/modulos/*."
+autorizacion: "Crear rama y abrir PR (las fusiona el propietario). SIN lanzar 00, SIN publicar, SIN fusionar, sin cambiar suelo/techo/K/atomicidad, sin renombrar modulos/*."
 exito: "CI verde; test de gobernanza y R015/R016 pasan; hooks probados con un caso que falla y otro que pasa."
 restricciones: "Ahorro: sin esperas activas ni avisos intermedios. Pregunta el último número del registro antes de añadir entradas. Una PR por bloque (CI primero)."
 baseline: "Arquitectura P00-P60 de este documento; metaagente v1.0 solo como referencia (secciones 7, 9, 25, 29E, 30)."

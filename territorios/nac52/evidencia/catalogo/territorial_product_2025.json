@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "nac52",
+  "territory_name": "Congreso Melilla",
+  "edition": "2025",
+  "run_id": 47096278205,
+  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac52",
+  "artifact_sha256": "a3dcd25042253b242d56b1bd1db128b461a6cfe37a572563664d7dc29695c11a",
+  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "decision": "PASS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/nac52/evidencia/generaciones_m06/47096278205.json"
+}

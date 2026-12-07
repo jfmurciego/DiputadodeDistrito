@@ -40,7 +40,7 @@ class HemicicloEnElSitio(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             site = Path(d) / "site-candidate"
             # (T-73: se omite la copia del portal Zensical, que exige zensical build.) Los pasos de copia del publicador, sobre un directorio temporal (sin el materializador del registro).
-            copias = "\n".join(l for l in build.splitlines() if l.strip().startswith(("rm -rf /tmp/site-candidate", "cp ", "grep -q", "python motor/herramientas/catalogo_procedencia_publico.py")) and "documentacion/documentacion_publica/site" not in l)
+            copias = "\n".join(l for l in build.splitlines() if l.strip().startswith(("rm -rf /tmp/site-candidate", "cp ", "grep -q", "python herramientas/catalogo_procedencia_publico.py")) and "documentacion/documentacion_publica/site" not in l)
             script = "set -euo pipefail\n" + copias.replace("/tmp/site-candidate", str(site))
             subprocess.run(["bash", "-c", script], cwd=ROOT, check=True)
             dash = site / "dashboard"  # mudanza:sitio

@@ -10,7 +10,7 @@ DDD es un **producto único** con múltiples implantaciones territoriales. El mo
 
 ## Capas
 
-1. **Motor común** — `motor/ddd_core/`, `motor/modulos/`, `motor/herramientas/`.
+1. **Motor común** — `ddd_core/`, `modulos/`, `herramientas/`.
 2. **Contrato territorial** — YAML y documentación de cada territorio.
 3. **Fuentes territoriales** — geometría, población, divisiones administrativas y, opcionalmente, resultados electorales.
 4. **Tests territoriales** — invariantes propias y regresiones de baselines aceptados.
@@ -20,11 +20,11 @@ DDD es un **producto único** con múltiples implantaciones territoriales. El mo
 ## Estructura canónica
 
 ```text
-motor/territorios/<id>/
+territorios/<id>/
 ├── README.md
 ├── config/
 │   └── <id>_<año>.yaml
-├── motor/inputs/
+├── inputs/
 │   ├── README.md
 │   ├── MANIFEST.sha256
 │   └── ...

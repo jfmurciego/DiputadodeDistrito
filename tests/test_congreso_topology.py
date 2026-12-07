@@ -15,7 +15,7 @@ from ddd_core.congreso_topology import contacts, analyze_unit, canonical_compone
 from ddd_core.congreso_preflight_adapter import validate_physical_product
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
+PRODUCT = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
 
 
 class GeometryContactTests(unittest.TestCase):
@@ -66,7 +66,7 @@ class NationalArtifactTests(unittest.TestCase):
     def setUpClass(cls):
         # The deliverable is committed alongside tests, not a downloaded fixture.
         cls.manifest = json.loads((PRODUCT / 'manifest.json').read_text())
-        cls.contract = json.loads((ROOT / 'motor/territorios/congreso/contrato_congreso_2026.json').read_text())
+        cls.contract = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
         cls.products = [json.loads(gzip.decompress((PRODUCT / f'unidades/{i:02d}.json.gz').read_bytes())) for i in range(1, 53)]
         cls.nodes = [n for p in cls.products for n in p['nodes']]
         cls.edges = [e for p in cls.products for e in p['edges']]
@@ -79,7 +79,7 @@ class NationalArtifactTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), record['sha256'], name)
         for kind in ('geometry', 'population'):
             self.assertEqual(self.manifest['evidence']['source_binding'][kind]['sha256'], self.contract['sources'][kind]['sha256'])
-        self.assertEqual(hashlib.sha256((ROOT/'motor/territorios/congreso/fuentes/ine_2025_2025/manifest.json').read_bytes()).hexdigest(),
+        self.assertEqual(hashlib.sha256((ROOT/'territorios/congreso/fuentes/ine_2025_2025/manifest.json').read_bytes()).hexdigest(),
                          self.manifest['evidence']['source_manifest_sha256'])
 
     def test_full_national_contract_coverage_population_and_quotas(self):

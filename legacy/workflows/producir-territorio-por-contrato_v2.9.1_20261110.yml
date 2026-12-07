@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/resolver_ejecucion_territorial.py \
+          python herramientas/resolver_ejecucion_territorial.py \
             --params "$PARAMS" --run-id "$DDD_RUN_ID" --output decision.json
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -130,7 +130,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TERRITORY_ID: ${{ needs.resolve.outputs.territory_id }}
-      SOURCE_DECLARATION: motor/territorios/${{ needs.resolve.outputs.territory_id }}/config/fuentes_oficiales.yaml
+      SOURCE_DECLARATION: territorios/${{ needs.resolve.outputs.territory_id }}/config/fuentes_oficiales.yaml
       EVIDENCE_DIR: .ddd-sources
       CHECKPOINT_RUN_ID: ${{ inputs.checkpoint_run_id }}
       SOURCE_PACKAGE_RUN_ID: ${{ inputs.source_package_run_id }}
@@ -171,7 +171,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash motor/inputs/partes/reconstruir_fuentes.sh
+          bash inputs/partes/reconstruir_fuentes.sh
       - name: Recuperar datos territoriales preparados
         if: ${{ inputs.source_package_run_id != '' && inputs.checkpoint_run_id == '' }}
         shell: bash
@@ -242,7 +242,7 @@ jobs:
         shell: bash
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/motor/herramientas/evaluar_preparacion_territorial.py \
+            /app/herramientas/evaluar_preparacion_territorial.py \
             --territory "/app/$SOURCE_DECLARATION" \
             --evidence-dir "/app/$EVIDENCE_DIR" \
             --environment production \
@@ -393,7 +393,7 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/motor/herramientas/instalar_fuente_electoral_oficial.py \
+            /app/herramientas/instalar_fuente_electoral_oficial.py \
             --params "/app/$PARAMS" \
             --artifact-dir /app/.ddd-electoral-source \
             --root-dir /app \
@@ -418,7 +418,7 @@ jobs:
           test -f .ddd-source-package/manifest.json || { echo '::error::El checkpoint perdería el paquete durable de fuentes.'; exit 24; }
           cp -a .ddd-source-package/. .ddd-state/out/sources/
           if [[ "$STAGE" == M05 || "$STAGE" == M06 ]]; then
-            python motor/herramientas/huella_checkpoint_m05.py --params "$PARAMS" --root-dir . \
+            python herramientas/huella_checkpoint_m05.py --params "$PARAMS" --root-dir . \
               --output .ddd-state/out/compatibility/m05.json
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -503,7 +503,7 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/motor/herramientas/preparar_unidades_internas.py \
+            /app/herramientas/preparar_unidades_internas.py \
             --params "/app/$PARAMS" --run-id "$RUN_ID" \
             --job-report /app/.ddd-internal-units/job.json
           python - "$PARAMS" "$RUN_ID" <<'PY'
@@ -666,7 +666,7 @@ jobs:
           output="${sections%_secciones.geojson.zip}_contiguedad_geometrica.json"
           set +e
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/motor/herramientas/auditar_componentes_geometricos.py --sections "/app/$sections" \
+            /app/herramientas/auditar_componentes_geometricos.py --sections "/app/$sections" \
             --section-field CUSEC_KEY --district-field district_id --working-crs EPSG:3035 \
             --expected-districts "$expected" "${policy_args[@]}" --output "/app/$output"
           audit_rc=$?
@@ -692,7 +692,7 @@ jobs:
           mkdir -p .ddd-audit
           audit='${{ steps.geometric.outputs.audit_path }}'
           [[ -n "$audit" && -f "$audit" ]] || { echo '::error::No existe informe geométrico M06 para construir production_status.'; exit 33; }
-          python motor/herramientas/estado_produccion.py \
+          python herramientas/estado_produccion.py \
             --params "$PARAMS" \
             --territory-id "$TERRITORY_ID" \
             --run-id "$RUN_ID" \
@@ -763,7 +763,7 @@ jobs:
           PY
           )"
           mkdir -p .ddd-electoral-source/data
-          python motor/herramientas/validar_paquete_electoral.py --package .ddd-electoral-package --params "$PARAMS" --territory-id "$TERRITORY_ID" --edition "$edition" --root-dir . --output .ddd-electoral-source/validacion_paquete_electoral.json
+          python herramientas/validar_paquete_electoral.py --package .ddd-electoral-package --params "$PARAMS" --territory-id "$TERRITORY_ID" --edition "$edition" --root-dir . --output .ddd-electoral-source/validacion_paquete_electoral.json
           python - <<'PY'
           import json,shutil
           from pathlib import Path

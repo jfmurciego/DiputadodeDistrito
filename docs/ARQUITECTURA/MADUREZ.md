@@ -26,7 +26,7 @@ haga cumplir (ver `FICHAS_AGENTES.md` §1).
 | Guardián | Sí | Sí | Sí | Sí | `tests/test_comprobar_guardian_main.py`; job `guardian` en cada PR y push a `main` |
 | Numeración del registro | Sí | Sí | Sí | Sí | `tests/test_numerar_registro.py`; commits «registro: numerar» en `main` (p. ej. 0db5aea) |
 | Archivista R2 | Sí | Sí | Sí | Parcial | `tests/test_archivar_artefactos_r2.py`; run 42393003447 falló con HTTP 500 → T-47b. Sin run verde citado aquí |
-| Métricas del proceso | Sí | Sí | Sí | Parcial | `tests/test_metricas_proceso.py` (T-65 #458); salida en `motor/orchestracion/metricas_proceso.json`; sin línea base usada para decidir |
+| Métricas del proceso | Sí | Sí | Sí | Parcial | `tests/test_metricas_proceso.py` (T-65 #458); salida en `orchestracion/metricas_proceso.json`; sin línea base usada para decidir |
 | Hook `guardia_git.py` | Sí | Sí | Parcial | No | `.claude/settings.json` (#428); sin test en `tests/` |
 | Propietario | Sí | — | — | — | `CLAUDE.md` «Reglas del propietario»; aprobación en entorno `produccion` (T-41) |
 | Planificador | Sí | Sí (skill) | No | Parcial | `.claude/skills/planificador/SKILL.md`; olas reales del 07-11 (`PLAN.md` 1.0.15). Sin criterio de éxito por ola |

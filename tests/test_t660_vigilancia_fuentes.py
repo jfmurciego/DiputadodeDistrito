@@ -4,8 +4,8 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0
 FECHA: 2026-12-02
 ESTADO: candidato
-QUÉ PRUEBA: `motor/herramientas/vigilancia_fuentes.py` por su interfaz pública (`vigilar`, `main`) con paquetes que tienen la
-  estructura exacta que escribe `motor/herramientas/adquirir_fuentes_oficiales.py`: `inventario_fuentes.json` con las fuentes
+QUÉ PRUEBA: `herramientas/vigilancia_fuentes.py` por su interfaz pública (`vigilar`, `main`) con paquetes que tienen la
+  estructura exacta que escribe `herramientas/adquirir_fuentes_oficiales.py`: `inventario_fuentes.json` con las fuentes
   `target_sectioning` (ZIP con `seccionado.shp/.dbf/.shx/.prj/.cpg`, escrito con geopandas como la adquisición) y
   `population` (ZIP de un CSV 65034 hecho con su `_zip_single`, con dos periodos y filas nacionales/provinciales), cada una
   con su `consumer_contract`, y los ficheros bajo `materialized/`. Las secciones son cuadrados de 1000 m en EPSG:25830
@@ -17,7 +17,7 @@ QUÉ PRUEBA: `motor/herramientas/vigilancia_fuentes.py` por su interfaz pública
      `--umbral-area` 0,02 pasa; un `working_crs` en grados se rechaza; un seccionado sin CRS sale 56;
   10. paquete sin una fuente, sin población del año o con dos seccionados → 56; informe legible y JSON;
   11. el emparejamiento de recodificados no depende del orden y elige el mejor solape.
-  Nada toca R2 ni motor/territorios/: todo va a directorios temporales.
+  Nada toca R2 ni territorios/: todo va a directorios temporales.
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations
@@ -97,7 +97,7 @@ def escribir(destino: Path, geo: dict, pob: dict, *, crs: str | None = "EPSG:258
     """Paquete (directorio) con la estructura de `_persist`: inventario_fuentes.json + materialized/<path>."""
     zgeo = zip_seccionado(geo, crs)
     zpob = _zip_single("65034.csv", csv_poblacion(pob)) if poblacion_zip else csv_poblacion(pob)
-    ruta_geo, ruta_pob = "motor/inputs/seccionado_2025.zip", "motor/inputs/65034.csv.zip" if poblacion_zip else "motor/inputs/65034.csv"
+    ruta_geo, ruta_pob = "inputs/seccionado_2025.zip", "inputs/65034.csv.zip" if poblacion_zip else "inputs/65034.csv"
     (destino / "materialized/inputs").mkdir(parents=True)
     (destino / "materialized" / ruta_geo).write_bytes(zgeo)
     (destino / "materialized" / ruta_pob).write_bytes(zpob)

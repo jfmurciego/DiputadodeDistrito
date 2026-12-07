@@ -1,0 +1,1441 @@
+{
+  "schema": "ddd-espejo-ine-ogc/1.3",
+  "normalizacion": "sha256_normalizado = herramientas/espejo_ine_ogc.py huella_normalizada: JSON canonico (claves ordenadas, numeros como en el texto) sin la clave de primer nivel timeStamp; la usan las comparaciones con una descarga viva",
+  "nota": "T-683: fuentes del INE que cortan la conexión (respuestas OGC de secciones censales, una por provincia, y padrón 65034 vivo) en un release público del repositorio. sha256 null = pendiente de subir.",
+  "repositorio": "jfmurciego/DiputadodeDistrito",
+  "release_tag": "fuente-ine-ogc-secciones-2025",
+  "edicion": 2025,
+  "piezas": [
+    {
+      "cpro": "01",
+      "asset": "secciones_2025_01.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2701%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "75d1f38975e2b85a892992470530105f17427ae75ea098bc371080649689e2ed",
+      "sha256_normalizado": "d660f1559e2d5041d1e3b617ab4daef5e30727c52e77328b705457475d06a365",
+      "bytes": 12080119,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "02",
+      "asset": "secciones_2025_02.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2702%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "e242c7260ebdb0ae8c7540b5cedd542a0980408034274ac863e2632562e2c83c",
+      "sha256_normalizado": "fdad22bd2dff57f3238466a78224e3e9c5817c15818a52f16bd3dc68dcbeb74d",
+      "bytes": 2860958,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "03",
+      "asset": "secciones_2025_03.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2703%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "2eaec15c21878462fcd27156df38b708c3726e269e20718736fdb54d6cd532d6",
+      "sha256_normalizado": "dbdfa6688f52c1baf5285d889359f8c6f9c693623aa750d54b07b3799b153879",
+      "bytes": 6091707,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "04",
+      "asset": "secciones_2025_04.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2704%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "bd76db245f5f9c452fcb7add8486a3cdc62a276dad9396b8ca224f41e6d2d4f0",
+      "sha256_normalizado": "6631100235fcb5e46c3afefc48507cd31d7e3f71a4c0cbfc2aaabd72dfb6cd0d",
+      "bytes": 4096115,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "05",
+      "asset": "secciones_2025_05.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2705%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "3ce4212defc41d109be98b13e5eb5c3cd4bf81589ccaa41b9bec80c58b507025",
+      "sha256_normalizado": "649cdfa2e16f35f0894a3897c00cd26667b1f34dd7bd0ffe50c1844fd1463bee",
+      "bytes": 3581204,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "06",
+      "asset": "secciones_2025_06.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2706%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "b4b5b53f75f326df4c3bd796bdbc64ecd61e1ecc03a1ef3bab9966cf1b5fb793",
+      "sha256_normalizado": "b23ad3f34dc626b0995408c310fb95e53ef278e5c74138b964891cf00a85f271",
+      "bytes": 5831680,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "07",
+      "asset": "secciones_2025_07.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2707%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "f1151de8e623c7cb62e39fb12b3324d41f493d1e2869843da77beed0c6f7b5ed",
+      "sha256_normalizado": "bf4e46036664511ef785a4a5263d984e88f0b9a73841be4082ae66c09c699c48",
+      "bytes": 13643092,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "08",
+      "asset": "secciones_2025_08.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2708%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "a420b9611ee6feb80deef890b55a735581080422329add3237cf1e7332b12dc4",
+      "sha256_normalizado": "2db3f3d75f1fc66a4c3eafa5fb5b3f49712cd4e45433923c053902588bdf97ee",
+      "bytes": 12186335,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "09",
+      "asset": "secciones_2025_09.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2709%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "ebfd092ad5c679dee39149e7d7f2acd6ccc9a71fafc9b0b57d25f37e4ff9c5e6",
+      "sha256_normalizado": "50af57c0f692ca95e38a2f5695d8c8a3b56bedf249b6a930deed75312f988971",
+      "bytes": 4755282,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "10",
+      "asset": "secciones_2025_10.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2710%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "6b64303f3f542b81f36d2485e995e2043b5f7268bbcce5f954ee4ac64a4b3698",
+      "sha256_normalizado": "7170f5fdd7c57c1b7604e73e0407e09c51175a42358dc9075606637bd7caba85",
+      "bytes": 6326130,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "11",
+      "asset": "secciones_2025_11.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2711%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "85b54871bf9c09cc8431bec7176f6a05934b9f9d184c0c038b9283ad29a622ec",
+      "sha256_normalizado": "4cd48011740fd53ec494c818bb601f06396487cb594edbce120f872d1224f5ea",
+      "bytes": 6589637,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "12",
+      "asset": "secciones_2025_12.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2712%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "e4bac66accf183fbdbfc1afefac4589d3c273c2cce41e4c31485b9aa753ffc6e",
+      "sha256_normalizado": "be016071d4119b6b52b5b7352843ce623b98aafa66e8d1540b90c9abb9a244a9",
+      "bytes": 3266219,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "13",
+      "asset": "secciones_2025_13.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2713%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "5ffd628d479422e5c1af014dbdc55a9916c9017b4a581bee90eb6a2c5f7d06b8",
+      "sha256_normalizado": "a9232aad2c82bd4c35d20bcaa1f68230042e7980bc4ce444619c9477205639d6",
+      "bytes": 4968115,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "14",
+      "asset": "secciones_2025_14.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2714%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "38cc55449a483e45449479ec8b967b460b96ba6f91fce217162b4657f8706dc4",
+      "sha256_normalizado": "44d70ca41a12b94d2bd5eae2b5878611937f1b64965f7b68df360561f8111382",
+      "bytes": 5029363,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "15",
+      "asset": "secciones_2025_15.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2715%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "8cf748668c25467511706876f8547051146c9f9910cae025fbef87680734a429",
+      "sha256_normalizado": "ee7628f071fb37a3874032b466335ec54aa513244efe32c22af8601b3cba20e3",
+      "bytes": 6553184,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "16",
+      "asset": "secciones_2025_16.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2716%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "a1ab6acf69042bb373cc67b445f994d4273393f4c768afb3d0a7510593fb4cfc",
+      "sha256_normalizado": "84e9448e709c51592debccacb7301e612a62c1e1fc76914d2b04bd39d55ecea1",
+      "bytes": 3921243,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "17",
+      "asset": "secciones_2025_17.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2717%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "1d670162f3c202c80b1088cd29b85e59f47e8b084a48d660da027af2b670380a",
+      "sha256_normalizado": "d94211ad403e7f07b22ba9879ac11d2d57937699f8fb8d137794b9502b380ff5",
+      "bytes": 5514952,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "18",
+      "asset": "secciones_2025_18.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2718%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "5d2a54d0262d37d6ab7c483062a252fd3cb5dc549cf1b37fa585c0d72d0702dc",
+      "sha256_normalizado": "1f6a741002f9ddcc5a0fb3059f5020fd0fcd33b238a09ac8ad388c703148c859",
+      "bytes": 7112775,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "19",
+      "asset": "secciones_2025_19.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2719%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "72f3ce50c9731895a6066b39e107050c067439b2ba03990ad7c0a64914e74568",
+      "sha256_normalizado": "73bcd70c7eef48965ecf87fc4a835ae3421ddf60947808d28c1e3943543a4a48",
+      "bytes": 3859641,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "20",
+      "asset": "secciones_2025_20.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2720%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "44322ec581f785d53643eb74d89425a0129fca9aa4cbbbfb5cc848c94253d247",
+      "sha256_normalizado": "6798c9646576049723c80f41e1b88ad3aa51c8a2aa7b2ef7dab797c4d50a1496",
+      "bytes": 6261963,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "21",
+      "asset": "secciones_2025_21.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2721%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "0f5cadbd1bd9c69177ed130ceb505a1cd0141ea17532074167d89f7ddbcedc2a",
+      "sha256_normalizado": "9fe22de94222db6fb1cf0f35b3fdf7e99b3e12ec5e569791e465ad88abb3f654",
+      "bytes": 4458678,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "22",
+      "asset": "secciones_2025_22.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2722%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "92bf856ee6da6ffb775354f8725d92b8aea7166a8a3f88dc2ce71456642533ca",
+      "sha256_normalizado": "ca146d6db91feb04f9c9f3459f0f0c5e3d8e6580a632a8ded4605087df79f6b0",
+      "bytes": 3670279,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "23",
+      "asset": "secciones_2025_23.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2723%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "aabd873027b18d8c80434b002eba5c6aff2145c678623f5fcce65bdb45a3925f",
+      "sha256_normalizado": "50f8e7b76636efd5af8381415d0204f6ec2d53fada6ee481cfec9a5da0a504a2",
+      "bytes": 5132054,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "24",
+      "asset": "secciones_2025_24.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2724%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "3490aa34b87dd3526350bcc51d751dd4ac74c75386d35c2a198456f0e9a8c5cf",
+      "sha256_normalizado": "ca6d390c892190ff35d585437d711b7a6cee4d44cbecf0afb4ef39652576cc70",
+      "bytes": 3974246,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "25",
+      "asset": "secciones_2025_25.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2725%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "74133d3f4af050bf93a39667b175c643af435579bc60080086d9a4f8ea391eb5",
+      "sha256_normalizado": "4b4421ca82765c897dbdbd4b9017794b6d2f395ddcc9ff7e60db97de97cf8bdb",
+      "bytes": 3539930,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "26",
+      "asset": "secciones_2025_26.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2726%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "e1d334634efb88c6ac6be0ff487f171f81cf5c2a78fd8ce70951aa556a6f626b",
+      "sha256_normalizado": "8c609b87d04c73f7be51d9a3de3ef4505769a61f3357255af5a7dcd71e3fb71d",
+      "bytes": 2769847,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "27",
+      "asset": "secciones_2025_27.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2727%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "e709d8179b51b89fe33c658bf8470abd5553ce5e91d72766386d0fb1bf8c82ef",
+      "sha256_normalizado": "7b6642e93f3957e5122a7dcd62c9f2bfefa2b274d0111a27f7d7deb172b0d8e9",
+      "bytes": 2615357,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "28",
+      "asset": "secciones_2025_28.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2728%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "79669b23e9270d422032fa8db6e01d2aa411602517bb3dcbec4f7a4b3f672fe8",
+      "sha256_normalizado": "19f5b1e973166747334c7f7eb1cab903093d1246a8aa97455ce2b3a00b790f11",
+      "bytes": 16129134,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "29",
+      "asset": "secciones_2025_29.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2729%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "9a939cd59a5505c4db2a457f5ec02060bec6e11941440815123a61264460757f",
+      "sha256_normalizado": "be5da5d101120e15435154923bce8ff1e8973322c1f242f65b14efd1e3e3bbce",
+      "bytes": 7507690,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "30",
+      "asset": "secciones_2025_30.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2730%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "d4f7554b24d9f90ea75be1074b469fb31aa644735f3cfb8c00ceb42688906f3e",
+      "sha256_normalizado": "f4b2c75c1df71dde2240612b882d470c55ade79539908e350853c7d18f368d24",
+      "bytes": 5890300,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "31",
+      "asset": "secciones_2025_31.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2731%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "45248700e4eff9dfdead0e0e4f4543360847b7173e9b24912cd499cb2e602982",
+      "sha256_normalizado": "4fd1d9ac4a4871c30e149de44ba7c3a507c7f3fbcd15d4a7e0632b585d4fe61a",
+      "bytes": 25911397,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "32",
+      "asset": "secciones_2025_32.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2732%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "b5fae36c189c951f1f5c0c918bf378bc3c313651dbe2b442a577cd1c43ff6b93",
+      "sha256_normalizado": "42dd8c384831e9cef5fd9992b269a5d19d0ba290de6c1485860a879af7f645f2",
+      "bytes": 2274018,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "33",
+      "asset": "secciones_2025_33.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2733%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "dc2f281238ddb74c29b634aeb48220984809e3fffceef7724785a2301f938ea7",
+      "sha256_normalizado": "3930bdde51f45417f6a6b24bfbff06c9c4076719f4e4b94635b47b83f7672f10",
+      "bytes": 6447485,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "34",
+      "asset": "secciones_2025_34.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2734%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "220a4779548c0ca83b311abb9cccdeb2dc1bbeca11a7455f363ece7cb7f3ed5c",
+      "sha256_normalizado": "a523324ba0fe83aef7a51517cceaa8f6a662fbaf374c6a2b364159a08fc7a0a2",
+      "bytes": 2272389,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "35",
+      "asset": "secciones_2025_35.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2735%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "54015594607c8e359808f783d1181acbd17a3ca81498ecdaddc38403db44ecd1",
+      "sha256_normalizado": "345e997235888b3adb6bb550952f9901a9374e09647154361d0904bb33f4bb3a",
+      "bytes": 16750629,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "36",
+      "asset": "secciones_2025_36.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2736%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "a32cbda76d1146939d5680e1f4f12cd62ed8f52e8866ff142837f00799536a72",
+      "sha256_normalizado": "29f7141542f0b20d3d886b03b91f29ee34f58f44a44467a1d404c186a45675f8",
+      "bytes": 4301313,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "37",
+      "asset": "secciones_2025_37.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2737%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "c6f441fa15d4852019fdb0db80132042c46f672d7ab598d00177fdbcc908883a",
+      "sha256_normalizado": "f71b2478f3f71ee5f14c6e360790ae2e8a83086dc2b160b372f760215c983d24",
+      "bytes": 4867644,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "38",
+      "asset": "secciones_2025_38.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2738%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "346ed1b17c5ee0ad615259fc301dfe3017e5232fe309c608cf087d01ecc694f0",
+      "sha256_normalizado": "bbb2e5cfbbb7e4900ac80a33a1b66251c7b9a8e75a95eeefbbb98bf84da52f93",
+      "bytes": 17322902,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "39",
+      "asset": "secciones_2025_39.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2739%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "14dc0cd03b21fb8a0c0b61a0322f1f5870e2bc80835b336a11a4503d167b986c",
+      "sha256_normalizado": "65663b5a829da68456ba1b0d967a98ec2441b08572bf1a49abd09c5c9f037d30",
+      "bytes": 2909755,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "40",
+      "asset": "secciones_2025_40.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2740%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "0e824927c5c2c1c6e2be054f6326ab2f0b40bbfc44886b0ef20d1315eb3903bb",
+      "sha256_normalizado": "de75151a66c9b2245140ab22a3d030f011969cc1b5daf0fe606bc24102576197",
+      "bytes": 2358038,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "41",
+      "asset": "secciones_2025_41.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2741%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "19a17d3aed0cd2a45741f0571d385e72ba4e763defac02cbc928e3d18c4f3e26",
+      "sha256_normalizado": "b90414e395c22c798d92715c0b24260e9ed103ac1a54bb7bc6b667949e5d4632",
+      "bytes": 5935189,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "42",
+      "asset": "secciones_2025_42.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2742%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "2484d10994ffa38511aaa0a365954333fffcd2531676cd92fb1136181eec5564",
+      "sha256_normalizado": "fa4cc0be2ca0ee0a4797ffa852ca47fe3d6168acb5cdef20d3270194011c099f",
+      "bytes": 1777996,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "43",
+      "asset": "secciones_2025_43.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2743%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "9ea09981576f8c6ef2a602d5f09357252c75d4151db01bf67ab5f665ac12cb6c",
+      "sha256_normalizado": "3cf6be503eee04bc38a70cb12eccfb152d85bd3aa32a807d567297f18651e5c9",
+      "bytes": 5835692,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "44",
+      "asset": "secciones_2025_44.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2744%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "11a9f51a960bfaa408173b9d519a17d68e8cc8921a27080bcd36f3cd4943c059",
+      "sha256_normalizado": "879c781e9e015b028ba7ac2ffa8a793f8410d1b4557fa15c1c93f3ea06be5f56",
+      "bytes": 3264067,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "45",
+      "asset": "secciones_2025_45.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2745%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "3985f94821dc0d88a63f8889e57614d268ade557ec11f61dfdbaba24bc67f9ac",
+      "sha256_normalizado": "2de8985c4461587bd87574ae74b2a4bd3eae82ab73e69c1688811d9f1979803e",
+      "bytes": 5937067,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "46",
+      "asset": "secciones_2025_46.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2746%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "7071f0a972c1ac6ffabb999de9a86c46a4b7768bd7cc4225ba07bbd334f9d1bf",
+      "sha256_normalizado": "29d8798b701c32ee667aea2823272441ffa5341b38b6186c98a55ccdce1814a9",
+      "bytes": 8202859,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "47",
+      "asset": "secciones_2025_47.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2747%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "81399c67a912cc76edd11fec44177c2ff2d29d4eac64ca7d875bb20e174416b2",
+      "sha256_normalizado": "72dc686b3a3897be7d827886b8949b214941bc65a72dcc1799a7891e599b2b5b",
+      "bytes": 3054342,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "48",
+      "asset": "secciones_2025_48.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2748%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "9a0d60bc2c1bdaa64f95d5317d355f8cc248b88372af62d99d02651152f057da",
+      "sha256_normalizado": "df1482d87f0958a174b4d2dc83636457387ebdc17db96367955f3db9af7416ae",
+      "bytes": 6898904,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "49",
+      "asset": "secciones_2025_49.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2749%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "67848d7036aa980838969488324f089ecc001c8b26e5084150fdd2fb9238d0b6",
+      "sha256_normalizado": "63e33d5b107631526114814c7982e02c20413773ef70ca0d99a73571179b098e",
+      "bytes": 2474240,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "50",
+      "asset": "secciones_2025_50.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2750%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "3b94b6fbd1362f78c1f8d86eb943e6baf7f1b5241462734dcc4c7db5c0ca43fa",
+      "sha256_normalizado": "713f9398df9843163bb4d7b1e8ab54e78a57fc15b7bc0de83592c6ddfa6cff71",
+      "bytes": 6334825,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "51",
+      "asset": "secciones_2025_51.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2751%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "741a40b0ff752489eb59322ee9a2f4096f0333bc1b02cb0dbef7faca32d47752",
+      "sha256_normalizado": "e86792f3ad30b1269fd306b6b29842e65961194fcfa29eaa09586e809c045431",
+      "bytes": 363630,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "52",
+      "asset": "secciones_2025_52.geojson",
+      "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2025/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2752%27&filter-lang=cql2-text&limit=10000",
+      "sha256": "740d2587249dc2b38ae42b87e0f3e656639920dffac61cc668dcff5a7d82f842",
+      "sha256_normalizado": "a7ab596606d75c95038cc46104b288a2b9995205e835708e524591940a6fdc03",
+      "bytes": 1008687,
+      "comparacion_excluye": "timeStamp"
+    },
+    {
+      "cpro": "padron",
+      "asset": "padron_65034.csv.gz",
+      "url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",
+      "compresion": "gzip",
+      "sha256": "166582b3646b0361d282a91db0caf9896a5d47844a4719118cf778bde41d365e",
+      "bytes": 90460609,
+      "contenido_sha256": "c0b9d884a69f1ddd45005f774c87c6e567f3c7a6ca14ca0329a32a4586287854",
+      "contenido_bytes": 1976920109
+    }
+  ],
+  "descargado_en": "2026-12-02T17:55:18Z",
+  "ediciones_adicionales": [
+    {
+      "edicion": 2023,
+      "release_tag": "fuente-ine-ogc-secciones-2023",
+      "piezas": [
+        {
+          "cpro": "01",
+          "asset": "secciones_2023_01.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2701%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "16702b324dbc39f9f482147fea05094608414d2a2545e2c4b05a5f53da8a8dbd",
+          "sha256_normalizado": "537f21a51cef678f58eb7516b0aba96d9b9f0135196c8b8a2e2738254730b3a2",
+          "bytes": 12080421,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "02",
+          "asset": "secciones_2023_02.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2702%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "8518555fec877e9928f39c8310114547b5c8d3d928f5d0d8093a52330f9746fa",
+          "sha256_normalizado": "86a8120a41db5792f2e15760a2756ae223e9e602f50eba455a59c00397b63017",
+          "bytes": 2858529,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "03",
+          "asset": "secciones_2023_03.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2703%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "502f75bf84ed909285a031f24542127f0a88703b87743752b2e83234c93c801f",
+          "sha256_normalizado": "c5b2ff8ff938391f8caf1afda410eff9c748383a1e8d6c366907e0294eaa79d3",
+          "bytes": 6077332,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "04",
+          "asset": "secciones_2023_04.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2704%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "588ed7573f41f482258b07400ab22b18e66afcbd37c108494aef2fcbee7e8530",
+          "sha256_normalizado": "1c8fede747a3d0ec12f1dbee941c30c7f32d604db19dbea869bdd2d6358bcf50",
+          "bytes": 4060733,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "05",
+          "asset": "secciones_2023_05.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2705%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "af5e7a0417ccfe381df5f93ae32b6bd47f5e253923a49266949749a279fb4b73",
+          "sha256_normalizado": "113209c830b96ce3d639c61a8514c6cf004b517d4249c45c0135109d39b81a4e",
+          "bytes": 3605671,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "06",
+          "asset": "secciones_2023_06.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2706%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a8d2679b4918ecabfba8580d1cca11bfe10f1050e41f3985488e288a560e6553",
+          "sha256_normalizado": "fa6b395c9cee48a8f4ed67dce5059b2236a9ed57096b66ffd0731a6702a2e2ea",
+          "bytes": 5837329,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "07",
+          "asset": "secciones_2023_07.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2707%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "227454454435e96d3cde1bd4e480534149ef367ee0492d689fd9429c29392408",
+          "sha256_normalizado": "9931f1cc75b6d1b67efe33595fa34efb491fd1da495cc6acf40fb3c3e99ac78d",
+          "bytes": 13650387,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "08",
+          "asset": "secciones_2023_08.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2708%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ad5f54ead3905df1940069f6aae8c6294437675c29d8e402b80b3cade62f50c9",
+          "sha256_normalizado": "c01d2b54255ecf8fbe94968138dc2b7ef31b345f137f8da1dd86eb3fb7fe5c3e",
+          "bytes": 12180250,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "09",
+          "asset": "secciones_2023_09.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2709%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "8e34d8fc332130a0ada42c0aa57176c6689139ee0c6cdc527a786c6538070a3a",
+          "sha256_normalizado": "a03ba58874ab124a7e31091560c147f0f25f0ab2645d2ee738c3f925e92ad3a8",
+          "bytes": 4788784,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "10",
+          "asset": "secciones_2023_10.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2710%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "46be1202d5e65e5c0f92de23f55dfb7a78de634f2923dcfb98b3c1f12333fa8e",
+          "sha256_normalizado": "5b93506643290202ba0c0d86abecb0e571bb951e4b8f2e42003e5744dea0ff4c",
+          "bytes": 6327935,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "11",
+          "asset": "secciones_2023_11.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2711%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "0cabc49473f2d4ac22cc02dcb86baae347e6e9d4d9fee56b6940444db7b5a3ae",
+          "sha256_normalizado": "157e81a0d54493fef914f63820b0c25920ab9b001d516ef4ad75c6374dc928ea",
+          "bytes": 6631628,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "12",
+          "asset": "secciones_2023_12.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2712%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "f4834122e332d62a825bf13570afee4b0b1b00fd27880815630c23c2a1ea0a4e",
+          "sha256_normalizado": "868e6d5a022b3ba5b1d28dbd6e3535a6ee866914b836ddeb59e5880d6e2fd1b8",
+          "bytes": 3260506,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "13",
+          "asset": "secciones_2023_13.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2713%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "c5fa7c03add270ee096f79c82210817950bb97aca0c98f56a1bad4d9be5dec68",
+          "sha256_normalizado": "041133ed365dea9618dff4c13354f36497bb6b4e34ec3ac67fac50abb9b1bc66",
+          "bytes": 4970441,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "14",
+          "asset": "secciones_2023_14.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2714%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "cb83935bbf86ae8fadc51097e849e07985f975d72f0e1aaca2c9431f87f666c8",
+          "sha256_normalizado": "f90a93631b8734a11b23e55f468f0adcfce17b6b7b0e1bde8d272e6d055279e0",
+          "bytes": 5014477,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "15",
+          "asset": "secciones_2023_15.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2715%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "1d6cfeb8aabed557d5c606a5cd6ea5c1e616f9532613cbfa445fcee9396c4147",
+          "sha256_normalizado": "2b74d1f2969055bf8b1ae702ab24266dd9ad958c95327c83967f2d83c3757c1d",
+          "bytes": 6606393,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "16",
+          "asset": "secciones_2023_16.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2716%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "dbc5cfaf602a2fed7c99f36bca4687c899aa89cfb2084b8430645320d8bba484",
+          "sha256_normalizado": "ff23e6e56471366f48e9b1a75d1017a5729020ef394e8340e6881950787168ec",
+          "bytes": 3904412,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "17",
+          "asset": "secciones_2023_17.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2717%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "adcedca58b51221c514c7033691638977ec7df1874c0770ce720d321ab7f6d36",
+          "sha256_normalizado": "832294a750bbf64c44f67ba9e1b190e871872cc4abcd433db76a6b6e72c3816c",
+          "bytes": 5514070,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "18",
+          "asset": "secciones_2023_18.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2718%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "bad3e76c8db453d811b75a529ca54564de85ebb9f26a2b72e6ce4b4b7cb0fc17",
+          "sha256_normalizado": "af5b32b80df8d33dd41424b765b2b5b4018e8cf4450d7c64e1c1a4eadec9fbaa",
+          "bytes": 7109175,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "19",
+          "asset": "secciones_2023_19.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2719%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "7d875cdb9bff7c23b86faf7b704b4777b46d646204b0241171cb9184c4430482",
+          "sha256_normalizado": "44e4d2fc7c85a75157072341035b632e18333c69f57c3079682d735758b585ea",
+          "bytes": 3852480,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "20",
+          "asset": "secciones_2023_20.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2720%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "f5e6a6ca6bc27c4ca38f9172a6456d0a131ee7f62a952012b91984fc6fbe128f",
+          "sha256_normalizado": "3b5deab8a94a41ad5f02cd9a563a3e7565bce614faa0315d0f19c5a1718f99da",
+          "bytes": 6264375,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "21",
+          "asset": "secciones_2023_21.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2721%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "5e8d1dbd5281ccb01ff56d9fefd00c550d175941740c80c5dc062e76f6451661",
+          "sha256_normalizado": "fdd808786e6684e8285aaab4513894dbe9dba32196586379d14b793435ec4437",
+          "bytes": 4450157,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "22",
+          "asset": "secciones_2023_22.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2722%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a0e679e2f716f440a74551501407cc13345617c87301369ad2fdec853a726ac6",
+          "sha256_normalizado": "52adba8de6193cc2d86460da20746bb8aab421ca0d1dc3fbed18fd4468f31e46",
+          "bytes": 3669395,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "23",
+          "asset": "secciones_2023_23.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2723%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a88c65f3e0a6dc917906d4162bd72af559a6546e04faa9daf5af2e880ad6c977",
+          "sha256_normalizado": "4426583dbc3e015599ae184ab58003df58cbd7fb25504c527f1bd2b6d36f75b5",
+          "bytes": 5344248,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "24",
+          "asset": "secciones_2023_24.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2724%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "1cc01ee334b39bf332cbb90149a204fe201cdc3ab6171416892d4ea3d2dc58db",
+          "sha256_normalizado": "101bf419aed1c2cc145f579a8a426c6224fbd843f171e375e3e1a0669f838bae",
+          "bytes": 3983187,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "25",
+          "asset": "secciones_2023_25.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2725%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "5c2495487b4c8b66fab9779cc65a2b2a78b3923b2e693ae6597d622141de9145",
+          "sha256_normalizado": "93d0ec253ea4d1d4827fdad96edb5ce46ec11023018e127706c1cebc268636cb",
+          "bytes": 3532625,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "26",
+          "asset": "secciones_2023_26.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2726%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "8eb99ace820ae7fbaa2e498aa28defcd8b0f4bdb8db04975eb94eba3655a6834",
+          "sha256_normalizado": "6f7307e1ea598b20aaea6cd492c0636fbd1d044eef34028631631f1ead0f1682",
+          "bytes": 2777354,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "27",
+          "asset": "secciones_2023_27.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2727%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "68891070df48959ad5165d07c200f583e0ac15ea6f59242261622616516062e9",
+          "sha256_normalizado": "685e044b8babb31950e1e35859baaa43cb54eb1b1549d650cb5b3c8ed7e0fe9c",
+          "bytes": 2639760,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "28",
+          "asset": "secciones_2023_28.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2728%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "9c95add674643c2119abda3894da732c3fc4f25814fa31e6e3a947e99ff11b0b",
+          "sha256_normalizado": "aab5a45df813a92cc6b7451a207c314b01ad30323e4d27790a869bd4af33823f",
+          "bytes": 16085179,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "29",
+          "asset": "secciones_2023_29.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2729%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "4b1a963606f0aa26be7efcd3d056d778ed4a6ed1e0e222a06c5dc47eff4426d9",
+          "sha256_normalizado": "6c1e30152763a09dd4f4fda6ba8e0e12e538cfbc3e3451ce632c62c28a052ca7",
+          "bytes": 7483558,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "30",
+          "asset": "secciones_2023_30.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2730%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "86b9da84b462f204c1d03703a4dde130b87dbd6844518ded226fc5ca1ba78327",
+          "sha256_normalizado": "b44e1019feb2200d8eb61e4f90f3afefcb73f29bdf86e1ba3a68f82a5739dfa6",
+          "bytes": 5892017,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "31",
+          "asset": "secciones_2023_31.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2731%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "147210112ecdf2ab82f1970a1a8c2eb94da5ef05383e49191e559e7d59af1b7e",
+          "sha256_normalizado": "c8701da241dfad6472bf007202ff5b82dfa2cd8c4e14bd26e87d7025ba36e5fb",
+          "bytes": 25943282,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "32",
+          "asset": "secciones_2023_32.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2732%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "0e1e5d852e6ad3be524b9a6859c44fa0525fcdacfbfebf56851c06b59a6f1f84",
+          "sha256_normalizado": "11878101ae41e323bfdb7d66f9ce514a8170fd85302191318b2d3cd8a7a2ffa7",
+          "bytes": 2282073,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "33",
+          "asset": "secciones_2023_33.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2733%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "dd069f9d288712edfd649e50131c36bffece6db6b51172fb55f44cb7419f035e",
+          "sha256_normalizado": "945277802833b5ff4d977fa51529d87d6fe722a741f935c7c3a9d222bce3faea",
+          "bytes": 6469915,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "34",
+          "asset": "secciones_2023_34.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2734%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "f0d39753dba0f428383d086fabaf33b923326b5ee297dd39007757dc5f57dbed",
+          "sha256_normalizado": "2327e28b5789e7e6477bf8b986b5f96ced24fb02b14a83431dfc98f0adb75726",
+          "bytes": 2274535,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "35",
+          "asset": "secciones_2023_35.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2735%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "fb7d82425f18588b45c1fae387dd12538a4b6b379af9d16eb4cc33e52723e96d",
+          "sha256_normalizado": "66529bd004c4b056cd9bdc9b60517214780f425028818b3598d75d839a27dfe8",
+          "bytes": 16773286,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "36",
+          "asset": "secciones_2023_36.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2736%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "3825db129201670ea54170d4fe0b8d867053bb49f15226e3e41dab82567511f2",
+          "sha256_normalizado": "a3bd47a842cfd532d139fb2140b7294d56e7adfbb170031edc2c470bc80620f1",
+          "bytes": 4302215,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "37",
+          "asset": "secciones_2023_37.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2737%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "d0cb556249618326ec94b3c3ced1c4ad025352c46389c2bc3624ac6e065c2e59",
+          "sha256_normalizado": "8de27c4071bb90d33e4569202ee15066b610bc096a23e8837850dedc69eb5210",
+          "bytes": 4870219,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "38",
+          "asset": "secciones_2023_38.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2738%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "bec7380bf00133d40d9ad93a8179c1914e9815bef60180c9d396b1e09ee48bc3",
+          "sha256_normalizado": "dad90d6d029672f24053e9d16a3ba493448f09da1c0bc274792e2488815e1333",
+          "bytes": 17335146,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "39",
+          "asset": "secciones_2023_39.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2739%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a57ab5bfb48f7bf825c7fa265e6cf9dcbee771792924d65364b19dd3f9606304",
+          "sha256_normalizado": "4a80b4934a6aadfdf04cdd16ec6b00170ab3e58233591a97d94cb9eae73b770f",
+          "bytes": 2920190,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "40",
+          "asset": "secciones_2023_40.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2740%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "90cf153fc9aa0e2700c070b45f15448745b3ef6b71c35b1811231914c46be8ec",
+          "sha256_normalizado": "13e77bf4cf4aeb75111d681e580e0105160e30232449b40abd93cba32ce72ce6",
+          "bytes": 2359222,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "41",
+          "asset": "secciones_2023_41.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2741%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "4509edb41af8aafbbcc447400ca0b404aa0e20a712a1837ffa717105449491f1",
+          "sha256_normalizado": "0bcbc6bb1011e834076131e0058c0faf4280f34c9d7588c5696654c3d642f49e",
+          "bytes": 5899565,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "42",
+          "asset": "secciones_2023_42.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2742%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "6bdb2c065c611135cc00e1f4df4ce9700bb5d648d1ff2c399606fd9294d5fee1",
+          "sha256_normalizado": "48a5085718e1cdfe15c4002eed352805ecbb183e1ecc0da918e9b1c45878ab7a",
+          "bytes": 1770277,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "43",
+          "asset": "secciones_2023_43.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2743%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "2cd320dec1abf06425cc340b866592629c4c596279b439caac65f15d079e268c",
+          "sha256_normalizado": "249ca6c6ac3ef71b0514e945eb18ae562adcf59676fae66aab5545a42a50e13e",
+          "bytes": 5796392,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "44",
+          "asset": "secciones_2023_44.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2744%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "38271cc683c35d10152047cb9250c378a22ffc7040d6b8e2eb1c6e156e2eaebd",
+          "sha256_normalizado": "e3365a81249b15d0972e1631f892c1ac260347a16435ff4ad17073dd3309ea7e",
+          "bytes": 3263493,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "45",
+          "asset": "secciones_2023_45.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2745%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "baf58d380f4086fb8effc1493df01bcfd392f676cd33aff1b382bb3e4c59ccca",
+          "sha256_normalizado": "6abd5493812a7180f1911d03b8ba4f2b2b0faf2c0031ea5ef279df90a46f6959",
+          "bytes": 5929417,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "46",
+          "asset": "secciones_2023_46.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2746%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "6c05fa9ca325557955d9ade6fa54e92dc8acc8b089bfc1fc371eaa9a71176623",
+          "sha256_normalizado": "c0c5b5cfee3eb591ec99ad98fff93ace5834e8e241a365ca3acbf8cb762bc13c",
+          "bytes": 8203979,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "47",
+          "asset": "secciones_2023_47.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2747%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "e5267cc868cbe332572d2b53de2edf887d18b3dd9e0d97ad10ab27c24f9af1f0",
+          "sha256_normalizado": "38464321ce71be97e86ca6074dc031ca400d3fcb239d47565ac7e502b8824f0b",
+          "bytes": 3056661,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "48",
+          "asset": "secciones_2023_48.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2748%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a7755dd82418c964117c62ad9d8d23405100e258b2c985c6a4cdd493939cdade",
+          "sha256_normalizado": "f3f91b87edcc79e586d23fca3a455a62bdccd9275268f8f53e57ad0cf0e57e70",
+          "bytes": 6840685,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "49",
+          "asset": "secciones_2023_49.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2749%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "2a2c9a6e645d8ef3447b6869b792a4a1e17c0f1e9f4894051ed655c5cb20bfbe",
+          "sha256_normalizado": "f8b70fcb5d4a65fa4836de2e8c2672e87683f9347ea89d6cb2b437ba72df9e0f",
+          "bytes": 2484237,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "50",
+          "asset": "secciones_2023_50.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2750%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "833ebca88c9ffd0c90a96eebd807dfee5da46af4d732406772d36431d0521152",
+          "sha256_normalizado": "f1b82508af038587a8780f4f53c3a782e2232c60c18f5323dfe6700de1c179bd",
+          "bytes": 6329860,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "51",
+          "asset": "secciones_2023_51.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2751%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "b36161edced7aab12164d32c0c0069aa24a9e5bab5509bf4f93c17ee78d58fa3",
+          "sha256_normalizado": "592278c5f9f4f38377073f2c3bb123700ed4cfa5711ade84febca4301224664c",
+          "bytes": 363630,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "52",
+          "asset": "secciones_2023_52.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2023/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2752%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "db42da9d95e1d1579b7dbc8fa3e06298388323a573e8f97b68bfb57eecd178d6",
+          "sha256_normalizado": "f3b6ca64cfb2f488cc0b827b170e4318e283fdf0f78a253db7919034564f82a3",
+          "bytes": 1008687,
+          "comparacion_excluye": "timeStamp"
+        }
+      ],
+      "descargado_en": "2026-12-03T11:37:19Z"
+    },
+    {
+      "edicion": 2024,
+      "release_tag": "fuente-ine-ogc-secciones-2024",
+      "piezas": [
+        {
+          "cpro": "01",
+          "asset": "secciones_2024_01.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2701%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "37faa8d51693541311199a86fa556e3f8bd0840633fabeb5a9ea077332ef1269",
+          "sha256_normalizado": "114dba8bba7a0aefa3453d01d7c241b62bf60b2915466d509d5f6e9c203cb5ed",
+          "bytes": 12080449,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "02",
+          "asset": "secciones_2024_02.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2702%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "8a3a1b55133c2ea64109db183177971893e0d86ec367003195cfd7d05d403ae5",
+          "sha256_normalizado": "c57b856bafddcb1ac660256670d4f66ed3a49c5c9136f55d6b8c50dfad200ce5",
+          "bytes": 2861064,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "03",
+          "asset": "secciones_2024_03.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2703%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "11594670712536d1f6053ccf16624c8b2da93b3cf5f29c9338e4e14ea1a36b5f",
+          "sha256_normalizado": "8a123d9a532b71d634dd2c43c830fec997f5413fbf519ff9420b39cf67c3f082",
+          "bytes": 6081498,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "04",
+          "asset": "secciones_2024_04.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2704%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "d75f1c64f30ae7eb200198f496aa68d454e663628ada148f988b7787fdc45ec0",
+          "sha256_normalizado": "adff6e7f9ed2271c28f5bed0d51f3fb932fa40bad0c5fbd4f398c0b5e19d0b4f",
+          "bytes": 4067328,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "05",
+          "asset": "secciones_2024_05.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2705%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "76ffb7d4fd8c2e7bad0376ced26bea85a660fe93e6bb1b15148fec180712d08c",
+          "sha256_normalizado": "cf8d41dc354c4a985c603513c7c7f780f666a4f0bcbd35de25ef4f33a97c1cda",
+          "bytes": 3581206,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "06",
+          "asset": "secciones_2024_06.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2706%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a3292ecf19b0071f6adb90bae29c3d4502de09308bec344fdc2dfb235de70a7f",
+          "sha256_normalizado": "6d2a2da348627e646bfe4d89eb7bed2f76ce0fbe89a3318786b89623c4493de0",
+          "bytes": 5834856,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "07",
+          "asset": "secciones_2024_07.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2707%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "af1916e287bcec88e0eae3ffabb41d30d6fe77e9c376059acb52ca0c276fe03c",
+          "sha256_normalizado": "f0fc90ed1811ff2496f962eda61b308f265efb277306a1d54e6f8306dccc7428",
+          "bytes": 13652507,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "08",
+          "asset": "secciones_2024_08.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2708%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "1418ce79a89932b99fd41574dd6516d0a6252634380e33cbdfd7f58c26b0bc74",
+          "sha256_normalizado": "f06be91af4bc7f2424eae1815c2d8b8ca26cdc4c83864265cda11be1c25b144d",
+          "bytes": 12184652,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "09",
+          "asset": "secciones_2024_09.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2709%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "eda384c534cdee5113d750ae71c2f22fb8dd06c03b55521b327d6c3ef9c99644",
+          "sha256_normalizado": "9f02f0b164dc58130f3d7d13ad2fde3569ef054b35178c4436a73a2afb08a993",
+          "bytes": 4788778,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "10",
+          "asset": "secciones_2024_10.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2710%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "e6485bd7f1633d8ec478ae66b8f5db1cadd607fd5f1087c58ebfeda963a42837",
+          "sha256_normalizado": "523220cbfdee44869d528900281dced8be994e45a5b675ab433b1b0224473db3",
+          "bytes": 6326857,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "11",
+          "asset": "secciones_2024_11.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2711%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "4805c2791f4b6c4be2376e52cc3ca93dca445cc1415c113911b94503727688ca",
+          "sha256_normalizado": "dbef13415254f1778a1d3a6de42fd73fd14154ee05dc51acc70d64f7aa6e17a1",
+          "bytes": 6633798,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "12",
+          "asset": "secciones_2024_12.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2712%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "d9cac9a6964972ce862da23646b26fde0a24c6bc49a9c44bd68a3b2da1a23c0e",
+          "sha256_normalizado": "f4c640f3b6f40e6017851a50d42acd9e90d361206973c72d7218c3b90fb75569",
+          "bytes": 3260643,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "13",
+          "asset": "secciones_2024_13.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2713%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "eabe959daa56a2f603e526a55a03a4e1a3a93a2643e1b81fac5bf80fc1260c75",
+          "sha256_normalizado": "7f0dcadae40b5178517143551c0f84ad1fcac40fe17cf0e6403173af04ea1366",
+          "bytes": 4970557,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "14",
+          "asset": "secciones_2024_14.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2714%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ea555a55a189e1424ddce2dbb0bc63d56189cc3d4cfae6087138547f974382b2",
+          "sha256_normalizado": "91ca9e52477397073a8cc9630406f3dbd33970131f94960f7c8e00bd9b64e92a",
+          "bytes": 5029068,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "15",
+          "asset": "secciones_2024_15.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2715%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "2565539caf7a3b36c7029bef0d45829381860148e8b321e76a77f09c6f2f8e9d",
+          "sha256_normalizado": "97a571247cb392770c4adff08d1b5f08e52d265180b2f19e419da664b4c38ed0",
+          "bytes": 6560506,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "16",
+          "asset": "secciones_2024_16.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2716%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "5bfcba197eadfd2d8b9a6c135c766ca04e4e0e437aed558538d9021238b44127",
+          "sha256_normalizado": "cebb3bee05b963a91c963c327c8e7593e46b3474a42b416c48421990e8683eb3",
+          "bytes": 3921082,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "17",
+          "asset": "secciones_2024_17.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2717%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "cce8461c232f697b98c4c62f20437a6150f5bdbae7ffa5eaa22d64ce03ef06cb",
+          "sha256_normalizado": "52db8f485c6e52b217e6d231e993017da62e82e7768635c313821735a89f6323",
+          "bytes": 5514894,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "18",
+          "asset": "secciones_2024_18.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2718%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "bcfc5a4b9f40a2410ba05d2af7d48fbb0c2b9187c5c9a0b32f3a6777a53da999",
+          "sha256_normalizado": "37ed0c235c8a80de5951717a98375505172265aee408dcd0b03c56c2269ae2f8",
+          "bytes": 7111262,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "19",
+          "asset": "secciones_2024_19.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2719%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "73350ac9c10b97a2304fb68eb39b94756cc1ddc3a6512c03b090d7a4f3a74445",
+          "sha256_normalizado": "2a9bf68b4ad4ef5209d332bfb34758ba9aa089ab7f72d02439b98836988c8b9d",
+          "bytes": 3854562,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "20",
+          "asset": "secciones_2024_20.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2720%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "d574bf80ab71bcd2fa264b31b86cf78257625daf3f98710ec98a0e85fec2f56d",
+          "sha256_normalizado": "e3965cf591b2504d430ef1d22ccc29c1edaa8ff038b5f0c1806cc5df9187c886",
+          "bytes": 6261850,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "21",
+          "asset": "secciones_2024_21.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2721%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "3d43ba9f98ca61d526996c63ca1b05a808d5ab85d025eade3e8196c580c3a2d4",
+          "sha256_normalizado": "59bffb85659635a00f4cd64ecf422a03437527f272de91b3c52eafb2bdbb2d6c",
+          "bytes": 4456118,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "22",
+          "asset": "secciones_2024_22.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2722%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "df4456f1cf7e5f03ccf142163344dc13fe45e0576d1146e634c1f8238b2e34bf",
+          "sha256_normalizado": "040f7506966ba260821eabc36f7690a4fcc2d7d2f60760142699efe31de9ffea",
+          "bytes": 3670279,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "23",
+          "asset": "secciones_2024_23.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2723%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "1952d0b2f5f520b67fbba87f7a1d368cdb567ba679340a177d97e3914362252f",
+          "sha256_normalizado": "71d3be3f2e03cbf39f5c8d7c62f5c718c55a5b09c527d2116bb14d942761717d",
+          "bytes": 5202329,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "24",
+          "asset": "secciones_2024_24.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2724%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "27cf6ea59b76f870037ca839ceca1e0783048b3e554706ff5227bc0949ce32af",
+          "sha256_normalizado": "ec2fe936d05a3a4c7705477b87628864e1220bcaf252ab496ead2d626c33f45d",
+          "bytes": 3977182,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "25",
+          "asset": "secciones_2024_25.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2725%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "48b8fc3f81b87022994c02f7daf1508b3980917a8e64d0adb55a22c9da3bd54d",
+          "sha256_normalizado": "9eacb73ba090ca15f594b6d622f4a38f73f4d1894323d7a9f44e3c090b01a5df",
+          "bytes": 3532632,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "26",
+          "asset": "secciones_2024_26.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2726%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "82dcb9406358aab40defd3b8dad50e849dc73554be59a71d7049dac340e90025",
+          "sha256_normalizado": "d738ad3722cb1fc1b37c0f8c7ca98ccb6178399752272bbdd322b97c8c5c6883",
+          "bytes": 2778086,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "27",
+          "asset": "secciones_2024_27.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2727%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "c43b1d12d6417f1149ebb44a4669e625c8c1471e5a03f7d7a8d1fb8f9b9692f5",
+          "sha256_normalizado": "a5bba9a59ad1546c541a243e6cc68eea423577ec43d167f91d6120cd81c29e2c",
+          "bytes": 2624448,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "28",
+          "asset": "secciones_2024_28.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2728%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ac210ec10db164f5e7db5ac298261eff117e463cd72eb3b5b417668d4f2140ab",
+          "sha256_normalizado": "05b26e86de37fd0922d314cc7c690a4d9ccaa791385f448c3b035adce14cfc29",
+          "bytes": 16093391,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "29",
+          "asset": "secciones_2024_29.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2729%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "b1e11ec763862975488f7b3decaff38e7851b322c83ec0d7a50db5179cb59824",
+          "sha256_normalizado": "37b01c0f48e58c8af00e73115414a48f6f63beb5b1e0ef0de0cc332e9971f15e",
+          "bytes": 7486627,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "30",
+          "asset": "secciones_2024_30.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2730%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "3a8c2effe3aca6f4e8b348cfb8cd7116990ce9a438f58066e5b710285f4192ad",
+          "sha256_normalizado": "c7f97a92eeeed45fea6900f5044823efa8459d03d5665fa17c1a2f2441c99d31",
+          "bytes": 5891090,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "31",
+          "asset": "secciones_2024_31.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2731%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "e65a75d5754ce029feb66bac485763badbc3a3cef6695bd4424cb930222a9629",
+          "sha256_normalizado": "ccd948b5309197db6a6f13a3f4e346b22a9c37705bb9b45bab30e7822180445b",
+          "bytes": 25911101,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "32",
+          "asset": "secciones_2024_32.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2732%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ee104130ccdd52482e3a6720bb87abb5a148e8758bec1acb9be2bea717012ebb",
+          "sha256_normalizado": "03fe5e47a76e9c86f2131033f0e8578c90b7b8527a2ae9a8cf432919ad237a04",
+          "bytes": 2282438,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "33",
+          "asset": "secciones_2024_33.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2733%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "fa21be25c8e93c975384b0bc42ba46944b8700e1d7017990e22c086977e0de2c",
+          "sha256_normalizado": "276bf736b60ae479d056fee3b2589514f0f704b2263bfa119f3edd9f9c8e12f2",
+          "bytes": 6448474,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "34",
+          "asset": "secciones_2024_34.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2734%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ad466f0c3dccb8508aea3d04313bf6fc9a3f9b4728fb23e96dba1a090f8ed52b",
+          "sha256_normalizado": "7cbad6f7d201e53a1f71c50c6bf7fc29842cfcaa08ef0d1b268ce3290ee1f50a",
+          "bytes": 2275614,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "35",
+          "asset": "secciones_2024_35.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2735%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "aef88db98a6b1d92cfe96b3a4d533a7f0f377694d0528b936ccd6247dfe03431",
+          "sha256_normalizado": "d228131ffe2cd83321249fc2fe991c6d9cb811b563990fee7ff04d19b107aae0",
+          "bytes": 16750946,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "36",
+          "asset": "secciones_2024_36.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2736%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "c4977a84e541c3a6ac1171b8fe2f850206e2fa3b6e992e4f8e1e32f9caa979fd",
+          "sha256_normalizado": "13c142c190cfc143ede571a34d2d98d186e76ce845cd6df887f46981c38e1df6",
+          "bytes": 4304570,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "37",
+          "asset": "secciones_2024_37.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2737%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "eb14a77ec078869d9434865ad79587e2d87629e216261200cad7e1627833ecb4",
+          "sha256_normalizado": "01a31d89ebb13eb7162cf87e950982c9fd8be76d2cd1fca05f69ddd7e3d303b2",
+          "bytes": 4870192,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "38",
+          "asset": "secciones_2024_38.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2738%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "fb8ff98822b4a93c7b0193cbecd82cc66974c6f68134f5f74f930b818320c1de",
+          "sha256_normalizado": "e11efcad9acde18a76a03386892e7c5673463390a817749d788fe4e6e7374f75",
+          "bytes": 17326213,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "39",
+          "asset": "secciones_2024_39.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2739%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "0caa60e354d1f6e9f14a11b8fe3ad898e36badd68067d56ef6e5547216ccbde6",
+          "sha256_normalizado": "d0ed9f08e54c20a7201e9ce6985f6c9cb835a96d460c9b4f66631795f780ae78",
+          "bytes": 2920317,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "40",
+          "asset": "secciones_2024_40.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2740%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "13e8d5ddd3488b242158e8fc5c76731c28f2a8eec07df1d38ab92ec35d5b3a35",
+          "sha256_normalizado": "c1fbe40bb19c775bd807c6d376ea69e7e83cc55362ab651e40673378e4081e22",
+          "bytes": 2359436,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "41",
+          "asset": "secciones_2024_41.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2741%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "bab52355b98cc9a402894501ad0c8071225e4f1709bcf2bd3e2aee5fc2e5a454",
+          "sha256_normalizado": "64646beec72fbf44bdd92bda814ee17c507490eede5a8de479ea6d6349e12959",
+          "bytes": 5927837,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "42",
+          "asset": "secciones_2024_42.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2742%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "dcbee9a8443fb67d1d2f305a5177d5662091c82343fbf9c3daec14284c8ae9b6",
+          "sha256_normalizado": "cb8b2b7ff8f861a02ea63e34af2b29f3e2ff541ad542ced75795bfaf7d4acc9b",
+          "bytes": 1771113,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "43",
+          "asset": "secciones_2024_43.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2743%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "0c2199524c7686da1dd365d7b77ff4e7df39421c9324c2fc4b846f86df635a34",
+          "sha256_normalizado": "95d9f4f9c503a20703c3329428f9ca0224cfefb6aafb17e4420317fd7f19909e",
+          "bytes": 5818574,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "44",
+          "asset": "secciones_2024_44.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2744%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "76ad26d70e520620d6c9240b9dbf4a525313619ee70baa6925bb879b2358315e",
+          "sha256_normalizado": "4c325b72590adce1b4a735b4c5c293b840700e875e98bdf6c5968c65656f6dac",
+          "bytes": 3265937,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "45",
+          "asset": "secciones_2024_45.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2745%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "4e6bf680e4993adcba1c268fe947f2c3a5b44aaeccbd89fe9651bd52e8b2ecc0",
+          "sha256_normalizado": "7432d04e9b2dfae8e050e227592dfdcd9571c95d81380a21eded554358f807f1",
+          "bytes": 5940797,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "46",
+          "asset": "secciones_2024_46.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2746%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "d31d0844b902d8b6db77a8bef0716ffed906d5c10c5fb68940f0f61d73d757d8",
+          "sha256_normalizado": "8514acb8f4a5ada4f467ce4f1222a92c519c1ae8c5a61653e40a68f70f987b69",
+          "bytes": 8206364,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "47",
+          "asset": "secciones_2024_47.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2747%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "345d899d4195b39a2f8e13f1f7f4bc9d59c0c1149a5ea7901db337250e9e3889",
+          "sha256_normalizado": "4a006b41ef09ab5a49d884055c3f575cd35c004df6f70e3e4e88d94e3d4faad5",
+          "bytes": 3056938,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "48",
+          "asset": "secciones_2024_48.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2748%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "6d3fb0a4b3d8a699650f861fc221fca27420dfa6b1dcb8ebcb1b3b52b936f18f",
+          "sha256_normalizado": "1995c77546d735b9c2eb3b11250d3a93389ed1de8909a9d287456ba0043c7b4e",
+          "bytes": 6903120,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "49",
+          "asset": "secciones_2024_49.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2749%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "2b92891b9a91a398d13802597e5b6bbd02d872d27f34e5f6c3670ea5c8c5a2bf",
+          "sha256_normalizado": "da22263ff6155cd6de574d9ff247b99bbbc8549af92ed623bf29b4fce74fdb47",
+          "bytes": 2480409,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "50",
+          "asset": "secciones_2024_50.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2750%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "f8c4b0ec2874464cb691c683ab17e36777d4b7f41bbf7f911625637143be2363",
+          "sha256_normalizado": "e26d57f4ca7562f79c2288ad63e0331b567b872b56d203394426d6168f81aa8e",
+          "bytes": 6331726,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "51",
+          "asset": "secciones_2024_51.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2751%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "a1fdebaa11eb192a99418c8afbbdf60c257ab42bd934bc63a351cc0ff3aaddc9",
+          "sha256_normalizado": "08b834dd4966448d3f643e767a9cffaa03260bdc94617f41a99883b9fbbf4b13",
+          "bytes": 363628,
+          "comparacion_excluye": "timeStamp"
+        },
+        {
+          "cpro": "52",
+          "asset": "secciones_2024_52.geojson",
+          "url": "https://www.ine.es/geoserver/ogc/features/v1/collections/WMS_INE_SECCIONES_G01%3ASecciones_2024/items?f=application%2Fgeo%2Bjson&filter=CPRO%3D%2752%27&filter-lang=cql2-text&limit=10000",
+          "sha256": "ae3b43078b65d162855190aefed5524ad25aed8f06b8830cc2d2bdc03a576156",
+          "sha256_normalizado": "489d196569cefbc6d7d6bd48542cd62e4005049634466da6b8a034adad777624",
+          "bytes": 1008690,
+          "comparacion_excluye": "timeStamp"
+        }
+      ],
+      "descargado_en": "2026-12-03T11:50:50Z"
+    }
+  ]
+}

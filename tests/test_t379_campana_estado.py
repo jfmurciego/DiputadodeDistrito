@@ -1,4 +1,4 @@
-"""T-379 PR 1: estado de campaña de P00 (motor/herramientas/campana_estado.py).
+"""T-379 PR 1: estado de campaña de P00 (herramientas/campana_estado.py).
 
 Controles negativos del diseño 1.1 (§2, §4, §6, §10): parada con 2 frente a 3 apartados, 20 % con mínimo 3,
 idempotencia por (campaña, territorio, paso, run_attempt), «sin_resultado», re-ejecución, código inexistente, lista
@@ -18,7 +18,7 @@ import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import campana_estado as ce  # noqa: E402
 
 OTRA_REF = "PAQUETE_FUENTES_OTRA_REFERENCIA"
@@ -39,7 +39,7 @@ def setUpModule():
 def tearDownModule():
     _p.stop()
 
-CLI = [sys.executable, str(ROOT / "motor/herramientas" / "campana_estado.py")]
+CLI = [sys.executable, str(ROOT / "herramientas" / "campana_estado.py")]
 
 
 class Base(unittest.TestCase):
@@ -228,18 +228,18 @@ class Recuento(Base):
 class Cierre(Base):
     def test_rama_de_cierre_y_rutas_robot(self):
         c = self.campana()
-        f = ["motor/orchestracion/estado_operativo.json"]
+        f = ["orchestracion/estado_operativo.json"]
         self.assertEqual(ce.plan_cierre(self.alm, c, "refs/heads/main", "123", False, f)["rama"], "main")
         p = ce.plan_cierre(self.alm, c, "refs/heads/t379-p00", "123", False, f)
         self.assertEqual((p["rama"], p["commit"]), ("p00-cierre/123", True))
         # D-147 (PR 3b): el catálogo es la única excepción; otra ruta fuera de RUTAS_ROBOT, no
-        self.assertTrue(ce.plan_cierre(self.alm, c, "refs/heads/main", "123", False, ["motor/configuracion/catalogo_preparacion.yaml"])["commit"])
+        self.assertTrue(ce.plan_cierre(self.alm, c, "refs/heads/main", "123", False, ["configuracion/catalogo_preparacion.yaml"])["commit"])
         with self.assertRaises(ce.EstadoError):
-            ce.plan_cierre(self.alm, c, "refs/heads/main", "123", False, ["motor/configuracion/registro_electoral.yaml"])
+            ce.plan_cierre(self.alm, c, "refs/heads/main", "123", False, ["configuracion/registro_electoral.yaml"])
 
     def test_ensayo_sin_ficheros_ni_commit(self):
         c = self.campana("nac22", "2026-11")
-        p = ce.plan_cierre(self.alm, c, "refs/heads/main", "123", True, ["motor/configuracion/catalogo_preparacion.yaml"])
+        p = ce.plan_cierre(self.alm, c, "refs/heads/main", "123", True, ["configuracion/catalogo_preparacion.yaml"])
         self.assertEqual((p["ficheros"], p["commit"]), ([], False))
 
     def test_cierre_idempotente_por_huella(self):
@@ -466,7 +466,7 @@ class ArreglosRevisor(Base):
             with self.assertRaises(ce.EstadoError):
                 ce.plan_cierre(self.alm, c, "refs/heads/main", "1", False, [], Path(raiz))
         with self.assertRaises(ce.EstadoError) as e:
-            ce.plan_cierre(self.alm, c, "refs/heads/main", "1", False, ["motor/configuracion/registro_electoral.yaml"])
+            ce.plan_cierre(self.alm, c, "refs/heads/main", "1", False, ["configuracion/registro_electoral.yaml"])
         self.assertIn("D-147", str(e.exception))
 
 

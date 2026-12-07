@@ -122,7 +122,7 @@ class Generacion(unittest.TestCase):
         api = ApiFalsa(runs, [{"created_at": "2026-11-03T08:00:00Z", "merged_at": "2026-11-03T09:00:00Z", "updated_at": "2026-11-03T09:00:00Z"}],
                        jobs, {"actions/jobs/99/logs": "2026-11-03 TERRITORY: Congreso Huesca\n"})
         with tempfile.TemporaryDirectory() as d:
-            e = Path(d) / "motor/territorios/congreso_huesca/evidencia/ejecuciones_completas"
+            e = Path(d) / "territorios/congreso_huesca/evidencia/ejecuciones_completas"
             e.mkdir(parents=True)
             (e / "1.json").write_text(json.dumps({"territory_id": "congreso_huesca", "territory_name": "Congreso Huesca", "workflow_run_id": 1}))
             r = mp.generar(api, Path(d), 30, 5, 5, ahora=ahora)
@@ -244,7 +244,7 @@ class Entrega(unittest.TestCase):
         self.assertFalse(job["concurrency"]["cancel-in-progress"])
         texto = (ROOT / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
         self.assertIn("DDD_REGISTRO_APP_ID", texto)
-        self.assertIn("motor/herramientas/metricas_proceso.py", texto)
+        self.assertIn("herramientas/metricas_proceso.py", texto)
 
     def test_pagina_enlazada_desde_el_indice(self):
         self.assertIn('href="metricas.html"', (ROOT / "web/dashboard/index.html").read_text(encoding="utf-8"))

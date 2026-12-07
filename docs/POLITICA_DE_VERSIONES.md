@@ -25,9 +25,9 @@ Un artefacto ya probado no se reescribe solo para cambiar `candidato` por `vigen
 
 ## Arquitectura multi-territorio
 
-El repositorio contiene un único motor y múltiples paquetes `motor/territorios/<id>/`. Queda prohibido usar repositorios o ramas permanentes como mecanismo de separación por territorio.
+El repositorio contiene un único motor y múltiples paquetes `territorios/<id>/`. Queda prohibido usar repositorios o ramas permanentes como mecanismo de separación por territorio.
 
-Un paquete territorial puede contener configuración, inputs, docs, tests y referencias de resultados. No puede contener una copia de `motor/ddd_core/` o `motor/modulos/`.
+Un paquete territorial puede contener configuración, inputs, docs, tests y referencias de resultados. No puede contener una copia de `ddd_core/` o `modulos/`.
 
 Si una nueva implantación descubre una diferencia, primero debe intentarse expresar como:
 1. parámetro;

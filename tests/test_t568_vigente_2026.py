@@ -1,7 +1,7 @@
 """T-568 (D-225 opción A): la vigente del Congreso pasa a 2026-11-29 sin abortar ni dar SOURCE_GAP.
 
 VERSIÓN: 1.2.0 · FECHA: 2026-12-02
-CAMBIOS 1.2.0 (T-637): `raiz_2023` superpone en `motor/territorios/` las 222 evidencias de catálogo que cita el catálogo de 2023
+CAMBIOS 1.2.0 (T-637): `raiz_2023` superpone en `territorios/` las 222 evidencias de catálogo que cita el catálogo de 2023
   congelado y lo que el cierre de una campaña puede reescribir (RUTAS_ROBOT): los 52 `nacNN_2025.yaml` y sus
   `fuentes_oficiales.yaml` (tests/fixtures/t568_2023_evidencia, copias de main antes del cierre de nac43, 592d78b3^). Antes enlazaba la
   evidencia viva: el cierre de cada campaña la reescribe (nac43, P00 46776024414) y el catálogo de 2023 dejaba de validar
@@ -12,7 +12,7 @@ CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas
   la aserción `run_generate=False` (reutiliza el M06 vigente) sobre ese catálogo.
 ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.1.0_20261202.py
 ANTERIOR (1.1.0): legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
-Raíz temporal: enlaces al repositorio salvo `motor/configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
+Raíz temporal: enlaces al repositorio salvo `configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import vigente_congreso_2026 as v  # noqa: E402
 
 COPIAS = {"registro_electoral.yaml", "preparacion_legislatura_vigente.yaml", "legislatura_vigente.yaml",
@@ -39,13 +39,13 @@ COPIAS = {"registro_electoral.yaml", "preparacion_legislatura_vigente.yaml", "le
 
 def raiz_temporal(td: Path) -> Path:
     r = td / "r"
-    (r / "motor/configuracion").mkdir(parents=True)
+    (r / "configuracion").mkdir(parents=True)
     (r / "legacy").mkdir()
     for p in ROOT.iterdir():
         if p.name not in {"configuracion", "legacy", ".git"}:
             os.symlink(p, r / p.name)
-    for p in (ROOT / "motor/configuracion").iterdir():
-        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "motor/configuracion" / p.name)
+    for p in (ROOT / "configuracion").iterdir():
+        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "configuracion" / p.name)
     return r
 
 
@@ -71,10 +71,10 @@ def raiz_2023(td: Path) -> Path:
     catálogo que ese registro cita, congelada (el cierre de una campaña reescribe la viva)."""
     r = raiz_temporal(td)
     for p in FIX_2023.iterdir():
-        (r / "motor/configuracion" / p.name).unlink()
-        shutil.copyfile(p, r / "motor/configuracion" / p.name)
-    (r / "motor/territorios").unlink()
-    _superponer(ROOT / "motor/territorios", r / "motor/territorios", FIX_2023_EVIDENCIA / "motor/territorios")
+        (r / "configuracion" / p.name).unlink()
+        shutil.copyfile(p, r / "configuracion" / p.name)
+    (r / "territorios").unlink()
+    _superponer(ROOT / "territorios", r / "territorios", FIX_2023_EVIDENCIA / "territorios")
     return r
 
 
@@ -86,7 +86,7 @@ def a_2026(r: Path) -> None:
 
 
 def preflight(r: Path, tid: str) -> tuple[int, dict]:
-    p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/preflight_preparacion_fuente.py"), "--root-dir", str(r),
+    p = subprocess.run([sys.executable, str(ROOT / "herramientas/preflight_preparacion_fuente.py"), "--root-dir", str(r),
                         "--kind", "electoral", "--territory", tid, "--edition", "2025"],
                        capture_output=True, text=True, cwd=ROOT)
     return p.returncode, json.loads(p.stdout)
@@ -95,7 +95,7 @@ def preflight(r: Path, tid: str) -> tuple[int, dict]:
 def plan(r: Path, tid: str) -> dict:
     p = subprocess.run([sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", tid,
                         "--edition", "2025", "--execution-mode", "reuse", "--root-dir", str(r),
-                        "--catalog", str(r / "motor/configuracion/catalogo_preparacion.yaml")],
+                        "--catalog", str(r / "configuracion/catalogo_preparacion.yaml")],
                        capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr[-400:]
     return json.loads(p.stdout)
@@ -110,15 +110,15 @@ def valores(o, clave: str) -> list:
 
 
 class RaizCongelada(unittest.TestCase):
-    """T-637: la raíz de 2023 no depende de lo que el cierre de una campaña escriba en `motor/territorios/`."""
+    """T-637: la raíz de 2023 no depende de lo que el cierre de una campaña escriba en `territorios/`."""
 
     def test_el_catalogo_de_2023_valida_con_su_evidencia_congelada(self):
         with tempfile.TemporaryDirectory() as td:
             r = raiz_2023(Path(td))
-            p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/catalogo_preparacion.py"), "--root-dir", str(r),
+            p = subprocess.run([sys.executable, str(ROOT / "herramientas/catalogo_preparacion.py"), "--root-dir", str(r),
                                 "validate"], capture_output=True, text=True, cwd=r)
             self.assertEqual(p.returncode, 0, p.stderr[-800:])
-            cat = yaml.safe_load((r / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            cat = yaml.safe_load((r / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             citadas = {v for t in cat["territories"] for st in (t.get("editions") or {}).values()
                        for v in ((st or {}).get("evidence") or {}).values() if v and "/evidencia/catalogo/" in v}
             self.assertEqual(len(citadas), 222)
@@ -133,7 +133,7 @@ class RaizCongelada(unittest.TestCase):
             (vivo / Path(rel).parent).mkdir(parents=True)
             (vivo / rel).write_text('{"source": {"artifact_sha256": "cierre"}}', encoding="utf-8")
             dst = Path(td) / "r"
-            _superponer(vivo / "motor/territorios", dst / "motor/territorios", FIX_2023_EVIDENCIA / "motor/territorios")
+            _superponer(vivo / "territorios", dst / "territorios", FIX_2023_EVIDENCIA / "territorios")
             self.assertEqual((dst / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes())
 
 
@@ -161,7 +161,7 @@ class Generador(unittest.TestCase):
     def test_escribir_exige_contratos_2026_y_regenera_la_vigente(self):
         with tempfile.TemporaryDirectory() as td:
             r = raiz_2023(Path(td))
-            ajenos = [r / "motor/orchestracion/publicaciones_visor.json", r / "datos/abiertos/INDEX.json"]
+            ajenos = [r / "orchestracion/publicaciones_visor.json", r / "datos/abiertos/INDEX.json"]
             huellas = [hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos]
             reg0 = (r / v.REGISTRO).read_bytes()
             self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 3)  # sin contratos 2026: nada cambia

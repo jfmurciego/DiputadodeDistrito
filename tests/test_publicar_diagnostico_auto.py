@@ -1,5 +1,5 @@
 """Versión 1.3.0; 2026-12-04; candidato. T-14/T-16: empaquetado y publicación del diagnóstico automático.
-Cambios 1.3.0 (T-598b): la subida del paquete va a R2 con motor/herramientas/producto_r2.py (no a Actions); caduca con la regla de
+Cambios 1.3.0 (T-598b): la subida del paquete va a R2 con herramientas/producto_r2.py (no a Actions); caduca con la regla de
 14 días de ci-productos/territorial/ en vez de `retention-days`. El resto de la comprobación (dry-run, sin token, solo si falla) igual.
 Cambios 1.2.0 (T-653): el workflow no empuja a git con un token de solo lectura; el diagnóstico sale como artefacto del job.
 Cambios 1.1.0: linaje por rutas del contrato, PARTIAL, manifiesto con hashes, rebase y DIAG_PUBLISH_FAILED.
@@ -50,7 +50,7 @@ def _fill(cache: Path, run_name="t_2025", skip=()):
 
 class PublicarDiagnosticoAutoTests(unittest.TestCase):
     def test_territory_of(self):
-        self.assertEqual(pda.territory_of("motor/territorios/nac22/config/nac22_2025.yaml"), "nac22")
+        self.assertEqual(pda.territory_of("territorios/nac22/config/nac22_2025.yaml"), "nac22")
 
     def test_collect_uses_declared_paths_not_mtime(self):
         # T14-01: un fichero más nuevo de otra ejecución en la misma carpeta no se elige.
@@ -167,7 +167,7 @@ class PublicarDiagnosticoAutoTests(unittest.TestCase):
 
     def test_workflow_wires_failure_steps_only(self):
         text = WF.read_text(encoding="utf-8")
-        self.assertIn("motor/herramientas/publicar_diagnostico_auto.py", text)
+        self.assertIn("herramientas/publicar_diagnostico_auto.py", text)
         self.assertGreaterEqual(text.count("Publicar diagnóstico automático"), 2)
         for block in text.split("- name: Publicar diagnóstico automático")[1:]:
             head = block.split("run:")[0]

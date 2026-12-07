@@ -1,4 +1,4 @@
-"""T-430 fase 1 (D-186): `motor/herramientas/publicar_datos_web.py` sube a R2 los datos de la web y reescribe `actual.json` solo al final."""
+"""T-430 fase 1 (D-186): `herramientas/publicar_datos_web.py` sube a R2 los datos de la web y reescribe `actual.json` solo al final."""
 import hashlib
 import json
 import tempfile

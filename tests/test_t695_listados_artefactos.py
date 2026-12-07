@@ -1,4 +1,4 @@
-"""T-695: los listados de artefactos de motor/herramientas/ buscan por ?name= y fallan cerrado con más de 100 artefactos en el run."""
+"""T-695: los listados de artefactos de herramientas/ buscan por ?name= y fallan cerrado con más de 100 artefactos en el run."""
 from __future__ import annotations
 
 import io

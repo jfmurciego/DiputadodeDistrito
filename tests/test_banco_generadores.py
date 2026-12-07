@@ -1,4 +1,4 @@
-"""T-132 / D-48: interfaz del generador competidor del banco (motor/herramientas/banco_generadores.py)."""
+"""T-132 / D-48: interfaz del generador competidor del banco (herramientas/banco_generadores.py)."""
 import unittest
 
 from herramientas import banco_generadores as bg

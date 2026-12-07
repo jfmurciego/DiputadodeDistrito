@@ -6,7 +6,7 @@ Estado: cerrado y certificado — CI `34786913415` SUCCESS.
 
 ## Resultado
 
-La herramienta `motor/herramientas/generar_nombres_distrito.py` deriva 214 nombres
+La herramienta `herramientas/generar_nombres_distrito.py` deriva 214 nombres
 únicos de las composiciones M06 ya certificadas: 67 Aragón, 82 Castilla y León
 y 65 Extremadura. No modifica esos productos.
 

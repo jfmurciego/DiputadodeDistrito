@@ -1,0 +1,14 @@
+{
+  "schema": "ddd.catalog-evidence/1.0",
+  "kind": "territorial_product",
+  "territory_id": "aut07",
+  "territory_name": "Castilla y León",
+  "edition": "2025",
+  "run_id": 47557396352,
+  "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut07",
+  "artifact_sha256": "cbc0e1661d3e14dad976b73cf21ce0621e413f8a0cddd9c7f5646ec9df063bff",
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+  "decision": "PASS_WITH_EXCEPTIONS",
+  "stage": "M06",
+  "producer_manifest_path": "territorios/aut07/evidencia/generaciones_m06/47557396352.json"
+}

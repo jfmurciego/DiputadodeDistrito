@@ -2,19 +2,19 @@
 # CLASE: reutilizable interno
 # VERSIÓN: 3.17.0
 # FECHA: 2026-11-14
-# CAMBIOS 3.17.0: T-300/T-361, publica datos/catalogo_procedencia.json filtrado por lista blanca (motor/herramientas/catalogo_procedencia_publico.py; la ficha
+# CAMBIOS 3.17.0: T-300/T-361, publica datos/catalogo_procedencia.json filtrado por lista blanca (herramientas/catalogo_procedencia_publico.py; la ficha
 #   «De dónde sale este mapa» del visor V3 lo lee); si el origen falta, no es JSON o no trae lo que el visor necesita, el sitio no se construye (fallo cerrado). Nada más cambia.
 # MOTIVO 3.17.0: la ficha de procedencia lee el catálogo publicado, sin copias a mano.
 # ANTERIOR: legacy/workflows/_reutilizable-publicar-sitio_v3.16.0_20261114.yml
 # CAMBIOS 3.16.0: T-305, si el run ya no tiene en Actions el estado M06/M08 (la poda T-278 lo borró de los runs archivados),
-#   la descarga lo restaura de R2 (`restaurar_estado_r2.py`: paquete ddd-minimo-<run>-M08/M06 de motor/orchestracion/archivo_r2.json, sha256
+#   la descarga lo restaura de R2 (`restaurar_estado_r2.py`: paquete ddd-minimo-<run>-M08/M06 de orchestracion/archivo_r2.json, sha256
 #   verificado). Orden: Actions (selectiva, completa; sin cambios) → R2 solo si ninguna da producto → error claro
 #   (RESTAURAR_R2_AUSENTE: run, estado y claves buscadas); el M07 de la descarga completa aporta la composición. Credenciales R2 solo en el env del paso de descarga.
 # MOTIVO 3.16.0: el lote 1 de composicion-36 (run 43617006619) cayó con LOTE_RECHAZADO «sin producto publicable».
 # ANTERIOR: legacy/workflows/_reutilizable-publicar-sitio_v3.15.0_20261114.yml
 # CAMBIOS 3.15.0: T-301, cada M06 canónico que se publica deja su composición sección→distrito versionada: tras describir el run,
 #   `composicion_m06.py --descriptores` la extrae de los artefactos ya descargados, la valida contra el M06 y la escribe en
-#   motor/datos/composicion/runs/<id>_<run>.csv con su sha256 en MANIFEST_RUNS.json; se persiste en el mismo commit del registro.
+#   datos/composicion/runs/<id>_<run>.csv con su sha256 en MANIFEST_RUNS.json; se persiste en el mismo commit del registro.
 #   Si un territorio del lote no se recupera, el lote se rechaza entero (COMPOSICION_NO_RECUPERADA) antes de crear blobs.
 #   Descarga: los runs publicados solo conservan ddd-state-<run>-M07 (~100 MB, ninguno caducado): sin M06 se baja el run completo
 #   (pesa lo mismo). La línea `DESCARGA … estado=` dice cuál. Lotes de ≤12 runs por P50 (disco).
@@ -45,12 +45,12 @@
 # CAMBIOS 3.12.0: T-124, las descargas gh api de .ddd-publication/materializar_registro.sh se reintentan hasta 3 veces con
 #   espera creciente (2 s, 4 s) solo ante errores transitorios (HTTP 5xx, reset de conexión, timeout); los 4xx no se reintentan.
 #   Causa: la 05 42662842906 falló por un 504 de la API en el preflight.
-# CAMBIOS 3.11.0: T-119 PR-C, /v2/datos/territorial.json (motor/herramientas/generar_territorial_visor.py, del paquete de datos abiertos ya
+# CAMBIOS 3.11.0: T-119 PR-C, /v2/datos/territorial.json (herramientas/generar_territorial_visor.py, del paquete de datos abiertos ya
 #   verificado con INDEX.json); opcional: si falla, avisa y el v2 deja la vista Territorial en «sin datos».
-# CAMBIOS 3.10.0: T-119 PR-B, /v2/datos/rotacion.json (motor/herramientas/generar_rotacion_visor.py, de datos/resultados/historico/rotacion);
+# CAMBIOS 3.10.0: T-119 PR-B, /v2/datos/rotacion.json (herramientas/generar_rotacion_visor.py, de datos/resultados/historico/rotacion);
 #   opcional: si falla, avisa y el v2 deja la capa Rotación en «sin datos».
 # CAMBIOS 3.9.0: T-119, capa opcional de secciones censales del v2 (/v2/datos/secciones/): reconstruye el seccionado INE 2025 de
-#   motor/inputs/partes (sha256 verificado) y lo une con datos/composicion con motor/herramientas/generar_secciones_visor.py. Si falta la
+#   inputs/partes (sha256 verificado) y lo une con datos/composicion con herramientas/generar_secciones_visor.py. Si falta la
 #   fuente o el paso falla, avisa y el sitio sale sin la capa (el v2 sigue igual); nada se versiona.
 # CAMBIOS 3.8.0: T-116, el sitio incluye /v2/ (visor/v2/ más web/textos.md, con data-textos reescrito a ruta local) en paralelo
 #   con v1, que no cambia; v2.js se valida con node --check.
@@ -68,9 +68,9 @@
 # CAMBIOS 3.1.0: T-27 fase b, el visor publica también escenarios.js (agrupación por escenario) y lo valida con node --check.
 # CAMBIOS 3.2.0: T-27 fase c, scenario_id/scenario_strategy opcionales: describe la ejecución como scenario_m06/m08 (solo adición).
 # CAMBIOS 3.3.0: T-56, el dashboard publicado incluye el hemiciclo nacional (web/dashboard/hemiciclo.html y hemiciclo.json,
-#   de motor/herramientas/generar_hemiciclo.py), enlazado desde el índice del dashboard con ruta relativa.
+#   de herramientas/generar_hemiciclo.py), enlazado desde el índice del dashboard con ruta relativa.
 # CAMBIOS 3.4.0: T-60, el sitio incluye /datos/ (datos/abiertos/: INDEX, README CC BY 4.0, CSV, fichas y GeoJSON verificado
-#   con su sha256 por motor/herramientas/generar_datos_abiertos.py --materializar).
+#   con su sha256 por herramientas/generar_datos_abiertos.py --materializar).
 # CAMBIOS 3.5.0: el dashboard enlaza «Métricas del proceso» (T-65): se copian web/dashboard/metricas.html y
 #   metricas_proceso.json para que el enlace no dé 404 en Pages.
 # CAMBIOS 3.6.0: T-73, el sitio incluye /docs/ (portal Zensical de documentacion_publica, build --strict) y T-84, /nacional/
@@ -121,9 +121,6 @@ concurrency:
   group: ddd-pages-prod
   cancel-in-progress: false
   queue: max
-env:
-  PYTHONPATH: ${{ github.workspace }}/motor
-
 jobs:
   publicar:
     environment:
@@ -138,8 +135,8 @@ jobs:
       ENSEMBLE_RELEASE_TAG: ${{ inputs.ensemble_release_tag || '' }}
       ENSEMBLE_SHA256: ${{ inputs.ensemble_sha256 || '' }}
       TARGET_PAGE: ${{ inputs.target_page || 'Visor territorial' }}
-      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
-      PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
+      PYTHONPATH: ${{ github.workspace }}
+      PUBLICATION_REGISTRY: orchestracion/publicaciones_visor.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -192,7 +189,7 @@ jobs:
           test -f datos/abiertos/INDEX.json
           python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
           test -f "$PUBLICATION_REGISTRY"
-          python -m py_compile motor/herramientas/preparar_visor_ejecucion.py motor/herramientas/evaluar_publicacion_visor.py motor/herramientas/registro_publicaciones_visor.py
+          python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py
           mkdir -p .ddd-publication
           cat > .ddd-publication/materializar_registro.sh <<'SH'
           #!/usr/bin/env bash
@@ -215,7 +212,7 @@ jobs:
           # --- fin reintentos ---
           rm -rf "$target"
           mkdir -p "$target"
-          python motor/herramientas/registro_publicaciones_visor.py validate --registry "$registry"
+          python herramientas/registro_publicaciones_visor.py validate --registry "$registry"
           while IFS= read -r row; do
             [[ -n "$row" ]] || continue
             id="$(jq -r '.id' <<<"$row")"
@@ -242,7 +239,7 @@ jobs:
                 ;;
             esac
           done < <(jq -c '.products[]?, .ensembles[]?' "$registry")
-          python motor/herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
+          python herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
           SH
           chmod +x .ddd-publication/materializar_registro.sh
 
@@ -257,7 +254,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ids="$(python motor/herramientas/registro_publicaciones_visor.py parse-run-ids --value "$PRODUCTION_RUN_ID" --scenario-id "$SCENARIO_ID")"
+          ids="$(python herramientas/registro_publicaciones_visor.py parse-run-ids --value "$PRODUCTION_RUN_ID" --scenario-id "$SCENARIO_ID")"
           read -r -a lote <<<"$ids"
           (( ${#lote[@]} > 0 )) || { echo "::error::LOTE_VACIO: production_run_id sin ningún id"; exit 42; }
           printf '%s\n' "${lote[@]}" > .ddd-publication/run-ids.txt
@@ -310,7 +307,7 @@ jobs:
             if ! lista_completa; then
               # La poda T-278 pudo borrar el ddd-state M08/M06 de Actions: se restaura de R2 (sha256 verificado).
               r2_rc=0
-              python motor/herramientas/restaurar_estado_r2.py "$run" "$root" || r2_rc=$?
+              python herramientas/restaurar_estado_r2.py "$run" "$root" || r2_rc=$?
               # Sin producto en ninguno: el ::error de restaurar_estado_r2 ya nombra run, estado y claves; el lote lo rechaza
               # «Validar descriptores» (comportamiento de siempre ante un run sin producto).
               if (( r2_rc != 0 )) || ! lista_completa; then
@@ -346,7 +343,7 @@ jobs:
           source .ddd-publication/lote.sh
           fallos=()
           for run in "${LOTE[@]}"; do
-            python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --production-root "$(raiz_run "$run")" \
+            python herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --production-root "$(raiz_run "$run")" \
               --phase source --output "$(evidencia_run "$run")" --strict-request || fallos+=("$run")
           done
           (( ${#fallos[@]} == 0 )) || {
@@ -362,15 +359,15 @@ jobs:
           fallos=(); salidas=()
           for run in "${LOTE[@]}"; do
             out="/tmp/product-descriptors-$run.json"
-            python motor/herramientas/registro_publicaciones_visor.py describe-production             --production-root "$(raiz_run "$run")"             --run-id "$run" ${SCENARIO_ID:+--scenario-id "$SCENARIO_ID" --strategy "$SCENARIO_STRATEGY"}             --output "$out" || fallos+=("$run")
+            python herramientas/registro_publicaciones_visor.py describe-production             --production-root "$(raiz_run "$run")"             --run-id "$run" ${SCENARIO_ID:+--scenario-id "$SCENARIO_ID" --strategy "$SCENARIO_STRATEGY"}             --output "$out" || fallos+=("$run")
             salidas+=("$out")
             # T-301: la composición del M06 que se publica queda versionada (vigente del visor); sin ella, el lote se rechaza.
-            if [[ -s "$out" ]] && ! python motor/herramientas/composicion_m06.py --descriptores "$out" --origen "$(raiz_run "$run")"; then fallos+=("$run"); fi
+            if [[ -s "$out" ]] && ! python herramientas/composicion_m06.py --descriptores "$out" --origen "$(raiz_run "$run")"; then fallos+=("$run"); fi
           done
           (( ${#fallos[@]} == 0 )) || {
             echo "::error::LOTE_RECHAZADO: sin producto publicable en ${fallos[*]} (motivo en las líneas anteriores); no se registra ninguno."; exit 1;
           }
-          python motor/herramientas/registro_publicaciones_visor.py merge-descriptors --inputs "${salidas[@]}" --output /tmp/product-descriptors.json
+          python herramientas/registro_publicaciones_visor.py merge-descriptors --inputs "${salidas[@]}" --output /tmp/product-descriptors.json
 
       - name: Promover productos a blob persistente verificable
         if: ${{ inputs.production_run_id != '' }}
@@ -436,14 +433,14 @@ jobs:
           }
           mkdir -p /tmp/release-resolution
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq 'add' > /tmp/release-resolution/ensemble-releases.json
-          python motor/herramientas/resolver_release_asset.py release \
+          python herramientas/resolver_release_asset.py release \
             --releases /tmp/release-resolution/ensemble-releases.json --tag "$tag" \
             > /tmp/release-resolution/ensemble-release.json || {
               echo "::error::Ensemble requiere exactamente un release, draft o publicado: $tag"; exit 56;
             }
           release_id="$(jq -r '.id' /tmp/release-resolution/ensemble-release.json)"
           gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" > /tmp/release-resolution/ensemble-release-current.json
-          python motor/herramientas/resolver_release_asset.py asset \
+          python herramientas/resolver_release_asset.py asset \
             --release /tmp/release-resolution/ensemble-release-current.json --name "$asset_name" \
             > /tmp/release-resolution/ensemble-asset.json || {
               echo "::error::Ensemble requiere exactamente un release asset: $tag/$asset_name"; exit 56;
@@ -460,7 +457,7 @@ jobs:
             echo "::error::Ensemble $tag: SHA-256 observado $sha != acreditado $expected_sha"; exit 57;
           }
           unzip -q /tmp/ensemble/asset -d /tmp/ensemble/unpacked
-          python motor/herramientas/registro_publicaciones_visor.py describe-ensemble             --ensemble-root /tmp/ensemble/unpacked             --release-tag "$tag"             --output /tmp/ensemble-descriptor.json
+          python herramientas/registro_publicaciones_visor.py describe-ensemble             --ensemble-root /tmp/ensemble/unpacked             --release-tag "$tag"             --output /tmp/ensemble-descriptor.json
           entry="$(jq             --arg repository "$GITHUB_REPOSITORY"             --arg release_tag "$tag"             --arg asset_name "$asset_name"             --arg asset_id "$asset_id"             --arg sha256 "$sha"             '. + {
               source_type:"release_asset",
               repository:$repository,
@@ -479,7 +476,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ -f /tmp/new-entries.json ]] || printf '[]\n' > /tmp/new-entries.json
-          python motor/herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
+          python herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
 
       - name: Preflight completo del registro candidato
         shell: bash
@@ -497,25 +494,25 @@ jobs:
           cp web/dashboard/hemiciclo.html web/dashboard/hemiciclo.json /tmp/site-candidate/dashboard/
           cp web/dashboard/metricas.html web/dashboard/metricas_proceso.json /tmp/site-candidate/dashboard/
           grep -q 'href="hemiciclo.html"' /tmp/site-candidate/dashboard/index.html || { echo "::error::El dashboard no enlaza el hemiciclo."; exit 1; }
-          python motor/herramientas/resultados_ligeros.py --registro /tmp/publicaciones_visor.candidate.json
-          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
-          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
-          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
-          python motor/herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
+          python herramientas/resultados_ligeros.py --registro /tmp/publicaciones_visor.candidate.json
+          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
+          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
+          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
+          python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
           cp -R visor/v2/. /tmp/site-candidate/v2/
           cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
           rm -f /tmp/site-candidate/v2/README.md /tmp/site-candidate/v2/construir_vista_previa.py
           cp web/textos.md /tmp/site-candidate/v2/textos.md
           sed -i 's#data-textos="../../web/textos.md"#data-textos="textos.md"#' /tmp/site-candidate/v2/index.html
-          python motor/herramientas/generar_territorial_visor.py --datos /tmp/site-candidate/datos --salida /tmp/site-candidate/v2/datos/territorial.json || echo "::warning::Sin vista territorial en el v2."
-          python motor/herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
+          python herramientas/generar_territorial_visor.py --datos /tmp/site-candidate/datos --salida /tmp/site-candidate/v2/datos/territorial.json || echo "::warning::Sin vista territorial en el v2."
+          python herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
           rm -rf /tmp/site-candidate/v2/datos/secciones
-          if (cd motor/inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat motor/inputs/partes/seccionado_2025.zip.part00 motor/inputs/partes/seccionado_2025.zip.part01 motor/inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python motor/herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
+          if (cd inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat inputs/partes/seccionado_2025.zip.part00 inputs/partes/seccionado_2025.zip.part01 inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
           python -m pip install --disable-pip-version-check -r documentacion/documentacion_publica/requirements.lock
           zensical build --strict --clean -f documentacion/documentacion_publica/zensical.toml
           cp -R documentacion/documentacion_publica/site/. /tmp/site-candidate/docs/
-          python motor/herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
+          python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
       - name: Preparar visor analítico Congreso opt-in
         if: ${{ inputs.include_congreso_analytical_preview }}
@@ -549,13 +546,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/preparar_portada_v2.py --site=/tmp/site-candidate
+          python herramientas/preparar_portada_v2.py --site=/tmp/site-candidate
 
       - name: Promocionar portada pública V3
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
+          python herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
           node --check /tmp/site-candidate/v3/v3.js
           python -m unittest discover -s tests -p test_preparar_portada_v3.py
 
@@ -622,11 +619,11 @@ jobs:
                   raise SystemExit(f"{row.get('id')}: distritos observados {observed} != {expected}")
           PY
           if [[ -z "$PRODUCTION_RUN_ID" ]]; then
-            python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "" --registry /tmp/site-candidate/data/viewer-results.json --phase prepared --output .ddd-publication/publicacion_visor.json
+            python herramientas/evaluar_publicacion_visor.py --requested-run-id "" --registry /tmp/site-candidate/data/viewer-results.json --phase prepared --output .ddd-publication/publicacion_visor.json
           else
             source .ddd-publication/lote.sh
             for run in "${LOTE[@]}"; do
-              python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --registry /tmp/site-candidate/data/viewer-results.json \
+              python herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --registry /tmp/site-candidate/data/viewer-results.json \
                 --phase prepared --output "$(evidencia_run "$run")" --production-root "$(raiz_run "$run")" --strict-request
             done
           fi
@@ -694,12 +691,12 @@ jobs:
             for run in "${LOTE[@]}"; do
               args=(--requested-run-id "$run" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output "$(evidencia_run "$run")")
               [[ -d "$(raiz_run "$run")" ]] && args+=(--production-root "$(raiz_run "$run")")
-              python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}" || fallos+=("$run")
+              python herramientas/evaluar_publicacion_visor.py "${args[@]}" || fallos+=("$run")
             done
             (( ${#fallos[@]} == 0 )) || { echo "::error::Evidencia final fallida para ${fallos[*]}"; exit 1; }
           else
             args=(--requested-run-id "$PRODUCTION_RUN_ID" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output .ddd-publication/publicacion_visor.json)
-            python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}"
+            python herramientas/evaluar_publicacion_visor.py "${args[@]}"
           fi
           case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json

@@ -60,20 +60,20 @@ class RobotConContrato(unittest.TestCase):
             return re.findall(r"^robot=(\w+)$", out.read_text(encoding="utf-8"), re.M)[-1]
 
     def test_datos_de_robot_siguen_solo_con_el_guardian(self):
-        self.assertEqual(self._robot(["motor/orchestracion/archivo_r2.json", "motor/datos/composicion/MANIFEST.json"]), "true")
+        self.assertEqual(self._robot(["orchestracion/archivo_r2.json", "datos/composicion/MANIFEST.json"]), "true")
 
     def test_contrato_o_declaracion_de_fuentes_corren_la_bateria(self):
-        for rutas in (["motor/territorios/nac43/config/nac43_2025.yaml"],
-                      ["motor/territorios/nac43/config/fuentes_oficiales.yaml"],
-                      ["motor/territorios/nac43/evidencia/fuentes_territoriales/2025/" + "a" * 64 + "/1/fuentes_oficiales.yaml"],
-                      ["motor/orchestracion/archivo_r2.json", "motor/territorios/nac08/config/nac08_2025.yaml"]):
+        for rutas in (["territorios/nac43/config/nac43_2025.yaml"],
+                      ["territorios/nac43/config/fuentes_oficiales.yaml"],
+                      ["territorios/nac43/evidencia/fuentes_territoriales/2025/" + "a" * 64 + "/1/fuentes_oficiales.yaml"],
+                      ["orchestracion/archivo_r2.json", "territorios/nac08/config/nac08_2025.yaml"]):
             with self.subTest(rutas=rutas):
                 self.assertEqual(self._robot(rutas), "false")
 
     def test_las_rutas_siguen_en_rutas_robot_para_la_captura(self):
         # Solo restringe: la captura de «P00 Campaña» (campana_estado.rutas_robot) las sigue admitiendo.
         robot = re.compile(_paso()["env"]["RUTAS_ROBOT"])
-        for r in ("motor/territorios/nac43/config/nac43_2025.yaml", "motor/territorios/nac43/config/fuentes_oficiales.yaml"):
+        for r in ("territorios/nac43/config/nac43_2025.yaml", "territorios/nac43/config/fuentes_oficiales.yaml"):
             self.assertTrue(robot.match(r), r)
 
 

@@ -148,7 +148,7 @@ class LimitesDeRol(unittest.TestCase):
             for comando in ("grep T-518 docs/PLAN.md", "cat docs/PLAN.md | head -5", "sed -n 1,5p docs/PLAN.md"):
                 with self.subTest(rol=rol, comando=comando):
                     self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 0, comando)
-        for ruta in ("docs/PLAN_antiguo.md", "docs/registro/PLAN.md.txt", "motor/herramientas/x.py"):
+        for ruta in ("docs/PLAN_antiguo.md", "docs/registro/PLAN.md.txt", "herramientas/x.py"):
             for rol in (None, "planificador"):
                 with self.subTest(rol=rol, ruta=ruta):
                     self.assertEqual(_hook("Edit", env_rol=rol, ruta=ruta).returncode, 0, ruta)

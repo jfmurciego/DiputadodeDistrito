@@ -13,7 +13,7 @@ class MetadatosZenodo(unittest.TestCase):
         # T-388 (D-146): los metadatos viven en la herramienta; `.zenodo.json` ya no está en la raíz (copia en legacy/)
         self.assertFalse((R / ".zenodo.json").exists())
         import sys
-        sys.path.insert(0, str(R / "motor/herramientas"))
+        sys.path.insert(0, str(R / "herramientas"))
         import zenodo_deposito as zd
         m = zd.metadatos("1.0.0", "mapas-v1.0.0", "o/r")
         c = m["creators"][0]

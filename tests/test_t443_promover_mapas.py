@@ -19,7 +19,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT))
 import publicar_doble_vuelta as pdv  # noqa: E402
 from tests.test_t419_publicar_doble_vuelta import Montaje, zips_buenos, zip_de, resultados, detalle  # noqa: E402
@@ -80,7 +80,7 @@ class Promover(unittest.TestCase):
         return pdv.promover(self.m.td, self.r2.cp, self.r2.cab, self.r2.subir, "b", fecha="2026-11-23")
 
     def test_copia_tal_cual_a_mapas_con_manifiestos_y_sin_tocar_el_fijado(self):
-        fijado = (self.m.td / "motor/configuracion/doble_vuelta_publicada.json").read_bytes()
+        fijado = (self.m.td / "configuracion/doble_vuelta_publicada.json").read_bytes()
         origen = {t: self.m.objetos[f"carpeta_{t}/{r}/ddd-doble-vuelta-{r}-p75-77-1.zip"] for t, r in (("nac01", "1001"), ("nac02", "1002"))}
         out = self.promover()
         self.assertEqual(self.m.objetos[ZIP_ALAVA], origen["nac01"])
@@ -93,7 +93,7 @@ class Promover(unittest.TestCase):
         man_inf = json.loads(self.m.objetos["mapas/nacionales/congreso-2023/manifiesto.json"])
         self.assertEqual(man_inf["ficheros"]["informe-doble-vuelta.json"]["sha256"], self.m.pin["informe_sha256"])
         self.assertEqual(out["ambitos"][0]["copiados"], [ZIP_ALAVA, ZIP_ALBACETE, INF_NAC])
-        self.assertEqual((self.m.td / "motor/configuracion/doble_vuelta_publicada.json").read_bytes(), fijado)
+        self.assertEqual((self.m.td / "configuracion/doble_vuelta_publicada.json").read_bytes(), fijado)
 
     def test_segunda_pasada_no_escribe_nada(self):
         self.promover()
@@ -139,7 +139,7 @@ class Promover(unittest.TestCase):
             self.promover()
 
     def test_sin_fijado_no_hace_nada(self):
-        (self.m.td / "motor/configuracion/doble_vuelta_publicada.json").unlink()
+        (self.m.td / "configuracion/doble_vuelta_publicada.json").unlink()
         self.assertIsNone(self.promover())
         self.assertEqual(self.r2.escrituras, [])
 
@@ -238,7 +238,7 @@ class WorkflowP40(unittest.TestCase):
         self.assertNotIn("R2_ACCESS_KEY_ID", job_env)
 
     def test_orden_y_comando(self):
-        self.assertIn("python3 motor/herramientas/publicar_doble_vuelta.py promover", self.paso["run"])
+        self.assertIn("python3 herramientas/publicar_doble_vuelta.py promover", self.paso["run"])
         for prohibido in ("git push", "git add", "doble_vuelta_publicada.json"):
             self.assertNotIn(prohibido, self.paso["run"])
 

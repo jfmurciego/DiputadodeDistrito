@@ -20,7 +20,7 @@ import yaml
 from tests import _t598a  # T-598a
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import listar_r2  # noqa: E402
 
 WF = ROOT / ".github/workflows/p70-archivo.yml"

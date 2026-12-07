@@ -13,12 +13,12 @@
 #   plan (empezar P10 y plan) → P11 → puerta 01 → P12 → cerrar P10 + empezar P20 → acreditar (si el plan lo pide) → P20 →
 #   puerta 02 → cerrar P20 + empezar P30 → puerta 03 → P30 → puerta 04 → cerrar P30.
 #   Cada «empezar» consulta la parada sistémica y deja la marca `sin_resultado` en R2; cada «cerrar» escribe ok o
-#   apartado con su causa (motor/herramientas/campana_estado.py, PR 1 + PR 3) y la salida `sano`. Todo job con predecesor
+#   apartado con su causa (herramientas/campana_estado.py, PR 1 + PR 3) y la salida `sano`. Todo job con predecesor
 #   lleva `!cancelled()` y exige el éxito y `sano == 'true'` del anterior: un territorio apartado salta el resto sin
 #   poner la matriz en rojo ni tocar a los demás.
 #   Inicio (D-130, opción de la campaña en español): «Reutilizar progreso existente», «Generar desde fuente territorial
 #   acreditada» (por defecto) o «Ejecutar desde el principio»; motor2 y Canónico fijos; edición y años del plan de la
-#   legislatura vigente; contrato de motor/herramientas/resolver_ejecucion_completa.py (sin el «Planificar» de la 00).
+#   legislatura vigente; contrato de herramientas/resolver_ejecucion_completa.py (sin el «Planificar» de la 00).
 #   `artifact_namespace = campaign-<run>-1--01--<territorio>` en P20 y P30 (formato que acepta la puerta 02): la matriz
 #   comparte run_id y los nombres de artefacto chocarían.
 #   3b: P10 y P20 registran EN ENSAYO (persist_state true; `origin` local, captura a R2, re-aplicación en el cierre) y
@@ -78,7 +78,7 @@ jobs:
         run: &empezar |
           set -euo pipefail
           rc=0
-          python3 motor/herramientas/campana_estado.py empezar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
+          python3 herramientas/campana_estado.py empezar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
             --paso "$PASO" --intento "$INTENTO" || rc=$?
           case "$rc" in
             0) echo "sano=true" >> "$GITHUB_OUTPUT" ;;
@@ -101,7 +101,7 @@ jobs:
             "Ejecutar desde el principio") modo=from_start; reutilizar=false; modo_p20="Ejecutar desde el principio" ;;
             *) echo "::error::Inicio no reconocido: $INICIO"; exit 2 ;;
           esac
-          leg="$(python3 motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORIO")"
+          leg="$(python3 herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORIO")"
           fila="$(jq -ce '.plans | if length == 1 then .[0] else error("se esperaba un territorio") end' <<<"$leg")"
           edicion="$(jq -r .project_edition <<<"$fila")"
           mkdir -p .ddd-cadena
@@ -205,7 +205,7 @@ jobs:
           set -euo pipefail
           args=()
           for j in $OBLIGATORIOS; do args+=(--obligatorio "$j"); done
-          out="$(python3 motor/herramientas/campana_estado.py cerrar-paso --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
+          out="$(python3 herramientas/campana_estado.py cerrar-paso --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
             --paso "$PASO" --intento "$INTENTO" --resultados "$RESULTADOS" --huellas "$HUELLAS" "${args[@]}")"
           echo "$out"
           echo "sano=$(jq -r .sano <<<"$out")" >> "$GITHUB_OUTPUT"
