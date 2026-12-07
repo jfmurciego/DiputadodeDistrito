@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Estado operativo del proyecto (README y JSON compartido).
 
-VERSIÓN: 2.3.7 · FECHA: 2026-11-12 · ESTADO: candidato
-CAMBIOS: 2.3.6: T-125, `latest_validated` ignora los territorios `congreso350_*` (mapa 350, D-18/D-19: nunca se publican); la 05 sin
+VERSIÓN: 2.4.0 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 2.4.0: T-751 (D-293), el README ya no lleva estado: `update_readme` no hace nada si el README no tiene marcadores (el estado vive en docs/ESTADO.md y el dashboard).
+  2.3.6: T-125, `latest_validated` ignora los territorios `congreso350_*` (mapa 350, D-18/D-19: nunca se publican); la 05 sin
   run explícito ya no promueve el último run de un gemelo 350 (`elegir_latest`).
   2.3.5: T-11, un fallo solo en la 05 (o en pasos posteriores sin fase) no cuenta como «parada» si la
   cadena está completa y el territorio ya figura en publicaciones_visor.json; queda en last_run.superseded_failure.
@@ -16,7 +17,7 @@ CAMBIOS: 2.3.6: T-125, `latest_validated` ignora los territorios `congreso350_*`
 MOTIVO: el README marcaba completo a Aragón con un M08 de otro linaje, dejaba en amarillo territorios
   con la 04 hecha y no decía dónde ni por qué se paró cada territorio.
 CAMBIOS 2.3.7 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/generar_estado_operativo_v2.3.6_20261112.py
+ANTERIOR: legacy/herramientas/generar_estado_operativo_v2.3.7_20261206.py
 """
 from __future__ import annotations
 
@@ -726,7 +727,7 @@ def render_readme_block(state: dict) -> str:
 def update_readme(path: Path, state: dict) -> None:
     text = path.read_text(encoding="utf-8")
     if START not in text or END not in text:
-        raise ValueError("README sin marcadores de estado operativo")
+        return  # T-751: el README público no lleva estado; sin marcadores no se escribe nada
     block = render_readme_block(state)
     path.write_text(text.split(START, 1)[0] + block + text.split(END, 1)[1], encoding="utf-8")
 
