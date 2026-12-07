@@ -22,7 +22,7 @@ from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_par
 
 CONTRATO_2026 = ROOT / "territorios/nac35/config/nac35_2026.yaml"
 DECISION = {"decided_at": "2026-11-11", "decided_by": "propietario", "decision": "D-83",
-            "reason": "isla entera", "evidence": "docs/PLAN.md D-83"}
+            "reason": "isla entera", "evidence": "documentacion/PLAN.md D-83"}
 
 
 def _cfg(exentas=None, cuotas=None, decisiones=None):

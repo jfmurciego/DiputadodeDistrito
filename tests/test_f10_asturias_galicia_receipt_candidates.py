@@ -20,7 +20,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # Estado congelado en aee8215e: los recuentos y receipts exactos no dependen de las ejecuciones
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
-PACKAGE_ROOT = ROOT / "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes"
+PACKAGE_ROOT = ROOT / "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes"
 CASES = {
     "principado_de_asturias": {
         "election_id": "asturias_jgpa_2023",

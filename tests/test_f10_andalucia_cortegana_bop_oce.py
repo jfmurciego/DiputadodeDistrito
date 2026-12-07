@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 FILE=(Path(__file__).resolve().parents[1]/
-      "docs/AUDITORIAS/CIERRE_FUENTES_20261017/ANDALUCIA_CORTEGANA_BOP_OCE_2026_EVIDENCIA.json")
+      "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017/ANDALUCIA_CORTEGANA_BOP_OCE_2026_EVIDENCIA.json")
 class CorteganaOfficialSourceContract(unittest.TestCase):
     def test_official_election_002_is_not_a_standalone_siel_section(self):
         x=json.loads(FILE.read_text(encoding="utf-8"))

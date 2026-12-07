@@ -20,7 +20,7 @@ from ddd_core.congreso_topology import canonical_components, contacts
 from herramientas.preflight_topologico_nacional import ROOT, load_inputs
 
 CASES = ("04", "07", "09", "15", "17", "27", "30", "34", "36")
-MATRIX = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013/D04_COMPONENTES_MAYORES_QUE_K.csv"
+MATRIX = ROOT / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013/D04_COMPONENTES_MAYORES_QUE_K.csv"
 BOUNDS = ROOT / "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv"
 
 

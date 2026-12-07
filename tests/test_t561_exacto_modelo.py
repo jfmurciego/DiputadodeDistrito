@@ -7,7 +7,7 @@ VERSIÓN: 1.0.0
 FECHA: 2026-11-29
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: fichero nuevo.
-MOTIVO: T-561 (D-223, docs/ESTUDIOS/T561_DISENO_HILOS1/DISENO.md): HILOS no entra en la huella (T-558: nac15 da la
+MOTIVO: T-561 (D-223, archivo/docs/ESTUDIOS/T561_DISENO_HILOS1/DISENO.md): HILOS no entra en la huella (T-558: nac15 da la
   misma huella_resultado con 1 y 4 hilos), pero cambia el plan; MODELO sí entra. Cambiar HILOS o TIEMPO_DETERMINISTA
   sin subir MODELO (y sin fila nueva aquí) rompe la CI.
 """

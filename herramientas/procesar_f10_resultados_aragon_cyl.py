@@ -25,7 +25,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020"
+EVIDENCE = ROOT / "archivo/docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020"
 ARAGON_RAW = EVIDENCE / "originales/aragon"
 CYL_RAW = EVIDENCE / "originales/castilla_y_leon"
 

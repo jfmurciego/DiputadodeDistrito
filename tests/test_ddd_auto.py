@@ -22,7 +22,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BUNDLE=ROOT/'operacion/infraestructura/ordenes-manuales'
 sys.path.insert(0,str(BUNDLE))
 import ddd_auto as auto
-REAL=Path(os.environ.get('DDD_AUTO_SIM_REAL_REPO', ROOT if (ROOT/'docs/AUDITORIAS/F04_F10_20261009').exists() else ROOT.parent/'DDD-fuentes-oficiales'))
+REAL=Path(os.environ.get('DDD_AUTO_SIM_REAL_REPO', ROOT if (ROOT/'archivo/docs/AUDITORIAS/F04_F10_20261009').exists() else ROOT.parent/'DDD-fuentes-oficiales'))
 _GIS_CONFIGURED=os.environ.get('DDD_AUTO_GIS_PYTHON')
 _GIS_MAC=Path('/usr/local/Caskroom/miniforge/base/envs/ddd/bin/python3')
 GIS=Path(_GIS_CONFIGURED) if _GIS_CONFIGURED else (_GIS_MAC if _GIS_MAC.is_file() else Path(sys.executable))
@@ -173,7 +173,7 @@ class AutoPilot(unittest.TestCase):
         self.assertEqual(json.loads((self.campaign_path()/'F03/delivery/validator-0.json').read_text())['status'],'PASS')
 
     def test_real_f04_validator_accepts_reusable_packages_when_available(self):
-        evidence=REAL/'docs/AUDITORIAS/F04_F10_20261009'
+        evidence=REAL/'archivo/docs/AUDITORIAS/F04_F10_20261009'
         if not evidence.is_dir():
             self.skipTest('El repositorio local con evidencia F04 no está disponible en este entorno')
         output=self.root/'F04-real-validator.json'

@@ -3,7 +3,7 @@
   "tipo": "revision",
   "agente": "revisor",
   "titulo": "Fusión con marcas de conflicto en el registro",
-  "causa": "La fusión deja <<<<<<< ======= >>>>>>> en la cabecera de docs/REGISTRO_DE_CAMBIOS.md (#422).",
+  "causa": "La fusión deja <<<<<<< ======= >>>>>>> en la cabecera de documentacion/REGISTRO_DE_CAMBIOS.md (#422).",
   "origen": {
     "prs": [
       421,
@@ -19,9 +19,9 @@
     "sha_desde": "af88a6f8f643c2171866103c7a41ed2186c680f3",
     "sha_candidato": "297e1a3be83bebc8358a94f5c92e411167b15cbb",
     "ficheros": [
-      "docs/REGISTRO_DE_CAMBIOS.md"
+      "documentacion/REGISTRO_DE_CAMBIOS.md"
     ],
-    "comando": "git diff af88a6f8f643c2171866103c7a41ed2186c680f3 297e1a3be83bebc8358a94f5c92e411167b15cbb -- docs/REGISTRO_DE_CAMBIOS.md"
+    "comando": "git diff af88a6f8f643c2171866103c7a41ed2186c680f3 297e1a3be83bebc8358a94f5c92e411167b15cbb -- documentacion/REGISTRO_DE_CAMBIOS.md"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -29,7 +29,7 @@
       "marcas_conflicto"
     ],
     "ficheros": [
-      "docs/REGISTRO_DE_CAMBIOS.md"
+      "documentacion/REGISTRO_DE_CAMBIOS.md"
     ],
     "claves": [
       "<<<<<<<",

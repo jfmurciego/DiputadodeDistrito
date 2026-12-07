@@ -41,7 +41,7 @@ class RelevoSkills(unittest.TestCase):
     def test_operador_regla_completa(self):
         sec = relevo("operador")
         for clave in ("UNA VEZ", "sucesor inmediato", "caducidad de la ficha",
-                      "NUNCA hereda una autorización", "no lanzas, no fusionas ni publicas", "docs/autorizaciones/"):
+                      "NUNCA hereda una autorización", "no lanzas, no fusionas ni publicas", "documentacion/autorizaciones/"):
             self.assertIn(clave, sec, clave)
 
     def test_control_negativo_otros_roles_sin_regla_d52_de_operador(self):

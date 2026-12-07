@@ -51,9 +51,9 @@ class Registro(unittest.TestCase):
         nombre = nombre_previa or previa
         rel = f"legacy/docs/REGISTRO_DE_CAMBIOS_v{nombre}_t00_20261107.md"
         (raiz / "legacy/docs").mkdir(parents=True)
-        (raiz / "docs").mkdir()
+        (raiz / "documentacion").mkdir()
         (raiz / rel).write_text(_cabecera(previa, "legacy/docs/otro.md"), encoding="utf-8")
-        (raiz / "docs/REGISTRO_DE_CAMBIOS.md").write_text(_cabecera(actual, rel), encoding="utf-8")
+        (raiz / "documentacion/REGISTRO_DE_CAMBIOS.md").write_text(_cabecera(actual, rel), encoding="utf-8")
         return raiz
 
     def test_siguiente(self):

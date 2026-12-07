@@ -55,7 +55,7 @@ paths:
 - Archivista (D-17): tolerancia de partidos ≤0,5 % de los votos de la provincia; contenidas y recodificadas no cuentan para el tope (#531, #535, #538).
 - Sigla: tabla de homologación T-97 con D-20 aplicada (familias «Podemos–Sumar», «CiU–Junts», «UPN y coaliciones», «CHA-IU»; #537). Renombrar partidos exige actualizar a la vez el mapa Interior o `construir` falla por cobertura. Valida las discrepancias contra el dato por provincia, no de memoria (Caballas y MDyC son Ceuta; CpM, Melilla).
 - Cada publicación nueva exige nombres/informes C12-C13 de la provincia (herramienta T-59) y topónimos en español.
-- `congreso_350`: gemelos `congreso350_<prov>` con K = escaños reales BOE-A-2023-18907, nunca publican (#539). Gestor 2.0 (#542) y guía en `docs/GUIA_GESTOR_CAMPANAS.md`.
+- `congreso_350`: gemelos `congreso350_<prov>` con K = escaños reales BOE-A-2023-18907, nunca publican (#539). Gestor 2.0 (#542): `documentacion/GUIA_GESTOR_CAMPANAS.md`.
 
 ## Lecciones 09-11 (T-129, T-121)
 - La población del reparto de escaños son las cifras oficiales por real decreto (RD 1117/2025 a 1-1-2025; RD 1037/2022 a 1-1-2022), no la tabla INE 65034: difieren 0,03 % y 241 hab. cambian un escaño (Ciudad Real/Tenerife). `configuracion/poblacion_oficial_provincias_*.csv` + `herramientas/reparto_art162.py` reproducen el anexo 52/52 en 2026 y 2023.

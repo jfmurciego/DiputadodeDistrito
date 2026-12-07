@@ -215,8 +215,8 @@ validation:
       decided_by: propietario
       reason: 'Mogán (62.453 hab., 0,55 de la media): exención municipal en contrato
         y no de toda Gran Canaria (35-C01).'
-      evidence: 'PR #384 (6466afc6) y #405; docs/REGISTRO_DE_CAMBIOS.md «2026-11-02
-        — T-24» y «2026-11-02 — T-13»; docs/PLAN.md T-02b'
+      evidence: 'PR #384 (6466afc6) y #405; documentacion/REGISTRO_DE_CAMBIOS.md «2026-11-02
+        — T-24» y «2026-11-02 — T-13»; documentacion/PLAN.md T-02b'
   population_floor_exempt_partition_decisions:
     35-C02:
       decided_at: '2026-10-31'

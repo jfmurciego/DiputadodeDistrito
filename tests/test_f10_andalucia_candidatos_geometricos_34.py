@@ -12,7 +12,7 @@ from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.ops import transform
 
-BASE=Path(__file__).resolve().parents[1]/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+BASE=Path(__file__).resolve().parents[1]/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 CSV=BASE/"ANDALUCIA_CANDIDATOS_GEOMETRICOS_34_20261019.csv"
 TRANSFORMER=Transformer.from_crs("EPSG:25830","EPSG:3035",always_xy=True).transform
 EXPECTED_MUNICIPALITIES=17

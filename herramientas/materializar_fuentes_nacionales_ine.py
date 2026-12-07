@@ -267,7 +267,7 @@ def _shapefile_frame(source: Path) -> tuple[gpd.GeoDataFrame, dict]:
         raise ValueError(f"SECTIONING_COUNT_MISMATCH:{len(frame)}")
     rows = frame[list(FIELDS)].to_dict("records")
     reference = json.loads(
-        (ROOT / "docs/ESTUDIOS/cartografia_nacional_20261008/referencia_seccionado_2025.json")
+        (ROOT / "archivo/docs/ESTUDIOS/cartografia_nacional_20261008/referencia_seccionado_2025.json")
         .read_text(encoding="utf-8")
     )
     validate_rows(rows, rows, reference["province_counts"])
@@ -385,7 +385,7 @@ def materialize(parts_dir: Path, crosswalk_path: Path, output: Path) -> dict:
                 "join": "one-to-one exact CUSEC; no padding, reassignment, interpolation, or redistribution",
             },
             "crosswalk": {"path": "crosswalk_n07_2025.csv", "sha256": sha256(crosswalk_bytes),
-                          "evidence_path": "docs/ESTUDIOS/N07_20261011/result/evidence.json",
+                          "evidence_path": "archivo/docs/ESTUDIOS/N07_20261011/result/evidence.json",
                           "evidence_sha256": _hash_path(crosswalk_path.parent / "evidence.json")},
             "sources": {"geometry": geometry_source, "population": population_source},
             "outputs": {
@@ -408,7 +408,7 @@ def materialize(parts_dir: Path, crosswalk_path: Path, output: Path) -> dict:
                          "attributes_equal_to_n07": True, "losses": 0, "extras": 0,
                          "duplicates": 0, "invalid_values": 0},
             "reproduction": {
-                "command": "python herramientas/materializar_fuentes_nacionales_ine.py --parts-dir inputs/partes --crosswalk docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
+                "command": "python herramientas/materializar_fuentes_nacionales_ine.py --parts-dir inputs/partes --crosswalk archivo/docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
                 "official_downloads": 0,
                 "network": "not used",
                 "n07_geometry_replay": "crosswalk protected input; member and identity hashes compared",

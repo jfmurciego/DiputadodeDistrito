@@ -280,7 +280,7 @@ jobs:
           fi
           # solo los paquetes de los territorios de MAPAS.json, con su sha256 de la Release y su LINAJE
           python3 herramientas/zenodo_deposito.py preparar --lote lote --version "$V" --salida zen
-          cp docs/zenodo/LICENCIA_CC-BY-4.0.txt docs/zenodo/NOTA_FUENTES.md zen/
+          cp documentacion/zenodo/LICENCIA_CC-BY-4.0.txt documentacion/zenodo/NOTA_FUENTES.md zen/
           ls -l zen
 
       - name: Depositar en Zenodo (prueba)

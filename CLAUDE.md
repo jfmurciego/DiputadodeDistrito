@@ -9,7 +9,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Topónimos solo en español (Mahón, Ciudadela, Ibiza, Vizcaya, Guipúzcoa, Alicante, Castellón…), nunca en otras lenguas.
 - No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
-  (la frase nombra la ficha y se muestra el gasto semanal, D-46; `docs/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
+  (la frase nombra la ficha y se muestra el gasto semanal, D-46; `documentacion/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
   ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de los topes de la ficha (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
@@ -19,8 +19,8 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Criterios antes que implementación (D-216): solo para la excepción de D-286; workflows uno por familia (D-129, D-130).
 
 ## Mapa
-- Plan y cola de tareas: `docs/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
-  `docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md`. Historia: `docs/REGISTRO_DE_CAMBIOS.md`.
+- Plan y cola de tareas: `documentacion/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
+  `documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md`. Historia: `documentacion/REGISTRO_DE_CAMBIOS.md`.
 - `.claude/rules/`: `gobernanza` (VERSIÓN + legacy), `registro`, `huellas` (M05/N08), `workflows`, `contratos`
   (política, población, provincias), `diagnostico-local` (motor en local), `ejecucion-00-visor`.
 - `.claude/hooks/guardia_git.py`: bloquea `git commit` con marcas de conflicto y `git push` forzado. `.claude/skills/`: `cierre-sesion` y las de rol.
@@ -28,8 +28,8 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 ## Coordinación entre sesiones
 - Suele haber varias sesiones en paralelo con territorios repartidos. Antes de tocar ficheros compartidos
   (workflows, catálogo, política, `herramientas/`, `modulos/`, `ddd_core/`), avisa a la otra sesión y pregunta.
-- Registro: cada PR deja su entrada en `docs/registro/AAAA-MM-DD_<rama>.md`, sin número; no se edita
-  `docs/REGISTRO_DE_CAMBIOS.md` (lo numera el job «Numeración del Registro» al fusionar).
+- Registro: cada PR deja su entrada en `documentacion/registro/AAAA-MM-DD_<rama>.md`, sin número; no se edita
+  `documentacion/REGISTRO_DE_CAMBIOS.md` (lo numera el job «Numeración del Registro» al fusionar).
 - Si `main` está en rojo, comprueba si el fallo es tuyo (ejecuta los tests en `origin/main`) antes de tocar nada.
 - Un solo chat operador lanza. Tras un fallo, no relanzar: informar de la causa.
 - Delegación (propietario, 07-11): el propietario delega el qué en el planificador («DDD Plan»); sus órdenes de
@@ -37,7 +37,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   propietario en el chat que ejecuta. Fusiona el Operador (o el auto-merge) con `pruebas` en verde.
 - Entre sesiones solo llega `send_message` del MCP `claude-code-remote` (con `session_id`); `SendMessage` por nombre no.
 - Roles: propietario (permisos, decisiones) → planificador (qué, por olas) → Coordinador (recibe cierres, PR/CI, tablero
-  `docs/ESTADO.md`, lecciones) → Operador (único que lanza/publica) → implementadores (una tarea, una PR).
+  `documentacion/ESTADO.md`, lecciones) → Operador (único que lanza/publica) → implementadores (una tarea, una PR).
 - El control de seguridad bloquea ediciones que amplían la autoridad de otra sesión y mecanismos de fusión sin
   revisión, aunque los pida el planificador: exige la autorización del propietario en el chat que ejecuta.
 - Datos oficiales nunca de memoria: de un fichero con fuente y sha256 (una tabla a mano dio Badajoz 6 y no 5).

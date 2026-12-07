@@ -407,7 +407,7 @@ jobs:
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
-          bash docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
+          bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
           python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?
@@ -485,7 +485,7 @@ jobs:
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
-          bash docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
+          bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
           python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?
@@ -563,7 +563,7 @@ jobs:
         run: |
           set -euo pipefail
           ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
-          bash docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
+          bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
           python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?

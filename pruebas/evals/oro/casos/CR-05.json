@@ -10,7 +10,7 @@
     ],
     "runs": [],
     "pr_introductora": null,
-    "referencia": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
+    "referencia": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
   },
   "entrada": {
     "modo": "sintoma_run",
@@ -30,7 +30,7 @@
     "max_lineas": 5
   },
   "procedencia": {
-    "fuente": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
+    "fuente": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
     "verificado": "#404 fusionada, squash 09f8f61161 sobre 3c76b043d0 (gh api pulls/<n>, 07-11)",
     "fecha": "2026-11-07"
   }

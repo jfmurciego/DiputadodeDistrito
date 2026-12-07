@@ -9,7 +9,7 @@ from herramientas.auditar_filas_vacias_ine_65034 import selected_rows, verify_ha
 class Ine65034EmptyRowsTests(unittest.TestCase):
     def test_preserved_source_audit_reproduces_all_46_classifications(self):
         root = Path(__file__).resolve().parents[1]
-        evidence = json.loads((root / "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/filas_vacias_65034_reproducidas.json").read_text(encoding="utf-8"))
+        evidence = json.loads((root / "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/filas_vacias_65034_reproducidas.json").read_text(encoding="utf-8"))
         self.assertEqual("ddd.f10-ine-65034-empty-rows-audit/1.0", evidence["schema"])
         self.assertEqual(4048, evidence["numeric_rows"])
         self.assertEqual(46, evidence["empty_rows"])

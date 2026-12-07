@@ -37,7 +37,7 @@ class F10OfficialElectoralSources(unittest.TestCase):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         declared = {row["path"]: row for row in manifest["originals"]}
         for rel, row in declared.items():
-            path = ROOT / rel
+            path = ROOT / ("archivo/" + rel if rel.startswith("docs/") else rel)  # T-750b2: el manifiesto histórico cita docs/
             self.assertTrue(path.is_file(), rel)
             self.assertEqual(path.stat().st_size, row["bytes"], rel)
             self.assertEqual(sha256(path), row["sha256"], rel)

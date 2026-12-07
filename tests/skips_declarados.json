@@ -96,7 +96,7 @@
   "n": 1
  },
  "test_motor2_aceptacion.py": {
-  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, docs/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
+  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, documentacion/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
   "n": 3
  },
  "test_motor2_cadena_rapida.py": {

@@ -13,7 +13,7 @@ from pyproj import Transformer
 from shapely.ops import transform
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "docs/AUDITORIAS/CIERRE_FUENTES_20261017/INE_WFS_VALENCIA_2023_TRES_CUSEC.geojson"
+SOURCE = ROOT / "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017/INE_WFS_VALENCIA_2023_TRES_CUSEC.geojson"
 
 
 class Valencia2023OfficialPairCrsTests(unittest.TestCase):

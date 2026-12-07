@@ -108,7 +108,7 @@ class Principal(Base):
     def test_main_sale_con_error_ante_desajuste_y_sin_borrar(self):
         import os
         from unittest import mock
-        (self.td / "docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
+        (self.td / "archivo/docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         (self.td / pr.LISTA).write_bytes(self.lista.read_bytes())
         (self.td / "orchestracion").mkdir()
         (self.td / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
@@ -234,7 +234,7 @@ class ArbolNuevo(unittest.TestCase):
         import os
         from unittest import mock
         td = self.catalogo({"2025": {"preparation_evidence": {}}})
-        (td / "docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
+        (td / "archivo/docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         with (td / pr.LISTA).open("w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(CAB)

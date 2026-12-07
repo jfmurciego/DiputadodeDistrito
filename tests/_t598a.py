@@ -110,7 +110,7 @@ ANTES = {
   with:
     name: poda-r2-informe-${{{{ github.run_id }}}}
     path: |
-      docs/ESTUDIOS/T145_PODA_R2/informes/
+      archivo/docs/ESTUDIOS/T145_PODA_R2/informes/
       orchestracion/archivo_r2.json
     if-no-files-found: warn
     retention-days: 90

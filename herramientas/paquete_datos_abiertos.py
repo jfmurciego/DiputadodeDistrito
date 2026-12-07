@@ -21,7 +21,7 @@ QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --mater
   No toca `generar_datos_abiertos.py` ni la P40: trabaja sobre una copia del paquete, no sobre `datos/abiertos/` del árbol
   (que no lleva los GeoJSON). Que el bloque JSON-LD y el descriptor salgan en `datos/abiertos/` de main exige tocar el
   generador y la P40: queda fuera de esta tarea.
-USO: python herramientas/paquete_datos_abiertos.py empaquetar DIR [--votos docs/ESTUDIOS/T476/votos] [--url-base URL]
+USO: python herramientas/paquete_datos_abiertos.py empaquetar DIR [--votos archivo/docs/ESTUDIOS/T476/votos] [--url-base URL]
      python herramientas/paquete_datos_abiertos.py validar DIR
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import licencias_fuentes as lf  # noqa: E402
 
-VOTOS = ROOT / "docs" / "ESTUDIOS" / "T476" / "votos"
+VOTOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
 CSV_VOTOS = ("votos_partido_distrito.csv", "composicion_distrito.csv")
 NOMBRE = "diputado-de-distrito-congreso-2023"
 TITULO = "Diputado de Distrito: distritos y resultados por provincia (Congreso, 2023)"

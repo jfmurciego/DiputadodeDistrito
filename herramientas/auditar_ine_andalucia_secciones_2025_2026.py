@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 
 REPO = Path(__file__).resolve().parents[1]
-EVIDENCE = REPO / "docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+EVIDENCE = REPO / "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 INE = EVIDENCE / "IDENTIDADES_INE_2025_2026_F10.json"
 BASE = "https://www.ine.es/geoserver/WMS_INE_SECCIONES_G01/wfs"
 LAYERS = {

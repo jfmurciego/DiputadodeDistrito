@@ -47,7 +47,7 @@ import resultados_ligeros as rl  # noqa: E402
 from ddd_core import territorio_ids  # noqa: E402  (T-220)
 
 ROOT = Path(__file__).resolve().parents[1]
-N06 = ROOT / "docs/ESTUDIOS/N06_DECISION_K_20261012/resultados/reparto_ddd_52.csv"
+N06 = ROOT / "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/resultados/reparto_ddd_52.csv"
 REPO = "jfmurciego/DiputadodeDistrito"
 REGISTRO_VISOR = ROOT / "orchestracion/publicaciones_visor.json"
 CONTRATOS = ROOT / "configuracion/contratos_infoelectoral.yaml"

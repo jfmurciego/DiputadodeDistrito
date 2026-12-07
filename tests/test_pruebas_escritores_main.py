@@ -57,7 +57,7 @@ class EscritoresDeMain(unittest.TestCase):
             "catalogo": ["orchestracion/publicaciones_visor", "orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)",
                          "datos/abiertos/INDEX", "datos/(composicion|resultados)/MANIFEST"],
             "resultados": ["orchestracion/publicaciones_visor", "datos/composicion/MANIFEST"],
-            "numeracion": ["docs/registro/"],
+            "numeracion": ["documentacion/registro/"],
         }
         for nombre, trozos in esperado.items():
             linea = next(l for l in paso.splitlines() if l.strip().startswith(f"escribe {nombre} "))
