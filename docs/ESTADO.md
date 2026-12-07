@@ -29,7 +29,7 @@ Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anter
 ## Detalle
 
 ### 1. Regeneración de los mapas de 2026 · 🟢
-- **Estado.** Las 52 provincias tienen su mapa de 2026 («solo mapa», con datos de 2025) registrado en `main`. Comprobación: `motor/datos/composicion/runs/` tiene un fichero por provincia de las ejecuciones de campaña del 01-12 al 04-12; las últimas fueron Toledo (04-12, run 47259703909) y Las Palmas (04-12, run 47272988089), ambas en verde. Los resultados esperan al tema 3.
+- **Estado.** Las 52 provincias tienen su mapa de 2026 («solo mapa», con datos de 2025) registrado en `main`. Comprobación: `datos/composicion/runs/` tiene un fichero por provincia de las ejecuciones de campaña del 01-12 al 04-12; las últimas fueron Toledo (04-12, run 47259703909) y Las Palmas (04-12, run 47272988089), ambas en verde. Los resultados esperan al tema 3.
 - **Acciones.** (1) Hecho el 04-12 (P74, run 47295480603): las 52 tienen en R2 su estado y auditoría del mapa; el índice de la P71 tiene el paquete mínimo de cada una con sha256, y desde T-733 (#1341) la P40 lo restaura y publica el mapa si caduca el artefacto (ensayo en CI: mismo GeoJSON byte a byte; sha alterado, falla cerrada). Los resultados van en el tema 3. (2) Cuando Interior publique los datos del 29-11, «Mapa y resultados» de las 52 y una P40.
 - **Verde cuando.** Las 52 regeneradas con 2025, con su copia en R2.
 
@@ -89,7 +89,7 @@ Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** Todos los distritos publicados con nombre e imagen.
 
 ### 13. Autonómicas (19) · 🟡
-- **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
+- **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`datos/fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
 - **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 el MANIFEST sin la evidencia del CERA (participación y documento de exclusión); queda dejar la excepción documentada en el MANIFEST, mostrar el aviso en la web y publicar. Ceuta y Melilla: mapas y votos sobre el run vigente, con cuadre y CERA derivado ≤ 2 %; falta publicarlas con la P40 de autonómicas. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢

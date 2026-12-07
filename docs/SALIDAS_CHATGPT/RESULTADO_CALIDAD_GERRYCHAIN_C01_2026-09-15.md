@@ -1,7 +1,7 @@
 # Resultado — calidad metodológica GerryChain / C-01
 
 **Fecha:** 2026-09-15  
-**Ámbito:** exclusivamente `motor/ddd_ensemble/**`, pruebas GerryChain nuevas, legacy y este documento.  
+**Ámbito:** exclusivamente `ddd_ensemble/**`, pruebas GerryChain nuevas, legacy y este documento.  
 **Estado:** IMPLEMENTADO Y CI VERDE.  
 **No ejecutado:** Aragón, Aragón-10, Aragón-50 ni ningún territorio real.  
 
@@ -31,7 +31,7 @@ Por esa misma razón no se usa solo el cociente de estados únicos. Una cadena p
 
 ## 3. Separación entre optimización y muestreo estadístico
 
-Se crea `motor/ddd_ensemble/statistical_quality.py` y se modifica únicamente el runner del subsistema ensemble.
+Se crea `ddd_ensemble/statistical_quality.py` y se modifica únicamente el runner del subsistema ensemble.
 
 Cada cadena produce ahora dos productos conceptualmente distintos:
 
@@ -82,7 +82,7 @@ Por tanto `candidate_count` deja de poder interpretarse accidentalmente como tam
 
 ## 6. Comportamiento del runner
 
-`motor/ddd_ensemble/runner.py` usa ahora la capa estadística solo dentro del subsistema GerryChain. El motor canónico M01–M06 y `motor/ddd_core/m05_gerrychain_engine.py` no se han modificado.
+`ddd_ensemble/runner.py` usa ahora la capa estadística solo dentro del subsistema GerryChain. El motor canónico M01–M06 y `ddd_core/m05_gerrychain_engine.py` no se han modificado.
 
 Una cadena válida genera:
 
@@ -134,13 +134,13 @@ Este workflow ejecuta pruebas sintéticas y de regresión; no se lanzó ninguna 
 
 ## 10. Ficheros modificados o creados
 
-- nuevo: `motor/ddd_ensemble/statistical_quality.py`;
-- modificado: `motor/ddd_ensemble/runner.py`;
+- nuevo: `ddd_ensemble/statistical_quality.py`;
+- modificado: `ddd_ensemble/runner.py`;
 - nuevo: `tests/test_gerrychain_statistical_quality.py`;
 - nuevo: `legacy/ddd_ensemble/runner_pre_calidad_c01_2026-09-15.py`;
 - nuevo: este documento.
 
-No se ha modificado `motor/configuracion/ensemble/aragon.json`: los nuevos parámetros tienen defaults explícitos en el subsistema para evitar colisionar con la tarea metodológica concurrente sobre Aragón.
+No se ha modificado `configuracion/ensemble/aragon.json`: los nuevos parámetros tienen defaults explícitos en el subsistema para evitar colisionar con la tarea metodológica concurrente sobre Aragón.
 
 ## 11. Límites y tareas restantes
 

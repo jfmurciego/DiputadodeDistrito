@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "motor/datos/composicion/runs/aut12_47557396352.csv",
+ "composicion_ruta": "datos/composicion/runs/aut12_47557396352.csv",
  "comunidad": "aut12",
  "cuadre": {
   "aproximado_en_distrito": false,
@@ -36,7 +36,7 @@
   "calendario": "7103c96d100b3c7b274ad04cbb810f6ee81cb9cada7fdb9465a678b42a6ab120",
   "composicion": "e3a4ce5d18f6818ccfd97e38892f367d574931377f9cca4730ff9528d1a67a07",
   "declaracion": {
-   "ruta": "motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
+   "ruta": "territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
    "sha256": "310507daea35d26934300b1a6b3f351b9c036bb66d5b8a7388edead5ccae4555"
   },
   "historicos": {

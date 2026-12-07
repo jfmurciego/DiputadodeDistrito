@@ -23,7 +23,7 @@ import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import adaptador_clm_2023 as a  # noqa: E402
 
 DV = ROOT / "datos/resultados/doble_vuelta_autonomicas/aut08/202305"

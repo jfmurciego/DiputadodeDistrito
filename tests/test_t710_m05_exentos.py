@@ -10,9 +10,9 @@ ESTADO: candidato
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: T-710 (decisión del propietario: «los distritos exentos también se equilibran entre sí»). Caso real: Las Palmas,
   componente 35-G01 (Lanzarote y La Graciosa), 2 distritos exentos de suelo. Poblaciones municipales del fixture
-  versionado tests/fixtures/t710_padron_lanzarote_2025.csv, extraído del padrón 2025 (INE, tabla 65034, `motor/inputs/partes`,
+  versionado tests/fixtures/t710_padron_lanzarote_2025.csv, extraído del padrón 2025 (INE, tabla 65034, `inputs/partes`,
   sha256 91d3ff9a…57f3); `PadronVersionado` lo coteja con el padrón cuando sus piezas están (en la imagen de CI no:
-  .dockerignore excluye motor/inputs/*). Adyacencias entre municipios del grafo M03 de nac35_2026. El reparto inicial es el
+  .dockerignore excluye inputs/*). Adyacencias entre municipios del grafo M03 de nac35_2026. El reparto inicial es el
   de M04 (motor actual).
 ANTERIOR: ninguna (fichero nuevo)
 """
@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ANTERIOR = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.6_20261204.py"
 REFERENCIA = ROOT / "tests" / "fixtures" / "t710_referencia_m05_746.json"
 
-PARTES = ROOT / "motor/inputs" / "partes"
+PARTES = ROOT / "inputs" / "partes"
 SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"  # reconstruir_fuentes.sh
 # 35-G01: municipio -> código INE.
 CODIGOS = {"Arrecife": "35004", "Haría": "35010", "San Bartolomé": "35018", "Teguise": "35024", "Tías": "35028",
@@ -67,7 +67,7 @@ def _fixture_lanzarote():
 
 
 def _padron_partes():
-    """Las mismas cifras leídas del padrón versionado en motor/inputs/partes; None si sus piezas no están."""
+    """Las mismas cifras leídas del padrón versionado en inputs/partes; None si sus piezas no están."""
     partes = sorted(PARTES.glob("65034.csv.zip.part*"))
     if not partes:
         return None
@@ -265,7 +265,7 @@ class PadronVersionado(unittest.TestCase):
     def test_fixture_igual_al_padron_versionado(self):
         padron = _padron_partes()
         if padron is None:
-            self.skipTest("sin motor/inputs/partes (la imagen de CI excluye motor/inputs/*): el cotejo corre en local")
+            self.skipTest("sin inputs/partes (la imagen de CI excluye inputs/*): el cotejo corre en local")
         self.assertEqual(padron, _POR_CODIGO)
 
 

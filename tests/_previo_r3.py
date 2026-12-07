@@ -1,7 +1,7 @@
 """VERSIÓN: 1.0.0
 FECHA: 2026-11-14
 CAMBIOS: T-322 — raíz congelada del estado de aut01 (receipt) y aut08 (M06 + M08) previo a la campaña r3 (git cc34b0c).
-MOTIVO: un P10 nuevo reescribe motor/territorios/*/evidencia y el catálogo; los tests de reutilización que leían el estado vivo
+MOTIVO: un P10 nuevo reescribe territorios/*/evidencia y el catálogo; los tests de reutilización que leían el estado vivo
 rompían `main`. Los ficheros llevan sha256 en MANIFEST.json (se comprueba al montar); el valor esperado es el de entonces.
 ANTERIOR: ninguna (fichero nuevo)
 """

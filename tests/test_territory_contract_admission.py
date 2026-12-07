@@ -64,7 +64,7 @@ class ProductionContractAdmission(unittest.TestCase):
             "aut17": ("AUTHORIZED", True),
         }
         for territory, (authorization, authorized) in expected.items():
-            path = ROOT / "motor/territorios" / territory / "config" / f"{territory}_2025.yaml"
+            path = ROOT / "territorios" / territory / "config" / f"{territory}_2025.yaml"
             report = validate_production_contract(path, expected_territory=territory)
             self.assertEqual(report["status"], "ADMITTED", report["errors"])
             self.assertEqual(report["production_authorization"], authorization)
@@ -74,7 +74,7 @@ class ProductionContractAdmission(unittest.TestCase):
             self.assertEqual(population_repair_contract_errors(data), [])
 
     def test_asturias_admite_unidad_de_trabajo_m04_distinta_del_municipio_real(self):
-        path = ROOT / "motor/territorios/aut03/config/aut03_2025.yaml"
+        path = ROOT / "territorios/aut03/config/aut03_2025.yaml"
         report = validate_production_contract(path, expected_territory="aut03")
         self.assertEqual(report["status"], "ADMITTED", report["errors"])
         self.assertTrue(report["production_authorized"])
@@ -91,14 +91,14 @@ class ProductionContractAdmission(unittest.TestCase):
         )
 
     def test_extremadura_promovida_es_admisible_y_autorizada(self):
-        path = ROOT / "motor/territorios/aut11/config/aut11_2025.yaml"
+        path = ROOT / "territorios/aut11/config/aut11_2025.yaml"
         report = validate_production_contract(path, expected_territory="aut11")
         self.assertEqual(report["status"], "ADMITTED", report["errors"])
         self.assertTrue(report["production_authorized"])
         self.assertEqual(report["production_authorization"], "AUTHORIZED")
 
     def mutated(self, mutate):
-        source = ROOT / "motor/territorios" / "aut02" / "config" / "aut02_2025.yaml"
+        source = ROOT / "territorios" / "aut02" / "config" / "aut02_2025.yaml"
         data = yaml.safe_load(source.read_text(encoding="utf-8"))
         mutate(data)
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".yaml", dir=source.parent, delete=False) as handle:
@@ -160,7 +160,7 @@ class ProductionContractAdmission(unittest.TestCase):
 
 class PopulationRepairDeclarativeContract(unittest.TestCase):
     def setUp(self):
-        self.path = ROOT / "motor/territorios/aut07/config/aut07_2025.yaml"
+        self.path = ROOT / "territorios/aut07/config/aut07_2025.yaml"
         self.data = yaml.safe_load(self.path.read_text(encoding="utf-8"))
 
     def errors_after(self, mutate):
@@ -180,7 +180,7 @@ class PopulationRepairDeclarativeContract(unittest.TestCase):
             "seed": 0,
         })
         self.assertEqual(m05["unit_id_field"], "ddd_unit_id")
-        source = (ROOT / "motor/modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")
+        source = (ROOT / "modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")
         self.assertNotIn("aut07", source.lower())
 
     def test_limites_invalidos_y_parametros_desconocidos_se_rechazan(self):
@@ -205,7 +205,7 @@ class PopulationRepairDeclarativeContract(unittest.TestCase):
             self.assertTrue(self.errors_after(lambda m, key=key: m.pop(key)))
 
     def test_desactivacion_explicita_prevalece_sobre_activacion_automatica(self):
-        source = (ROOT / "motor/modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")
+        source = (ROOT / "modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")
         start = source.index("def _apply_population_repair")
         disabled = source.index('declared.get("enabled") is False', start)
         graph = source.index("graph=json.loads", disabled)
@@ -216,7 +216,7 @@ class PopulationRepairDeclarativeContract(unittest.TestCase):
         self.assertNotIn("repair(", prefix)
 
     def test_aragon_no_activa_ni_declara_esta_capacidad(self):
-        path = ROOT / "motor/territorios/aut02/config/aut02_2025.yaml"
+        path = ROOT / "territorios/aut02/config/aut02_2025.yaml"
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         m05 = data["modulos"]["modulo_05_optimizar_distritos"]
         self.assertNotIn("population_repair", m05)

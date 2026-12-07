@@ -29,7 +29,7 @@ def plan_fixture(
         "population_year": 2024,
         "section_year": 2024,
         "run_id": 42,
-        "receipt_path": "motor/territorios/demo/evidencia/fuentes_territoriales/receipt.json",
+        "receipt_path": "territorios/demo/evidencia/fuentes_territoriales/receipt.json",
     }
     electoral_candidate = {"reason": electoral_reason}
     territorial_admissibility = _territorial_admissibility(
@@ -185,7 +185,7 @@ class ActivationSnapshotPrecedenceTests(unittest.TestCase):
     def setUp(self):
         self.current_pair = {
             "current": True,
-            "receipt_path": "motor/territorios/demo/evidencia/pares_fuentes/2025/demo.json",
+            "receipt_path": "territorios/demo/evidencia/pares_fuentes/2025/demo.json",
             "pair_sha256": "a" * 64,
             "reason": "CURRENT_DURABLE_PAIR",
         }
@@ -301,7 +301,7 @@ class DashboardSourceReadinessTests(unittest.TestCase):
             readiness["temporal_evidence"],
             resolved["temporal_evidence"],
         )
-        self.assertEqual(len(readiness["territories"]), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(readiness["territories"]), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
         self.assertEqual(
             set(plans),
             {r["territory_id"] for r in readiness["territories"]},

@@ -8,13 +8,13 @@
 # MOTIVO: usar el nombre operativo Preparación de Extremadura y retirar preindustrialización de los estados activos.
 # CAMBIOS 1.6.0: lista pilot_territories para ámbitos que no son comunidades autónomas (piloto Congreso
 #   Huesca, CPRO 22, K=2); territories conserva exactamente las 19 comunidades y ciudades autónomas.
-# CAMBIOS 1.7.0: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.7.0: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.7.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.7.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.7.3: matrículas en español (Baleares PM, Gerona GE, Orense OR) y HU para Huesca.
 # CAMBIOS 1.8.0 (T-214, corte 5.0.0 paso 1): las 71 entradas AUT/NAC llevan `notacion` (código de la tabla maestra,
-#   motor/configuracion/notacion_territorial.csv) e `id_legacy` (id viejo). Id nuevo = notacion en minúsculas (D-61), vía el
-#   resolutor único motor/ddd_core/territorio_ids.py. `territory_id` sigue siendo el viejo hasta el `git mv` de motor/territorios/.
+#   configuracion/notacion_territorial.csv) e `id_legacy` (id viejo). Id nuevo = notacion en minúsculas (D-61), vía el
+#   resolutor único ddd_core/territorio_ids.py. `territory_id` sigue siendo el viejo hasta el `git mv` de territorios/.
 #   Las 49 `congreso350_*` no cambian (D-76: fuera del corte; sufijo -350 reservado y sin uso).
 # CAMBIOS 1.8.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # ANTERIOR: legacy/configuracion/catalogo_territorios_espana_2025_v1.8.0_20261112.yaml

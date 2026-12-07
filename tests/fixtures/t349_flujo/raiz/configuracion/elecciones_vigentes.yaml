@@ -11,4 +11,4 @@ territories:
     territorial_edition: '2025'
     election_id: galicia_parlamento_2024
     election_date: '2024-02-18'
-    declaration: motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml
+    declaration: territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml

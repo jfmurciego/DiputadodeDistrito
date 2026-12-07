@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"web/dashboard"/"alternativa"
-PUBLISHED=ROOT/"publicado"/"dashboard"/"alternativa"
+PUBLISHED=ROOT/"datos/publicado"/"dashboard"/"alternativa"
 class ActivationDashboardAlternativeTests(unittest.TestCase):
     def test_alternative_is_parallel_and_does_not_replace_current_dashboard(self):
         self.assertTrue((ROOT/"web/dashboard"/"index.html").exists())

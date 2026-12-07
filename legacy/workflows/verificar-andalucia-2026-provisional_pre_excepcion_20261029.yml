@@ -6,13 +6,13 @@ on:
     paths:
       - '.github/workflows/verificar-andalucia-2026-provisional.yml'
       - '.github/workflows/preparacion-resultados-electorales.yml'
-      - 'motor/configuracion/contratos_minsait_provisionales.yaml'
-      - 'motor/herramientas/adaptador_minsait_csv.py'
-      - 'motor/herramientas/resolver_contrato_minsait_provisional.py'
-      - 'motor/herramientas/promover_catalogo_operacional.py'
-      - 'motor/herramientas/preflight_preparacion_fuente.py'
-      - 'motor/herramientas/validar_paquete_electoral.py'
-      - 'motor/territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml'
+      - 'configuracion/contratos_minsait_provisionales.yaml'
+      - 'herramientas/adaptador_minsait_csv.py'
+      - 'herramientas/resolver_contrato_minsait_provisional.py'
+      - 'herramientas/promover_catalogo_operacional.py'
+      - 'herramientas/preflight_preparacion_fuente.py'
+      - 'herramientas/validar_paquete_electoral.py'
+      - 'territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml'
       - 'tests/test_adaptador_minsait_csv.py'
       - 'tests/test_preparacion_andalucia_provisional_2026.py'
 
@@ -47,7 +47,7 @@ jobs:
           ELECTION_DATE: ${{ matrix.election_date }}
         run: |
           set -euo pipefail
-          python motor/herramientas/resolver_contrato_minsait_provisional.py             --root-dir . --territory-id "$TERRITORY_ID"             --election-id "$ELECTION_ID" --election-date "$ELECTION_DATE"             --output .ddd-minsait-contract.json >/dev/null
+          python herramientas/resolver_contrato_minsait_provisional.py             --root-dir . --territory-id "$TERRITORY_ID"             --election-id "$ELECTION_ID" --election-date "$ELECTION_DATE"             --output .ddd-minsait-contract.json >/dev/null
           test "$(jq -r .production_eligible .ddd-minsait-contract.json)" = false
           test "$(jq -r .promotion_allowed .ddd-minsait-contract.json)" = false
 
@@ -63,7 +63,7 @@ jobs:
           curl --fail --location --retry 2 --connect-timeout 10 --max-time 120             -o minsait-provisional.csv "$url"
           test "$(sha256sum minsait-provisional.csv | awk '{print $1}')" = "$source_sha"
 
-          python motor/herramientas/adaptador_minsait_csv.py             --source minsait-provisional.csv             --out .ddd-minsait-provisional-package             --territory-id "$TERRITORY_ID"             --election-id "$ELECTION_ID"             --election-date "$ELECTION_DATE"             --edition 2025             --expected-sha256 "$source_sha"             --expected-ccaa "$(jq -r .expected.ccaa .ddd-minsait-contract.json)"             --expected-provinces "$(jq -r .expected.provinces .ddd-minsait-contract.json)"             --expected-sections "$(jq -r .expected.sections .ddd-minsait-contract.json)"             --expected-polling-stations "$(jq -r .expected.polling_stations .ddd-minsait-contract.json)"             --expected-candidate-votes "$(jq -r .expected.candidate_votes .ddd-minsait-contract.json)"             --source-url "$url"             --publisher "$(jq -r .publisher .ddd-minsait-contract.json)"             --source-status "$(jq -r .source_status .ddd-minsait-contract.json)"             --definitive-reference-publisher "$(jq -r .reconciliation.definitive.publisher .ddd-minsait-contract.json)"             --definitive-reference-url "$(jq -r .reconciliation.definitive.url .ddd-minsait-contract.json)"             --definitive-candidate-votes "$(jq -r .reconciliation.definitive.candidate_votes .ddd-minsait-contract.json)"             --expected-delta-definitive-minus-provisional "$(jq -r .reconciliation.delta_definitive_minus_provisional .ddd-minsait-contract.json)"
+          python herramientas/adaptador_minsait_csv.py             --source minsait-provisional.csv             --out .ddd-minsait-provisional-package             --territory-id "$TERRITORY_ID"             --election-id "$ELECTION_ID"             --election-date "$ELECTION_DATE"             --edition 2025             --expected-sha256 "$source_sha"             --expected-ccaa "$(jq -r .expected.ccaa .ddd-minsait-contract.json)"             --expected-provinces "$(jq -r .expected.provinces .ddd-minsait-contract.json)"             --expected-sections "$(jq -r .expected.sections .ddd-minsait-contract.json)"             --expected-polling-stations "$(jq -r .expected.polling_stations .ddd-minsait-contract.json)"             --expected-candidate-votes "$(jq -r .expected.candidate_votes .ddd-minsait-contract.json)"             --source-url "$url"             --publisher "$(jq -r .publisher .ddd-minsait-contract.json)"             --source-status "$(jq -r .source_status .ddd-minsait-contract.json)"             --definitive-reference-publisher "$(jq -r .reconciliation.definitive.publisher .ddd-minsait-contract.json)"             --definitive-reference-url "$(jq -r .reconciliation.definitive.url .ddd-minsait-contract.json)"             --definitive-candidate-votes "$(jq -r .reconciliation.definitive.candidate_votes .ddd-minsait-contract.json)"             --expected-delta-definitive-minus-provisional "$(jq -r .reconciliation.delta_definitive_minus_provisional .ddd-minsait-contract.json)"
 
           manifest=.ddd-minsait-provisional-package/manifest.json
           test "$(jq -r .decision "$manifest")" = ACQUIRE
@@ -75,8 +75,8 @@ jobs:
           test "$(jq -r .reconciliation.status "$manifest")" = KNOWN_PROVISIONAL_DELTA
           test "$(jq -r .reconciliation.delta_definitive_minus_provisional "$manifest")" =                "$(jq -r .reconciliation.delta_definitive_minus_provisional .ddd-minsait-contract.json)"
 
-          params="motor/territorios/$TERRITORY_ID/config/${TERRITORY_ID}_2025.yaml"
-          python motor/herramientas/validar_paquete_electoral.py             --package .ddd-minsait-provisional-package             --params "$params" --territory-id "$TERRITORY_ID"             --edition 2025 --root-dir .             --output .ddd-minsait-provisional-validacion.json
+          params="territorios/$TERRITORY_ID/config/${TERRITORY_ID}_2025.yaml"
+          python herramientas/validar_paquete_electoral.py             --package .ddd-minsait-provisional-package             --params "$params" --territory-id "$TERRITORY_ID"             --edition 2025 --root-dir .             --output .ddd-minsait-provisional-validacion.json
           test "$(jq -r .decision .ddd-minsait-provisional-validacion.json)" = READY_PACKAGE
 
       - name: Emitir evidencia de copia

@@ -16,7 +16,7 @@ const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/pr
 const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/comunidades.json"), "utf8"));
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, "datos/abiertos/INDEX.json"), "utf8"));
 // Ids del visor (claves de región) desde la tabla maestra, nunca escritos a mano (T-220): AUT01, AUT03 y AUT05.
-const TABLA = fs.readFileSync(path.join(ROOT, "motor/configuracion/notacion_territorial.csv"), "utf8").split("\n").filter(l => /^AUT\d{2},/.test(l));
+const TABLA = fs.readFileSync(path.join(ROOT, "configuracion/notacion_territorial.csv"), "utf8").split("\n").filter(l => /^AUT\d{2},/.test(l));
 const leg = c => { const l = TABLA.find(x => x.startsWith(c.toUpperCase() + ",")); assert.ok(l, c); return l.trim().split(",").at(-1); };
 const AND = leg("aut01"), AST = leg("aut03"), CAN = leg("aut05"), CYL = leg("aut07"), CLM = leg("aut08");
 const sq = (x, y) => ({ type: "Polygon", coordinates: [[[x, y], [x + .01, y], [x + .01, y + .01], [x, y + .01], [x, y]]] });

@@ -11,7 +11,7 @@ from ddd_core.electoral_contract import PartyDictionary
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "m07_strict_votes",
-    ROOT / "motor/modulos/07_agregar_resultados_electorales.py",
+    ROOT / "modulos/07_agregar_resultados_electorales.py",
 )
 M07 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M07)

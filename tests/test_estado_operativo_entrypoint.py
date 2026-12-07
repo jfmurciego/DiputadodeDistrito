@@ -14,7 +14,7 @@ WORKFLOWS = (
     ROOT / ".github" / "workflows" / "p40-publicacion.yml",
 )
 MODULE = "herramientas.persistir_estado_operativo_compartido"
-LEGACY_CALL = "python motor/herramientas/persistir_estado_operativo_compartido.py"
+LEGACY_CALL = "python herramientas/persistir_estado_operativo_compartido.py"
 MODULE_CALL = f"python -m {MODULE}"
 
 
@@ -30,11 +30,11 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             tmp = Path(td)
             fixture = tmp / "checkout"
             fixture.mkdir()
-            (fixture / "motor/configuracion").symlink_to(ROOT / "motor/configuracion", target_is_directory=True)
-            (fixture / "motor/territorios").symlink_to(ROOT / "motor/territorios", target_is_directory=True)
+            (fixture / "configuracion").symlink_to(ROOT / "configuracion", target_is_directory=True)
+            (fixture / "territorios").symlink_to(ROOT / "territorios", target_is_directory=True)
             shutil.copy2(ROOT / "README.md", fixture / "README.md")
-            (fixture / "motor/orchestracion").mkdir()
-            (fixture / "publicado" / "dashboard").mkdir(parents=True)
+            (fixture / "orchestracion").mkdir()
+            (fixture / "datos/publicado" / "dashboard").mkdir(parents=True)
 
             fake_bin = tmp / "bin"
             fake_bin.mkdir()
@@ -75,8 +75,8 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), "workflow-fixture-head")
             self.assertNotIn("ModuleNotFoundError", result.stderr)
-            self.assertTrue((fixture / "motor/orchestracion" / "estado_operativo.json").is_file())
-            self.assertTrue((fixture / "publicado" / "dashboard" / "status.json").is_file())
+            self.assertTrue((fixture / "orchestracion" / "estado_operativo.json").is_file())
+            self.assertTrue((fixture / "datos/publicado" / "dashboard" / "status.json").is_file())
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
 VERSION = ROOT / (
-    "motor/territorios/comunidad_valenciana/evidencia/fuentes_territoriales/2025/"
+    "territorios/comunidad_valenciana/evidencia/fuentes_territoriales/2025/"
     "94f094a23493448d9ee38f1b51fe6f73dd0f29b6b7a4410eae8bb5a170c38d62/39315133646"
 )
 

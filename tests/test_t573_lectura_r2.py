@@ -3,13 +3,13 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.3 · FECHA: 2026-12-04 · ESTADO: candidato
-CAMBIOS 1.0.3: T-598b: la puerta y P30 leen primero R2 con `python3 motor/herramientas/producto_r2.py`; el entorno de los pasos trae
+CAMBIOS 1.0.3: T-598b: la puerta y P30 leen primero R2 con `python3 herramientas/producto_r2.py`; el entorno de los pasos trae
   `python3` (el intérprete real; en la imagen de CI no está en /usr/bin) y la herramienta por ruta absoluta. Sin claves de R2
   (rc 2) siguen el camino de siempre.
 ANTERIOR (1.0.2): legacy/tests/test_t573_lectura_r2_v1.0.2_20261204.py
 CAMBIOS 1.0.1: T-591a-3c PR 2: se retira la aserción sobre la 00 (CadenaTests); gemelos en test_t591b_cadena_huecos (d) y P30Tests.
 ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.1_20261204.py
-CAMBIOS 1.0.2: T-721: las descargas de P30 pasan por `herramientas.descargar_artefacto` (con el `gh` de prueba debajo): el entorno lleva PYTHONPATH a la raíz del repositorio y el PATH incluye el directorio del Python real (en la imagen de CI `python3` no está en /usr/bin) y el directorio de trabajo un enlace `herramientas` (el paso hace `source motor/herramientas/descargar_candidato.sh`). Nada más cambia.
+CAMBIOS 1.0.2: T-721: las descargas de P30 pasan por `herramientas.descargar_artefacto` (con el `gh` de prueba debajo): el entorno lleva PYTHONPATH a la raíz del repositorio y el PATH incluye el directorio del Python real (en la imagen de CI `python3` no está en /usr/bin) y el directorio de trabajo un enlace `herramientas` (el paso hace `source herramientas/descargar_candidato.sh`). Nada más cambia.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio de PR-3 de T-573: un producto territorial de más de 14 días (artefacto de Actions borrado) se reutiliza y se
 incorpora el electoral sin regenerar; con el artefacto vivo, como hoy; si la copia no casa con su sha256, se para. Ejecuta de
@@ -92,7 +92,7 @@ elif mod == "herramientas.seleccionar_checkpoint_productivo":
     print(json.dumps({"valid": True, "requires_derivation": False, "effective_stage": "M06"}))
 elif mod == "herramientas.descargar_artefacto":
     print("::error::ARTIFACT_MISSING", file=sys.stderr); sys.exit(44)
-elif mod == "motor/herramientas/catalogo_preparacion.py":
+elif mod == "herramientas/catalogo_preparacion.py":
     print("{}")
 elif mod == "herramientas.validar_puerta_ejecucion":
     Path(opt("--output")).write_text(json.dumps({"decision": "VALIDADO", "artifact_digest": opt("--artifact-digest")}))
@@ -110,7 +110,7 @@ class Base(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp)
         self.bin, self.work = self.tmp / "bin", self.tmp / "work"
         self.bin.mkdir(); self.work.mkdir()
-        (self.work / "motor/herramientas").symlink_to(Path(__file__).resolve().parents[1] / "motor/herramientas")  # T-721
+        (self.work / "herramientas").symlink_to(Path(__file__).resolve().parents[1] / "herramientas")  # T-721
         (self.bin / "gh").write_text(FAKE_GH)
         (self.bin / "fake_python.py").write_text(FAKE_PYTHON)
         (self.bin / "python").write_text(f'#!/bin/bash\nexec "{sys.executable}" "{self.bin}/fake_python.py" "$@"\n')

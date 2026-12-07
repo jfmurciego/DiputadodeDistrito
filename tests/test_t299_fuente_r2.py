@@ -19,7 +19,7 @@ class FuenteR2(unittest.TestCase):
         self.assertEqual(ficha["sha256"], SHA_MESA)
         self.assertEqual(ficha["clave"], f"arc-e/fuentes/interior/02202307_MESA_{SHA_MESA[:12]}.zip")
         self.assertEqual(ficha["bytes"], 4578794)
-        c = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
+        c = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
         self.assertTrue(any(x.get("source_sha256") == SHA_MESA and x["mirror"]["asset"] == "02202307_MESA.zip" for x in c.values()))
 
     def _env(self):

@@ -28,10 +28,10 @@ ROOT = PARAMS = CONTRACT = CATALOG = REGISTRY = None
 def setUpModule():
     global ROOT, PARAMS, CONTRACT, CATALOG, REGISTRY
     ROOT = raiz_previo_r3()
-    PARAMS = ROOT / "motor/territorios/aut12/config/aut12_2025.yaml"
-    CONTRACT = ROOT / "motor/territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
-    CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
-    REGISTRY = ROOT / "motor/configuracion/registro_electoral.yaml"
+    PARAMS = ROOT / "territorios/aut12/config/aut12_2025.yaml"
+    CONTRACT = ROOT / "territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
+    CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+    REGISTRY = ROOT / "configuracion/registro_electoral.yaml"
 PASS_CERTIFICATIONS = {"PASS", "PASS_WITH_EXCEPTIONS", "PASS_WITH_GOVERNED_EXCEPTIONS"}
 
 
@@ -389,7 +389,7 @@ class GaliciaElectoralIdentityGateTests(unittest.TestCase):
             source_commit = "c" * 40
             digest = "a" * 64
 
-            registry = root / "motor/configuracion/registro_electoral.yaml"
+            registry = root / "configuracion/registro_electoral.yaml"
             registry.parent.mkdir(parents=True)
             registry.write_text(
                 yaml.safe_dump(
@@ -407,7 +407,7 @@ class GaliciaElectoralIdentityGateTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            base = root / "motor/territorios/aut12/evidencia/catalogo"
+            base = root / "territorios/aut12/evidencia/catalogo"
             _write_json(
                 base / "territorial_product_2025.json",
                 {

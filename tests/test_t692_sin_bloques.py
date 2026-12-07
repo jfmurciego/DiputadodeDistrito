@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import doble_vuelta as dv  # noqa: E402
 import p75_doble_vuelta_r2 as p75  # noqa: E402
@@ -24,14 +24,14 @@ import publicar_doble_vuelta as pdv  # noqa: E402
 import test_t682_p75_apartadas as t682  # noqa: E402
 import test_t427_p75_aut as t427  # noqa: E402
 
-BLOQUES = ROOT / "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
-ALIAS = ROOT / "motor/configuracion/alias_partidos_autonomicas.csv"
+BLOQUES = ROOT / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
+ALIAS = ROOT / "configuracion/alias_partidos_autonomicas.csv"
 
 
 class SinBloques(unittest.TestCase):
     def test_comunidad_sin_filas_de_bloques_queda_apartada(self):
         def quitar_aut01(r):
-            p = r / "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
+            p = r / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
             filas = [l for l in p.read_text(encoding="utf-8").splitlines(True) if not l.startswith("aut01,")]
             p.write_text("".join(filas), encoding="utf-8")
         _, f, zips = t427.P75Aut("test_aut_ok_con_la_tabla_de_su_comunidad").correr(ajuste=quitar_aut01)

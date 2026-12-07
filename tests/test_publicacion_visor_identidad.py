@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "motor/herramientas" / "evaluar_publicacion_visor.py"
+SCRIPT = ROOT / "herramientas" / "evaluar_publicacion_visor.py"
 WORKFLOW = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
 
 

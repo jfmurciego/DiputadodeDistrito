@@ -14,10 +14,10 @@ REUSABLE=ROOT/".github/workflows/p40-publicacion.yml"
 
 class DashboardPages(unittest.TestCase):
     def test_dashboard_fuente_y_snapshot_publicado_existen(self):
-        for base in (ROOT/"web/dashboard",ROOT/"publicado/dashboard"):
+        for base in (ROOT/"web/dashboard",ROOT/"datos/publicado/dashboard"):
             for name in ("index.html","app.js","styles.css"):
                 self.assertTrue((base/name).is_file())
-        self.assertTrue((ROOT/"publicado/dashboard/status.json").is_file())
+        self.assertTrue((ROOT/"datos/publicado/dashboard/status.json").is_file())
 
     # foto: 2026-12-05 compara el dashboard con el mismo catálogo vivo (coherencia, no cifra de cierre); «2025» es la clave de edición
     def test_dashboard_se_genera_desde_catalogo(self):
@@ -25,7 +25,7 @@ class DashboardPages(unittest.TestCase):
         self.assertEqual(payload["schema"],"ddd-estado-operativo/2.2")
         galicia=next(r for r in payload["territories"] if r["territory_id"]=="aut12")
 
-        catalog=yaml.safe_load((ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog=yaml.safe_load((ROOT/"configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         row=next(r for r in catalog["territories"] if r["territory_id"]=="aut12")
         state=row["editions"]["2025"]
 
@@ -56,7 +56,7 @@ class DashboardPages(unittest.TestCase):
         def m08_del_m06_vigente():
             if str(electoral["run_id"])==str(territorial["run_id"]):
                 return True
-            path=ROOT/f"motor/territorios/aut12/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
+            path=ROOT/f"territorios/aut12/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
             if not path.is_file():
                 return False
             fases={str(p.get("name",""))[:2]:p for p in json.loads(path.read_text(encoding="utf-8")).get("phases") or []}
@@ -82,7 +82,7 @@ class DashboardPages(unittest.TestCase):
 
     def test_produccion_automatica_preserva_dashboard_promovido(self):
         reusable=REUSABLE.read_text(encoding="utf-8")
-        self.assertIn("cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/",reusable)
+        self.assertIn("cp -R datos/publicado/dashboard/. /tmp/site-candidate/dashboard/",reusable)
         self.assertIn("path: /tmp/site-candidate",reusable)  # T-454: `with:` multilínea (nombre de artefacto por intento)
         self.assertNotIn("cp web/dashboard/index.html",reusable)
 
@@ -171,7 +171,7 @@ class DashboardPages(unittest.TestCase):
         for name in ("index.html","app.js","styles.css"):
             self.assertEqual(
                 (ROOT/"web/dashboard"/name).read_text(encoding="utf-8"),
-                (ROOT/"publicado/dashboard"/name).read_text(encoding="utf-8"),
+                (ROOT/"datos/publicado/dashboard"/name).read_text(encoding="utf-8"),
                 name,
             )
 

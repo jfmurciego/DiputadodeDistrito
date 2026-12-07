@@ -48,7 +48,7 @@ territories:
 
 def _prov(cod, nac, estado, k, sin_seccionado=()):
     return {"territorio": nac, "provincia": f"P{cod}", "K": k, "estado": estado,
-            "contrato_base": {"ruta": f"motor/territorios/{nac}/config/{nac}_2025.yaml", "sha256": "0" * 64},
+            "contrato_base": {"ruta": f"territorios/{nac}/config/{nac}_2025.yaml", "sha256": "0" * 64},
             "poblacion": {"secciones_sin_seccionado": list(sin_seccionado)}}
 
 
@@ -57,12 +57,12 @@ class Base(unittest.TestCase):
         self._t = tempfile.TemporaryDirectory()
         self.addCleanup(self._t.cleanup)
         self.root = Path(self._t.name)
-        (self.root / "motor/configuracion/historico_epoca").mkdir(parents=True)
+        (self.root / "configuracion/historico_epoca").mkdir(parents=True)
         (self.root / ch.MAESTRO).write_text(MAESTRO, encoding="utf-8")
         (self.root / cp.CATALOG).write_text(BASE, encoding="utf-8")
         # contratos vigentes de cada provincia: la autorización la fija el contrato, nunca el estado de la fila (decisión del Planificador, 05-12)
         for nac, auth in (("nac01", "AUTHORIZED"), ("nac02", "NONE"), ("nac03", "AUTHORIZED")):
-            f = self.root / f"motor/territorios/{nac}/config/{nac}_2025.yaml"
+            f = self.root / f"territorios/{nac}/config/{nac}_2025.yaml"
             f.parent.mkdir(parents=True)
             f.write_text(f"meta:\n  territory_id: {nac}\n  production_authorization: {auth}\n", encoding="utf-8")
         self.contrato = {"eleccion": "2019-11", "provincias": {
@@ -72,11 +72,11 @@ class Base(unittest.TestCase):
         self._escribir_contrato()
 
     def _escribir_contrato(self):
-        (self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").write_text(
+        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").write_text(
             json.dumps(self.contrato, sort_keys=True), encoding="utf-8")
 
     def sha(self):
-        return hashlib.sha256((self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").read_bytes()).hexdigest()
+        return hashlib.sha256((self.root / "configuracion/historico_epoca/contrato_2019_11.json").read_bytes()).hexdigest()
 
     def filas(self):
         return {f["territory_id"]: f["editions"]["2019-11"] for f in ch.filas(self.root)}
@@ -89,9 +89,9 @@ class Filas(Base):
         ok = f["nac01_h2019_11"]
         self.assertEqual((ok["territory_declared"], ok["preparation_status"], ok["territorial_contract_complete"]),
                          (True, "READY_INITIAL", True))
-        self.assertEqual(ok["contract_path"], "motor/territorios/nac01/config/nac01_h2019_11.yaml")
-        self.assertEqual(ok["territorial_source_declaration"], "motor/configuracion/historico_epoca/contrato_2019_11.json")
-        self.assertEqual(ok["historico_epoca"], {"eleccion": "2019-11", "contrato": "motor/configuracion/historico_epoca/contrato_2019_11.json",
+        self.assertEqual(ok["contract_path"], "territorios/nac01/config/nac01_h2019_11.yaml")
+        self.assertEqual(ok["territorial_source_declaration"], "configuracion/historico_epoca/contrato_2019_11.json")
+        self.assertEqual(ok["historico_epoca"], {"eleccion": "2019-11", "contrato": "configuracion/historico_epoca/contrato_2019_11.json",
                                                  "contrato_sha256": self.sha(), "estado": "LISTA", "K": 4})
 
     def test_bloqueada_o_sin_seccionado_no_se_declara(self):
@@ -109,7 +109,7 @@ class Filas(Base):
                          ["AUTHORIZED", "NONE", "AUTHORIZED"])
 
     def test_sin_contrato_vigente_falla_cerrado(self):
-        (self.root / "motor/territorios/nac01/config/nac01_2025.yaml").unlink()
+        (self.root / "territorios/nac01/config/nac01_2025.yaml").unlink()
         with self.assertRaisesRegex(ValueError, "contrato base"):
             ch.filas(self.root)
 
@@ -175,7 +175,7 @@ class Validacion(Base):
         ruta.write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     def test_valida_sin_yaml_materializado(self):
-        self.assertEqual(self._validar(), [])  # el YAML de motor/territorios/ no está en el repositorio (T-393 §4)
+        self.assertEqual(self._validar(), [])  # el YAML de territorios/ no está en el repositorio (T-393 §4)
 
     def test_rojo_con_contrato_alterado(self):
         self.contrato["provincias"]["01"]["K"] = 9
@@ -211,7 +211,7 @@ class Validacion(Base):
             self._validar()
 
     def test_rojo_con_id_sin_contrato(self):
-        (self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").unlink()
+        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").unlink()
         with self.assertRaisesRegex(ValueError, "contrato por elección inexistente"):
             self._validar()
 
@@ -226,7 +226,7 @@ class ArbolReal(unittest.TestCase):
         self.assertTrue(filas)
         for r in filas:
             base = r["territory_id"].split("_h")[0]
-            vigente = yaml.safe_load((ROOT / f"motor/territorios/{base}/config/{base}_2025.yaml").read_text(encoding="utf-8"))["meta"]
+            vigente = yaml.safe_load((ROOT / f"territorios/{base}/config/{base}_2025.yaml").read_text(encoding="utf-8"))["meta"]
             estado = next(iter(r["editions"].values()))
             with self.subTest(fila=r["territory_id"]):
                 self.assertEqual(estado["production_authorization"], str(vigente["production_authorization"]))

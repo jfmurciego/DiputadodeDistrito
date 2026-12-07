@@ -1,6 +1,6 @@
 {
  "aproximado_en_distrito": true,
- "composicion_ruta": "motor/datos/composicion/runs/aut03_47542153579.csv",
+ "composicion_ruta": "datos/composicion/runs/aut03_47542153579.csv",
  "composicion_sha256": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
  "cuadre": {
   "distritos": 45,
@@ -35,7 +35,7 @@
   "ok": true,
   "total_oficial": 527500,
   "total_oficial_fuente": {
-   "fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+   "fichero": "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv",
    "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"
   },
   "votos_entrada": 520466,

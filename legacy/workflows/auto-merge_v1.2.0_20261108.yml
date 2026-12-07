@@ -6,7 +6,7 @@
 # ESTADO: candidato
 # QUÉ HACE: cuando «Pruebas de la Plataforma» termina en una PR, consulta explícitamente el check-run `pruebas` del SHA
 #   exacto y fusiona (squash, ligado a ese SHA) solo si está en success y la PR es del propio repositorio, va a main, no
-#   es borrador y no lleva `no-automerge` (motor/herramientas/decidir_auto_merge.py). Pendiente o en failure: no hace nada.
+#   es borrador y no lleva `no-automerge` (herramientas/decidir_auto_merge.py). Pendiente o en failure: no hace nada.
 #   No activa el auto-merge nativo ni mira mergeable_state. Fusiona con la app de registro para que el push a main
 #   dispare sus workflows. Sin botón manual.
 # CAMBIOS 1.1.0: T-54b. La 1.0.0 fusionó #453 y #454 sin `pruebas`: con el token de la app (actor exento del ruleset
@@ -58,7 +58,7 @@ jobs:
           fusionar=()
           for pr in "${prs[@]}"; do
             gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" > ".ddd-am/pr-$pr.json"
-            res="$(python motor/herramientas/decidir_auto_merge.py --pr ".ddd-am/pr-$pr.json" --checks .ddd-am/checks.json --sha "$SHA" --repo "$GITHUB_REPOSITORY" --suite "$SUITE")"
+            res="$(python herramientas/decidir_auto_merge.py --pr ".ddd-am/pr-$pr.json" --checks .ddd-am/checks.json --sha "$SHA" --repo "$GITHUB_REPOSITORY" --suite "$SUITE")"
             echo "#$pr: $res"
             [[ "$(jq -r .decision <<<"$res")" == FUSIONAR ]] && fusionar+=("$pr")
           done

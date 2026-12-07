@@ -14,7 +14,7 @@ ANTERIOR: ninguno — prueba nueva.
 from pathlib import Path
 import tempfile, unittest, yaml
 from herramientas.validar_politica_topologica import validate
-ROOT=Path(__file__).resolve().parents[1]; POLICY=ROOT/"motor/configuracion/politica_topologia_territorial_2025.yaml"
+ROOT=Path(__file__).resolve().parents[1]; POLICY=ROOT/"configuracion/politica_topologia_territorial_2025.yaml"
 
 def mutated(change):
     data=yaml.safe_load(POLICY.read_text(encoding="utf-8")); change(data)

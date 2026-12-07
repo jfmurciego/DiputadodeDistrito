@@ -27,7 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 
 from ddd_core import territorio_ids  # noqa: E402
@@ -58,26 +58,26 @@ def paquete(ids=("0", "1")) -> bytes:
 
 
 def montar(td: Path, paq: bytes, votos=True, run_manifiesto=RUN, comp_extra="") -> Path:
-    for d in ("orchestracion", "configuracion", "motor/datos/composicion/runs"):
+    for d in ("orchestracion", "configuracion", "datos/composicion/runs"):
         (td / d).mkdir(parents=True)
     leg = territorio_ids.id_legacy("aut01")
     prods = [{"kind": "canonical_m08", "territory_id": t, "run_id": r} for t, r in ((leg, RUN), ("aut02", "2002"), ("aut18", "2018"), ("nac01", "1"))]
-    (td / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
+    (td / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
     arts = {f"{leg}/{RUN}/ddd-minimo-{RUN}-M08.zip": {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M08", "sha256": sha(paq)}}
-    (td / "motor/orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
-    (td / "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
-    (td / "motor/configuracion/alias_partidos_autonomicas.csv").write_text(ALIAS, encoding="utf-8")
-    (td / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
+    (td / "orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
+    (td / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
+    (td / "configuracion/alias_partidos_autonomicas.csv").write_text(ALIAS, encoding="utf-8")
+    (td / "configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
     comp = (COMP + comp_extra).encode()
-    (td / f"motor/datos/composicion/runs/aut01_{RUN}.csv").write_bytes(comp)
-    (td / "motor/datos/composicion/MANIFEST_RUNS.json").write_text(json.dumps({"ficheros": {f"runs/aut01_{RUN}.csv": {
+    (td / f"datos/composicion/runs/aut01_{RUN}.csv").write_bytes(comp)
+    (td / "datos/composicion/MANIFEST_RUNS.json").write_text(json.dumps({"ficheros": {f"runs/aut01_{RUN}.csv": {
         "territorio": "aut01", "run_id": RUN, "sha256_csv": sha(COMP.encode())}}}), encoding="utf-8")
     if votos:
         c = td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605"
         c.mkdir(parents=True)
         (c / "aut01_partidos.csv").write_text(VOTOS, encoding="utf-8")
         (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut01", "run_m08": run_manifiesto,
-                                                     "composicion_ruta": f"motor/datos/composicion/runs/aut01_{RUN}.csv",
+                                                     "composicion_ruta": f"datos/composicion/runs/aut01_{RUN}.csv",
                                                      "fuentes": {"composicion": sha(COMP.encode())},
                                                      "cuadre": {"ok": True, "aproximado_en_distrito": False, "nivel": "seccion"}}), encoding="utf-8")
     return td
@@ -103,7 +103,7 @@ class P75Aut(unittest.TestCase):
     def test_aut_ok_con_la_tabla_de_su_comunidad(self):
         inf, f, zips = self.correr()
         self.assertEqual(inf["eleccion"], "autonomicas")
-        self.assertEqual(inf["entradas"]["bloques"]["ruta"], "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
+        self.assertEqual(inf["entradas"]["bloques"]["ruta"], "configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
         a = f["aut01"]
         self.assertEqual((a["estado"], a["eleccion"], a["sin_casar_pct"], a["sin_bloque_pct"]), ("OK", "2026-05", 0.0, 2.5))  # XX: 5 de 200
         z = zipfile.ZipFile(io.BytesIO(zips["aut01"]))
@@ -187,7 +187,7 @@ class DatosReales(unittest.TestCase):
         import reagregacion_autonomicas as ra
         ruta, run = ra.composicion_vigente("aut17")
         self.assertEqual(run, dict(p75.territorios_aut(ROOT))["aut17"])
-        self.assertEqual(ruta, ROOT / f"motor/datos/composicion/runs/aut17_{run}.csv")
+        self.assertEqual(ruta, ROOT / f"datos/composicion/runs/aut17_{run}.csv")
         with self.assertRaises(SystemExit):
             ra.composicion_vigente("aut99")
 

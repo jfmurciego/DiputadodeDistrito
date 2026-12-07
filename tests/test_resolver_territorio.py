@@ -92,7 +92,7 @@ class CatalogoConNotacion(unittest.TestCase):
 
     # foto: 2026-12-05 71 = 52 provincias + 19 autonomías de la tabla maestra (T-220), invariante del catálogo y no un cierre
     def test_catalogo(self):
-        data = yaml.safe_load((ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
+        data = yaml.safe_load((ROOT / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
         filas = list(data["territories"]) + list(data["pilot_territories"])
         con = [r for r in filas if "notacion" in r]
         self.assertEqual(len(con), 71)
@@ -118,14 +118,14 @@ class ContratosLeenAmbosIds(unittest.TestCase):
     def test_contrato_territorial(self):
         from ddd_core.territory_contract import validate_production_contract
 
-        path = ROOT / "motor/territorios/nac22/config/nac22_2025.yaml"  # T-220: tras el git mv
+        path = ROOT / "territorios/nac22/config/nac22_2025.yaml"  # T-220: tras el git mv
         viejo = validate_production_contract(path, expected_territory="congreso_huesca")
         nuevo = validate_production_contract(path, expected_territory="nac22")
         self.assertEqual(viejo["status"], nuevo["status"])
         self.assertEqual(viejo["errors"], nuevo["errors"])
         otro = validate_production_contract(path, expected_territory="nac50")
         self.assertTrue(any("no coincide" in e for e in otro["errors"]))
-        path = ROOT / "motor/territorios/aut13/config/aut13_2025.yaml"
+        path = ROOT / "territorios/aut13/config/aut13_2025.yaml"
         cruce = validate_production_contract(path, expected_territory="nac28")
         self.assertTrue(any("no coincide" in e for e in cruce["errors"]))
 
@@ -134,11 +134,11 @@ class Gemelo350SinNotacion(unittest.TestCase):
     """Revisión T-214: el generador 350 deriva del padre (con notacion/id_legacy) la misma fila que ya hay."""
 
     def test_master_line_reproduce_la_fila_existente(self):
-        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        sys.path.insert(0, str(ROOT / "herramientas"))
         import generar_provincias_congreso_350 as g
 
-        csv_sha = g._sha(ROOT / "motor/configuracion/resultados_oficiales_congreso_2023.csv")
-        catalogo = (ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
+        csv_sha = g._sha(ROOT / "configuracion/resultados_oficiales_congreso_2023.csv")
+        catalogo = (ROOT / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
         for p in g.provinces(ROOT):
             if p["source_id"] not in ("congreso_alava", "congreso_madrid", "congreso_ceuta"):
                 continue

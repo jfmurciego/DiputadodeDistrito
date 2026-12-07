@@ -55,9 +55,9 @@ def _reales() -> dict[str, str]:
     textos = {}
     for p in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         textos[p.name] = _texto(p)
-    for p in sorted((ROOT / "motor/herramientas").rglob("*")):
+    for p in sorted((ROOT / "herramientas").rglob("*")):
         if p.suffix in {".py", ".sh", ".ps1"} and p.name != "producto_r2.py" and p.is_file():
-            textos["motor/herramientas/" + p.relative_to(ROOT / "motor/herramientas").as_posix()] = _texto(p)
+            textos["herramientas/" + p.relative_to(ROOT / "herramientas").as_posix()] = _texto(p)
     return textos
 
 
@@ -72,13 +72,13 @@ class FijosSinHuecos(unittest.TestCase):
 
     def test_control_negativo_un_fijo_leido_sin_productor_se_detecta(self):
         textos = {
-            "a.yml": "run: python3 motor/herramientas/producto_r2.py bajar --fijo huerfano --destino x",
-            "b.yml": "run: python3 motor/herramientas/producto_r2.py subir --fijo otro --dir y",
+            "a.yml": "run: python3 herramientas/producto_r2.py bajar --fijo huerfano --destino x",
+            "b.yml": "run: python3 herramientas/producto_r2.py subir --fijo otro --dir y",
         }
         self.assertEqual(["huerfano"], huecos(textos)["sin_productor"])
 
     def test_control_negativo_nombre_calculado_y_continuacion_de_linea(self):
-        textos = {"a.yml": 'python3 motor/herramientas/producto_r2.py subir \\\n  --fijo "$F" --dir y\n'}
+        textos = {"a.yml": 'python3 herramientas/producto_r2.py subir \\\n  --fijo "$F" --dir y\n'}
         self.assertEqual(["$F"], huecos(_normalizado(textos))["no_literales"])
 
     def test_los_comentarios_no_cuentan(self):

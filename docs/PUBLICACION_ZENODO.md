@@ -14,7 +14,7 @@ el workflow **P50 Publicación académica** (job `zenodo`) por la API de Zenodo;
 - **No:** motor, código del proyecto ni ZIP del repositorio (la herramienta rechaza cualquier otro nombre de fichero).
 - Licencia de los mapas: **CC BY 4.0**. Metadatos: tipo dataset, creador «Murciego, Jesus» (ORCID 0009-0002-4434-959X,
   «Independent researcher»), enlaces a la Release de GitHub y al visor, y la nota «sin valor oficial».
-- Metadatos definidos en `motor/herramientas/zenodo_deposito.py` (la copia del antiguo `.zenodo.json` está en `legacy/`).
+- Metadatos definidos en `herramientas/zenodo_deposito.py` (la copia del antiguo `.zenodo.json` está en `legacy/`).
 
 ## El botón (P50 Publicación académica)
 - `territorios`: códigos o `todos`. `destino`: **prueba** (sandbox.zenodo.org, por defecto) o **Zenodo** (el real).

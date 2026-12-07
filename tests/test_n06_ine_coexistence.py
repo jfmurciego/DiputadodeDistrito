@@ -9,8 +9,8 @@ from pathlib import Path
 from ddd_core.congreso_contract import validate_congress_identity, production_blockers, validate_production_admission
 
 BASE = 'f87445f5d75a53cee17cd3bcc711854318b795ff'
-CONTRACT = Path('motor/territorios/congreso/contrato_congreso_2026.json')
-SOURCES = Path('motor/territorios/congreso/fuentes/ine_2025_2025')
+CONTRACT = Path('territorios/congreso/contrato_congreso_2026.json')
+SOURCES = Path('territorios/congreso/fuentes/ine_2025_2025')
 
 class Coexistence(unittest.TestCase):
     def setUp(self):
@@ -32,7 +32,7 @@ class Coexistence(unittest.TestCase):
     def test_pr241_sources_bytes_and_metadata_unchanged(self):
         base=json.loads(Path('legacy/territorios/congreso/contrato_congreso_2026_pre_n06_integracion.json').read_text())
         self.assertEqual(self.c['sources'],base['sources'])
-        expected = {'motor/territorios/congreso/fuentes/ine_2025_2025/poblacion_por_seccion_2025.csv': 'c4a22fc47f7542da0b3e1cef65ea59dc555442eda23f7f74ba4f4db7d6c4a988', 'motor/territorios/congreso/fuentes/ine_2025_2025/manifest.json': 'f99e1690071b6383d90094b35fe024865d5bc75ef95983014452d1d25dbadc37', 'motor/territorios/congreso/fuentes/ine_2025_2025/crosswalk_n07_2025.csv': '0ceb2cab2b7843a9ab042e5130a66762ffa958983ced91220e18d2bb38f14d54'}
+        expected = {'territorios/congreso/fuentes/ine_2025_2025/poblacion_por_seccion_2025.csv': 'c4a22fc47f7542da0b3e1cef65ea59dc555442eda23f7f74ba4f4db7d6c4a988', 'territorios/congreso/fuentes/ine_2025_2025/manifest.json': 'f99e1690071b6383d90094b35fe024865d5bc75ef95983014452d1d25dbadc37', 'territorios/congreso/fuentes/ine_2025_2025/crosswalk_n07_2025.csv': '0ceb2cab2b7843a9ab042e5130a66762ffa958983ced91220e18d2bb38f14d54'}
         for name,digest in expected.items():
             self.assertEqual(hashlib.sha256(Path(name).read_bytes()).hexdigest(),digest)
     def test_all_aliases_and_conflicts(self):

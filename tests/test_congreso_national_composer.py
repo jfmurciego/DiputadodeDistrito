@@ -52,7 +52,7 @@ def _product_bundle(root: Path, composer, code: str, rows):
         "artifact": {"name": "assignments.json",
                      "sha256": hashlib.sha256(artifact_bytes).hexdigest(),
                      "bytes": len(artifact_bytes)},
-        "producer": {"tool_path": "motor/modulos/06_consolidar_distritos.py",
+        "producer": {"tool_path": "modulos/06_consolidar_distritos.py",
                      "tool_sha256": "f" * 64, "commit_sha": "1" * 40,
                      "run_id": "synthetic-fixture-run"},
     }
@@ -172,7 +172,7 @@ class NationalCompositionTests(unittest.TestCase):
             root = Path(temporary)
             contract = root / "contract.json"
             original = json.loads((Path(__file__).resolve().parents[1]
-                                   / "motor/territorios/congreso/contrato_congreso_2026.json").read_text())
+                                   / "territorios/congreso/contrato_congreso_2026.json").read_text())
             rows = original["quotas_by_origin_unit"]
             row01, row02 = next(row for row in rows if row["code"] == "01"), next(
                 row for row in rows if row["code"] == "02")

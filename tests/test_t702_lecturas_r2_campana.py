@@ -25,7 +25,7 @@ import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import campana_estado as ce  # noqa: E402
 
 PRECONDICION = (b"download failed: An error occurred (PreconditionFailed) when calling the GetObject operation: "

@@ -77,8 +77,8 @@ jobs:
             -v "$PWD/baseline:/baseline:ro" \
             -v "$PWD/evidencia-c01:/evidencia" \
             --entrypoint python ddd-c01:${GITHUB_SHA} \
-            motor/herramientas/auditar_robustez_semillas.py \
-            --params motor/territorios/aragon/config/aragon_2025.yaml \
+            herramientas/auditar_robustez_semillas.py \
+            --params territorios/aragon/config/aragon_2025.yaml \
             --graph "/${graph}" \
             --initial "/${initial}" \
             --output-dir /evidencia \

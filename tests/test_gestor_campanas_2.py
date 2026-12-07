@@ -15,7 +15,7 @@ import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import gestor_campanas_2 as g  # noqa: E402
 import legislatura_vigente as lv  # noqa: E402
 
@@ -72,7 +72,7 @@ class NoDisponible(unittest.TestCase):
         self.assertNotIn("ensemble", g.resolve({**BASE, "territorios": "Salamanca"}, ROOT))
 
     def test_cli_falla_sin_lanzar(self):
-        p = subprocess.run([sys.executable, "motor/herramientas/gestor_campanas_2.py", "plan", "--sin-api",
+        p = subprocess.run([sys.executable, "herramientas/gestor_campanas_2.py", "plan", "--sin-api",
                             *[f"--{k}={v}" for k, v in {**BASE, "ensemble": "25"}.items()],
                             "--salida", "/dev/null"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(p.returncode, 2)

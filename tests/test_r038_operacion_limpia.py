@@ -54,7 +54,7 @@ class R038OperacionLimpia(unittest.TestCase):
         self.assertNotIn("checkpoint_run_id:", raw_inputs)
         self.assertIn("${{ inputs.territory_id }}", text)
         self.assertIn("needs.entrada.outputs.params", text)  # T-377: el motor va dentro (antes llamaba al reutilizable)
-        routes = (ROOT / "motor/herramientas" / "resolver_producto_produccion.py").read_text(encoding="utf-8")
+        routes = (ROOT / "herramientas" / "resolver_producto_produccion.py").read_text(encoding="utf-8")
         self.assertIn('"Distritos":{"to_stage":"M06"', routes)
         self.assertIn('"Resultados electorales":{"to_stage":"M08","checkpoint_policy":"require_m06"', routes)
         self.assertIn('"Ambos":{"to_stage":"M08"', routes)

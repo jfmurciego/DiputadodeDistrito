@@ -8,7 +8,7 @@ import functools, http.server, json, os, shutil, sys, tempfile, threading, unitt
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "motor/herramientas"))
+sys.path.insert(0, str(RAIZ / "herramientas"))
 import generar_rotacion_visor as gr  # noqa: E402
 
 try:
@@ -23,7 +23,7 @@ class Generador(unittest.TestCase):
     def test_alava_distrito_3_publico(self):
         with tempfile.TemporaryDirectory() as t:
             out = Path(t) / "r.json"
-            self.assertEqual(gr.generar(out, RAIZ / "datos/resultados/historico/rotacion", RAIZ / "motor/datos/composicion"), 0)
+            self.assertEqual(gr.generar(out, RAIZ / "datos/resultados/historico/rotacion", RAIZ / "datos/composicion"), 0)
             d = json.loads(out.read_text("utf-8"))
             a = d["provincias"]["01"]
             self.assertEqual(a["territorio"], "congreso_alava")
@@ -81,7 +81,7 @@ class Botones(unittest.TestCase):
                 b.close()
 
     def test_rotacion_real_en_alava(self):
-        gr.generar(self.v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "motor/datos/composicion")
+        gr.generar(self.v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "datos/composicion")
         with sync_playwright() as p:
             b, pg = self._abrir(p)
             try:
@@ -109,7 +109,7 @@ class Botones(unittest.TestCase):
 
     def test_numero_mostrado_igual_al_csv_publico(self):
         """T-135: la tabla de rotación muestra los mismos números 1..K que el CSV público (sin doble +1)."""
-        gr.generar(self.v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "motor/datos/composicion")
+        gr.generar(self.v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "datos/composicion")
         with sync_playwright() as p:
             b, pg = self._abrir(p)
             try:

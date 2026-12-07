@@ -70,8 +70,8 @@ class BajarFuentes(unittest.TestCase):
         self.addCleanup(self._t.cleanup)
         self.raiz = Path(self._t.name) / "raiz"
         (self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA").mkdir(parents=True)
-        (self.raiz / "motor/configuracion/historico_epoca").mkdir(parents=True)
-        (self.raiz / "motor/herramientas").mkdir()
+        (self.raiz / "configuracion/historico_epoca").mkdir(parents=True)
+        (self.raiz / "herramientas").mkdir()
         shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         contrato = {
             "seccionado": {"origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2020.zip", "fichero": "seccionado_2020.zip",
@@ -80,9 +80,9 @@ class BajarFuentes(unittest.TestCase):
             "poblacion": {"fuentes": {"30832.csv": _sha(CONTENIDO["30832.csv"]),
                                       "indicadores_seccion_censal_csv.zip": _sha(CONTENIDO["indicadores_seccion_censal_csv.zip"])},
                           "fichero": "poblacion_seccion_2019-11.csv", "sha256": _sha(TABLA), "origen": "T-358 (stub)"}}
-        (self.raiz / "motor/configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(contrato), encoding="utf-8")
-        (self.raiz / "motor/herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
-        (self.raiz / "motor/herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLA, encoding="utf-8")
+        (self.raiz / "configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(contrato), encoding="utf-8")
+        (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
+        (self.raiz / "herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLA, encoding="utf-8")
         self.bin = Path(self._t.name) / "bin"
         self.bin.mkdir()
         (self.bin / "curl").write_text(STUB_CURL, encoding="utf-8")

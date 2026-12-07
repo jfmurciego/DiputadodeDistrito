@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/paquetes" / "deslinde" / "src"))
+sys.path.insert(0, str(ROOT / "paquetes" / "deslinde" / "src"))
 
 from deslinde import componentes as C  # noqa: E402
 from deslinde import formacion as F  # noqa: E402

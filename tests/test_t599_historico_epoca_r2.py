@@ -29,8 +29,8 @@ class Base(unittest.TestCase):
         self.addCleanup(self._t.cleanup)
         self.tmp = Path(self._t.name)
         self.root = self.tmp / "raiz"
-        (self.root / "motor/configuracion/historico_epoca").mkdir(parents=True)
-        (self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(CONTRATO), encoding="utf-8")
+        (self.root / "configuracion/historico_epoca").mkdir(parents=True)
+        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(CONTRATO), encoding="utf-8")
         self.src = self.tmp / "src"
         self.src.mkdir()
 
@@ -142,8 +142,8 @@ class Relectura(Base):
 class DesdeCadena(Base):
     def _montar(self, territorio="nac22"):
         rn = f"{territorio}_h2019_11"
-        pre = self.root / f"motor/territorios/{territorio}/.cache/ddd/preparacion/{rn}"
-        m07 = self.root / f"motor/territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07"
+        pre = self.root / f"territorios/{territorio}/.cache/ddd/preparacion/{rn}"
+        m07 = self.root / f"territorios/{territorio}/.cache/ddd/historico_epoca/{rn}/m07"
         sal = self.tmp / "salida"
         for d in (pre, m07, sal / "2019-11" / territorio):
             d.mkdir(parents=True, exist_ok=True)
@@ -195,7 +195,7 @@ territories:
                 h.eleccion_de_clave(mala)
 
     def test_filtrar_aparta_lo_no_declarado_con_su_causa(self):
-        (self.root / "motor/configuracion/catalogo_preparacion_historico.yaml").write_text(self.LATERAL, encoding="utf-8")
+        (self.root / "configuracion/catalogo_preparacion_historico.yaml").write_text(self.LATERAL, encoding="utf-8")
         filas = [{"territorio": "nac22", "provincia": "22"}, {"territorio": "nac28", "provincia": "28"}, {"territorio": "nac99", "provincia": "99"}]
         ok, fuera = h.filtrar("201911", filas, root=self.root)
         self.assertEqual([f["territorio"] for f in ok], ["nac22"])

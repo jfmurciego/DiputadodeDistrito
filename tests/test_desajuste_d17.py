@@ -25,7 +25,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import archivo_origen as ao  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
@@ -129,11 +129,11 @@ class Tolerancia(unittest.TestCase):
 
     def test_archivista_deja_evidencia(self):
         root = self.d / "repo"
-        rc = root / "motor/datos/composicion/runs/congreso_huesca_77.csv"
+        rc = root / "datos/composicion/runs/congreso_huesca_77.csv"
         rc.parent.mkdir(parents=True)
         rc.write_text("seccion,distrito,poblacion\n" + "".join(f"{s},{d},{POB[s]}\n" for s, d in COMP.items()))
-        (root / "motor/datos/composicion/MANIFEST.json").write_text(json.dumps({"runs": {"congreso_huesca/77": {
-            "ruta": "motor/datos/composicion/runs/congreso_huesca_77.csv", "sha256_csv": ao.cm.sha256(rc.read_bytes())}}}))
+        (root / "datos/composicion/MANIFEST.json").write_text(json.dumps({"runs": {"congreso_huesca/77": {
+            "ruta": "datos/composicion/runs/congreso_huesca_77.csv", "sha256_csv": ao.cm.sha256(rc.read_bytes())}}}))
         eq = self.d / "eq.csv"
         eq.write_text("seccion_zip,seccion_m06,tipo,peso_area,frac_m06\n2200301009,2200301001,reparto,1.000000,0.700000\n")
         est8 = self.d / "est8"

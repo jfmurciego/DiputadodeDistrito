@@ -19,12 +19,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import adaptador_infoelectoral_asambleas_2023 as a  # noqa: E402
 import calendario_autonomicas as cal  # noqa: E402
 
-ORIGEN = ROOT / "fuentes/infoelectoral_asambleas_2023"
-ESTAT = ROOT / "fuentes/estatutos_asambleas"
+ORIGEN = ROOT / "datos/fuentes/infoelectoral_asambleas_2023"
+ESTAT = ROOT / "datos/fuentes/estatutos_asambleas"
 SALIDA = ROOT / "datos/resultados/doble_vuelta_autonomicas"
 ZIP_SHA = "20dac696cd2efaa63c9346384ddb682f3da4fda92c6af67447159a60f1ab0de3"  # 04202305_MESA.zip, 8.503.878 bytes
 COMUNIDAD = {"aut18": "18", "aut19": "19"}

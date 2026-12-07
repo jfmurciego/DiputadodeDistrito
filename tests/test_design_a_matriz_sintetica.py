@@ -15,7 +15,7 @@ PREP=WF/"../../tests/fixtures/p10_vistas/_p11-territoriales.yml"
 ELECTORAL_PREP=WF/"../../tests/fixtures/p10_vistas/_p12-electorales.yml"
 GEN=WF/"p20-distritos.yml"
 ELECTORAL_APPLY=WF/"p30-resultados-electorales.yml"
-CAT=ROOT/"motor/configuracion/catalogo_preparacion.yaml"
+CAT=ROOT/"configuracion/catalogo_preparacion.yaml"
 
 def load(path:Path):
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -39,8 +39,8 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertEqual(sorted(dispatch),["p00-campana.yml","p10-fuentes.yml","p20-distritos.yml","p30-resultados-electorales.yml","p40-publicacion.yml","p50-publicacion-academica.yml","p70-archivo.yml","p80-verificacion-motor.yml"])
 
     def test_preparation_supports_every_registered_territory_and_catalog_gates_generation(self):
-        prep_options=expected_all=selector_labels(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")  # T-375: P10 ya no tiene selector; la lista viva es la de la tabla maestra
-        expected=selector_labels(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")
+        prep_options=expected_all=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")  # T-375: P10 ya no tiene selector; la lista viva es la de la tabla maestra
+        expected=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")
         generable=[r["name"] for r in rows_for("generation",CAT)]
         electoral_ready=[r["name"] for r in rows_for("electoral_application",CAT)]
         self.assertEqual(prep_options,expected)
@@ -130,8 +130,8 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
         self.assertNotIn("from_stage",inputs)
 
     def test_publication_and_certification_contracts_are_independent(self):
-        pub=(ROOT/"motor/herramientas/evaluar_publicacion_visor.py").read_text(encoding="utf-8")
-        territorial=(ROOT/"motor/herramientas/estado_produccion.py").read_text(encoding="utf-8")
+        pub=(ROOT/"herramientas/evaluar_publicacion_visor.py").read_text(encoding="utf-8")
+        territorial=(ROOT/"herramientas/estado_produccion.py").read_text(encoding="utf-8")
         self.assertIn('"deployment_status": status',pub)
         self.assertIn('"territorial_certification_status": decision',territorial)
         self.assertIn('"status": status',pub)
@@ -175,7 +175,7 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
                 "territory_id":"fixture",
                 "election_id":"fixture_2025",
                 "election_date":"2025-01-01",
-                "sources":[{"path":"motor/inputs/election.csv","sha256":digest}],
+                "sources":[{"path":"inputs/election.csv","sha256":digest}],
             }),encoding="utf-8")
             params=root/"params.yaml"; params.write_text(yaml.safe_dump({
                 "meta":{"territory_id":"fixture","year":2025},

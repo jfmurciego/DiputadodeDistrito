@@ -49,7 +49,7 @@ Actualmente:
 - raíz de Pages → visor territorial;
 - `/web/dashboard/` → dashboard operativo.
 
-Las páginas futuras se añadirán al mismo selector y al mismo paquete de sitio. Cada página no territorial mantiene un snapshot en `publicado/`; cambiar su código fuente no la promueve. El dashboard sólo actualiza `publicado/dashboard/` cuando el usuario ejecuta `Publicar Sitio Web` con `Dashboard operativo` o `Sitio completo`.
+Las páginas futuras se añadirán al mismo selector y al mismo paquete de sitio. Cada página no territorial mantiene un snapshot en `publicado/`; cambiar su código fuente no la promueve. El dashboard sólo actualiza `datos/publicado/dashboard/` cuando el usuario ejecuta `Publicar Sitio Web` con `Dashboard operativo` o `Sitio completo`.
 
 ## Promoción entre entornos
 
@@ -62,4 +62,4 @@ Las puertas automáticas de plataforma, contratos y productos públicos deben es
 
 ## Sincronización del dashboard
 
-El estado del dashboard no se mantiene a mano. `motor/herramientas/generar_estado_dashboard.py` deriva `status.json` desde `motor/configuracion/catalogo_preparacion.yaml` y sus evidencias. La generación territorial puede actualizar el catálogo y sus receipts sin publicar el dashboard. La siguiente publicación manual del dashboard toma ese estado actualizado, crea un commit de promoción en `publicado/dashboard/` y sólo entonces lo despliega.
+El estado del dashboard no se mantiene a mano. `herramientas/generar_estado_dashboard.py` deriva `status.json` desde `configuracion/catalogo_preparacion.yaml` y sus evidencias. La generación territorial puede actualizar el catálogo y sus receipts sin publicar el dashboard. La siguiente publicación manual del dashboard toma ese estado actualizado, crea un commit de promoción en `datos/publicado/dashboard/` y sólo entonces lo despliega.

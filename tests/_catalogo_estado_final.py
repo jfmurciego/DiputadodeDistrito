@@ -64,7 +64,7 @@ def _json(ruta: Path) -> dict:
 
 def aplicar_estado_final(raiz: Path) -> list[str]:
     """Pone nac01..nac52 preparadas (paquete nuevo) y cerradas (mapa M06 nuevo). Devuelve los ids tocados."""
-    cp = raiz / "motor/configuracion/catalogo_preparacion.yaml"
+    cp = raiz / "configuracion/catalogo_preparacion.yaml"
     cat = yaml.safe_load(cp.read_text(encoding="utf-8"))
     tocados = []
     for t in cat["territories"]:
@@ -103,7 +103,7 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
             prod = _json(raiz / prod_rel)
             viejo_m06 = str(prod["run_id"])
             man_old = raiz / prod["producer_manifest_path"]
-            man_new_rel = f"motor/territorios/{tid}/evidencia/generaciones_m06/{new}.json"
+            man_new_rel = f"territorios/{tid}/evidencia/generaciones_m06/{new}.json"
             s = man_old.read_text(encoding="utf-8").replace(viejo_m06, new).replace(old, new).replace(old_sha, new_sha)
             man = json.loads(s)
             if isinstance(man.get("inputs"), dict) and isinstance(man["inputs"].get("source_package_artifact"), dict):
@@ -120,7 +120,7 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
                         artifact_sha256=man["artifacts"]["m06"]["artifact_sha256"],
                         producer_manifest_path=man_new_rel)
             _escribir(raiz / prod_rel, json.dumps(prod, indent=2, ensure_ascii=False) + "\n")
-        pf_rel = ev.setdefault("generation_preflight", f"motor/territorios/{tid}/evidencia/catalogo/generation_preflight_2025.json")
+        pf_rel = ev.setdefault("generation_preflight", f"territorios/{tid}/evidencia/catalogo/generation_preflight_2025.json")
         pf_path = raiz / pf_rel
         if pf_path.exists():
             pf = json.loads(pf_path.read_text(encoding="utf-8").replace(old, new).replace(old_sha, new_sha))
@@ -141,10 +141,10 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
 def construir(destino: Path) -> Path:
     _enlazar(ROOT, destino)
     aplicar_estado_final(destino)
-    prov = destino / "motor/orchestracion/catalogo_procedencia.json"
+    prov = destino / "orchestracion/catalogo_procedencia.json"
     datos = prov.read_bytes()
     prov.unlink()  # rompe el enlace antes de que el generador lo reescriba en el sitio
     prov.write_bytes(datos)
-    subprocess.run([sys.executable, "motor/herramientas/catalogo_procedencia.py", "--raiz", str(destino)],
+    subprocess.run([sys.executable, "herramientas/catalogo_procedencia.py", "--raiz", str(destino)],
                    cwd=destino, check=True, capture_output=True)
     return destino

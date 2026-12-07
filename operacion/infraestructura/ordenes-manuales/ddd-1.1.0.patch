@@ -447,8 +447,8 @@
 +        inputs = delivery/'inputs'; inputs.mkdir()
 +        for seed_id, seed in verified_seeds.items():
 +            if seed['state'] == 'TECH_PASS':
-+                shutil.copy2(seed['evidence'], motor/inputs/(seed_id+'-seed.json'))
-+                if digest(motor/inputs/(seed_id+'-seed.json')) != seed['sha256']:
++                shutil.copy2(seed['evidence'], inputs/(seed_id+'-seed.json'))
++                if digest(inputs/(seed_id+'-seed.json')) != seed['sha256']:
 +                    raise ValueError('Credencial cambió durante captura')
 +        controller = delivery/'controller'; controller.mkdir()
 +        for name in ('ddd_auto.py', 'validar_piloto.py', 'review.schema.json'):
@@ -460,8 +460,8 @@
 +            source = Path(item['path']).expanduser()
 +            if digest(source) != item['sha256']:
 +                raise ValueError('Entrada cambió: ' + name)
-+            shutil.copy2(source, motor/inputs/name)
-+            if digest(motor/inputs/name) != item['sha256']:
++            shutil.copy2(source, inputs/name)
++            if digest(inputs/name) != item['sha256']:
 +                raise ValueError('Entrada cambió durante captura')
 +        if executor_id:
 +            shutil.copy2(folder/'executor.jsonl', delivery/'executor.jsonl')
@@ -475,7 +475,7 @@
 +            executor_id = session_id(folder/'executor.jsonl')
 +        if record['head_end'] != head:
 +            raise ValueError('Ejecutor cambió HEAD; revisión de alcance requerida')
-+        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'motor/herramientas/'])
++        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'herramientas/'])
 +        if any(not any(n.startswith(p) for p in prefixes) for n in changes):
 +            raise ValueError('Cambios fuera del alcance local')
 +        tests = []
@@ -676,15 +676,15 @@
 +            hand = importlib.import_module('herramientas.handoff_evidencia_pre_m04')
 +            consumer = importlib.import_module('herramientas._resolver_ejecucion_completa_core')
 +            import yaml
-+            persisted = root/f'motor/territorios/{territory}/evidencia/catalogo/generation_preflight_2025.json'
++            persisted = root/f'territorios/{territory}/evidencia/catalogo/generation_preflight_2025.json'
 +            evidence = read(persisted)
 +            args = dict(persisted_evidence=persisted, handoff=case_root/'handoff.json',
 +                        metadata=case_root/'handoff-metadata.json', territory_id=territory,
 +                        edition='2025', run_id=run, source_commit=evidence['source_commit'])
 +            hand.verify_handoff(**args)
-+            prep = next(r for r in yaml.safe_load((root/'motor/configuracion/catalogo_preparacion.yaml').read_text())['territories']
++            prep = next(r for r in yaml.safe_load((root/'configuracion/catalogo_preparacion.yaml').read_text())['territories']
 +                        if r['territory_id']==territory)['editions']['2025']['preparation_evidence']
-+            consumer_args = dict(root_dir=root, contract_path=f'motor/territorios/{territory}/config/{territory}_2025.yaml',
++            consumer_args = dict(root_dir=root, contract_path=f'territorios/{territory}/config/{territory}_2025.yaml',
 +                                 territory_id=territory, preparation_evidence=prep, require_source=True,
 +                                 certified_product_ready=False, source_acquisition_planned=False,
 +                                 pre_m04_accreditation_planned=False, source_recalculation_planned=False)
@@ -877,7 +877,7 @@
 +      "validate_existing": true,
 +      "allowed_change_prefixes": [
 +        "docs/AUDITORIAS/",
-+        "motor/herramientas/",
++        "herramientas/",
 +        "tests/"
 +      ],
 +      "validators": [
@@ -910,7 +910,7 @@
 +      "validate_existing": true,
 +      "allowed_change_prefixes": [
 +        "docs/AUDITORIAS/",
-+        "motor/herramientas/",
++        "herramientas/",
 +        "tests/"
 +      ],
 +      "validators": [

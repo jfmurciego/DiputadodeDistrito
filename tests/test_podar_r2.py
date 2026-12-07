@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import podar_r2 as pr  # noqa: E402
 
 CAB = ["clave", "territorio", "run_id", "etapa", "tamano_bytes", "sha256", "motivo", "copia_que_conserva", "copia_clave", "copia_sha256"]
@@ -110,7 +110,7 @@ class Principal(Base):
         from unittest import mock
         (self.td / "docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         (self.td / pr.LISTA).write_bytes(self.lista.read_bytes())
-        (self.td / "motor/orchestracion").mkdir()
+        (self.td / "orchestracion").mkdir()
         (self.td / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
         self.r2[TOP] = "otro"
         sha = hashlib.sha256(self.lista.read_bytes()).hexdigest()
@@ -219,7 +219,7 @@ class ArbolNuevo(unittest.TestCase):
 
     def catalogo(self, ediciones):
         td = Path(tempfile.mkdtemp())
-        (td / "motor/configuracion").mkdir()
+        (td / "configuracion").mkdir()
         import yaml
         (td / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
         return td
@@ -239,7 +239,7 @@ class ArbolNuevo(unittest.TestCase):
             w = csv.writer(fh)
             w.writerow(CAB)
             w.writerow([P10_B, "", "", "P10", 5, "zb", "m", "", "", ""])
-        (td / "motor/orchestracion").mkdir()
+        (td / "orchestracion").mkdir()
         (td / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
         borradas = []
         with mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}), mock.patch.object(
@@ -259,7 +259,7 @@ class ArbolNuevo(unittest.TestCase):
 
     def test_catalogo_real_cita_un_paquete_por_territorio_y_edicion(self):
         c = pr.paquetes_citados()
-        self.assertEqual(len(c), 120)  # 120 ediciones en motor/configuracion/catalogo_preparacion.yaml (23-11); cambia si se añade una
+        self.assertEqual(len(c), 120)  # 120 ediciones en configuracion/catalogo_preparacion.yaml (23-11); cambia si se añade una
         self.assertEqual(len({(x["territorio"], x["edicion"]) for x in c}), len(c))
         self.assertTrue(all(x["clave"] and x["clave"].endswith("/paquete.zip") for x in c))
         aut01 = next(x for x in c if x["territorio"] == "aut01")

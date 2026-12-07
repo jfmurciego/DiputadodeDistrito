@@ -144,7 +144,7 @@ class ClasificacionRobot(unittest.TestCase):
             self.assertEqual(self.clasificar("pull_request", "persona", ficheros)["web"], "true", ficheros)
         for nombre, (evento, ficheros) in {
             "push a main": ("push", ["web/visor/v4/index.html"]),
-            "web + código": ("pull_request", ["web/visor/v4/index.html", "motor/herramientas/x.py"]),
+            "web + código": ("pull_request", ["web/visor/v4/index.html", "herramientas/x.py"]),
             "web + otro test": ("pull_request", ["web/visor/v4/index.html", "tests/test_otro.py"]),
             "web + workflow": ("pull_request", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
             "solo registro": ("pull_request", ["docs/registro/2026-11-23_x.md"]),
@@ -193,44 +193,44 @@ class ClasificacionRobot(unittest.TestCase):
             self.assertEqual(r.returncode, rc, (suite, es_web, web, robot, r.stdout))
 
     def test_robot_con_rutas_de_datos_o_registro_solo_guardian(self):
-        for ficheros in (["motor/orchestracion/archivo_r2.json"], ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md", "legacy/docs/a.md"],
-                         ["datos/resultados/a.json"], ["motor/territorios/murcia/evidencia/ejecuciones_completas/1.json"]):
+        for ficheros in (["orchestracion/archivo_r2.json"], ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md", "legacy/docs/a.md"],
+                         ["datos/resultados/a.json"], ["territorios/murcia/evidencia/ejecuciones_completas/1.json"]):
             with self.subTest(ficheros=ficheros):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", ficheros)["robot"], "true")
 
     def test_todo_lo_demas_sigue_con_la_bateria_completa(self):
         casos = {
-            "robot con código": ("push", "ddd-registro[bot]", ["motor/modulos/05_optimizar_distritos.py"]),
-            "robot con datos y código": ("push", "ddd-registro[bot]", ["motor/orchestracion/a.json", "motor/ddd_core/x.py"]),
+            "robot con código": ("push", "ddd-registro[bot]", ["modulos/05_optimizar_distritos.py"]),
+            "robot con datos y código": ("push", "ddd-registro[bot]", ["orchestracion/a.json", "ddd_core/x.py"]),
             "robot con workflow": ("push", "ddd-registro[bot]", [".github/workflows/p90-automatico.yml"]),
-            "persona con datos": ("push", "jfmurciego", ["motor/orchestracion/archivo_r2.json"]),
-            "persona con código": ("push", "jfmurciego", ["motor/herramientas/a.py"]),
-            "PR de un bot con datos": ("pull_request", "ddd-registro[bot]", ["motor/orchestracion/a.json"]),
-            "nocturna": ("schedule", "github-actions[bot]", ["motor/orchestracion/a.json"]),
+            "persona con datos": ("push", "jfmurciego", ["orchestracion/archivo_r2.json"]),
+            "persona con código": ("push", "jfmurciego", ["herramientas/a.py"]),
+            "PR de un bot con datos": ("pull_request", "ddd-registro[bot]", ["orchestracion/a.json"]),
+            "nocturna": ("schedule", "github-actions[bot]", ["orchestracion/a.json"]),
         }
         for nombre, (evento, actor, ficheros) in casos.items():
             with self.subTest(caso=nombre):
                 self.assertEqual(self.clasificar(evento, actor, ficheros)["robot"], "false")
 
     def test_renombrado_y_borrado_de_codigo_por_un_robot_siguen_con_suite(self):
-        r = self.clasificar("push", "ddd-registro[bot]", [], renombrar=[("motor/ddd_core/x.py", "datos/x.json")])
+        r = self.clasificar("push", "ddd-registro[bot]", [], renombrar=[("ddd_core/x.py", "datos/x.json")])
         self.assertEqual(r["robot"], "false")  # sin --no-renames solo se vería datos/x.json
-        r = self.clasificar("push", "ddd-registro[bot]", ["motor/orchestracion/a.json"], borrar=["motor/modulos/m.py"])
+        r = self.clasificar("push", "ddd-registro[bot]", ["orchestracion/a.json"], borrar=["modulos/m.py"])
         self.assertEqual(r["robot"], "false")
 
     def test_ficheros_de_codigo_dentro_de_rutas_de_datos_son_suite_completa(self):
-        for f in ("datos/x.py", "motor/orchestracion/a.js", "motor/orchestracion/campanas/c.yaml", "publicado/dashboard/index.html",
-                  "legacy/docs/a.py", "docs/registro/x.sh", "motor/configuracion/catalogo_preparacion.yaml", "motor/territorios/x/evidencia/run.py"):
+        for f in ("datos/x.py", "orchestracion/a.js", "orchestracion/campanas/c.yaml", "datos/publicado/dashboard/index.html",
+                  "legacy/docs/a.py", "docs/registro/x.sh", "configuracion/catalogo_preparacion.yaml", "territorios/x/evidencia/run.py"):
             with self.subTest(fichero=f):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", [f])["robot"], "false")
 
     def test_carrera_el_robot_posterior_no_hereda_el_diff_del_codigo_anterior(self):
         # Push de robot B tras el push de código A: su BASE es el tip de A, su diff solo datos -> robot=true (solo guardián),
         # pero el run de A no se cancela porque B no entra en el grupo cancelable (ver test_cancelacion_solo_en_push_a_main).
-        self.assertEqual(self.clasificar("push", "ddd-registro[bot]", ["motor/orchestracion/a.json"])["robot"], "true")
+        self.assertEqual(self.clasificar("push", "ddd-registro[bot]", ["orchestracion/a.json"])["robot"], "true")
 
     def test_sin_base_comparable_suite_completa_y_escritores_todos(self):
-        r = self.clasificar("push", "ddd-registro[bot]", ["motor/orchestracion/a.json"], base=ZEROS)
+        r = self.clasificar("push", "ddd-registro[bot]", ["orchestracion/a.json"], base=ZEROS)
         self.assertEqual(r["robot"], "false")
         for escritor in ("catalogo", "resultados", "numeracion"):
             self.assertEqual(r[escritor], "true")  # lógica de escribe() con EVENTO=push y files=todo

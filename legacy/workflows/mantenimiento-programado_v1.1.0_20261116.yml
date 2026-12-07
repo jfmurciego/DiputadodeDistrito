@@ -112,17 +112,17 @@ jobs:
           set -euo pipefail
           args=()
           [[ -z "${CADUCA_ANTES:-}" ]] || args+=(--caduca-antes "$CADUCA_ANTES")
-          python3 motor/herramientas/archivar_artefactos_r2.py "${args[@]}" | tee archivo.log
+          python3 herramientas/archivar_artefactos_r2.py "${args[@]}" | tee archivo.log
       - name: Registrar manifiesto en main
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- motor/orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard motor/orchestracion/archivo_r2.json)" ]]; then
+          if git diff --quiet -- orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard orchestracion/archivo_r2.json)" ]]; then
             echo "Manifiesto sin cambios."; exit 0
           fi
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add motor/orchestracion/archivo_r2.json
+          git add orchestracion/archivo_r2.json
           git commit -m "chore(archivo): manifiesto R2 de artefactos archivados"
           for i in 1 2 3 4; do
             git fetch origin main
@@ -189,7 +189,7 @@ jobs:
           python - "$sel" > candidatos.txt <<'PY'
           import json, sys
           sel = sys.argv[1].strip()
-          reg = json.load(open("motor/orchestracion/publicaciones_visor.json"))["products"]
+          reg = json.load(open("orchestracion/publicaciones_visor.json"))["products"]
           vig = {}
           for p in reg:
               if p["kind"] == "canonical_m06" and str(p.get("election_date") or "2023-07-23") == "2023-07-23" and (sel in ("", "todos") or p["territory_id"] in sel.split(",")):
@@ -213,7 +213,7 @@ jobs:
                   "s3://${R2_BUCKET}/${clave}/${run}/ddd-state-${run}-M06.zip" "trabajo/$run/" >/dev/null 2>&1 || true
               fi
             fi
-            salida="$(python motor/herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
+            salida="$(python herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
             echo "run $run → $salida"
             rm -rf "trabajo/$run"
             if [[ "$salida" == *"no recuperados: -"* ]]; then break; fi
@@ -230,8 +230,8 @@ jobs:
             done
           fi
           [[ "$ELECCION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::eleccion no es AAAA-MM-DD: $ELECCION"; exit 1; }
-          python motor/herramientas/resultados_ligeros.py --eleccion "$ELECCION"
-          python motor/herramientas/resultados_partidos.py --fecha "$ELECCION"
+          python herramientas/resultados_ligeros.py --eleccion "$ELECCION"
+          python herramientas/resultados_partidos.py --fecha "$ELECCION"
           git add -A datos/resultados
           if ! git diff --cached --quiet; then
             git commit -m "datos: votos por partido y distrito"

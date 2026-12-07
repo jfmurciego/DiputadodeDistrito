@@ -23,7 +23,7 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import legislatura_vigente as lv  # noqa: E402
 
 WF = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: antes gestor-campanas.yml
@@ -102,7 +102,7 @@ class Plan(unittest.TestCase):
     def test_estado_desde_manifiestos(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            d = root / "motor/territorios/x/evidencia/ejecuciones_completas"
+            d = root / "territorios/x/evidencia/ejecuciones_completas"
             d.mkdir(parents=True)
             today = date(2026, 11, 7)
             self.assertEqual(lv.territory_state(root, "x", {}, today)["estado"], "SIN_PRODUCTO")
@@ -142,7 +142,7 @@ class Workflow(unittest.TestCase):
 
     def test_generar_comprobar_coincide_con_sus_fuentes(self):
         # Antes lo ejecutaba el job «legislatura» del Gestor en cada campaña y en cada PR; ahora, la suite.
-        r = subprocess.run([sys.executable, "motor/herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
+        r = subprocess.run([sys.executable, "herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
                            capture_output=True, text=True, timeout=300)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("coincide con sus fuentes", r.stdout)

@@ -26,17 +26,17 @@ jobs:
       - name: Fuentes y entorno
         run: |
           set -euo pipefail
-          bash motor/inputs/partes/reconstruir_fuentes.sh
+          bash inputs/partes/reconstruir_fuentes.sh
           docker build --pull -t ddd-r025:${GITHUB_SHA} .
       - name: Ejecutar contrato estricto
         run: |
           set -euo pipefail
-          CFG="motor/territorios/$TID/config/${TID}_2025.yaml"
+          CFG="territorios/$TID/config/${TID}_2025.yaml"
           docker run --rm -v "$PWD:/app" --entrypoint bash ddd-r025:${GITHUB_SHA} -lc "
-            python motor/modulos/01_preparar_base_territorial.py --params '$CFG'
-            python motor/modulos/02_construir_adyacencias.py --params '$CFG'
-            python motor/modulos/03_construir_grafo.py --params '$CFG'"
-          sudo chown -R "$(id -u):$(id -g)" "motor/territorios/$TID/.cache/ddd"
+            python modulos/01_preparar_base_territorial.py --params '$CFG'
+            python modulos/02_construir_adyacencias.py --params '$CFG'
+            python modulos/03_construir_grafo.py --params '$CFG'"
+          sudo chown -R "$(id -u):$(id -g)" "territorios/$TID/.cache/ddd"
       - name: Certificar
         run: |
           set -euo pipefail
@@ -56,13 +56,13 @@ jobs:
         with:
           name: r025-${{ inputs.territory_id }}-summary-${{ github.run_id }}
           path: |
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_PROMOCION.json
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_informe.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_PROMOCION.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_informe.json
       - name: Publicar pesado
         uses: actions/upload-artifact@v6
         with:
           name: r025-${{ inputs.territory_id }}-heavy-${{ github.run_id }}
           path: |
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_adyacencias.jsonl
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_grafo.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_adyacencias.jsonl
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_grafo.json

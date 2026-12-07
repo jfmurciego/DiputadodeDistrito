@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3b_workflows"
 HUELLAS = {
-    "p10-fuentes": "473252dc4b3bd270d276480bcdc91a42eaa4a030ef87a1035c9bd52acdef6dd6",
-    "p20-distritos": "d1dfb5686ab9ae271c0aa59fe334039f1b2edc43db07cde93f0075f1de111605",
-    "p30-resultados-electorales": "405c5b47f382ffdd12f07294eb7a5dcd7a58d7fa203ae66e3563961799c05018",
+    "p10-fuentes": "a540e54a9f814e41d21fafe27997063e689f5dd66373db98601e38e0fabe3c74",
+    "p20-distritos": "0f891f9b5bb367a7147d34d96a61c818d82af50ce4b9f0c55766d153217e5524",
+    "p30-resultados-electorales": "ff7c1dea8d50f6e4d4ad2ca8ff22e8e776e500b12aaa301c597c5fe4fb7ae314",
 }
 VERSION_CONGELADA = {"p10-fuentes": "1.0.8", "p20-distritos": "1.0.2", "p30-resultados-electorales": "1.0.5"}  # las de main (puesta al día 29-11)
 # Pares que el grafo deja en paralelo pero las condiciones excluyen: pre_m04_diagnostic solo corre con
@@ -175,7 +175,7 @@ class Bloques(unittest.TestCase):
     """«Registro en ensayo» y «Capturar el registro» de P20 `registrar`, ejecutados en un clon local."""
 
     def test_ensayo_y_captura(self):
-        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        sys.path.insert(0, str(ROOT / "herramientas"))
         import campana_estado as ce
         job = leer("p20-distritos")["jobs"]["registrar"]
         bloque_ensayo = next(s for s in job["steps"] if s.get("name") == ENSAYO)["run"]
@@ -193,8 +193,8 @@ class Bloques(unittest.TestCase):
             g(orig, "commit", "-qm", "base")
             work = td / "work"
             g(td, "clone", "-q", "--depth", "1", f"file://{orig}", str(work))
-            (work / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
-            (work / "motor/ddd_core").symlink_to(ROOT / "motor/ddd_core")
+            (work / "herramientas").symlink_to(ROOT / "herramientas")
+            (work / "ddd_core").symlink_to(ROOT / "ddd_core")
             (work / ".github").symlink_to(ROOT / ".github")
             salida = td / "salida"
             salida.write_text("")
@@ -242,7 +242,7 @@ class PublicarEnCampana(unittest.TestCase):
         self.assertEqual(sem["env"]["PUBLICAR"], "${{ inputs.publicar == 'sí' }}")  # «no» → false → sin --publicar
         self.assertIn('[[ "$PUBLICAR" == true ]] && args+=(--publicar)', sem["run"])
         self.assertIn("needs.comprobar.outputs.publicar == 'true'", p00["jobs"]["publicar"]["if"])
-        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        sys.path.insert(0, str(ROOT / "herramientas"))
         import campana_estado as ce
         self.assertIs(ce.comprobar("nac22", "vigente", publicar=False)["publicar"], False)
         self.assertIs(ce.comprobar("nac22", "vigente", publicar=True)["publicar"], True)  # control negativo

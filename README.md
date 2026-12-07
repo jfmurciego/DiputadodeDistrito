@@ -68,7 +68,7 @@ Solo se usan datos oficiales y públicos. Ninguna cifra oficial se escribe de me
 - **Ministerio del Interior (Infoelectoral)**: resultados electorales, mesa a mesa.
 - **Boletín Oficial del Estado (BOE)**: escaños y normativa electoral.
 
-El catálogo de fuentes está en `fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
+El catálogo de fuentes está en `datos/fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
 
 ## Datos abiertos
 
@@ -105,9 +105,9 @@ Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas 
 
 | Carpeta | Qué contiene | Destino |
 |---|---|---|
-| `motor/modulos/`, `motor/ddd_core/`, `motor/ddd_motor2/`, `motor/ddd_ensemble/`, `motor/paquetes/` | El programa que dibuja los distritos y comprueba que cumplen las reglas | `motor/` |
-| `fuentes/`, `motor/inputs/`, `motor/configuracion/`, `motor/territorios/`, `publicado/` | Catálogo de fuentes oficiales con su huella, entradas y configuración de cada territorio | `datos/` |
-| `motor/herramientas/`, `motor/orchestracion/` | Herramientas de operación y campañas | `operacion/` |
+| `modulos/`, `ddd_core/`, `ddd_motor2/`, `ddd_ensemble/`, `paquetes/` | El programa que dibuja los distritos y comprueba que cumplen las reglas | `motor/` |
+| `datos/fuentes/`, `inputs/`, `configuracion/`, `territorios/`, `datos/publicado/` | Catálogo de fuentes oficiales con su huella, entradas y configuración de cada territorio | `datos/` |
+| `herramientas/`, `orchestracion/` | Herramientas de operación y campañas | `operacion/` |
 | `tests/` | Las pruebas que vigilan que todo siga funcionando | `pruebas/` |
 | `visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
 | `docs/`, `legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |

@@ -17,9 +17,9 @@ from herramientas.catalogo_preparacion import resolve as resolve_catalog, rows_f
 from herramientas.resolver_preparacion_legislatura import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTER = ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+MASTER = ROOT / "configuracion/catalogo_territorios_espana_2025.yaml"
 WORKFLOWS = ROOT / ".github" / "workflows"
-PREPARATION_CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
+PREPARATION_CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
 
 
 def dispatch_inputs(path: Path) -> dict:

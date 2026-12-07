@@ -101,7 +101,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
 
     def test_validation_gate_contract_exposes_digest_and_spanish_decision(self):
         gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
-        validator = (ROOT / "motor/herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
+        validator = (ROOT / "herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
         self.assertIn("artifact_digest", gate)
         self.assertIn("expected_digest", gate)
         self.assertIn("VALIDADO", validator)
@@ -197,7 +197,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             output = root / "manifest.json"
             cmd = [
                 sys.executable,
-                str(ROOT / "motor/herramientas" / "escribir_manifest_ejecucion_completa.py"),
+                str(ROOT / "herramientas" / "escribir_manifest_ejecucion_completa.py"),
                 "--territory-id", "demo",
                 "--territory-name", "Demo",
                 "--edition", "2025",
@@ -240,7 +240,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             output = Path(td) / "manifest.json"
             cmd = [
                 sys.executable,
-                str(ROOT / "motor/herramientas" / "escribir_manifest_ejecucion_completa.py"),
+                str(ROOT / "herramientas" / "escribir_manifest_ejecucion_completa.py"),
                 "--territory-id", "aut11",
                 "--territory-name", "Extremadura",
                 "--edition", "2025",
@@ -277,13 +277,13 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             self.assertIn("03 · Preparación de Resultados Electorales", manifest["blocked_phases"])
 
     def test_manifest_treats_skipped_scheduled_phase_as_failure(self):
-        writer=(ROOT/"motor/herramientas/escribir_manifest_ejecucion_completa.py").read_text(encoding="utf-8")
+        writer=(ROOT/"herramientas/escribir_manifest_ejecucion_completa.py").read_text(encoding="utf-8")
         self.assertIn('p["executed"] and p["result"] != "success"',writer)
 
     def test_reuse_plan_reruns_generation_for_noncanonical_selected_algorithm(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            contract = root / "motor/territorios/demo/config/demo_2025.yaml"
+            contract = root / "territorios/demo/config/demo_2025.yaml"
             contract.parent.mkdir(parents=True)
             contract.write_text(yaml.safe_dump({
                 "meta": {
@@ -347,9 +347,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                                     "2025": {
                                         "territory_declared": True,
                                         "preparation_status": "READY",
-                                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                                        "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                                        "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                                         "territorial_contract_complete": True,
                                         "production_authorization": "AUTHORIZED",
                                         "last_valid_checkpoint": {"run_id": 101, "stage": "M06"},
@@ -408,8 +408,8 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                         "electoral_source_declaration": None,
                         "territorial_sources_prepared": False,
                         "territorial_contract_complete": True,
@@ -437,7 +437,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                 "source_commit": "1" * 40,
                 "election_id": "demo_2024",
             }), encoding="utf-8")
-            registry = root / "motor/configuracion/registro_electoral.yaml"
+            registry = root / "configuracion/registro_electoral.yaml"
             registry.parent.mkdir(parents=True)
             registry.write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
@@ -480,9 +480,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                        "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                        "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                         "territorial_sources_prepared": False,
                         "territorial_contract_complete": True,
                         "territorial_product_available": False,
@@ -512,7 +512,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
     def test_gerrychain_50_cannot_bypass_incomplete_contract_after_m02_change(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            contract = root / "motor/territorios/demo/config/demo_2025.yaml"
+            contract = root / "territorios/demo/config/demo_2025.yaml"
             contract.parent.mkdir(parents=True)
             contract.write_text(yaml.safe_dump({
                 "meta": {"territory_id": "demo", "status": "generation_ready"},
@@ -529,9 +529,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                         "editions": {"2025": {
                             "territory_declared": True,
                             "preparation_status": "READY",
-                            "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                            "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                            "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                            "contract_path": "territorios/demo/config/demo_2025.yaml",
+                            "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                            "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                             "territorial_contract_complete": True,
                             "territorial_sources_prepared": True,
                             "territorial_product_available": True,
@@ -562,7 +562,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             # asserted by the valid-contract case.
 
     def test_catalog_source_mode_requires_current_compatibility_identity(self):
-        catalog = load(ROOT / "motor/configuracion/catalogo_preparacion.yaml")
+        catalog = load(ROOT / "configuracion/catalogo_preparacion.yaml")
         target = next(
             row for row in catalog["territories"]
             if row["territory_id"] == "aut06"
@@ -587,7 +587,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                 )
 
     def test_catalog_source_mode_blocks_invalid_catalog_accreditation_before_generation(self):
-        original = load(ROOT / "motor/configuracion/catalogo_preparacion.yaml")
+        original = load(ROOT / "configuracion/catalogo_preparacion.yaml")
         target = next(row for row in original["territories"] if row["territory_id"] == "aut06")
         base_state = target["editions"]["2025"]
         mutations = {
@@ -596,7 +596,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             "invalid_digest": lambda state: state["preparation_evidence"].update(artifact_sha256="bad"),
             "missing_package_sha": lambda state: state["preparation_evidence"].pop("package_sha256", None),
             "wrong_provenance": lambda state: state.update(
-                territorial_source_declaration="motor/territorios/aut01/config/fuentes_oficiales.yaml"
+                territorial_source_declaration="territorios/aut01/config/fuentes_oficiales.yaml"
             ),
         }
         for name, mutate in mutations.items():
@@ -676,7 +676,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
 def m08_enlaza_m06_vigente(root, territory_id, territorial, electoral):
     """T-247: el M08 del catálogo pertenece al M06 vigente si el manifiesto de SU run tiene la fase 02 apuntando al run
     y al sha256 del M06 vigente (puede ser otro run: la 00 hija «Reutilizar» hace la 04 sobre el M06 de la 00 madre)."""
-    path = root / f"motor/territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
+    path = root / f"territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
     if not path.is_file():
         return False
     fases = json.loads(path.read_text(encoding="utf-8")).get("phases") or []
@@ -687,7 +687,7 @@ def m08_enlaza_m06_vigente(root, territory_id, territorial, electoral):
 class CastillaLaManchaReuseCurrentDurableInputsTests(unittest.TestCase):
     def test_current_complete_product_is_durable_and_reusable(self):
         root = raiz_previo_r3(canonico=True)  # T-322: estado congelado previo a r3
-        data = load(root / "motor/configuracion/catalogo_preparacion.yaml")
+        data = load(root / "configuracion/catalogo_preparacion.yaml")
         row = next(
             r for r in data["territories"]
             if r["territory_id"] == "aut08"
@@ -715,7 +715,7 @@ class CastillaLaManchaReuseCurrentDurableInputsTests(unittest.TestCase):
             territory="Castilla-La Mancha",
             edition="2025",
             execution_mode="reuse",
-            catalog=root / "motor/configuracion/catalogo_preparacion.yaml",
+            catalog=root / "configuracion/catalogo_preparacion.yaml",
             root_dir=root,
         )
         self.assertEqual(plan["existing"]["territorial_product"]["run_id"], territorial["run_id"])
@@ -934,16 +934,16 @@ class P00NuevaTests(unittest.TestCase):
         jobs = load(P00)["jobs"]
         self.assertNotIn("concurrency", jobs["cierre_main"])
         self.assertIn("cierre_main", jobs["publicar"]["needs"])
-        generator = (ROOT / "motor/herramientas" / "generar_estado_operativo.py").read_text(encoding="utf-8")
-        self.assertIn("motor/orchestracion/estado_operativo.json", generator)
-        self.assertIn("publicado/dashboard/status.json", generator)
+        generator = (ROOT / "herramientas" / "generar_estado_operativo.py").read_text(encoding="utf-8")
+        self.assertIn("orchestracion/estado_operativo.json", generator)
+        self.assertIn("datos/publicado/dashboard/status.json", generator)
         self.assertIn("README.md", generator)
 
     def test_manifest_is_uploaded_and_durable_on_main(self):
         # el manifiesto de ejecución completa lo escribe el cierre en main (campana_registro.py, --source-sha).
         cierre = _paso(load(P00)["jobs"]["cierre_main"], "Un commit con lo de los sanos y objeto «cierre» en R2 (§6.3-§6.5)")["run"]
         self.assertIn('--source-sha "$GITHUB_SHA"', cierre)
-        self.assertIn("ejecuciones_completas", (ROOT / "motor/herramientas" / "campana_registro.py").read_text(encoding="utf-8"))
+        self.assertIn("ejecuciones_completas", (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8"))
 
     def test_workflow_downloads_effective_optimization_evidence_for_manifest(self):
         # la evidencia de optimización efectiva la recupera el cierre de P20 de la cadena.
@@ -970,7 +970,7 @@ class P00NuevaTests(unittest.TestCase):
             self.assertNotIn(k, dispatch)
         self.assertEqual(jobs["puerta_01"]["with"]["run_id"], "${{ github.run_id }}")
         self.assertEqual(jobs["puerta_02"]["with"]["run_id"], "${{ github.run_id }}")
-        gate = (ROOT / "motor/herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
+        gate = (ROOT / "herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
         self.assertIn('phase == "territorial_source"', gate)
         self.assertIn("validate_prepared_package(", gate)
         generation = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -992,7 +992,7 @@ class P00NuevaTests(unittest.TestCase):
         plan = _paso(jobs["plan"], "Plan del territorio")["run"]
         self.assertIn("python3 -m herramientas.resolver_ejecucion_completa", plan)  # el plan de la cadena es este resolutor
         self.assertIn('"Ejecutar desde el principio") modo=from_start', plan)
-        self.assertIn("TEMPORAL_CONTRACT_BLOCK", (ROOT / "motor/herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8"))
+        self.assertIn("TEMPORAL_CONTRACT_BLOCK", (ROOT / "herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8"))
         # FROM_START_CONTRACT_BLOCK (paso de «Planificar» de la 00) no tiene sitio en la cadena: T-613.
 
 

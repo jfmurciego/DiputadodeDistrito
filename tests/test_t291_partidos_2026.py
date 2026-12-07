@@ -13,13 +13,13 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import resultados_ligeros as rl  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
 from test_resultados_partidos import PRE, hacer_zip  # noqa: E402
 
-spec = importlib.util.spec_from_file_location("m07_t291_partidos", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
+spec = importlib.util.spec_from_file_location("m07_t291_partidos", ROOT / "modulos/07_agregar_resultados_electorales.py")
 m07 = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
 spec.loader.exec_module(m07)
@@ -119,8 +119,8 @@ class Mantenimiento(unittest.TestCase):
         self.assertEqual(job["env"]["ELECCION_MES"], "${{ inputs.eleccion || '2023-07' }}")
         self.assertIn("p70_resolver.py fecha-eleccion", "\n".join(st.get("run", "") for st in job["steps"]))
         run = "\n".join(st.get("run", "") for st in job["steps"])
-        self.assertIn('python motor/herramientas/resultados_ligeros.py --eleccion "$ELECCION"', run)
-        self.assertIn('python motor/herramientas/resultados_partidos.py --fecha "$ELECCION"', run)
+        self.assertIn('python herramientas/resultados_ligeros.py --eleccion "$ELECCION"', run)
+        self.assertIn('python herramientas/resultados_partidos.py --fecha "$ELECCION"', run)
 
 
 if __name__ == "__main__":

@@ -100,7 +100,7 @@ class DraftReleasePromotionTests(unittest.TestCase):
         dispatch = parsed["on"]["workflow_dispatch"]["inputs"]
         self.assertEqual(set(dispatch), {"que_publicar", "territorios", "simular"})  # T-372: el run sale del registro durable
         self.assertIn("PRODUCTION_RUN_ID_OVERRIDE: ${{ needs.resolver.outputs.production_run_id }}", text)
-        self.assertIn("motor/herramientas/p40_resolver.py territorios", text)
+        self.assertIn("herramientas/p40_resolver.py territorios", text)
         self.assertNotIn("p20-distritos.yml", text)
         self.assertNotIn("preparacion-fuentes.yml", text)
         self.assertNotIn("p30-resultados-electorales.yml", text)

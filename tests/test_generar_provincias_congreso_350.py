@@ -22,7 +22,7 @@ import yaml
 from ddd_core.territorio_ids import id_legacy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-for p in (ROOT, ROOT / "motor/herramientas"):
+for p in (ROOT, ROOT / "herramientas"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
@@ -64,10 +64,10 @@ class Congreso350Tests(unittest.TestCase):
         self.assertEqual(set(), {p["territory_id"] for p in g350.provinces(ROOT)} - g350.declared(ROOT))
 
     def test_declarations_agree_and_407_untouched(self):
-        policy = _load("motor/configuracion/politica_generacion_territorial_2025.yaml")["territories"]
-        matrix = {r["territory_id"]: r for r in _load("motor/configuracion/preparacion_legislatura_vigente.yaml")["territories"]}
-        registry = _load("motor/configuracion/registro_electoral.yaml")["territories"]
-        infoe = _load("motor/configuracion/contratos_infoelectoral.yaml")["contracts"]
+        policy = _load("configuracion/politica_generacion_territorial_2025.yaml")["territories"]
+        matrix = {r["territory_id"]: r for r in _load("configuracion/preparacion_legislatura_vigente.yaml")["territories"]}
+        registry = _load("configuracion/registro_electoral.yaml")["territories"]
+        infoe = _load("configuracion/contratos_infoelectoral.yaml")["contracts"]
         labels = set(selector_labels())
         for tid, p in self.twins.items():
             with self.subTest(territory=tid):
@@ -99,8 +99,8 @@ class Congreso350Tests(unittest.TestCase):
         for tid, p in self.twins.items():
             with self.subTest(territory=tid):
                 parent = p["source_id"]
-                twin = _load(f"motor/territorios/{tid}/config/{tid}_2025.yaml")
-                ref = yaml.safe_load(g350._rename((ROOT / f"motor/territorios/{parent}/config/{parent}_2025.yaml")
+                twin = _load(f"territorios/{tid}/config/{tid}_2025.yaml")
+                ref = yaml.safe_load(g350._rename((ROOT / f"territorios/{parent}/config/{parent}_2025.yaml")
                                                   .read_text(encoding="utf-8"), p))
                 k = p["k"]
                 self.assertEqual(k, twin["territory_contract"]["k_districts"])

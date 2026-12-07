@@ -16,24 +16,24 @@ on:
   push:
     branches: [main]
     paths:
-      - 'motor/ddd_core/config.py'
-      - 'motor/ddd_core/territory_contract.py'
-      - 'motor/herramientas/validar_contrato_territorial.py'
+      - 'ddd_core/config.py'
+      - 'ddd_core/territory_contract.py'
+      - 'herramientas/validar_contrato_territorial.py'
       - 'datos/esquemas/territory-production-contract.schema.json'
-      - 'motor/configuracion/catalogo_territorios_espana_2025.yaml'
-      - 'motor/territorios/**/config/*.yaml'
-      - 'motor/inputs/MANIFEST.sha256'
+      - 'configuracion/catalogo_territorios_espana_2025.yaml'
+      - 'territorios/**/config/*.yaml'
+      - 'inputs/MANIFEST.sha256'
       - 'tests/test_territory_contract_admission.py'
       - '.github/workflows/validar-contratos-territoriales.yml'
   pull_request:
     paths:
-      - 'motor/ddd_core/config.py'
-      - 'motor/ddd_core/territory_contract.py'
-      - 'motor/herramientas/validar_contrato_territorial.py'
+      - 'ddd_core/config.py'
+      - 'ddd_core/territory_contract.py'
+      - 'herramientas/validar_contrato_territorial.py'
       - 'datos/esquemas/territory-production-contract.schema.json'
-      - 'motor/configuracion/catalogo_territorios_espana_2025.yaml'
-      - 'motor/territorios/**/config/*.yaml'
-      - 'motor/inputs/MANIFEST.sha256'
+      - 'configuracion/catalogo_territorios_espana_2025.yaml'
+      - 'territorios/**/config/*.yaml'
+      - 'inputs/MANIFEST.sha256'
       - 'tests/test_territory_contract_admission.py'
       - '.github/workflows/validar-contratos-territoriales.yml'
 
@@ -78,7 +78,7 @@ jobs:
               print(f'Validando contrato: {territory_id} -> {path}')
               subprocess.run([
                   sys.executable,
-                  'motor/herramientas/validar_contrato_territorial.py',
+                  'herramientas/validar_contrato_territorial.py',
                   '--territory', territory_id,
                   '--params', str(path),
                   '--output', str(out / f'validacion-{territory_id}.json'),

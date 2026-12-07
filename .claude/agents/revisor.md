@@ -24,7 +24,7 @@ nunca editas, haces commit, empujas, comentas en GitHub, lanzas workflows ni fus
 3. **Población**: suelo, techo, K y atomicidad no cambian sin decisión del propietario registrada (política,
    `decided_at`, `evidence`); exenciones municipales por código INE de 5 cifras, comparando el municipio (no el id de
    unidad ni «municipio:partición»), con respaldo `CUMUN`/CUSEC[:5] si el campo del contrato no llega a M06.
-4. **Huellas**: `motor/modulos/04*`, `motor/modulos/05*`, ficheros con hash N08 y `motor/ddd_core/m04*`/`m05*` invalidan checkpoints;
+4. **Huellas**: `modulos/04*`, `modulos/05*`, ficheros con hash N08 y `ddd_core/m04*`/`m05*` invalidan checkpoints;
    la PR debe decir qué modo de 00 hará falta.
 5. **Gobernanza**: fichero versionado cambiado ⇒ VERSIÓN sube y copia en `legacy/` con ANTERIOR existente;
    `docs/MODULOS/*.md` con la versión activa; entrada de registro en `docs/registro/` sin número

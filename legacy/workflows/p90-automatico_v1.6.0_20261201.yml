@@ -24,7 +24,7 @@
 # CAMBIOS 1.5.3: T-457 (orden del propietario, 24-11): el pie del comentario del forense deja de nombrar el modelo: «_Forense automático (solo lectura; …)» (antes «(Sonnet, solo lectura; …)»). El resto, idéntico.
 # ANTERIOR (1.5.2): legacy/workflows/p90-automatico_v1.5.1_20261123.yml
 # CAMBIOS 1.5.2: T-450 §4 / D-199: el paso de `medir_web` recibe el secreto del repositorio `MEDICION_CDN` (lo crea el propietario; el
-#   mismo valor que la regla del CDN) y `motor/herramientas/medir_web.py` 1.2.0 lo envía como cabecera `X-DDD-Medicion` solo a
+#   mismo valor que la regla del CDN) y `herramientas/medir_web.py` 1.2.0 lo envía como cabecera `X-DDD-Medicion` solo a
 #   diputadodedistrito.es, desde un fichero temporal (nunca en la línea de órdenes ni en la tabla). Sin el secreto, mide como hasta ahora. El resto, idéntico.
 # ANTERIOR (1.5.1): legacy/workflows/p90-automatico_v1.5.0_20261123.yml
 # CAMBIOS 1.5.1: T-430 3c, menores del revisor de #989: (a) la comprobación de orden de `publicar_web` no depende de la lista de `compare`
@@ -35,8 +35,8 @@
 # CAMBIOS 1.5.0: T-430 paso 3c (D-194, pregunta 7 de REDISENO_R2: publicar la web sola al fusionar, aprobada expresamente por el propietario):
 #   en un push a `main` cuyos ficheros son SOLO de la web (la misma lista `RUTAS_WEB` y el mismo fallo cerrado que el atajo de las PR) y
 #   tocan `web/visor/v4/`, `cambios` marca `publicar_web=true` (`web` sigue siendo solo de PR: en `main` corre la batería completa) y el job
-#   `publicar_web` monta el sitio de R2 vigente con la V4 de `main` (`motor/herramientas/web_fusion_r2.py`: sha256 de cada fichero contra el
-#   índice del sitio, sin datos) y lo publica con `motor/herramientas/publicar_sitio_r2.py` (mismo tope de borrado), sin P40 completa. Solo
+#   `publicar_web` monta el sitio de R2 vigente con la V4 de `main` (`herramientas/web_fusion_r2.py`: sha256 de cada fichero contra el
+#   índice del sitio, sin datos) y lo publica con `herramientas/publicar_sitio_r2.py` (mismo tope de borrado), sin P40 completa. Solo
 #   `main`, `contents: read`, secretos `R2_SITIO_*` en el paso, mismo grupo de concurrencia que P40 `publicar` (`ddd-pages-prod`); sin la
 #   variable `R2_SITIO_BUCKET` o sin índice previo del sitio no hace nada. No entra en `pruebas`. GitHub Pages no cambia (lo sigue publicando P40).
 #   Solo con `guardian` y `suite` de ese push en verde, la V4 con `node --check`, un único commit sobre el anterior (si no, no publica) y
@@ -51,14 +51,14 @@
 #   pruebas, ~1 min); `pruebas` exige `web` en verde. Cualquier otro fichero, o un push a `main`, o la nocturna: batería completa como hoy.
 # ANTERIOR (1.3.0): legacy/workflows/p90-automatico_v1.2.0_20261123.yml
 # CAMBIOS 1.3.0: T-430 paso 3a (D-193/D-194, REDISENO_R2 §2): jobs `pruebas_web` (en cada PR de una rama de este repositorio que toque
-#   `web/visor/v4/`, monta la V4 con `motor/herramientas/pruebas_web_r2.py` y la sincroniza en `s3://<R2_PRUEBAS_BUCKET>/<rama>/` =
+#   `web/visor/v4/`, monta la V4 con `herramientas/pruebas_web_r2.py` y la sincroniza en `s3://<R2_PRUEBAS_BUCKET>/<rama>/` =
 #   https://pruebas.diputadodedistrito.es/<rama>/, sin buscadores) y `limpiar_pruebas` (en cada push a `main`, borra las carpetas de ramas
 #   sin PR abierta, con tope). Solo lectura del repositorio (`contents`/`pull-requests: read`), llave propia del bucket de pruebas en el
 #   paso (token de R2 de escritura SOLO en el bucket de pruebas: el job corre en PR con el workflow de la rama); el script que sube es
 #   el de `main` (segundo checkout en `_main/`); sin la variable `R2_PRUEBAS_BUCKET` no hacen nada. No entran en `pruebas` ni cambian los eventos. El resto, idéntico.
 # ANTERIOR (1.2.0): legacy/workflows/p90-automatico_v1.1.0_20261122.yml
 # CAMBIOS 1.2.0: T-440 (propietario, 22-11): job `medir_web`, A PETICIÓN y sin calendario ni botón: disparo `repository_dispatch` de tipo
-#   `medir-web` (el Operador lo lanza por REST con la frase del propietario). `motor/herramientas/medir_web.py` pide la portada, una página de
+#   `medir-web` (el Operador lo lanza por REST con la frase del propietario). `herramientas/medir_web.py` pide la portada, una página de
 #   territorio, el mapa y sus datos principales de https://diputadodedistrito.es, 3 veces con y sin compresión, e imprime la tabla en el log
 #   y en el resumen del job. Solo lectura (`contents: read`), sin secretos. Los demás jobs no corren con ese evento (su `if` los ata al suyo). El resto, idéntico.
 # QUÉ HACE: reúne los workflows automáticos (sin botón manual) que sustituye: «Pruebas de la Plataforma» (push a main, pull_request
@@ -137,13 +137,13 @@ jobs:
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json)$'
+          RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json)$'
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'
-          contratos='^(motor/ddd_core/config\.py|motor/ddd_core/territory_contract\.py|motor/herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|motor/configuracion/catalogo_territorios_espana_2025\.yaml|motor/inputs/MANIFEST\.sha256|tests/test_territory_contract_admission\.py)$|^motor/territorios/[^/]+/config/[^/]*\.yaml$'
+          contratos='^(ddd_core/config\.py|ddd_core/territory_contract\.py|herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|configuracion/catalogo_territorios_espana_2025\.yaml|inputs/MANIFEST\.sha256|tests/test_territory_contract_admission\.py)$|^territorios/[^/]+/config/[^/]*\.yaml$'
           docs='^documentacion/documentacion_publica/'
-          productos='^(web/visor/|datos/resultados/finales/|motor/orchestracion/productos_publicos\.json$|motor/herramientas/g10_public_product_manifest\.py$)'
+          productos='^(web/visor/|datos/resultados/finales/|orchestracion/productos_publicos\.json$|herramientas/g10_public_product_manifest\.py$)'
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! files="$(git diff --name-only --no-renames "$BASE" "$GITHUB_SHA" 2>/dev/null)"; then
             echo "::notice::Sin base comparable: se ejecutan todas las puertas."
             files="todo"
@@ -156,8 +156,8 @@ jobs:
           escribe() { # nombre regex
             if [[ "$EVENTO" == "push" ]] && { [[ "$files" == "todo" ]] || grep -qE "$2" <<<"$files"; }; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
           }
-          escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|datos/(composicion|resultados)/MANIFEST\.json)$'
-          escribe resultados '^(motor/orchestracion/publicaciones_visor\.json|motor/datos/composicion/MANIFEST\.json)$'
+          escribe catalogo '^(orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|configuracion/(catalogo_preparacion|publicaciones)\.yaml|datos/(composicion|resultados)/MANIFEST\.json)$'
+          escribe resultados '^(orchestracion/publicaciones_visor\.json|datos/composicion/MANIFEST\.json)$'
           escribe numeracion '^docs/registro/'
           # Push de un robot que solo registra datos o numera el registro: basta la comprobación de integridad (guardian).
           # Cualquier ruta fuera de la lista (código, tests, workflows, configuración) o un actor que no sea [bot]: suite completa.
@@ -244,11 +244,11 @@ jobs:
           node --check web/visor/v3/v3.js
           node tests/test_visor_v3_ui.js
       - name: Probar el Worker del contador (T-294)
-        run: node --test motor/herramientas/contador_worker/prueba.mjs
+        run: node --test herramientas/contador_worker/prueba.mjs
       - name: Guardián de main — sin marcas de conflicto en ficheros versionados
-        run: python motor/herramientas/comprobar_guardian_main.py marcas
+        run: python herramientas/comprobar_guardian_main.py marcas
       - name: Guardián de main — numeración consecutiva del registro de cambios
-        run: python motor/herramientas/comprobar_guardian_main.py registro
+        run: python herramientas/comprobar_guardian_main.py registro
       - name: Guardián de la PR — commits sin Co-authored-by ni Claude-Session (T-505)
         if: ${{ github.event_name == 'pull_request' }}
         env:
@@ -257,7 +257,7 @@ jobs:
         run: |
           # Profundidad 1000: una rama con más commits propios daría un falso positivo (falla en seguro, no deja pasar nada).
           git fetch --no-tags --depth=1000 origin "$BASE_SHA" "$HEAD_SHA"
-          python motor/herramientas/comprobar_guardian_main.py coautores --base "$BASE_SHA" --head "$HEAD_SHA"
+          python herramientas/comprobar_guardian_main.py coautores --base "$BASE_SHA" --head "$HEAD_SHA"
       - name: Auditar cabeceras y legacy en checkout
         run: python -m unittest tests.test_r015_invariantes.GovernanceHeaders -v
       - name: Probar SHA inmutable frente a avance de main
@@ -299,7 +299,7 @@ jobs:
         run: |
           set -o pipefail
           docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 \
-            -v "${GITHUB_WORKSPACE}/motor/inputs/partes:/app/motor/inputs/partes:ro" \
+            -v "${GITHUB_WORKSPACE}/inputs/partes:/app/inputs/partes:ro" \
             --entrypoint python ddd-tests:${GITHUB_SHA} \
             -m herramientas.diagnosticar_desconexiones_congreso_n08 \
             2>&1 | tee ci-n08-nine-cases.log
@@ -328,14 +328,14 @@ jobs:
         run: |
           set -o pipefail
           docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 --entrypoint python \
-            ddd-tests:${GITHUB_SHA} motor/herramientas/verificar_descubrimiento_tests.py \
+            ddd-tests:${GITHUB_SHA} herramientas/verificar_descubrimiento_tests.py \
             2>&1 | tee ci-test-discovery.log
       - name: Verificar evidencia publicada y determinismo sintético (grupo ${{ matrix.grupo }} de 5)
         shell: bash
         run: |
           set -o pipefail
           docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=${{ github.event_name == 'pull_request' && '1' || '' }} --entrypoint python \
-            ddd-tests:${GITHUB_SHA} motor/herramientas/repartir_tests.py --grupos "$GRUPOS" --grupo ${{ matrix.grupo }} \
+            ddd-tests:${GITHUB_SHA} herramientas/repartir_tests.py --grupos "$GRUPOS" --grupo ${{ matrix.grupo }} \
             2>&1 | tee ci-unittest.log
       - name: Probar runtime GerryChain aislado
         if: ${{ matrix.grupo == 1 }}
@@ -405,7 +405,7 @@ jobs:
               print(f'Validando contrato: {territory_id} -> {path}')
               subprocess.run([
                   sys.executable,
-                  'motor/herramientas/validar_contrato_territorial.py',
+                  'herramientas/validar_contrato_territorial.py',
                   '--territory', territory_id,
                   '--params', str(path),
                   '--output', str(out / f'validacion-{territory_id}.json'),
@@ -465,7 +465,7 @@ jobs:
           set -euo pipefail
           node --check web/visor/app.js
           node --check visor/v2/v2.js
-          python motor/herramientas/g10_public_product_manifest.py --registry motor/orchestracion/productos_publicos.json --output public-products.json
+          python herramientas/g10_public_product_manifest.py --registry orchestracion/productos_publicos.json --output public-products.json
       - name: Empaquetar producto estático verificable
         run: |
           set -euo pipefail
@@ -643,8 +643,8 @@ jobs:
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
           for intento in 1 2 3; do
-            python motor/herramientas/catalogo_procedencia.py --informe
-            git add motor/orchestracion/catalogo_procedencia.json
+            python herramientas/catalogo_procedencia.py --informe
+            git add orchestracion/catalogo_procedencia.json
             if git diff --cached --quiet; then echo "Catálogo al día."; exit 0; fi
             git commit -m "chore(procedencia): catálogo de procedencia regenerado"
             if git push origin HEAD:main; then exit 0; fi
@@ -707,8 +707,8 @@ jobs:
         run: |
           set -euo pipefail
           python -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml
-          python motor/herramientas/resultados_ligeros.py
-          python motor/herramientas/resultados_partidos.py
+          python herramientas/resultados_ligeros.py
+          python herramientas/resultados_partidos.py
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
           git add -A datos/resultados
@@ -777,11 +777,11 @@ jobs:
           for intento in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python motor/herramientas/numerar_registro.py | tee .ddd-numeracion.txt
+            python herramientas/numerar_registro.py | tee .ddd-numeracion.txt
             if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard legacy/docs)" ]]; then
               echo "Sin entradas pendientes."; exit 0
             fi
-            python motor/herramientas/comprobar_guardian_main.py registro
+            python herramientas/comprobar_guardian_main.py registro
             git add docs/REGISTRO_DE_CAMBIOS.md legacy/docs
             git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de docs/registro"
             if git push origin HEAD:main; then exit 0; fi
@@ -809,7 +809,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      # Módulos que leen el estado vivo que escriben los robots (catálogo, INDEX, motor/orchestracion/, evidencias, composición, status).
+      # Módulos que leen el estado vivo que escriben los robots (catálogo, INDEX, orchestracion/, evidencias, composición, status).
       MODULOS: >-
         tests.test_dashboard_pages tests.test_t113_gestor_historico tests.test_ejecucion_completa
         tests.test_continuar_ultimo_resultado_valido tests.test_estado_operativo_unico tests.test_legislatura_vigente
@@ -1058,10 +1058,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python motor/herramientas/metricas_proceso.py --espejo web/dashboard/metricas_proceso.json
+          python herramientas/metricas_proceso.py --espejo web/dashboard/metricas_proceso.json
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
-          git add motor/orchestracion/metricas_proceso.json web/dashboard/metricas_proceso.json
+          git add orchestracion/metricas_proceso.json web/dashboard/metricas_proceso.json
           if git diff --cached --quiet; then echo "Sin cambios en las métricas."; exit 0; fi
           git commit -m "datos: métricas del proceso"
           for intento in 1 2 3; do
@@ -1089,7 +1089,7 @@ jobs:
           MEDICION_CDN: ${{ secrets.MEDICION_CDN }}  # T-450 §4: cabecera que deja pasar la regla del CDN; vacío = sin cabecera
         run: |
           set -euo pipefail
-          python3 motor/herramientas/medir_web.py --resumen "$GITHUB_STEP_SUMMARY"
+          python3 herramientas/medir_web.py --resumen "$GITHUB_STEP_SUMMARY"
 
   pruebas_web:
     # T-430 paso 3a: vista de pruebas de la web por rama (solo ramas de este repositorio: las de forks no reciben secretos).
@@ -1168,7 +1168,7 @@ jobs:
           if [[ -z "${R2_PRUEBAS_BUCKET:-}" ]]; then echo "Sin R2_PRUEBAS_BUCKET: nada que limpiar."; exit 0; fi
           # si la lista de PR abiertas falla, el paso falla y no se borra nada
           abiertas="$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --jq '.[].head.ref' | paste -sd, -)"
-          python3 motor/herramientas/pruebas_web_r2.py limpiar --abiertas "$abiertas"
+          python3 herramientas/pruebas_web_r2.py limpiar --abiertas "$abiertas"
 
   publicar_web:
     # T-430 paso 3c (D-194, P7): la web sola al fusionar una PR que solo toca la web: sitio de R2 vigente + V4 de main, sin datos ni P40.
@@ -1213,7 +1213,7 @@ jobs:
           if [[ -z "$previos" ]]; then echo "::warning::Sin web/visor/v4/ en el commit anterior: no se publica la web."; exit 0; fi
           find web/visor/v4 -name '*.js' -print0 | xargs -0 -r -n1 node --check
           sitio="$RUNNER_TEMP/sitio-web"
-          python3 motor/herramientas/web_fusion_r2.py --destino "$sitio" --previos "$previos"
+          python3 herramientas/web_fusion_r2.py --destino "$sitio" --previos "$previos"
           if [[ ! -f "$sitio/index.html" ]]; then echo "Sin sitio previo en R2: la primera publicación es de P40."; exit 0; fi
           # Orden: si en main ya hay otra V4 (una fusión posterior), no se publica esta encima; si la API falla, el paso falla sin publicar.
           # `compare` lista como mucho 300 ficheros: con 300 o más no se sabe si hay V4 posterior y no se publica (fallo cerrado).
@@ -1221,4 +1221,4 @@ jobs:
           if [[ "$posteriores" != "0" ]]; then
             echo "::warning::main ya tiene cambios posteriores en web/visor/v4/ ($posteriores ficheros): no se publica esta. Si esa fusión tampoco publica, la web en R2 queda atrás hasta la siguiente P40."; exit 0
           fi
-          python3 motor/herramientas/publicar_sitio_r2.py --sitio "$sitio"
+          python3 herramientas/publicar_sitio_r2.py --sitio "$sitio"

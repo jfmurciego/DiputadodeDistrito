@@ -25,7 +25,7 @@ def deshacer(jobs: dict) -> dict:
 # --- P00 1.5.2 (job `resultado`): el estado se registra antes de salir por la publicación fallida ---
 PUB_VIEJA = '[[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }\n'
 CIERRE = '[[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \\\n  || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."\n'
-ESTADO_VIEJO = 'python3 motor/herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"\n'
+ESTADO_VIEJO = 'python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"\n'
 INI_NUEVO, FIN_NUEVO = "rc_estado=0\n", '(( rc_estado == 0 )) || exit "$rc_estado"\n'
 
 

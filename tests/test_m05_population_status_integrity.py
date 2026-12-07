@@ -13,7 +13,7 @@ from shapely.geometry import Point
 from ddd_core.m05_swap_polish import load_geo
 
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
+MODULE_PATH = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
 SPEC = importlib.util.spec_from_file_location("m05_population_status_integrity", MODULE_PATH)
 M05 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M05)

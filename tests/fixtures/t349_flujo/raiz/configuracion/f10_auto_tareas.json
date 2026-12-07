@@ -304,7 +304,7 @@
         },
         {
           "path": "territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml",
-          "sha256": "675b81a09167d428b9dad89675d8e69a36c432c25679a026730dce847442c78a"
+          "sha256": "14d8efff9c06de16e9db759cceeedddae2d48c8f971e0491e8bbf7a382053fc9"
         },
         {
           "path": "configuracion/contratos_minsait_provisionales.yaml",

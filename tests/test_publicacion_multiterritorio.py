@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
 PUBLISHER = WORKFLOWS / "p40-publicacion.yml"
 ENSEMBLE = WORKFLOWS / "generar-alternativas-territoriales.yml"  # T-377 (D-138): retirado
-REGISTRY = ROOT / "motor/orchestracion/publicaciones_visor.json"
+REGISTRY = ROOT / "orchestracion/publicaciones_visor.json"
 REPOSITORY = "jfmurciego/DiputadodeDistrito"
 
 

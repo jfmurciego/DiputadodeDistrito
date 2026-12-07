@@ -29,8 +29,8 @@ distrito con la mayor parte de su población (`peso_poblacion` de la tabla, padr
 (`section_equivalence`) da secciones y votos por clase, destinos ausentes del mapa y cada asignación por mayoría
 entre distritos (sección, distrito, votos, cuota de población del ganador y del segundo; máximo del segundo en
 `max_runner_up_population_share`). La parte de una partida cuyo destino falta del mapa cuenta como un bloque propio:
-si es la mayor, la sección no se mueve y sus votos van a `ddd_unassigned_votes`. Tabla de la noche del 29-11-2026: `motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv`
-(`motor/herramientas/equivalencia_seccionado_2026_2023.py`). Los `splits` del contrato siguen sin aplicarse.
+si es la mayor, la sección no se mueve y sus votos van a `ddd_unassigned_votes`. Tabla de la noche del 29-11-2026: `configuracion/equivalencia_seccionado_ine_2026_a_2023.csv`
+(`herramientas/equivalencia_seccionado_2026_2023.py`). Los `splits` del contrato siguen sin aplicarse.
 
 ## Productos
 `M07/resultados_por_partido.csv`: votos asignados por distrito y partido. `M07/resumen_electoral.csv`: total, ganador, votos, cuota y bloque. `M07/reconciliacion.json`: votos de entrada, asignados y no asignables, más las secciones no emparejadas. El GeoJSON enriquecido conserva todas las secciones del mapa, incluidas las que carecen de resultados.

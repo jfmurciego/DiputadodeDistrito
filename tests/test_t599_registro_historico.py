@@ -60,7 +60,7 @@ class Fechas(unittest.TestCase):
 
     def test_cada_fecha_figura_en_el_boe_de_su_eleccion(self):
         for eleccion, texto in self.EN_EL_BOE.items():
-            f = ROOT / f"motor/configuracion/resultados_oficiales_congreso_{eleccion.replace('-', '_')}.json"
+            f = ROOT / f"configuracion/resultados_oficiales_congreso_{eleccion.replace('-', '_')}.json"
             with self.subTest(eleccion=eleccion):
                 self.assertIn(texto, json.loads(f.read_text(encoding="utf-8"))["fuente"])
 
@@ -191,30 +191,30 @@ class Aislamiento(unittest.TestCase):
 class ConsumidoresDeKinds(unittest.TestCase):
     """T-395 §6.5: los lectores del registro que filtran por kind no ven `historico_*`; si aparece uno nuevo, hay que revisarlo y declararlo aquí."""
     REVISADOS = [
-        'motor/herramientas/archivar_artefactos_r2.py',
-        'motor/herramientas/catalogo_procedencia.py',
-        'motor/herramientas/composicion_m06.py',
-        'motor/herramientas/espejo_registro_productos.py',
-        'motor/herramientas/evaluar_publicacion_visor.py',
-        'motor/herramientas/g10_materializar_checkpoints.py',
-        'motor/herramientas/g10_public_product_manifest.py',
-        'motor/herramientas/generar_datos_abiertos.py',
-        'motor/herramientas/generar_estado_operativo.py',
-        'motor/herramientas/generar_hemiciclo.py',
-        'motor/herramientas/generar_nombres_comunidades_nacional.py',
-        'motor/herramientas/historico_autonomico.py',
-        'motor/herramientas/inventario_ids_no_canonicos.py',
-        'motor/herramientas/legislatura_vigente.py',
-        'motor/herramientas/linaje_m06_m08.py',
-        'motor/herramientas/p50_resolver.py',
-        'motor/herramientas/p70_resolver.py',
-        'motor/herramientas/p75_doble_vuelta_r2.py',
-        'motor/herramientas/preparar_visor_ejecucion.py',
-        'motor/herramientas/publicar_doble_vuelta.py',
-        'motor/herramientas/reagregacion_autonomicas.py',
-        'motor/herramientas/registro_publicaciones_visor.py',
-        'motor/herramientas/resultados_ligeros.py',
-        'motor/herramientas/resultados_partidos.py',
+        'herramientas/archivar_artefactos_r2.py',
+        'herramientas/catalogo_procedencia.py',
+        'herramientas/composicion_m06.py',
+        'herramientas/espejo_registro_productos.py',
+        'herramientas/evaluar_publicacion_visor.py',
+        'herramientas/g10_materializar_checkpoints.py',
+        'herramientas/g10_public_product_manifest.py',
+        'herramientas/generar_datos_abiertos.py',
+        'herramientas/generar_estado_operativo.py',
+        'herramientas/generar_hemiciclo.py',
+        'herramientas/generar_nombres_comunidades_nacional.py',
+        'herramientas/historico_autonomico.py',
+        'herramientas/inventario_ids_no_canonicos.py',
+        'herramientas/legislatura_vigente.py',
+        'herramientas/linaje_m06_m08.py',
+        'herramientas/p50_resolver.py',
+        'herramientas/p70_resolver.py',
+        'herramientas/p75_doble_vuelta_r2.py',
+        'herramientas/preparar_visor_ejecucion.py',
+        'herramientas/publicar_doble_vuelta.py',
+        'herramientas/reagregacion_autonomicas.py',
+        'herramientas/registro_publicaciones_visor.py',
+        'herramientas/resultados_ligeros.py',
+        'herramientas/resultados_partidos.py',
     ]
 
     def test_no_hay_lectores_nuevos_sin_revisar(self):

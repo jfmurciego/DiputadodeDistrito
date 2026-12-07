@@ -19,8 +19,8 @@ on:
     paths:
       - 'web/visor/**'
       - 'datos/resultados/finales/**'
-      - 'motor/orchestracion/productos_publicos.json'
-      - 'motor/herramientas/g10_public_product_manifest.py'
+      - 'orchestracion/productos_publicos.json'
+      - 'herramientas/g10_public_product_manifest.py'
       - '.github/workflows/validar-productos-publicos.yml'
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           node --check web/visor/app.js
           node --check visor/v2/v2.js
-          python motor/herramientas/g10_public_product_manifest.py --registry motor/orchestracion/productos_publicos.json --output public-products.json
+          python herramientas/g10_public_product_manifest.py --registry orchestracion/productos_publicos.json --output public-products.json
       - name: Empaquetar producto estático verificable
         run: |
           set -euo pipefail

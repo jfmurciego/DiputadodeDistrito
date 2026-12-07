@@ -3,7 +3,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de que toda fuente que exige un contrato de época está en el índice de R2 con la misma huella (T-664)
 VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-FUNCIÓN: los contratos de motor/configuracion/historico_epoca/ citan ficheros con sha256 y URL; si falta alguno en motor/orchestracion/fuentes_r2.json
+FUNCIÓN: los contratos de configuracion/historico_epoca/ citan ficheros con sha256 y URL; si falta alguno en orchestracion/fuentes_r2.json
   (o con otra huella o sin ruta en R2) el test falla. La cartografía del Censo 2011 tiene alta con huella de T-357.
 """
 import json
@@ -11,9 +11,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IDX = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
-PS1 = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="utf-8")
-CONTRATOS = sorted((ROOT / "motor/configuracion/historico_epoca").glob("contrato_*.json"))
+IDX = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+PS1 = (ROOT / "herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="utf-8")
+CONTRATOS = sorted((ROOT / "configuracion/historico_epoca").glob("contrato_*.json"))
 
 
 def exigidas(obj, ruta=""):

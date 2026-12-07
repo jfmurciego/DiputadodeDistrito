@@ -18,7 +18,7 @@ electorales para definir comunidades o umbrales.
 
 ## Medición obligatoria
 
-El contrato `motor/configuracion/comunidades_interes.json` fija cuatro salidas:
+El contrato `configuracion/comunidades_interes.json` fija cuatro salidas:
 
 1. comunidades partidas entre distritos;
 2. comunidades representadas por distrito;

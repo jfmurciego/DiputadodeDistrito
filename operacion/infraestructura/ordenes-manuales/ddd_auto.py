@@ -538,11 +538,11 @@ def attempt(app, row, policy, folder, journal):
                 raise ValueError('Credencial de dependencia cambió durante ejecución')
         write_new(delivery/'dependencies.json', {'technical': row['dependencies'],
                   'formal_pending': row['formal_dependencies_pending'], 'seeds': verified_seeds})
-        inputs = delivery/'motor/inputs'; inputs.mkdir()
+        inputs = delivery/'inputs'; inputs.mkdir()
         for seed_id, seed in verified_seeds.items():
             if seed['state'] == 'TECH_PASS':
-                shutil.copy2(seed['evidence'], motor/inputs/(seed_id+'-seed.json'))
-                if digest(motor/inputs/(seed_id+'-seed.json')) != seed['sha256']:
+                shutil.copy2(seed['evidence'], inputs/(seed_id+'-seed.json'))
+                if digest(inputs/(seed_id+'-seed.json')) != seed['sha256']:
                     raise ValueError('Credencial cambió durante captura')
         controller = delivery/'controller'; controller.mkdir()
         for name in ('ddd_auto.py', 'validar_piloto.py', 'review.schema.json'):
@@ -556,8 +556,8 @@ def attempt(app, row, policy, folder, journal):
             source = Path(item['path']).expanduser()
             if digest(source) != item['sha256']:
                 raise ValueError('Entrada cambió: ' + name)
-            shutil.copy2(source, motor/inputs/name)
-            if digest(motor/inputs/name) != item['sha256']:
+            shutil.copy2(source, inputs/name)
+            if digest(inputs/name) != item['sha256']:
                 raise ValueError('Entrada cambió durante captura')
         if executor_id:
             shutil.copy2(folder/'executor.jsonl', delivery/'executor.jsonl')
@@ -573,7 +573,7 @@ def attempt(app, row, policy, folder, journal):
             raise ValueError('Ejecutor cambió HEAD; revisión de alcance requerida')
         if after_metadata['index'] != before_metadata['index']:
             raise ValueError('Ejecutor cambió el índice Git; conservar y revisar alcance')
-        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'motor/herramientas/'])
+        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'herramientas/'])
         if any(not any(n.startswith(p) for p in prefixes) for n in changes):
             raise ValueError('Cambios fuera del alcance local')
         tests = []

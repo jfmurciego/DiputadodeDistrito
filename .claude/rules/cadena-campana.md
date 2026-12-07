@@ -4,9 +4,9 @@ paths:
   - ".github/workflows/p10-*.yml"
   - ".github/workflows/p20-*.yml"
   - ".github/workflows/p30-*.yml"
-  - "motor/herramientas/campana_registro.py"
-  - "motor/herramientas/checkout_inmovil.py"
-  - "motor/herramientas/*pre_m04*.py"
+  - "herramientas/campana_registro.py"
+  - "herramientas/checkout_inmovil.py"
+  - "herramientas/*pre_m04*.py"
   - "tests/test_t684_*.py"
   - "tests/test_t690_*.py"
   - "tests/test_t570_*.py"
@@ -28,7 +28,7 @@ paths:
 - Ninguna PR que cambie la huella de implementación (motor, Deslinde, P10) se fusiona con una cadena en marcha (D-276).
 - El entorno «Registro» solo admite main: una P00 desde una rama cae en P11 «Registrar fuentes»; no hay humo real desde
   rama. Cada P10 registra en dos commits y `test_t570` falla entre ellos: antes de actualizar una rama, t570 en local.
-- Ningún test afirma el estado vivo de un territorio en `motor/configuracion/catalogo_preparacion.yaml`: cada cierre de campaña lo
+- Ningún test afirma el estado vivo de un territorio en `configuracion/catalogo_preparacion.yaml`: cada cierre de campaña lo
   cambia y pone main en rojo, bloqueando la P00 (t570 con nac08, T-693; nac43, T-637). Catálogo sintético.
 - GitHub llegó a entregar los `pull_request` con ~25 min de retraso: «0 check-runs» no es fallo de la PR. El clasificador
   deniega reenviar una autorización del propietario por `send_message` y dejar un bucle que fusiona solo.

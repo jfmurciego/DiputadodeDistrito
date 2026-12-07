@@ -11,7 +11,7 @@
 #   2. cadena: matriz de territorios (verde y ámbar), 15 a la vez, fail-fast false → p00-cadena.yml con `contents: read`.
 #   3. cierre_main (ref main, app de registro) / cierre_rama (otra ref, GITHUB_TOKEN a p00-cierre/<run> + PR en borrador):
 #      informe en el issue → UN commit que re-aplica sobre main lo registrado en ensayo por los sanos → objeto «cierre»
-#      en R2 (motor/herramientas/campana_registro.py cerrar; 3b).
+#      en R2 (herramientas/campana_registro.py cerrar; 3b).
 #   4. publicar: P40 solo si se pidió, no es ensayo, no hay parada y el cierre hizo commit en main.
 #   5. resultado: en rojo si hay ≥1 apartado, parada o cierre pendiente (dispara la IA de cierre de P90, §7).
 # NO HACE: lanzar ejecuciones por la API, grupo de concurrencia de workflow (la segunda campaña se rechaza, no se
@@ -64,13 +64,10 @@ on:
     paths:
       - '.github/workflows/p00-campana.yml'
       - '.github/workflows/p00-cadena.yml'
-      - 'motor/herramientas/campana_estado.py'
+      - 'herramientas/campana_estado.py'
 
 permissions:
   contents: read
-
-env:
-  PYTHONPATH: ${{ github.workspace }}/motor
 
 jobs:
   comprobar:
@@ -108,7 +105,7 @@ jobs:
               --jq '.workflow_runs[] | {id, status, event}' >> .ddd-p00/runs.jsonl
           done
           jq -s '{workflow_runs: .}' .ddd-p00/runs.jsonl > .ddd-p00/runs.json
-          python3 motor/herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
       - name: Hechos de campaña (CI de esta versión, R2, gasto semanal)
         if: ${{ github.event_name != 'pull_request' }}
         shell: bash
@@ -131,8 +128,8 @@ jobs:
             if aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \
                 --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
           fi
-          python3 motor/herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
-            --metricas motor/orchestracion/metricas_proceso.json > .ddd-p00/hechos.json
+          python3 herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
+            --metricas orchestracion/metricas_proceso.json > .ddd-p00/hechos.json
           cat .ddd-p00/hechos.json
       - name: Hechos sintéticos (prueba de humo)
         if: ${{ github.event_name == 'pull_request' }}
@@ -162,7 +159,7 @@ jobs:
                 --almacen "$almacen" --campana "$GITHUB_RUN_ID")
           [[ "$PUBLICAR" == true ]] && args+=(--publicar)
           rc=0
-          python3 motor/herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
+          python3 herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
           cat .ddd-p00/semaforo.json
           [[ "$rc" == 0 || "$rc" == 3 ]] || exit "$rc"
           if [[ "$HUMO" == true ]]; then
@@ -287,7 +284,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -309,7 +306,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -371,7 +368,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -393,7 +390,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -466,5 +463,5 @@ jobs:
           [[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \
             || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."
-          python3 motor/herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]]

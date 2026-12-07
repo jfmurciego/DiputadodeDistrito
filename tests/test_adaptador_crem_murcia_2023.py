@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import adaptador_crem_murcia_2023 as a  # noqa: E402
 
-F = ROOT / "fuentes/crem_murcia_2023"
+F = ROOT / "datos/fuentes/crem_murcia_2023"
 
 
 class CremMurcia2023(unittest.TestCase):
@@ -26,7 +26,7 @@ class CremMurcia2023(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_secciones_igual_composicion(self):
-        with (ROOT / "motor/datos/composicion/region_de_murcia.csv").open(encoding="utf-8") as f:
+        with (ROOT / "datos/composicion/region_de_murcia.csv").open(encoding="utf-8") as f:
             comp = {r["seccion"] for r in csv.DictReader(f)}
         self.assertEqual({r["section_id"] for r in self.filas}, comp)
 

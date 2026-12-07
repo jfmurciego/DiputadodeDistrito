@@ -5,11 +5,11 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/diagnostico-eleccionesdb-grupo-a.yml'
-      - 'motor/configuracion/registro_electoral.yaml'
-      - 'motor/herramientas/adaptador_eleccionesdb.py'
-      - 'motor/herramientas/construir_snapshot_eleccionesdb.py'
-      - 'motor/herramientas/promover_catalogo_operacional.py'
-      - 'motor/herramientas/preflight_preparacion_fuente.py'
+      - 'configuracion/registro_electoral.yaml'
+      - 'herramientas/adaptador_eleccionesdb.py'
+      - 'herramientas/construir_snapshot_eleccionesdb.py'
+      - 'herramientas/promover_catalogo_operacional.py'
+      - 'herramientas/preflight_preparacion_fuente.py'
       - 'tests/test_adaptador_eleccionesdb.py'
       - 'tests/test_registro_electoral_comun.py'
 permissions:
@@ -90,7 +90,7 @@ jobs:
 
       - name: Construir snapshot compacto verificado de las doce elecciones
         run: |
-          python motor/herramientas/construir_snapshot_eleccionesdb.py --source eleccionesdb.sqlite --out ddd-eleccionesdb-snapshot.sqlite --meta ddd-eleccionesdb-snapshot.json --retrieved-at "$(cat artifact_created_at.txt)"
+          python herramientas/construir_snapshot_eleccionesdb.py --source eleccionesdb.sqlite --out ddd-eleccionesdb-snapshot.sqlite --meta ddd-eleccionesdb-snapshot.json --retrieved-at "$(cat artifact_created_at.txt)"
           test -s ddd-eleccionesdb-snapshot.sqlite; test "$(jq '.election_ids|length' ddd-eleccionesdb-snapshot.json)" = 11; test "$(jq '.logical_election_count' ddd-eleccionesdb-snapshot.json)" = 12
       - name: Probar el mismo adaptador sobre las doce elecciones
         run: |
@@ -121,7 +121,7 @@ jobs:
           from herramientas.validar_paquete_electoral import validate_package
 
           root=Path('.').resolve()
-          catalog=yaml.safe_load((root/'motor/configuracion/catalogo_preparacion.yaml').read_text(encoding='utf-8')) or {}
+          catalog=yaml.safe_load((root/'configuracion/catalogo_preparacion.yaml').read_text(encoding='utf-8')) or {}
           by_id={row['territory_id']:row for row in catalog.get('territories') or []}
           rows=[]
           for election_id,(_edb,_ccaa,territory,_date) in ELECTIONS.items():
@@ -170,7 +170,7 @@ jobs:
               digest=hashlib.sha256((pkg/'manifest.json').read_bytes()).hexdigest()
               artifact=f'ddd-electoral-package-{territory}-2025-147000'
               subprocess.run([
-                  'python','motor/herramientas/promover_catalogo_operacional.py',
+                  'python','herramientas/promover_catalogo_operacional.py',
                   '--kind','electoral_source',
                   '--territory-id',territory,
                   '--edition','2025',
@@ -181,7 +181,7 @@ jobs:
                   '--source-commit',os.environ['GITHUB_SHA'],
               ],cwd='.ddd-registry-copy',check=True,capture_output=True,text=True)
               check=subprocess.run([
-                  'python','motor/herramientas/preflight_preparacion_fuente.py',
+                  'python','herramientas/preflight_preparacion_fuente.py',
                   '--root-dir','.',
                   '--kind','electoral',
                   '--territory',territory,

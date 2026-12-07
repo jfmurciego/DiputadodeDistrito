@@ -32,7 +32,7 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT))
 import publicar_doble_vuelta as pdv  # noqa: E402
 import version_sitio as vs  # noqa: E402
@@ -40,7 +40,7 @@ from tests.test_t419_publicar_doble_vuelta import Montaje, zips_buenos  # noqa: 
 from tests.test_t443_promover_mapas import INF_NAC, R2  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
-HERR = ROOT / "motor/herramientas" / "version_sitio.py"
+HERR = ROOT / "herramientas" / "version_sitio.py"
 VOLVER = "needs.resolver.outputs.modo != 'volver'"
 
 

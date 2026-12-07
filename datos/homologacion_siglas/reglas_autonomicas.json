@@ -41,7 +41,7 @@
    "provincias": "*",
    "homologado": "SALF",
    "certeza": "DECIDIDA",
-   "nota": "Decisión del propietario (19-11): SALF → bloque Patriotas (motor/configuracion/bloques_partidos_autonomicas_2026-11-19.csv: aut01 2026-05, aut02 2026-02 y aut07 2026-03). Identidad de partido: SALF no se funde con ningún otro; la decisión de bloque no cambia la sigla."
+   "nota": "Decisión del propietario (19-11): SALF → bloque Patriotas (configuracion/bloques_partidos_autonomicas_2026-11-19.csv: aut01 2026-05, aut02 2026-02 y aut07 2026-03). Identidad de partido: SALF no se funde con ningún otro; la decisión de bloque no cambia la sigla."
   }
  ]
 }

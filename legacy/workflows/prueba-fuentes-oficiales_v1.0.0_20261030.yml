@@ -68,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          matrix="$(python motor/herramientas/resolver_fuentes_territorio.py matrix --territory "$TERRITORY")"
+          matrix="$(python herramientas/resolver_fuentes_territorio.py matrix --territory "$TERRITORY")"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   probar:

@@ -5,7 +5,7 @@
 - Fecha y hora de la frase (Europe/Madrid): 2026-11-10 16:00 (aprox.). El propietario añadió: «esperate a que te lo pida el planificador, pero date por autorizado, es una tarea para cuando terminen otras pendientes».
 - Estado de la ficha: CERRADA sin ejecutar. La frase del propietario queda sin uso.
 - Caducidad: 7 días desde el aviso del Planificador que abre el lanzamiento (y como máximo 2026-11-24 23:59).
-- Gasto semanal al autorizar: se mide en el momento del lanzamiento (`motor/herramientas/metricas_proceso.py`) y se anota aquí; tope 15.000 min/semana, aviso al 70 %.
+- Gasto semanal al autorizar: se mide en el momento del lanzamiento (`herramientas/metricas_proceso.py`) y se anota aquí; tope 15.000 min/semana, aviso al 70 %.
 
 ## Límites
 | Campo | Contenido |

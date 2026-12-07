@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class M06GeoJSONPrecisionTests(unittest.TestCase):
     def test_diagnostic_version_matches_module_header(self) -> None:
         """Evita atribuir productos nuevos a un predecesor archivado."""
-        module_path = ROOT / "motor/modulos" / "06_consolidar_distritos.py"
+        module_path = ROOT / "modulos" / "06_consolidar_distritos.py"
         syntax = ast.parse(module_path.read_text(encoding="utf-8"))
         header = ast.get_docstring(syntax) or ""
         versions = [
@@ -57,7 +57,7 @@ class M06GeoJSONPrecisionTests(unittest.TestCase):
         self.assertTrue(geometry.is_valid)
         source = gpd.GeoDataFrame({"district_id": [116]}, geometry=[geometry], crs="EPSG:4326")
 
-        module_path = ROOT / "motor/modulos" / "06_consolidar_distritos.py"
+        module_path = ROOT / "modulos" / "06_consolidar_distritos.py"
         spec = importlib.util.spec_from_file_location("ddd_m06_precision_regression", module_path)
         self.assertIsNotNone(spec)
         self.assertIsNotNone(spec.loader)

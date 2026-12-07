@@ -20,7 +20,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import contrato_historico_epoca as che  # noqa: E402
 from test_t365_historico_epoca import BASE, _contrato_sintetico, _sha  # noqa: E402
@@ -156,9 +156,9 @@ class MaterializarConSinSeccionado(unittest.TestCase):
     def _arbol(self, d: Path, resuelto: dict | None, sin_resolver: list, estado: str = "LISTA"):
         import yaml
         root, fuentes = d / "root", d / "fuentes"
-        (root / "motor/territorios/nac22/config").mkdir(parents=True)
+        (root / "territorios/nac22/config").mkdir(parents=True)
         fuentes.mkdir()
-        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
+        base = root / "territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         (fuentes / "tabla.csv").write_text(

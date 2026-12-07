@@ -12,7 +12,7 @@ NUEVO = r'''  modo_campana=campana
     # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
     # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
     rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-    python motor/herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+    python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
     cat ".ddd-publication/descargas/$k.r2"
     if (( respaldo_rc == 44 )); then
       sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p > ".ddd-publication/descargas/$k.fallo"; exit 1

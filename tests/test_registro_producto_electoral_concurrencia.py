@@ -38,9 +38,9 @@ def territory_state(tid: str, name: str) -> dict:
             "2025": {
                 "territory_declared": True,
                 "preparation_status": "READY",
-                "contract_path": f"motor/territorios/{tid}/config/{tid}_2025.yaml",
-                "territorial_source_declaration": f"motor/territorios/{tid}/config/fuentes.yaml",
-                "electoral_source_declaration": f"motor/territorios/{tid}/config/elecciones/vigente.yaml",
+                "contract_path": f"territorios/{tid}/config/{tid}_2025.yaml",
+                "territorial_source_declaration": f"territorios/{tid}/config/fuentes.yaml",
+                "electoral_source_declaration": f"territorios/{tid}/config/elecciones/vigente.yaml",
                 "territorial_sources_prepared": True,
                 "territorial_contract_complete": True,
                 "territorial_product_available": True,
@@ -50,8 +50,8 @@ def territory_state(tid: str, name: str) -> dict:
                 "production_authorization": "AUTHORIZED",
                 "last_valid_checkpoint": {"run_id": 10, "stage": "M06"},
                 "evidence": {
-                    "territorial_product": f"motor/territorios/{tid}/evidencia/catalogo/territorial_product_2025.json",
-                    "electoral_source": f"motor/territorios/{tid}/evidencia/catalogo/electoral_source_2025.json",
+                    "territorial_product": f"territorios/{tid}/evidencia/catalogo/territorial_product_2025.json",
+                    "electoral_source": f"territorios/{tid}/evidencia/catalogo/electoral_source_2025.json",
                 },
             }
         },
@@ -60,14 +60,14 @@ def territory_state(tid: str, name: str) -> dict:
 
 def write_fixture(root: Path) -> None:
     territories = [("alpha", "Alpha"), ("beta", "Beta")]
-    (root / "motor/configuracion").mkdir(parents=True)
+    (root / "configuracion").mkdir(parents=True)
     master = {
         "territories": [
             {"territory_id": tid, "name": name}
             for tid, name in territories
         ]
     }
-    (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+    (root / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
         yaml.safe_dump(master, allow_unicode=True, sort_keys=False),
         encoding="utf-8",
     )
@@ -76,14 +76,14 @@ def write_fixture(root: Path) -> None:
         "default_edition": "2025",
         "territories": [territory_state(tid, name) for tid, name in territories],
     }
-    (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
+    (root / "configuracion/catalogo_preparacion.yaml").write_text(
         yaml.safe_dump(catalog, allow_unicode=True, sort_keys=False),
         encoding="utf-8",
     )
 
     for tid, name in territories:
-        config = root / f"motor/territorios/{tid}/config"
-        evidence = root / f"motor/territorios/{tid}/evidencia/catalogo"
+        config = root / f"territorios/{tid}/config"
+        evidence = root / f"territorios/{tid}/evidencia/catalogo"
         (config / "elecciones").mkdir(parents=True)
         evidence.mkdir(parents=True)
         (config / f"{tid}_2025.yaml").write_text(
@@ -127,7 +127,7 @@ def write_fixture(root: Path) -> None:
                     "artifact_name": f"ddd-electoral-package-{tid}-2025-20",
                     "artifact_sha256": "1" * 64,
                     "election_id": f"{tid}_2025",
-                    "declaration": f"motor/territorios/{tid}/config/elecciones/vigente.yaml",
+                    "declaration": f"territorios/{tid}/config/elecciones/vigente.yaml",
                 },
                 indent=2,
             )
@@ -222,7 +222,7 @@ class ElectoralProductConcurrentRegistrationTests(unittest.TestCase):
             )
             self.assertEqual(persisted_head, git(compatible_checkout, "rev-parse", "HEAD"))
             receipt = json.loads((
-                compatible_checkout / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
+                compatible_checkout / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
             ).read_text(encoding="utf-8"))
             self.assertEqual(receipt["source_commit"], source_sha)
             self.assertNotEqual(receipt["source_commit"], persisted_head)
@@ -293,7 +293,7 @@ class ElectoralProductConcurrentRegistrationTests(unittest.TestCase):
 
             self.assertEqual(set(results), {"a", "b"})
             catalog = yaml.safe_load(
-                (verify / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+                (verify / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
             )
             states = {
                 row["territory_id"]: row["editions"]["2025"]
@@ -308,7 +308,7 @@ class ElectoralProductConcurrentRegistrationTests(unittest.TestCase):
                 receipt = json.loads(
                     (
                         verify
-                        / f"motor/territorios/{tid}/evidencia/catalogo/electoral_product_2025.json"
+                        / f"territorios/{tid}/evidencia/catalogo/electoral_product_2025.json"
                     ).read_text(encoding="utf-8")
                 )
                 self.assertEqual(receipt["run_id"], run_id)
@@ -328,7 +328,7 @@ class ElectoralProductConcurrentRegistrationTests(unittest.TestCase):
             self.assertEqual(set(results), {"a", "b"})
             self.assertNotEqual(results["a"], results["b"])
             catalog = yaml.safe_load(
-                (verify / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+                (verify / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
             )
             alpha = next(
                 row["editions"]["2025"]
@@ -338,7 +338,7 @@ class ElectoralProductConcurrentRegistrationTests(unittest.TestCase):
             receipt = json.loads(
                 (
                     verify
-                    / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
+                    / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json"
                 ).read_text(encoding="utf-8")
             )
             self.assertIn(receipt["run_id"], {301, 302})

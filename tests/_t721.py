@@ -28,7 +28,7 @@ def _sin_sangria(t):  # el `run` cargado de un bloque YAML ya no lleva los 10 es
 
 RX_CANDIDATO = re.compile(r"baja_candidato --repo (?P<repo>\"[^\"]+\"|\S+) --run-id (?P<run>\"[^\"]+\"|\S+) "
                           r"--name (?P<n>\"[^\"]+\"|'[^']+'|\S+) --dir (?P<d>\"[^\"]+\"|\S+)")
-SOURCE = "source motor/herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido\n"
+SOURCE = "source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido\n"
 TIMEOUTS = {"p11_registrar": 60, "p12_electorales": 120, "resolver_interfaz": 120, "pre_m04_evidence": 60, "pre_m04_diagnostic": 60,
             "registrar": 60, "electorales": 120}  # T-721: explícitos (antes sin `timeout-minutes`); solo se quitan en p10-fuentes y p20-distritos
 

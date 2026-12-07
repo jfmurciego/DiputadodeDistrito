@@ -3,8 +3,8 @@ territorial de 2025 que T-612b dio a nac01..nac52) para comparar con las copias 
 antes que nada (es lo más reciente). Si el patrón no está exactamente una vez, falla."""
 import copy
 
-ANADIDO = ("|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\\6_2025|fuentes_oficiales)\\.yaml"
-           "|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\\.yaml")
+ANADIDO = ("|territorios/aut(0[1-9]|1[0-9])/config/(aut\\6_2025|fuentes_oficiales)\\.yaml"
+           "|territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\\.yaml")
 
 
 def deshacer(p90):

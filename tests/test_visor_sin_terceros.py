@@ -59,7 +59,7 @@ class SinTerceros(unittest.TestCase):
         self.assertEqual(mal, [])
 
     def test_plantillas_galeria_sin_externos(self):
-        src = (ROOT / "motor/ddd_ensemble" / "gallery.py").read_text(encoding="utf-8")
+        src = (ROOT / "ddd_ensemble" / "gallery.py").read_text(encoding="utf-8")
         ext = [u for u in EXT_ANY.findall(src) if not u.startswith(tuple(DINAMICAS_PENDIENTES))]
         self.assertEqual(ext, [])
 
@@ -77,7 +77,7 @@ class SinTerceros(unittest.TestCase):
                 self.assertTrue(destino.is_file(), (p, ref))
 
     def test_ningun_visor_usa_unpkg(self):
-        for p in list(_publicados({".html", ".js", ".css"})) + [ROOT / "motor/ddd_ensemble" / "gallery.py"]:
+        for p in list(_publicados({".html", ".js", ".css"})) + [ROOT / "ddd_ensemble" / "gallery.py"]:
             self.assertNotIn("unpkg.com", p.read_text(encoding="utf-8"), p)
 
     def test_vendor_coincide_con_procedencia(self):

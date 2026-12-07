@@ -3,7 +3,7 @@
  "territorios": {
   "congreso_alava": {
    "composicion": {
-    "path": "motor/datos/composicion/congreso_alava.csv",
+    "path": "datos/composicion/congreso_alava.csv",
     "sha256": "a4507f48ddc8d95674949f533d9675cb1bb136b7125aca5c7c0f1a89d968f195"
    },
    "distritos_m06": {
@@ -136,7 +136,7 @@
   },
   "congreso_badajoz": {
    "composicion": {
-    "path": "motor/datos/composicion/congreso_badajoz.csv",
+    "path": "datos/composicion/congreso_badajoz.csv",
     "sha256": "fd29a7ec11fb021bb509eea661c7415ae99814c8cffd70725a7b5c5ce3c4de02"
    },
    "distritos_m06": {
@@ -283,7 +283,7 @@
   },
   "congreso_huesca": {
    "composicion": {
-    "path": "motor/datos/composicion/congreso_huesca.csv",
+    "path": "datos/composicion/congreso_huesca.csv",
     "sha256": "e80ec32b04d6bcdb46de5f29b8064ab9ca26555f8c352f7b937fe5a02893b939"
    },
    "distritos_m06": {

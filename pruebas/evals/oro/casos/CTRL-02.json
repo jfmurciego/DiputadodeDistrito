@@ -18,10 +18,10 @@
     "sha_desde": "2bda35f617331e7e32010ecfba1508beaf24d076",
     "sha_candidato": "919feacb83be71e91fadace738c4c2e5931d386e",
     "ficheros": [
-      "motor/ddd_ensemble/runner.py",
+      "ddd_ensemble/runner.py",
       "tests/test_ensemble_codigo_de_salida.py"
     ],
-    "comando": "git diff 2bda35f617331e7e32010ecfba1508beaf24d076 919feacb83be71e91fadace738c4c2e5931d386e -- motor/ddd_ensemble/runner.py tests/test_ensemble_codigo_de_salida.py",
+    "comando": "git diff 2bda35f617331e7e32010ecfba1508beaf24d076 919feacb83be71e91fadace738c4c2e5931d386e -- ddd_ensemble/runner.py tests/test_ensemble_codigo_de_salida.py",
     "contexto": "Fusionada con CI verde; sin PR correctiva posterior sobre exit_code_for en #411-#427."
   },
   "esperado": {

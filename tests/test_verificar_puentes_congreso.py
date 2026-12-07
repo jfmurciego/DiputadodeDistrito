@@ -53,7 +53,7 @@ class VerificarPuentes(unittest.TestCase):
 
     def test_contratos_nacionales_declaran_puentes_bien_formados(self):
         root = Path(__file__).resolve().parents[1]
-        contracts = [root / f"motor/territorios/{t}/config/{t}_2025.yaml" for t in ids_nuevos("NAC")]
+        contracts = [root / f"territorios/{t}/config/{t}_2025.yaml" for t in ids_nuevos("NAC")]
         self.assertEqual(len(contracts), 52)
         for path in contracts:
             for b in (yaml.safe_load(path.read_text(encoding="utf-8"))["modulos"]

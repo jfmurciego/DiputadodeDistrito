@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import preparar_portada_v2  # noqa: E402
 import preparar_portada_v3  # noqa: E402
 import preparar_portada_v4  # noqa: E402

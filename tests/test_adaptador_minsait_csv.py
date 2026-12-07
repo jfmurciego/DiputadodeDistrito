@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTER = ROOT / "motor/herramientas/adaptador_minsait_csv.py"
+ADAPTER = ROOT / "herramientas/adaptador_minsait_csv.py"
 
 
 def load_adapter():

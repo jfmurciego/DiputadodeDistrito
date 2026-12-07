@@ -25,12 +25,12 @@ DECLARA_ARGS = re.compile(r"argparse|parse_args|sys\.argv")
 SIN_ARGS_NO_EJECUTADOS = {}
 # Entrypoints con args pero que no responden a --help con código 0 (motivo obligatorio).
 HELP_RC_DISTINTO_DE_0 = {
-    "motor/ddd_core/territorio_ids.py": "CLI mínima con sys.argv: --help imprime el uso y sale con 64 (sin efectos)",
-    "motor/ddd_core/m04_seed_engine_v7412.py": "envoltorio con add_help=False y --params obligatorio: sale con 2 sin Traceback "
+    "ddd_core/territorio_ids.py": "CLI mínima con sys.argv: --help imprime el uso y sale con 64 (sin efectos)",
+    "ddd_core/m04_seed_engine_v7412.py": "envoltorio con add_help=False y --params obligatorio: sale con 2 sin Traceback "
                                          "(motor M04: no se toca; cambiarlo invalida huellas)",
 }
 TIMEOUT_S = 180
-# Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (motor/herramientas/, módulos, núcleo): con
+# Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (herramientas/, módulos, núcleo): con
 # argparse se prueba su --help; sin él, solo se carga sin ejecutar el main (runpy con run_name distinto de __main__).
 DIRS_EXTRA = ("herramientas", "ddd_core", "ddd_ensemble", "ddd_motor2", "modulos", "orchestracion", "infraestructura", "scripts")
 GUARDA_MAIN = re.compile(r"if\s+__name__\s*==\s*['\"]__main__['\"]")
@@ -174,8 +174,8 @@ class SmokeEntrypoints(unittest.TestCase):
         # por la puerta esperada, nunca por el cargador (T-338).
         import tempfile
         with tempfile.TemporaryDirectory() as paquete:
-            r = subprocess.run([sys.executable, "motor/herramientas/validar_fuentes_reanudacion.py",
-                                "--params", "motor/territorios/aut11/config/aut11_2025.yaml",
+            r = subprocess.run([sys.executable, "herramientas/validar_fuentes_reanudacion.py",
+                                "--params", "territorios/aut11/config/aut11_2025.yaml",
                                 "--package", paquete, "--root-dir", "."],
                                cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         self.assertNotEqual(r.returncode, 0)

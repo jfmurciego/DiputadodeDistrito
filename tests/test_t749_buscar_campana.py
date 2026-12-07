@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor/herramientas"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
 import restaurar_estado_r2 as r2  # noqa: E402
 
 RUN = "47542153579"

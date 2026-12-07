@@ -29,9 +29,9 @@ jobs:
     env:
       SOURCE_RUN_ID: '35520753227'
       SOURCE_ARTIFACT: ddd-state-35520753227-M06
-      PARAMS_CANONICAL: motor/territorios/galicia/config/galicia_2025.yaml
-      PARAMS_SMOKE: motor/territorios/galicia/config/galicia_2025_gerrychain_smoke.yaml
-      CACHE_DIR: motor/territorios/galicia/.cache/ddd/preparacion/galicia_2025
+      PARAMS_CANONICAL: territorios/galicia/config/galicia_2025.yaml
+      PARAMS_SMOKE: territorios/galicia/config/galicia_2025_gerrychain_smoke.yaml
+      CACHE_DIR: territorios/galicia/.cache/ddd/preparacion/galicia_2025
       SMOKE_RUN_ID: smoke-gerrychain-${{ github.run_id }}
 
     steps:
@@ -105,7 +105,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          LOG="motor/territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_5.log"
+          LOG="territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_5.log"
           REPORT="$CACHE_DIR/galicia_2025_m05_informe.json"
           OUT="$CACHE_DIR/galicia_2025_m05_distritos_optimizados.geojson.zip"
           test -f "$LOG" && test -f "$REPORT" && test -f "$OUT"
@@ -159,7 +159,7 @@ jobs:
           test -f "$SECTIONS"
           set +e
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-smoke:${GITHUB_SHA} \
-            /app/motor/herramientas/auditar_componentes_geometricos.py \
+            /app/herramientas/auditar_componentes_geometricos.py \
             --sections "/app/$SECTIONS" \
             --section-field CUSEC_KEY \
             --district-field district_id \
@@ -223,8 +223,8 @@ jobs:
           cp "$M05" .ddd-smoke/evidence/
           cp "$CACHE_DIR/galicia_2025_m06_resumen_distritos.csv" .ddd-smoke/evidence/
           cp "$CACHE_DIR/galicia_2025_m06_catalogo_distritos.csv" .ddd-smoke/evidence/
-          cp "motor/territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_5.log" .ddd-smoke/evidence/
-          cp "motor/territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_6.log" .ddd-smoke/evidence/
+          cp "territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_5.log" .ddd-smoke/evidence/
+          cp "territorios/galicia/resultados/ejecuciones/$SMOKE_RUN_ID/logs/modulo_6.log" .ddd-smoke/evidence/
 
           # Garantía explícita: el contrato productivo versionado no se ha modificado.
           git diff --exit-code -- "$PARAMS_CANONICAL"

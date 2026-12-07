@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import doble_vuelta_votos_aut as d  # noqa: E402
 
 DV = ROOT / "datos/resultados/doble_vuelta_autonomicas"
@@ -21,8 +21,8 @@ class MayorResto(unittest.TestCase):
 
 class Cuadre(unittest.TestCase):
     def _comp(self, raiz: Path):
-        (raiz / "motor/datos/composicion/runs").mkdir(parents=True)
-        (raiz / "motor/datos/composicion/runs/autXX_1.csv").write_text(
+        (raiz / "datos/composicion/runs").mkdir(parents=True)
+        (raiz / "datos/composicion/runs/autXX_1.csv").write_text(
             "seccion,distrito,poblacion\n3300101001,0,100\n3300101002,1,300\n", encoding="utf-8")
 
     def test_municipio_se_reparte_sin_perder_votos(self):
@@ -272,7 +272,7 @@ class ManifestComunidadDatos(unittest.TestCase):
 
     def test_aut03_cifras_del_fichero_de_sadei_y_excepcion_del_cera(self):
         import json
-        sadei = ROOT / "fuentes/sadei_asturias_2023/190426_votos_2023.csv"
+        sadei = ROOT / "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv"
         self.assertEqual(hashlib.sha256(sadei.read_bytes()).hexdigest(), self._man("aut03")["fuentes"]["fuente"]["sha256"])
         filas = {r[0]: r for r in csv.reader(sadei.read_text(encoding="latin-1").splitlines()) if r}
         total = int(filas["ASTURIAS"][1])
@@ -284,7 +284,7 @@ class ManifestComunidadDatos(unittest.TestCase):
         # T-736: el MANIFEST lleva el total oficial con la fuente y el sha256 de SADEI (valores literales, no recalculados)
         c = self._man("aut03")["cuadre"]
         self.assertEqual(c["total_oficial"], 527500)
-        self.assertEqual(c["total_oficial_fuente"], {"fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+        self.assertEqual(c["total_oficial_fuente"], {"fichero": "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv",
                                                       "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"})
         self.assertEqual(e["total_oficial"], 527500)
         self.assertEqual((e["defecto_frente_total"], e["cera"]["sobre_total_oficial"]), (0.0, 0.013335))  # 1,33 % es el peso del CERA, informativo
@@ -304,7 +304,7 @@ class ManifestComunidadDatos(unittest.TestCase):
 
     def test_aut14_total_oficial_de_la_fila_del_crem_y_apartada(self):
         man = self._man("aut14")
-        sec54 = ROOT / "fuentes/crem_murcia_2023/sec54.csv"
+        sec54 = ROOT / "datos/fuentes/crem_murcia_2023/sec54.csv"
         self.assertEqual(hashlib.sha256(sec54.read_bytes()).hexdigest(), man["fuentes"]["sec54.csv"]["sha256"])
         fila = next(l for l in sec54.read_text(encoding="utf-8").splitlines() if l.strip().startswith("Región de Murcia"))
         self.assertIn("676554.0", fila)  # votos a candidaturas oficiales de la región
@@ -332,13 +332,13 @@ class ManifestComunidadDatos(unittest.TestCase):
         import shutil
         raiz = Path(t)
         shutil.copytree(DV / "aut19", raiz / "datos/resultados/doble_vuelta_autonomicas/aut19")
-        shutil.copytree(ROOT / "fuentes/infoelectoral_asambleas_2023", raiz / "fuentes/infoelectoral_asambleas_2023")
+        shutil.copytree(ROOT / "datos/fuentes/infoelectoral_asambleas_2023", raiz / "datos/fuentes/infoelectoral_asambleas_2023")
         return raiz
 
     def test_negativo_aut19_con_la_exclusion_rota(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = self._copia_aut19(t)
-            doc = raiz / "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
+            doc = raiz / "datos/fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
             doc.write_bytes(doc.read_bytes() + b"x")  # sha256 distinto del b441f5f5… que declara el MANIFEST
             e = self._e("aut19", raiz)
             self.assertFalse(e["ok"])
@@ -347,13 +347,13 @@ class ManifestComunidadDatos(unittest.TestCase):
     def test_negativo_aut19_sin_el_fichero_de_exclusion(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = self._copia_aut19(t)
-            (raiz / "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc").unlink()
+            (raiz / "datos/fuentes/infoelectoral_asambleas_2023/FICHEROS.doc").unlink()
             self.assertFalse(self._e("aut19", raiz)["ok"])
 
     def test_negativo_aut19_con_el_fichero_08_alterado(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = self._copia_aut19(t)
-            f = raiz / "fuentes/infoelectoral_asambleas_2023/08042305_18_19.DAT"
+            f = raiz / "datos/fuentes/infoelectoral_asambleas_2023/08042305_18_19.DAT"
             f.write_bytes(f.read_bytes() + b"\n")
             self.assertIn("sin total oficial independiente", self._e("aut19", raiz)["motivo"])
 

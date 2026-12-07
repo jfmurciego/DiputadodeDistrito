@@ -15,8 +15,8 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
     def test_build_requires_durable_receipts_for_green_chain(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir()
-            ev=root/"motor/territorios/demo/evidencia/catalogo"; ev.mkdir(parents=True)
+            (root/"configuracion").mkdir()
+            ev=root/"territorios/demo/evidencia/catalogo"; ev.mkdir(parents=True)
             digest="a"*64
             for kind,stage in (("territorial_product","M06"),("electoral_source",None),("electoral_product","M08")):
                 payload={"territory_id":"demo","edition":"2025","run_id":123,"artifact_name":(
@@ -26,27 +26,27 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
                 (ev/f"{kind}_2025.json").write_text(json.dumps(payload),encoding="utf-8")
             catalog={"schema":"ddd-preparation-catalog/1.1","territories":[{
                 "territory_id":"demo","name":"Demo","editions":{"2025":{
-                    "contract_path":"motor/territorios/demo/config/demo.yaml",
+                    "contract_path":"territorios/demo/config/demo.yaml",
                     "territorial_sources_prepared":True,"electoral_source_prepared":True,
                     "territorial_product_available":True,"electoral_product_available":True,
                     "territorial_certification":"PASS","production_authorization":"AUTHORIZED",
                     "preparation_evidence":{"run_id":122,"artifact_name":"ddd-source-package-demo-2025-122","artifact_sha256":digest},
                     "evidence":{
-                        "territorial_product":"motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json",
-                        "electoral_source":"motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json",
-                        "electoral_product":"motor/territorios/demo/evidencia/catalogo/electoral_product_2025.json",
+                        "territorial_product":"territorios/demo/evidencia/catalogo/territorial_product_2025.json",
+                        "electoral_source":"territorios/demo/evidencia/catalogo/electoral_source_2025.json",
+                        "electoral_product":"territorios/demo/evidencia/catalogo/electoral_product_2025.json",
                     },
                     "last_valid_checkpoint":{"run_id":123,"stage":"M08"},
                 }}
             },{
                 "territory_id":"candidate","name":"Candidate","editions":{"2025":{
-                    "contract_path":"motor/territorios/candidate/config/candidate.yaml",
+                    "contract_path":"territorios/candidate/config/candidate.yaml",
                     "territorial_sources_prepared":False,"electoral_source_prepared":False,
                     "territorial_product_available":False,"electoral_product_available":False,
                     "territorial_certification":"PREFLIGHT","production_authorization":"PREFLIGHT",
                 }}
             }]}
-            (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog,allow_unicode=True,sort_keys=False),encoding="utf-8")
+            (root/"configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog,allow_unicode=True,sort_keys=False),encoding="utf-8")
             state=build(root,"2025")
             self.assertEqual(state["schema"],"ddd-estado-operativo/2.2")
             self.assertEqual(state["kpis"]["complete_names"],["Demo"])
@@ -57,14 +57,14 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
 
     def test_catalog_flag_without_receipt_is_not_green(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td); (root/"motor/configuracion").mkdir()
+            root=Path(td); (root/"configuracion").mkdir()
             catalog={"territories":[{"territory_id":"demo","name":"Demo","editions":{"2025":{
-                "contract_path":"motor/territorios/demo/config/demo.yaml",
+                "contract_path":"territorios/demo/config/demo.yaml",
                 "territorial_sources_prepared":True,"territorial_product_available":True,
                 "electoral_source_prepared":True,"electoral_product_available":True,
                 "territorial_certification":"PASS","production_authorization":"AUTHORIZED",
             }}}]}
-            (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog),encoding="utf-8")
+            (root/"configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog),encoding="utf-8")
             row=build(root,"2025")["territories"][0]
             self.assertNotEqual(row["g"],"green")
             self.assertNotEqual(row["re"],"green")
@@ -367,7 +367,7 @@ class EstadoOperativoDetalleTests(unittest.TestCase):
                 m08 = str(evidence["electoral_product"]["run_id"])
                 if m06 != m08:
                     # 00 en reutilización: el manifiesto del run M08 acredita que su 04 consumió este M06.
-                    manifest = json.loads((self.root / "motor/territorios" / row["territory_id"]
+                    manifest = json.loads((self.root / "territorios" / row["territory_id"]
                                            / "evidencia/ejecuciones_completas" / f"{m08}.json").read_text(encoding="utf-8"))
                     phases = {str(p["name"])[:2]: p for p in manifest["phases"]}
                     self.assertEqual(m06, str(phases["02"]["run_id"]))
@@ -377,7 +377,7 @@ class EstadoOperativoDetalleTests(unittest.TestCase):
 
     def test_each_territory_reports_its_last_full_run(self):
         for row in self.state["territories"]:
-            folder = self.root / "motor/territorios" / row["territory_id"] / "evidencia/ejecuciones_completas"
+            folder = self.root / "territorios" / row["territory_id"] / "evidencia/ejecuciones_completas"
             runs = [int(p.stem) for p in folder.glob("*.json") if p.stem.isdigit()] if folder.is_dir() else []
             with self.subTest(territory=row["territory_id"]):
                 if not runs:
