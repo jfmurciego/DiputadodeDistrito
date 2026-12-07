@@ -385,7 +385,7 @@ def _raiz_estado_viejo(canonico: bool = False) -> Path:
     from tests._previo_r3 import raiz_previo_r3
     raiz = raiz_previo_r3(canonico=canonico)
     # Configuración, fuentes y contratos del estado congelado (FLUJO, git show del commit base); nunca el vivo.
-    origenes = [(FLUJO, o) for o in [*Path(FLUJO / "configuracion").rglob("*"), *Path(FLUJO / "fuentes").rglob("*"),
+    origenes = [(FLUJO, o) for o in [*Path(FLUJO / "configuracion").rglob("*"), *Path(FLUJO / "datos" / "fuentes").rglob("*"),
                                      *FLUJO.glob("territorios/*/config/**/*")]]
     for base, origen in origenes:
         if origen.is_file():

@@ -29,7 +29,7 @@ def main() -> None:
     parser.add_argument("--environment", choices=["development", "test", "production"], default="development")
     parser.add_argument("--acquisition-mode", choices=["official_live", "verified_snapshot"], default=None)
     args = parser.parse_args()
-    catalog = load_yaml(ROOT / "fuentes/catalogo_oficial.yaml")
+    catalog = load_yaml(ROOT / "datos/fuentes/catalogo_oficial.yaml")
     declaration = load_yaml(ROOT / "territorios/aut02/config/fuentes_oficiales.yaml")
     _, inventory, _, decision = acquire(
         catalog=catalog,

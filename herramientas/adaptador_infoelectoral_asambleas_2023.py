@@ -8,10 +8,10 @@ CAMBIOS: 1.0.1 (T-746e): el run M08 vigente de aut18 y aut19 pasa a 47598808416 
 CAMBIOS: 1.0.0: fichero nuevo.
 ANTERIOR: legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.0_20261206.py
 MOTIVO: T-676. Ceuta y Melilla no tienen parlamento autonómico: su Asamblea se elige el día de las elecciones locales (Estatutos,
-  LO 1/1995 y LO 2/1995, arts. 7 y 8.3; texto del BOE en fuentes/estatutos_asambleas/). El fichero de municipales de Interior del 28-05-2023
+  LO 1/1995 y LO 2/1995, arts. 7 y 8.3; texto del BOE en datos/fuentes/estatutos_asambleas/). El fichero de municipales de Interior del 28-05-2023
   (04202305_MESA.zip, release `fuente-infoelectoral-municipales-202305`) trae sus mesas como municipios 51001 y 52001.
 QUÉ HACE: `extraer` recorta del ZIP (verificado por sha256) las filas de las comunidades 18 y 19 de los ficheros 03, 07, 08, 09 y 10 y las guarda
-  tal cual en fuentes/infoelectoral_asambleas_2023/ (ORIGEN.json: organismo, fecha, bytes, sha256 del ZIP y de cada recorte).
+  tal cual en datos/fuentes/infoelectoral_asambleas_2023/ (ORIGEN.json: organismo, fecha, bytes, sha256 del ZIP y de cada recorte).
   `construir` suma los votos de las mesas por sección y partido (sigla de la fuente tal cual), los lleva al distrito del mapa vigente con
   `doble_vuelta_votos_aut.construir` (nivel sección) y escribe `datos/resultados/doble_vuelta_autonomicas/<aut>/202305/` con `procedencia: oficial` (D-259).
   Cuadre D-17 (TOPE_D17 0,005): el total oficial de la comunidad (fichero 08, sin mirar las mesas; contrastado con el 07) frente a la suma de mesas.
@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import doble_vuelta_votos_aut as dv  # noqa: E402
 
-ORIGEN_DIR = "fuentes/infoelectoral_asambleas_2023"
+ORIGEN_DIR = "datos/fuentes/infoelectoral_asambleas_2023"
 SALIDA_DIR = "datos/resultados/doble_vuelta_autonomicas"
 ELECCION = "202305"
 TOPE_D17 = dv.TOPE_D17

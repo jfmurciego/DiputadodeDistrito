@@ -35,7 +35,7 @@
   "ok": true,
   "total_oficial": 527500,
   "total_oficial_fuente": {
-   "fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+   "fichero": "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv",
    "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"
   },
   "votos_entrada": 520466,

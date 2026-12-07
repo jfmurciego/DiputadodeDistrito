@@ -20,8 +20,8 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_REGISTRY = ROOT / "fuentes/territorios_espana.yaml"
-DEFAULT_CATALOG = ROOT / "fuentes/catalogo_oficial.yaml"
+DEFAULT_REGISTRY = ROOT / "datos/fuentes/territorios_espana.yaml"
+DEFAULT_CATALOG = ROOT / "datos/fuentes/catalogo_oficial.yaml"
 
 
 def load_yaml(path: Path) -> dict:

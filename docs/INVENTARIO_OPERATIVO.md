@@ -16,7 +16,7 @@
 - `.github/workflows/generar-alternativas-territoriales.yml`: cadena
   reutilizable GerryChain, sintética → Aragón 10 → Aragón 50.
 - `.github/workflows/desplegar-visor-publico.yml`: interfaz humana **Publicar Sitio Web**; sólo `workflow_dispatch`, sin ejecución territorial.
-- `.github/workflows/_reutilizable-publicar-sitio.yml`: despliegue técnico común de GitHub Pages; sólo `workflow_call`. La producción territorial actualiza el visor mediante este componente y conserva el snapshot promovido de `publicado/dashboard/`.
+- `.github/workflows/_reutilizable-publicar-sitio.yml`: despliegue técnico común de GitHub Pages; sólo `workflow_call`. La producción territorial actualiza el visor mediante este componente y conserva el snapshot promovido de `datos/publicado/dashboard/`.
 - `.github/workflows/pruebas-ddd.yml`: integración continua automática.
 
 `_reutilizable-bootstrap-territorio.yml` ya no forma parte del árbol operativo:

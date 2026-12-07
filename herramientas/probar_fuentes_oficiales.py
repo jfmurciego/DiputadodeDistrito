@@ -20,7 +20,7 @@ from herramientas.adquirir_fuentes_oficiales import _source_urls
 from herramientas.resolver_fuentes_territorio import build_declaration
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "fuentes/catalogo_oficial.yaml"
+CATALOG = ROOT / "datos/fuentes/catalogo_oficial.yaml"
 
 
 def sha256_file(path: Path) -> str:

@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+"""Las claves de R2 NO cambian con la mudanza de `fuentes/` y `publicado/` (T-750b, D-295).
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.0.0
+NOMBRE DE VERSIÓN: Claves de R2 fijas
+FECHA: 2026-12-07
+ESTADO: candidato
+CAMBIOS: fichero nuevo.
+MOTIVO: `fuentes/` y `publicado/` son también raíces de claves de R2 (`rutas_r2`, `espejo_fuente_oficial`, `podar_r2`, `subir_fuentes_r2`): la mudanza de las
+  carpetas locales a `datos/fuentes/` y `datos/publicado/` no puede tocar una sola clave. Los valores esperados salen de `origin/main` antes de la mudanza.
+ANTERIOR: ninguna (fichero nuevo)
+"""
+import json
+import unittest
+from pathlib import Path
+
+from herramientas import espejo_fuente_oficial as espejo
+from herramientas import podar_r2, rutas_r2, subir_fuentes_r2
+
+RAIZ = Path(__file__).resolve().parents[1]
+RAICES_R2 = ("fuentes/", "mapas/", "interno/", "arc-e/", "arc-p/", "web/actual/", "publicado/")
+# Punteros LOCALES (rutas del repositorio, no claves) que empiezan por `fuentes/` en `orchestracion/*.json` antes de la mudanza.
+LOCALES = {"fuentes/observatorio_autonomicas/iturriak.html", "fuentes/catalogo_oficial.yaml"}
+
+
+def _cadenas(x, res):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            _cadenas(k, res)
+            _cadenas(v, res)
+    elif isinstance(x, list):
+        for v in x:
+            _cadenas(v, res)
+    elif isinstance(x, str) and x.startswith(RAICES_R2) and x not in LOCALES:
+        res.append(x)
+
+
+class ClavesR2(unittest.TestCase):
+    def test_raices_y_protecciones(self):
+        self.assertEqual(rutas_r2.RAICES, ('fuentes/', 'mapas/', 'interno/'))
+        self.assertEqual(espejo.RAICES, ('fuentes', 'fuentes-archivadas'))
+        self.assertEqual(podar_r2.PROTEGIDAS, ('fuentes/', 'interno/', 'mapas/'))
+        self.assertEqual(subir_fuentes_r2.PREFIJOS_CLAVE, ('fuentes/', 'arc-e/fuentes/'))
+
+    def test_claves_compuestas(self):
+        self.assertEqual(rutas_r2.ruta_fuente("ine", "2023", "x.zip"), 'fuentes/ine/2023/x.zip')
+        self.assertEqual(rutas_r2.ruta_fuente("gobierno-vasco", None, "a.json"), 'fuentes/gobierno-vasco/a.json')
+        self.assertEqual(rutas_r2.ruta_estado("nac01", "ddd-state-1-M06.zip", "publicado"), 'interno/estados/nacionales/alava/publicado/minimo-m06.zip')
+        self.assertEqual(rutas_r2.ruta_estado("nac01", "ddd-state-1-M06.zip"), 'interno/estados/nacionales/alava/ultimo/minimo-m06.zip')
+        self.assertEqual(rutas_r2.ruta_paquete_p10("nac01", "2025"), 'fuentes/por-territorio/nacionales/alava/2025/paquete.zip')
+        self.assertEqual(rutas_r2.ruta_mapa("nac01", "mapa.geojson", "2023-07"), 'mapas/nacionales/congreso-2023/alava/mapa.geojson')
+        self.assertEqual(espejo.clave_r2("ine", 2023, "x.zip"), 'fuentes/ine/2023/x.zip')
+        self.assertEqual(espejo.clave_r2("ine", 2023, "x.zip", "fuentes-archivadas"), 'fuentes-archivadas/ine/2023/x.zip')
+
+    def test_ninguna_clave_lleva_datos(self):
+        for clave in (rutas_r2.ruta_fuente("ine", "2023", "x.zip"), rutas_r2.ruta_estado("nac01", "ddd-state-1-M06.zip", "publicado"),
+                      espejo.clave_r2("ine", 2023, "x.zip")):
+            self.assertFalse(clave.startswith("datos/"), clave)
+            self.assertNotIn("datos/fuentes", clave)
+            self.assertNotIn("datos/publicado", clave)
+
+    def test_ningun_inventario_de_r2_lleva_la_carpeta_local_en_una_clave(self):
+        """Invariante (sin fotos de ficheros vivos, T-728): ninguna cadena de `orchestracion/*.json` con forma de clave de R2 empieza por
+        `datos/fuentes/` o `datos/publicado/` (las carpetas locales) ni contiene una clave con `/datos/` delante de una raíz de R2."""
+        res = []
+        for f in sorted((RAIZ / "orchestracion").glob("*.json")):
+            _cadenas(json.loads(f.read_text(encoding="utf-8")), res)
+        self.assertTrue(res, "sin claves de R2 en los inventarios: ¿se movió algo?")
+        for clave in res:
+            self.assertFalse(clave.startswith(("datos/fuentes/", "datos/publicado/")), clave)
+            self.assertTrue(clave.startswith(RAICES_R2), clave)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -103,7 +103,7 @@ def _piezas_provincias(edicion: int) -> list[dict]:
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from herramientas import adquirir_fuentes_oficiales as aq
-    catalogo = aq.load_yaml(ROOT / "fuentes" / "catalogo_oficial.yaml")
+    catalogo = aq.load_yaml(ROOT / "datos/fuentes" / "catalogo_oficial.yaml")
     urls = aq._source_urls(catalogo["sources"]["secciones_censales"], edicion, [{"code": c} for c in PROVINCIAS])
     return [{"cpro": c, "asset": f"secciones_{edicion}_{c}.geojson", "url": u, "sha256": None, "sha256_normalizado": None, "bytes": None} for c, u in zip(PROVINCIAS, urls)]
 

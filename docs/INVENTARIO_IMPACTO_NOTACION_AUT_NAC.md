@@ -1,6 +1,6 @@
 # Inventario de impacto: notación AUTnn / NACnn (T-148, paso 2)
 
-Fecha: 2026-11-10 · Tabla maestra: `configuracion/notacion_territorial.csv` (71 filas: AUT01-19 = CODAUTO del INE; NAC01-52 = CPRO del INE; fuente `fuentes/ine_codigos_territoriales_2026-11-10/`, sha256 en `SHA256SUMS`).
+Fecha: 2026-11-10 · Tabla maestra: `configuracion/notacion_territorial.csv` (71 filas: AUT01-19 = CODAUTO del INE; NAC01-52 = CPRO del INE; fuente `datos/fuentes/ine_codigos_territoriales_2026-11-10/`, sha256 en `SHA256SUMS`).
 
 Hoy el identificador interno (`andalucia`, `congreso_alava`…) y el nombre se usan como clave. La notación nueva se superpone: no sustituye al id interno (paso 4, sin ejecutar).
 Ceuta y Melilla existen en los dos universos: AUT18/AUT19 (autonómica, `ceuta`, `melilla`) y NAC51/NAC52 (Congreso, `congreso_ceuta`, `congreso_melilla`). El código NAC es siempre el CPRO, así que Madrid es AUT13 (comunidad, `madrid`) y NAC28 (provincia, `congreso_madrid`). `pilot_code` del catálogo (`C01`…`C52`) ya coincide con `C` + CPRO.
@@ -17,7 +17,7 @@ Variante «Congreso 350» (`congreso350_*`, 49 ids, `pilot_code` Rnn): no tiene 
 | `.github/workflows/*` | input `territory_id` de tipo `choice` (opciones = catálogo; no hay ids literales en el YAML de la 00) y comprobaciones por test | Cambiar opciones invalida lanzamientos y el test que compara opciones con el catálogo |
 | `orchestracion/publicaciones_visor.json` (197 productos: `territory_id`, id `m06-<id>-<run>`) | registro de solo adición | No se puede reescribir sin romper la regla de solo adición; el visor busca por este id |
 | `orchestracion/archivo_r2.json` y claves R2 `r2://ddd-research-archive/<id>/<run>/…` | archivo de artefactos; campo `territorio` | Renombrar claves en R2 = copiar y borrar; los sha256 se conservan, las rutas no |
-| `orchestracion/estado_operativo.json`, `catalogo_procedencia.json`, `publicado/dashboard/` | tablero y procedencia | Se regeneran, pero el histórico del dashboard usa ids |
+| `orchestracion/estado_operativo.json`, `catalogo_procedencia.json`, `datos/publicado/dashboard/` | tablero y procedencia | Se regeneran, pero el histórico del dashboard usa ids |
 | `datos/abiertos/<id>/` (52 carpetas) e `INDEX.json`, `index.html` | URL pública y claves del índice | Enlaces externos y DOI/citas rotos; cambia el sha256 del índice |
 | `web/visor/` (`app.js`, `v2/`, `nacional/`) y `web/` | lee el registro y `datos_abiertos` por id | Rutas de datos y selector; los textos públicos usan la etiqueta, no el id |
 | `datos/composicion`, `datos/distritos`, `datos/resultados` (incluye `MANIFEST*.json`) | ficheros y manifiestos por id | Manifiestos con sha256 por ruta |

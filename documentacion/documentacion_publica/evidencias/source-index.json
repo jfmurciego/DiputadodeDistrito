@@ -125,7 +125,7 @@
       "bytes": 2452
     },
     {
-      "path": "fuentes/catalogo_oficial.yaml",
+      "path": "datos/fuentes/catalogo_oficial.yaml",
       "sha256": "e303174953e8c98a21f472ed1a555e7186520e82d15541a671701e5015859b83",
       "bytes": 1824
     },

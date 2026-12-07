@@ -11,7 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLA = ROOT / "configuracion" / "notacion_territorial.csv"
-INE = ROOT / "fuentes" / "ine_codigos_territoriales_2026-11-10"
+INE = ROOT / "datos/fuentes" / "ine_codigos_territoriales_2026-11-10"
 # sha256 de las páginas del INE descargadas el 2026-11-10 (literal fijado a mano, no recalculado).
 SHA_INE = {
     "cod_ccaa.htm": "7eef080756423405e404a18ae279e7daad3b325ea5b613cff14f277f8e942851",

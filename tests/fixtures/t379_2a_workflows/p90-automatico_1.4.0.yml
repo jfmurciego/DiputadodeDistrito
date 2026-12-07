@@ -89,7 +89,7 @@ jobs:
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(web/visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|docs/registro/[^/]+\.md)$'
-          RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json)$'
+          RUTAS_ROBOT: '^(orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|territorios/[^/]+/evidencia/.+\.json)$'
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'

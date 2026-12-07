@@ -124,6 +124,14 @@
     {
       "origen": "CONTRIBUTING.md",
       "destino": ".github/CONTRIBUTING.md"
+    },
+    {
+      "origen": "fuentes",
+      "destino": "datos/fuentes"
+    },
+    {
+      "origen": "publicado",
+      "destino": "datos/publicado"
     }
   ],
   "se_quedan": {
@@ -141,8 +149,6 @@
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
     "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
-    "fuentes": "homonimo de la raiz de claves R2 `fuentes/`; no se puede separar por texto sin riesgo de cambiar claves de R2",
-    "publicado": "homonimo de la clave R2 `publicado/` (rutas_r2: hueco publicado); misma razon que fuentes",
     "visor/v2": "visor/v2 (vendor, galeria, datos) lo usan ddd_ensemble/gallery.py (_VENDOR) y p40; se agrupa en web/ en la fase 2 (decisión del Planificador)"
   },
   "modulos_python": {
@@ -281,5 +287,27 @@
     "tests/test_preflight_caceres_n08.py",
     "docs/ESTUDIOS/N08_*",
     "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv"
+  ],
+  "solo_hijos": {
+    "fuentes": [
+      "castilla_la_mancha_autonomicas_2023",
+      "catalogo_oficial.yaml",
+      "crem_murcia_2023",
+      "estatutos_asambleas",
+      "ine_codigos_territoriales_2026-11-10",
+      "infoelectoral_asambleas_2023",
+      "larioja_parlamento_2023",
+      "normativa",
+      "observatorio_autonomicas",
+      "sadei_asturias_2023",
+      "territorios_espana.yaml"
+    ],
+    "publicado": [
+      "dashboard"
+    ]
+  },
+  "lineas_sin_tocar": [
+    "prefijos_r2",
+    "s3://"
   ]
 }

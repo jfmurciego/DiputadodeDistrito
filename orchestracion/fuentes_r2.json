@@ -11,7 +11,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2011.zip": {
@@ -23,7 +23,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2012.zip": {
@@ -35,7 +35,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2013.zip": {
@@ -47,7 +47,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2014.zip": {
@@ -59,7 +59,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2015.zip": {
@@ -71,7 +71,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2016.zip": {
@@ -83,7 +83,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2017.zip": {
@@ -95,7 +95,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2018.zip": {
@@ -107,7 +107,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2019.zip": {
@@ -119,7 +119,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2020.zip": {
@@ -131,7 +131,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2021.zip": {
@@ -143,7 +143,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2022.zip": {
@@ -155,7 +155,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2023.zip": {
@@ -167,7 +167,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2024.zip": {
@@ -179,7 +179,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2025.zip": {
@@ -191,7 +191,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "seccionado_2026.zip": {
@@ -203,7 +203,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "65034.csv.zip": {
@@ -254,7 +254,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "Reutilización citando la fuente (datos abiertos de cada comunidad)",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "galicia_parlamento_2024_lugo_mesas.csv": {
@@ -267,7 +267,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "Reutilización citando la fuente (datos abiertos de cada comunidad)",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "galicia_parlamento_2024_ourense_mesas.csv": {
@@ -280,7 +280,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "Reutilización citando la fuente (datos abiertos de cada comunidad)",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "galicia_parlamento_2024_pontevedra_mesas.csv": {
@@ -293,7 +293,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "Reutilización citando la fuente (datos abiertos de cada comunidad)",
-        "fuente": "fuentes/observatorio_autonomicas/iturriak.html"
+        "fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"
       }
     },
     "30832.csv": {

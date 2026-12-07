@@ -40,7 +40,7 @@ def _pagina(feats, matched=None, siguiente=None) -> bytes:
 class PaginacionOgc(unittest.TestCase):
     def setUp(self):
         self.d = build_declaration("La Rioja", 2025, source_year=2025)
-        self.source = yaml.safe_load((ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
+        self.source = yaml.safe_load((ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
         self.prov = self.d["territory"]["territorial_codes"]
 
     def _recoger(self, fetcher):

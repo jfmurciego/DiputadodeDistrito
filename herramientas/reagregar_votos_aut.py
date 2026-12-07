@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 SALIDA = "datos/resultados/doble_vuelta_autonomicas"
 FUENTES = "orchestracion/fuentes_r2.json"
-INDICE_OBSERVATORIO = "fuentes/observatorio_autonomicas/index.json"
+INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
 OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
 OBSERVATORIO = "herramientas/reagregacion_autonomicas.py"

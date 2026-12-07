@@ -6,7 +6,7 @@ DDD ya tiene un catálogo oficial de fuentes, un catálogo operacional de prepar
 
 | Registro | Responsabilidad |
 |---|---|
-| `fuentes/catalogo_oficial.yaml` | Proveedores, endpoints, formatos y políticas de edición |
+| `datos/fuentes/catalogo_oficial.yaml` | Proveedores, endpoints, formatos y políticas de edición |
 | `configuracion/catalogo_preparacion.yaml` | Preparaciones y referencias acreditadas por territorio |
 | `territorios/<id>/evidencia/` | Recibos, manifiestos y linaje de productos |
 | `orchestracion/publicaciones_visor.json` | Activos utilizados por el visor |
