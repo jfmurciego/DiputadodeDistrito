@@ -22,9 +22,13 @@ CONTENIDO = {"seccionado_2020.zip": b"s20", "seccionado_2015.zip": b"s15", "secc
 STUB_R2 = """#!/usr/bin/env python3
 import os, shutil, sys
 from pathlib import Path
-shutil.copy(Path(os.environ["STUB_R2_DIR"]) / sys.argv[2], sys.argv[3])
+f = Path(os.environ["STUB_R2_DIR"]) / sys.argv[2]
+if not f.is_file():
+    sys.exit(3)  # sin objeto en R2 (como fuente_r2.py)
+shutil.copy(f, sys.argv[3])
 """
 STUB_TABLAS = """#!/usr/bin/env python3
+import modulo_de_usuario  # 1.3.4: como shapely en el runner, solo está en el sitio del usuario (python3 -I no lo ve)
 import os, sys
 from pathlib import Path
 a = sys.argv
@@ -54,6 +58,10 @@ class Arbol(unittest.TestCase):
                   "configuracion/historico_epoca", "herramientas", "orchestracion"):
             (self.raiz / d).mkdir(parents=True)
         self.r2.mkdir()
+        sitio = subprocess.run(["python3", "-c", "import site;print(site.getusersitepackages())"], capture_output=True, text=True,
+                               env={**os.environ, "PYTHONUSERBASE": str(t / "usuario")}).stdout.strip()
+        Path(sitio).mkdir(parents=True)
+        (Path(sitio) / "modulo_de_usuario.py").write_text("", encoding="utf-8")
         self.tmp.mkdir()
         shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
@@ -75,17 +83,20 @@ class Arbol(unittest.TestCase):
         # curl simulado: sirve 22.json (los votos no van por R2)
         self.bin = t / "bin"
         self.bin.mkdir()
-        (self.bin / "curl").write_text('#!/usr/bin/env bash\nwhile [[ $# -gt 0 ]]; do case "$1" in -o) out="$2"; shift 2;; -w) shift 2;; -*) shift;; *) shift;; esac; done\n'
+        (self.bin / "curl").write_text('#!/usr/bin/env bash\nwhile [[ $# -gt 0 ]]; do case "$1" in -o) out="$2"; shift 2;; -w) shift 2;; -*) shift;; *) echo "$1" >> "$STUB_CURL_LOG"; shift;; esac; done\n'
                                         'printf votos > "$out"; printf 200\n', encoding="utf-8")
         (self.bin / "curl").chmod(0o755)
 
     def correr(self, altera=None):
-        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_R2_DIR": str(self.r2), "TMPDIR": str(self.tmp)}
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_R2_DIR": str(self.r2), "TMPDIR": str(self.tmp), "STUB_CURL_LOG": str(self.raiz / "curl.log"), "PYTHONUSERBASE": str(self.raiz.parent / "usuario")}
         if altera:
             env["STUB_ALTERA"] = altera
         destino = self.raiz / "fuentes"
+        destino.mkdir(exist_ok=True)
+        # 1.3.4: `-E` no es `-I`: un módulo plantado en la carpeta de datos (que además es el cwd) NO debe ejecutarse; solo el del sitio del usuario
+        (destino / "modulo_de_usuario.py").write_text("raise SystemExit(99)\n", encoding="utf-8")
         r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
-                           capture_output=True, text=True, env=env)
+                           capture_output=True, text=True, env=env, cwd=destino)
         return r, destino
 
 class ControlT364(Arbol):
@@ -95,6 +106,16 @@ class ControlT364(Arbol):
         for e in EPOCAS:
             self.assertEqual((d / f"poblacion_seccion_{e}.csv").read_bytes(), _tabla(e))
         self.assertEqual(list(self.tmp.iterdir()), [])
+
+    def test_el_29005_sin_objeto_en_r2_para_sin_ir_al_ine_vivo(self):
+        (self.r2 / "29005.csv").unlink()  # P76 aún no lo ha subido: rc 3
+        r, d = self.correr()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ERROR D-198: R2 sin 29005.csv", r.stderr)
+        self.assertIn("P76", r.stderr)
+        curl = (self.raiz / "curl.log")
+        self.assertFalse(curl.exists() and "29005" in curl.read_text(), "no debe tocar el INE vivo para el 29005")
+        self.assertFalse((d / "29005.csv").exists())
 
     def test_una_tabla_distinta_para_antes_de_dejar_resultados(self):
         for e in ("2011-11", "2016-06", "2019-11"):  # la de la elección bajada y otras que ya no se miraban

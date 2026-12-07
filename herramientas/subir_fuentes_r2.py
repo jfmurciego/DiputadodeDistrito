@@ -3,11 +3,12 @@
 """Sube a R2 las fuentes del índice que faltan (T-670; D-126, D-198): el equivalente en Python del .ps1 del espejo, para P70.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.3.1
 NOMBRE DE VERSIÓN: Subir a R2 las fuentes del índice que faltan
-FECHA: 2026-12-06
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py
+ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py
+CAMBIOS: 1.3.1 (T-599, ensayo 47727356252, D-198): el release fuente-ine-padron-29005 solo tiene el asset `29005.csv`, SIN MANIFIESTO.json: `declara` daba None y P76 iba al INE (TLS no válido en el runner). Un asset de un release de una sola fuente (TAG_POR_ASSET) que está en el release se toma de él aunque no haya manifiesto (`en_release`); el sha256 y los bytes del ÍNDICE se comprueban igual tras bajarlo y, si no coinciden, NO se sube (FUENTES_RELEASE_HUELLA_DISTINTA, inmutable). El Censo 2011 sigue exigiendo manifiesto.
 CAMBIOS: 1.3.0 (T-747c): (1) `65034.csv.zip` (padrón por sección del INE, tabla 65034) entra como pieza opcional del grupo `padron` y se toma PRIMERO del repositorio: las partes `inputs/partes/<nombre>.part00…` se concatenan en orden y la unión debe tener el sha256 y los bytes del índice (cada parte se contrasta además con `MANIFEST_PARTES.sha256` si está, y falta alguna que el manifiesto liste: FUENTES_PARTE_AUSENTE); un 403 o error de red al mirar R2 o el release de una pieza deja fallida esa pieza y no corta las demás; solo si no hay partes se va al release de espejo y, al final, al INE (nunca con TLS desactivado). (2) Cada pieza con su resultado: una pieza que choca con D-198 (clave de R2 con otra huella o sin huella verificable, o release de espejo con otra huella que el índice) ya no PARA todo: esa pieza queda `fallida` (y nunca se pisa) y las demás se procesan; el código sigue siendo 3 si alguna es D-198, 1 si falla otra, 0 si ninguna. Los demás efectos, idénticos.
 CAMBIOS: 1.2.0 (T-599): `29005.csv` (padrón municipal del INE, tabla de población de las generales por época) entra en el grupo `padron` y se toma de su propio release de espejo `fuente-ine-padron-29005`
   (`ReleasesEspejo` elige el release por asset; el del Censo 2011 sigue siendo `fuente-ine-censo2011-2011`). Mismas garantías que T-691 (D-198: huella distinta del índice PARA con código 3).
@@ -249,6 +250,11 @@ class ReleaseEspejo:
                 return {"sha256": pz.get("sha256"), "bytes": pz.get("bytes")}
         return None
 
+    def en_release(self, asset: str) -> bool:
+        """True si el release (por tag) tiene el asset, con o sin manifiesto (T-599: los de una sola fuente no llevan MANIFIESTO.json)."""
+        self._cargar()
+        return asset in self._assets
+
     def bajar(self, asset: str, destino: Path) -> tuple[str, int]:
         self._cargar()
         h, n = hashlib.sha256(), 0
@@ -281,6 +287,9 @@ class ReleasesEspejo:
 
     def declara(self, asset: str) -> dict | None:
         return self._de(asset).declara(asset)
+
+    def en_release(self, asset: str) -> bool:
+        return self._de(asset).en_release(asset)
 
     def bajar(self, asset: str, destino: Path) -> tuple[str, int]:
         return self._de(asset).bajar(asset, destino)
@@ -397,7 +406,7 @@ def subir_faltantes(piezas: list[Pieza], r2, trabajo: Path, bajar: Callable[[str
                 sha, n = medido
                 if sha != p.sha256 or n != p.bytes:
                     raise FuentesError(SALIDA_FALLO, f"FUENTES_HUELLA_DISTINTA: la unión de las partes del repositorio de {p.nombre} no coincide con el índice; NO se sube. medido sha256={sha} bytes={n}; índice sha256={p.sha256} bytes={p.bytes}")
-            elif release is not None and release.declara(_asset(p)) is not None:
+            elif release is not None and (release.declara(_asset(p)) is not None or (_asset(p) in TAG_POR_ASSET and getattr(release, "en_release", lambda _a: False)(_asset(p)))):
                 log(f"{p.nombre}: se toma del release {_tag_del_release(release, p)}")
                 sha, n = release.bajar(_asset(p), destino)
                 if sha != p.sha256 or n != p.bytes:

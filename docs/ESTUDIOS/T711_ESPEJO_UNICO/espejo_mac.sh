@@ -1,10 +1,10 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.2
-# FECHA: 2026-12-06
+# VERSIÓN: 1.0.3
+# FECHA: 2026-12-07
 # ESTADO: candidato
-# ANTERIOR: legacy/espejo_unico_mac_t711_v1.0.1_20261206.sh
-# CAMBIOS: 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo (T-711). Un único guion para el Mac del propietario (zsh o sh) que sustituye a docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh y a docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh:
+# ANTERIOR: legacy/espejo_unico_mac_t711_v1.0.2_20261207.sh
+# CAMBIOS: 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo (T-711). Un único guion para el Mac del propietario (zsh o sh) que sustituye a docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh y a docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh:
 #   baja SOLO lo que falte, de cualquier edición o fuente que declaren orchestracion/espejo_ine_ogc_secciones.json y orchestracion/fuentes_r2.json (sin listas escritas a mano). Todo el trabajo lo hace
 #   herramientas/espejo_unico.py (que reutiliza espejo_ine_ogc.py y subir_fuentes_r2.py); este guion solo lo trae de main, comprueba su sha256 (el de abajo) y lo ejecuta.
 # MOTIVO: Interior, el INE y otros portales rechazan la nube; dos guiones con dos listas se quedaban viejos con cada edición nueva.
@@ -23,7 +23,7 @@ export PATH
 LC_ALL=C
 export LC_ALL
 REPO="jfmurciego/DiputadodeDistrito"
-UNICO_SHA256="7bc8c119561a21be13b8ce010bb328f25b9879dedef267ffa244541e4c0a14c3"
+UNICO_SHA256="c5f9251e503b5df5a02b1d5d7a05db37216d21e5d7535f9fa22ba543e71dc4fe"
 TRABAJO="${DDD_TRABAJO:-$HOME/ddd-espejo}"
 
 fallo() { echo "ERROR: $1" >&2; exit 1; }

@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.975
+Versión: 1.0.978
 Fecha: 2026-12-07
-Alcance: T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2
+Alcance: T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-07_t599-votos-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d7d4b3d69dca0af5b73abe93ba3a638ef0550662
+Cambios/motivo: entrada docs/registro/2026-12-07_t747f-homologacion-aut17.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:55cf5f915b7ed5fdb32d238781c37b0456927569
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:d7d4b3d69dca0af5b73abe93ba3a638ef0550662
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.978 · [2026-12-07 — T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)](registro/2026-12-07_t747f-homologacion-aut17.md)
+- 1.0.977 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.4: la tabla de población ve las librerías instaladas en el sitio del usuario](registro/2026-12-07_t599-ensayo-sitio-usuario.md)
+- 1.0.976 · [2026-12-07 — T-599 — el padrón 29005 sale solo de R2 y P76 lo toma de su release sin manifiesto](registro/2026-12-07_t599-29005-r2.md)
 - 1.0.975 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2](registro/2026-12-07_t599-votos-r2.md)
 - 1.0.974 · [2026-12-06 — T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»](registro/2026-12-06_t752-clasificacion-docs-y-ramas.md)
 - 1.0.973 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 4 (15 de 57)](registro/2026-12-05_claude-t730-lote4.md)
