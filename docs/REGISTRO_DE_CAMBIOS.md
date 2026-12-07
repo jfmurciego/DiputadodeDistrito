@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.978
+Versión: 1.0.980
 Fecha: 2026-12-07
-Alcance: T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)
+Alcance: T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-07_t747f-homologacion-aut17.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:55cf5f915b7ed5fdb32d238781c37b0456927569
+Cambios/motivo: entrada docs/registro/2026-12-07_t599-ensayo-en-seco.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:701fb023cb7e3f4babffdbdc48da2a622a1076f5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:55cf5f915b7ed5fdb32d238781c37b0456927569
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.980 · [2026-12-07 — T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)](registro/2026-12-07_t599-ensayo-en-seco.md)
+- 1.0.979 · [2026-12-06 — T-000 — Operador: tablas «Ejecutado» de las fichas de autorización](registro/2026-12-06_operador-ejecutado-fichas.md)
 - 1.0.978 · [2026-12-07 — T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)](registro/2026-12-07_t747f-homologacion-aut17.md)
 - 1.0.977 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.4: la tabla de población ve las librerías instaladas en el sitio del usuario](registro/2026-12-07_t599-ensayo-sitio-usuario.md)
 - 1.0.976 · [2026-12-07 — T-599 — el padrón 29005 sale solo de R2 y P76 lo toma de su release sin manifiesto](registro/2026-12-07_t599-29005-r2.md)

@@ -218,7 +218,7 @@ class Campana(unittest.TestCase):
         self.assertEqual((entradas["alcance"]["default"], entradas["alcance"]["options"]),
                          ("Mapa y resultados", ["Mapa y resultados", "Solo el mapa"]))  # T-613: territorial_only de la 00
         self.assertEqual((entradas["modo"]["default"], entradas["modo"]["options"]),
-                         ("Solo comprobar", ["Solo comprobar", "Comprobar y lanzar"]))
+                         ("Solo comprobar", ["Solo comprobar", "Comprobar y lanzar", "Ensayo en seco de la época"]))  # T-599 (p00 1.5.3): tercera opción, solo ids de época y desde main
         self.assertEqual((entradas["publicar"]["default"], entradas["publicar"]["options"]), ("no", ["no", "sí"]))
         self.assertNotIn("2026-11", json.dumps(entradas, ensure_ascii=False))  # el ensayo ya no se ofrece
 
