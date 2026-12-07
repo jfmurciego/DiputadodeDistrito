@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-07 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 Qué vigila: el `run:` real del paso, con `gh` simulado, decide igual con la herramienta en motor/herramientas/ (main tras la
-mudanza) y en herramientas/ (main anterior: la PR de la mudanza); sin ninguna de las dos falla (no se omite en silencio).
+mudanza) y en la raíz (main anterior: la PR de la mudanza); sin ninguna de las dos falla (no se omite en silencio).
 """
 from __future__ import annotations
 

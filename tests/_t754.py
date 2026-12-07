@@ -61,7 +61,7 @@ PARES = (
     ("(root / 'motor' / 'territorios').glob(", "(root / 'territorios').glob("),
     ('_main/motor/herramientas/pruebas_web_r2.py', '_main/herramientas/pruebas_web_r2.py'),
     # P90 `revisor_comprobar`: la herramienta de main, en motor/ o (main anterior a la mudanza) en la raíz.
-    ('E=motor/herramientas/exigir_revision.py; [[ -f "$E" ]] || E=herramientas/exigir_revision.py  # T-754: main anterior a la mudanza\ndecision="$(python3 "$E" --ficheros',
+    ('E=motor/herramientas/exigir_revision.py; [[ -f "$E" ]] || E="${E#motor/}"  # T-754: main anterior a la mudanza\ndecision="$(python3 "$E" --ficheros',
      'decision="$(python3 motor/herramientas/exigir_revision.py --ficheros'),
     # datos/composicion es del motor (motor/datos/composicion).
     ('git add -A motor/datos/composicion\n', 'git add -A datos/composicion\n'),
