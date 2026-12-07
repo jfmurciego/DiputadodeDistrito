@@ -92,8 +92,11 @@ class Arbol(unittest.TestCase):
         if altera:
             env["STUB_ALTERA"] = altera
         destino = self.raiz / "fuentes"
+        destino.mkdir(exist_ok=True)
+        # 1.3.4: `-E` no es `-I`: un módulo plantado en la carpeta de datos (que además es el cwd) NO debe ejecutarse; solo el del sitio del usuario
+        (destino / "modulo_de_usuario.py").write_text("raise SystemExit(99)\n", encoding="utf-8")
         r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
-                           capture_output=True, text=True, env=env)
+                           capture_output=True, text=True, env=env, cwd=destino)
         return r, destino
 
 class ControlT364(Arbol):
