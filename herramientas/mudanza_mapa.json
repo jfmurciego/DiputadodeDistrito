@@ -124,6 +124,74 @@
     {
       "origen": "CONTRIBUTING.md",
       "destino": ".github/CONTRIBUTING.md"
+    },
+    {
+      "origen": "modulos",
+      "destino": "motor/modulos"
+    },
+    {
+      "origen": "ddd_core",
+      "destino": "motor/ddd_core"
+    },
+    {
+      "origen": "ddd_motor2",
+      "destino": "motor/ddd_motor2"
+    },
+    {
+      "origen": "ddd_ensemble",
+      "destino": "motor/ddd_ensemble"
+    },
+    {
+      "origen": "paquetes",
+      "destino": "motor/paquetes"
+    },
+    {
+      "origen": "configuracion",
+      "destino": "motor/configuracion"
+    },
+    {
+      "origen": "territorios",
+      "destino": "motor/territorios"
+    },
+    {
+      "origen": "orchestracion",
+      "destino": "motor/orchestracion"
+    },
+    {
+      "origen": "inputs",
+      "destino": "motor/inputs"
+    },
+    {
+      "origen": "herramientas",
+      "destino": "motor/herramientas"
+    },
+    {
+      "origen": "datos/composicion",
+      "destino": "motor/datos/composicion"
+    },
+    {
+      "origen": "datos/movilidad",
+      "destino": "motor/datos/movilidad"
+    },
+    {
+      "origen": "datos/naturalidad",
+      "destino": "motor/datos/naturalidad"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T64_comarcas_partidos",
+      "destino": "motor/docs/ESTUDIOS/T64_comarcas_partidos"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012",
+      "destino": "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_CACERES_20261012",
+      "destino": "motor/docs/ESTUDIOS/N08_CACERES_20261012"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013",
+      "destino": "motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013"
     }
   ],
   "se_quedan": {
@@ -178,7 +246,44 @@
     "configuracion/m04_engine.json",
     "configuracion/politica_generacion_territorial_2025.yaml",
     "configuracion/partidos_judiciales.csv",
-    "configuracion/notacion_territorial.csv"
+    "configuracion/notacion_territorial.csv",
+    "territorios/**",
+    "configuracion/**",
+    "orchestracion/**",
+    "inputs/**",
+    "herramientas/reanudacion.py",
+    "herramientas/rutas_logicas.py",
+    "herramientas/comparar_huellas_motor.py",
+    "tests/test_t754_huellas_nombre_logico.py",
+    "motor/modulos/**",
+    "motor/configuracion/retirados_del_arbol.tsv",
+    "motor/ddd_core/**",
+    "motor/ddd_motor2/**",
+    "motor/herramientas/verificar_evidencia_n08_readonly.py",
+    "motor/herramientas/mudanza.py",
+    "motor/herramientas/mudanza_mapa.json",
+    "motor/ddd_ensemble/**",
+    "motor/herramientas/pruebas_web_r2.py",
+    "motor/herramientas/mudanza_base.json",
+    "motor/herramientas/mudanza_ficheros_reescritos.txt",
+    "motor/paquetes/**",
+    "motor/datos/composicion/**",
+    "motor/datos/movilidad/**",
+    "motor/datos/naturalidad/**",
+    "motor/herramientas/huella_checkpoint_motor.py",
+    "motor/herramientas/huella_checkpoint_m05.py",
+    "motor/configuracion/m04_engine.json",
+    "motor/configuracion/politica_generacion_territorial_2025.yaml",
+    "motor/configuracion/partidos_judiciales.csv",
+    "motor/configuracion/notacion_territorial.csv",
+    "motor/territorios/**",
+    "motor/configuracion/**",
+    "motor/orchestracion/**",
+    "motor/inputs/**",
+    "motor/herramientas/reanudacion.py",
+    "motor/herramientas/rutas_logicas.py",
+    "motor/herramientas/comparar_huellas_motor.py",
+    "motor/docs/ESTUDIOS/**"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -280,6 +385,20 @@
     "herramientas/verificar_evidencia_n08_readonly.py",
     "tests/test_preflight_caceres_n08.py",
     "docs/ESTUDIOS/N08_*",
-    "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv"
+    "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv",
+    "motor/modulos/*",
+    "motor/ddd_core/*",
+    "motor/ddd_motor2/*",
+    "motor/ddd_ensemble/*",
+    "motor/paquetes/deslinde/*",
+    "motor/configuracion/m04_engine.json",
+    "motor/configuracion/politica_generacion_territorial_2025.yaml",
+    "motor/configuracion/partidos_judiciales.csv",
+    "motor/configuracion/notacion_territorial.csv",
+    "motor/herramientas/huella_checkpoint_motor.py",
+    "motor/herramientas/huella_checkpoint_m05.py",
+    "motor/herramientas/verificar_evidencia_n08_readonly.py",
+    "motor/docs/ESTUDIOS/N08_*",
+    "motor/docs/ESTUDIOS/T64_*/comarcas_agrarias.csv"
   ]
 }

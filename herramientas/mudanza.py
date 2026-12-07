@@ -9,7 +9,7 @@ FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754 paso 2): `huellas --ref` compara por NOMBRE LÓGICO: cada fichero de huella de la rama destino se busca
   en el árbol en su ruta movida según el mapa (`mover`), no en la de la rama destino; así la mudanza del motor a motor/ no
-  cuenta como cambio de huella y cualquier cambio de contenido, sí.
+  cuenta como cambio de huella y cualquier cambio de contenido, sí. Igual en `base` (se niega si la mudanza cambia una huella).
   1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
   normal (VERSIÓN + legacy: test_r015/t545), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
   incoherentes. El control de huellas contra la base pasa a `mudanza.py huellas [--ref REF]` (compara el árbol con la rama destino; lo corren las PR de mudanza), porque el sha fijo
@@ -438,7 +438,9 @@ def cmd_base(args) -> int:
         else:
             no_mec.add(nuevo)
     huellas = _ficheros_de_huella(commit, mapa["huellas"])
-    cambian = [r for r, sha in huellas.items() if not (RAIZ / r).is_file() or __import__("hashlib").sha256((RAIZ / r).read_bytes()).hexdigest() != sha]
+    movido = dict(movimientos(mapa, list(huellas)))  # T-754: por nombre lógico (ruta en `ref`), leído en su ruta movida
+    cambian = [r for r, sha in huellas.items() if not (RAIZ / movido.get(r, r)).is_file()
+               or __import__("hashlib").sha256((RAIZ / movido.get(r, r)).read_bytes()).hexdigest() != sha]
     if cambian:
         print("ERROR: la mudanza cambia ficheros de huella:", *cambian[:20], sep="\n  ")
         return 1
