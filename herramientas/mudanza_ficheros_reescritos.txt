@@ -292,10 +292,6 @@ operacion/requirements-banco-motor.lock
 operacion/requirements-exacto.lock
 operacion/requirements-gerrychain-m05.lock
 orchestracion/mapa_almacenamiento.yaml
-paquetes/deslinde/requirements-deslinde.lock
-paquetes/deslinde/src/deslinde/exacto.py
-paquetes/deslinde/src/deslinde/formacion.py
-paquetes/deslinde/src/deslinde/pulido.py
 pruebas/evals/oro/LIBRO_DE_COSTES.md
 pruebas/evals/revisiones/PR-425_2d1b9f42.json
 territorios/aut02/README.md

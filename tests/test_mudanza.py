@@ -134,6 +134,30 @@ class Mudanza(unittest.TestCase):
             fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
             self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
 
+    def test_las_huellas_m04_m05_motor2_y_n08_no_cambian(self):
+        """D-293 fase 1: nada de lo que entra en las huellas (M04, M05, motor2, N08) ni en `ddd_core`, `modulos`, `ddd_motor2`, `ddd_ensemble`
+        y el paquete Deslinde cambia respecto a la base (contenido y ruta); `mudanza.py base` se niega a generar la base si cambia."""
+        base = json.loads((RAIZ / "herramientas/mudanza_base.json").read_text(encoding="utf-8"))
+        for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
+                         "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
+            self.assertIn(esperado, base["huellas"])
+        self.assertEqual(mudanza.comprobar_huellas(), [])
+
+    def test_control_negativo_de_las_huellas(self):
+        import hashlib
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "ddd_core").mkdir()
+            (raiz / "ddd_core/m04_x.py").write_text("X = 1\n", encoding="utf-8")
+            base = raiz / "base.json"
+            base.write_text(json.dumps({"huellas": {"ddd_core/m04_x.py": hashlib.sha256(b"X = 1\n").hexdigest()}}), encoding="utf-8")
+            self.assertEqual(mudanza.comprobar_huellas(raiz, base), [])
+            (raiz / "ddd_core/m04_x.py").write_text("X = 2  # ruta reescrita\n", encoding="utf-8")  # contenido distinto: cambia la huella
+            self.assertTrue(any("cambia respecto a la base" in f for f in mudanza.comprobar_huellas(raiz, base)))
+            (raiz / "ddd_core/m04_x.py").unlink()  # movido: la ruta es parte de la huella
+            self.assertTrue(any("ya no existe" in f for f in mudanza.comprobar_huellas(raiz, base)))
+
     def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
         import re
         p90 = (RAIZ / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")

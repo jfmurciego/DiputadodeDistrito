@@ -1129,7 +1129,7 @@ def formar(secciones: Iterable[Seccion], aristas: Iterable[tuple], reglas: Regla
     try:
         import ortools  # noqa: PLC0415
     except ImportError as exc:
-        raise RuntimeError("FORMACION_SIN_ORTOOLS: instala operacion/requirements-exacto.lock (--no-deps --require-hashes)") from exc
+        raise RuntimeError("FORMACION_SIN_ORTOOLS: instala requirements-exacto.lock (--no-deps --require-hashes)") from exc
     tiempos = {"nivel1": TIEMPO_NIVEL1, "nivel2": TIEMPO_NIVEL2, "presupuesto": PRESUPUESTO, "reloj": TOPE_RELOJ,
                **(tiempos or {})}
     import time  # noqa: PLC0415
