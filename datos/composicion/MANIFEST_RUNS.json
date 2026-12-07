@@ -148,6 +148,13 @@
    "secciones": 343,
    "sha256_csv": "89af9031a66a8fa01121e7ee532cfe0a2c8963ca621361f5839f79769c7e720a"
   },
+  "runs/aut17_47713023418.csv": {
+   "territorio": "aut17",
+   "run_id": "47713023418",
+   "sha256_m06": "87b5aa9d5a22e6c7d9dce76d443af068c4395c0401d7b5b62f36050abd1975a5",
+   "secciones": 343,
+   "sha256_csv": "8188163fb702882c06f23db63738aeb46d38f6b4aa1427b1d695d4adccfd91d0"
+  },
   "runs/aut18_43755466122.csv": {
    "territorio": "aut18",
    "run_id": "43755466122",

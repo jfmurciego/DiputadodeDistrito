@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.2 · FECHA: 2026-12-07 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.1_20261207.sh
+# VERSIÓN: 1.3.3 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.2_20261207.sh
+# CAMBIOS: 1.3.3: T-599 (ensayo 47727356252, D-198): 29005.csv solo sale de R2 (clave 29005_82ec11d6a428.csv del índice, sha256 del índice); sin objeto o sin credenciales (rc 3) PARA con aviso (exit 1) y NUNCA prueba el INE vivo (el runner no valida su certificado: falló en TLS). Sube la pieza P76 desde el release fuente-ine-padron-29005.
 # CAMBIOS: 1.3.2: T-599 (ensayo 47720959235, D-198): los votos del Observatorio (nazioenbehatokia/<ruta>) se toman PRIMERO de R2 con la huella del índice (patrón 1mun00/T-448); el sitio vivo sirvió otro contenido en nac22 (e3af4dab… != 0e144f90…) y solo queda como alternativa si R2 no tiene el objeto o faltan credenciales (rc 3), siempre con sha256 fail-closed.
 # CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Las sumas de T-364 fijan el 29005 antiguo: se pasa tras ellas una línea con la huella actual del índice (la herramienta 1.2.0 no cambia). Control de identidad ANTES de dejar nada en la carpeta destino: las tablas se generan en un directorio temporal y se comparan las CINCO con las de los contratos (= las de T-364, herramienta 1.2.0); si alguna cambia, se borra lo temporal y PARA (exit 1) con el aviso D-198 (decide el propietario), sin resultados parciales. Corre en la primera ejecución real del ensayo (el test con los insumos reales se salta en CI). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
 #   fallaba con «unable to get local issuer certificate». Cada fuente que tiene entrada en orchestracion/fuentes_r2.json (el seccionado del año, los de los donantes,
@@ -25,7 +26,7 @@ RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"
 C="$RAIZ/configuracion/historico_epoca/contrato_${E/-/_}.json"
 mkdir -p "$D"
 leer() { python3 -c "import json,sys;c=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$C" "$1"; }
-bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2]
+bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2] [solo_r2: sin R2 PARA, no se prueba el INE]
   if [[ -f "$2" ]] && [[ "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]]; then echo "ya está: $2"; return; fi
   if [[ -n "${4:-}" ]]; then
     rc=0; python3 -I "$RAIZ/herramientas/fuente_r2.py" bajar "$4" "$2" || rc=$?
@@ -35,6 +36,9 @@ bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2]
       echo "OK $2 (R2 $4)"; return
     elif [[ "$rc" != 3 ]]; then
       echo "ERROR R2 $4 (rc $rc)" >&2; exit 1
+    fi
+    if [[ -n "${5:-}" ]]; then
+      echo "ERROR D-198: R2 sin $4 (rc 3: sin objeto o sin credenciales) y esta fuente no se prueba en el INE vivo: sube la pieza con P76 (release espejo) y relanza" >&2; exit 1
     fi
     echo "R2 sin $4 (rc 3: sin objeto o sin credenciales): se prueba el INE" >&2
   fi
@@ -75,7 +79,7 @@ TABLA="$D/$(leer "c['poblacion']['fichero']")"
 if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # T-364 (D-128, #840): padrón municipal 29005 y los seccionados de 2015, 2016, 2019 y 2020 (huellas de T-357/T-364)
   SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/orchestracion/fuentes_r2.json")"
-  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv
+  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv solo_r2
   mkdir -p "$D/seccionados"
   for y in 2015 2016 2019 2020; do
     sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1}' "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt")
