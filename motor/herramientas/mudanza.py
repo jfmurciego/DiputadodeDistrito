@@ -536,7 +536,7 @@ def cmd_base(args) -> int:
     ficheros: dict[str, dict] = {}
     no_mec = set()
     adaptados: dict[str, dict] = {}
-    for linea in _git("-c", "diff.renameLimit=50000", "diff", "--name-status", "-M", commit, "HEAD")  # T-754: sin tope de renombrados.split("\n"):
+    for linea in _git("-c", "diff.renameLimit=50000", "diff", "--name-status", "-M", commit, "HEAD").split("\n"):  # T-754: sin tope de renombrados
         c = linea.split("\t")
         if len(c) < 2 or c[0] in ("A", "D") or c[0] == "R100":
             continue
