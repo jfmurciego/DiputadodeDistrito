@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: la P12 de aut18 y aut19 sale de la fuente oficial por mesa de Interior, no del snapshot de EleccionesDB (T-741)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS 1.1.0 (T-745): La Rioja también sale del snapshot (`SERVIDAS_POR_FUENTE_OFICIAL`); el resto, igual.
+ANTERIOR: legacy/tests/test_t741_asambleas_p12_v1.0.0_20261205.py
 FUNCIÓN: (1) los dos contratos de `configuracion/contratos_infoelectoral.yaml` casan con los recortes oficiales guardados (sha256 de ORIGEN.json),
   leídos con un lector propio de este test (posiciones de FICHEROS.doc), no con el código de la herramienta; (2) la conversión REAL (`convert`, el
   paso de la P12) sobre un ZIP con esos recortes da el mismo resumen y un paquete con los votos por sección y partido de los ficheros; (3) las siglas
@@ -254,7 +255,7 @@ class Encaminado(unittest.TestCase):
             self.assertNotIn(eid, edb.ELECTIONS)
             self.assertIn(eid, edb.ELECTIONS_SNAPSHOT)
             self.assertIn(eid, edb.SERVIDAS_POR_INTERIOR)
-        self.assertEqual(set(edb.ELECTIONS) | set(edb.SERVIDAS_POR_INTERIOR), set(edb.ELECTIONS_SNAPSHOT))
+        self.assertEqual(set(edb.ELECTIONS) | set(edb.SERVIDAS_POR_FUENTE_OFICIAL), set(edb.ELECTIONS_SNAPSHOT))  # T-745: + La Rioja
         self.assertEqual(len(edb.ELECTIONS_SNAPSHOT), 12)
 
     def test_el_snapshot_conserva_las_12_elecciones_y_su_sha256(self):

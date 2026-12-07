@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "datos/composicion/runs/aut17_43754082828.csv",
+ "composicion_ruta": "datos/composicion/runs/aut17_47713023418.csv",
  "comunidad": "aut17",
  "cuadre": {
   "aproximado_en_distrito": true,
@@ -32,8 +32,8 @@
    "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto",
    "secciones": 1
   },
-  "calendario": "5c866ec5fc13c48f08e7b7e27bca0b8af91b4914c3695fbf55df855298e05cd5",
-  "composicion": "89af9031a66a8fa01121e7ee532cfe0a2c8963ca621361f5839f79769c7e720a",
+  "calendario": "7103c96d100b3c7b274ad04cbb810f6ee81cb9cada7fdb9465a678b42a6ab120",
+  "composicion": "8188163fb702882c06f23db63738aeb46d38f6b4aa1427b1d695d4adccfd91d0",
   "historicos": {
    "2024": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"
   },
@@ -46,7 +46,7 @@
  },
  "peso": "poblacion (D-13)",
  "procedencia": "secundaria",
- "run_m08": "43754082828",
+ "run_m08": "47713023418",
  "schema": "ddd.reagregacion-autonomicas/1.0",
  "seccionado_historico": 2024,
  "territorio": "aut17"

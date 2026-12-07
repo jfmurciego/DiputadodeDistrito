@@ -3,12 +3,12 @@
 """Espejo único desde el ordenador del propietario: baja SOLO lo que falta, de cualquier edición o fuente oficial que declaren los índices (T-711).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.3
 NOMBRE DE VERSIÓN: Espejo único de fuentes oficiales (OGC del INE por edición + Censo 2011)
-FECHA: 2026-12-06
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/espejo_unico_v1.0.0_20261203.py
-CAMBIOS: 1.0.1 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.2.0 añade `29005.csv` al grupo padron; este espejo sigue saltando las tablas csv_bdsc, que van por su propio guion). 1.0.0: fichero nuevo (T-711). Sustituye a los guiones de T-683/T-683c (docs/ESTUDIOS/T683_ESPEJO_INE) y de T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011): en vez de una lista escrita a mano por guion, lee
+ANTERIOR: legacy/herramientas/espejo_unico_v1.0.2_20261207.py
+CAMBIOS: 1.0.3 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.1: el 29005 se toma de su release aunque no tenga MANIFIESTO.json). 1.0.2 (T-747c): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.0: `65034.csv.zip` desde el repositorio y cada pieza con su resultado). 1.0.1 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.2.0 añade `29005.csv` al grupo padron; este espejo sigue saltando las tablas csv_bdsc, que van por su propio guion). 1.0.0: fichero nuevo (T-711). Sustituye a los guiones de T-683/T-683c (docs/ESTUDIOS/T683_ESPEJO_INE) y de T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011): en vez de una lista escrita a mano por guion, lee
   `orchestracion/espejo_ine_ogc_secciones.json` (todas las ediciones y sus 52/53 piezas) y `orchestracion/fuentes_r2.json` (las piezas que P76 toma del release, `subir_fuentes_r2.seleccionar_piezas`), mira
   qué assets ya tiene cada release y baja únicamente los que faltan. Reutiliza `espejo_ine_ogc` (huella_normalizada, validar_provincia, ediciones) y `subir_fuentes_r2` (RELEASE_TAG, seleccionar_piezas): no copia su lógica.
 MOTIVO: Interior, el INE y otros portales rechazan la nube y los runners; la descarga se hace desde casa del propietario. Dos guiones con dos listas se quedaban viejos cada vez que se añadía una edición.
@@ -48,7 +48,7 @@ UA = "DiputadoDeDistrito/2.1 (+espejo INE)"
 # sha256 de los ayudantes que se descargan fuera del repositorio; un test comprueba que son los de los ficheros (cambiar un ayudante obliga a regenerar el guion)
 AYUDANTES = {
     "herramientas/espejo_ine_ogc.py": "585bb7dad3f16551f4a49d14b30cf301fe8af3847cf9d7b85bd52ef58b60f27f",
-    "herramientas/subir_fuentes_r2.py": "3006fe683ba5b1ce289770f1129895d7e489b682d2f19229b92ac7f641808894",
+    "herramientas/subir_fuentes_r2.py": "cfd34e6c8a247faff0b25fc3bf93a993a264c2037603aa71bbe95710a5994d69",
 }
 INDICES = ("orchestracion/espejo_ine_ogc_secciones.json", "orchestracion/fuentes_r2.json")
 MAX_SEG = {"ogc": 600, "fuente": 1800, "padron": 7200}

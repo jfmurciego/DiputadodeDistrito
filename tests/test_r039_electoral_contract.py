@@ -1,13 +1,14 @@
 """
 PRUEBAS: Contrato electoral común R039
-VERSIÓN: 1.0.3
+VERSIÓN: 1.0.4
 NOMBRE DE VERSIÓN: Verificación coherente y normalización de district_id
 FECHA: 2026-11-12
 ESTADO: vigente — R039
 CAMBIOS: añade regresión para IDs de distrito leídos por pandas como float entero (1.0) frente a IDs geométricos textuales ("1").
 MOTIVO: impedir que una representación de tipo convierta una cobertura electoral completa en un falso faltante 67/67.
 CAMBIOS 1.0.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_r039_electoral_contract_v1.0.2_20261112.py
+CAMBIOS 1.0.4 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
+ANTERIOR: legacy/tests/test_r039_electoral_contract_v1.0.3_20261205.py
 """
 from __future__ import annotations
 
@@ -41,6 +42,7 @@ M08 = load_module("modulos/08_integrar_resultados.py", "ddd_m08_r039")
 
 
 class R039ElectoralContract(unittest.TestCase):
+    # foto: 2026-12-05 contrato electoral de Aragón 2023: sha256 anclado y 15 siglas del diccionario de partidos; la elección es histórica
     def test_contrato_aragon_verifica_hash_y_todas_las_siglas(self):
         config_path = ROOT / "territorios/aut02/config/aut02_2025.yaml"
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))

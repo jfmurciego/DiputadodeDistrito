@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.964
-Fecha: 2026-12-06
-Alcance: T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)
+Versión: 1.0.978
+Fecha: 2026-12-07
+Alcance: T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-05_claude-t543-restricciones-t540.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0cea1109ae8ca6c0dc9dba3e15996ebeff729208
+Cambios/motivo: entrada docs/registro/2026-12-07_t747f-homologacion-aut17.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:55cf5f915b7ed5fdb32d238781c37b0456927569
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,20 @@ Anterior: git:0cea1109ae8ca6c0dc9dba3e15996ebeff729208
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.978 · [2026-12-07 — T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)](registro/2026-12-07_t747f-homologacion-aut17.md)
+- 1.0.977 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.4: la tabla de población ve las librerías instaladas en el sitio del usuario](registro/2026-12-07_t599-ensayo-sitio-usuario.md)
+- 1.0.976 · [2026-12-07 — T-599 — el padrón 29005 sale solo de R2 y P76 lo toma de su release sin manifiesto](registro/2026-12-07_t599-29005-r2.md)
+- 1.0.975 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2](registro/2026-12-07_t599-votos-r2.md)
+- 1.0.974 · [2026-12-06 — T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»](registro/2026-12-06_t752-clasificacion-docs-y-ramas.md)
+- 1.0.973 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 4 (15 de 57)](registro/2026-12-05_claude-t730-lote4.md)
+- 1.0.972 · [2026-12-05 — T-550 — P90: el revisor independiente es obligatorio en las PR que tocan rutas protegidas (enganche)](registro/2026-12-05_claude-t550-enganche-revisor.md)
+- 1.0.971 · [2026-12-06 — T-599 — PR 2e: huella nueva del padrón 29005 (el INE cambió la tabla; D-198)](registro/2026-12-06_t599-2e-padron-29005-huella.md)
+- 1.0.970 · [2026-12-05 — T-745 — P12 de aut17 (La Rioja, Parlamento 2023) desde el CSV oficial por mesa del Gobierno de La Rioja](registro/2026-12-05_claude-t745-larioja-oficial.md)
+- 1.0.969 · [2026-12-06 — T-746b — P40 1.15.0 y P00 1.5.2: el job queda en rojo si la subida a R2 no terminó, y la campaña P00 sale en rojo registrando antes su estado](registro/2026-12-06_t746b-p40-subida-falla.md)
+- 1.0.968 · [2026-12-06 — T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026](registro/2026-12-06_t747d-homologacion-ids.md)
+- 1.0.967 · [2026-12-06 — T-747b — P77: cada par con su resultado (ya no «todo o nada»)](registro/2026-12-06_t747b-p77-cada-par.md)
+- 1.0.966 · [2026-12-06 — T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado](registro/2026-12-06_t747c-65034-del-repo.md)
+- 1.0.965 · [2026-12-06 — T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»](registro/2026-12-06_t747a-job-p77.md)
 - 1.0.964 · [2026-12-05 — T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)](registro/2026-12-05_claude-t543-restricciones-t540.md)
 - 1.0.963 · [2026-12-05 — T-554 — Puerta humana `irreversible` para borrar de R2 y depositar en Zenodo real (D-287, alcance de D-290)](registro/2026-12-05_claude-t554-irreversibles-entorno.md)
 - 1.0.962 · [2026-12-06 — T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256](registro/2026-12-06_t747a-reagregar-votos-aut.md)

@@ -2708,6 +2708,13 @@
    "secciones": 44,
    "sha256_csv": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560",
    "territorio": "aut19"
+  },
+  "aut17/47713023418": {
+   "run_id": "47713023418",
+   "ruta": "datos/composicion/runs/aut17_47713023418.csv",
+   "secciones": 343,
+   "sha256_csv": "8188163fb702882c06f23db63738aeb46d38f6b4aa1427b1d695d4adccfd91d0",
+   "territorio": "aut17"
   }
  }
 }
