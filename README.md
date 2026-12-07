@@ -76,7 +76,7 @@ Por cada provincia se publican los distritos en GeoJSON, el ganador de cada dist
 
 ## Licencia
 
-- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026. Se puede leer y ejecutar sin fines comerciales, para investigar y comprobar; no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió una licencia propia anterior, y lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Avisos de terceros y demás detalles: `AVISOS_LICENCIA.md`.
+- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026. Se puede leer y ejecutar sin fines comerciales, para investigar y comprobar; no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió una licencia propia anterior, y lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Avisos de terceros y demás detalles: `documentacion/AVISOS_LICENCIA.md`.
 - **Datos abiertos**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Se pueden copiar, redistribuir y adaptar, también con fines comerciales, citando «Diputado de Distrito» y la ejecución de procedencia que figura en `INDEX.json`.
 - **Fuentes oficiales**: cada una conserva su propia licencia.
 
