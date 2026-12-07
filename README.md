@@ -58,7 +58,7 @@ Tres cosas conviene tener presentes al mirar:
 
 El dibujo no usa una semilla elegida a mano: se deriva de los propios datos, de modo que quien repita el proceso con las mismas entradas obtiene el mismo resultado. El ganador es el mejor de un conjunto finito de candidatos, no un óptimo demostrado.
 
-La explicación completa, con el ejemplo de Huesca, está en la página «Cómo se hace este mapa» de la documentación (`documentacion/publica/`).
+La explicación completa, con el ejemplo de Huesca, está en la página «Cómo se hace este mapa» de la documentación (`documentacion/documentacion_publica/`).
 
 ## Fuentes
 
@@ -68,7 +68,7 @@ Solo se usan datos oficiales y públicos. Ninguna cifra oficial se escribe de me
 - **Ministerio del Interior (Infoelectoral)**: resultados electorales, mesa a mesa.
 - **Boletín Oficial del Estado (BOE)**: escaños y normativa electoral.
 
-El catálogo de fuentes está en `datos/fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
+El catálogo de fuentes está en `fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
 
 ## Datos abiertos
 
@@ -88,16 +88,27 @@ Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la
 
 ## Mapa de carpetas
 
+La raíz se está ordenando en carpetas temáticas. Lo que ya está en su sitio:
+
 | Carpeta | Qué contiene |
 |---|---|
-| `motor/` | El programa que dibuja los distritos y comprueba que cumplen las reglas (núcleo, módulos, motor de dibujo y conjuntos de mapas alternativos). Se agrupará aquí en la siguiente fase; hasta entonces sigue en `modulos/`, `ddd_core/`, `ddd_motor2/` y `ddd_ensemble/` |
-| `datos/` | Fuentes oficiales con su huella digital, configuración y esquemas, entradas de cada territorio, mapas vigentes, resultados y datos abiertos |
 | `web/` | El visor público (la web con el mapa), el panel de seguimiento y la página de error |
-| `operacion/` | Lo necesario para ejecutar el motor y publicar con orden: herramientas, orquestación, scripts, infraestructura y entorno de ejecución |
-| `pruebas/` | Las pruebas que vigilan que todo siga funcionando y el conjunto de referencia |
-| `documentacion/` | La documentación: la pública (método, fuentes y cómo citar), las guías, la arquitectura y el registro de cambios |
-| `archivo/` | Versiones anteriores y material histórico |
-| `.github/` | Automatismos de comprobación y publicación |
+| `datos/` | Datos abiertos por provincia, mapas vigentes, resultados electorales y esquemas |
+| `operacion/` | Lo necesario para ejecutar el motor y publicar con orden: scripts, infraestructura y entorno de ejecución |
+| `pruebas/` | El conjunto de referencia con el que se contrastan los resultados |
+| `documentacion/` | La documentación pública (método, fuentes y cómo citar), los avisos de licencia y la propiedad intelectual |
+| `archivo/` | Material histórico y de trabajos ya cerrados |
+| `.github/` | Automatismos de comprobación y publicación, y normas de conducta y contribución |
 | `.claude/` | Reglas de trabajo de los asistentes que colaboran en el proyecto |
 
-En la raíz solo quedan `README.md`, `LICENSE` y `CITATION.cff`.
+Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas de los mapas ya calculados:
+
+| Carpeta | Qué contiene | Destino |
+|---|---|---|
+| `modulos/`, `ddd_core/`, `ddd_motor2/`, `ddd_ensemble/`, `paquetes/` | El programa que dibuja los distritos y comprueba que cumplen las reglas | `motor/` |
+| `fuentes/`, `inputs/`, `configuracion/`, `territorios/`, `publicado/` | Catálogo de fuentes oficiales con su huella, entradas y configuración de cada territorio | `datos/` |
+| `herramientas/`, `orchestracion/` | Herramientas de operación y campañas | `operacion/` |
+| `tests/` | Las pruebas que vigilan que todo siga funcionando | `pruebas/` |
+| `docs/`, `legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
+
+En la raíz quedan además `README.md`, `LICENSE` y `CITATION.cff`.

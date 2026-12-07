@@ -35,7 +35,7 @@ ANTERIOR: docs/TRASPASO_OPERADOR_2026-11-30b.md
 2. **Publicación del sitio** (P40 «Solo el sitio», run 46674808241, 15:04Z, `main` bd0e3eb3): Pages desplegada con la portada T-615 y «Busca tu distrito» encontró el callejero (sin ::warning::; verificado). La subida a R2 FALLA: job «Subir datos y sitio a R2» 142752919823, `RUTA_NO_VALIDA: '_sitio/ficheros.sha256'` → `R2_SUBIDA_FALLIDA`. Pendiente: arreglo de `publicar_sitio_r2.py` con test (lo encarga el Coordinador); después relanzar la P40 «Solo el sitio» dentro de la ficha y comprobar «Subida a R2 completa». R3 ya está (#1140). El propietario aprobó el corte a Cloudflare (D-250); sus pasos los guía el Planificador (session_01KQDtFvU3z6LpGYG4HD3b3e, nuevo).
 3. **Prueba P80 (T-598a):** hecha, cumple (PRODUCTO_R2 y RECIBIDO, 0 artefactos); falla por paquete 2023 (T-609 en main).
 4. **Borrado de runs retirados:** hecho para P90 Fusión automática, P90 Revisor y Gestor (ver arriba); quedan los que aún estén en `main`.
-5. **Cloudflare:** lista de corte 1.1.0 (#1133), ficha `2026-12-01_corte-cloudflare-preparacion.md` en BORRADOR. Falta R3 (`visor/v4/mapa/datos.json` vacío), D1-D4 del propietario y una segunda P40 completa. Los dominios están bloqueados desde la nube.
+5. **Cloudflare:** lista de corte 1.1.0 (#1133), ficha `2026-12-01_corte-cloudflare-preparacion.md` en BORRADOR. Falta R3 (`web/visor/v4/mapa/datos.json` vacío), D1-D4 del propietario y una segunda P40 completa. Los dominios están bloqueados desde la nube.
 
 ## Gasto semanal (D-46)
 Medido 01-12: 1.631,7 min en la comprobación de la P00 (10,9 %) y 5.112 min (34,1 %) en la medición completa de las 00:36Z; usar la mayor hasta aclarar la ventana. Tope de la campaña: 70 % (10.500 min).

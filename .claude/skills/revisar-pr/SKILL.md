@@ -7,7 +7,7 @@ description: Revisión independiente de una PR de DDD antes de fusionar (sin `no
 
 Delega en el subagente `revisor` (`.claude/agents/revisor.md`, Sonnet, solo lectura): pásale el número de PR o el
 diff con su SHA y devuelve su JSON. No lo corrijas ni lo suavices; si discrepas, dilo aparte. Su calibración está en
-`evals/oro/` (`python herramientas/evaluar_oro.py --preparar DIR --agente revisor`, luego `--salidas … --anotar`).
+`pruebas/evals/oro/` (`python herramientas/evaluar_oro.py --preparar DIR --agente revisor`, luego `--salidas … --anotar`).
 
 Veredicto: `PASS`, `PASS_WITH_EXCEPTIONS`, `FAIL` o `BLOCKED`, ligado al SHA del HEAD revisado. Si el HEAD cambia
 después, la revisión deja de valer.

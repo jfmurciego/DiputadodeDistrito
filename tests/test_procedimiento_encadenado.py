@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class ModularChainIntegrationTests(unittest.TestCase):
     def fixture(self, raw: str) -> tuple[Path, Path, Path]:
         root = Path(raw)
-        shutil.copy2(ROOT / "procedimiento.sh", root / "procedimiento.sh")
+        (root / "operacion").mkdir()
+        shutil.copy2(ROOT / "operacion/procedimiento.sh", root / "operacion/procedimiento.sh")
         (root / "modulos").mkdir()
         (root / "herramientas").mkdir()
         shutil.copy2(ROOT / "herramientas/validar_fuentes_reanudacion.py", root / "herramientas/validar_fuentes_reanudacion.py")
@@ -92,7 +93,7 @@ class ModularChainIntegrationTests(unittest.TestCase):
             "DDD_CHAIN_STATE": str(chain),
         })
         return subprocess.run(
-            ["bash", "procedimiento.sh"], cwd=root, env=env,
+            ["bash", "operacion/procedimiento.sh"], cwd=root, env=env,
             text=True, capture_output=True, check=False,
         )
 

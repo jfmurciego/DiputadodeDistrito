@@ -52,6 +52,7 @@ class EspejoGalicia(unittest.TestCase):
             self.assertEqual(idx[nombre]["origen_url"], s["url"])
         self.assertEqual(d["territory_id"], "aut12")
 
+    # foto: 2026-12-05 huellas del propietario medidas el 2026-11-15 en los cuatro CSV de mesas de la Xunta; fuente oficial inmutable
     def test_huellas_del_propietario_casan_con_los_4_ids_de_la_declaracion(self):
         # literales independientes: huellas medidas por el propietario (Windows, HTTP 200) el 2026-11-15
         esperado = {

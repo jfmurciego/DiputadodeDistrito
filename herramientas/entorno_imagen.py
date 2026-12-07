@@ -7,11 +7,11 @@
 # ESTADO: candidato
 # QUÉ HACE: falla cerrada si el entorno donde corre P80 no es el que produce los mapas (D-284). Comprueba tres cosas y sale con código 3
 #   y el motivo impreso (`P80_...`) si alguna no coincide:
-#   1. el CPython que ejecuta esto es EXACTAMENTE el de `FROM python:X.Y.Z-…` del Dockerfile (la imagen ddd-production de P20);
+#   1. el CPython que ejecuta esto es EXACTAMENTE el de `FROM python:X.Y.Z-…` del operacion/Dockerfile (la imagen ddd-production de P20);
 #   2. ese mismo Python es el de LINEA_BASE.json (las huellas buenas, T-685: con 3.13 cambian nac06 y nac36);
 #   3. la imagen que usa P80 (`DDD_IMAGEN`) es la que construye P20 (`ddd-production:${{ github.sha }}`; esta comparación solo vigila que nadie
-#      cambie la etiqueta en P80: que la imagen sea de ESTE árbol lo comprueba `p80_en_imagen.sh arrancar` con el sha256 de Dockerfile y requirements.lock de dentro);
-#   4. las dependencias instaladas son exactamente las de `requirements.lock` (`P80_DEPENDENCIAS_DISTINTAS`).
+#      cambie la etiqueta en P80: que la imagen sea de ESTE árbol lo comprueba `p80_en_imagen.sh arrancar` con el sha256 de operacion/Dockerfile y operacion/requirements.lock de dentro);
+#   4. las dependencias instaladas son exactamente las de `operacion/requirements.lock` (`P80_DEPENDENCIAS_DISTINTAS`).
 # USO: dentro de la imagen, `python herramientas/entorno_imagen.py comprobar`. Sin dependencias (solo la biblioteca estándar).
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 LINEA_BASE = RAIZ / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json"
 P20 = RAIZ / ".github/workflows/p20-distritos.yml"
-LOCK = RAIZ / "requirements.lock"
+LOCK = RAIZ / "operacion/requirements.lock"
 SALIDA_DISTINTO = 3
 
 
@@ -36,10 +36,10 @@ class EntornoDistinto(Exception):
         self.codigo = codigo
 
 
-def python_de_la_imagen(dockerfile: Path = RAIZ / "Dockerfile") -> str:
+def python_de_la_imagen(dockerfile: Path = RAIZ / "operacion/Dockerfile") -> str:
     m = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)(?:[-\s]|$)", dockerfile.read_text(encoding="utf-8"))
     if not m:
-        raise EntornoDistinto("P80_DOCKERFILE_ILEGIBLE", "el Dockerfile no fija `FROM python:X.Y.Z` exacto")
+        raise EntornoDistinto("P80_DOCKERFILE_ILEGIBLE", "el operacion/Dockerfile no fija `FROM python:X.Y.Z` exacto")
     return m.group(1)
 
 
@@ -59,7 +59,7 @@ def pines_del_lock(ruta: Path = LOCK) -> dict[str, str]:
 
 
 def dependencias_distintas(lock: Path = LOCK, version_de=importlib.metadata.version) -> list[str]:
-    """Paquetes de `requirements.lock` cuya versión instalada no es la fijada (o que faltan). Vacío = el entorno es el del lock."""
+    """Paquetes de `operacion/requirements.lock` cuya versión instalada no es la fijada (o que faltan). Vacío = el entorno es el del lock."""
     pines = pines_del_lock(lock)
     if not pines:
         return [f"{lock.name}: sin pines (no se puede comprobar el entorno)"]
@@ -75,14 +75,14 @@ def dependencias_distintas(lock: Path = LOCK, version_de=importlib.metadata.vers
 
 
 def comprobar(python_actual: str | None = None, imagen: str | None = None, sha: str | None = None,
-              dockerfile: Path = RAIZ / "Dockerfile", linea_base: Path = LINEA_BASE, p20: Path = P20,
+              dockerfile: Path = RAIZ / "operacion/Dockerfile", linea_base: Path = LINEA_BASE, p20: Path = P20,
               lock: Path = LOCK, version_de=importlib.metadata.version) -> None:
     """Lanza EntornoDistinto con el motivo si P80 no corre en el mismo intérprete e imagen que P20."""
     actual = python_actual if python_actual is not None else platform.python_version()
     esperado = python_de_la_imagen(dockerfile)
     if actual != esperado:
         raise EntornoDistinto("P80_INTERPRETE_DISTINTO",
-                              f"CPython {actual} no es el de la imagen de producción ({esperado}, Dockerfile); las huellas cambian con el Python "
+                              f"CPython {actual} no es el de la imagen de producción ({esperado}, operacion/Dockerfile); las huellas cambian con el Python "
                               "(T-685: nac06 y nac36). El motor de P80 solo corre dentro de la imagen ddd-production.")
     base = python_de_la_linea_base(linea_base)
     if base != esperado:
@@ -98,7 +98,7 @@ def comprobar(python_actual: str | None = None, imagen: str | None = None, sha: 
     malas = dependencias_distintas(lock, version_de)
     if malas:
         raise EntornoDistinto("P80_DEPENDENCIAS_DISTINTAS",
-                              f"el entorno no es el de requirements.lock ({len(malas)}): " + "; ".join(malas[:8]))
+                              f"el entorno no es el de operacion/requirements.lock ({len(malas)}): " + "; ".join(malas[:8]))
 
 
 def main(argv: list[str]) -> int:

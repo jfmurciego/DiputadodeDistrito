@@ -46,7 +46,7 @@ motores por esta actualización documental.
 - `ddd_core/m05_gerrychain_engine.py`: adaptador y motor alternativo.
 - `ddd_ensemble/`: planificación, métricas, Pareto, reanudación y galería.
 - `configuracion/ensemble/aragon.json`: contrato del primer piloto.
-- `requirements-ensemble.lock`: entorno aislado.
+- `operacion/requirements-ensemble.lock`: entorno aislado.
 - `inputs/COMARCAS.csv`: relación municipal-comarcal fijada por SHA-256.
 
 ## Archivado en esta limpieza
@@ -60,6 +60,6 @@ Se conservaron sin pérdida en `legacy/`:
   retirados del árbol operativo durante la consolidación.
 - `legacy/workflows/g10/`: workflows G10 sustituidos por la cadena actual.
 - `legacy/publication/sitio_geometria/`: copias de publicación que duplicaban
-  la fuente canónica de `resultados/finales/`.
+  la fuente canónica de `datos/resultados/finales/`.
 
 El archivado no cambia resultados certificados ni ejecuta territorios.

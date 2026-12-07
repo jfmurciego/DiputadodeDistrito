@@ -1,5 +1,5 @@
 """DDD auto 1.2.0; 2026-10-10; directed offline simulation regression.
-Predecessor: infraestructura/ordenes-manuales/legacy/1.1.0/test_ddd_auto.py.
+Predecessor: operacion/infraestructura/ordenes-manuales/legacy/1.1.0/test_ddd_auto.py.
 Changes/reason: pilot interface, authorization, atomicity, repair, resource limits.
 """
 import copy
@@ -19,7 +19,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
-BUNDLE=ROOT/'infraestructura/ordenes-manuales'
+BUNDLE=ROOT/'operacion/infraestructura/ordenes-manuales'
 sys.path.insert(0,str(BUNDLE))
 import ddd_auto as auto
 REAL=Path(os.environ.get('DDD_AUTO_SIM_REAL_REPO', ROOT if (ROOT/'docs/AUDITORIAS/F04_F10_20261009').exists() else ROOT.parent/'DDD-fuentes-oficiales'))
@@ -418,7 +418,7 @@ class ControllerContracts(unittest.TestCase):
             (target/'historial.jsonl').write_text('{"task":"F03","result":"TIME_LIMIT"}\n')
             (target/'logs').mkdir();(target/'logs/old.log').write_text('untouched')
             original={str(p.relative_to(target)):auto.digest(p) for p in target.rglob('*') if p.is_file()}
-            command=['bash',str(ROOT/'scripts/instalar-ddd-auto.sh'),'--target',str(target)]
+            command=['bash',str(ROOT/'operacion/scripts/instalar-ddd-auto.sh'),'--target',str(target)]
             p=subprocess.run(command+['--dry-run'],capture_output=True,text=True)
             self.assertEqual(p.returncode,0,p.stderr)
             self.assertEqual(original,{str(p.relative_to(target)):auto.digest(p) for p in target.rglob('*') if p.is_file()})

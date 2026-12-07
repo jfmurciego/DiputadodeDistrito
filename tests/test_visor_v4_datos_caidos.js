@@ -3,7 +3,7 @@
  * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_datos_caidos_v1.0.0_20261202.js
  * CAMBIOS 1.1.0 (T-674): con DDD_SITIO_R2=<directorio> sirve ESE árbol tal cual (el que recibiría el bucket ddd-web-sitio: lo que escribe publicar_sitio_r2.py), en la raíz y sin
  *   ayudas del repo; así la prueba demuestra que el plan B vive solo de lo que sube esa herramienta. Sin la variable, igual que en 1.0.0.
- * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2/ = visor/v2, datos/ de datos_abiertos/INDEX.json) con mapa/datos.json apuntando a
+ * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2/ = web/visor/v2, datos/ de datos/abiertos/INDEX.json) con mapa/datos.json apuntando a
  * https://datos.diputadodedistrito.es/web/actual/actual.json, como en producción desde #1140. Tres casos: «red» (la petición a datos.* se corta, como
  * un CORS sin configurar), «formato» (el índice llega con un formato desconocido) y «huella» (el índice llega, pero provincias.json no casa con su sha256).
  * Salida: un JSON por caso con las provincias pintadas, el origen de los datos y el aviso. */
@@ -27,8 +27,8 @@ function servidor() {
   return http.createServer((req, res) => {
     const u = decodeURIComponent(req.url.split("?")[0]);
     if (u === "/mapa/datos.json") return envia(res, JSON.stringify({ actual: ACTUAL }), TIPOS[".json"]);
-    if (u === "/datos/INDEX.json") return envia(res, fs.readFileSync(path.join(RAIZ, "datos_abiertos/INDEX.json")), TIPOS[".json"]);
-    const base = u.startsWith("/v2/") ? path.join(RAIZ, "visor") : path.join(RAIZ, "visor/v4");
+    if (u === "/datos/INDEX.json") return envia(res, fs.readFileSync(path.join(RAIZ, "datos/abiertos/INDEX.json")), TIPOS[".json"]);
+    const base = u.startsWith("/v2/") ? path.join(RAIZ, "web/visor") : path.join(RAIZ, "web/visor/v4");
     let p = path.join(base, u);
     if (p.endsWith(path.sep)) p += "index.html";
     if (!p.startsWith(base) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }

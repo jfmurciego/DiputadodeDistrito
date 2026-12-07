@@ -1,6 +1,6 @@
 {
  "aproximado_en_distrito": false,
- "composicion_ruta": "datos/composicion/runs/aut18_43755466122.csv",
+ "composicion_ruta": "datos/composicion/runs/aut18_47598808416.csv",
  "composicion_sha256": "7caceb283fc2a2f61bc4904eb363411459386c40fb80b5df44140871c89c2795",
  "cuadre": {
   "cera_derivado": {
@@ -61,7 +61,7 @@
  },
  "nivel": "seccion",
  "procedencia": "oficial",
- "run_m08": "43755466122",
+ "run_m08": "47598808416",
  "schema": "ddd.doble-vuelta-votos-aut/1.0",
  "territorio": "aut18"
 }

@@ -3,7 +3,13 @@
 """Catálogo de procedencia único, derivado de los registros existentes (T-74).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.1 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.6.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.6.1 (T-746c): `_indice_r2` reconoce también los artefactos de campaña (`ddd-minimo-<run>-M06|M08-campaign-<run>-1--01--<id>`): antes solo `-M06|-M08` al final del nombre y la copia R2 de toda campaña (aut03 47542153579, los nac) salía como SIN_COPIA_R2. Sin cambio en el resto.
+  ANTERIOR (1.6.0): legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
+CAMBIOS: 1.6.0 (T-599 PR 5a, diseño T-395 C4): los productos `historico_m06`/`historico_m08` (mapas por época) entran con `producto` = su kind, la elección de
+  su fecha (declarada) y, además, `historico_id`, `semaforo`, `aviso_epoca` y `datos_epoca` (año de seccionado y de padrón, K oficial); `vigente` por
+  (territorio, kind, elección) como el resto. Lo vigente no cambia (el test lo compara con y sin el par histórico).
+  ANTERIOR (1.5.1): legacy/herramientas/catalogo_procedencia_v1.5.1_20261129.py
 CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) en el índice, en la ruta vieja y en la nueva `interno/…` (antes buscaba `ddd-state-<run>`, que ya no se sube: 284 avisos falsos); el M06 cuenta la copia del M08 del mismo run (acumulativo). SIN_COPIA_R2 vuelve a avisar solo si falta de verdad.
   1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
   1.4.1 (T-203): _nuevo captura solo IdTerritorioDesconocido; «eleccion_declarada» distingue election_date del registro de la elección por defecto.
@@ -17,9 +23,9 @@ CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) e
   1.0.0: fichero nuevo.
 MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junta por territorio y producto sin migrar
   a sus escritores.
-ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.5.0_20261114.py
+ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
 QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
-  datos_abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
+  datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
   configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
   datos/resultados, y escribe orchestracion/catalogo_procedencia.json: por territorio, la fuente (paquete territorial y
   recibo electoral) y cada producto (M06, M08, estático, ensemble, composición, resultados, datos abiertos) con sha256,
@@ -50,7 +56,7 @@ SCHEMA = "ddd.catalogo-procedencia/1.0"
 ENTRADAS = {
     "visor": "orchestracion/publicaciones_visor.json",
     "r2": "orchestracion/archivo_r2.json",
-    "datos_abiertos": "datos_abiertos/INDEX.json",
+    "datos_abiertos": "datos/abiertos/INDEX.json",
     "productos_publicos": "orchestracion/productos_publicos.json",
     "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
     "preparacion": "configuracion/catalogo_preparacion.yaml",
@@ -79,11 +85,11 @@ def _leer(raiz: Path, rel: str):
 def _indice_r2(r2: dict) -> dict:
     """(territorio nuevo, run, etapa) → entradas del índice de R2, en la ruta vieja y en la nueva (`interno/…`).
 
-    La etapa sale del nombre del artefacto (`ddd-minimo-<run>-M06|M08`); el `ddd-state-` ya no se sube (T-530/E-7).
+    La etapa sale del nombre del artefacto (`ddd-minimo-<run>-M06|M08`, con o sin el sufijo `-campaign-…` de las campañas); el `ddd-state-` ya no se sube (T-530/E-7).
     """
     idx: dict = {}
     for clave, a in sorted(r2.items()):
-        m = re.search(r"-(M0[68])$", str(a.get("artefacto", "")))
+        m = re.search(r"-(M0[68])(?:-campaign-.*)?$", str(a.get("artefacto", "")))
         if m and a.get("run_id"):
             idx.setdefault((_nuevo(str(a.get("territorio"))), str(a["run_id"]), m.group(1)), []).append(
                 {"url": a["url"], "sha256": a.get("sha256")})
@@ -187,7 +193,10 @@ def generar(raiz: Path = ROOT) -> dict:
             sha_m06.setdefault((tid, _eleccion(p)), set()).add(p.get("sha256"))
         if kind == "canonical_m08":
             m08.setdefault((tid, _eleccion(p)), set()).add((str(run), p.get("blob_sha"), p.get("sha256")))
+        ficha_epoca = ({"historico_id": p.get("historico_id"), "semaforo": p.get("semaforo"), "aviso_epoca": p.get("aviso_epoca"),
+                        "datos_epoca": p.get("datos_epoca")} if kind in ("historico_m06", "historico_m08") else {})
         ter(tid)["productos"].append({
+            **ficha_epoca,
             "producto": producto,
             "id": p["id"],
             "eleccion": _eleccion(p),
@@ -238,7 +247,7 @@ def generar(raiz: Path = ROOT) -> dict:
         ter(tid)["productos"].append({
             "producto": "datos_abiertos", "id": f"datos-abiertos-{tid}", "eleccion": _eleccion(x), "eleccion_declarada": _declarada(x), "run_id": str(x.get("run_id")),
             "vigente": True, "sha256": g.get("sha256"),
-            "copia_git": {"blob_sha": x.get("blob_sha"), "ruta": f"datos_abiertos/{g.get('ruta')}"},
+            "copia_git": {"blob_sha": x.get("blob_sha"), "ruta": f"datos/abiertos/{g.get('ruta')}"},
             "copias_r2": [], "publicacion": "DATOS_ABIERTOS", "origen_sha256": x.get("sha256_origen"),
         })
         if x.get("sha256_origen") not in sha_m06.get((tid, _eleccion(x)), set()):

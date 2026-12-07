@@ -15,7 +15,7 @@ QUÉ HACE: `generar` lee (sin red) los votos por partido y distrito del run M08 
   el ZIP por mesa no trae; nunca exceso) y que el ganador de 2023 sea el de datos/resultados/<nac>.csv.
   El ganador debe coincidir por nombre; sus votos pueden diferir (aviso si >10 %: secciones del ZIP sin M06 repartidas, T-103/T-104).
   Numeración de distritos: 1..K, como la ficha pública (el run interno va 0..K-1).
-SALIDA: docs/ESTUDIOS/T476/votos/ (fuera de datos_abiertos/: la P40 actual no la borra ni la publica).
+SALIDA: docs/ESTUDIOS/T476/votos/ (fuera de datos/abiertos/: la P40 actual no la borra ni la publica).
 USO: python herramientas/datos_abiertos_votos.py generar | python herramientas/datos_abiertos_votos.py --comprobar
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ def orden_distrito(f: dict):
 # --- entradas ------------------------------------------------------------------------------------------------------
 def vigentes() -> dict[str, dict]:
     """nacNN → {run_id, run_territorial, votos (ruta), sha256_votos, composicion (ruta), sha256_composicion}. Run = el de INDEX."""
-    idx = json.loads((ROOT / "datos_abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
+    idx = json.loads((ROOT / "datos/abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
     runs = json.loads((ROOT / "datos/resultados/MANIFEST.json").read_text(encoding="utf-8"))["partidos_runs"]
     comp = json.loads((ROOT / "datos/composicion/MANIFEST_RUNS.json").read_text(encoding="utf-8"))["ficheros"]
     out = {}

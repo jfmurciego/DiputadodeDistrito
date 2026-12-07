@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-JS = (ROOT / "visor/nacional/nacional.js").read_text(encoding="utf-8")
-HTML = (ROOT / "visor/nacional/index.html").read_text(encoding="utf-8")
+JS = (ROOT / "web/visor/nacional/nacional.js").read_text(encoding="utf-8")
+HTML = (ROOT / "web/visor/nacional/index.html").read_text(encoding="utf-8")
 
 
 class VisorNacionalTests(unittest.TestCase):

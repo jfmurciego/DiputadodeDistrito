@@ -249,7 +249,7 @@ class Resolutor(unittest.TestCase):
         self.r.version = lambda *a, **k: "1.0.0"  # versión candidata ya presente como etiqueta (Release borrada/archivada)
         try:
             with tempfile.TemporaryDirectory() as d:
-                (Path(d) / "visor").mkdir()
+                (Path(d) / "web/visor").mkdir(parents=True)
                 with self.assertRaisesRegex(ValueError, "P50_TAG_EXISTE"):
                     self.r.plan(ROOT, "todos", "mapas-v1.0.0\n", None)
         finally:

@@ -20,7 +20,7 @@ Una sola P40 «Solo el sitio» desde `main` (R4 y segunda P40 completa de D4). S
 El corte (§3 de la lista: C0-C6), tocar DNS, Pages, reglas o dominios de Cloudflare, borrar nada, apagar la web antigua (no se apaga el día del corte) y cualquier P40 más.
 
 ## Antes de pedir la frase
-1. R3 fusionado (`visor/v4/mapa/datos.json` con dirección y guarda), si no el sitio en R2 sale sin mapa.
+1. R3 fusionado (`web/visor/v4/mapa/datos.json` con dirección y guarda), si no el sitio en R2 sale sin mapa.
 2. D1-D4 contestadas por el propietario.
 3. `main` en verde.
 

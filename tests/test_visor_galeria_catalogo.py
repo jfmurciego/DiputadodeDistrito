@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-GAL = ROOT / "visor" / "v2" / "galeria"
+GAL = ROOT / "web/visor" / "v2" / "galeria"
 LIC = re.compile(r"^(CC BY(-SA)? [1-4]\.\d( [a-z]{2})?|CC0 1\.0|CC0|Public domain)$")
 LIC_URL = re.compile(r"^https://creativecommons\.org/(licenses/(by|by-sa)/[1-4]\.\d(/[a-z]{2})?|publicdomain/(zero/1\.0|mark/1\.0))(/deed\.[a-z]+|/)?$")
 ORIGEN = re.compile(r"^https://commons\.wikimedia\.org/wiki/File:[^\s\"'<>]+$")
@@ -101,7 +101,7 @@ def validar(cat, carpeta, provincias, comunidades):
 
 
 def _cods(nombre):
-    d = json.loads((ROOT / "visor" / "v2" / "datos" / nombre).read_text(encoding="utf-8"))
+    d = json.loads((ROOT / "web/visor" / "v2" / "datos" / nombre).read_text(encoding="utf-8"))
     return [f["properties"]["cod"] for f in d["features"]]
 
 
@@ -189,7 +189,7 @@ class Creditos(unittest.TestCase):
         self.assertIn("se rige por su propia licencia", n.replace("\n", " "))
 
     def test_v3_enlaza_los_creditos(self):
-        self.assertIn('href="../v2/galeria/creditos.html"', (ROOT / "visor" / "v3" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../v2/galeria/creditos.html"', (ROOT / "web/visor" / "v3" / "index.html").read_text(encoding="utf-8"))
 
 
 class ValidadorFalla(unittest.TestCase):

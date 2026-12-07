@@ -7,7 +7,7 @@ VERSIÓN: 1.1.0 · FECHA: 2026-11-15 · ESTADO: candidato
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-10 y D-12 del propietario: los resultados históricos pasan por el mismo agregado electoral que 2023
   (M07/M08); la puerta 04 queda solo para publicar.
-CAMBIOS 1.1.0 (T-334): busca el M06 en datos_abiertos/INDEX.json con `en_mapa` (id nuevo o viejo; con nacNN daba KeyError);
+CAMBIOS 1.1.0 (T-334): busca el M06 en datos/abiertos/INDEX.json con `en_mapa` (id nuevo o viejo; con nacNN daba KeyError);
   `MANIFEST_M07.json` guarda la huella del seccionado con la clave neutra `seccionado` (con 2023 ya no es el 2025) y
   añade `mapa` (`--mapa`, por defecto 2025 como hasta ahora) y `tabla` (sha256 de la tabla de equivalencia declarada en el contrato de cada
   elección, o null); `huella_seccionado()` lee también `seccionado_2025` de las entradas ya escritas, que no se reescriben.
@@ -221,7 +221,7 @@ def main(argv=None) -> int:
     ap.add_argument("--salida", type=Path, default=ROOT / "datos/resultados/historico")
     a = ap.parse_args(argv)
     t = a.territorio
-    indice = en_mapa(json.loads((ROOT / "datos_abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"], t)
+    indice = en_mapa(json.loads((ROOT / "datos/abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"], t)
     if indice is None:
         raise SystemExit(f"SIN_M06_PUBLICADO {t}")
     if sha256(a.distritos) != indice["sha256_origen"]:

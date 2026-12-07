@@ -29,7 +29,7 @@ QUÉ HACE: T-660 (T-323 + T-347, D-262; amplía D-112/D-117). Compara dos paquet
   guarda el mismo contenido estructurado). No descarga nada ni escribe en R2: solo lee los dos paquetes.
   Fuera de turno (T-660b, tras T-598b): el enganche a P10.
 SALIDAS: 0 sin cambios o todos declarados; 55 cambio no declarado; 56 paquete ilegible o ambiguo (fallo cerrado).
-DEPENDENCIAS: geopandas, pyproj y shapely (en requirements.lock).
+DEPENDENCIAS: geopandas, pyproj y shapely (en operacion/requirements.lock).
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""T-339: smoke de carga de TODOS los entrypoints que invocan procedimiento.sh y los workflows.
+"""T-339: smoke de carga de TODOS los entrypoints que invocan operacion/procedimiento.sh y los workflows.
 
 Cada ``python X.py`` / ``python -m X`` (lista derivada del repo) se ejecuta con ``--help`` en un subproceso limpio y
 por ruta, como en CI, con el PYTHONPATH que fije su workflow. Solo falla por errores de carga (import, atributo,
@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FUENTES = [ROOT / "procedimiento.sh", *sorted((ROOT / ".github" / "workflows").glob("*.yml"))]
+FUENTES = [ROOT / "operacion/procedimiento.sh", *sorted((ROOT / ".github" / "workflows").glob("*.yml"))]
 PATRON = re.compile(r"\bpython3? (?:-m ([A-Za-z_][\w.]*)|([\w./-]+\.py))")
 # Módulos de la biblioteca estándar o de pip que los workflows invocan con -m: no son código del repo.
 EXCLUIDOS = {"pip": "pip, no es código del repo", "py_compile": "stdlib", "unittest": "stdlib; ya es la propia suite"}
@@ -170,7 +170,7 @@ class SmokeEntrypoints(unittest.TestCase):
         self.assertEqual(_git_estado(), antes, "el smoke no debe dejar ficheros nuevos ni modificados en el repo")
 
     def test_validar_fuentes_reanudacion_aut11_llega_a_la_puerta(self):
-        # Como procedimiento.sh:85 con params reales y un paquete sin manifiesto: llega al cargador de ids y falla
+        # Como operacion/procedimiento.sh:85 con params reales y un paquete sin manifiesto: llega al cargador de ids y falla
         # por la puerta esperada, nunca por el cargador (T-338).
         import tempfile
         with tempfile.TemporaryDirectory() as paquete:

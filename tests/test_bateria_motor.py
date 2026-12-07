@@ -68,6 +68,7 @@ class BateriaMotor(unittest.TestCase):
                 self.assertFalse(r["igual"], r)  # otra partición (la de la canónica) no es igual a la publicada
                 self.assertEqual(r["distritos_iguales"], 0)
 
+    # foto: 2026-12-05 raíz, declaración y contrato sintéticos en tmp; los años son parámetros, no un cierre
     def test_declaracion_temporal_completa_anos_desde_contrato(self):
         # T-723: raíz, declaración y contrato sintéticos (los vivos cambian con cada cierre de lote).
         from unittest import mock
@@ -641,19 +642,19 @@ class BateriaMotor2EnActions(unittest.TestCase):
         txt = pasos[i_dep]["run"]
         if "p80_cadenas.sh" in txt:  # T-697 (P80 1.3.0): el paso corre dentro de la imagen y su contenido está en el script
             txt = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
-        self.assertIn("requirements-ensemble.lock", txt)
+        self.assertIn("operacion/requirements-ensemble.lock", txt)
         for imp in ("import networkx", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                     "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree",
                     "_ordered_edge_ids", "naturalidad_competicion import cadena", 'm.version(nombre) == lab[nombre]',
-                    "--no-deps", "pip freeze --all", "comm -23", 'pins("requirements.lock")'):
+                    "--no-deps", "pip freeze --all", "comm -23", 'pins("operacion/requirements.lock")'):
             self.assertIn(imp, txt)
         # lo que Ponderado importa de gerrychain (fuente) está en la comprobación
         src = (ROOT / "paquetes/deslinde/src/deslinde/ponderado.py").read_text(encoding="utf-8")  # T-257: Deslinde
         for linea in ("from gerrychain.tree.spanning_tree import _ordered_edge_ids", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                       "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree"):
             self.assertIn(linea, src)
-        lock = (ROOT / "requirements-ensemble.lock").read_text().lower()
-        self.assertNotIn("pip install --requirement requirements-ensemble.lock", txt)  # T-181b: subía pandas 3 y rompía M04-M06
+        lock = (ROOT / "operacion/requirements-ensemble.lock").read_text().lower()
+        self.assertNotIn("pip install --requirement operacion/requirements-ensemble.lock", txt)  # T-181b: subía pandas 3 y rompía M04-M06
         self.assertIn("gerrychain==", lock)
         self.assertIn("networkx==", lock)
         self.assertIn("--cadenas", next(p for p in self.wf["jobs"]["aceptacion"]["steps"] if p.get("name", "").startswith("Criterio de aceptación"))["run"])

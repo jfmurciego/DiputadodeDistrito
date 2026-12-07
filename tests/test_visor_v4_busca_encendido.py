@@ -1,6 +1,7 @@
 """T-605 (D-243): el paso de la P40 que sube los datos de «Busca tu distrito».
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_busca_encendido_v1.0.0_20261205.py
+CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 Esperados literales: la bandera está encendida, el paso existe en la P40 tras la V4 y antes de la doble vuelta, y la cita del INE es la fórmula del aviso legal.
 """
 import json
@@ -28,8 +29,8 @@ class Encendido(unittest.TestCase):
     def test_bandera_apagada_no_sube_nada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "visor/v4/mapa").mkdir(parents=True)
-            (raiz / "visor/v4/mapa/explorar.js").write_text("const BUSCA_TU_DISTRITO=false;", encoding="utf-8")
+            (raiz / "web/visor/v4/mapa").mkdir(parents=True)
+            (raiz / "web/visor/v4/mapa/explorar.js").write_text("const BUSCA_TU_DISTRITO=false;", encoding="utf-8")
             sitio = Path(t) / "sitio"
             self.assertFalse(pb.preparar(sitio, raiz=raiz))
             self.assertFalse((sitio / "datos").exists())
@@ -48,7 +49,7 @@ class Encendido(unittest.TestCase):
         self.assertIn("python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate", wf)
 
     def test_cita_del_ine_con_la_formula_del_aviso_legal(self):
-        js = (ROOT / "visor/v4/mapa/buscar.js").read_text(encoding="utf-8")
+        js = (ROOT / "web/visor/v4/mapa/buscar.js").read_text(encoding="utf-8")
         self.assertIn(FORMULA_INE + " (Callejero del Censo Electoral, 30-06-2023)", js)
         self.assertIn("ATRIBUCION", re.search(r'var ayuda = el\("small".*', js).group(0))
 
@@ -58,7 +59,7 @@ def sitio_falso(t):
     s = Path(t) / "sitio"
     (s / "mapa").mkdir(parents=True)
     for n in ("explorar.js", "buscar.js"):
-        (s / "mapa" / n).write_bytes((ROOT / "visor/v4/mapa" / n).read_bytes())
+        (s / "mapa" / n).write_bytes((ROOT / "web/visor/v4/mapa" / n).read_bytes())
     return s
 
 
@@ -94,6 +95,7 @@ class Degradacion(unittest.TestCase):
                 pb.preparar(sitio_falso(t))
             self.assertEqual(b.call_args.args[0], "caj_esp_072023.zip")
 
+    # foto: 2026-12-05 huella oficial del ZIP caj_esp_072023.zip (INE); fuente histórica inmutable
     def test_el_espejo_esta_en_el_indice_con_la_huella_oficial(self):
         f = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["caj_esp_072023.zip"]
         self.assertEqual(f["sha256"], "1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3")

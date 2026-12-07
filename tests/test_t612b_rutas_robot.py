@@ -1,8 +1,9 @@
 """T-612b — RUTAS_ROBOT admite las tres rutas YAML de la preparación territorial de 2025 que la captura rechazaba.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t612b_rutas_robot_v1.0.0_20261205.py
+CAMBIOS 1.1.0: T-735: aut09 deja de ser ruta rechazada (RUTAS_ROBOT admite aut01..aut19 desde P90 1.8.3); el control negativo pasa a aut20.
 QUÉ PRUEBA: con P90 1.7.1 (D-249, orden del propietario), la lista que leen la captura y el cierre de «P00 Campaña»
   (`campana_estado.rutas_robot`) y el `grep -E` del job `cambios` admiten `territorios/nacNN/config/nacNN_2025.yaml`,
   `territorios/nacNN/config/fuentes_oficiales.yaml` y `territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<run>/
@@ -32,8 +33,8 @@ ADMITIDAS = [
     f"territorios/nac52/evidencia/fuentes_territoriales/2025/{SHA}/1/fuentes_oficiales.yaml",
 ]
 RECHAZADAS = [
-    "territorios/aut09/config/aut09_2025.yaml",                      # comunidad, no provincia
-    "territorios/aut09/config/fuentes_oficiales.yaml",
+    "territorios/aut20/config/aut20_2025.yaml",                      # fuera de aut01..aut19 (aut01..19: T-735)
+    "territorios/aut20/config/fuentes_oficiales.yaml",
     "territorios/nac53/config/nac53_2025.yaml",                      # fuera de nac01..nac52
     "territorios/nac00/config/fuentes_oficiales.yaml",
     "territorios/nac43/config/nac43_2023.yaml",                      # otra edición

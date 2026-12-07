@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 Doble vuelta desde R2 (T-418) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t418_p75_v1.0.0_20261119.py
-CAMBIOS: 1.0.1 (T-682b): el fixture de fusión usa SIN_PAQUETE_EN_R2 como fallo de infraestructura (SIN_CSV_M07 es apartada desde T-682 y sustituye a la OK anterior, con `antes_ok`); se prueba también la apartada.
+VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t418_p75_v1.0.1_20261205.py
+CAMBIOS: 1.1.0 (T-742): guardia del fijado (`pin_atrasado`, `P75_PIN_ATRASADO`): P75 no sube nada si el informe vivo en R2 no es el que fija el repo; el fixture de fusión la desactiva (`pin_de_clave` → None).
+  1.0.1 (T-682b): el fixture de fusión usa SIN_PAQUETE_EN_R2 como fallo de infraestructura (SIN_CSV_M07 es apartada desde T-682 y sustituye a la OK anterior, con `antes_ok`); se prueba también la apartada.
 FUNCIÓN: valores esperados a mano (distrito de DISENO T-409 §7 adaptado): éxito con salida determinista, sha256 distinto, paquete sin el CSV de M07,
   sin paquete, cobertura baja (elección distinta), selección de territorios y subida a R2 de los ZIP.
 """
@@ -229,12 +230,43 @@ class P75(unittest.TestCase):
                 mock.patch.object(p75.ar, "r2_cliente", lambda b, c: (lambda k: "s1" if k == self.CLAVE else (hashlib.sha256(subidas[k]).hexdigest() if k in subidas else None), subir)), \
                 mock.patch.object(p75.ar, "r2_cabecera", lambda b, c: (lambda k: {"run": "1"} if k == k_inf else None)), \
                 mock.patch.object(p75, "r2_existe", lambda b, c: (lambda k: False)), \
+                mock.patch.object(p75, "pin_de_clave", lambda r, k: None), \
                 mock.patch.object(p75.fuente_r2, "_cp", lambda o, d, e=None: Path(d).write_text(json.dumps(previo))), \
                 tempfile.TemporaryDirectory() as w:
             rc = p75.main(["--territorios", "nac01", "--salida", w])
         self.assertEqual(rc, 1)
         fusion = json.loads(subidas[k_inf])
         self.assertEqual((fusion["territorios"][0]["estado"], fusion["territorios"][0]["run_p75"]), ("OK", "1-1"))  # el ZIP previo sigue
+
+    def test_p75_no_pisa_un_informe_que_el_fijado_no_conoce(self):
+        """T-742 (caso del 05-12): el informe de R2 tiene un sha256 que el fijado del repo no tiene (un P75 posterior pisó la clave): P75 sale 4 y no sube nada."""
+        k_inf = "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json"
+        vivo = b'{"run_p75": "46954291671-1"}'
+        pin = {"informe_clave": k_inf, "informe_sha256": "2a77a8f1" + "0" * 56, "run_p75": "45872763812-1"}
+        subidas = {}
+        with mock.patch.dict(os.environ, {**ENV, "GITHUB_RUN_ID": "2", "GITHUB_RUN_ATTEMPT": "1"}), \
+                mock.patch.object(p75, "ejecutar", side_effect=AssertionError("no debe procesar nada")), \
+                mock.patch.object(p75.ar, "r2_cliente", lambda b, c: (lambda k: None, lambda k, r, h, run=None: subidas.setdefault(k, 1))), \
+                mock.patch.object(p75.ar, "r2_cabecera", lambda b, c: (lambda k: {"run": "1"} if k == k_inf else None)), \
+                mock.patch.object(p75, "r2_existe", lambda b, c: (lambda k: False)), \
+                mock.patch.object(p75, "pin_de_clave", lambda r, k: pin if k == k_inf else None), \
+                mock.patch.object(p75.fuente_r2, "_cp", lambda o, d, e=None: Path(d).write_bytes(vivo)), \
+                tempfile.TemporaryDirectory() as w:
+            rc = p75.main(["--territorios", "aut", "--salida", w])
+        self.assertEqual((rc, subidas), (4, {}))
+
+    def test_pin_atrasado_compara_con_el_fijado_del_repo(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = Path(t)
+            (r / "configuracion").mkdir()
+            (r / "configuracion/doble_vuelta_publicada.json").write_text(json.dumps({
+                "informe_clave": "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json", "informe_sha256": "aa", "run_p75": "1-1",
+                "autonomicas": {"informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json", "informe_sha256": "bb", "run_p75": "2-1"}}), encoding="utf-8")
+            aut = "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json"
+            self.assertIsNone(p75.pin_atrasado(r, aut, "bb"))  # coincide
+            self.assertIn("bb", p75.pin_atrasado(r, aut, "cc"))  # R2 tiene otro: atrasado
+            self.assertIsNone(p75.pin_atrasado(r, "interno/doble-vuelta/otra/informe-doble-vuelta.json", "cc"))  # clave sin fijado
+            self.assertIsNone(p75.pin_atrasado(Path(t) / "no_existe", aut, "cc"))  # sin fichero de fijado
 
     def test_carpeta_de_entrada_con_claves_nuevas_y_viejas(self):
         self.assertEqual(p75.carpeta_de_entrada(f"{LEG}/{RUN}/ddd-minimo-{RUN}-M08.zip", {}), LEG)
@@ -337,8 +369,8 @@ class Workflow(unittest.TestCase):
     def setUpClass(cls):
         import yaml
         from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
-        from tests import _t670  # T-670 (p70 1.3.0): sin la acción P76
-        cls.wf = _t670.deshacer(sin_2a("p70-archivo", _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8")))))
+        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
+        cls.wf = _t670.deshacer(_t747a.deshacer(sin_2a("p70-archivo", _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))))))
         f = ROOT / "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml"  # copia congelada (en CI no hay legacy/)
         assert f.is_file(), f
         cls.antes = yaml.safe_load(f.read_text(encoding="utf-8"))

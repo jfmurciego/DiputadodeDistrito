@@ -3,8 +3,8 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "visor" / "app.js"
-INDEX = ROOT / "visor" / "index.html"
+APP = ROOT / "web/visor" / "app.js"
+INDEX = ROOT / "web/visor" / "index.html"
 
 
 class ViewerLegendContractTests(unittest.TestCase):

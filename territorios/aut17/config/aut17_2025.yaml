@@ -67,7 +67,6 @@ territory_contract:
   require_municipality_discipline: true
   oversized_municipality_rule: closed_target_cores_plus_open_residual
   municipality_atomicity_limit_ratio: 1.12
-  require_closed_core_province_residual_feasibility: true
   require_auditable_district_catalogue: true
   notes:
   - La Ley 3/1991 de Elecciones de La Rioja fija 33 diputados; la decisión se toma
@@ -187,7 +186,6 @@ validation:
   municipality_field: CUMUN
   municipality_name_field: NMUN
   municipality_atomicity_limit_ratio: 1.12
-  require_closed_core_province_residual_feasibility: true
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
@@ -326,6 +324,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43749332670
-  pre_m04_source_commit: e70b6b0e5af2afc0eb6f44c0658e4cefd144f864
-  pre_m04_artifact_sha256: be1fb66a4ff4c19cfb43e3a8b8df54d9cd59bd400f6a0d4ebed90026fab788b3
+  pre_m04_run_id: 47713023418
+  pre_m04_source_commit: e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d
+  pre_m04_artifact_sha256: bc88ecfca02649dc6bc9f84a561214eb059f64100ddb99f4ad0a22b3eab372a5

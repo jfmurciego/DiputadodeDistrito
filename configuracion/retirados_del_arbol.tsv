@@ -1,0 +1,22 @@
+# T-546 (D1, D-217 informe T-509 D-2): ficheros versionados retirados del arbol porque ningun fichero vivo los cita (D-82: siguen en el historial de git).
+# Recuperar: git show 3ff200cba2734a06192a7e88fefd0fe4ac1ea35c:<ruta>. Columnas: sha256, bytes, ruta. Solo se anade; una ruta listada no puede volver al arbol.
+# commit=3ff200cba2734a06192a7e88fefd0fe4ac1ea35c
+4a8e98cbcbca443c020cfe898ee53a9ee4c6ddf3cec929ac088c97c023320f38	128	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-final/ESTADOS.txt
+5c8b259f89678ca6ff0a01a72da9546cd8717fffb5741f6093059f74baa53c1b	255	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-final/RUN_SUMMARY.json
+902f3b5d79f1cda8bf90c84589612342e393aa9561c572fa8ea8ef2fc9851512	5174880	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-aragon/aragon_distritos.geojson
+154723f70b8635c46a3a32d19c61686e2e483926dbc47dd53a34ce47b0b8e4fc	14403060	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-aragon/aragon_secciones.geojson
+ca1f8db1aaf63bbabbfc8cf1d0936ba78f13ff131caba36df4a18f72b50551e8	38	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-aragon/estado.json
+f01347bd4cfc4a9a3ee3b317c409438c83da523aa35a10e1aa66103bb7ad2dc0	43	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-auditoria/estado.json
+493f0d9c09ed2c41562469cb7ad8490667166c3a9d02745ce73fbcb865bccc2f	9579477	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson
+8d9f126e7fbce92980423f7a0e728bf89a2fa51faecd96c08d1da0c5e6906b47	30481513	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-cyl/castilla_y_leon_secciones.geojson
+aff658a25d27e40734511fabfd32d4d40d4462e5579c4bb8b518340c54b21e37	47	datos/resultados/lotes_autonomos/gh-34707615228-1/lote-recibido/lote-cyl/estado.json
+f8d25268079469b26eea24bd94c6c0cfe920fb7ba9092061ad6fbd1925c51fa3	128	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-final/ESTADOS.txt
+d485579c5b5a9dd4cbeb74656f5af2691d5d2cec6473dc496da1c3280225f170	255	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-final/RUN_SUMMARY.json
+902f3b5d79f1cda8bf90c84589612342e393aa9561c572fa8ea8ef2fc9851512	5174880	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_distritos.geojson
+154723f70b8635c46a3a32d19c61686e2e483926dbc47dd53a34ce47b0b8e4fc	14403060	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/aragon_secciones.geojson
+ca1f8db1aaf63bbabbfc8cf1d0936ba78f13ff131caba36df4a18f72b50551e8	38	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-aragon/estado.json
+d6f5c36a2ec3c12f0b38a0677acddaf7a96391f6d80a15400aa61a4090fc9ffe	1572	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-auditoria/AUDITORIA_F1.json
+0b82b024d2fdeba6d3c68c79283ea477ac60358eb9996a6ce0c5632de574de7f	43	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-auditoria/estado.json
+493f0d9c09ed2c41562469cb7ad8490667166c3a9d02745ce73fbcb865bccc2f	9579477	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson
+8d9f126e7fbce92980423f7a0e728bf89a2fa51faecd96c08d1da0c5e6906b47	30481513	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_secciones.geojson
+aff658a25d27e40734511fabfd32d4d40d4462e5579c4bb8b518340c54b21e37	47	datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/estado.json

@@ -2,7 +2,7 @@
 """Pruebas de reenganche G10: los checkpoints no inventan evidencia."""
 from __future__ import annotations
 import unittest
-from g10.checkpoints import select_resume_checkpoint,validate_checkpoint_index
+from archivo.g10.checkpoints import select_resume_checkpoint,validate_checkpoint_index
 class G10Checkpoints(unittest.TestCase):
  def items(self):
   return [

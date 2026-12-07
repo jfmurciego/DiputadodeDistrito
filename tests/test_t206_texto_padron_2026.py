@@ -11,15 +11,15 @@ ANTIGUO = "seccionado de 2023; se actualizarán con el padrón de 2025"
 
 class TextoPadron2026(unittest.TestCase):
     def test_web_v2_ya_trae_la_nota_sin_duplicar(self):
-        html = (RAIZ / "visor/v2/index.html").read_text(encoding="utf-8")
-        js = (RAIZ / "visor/v2/v2.js").read_text(encoding="utf-8")
+        html = (RAIZ / "web/visor/v2/index.html").read_text(encoding="utf-8")
+        js = (RAIZ / "web/visor/v2/v2.js").read_text(encoding="utf-8")
         self.assertEqual(js.count(LITERAL), 1)
         self.assertNotIn("padron2026", html + js)
 
     def test_visor_v3_lleva_el_literal(self):
-        html = (RAIZ / "visor/v3/index.html").read_text(encoding="utf-8")
+        html = (RAIZ / "web/visor/v3/index.html").read_text(encoding="utf-8")
         self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", html)
-        self.assertIn('startsWith("2026")', (RAIZ / "visor/v3/v3.js").read_text(encoding="utf-8"))
+        self.assertIn('startsWith("2026")', (RAIZ / "web/visor/v3/v3.js").read_text(encoding="utf-8"))
     # T-594: la comprobación del visor nacional y de la V4 está en tests/test_visor_v4_texto_padron_2026.py (job web).
 
 

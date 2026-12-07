@@ -1,8 +1,9 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-598b, ensayo de una campaña con todos los territorios de la tabla maestra en UNA sola run (revisión de #1205).
-VERSIÓN: 1.0.0
-FECHA: 2026-12-04
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-05
+ANTERIOR: legacy/tests/test_t598b_ensayo_campana_v1.0.0_20261204.py (fichero nuevo)
+CAMBIOS: 1.0.1 (T-739): la CLI simulada entiende `s3api copy-object` (lo que usa ahora `producto_r2.py conservar`). 1.0.0: fichero nuevo.
 MOTIVO: revisión del Coordinador de #1205 (bloqueante 2): las rutas nuevas de R2 no se estrenan en real sin un ensayo con el
   número real de territorios en una run (claves sin colisión, volumen y tiempo acotados).
 QUÉ HACE (sin red ni claves):
@@ -212,6 +213,12 @@ class R2EnDisco:
                     Path(dst).write_bytes(datos)
             else:
                 self._poner(dst.split("/", 3)[3], Path(src).read_bytes(), meta)
+            return 0, "", ""
+        if a[:2] == ["s3api", "copy-object"]:  # T-739: `conservar` copia en una parte con los metadatos explícitos
+            ks = a[a.index("--copy-source") + 1].split("/", 1)[1]
+            if not self._local(ks).exists():
+                return 254, "", no[2]
+            self._poner(a[a.index("--key") + 1], self._local(ks).read_bytes(), json.loads(a[a.index("--metadata") + 1]))
             return 0, "", ""
         if a[:2] == ["s3api", "head-object"]:
             p = self._local(a[a.index("--key") + 1])

@@ -18,8 +18,8 @@ paths:
 - Antes de gastar una 00, prueba el cambio en local (M04+M05 tardan ~15 s) con el contrato temporal. Los volcados
   `diagnostico/*` traen M01 y M03 grafo, pero no `*_m03_particiones*` (las islas no corren).
 - `ddd-audit-<run>` (KB) trae `block_causes.json`; el informe M05 está en `ddd-state-<run>-M05` (~80 MB).
-- Instala siempre con `requirements.lock`: pandas 3 / geopandas 1.2 rompen M05 con «unidad partida».
-- Pytest no viene instalado: `pip install -r requirements.lock pytest==8.4.2`. La suite entera pasa de 10 min
+- Instala siempre con `operacion/requirements.lock`: pandas 3 / geopandas 1.2 rompen M05 con «unidad partida».
+- Pytest no viene instalado: `pip install -r operacion/requirements.lock pytest==8.4.2`. La suite entera pasa de 10 min
   (~15 min: en segundo plano); la CI usa `unittest` por módulos, y en local basta con los ficheros de materialización,
   política, gobernanza y contratos. `test_pipeline_adversarial_c07` y `test_pipeline_sintetico_m01_m06` fallan en
   local también en `main` (entorno); en CI pasan. Sin geopandas, `M05Determinism` de R015 da error en local.
@@ -33,18 +33,18 @@ paths:
 - No hagas `git stash` ni edites `ddd_core/` con una regresión en segundo plano: los procesos que arrancan cargan
   código a medias. `/usr/bin/time` no existe en la sesión cloud.
 - En una sesión cloud limpia faltan pyproj, geopandas y gerrychain (y networkx, shapely, numpy, pandas): instálalos
-  con pip, versiones de `requirements.lock`, antes de los tests del ensemble o de R015. Los contratos con
+  con pip, versiones de `operacion/requirements.lock`, antes de los tests del ensemble o de R015. Los contratos con
   `topology_bridges` o exenciones por partición no valen para el ensemble; la exención municipal sí (T-98, motor 1.3.0).
 
 ## Lecciones 08-11 (Coordinador)
 - Antes de buscar una regresión, compara el algoritmo de los dos runs: `UI_ALGORITHM` en el log de «Planificar» y `optimization_algorithm` en `evidencia/ejecuciones_completas/<run>.json` (CyL: «GerryChain 50» pasó, «Canónico» no; el canónico dejaba 2 mixtos en Ávila 05019, arreglado en M05 7.4.3, #546).
 - Un desajuste de sección que no cambia el distrito no es error de distrito: mira la composición antes de regenerar (Valencia/Bétera, regla «contenida_distrito», #538).
 - «Identidad remota no única» también sale con 0 artefactos: la retención del paquete electoral es de 30 días; el catálogo puede apuntar a uno ya purgado (Canarias). Receta: 03 con reutilizar=false → `prepare_one` → 00 «Reutilizar».
-- Tests de M05 en la sesión cloud: instala `requirements.lock` (geopandas, pyproj).
+- Tests de M05 en la sesión cloud: instala `operacion/requirements.lock` (geopandas, pyproj).
 - Visor v2 (T-109): la maqueta tenía 156 polígonos vacíos y Ávila desplazada; en cloud MapLibre se prueba con `npm pack` + `page.route`.
 - Escaño oficial ≠ K de DDD (N06, 407): los escaños 2026 (Madrid 38, Cádiz 8) no tocan `k_districts`.
 - Motor nuevo, aceptación y núcleos (10-11): sin GerryChain/OR-Tools/geopandas en la nube los tests de aceptación usan fixtures sintéticos (`certificador_exacto.juzgar` funciona sin OR-Tools); las entradas reales de la batería no están en git. Si cambian reglas, semilla, N o calidad, regenerar `HUELLAS_FIJAS`. La referencia de núcleos de la competición sale del M04 (`district_id` + `ddd_closed_urban`); un dato parcial o corrupto es `ErrorDatos`, nunca un respaldo silencioso (solo se degrada si falta por completo, con el motivo en `log.txt`); un zip corrupto lanza `BadZipFile`. En tests, las clases antes de `if __name__ == "__main__"`.
 - Naturalidad/cadenas (10-11): `recom` de GerryChain comprueba contra un único `pop_target`: con objetivos por circunscripción, epsilon holgado y corte en el `bipartition_tree`. El M04 de unidades internas no se reconstruye con otro grafo (los trozos cambian). `topology_bridges` llega como entero sin cero inicial (`zfill(10)`); en islas la partición hace de provincia. Un proceso largo con `| grep` sin `--line-buffered` oculta errores; el segundo plano muere a las 2 h (tandas con `--reanudar`). `rm -rf $D/*` lo bloquea la guarda: `"${D:?}"`. Una cifra de README se recalcula desde el CSV (restar sin redondear antes); «anidamiento» por construcción no prueba nada, sí la reproducibilidad (Badajoz 6/6).
-- Entorno cloud (11-14): sin `geopandas/pyproj/shapely/ortools/pytest` salen ~140 errores de import falsos: `pip install -r requirements.lock pytest` (y `pyproj` real, no un stub: rompe `Transformer`). Los procesos hijos no heredan `PYTHONPATH`. No edites código mientras corre una competición en segundo plano. Sustituciones `s.replace(old,new)` en scripts: `assert old in s` antes (fallan en silencio). Una cadena como «APPLIED» contiene «PP» y la rechaza `test_r039` (módulos sin nombres de partido).
+- Entorno cloud (11-14): sin `geopandas/pyproj/shapely/ortools/pytest` salen ~140 errores de import falsos: `pip install -r operacion/requirements.lock pytest` (y `pyproj` real, no un stub: rompe `Transformer`). Los procesos hijos no heredan `PYTHONPATH`. No edites código mientras corre una competición en segundo plano. Sustituciones `s.replace(old,new)` en scripts: `assert old in s` antes (fallan en silencio). Una cadena como «APPLIED» contiene «PP» y la rechaza `test_r039` (módulos sin nombres de partido).
 - GerryChain puro y esperas (T-465, 26-11): sobre átomos cuesta 2,6-18 min por cadena de 10⁵ pasos (≈60× Deslinde) y no mejora a Deslinde; como referencia basta con 10⁴. Los procesos lanzados con `xargs` en segundo plano sobreviven al fin de turno; las esperas, con Bash `run_in_background` (Monitor caduca a los 5 min).
-- Capturas de Explorar (T-506, 26-11): servir una copia con `visor/v4/*` más `visor/v2` como raíz con `python -m http.server` (las rutas son `../` desde /mapa/), Playwright sobre /mapa/, provincia por `#search` + Enter. Lotes grandes de unittest (>120 s): por módulos o a la CI.
+- Capturas de Explorar (T-506, 26-11): servir una copia con `web/visor/v4/*` más `web/visor/v2` como raíz con `python -m http.server` (las rutas son `../` desde /mapa/), Playwright sobre /mapa/, provincia por `#search` + Enter. Lotes grandes de unittest (>120 s): por módulos o a la CI.

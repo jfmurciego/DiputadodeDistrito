@@ -22,7 +22,7 @@ QUÉ HACE: lee SOLO del objeto git del commit (no del árbol de trabajo):
     que coinciden con una entrada `docs/ESTUDIOS/Tnnn_*` (carpeta o fichero);
   - docs/registro_pi/DESCRIPCION.md y NOTA_AUTORIA.md (textos del PDF; no entran en el ZIP).
   Excluye por ruta CLAUDE.md, .claude/, secretos y cachés; FALLA (código 2) ante tokens, claves privadas o correos.
-  Escribe en la salida (por defecto propiedad_intelectual/, ignorada por git salvo su README): paquete_deslinde.zip
+  Escribe en la salida (por defecto documentacion/propiedad_intelectual/, ignorada por git salvo su README): paquete_deslinde.zip
   (orden por ruta, fecha 1980-01-01, 0644, sin compresión), COPIA_IDENTIFICATIVA.pdf, NOTA_AUTORIA.pdf, MANIFEST.json
   (ruta, tamaño y sha256 por fichero), MANIFIESTO.txt y SHA256SUMS. Determinista: misma salida para el mismo commit,
   autor y `--extremos` (la fecha es la del commit salvo `--fecha`).

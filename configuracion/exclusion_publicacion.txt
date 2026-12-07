@@ -9,7 +9,7 @@
 # ANTERIOR: ninguna (fichero nuevo)
 # Formato: un patrón por línea, relativo a la raíz; «/» final = carpeta entera. Líneas con # son comentarios.
 # T-281 deja las entradas de propiedad intelectual (D-92); T-273 completará el resto.
-propiedad_intelectual/
+documentacion/propiedad_intelectual/
 ddd_motor2/
 docs/ARQUITECTURA/DESLINDE_1_0.md
 docs/ESTUDIOS/

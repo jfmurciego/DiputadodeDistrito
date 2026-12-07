@@ -125,7 +125,7 @@ class ClaveEleccion(unittest.TestCase):
             if workflow == "p10-fuentes.yml":  # T-375: códigos canónicos (no selector por nombre)
                 # T-449: la 3.ª opción (espejo de fuente oficial) no lanza fases por territorio; T-462: tampoco las dos de imágenes de distritos
                 self.assertEqual(_options(workflow, "tipo"), ["P11 territoriales", "P12 electorales", "Espejo de fuente oficial",
-                                                              "Imágenes de distritos (hoja de contactos)", "Imágenes de distritos y subir a R2"])
+                                                              "Snapshot de EleccionesDB y subir a R2", "Imágenes de distritos (hoja de contactos)", "Imágenes de distritos y subir a R2"])
                 for u in self.units:
                     if u["variant"] == "congreso_350":  # el registro aún guarda su id viejo; los 350 están retirados de los flujos (D-76)
                         continue

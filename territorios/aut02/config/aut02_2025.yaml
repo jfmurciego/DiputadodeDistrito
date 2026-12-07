@@ -205,8 +205,6 @@ validation:
   require_municipality_discipline: true
   municipality_field: CUMUN
   municipality_name_field: NMUN
-  municipality_max_districts_rule: ceil_population_over_target
-  municipality_min_districts_rule: ceil_population_over_cap
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
@@ -345,6 +343,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43728693144
-  pre_m04_source_commit: 4947d01b10370ea6a4ce83f95ece15ca2d468b1d
-  pre_m04_artifact_sha256: 9a80239a241603f34aa3298243a22a1ef309acaf1bbb74988c17f58b76aa541e
+  pre_m04_run_id: 47557396352
+  pre_m04_source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+  pre_m04_artifact_sha256: fa8cda079eb9890d8d7d04eb03d6519e0d8c522fdcd2a3c86431712c2a866bfb

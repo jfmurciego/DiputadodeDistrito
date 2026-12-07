@@ -49,7 +49,7 @@ def rejilla():
 
 
 class Exacto(unittest.TestCase):
-    """Sin skip: ortools es dependencia de Deslinde 1.1 (requirements-exacto.lock, imagen de CI con Dockerfile 1.3.0);
+    """Sin skip: ortools es dependencia de Deslinde 1.1 (operacion/requirements-exacto.lock, imagen de CI con operacion/Dockerfile 1.3.0);
     si falta donde debe estar, estos tests fallan en vez de saltarse."""
     def _resolver(self, nat, **kw):
         from deslinde.exacto import resolver
@@ -176,7 +176,7 @@ class RecuentoBateria(unittest.TestCase):
 class InstalacionOrtools(unittest.TestCase):
     def test_lock_con_hashes_y_mismos_pines_que_el_paquete(self):
         import re
-        exacto = (ROOT / "requirements-exacto.lock").read_text()
+        exacto = (ROOT / "operacion/requirements-exacto.lock").read_text()
         pines = dict(re.findall(r"(?m)^([A-Za-z0-9_.-]+)==(\S+)", exacto))
         self.assertEqual(sorted(pines), ["absl-py", "immutabledict", "ortools", "protobuf", "typing_extensions"])
         for nombre in pines:  # cada pin con al menos un --hash
@@ -187,12 +187,12 @@ class InstalacionOrtools(unittest.TestCase):
 
     def test_workflows_y_dockerfile_lo_instalan_sin_dependencias_y_con_hashes(self):
         for f in (".github/workflows/p80-verificacion-motor.yml", ".github/workflows/p20-distritos.yml",
-                  "Dockerfile"):
+                  "operacion/Dockerfile"):
             texto = (ROOT / f).read_text()
             if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a herramientas/p80_cadenas.sh (dentro de la imagen)
                 texto = (ROOT / "herramientas/p80_cadenas.sh").read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "
-                                    r"(/app/)?requirements-exacto\.lock", f)
+                                    r"(/app/)?(operacion/)?requirements-exacto\.lock", f)
 
     def test_sin_ortools_falla_con_error_claro(self):
         from unittest import mock

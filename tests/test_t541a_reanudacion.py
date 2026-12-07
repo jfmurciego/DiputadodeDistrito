@@ -1,7 +1,7 @@
 """PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 T-541a (D-262): reanudar por clave y huella. Relanzar sin cambios ejecuta 0 etapas; cambiar un byte de M02 deja M01
 saltada y repite M02-M06; fuentes (mismo camino, otro contenido), algoritmo, semilla, GerryChain dinámico y
-requirements.lock invalidan la clave; parámetros con esquema cerrado (defectos de P20, motor2 con su huella) y --fuentes obligatorio; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
+operacion/requirements.lock invalidan la clave; parámetros con esquema cerrado (defectos de P20, motor2 con su huella) y --fuentes obligatorio; la identidad es la del índice canónico de T-598b; plan en seco de nac43."""
 import io
 import json
 import shutil
@@ -29,7 +29,8 @@ def _arbol(base: Path) -> Path:
         (base / rel).write_text(cuerpo, encoding="utf-8")
     (base / "territorios" / "tx" / "config").mkdir(parents=True)
     (base / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 1\n", encoding="utf-8")
-    (base / "requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
+    (base / "operacion").mkdir()
+    (base / "operacion/requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
     (base / "territorios" / "tx" / "config" / "tx_2026.yaml").write_text(
         "meta: {territory_id: tx}\nsource: {package_sha256: " + FUENTE_A + "}\n", encoding="utf-8")
     return base
@@ -183,7 +184,7 @@ class Reanudacion(unittest.TestCase):
     def test_cambiar_requirements_lock_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        (self.root / "requirements.lock").write_text("ortools==9.15\n", encoding="utf-8")
+        (self.root / "operacion/requirements.lock").write_text("ortools==9.15\n", encoding="utf-8")
         self.assertEqual(_acciones(self._plan(almacen)), ["ejecutar"] * 6)
 
     def test_clave_con_territorio_edicion_contrato_y_etapa(self):

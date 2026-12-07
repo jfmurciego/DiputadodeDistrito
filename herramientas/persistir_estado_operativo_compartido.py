@@ -170,7 +170,7 @@ def _regenerate(root: Path, edition: str, *, sync_dashboard_assets: bool) -> Non
         target = root / "publicado/dashboard"
         target.mkdir(parents=True, exist_ok=True)
         for name in ("index.html", "app.js", "styles.css"):
-            shutil.copy2(root / "dashboard" / name, target / name)
+            shutil.copy2(root / "web/dashboard" / name, target / name)
 
 
 SHARED_STATE_MAX_ATTEMPTS = 10

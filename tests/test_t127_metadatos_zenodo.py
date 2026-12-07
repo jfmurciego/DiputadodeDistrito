@@ -55,7 +55,7 @@ class LicenciaPropietaria(unittest.TestCase):
     """T-280 (D-95): LICENSE propietaria, nota de la Apache-2.0 anterior y excepciones de D-92."""
 
     def test_license(self):
-        t = (R / "AVISOS_LICENCIA.md").read_text(encoding="utf-8")  # T-557: LICENSE es el texto oficial de PolyForm
+        t = (R / "documentacion/AVISOS_LICENCIA.md").read_text(encoding="utf-8")  # T-557: LICENSE es el texto oficial de PolyForm
         self.assertIn("Copyright (c) 2026 Jesus Murciego.", t)
         self.assertIn("Apache-2.0", t)
         self.assertIn("14 de noviembre de 2026", t)

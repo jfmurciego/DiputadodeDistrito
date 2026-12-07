@@ -4,7 +4,7 @@
  "entradas": {
   "composicion": "datos/composicion/MANIFEST.json",
   "contratos_electorales": "configuracion/contratos_infoelectoral.yaml",
-  "datos_abiertos": "datos_abiertos/INDEX.json",
+  "datos_abiertos": "datos/abiertos/INDEX.json",
   "fuente_secundaria": "orchestracion/fuente_nazioenbehatokia.json",
   "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
   "motor": "paquetes/deslinde/pyproject.toml",
@@ -1808,7 +1808,7 @@
      "sha256": "d7dfd66e25845e240429aa9e69b760257a837a9fdc1a039a490090d17ae25cd6",
      "copia_git": {
       "blob_sha": "306e070a364e5e38e7f5fb04bf40d5d0a515a70e",
-      "ruta": "datos_abiertos/congreso_alava/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_alava/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -1994,7 +1994,7 @@
      "sha256": "8d2f13fa5609738aa711313eb37d605b7e28f6f5d769baf901477546c4dd86da",
      "copia_git": {
       "blob_sha": "e9cd8ab60ff8b02db836f7a04468ab65da1d1f5e",
-      "ruta": "datos_abiertos/congreso_albacete/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_albacete/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2140,7 +2140,7 @@
      "sha256": "1acce9d01ed98bf41d8fcf34806dfe4406d34998b688da87b79e22bcb32adf67",
      "copia_git": {
       "blob_sha": "565f756cc0765ca6c69c750184fe0c170608129b",
-      "ruta": "datos_abiertos/congreso_alicante/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_alicante/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2326,7 +2326,7 @@
      "sha256": "e6c51232f42b00aab518a590a0e44b2b5461131f098a88ed6c7eedf2c5fcc362",
      "copia_git": {
       "blob_sha": "3ea15ba6944378bd353b4ff245c0018dc158da99",
-      "ruta": "datos_abiertos/congreso_almeria/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_almeria/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2472,7 +2472,7 @@
      "sha256": "244d9d5c58a64be6593631141aa134d989276a6152ac723d909ace575dd66475",
      "copia_git": {
       "blob_sha": "ffd8a6d0ebdccb4c7a6cedaf88aad6db9f57c0ec",
-      "ruta": "datos_abiertos/congreso_asturias/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_asturias/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2618,7 +2618,7 @@
      "sha256": "c173adc9899e2e6af3533d8711cc1e0991d5723fff5dc0058ef2473f29b0defe",
      "copia_git": {
       "blob_sha": "fe0746bf3dc404decc09d3d87271b0582ce5c888",
-      "ruta": "datos_abiertos/congreso_avila/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_avila/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2804,7 +2804,7 @@
      "sha256": "63b14cfe88388df56948ca2b36f28cca9860d03c6e788a68bc83dfbf93358de6",
      "copia_git": {
       "blob_sha": "d407eaebe825605eda69123215a1b1682c390dc2",
-      "ruta": "datos_abiertos/congreso_badajoz/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_badajoz/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -2950,7 +2950,7 @@
      "sha256": "5237c2ad831cbae56abac4383d02e631eb743f5f3f572e30218c8d52e6fda6a0",
      "copia_git": {
       "blob_sha": "fea33e3b0302e4e006256e7a0a72e15fa78af0ea",
-      "ruta": "datos_abiertos/congreso_baleares/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_baleares/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3096,7 +3096,7 @@
      "sha256": "b9e624820885d5e49e49e6f41df04f3625bdb5df700c0337ebf588660c1b84c4",
      "copia_git": {
       "blob_sha": "b8019f184ed800f6d1d8a9b0089540399a2fcb12",
-      "ruta": "datos_abiertos/congreso_barcelona/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_barcelona/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3242,7 +3242,7 @@
      "sha256": "b5190c07fdcf7e0323cde9f81b1a65c30d44cfb158a9d75690269e0c25a3e95a",
      "copia_git": {
       "blob_sha": "aea4811752f105bbc564b7291129a54cc6dbde94",
-      "ruta": "datos_abiertos/congreso_burgos/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_burgos/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3388,7 +3388,7 @@
      "sha256": "d0695fbcd35f9f5b8ec61f26c7d02e29c6c92d7aa533d8893d0d5800e4c3f514",
      "copia_git": {
       "blob_sha": "bc9c7ca637ed7432efed65d9cbc31749cc020815",
-      "ruta": "datos_abiertos/congreso_caceres/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_caceres/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3534,7 +3534,7 @@
      "sha256": "bc9bc768be3f63ea934fda6d9fd3509243dd9d566a143d6a6f6f47dd9cbab5ed",
      "copia_git": {
       "blob_sha": "9a71fd9738403e5921c0b23d6c953bd208325cba",
-      "ruta": "datos_abiertos/congreso_cadiz/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_cadiz/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3680,7 +3680,7 @@
      "sha256": "4baed40850c9f193345836be405de3168da485add666024583a7bd4cea2620c4",
      "copia_git": {
       "blob_sha": "856700194d5f12dca6c39eab06fb56c62c0bca9e",
-      "ruta": "datos_abiertos/congreso_cantabria/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_cantabria/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3826,7 +3826,7 @@
      "sha256": "3279bc8f7f9341a34cc1ad076b8a1d8b9482c73f8f80160286d267a630c92309",
      "copia_git": {
       "blob_sha": "161bf8a39780a1989dee7c8b917bcac79fdb3984",
-      "ruta": "datos_abiertos/congreso_castellon/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_castellon/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -3972,7 +3972,7 @@
      "sha256": "f3c8879142eb2a6bac398b7697bc4e014b32159766d6d129e34ded4ceac1d537",
      "copia_git": {
       "blob_sha": "1aaced27b5fa9d849b02d5d69208a9fbdf72791e",
-      "ruta": "datos_abiertos/congreso_ceuta/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_ceuta/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4118,7 +4118,7 @@
      "sha256": "c83671eb3f6378e2b5c5952dac94a208710684e15c2764518d8dc82ff3774560",
      "copia_git": {
       "blob_sha": "e77a871f11f6a83fa8ae24545ca8973a5ab97c50",
-      "ruta": "datos_abiertos/congreso_ciudad_real/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_ciudad_real/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4264,7 +4264,7 @@
      "sha256": "b98fce3fb3e7c71c7964b952fcac30ed6a09d0183c3059b8b7f377ec26d187ac",
      "copia_git": {
       "blob_sha": "274aed78d91dd3fbe8031baaa73c27128883a39b",
-      "ruta": "datos_abiertos/congreso_cordoba/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_cordoba/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4410,7 +4410,7 @@
      "sha256": "1dd9302ef571d368d0d1d70268787efd794bcd31c561e1355d00478924f48775",
      "copia_git": {
       "blob_sha": "d9f9820634141c25e3982ca179ee675afc7ef1f1",
-      "ruta": "datos_abiertos/congreso_cuenca/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_cuenca/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4556,7 +4556,7 @@
      "sha256": "7ec3a151700ec36411222297ca7610e53f30c71b3001e3932df9fb0cf4628b1e",
      "copia_git": {
       "blob_sha": "5216c4802dbd82c5501b1ddd8feccd1f2e46edf3",
-      "ruta": "datos_abiertos/congreso_gerona/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_gerona/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4702,7 +4702,7 @@
      "sha256": "c60f5a20ba6bc44d6cb628423426a4b8c933f45510bac5b1e10770798a696abb",
      "copia_git": {
       "blob_sha": "fbc30b0d8fb9dbb784d9e05e229019290aac5527",
-      "ruta": "datos_abiertos/congreso_granada/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_granada/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4848,7 +4848,7 @@
      "sha256": "b4df620bde5442db301564aded4f2fde6758c8d6e5864a3ba62493d6ac832667",
      "copia_git": {
       "blob_sha": "750da519d72f63c6c63daef3bd685d98c13cdc03",
-      "ruta": "datos_abiertos/congreso_guadalajara/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_guadalajara/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -4994,7 +4994,7 @@
      "sha256": "d4fb4a74a1ea7d180313e2ba295a9d214bf5c903bcfa8a088e61b44df7b49bc0",
      "copia_git": {
       "blob_sha": "df6e88e5d9921d07f878f7913555015526af655c",
-      "ruta": "datos_abiertos/congreso_guipuzcoa/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_guipuzcoa/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5140,7 +5140,7 @@
      "sha256": "c9856e5b50416f99a070430b5b6a9818e91f74647cc43a37fc60bf0205749d26",
      "copia_git": {
       "blob_sha": "3fcb48e3c68dc40278539c99398327406ca7b93d",
-      "ruta": "datos_abiertos/congreso_huelva/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_huelva/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5326,7 +5326,7 @@
      "sha256": "364987b27314e6910ea426826e36230ca72ad76a2568f8018b815246525ee600",
      "copia_git": {
       "blob_sha": "ac7ae90cdf245fc41af3fcaa85ed2df8f868d62a",
-      "ruta": "datos_abiertos/congreso_huesca/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_huesca/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5472,7 +5472,7 @@
      "sha256": "d2dbf37298c923fa652d2a069b8ab67783cbedbc50f7bd18c3394062b9c106ac",
      "copia_git": {
       "blob_sha": "0f42227c28ac6ad3f825bf9b5827c30b0812d94b",
-      "ruta": "datos_abiertos/congreso_jaen/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_jaen/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5618,7 +5618,7 @@
      "sha256": "2772d29e3e12031332d155287f5629fd07beb1c50ee853fdeadf3caf5347b5fe",
      "copia_git": {
       "blob_sha": "06777d9caabf0f6043802656373c2056e950d09c",
-      "ruta": "datos_abiertos/congreso_la_coruna/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_la_coruna/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5804,7 +5804,7 @@
      "sha256": "f79199a9c31f5e8a24c88c00bed21e1005ce7427f5ea6fd6c62b12eef2593db4",
      "copia_git": {
       "blob_sha": "b524de809c234656f8d83d756fa38a744d7d32f2",
-      "ruta": "datos_abiertos/congreso_la_rioja/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_la_rioja/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -5966,7 +5966,7 @@
      "sha256": "17ac441c80eb7df3b1363fee3c9975a9fe7b94cf19b9c57e17ac0bc00e583823",
      "copia_git": {
       "blob_sha": "572b8e10d97bdb3bfa0f857194ac61eafc93fa44",
-      "ruta": "datos_abiertos/congreso_las_palmas/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_las_palmas/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6152,7 +6152,7 @@
      "sha256": "d472ac3bc8537260c18ece283c869a433c26bf3140df19a9d4293e96e98e4285",
      "copia_git": {
       "blob_sha": "a41bb057ea4160c6a82aee2916030687576202fd",
-      "ruta": "datos_abiertos/congreso_leon/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_leon/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6298,7 +6298,7 @@
      "sha256": "413fbda652fa505431804020a035fdd39ad38c25035f461e3a66bea4cd905f23",
      "copia_git": {
       "blob_sha": "b2128bf91aca7785efef6b981611f0d037edb895",
-      "ruta": "datos_abiertos/congreso_lerida/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_lerida/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6484,7 +6484,7 @@
      "sha256": "b15ea69e745794771140977ec08088aa90b48ba9f6553af7e73189860e8768ea",
      "copia_git": {
       "blob_sha": "5db6eb7360dc40eb89296b04d690269d7e86b132",
-      "ruta": "datos_abiertos/congreso_lugo/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_lugo/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6630,7 +6630,7 @@
      "sha256": "e3c2a7e560a9abfee6a863741bea4e218fda21c3b4539bd75e4e4af1af938272",
      "copia_git": {
       "blob_sha": "28d9e6aa3da82c495032f3a69b188da1f9a56505",
-      "ruta": "datos_abiertos/congreso_madrid/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_madrid/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6776,7 +6776,7 @@
      "sha256": "02a2feebc796f1995a0b9dd9e7fb8350ec9d4b08e381eb76185e672089b06837",
      "copia_git": {
       "blob_sha": "4e8501cf03ba8a42310cc341d6c77443a61bf614",
-      "ruta": "datos_abiertos/congreso_malaga/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_malaga/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -6922,7 +6922,7 @@
      "sha256": "b818630e9d8d921e3b4b8477a6909926663604763eb9d6b4c2ef4653f98b8f6c",
      "copia_git": {
       "blob_sha": "b05fbfe9d96abb47fbd2f6ad32be3c8a395f45ce",
-      "ruta": "datos_abiertos/congreso_melilla/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_melilla/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7068,7 +7068,7 @@
      "sha256": "0adb76749a327096ee4fe5db039d63d2dba14d6f6c58d1d1b84c50d2c5927a78",
      "copia_git": {
       "blob_sha": "982b0c2a948f7bcf2f5e7dc52027ececcb1888ba",
-      "ruta": "datos_abiertos/congreso_murcia/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_murcia/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7214,7 +7214,7 @@
      "sha256": "e48bb8b71f0b12e46224cf31524a28f1b25ee14e26ac914f940eecc323c4a5b1",
      "copia_git": {
       "blob_sha": "d21ef397fedeb8fe22085a9a81942880daeb2ce5",
-      "ruta": "datos_abiertos/congreso_navarra/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_navarra/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7360,7 +7360,7 @@
      "sha256": "3cb7bf7cd8a359ac69e0c98415b5ee664b6114afb68be69b131d3bd677dfb343",
      "copia_git": {
       "blob_sha": "147fa5468914527c51e1f2443141d572398de798",
-      "ruta": "datos_abiertos/congreso_orense/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_orense/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7506,7 +7506,7 @@
      "sha256": "531073f45b91ba80af4ee786b6caa2cb98e41a759b4757dffead4cfc47acc79a",
      "copia_git": {
       "blob_sha": "cfd2415564f8a3a1b90e2b45c564f36ea399028a",
-      "ruta": "datos_abiertos/congreso_palencia/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_palencia/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7652,7 +7652,7 @@
      "sha256": "0995e29e328c3c1c76c8b86c25037cf65210234f7aa4e2b5abce5e24c92729d0",
      "copia_git": {
       "blob_sha": "e782777886300763fbd7461986772c9281293dc5",
-      "ruta": "datos_abiertos/congreso_pontevedra/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_pontevedra/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -7798,7 +7798,7 @@
      "sha256": "bd063fc9aecf7797497ae0d2cf24db472635ff752477771ed10a9cab11844f05",
      "copia_git": {
       "blob_sha": "24a02d2125da51ab25bc33c6ff95c006310ab87e",
-      "ruta": "datos_abiertos/congreso_salamanca/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_salamanca/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8000,7 +8000,7 @@
      "sha256": "15b140078fb915007c85d62d2d1a7a953703ec975d9d7683144eb2b50e7c783d",
      "copia_git": {
       "blob_sha": "66eb1db132a3dd0f59c6bf3e4eca21222ac5c322",
-      "ruta": "datos_abiertos/congreso_santa_cruz_de_tenerife/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_santa_cruz_de_tenerife/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8146,7 +8146,7 @@
      "sha256": "9131b5d6e000907a63ae88fe9d33dcabf78bfa7e16faf581939732b84dbb72f2",
      "copia_git": {
       "blob_sha": "89aaf7b0592be684c3fa94c4431f2175ae58aec9",
-      "ruta": "datos_abiertos/congreso_segovia/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_segovia/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8292,7 +8292,7 @@
      "sha256": "11266bba6914619bf99334c14974ed3120b0f660edd135bccb0d26503ae43fd1",
      "copia_git": {
       "blob_sha": "d8c65c27e14c6afd8aa6fca95aa189e0731c301a",
-      "ruta": "datos_abiertos/congreso_sevilla/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_sevilla/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8454,7 +8454,7 @@
      "sha256": "aee9434472bececb3b4102260deb96c05e3f632b490d93c0967be0334cee3278",
      "copia_git": {
       "blob_sha": "5809ee7cde2dcebc839c0eff761a0075f86c6092",
-      "ruta": "datos_abiertos/congreso_soria/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_soria/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8640,7 +8640,7 @@
      "sha256": "7d1dfda3e1122d764e290967fb24cb25945ba72b75ca87a73444f13fdbc48d98",
      "copia_git": {
       "blob_sha": "c1cffeeb4a045edbf2ee2dbb2f47d8ed0b394611",
-      "ruta": "datos_abiertos/congreso_tarragona/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_tarragona/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8786,7 +8786,7 @@
      "sha256": "4b4225f41abd2666b40e1279e90fc2190ea54079e50f48536892eeb6e763c466",
      "copia_git": {
       "blob_sha": "873375e58f3286c4e428a80f0d8674c2c469db44",
-      "ruta": "datos_abiertos/congreso_teruel/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_teruel/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -8932,7 +8932,7 @@
      "sha256": "1a13096fa2aef744b987e8e980283ed385bdbbf67fad40ce2edeb49be26f5d29",
      "copia_git": {
       "blob_sha": "acdc152074c105d97ed4d85fe24c775c8dd4c070",
-      "ruta": "datos_abiertos/congreso_toledo/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_toledo/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -9118,7 +9118,7 @@
      "sha256": "fdcf2037971370c68fbb3671891249bc0025383c71e91fca0757eb264a21623f",
      "copia_git": {
       "blob_sha": "246b8cfd7b2a32f65ef09761b7793055c7453fda",
-      "ruta": "datos_abiertos/congreso_valencia/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_valencia/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -9264,7 +9264,7 @@
      "sha256": "596bb2c33e150ec3dcf7032c7cfafaf8918b3182931ba7210673b92880bf19a2",
      "copia_git": {
       "blob_sha": "cbb0501f83228375f30588ff189196812d8548a4",
-      "ruta": "datos_abiertos/congreso_valladolid/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_valladolid/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -9410,7 +9410,7 @@
      "sha256": "0848f53c819490a99fbad021b11ae7da12f2f5b2fe4eb8c80f54c4da3b48428a",
      "copia_git": {
       "blob_sha": "b15b744c80b3a4b7757882de6107073827d0d571",
-      "ruta": "datos_abiertos/congreso_vizcaya/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_vizcaya/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -9556,7 +9556,7 @@
      "sha256": "ff64b7ea3d0dc02662eaa676a2b545046b273c9e77444227d27fe958ceb06898",
      "copia_git": {
       "blob_sha": "6975be08144027fd7dd942df1c0820f1c796693b",
-      "ruta": "datos_abiertos/congreso_zamora/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_zamora/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -9702,7 +9702,7 @@
      "sha256": "483adf434b1eeb74f7cc95b0c79202143d1ad61f0f4dce77a40ae795488fd2b0",
      "copia_git": {
       "blob_sha": "bb638df4ff10d7148f221685ebed253de181da1f",
-      "ruta": "datos_abiertos/congreso_zaragoza/distritos.geojson"
+      "ruta": "datos/abiertos/congreso_zaragoza/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",

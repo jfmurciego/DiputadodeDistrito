@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 from herramientas.preparar_portada_v2 import preparar_portada
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGEN_V1 = ROOT / "visor" / "index.html"
+ORIGEN_V1 = ROOT / "web/visor" / "index.html"
 
 
 class PrepararPortadaV2Tests(unittest.TestCase):
@@ -43,7 +43,7 @@ class PrepararPortadaV2Tests(unittest.TestCase):
         preparar_portada(self.site)
         v1 = (self.site / "v1" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<base href="../">', v1)
-        for relative in ['styles.css', 'app.js', 'escenarios.js', 'dashboard/']:
+        for relative in ['styles.css', 'app.js', 'escenarios.js', 'dashboard/']:  # mudanza:sitio
             self.assertIn(relative, v1)
             for site_root in [
                 "https://diputadodedistrito.es/",

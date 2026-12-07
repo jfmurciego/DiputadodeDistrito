@@ -3,7 +3,7 @@
  * CAMBIOS: con el servicio caído, sin fichero, vacío, roto o solo con DOI de prueba, el valor de la versión no aparece y la página no falla. */
 "use strict";
 const assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
-const src = fs.readFileSync(path.join(__dirname, "../visor/v4/doi.js"), "utf8");
+const src = fs.readFileSync(path.join(__dirname, "../web/visor/v4/doi.js"), "utf8");
 function nodo(tag) { return { tag, children: [], attrs: {}, textContent: "", appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; },
   replaceChildren(...c) { this.children = c; }, addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; },
   classList: { add() {}, toggle() {}, remove() {}, contains() { return false; } } }; }

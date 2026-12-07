@@ -1,8 +1,8 @@
 """V4 · Explorar (T-423): la V3 completa dentro de la V4 con la capa «Doble vuelta».
 
 VERSIÓN: 2.3.2 · FECHA: 2026-12-01 · ESTADO: candidato
-CAMBIOS: 2.3.2 (T-604): `visor/v4/mapa/datos.json` ya no es inerte: lleva la dirección del índice de datos (la guarda de vacío vive en test_visor_v4_datos_json).
-  2.3.1 (T-594): nueva huella de visor/v3/index.html, cuyo único cambio es la nota del padrón 2026 aprobada (D-236;
+CAMBIOS: 2.3.2 (T-604): `web/visor/v4/mapa/datos.json` ya no es inerte: lleva la dirección del índice de datos (la guarda de vacío vive en test_visor_v4_datos_json).
+  2.3.1 (T-594): nueva huella de web/visor/v3/index.html, cuyo único cambio es la nota del padrón 2026 aprobada (D-236;
   la fija test_t206_texto_padron_2026); el resto de huellas de la V3, igual.
   2.3.0 (T-506): vuelve la galería de fotos al panel (territory-gallery, gallery-title); ya no es id retirado.
   2.2.0: 2.2.0 (T-500): la V4 añade la capa «Situación actual · puntos» (por defecto, con el sistema «Actual proporcional» activo) y carga puntos.js; el resto, igual.
@@ -17,9 +17,9 @@ import hashlib, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-V3 = RAIZ / "visor/v3"
-MAPA = RAIZ / "visor/v4/mapa"
-# Huellas de visor/v3 en main antes de T-423 (git show origin/main:visor/v3/<f> | sha256sum). La V3 publicada no se toca.
+V3 = RAIZ / "web/visor/v3"
+MAPA = RAIZ / "web/visor/v4/mapa"
+# Huellas de web/visor/v3 en main antes de T-423 (git show origin/main:web/visor/v3/<f> | sha256sum). La V3 publicada no se toca.
 V3_SHA256 = {
     "index.html": "605b1afb223015f2724c100e2928e5bcb335444414f42e689b6763bbe1e98528",  # T-594: nota del padrón 2026 (D-236)
     "v3.css": "4a8ab8e6f51d45f49cc0eca95d13f4254d6d9e2d4cad4faff3727899aec1a7e0",
@@ -27,7 +27,7 @@ V3_SHA256 = {
     "calendario.json": "254e79295e402fbf5d66308c5f2aaeebdb15a39f03441a37c0a3fc8318387d79",
     "README.md": "6dac3e6ebb1b471f208c5020ba41579a4e3c99022c9d9fdf4d4608694ece7216",
 }
-# Lo que la V3 ofrece y la V4 debe conservar (literal, leído de visor/v3/index.html y v3.js a mano).
+# Lo que la V3 ofrece y la V4 debe conservar (literal, leído de web/visor/v3/index.html y v3.js a mano).
 CAPAS_V3 = ["ganador", "unidades", "poblacion", "desviacion"]
 NIVELES_V3 = ["comunidad", "provincia", "distrito", "municipio", "seccion"]
 CAPAS_MAPLIBRE_V3 = ["ccaa-fill", "ccaa-line", "prov-fill", "prov-line", "prov-label", "dist-fill", "dist-line", "sec-fill", "sec-line"]
@@ -46,7 +46,7 @@ class V3NoCambia(unittest.TestCase):
     def test_v3_identica_a_main(self):
         self.assertEqual(sorted(p.name for p in V3.iterdir()), sorted(V3_SHA256))
         for f, h in V3_SHA256.items():
-            self.assertEqual(hashlib.sha256((V3 / f).read_bytes()).hexdigest(), h, f"visor/v3/{f} ha cambiado")
+            self.assertEqual(hashlib.sha256((V3 / f).read_bytes()).hexdigest(), h, f"web/visor/v3/{f} ha cambiado")
 
 
 class V4ContieneV3(unittest.TestCase):
@@ -112,7 +112,7 @@ class CapaDobleVuelta(unittest.TestCase):
 
     def test_origen_de_datos_configurado_t604(self):
         # T-604 (R3 de la lista de corte): Explorar lee los datos de datos.diputadodedistrito.es; vacío ya no vale
-        self.assertEqual(json.loads((RAIZ / "visor/v4/mapa/datos.json").read_text(encoding="utf-8")),
+        self.assertEqual(json.loads((RAIZ / "web/visor/v4/mapa/datos.json").read_text(encoding="utf-8")),
                          {"actual": "https://datos.diputadodedistrito.es/web/actual/actual.json"})
 
     @unittest.skipUnless(shutil.which("node"), "sin node")

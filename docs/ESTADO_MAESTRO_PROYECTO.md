@@ -21,6 +21,6 @@ La Fase 1 queda cerrada conforme al plan auditado:
 
 ## Fuente canónica
 
-`resultados/fase1/ESTADO_FACTUAL.json`
+`datos/resultados/fase1/ESTADO_FACTUAL.json`
 
 La expansión territorial permanece congelada. El trabajo histórico posterior se conserva, pero no se ejecuta ni amplía.

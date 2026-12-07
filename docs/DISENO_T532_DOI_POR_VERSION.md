@@ -14,7 +14,7 @@ Sirve para que un estudio cite «la versión que usé» y se pueda comprobar que
   `ddd-<territorio>-v<versión>.tar.gz`, y Zenodo asigna a cada una un DOI de versión (`doi`) además del de concepto (`conceptdoi`);
   el informe del depósito los devuelve (`zenodo_deposito.py:346`).
 - Lo que **no** hay: (1) una tabla versión publicada → DOI de versión que lea la web; (2) la versión publicada en el visor (P40,
-  `_sitio/actual.json`) no está ligada al depósito de Zenodo; (3) las fuentes llevan sha256 en `datos_abiertos/INDEX.json` pero
+  `_sitio/actual.json`) no está ligada al depósito de Zenodo; (3) las fuentes llevan sha256 en `datos/abiertos/INDEX.json` pero
   sin DOI propio (los datos oficiales no son nuestros: no se les puede dar DOI nuestro, solo citarlos y fijar su huella).
 
 ## Cómo se haría (tres piezas pequeñas, en este orden)
@@ -23,7 +23,7 @@ Sirve para que un estudio cite «la versión que usé» y se pueda comprobar que
 2. **Cita en la web.** El pie de cada mapa y `docs/citar.html` leen ese JSON y muestran «Cita esta versión: doi:…»; si la versión no
    tiene DOI aún, no muestran nada (no se inventa). `CITATION.cff` sigue con el DOI de la serie.
 3. **Fuentes fijadas.** `NOTA_FUENTES.md` (ya en el depósito) lista, por fuente, URL oficial, fecha de descarga y sha256 de
-   `datos_abiertos/INDEX.json`; el paquete de Zenodo lleva esa lista. Se cita la fuente oficial, sin DOI propio.
+   `datos/abiertos/INDEX.json`; el paquete de Zenodo lleva esa lista. Se cita la fuente oficial, sin DOI propio.
 Prueba de aceptación (verificable): tras una P50 en sandbox, `doi_versiones.json` contiene la versión con un DOI `10.5281/zenodo.*`
 que resuelve en sandbox, y un test falla si una versión publicada con paquete no tiene su fila.
 

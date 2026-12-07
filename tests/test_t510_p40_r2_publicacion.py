@@ -1,12 +1,13 @@
 """T-510 (P40 1.8.0, «solución B»): las subidas a R2 de la web salen del job de Pages a `subir_r2`, con `environment: publicacion`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-28 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t510_p40_r2_publicacion_v1.0.0_20261206.py
+CAMBIOS 1.0.1 (T-746b): el resumen de la subida a R2 sale 1 (no 0) cuando algún paso falla: el job no queda en verde con la subida rota. Pages sigue sin verse afectada.
 
 (1) Todo paso de P40 que usa secrets/vars de los buckets de la web (R2_WEB_*, R2_SITIO_*) está en un job con `environment: publicacion`, y todo
     secreto R2 va en el env del PASO, nunca del job. (2) Pages no cambia: deshecho T-510 (`tests/_t510.py`), P40 es IGUAL a la 1.7.0 congelada
     (sha256 abajo); `subir_r2` no despliega, no registra y no reconstruye: recibe el artefacto `github-pages-<intento>` de `publicar`.
     (3) Un fallo de la subida no rompe nada: pasos con continue-on-error y un resumen que, ejecutado de verdad bajo `bash -eo pipefail`,
-    sale 0 y dice R2_SUBIDA_FALLIDA en el log y en el resumen del run. Cada comprobación lleva su control negativo.
+    sale 1 si algún paso no terminó (0 si todo bien) y dice R2_SUBIDA_FALLIDA en el log y en el resumen del run. Cada comprobación lleva su control negativo.
 """
 import copy
 import hashlib
@@ -26,7 +27,7 @@ from tests import _t510, _t598a, _t677_p40  # T-598a; T-677
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
 FIX = ROOT / "tests" / "fixtures" / "t510" / "p40-publicacion_1.7.0.yml"
-SHA_FIX = "99f8188dd0c41d790ca4eda60d41956774c6b21025abb562b66eca81085893eb"
+SHA_FIX = "727afa88280b2cbc3592ac598f990247e4184757d9acd799ae4d5f3c2b72945e"
 WEB = re.compile(r"\b(?:secrets|vars)\.R2_(?:WEB|SITIO)_\w+")
 R2_SECRETO = re.compile(r"\bsecrets\.R2_\w+")
 
@@ -153,6 +154,7 @@ class JobSubirR2(Base):
         for n in ("Recibir el sitio desplegado en Pages (T-510)", "Desempaquetar el sitio (T-510)", "Datos de la web en R2 (T-430)", "Web en R2 (T-430)"):
             self.assertIs(paso(self.j, n).get("continue-on-error"), True, n)
         self.assertEqual(paso(self.j, "Resumen de la subida a R2 (T-510)")["if"], "${{ always() }}")
+        self.assertNotIn("continue-on-error", paso(self.j, "Resumen de la subida a R2 (T-510)"))  # T-746b: su `exit 1` tiene que poder poner el job en rojo
         self.assertEqual([s.get("name") for s in self.j["steps"]][-1], "Resumen de la subida a R2 (T-510)")
 
 
@@ -168,14 +170,23 @@ class ScriptsDeVerdad(Base):
         base = {"RECIBIR": "success", "SITIO": "success", "DATOS": "success", "WEB": "success", "HAY_BUCKET_DATOS": "true", "HAY_BUCKET_SITIO": "true"}
         return self.correr(paso(self.j, "Resumen de la subida a R2 (T-510)")["run"], {**base, **estado})
 
-    def test_resumen_fallo_lo_dice_y_sale_0(self):
+    def test_resumen_fallo_lo_dice_y_sale_1(self):
         for estado in ({"DATOS": "failure", "WEB": "skipped"}, {"RECIBIR": "failure", "SITIO": "skipped", "DATOS": "skipped", "WEB": "skipped"},
                        {"WEB": "failure"}, {"SITIO": "", "DATOS": "", "WEB": ""}):
             r, md = self.resumen(**estado)
-            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(r.returncode, 1, (estado, r.stderr))  # T-746b: el job falla (antes salía 0 y quedaba en success)
             self.assertIn("::error::R2_SUBIDA_FALLIDA", r.stdout)
             self.assertIn("R2_SUBIDA_FALLIDA", md)
             self.assertIn("Pages está publicada y NO se ve afectada", md)
+
+    def test_deshacer_t746b_quita_solo_el_exit_y_falla_si_falta(self):
+        from tests import _t746b
+        sin = _t746b.deshacer(self.d["jobs"])
+        run = paso(sin["subir_r2"], "Resumen de la subida a R2 (T-510)")["run"]
+        self.assertNotIn("exit 1", run)
+        self.assertIn("R2_SUBIDA_FALLIDA", run)
+        with self.assertRaises(AssertionError):
+            _t746b.deshacer(sin)
 
     def test_resumen_correcto_y_sin_bucket(self):
         r, md = self.resumen()

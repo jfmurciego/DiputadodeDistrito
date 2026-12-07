@@ -23,7 +23,7 @@ RESULTS = [
 
 
 def js(expression: str):
-    script = f"const e=require({json.dumps(str(ROOT / 'visor/escenarios.js'))});const R={json.dumps(RESULTS)};console.log(JSON.stringify({expression}))"
+    script = f"const e=require({json.dumps(str(ROOT / 'web/visor/escenarios.js'))});const R={json.dumps(RESULTS)};console.log(JSON.stringify({expression}))"
     return json.loads(subprocess.run([NODE, "-e", script], check=True, capture_output=True, text=True).stdout)
 
 
@@ -49,15 +49,15 @@ class VisorEscenariosTests(unittest.TestCase):
         self.assertEqual(sorted(ids), sorted(r["id"] for r in RESULTS))
 
     def test_cableado_en_index_app_y_publicador(self):
-        html = (ROOT / "visor/index.html").read_text(encoding="utf-8")
-        app = (ROOT / "visor/app.js").read_text(encoding="utf-8")
+        html = (ROOT / "web/visor/index.html").read_text(encoding="utf-8")
+        app = (ROOT / "web/visor/app.js").read_text(encoding="utf-8")
         wf = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
         self.assertLess(html.index("escenarios.js"), html.index('src="app.js"'))
         self.assertIn('id="stage-toggle"', html)
         self.assertIn("DDDEscenarios.groupsForStage", app)
         self.assertIn("optgroup", app)
-        self.assertRegex(wf, r"cp visor/index\.html visor/app\.js visor/escenarios\.js visor/styles\.css")
-        self.assertIn("node --check visor/escenarios.js", wf)
+        self.assertRegex(wf, r"cp web/visor/index\.html web/visor/app\.js web/visor/escenarios\.js web/visor/styles\.css")
+        self.assertIn("node --check web/visor/escenarios.js", wf)
 
 
 if __name__ == "__main__":

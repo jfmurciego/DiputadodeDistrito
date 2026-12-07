@@ -1,8 +1,9 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
- * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.0.0_20261202.js
+ * VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.js
+ * CAMBIOS 1.2.0 (T-736): Asturias (`oficial` + `excepcion` cera_sin_evidencia) con el aviso suave del voto del extranjero.
  * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
- * Sirve el sitio como lo deja P40 (/mapa/ = visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
+ * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = web/visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
  * Castilla y León `secundaria` (aviso suave), Andalucía `oficial` y Canarias sin el campo (sin aviso). Salida: un JSON por ancho.
  * CAPTURAS_DIR (opcional) guarda una captura de escritorio (1366) y una de móvil (390), deviceScaleFactor 2. */
 "use strict";
@@ -10,25 +11,25 @@ const http = require("node:http"), fs = require("node:fs"), path = require("node
 const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
-// ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT08 Castilla-La Mancha
+// ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT03 Asturias, AUT08 Castilla-La Mancha
 const TABLA = fs.readFileSync(path.join(ROOT, "configuracion/notacion_territorial.csv"), "utf8").split("\n");
 const leg = c => TABLA.find(l => l.startsWith(c + ",")).trim().split(",").at(-1);
-const AND = leg("AUT01"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
+const AND = leg("AUT01"), AST = leg("AUT03"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
 const hex = "a".repeat(64);
-const ent = (id, clave, procedencia) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
+const ent = (id, clave, procedencia, excepcion) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
   aproximado_en_distrito: false, nivel: "seccion", resultados: { ruta: id + "/r.csv", sha256: hex }, detalle: { ruta: id + "/d.csv", sha256: hex },
-  ...(procedencia === undefined ? {} : { procedencia }) });
+  ...(procedencia === undefined ? {} : { procedencia }), ...(excepcion ? { excepcion } : {}) });
 const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
-  territorios: [ent("aut01", AND, "oficial"), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
-const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos_abiertos/INDEX.json") };
+  territorios: [ent("aut01", AND, "oficial"), ent("aut03", AST, "oficial", { tipo: "cera_sin_evidencia", referencia: "decisión del propietario 05-12" }), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
+const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos/abiertos/INDEX.json") };
 function ruta(u) {
   if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
   if (u === "/mapa/datos.json") return { cuerpo: "{}", tipo: "application/json" }; // sin origen remoto: rutas relativas al sitio
   if (u === "/data/viewer-results.json") return { cuerpo: JSON.stringify({ results: [] }), tipo: "application/json" };
   let f = FUENTES[u];
-  if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "visor/v4", u);
-  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "visor", u);
-  if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "visor/v4", u);
+  if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "web/visor/v4", u);
+  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "web/visor", u);
+  if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "web/visor/v4", u);
   if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
   return { cuerpo: fs.readFileSync(f), tipo: TIPOS[path.extname(f)] || "application/octet-stream" };
 }
@@ -62,6 +63,8 @@ async function leer(pag, region) {
     if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-fuerte-clm-" + nombre + ".png") }); }
     r.secundaria = await leer(pag, CYL);
     if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-suave-cyl-" + nombre + ".png") }); }
+    r.asturias = await leer(pag, AST);
+    if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-excepcion-asturias-" + nombre + ".png") }); }
     r.oficial = await leer(pag, AND);
     r.sin_campo = await leer(pag, CAN);
     salida.push(r); await pag.close();

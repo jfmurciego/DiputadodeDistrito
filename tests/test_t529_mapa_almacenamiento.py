@@ -2,8 +2,11 @@
 """T-529: el mapa de almacenamiento declara dónde vive cada clase de dato y el repositorio no escribe nada fuera de él.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.1.0_20261202.py
+VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.1.1_20261205.py
+CAMBIOS: 1.2.0 (tarea B, tema 6): ya no sube artefactos ningún workflow; el control negativo del detector usa un nombre sintético
+  (`ddd-historico-x`) en lugar de leer los workflows, y un test fija que el repositorio no sube ninguno.
+ANTERIOR (1.1.1): legacy/tests/test_t529_mapa_almacenamiento_v1.1.0_20261202.py
 CAMBIOS: 1.1.1 (T-598b): el control negativo del detector usa `ddd-historico-` (P00 Campaña): `ddd-audit-` ya no se sube.
 CAMBIOS: 1.1.0 (T-598b): los dos sentidos: además de «lo que se sube está en el mapa», «lo que lista el mapa se sube»
   (un prefijo de `artefactos` sin ningún `upload-artifact` que empiece por él falla), con su control negativo.
@@ -132,6 +135,10 @@ class MapaAlmacenamiento(unittest.TestCase):
         sin = {n: w for n, w in nombres_upload_artifact().items() if not any(n.startswith(p) for p in prefijos)}
         self.assertEqual(sin, {}, f"upload-artifact sin clase en {MAPA.name}: {sin}")
 
+    def test_ningun_workflow_sube_artefactos_de_actions(self):
+        """Tema 6 (tarea B): el almacenamiento de GitHub está al límite; todo producto va a R2."""
+        self.assertEqual(nombres_upload_artifact(), {})
+
     def test_cada_prefijo_del_mapa_se_sube(self):
         """El otro sentido (T-598b): un prefijo de `artefactos` que ningún workflow sube es un sitio que ya no existe."""
         self.assertEqual(prefijos_sin_upload(self.mapa, nombres_upload_artifact()), [],
@@ -155,8 +162,8 @@ class MapaAlmacenamiento(unittest.TestCase):
         mapa = cargar()
         mapa["clases"] = [c for c in mapa["clases"] if c["id"] != "actions_estados_etapa"]
         prefijos = _prefijos_artefactos(mapa)
-        sin = [n for n in nombres_upload_artifact() if not any(n.startswith(p) for p in prefijos)]
-        self.assertIn("ddd-historico-", sin)
+        sin = [n for n in {"ddd-historico-x": "p00.yml"} if not any(n.startswith(p) for p in prefijos)]
+        self.assertIn("ddd-historico-x", sin)
         mapa = cargar()
         mapa["clases"] = [c for c in mapa["clases"] if c["id"] != "paquetes_p10"]
         self.assertFalse(_cubre_r2(mapa, "arc-e/paquetes-p10/x.zip"))

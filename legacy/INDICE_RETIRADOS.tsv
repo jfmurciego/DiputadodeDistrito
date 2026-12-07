@@ -1768,3 +1768,24 @@ b96accccd0d1d5f9ecc7c04d2e8ccc691092ba4b6875f2b8895e346248d1b018	11494	legacy/wo
 7a2ca1a6e2717f0d6607a224c539c55ad8f72372426254fcb8e8b58682165816	141229	legacy/workflows/p20-distritos_v1.0.3_20261201.yml
 3aa18c525bbc0d38ea0c1412cd344e3f4e06e2afb5e298c0b0e6b6fd0b8214bb	145798	legacy/workflows/p20-distritos_v1.0.4_20261201.yml
 cabf7e43388049a3688be239ef46c31bb3408cd0a1d57bf79a762e12dd7705c2	42227	legacy/workflows/p30-resultados-electorales_v1.0.5_20261129.yml
+21db0f600ae827a97654806886f62561341473f7c090d7ac2506f6ab365262fe	5594	legacy/workflows/g10-control_v1.1.0.yml
+5cdfd7e036956301e2d3deed9630c4eb30801361cca30d8d7b924232a821c46a	76575	legacy/workflows/p40-publicacion_v1.11.0_20261202.yml
+# T-737: copia de legacy/workflows/ citada solo en cabeceras de otras copias de legacy y en un fixture (no la última de su workflow), retirada para dejar sitio a la copia de p10-fuentes 1.1.0. Recuperar: git show 3ff200cba2734a06192a7e88fefd0fe4ac1ea35c:<ruta>.
+175577d290339800fcc02785c41a9740564db58894951c535c3591b15b7362b9	98137	legacy/workflows/_reutilizable-generacion-territorial_v1.5.2_20261115.yml
+# T-554: dos copias de legacy/workflows/ de workflows retirados que ningun fichero vivo citaba, retiradas para dejar sitio a las copias de p50-publicacion-academica 1.5.0 y p70-archivo 1.4.0. Recuperar: git show 9fa6cee424bc783c633909a297c8ab22eb9212c4:<ruta>.
+1583643095b96b554ca0a873a12d3563955a834f9d193c480012050fdddb240a	6665	legacy/workflows/r027-m04-cataluna-madrid_v1.0.0.yml
+c424bee457a6115789061e756a1739cc093aaea5bc2a4435f6b98eced5b342d3	1826	legacy/workflows/r015-migracion_v1.0.1.yml
+# T-599: copia de legacy/workflows/ citada solo en la cabecera de otra copia de legacy (la 1.4.5; no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.4.5 (la 1.5.0 la cita como ANTERIOR). Recuperar: git show c109cca8b06aa2c423c25665948ccc3c4ab068c5:<ruta>.
+0c9f19b762cd23bc4eb1ed656d92c5980fc25bae331bc4252152de0f9b53e2b6	50293	legacy/workflows/p00-campana_v1.4.4_20261205.yml
+# T-599: copia de legacy/workflows/ citada solo en la cabecera de otra copia de legacy (la 1.5.0; no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.5.0. Recuperar: git show 2157665b0d4abcf86fe28b32ced1905f7fdc6e2c:<ruta>.
+a5772f77fd1bdd731404632e44c7ddccf10c1a8c19d0939a5acaaf0e8abc7146	52377	legacy/workflows/p00-campana_v1.4.5_20261205.yml
+# T-554: una tercera copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show 9eab95e990b01ece7c846c6bc2cd7429723139f8:<ruta>.
+d46df760321355bb92db88cfcb701c2b649b96313cf370a57aece70683baa1b2	8679	legacy/workflows/extremadura-m05-json-probe_v1.2.0.yml
+# T-746b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p00-campana 1.5.1. Recuperar: git show <commit>:<ruta>.
+2016e7ced06fd3d4e28297d0a7b79271b6b7194cf4ba91e06712430a435a943c	5142	legacy/workflows/cataluna-baseline-topologia_v2.0.1.yml
+# T-746b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada tras fusionar main para no pasar del tope de 225. Recuperar: git show <commit>:<ruta>.
+61fa3b0ae1904a4f41e9bbaf6ef51318586ef86ef160daa0238a498315aed07a	4298	legacy/workflows/catalogo-procedencia_v1.0.1_20261110.yml
+# T-747b: copia de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retirada para dejar sitio a la copia de p70-archivo 1.6.0. Recuperar: git show <commit>:<ruta>.
+b6c3195cae8b27536a43a1a02d50f988bdb417f8314489172bb84a46137fa56c	7194	legacy/workflows/extraer-composicion-m06_v1.0.1_20261110.yml
+# T-550: una copia de legacy/workflows/ de un workflow retirado que ningun fichero vivo citaba, retirada tras fusionar main (la de cataluna-baseline-topologia ya la retiro #1413) para dejar sitio a la copia de p90-automatico 1.8.3. Recuperar: git show 9d592709684c3969d85f92e0b9e4d4cac3bc66a9:<ruta>.
+aa807c7b16e29f38c678ab1a43e12c049d4166627bc3b2b1128d5023a96a1dd2	1404	legacy/workflows/notificar-finalizacion-orquestacion_v1.3.2_20261110.yml

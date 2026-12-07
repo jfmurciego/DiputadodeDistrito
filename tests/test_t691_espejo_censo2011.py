@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.1
-# CAMBIOS: 1.0.1 (T-711): el guion del Mac pasa a 1.0.1 (id del release solo si es numérico; ANTERIOR en legacy). 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
-# ANTERIOR: legacy/tests/test_t691_espejo_censo2011_v1.0.0_20261203.py
+# VERSIÓN: 1.0.4
+# CAMBIOS: 1.0.4 (T-747c): con `subir_fuentes_r2.py` 1.3.0 una pieza que choca con D-198 (manifiesto o fichero del release con otra huella) falla ella sola con código 3 y las demás se procesan; antes paraba todo. 1.0.3 (T-599): la copia legacy 1.1.0 solo se exige donde legacy/herramientas existe (la imagen Docker de CI no la incluye; cayó suite (1) en #1405). 1.0.2 (T-599): la lectura del release sigue en subir_fuentes_r2.py 1.2.0 (la cabecera se comprueba en test_t599_padron_29005; aquí solo la constante RELEASE_TAG). 1.0.1 (T-711): el guion del Mac pasa a 1.0.1 (id del release solo si es numérico; ANTERIOR en legacy). 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
+# ANTERIOR: legacy/tests/test_t691_espejo_censo2011_v1.0.3_20261206.py
 """T-691: espejo_mac.sh / espejo_windows.ps1 de docs/ESTUDIOS/T691_ESPEJO_CENSO2011 y la lectura del release en herramientas/subir_fuentes_r2.py 1.1.0.
 
 Los valores esperados de las huellas vienen del índice real (orchestracion/fuentes_r2.json) o de literales de la prueba, no del código bajo prueba.
@@ -278,12 +278,13 @@ class P76DesdeElRelease(unittest.TestCase):
         self.assertEqual(self.ine.pedidas, [])
         self.assertEqual(self.r2.objetos["fuentes/ine/2011/b.zip"], (len(CONT_B), sha(CONT_B)))
 
-    def test_manifiesto_con_otra_huella_para_todo_con_3_sin_bajar_ni_subir(self):
+    def test_manifiesto_con_otra_huella_bloquea_esa_pieza_con_3_y_las_demas_siguen(self):
         inf = self.correr(Release({BASE_A: CONT_A, BASE_B: CONT_B}, manifiesto(**{BASE_B: {"sha256": "0" * 64}})))
         self.assertEqual(inf.codigo, 3)
-        self.assertEqual((self.r2.puestos, self.ine.pedidas), ([], []))
+        self.assertEqual(self.r2.puestos, [self.piezas[0].clave])  # solo a.zip (T-747c); b.zip, la del manifiesto distinto, no se sube
+        self.assertEqual(self.ine.pedidas, [])
         est = {r.pieza: r.estado for r in inf.resultados}
-        self.assertEqual((est["b.zip"], est["a.zip"]), ("fallida", "no_procesada"))
+        self.assertEqual((est["b.zip"], est["a.zip"]), ("fallida", "subida"))
         self.assertIn("D-198", next(r.detalle for r in inf.resultados if r.pieza == "b.zip"))
 
     def test_fichero_del_release_distinto_del_manifiesto_para_con_3_y_no_sube_esa_pieza(self):
@@ -292,11 +293,12 @@ class P76DesdeElRelease(unittest.TestCase):
         self.assertNotIn(self.piezas[0].clave, self.r2.puestos)
         self.assertEqual(self.ine.pedidas, [])
 
-    def test_al_detectar_un_fichero_del_release_distinto_las_piezas_siguientes_no_se_procesan(self):
+    def test_un_fichero_del_release_distinto_falla_esa_pieza_y_las_siguientes_se_procesan(self):
         inf = self.correr(Release({BASE_A: CONT_A + b"x", BASE_B: CONT_B}, manifiesto()))
         est = {r.pieza: r.estado for r in inf.resultados}
-        self.assertEqual((est["a.zip"], est["b.zip"]), ("fallida", "no_procesada"))
-        self.assertEqual(self.r2.puestos, [])
+        self.assertEqual((est["a.zip"], est["b.zip"]), ("fallida", "subida"))  # T-747c: cada pieza con su resultado
+        self.assertEqual(self.r2.puestos, [self.piezas[1].clave])
+        self.assertEqual(inf.codigo, 3)
 
     def test_sin_release_o_sin_manifiesto_vuelve_al_ine_como_antes(self):
         for rel in (Release({}, existe=False), Release({BASE_A: CONT_A, BASE_B: CONT_B}, None)):
@@ -319,10 +321,9 @@ class P76DesdeElRelease(unittest.TestCase):
         self.assertEqual(inf.codigo, 0)
         self.assertIn(URL_C, self.ine.pedidas)  # sin entrada en el manifiesto: INE
 
-    def test_cabecera_1_1_0_con_copia_anterior(self):
-        txt = (ROOT / "herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
-        self.assertIn("VERSIÓN: 1.1.0", txt)
-        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.0.0_20261202.py", txt)
+    def test_el_release_del_censo_2011_sigue_siendo_el_mismo_y_la_copia_1_1_0_existe(self):
+        if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
+            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
         self.assertEqual(S.RELEASE_TAG, "fuente-ine-censo2011-2011")
 
 

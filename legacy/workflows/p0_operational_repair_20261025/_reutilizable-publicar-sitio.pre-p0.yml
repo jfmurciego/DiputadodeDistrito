@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check pyproj PyYAML==6.0.2
-          node --check visor/app.js
+          node --check web/visor/app.js
           test -f publicado/dashboard/index.html
           test -f publicado/dashboard/app.js
           test -f publicado/dashboard/styles.css
@@ -260,7 +260,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/site-candidate && mkdir -p /tmp/site-candidate/dashboard
-          cp visor/index.html visor/app.js visor/styles.css /tmp/site-candidate/
+          cp web/visor/index.html web/visor/app.js web/visor/styles.css /tmp/site-candidate/
           cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/
           python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
@@ -361,7 +361,7 @@ jobs:
           args=(--requested-run-id "$PRODUCTION_RUN_ID" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output .ddd-publication/publicacion_visor.json)
           [[ -n "$PRODUCTION_RUN_ID" && -d /tmp/production ]] && args+=(--production-root /tmp/production)
           python herramientas/evaluar_publicacion_visor.py "${args[@]}"
-          case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
+          case "$TARGET_PAGE" in "Dashboard operativo") rel="web/dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json
 
       - name: Publicar evidencia

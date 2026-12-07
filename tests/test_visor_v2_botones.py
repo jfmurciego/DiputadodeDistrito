@@ -43,7 +43,7 @@ class Botones(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         v2 = Path(cls.tmp) / "v2"
-        shutil.copytree(RAIZ / "visor" / "v2", v2, ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
+        shutil.copytree(RAIZ / "web/visor" / "v2", v2, ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
         shutil.copy(RAIZ / "web" / "textos.md", v2 / "textos.md")
         cls.v2 = v2
         h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=cls.tmp)
@@ -126,7 +126,7 @@ class Botones(unittest.TestCase):
                         pg.wait_for_timeout(300)
                     self.assertIn(nombre, pg.locator("#ruta").inner_text())
                     vistos = [c.inner_text() for c in pg.locator(".rot-tabla tr td:first-child").all()]
-                    csv_ = (RAIZ / "datos_abiertos" / t / "resultados.csv").read_text("utf-8").splitlines()[1:]
+                    csv_ = (RAIZ / "datos/abiertos" / t / "resultados.csv").read_text("utf-8").splitlines()[1:]
                     self.assertEqual(vistos, [l.split(",")[0] for l in csv_], nombre)
                     self.assertNotIn("0", vistos)
             finally:

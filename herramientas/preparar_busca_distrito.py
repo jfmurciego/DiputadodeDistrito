@@ -6,7 +6,7 @@ CAMBIOS: 1.0.0 (T-605; revisión D-233 incluida): el ZIP ya no se baja de www.in
   `::warning::` y no bloquea la publicación. `--estricto` (pruebas y diagnóstico en local) devuelve el error en vez de degradar.
 T-605 (D-243) · Paso de la P40: sube al sitio los datos de calles de «Busca tu distrito».
 
-QUÉ HACE: si `BUSCA_TU_DISTRITO=true` en `visor/v4/mapa/explorar.js` (la bandera), toma de R2 el Callejero del Censo Electoral del INE (espejo, sha256
+QUÉ HACE: si `BUSCA_TU_DISTRITO=true` en `web/visor/v4/mapa/explorar.js` (la bandera), toma de R2 el Callejero del Censo Electoral del INE (espejo, sha256
   comprobado) y deja en `<sitio>/datos/calles/` el índice que construye `construir_indice_calles.py`. Con la bandera en false no hace nada.
   Los datos de `datos/` los sube después «Datos de la web en R2 (T-430)» al bucket web, como el resto.
 LICENCIA: aviso legal del INE; el panel cita «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (ATRIBUCION de buscar.js).
@@ -30,7 +30,7 @@ NOMBRE_ZIP = "caj_esp_072023.zip"
 
 
 def bandera_encendida(raiz: Path = RAIZ) -> bool:
-    m = re.search(r"const BUSCA_TU_DISTRITO=(true|false);", (raiz / "visor/v4/mapa/explorar.js").read_text(encoding="utf-8"))
+    m = re.search(r"const BUSCA_TU_DISTRITO=(true|false);", (raiz / "web/visor/v4/mapa/explorar.js").read_text(encoding="utf-8"))
     if not m:
         raise SystemExit("BANDERA_NO_ENCONTRADA: explorar.js no declara BUSCA_TU_DISTRITO")
     return m.group(1) == "true"

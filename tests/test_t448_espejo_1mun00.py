@@ -2,8 +2,9 @@
 """T-448 (D-202): espejo de 1mun00.csv (INE, Censo 2011) en R2 con el «Espejo de fuente oficial» de P10, modo URL directa.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/tests/test_t448_espejo_1mun00_v1.0.0_20261205.py
+CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-202. Sin red: la descarga se simula con bytes sintéticos y se comprueba la huella declarada (valores literales de D-185).
 """
@@ -37,6 +38,7 @@ def _decl(d: Path, datos: bytes) -> Path:
 
 
 class Declaracion(unittest.TestCase):
+    # foto: 2026-12-05 huella y bytes oficiales de 1mun00.csv (INE, censo 2011); fuente histórica inmutable
     def test_entrada_real_coincide_con_d185_y_el_indice(self):
         e = ef.declaracion(CLAVE)
         tm = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))["fuente"]

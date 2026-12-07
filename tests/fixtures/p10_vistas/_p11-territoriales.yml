@@ -1,7 +1,16 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P11); no editar: python tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.1.0
+# VERSIÓN: 1.2.0
+# CAMBIOS 1.2.0: T-737: un tipo de botón nuevo, «Snapshot de EleccionesDB y subir a R2» (`territorio` = eleccionesdb), y el job aislado
+#   `p15_snapshot` (solo desde main, sin campaña): productor del snapshot que el P12 lee de `ci-productos/fijos/ddd-eleccionesdb-snapshot`
+#   (sin él, ni R2 ni Actions lo tenían y la P00 de aut18/aut19 salió con 51). Baja el export upstream (hmeleiro/eleccionesdb-etl,
+#   artefacto `eleccionesdb-descargas`: el registrado en la procedencia si sigue vivo, si no el más reciente), reconstruye el snapshot con
+#   `herramientas/regenerar_snapshot_eleccionesdb.py` y compara su sha256 con `ELECCIONESDB_SNAPSHOT_SHA256`. Solo con el mismo sha256 lo
+#   sube con `producto_r2.py subir --fijo` y lo vuelve a bajar para comprobarlo; con otro sha256 no sube nada, sale con 60 y deja el
+#   resumen de diferencias (el pin no se toca sin decisión del propietario). Nada más cambia: el resto de jobs es idéntico a la 1.1.0.
+# MOTIVO 1.2.0: T-737, run 47507292269 (P00 aut18 y aut19): `PRODUCTO_AUSENTE: ddd-eleccionesdb-snapshot no está en R2` y exit 51 en P12.
+# ANTERIOR (1.1.0): legacy/workflows/p10-fuentes_v1.1.0_20261205.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -141,6 +150,7 @@ on:
           - P11 territoriales
           - P12 electorales
           - Espejo de fuente oficial
+          - Snapshot de EleccionesDB y subir a R2
           - Imágenes de distritos (hoja de contactos)
           - Imágenes de distritos y subir a R2
       territorio:
@@ -162,7 +172,7 @@ on:
         type: boolean
 
 concurrency:
-  group: ${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || startsWith(inputs.tipo, 'Imágenes de distritos') && 'ddd-imagenes-distritos' || contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
+  group: ${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || startsWith(inputs.tipo, 'Snapshot de EleccionesDB') && 'ddd-snapshot-eleccionesdb' || startsWith(inputs.tipo, 'Imágenes de distritos') && 'ddd-imagenes-distritos' || contains(inputs.tipo, 'electorales') && format('ddd-electoral-prod-{0}', inputs.territory_id || inputs.territorio) || format('ddd-territorial-prod-{0}-{1}', inputs.territory_id || inputs.territorio, inputs.data_edition || '2025') }}
   cancel-in-progress: false
   queue: max
 permissions:
@@ -308,7 +318,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Instalar entorno geoespacial para reutilización
         if: ${{ needs.resolver.outputs.reuse_enabled == 'true' && needs.resolver.outputs.registered_run_id != '' }}
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar entorno geoespacial para reutilización
         if: ${{ needs.resolver.outputs.reuse_enabled == 'true' && needs.resolver.outputs.registered_run_id != '' }}
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
@@ -388,7 +398,7 @@ jobs:
           echo "reused_candidate=true" >> "$GITHUB_OUTPUT"
       - name: Instalar entorno geoespacial para el paquete de R2
         if: ${{ steps.previous.outputs.reused_candidate != 'true' }}
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - id: r2
         name: Paquete P10 desde R2 (consulta al INE sin descargar)
         if: ${{ steps.previous.outputs.reused_candidate != 'true' }}
@@ -411,6 +421,7 @@ jobs:
         if: ${{ steps.previous.outputs.reused_candidate != 'true' && steps.r2.outputs.desde_r2 != 'true' }}
         with:
           context: .
+          file: operacion/Dockerfile
           pull: true
           load: true
           tags: ddd-source-preparation:${{ github.sha }}
@@ -534,7 +545,7 @@ jobs:
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 10)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - name: Instalar entorno geoespacial de registro
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
       - name: "Recuperar ddd-source-package de R2 (T-598b)"

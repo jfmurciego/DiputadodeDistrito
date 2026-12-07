@@ -3,9 +3,11 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.3 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.4.2_20261202.py
-CAMBIOS: 1.4.3 (T-692): una comunidad (o territorio) sin filas de bloques de su elección es `SIN_BLOQUES`: apartada con motivo, como CUADRE_NO_OK, y las demás siguen (antes ValueError → `ERROR`, fallo que rompía la P75: aut18 y aut19, run 46954291671).
+VERSIÓN: 1.5.1 · FECHA: 2026-12-05 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/p75_doble_vuelta_r2_v1.5.0_20261205.py
+CAMBIOS: 1.5.1 (T-749): pasa el territorio a `restaurar_estado_r2.buscar/restaurar`, que ya reconoce el paquete de campaña `ddd-minimo-<run>-M08-campaign-…--<territorio>` (aut03 daba SIN_PAQUETE_EN_R2). 1.5.0 (T-742): guardia del fijado. Antes de subir nada, si el informe de R2 de esa clave tiene un sha256 distinto del que fija `configuracion/doble_vuelta_publicada.json`
+  (mismo `informe_clave`), sale 4 con `P75_PIN_ATRASADO`: un P75 anterior reescribió la clave fija sin que se fijara su sha256 y este lo pisaría de nuevo (P40 caía con INFORME_SHA256_DISTINTO el 26-11 y el 05-12). Hay que fijar el sha256 del último P75 y relanzar.
+  1.4.3 (T-692): una comunidad (o territorio) sin filas de bloques de su elección es `SIN_BLOQUES`: apartada con motivo, como CUADRE_NO_OK, y las demás siguen (antes ValueError → `ERROR`, fallo que rompía la P75: aut18 y aut19, run 46954291671).
   1.4.2 (T-682b): `clasificar` tolera una fila sin `estado` (informe antiguo o mal formado): es `fallo`, no KeyError (rompía `lineas_para_log` en test_t418).
   1.4.1 (T-682b): `fusionar_informe`: si este run aparta una comunidad, gana SIEMPRE la fila apartada (no publicable, con `antes_ok` = run_p75 del OK anterior); ya no se conserva la fila OK con `apartada_en` (el publicador veía OK y publicaba el ZIP viejo). Desaparece `apartada_en` del informe.
   1.4.0 (T-682, D-266/D-270): un territorio roto no tumba al resto. Cada fila lleva `clase`: `publicable` (OK), `apartada` (el dato de ESE territorio no vale:
@@ -396,7 +398,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     fila.update(aproximado_en_distrito=bool(c_.get("aproximado_en_distrito", man.get("aproximado_en_distrito"))),
                 nivel=c_.get("nivel", man.get("nivel")), sha256_votos=dv.sha256(csvp))
     man_r2 = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man_r2)
+    hallado = rr.buscar(run, "M08", man_r2, aut)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -406,7 +408,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         return fila
     fila["carpeta_r2"], fila["sha256_paquete_entrada"] = clave.rsplit("/", 2)[0], ent.get("sha256")
     estado_dir = trabajo / aut / "estado"
-    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp)
+    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp, territorio=aut)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -477,7 +479,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila = {"territorio": territorio, "run": run, "estado": "ERROR", "trae_m07": None, "sin_casar_pct": None, "sin_bloque_pct": None, "votos_total": None,
             "sha256_paquete_entrada": None, "sha256_salida": None, "carpeta_r2": None}
     man = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
-    hallado = rr.buscar(run, "M08", man)
+    hallado = rr.buscar(run, "M08", man, territorio)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
         return fila
@@ -488,7 +490,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila["carpeta_r2"] = clave.rsplit("/", 2)[0]
     fila["sha256_paquete_entrada"] = ent.get("sha256")
     estado = trabajo / territorio / "estado"
-    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp)
+    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp, territorio=territorio)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -591,6 +593,27 @@ def lineas_para_log(inf: dict, sha_informe: str, clave_informe: str) -> list[str
     return out
 
 
+def pin_de_clave(root: Path, k_inf: str) -> dict | None:
+    """Entrada del fijado de P40 (`configuracion/doble_vuelta_publicada.json`) que apunta a `k_inf`, o None si no hay fijado de esa clave."""
+    ruta = root / "configuracion/doble_vuelta_publicada.json"
+    if not ruta.is_file():
+        return None
+    pin = json.loads(ruta.read_text(encoding="utf-8"))
+    for ent in (pin, pin.get("autonomicas") or {}):
+        if ent.get("informe_clave") == k_inf and ent.get("informe_sha256"):
+            return ent
+    return None
+
+
+def pin_atrasado(root: Path, k_inf: str, sha_en_r2: str) -> str | None:
+    """T-742: texto del error si el informe vivo en R2 no es el que fija el repo (un P75 anterior lo reescribió); None si coincide o no hay fijado."""
+    ent = pin_de_clave(root, k_inf)
+    if ent is None or ent["informe_sha256"] == sha_en_r2:
+        return None
+    return (f"{k_inf} en R2 tiene sha256 {sha_en_r2} y el fijado del repo es {ent['informe_sha256']} (run_p75 {ent.get('run_p75')}): un P75 posterior lo reescribió sin fijarlo; "
+            "fija en configuracion/doble_vuelta_publicada.json el sha256 del último P75 y relanza")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--territorios", default="", help="códigos separados por comas (vacío = todos los nac; `aut` = todos los aut)")
@@ -612,6 +635,15 @@ def main(argv=None) -> int:
         trabajo = Path(a.salida) if a.salida else Path(td)
         trabajo.mkdir(parents=True, exist_ok=True)
         run_p75 = run_p75_de_entorno()
+        if subir:  # T-742: antes de subir nada, el informe vivo debe ser el fijado en el repo
+            k0 = clave_informe({"eleccion": "autonomicas" if es_aut(a.territorios) else cob.normalizar_eleccion(a.eleccion or ELECCION_DEFECTO)}, run_p75)
+            if rutas_r2.es_nueva(k0) and r2_cab(k0) is not None:
+                vivo = Path(td) / "informe_vivo.json"
+                fuente_r2._cp(f"s3://{bucket}/{k0}", str(vivo))
+                msg = pin_atrasado(ROOT, k0, dv.sha256(vivo))
+                if msg:
+                    print(f"::error title=P75_PIN_ATRASADO::{msg}")
+                    return 4
         inf = ejecutar(ROOT, a.territorios, a.eleccion, trabajo, subir=subir, run_p75=run_p75, existe=existe, sha_r2=sha_r2, bucket=bucket, r2_cab=r2_cab)
         k_inf = clave_informe(inf, run_p75)
         # el resultado de ESTA ejecución (filas nuevas, antes de fusionar): un fallo nunca se esconde tras una fila OK anterior

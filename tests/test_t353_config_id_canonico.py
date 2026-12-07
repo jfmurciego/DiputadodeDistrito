@@ -63,6 +63,7 @@ def revisar(raiz=ROOT) -> list[str]:
 
 
 class ConfigConIdCanonico(unittest.TestCase):
+    # foto: 2026-12-05 cota inferior del recorrido de territorios/*/config (detecta un recorrido vacío), no una cifra de cierre
     def test_hay_ficheros(self):
         self.assertGreater(len(list(_ficheros())), 50)
 

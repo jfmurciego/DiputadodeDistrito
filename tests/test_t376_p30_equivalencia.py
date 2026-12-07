@@ -28,7 +28,7 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t376_workflows"
 SHAS = {
     "incorporacion-resultados-electorales_2.0.8.yml": "0c1a54077d9381a23570460c47a29eb05d6734d371d248b7d8a1a2c121351509",
-    "reutilizable-incorporacion-electoral_1.3.0.yml": "af38b29e600687b26a51e28180ae4cc15d3738b3bf0083baafa5797ba7adfbeb",
+    "reutilizable-incorporacion-electoral_1.3.0.yml": "7a52a6092a61f5a99b3813f52cd8eabe0d365783ab504b0f9155f2741cb6cc4d",
 }
 # Únicas sustituciones permitidas: las entradas de los dos workflows viejos pasan a salidas del resolutor, a salidas de pasos o al contexto fijado.
 SUST_PREPARAR = [

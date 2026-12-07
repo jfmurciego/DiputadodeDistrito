@@ -10,12 +10,13 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `docs/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
-  ella, caducada o tras el primer fallo no transitorio: parar e informar. Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
+  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de los topes de la ficha (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
 - Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).
 - No fusionar ninguna PR hasta ver la CI en verde en la PR y en `main` («main en verde»: `.claude/rules/workflows.md`; robots solo con guardián + nocturna).
-- Criterios antes que implementación (D-216, 26-11): ninguna tarea se implementa sin que el propietario apruebe qué pasa hoy, por qué, qué recibe, qué pasa si no y un criterio de aceptación verificable; el detalle solo se le pide en cambios de motor, CI o publicación. Un plan pedido no incluye acciones. Workflows: uno por familia, opciones dentro, sin parámetros técnicos visibles (D-129, D-130).
+- Modelo autónomo (D-286): directrices del propietario (3 opciones, elige una); luego se ejecuta, fusiona, revierte y relanza sin consultar. Excepción: criterios del motor.
+- Criterios antes que implementación (D-216): solo para la excepción de D-286; workflows uno por familia (D-129, D-130).
 
 ## Mapa
 - Plan y cola de tareas: `docs/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
@@ -63,7 +64,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   `fuente-infoelectoral-02202307` y la 03 lo usa como espejo con la misma huella. Desde la nube se baja con
   `gh api repos/<r>/releases/assets/<id> -H "Accept: application/octet-stream"` (`gh release download` usa GraphQL).
 - Los 49 GeoJSON M06 (~50 MB) no se versionan: el publicador los baja del blob y verifica el sha256 contra
-  `datos_abiertos/INDEX.json` (necesita GH_TOKEN). `gh api repos/<r>/actions/jobs/<id>/logs` funciona desde la nube
+  `datos/abiertos/INDEX.json` (necesita GH_TOKEN). `gh api repos/<r>/actions/jobs/<id>/logs` funciona desde la nube
   (los artefactos no); sus marcas de tiempo dan la duración por test.
 - Escaños 2019-11: BOE-A-2019-18147 (la corrección; BOE-A-2019-17344 solo remite a los cuadros). El XML de 2019 difiere
   del de 2023: siglas en fila 1, datos desde fila 3, pares Votos/Escaños; siglas tal cual, homologación en HOMOLOGACION_2019.

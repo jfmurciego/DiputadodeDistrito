@@ -18,7 +18,7 @@ haga cumplir (ver `FICHAS_AGENTES.md` §1).
 
 | Componente | Diseñado | Implementado | Probado | Verificado | Evidencia / límite |
 |---|---|---|---|---|---|
-| Revisor (subagente) | Sí | Sí | Sí: oro 23/24 | Parcial | `evals/oro/LIBRO_DE_COSTES.md` (T-39); revisión real PR #425 (`evals/revisiones/`). Oro y memoria de las mismas fuentes |
+| Revisor (subagente) | Sí | Sí | Sí: oro 23/24 | Parcial | `pruebas/evals/oro/LIBRO_DE_COSTES.md` (T-39); revisión real PR #425 (`pruebas/evals/revisiones/`). Oro y memoria de las mismas fuentes |
 | Revisor en CI | Sí | Sí | No | No | `revisor-pr.yml` 1.0.0; pendiente de que corra con el secreto actualizado (`docs/ESTADO.md`). No es check obligatorio |
 | Forense (subagente) | Sí | Sí | Sí: oro 20/20 | Parcial | T-40 en el libro de costes; caso real T-58 hecho en línea, sin subagente. Mide causas conocidas, no nuevas |
 | Forense en CI | Sí | Sí | No | No | IA de cierre de `p90-automatico.yml` (antes `forense-00.yml`); sin issue de una 00 fallida citado como evidencia |
@@ -38,7 +38,7 @@ haga cumplir (ver `FICHAS_AGENTES.md` §1).
 | Analista electoral | Parcial | No | No | No | FRAMEWORK §6; cubierto por scripts (`resultados-ligeros.yml`, retirado) |
 | Redactor académico | Parcial | No | No | No | FRAMEWORK §6; P60 sin empezar |
 | Estados §9 y handoff §23 | Sí (propuesta) | No | No | No | `ESTADOS_Y_HANDOFF.md` (este PR) |
-| Libro de costes | Sí | Parcial | — | Parcial | `evals/oro/LIBRO_DE_COSTES.md`: agentes con tokens; chats sin medir |
+| Libro de costes | Sí | Parcial | — | Parcial | `pruebas/evals/oro/LIBRO_DE_COSTES.md`: agentes con tokens; chats sin medir |
 
 Resultado global para el alcance «arquitectura de agentes de DDD»: **PASS_WITH_EXCEPTIONS**. Excepciones: revisor y
 forense en CI sin verificar en real; Coordinador sin beneficio medido; estados de tarea y efecto sin adoptar;

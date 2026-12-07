@@ -11,7 +11,7 @@ from tests import _t598a  # T-598a
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github/workflows/p70-archivo.yml"
 ANT = ROOT / "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml"  # copia congelada (en CI no hay legacy/)
-HUELLA = "43b9f2a93dabc013723515cd6c6831e99e40c8cf7bf0ff5331932b9d858cb2d3"
+HUELLA = "4820bd98797c98f4bfda2a74843ef63f7ab27d107f76c05b103e470c769260f7"
 
 
 def carga(p):
@@ -21,8 +21,8 @@ def carga(p):
         d = sin_2a("p70-archivo", d)
         from tests import _t443  # T-443 (p70 1.1.7): el resumen de P75 imprime la clave de `clave_informe`
         d = _t443.deshacer(d)
-        from tests import _t670  # T-670 (p70 1.3.0): sin la acción P76
-        d = _t670.deshacer(d)
+        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
+        d = _t670.deshacer(_t747a.deshacer(d))
     return d
 
 

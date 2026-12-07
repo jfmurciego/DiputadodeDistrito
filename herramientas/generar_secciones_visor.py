@@ -42,7 +42,7 @@ def sha(b: bytes) -> str:
 
 def _runs_faltantes(carpeta: Path, ya: set[str], indice: Path | None) -> list[tuple[str, Path, str | None]]:
     """Composiciones de provincias sin CSV propio, de datos/composicion/runs/ (MANIFEST.runs, sha256), con el run que
-    coincide con el M06 publicado (datos_abiertos/INDEX.json) o, sin él, el más reciente."""
+    coincide con el M06 publicado (datos/abiertos/INDEX.json) o, sin él, el más reciente."""
     man = carpeta / "MANIFEST.json"
     if not man.exists():
         return []
@@ -127,7 +127,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seccionado", type=Path, required=True)
     ap.add_argument("--salida", type=Path, required=True)
     ap.add_argument("--composicion", type=Path, default=RAIZ / "datos" / "composicion")
-    ap.add_argument("--indice", type=Path, default=RAIZ / "datos_abiertos" / "INDEX.json", help="INDEX.json del M06 publicado (elige el run de cada provincia)")
+    ap.add_argument("--indice", type=Path, default=RAIZ / "datos/abiertos" / "INDEX.json", help="INDEX.json del M06 publicado (elige el run de cada provincia)")
     ap.add_argument("--tolerancia", type=float, default=0.0001)
     a = ap.parse_args(argv)
     return generar(a.seccionado, a.salida, a.composicion, a.tolerancia, a.indice)

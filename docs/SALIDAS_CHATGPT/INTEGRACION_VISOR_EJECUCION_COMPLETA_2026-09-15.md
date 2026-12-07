@@ -36,9 +36,9 @@ Esta conclusión no revoca la certificación previa de población, universo, cuo
 
 ## Cambios de visor
 
-- `visor/index.html`: añade selector de resultado.
-- `visor/app.js`: versión 1.3.0; consume `data/viewer-results.json`, permite cambiar M06/M08/ensembles y muestra el estado geométrico.
-- `visor/styles.css`: adapta la cabecera y distingue visualmente estados PASS/BLOCK.
+- `web/visor/index.html`: añade selector de resultado.
+- `web/visor/app.js`: versión 1.3.0; consume `data/viewer-results.json`, permite cambiar M06/M08/ensembles y muestra el estado geométrico.
+- `web/visor/styles.css`: adapta la cabecera y distingue visualmente estados PASS/BLOCK.
 - `herramientas/preparar_visor_ejecucion.py`: construye el registro unificado y copia/descomprime únicamente los artefactos seleccionados.
 - `legacy/visor/app_v1.2.0.js`: preservación del visor anterior.
 

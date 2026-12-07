@@ -20,7 +20,7 @@ class NombresDistrito(unittest.TestCase):
         self.assertEqual([row["district_name"] for row in published],[row["district_name"] for row in expected])
 
     def test_informe_prueba_ausencia_de_datos_partidistas(self):
-        report=json.loads((ROOT/"resultados/fase1/NOMBRES_DISTRITO_INFORME.json").read_text(encoding="utf-8"))
+        report=json.loads((ROOT/"datos/resultados/fase1/NOMBRES_DISTRITO_INFORME.json").read_text(encoding="utf-8"))
         self.assertEqual(report["districts"],214); self.assertEqual(report["unique_names"],214); self.assertEqual(report["partisan_fields_used"],[])
 
 if __name__=="__main__":

@@ -30,6 +30,7 @@ def load_m07():
 
 
 class GaliciaElectoralApplication(unittest.TestCase):
+    # foto: 2026-12-05 lee la raíz congelada tests/fixtures/estado_congelado_t253 (raiz())
     def test_contract_and_config_close_m07_m08(self):
         cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
         m07 = cfg["modulos"]["modulo_07_agregar_resultados_electorales"]

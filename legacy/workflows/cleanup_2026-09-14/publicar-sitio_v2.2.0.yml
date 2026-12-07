@@ -99,7 +99,7 @@ jobs:
             VAL=$(ls -1 territorios/$T/resultados/ejecuciones/*/VALIDACION.json | tail -1)
             cp "$VAL" "site/datos/${T}_validacion.json"
           done
-          cp resultados/fase1/ESTADO_FACTUAL.json site/datos/estado_factual.json || true
+          cp datos/resultados/fase1/ESTADO_FACTUAL.json site/datos/estado_factual.json || true
           ls -lh site/datos/
 
       - name: Generar índice

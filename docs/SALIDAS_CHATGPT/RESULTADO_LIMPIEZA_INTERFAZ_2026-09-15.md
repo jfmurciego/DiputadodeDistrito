@@ -68,7 +68,7 @@ a los workflows reutilizables. Ejemplos:
 El mismo resolvedor reconoce además los identificadores técnicos históricos como
 alias de entrada. Los workflows reutilizables siguen recibiendo los valores
 contractuales anteriores. No se han modificado `ddd_core`, `ddd_ensemble`,
-`procedimiento.sh`, configuraciones territoriales, resultados ni baseline.
+`operacion/procedimiento.sh`, configuraciones territoriales, resultados ni baseline.
 
 ## Limitación de GitHub Actions
 

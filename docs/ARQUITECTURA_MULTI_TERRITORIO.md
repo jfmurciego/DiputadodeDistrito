@@ -32,7 +32,7 @@ territorios/<id>/
 │   └── ...
 ├── tests/
 │   └── ...
-└── resultados/   # referencias o materialización territorial cuando proceda
+└── datos/resultados/   # referencias o materialización territorial cuando proceda
 ```
 
 ## Reglas de aislamiento

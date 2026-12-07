@@ -71,7 +71,7 @@ class ResumeSourceGateTests(unittest.TestCase):
                 validate_resume_sources(params=params, package=package, root_dir=root)
 
     def test_procedure_wires_gate_before_restarted_modules(self):
-        text = Path("procedimiento.sh").read_text(encoding="utf-8")
+        text = Path("operacion/procedimiento.sh").read_text(encoding="utf-8")
         gate = "python herramientas/validar_fuentes_reanudacion.py"
         self.assertIn(gate, text)
         self.assertLess(text.index(gate), text.index('python herramientas/registrar_ejecucion.py --params "$PARAMS" --phase start'))
