@@ -2,14 +2,14 @@
 # CLASE: interfaz humana de campaña
 # VERSIÓN: 1.11.3 · FECHA: 2026-11-17 · ESTADO: candidato
 # CAMBIOS 1.11.3: T-377 (D-138, D-139): rutas de `paths`: `p20-distritos.yml` en lugar de produccion-distritos.yml y del reutilizable de generación (borrados);
-#   el ensemble ya no se lanza (herramientas/legislatura_vigente.py 1.5.0; «6) Ensemble» distinto de «ninguno» falla al planificar, gestor_campanas_2 1.4.0).
+#   el ensemble ya no se lanza (motor/herramientas/legislatura_vigente.py 1.5.0; «6) Ensemble» distinto de «ninguno» falla al planificar, gestor_campanas_2 1.4.0).
 # ANTERIOR (1.11.2): legacy/workflows/gestor-campanas_v1.11.2_20261117.yml
 # CAMBIOS 1.11.2: T-376 (D-137, P30): solo la ruta de `paths` del pull_request (`p30-resultados-electorales.yml` sustituye a los dos ficheros de la incorporación electoral).
 # ANTERIOR (1.11.1): legacy/workflows/gestor-campanas_v1.11.1_20261116.yml
-# CAMBIOS 1.11.0: T-234 (relevo formal, D-82): el Gestor lanza la 00 con motor=motor2 (Deslinde 1.0; herramientas/legislatura_vigente.py
+# CAMBIOS 1.11.0: T-234 (relevo formal, D-82): el Gestor lanza la 00 con motor=motor2 (Deslinde 1.0; motor/herramientas/legislatura_vigente.py
 #   1.3.0). El modo «matriz» (campaña anterior) pasa el motor de forma expresa: Canónico → motor2; GerryChain → m05 (ruta retirada).
 # CAMBIOS 1.10.0: T-215 (corte 5.0.0, paso 4), nombre visible v5 «P00 Campaña — Gestor» (antes 0 Gestor de Campañas); nombres de jobs con el prefijo P00.
-# CAMBIOS 1.9.0: T-133, el histórico autonómico (herramientas/historico_autonomico.py, paso A por comunidad con su calendario)
+# CAMBIOS 1.9.0: T-133, el histórico autonómico (motor/herramientas/historico_autonomico.py, paso A por comunidad con su calendario)
 #   corre en los mismos jobs: cada fila lleva `tipo` (general | autonomico) y la prueba incluye una de cada tipo.
 # CAMBIOS 1.8.0: T-130, «campaña completa» (una orden): la parte vigente (nacional y/o autonómica) se lanza con el Gestor y,
 #   a la vez, el histórico de las cinco generales corre en los jobs «histórico» con `clave` por fila (260 ejecuciones:
@@ -17,15 +17,15 @@
 # CAMBIOS 1.7.0: T-123, las cinco generales 2011-2023 (2011, 2015, 2016, 2019-04, 2019-11) con el mismo paso A y la misma
 #   puerta; el job «histórico prueba» corre el primer territorio y el resto solo arranca si pasa; paralelismo = «max_paralelo».
 # CAMBIOS 1.6.0: T-113, «histórico: generales 2019-11»: el plan da la matriz del paso A de T-83 por provincia
-#   (herramientas/historico_campana.py) y el job «histórico» la ejecuta (reagregación → M07/M08 sobre el M06 publicado,
+#   (motor/herramientas/historico_campana.py) y el job «histórico» la ejecuta (reagregación → M07/M08 sobre el M06 publicado,
 #   puerta: cuadre exacto, M07 PASS y mismo ganador que B) con artefacto por territorio; no publica. El resto del
 #   histórico sigue fallando al planificar con mensaje claro.
 # CAMBIOS 1.5.0: T-105, Gestor 2.0 (D-22): formulario en el orden de D-22 (elección, tipo, territorios, inicio, publicar,
-#   ensemble) más mapa (407/350) y «solo plan» activado por defecto; herramientas/gestor_campanas_2.py. Lo no disponible
+#   ensemble) más mapa (407/350) y «solo plan» activado por defecto; motor/herramientas/gestor_campanas_2.py. Lo no disponible
 #   (histórico antes de T-83 A, ensemble 25) falla al planificar sin lanzar. Sustituye modo plan/lanzar, ámbito y forzar;
 #   «matriz» (campaña anterior) y «continuar» (relevo interno) quedan en «modo».
 # CAMBIOS 1.4.0: T-102: ámbito «congreso 350» (49 gemelos congreso350_*, K = escaños reales de 2023; nunca publican, D-18).
-# CAMBIOS 1.3.0: T-86, legislatura vigente por ámbito (configuracion/legislatura_vigente.yaml). Modo «plan» (en seco:
+# CAMBIOS 1.3.0: T-86, legislatura vigente por ámbito (motor/configuracion/legislatura_vigente.yaml). Modo «plan» (en seco:
 #   territorios, clave, estado y acción) y «lanzar» (un clic de produccion por campaña; territorio de prueba si el lote
 #   es > 1; 00 → cadena electoral → 05 por territorio, D-3; salta los publicados salvo forzar; concurrencia limitada;
 #   relevo «continuar» como bot al acercarse al límite del job). El modo «matriz» conserva la campaña anterior.
@@ -149,22 +149,22 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/gestor-campanas.yml'
-      - 'configuracion/legislatura_vigente.yaml'
-      - 'configuracion/registro_electoral.yaml'
-      - 'configuracion/preparacion_legislatura_vigente.yaml'
-      - 'herramientas/legislatura_vigente.py'
+      - 'motor/configuracion/legislatura_vigente.yaml'
+      - 'motor/configuracion/registro_electoral.yaml'
+      - 'motor/configuracion/preparacion_legislatura_vigente.yaml'
+      - 'motor/herramientas/legislatura_vigente.py'
       - 'tests/test_legislatura_vigente.py'
-      - 'herramientas/gestor_campanas_2.py'
+      - 'motor/herramientas/gestor_campanas_2.py'
       - 'tests/test_gestor_campanas_2.py'
-      - 'herramientas/historico_campana.py'
-      - 'herramientas/historico_autonomico.py'
-      - 'herramientas/reagregacion_historico.py'
-      - 'herramientas/historico_m07m08.py'
-      - 'configuracion/catalogo_territorios_espana_2025.yaml'
-      - 'configuracion/catalogo_preparacion.yaml'
-      - 'herramientas/gestor_campana_nacional.py'
+      - 'motor/herramientas/historico_campana.py'
+      - 'motor/herramientas/historico_autonomico.py'
+      - 'motor/herramientas/reagregacion_historico.py'
+      - 'motor/herramientas/historico_m07m08.py'
+      - 'motor/configuracion/catalogo_territorios_espana_2025.yaml'
+      - 'motor/configuracion/catalogo_preparacion.yaml'
+      - 'motor/herramientas/gestor_campana_nacional.py'
       - 'tests/test_gestor_campana_nacional.py'
-      - 'herramientas/gestor_campana.py'
+      - 'motor/herramientas/gestor_campana.py'
       - 'tests/test_gestor_campana.py'
       - '.github/workflows/ejecucion-completa-proyecto.yml'
       - '.github/workflows/p20-distritos.yml'
@@ -213,7 +213,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Comprobar la legislatura vigente contra sus fuentes
-        run: python herramientas/legislatura_vigente.py generar --comprobar
+        run: python motor/herramientas/legislatura_vigente.py generar --comprobar
       - name: Plan (en seco)
         id: plan
         shell: bash
@@ -227,7 +227,7 @@ jobs:
           fi
           sin_api=()
           [[ "$GITHUB_EVENT_NAME" == pull_request ]] && sin_api=(--sin-api)
-          python herramientas/gestor_campanas_2.py plan --eleccion "$ELECCION" --tipo "$TIPO" \
+          python motor/herramientas/gestor_campanas_2.py plan --eleccion "$ELECCION" --tipo "$TIPO" \
             --territorios "$TERRITORIOS" --inicio "$INICIO" --publicar "$PUBLICAR" --ensemble "$ENSEMBLE" \
             --mapa "$MAPA" --solo-plan "$SOLO_PLAN" "${sin_api[@]}" --salida plan.json --resumen plan.md
           cat plan.md >> "$GITHUB_STEP_SUMMARY"
@@ -254,7 +254,7 @@ jobs:
           set -euo pipefail
           extra=()
           [[ "$MODO" == continuar ]] && extra=(--sin-prueba)
-          python herramientas/gestor_campanas_2.py lanzar --plan plan.json --max-paralelo "$MAX_PARALELO" \
+          python motor/herramientas/gestor_campanas_2.py lanzar --plan plan.json --max-paralelo "$MAX_PARALELO" \
             --minutos 320 "${extra[@]}" | tee resultado.json
           { echo "### Resultado"; echo '```json'; cat resultado.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
@@ -284,9 +284,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$TIPO" == autonomico ]]; then
-            python herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
+            python motor/herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
           else
-            python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
               --eleccion "$CLAVE" --salida salida_historico
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -324,9 +324,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$TIPO" == autonomico ]]; then
-            python herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
+            python motor/herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
           else
-            python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
               --eleccion "$CLAVE" --salida salida_historico
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -364,9 +364,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$TIPO" == autonomico ]]; then
-            python herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
+            python motor/herramientas/historico_autonomico.py ejecutar --comunidad "$TERRITORIO" --salida salida_historico
           else
-            python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+            python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
               --eleccion "$CLAVE" --salida salida_historico
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -5,8 +5,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-YAML = ROOT / "configuracion/elecciones_generales_2026.yaml"
-CSV = ROOT / "configuracion/escanos_oficiales_congreso_2026.csv"
+YAML = ROOT / "motor/configuracion/elecciones_generales_2026.yaml"
+CSV = ROOT / "motor/configuracion/escanos_oficiales_congreso_2026.csv"
 
 
 class UniversoGenerales2026(unittest.TestCase):
@@ -32,7 +32,7 @@ class UniversoGenerales2026(unittest.TestCase):
 
     def test_no_toca_k_de_ddd(self):
         for tid, k in (("nac28", 59), ("nac11", 11)):
-            txt = (ROOT / f"territorios/{tid}/config/{tid}_2025.yaml").read_text(encoding="utf-8")
+            txt = (ROOT / f"motor/territorios/{tid}/config/{tid}_2025.yaml").read_text(encoding="utf-8")
             self.assertIn(f"k_districts: {k}", txt)
 
 

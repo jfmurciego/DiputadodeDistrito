@@ -44,9 +44,9 @@ class Clasificador(unittest.TestCase):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "herramientas").mkdir()
+            (repo / "tests").mkdir(); (repo / "motor/herramientas").mkdir()
             if repartidor:
-                shutil.copy(ROOT / "herramientas" / "repartir_tests.py", repo / "herramientas" / "repartir_tests.py")
+                shutil.copy(ROOT / "motor/herramientas" / "repartir_tests.py", repo / "motor/herramientas" / "repartir_tests.py")
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
@@ -81,7 +81,7 @@ class Clasificador(unittest.TestCase):
 
     def test_control_negativo_todo_lo_demas_bateria_completa(self):
         casos = {
-            "docs + código": ("pull_request", ["docs/a.md", "herramientas/x.py"]),
+            "docs + código": ("pull_request", ["docs/a.md", "motor/herramientas/x.py"]),
             "docs + test": ("pull_request", ["docs/a.md", "tests/test_x.py"]),
             "hook": ("pull_request", [".claude/hooks/guardia_git.py"]),
             "ajustes de .claude": ("pull_request", [".claude/settings.json"]),
@@ -95,7 +95,7 @@ class Clasificador(unittest.TestCase):
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
             "script en docs": ("push", ["docs/registro/x.sh"]),
             "js en docs": ("pull_request", ["docs/a.js"]),
-            "push de código": ("push", ["docs/a.md", "modulos/x.py"]),
+            "push de código": ("push", ["docs/a.md", "motor/modulos/x.py"]),
         }
         for nombre, (evento, ficheros) in casos.items():
             with self.subTest(nombre):
@@ -169,11 +169,11 @@ class ControlLectores(Clasificador):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "herramientas").mkdir()
+            (repo / "tests").mkdir(); (repo / "motor/herramientas").mkdir()
             for p in reales:
                 shutil.copy(p, repo / "tests" / p.name)
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
-            shutil.copy(ROOT / "herramientas" / "repartir_tests.py", repo / "herramientas" / "repartir_tests.py")
+            shutil.copy(ROOT / "motor/herramientas" / "repartir_tests.py", repo / "motor/herramientas" / "repartir_tests.py")
             run("git", "add", "-A"); run("git", "commit", "-qm", "0")
             (repo / "docs").mkdir(); (repo / "docs" / "a.md").write_text("1")
             run("git", "add", "-A"); run("git", "commit", "-qm", "1")

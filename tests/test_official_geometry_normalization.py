@@ -960,7 +960,7 @@ class OfficialGeometryNormalizationTests(unittest.TestCase):
                         source_id="sections",
                         source_year=2024,
                         content_checks=checks,
-                        derived_path="inputs/sections.zip",
+                        derived_path="motor/inputs/sections.zip",
                     )
 
             ref = checks["geometry_normalization_evidence"]
@@ -1038,7 +1038,7 @@ class OfficialGeometryNormalizationTests(unittest.TestCase):
                 source_year=2024,
                 report=report,
                 raw_records=raw,
-                derived_path="inputs/sections.zip",
+                derived_path="motor/inputs/sections.zip",
                 derived_payload=derived,
                 materialization_validation={"decision": "READY"},
             )

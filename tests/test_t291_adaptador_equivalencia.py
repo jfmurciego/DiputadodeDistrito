@@ -10,12 +10,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("ddd_minsait_csv_t291", ROOT / "herramientas/adaptador_minsait_csv.py")
+spec = importlib.util.spec_from_file_location("ddd_minsait_csv_t291", ROOT / "motor/herramientas/adaptador_minsait_csv.py")
 adapter = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
 spec.loader.exec_module(adapter)
 
-TABLA = "configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"
+TABLA = "motor/configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"
 
 
 def _build(root: Path, **extra) -> dict:

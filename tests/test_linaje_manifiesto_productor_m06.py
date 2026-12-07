@@ -31,12 +31,12 @@ class ProducerManifestLineageTests(unittest.TestCase):
     def _reuse(self, *, current_source: dict | None, manifest_run: int = 40691712762) -> dict:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            manifest = _write(root, "territorios/demo/evidencia/generaciones_m06/m.json", {
+            manifest = _write(root, "motor/territorios/demo/evidencia/generaciones_m06/m.json", {
                 "identity": {"workflow_run_id": manifest_run},
                 "inputs": {"source_package_artifact": dict(SOURCE)},
                 "artifacts": {"m06": {"artifact_sha256": "c" * 64}},
             })
-            product = _write(root, "territorios/demo/evidencia/catalogo/territorial_product_2025.json", {
+            product = _write(root, "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json", {
                 "territory_id": "demo",
                 "run_id": 40691712762,
                 "artifact_name": "ddd-state-40691712762-M06",

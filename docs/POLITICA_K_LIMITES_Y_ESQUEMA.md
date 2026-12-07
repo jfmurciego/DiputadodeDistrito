@@ -29,4 +29,4 @@ Antes de M04 debe existir una decisión de K independiente del resultado. El ord
 
 ## Control ejecutable
 
-`herramientas/validar_contrato_territorial.py` llama a `ddd_core.territory_contract` y rechaza esquema ambiguo, catálogo incoherente, K sin procedencia, límites excepcionales sin expediente o cadena M01–M06 incompleta. La validación no ejecuta módulos territoriales.
+`motor/herramientas/validar_contrato_territorial.py` llama a `ddd_core.territory_contract` y rechaza esquema ambiguo, catálogo incoherente, K sin procedencia, límites excepcionales sin expediente o cadena M01–M06 incompleta. La validación no ejecuta módulos territoriales.

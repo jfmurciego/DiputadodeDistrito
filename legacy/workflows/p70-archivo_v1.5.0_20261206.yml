@@ -7,7 +7,7 @@
 #   La simulación no pasa por la puerta. `podar` conserva su entorno, sus llaves y su código. Lo vigila tests/test_t554_irreversibles.py.
 # ANTERIOR (1.4.0): legacy/workflows/p70-archivo_v1.4.0_20261205.yml
 # CAMBIOS 1.4.0: T-598b (D-256): P70 lee de R2 lo que P10, P30 y P20 ya no suben a Actions, con la identidad canónica
-#   (herramientas/producto_r2.py `bajar --identidad`, `existe --ficha`) y, para un run anterior a T-598b, de Actions por el envoltorio
+#   (motor/herramientas/producto_r2.py `bajar --identidad`, `existe --ficha`) y, para un run anterior a T-598b, de Actions por el envoltorio
 #   de T-721 (`--respaldo-actions`): P71 el paquete de fuentes (nombre e identidad del recibo del catálogo); P72 el inventario
 #   (M08, auditoría e informe de R2 entran como fichas con forma de artefacto), la auditoría y el informe; la composición M06 el
 #   estado M06. Cada producto se pide por su nombre (antes la auditoría y el informe se contaban en el listado del M08 y nunca
@@ -15,10 +15,10 @@
 # ANTERIOR (1.3.0): legacy/workflows/p70-archivo_v1.3.0_20261202.yml
 # CAMBIOS 1.3.1: T-695: el M08 del run fuente (recuperación) se pide por nombre (`artifacts?name=`) y no entre las 100 primeras del run; exige uno solo no expirado como antes (exit 43). Sin otros cambios.
 # ANTERIOR (1.2.0): legacy/workflows/p70-archivo_v1.2.0_20261202.yml
-# CAMBIOS 1.3.0: T-670 (D-126, D-198): acción nueva «P76 Subir al archivo las fuentes del índice que faltan» (job `subir_fuentes_r2`, solo lectura sobre git, un solo escritor en R2). Lee `orchestracion/fuentes_r2.json` de main con `herramientas/subir_fuentes_r2.py` (grupo padrón: tabla INE 30832, Censo 2011 por sección y su cartografía): mira en R2 qué hay (igual = salta; otra huella = PARA, D-198), baja del INE lo que falta, verifica sha256 y bytes contra el índice (si no coinciden NO sube), sube con `--metadata sha256` y comprueba en R2. Sin entradas nuevas; mismos secretos de R2 que los demás jobs. Las demás acciones, idénticas.
+# CAMBIOS 1.3.0: T-670 (D-126, D-198): acción nueva «P76 Subir al archivo las fuentes del índice que faltan» (job `subir_fuentes_r2`, solo lectura sobre git, un solo escritor en R2). Lee `motor/orchestracion/fuentes_r2.json` de main con `motor/herramientas/subir_fuentes_r2.py` (grupo padrón: tabla INE 30832, Censo 2011 por sección y su cartografía): mira en R2 qué hay (igual = salta; otra huella = PARA, D-198), baja del INE lo que falta, verifica sha256 y bytes contra el índice (si no coinciden NO sube), sube con `--metadata sha256` y comprueba en R2. Sin entradas nuevas; mismos secretos de R2 que los demás jobs. Las demás acciones, idénticas.
 # ANTERIOR (1.2.0): legacy/workflows/p70-archivo_v1.1.7_20261121.yml
-# CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: solo cambian los pasos de subida (paquete P10, informe de la poda, duplicados e inventario de P74, informe de P75); la descarga del paquete de P10 y el formulario, idénticos. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
-# CAMBIOS 1.1.7: T-443 (D-198): P75 escribe en `interno/doble-vuelta/` (herramientas/p75_doble_vuelta_r2.py 1.2.0, informe fusionado por territorio); el resumen
+# CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: solo cambian los pasos de subida (paquete P10, informe de la poda, duplicados e inventario de P74, informe de P75); la descarga del paquete de P10 y el formulario, idénticos. El producto va a R2 con su sha256 en el mismo job (`motor/herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
+# CAMBIOS 1.1.7: T-443 (D-198): P75 escribe en `interno/doble-vuelta/` (motor/herramientas/p75_doble_vuelta_r2.py 1.2.0, informe fusionado por territorio); el resumen
 #   del job imprime `INFORME_CLAVE` con `clave_informe` de P75 (la clave que de verdad sube), no la compone. El resto, idéntico.
 # ANTERIOR (1.1.6): legacy/workflows/p70-archivo_v1.1.6_20261123.yml
 # CAMBIOS 1.1.6: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
@@ -26,17 +26,17 @@
 # CAMBIOS 1.1.5: T-437: P74 Listar imprime el inventario (`salida_p74/inventario_r2.csv`) en el log, dentro de un grupo `::group::`, con un paso nuevo tras «Conservar el inventario de R2» (se lee con `gh api repos/<r>/actions/jobs/<id>/logs`, porque el artefacto no se descarga desde la nube). El resto, idéntico.
 # CAMBIOS 1.1.4: T-432: P74 Listar añade `--inventario salida_p74/inventario_r2.csv` (listar_r2.py 1.1.1; clave, bytes, tamaño legible, fecha y etag de todos los objetos, con total) y lo sube como artefacto `p74-inventario-<run>` junto al de duplicados. El resto, idéntico.
 # CAMBIOS 1.1.3: T-427: P75 también para los 19 `aut` con su autonómica vigente: `territorios` = `aut` (o códigos aut) en una ejecución aparte de los nac
-#   (herramientas/p75_doble_vuelta_r2.py 1.1.0; informe en doble_vuelta/autonomicas/<run>/). Solo cambian las descripciones; jobs y pasos, idénticos.
+#   (motor/herramientas/p75_doble_vuelta_r2.py 1.1.0; informe en doble_vuelta/autonomicas/<run>/). Solo cambian las descripciones; jobs y pasos, idénticos.
 # CAMBIOS 1.1.2: T-420b: P74 Listar llama a `listar_r2.py --duplicados --json` (solo lectura, T-420/#926), imprime el resumen en el log y en el resumen del job y sube el JSON como artefacto `p74-duplicados-<run>`. El resto, idéntico.
 # CAMBIOS 1.1.1: T-418 (D-178): P75 imprime en el log y en el resumen `INFORME_CLAVE=` e `INFORME_SHA256=` (y el sha256 y la clave de cada ZIP): es lo que se fija en
-#   configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
+#   motor/configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
 # NOMBRE DE VERSIÓN: P70 Archivo
 # FECHA: 2026-12-05
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;
 #   `simular` (solo P73, por defecto marcado), `territorios` (código) y `eleccion` (AAAA-MM) solo para recuperar, para el paquete de fuentes y para P75 (vacío = todos los `nac` y 2023-07).
-#   Run, artefacto, sha, commit, edición y fecha se resuelven en el código (herramientas/p70_resolver.py), no en el botón.
+#   Run, artefacto, sha, commit, edición y fecha se resuelven en el código (motor/herramientas/p70_resolver.py), no en el botón.
 #   Cron diario 05:17 = P71 todo lo vivo. `workflow_call` conserva las entradas técnicas de la 00 (job `recuperar_electoral`, P72 producto).
 #   Concurrencia: P71 (los dos), y P73 comparten el grupo `archivar-artefactos-r2` (un solo escritor en R2); P72 conserva sus grupos por
 #   territorio y de composición. Borrado real (P73 sin simular) solo con el entorno `produccion`; el sha aprobado de la lista vive en
@@ -45,7 +45,7 @@
 #   la frase de campaña del propietario en el chat del Operador (D-52).
 # CAMBIOS: 1.1.0 (T-418, D-178/D-179): acción nueva «P75 Doble vuelta desde R2» (solo lectura sobre git; escribe objetos nuevos en R2): por territorio (vacío = los `nac`)
 #   baja `ddd-minimo-<run>-M08`, comprueba su sha256, calcula dv_base, dv_A y dv_B con `doble_vuelta.py --alias` y sube `ddd-doble-vuelta-<run>.zip` e `INFORME.json` a R2
-#   (herramientas/p75_doble_vuelta_r2.py). Reutiliza `territorios` y `eleccion`; mismo grupo de concurrencia que P71/P73 (un solo escritor en R2). Lo demás, igual.
+#   (motor/herramientas/p75_doble_vuelta_r2.py). Reutiliza `territorios` y `eleccion`; mismo grupo de concurrencia que P71/P73 (un solo escritor en R2). Lo demás, igual.
 # CAMBIOS: 1.0.0 (T-368): fichero nuevo; sustituye a podar-r2.yml 1.0.1, recuperar-producto-electoral-durable.yml 1.0.5 y
 #   mantenimiento-programado.yml 1.1.0 (copias en legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
 #   bateria-motor.yml, que lo conserva hasta T-369); P74 listar es nuevo.
@@ -182,17 +182,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 herramientas/archivar_artefactos_r2.py | tee archivo.log
+          python3 motor/herramientas/archivar_artefactos_r2.py | tee archivo.log
       - name: Registrar manifiesto en main
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard orchestracion/archivo_r2.json)" ]]; then
+          if git diff --quiet -- motor/orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard motor/orchestracion/archivo_r2.json)" ]]; then
             echo "Manifiesto sin cambios."; exit 0
           fi
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add orchestracion/archivo_r2.json
+          git add motor/orchestracion/archivo_r2.json
           git commit -m "chore(archivo): manifiesto R2 de artefactos archivados"
           for i in 1 2 3 4; do
             git fetch origin main
@@ -236,18 +236,18 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -eo pipefail
-          RUN_P10="$(python herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS")"
+          RUN_P10="$(python motor/herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS")"
           echo "Paquete P10 vigente de $TERRITORIOS en el catálogo: run $RUN_P10"
           rm -rf "$RUNNER_TEMP/paquete"; mkdir -p "$RUNNER_TEMP/paquete"
           # T-598b (D-256): el paquete de un run posterior está en R2 con la identidad de su recibo; el de uno anterior, en Actions (envoltorio de T-721).
           recibo="$(find territorios -path "*/evidencia/fuentes_territoriales/*/$RUN_P10/receipt.json" -type f | sort | sed -n 1p)"
           NOMBRE_P10="$(jq -r '.artifact_name // empty' "${recibo:-/dev/null}")"; IDENTIDAD_P10="$(jq -r '.artifact_sha256 // empty' "${recibo:-/dev/null}")"
           [[ "$NOMBRE_P10" == ddd-source-package-* && "$IDENTIDAD_P10" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Sin recibo del paquete P10 del run $RUN_P10 (nombre e identidad)"; exit 1; }
-          GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$RUN_P10" --nombre "$NOMBRE_P10" --identidad "$IDENTIDAD_P10" \
+          GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$RUN_P10" --nombre "$NOMBRE_P10" --identidad "$IDENTIDAD_P10" \
             --destino "$RUNNER_TEMP/paquete/$NOMBRE_P10" --respaldo-actions
           carpeta="$(find "$RUNNER_TEMP/paquete" -type f -name manifest.json -printf '%h\n' | sort | sed -n 1p)"
           [[ -n "$carpeta" ]] || { echo "::error::El run $RUN_P10 no tiene un artefacto ddd-source-package-* con manifest.json (¿caducó a los 30 días?)"; exit 1; }
-          python herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria
+          python motor/herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria
       - name: Guardar el informe del paquete P10 en R2
         if: always()
         shell: bash
@@ -257,7 +257,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p70 --nombre paquete-p10 bateria/ARCHIVO_PAQUETES_P10.json
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p70 --nombre paquete-p10 bateria/ARCHIVO_PAQUETES_P10.json
 
   # ---- P72 recuperar
   resolver_producto:
@@ -312,7 +312,7 @@ jobs:
           ELECCION: ${{ inputs.eleccion }}
         run: |
           set -euo pipefail
-          edicion="$(python herramientas/p70_resolver.py edicion "$TERRITORIOS" "$ELECCION")"
+          edicion="$(python motor/herramientas/p70_resolver.py edicion "$TERRITORIOS" "$ELECCION")"
           { echo "territory_id=$TERRITORIOS"; echo "edition=$edicion"; } >> "$GITHUB_OUTPUT"
       - id: detect
         name: Resolver y acreditar candidato huérfano
@@ -361,7 +361,7 @@ jobs:
             [[ "$sin_r2" == 0 ]] || return 0
             for n in "ddd-state-$1-M08" "ddd-audit-electoral-$1" "ddd-electoral-application-report-$1"; do
               jq -e --arg n "$n" 'any(.artifacts[]; .name == $n)' "$2" >/dev/null && continue
-              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$n")" || rc=$?
+              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$n")" || rc=$?
               case "$rc" in
                 0) jq --argjson f "$f" '.artifacts += [$f] | .total_count += 1' "$2" > "$2.r2" && mv "$2.r2" "$2" || return 1 ;;
                 44) ;;
@@ -372,7 +372,7 @@ jobs:
           bajar_evidencia() {  # T-598b: de R2 con la identidad del inventario; de un run anterior, de Actions (envoltorio de T-721)
             local ident
             ident="$(jq -r --arg n "$2" '[.artifacts[] | select(.name == $n) | .digest // empty][0] // empty' "$4" | sed 's/^sha256://')"
-            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --identidad "$ident" \
+            GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --identidad "$ident" \
               --destino "$3" --respaldo-actions >/dev/null || true
           }
 
@@ -554,7 +554,7 @@ jobs:
           for n in "$ARTIFACT_NAME" "ddd-audit-electoral-$SOURCE_RUN_ID" "ddd-electoral-application-report-$SOURCE_RUN_ID"; do
             a="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?name=$n&per_page=100")"
             if [[ "$con_r2" == 1 && "$(jq '.artifacts | length' <<<"$a")" == 0 ]]; then
-              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$SOURCE_RUN_ID" --nombre "$n")" || rc=$?
+              rc=0; f="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --ficha --run "$SOURCE_RUN_ID" --nombre "$n")" || rc=$?
               case "$rc" in 0) a="$(jq -n --argjson f "$f" '{artifacts: [$f]}')" ;; 44) ;; *) echo "::error::No se pudo consultar $n en R2 (rc=$rc)"; exit 1 ;; esac
             fi
             jq -c '.artifacts[]' <<<"$a" >> .ddd-recovery-artifacts.jsonl
@@ -563,7 +563,7 @@ jobs:
           bajar_r2() {  # T-598b: de R2 con la identidad acreditada aquí; de un run anterior, de Actions (envoltorio de T-721)
             local ident
             ident="$(jq -r --arg n "$1" '.artifacts[] | select(.name==$n and (.expired|not)) | .digest // empty' <<<"$metadata" | sed 's/^sha256://')"
-            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$1" --identidad "$ident" --destino "$2" --respaldo-actions
+            GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$1" --identidad "$ident" --destino "$2" --respaldo-actions
           }
           m08_count="$(jq --arg n "$ARTIFACT_NAME" '[.artifacts[] | select(.name==$n and (.expired|not))] | length' <<<"$metadata")"
           [[ "$m08_count" == 1 ]] || {
@@ -637,13 +637,13 @@ jobs:
           root=Path(".")
           def load_json(path):
               return json.loads(Path(path).read_text(encoding="utf-8"))
-          territorial=load_json(root/f"territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
+          territorial=load_json(root/f"motor/territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
           from herramientas.detectar_producto_electoral_huerfano import _receipt
           electoral_source=_receipt(root,territory,edition,"electoral_source")
           report=load_json(os.environ["REPORT"])
           validation=load_json(os.environ["VALIDATION"])
           audit=load_json(os.environ["AUDIT_STATUS"])
-          registry=yaml.safe_load((root/"configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
+          registry=yaml.safe_load((root/"motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
           election=((registry.get("territories") or {}).get(territory) or {}).get("election_id")
           checks={
               "audit territory": audit.get("territory_id")==territory,
@@ -923,7 +923,7 @@ jobs:
         run: |
           set -euo pipefail
           python -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml
-          fecha="$(python herramientas/p70_resolver.py fecha-eleccion "$ELECCION_MES")"
+          fecha="$(python motor/herramientas/p70_resolver.py fecha-eleccion "$ELECCION_MES")"
           echo "ELECCION=$fecha" >> "$GITHUB_ENV"
       - name: Extraer y registrar
         shell: bash
@@ -937,7 +937,7 @@ jobs:
           python - "$sel" > candidatos.txt <<'PY'
           import json, sys
           sel = sys.argv[1].strip()
-          reg = json.load(open("orchestracion/publicaciones_visor.json"))["products"]
+          reg = json.load(open("motor/orchestracion/publicaciones_visor.json"))["products"]
           vig = {}
           for p in reg:
               if p["kind"] == "canonical_m06" and str(p.get("election_date") or "2023-07-23") == "2023-07-23" and (sel in ("", "todos") or p["territory_id"] in sel.split(",")):
@@ -954,14 +954,14 @@ jobs:
           mkdir -p trabajo; salida=""
           for run in $(cat runs_unicos.txt); do
             rm -rf "trabajo/$run"; mkdir -p "trabajo/$run"
-            if ! GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "ddd-state-$run-M06" --destino "trabajo/$run" --respaldo-actions >/dev/null 2>&1; then  # T-598b: R2; run anterior, Actions (T-721)
+            if ! GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$run" --nombre "ddd-state-$run-M06" --destino "trabajo/$run" --respaldo-actions >/dev/null 2>&1; then  # T-598b: R2; run anterior, Actions (T-721)
               clave="$(awk -v r="$run" '$1==r{print $2; exit}' candidatos.txt)"
               if [[ -n "$clave" && -n "${AWS_ACCESS_KEY_ID:-}" && -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
                 aws s3 cp --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
                   "s3://${R2_BUCKET}/${clave}/${run}/ddd-state-${run}-M06.zip" "trabajo/$run/" >/dev/null 2>&1 || true
               fi
             fi
-            salida="$(python herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
+            salida="$(python motor/herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
             echo "run $run → $salida"
             rm -rf "trabajo/$run"
             if [[ "$salida" == *"no recuperados: -"* ]]; then break; fi
@@ -978,8 +978,8 @@ jobs:
             done
           fi
           [[ "$ELECCION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::eleccion no es AAAA-MM-DD: $ELECCION"; exit 1; }
-          python herramientas/resultados_ligeros.py --eleccion "$ELECCION"
-          python herramientas/resultados_partidos.py --fecha "$ELECCION"
+          python motor/herramientas/resultados_ligeros.py --eleccion "$ELECCION"
+          python motor/herramientas/resultados_partidos.py --fecha "$ELECCION"
           git add -A datos/resultados
           if ! git diff --cached --quiet; then
             git commit -m "datos: votos por partido y distrito"
@@ -1057,13 +1057,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SHA_LISTA="$(python3 herramientas/p70_resolver.py sha-poda)"
+          SHA_LISTA="$(python3 motor/herramientas/p70_resolver.py sha-poda)"
           informe="docs/ESTUDIOS/T145_PODA_R2/informes/podado_$(date -u +%Y%m%dT%H%M%SZ).json"
           args=(--sha256-lista "$SHA_LISTA" --informe "$informe")
           [[ "$EJECUTAR" != "true" ]] || args+=(--ejecutar)
           echo "INFORME=$informe" >> "$GITHUB_ENV"
           set +e
-          python3 herramientas/podar_r2.py "${args[@]}" | tee poda.log
+          python3 motor/herramientas/podar_r2.py "${args[@]}" | tee poda.log
           rc=${PIPESTATUS[0]}
           set -e
           [[ ! -f "$informe" ]] || { echo '```json'; cat "$informe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -1077,7 +1077,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p70 --nombre poda-r2-informe docs/ESTUDIOS/T145_PODA_R2/informes orchestracion/archivo_r2.json
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p70 --nombre poda-r2-informe docs/ESTUDIOS/T145_PODA_R2/informes motor/orchestracion/archivo_r2.json
       - name: Registrar informe y manifiesto en main
         if: ${{ always() && !inputs.simular }}
         shell: bash
@@ -1086,7 +1086,7 @@ jobs:
           [[ -f "${INFORME:-}" ]] || { echo "Sin informe que registrar."; exit 0; }
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add "$INFORME" orchestracion/archivo_r2.json
+          git add "$INFORME" motor/orchestracion/archivo_r2.json
           git commit -m "chore(archivo): poda de R2 con lista aprobada (T-145)"
           for i in 1 2 3 4; do
             git fetch origin main
@@ -1117,7 +1117,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p salida_p74
-          python3 herramientas/listar_r2.py --duplicados --json salida_p74/duplicados_r2.json --inventario salida_p74/inventario_r2.csv
+          python3 motor/herramientas/listar_r2.py --duplicados --json salida_p74/duplicados_r2.json --inventario salida_p74/inventario_r2.csv
       - name: Conservar el JSON de duplicados en R2
         if: ${{ always() }}
         shell: bash
@@ -1127,7 +1127,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p70 --nombre p74-duplicados salida_p74/duplicados_r2.json
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p70 --nombre p74-duplicados salida_p74/duplicados_r2.json
       - name: Conservar el inventario de R2 en R2
         if: ${{ always() }}
         shell: bash
@@ -1137,7 +1137,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p70 --nombre p74-inventario salida_p74/inventario_r2.csv
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p70 --nombre p74-inventario salida_p74/inventario_r2.csv
       - name: Imprimir el inventario en el log
         if: ${{ always() }}
         shell: bash
@@ -1178,7 +1178,7 @@ jobs:
           set -euo pipefail
           mkdir -p salida_p75
           rc=0
-          python3 herramientas/p75_doble_vuelta_r2.py --territorios "$TERRITORIOS" --eleccion "$ELECCION" --salida salida_p75 || rc=$?
+          python3 motor/herramientas/p75_doble_vuelta_r2.py --territorios "$TERRITORIOS" --eleccion "$ELECCION" --salida salida_p75 || rc=$?
           if [[ -s salida_p75/INFORME.json ]]; then
             python3 - salida_p75/INFORME.json >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import hashlib,json,sys
@@ -1202,7 +1202,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p70 --nombre p75-informe --si-vacio ignorar salida_p75/INFORME.json
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p70 --nombre p75-informe --si-vacio ignorar salida_p75/INFORME.json
 
   # ---- P76 subir al archivo las fuentes del índice que faltan (T-670)
   subir_fuentes_r2:
@@ -1231,5 +1231,5 @@ jobs:
         run: |
           set -euo pipefail
           rc=0
-          python3 herramientas/subir_fuentes_r2.py --indice orchestracion/fuentes_r2.json --trabajo "$RUNNER_TEMP/fuentes_r2" || rc=$?
+          python3 motor/herramientas/subir_fuentes_r2.py --indice motor/orchestracion/fuentes_r2.json --trabajo "$RUNNER_TEMP/fuentes_r2" || rc=$?
           exit "$rc"

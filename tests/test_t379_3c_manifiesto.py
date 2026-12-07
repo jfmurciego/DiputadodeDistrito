@@ -20,8 +20,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3c_workflows"  # copias de la 1.0.0 (legacy/ no entra en la imagen de CI)
-SHA_FIX = {"p00-cadena_1.0.0.yml": "c881cdf0554e694054552323358ee9dc0cbad17429922bce6a564405e390f14a",
-           "p00-campana_1.0.0.yml": "15fb2f93cf217cf21588030938157c7f17fddbe587661c2127efa508777e074e"}
+SHA_FIX = {"p00-cadena_1.0.0.yml": "5ac156f78fd8bdd95266d1da719a39198ce4421734f6520a12e765c855aab1a6",
+           "p00-campana_1.0.0.yml": "c68652d2f18b9de4a7c9c7e6d8640df4eba82c3600b27340931c89ddefc09ff6"}
 
 
 def fijo(nombre):
@@ -30,7 +30,7 @@ def fijo(nombre):
     assert hashlib.sha256(ruta.read_bytes()).hexdigest() == SHA_FIX[nombre], f"fixture alterada: {nombre}"
     return ruta
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
 from tests import _t591a, _t591b, _t613, _t628, _t638, _t677, _t684, _t694, _t712, _t721  # noqa: E402
 
@@ -238,7 +238,7 @@ class Equivalencia(unittest.TestCase):
         j = d["jobs"]
         # T-717: la sonda de R2 de «Hechos de campaña» va por `aws_r2.py` (timeouts); se deshace aquí a la llamada `aws` de la 1.0.0
         hechos = next(x for x in j["comprobar"]["steps"] if str(x.get("name", "")).startswith("Hechos de campaña"))
-        sonda = 'python3 herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1'
+        sonda = 'python3 motor/herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1'
         self.assertIn(sonda, hechos["run"])
         hechos["run"] = re.sub(r"(?m)^ *# T-717:.*\n", "", hechos["run"]).replace(
             sonda, 'aws s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 \\\n'

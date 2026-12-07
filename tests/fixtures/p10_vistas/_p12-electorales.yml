@@ -6,13 +6,13 @@
 #   `p15_snapshot` (solo desde main, sin campaña): productor del snapshot que el P12 lee de `ci-productos/fijos/ddd-eleccionesdb-snapshot`
 #   (sin él, ni R2 ni Actions lo tenían y la P00 de aut18/aut19 salió con 51). Baja el export upstream (hmeleiro/eleccionesdb-etl,
 #   artefacto `eleccionesdb-descargas`: el registrado en la procedencia si sigue vivo, si no el más reciente), reconstruye el snapshot con
-#   `herramientas/regenerar_snapshot_eleccionesdb.py` y compara su sha256 con `ELECCIONESDB_SNAPSHOT_SHA256`. Solo con el mismo sha256 lo
+#   `motor/herramientas/regenerar_snapshot_eleccionesdb.py` y compara su sha256 con `ELECCIONESDB_SNAPSHOT_SHA256`. Solo con el mismo sha256 lo
 #   sube con `producto_r2.py subir --fijo` y lo vuelve a bajar para comprobarlo; con otro sha256 no sube nada, sale con 60 y deja el
 #   resumen de diferencias (el pin no se toca sin decisión del propietario). Nada más cambia: el resto de jobs es idéntico a la 1.1.0.
 # MOTIVO 1.2.0: T-737, run 47507292269 (P00 aut18 y aut19): `PRODUCTO_AUSENTE: ddd-eleccionesdb-snapshot no está en R2` y exit 51 en P12.
 # ANTERIOR (1.1.0): legacy/workflows/p10-fuentes_v1.1.0_20261205.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
-#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Las salidas `artifact_digest` de P11 y P12 son
@@ -21,11 +21,11 @@
 #   `ci-productos/fijos/` y, si no están, de Actions (respaldo para lo anterior a T-598b); el snapshot de EleccionesDB que se
 #   baja de Actions se valida y se siembra en R2 (autosiembra).
 # ANTERIOR (1.0.14): legacy/workflows/p10-fuentes_v1.0.14_20261204.yml
-# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+# CAMBIOS 1.0.14: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
-#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   Revisión de #1335: en los bucles de selección de candidatos (`motor/herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
 #   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.14: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
@@ -43,7 +43,7 @@
 # MOTIVO 1.0.12: run 46961719612 (15 territorios, 119 artefactos antes de P21).
 # ANTERIOR (1.0.11): legacy/workflows/p10-fuentes_v1.0.11_20261202.yml
 # CAMBIOS 1.0.11: T-690: «Materializar estado PENDING ligado a la fuente acreditada» (p11_generation_pending) toma la identidad
-#   del código con herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
+#   del código con motor/herramientas/checkout_inmovil.py (`--esperado "$GITHUB_SHA"`) en vez de `git rev-parse HEAD`: en campaña
 #   HEAD es el commit local del «Registro en ensayo», que nunca llega a GitHub, y quedaba como `source_commit` de la evidencia
 #   PENDING. Sin campaña (checkout = promotion_sha) devuelve HEAD, como antes. En campaña, un HEAD que no sea GITHUB_SHA
 #   ni su único commit de ensayo sale con 58 (fallo cerrado; el paso recibe CAMPANA).
@@ -57,7 +57,7 @@
 # ANTERIOR (1.0.9): legacy/workflows/p10-fuentes_v1.0.9_20261201.yml
 # CAMBIOS 1.0.9: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (p11_registrar, p11_generation_pending, p12_registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
-#   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
+#   (campaña)», motor/herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
 #   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. P10 deja de forzar
 #   `persist_state=false` con campaña (la cadena pide persistir: el registro corre en ensayo); p11_generation_pending hace checkout
 #   de `github.sha` con campaña (el commit promovido solo existe en el ensayo) y re-aplica lo de p11_registrar; los grupos
@@ -71,7 +71,7 @@
 # ANTERIOR (1.0.6): legacy/workflows/p10-fuentes_v1.0.6_20261126.yml
 # CAMBIOS 1.0.6: T-462 (diseño T-458 §3.1): dos opciones de `tipo`, «Imágenes de distritos (hoja de contactos)» y «Imágenes de distritos y subir a R2» (solo botón; `territorio` = congreso) y job aislado `p14_imagenes`: desde el runner (Wikidata y Commons
 #   no se alcanzan desde la nube) baja la imagen P18 del municipio que da nombre a cada distrito, comprueba la licencia (CC0 / dominio público, CC BY, CC BY-SA), la pasa a WebP de 800 px y
-#   deja `hoja_contactos.html` + `catalogo.json` en el artefacto para que el propietario apruebe ANTES de publicar (herramientas/imagenes_distritos.py). Con el tipo «Imágenes de distritos y subir a R2», sube en
+#   deja `hoja_contactos.html` + `catalogo.json` en el artefacto para que el propietario apruebe ANTES de publicar (motor/herramientas/imagenes_distritos.py). Con el tipo «Imágenes de distritos y subir a R2», sube en
 #   otro paso (con secretos) a R2 bajo `interno/imagenes-distritos/` (prefijo nuevo; nunca `fuentes/` ni `mapas/`, D-198; nunca pisa un run mayor). Sin registro en main ni app de registro.
 #   Solo desde main; grupo de concurrencia propio `ddd-imagenes-distritos`. Resto idéntico a la 1.0.5.
 # ANTERIOR (1.0.5): legacy/workflows/p10-fuentes_v1.0.5_20261126.yml
@@ -79,12 +79,12 @@
 #   (solo lectura)» ejecuta `espejo_fuente_oficial.py descubrir` (sin secretos, no sube nada) y deja en el log `ESPEJO_DESCUBRIR` y en el resumen los ficheros
 #   candidatos con su sha256; solo corre si la entrada declara `descubrir`. El job sigue en rojo. Resto idéntico a la 1.0.4.
 # ANTERIOR (1.0.4): legacy/workflows/p10-fuentes_v1.0.4_20261123.yml
-# CAMBIOS 1.0.4: T-448 (D-202): con el tipo «Espejo de fuente oficial», `territorio` es la clave de una entrada de configuracion/espejos_fuentes_oficiales.json
+# CAMBIOS 1.0.4: T-448 (D-202): con el tipo «Espejo de fuente oficial», `territorio` es la clave de una entrada de motor/configuracion/espejos_fuentes_oficiales.json
 #   (minúsculas, cifras y guiones, p. ej. ine-censo2011-1mun00; la herramienta comprueba que esté declarada), no un código nacNN/autNN. Resto idéntico a la 1.0.3.
 # ANTERIOR (1.0.3): legacy/workflows/p10-fuentes_v1.0.3_20261123.yml
 # CAMBIOS 1.0.3: T-449 (D-183, D-188), sobre la 1.0.2 de main (#888): opción de `tipo` «Espejo de fuente oficial» (solo botón) y job aislado `p13_espejo`:
-#   con `territorio` = una entrada de configuracion/espejos_fuentes_oficiales.json (hoy aut08), baja desde el runner la fuente oficial (datos.gob.es; la nube
-#   no llega), mide sha256/bytes y la sube en solo lectura a R2 en fuentes/<organismo>/<año>/ con manifiesto.json (herramientas/espejo_fuente_oficial.py;
+#   con `territorio` = una entrada de motor/configuracion/espejos_fuentes_oficiales.json (hoy aut08), baja desde el runner la fuente oficial (datos.gob.es; la nube
+#   no llega), mide sha256/bytes y la sube en solo lectura a R2 en fuentes/<organismo>/<año>/ con manifiesto.json (motor/herramientas/espejo_fuente_oficial.py;
 #   nunca sobrescribe). Sin registro en main y sin la app de registro (sin entorno). El log lleva `ESPEJO_MANIFIESTO` y el volcado CSV de cada hoja.
 #   Solo desde main; bajada y medida en un paso sin secretos, subida condicional (If-None-Match) en otro; grupo de concurrencia propio
 #   `ddd-espejo-fuente-<territorio>`. Los jobs p11_* y p12_*, idénticos a la 1.0.2.
@@ -211,15 +211,15 @@ jobs:
         env: {TERRITORY: '${{ inputs.territory_id }}', EDITION: '${{ inputs.data_edition }}', PERSIST_INPUT: "${{ toJSON(inputs.persist_state) }}", ELECCION: '${{ inputs.eleccion }}'}
         run: |
           set -euo pipefail
-          persist_json="$(python herramientas/evaluar_persistencia_preparacion.py resolve --requested "$PERSIST_INPUT")"
+          persist_json="$(python motor/herramientas/evaluar_persistencia_preparacion.py resolve --requested "$PERSIST_INPUT")"
           persist="$(jq -r '.persist_state|tostring' <<<"$persist_json")"
-          python herramientas/catalogo_preparacion.py --root-dir . validate
-          current="$(python herramientas/resolver_eleccion_vigente.py --for-preparation --root-dir . --territory "$TERRITORY" --edition "$EDITION")"
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          current="$(python motor/herramientas/resolver_eleccion_vigente.py --for-preparation --root-dir . --territory "$TERRITORY" --edition "$EDITION")"
           edition="$(jq -r .territorial_edition <<<"$current")"; [[ "$edition" == "$EDITION" ]] || exit 41
-          row="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$edition")"
+          row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$edition")"
           ensayo=false; election_id="$(jq -r .election_id <<<"$current")"; election_date="$(jq -r .election_date <<<"$current")"
           if [[ "$ELECCION" == "ensayo 2026-11-29" ]]; then
-            rehearsal="$(python herramientas/resolver_ensayo_electoral.py --root-dir . --territory-id "$(jq -r .territory_id <<<"$current")")"
+            rehearsal="$(python motor/herramientas/resolver_ensayo_electoral.py --root-dir . --territory-id "$(jq -r .territory_id <<<"$current")")"
             ensayo=true; election_id="$(jq -r .election_id <<<"$rehearsal")"; election_date="$(jq -r .election_date <<<"$rehearsal")"
             persist=false
           elif [[ -n "$ELECCION" && "$ELECCION" != "vigente" ]]; then
@@ -229,7 +229,7 @@ jobs:
           echo "territory_id=$(jq -r .territory_id <<<"$current")" >> "$GITHUB_OUTPUT"
           echo "codauto=$(jq -r .codauto <<<"$current")" >> "$GITHUB_OUTPUT"
           echo "edition=$edition" >> "$GITHUB_OUTPUT"; echo "election_id=$election_id" >> "$GITHUB_OUTPUT"; echo "election_date=$election_date" >> "$GITHUB_OUTPUT"
-          preflight="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY" --edition "$EDITION")"
+          preflight="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY" --edition "$EDITION")"
           echo "contract_path=$(jq -r '.contract_path // empty' <<<"$row")" >> "$GITHUB_OUTPUT"; echo "electoral_declaration=$(jq -r .declaration <<<"$current")" >> "$GITHUB_OUTPUT"
           # El ensayo nunca reutiliza un paquete registrado (es de otra elección).
           [[ "$ensayo" == true ]] && preflight='{}'
@@ -253,7 +253,7 @@ jobs:
         run: |
           set -euo pipefail
           # T-598b: R2 con su identidad; un registro anterior, de Actions con su digest.
-          bajada=0; python3 herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || bajada=$?
+          bajada=0; python3 motor/herramientas/producto_r2.py bajar --run "$REGISTERED_RUN_ID" --nombre "$REGISTERED_ARTIFACT_NAME" --identidad "$REGISTERED_ARTIFACT_SHA256" --destino .ddd-electoral-previous --respaldo-actions || bajada=$?
           [[ "$bajada" == 0 || "$bajada" == 44 ]] || { echo "::error::Paquete electoral registrado no utilizable (rc $bajada)."; exit "$bajada"; }
           # T-375 (D-136, reutilizar automático): caducado o eliminado no contradice la identidad registrada: se prepara de nuevo.
           [[ "$bajada" == 0 ]] || { echo "::warning::Artefacto electoral registrado no disponible (caducado o eliminado): $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID); se prepara de nuevo."; { echo "### Paquete electoral: PREPARARÁ (registrado no disponible)"; echo "- Registrado: $REGISTERED_ARTIFACT_NAME (run $REGISTERED_RUN_ID), caducado o eliminado"; } >> "$GITHUB_STEP_SUMMARY"; exit 0; }
@@ -274,7 +274,7 @@ jobs:
           set -euo pipefail
           adapter=generic
           set +e
-          python herramientas/resolver_adquisicion_electoral_especial.py \
+          python motor/herramientas/resolver_adquisicion_electoral_especial.py \
             --root-dir . \
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
@@ -295,7 +295,7 @@ jobs:
             adapter=eleccionesdb
           else
             set +e
-            python herramientas/fuente_infoelectoral_mesas.py resolve \
+            python motor/herramientas/fuente_infoelectoral_mesas.py resolve \
               --root-dir . \
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
@@ -313,7 +313,7 @@ jobs:
           fi
           if [[ "$adapter" != "official_snapshot" && "$adapter" != "eleccionesdb" && "$adapter" != "infoelectoral_mesas" ]]; then
             set +e
-            python herramientas/resolver_contrato_minsait_provisional.py \
+            python motor/herramientas/resolver_contrato_minsait_provisional.py \
               --root-dir . \
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
@@ -336,7 +336,7 @@ jobs:
         run: |
           set -euo pipefail
           workers="$(jq -r '.provider_config.workers // 16' .ddd-special-acquisition.json)"
-          python herramientas/preparar_snapshot_electoral_oficial.py \
+          python motor/herramientas/preparar_snapshot_electoral_oficial.py \
             --root-dir . \
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
@@ -355,7 +355,7 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-electoral-official-checkpoint-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-official-electoral-snapshot .checkpoint-sections .checkpoint-meta.json --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-official-electoral-snapshot .checkpoint-sections .checkpoint-meta.json --si-vacio aviso
       - name: "Conservar snapshot oficial adquirido"
         if: "${{ steps.mode.outputs.adapter == 'official_snapshot' && steps.previous.outputs.run_id == '' }}"
         shell: bash
@@ -367,7 +367,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-electoral-official-snapshot-${{ needs.resolver.outputs.territory_id }}-${{ github.run_id }}"
           PRODUCTO_RUTA: ".ddd-official-electoral-snapshot"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Recuperar snapshot EleccionesDB durable y verificar huella
         if: ${{ steps.mode.outputs.adapter == 'eleccionesdb' && steps.previous.outputs.run_id == '' }}
         env:  # T-598b: R2 primero (ci-productos/fijos/ddd-eleccionesdb-snapshot.tar.gz); Actions solo si no está en R2
@@ -389,7 +389,7 @@ jobs:
           }
           mkdir snapshot
           rrc=0
-          python3 herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino snapshot || rrc=$?
+          python3 motor/herramientas/producto_r2.py bajar --fijo ddd-eleccionesdb-snapshot --destino snapshot || rrc=$?
           [[ "$rrc" == 0 || "$rrc" == 44 ]] || { echo "::error::Snapshot EleccionesDB en R2 no utilizable (rc $rrc)"; exit "$rrc"; }
           hrc=0
           if [[ "$rrc" == 0 ]]; then
@@ -408,7 +408,7 @@ jobs:
           [[ "$hrc" != 52 ]] || { echo "::error::Huella del snapshot EleccionesDB ausente o modificada"; exit 52; }
           [[ "$hrc" != 54 ]] || { echo "::error::retrieved_at verificable ausente o inválido en snapshot EleccionesDB"; exit 54; }
           # Autosiembra (Planificador, 02-12): validado, el snapshot de Actions pasa a R2 y la próxima vez se lee de allí.
-          python3 herramientas/producto_r2.py subir --fijo ddd-eleccionesdb-snapshot --base snapshot \
+          python3 motor/herramientas/producto_r2.py subir --fijo ddd-eleccionesdb-snapshot --base snapshot \
             ddd-eleccionesdb-snapshot.sqlite ddd-eleccionesdb-snapshot.json --si-vacio error
       - name: Recuperar CSV Minsait provisional gobernado
         if: ${{ steps.mode.outputs.adapter == 'minsait_provisional' && steps.previous.outputs.run_id == '' }}
@@ -439,7 +439,7 @@ jobs:
           source_sha256="$(jq -r .source_sha256 .ddd-infoelectoral-contract.json)"
           # T-299: primero R2 (ARC-E, sha256 del índice); 3 = no está (o sin credenciales) y se sigue con la URL oficial y el espejo.
           nombre_zip="$(basename "$source_url")"
-          rc_r2=0; python herramientas/fuente_r2.py bajar "$nombre_zip" infoelectoral-mesas.zip || rc_r2=$?
+          rc_r2=0; python motor/herramientas/fuente_r2.py bajar "$nombre_zip" infoelectoral-mesas.zip || rc_r2=$?
           [[ "$rc_r2" == 0 || "$rc_r2" == 3 ]] || exit "$rc_r2"
           # El servidor de Infoelectoral corta peticiones sin cabecera de navegador.
           if [[ "$rc_r2" != 0 ]] && ! curl --fail --location --retry 2 --connect-timeout 15 --max-time 300 \
@@ -463,9 +463,9 @@ jobs:
             exit 53
           }
           if [[ "$rc_r2" != 0 && -n "${R2_BUCKET:-}" && -n "${AWS_ACCESS_KEY_ID:-}" ]]; then
-            python herramientas/fuente_r2.py subir "$nombre_zip" infoelectoral-mesas.zip || echo "::warning::T-299: no se pudo subir el ZIP a R2"
+            python motor/herramientas/fuente_r2.py subir "$nombre_zip" infoelectoral-mesas.zip || echo "::warning::T-299: no se pudo subir el ZIP a R2"
           fi
-          python herramientas/fuente_infoelectoral_mesas.py convert \
+          python motor/herramientas/fuente_infoelectoral_mesas.py convert \
             --root-dir . --election-id "$ELECTION_ID" --territory-id "$TERRITORY_ID" \
             --election-date "$ELECTION_DATE" --zip infoelectoral-mesas.zip \
             --csv infoelectoral-mesas.csv --output .ddd-infoelectoral-conversion.json
@@ -483,9 +483,9 @@ jobs:
           adapter="${{ steps.mode.outputs.adapter }}"
           # T-291 (D-65): la noche de las generales 2026 va sobre los mapas vigentes (edición 2025, seccionado 2023).
           equivalence_args=()
-          general_2026="$(python -c 'import yaml; print(yaml.safe_load(open("configuracion/elecciones_generales_2026.yaml", encoding="utf-8"))["election_date"])')"
+          general_2026="$(python -c 'import yaml; print(yaml.safe_load(open("motor/configuracion/elecciones_generales_2026.yaml", encoding="utf-8"))["election_date"])')"
           if [[ "$ELECTION_DATE" == "$general_2026" && "$EDITION" == "2025" ]]; then
-            equivalence_args=(--section-equivalence configuracion/equivalencia_seccionado_ine_2026_a_2023.csv)
+            equivalence_args=(--section-equivalence motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv)
           fi
           if [[ "$adapter" == "official_snapshot" ]]; then
             if [[ -n "${{ steps.previous.outputs.run_id }}" ]]; then
@@ -502,7 +502,7 @@ jobs:
               cp -a .ddd-electoral-previous .ddd-electoral-package
             else
               retrieved_at="$(jq -r .retrieved_at snapshot/ddd-eleccionesdb-snapshot.json)"
-              python herramientas/adaptador_eleccionesdb.py --sqlite snapshot/ddd-eleccionesdb-snapshot.sqlite --election-id "$ELECTION_ID" --out .ddd-electoral-package --snapshot-sha256 "$ELECCIONESDB_SNAPSHOT_SHA256" --edition "$EDITION" --retrieved-at "$retrieved_at"
+              python motor/herramientas/adaptador_eleccionesdb.py --sqlite snapshot/ddd-eleccionesdb-snapshot.sqlite --election-id "$ELECTION_ID" --out .ddd-electoral-package --snapshot-sha256 "$ELECCIONESDB_SNAPSHOT_SHA256" --edition "$EDITION" --retrieved-at "$retrieved_at"
             fi
           elif [[ "$adapter" == "infoelectoral_mesas" ]]; then
             if [[ -n "${{ steps.previous.outputs.run_id }}" ]]; then
@@ -510,7 +510,7 @@ jobs:
             else
               test -s .ddd-infoelectoral-conversion.json
               c=.ddd-infoelectoral-contract.json
-              python herramientas/adaptador_minsait_csv.py \
+              python motor/herramientas/adaptador_minsait_csv.py \
                 --source infoelectoral-mesas.csv \
                 --out .ddd-electoral-package \
                 --territory-id "$TERRITORY_ID" \
@@ -561,7 +561,7 @@ jobs:
               if [[ "$(jq -r '.rehearsal|tostring' .ddd-minsait-contract.json)" == true ]]; then
                 eligible_args=(--source-class rehearsal --adapter-label minsait_provisional/ensayo/1.0)
               fi
-              python herramientas/adaptador_minsait_csv.py \
+              python motor/herramientas/adaptador_minsait_csv.py \
                 --source minsait-provisional.csv \
                 --out .ddd-electoral-package \
                 --territory-id "$TERRITORY_ID" \
@@ -617,7 +617,7 @@ jobs:
             }
             mkdir -p .ddd-electoral-package/evidence
             validation=.ddd-electoral-package/evidence/validacion_preparacion.json
-            python herramientas/validar_paquete_electoral.py \
+            python motor/herramientas/validar_paquete_electoral.py \
               --package .ddd-electoral-package \
               --params "$PARAMS" \
               --territory-id "$TERRITORY_ID" \
@@ -685,7 +685,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-electoral-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}"
           PRODUCTO_RUTA: ".ddd-electoral-package"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - id: outcome
         name: Aplicar decisión electoral
         shell: bash
@@ -798,7 +798,7 @@ jobs:
         run: |
           set -euo pipefail
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
-          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 12)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -809,14 +809,14 @@ jobs:
           args=(--kind electoral_source --territory-id "$TERRITORY_ID" --edition "$EDITION" --run-id "$GITHUB_RUN_ID" --artifact-name "$artifact_name" --artifact-sha256 "$ARTIFACT_DIGEST" --election-id "$ELECTION_ID" --source-commit "$GITHUB_SHA")
           [[ "$ADAPTER" == "generic" && -n "$DECLARATION" ]] && args+=(--declaration "$DECLARATION")
           args+=(--persist --target-branch "$TARGET_BRANCH" --max-attempts 4)
-          python herramientas/promover_catalogo_operacional.py "${args[@]}" > .ddd-electoral-promotion.json
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/promover_catalogo_operacional.py "${args[@]}" > .ddd-electoral-promotion.json
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           promotion_sha="$(jq -r '.promotion_sha // empty' .ddd-electoral-promotion.json)"
           [[ "$promotion_sha" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$promotion_sha" ]] || {
             echo "::error::La preparación electoral no quedó en un commit durable verificable."
             exit 49
           }
-          durable="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY_ID" --edition "$EDITION")"
+          durable="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY_ID" --edition "$EDITION")"
           [[ "$(jq -r .run_id <<<"$durable")" == "$GITHUB_RUN_ID" && "$(jq -r .artifact_name <<<"$durable")" == "$artifact_name" && "$(jq -r .artifact_sha256 <<<"$durable")" == "${ARTIFACT_DIGEST#sha256:}" ]] || exit 50
       - name: Capturar el registro (campaña)
         if: ${{ success() && inputs.campana }}
@@ -832,7 +832,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 12 --nombre p12_registrar --intento "$GITHUB_RUN_ATTEMPT"
 
   resultado:
@@ -857,4 +857,4 @@ jobs:
             echo "Fuente electoral no apta: terminal válido sin promoción ni registro."
             exit 0
           fi
-          python herramientas/evaluar_persistencia_preparacion.py terminal             --preparation-result "$PREPARATION_RESULT"             --registration-result "$REGISTRATION_RESULT"             --persist-state "$PERSIST_STATE"
+          python motor/herramientas/evaluar_persistencia_preparacion.py terminal             --preparation-result "$PREPARATION_RESULT"             --registration-result "$REGISTRATION_RESULT"             --persist-state "$PERSIST_STATE"

@@ -1,9 +1,9 @@
-"""T-608 — los scripts que los workflows ejecutan por ruta (`python herramientas/x.py`) importan `herramientas` sin PYTHONPATH.
+"""T-608 — los scripts que los workflows ejecutan por ruta (`python motor/herramientas/x.py`) importan `herramientas` sin PYTHONPATH.
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ PRUEBA: ejecutado por ruta, `sys.path[0]` es `herramientas/` y no la raíz: `from herramientas import …` falla con
+QUÉ PRUEBA: ejecutado por ruta, `sys.path[0]` es `motor/herramientas/` y no la raíz: `from herramientas import …` falla con
   ModuleNotFoundError salvo que el script ponga la raíz en `sys.path` (patrón `ROOT = Path(__file__).resolve().parents[1]`
   + `sys.path.insert(0, str(ROOT))`). Lo vio el segundo intento de Tarragona (run 46612238390, job 142521255569, paso
   «Paquete P10 desde R2»). (1) `p10_desde_r2.py preparar` por subprocess desde la raíz y sin PYTHONPATH sale con 0 y sin
@@ -53,8 +53,8 @@ def _scripts_por_ruta_sin_pythonpath() -> dict[str, str]:
 
 
 def _importa_sin_raiz(ruta: str, vistos: set[str] | None = None) -> list[str]:
-    """Imports de paquetes de la raíz que fallarían por ruta; sigue los módulos hermanos (`import x` con herramientas/x.py),
-    porque por ruta `herramientas/` sí está en sys.path y sus imports diferidos también corren."""
+    """Imports de paquetes de la raíz que fallarían por ruta; sigue los módulos hermanos (`import x` con motor/herramientas/x.py),
+    porque por ruta `motor/herramientas/` sí está en sys.path y sus imports diferidos también corren."""
     vistos = vistos if vistos is not None else set()
     if ruta in vistos or not (ROOT / ruta).is_file():
         return []
@@ -87,7 +87,7 @@ class ScriptsPorRutaSinPythonpath(unittest.TestCase):
     def test_p10_desde_r2_por_ruta_como_el_workflow(self):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(
-                [sys.executable, "herramientas/p10_desde_r2.py", "preparar", "--territory", "territorio-inexistente-t608",
+                [sys.executable, "motor/herramientas/p10_desde_r2.py", "preparar", "--territory", "territorio-inexistente-t608",
                  "--edition", "2025", "--population-year", "2025", "--section-year", "2025", "--out", str(Path(tmp) / "paquete")],
                 cwd=ROOT, env=_entorno_limpio(), capture_output=True, text=True, timeout=120,
             )
@@ -97,7 +97,7 @@ class ScriptsPorRutaSinPythonpath(unittest.TestCase):
 
     def test_workflows_ejecutan_por_ruta_scripts_que_resuelven_la_raiz(self):
         scripts = _scripts_por_ruta_sin_pythonpath()
-        self.assertIn("herramientas/p10_desde_r2.py", scripts)  # la detección ve el paso que falló
+        self.assertIn("motor/herramientas/p10_desde_r2.py", scripts)  # la detección ve el paso que falló
         malos = [m for s in sorted(scripts) if (ROOT / s).is_file() for m in _importa_sin_raiz(s)]
         self.assertEqual(malos, [], "scripts ejecutados por ruta que importan paquetes de la raíz sin ponerla en sys.path")
 

@@ -9,7 +9,7 @@ from shapely.geometry import Polygon
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "ddd_m02_candidate_completeness", ROOT / "modulos" / "02_construir_adyacencias.py"
+    "ddd_m02_candidate_completeness", ROOT / "motor/modulos" / "02_construir_adyacencias.py"
 )
 M02 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M02)

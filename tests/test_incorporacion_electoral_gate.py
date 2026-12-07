@@ -16,12 +16,12 @@ WF04=ROOT/".github/workflows/p30-resultados-electorales.yml"
 # foto: 2026-12-05 raíz sintética en tmp; el sha256 es el de un artefacto ficticio de la prueba
 def fixture(prepared: bool):
     td=tempfile.TemporaryDirectory(); root=Path(td.name)
-    (root/"configuracion").mkdir(parents=True)
-    (root/"territorios/aut08/config").mkdir(parents=True)
+    (root/"motor/configuracion").mkdir(parents=True)
+    (root/"motor/territorios/aut08/config").mkdir(parents=True)
     required={
       "territory_declared":True,"preparation_status":"READY",
-      "contract_path":"territorios/aut08/config/aut08_2025.yaml",
-      "territorial_source_declaration":"territorios/aut08/config/fuentes_oficiales.yaml",
+      "contract_path":"motor/territorios/aut08/config/aut08_2025.yaml",
+      "territorial_source_declaration":"motor/territorios/aut08/config/fuentes_oficiales.yaml",
       "electoral_source_declaration":None,"territorial_sources_prepared":True,
       "territorial_contract_complete":True,"territorial_product_available":True,
       "electoral_source_prepared":prepared,"electoral_product_available":False,
@@ -32,12 +32,12 @@ def fixture(prepared: bool):
     catalog={"schema":"ddd-preparation-catalog/1.1","default_edition":"2025","territories":[
       {"territory_id":"aut08","name":"Castilla-La Mancha","editions":{"2025":required}}
     ]}
-    (root/"configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog,allow_unicode=True,sort_keys=False),encoding="utf-8")
-    (root/"configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
+    (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump(catalog,allow_unicode=True,sort_keys=False),encoding="utf-8")
+    (root/"motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
       "schema":"ddd-election-registry/1.0","edition":"2025","territories":{"aut08":{
         "codauto":"08","name":"Castilla-La Mancha","election_id":"castilla_la_mancha_cortes_2023",
         "election_date":"2023-05-28","title":"Cortes de Castilla-La Mancha 2023"}}},allow_unicode=True,sort_keys=False),encoding="utf-8")
-    (root/"territorios/aut08/config/aut08_2025.yaml").write_text(yaml.safe_dump({
+    (root/"motor/territorios/aut08/config/aut08_2025.yaml").write_text(yaml.safe_dump({
       "meta":{"territory_id":"aut08","year":"2025","production_authorization":"AUTHORIZED","contract_level":"production_m01_m06"}
     },allow_unicode=True,sort_keys=False),encoding="utf-8")
     digest="24dab5f8ae7bcc4c2704ceb1deba6a2a0458a53151be6f1567232a8d1652302a"
@@ -123,7 +123,7 @@ class ElectoralIncorporationEligibilityTests(unittest.TestCase):
         self.assertIn("electoral_package_artifact_digest:",wf)
         self.assertIn("ddd-puerta-electoral_source-$GITHUB_RUN_ID",wf)
         self.assertIn("python -m herramientas.validar_elegibilidad_incorporacion_electoral",wf)
-        self.assertNotIn("python herramientas/validar_elegibilidad_incorporacion_electoral.py",wf)
+        self.assertNotIn("python motor/herramientas/validar_elegibilidad_incorporacion_electoral.py",wf)
         self.assertIn("catalogo_preparacion.py lookup",wf)
         self.assertIn("resolve --mode electoral_application",wf)
 

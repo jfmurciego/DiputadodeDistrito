@@ -47,7 +47,7 @@ class CongressContractTests(unittest.TestCase):
 
     def test_production_readiness_requires_explicit_false_generation_flag(self):
         contract = json.loads((Path(__file__).parents[1]
-            / "territorios/congreso/contrato_congreso_2026.json").read_text(encoding="utf-8"))
+            / "motor/territorios/congreso/contrato_congreso_2026.json").read_text(encoding="utf-8"))
         contract["accreditation"]["generation_authorized"] = True
         self.assertIn("GENERATION_AUTHORIZATION_MUST_REMAIN_FALSE", production_blockers(contract))
 

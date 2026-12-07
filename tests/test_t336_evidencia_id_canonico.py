@@ -204,7 +204,7 @@ class ReanudacionBloquea(unittest.TestCase):
         from herramientas.validar_fuentes_reanudacion import validate_resume_sources
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            cfg = root / "territorios" / CANON / "config"
+            cfg = root / "motor/territorios" / CANON / "config"
             cfg.mkdir(parents=True)
             (cfg / "fuentes_oficiales.yaml").write_text("territory:\n  edition: 2025\n", encoding="utf-8")
             (root / "params.yaml").write_text(f"meta:\n  territory_id: {CANON}\n", encoding="utf-8")

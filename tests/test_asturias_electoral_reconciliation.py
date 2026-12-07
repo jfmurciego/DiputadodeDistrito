@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
 
 FIX = raiz()
-DECL = FIX / "territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml"
-CROSSWALK = FIX / "territorios/aut03/config/elecciones/asturias_2023_oviedo_special_crosswalk.json"
+DECL = FIX / "motor/territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml"
+CROSSWALK = FIX / "motor/territorios/aut03/config/elecciones/asturias_2023_oviedo_special_crosswalk.json"
 
 
 class AsturiasElectoralReconciliationTests(unittest.TestCase):
@@ -59,7 +59,7 @@ class AsturiasElectoralReconciliationTests(unittest.TestCase):
         self.assertEqual(cfg["reconciliation"]["allowed_map_only_sections"], [])
 
     def test_runtime_map_only_is_disabled_by_default(self):
-        text = (ROOT / "herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
+        text = (ROOT / "motor/herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"allow_declared_map_only_districts": False', text)
         self.assertNotIn('"allow_declared_map_only_districts": True', text)
 

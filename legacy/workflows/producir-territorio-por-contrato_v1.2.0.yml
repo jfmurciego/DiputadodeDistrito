@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/resolver_ejecucion_territorial.py \
+          python motor/herramientas/resolver_ejecucion_territorial.py \
             --params "$PARAMS" --run-id "$DDD_RUN_ID" --output decision.json
           runs_dir="$(python -c 'import json; print(json.load(open("decision.json"))["runs_dir"])')"
           echo "runs_dir=$runs_dir" >> "$GITHUB_OUTPUT"
@@ -69,9 +69,9 @@ jobs:
         if: ${{ inputs.mode == 'execute' }}
         run: |
           set -euo pipefail
-          bash inputs/partes/reconstruir_fuentes.sh
-          test -s inputs/seccionado_2025.zip
-          test -s inputs/65034.csv.zip
+          bash motor/inputs/partes/reconstruir_fuentes.sh
+          test -s motor/inputs/seccionado_2025.zip
+          test -s motor/inputs/65034.csv.zip
       - name: Ejecutar tramo común autorizado
         if: ${{ inputs.mode == 'execute' }}
         shell: bash

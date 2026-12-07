@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t368_workflows"
 HUELLAS = {
-    "mant": ("mantenimiento-programado_1.1.0.yml", "1e60300ecb655253bc4707b8d286fb20dd1b4b6a52353b10e1e5ecc50b3d0146"),
-    "podar": ("podar-r2_1.0.1.yml", "3b252196a71982bcb0c03abbaf98c54112bfc556867dd228dfa663e9f0aa9ddd"),
-    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "8fe5a41b10a24957116c80147d28a04e0c7414bbc9df75c910d26cb7a71c351e"),
+    "mant": ("mantenimiento-programado_1.1.0.yml", "ade973cc3ae59b9b6bb2e7e6aca3d8fe9fcef54162ebcf898f6e88ffb24a8555"),
+    "podar": ("podar-r2_1.0.1.yml", "27983d150ef2f62cef3b6b18d33e4f78b1714376dc4258cab56a35fbc732fd76"),
+    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "baa2b0cbd438087ce85e4ec8ae2dcea984897b8e39b3e098aa09ab6af576992c"),
 }
 A_TODO, A_P10 = "P71 Archivar todo lo vivo", "P71 Archivar paquete de fuentes de un territorio"
 A_PROD, A_COMP = "P72 Recuperar producto electoral", "P72 Recuperar composición M06"
@@ -142,7 +142,7 @@ class Equivalencia(Congelado):
         self.assertEqual(len(a), len(b))
         distintos = [i for i in range(len(a)) if a[i] != b[i]]
         self.assertEqual([a[i]["name"] for i in distintos], ["Archivar artefactos"])
-        self.assertEqual(b[distintos[0]]["run"].strip().splitlines()[-1], "python3 herramientas/archivar_artefactos_r2.py | tee archivo.log")
+        self.assertEqual(b[distintos[0]]["run"].strip().splitlines()[-1], "python3 motor/herramientas/archivar_artefactos_r2.py | tee archivo.log")
         self.assertNotIn("caduca", str(b).lower())
 
     def test_extraer_m06_igual_con_un_paso_mas_para_la_fecha(self):
@@ -192,16 +192,16 @@ class Equivalencia(Congelado):
         distintos = [sa[i]["name"] for i in range(len(sa)) if sa[i] != sb[i]]
         self.assertEqual(distintos, ["Verificar y podar", "Conservar informe y manifiesto como artefacto", "Registrar informe y manifiesto en main"])
         run = [s for s in sb if s.get("name") == "Verificar y podar"][0]["run"]
-        self.assertIn('SHA_LISTA="$(python3 herramientas/p70_resolver.py sha-poda)"', run)
-        self.assertIn('python3 herramientas/podar_r2.py "${args[@]}"', run)
+        self.assertIn('SHA_LISTA="$(python3 motor/herramientas/p70_resolver.py sha-poda)"', run)
+        self.assertIn('python3 motor/herramientas/podar_r2.py "${args[@]}"', run)
         for s in sb[-2:]:
             self.assertEqual(s["if"], "${{ always() && !inputs.simular }}")
 
     def test_archivar_p10_mismo_comando_que_bateria(self):
         j = self.p["jobs"]["archivar_p10"]
         run = "\n".join(s.get("run", "") for s in j["steps"])
-        self.assertIn('python herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria', run)
-        self.assertIn('python herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS"', run)
+        self.assertIn('python motor/herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria', run)
+        self.assertIn('python motor/herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS"', run)
         self.assertEqual(j["permissions"], {"contents": "read", "actions": "read"})
         self.assertEqual(j["concurrency"], self.p["jobs"]["archivar_r2"]["concurrency"])
         bm = cargar_sin_version((ROOT / "tests/fixtures/t369_workflows/bateria-motor_1.3.1.yml").read_text(encoding="utf-8"))["jobs"]["archivar_p10"]  # copia congelada (T-369)
@@ -212,7 +212,7 @@ class Equivalencia(Congelado):
         self.assertEqual(j["permissions"], {"contents": "read"})
         self.assertNotIn("concurrency", j)
         run = "\n".join(s.get("run", "") for s in j["steps"])
-        self.assertIn("herramientas/listar_r2.py", run)
+        self.assertIn("motor/herramientas/listar_r2.py", run)
         for prohibido in ("rm ", "delete", "put-object", "s3 cp", "git push", "--ejecutar"):
             self.assertNotIn(prohibido, run)
 

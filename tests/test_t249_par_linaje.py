@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import generar_datos_abiertos as da  # noqa: E402
 import linaje_m06_m08 as L  # noqa: E402
 
@@ -38,7 +38,7 @@ class Linaje(unittest.TestCase):
         self._d.cleanup()
 
     def manifiesto(self, run, r02, r04, res="success"):
-        d = self.root / "territorios" / T / "evidencia" / "ejecuciones_completas"
+        d = self.root / "motor/territorios" / T / "evidencia" / "ejecuciones_completas"
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{run}.json").write_text(json.dumps({"phases": [
             {"name": "02 · Generación", "run_id": int(r02), "result": "skipped"},

@@ -12,8 +12,8 @@ from herramientas.resolver_eleccion_vigente import resolve_for_preparation
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402  (T-220)
 
 ROOT = Path(__file__).resolve().parents[1]
-PARAMS = ROOT / "territorios/aut07/config/aut07_2025.yaml"
-CONTRACT = ROOT / "territorios/aut07/config/elecciones/castilla_y_leon_cortes_2026.json"
+PARAMS = ROOT / "motor/territorios/aut07/config/aut07_2025.yaml"
+CONTRACT = ROOT / "motor/territorios/aut07/config/elecciones/castilla_y_leon_cortes_2026.json"
 
 
 class CastillaYLeonMaterializedElectionTests(unittest.TestCase):

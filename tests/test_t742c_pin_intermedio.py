@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 import publicar_doble_vuelta as pdv  # noqa: E402
 
@@ -38,13 +38,13 @@ class PinIntermedio(unittest.TestCase):
     def test_p75_sigue_leyendo_el_sha_de_un_fijado_intermedio(self):
         with tempfile.TemporaryDirectory() as td:
             raiz = Path(td)
-            (raiz / "configuracion").mkdir()
-            (raiz / "configuracion/doble_vuelta_publicada.json").write_text(json.dumps({"autonomicas": PIN}), encoding="utf-8")
+            (raiz / "motor/configuracion").mkdir()
+            (raiz / "motor/configuracion/doble_vuelta_publicada.json").write_text(json.dumps({"autonomicas": PIN}), encoding="utf-8")
             self.assertIsNone(p75.pin_atrasado(raiz, CLAVE, "a" * 64))
             self.assertIsNotNone(p75.pin_atrasado(raiz, CLAVE, "d" * 64))
 
     def test_el_fijado_del_repo_es_coherente(self):
-        aut = json.loads((ROOT / "configuracion/doble_vuelta_publicada.json").read_text(encoding="utf-8"))["autonomicas"]
+        aut = json.loads((ROOT / "motor/configuracion/doble_vuelta_publicada.json").read_text(encoding="utf-8"))["autonomicas"]
         self.assertRegex(aut["informe_sha256"], r"^[0-9a-f]{64}$")
         if aut.get("intermedio"):
             self.assertIn("no publicar", aut.get("nota", ""))

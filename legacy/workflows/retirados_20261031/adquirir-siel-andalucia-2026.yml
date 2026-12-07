@@ -16,7 +16,7 @@ jobs:
       - name: Ejecutar proveedor oficial mediante estrategia común
         run: |
           set -euo pipefail
-          python herramientas/preparar_snapshot_electoral_oficial.py \
+          python motor/herramientas/preparar_snapshot_electoral_oficial.py \
             --root-dir . \
             --election-id andalucia_parlamento_2026 \
             --territory-id andalucia \

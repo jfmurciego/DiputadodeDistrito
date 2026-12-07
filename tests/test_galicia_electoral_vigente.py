@@ -10,7 +10,7 @@ from herramientas.resolver_eleccion_vigente import resolve
 
 ROOT=Path(__file__).resolve().parents[1]
 WF=ROOT/"tests/fixtures/p10_vistas/_p12-electorales.yml"
-DECL=ROOT/"territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml"
+DECL=ROOT/"motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml"
 
 class FakeResponse:
     def __init__(self,data:bytes):

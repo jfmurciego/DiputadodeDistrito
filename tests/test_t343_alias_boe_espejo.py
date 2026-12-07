@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import alias_boe_espejo as ab  # noqa: E402
 import historico_campana as hc  # noqa: E402
 
@@ -136,7 +136,7 @@ class PuertaConAlias(unittest.TestCase):
             esp = Path(t) / "espejo"
             shutil.copytree(FX / "espejo", esp)
             # el BOE de la provincia 01 pasa a tener dos coaliciones de las que «ZZZ-COALICI» es prefijo de ambas (prefijo ambiguo)
-            csvp = raiz / "configuracion/resultados_oficiales_congreso_2019_11.csv"
+            csvp = raiz / "motor/configuracion/resultados_oficiales_congreso_2019_11.csv"
             csvp.write_text(csvp.read_text(encoding="utf-8") + "01,P01,4,ZZZ-COALICION DOS,100,0\n", encoding="utf-8")
             man = json.loads((FX / "manifiesto.json").read_text(encoding="utf-8"))
             ok, no = ab.generar(esp, raiz, man, ELEC)
@@ -149,12 +149,12 @@ class PuertaConAlias(unittest.TestCase):
     def test_comprobar_detecta_sigla_de_espejo_duplicada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "orchestracion").mkdir()
-            (raiz / "configuracion").mkdir()
+            (raiz / "motor/orchestracion").mkdir()
+            (raiz / "motor/configuracion").mkdir()
             shutil.copy(ROOT / ab.MANIFIESTO, raiz / ab.MANIFIESTO)
             for rel in ab.ELECCIONES.values():
                 for ext in ("csv", "json"):
-                    shutil.copy(ROOT / f"configuracion/resultados_oficiales_congreso_{rel}.{ext}", raiz / "configuracion")
+                    shutil.copy(ROOT / f"motor/configuracion/resultados_oficiales_congreso_{rel}.{ext}", raiz / "motor/configuracion")
             with (ROOT / ab.ACREDITADOS).open(encoding="utf-8") as fh:
                 filas = list(csv.reader(fh))
             filas.append(list(filas[1][:2]) + ["OTRA SIGLA BOE"] + filas[1][3:])  # misma sigla del espejo, otra sigla del BOE

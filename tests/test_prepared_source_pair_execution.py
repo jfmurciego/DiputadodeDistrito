@@ -35,7 +35,7 @@ def build_source_fixture(
     include_pair: bool,
     include_electoral: bool,
 ) -> tuple[Path, dict | None, dict]:
-    (root / "configuracion").mkdir(parents=True, exist_ok=True)
+    (root / "motor/configuracion").mkdir(parents=True, exist_ok=True)
     (root / "evidence").mkdir(parents=True, exist_ok=True)
     temporal = root / "evidence/temporal.json"
     temporal.write_text('{"provider":"demo"}\n', encoding="utf-8")
@@ -240,7 +240,7 @@ def build_source_fixture(
             }},
         }],
     }
-    (root / "configuracion/catalogo_preparacion.yaml").write_text(
+    (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
         yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8"
     )
     return root / territorial_rel, pair, territorial_receipt
@@ -376,7 +376,7 @@ class GeometricReuseTests(unittest.TestCase):
     def test_adopted_m06_does_not_inherit_historical_source_lineage(self):
         # Aragón adoptó el M06 40656036271; el linaje de 36321736287 no puede acreditarlo.
         old_receipt = json.loads((ROOT / (
-            "territorios/aut02/evidencia/fuentes_territoriales/2025/"
+            "motor/territorios/aut02/evidencia/fuentes_territoriales/2025/"
             "4ec21d6470c2dd934d4785e1a6e906d49a230a82dc7078218f224c91159afce0/"
             "35728613828/receipt.json")).read_text(encoding="utf-8"))
         reuse = resolve_geometric_reuse(
@@ -392,7 +392,7 @@ class GeometricReuseTests(unittest.TestCase):
     def test_historical_castilla_y_leon_reuses_only_matching_identity(self):
         cases = {
             "aut07": (
-                "territorios/aut07/evidencia/fuentes_territoriales/2025/"
+                "motor/territorios/aut07/evidencia/fuentes_territoriales/2025/"
                 "380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/"
                 "35610439734/receipt.json",
                 35889595424,

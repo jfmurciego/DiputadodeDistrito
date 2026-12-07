@@ -2,7 +2,7 @@
 # CLASE: reutilizable interno — puerta de validación
 # VERSIÓN: 1.6.0
 # CAMBIOS 1.6.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
-#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). La puerta lee de R2 producto y auditoría y
@@ -18,7 +18,7 @@
 #   El producto ya se leía de R2 por su clave determinista (localizador 1.3.0). Con el artefacto vivo, nada cambia.
 #   Las claves de R2 son del repositorio (secretos R2_ACCESS_KEY_ID/R2_SECRET_ACCESS_KEY, variables R2_BUCKET/R2_ACCOUNT_ID): sin entorno.
 # ANTERIOR (1.4.0): legacy/workflows/_reutilizable-puerta-validacion_v1.4.0_20261130.yml
-# CAMBIOS 1.4.0: T-302, la localización durable lee PRIMERO de R2 (arc-p/m06/, índice orchestracion/almacen_m06_r2.json, sha256 verificado) y
+# CAMBIOS 1.4.0: T-302, la localización durable lee PRIMERO de R2 (arc-p/m06/, índice motor/orchestracion/almacen_m06_r2.json, sha256 verificado) y
 #   cae a Actions/release si no hay entrada, R2 no responde o el objeto está alterado. Secretos R2 opcionales (workflow_call.secrets) y solo en el
 #   paso de la puerta; R2 se consulta SOLO en la rama durable de la puerta (artefacto de Actions caducado o ausente, con run numérico y
 #   sha256 acreditado); «R2 primero» es dentro de localizar_artefacto_durable (R2 → Actions → release). Sin ellos (los callers actuales no los pasan) el comportamiento es el de 1.3.1.
@@ -141,7 +141,7 @@ jobs:
           r2rc=0
           if [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
             : > .ddd-gate/r2.out
-            GITHUB_OUTPUT=.ddd-gate/r2.out python3 herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$ARTIFACT_NAME" \
+            GITHUB_OUTPUT=.ddd-gate/r2.out python3 motor/herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$ARTIFACT_NAME" \
               --identidad "$expected" --destino .ddd-gate/artifact || r2rc=$?
             case "$r2rc" in
               0) from_r2=true ;;
@@ -201,7 +201,7 @@ jobs:
             [[ "$PHASE" != electoral_product || "$audit_name" == ddd-audit-electoral-* ]] || emit_blocked "La puerta electoral exige acreditación electoral final, nunca certificación territorial: $audit_name" 43
             arc=0
             if [[ "$from_r2" == true ]]; then
-              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$resolved_run_id" --nombre "$audit_name" \
+              GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$resolved_run_id" --nombre "$audit_name" \
                 --destino .ddd-gate/audit || arc=$?
               (( arc == 0 )) || emit_blocked "Falta certificación $audit_name en R2 (rc $arc)" 43
             elif [[ "$PHASE" == electoral_product ]]; then
@@ -223,7 +223,7 @@ jobs:
             fi
             audit_args=(--audit-root .ddd-gate/audit)
           fi
-          params="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path // empty')"
+          params="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path // empty')"
           params_args=()
           [[ -n "$params" ]] && params_args=(--params "$params" --root-dir .)
           rc=0
@@ -255,4 +255,4 @@ jobs:
             echo "::warning::PUERTA_EVIDENCIA_SIN_R2: el llamador no pasa las claves de R2; $PRODUCTO no se conserva (la decisión de la puerta no cambia)."
             exit 0
           fi
-          python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+          python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error

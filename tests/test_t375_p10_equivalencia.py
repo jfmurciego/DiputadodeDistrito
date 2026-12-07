@@ -39,8 +39,8 @@ import generar_vistas_p10 as vistas  # noqa: E402
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t375_workflows"
 SHAS = {
-    "preparacion-fuentes_1.4.14.yml": "95ea27d421600d3eb882095ddcd05743fd51343067f3240d015622a42b313feb",
-    "preparacion-resultados-electorales_1.0.17.yml": "efe7637d042707f5e266edb71d6899b940d9d5baaf2763adf385c8ac3dacbd4d",
+    "preparacion-fuentes_1.4.14.yml": "fb9316b3a9c807831c8b1975cdd748763f8086e0f5050f37eb3f214e1f96fb33",
+    "preparacion-resultados-electorales_1.0.17.yml": "497ee0b1053fd8916005bef2ad0af961a8e677b2a3eb01134107aa28b0cbd9ca",
 }
 # Diferencias de comandos permitidas dentro de los jobs (todo lo demás, idéntico paso a paso). Con la sangría que deja el YAML al leer `run: |`.
 P11_VIEJO = '            [[ "$REUSE_INPUT" == false ]]'
@@ -431,7 +431,7 @@ class Herramientas(unittest.TestCase):
 
     def test_los_generadores_ya_no_escriben_en_p10(self):
         for n in ("generar_provincias_congreso", "generar_provincias_congreso_350"):
-            t = (ROOT / "herramientas" / f"{n}.py").read_text(encoding="utf-8")
+            t = (ROOT / "motor/herramientas" / f"{n}.py").read_text(encoding="utf-8")
             bloque = t[t.index("WORKFLOWS = ("):t.index(")", t.index("WORKFLOWS = ("))]
             self.assertNotIn("preparacion-fuentes.yml", bloque)
             self.assertNotIn("preparacion-resultados-electorales.yml", bloque)

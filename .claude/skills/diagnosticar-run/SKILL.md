@@ -17,7 +17,7 @@ Salida: cinco líneas — territorio y run · paso que falla · mensaje · causa
 Delega en el subagente `forense` (`.claude/agents/forense.md`, Sonnet, solo lectura) pasándole el run id o el
 síntoma, y devuelve sus cinco líneas. El catálogo de causas raíz (FRAMEWORK §9 y `CLAUDE.md`, con `causa_id`) vive en
 su memoria: `.claude/agent-memory/forense/MEMORY.md`. Calibración en `pruebas/evals/oro/`
-(`python herramientas/evaluar_oro.py --preparar DIR --agente forense`, luego `--salidas … --anotar`).
+(`python motor/herramientas/evaluar_oro.py --preparar DIR --agente forense`, luego `--salidas … --anotar`).
 
 Bloqueo de población: comprueba antes si es estructural (vecinos municipales en el grafo M03); más presupuesto de
 reparación no ayuda. Causa nueva: añádela a la memoria del forense en la PR del arreglo.

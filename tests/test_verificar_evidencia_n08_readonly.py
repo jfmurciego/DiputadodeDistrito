@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_reproduces_n08_evidence_without_mutating_versioned_outputs():
     paths = (
-        ROOT / "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv",
-        ROOT / "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/VERIFICACION.json",
-        ROOT / "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MANIFEST.json",
-        ROOT / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/MANIFEST_ENTREGA.json",
-        ROOT / "docs/ESTUDIOS/N08_CACERES_20261012/MANIFEST.json",
+        ROOT / "motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv",
+        ROOT / "motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/VERIFICACION.json",
+        ROOT / "motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MANIFEST.json",
+        ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/MANIFEST_ENTREGA.json",
+        ROOT / "motor/docs/ESTUDIOS/N08_CACERES_20261012/MANIFEST.json",
     )
     before = {path: path.read_bytes() for path in paths}
 

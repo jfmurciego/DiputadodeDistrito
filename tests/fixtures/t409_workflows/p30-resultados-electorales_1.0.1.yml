@@ -74,7 +74,7 @@ jobs:
           PERSISTIR: ${{ toJSON(inputs.persist_state) }}
         run: |
           set -euo pipefail
-          out="$(python3 herramientas/p30_resolver.py resolver --territorio "$TERRITORIO" --territory-id "$TERRITORY_ID" --edicion "$EDICION" --persistir "$PERSISTIR")"
+          out="$(python3 motor/herramientas/p30_resolver.py resolver --territorio "$TERRITORIO" --territory-id "$TERRITORY_ID" --edicion "$EDICION" --persistir "$PERSISTIR")"
           echo "$out" | jq .
           {
             echo "territorio=$(jq -r .territorio <<<"$out")"
@@ -113,7 +113,7 @@ jobs:
           ELECTORAL_DIGEST: ${{ inputs.electoral_package_artifact_digest }}
         run: |
           set -euo pipefail
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           explicit=0
           [[ -n "$ELECTORAL_RUN_ID" ]] && explicit=$((explicit + 1))
           [[ -n "$ELECTORAL_ARTIFACT" ]] && explicit=$((explicit + 1))
@@ -123,10 +123,10 @@ jobs:
             exit 46
           fi
           if (( explicit == 3 )); then
-            row="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=validated_gate_evidence
           else
-            row="$(python herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=catalog_accredited
           fi
           territory_id="$(jq -r '.territory_id' <<<"$row")"
@@ -254,7 +254,7 @@ jobs:
               exit 46
             }
 
-            python herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
+            python motor/herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
                 rm -rf "$tmp"
                 echo "::error::ELECTORAL_GATE_BLOCK: el paquete electoral no supera validación profunda."
                 exit 46
@@ -277,7 +277,7 @@ jobs:
             for artifact_name in "${names[@]}"; do
               tmp="$(mktemp -d)"
               if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1 &&
-                 python herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
+                 python motor/herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
                 rm -rf "$tmp"
@@ -369,14 +369,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-electoral-evidence
-          python herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
+          python motor/herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
           test "$(jq -r '.decision' .ddd-electoral-evidence/validacion_paquete_electoral.json)" = READY_PACKAGE
 
       - name: Materializar contrato electoral de ejecución
         shell: bash
         run: |
           set -euo pipefail
-          runtime_params="$(python herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
+          runtime_params="$(python motor/herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
           echo "PARAMS=$runtime_params" >> "$GITHUB_ENV"
           echo "Contrato electoral de ejecución: $runtime_params"
 
@@ -626,16 +626,16 @@ jobs:
           t0=$(date +%s)
           suffix=''; [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
           artifact_name="ddd-state-$GITHUB_RUN_ID-M08$suffix"
-          python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
+          python motor/herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
             --sustituye-m06-run "$TERRITORIAL_RUN_ID"
           t1=$(date +%s)
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir .ddd-m08-state
-          python herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
+          python motor/herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
             --run-id "$GITHUB_RUN_ID" --run-territorial "$TERRITORIAL_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s partidos=$(( $(date +%s)-t1 ))s"
           rc=0
           python -m herramientas.registrar_en_main --rama main \
-            --ruta orchestracion/archivo_r2.json --ruta datos/resultados/MANIFEST.json --ruta datos/resultados/runs \
+            --ruta motor/orchestracion/archivo_r2.json --ruta datos/resultados/MANIFEST.json --ruta datos/resultados/runs \
             --mensaje "chore(archivo): M08 de $TERRITORY_ID en R2 y votos por partido del run $GITHUB_RUN_ID" || rc=$?
           [[ "$rc" == 0 ]] || { echo '::error title=ARCHIVO_ORIGEN_FAILED::No se pudo registrar el archivo en origen en main.'; exit 1; }
       - name: Registrar disponibilidad del producto electoral

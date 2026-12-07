@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas import registro_publicaciones_visor as rpv  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
 
@@ -38,7 +38,7 @@ class Registro(unittest.TestCase):
         self.assertEqual(rpv.eleccion_de(e), "2023-07-23")
 
     def test_registro_real_valida_y_sin_dimension(self):
-        reg = json.loads((ROOT / "orchestracion/publicaciones_visor.json").read_text("utf-8"))
+        reg = json.loads((ROOT / "motor/orchestracion/publicaciones_visor.json").read_text("utf-8"))
         rpv.validate_registry(reg)
         self.assertTrue(all(rpv.eleccion_de(e) == "2023-07-23" for e in reg["products"] if "election_date" not in e))
 

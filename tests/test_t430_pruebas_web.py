@@ -203,7 +203,7 @@ class JobsP90(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("_main/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web", llamadas)  # script de main
         self.assertIn("_main/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama t430/x", llamadas)
-        rc, llamadas, salida = self._correr("pruebas_web", "README.md herramientas/x.py")
+        rc, llamadas, salida = self._correr("pruebas_web", "README.md motor/herramientas/x.py")
         self.assertEqual((rc, llamadas), (0, ""))
         self.assertIn("no toca web/visor/v4/", salida)
         rc, llamadas, _ = self._correr("limpiar_pruebas", "rama-a rama-b")

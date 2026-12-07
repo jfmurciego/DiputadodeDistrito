@@ -37,7 +37,7 @@ Cuando hay tensión entre una reconstrucción histórica y el contrato canónico
 
 ### Hechos del repositorio
 
-**[HECHO REPOSITORIO]** `territorios/aragon/config/aragon_2025.yaml` declara:
+**[HECHO REPOSITORIO]** `motor/territorios/aragon/config/aragon_2025.yaml` declara:
 
 - `k_districts: 67`;
 - `k_source: historico_no_registrado`;
@@ -117,7 +117,7 @@ Hamilton resuelve un problema aritmético **después** de haber decidido que K s
 
 **[HECHO REPOSITORIO]** C-04 mide en Aragón un máximo absoluto de sesgo de carga del 4,546 %, en Teruel. Huesca queda con aproximadamente un 2,70 % más de habitantes por distrito que la media regional; Teruel, con aproximadamente un 4,55 % menos; Zaragoza queda prácticamente en la media.
 
-**[HECHO REPOSITORIO]** El contrato actual y el contrato GerryChain exigen simultáneamente que ningún distrito cruce provincia y que el recuento sea exactamente Huesca 11, Teruel 7 y Zaragoza 49. En `ddd_core/m05_gerrychain_engine.py` la comprobación de los recuentos provinciales está ligada a `require_single_province`.
+**[HECHO REPOSITORIO]** El contrato actual y el contrato GerryChain exigen simultáneamente que ningún distrito cruce provincia y que el recuento sea exactamente Huesca 11, Teruel 7 y Zaragoza 49. En `motor/ddd_core/m05_gerrychain_engine.py` la comprobación de los recuentos provinciales está ligada a `require_single_province`.
 
 **[CONCLUSIÓN CLAUDE]** La auditoría de 15-09-2026 señala que este diseño confina la cadena dentro de cada provincia. Su observación metodológica es correcta: si ninguna propuesta puede cruzar la frontera, la búsqueda no dispone del espacio regional completo. Claude destaca especialmente que Teruel, con solo siete distritos, ofrece un espacio de recombinación menor que Zaragoza.
 
@@ -269,15 +269,15 @@ El repositorio actual no contiene un umbral defendible de “máximo de distrito
 
 ### Pipeline canónico
 
-**[HECHO REPOSITORIO]** `territorios/aragon/config/aragon_2025.yaml` declara una fuente `inputs/COMARCAS.csv`, pero `comarcas.enabled: false`.
+**[HECHO REPOSITORIO]** `motor/territorios/aragon/config/aragon_2025.yaml` declara una fuente `motor/inputs/COMARCAS.csv`, pero `comarcas.enabled: false`.
 
-**[HECHO REPOSITORIO]** `configuracion/comunidades_interes.json` y C-13 declaran Aragón `NOT_EVALUABLE` en P07 precisamente porque esa fuente no está incorporada al universo canónico ni existe evidencia M06 que permita medir las cuatro métricas exigidas.
+**[HECHO REPOSITORIO]** `motor/configuracion/comunidades_interes.json` y C-13 declaran Aragón `NOT_EVALUABLE` en P07 precisamente porque esa fuente no está incorporada al universo canónico ni existe evidencia M06 que permita medir las cuatro métricas exigidas.
 
 **[HECHO REPOSITORIO]** La política de publicabilidad define P07 como criterio supra-municipal y exige fuente pública, cobertura completa, métricas y umbrales precomprometidos.
 
 ### GerryChain / alternativas
 
-**[HECHO REPOSITORIO]** `configuracion/ensemble/aragon.json` declara la misma fuente como `comarca_lookup`, define campos comarcales y fija `"comarca": {"enabled": true}`.
+**[HECHO REPOSITORIO]** `motor/configuracion/ensemble/aragon.json` declara la misma fuente como `comarca_lookup`, define campos comarcales y fija `"comarca": {"enabled": true}`.
 
 **[HECHO REPOSITORIO]** El motor GerryChain exige cobertura comarcal completa cuando esa capa está activada, calcula fragmentación/retención y usa la retención como término de `score_metrics`. La integración también utiliza la región comarcal como preferencia de ReCom. La pertenencia a una comarca **no aparece entre las infracciones duras**.
 
@@ -460,11 +460,11 @@ Tampoco recomienda promover Aragón-50. La auditoría de Claude identifica prime
 
 Base de lectura: `jfmurciego/DiputadodeDistrito@273d8c49c354dd4be65cf1686c83dd6a0417a3be`.
 
-- `territorios/aragon/config/aragon_2025.yaml`
-- `territorios/aragon/config/elecciones/aragon_cortes_2026.json`
-- `territorios/aragon/config/elecciones/diccionario_partidos_aragon_2026.json`
-- `configuracion/ensemble/aragon.json`
-- `configuracion/comunidades_interes.json`
+- `motor/territorios/aragon/config/aragon_2025.yaml`
+- `motor/territorios/aragon/config/elecciones/aragon_cortes_2026.json`
+- `motor/territorios/aragon/config/elecciones/diccionario_partidos_aragon_2026.json`
+- `motor/configuracion/ensemble/aragon.json`
+- `motor/configuracion/comunidades_interes.json`
 - `docs/AUDITORIA_C01_ROBUSTEZ_SEMILLA.md`
 - `docs/AUDITORIA_C04_SESGO_REPARTO_K.md`
 - `docs/SALIDAS_CHATGPT/EVIDENCIAS/C04_SESGO_REPARTO_K.json`
@@ -474,7 +474,7 @@ Base de lectura: `jfmurciego/DiputadodeDistrito@273d8c49c354dd4be65cf1686c83dd6a
 - `docs/ARQUITECTURA_MULTI_TERRITORIO.md`
 - `docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md`
 - documentación histórica y de rondas localizada por K=67 / 11-7-49
-- `ddd_core/m05_gerrychain_engine.py`, solo para verificar la semántica vigente de restricciones duras, métricas y score; no modificado.
+- `motor/ddd_core/m05_gerrychain_engine.py`, solo para verificar la semántica vigente de restricciones duras, métricas y score; no modificado.
 
 Entre el primer corte consultado (`ea6b305...`) y la base final de lectura (`273d8c49...`) `main` avanzó nueve commits relacionados con interfaz/workflows/tests. La comparación no mostró cambios en las fuentes metodológicas enumeradas arriba.
 

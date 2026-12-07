@@ -12,8 +12,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CHECKER = ROOT / "herramientas/comprobar_fuente_electoral_oficial.py"
-INSTALLER = ROOT / "herramientas/instalar_fuente_electoral_oficial.py"
+CHECKER = ROOT / "motor/herramientas/comprobar_fuente_electoral_oficial.py"
+INSTALLER = ROOT / "motor/herramientas/instalar_fuente_electoral_oficial.py"
 
 
 def load_module(path: Path, name: str):
@@ -322,7 +322,7 @@ class OfficialElectionSourceSynthetic(unittest.TestCase):
             self.assertFalse(called)
 
     def test_instalador_fuente_electoral_no_contiene_territorio_concreto(self):
-        self.assertNotIn("aut11", (ROOT / "herramientas/instalar_fuente_electoral_oficial.py").read_text(encoding="utf-8").lower())
+        self.assertNotIn("aut11", (ROOT / "motor/herramientas/instalar_fuente_electoral_oficial.py").read_text(encoding="utf-8").lower())
 
 
 

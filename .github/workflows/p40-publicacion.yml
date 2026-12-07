@@ -4,7 +4,7 @@
 # CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
-#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Solo la descarga de una campaña
@@ -14,9 +14,9 @@
 #   «completa» (un run que no es de campaña), la selectiva y la completa de Actions pasan por el envoltorio de T-721
 #   (`descargar_artefacto`, un patrón por llamada). El resto, idéntico.
 # ANTERIOR (1.13.0): legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
-# CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `herramientas/p40_respaldo_r2.py
+# CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `motor/herramientas/p40_respaldo_r2.py
 #   --campana` comprueba por la API que el `ddd-state-<run>-M06-<espacio>` caducó y restaura de R2 `ddd-minimo-<run>-M06-<espacio>`
-#   (sha256 del índice `orchestracion/archivo_r2.json`, MANIFEST_MINIMO y `artifact_digest` del manifiesto de la campaña en git); el
+#   (sha256 del índice `motor/orchestracion/archivo_r2.json`, MANIFEST_MINIMO y `artifact_digest` del manifiesto de la campaña en git); el
 #   manifiesto se sigue tomando de git y se aplica la misma `lista_completa`. Solo el mapa (sin M08). Cualquier desajuste: el territorio PARA
 #   con P40_PRODUCTO_CADUCADO; un artefacto no caducado conserva el error de siempre. El resto, idéntico.
 # MOTIVO 1.13.0: las 52 provincias nacionales de 2026 tienen su M06 solo en Actions (caduca desde el 16-12, run 46941228328) y su mínimo en R2.
@@ -27,16 +27,16 @@
 # MOTIVO 1.12.1: revisión de las operaciones irreversibles (revisión de seguridad T-677): mínimo privilegio en la publicación.
 # ANTERIOR (1.12.0): legacy/workflows/p40-publicacion_v1.12.0_20261203.yml
 # ANTERIOR (1.11.1): legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
-# CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario; decisión del Planificador 03-12: una sola `lista_completa`, la de lo que leen los pasos siguientes: `decision.json` solo se pide si `production_status.json` no trae `params` (production_metadata lee `params` de una u otra), la contigüidad se pide como hasta ahora; tras restaurar de R2 se aplica esa misma lista y, si falta algo, el territorio PARA con `P40_PRODUCTO_CADUCADO`; R2 solo guarda `ddd-minimo` y `ddd-audit-electoral`, no la auditoría ni la decisión): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
+# CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario; decisión del Planificador 03-12: una sola `lista_completa`, la de lo que leen los pasos siguientes: `decision.json` solo se pide si `production_status.json` no trae `params` (production_metadata lee `params` de una u otra), la contigüidad se pide como hasta ahora; tras restaurar de R2 se aplica esa misma lista y, si falta algo, el territorio PARA con `P40_PRODUCTO_CADUCADO`; R2 solo guarda `ddd-minimo` y `ddd-audit-electoral`, no la auditoría ni la decisión): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `motor/herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `motor/orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
 # ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
 # CAMBIOS 1.11.1: T-695: la comprobación de M08 vivo (`vivo()`) y la espera de `github-pages-<intento>` piden el artefacto por nombre (`artifacts?name=`) y no las 100 primeras del run; con más de 100 artefactos daban «caducado»/«no visible» falsos. Sin otros cambios.
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
 # ANTERIOR (1.10.0): legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
-# CAMBIOS 1.10.0: T-598a (D-233, D-242): sin subir artefactos de Actions: la evidencia de la publicación (`.ddd-publication`) se guarda en R2. La descarga del sitio de Pages en `subir_r2` no cambia. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
+# CAMBIOS 1.10.0: T-598a (D-233, D-242): sin subir artefactos de Actions: la evidencia de la publicación (`.ddd-publication`) se guarda en R2. La descarga del sitio de Pages en `subir_r2` no cambia. El producto va a R2 con su sha256 en el mismo job (`motor/herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
 # ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261116.yml
 # CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
 #   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
-#   para antes de lo público. (2) «Huella del sitio (T-535)»: `herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
+#   para antes de lo público. (2) «Huella del sitio (T-535)»: `motor/herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
 #   en el sitio. (3) «Comprobar lo público (T-535)» tras promover: pide `version.json` a la web pública (espera creciente, tope 10 min) e imprime
 #   «version.json público = …»; si no coincide, PUBLICO_DISTINTO y job en rojo (no deshace nada). (4) Opción «Volver a la anterior» de «Qué publicar»:
 #   cada P40 que despliega guarda su sitio en R2 («Guardar la versión en R2 (T-535)», `versiones-web/<run>.<intento>/`, sha256 comprobado; D-233:
@@ -52,11 +52,11 @@
 #   sha del commit de cierre (`resolver` lo saca con ese ref para ver los manifiestos que escribió el cierre). El lote admite
 #   `<run>:<espacio de campaña>` (p40_resolver 1.1.0, registro 1.9.0): una raíz y una evidencia por elemento, descarga solo de los
 #   artefactos de ese espacio (`ddd-*-<run>…-<espacio>`), el manifiesto de la 00 sale del registro durable en git
-#   (`territorios/<t>/evidencia/ejecuciones_completas/<run>.json`) y la evaluación se limita al territorio
+#   (`motor/territorios/<t>/evidencia/ejecuciones_completas/<run>.json`) y la evaluación se limita al territorio
 #   (`--territory-id`). Sin espacio de campaña no cambia nada (rutas, nombres y órdenes idénticos).
 #   En campaña no hay respaldo de descarga completa ni de R2: P40 corre justo tras la cadena y los artefactos están vivos;
 #   si falta alguno, LOTE_RECHAZADO.
-# CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `herramientas/publicar_datos_web.py` sube los datos del
+# CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `motor/herramientas/publicar_datos_web.py` sube los datos del
 #   sitio candidato (datos/, mapa/datos/, v2/datos/, data/) al bucket público de la web en `web/actual/` (solo la vigente, D-188: sube lo que cambió, verifica su sha256,
 #   reescribe `web/actual/actual.json` y borra lo que salió del índice, con tope: un candidato truncado o sin territorios aborta sin borrar). Solo desde `main` (otra rama no toca el índice de producción). Sin la variable `R2_WEB_BUCKET` no hace nada; `continue-on-error` mientras dure el ensayo en paralelo a Pages. El resto, idéntico.
 # ANTERIOR (1.8.1): legacy/workflows/p40-publicacion_v1.8.1_20261129.yml
@@ -78,29 +78,29 @@
 #   otro paso, orden ni condición (registro, R2 y promover, idénticos). Sin entradas ni secretos nuevos.
 # ANTERIOR (1.6.0): legacy/workflows/p40-publicacion_v1.6.0_20261124.yml
 # CAMBIOS 1.6.0: T-443 (D-198: `mapas/` solo lo escribe la publicación): paso «Promover la doble vuelta a mapas/ (T-443)» al final, DESPUÉS del
-#   despliegue en success (lo de `mapas/` es lo publicado): `herramientas/publicar_doble_vuelta.py promover` copia tal cual (mismo sha256, comprobado
+#   despliegue en success (lo de `mapas/` es lo publicado): `motor/herramientas/publicar_doble_vuelta.py promover` copia tal cual (mismo sha256, comprobado
 #   en R2 tras subir) los ZIP y el informe del P75 fijado a `mapas/` y rehace sus `manifiesto.json`; no reescribe el fijado. Solo desde `main` y sin
 #   simulación; secretos R2 solo en el env del paso; un fallo da ::error y el job en rojo (la web ya está desplegada y lee la clave fijada). El resto, idéntico.
 # ANTERIOR (1.5.1): legacy/workflows/p40-publicacion_v1.5.1_20261123.yml
 # CAMBIOS 1.5.1: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.5.0): legacy/workflows/p40-publicacion_v1.5.0_20261123.yml
-# CAMBIOS 1.5.0: T-430 paso 2 (D-193/D-194, REDISENO_R2 §9): paso «Web en R2 (T-430)» tras el de los datos: `herramientas/publicar_sitio_r2.py` sube el
+# CAMBIOS 1.5.0: T-430 paso 2 (D-193/D-194, REDISENO_R2 §9): paso «Web en R2 (T-430)» tras el de los datos: `motor/herramientas/publicar_sitio_r2.py` sube el
 #   sitio candidato SIN los árboles de datos al bucket del sitio (raíz, ruta de hoy), páginas HTML al final, sha256 comprobado, índice `_sitio/actual.json`
 #   al final y borrado de lo que sale con la misma guarda que los datos. Solo desde `main`; sin la variable `R2_SITIO_BUCKET` no hace nada; secretos
 #   propios del bucket del sitio; solo si el paso de los datos terminó bien (id `datos_web`): nunca una web nueva sobre datos que no se
 #   subieron; `continue-on-error` mientras dure el ensayo en paralelo a Pages. Pages, registro y el resto, idénticos.
 # ANTERIOR: legacy/workflows/p40-publicacion_v1.4.0_20261122.yml
-# CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `herramientas/publicar_datos_web.py` sube los datos del
+# CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `motor/herramientas/publicar_datos_web.py` sube los datos del
 #   sitio candidato (datos/, mapa/datos/, v2/datos/, data/) al bucket público de la web en `web/actual/` (solo la vigente, D-188: sube lo que cambió, verifica su sha256,
 #   reescribe `web/actual/actual.json` y borra lo que salió del índice, con tope: un candidato truncado o sin territorios aborta sin borrar). Solo desde `main` (otra rama no toca el índice de producción). Sin la variable `R2_WEB_BUCKET` no hace nada; `continue-on-error` mientras dure el ensayo en paralelo a Pages. El resto, idéntico.
 # ANTERIOR (1.4.0): legacy/workflows/p40-publicacion_v1.3.0_20261120.yml
 # CAMBIOS 1.3.0: T-428 (D-184): la V4 es la versión OFICIAL. Paso nuevo «Promocionar la V4 como portada oficial» tras el de la V3
-#   (`herramientas/preparar_portada_v4.py`): la V4 pasa de /v4/ a la raíz del sitio, /v4/ queda con redirecciones a la raíz y los
+#   (`motor/herramientas/preparar_portada_v4.py`): la V4 pasa de /v4/ a la raíz del sitio, /v4/ queda con redirecciones a la raíz y los
 #   recursos de la V1 se mueven a /v1/; la doble vuelta se escribe en `mapa/datos/` de la raíz; la validación comprueba la portada V4
 #   (antes `url=v3/`), Explorar, la V1 y las redirecciones. /v2/, /v3/, /docs/, /datos/ y /data/ no cambian. El resto, idéntico.
 # ANTERIOR (1.3.0): legacy/workflows/p40-publicacion_v1.2.0_20261120.yml
-# CAMBIOS 1.2.0: T-409 (D-172): paso «Doble vuelta de los territorios del Congreso para la V4»: `herramientas/publicar_doble_vuelta.py` baja de R2 el resultado de P75 FIJADO en
-#   configuracion/doble_vuelta_publicada.json (sin ese fichero no hace nada), verifica sha256 y escribe `v4/mapa/datos/` en el sitio candidato (datos de la doble vuelta y la geometría de los distritos, que sale del GeoJSON que este mismo P40 materializa en `datos/`, simplificada con tolerancia fija); mismas credenciales R2 que el resto, `contents: read`,
+# CAMBIOS 1.2.0: T-409 (D-172): paso «Doble vuelta de los territorios del Congreso para la V4»: `motor/herramientas/publicar_doble_vuelta.py` baja de R2 el resultado de P75 FIJADO en
+#   motor/configuracion/doble_vuelta_publicada.json (sin ese fichero no hace nada), verifica sha256 y escribe `v4/mapa/datos/` en el sitio candidato (datos de la doble vuelta y la geometría de los distritos, que sale del GeoJSON que este mismo P40 materializa en `datos/`, simplificada con tolerancia fija); mismas credenciales R2 que el resto, `contents: read`,
 #   sin datos en git, sin entradas nuevas. Además P40 copia `web/visor/v4/` completo al sitio candidato (dos líneas, junto al `cp` de V3: copia y borrado de lo listado en web/visor/v4/NO_PUBLICAR.txt; V2 y V3 no cambian) para que el visor V4 y su
 #   `v4/mapa/datos/` lleguen juntos; la copia no publica nada por sí sola. El resto, idéntico.
 # FECHA: 2026-12-01
@@ -113,7 +113,7 @@
 # CAMBIOS: T-372 (D-134, migración paso 5): fichero nuevo; sustituye a desplegar-visor-publico.yml 3.6.0 («P50 Publicación»), cadena-publicacion.yml 1.1.0 y
 #   _reutilizable-publicar-sitio.yml 3.17.0 (el publicador va dentro como el job `publicar`; mismos pasos, mismo entorno `github-pages`, mismos permisos y concurrencias).
 # MOTIVO: un solo botón sin parámetros técnicos: «qué publicar» (solo el sitio | territorios), `territorios` (códigos) y `simular` (marcado por defecto).
-#   Sin run id: el código toma del registro durable la última 00 completa con la puerta 04 en verde de cada territorio (herramientas/p40_resolver.py). Siempre «Sitio completo».
+#   Sin run id: el código toma del registro durable la última 00 completa con la puerta 04 en verde de cada territorio (motor/herramientas/p40_resolver.py). Siempre «Sitio completo».
 #   P40 NO exige un artefacto M06 vivo (el M06 sale del blob del registro, D-133): se quitan la comprobación de M06 vivo de la cadena y los outputs del M06 que nadie consumía.
 #   `simular` llega VACÍO por workflow_call (la 00): vacío = no simulado (solo el valor `true` simula).
 #   El M08 caducado en Actions solo avisa (el publicador lo recupera de R2, 3.16.0 del publicador).
@@ -192,7 +192,7 @@ jobs:
           ids="$RUN_IDS"
           if [[ "$QUE" == "Territorios" ]]; then
             [[ -z "$RUN_IDS" ]] || { echo "::error::P40_RUN_ID_CON_TERRITORIOS: usa uno u otro"; exit 1; }
-            out="$(python3 herramientas/p40_resolver.py territorios --territorios "$TERRITORIOS")"
+            out="$(python3 motor/herramientas/p40_resolver.py territorios --territorios "$TERRITORIOS")"
             echo "$out" | jq .
             ids="$(jq -r .production_run_ids <<<"$out")"
             # Las 00 más recientes que la elegida y descartadas (fallidas o sin la 04 en verde) NO se saltan en silencio.
@@ -240,7 +240,7 @@ jobs:
           [[ -z "$TERRITORIOS" ]] || { echo "::error::P40_TERRITORIOS_CON_VOLVER: «Volver a la anterior» no admite territorios"; exit 1; }
           [[ "$GITHUB_REF_NAME" == main ]] || { echo "::error::P40_VOLVER_SOLO_MAIN: la vuelta atrás solo se lanza desde main"; exit 1; }
           salida="$RUNNER_TEMP/anterior.json"
-          python3 herramientas/version_sitio.py anterior-r2 --repo "$GITHUB_REPOSITORY" > "$salida" || { cat "$salida"; exit 1; }
+          python3 motor/herramientas/version_sitio.py anterior-r2 --repo "$GITHUB_REPOSITORY" > "$salida" || { cat "$salida"; exit 1; }
           cat "$salida"
           read -r run version publico fecha < <(python3 -c 'import json,sys; a=json.load(open(sys.argv[1])); print(a["run_anterior"], a["version"], a["publico"], a.get("fecha") or "?")' "$salida")
           {
@@ -313,7 +313,7 @@ jobs:
           mkdir -p .ddd-publication
           source_ref="$(python -m herramientas.persistir_estado_operativo_compartido \
             --root-dir . --edition 2025 --target-branch main --sync-dashboard-assets)"
-          cp orchestracion/estado_operativo.json .ddd-publication/status.json
+          cp motor/orchestracion/estado_operativo.json .ddd-publication/status.json
           production_run_id="$PRODUCTION_RUN_ID_OVERRIDE"
           if [[ -z "$production_run_id" ]]; then
             echo "Sin production_run_id: modo solo sitio (se despliega con el registro durable actual; no se añaden entradas)."
@@ -347,7 +347,7 @@ jobs:
       PRODUCTION_RUN_ID: ${{ needs.preparar.outputs.production_run_id || '' }}
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
       PYTHONPATH: ${{ github.workspace }}
-      PUBLICATION_REGISTRY: orchestracion/publicaciones_visor.json
+      PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
       RETENCION_VERSIONES_WEB_DIAS: 14  # T-535 / D-232 / D-233: días que se guardan en R2 las versiones de la web (alcance de «Volver a la anterior»); ÚNICO sitio del número
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -403,7 +403,7 @@ jobs:
           test -f datos/abiertos/INDEX.json
           python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
           test -f "$PUBLICATION_REGISTRY"
-          python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py
+          python -m py_compile motor/herramientas/preparar_visor_ejecucion.py motor/herramientas/evaluar_publicacion_visor.py motor/herramientas/registro_publicaciones_visor.py
           mkdir -p .ddd-publication
           cat > .ddd-publication/materializar_registro.sh <<'SH'
           #!/usr/bin/env bash
@@ -426,7 +426,7 @@ jobs:
           # --- fin reintentos ---
           rm -rf "$target"
           mkdir -p "$target"
-          python herramientas/registro_publicaciones_visor.py validate --registry "$registry"
+          python motor/herramientas/registro_publicaciones_visor.py validate --registry "$registry"
           while IFS= read -r row; do
             [[ -n "$row" ]] || continue
             id="$(jq -r '.id' <<<"$row")"
@@ -453,7 +453,7 @@ jobs:
                 ;;
             esac
           done < <(jq -c '.products[]?, .ensembles[]?' "$registry")
-          python herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
+          python motor/herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
           SH
           chmod +x .ddd-publication/materializar_registro.sh
 
@@ -469,7 +469,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ids="$(python herramientas/registro_publicaciones_visor.py parse-run-ids --value "$PRODUCTION_RUN_ID")"
+          ids="$(python motor/herramientas/registro_publicaciones_visor.py parse-run-ids --value "$PRODUCTION_RUN_ID")"
           read -r -a lote <<<"$ids"
           (( ${#lote[@]} > 0 )) || { echo "::error::LOTE_VACIO: production_run_id sin ningún id"; exit 42; }
           printf '%s\n' "${lote[@]}" > .ddd-publication/run-ids.txt
@@ -528,7 +528,7 @@ jobs:
             for p in "ddd-audit-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-decision-$run-$ns" "ddd-state-$run-M06-$ns" "ddd-state-$run-M08-$ns"; do
               pats+=(--pattern "$p")
             done
-            t="$(terr_de "$item")"; man="territorios/$t/evidencia/ejecuciones_completas/$run.json"
+            t="$(terr_de "$item")"; man="motor/territorios/$t/evidencia/ejecuciones_completas/$run.json"
             [[ -f "$man" ]] || { echo "sin manifiesto de la campaña $man" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
             # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
             # una campaña anterior a T-598b, de Actions como antes.
@@ -538,7 +538,7 @@ jobs:
             desde_r2() {  # $1 nombre → código de producto_r2.py bajar
               local ident r=0
               ident="$(jq -r --arg a "$1" '[.phases[]? | select(.artifact == $a) | .artifact_digest // empty][0] // empty' "$man")"
-              GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
+              GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
                 --destino "$root/$1" >/dev/null || r=$?
               return "$r"
             }
@@ -557,7 +557,7 @@ jobs:
               done
             elif [[ "$rc_m06" == 44 ]]; then
               for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
-                erc=0; GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
+                erc=0; GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
                 case "$erc" in
                   44) ;;  # no está: lo esperado en una campaña anterior a T-598b
                   0) echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
@@ -570,7 +570,7 @@ jobs:
                 # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
                 # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
                 rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-                python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+                python motor/herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
                 cat ".ddd-publication/descargas/$k.r2"
                 if (( respaldo_rc == 44 )); then
                   # Ni en R2 (producto ni mínimo) ni en Actions: se rehace con la P00 (Planificador, 04-12).
@@ -609,7 +609,7 @@ jobs:
             if ! bajar_patrones --pattern 'ddd-*'; then
               # T-709: run caducado en Actions: el producto archivado en R2 (ddd-minimo-<run>-M08, sha256 verificado) o PARADA P40_PRODUCTO_CADUCADO.
               rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-              python herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?
+              python motor/herramientas/p40_respaldo_r2.py "$run" "$root" > ".ddd-publication/descargas/$run.r2" 2>&1 || respaldo_rc=$?
               cat ".ddd-publication/descargas/$run.r2"
               if (( respaldo_rc != 0 )); then
                 if (( respaldo_rc == 44 )); then sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$run.r2" | sed -n 1p > ".ddd-publication/descargas/$run.fallo"
@@ -618,12 +618,12 @@ jobs:
               fi
               modo=r2; estado_usado=R2
               # Una sola lista (lista_completa: lo que leen los pasos siguientes), la misma que con Actions: si el paquete de R2 no la cumple, el territorio PARA.
-              lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
+              lista_completa || { echo "P40_PRODUCTO_CADUCADO: $(python motor/herramientas/p40_respaldo_r2.py --territorio "$run"): el run $run caducó en Actions y el paquete de R2 no trae lo que leen los pasos siguientes (estado, manifiesto, contigüidad y producto); no se elige otro run" > ".ddd-publication/descargas/$run.fallo"; exit 1; }
             fi
             if [[ "$modo" != r2 ]] && ! lista_completa; then
               # La poda T-278 pudo borrar el ddd-state M08/M06 de Actions: se restaura de R2 (sha256 verificado).
               r2_rc=0
-              python herramientas/restaurar_estado_r2.py "$run" "$root" || r2_rc=$?
+              python motor/herramientas/restaurar_estado_r2.py "$run" "$root" || r2_rc=$?
               # Sin producto en ninguno: el ::error de restaurar_estado_r2 ya nombra run, estado y claves; el lote lo rechaza
               # «Validar descriptores» (comportamiento de siempre ante un run sin producto).
               if (( r2_rc != 0 )) || ! lista_completa; then
@@ -660,7 +660,7 @@ jobs:
           fallos=()
           for run in "${LOTE[@]}"; do
             # shellcheck disable=SC2046
-            python herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --production-root "$(raiz_run "$run")" \
+            python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --production-root "$(raiz_run "$run")" \
               --phase source --output "$(evidencia_run "$run")" --strict-request $(territorio_args "$run") || fallos+=("$run")
           done
           (( ${#fallos[@]} == 0 )) || {
@@ -676,15 +676,15 @@ jobs:
           fallos=(); salidas=()
           for run in "${LOTE[@]}"; do
             out="/tmp/product-descriptors-$(clave "$run").json"
-            python herramientas/registro_publicaciones_visor.py describe-production             --production-root "$(raiz_run "$run")"             --run-id "$(run_de "$run")"             --output "$out" || fallos+=("$run")
+            python motor/herramientas/registro_publicaciones_visor.py describe-production             --production-root "$(raiz_run "$run")"             --run-id "$(run_de "$run")"             --output "$out" || fallos+=("$run")
             salidas+=("$out")
             # T-301: la composición del M06 que se publica queda versionada (vigente del visor); sin ella, el lote se rechaza.
-            if [[ -s "$out" ]] && ! python herramientas/composicion_m06.py --descriptores "$out" --origen "$(raiz_run "$run")"; then fallos+=("$run"); fi
+            if [[ -s "$out" ]] && ! python motor/herramientas/composicion_m06.py --descriptores "$out" --origen "$(raiz_run "$run")"; then fallos+=("$run"); fi
           done
           (( ${#fallos[@]} == 0 )) || {
             echo "::error::LOTE_RECHAZADO: sin producto publicable en ${fallos[*]} (motivo en las líneas anteriores); no se registra ninguno."; exit 1;
           }
-          python herramientas/registro_publicaciones_visor.py merge-descriptors --inputs "${salidas[@]}" --output /tmp/product-descriptors.json
+          python motor/herramientas/registro_publicaciones_visor.py merge-descriptors --inputs "${salidas[@]}" --output /tmp/product-descriptors.json
 
       - name: Promover productos a blob persistente verificable
         if: ${{ needs.preparar.outputs.production_run_id != '' }}
@@ -739,7 +739,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ -f /tmp/new-entries.json ]] || printf '[]\n' > /tmp/new-entries.json
-          python herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
+          python motor/herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
 
       - name: Preflight completo del registro candidato
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
@@ -759,11 +759,11 @@ jobs:
           cp web/dashboard/hemiciclo.html web/dashboard/hemiciclo.json /tmp/site-candidate/dashboard/
           cp web/dashboard/metricas.html web/dashboard/metricas_proceso.json /tmp/site-candidate/dashboard/
           grep -q 'href="hemiciclo.html"' /tmp/site-candidate/dashboard/index.html || { echo "::error::El dashboard no enlaza el hemiciclo."; exit 1; }
-          python herramientas/resultados_ligeros.py --registro /tmp/publicaciones_visor.candidate.json
-          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
-          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
-          python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
-          python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
+          python motor/herramientas/resultados_ligeros.py --registro /tmp/publicaciones_visor.candidate.json
+          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
+          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
+          python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
+          python motor/herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
           cp -R visor/v2/. /tmp/site-candidate/v2/
           cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
@@ -772,14 +772,14 @@ jobs:
           rm -f /tmp/site-candidate/v2/README.md /tmp/site-candidate/v2/construir_vista_previa.py
           cp web/textos.md /tmp/site-candidate/v2/textos.md
           sed -i 's#data-textos="../../web/textos.md"#data-textos="textos.md"#' /tmp/site-candidate/v2/index.html
-          python herramientas/generar_territorial_visor.py --datos /tmp/site-candidate/datos --salida /tmp/site-candidate/v2/datos/territorial.json || echo "::warning::Sin vista territorial en el v2."
-          python herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
+          python motor/herramientas/generar_territorial_visor.py --datos /tmp/site-candidate/datos --salida /tmp/site-candidate/v2/datos/territorial.json || echo "::warning::Sin vista territorial en el v2."
+          python motor/herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
           rm -rf /tmp/site-candidate/v2/datos/secciones
-          if (cd inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat inputs/partes/seccionado_2025.zip.part00 inputs/partes/seccionado_2025.zip.part01 inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
+          if (cd motor/inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat motor/inputs/partes/seccionado_2025.zip.part00 motor/inputs/partes/seccionado_2025.zip.part01 motor/inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python motor/herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
           python -m pip install --disable-pip-version-check -r documentacion/documentacion_publica/requirements.lock
           zensical build --strict --clean -f documentacion/documentacion_publica/zensical.toml
           cp -R documentacion/documentacion_publica/site/. /tmp/site-candidate/docs/
-          python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
+          python motor/herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
       - name: Preparar visor analítico Congreso opt-in
         if: ${{ inputs.include_congreso_analytical_preview && needs.resolver.outputs.modo != 'volver' }}
@@ -814,14 +814,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/preparar_portada_v2.py --site=/tmp/site-candidate
+          python motor/herramientas/preparar_portada_v2.py --site=/tmp/site-candidate
 
       - name: Promocionar portada pública V3
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
+          python motor/herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
           node --check /tmp/site-candidate/v3/v3.js
           python -m unittest discover -s tests -p test_preparar_portada_v3.py
 
@@ -830,7 +830,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/preparar_portada_v4.py --site=/tmp/site-candidate
+          python motor/herramientas/preparar_portada_v4.py --site=/tmp/site-candidate
 
       - name: Datos de «Busca tu distrito» (T-605)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
@@ -845,7 +845,7 @@ jobs:
           set -euo pipefail
           # Con BUSCA_TU_DISTRITO=false en explorar.js no hace nada; encendido, toma de R2 el callejero del INE (espejo, sha256 comprobado) y deja datos/calles/ en el sitio
           # (después los sube «Datos de la web en R2 (T-430)»). Si falla algo, degrada: el sitio sale con el buscador apagado y un aviso; no bloquea la publicación.
-          python herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate
+          python motor/herramientas/preparar_busca_distrito.py --site=/tmp/site-candidate
 
       - name: Doble vuelta de los territorios del Congreso para la V4 (D-172)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
@@ -859,7 +859,7 @@ jobs:
         run: |
           set -euo pipefail
           # El resultado de P75 se baja de R2 y se verifica contra el run y el sha256 fijados en el repo; sin fijado no hace nada; con fijado, un fallo detiene la publicación.
-          python3 herramientas/publicar_doble_vuelta.py --sitio /tmp/site-candidate --destino /tmp/site-candidate/mapa/datos
+          python3 motor/herramientas/publicar_doble_vuelta.py --sitio /tmp/site-candidate --destino /tmp/site-candidate/mapa/datos
 
       - name: Validar sitio candidato completo
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
@@ -932,12 +932,12 @@ jobs:
                   raise SystemExit(f"{row.get('id')}: distritos observados {observed} != {expected}")
           PY
           if [[ -z "$PRODUCTION_RUN_ID" ]]; then
-            python herramientas/evaluar_publicacion_visor.py --requested-run-id "" --registry /tmp/site-candidate/data/viewer-results.json --phase prepared --output .ddd-publication/publicacion_visor.json
+            python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "" --registry /tmp/site-candidate/data/viewer-results.json --phase prepared --output .ddd-publication/publicacion_visor.json
           else
             source .ddd-publication/lote.sh
             for run in "${LOTE[@]}"; do
               # shellcheck disable=SC2046
-              python herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --registry /tmp/site-candidate/data/viewer-results.json \
+              python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --registry /tmp/site-candidate/data/viewer-results.json \
                 --phase prepared --output "$(evidencia_run "$run")" --production-root "$(raiz_run "$run")" --strict-request $(territorio_args "$run")
             done
           fi
@@ -954,7 +954,7 @@ jobs:
         run: |
           set -euo pipefail
           # Misma validación que «Promover la doble vuelta a mapas/» sin escribir nada: un INFORME_SHA256_DISTINTO para aquí, antes de lo público.
-          python3 herramientas/publicar_doble_vuelta.py promover --comprobar
+          python3 motor/herramientas/publicar_doble_vuelta.py promover --comprobar
 
       - name: Huella del sitio (T-535)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}
@@ -962,7 +962,7 @@ jobs:
         run: |
           set -euo pipefail
           # version.json y _sitio/ficheros.sha256: qué run sirve la web y con qué bytes (lo comprueban «Comprobar lo público» y «Volver a la anterior»).
-          python3 herramientas/version_sitio.py escribir --sitio /tmp/site-candidate --run "$GITHUB_RUN_ID" --intento "$GITHUB_RUN_ATTEMPT" --commit "$(git rev-parse HEAD)"
+          python3 motor/herramientas/version_sitio.py escribir --sitio /tmp/site-candidate --run "$GITHUB_RUN_ID" --intento "$GITHUB_RUN_ATTEMPT" --commit "$(git rev-parse HEAD)"
 
       - name: Recuperar el sitio anterior (T-535)
         if: ${{ needs.resolver.outputs.modo == 'volver' }}
@@ -977,7 +977,7 @@ jobs:
         run: |
           set -euo pipefail
           # De R2, byte a byte y sin reconstruir: sha256 del tar según su ficha y huella del sitio (_sitio/ficheros.sha256 y sitio_sha256).
-          python3 herramientas/version_sitio.py recuperar-r2 --version "$VERSION_ANTERIOR" --destino /tmp/site-candidate
+          python3 motor/herramientas/version_sitio.py recuperar-r2 --version "$VERSION_ANTERIOR" --destino /tmp/site-candidate
           echo "- Web: versión $VERSION_ANTERIOR recuperada de R2 byte a byte; registro de publicaciones sin tocar." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verificar Pages habilitado para GitHub Actions
@@ -1070,7 +1070,7 @@ jobs:
         run: |
           set -euo pipefail
           # D-198: mapas/ = lo publicado. Copia tal cual lo fijado (mismo sha256, comprobado tras subir); sin fijado no hace nada; un fallo pone el job en rojo.
-          python3 herramientas/publicar_doble_vuelta.py promover
+          python3 motor/herramientas/publicar_doble_vuelta.py promover
 
       - name: Guardar la versión en R2 (T-535)
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deployment.outcome == 'success' && needs.resolver.outputs.modo != 'volver' }}
@@ -1085,7 +1085,7 @@ jobs:
           set -euo pipefail
           # D-233: la copia para «Volver a la anterior» vive en R2 (versiones-web/<run>.<intento>/, sha256 comprobado), no en artefactos de GitHub.
           # Poda lo de más de RETENCION_VERSIONES_WEB_DIAS días (nunca las dos más recientes). Sin claves de R2: R2_SIN_CLAVES y job en rojo.
-          python3 herramientas/version_sitio.py guardar-r2 --sitio /tmp/site-candidate --retencion "$RETENCION_VERSIONES_WEB_DIAS"
+          python3 motor/herramientas/version_sitio.py guardar-r2 --sitio /tmp/site-candidate --retencion "$RETENCION_VERSIONES_WEB_DIAS"
 
       - name: Comprobar lo público (T-535)
         if: ${{ !cancelled() && steps.deployment.outcome == 'success' }}
@@ -1095,8 +1095,8 @@ jobs:
         run: |
           set -euo pipefail
           # Lo público es lo publicado: version.json de la web = run.intento del sitio desplegado. No deshace nada; si no coincide, PUBLICO_DISTINTO.
-          esperado="$(python3 herramientas/version_sitio.py leer --sitio /tmp/site-candidate)"
-          python3 herramientas/version_sitio.py comprobar-publico --url "$PAGE_URL" --esperado "$esperado"
+          esperado="$(python3 motor/herramientas/version_sitio.py leer --sitio /tmp/site-candidate)"
+          python3 motor/herramientas/version_sitio.py comprobar-publico --url "$PAGE_URL" --esperado "$esperado"
 
       - name: Registrar evidencia
         if: always()
@@ -1114,12 +1114,12 @@ jobs:
               args=(--requested-run-id "$(run_de "$run")" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output "$(evidencia_run "$run")")
               [[ -z "$(terr_de "$run")" ]] || args+=(--territory-id "$(terr_de "$run")")
               [[ -d "$(raiz_run "$run")" ]] && args+=(--production-root "$(raiz_run "$run")")
-              python herramientas/evaluar_publicacion_visor.py "${args[@]}" || fallos+=("$run")
+              python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}" || fallos+=("$run")
             done
             (( ${#fallos[@]} == 0 )) || { echo "::error::Evidencia final fallida para ${fallos[*]}"; exit 1; }
           else
             args=(--requested-run-id "${PRODUCTION_RUN_ID%%:*}" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output .ddd-publication/publicacion_visor.json)
-            python herramientas/evaluar_publicacion_visor.py "${args[@]}"
+            python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}"
           fi
           case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json
@@ -1133,7 +1133,7 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 herramientas/producto_ci_r2.py subir --flujo p40 --nombre publicacion --si-vacio error .ddd-publication
+        run: python3 motor/herramientas/producto_ci_r2.py subir --flujo p40 --nombre publicacion --si-vacio error .ddd-publication
 
   subir_r2:
     name: Subir datos y sitio a R2
@@ -1196,7 +1196,7 @@ jobs:
         run: |
           set -euo pipefail
           # Fase 1 (D-186): en paralelo a Pages, después de desplegarla. Sin la variable R2_WEB_BUCKET no hace nada; un fallo avisa y no para P40.
-          python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
+          python3 motor/herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
 
       - name: Web en R2 (T-430)
         id: web_r2
@@ -1215,7 +1215,7 @@ jobs:
         run: |
           set -euo pipefail
           # Paso 2 (D-193/D-194): la web, sin los datos, al bucket del sitio, en paralelo a Pages. Sin la variable R2_SITIO_BUCKET no hace nada.
-          python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
+          python3 motor/herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"
 
       - name: Resumen de la subida a R2 (T-510)
         if: ${{ always() }}

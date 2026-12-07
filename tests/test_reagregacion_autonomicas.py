@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import reagregacion_autonomicas as ra  # noqa: E402
 from ddd_core.territorio_ids import id_legacy  # noqa: E402  (T-220)
 

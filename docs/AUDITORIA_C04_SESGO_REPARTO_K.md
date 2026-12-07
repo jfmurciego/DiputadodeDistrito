@@ -28,8 +28,8 @@ enteros y no de la geometría posterior.
 
 La evidencia completa por provincia está en
 `docs/SALIDAS_CHATGPT/EVIDENCIAS/C04_SESGO_REPARTO_K.json`. El cálculo se
-reproduce con `herramientas/auditar_sesgo_reparto_k.py` sobre
-`configuracion/auditoria_reparto_k.json`.
+reproduce con `motor/herramientas/auditar_sesgo_reparto_k.py` sobre
+`motor/configuracion/auditoria_reparto_k.json`.
 
 ## Alcance
 

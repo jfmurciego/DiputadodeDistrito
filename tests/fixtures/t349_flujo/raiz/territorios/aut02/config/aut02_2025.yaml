@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -26,7 +26,7 @@ io:
       archive_member: ''
     population_cip:
       paths:
-      - inputs/65034.csv.zip
+      - motor/inputs/65034.csv.zip
       sep: ;
       section_key_col: Secciones
       pop_col: Total
@@ -45,7 +45,7 @@ io:
       encoding: utf-8-sig
     comarcas:
       enabled: true
-      path: inputs/COMARCAS.csv
+      path: motor/inputs/COMARCAS.csv
       sep: auto
       require_full_coverage: true
       join:
@@ -180,7 +180,7 @@ modulos:
     in_geojson: ejecuciones/{run_id}/{run_name}_m06_secciones.geojson.zip
     section_id_field: CUSEC_KEY
     district_field: district_id
-    election_contract: territorios/aut02/config/elecciones/aragon_cortes_2026.json
+    election_contract: motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json
     out_district_party_csv: ejecuciones/{run_id}/{run_name}_m07_resultados_partido.csv
     out_district_summary_csv: ejecuciones/{run_id}/{run_name}_m07_resumen_electoral.csv
     out_reconciliation_report: ejecuciones/{run_id}/{run_name}_m07_reconciliacion.json
@@ -234,7 +234,7 @@ resolved_source_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -256,14 +256,14 @@ resolved_source_contract:
         age_total_values:
         - Todas las edades
       artifact:
-        path: inputs/65034.csv.zip
+        path: motor/inputs/65034.csv.zip
         sha256: 951ac81e485da6bf0834794ff53d977d68c3fab73e1e42574876d8801a96e5da
         bytes: 21261
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
@@ -275,7 +275,7 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2025.zip
+        path: motor/inputs/seccionado_2025.zip
         sha256: a21ae0472e13ff86e786844977aacc8510bfbb06603171c35a4602f8ed65b67c
         bytes: 3341563
   runtime:
@@ -298,7 +298,7 @@ generation_state:
   package_sha256: 2b0a7e7f00cfc12d60c84ab0818e2ece6106bdb48684abfd603f3bc2fd59de34
   compatibility_identity_sha256: 4f80abeb0e1fb1f24de0deb7c654e27a7115e8123b404181cac3e59ea290152f
   source_inputs:
-  - path: inputs/65034.csv.zip
+  - path: motor/inputs/65034.csv.zip
     sha256: 951ac81e485da6bf0834794ff53d977d68c3fab73e1e42574876d8801a96e5da
     role: population
     source_id: poblacion_por_sexo_y_edad
@@ -306,7 +306,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -327,7 +327,7 @@ generation_state:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2025.zip
+  - path: motor/inputs/seccionado_2025.zip
     sha256: a21ae0472e13ff86e786844977aacc8510bfbb06603171c35a4602f8ed65b67c
     role: target_sectioning
     source_id: secciones_censales
@@ -335,7 +335,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2025.zip
+      path: motor/inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson

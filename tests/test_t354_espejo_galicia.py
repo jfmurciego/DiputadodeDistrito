@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_130 = ROOT / "tests/fixtures/t354_comprobar_fuente_electoral_oficial_v1.3.0.py"
 SHA_130 = "1066bf86ccea3085299618bd18253a665d6ca0b72e94fb324300c9d35265f1ec"  # la imagen de CI excluye legacy/: el checker 1.3.0 vive como fixture (ver t354_LEEME.md)
 LEGACY_130 = ROOT / "legacy/herramientas/comprobar_fuente_electoral_oficial_v1.3.0_20261115.py"
-DECL = ROOT / "territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml"
+DECL = ROOT / "motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml"
 CSV = b"mesa;censo;votos\n01;100;50\n"
 
 
@@ -45,7 +45,7 @@ class Resp:
 class EspejoGalicia(unittest.TestCase):
     def test_indice_trae_las_4_fuentes_de_la_declaracion(self):
         d = _decl()
-        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+        idx = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
         for s in d["sources"]:
             nombre = f"{d['election_id']}_{s['id']}.csv"
             self.assertIn(nombre, idx)

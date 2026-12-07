@@ -39,7 +39,7 @@ ANTERIOR: ninguna (fichero nuevo; el traspaso previo es docs/TRASPASO_OPERADOR_2
 ## Lecciones
 - **El release y el borrado de assets de GitHub** no se pueden hacer desde la nube (403): los hace el propietario.
 - **deploy-pages con un artefacto de ~295 MB:** fallaba por una carrera (T-454 lo resolvió). No hay que re-ejecutar solo ese job, porque duplica el artefacto.
-- **P75 escribe el INFORME en una clave fija:** después de cada P75 hay que actualizar el pin (`configuracion/doble_vuelta_publicada.json`) antes de la P40, o la promoción a mapas/ falla con INFORME_SHA256_DISTINTO.
+- **P75 escribe el INFORME en una clave fija:** después de cada P75 hay que actualizar el pin (`motor/configuracion/doble_vuelta_publicada.json`) antes de la P40, o la promoción a mapas/ falla con INFORME_SHA256_DISTINTO.
 - **Entornos de los jobs:** un job en `github-pages` no ve las variables ni los secretos de `publicacion`; los secretos vacíos salen en el log sin `***`.
 - **Las órdenes del propietario en otro chat** pueden cambiar una campaña ya en marcha (D-223 llegó 14 s después de la frase): antes de encadenar, conviene lanzar un piloto y comprobar.
 - **Al buscar el run que acabas de lanzar,** espera a que el id cambie: con `per_page=1` puede salir el anterior.

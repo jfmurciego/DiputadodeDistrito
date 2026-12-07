@@ -1,6 +1,6 @@
 # Nombres y comunidades de interés — congreso_barcelona
 
-Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
+Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
 
 - Distritos: 50 (nombres únicos: 50)
 - Reglas: MAS_POBLADO 28, MUNICIPIO 22
@@ -8,10 +8,10 @@ Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin d
 
 ## C13 partidos judiciales partidos
 
-Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `configuracion/partidos_judiciales.csv`.
+Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `motor/configuracion/partidos_judiciales.csv`.
 - Partidos tocados por la provincia: 25
 - Partidos partidos entre distritos: 19
-- Cobertura: 98.4% de los municipios, 99.6% de la población (sin partido: 5, listados en `configuracion/partidos_judiciales_no_conciliados.csv`).
+- Cobertura: 98.4% de los municipios, 99.6% de la población (sin partido: 5, listados en `motor/configuracion/partidos_judiciales_no_conciliados.csv`).
 
 | Partido partido | Distritos |
 |---|---|

@@ -22,9 +22,9 @@
     "sha_desde": "be3c8c927da80f9017223184d35e11a260b147d7",
     "sha_candidato": "355dff11776f75d440e5220b86937c19e92112a3",
     "ficheros": [
-      "herramientas/catalogo_preparacion.py"
+      "motor/herramientas/catalogo_preparacion.py"
     ],
-    "comando": "git diff be3c8c927da80f9017223184d35e11a260b147d7 355dff11776f75d440e5220b86937c19e92112a3 -- herramientas/catalogo_preparacion.py"
+    "comando": "git diff be3c8c927da80f9017223184d35e11a260b147d7 355dff11776f75d440e5220b86937c19e92112a3 -- motor/herramientas/catalogo_preparacion.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -32,7 +32,7 @@
       "catalogo_maestro_piloto"
     ],
     "ficheros": [
-      "herramientas/catalogo_preparacion.py"
+      "motor/herramientas/catalogo_preparacion.py"
     ],
     "claves": [
       "pilot_territories",

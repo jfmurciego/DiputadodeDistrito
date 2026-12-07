@@ -7,8 +7,8 @@ from herramientas.catalogo_territorios import format_territory_label, load_maste
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml"
-CURRENT = ROOT / "configuracion/preparacion_legislatura_vigente.yaml"
-MASTER = ROOT / "configuracion/catalogo_territorios_espana_2025.yaml"
+CURRENT = ROOT / "motor/configuracion/preparacion_legislatura_vigente.yaml"
+MASTER = ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
 
 
 class RecoverUnregisteredSourceContract(unittest.TestCase):
@@ -56,12 +56,12 @@ class RecoverUnregisteredSourceContract(unittest.TestCase):
         event = workflow.get("on") or workflow.get(True)
         # T-375: el selector por nombre ya no existe (P10 Fuentes recibe códigos); se comprueba el catálogo vivo.
         from herramientas.catalogo_territorios import selector_labels as _etiquetas
-        options = _etiquetas(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")
+        options = _etiquetas(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")
         current = yaml.safe_load(CURRENT.read_text(encoding="utf-8")) or {}
         rows = current.get("territories") or []
 
-        self.assertEqual(len(options), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
-        self.assertEqual(len(rows), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(options), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(rows), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
 
         from herramientas.catalogo_territorios import selector_labels
         expected = selector_labels(MASTER)
@@ -71,7 +71,7 @@ class RecoverUnregisteredSourceContract(unittest.TestCase):
         normalized = [normalize_territory_input(option) for option in options]
         configured = [str(row.get("name") or "").strip() for row in rows]
         self.assertEqual(set(normalized), set(configured))
-        self.assertEqual(len(set(normalized)), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(set(normalized)), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
 
         for option, wanted in zip(options, normalized):
             with self.subTest(option=option):

@@ -52,7 +52,7 @@ R040 permanece fuera de alcance y requiere orden expresa.
 ## Incidencia de certificación
 
 El primer CI (`34832589193`) valida cabeceras y contratos, pero falla porque la
-imagen excluye deliberadamente `inputs/` y la prueba buscaba dentro de ella el
+imagen excluye deliberadamente `motor/inputs/` y la prueba buscaba dentro de ella el
 fichero electoral. La prueba queda alineada con las dos capas: cuando los bytes
 están materializados verifica su SHA y las quince siglas; dentro de la imagen
 verifica que contrato y manifiesto territorial declaran la misma huella, además

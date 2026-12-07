@@ -12,16 +12,16 @@
     },
     "comarcas": [
       {
-        "path": "inputs/COMARCAS.csv",
+        "path": "motor/inputs/COMARCAS.csv",
         "sha256": "ac750499cc180c1241465a42b089044cd3095850b078113bc900b1a33538899a"
       }
     ],
     "partidos_judiciales": {
-      "path": "configuracion/partidos_judiciales.csv",
+      "path": "motor/configuracion/partidos_judiciales.csv",
       "sha256": "ae00cf824944b592ffa04a79e513c8120866794de25e4763c89f384e09f68a89"
     },
     "capitales_partidos": {
-      "path": "configuracion/capitales_partidos_judiciales.csv",
+      "path": "motor/configuracion/capitales_partidos_judiciales.csv",
       "sha256": "a23bf07218b3b26325031365ec5b8e42758acc55bda172ed1666d09a5b680ae8"
     }
   },

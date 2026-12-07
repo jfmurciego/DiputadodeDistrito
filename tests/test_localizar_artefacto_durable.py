@@ -190,7 +190,7 @@ class R2PrimeroTests(unittest.TestCase):
         self.assertEqual("release", self._loc(indice=ajeno)["source"])
 
     def test_default_index_is_valid_and_well_formed(self):
-        raw = (Path(__file__).resolve().parents[1] / "orchestracion/almacen_m06_r2.json").read_text(encoding="utf-8")
+        raw = (Path(__file__).resolve().parents[1] / "motor/orchestracion/almacen_m06_r2.json").read_text(encoding="utf-8")
         idx = json.loads(raw)
         self.assertEqual("ddd.almacen-m06-r2/1.0", idx["schema"])
         for k, e in idx["objetos"].items():
@@ -228,7 +228,7 @@ class AlmacenVeredictoTests(unittest.TestCase):
         self.assertEqual("CONSERVAR", veredicto(filas, idx)[rel[0]["tag_name"]]["estado"])
 
     def test_script_powershell_tiene_las_guardas(self):
-        ps = (Path(__file__).resolve().parents[1] / "herramientas/borrar_almacen_m06.ps1").read_text(encoding="utf-8")
+        ps = (Path(__file__).resolve().parents[1] / "motor/herramientas/borrar_almacen_m06.ps1").read_text(encoding="utf-8")
         for pieza in ("SupportsShouldProcess", "Escribe BORRAR", "-like 'almacen-m06-*'", "CONSERVAR", "-X DELETE", "$LASTEXITCODE -ne 0", "ANTERIOR: ninguna"):
             self.assertIn(pieza, ps)
         self.assertNotIn("viewer-", ps.replace("No toca viewer-*", ""))

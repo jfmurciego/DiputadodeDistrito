@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 import licencias_fuentes as lf  # noqa: E402
 
@@ -52,7 +52,7 @@ class CatalogoVeraz(unittest.TestCase):
 
 
 class LicenciasFuentes(unittest.TestCase):
-    FUENTES = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+    FUENTES = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 
     def test_651_con_licencia_y_conteo_por_estado(self):
         r = lf.resumen({"fuentes": self.FUENTES})

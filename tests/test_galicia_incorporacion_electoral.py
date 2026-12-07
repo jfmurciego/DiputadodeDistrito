@@ -17,12 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
 
 FIX = raiz()
-CONFIG = FIX / "territorios/aut12/config/aut12_2025.yaml"
-CONTRACT = FIX / "territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
+CONFIG = FIX / "motor/territorios/aut12/config/aut12_2025.yaml"
+CONTRACT = FIX / "motor/territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
 
 
 def load_m07():
-    spec = importlib.util.spec_from_file_location("ddd_m07_galicia", ROOT / "modulos/07_agregar_resultados_electorales.py")
+    spec = importlib.util.spec_from_file_location("ddd_m07_galicia", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)
@@ -76,7 +76,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         provenance = adapter["structural_provenance"]
         self.assertEqual(  # T-220: el contrato (sha256 anclado) conserva la ruta con el id viejo; se lee con el resolutor
             ruta_nueva(provenance["path"]),
-            "territorios/aut12/config/elecciones/galicia_parlamento_2024.structural_provenance.json",
+            "motor/territorios/aut12/config/elecciones/galicia_parlamento_2024.structural_provenance.json",
         )
         self.assertEqual(
             provenance["sha256"],
@@ -133,7 +133,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         )
 
     def test_electoral_schema_requires_sidecar_for_party_applicability(self):
-        schema_path = ROOT / "configuracion/esquemas/contrato_electoral.schema.json"
+        schema_path = ROOT / "motor/configuracion/esquemas/contrato_electoral.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         adapter = schema["properties"]["sources"]["items"][
             "properties"

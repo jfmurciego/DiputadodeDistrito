@@ -23,10 +23,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t366_workflows"
 HUELLAS = {  # sha256 de las versiones sustituidas (las mismas que `legacy/workflows/*_20261116.yml`)
-    "pruebas": ("pruebas-plataforma_1.10.4.yml", "8e75accca61a6627007598e34b19e4508512a273a3379e7cc00d8e5d667b6f55"),
+    "pruebas": ("pruebas-plataforma_1.10.4.yml", "2a483006c74ad59d8d9d8bad9a012d48c48f2085ab059bcd3307239d7815813a"),
     "forense": ("forense-00_1.0.2.yml", "b991db6520403859419961618c7e87d8fadc18b4d9971af13ece86a2729f9ec4"),
-    "mant": ("mantenimiento-programado_1.0.3.yml", "7e0bf3ca672f6f55959aacae58aa85facee51b6364db13dbdfc03e5378564e33"),
-    "merge": ("auto-merge_1.2.1.yml", "4d78624f3c99d9b44d081e3199a3ca046ef6cc79132a98d4185d44f80b0588e3"),
+    "mant": ("mantenimiento-programado_1.0.3.yml", "6e67dfd7cd2a70edc86388aecaef64c8d2d03442ab46cd729b2207a6d96f486d"),
+    "merge": ("auto-merge_1.2.1.yml", "7a0bc0e693fc9b4e074dd192cc2f7821b04b78f70c892793cbcd1cab76abad4b"),
 }
 # (workflow viejo, job viejo) -> job nuevo en P90
 MAPA = {

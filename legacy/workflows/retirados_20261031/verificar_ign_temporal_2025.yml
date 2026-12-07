@@ -3,7 +3,7 @@ name: DDD — prueba histórica IGN 2025 vs 2026
 on:
   pull_request:
     paths:
-      - 'herramientas/verificar_cambio_historico_ign.py'
+      - 'motor/herramientas/verificar_cambio_historico_ign.py'
       - 'tests/test_verificar_cambio_historico_ign.py'
       - '.github/workflows/verificar_ign_temporal_2025.yml'
 

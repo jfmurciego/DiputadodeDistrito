@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t376_workflows"
 SHAS = {
-    "incorporacion-resultados-electorales_2.0.8.yml": "0c1a54077d9381a23570460c47a29eb05d6734d371d248b7d8a1a2c121351509",
-    "reutilizable-incorporacion-electoral_1.3.0.yml": "7a52a6092a61f5a99b3813f52cd8eabe0d365783ab504b0f9155f2741cb6cc4d",
+    "incorporacion-resultados-electorales_2.0.8.yml": "dcb1ea09f95dfab9f03fe80663e627489e6ec4ca3201f42382b82bf41d254384",
+    "reutilizable-incorporacion-electoral_1.3.0.yml": "8fa04bee6ed84c3473191149250fd57025e0bab746ee865bc453ff96d0148cdc",
 }
 # Únicas sustituciones permitidas: las entradas de los dos workflows viejos pasan a salidas del resolutor, a salidas de pasos o al contexto fijado.
 SUST_PREPARAR = [
@@ -253,7 +253,7 @@ class Equivalencia(unittest.TestCase):
 
 class Resolutor(unittest.TestCase):
     def run_cli(self, *args):
-        return subprocess.run([sys.executable, str(ROOT / "herramientas" / "p30_resolver.py"), *args], capture_output=True, text=True, cwd=ROOT)
+        return subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "p30_resolver.py"), *args], capture_output=True, text=True, cwd=ROOT)
 
     def test_help(self):
         self.assertEqual(self.run_cli("--help").returncode, 0)

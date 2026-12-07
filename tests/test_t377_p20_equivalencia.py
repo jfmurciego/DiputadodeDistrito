@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """T-377 (D-138, D-139, paso 8): P20 Distritos sustituye a `produccion-distritos.yml` y `_reutilizable-generacion-territorial.yml`;
-`generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `configuracion/ensemble/`.
+`generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `motor/configuracion/ensemble/`.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t377_p20_equivalencia_v1.0.1_20261201.py
 CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t377_workflows"
 SHAS = {
-    "produccion-distritos_8.3.0.yml": "975c319475975bbd2132153322d98662bc3ff9fc03ad1dbf569681399a65959a",
-    "reutilizable-generacion-territorial_1.6.0.yml": "3977a3145d96e122e86e8b18aef47a73a4a262f152bdd4d886cf62bcd4b270cd",
-    "generar-alternativas-territoriales_2.6.2.yml": "e44f2593bb5caf45d97f148db2e8fc7445ed46108f6bad5d24b8e5cc69916f98",
-    "p40-publicacion_1.0.0.yml": "f33b1b3b9d68f818711df3c206375035ba6490cf4a83b8b88b3718033fc6e8cb",
+    "produccion-distritos_8.3.0.yml": "d7ead670a55704cc56eeb332aee8dbbe79f17946acb6d0c951f99ec42876f76b",
+    "reutilizable-generacion-territorial_1.6.0.yml": "efcdd563fb25b9fc9118d25867f4b63ca18a551ad494397738376ae459801cbf",
+    "generar-alternativas-territoriales_2.6.2.yml": "b1abe314fe0ed90e2d98ed366538cf2404ae0a62b2534405b0ba647f93b19def",
+    "p40-publicacion_1.0.0.yml": "3db9d7420ae33b783c941d967a4225adb48743ca17f55d9688610d7c9fe4651f",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",
@@ -87,12 +87,12 @@ def diferencias_motor(viejo: dict, nuevo: dict) -> list[str]:
 
 def id_del_contrato(territorio_ui: str) -> str:
     """El `territory_id` que el motor de P20 usa en su grupo: catálogo (`resolver_interfaz`) → contrato → `resolve` (herramientas reales)."""
-    sys.path.insert(0, str(ROOT / "herramientas"))
+    sys.path.insert(0, str(ROOT / "motor/herramientas"))
     import catalogo_preparacion as cp
     contrato = cp.resolve("generation", territorio_ui, "2025", ROOT / cp.CATALOG)["contract_path"]
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "d.json"
-        r = subprocess.run([sys.executable, str(ROOT / "herramientas" / "resolver_ejecucion_territorial.py"), "--params", contrato,
+        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "resolver_ejecucion_territorial.py"), "--params", contrato,
                             "--run-id", "t377", "--output", str(out)], cwd=ROOT, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         return json.loads(out.read_text(encoding="utf-8"))["territory_id"]
@@ -154,7 +154,7 @@ class Boton(Congelado):
         """D-148: GitHub no admite bucles entre workflows; sin matriz ni `uses:` en P20 (varios territorios, con P00)."""
         j = self.p["jobs"]
         self.assertFalse(any("uses" in job or "strategy" in job for job in j.values()))
-        self.assertIn("python3 herramientas/p20_territorios.py territorio", j["interfaz"]["steps"][-1]["run"])
+        self.assertIn("python3 motor/herramientas/p20_territorios.py territorio", j["interfaz"]["steps"][-1]["run"])
         self.assertEqual(j["interfaz"]["if"], "${{ format('{0}', inputs.territory_id) != '' || format('{0}', inputs.territorio) != '' }}")
         self.assertEqual(j["resolver_interfaz"]["needs"], "interfaz")
         # Las opciones del botón viejo que se quitan existen en la copia congelada (control de que el test no es vacuo).
@@ -210,7 +210,7 @@ class Equivalencia(Congelado):
     def test_boton_y_00_dan_el_mismo_grupo_del_motor(self):
         """La clave del grupo del motor es el `territory_id` que `resolve` saca del contrato: el botón (código) y la 00 (nombre del catálogo)
         llegan al mismo contrato y al mismo grupo; territorios distintos, a grupos distintos (control negativo). Con las herramientas reales."""
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import catalogo_preparacion as cp
         import p20_territorios as pt
 
@@ -269,12 +269,12 @@ class Entrada(Congelado):
         return r, vals
 
     def test_ruta_generar_de_la_00(self):
-        r, v = self.correr(RUTA="generar", RI_PARAMS="territorios/aut11/config/aut11_2025.yaml", RI_FROM_STAGE="M06", RI_TO_STAGE="M06",
+        r, v = self.correr(RUTA="generar", RI_PARAMS="motor/territorios/aut11/config/aut11_2025.yaml", RI_FROM_STAGE="M06", RI_TO_STAGE="M06",
                            RI_CHECKPOINT_RUN_ID="123", RI_SOURCE_PACKAGE_RUN_ID="", RI_SOURCE_PACKAGE_ARTIFACT_NAME="",
                            IN_SOURCE_PACKAGE_RUN_ID="999", IN_SOURCE_PACKAGE_ARTIFACT_NAME="ddd-source-package-x", IN_PERSIST_STATE="false",
                            IN_SOURCE_REF="abc", IN_PREFLIGHT_ONLY="true", IN_SOURCE_EVIDENCE_RUN_ID="7")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(v["params"], "territorios/aut11/config/aut11_2025.yaml")
+        self.assertEqual(v["params"], "motor/territorios/aut11/config/aut11_2025.yaml")
         self.assertEqual(v["mode"], "execute")
         self.assertEqual(v["checkpoint_run_id"], "123")
         self.assertEqual(v["source_package_run_id"], "")  # el del resolutor, nunca el que impone la 00 (ese solo valida el paquete)
@@ -299,7 +299,7 @@ class Entrada(Congelado):
         self.assertEqual((v["gerrychain_entrypoint"], v["require_unique_hashes"]), ("gerrychain_50", "true"))
 
     def test_ruta_acreditar_pasa_las_entradas_tal_cual(self):
-        r, v = self.correr(RUTA="acreditar", IN_PARAMS="territorios/aut11/config/aut11_2025.yaml", IN_MODE="execute",
+        r, v = self.correr(RUTA="acreditar", IN_PARAMS="motor/territorios/aut11/config/aut11_2025.yaml", IN_MODE="execute",
                            IN_FROM_STAGE="TERRITORY_PREPARATION", IN_TO_STAGE="DISTRICT_FORMATION", IN_SOURCE_PACKAGE_RUN_ID="999",
                            IN_SOURCE_PACKAGE_ARTIFACT_NAME="ddd-source-package-x", IN_EXECUTION_AUTHORIZATION="EXECUTE_WITH_EXPLICIT_USER_AUTHORIZATION",
                            IN_PREFLIGHT_ONLY="true", IN_PERSIST_STATE="true", IN_MOTOR="")
@@ -353,7 +353,7 @@ class Interfaz(Congelado):
 
 class Territorios(unittest.TestCase):
     def correr(self, *args):
-        return subprocess.run([sys.executable, str(ROOT / "herramientas" / "p20_territorios.py"), *args], capture_output=True, text=True, cwd=ROOT)
+        return subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "p20_territorios.py"), *args], capture_output=True, text=True, cwd=ROOT)
 
     def test_codigo_al_nombre_del_catalogo(self):
         for t, esperado in (("aut11", {"codigo": "aut11", "nombre": "Extremadura"}), (" NAC42 ", {"codigo": "nac42", "nombre": "Congreso Soria"})):
@@ -372,11 +372,11 @@ class Territorios(unittest.TestCase):
 
     def test_historico_con_contrato_en_el_catalogo_pasa(self):
         """D-149/D-150: un `<t>_hAAAA_MM` pasa si el catálogo lo trae (catálogo de prueba con una fila histórica)."""
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import p20_territorios as pt
         import catalogo_preparacion as cp
         fila = {"territory_id": "nac22_h2019_11", "name": "Congreso Huesca 2019-11", "edition": "2025",
-                "contract_path": "territorios/nac22/config/nac22_h2019_11.yaml"}
+                "contract_path": "motor/territorios/nac22/config/nac22_h2019_11.yaml"}
         orig = cp.resolve
         try:
             cp.resolve = lambda mode, t, ed, path=None: fila if t == "nac22_h2019_11" else orig(mode, t, ed, path)
@@ -436,7 +436,7 @@ class GruposCruzados(unittest.TestCase):
         d = yaml.safe_load((WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8"))
         g = d["jobs"]["incorporar"]["concurrency"]["group"]
         self.assertEqual(g, "ddd-electoral-prod-${{ needs.resolver.outputs.territorio }}")
-        r = subprocess.run([sys.executable, str(ROOT / "herramientas" / "p30_resolver.py"), "resolver", "--territorio", territorio,
+        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "p30_resolver.py"), "resolver", "--territorio", territorio,
                             "--territory-id", territory_id, "--edicion", "", "--persistir", "true"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         return g.replace("${{ needs.resolver.outputs.territorio }}", json.loads(r.stdout)["territorio"])
@@ -449,7 +449,7 @@ class GruposCruzados(unittest.TestCase):
             "${{ inputs.data_edition || '2025' }}", "2025")
 
     def test_mismo_territorio_mismo_grupo_en_p10_y_p20(self):
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import p20_territorios as pt
         p10_boton = self.grupo_p10(territorio="aut12")  # botón de P10: código, edición vacía
         p10_00 = self.grupo_p10(territory_id="aut12", data_edition="2025")  # la 00 pasa el id canónico (T-375)
@@ -502,12 +502,12 @@ class Retirada(Congelado):
         self.assertEqual(a, nb)
 
     def test_gestor_no_lanza_ensembles(self):
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import legislatura_vigente as lv
         import gestor_campanas_2 as g2
         self.assertFalse(hasattr(lv, "WF_06"))
         self.assertFalse(hasattr(lv, "Territorio"))  # T-591a-3c: sin `lanzar`, ya no hay máquina de estados que lance la 06
-        texto = (ROOT / "herramientas" / "legislatura_vigente.py").read_text(encoding="utf-8")
+        texto = (ROOT / "motor/herramientas" / "legislatura_vigente.py").read_text(encoding="utf-8")
         self.assertNotIn('dispatch(WF_06', texto)
         self.assertNotIn("cola_06\"", texto)
         for valor in ("10", "25"):
@@ -517,14 +517,14 @@ class Retirada(Congelado):
             self.assertIn("D-138", str(cm.exception))
 
     def test_configuraciones_de_ensemble_retiradas_y_sin_lectores_vivos(self):
-        self.assertFalse((ROOT / "configuracion" / "ensemble").exists())
+        self.assertFalse((ROOT / "motor/configuracion" / "ensemble").exists())
         lectores = []
         for base in ("herramientas", ".github", "ddd_core", "ddd_ensemble", "ddd_motor2", "modulos", "visor", "configuracion"):
             for dirpath, _, files in os.walk(ROOT / base):
                 for f in files:
                     if f.endswith((".py", ".yml", ".yaml", ".js", ".sh", ".json")):
                         p = Path(dirpath) / f
-                        if "configuracion/ensemble" in p.read_text(encoding="utf-8", errors="ignore"):
+                        if "motor/configuracion/ensemble" in p.read_text(encoding="utf-8", errors="ignore"):
                             lectores.append(str(p.relative_to(ROOT)))
         self.assertEqual(lectores, [])
 

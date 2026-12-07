@@ -22,11 +22,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import ddd_motor2  # noqa: E402,F401  (pone paquetes/deslinde/src en el camino)
+import ddd_motor2  # noqa: E402,F401  (pone motor/paquetes/deslinde/src en el camino)
 from ddd_motor2.reglas import Criterio, Problema, Reglas, Unidad  # noqa: E402
 from tests.test_t297_deslinde_1_1 import _Natural, contrato  # noqa: E402
 
-PULIDO = ROOT / "paquetes" / "deslinde" / "src" / "deslinde" / "pulido.py"
+PULIDO = ROOT / "motor/paquetes" / "deslinde" / "src" / "deslinde" / "pulido.py"
 
 
 class _NatD8(_Natural):

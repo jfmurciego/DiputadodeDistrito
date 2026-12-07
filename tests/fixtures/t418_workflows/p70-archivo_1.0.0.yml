@@ -7,7 +7,7 @@
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;
 #   `simular` (solo P73, por defecto marcado), `territorios` (código) y `eleccion` (AAAA-MM) solo para recuperar y para el paquete de fuentes.
-#   Run, artefacto, sha, commit, edición y fecha se resuelven en el código (herramientas/p70_resolver.py), no en el botón.
+#   Run, artefacto, sha, commit, edición y fecha se resuelven en el código (motor/herramientas/p70_resolver.py), no en el botón.
 #   Cron diario 05:17 = P71 todo lo vivo. `workflow_call` conserva las entradas técnicas de la 00 (job `recuperar_electoral`, P72 producto).
 #   Concurrencia: P71 (los dos), y P73 comparten el grupo `archivar-artefactos-r2` (un solo escritor en R2); P72 conserva sus grupos por
 #   territorio y de composición. Borrado real (P73 sin simular) solo con el entorno `produccion`; el sha aprobado de la lista vive en
@@ -142,17 +142,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 herramientas/archivar_artefactos_r2.py | tee archivo.log
+          python3 motor/herramientas/archivar_artefactos_r2.py | tee archivo.log
       - name: Registrar manifiesto en main
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard orchestracion/archivo_r2.json)" ]]; then
+          if git diff --quiet -- motor/orchestracion/archivo_r2.json && [[ -z "$(git ls-files -o --exclude-standard motor/orchestracion/archivo_r2.json)" ]]; then
             echo "Manifiesto sin cambios."; exit 0
           fi
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add orchestracion/archivo_r2.json
+          git add motor/orchestracion/archivo_r2.json
           git commit -m "chore(archivo): manifiesto R2 de artefactos archivados"
           for i in 1 2 3 4; do
             git fetch origin main
@@ -196,13 +196,13 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -eo pipefail
-          RUN_P10="$(python herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS")"
+          RUN_P10="$(python motor/herramientas/p70_resolver.py paquete-p10 "$TERRITORIOS")"
           echo "Paquete P10 vigente de $TERRITORIOS en el catálogo: run $RUN_P10"
           rm -rf "$RUNNER_TEMP/paquete"; mkdir -p "$RUNNER_TEMP/paquete"
           gh run download "$RUN_P10" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/paquete" --pattern 'ddd-source-package-*'
           carpeta="$(find "$RUNNER_TEMP/paquete" -type f -name manifest.json -printf '%h\n' | sort | sed -n 1p)"
           [[ -n "$carpeta" ]] || { echo "::error::El run $RUN_P10 no tiene un artefacto ddd-source-package-* con manifest.json (¿caducó a los 30 días?)"; exit 1; }
-          python herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria
+          python motor/herramientas/bateria_motor.py archivar-p10 "$TERRITORIOS" --paquete "$carpeta" --run "$RUN_P10" --out bateria
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -262,7 +262,7 @@ jobs:
           ELECCION: ${{ inputs.eleccion }}
         run: |
           set -euo pipefail
-          edicion="$(python herramientas/p70_resolver.py edicion "$TERRITORIOS" "$ELECCION")"
+          edicion="$(python motor/herramientas/p70_resolver.py edicion "$TERRITORIOS" "$ELECCION")"
           { echo "territory_id=$TERRITORIOS"; echo "edition=$edicion"; } >> "$GITHUB_OUTPUT"
       - id: detect
         name: Resolver y acreditar candidato huérfano
@@ -533,13 +533,13 @@ jobs:
           root=Path(".")
           def load_json(path):
               return json.loads(Path(path).read_text(encoding="utf-8"))
-          territorial=load_json(root/f"territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
+          territorial=load_json(root/f"motor/territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
           from herramientas.detectar_producto_electoral_huerfano import _receipt
           electoral_source=_receipt(root,territory,edition,"electoral_source")
           report=load_json(os.environ["REPORT"])
           validation=load_json(os.environ["VALIDATION"])
           audit=load_json(os.environ["AUDIT_STATUS"])
-          registry=yaml.safe_load((root/"configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
+          registry=yaml.safe_load((root/"motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
           election=((registry.get("territories") or {}).get(territory) or {}).get("election_id")
           checks={
               "audit territory": audit.get("territory_id")==territory,
@@ -815,7 +815,7 @@ jobs:
         run: |
           set -euo pipefail
           python -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml
-          fecha="$(python herramientas/p70_resolver.py fecha-eleccion "$ELECCION_MES")"
+          fecha="$(python motor/herramientas/p70_resolver.py fecha-eleccion "$ELECCION_MES")"
           echo "ELECCION=$fecha" >> "$GITHUB_ENV"
       - name: Extraer y registrar
         shell: bash
@@ -829,7 +829,7 @@ jobs:
           python - "$sel" > candidatos.txt <<'PY'
           import json, sys
           sel = sys.argv[1].strip()
-          reg = json.load(open("orchestracion/publicaciones_visor.json"))["products"]
+          reg = json.load(open("motor/orchestracion/publicaciones_visor.json"))["products"]
           vig = {}
           for p in reg:
               if p["kind"] == "canonical_m06" and str(p.get("election_date") or "2023-07-23") == "2023-07-23" and (sel in ("", "todos") or p["territory_id"] in sel.split(",")):
@@ -853,7 +853,7 @@ jobs:
                   "s3://${R2_BUCKET}/${clave}/${run}/ddd-state-${run}-M06.zip" "trabajo/$run/" >/dev/null 2>&1 || true
               fi
             fi
-            salida="$(python herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
+            salida="$(python motor/herramientas/composicion_m06.py --origen "trabajo/$run" --territorios "$sel")"
             echo "run $run → $salida"
             rm -rf "trabajo/$run"
             if [[ "$salida" == *"no recuperados: -"* ]]; then break; fi
@@ -870,8 +870,8 @@ jobs:
             done
           fi
           [[ "$ELECCION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::eleccion no es AAAA-MM-DD: $ELECCION"; exit 1; }
-          python herramientas/resultados_ligeros.py --eleccion "$ELECCION"
-          python herramientas/resultados_partidos.py --fecha "$ELECCION"
+          python motor/herramientas/resultados_ligeros.py --eleccion "$ELECCION"
+          python motor/herramientas/resultados_partidos.py --fecha "$ELECCION"
           git add -A datos/resultados
           if ! git diff --cached --quiet; then
             git commit -m "datos: votos por partido y distrito"
@@ -939,13 +939,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          SHA_LISTA="$(python3 herramientas/p70_resolver.py sha-poda)"
+          SHA_LISTA="$(python3 motor/herramientas/p70_resolver.py sha-poda)"
           informe="docs/ESTUDIOS/T145_PODA_R2/informes/podado_$(date -u +%Y%m%dT%H%M%SZ).json"
           args=(--sha256-lista "$SHA_LISTA" --informe "$informe")
           [[ "$EJECUTAR" != "true" ]] || args+=(--ejecutar)
           echo "INFORME=$informe" >> "$GITHUB_ENV"
           set +e
-          python3 herramientas/podar_r2.py "${args[@]}" | tee poda.log
+          python3 motor/herramientas/podar_r2.py "${args[@]}" | tee poda.log
           rc=${PIPESTATUS[0]}
           set -e
           [[ ! -f "$informe" ]] || { echo '```json'; cat "$informe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -957,7 +957,7 @@ jobs:
           name: poda-r2-informe-${{ github.run_id }}
           path: |
             docs/ESTUDIOS/T145_PODA_R2/informes/
-            orchestracion/archivo_r2.json
+            motor/orchestracion/archivo_r2.json
           if-no-files-found: warn
           retention-days: 90
       - name: Registrar informe y manifiesto en main
@@ -968,7 +968,7 @@ jobs:
           [[ -f "${INFORME:-}" ]] || { echo "Sin informe que registrar."; exit 0; }
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add "$INFORME" orchestracion/archivo_r2.json
+          git add "$INFORME" motor/orchestracion/archivo_r2.json
           git commit -m "chore(archivo): poda de R2 con lista aprobada (T-145)"
           for i in 1 2 3 4; do
             git fetch origin main
@@ -998,4 +998,4 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/listar_r2.py
+          python3 motor/herramientas/listar_r2.py

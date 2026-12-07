@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap  # noqa: E402
 
-CONTRATO_2026 = ROOT / "territorios/nac35/config/nac35_2026.yaml"
+CONTRATO_2026 = ROOT / "motor/territorios/nac35/config/nac35_2026.yaml"
 DECISION = {"decided_at": "2026-11-11", "decided_by": "propietario", "decision": "D-83",
             "reason": "isla entera", "evidence": "docs/PLAN.md D-83"}
 
@@ -87,7 +87,7 @@ class ContratoLasPalmas2026(unittest.TestCase):
         self.assertEqual(self.cfg["territory_contract"]["population_cap_ratio"], 1.15)
 
     def test_reparto_7_1_2_y_lanzarote_exenta_de_suelo(self):
-        # Padrón INE 2025 (65034, inputs/partes): 166.878 hab. en 35-G01 y 1.171.547 en la provincia (T-225).
+        # Padrón INE 2025 (65034, motor/inputs/partes): 166.878 hab. en 35-G01 y 1.171.547 en la provincia (T-225).
         self.assertEqual(self.val["province_districts"], {"35-C01": 7, "35-C02": 1, "35-G01": 2})
         self.assertEqual(self.val["population_floor_exempt_partitions"], ["35-G01"])
         self.assertEqual(self.cfg["territory_contract"]["population_floor_exempt_partitions"], ["35-G01"])

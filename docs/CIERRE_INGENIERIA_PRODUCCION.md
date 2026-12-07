@@ -26,7 +26,7 @@ Los paquetes críticos anteriores a R038 están resueltos en la evidencia histó
 
 ## Único hito territorial abierto
 
-R040 debe ser una prueba falsable. Requiere autorización explícita del usuario y, cuando se autorice, debe ejecutar primero un territorio nuevo sin modificar `.github/workflows/`, `modulos/` ni `ddd_core`. Un fallo es evidencia válida; no se parchea código específico del territorio para convertirlo en PASS.
+R040 debe ser una prueba falsable. Requiere autorización explícita del usuario y, cuando se autorice, debe ejecutar primero un territorio nuevo sin modificar `.github/workflows/`, `motor/modulos/` ni `ddd_core`. Un fallo es evidencia válida; no se parchea código específico del territorio para convertirlo en PASS.
 
 Hasta esa autorización:
 

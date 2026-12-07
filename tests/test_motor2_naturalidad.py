@@ -187,7 +187,7 @@ class Laboratorio(unittest.TestCase):
 
     def test_islas_y_enclaves_del_contrato(self):
         from ddd_motor2.naturalidad_competicion import particiones, puentes_contrato
-        cfg = {"m": {"x": {"hard_partition_lookup": "configuracion/particiones_insulares_2025.json",
+        cfg = {"m": {"x": {"hard_partition_lookup": "motor/configuracion/particiones_insulares_2025.json",
                            "hard_partition_territory_id": "nac07"}}}
         part = particiones(cfg)
         self.assertIn(("0702401001", "0702602001"), part.pop("_puentes"))  # Formentera con Ibiza

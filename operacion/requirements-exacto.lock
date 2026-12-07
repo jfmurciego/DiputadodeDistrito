@@ -7,7 +7,7 @@
 # USO: python -m pip install --no-deps --require-hashes --requirement operacion/requirements-exacto.lock
 #   Encima de operacion/requirements.lock y SIN dependencias, como gerrychain: no cambia pandas, geopandas ni nada del entorno base
 #   (los workflows lo comprueban con pip freeze antes y después). Hashes de las ruedas linux x86_64 para Python 3.11
-#   (imagen Docker) y 3.13 (P30 y batería). Los mismos pines, sin hashes, en paquetes/deslinde/requirements-deslinde.lock.
+#   (imagen Docker) y 3.13 (P30 y batería). Los mismos pines, sin hashes, en motor/paquetes/deslinde/requirements-deslinde.lock.
 # LICENCIAS: ortools Apache-2.0; absl-py Apache-2.0; protobuf BSD-3-Clause; immutabledict MIT; typing_extensions PSF-2.0.
 absl-py==2.5.1 \
     --hash=sha256:721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8

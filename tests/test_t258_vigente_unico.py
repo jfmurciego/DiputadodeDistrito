@@ -22,11 +22,11 @@ from herramientas import bateria_motor as bm  # noqa: E402
 
 def repo(root: Path, runs: dict, ficheros: dict, manifest: dict | None = None) -> Path:
     """runs = {territorio: [(run, fecha)]}; ficheros = {ruta relativa: texto}."""
-    (root / "orchestracion").mkdir(parents=True, exist_ok=True)
+    (root / "motor/orchestracion").mkdir(parents=True, exist_ok=True)
     prods = [{"kind": "canonical_m06", "territory_id": t, "run_id": str(r), **({"election_date": f} if f else {})}
              for t, lista in runs.items() for r, f in lista]
     prods.append({"kind": "canonical_m08", "territory_id": "t", "run_id": "999"})
-    (root / "orchestracion" / "publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
+    (root / "motor/orchestracion" / "publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
     for rel, txt in ficheros.items():
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (root / rel).write_text(txt, encoding="utf-8")
@@ -53,16 +53,16 @@ class VigenteUnico(unittest.TestCase):
 
     def test_el_del_visor_y_no_el_csv_de_otro_run(self):
         repo(self.d, {"t": [(10, None), (20, "2023-07-23"), (900, "2026-05-31")]},
-             {"datos/composicion/t.csv": VIEJO, "datos/composicion/runs/t_20.csv": NUEVO,
-              "datos/composicion/runs/t_900.csv": VIEJO}, {"t": {"run_id": "10"}})
+             {"motor/datos/composicion/t.csv": VIEJO, "motor/datos/composicion/runs/t_20.csv": NUEVO,
+              "motor/datos/composicion/runs/t_900.csv": VIEJO}, {"t": {"run_id": "10"}})
         v = self.resolver("t")
-        self.assertEqual((v.ruta, v.run, v.motivo), (self.d / "datos/composicion/runs/t_20.csv", "20", ""))
+        self.assertEqual((v.ruta, v.run, v.motivo), (self.d / "motor/datos/composicion/runs/t_20.csv", "20", ""))
 
     def test_csv_canonico_solo_si_es_del_run_publicado(self):
         repo(self.d, {"a": [(20, None)], "b": [(20, None)]},
-             {"datos/composicion/a.csv": VIEJO, "datos/composicion/b.csv": VIEJO},
+             {"motor/datos/composicion/a.csv": VIEJO, "motor/datos/composicion/b.csv": VIEJO},
              {"a": {"run_id": "20"}, "b": {"run_id": "10"}})
-        self.assertEqual(self.resolver("a").ruta, self.d / "datos/composicion/a.csv")
+        self.assertEqual(self.resolver("a").ruta, self.d / "motor/datos/composicion/a.csv")
         b = self.resolver("b")  # el publicado (20) no está versionado: sin vigente comparable, nunca el del run 10
         self.assertEqual((b.ruta, b.run), (None, "20"))
         self.assertIn("no tiene composición versionada", b.motivo)
@@ -70,20 +70,20 @@ class VigenteUnico(unittest.TestCase):
             self.assertEqual(bm.composicion_publicada("b"), (None, "20"))
 
     def test_sin_registro_en_el_visor_no_hay_vigente(self):
-        repo(self.d, {}, {"datos/composicion/c.csv": VIEJO}, {"c": {"run_id": "5"}})
+        repo(self.d, {}, {"motor/datos/composicion/c.csv": VIEJO}, {"c": {"run_id": "5"}})
         c = self.resolver("c")
         self.assertEqual((c.ruta, c.run), (None, None))
         self.assertIn("sin mapa publicado en el visor", c.motivo)
 
     def test_el_generador_vigente_sin_publicado_no_compite_y_dice_por_que(self):
-        repo(self.d, {"b": [(20, None)]}, {"datos/composicion/b.csv": VIEJO}, {"b": {"run_id": "10"}})
+        repo(self.d, {"b": [(20, None)]}, {"motor/datos/composicion/b.csv": VIEJO}, {"b": {"run_id": "10"}})
         from ddd_motor2.competicion import EntradaTerritorio
         s = Vigente(root=self.d).generar(EntradaTerritorio("b", {}, self.d / "g.json"), None, self.d / "out")
         self.assertEqual(s.estado, "SIN_VIGENTE")
         self.assertIn("run 20", s.detalle)
 
     def test_reanudar_compara_con_el_publicado(self):
-        repo(self.d, {"t": [(20, None)]}, {"datos/composicion/t.csv": VIEJO, "datos/composicion/runs/t_20.csv": NUEVO})
+        repo(self.d, {"t": [(20, None)]}, {"motor/datos/composicion/t.csv": VIEJO, "motor/datos/composicion/runs/t_20.csv": NUEVO})
         h_pub = hashlib.sha256(NUEVO.encode()).hexdigest()
         h_viejo = hashlib.sha256(VIEJO.encode()).hexdigest()
         with mock.patch("ddd_motor2.generadores.ROOT", self.d):
@@ -92,16 +92,16 @@ class VigenteUnico(unittest.TestCase):
 
     def test_la_huella_lleva_el_vigente_resuelto_y_no_el_registro_global(self):
         global_ = p30.huella_motor()["engine_files"]
-        self.assertIn("ddd_motor2/vigente.py", global_)
-        self.assertNotIn("orchestracion/publicaciones_visor.json", global_)  # cambia con cualquier publicación
-        repo(self.d, {"t": [(20, None)], "otro": [(5, None)]}, {"datos/composicion/runs/t_20.csv": NUEVO})
+        self.assertIn("motor/ddd_motor2/vigente.py", global_)
+        self.assertNotIn("motor/orchestracion/publicaciones_visor.json", global_)  # cambia con cualquier publicación
+        repo(self.d, {"t": [(20, None)], "otro": [(5, None)]}, {"motor/datos/composicion/runs/t_20.csv": NUEVO})
         h = lambda: p30.huella_vigente("t", self.d)  # noqa: E731
         antes = h()
         self.assertEqual((antes["run"], antes["ruta"], antes["sha256"]),
-                         ("20", "datos/composicion/runs/t_20.csv", hashlib.sha256(NUEVO.encode()).hexdigest()))
-        repo(self.d, {"t": [(20, None)], "otro": [(5, None), (6, None)]}, {"datos/composicion/runs/otro_6.csv": VIEJO})
+                         ("20", "motor/datos/composicion/runs/t_20.csv", hashlib.sha256(NUEVO.encode()).hexdigest()))
+        repo(self.d, {"t": [(20, None)], "otro": [(5, None), (6, None)]}, {"motor/datos/composicion/runs/otro_6.csv": VIEJO})
         self.assertEqual(h(), antes)  # publicar otro territorio no cambia la huella de t
-        repo(self.d, {"t": [(20, None), (30, None)]}, {"datos/composicion/runs/t_30.csv": VIEJO})
+        repo(self.d, {"t": [(20, None), (30, None)]}, {"motor/datos/composicion/runs/t_30.csv": VIEJO})
         self.assertNotEqual(h(), antes)  # publicar otro mapa de t, sí
         with mock.patch.object(p30, "ROOT", self.d):
             self.assertEqual(p30.huella_motor(root=self.d, territorio="t")["vigente"], h())
