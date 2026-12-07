@@ -4,11 +4,11 @@
   "territory_id": "aut17",
   "territory_name": "La Rioja",
   "edition": "2025",
-  "run_id": 43749332670,
-  "artifact_name": "ddd-state-43749332670-M06",
-  "artifact_sha256": "8ef7e023565a1ea4fcd7d2f9010f6e3148e7fd18f838d6711c2f7b527b85bd00",
-  "source_commit": "e85661be572871495b1377dfd0c070a2350798d5",
+  "run_id": 47713023418,
+  "artifact_name": "ddd-state-47713023418-M06-campaign-47713023418-1--01--aut17",
+  "artifact_sha256": "360181e5be8084653aa9c726ac938eae13006e9eb745b288205af3a8804a763b",
+  "source_commit": "e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut17/evidencia/generaciones_m06/43749332670.json"
+  "producer_manifest_path": "territorios/aut17/evidencia/generaciones_m06/47713023418.json"
 }
