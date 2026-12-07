@@ -1,5 +1,5 @@
 {
- "commit_base": "eadc436053807ee0ea460886bb961b2e79b2a0e6",
+ "commit_base": "e1b71674a5a9e1813597b655afe9f329d69736ba",
  "huellas": {
   "configuracion/m04_engine.json": "3bcf39dc6602aa131d964ada9489e52d9c9a055547260aa611e8577a7cb80384",
   "configuracion/notacion_territorial.csv": "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee",
@@ -522,6 +522,10 @@
   "documentacion/R015_COMPONENTES_NORMALIZADOS.tsv": {
    "origen": "documentacion/R015_COMPONENTES_NORMALIZADOS.tsv",
    "sha256": "607267872733c22a703b0c773a01fd5f0af868a836dc694dcf1389614ba43bd9"
+  },
+  "documentacion/REGISTRO_DE_CAMBIOS.md": {
+   "origen": "documentacion/REGISTRO_DE_CAMBIOS.md",
+   "sha256": "6b3350713651249c3311a178832e04ae7cd1de45b0a06236f6d52c0900f1e268"
   },
   "documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md": {
    "origen": "documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md",
@@ -1991,10 +1995,6 @@
    "origen": "tests/skips_declarados.json",
    "sha256": "f30353e3a727ace3e97f8c2bbf63a52852ab17eb99fdf761393a5f1d44c20d04"
   },
-  "tests/test_000_integration_138_140.py": {
-   "origen": "tests/test_000_integration_138_140.py",
-   "sha256": "4e4b352a148340412eb46feb1b412323fb7f86082a9fc1e64c4eb3ae5045f10c"
-  },
   "tests/test_00_manifest_scope.py": {
    "origen": "tests/test_00_manifest_scope.py",
    "sha256": "6827b695d96b2a18af21918406223aed5526a581faf16117594cfc3b09f8911b"
@@ -2170,10 +2170,6 @@
   "tests/test_ensemble_grafo_aristas_debiles.py": {
    "origen": "tests/test_ensemble_grafo_aristas_debiles.py",
    "sha256": "f53ce9660d00c67e9ecf78b1f18d4228a0a380cf59c207f5d17f564629c5ee56"
-  },
-  "tests/test_ensemble_integration.py": {
-   "origen": "tests/test_ensemble_integration.py",
-   "sha256": "b61ac926648d9a88449c19a8db0ec81ca5ea60d39cb2ff96ee538ee7a026d34b"
   },
   "tests/test_ensemble_multipart_salamanca.py": {
    "origen": "tests/test_ensemble_multipart_salamanca.py",

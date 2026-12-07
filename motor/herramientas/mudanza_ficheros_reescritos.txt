@@ -66,6 +66,7 @@ documentacion/POLITICA_TOPOLOGIA_TERRITORIAL.md
 documentacion/PREINSCRIPCION_OSF.md
 documentacion/PUBLICACION_ZENODO.md
 documentacion/R015_COMPONENTES_NORMALIZADOS.tsv
+documentacion/REGISTRO_DE_CAMBIOS.md
 documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md
 documentacion/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md
 documentacion/autorizaciones/2026-11-14_historico-paso-a-49x6.md
@@ -433,7 +434,6 @@ tests/generar_equivalencias_5_0_0.py
 tests/legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py
 tests/legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py
 tests/skips_declarados.json
-tests/test_000_integration_138_140.py
 tests/test_00_manifest_scope.py
 tests/test_adaptador_clm_2023.py
 tests/test_adaptador_crem_murcia_2023.py
@@ -478,7 +478,6 @@ tests/test_electoral_polling_aggregate_records.py
 tests/test_electoral_reconciliation.py
 tests/test_ensemble_exencion_suelo.py
 tests/test_ensemble_grafo_aristas_debiles.py
-tests/test_ensemble_integration.py
 tests/test_ensemble_multipart_salamanca.py
 tests/test_ensemble_multiterritorio.py
 tests/test_equivalencia_seccionados.py
