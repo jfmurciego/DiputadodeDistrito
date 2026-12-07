@@ -133,7 +133,8 @@ class D(dict):
 
 
 def evaluar(expr: str, **ctx):
-    """Evalúa una expresión `${{ ... }}` del subconjunto que usan los `if:` de P00 (==, !=, &&, ||, !, cancelled(), success(), always())."""
+    """Evalúa una expresión `${{ ... }}` del subconjunto que usan los `if:` de P00 (==, !=, &&, ||, !, cancelled(), success(), always()).
+    Límites: sin `contains()`/`startsWith()` y las comparaciones de cadenas distinguen mayúsculas (Actions no): si un `if:` los usa, el eval falla (ruidoso, no verde)."""
     e = re.sub(r"^\$\{\{|\}\}$", "", expr.strip()).strip()
     e = e.replace("&&", " and ").replace("||", " or ")
     e = re.sub(r"!(?!=)", " not ", e)
