@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.982
+Versión: 1.0.983
 Fecha: 2026-12-07
-Alcance: T-599 — bajar_fuentes.sh 1.3.5: el control D-198 vuelca el diagnóstico de las tablas de población
+Alcance: T-750 — Mudanza de la raíz, fase 1 (D-293)
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-07_t599-volcado-d198.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9596242b508db3de5e9fe0e66ea1183cf917d2a0
+Cambios/motivo: entrada docs/registro/2026-12-06_claude-mudanza-fase1.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:fb2bb4b31042e88eb84fa6a3325c6af7e972aab6
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9596242b508db3de5e9fe0e66ea1183cf917d2a0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.983 · [2026-12-06 — T-750 — Mudanza de la raíz, fase 1 (D-293)](registro/2026-12-06_claude-mudanza-fase1.md)
 - 1.0.982 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.5: el control D-198 vuelca el diagnóstico de las tablas de población](registro/2026-12-07_t599-volcado-d198.md)
 - 1.0.981 · [2026-12-07 — T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`](registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md)
 - 1.0.980 · [2026-12-07 — T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)](registro/2026-12-07_t599-ensayo-en-seco.md)
