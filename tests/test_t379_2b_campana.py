@@ -27,8 +27,8 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2b_workflows"
 HUELLAS = {
     "p10-fuentes": "7158168671f75febb32cdf593cd817d369f01e8e2796ea65c7997be3935bb010",
-    "p20-distritos": "ea352f8006e6834306adfb50b59bb94d372072e6375147cb98ec2ff501e2432e",
-    "p30-resultados-electorales": "2009875c66d6a6aaed26dbe8aeb4a9a98051f9cf1a7095c02698cb0ebb3294b5",
+    "p20-distritos": "28c053f3a3f293afef49b80895500778f003c17a6511e9ea1ce1167fb0cf4992",
+    "p30-resultados-electorales": "5a7fc072d9a18f56ef6ec4a390a36e1f7f3d9630bebf09e02c145368bb9e9195",
 }
 REGISTRO = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
                       r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|"

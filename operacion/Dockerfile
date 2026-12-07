@@ -13,16 +13,16 @@ WORKDIR /app
 RUN apt-get update \
  && apt-get install --yes --no-install-recommends git jq \
  && rm -rf /var/lib/apt/lists/*
-COPY operacion/requirements.lock /app/requirements.lock
-COPY operacion/requirements-gerrychain-m05.lock /app/requirements-gerrychain-m05.lock
-COPY operacion/requirements-exacto.lock /app/requirements-exacto.lock
+COPY operacion/requirements.lock /app/operacion/requirements.lock
+COPY operacion/requirements-gerrychain-m05.lock /app/operacion/requirements-gerrychain-m05.lock
+COPY operacion/requirements-exacto.lock /app/operacion/requirements-exacto.lock
 RUN python -m pip install --no-cache-dir --upgrade pip==25.2 \
- && python -m pip install --no-cache-dir -r /app/requirements.lock \
+ && python -m pip install --no-cache-dir -r /app/operacion/requirements.lock \
  && python -m pip install --no-cache-dir pytest==8.4.2 \
- && python -m pip install --no-cache-dir --no-deps --require-hashes -r /app/requirements-exacto.lock \
+ && python -m pip install --no-cache-dir --no-deps --require-hashes -r /app/operacion/requirements-exacto.lock \
  && python -m venv /opt/ddd-gerrychain \
  && /opt/ddd-gerrychain/bin/python -m pip install --no-cache-dir --upgrade pip==25.2 \
- && /opt/ddd-gerrychain/bin/python -m pip install --no-cache-dir -r /app/requirements-gerrychain-m05.lock
+ && /opt/ddd-gerrychain/bin/python -m pip install --no-cache-dir -r /app/operacion/requirements-gerrychain-m05.lock
 COPY . /app
-RUN chmod +x /app/procedimiento.sh
-ENTRYPOINT ["/app/procedimiento.sh"]
+RUN chmod +x /app/operacion/procedimiento.sh
+ENTRYPOINT ["/app/operacion/procedimiento.sh"]

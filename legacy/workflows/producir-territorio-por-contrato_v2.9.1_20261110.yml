@@ -405,7 +405,7 @@ jobs:
           -e DDD_PARAMS="$PARAMS" -e DDD_RUN_ID="$RUN_ID"
           -e DDD_FROM_STAGE="$STAGE" -e DDD_TO_STAGE="$STAGE"
           -e DDD_CHAIN_STATE="$RUNS_DIR/CHAIN_STATE.json"
-          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
+          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/operacion/procedimiento.sh
       - name: Empaquetar checkpoint acumulado del módulo
         shell: bash
         run: |

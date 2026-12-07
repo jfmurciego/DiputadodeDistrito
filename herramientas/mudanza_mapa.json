@@ -178,6 +178,7 @@
     "web/workers/**"
   ],
   "raices_conocidas": [
+    "app",
     "ROOT",
     "root",
     "REPO_ROOT",

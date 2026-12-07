@@ -1073,7 +1073,7 @@ jobs:
           -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.entrada.outputs.optimization_algorithm }}"
           -e DDD_GERRYCHAIN_ENTRYPOINT="${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || needs.entrada.outputs.gerrychain_entrypoint }}"
           -e DDD_REQUIRE_UNIQUE_HASHES="${{ needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' || (needs.entrada.outputs.require_unique_hashes == 'true') }}"
-          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
+          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/operacion/procedimiento.sh
           2>&1 | tee ".ddd-logs/$STAGE.log"
       - name: P26 entorno del motor 2
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' }}
@@ -1134,7 +1134,7 @@ jobs:
           -e DDD_FROM_STAGE="$STAGE" -e DDD_TO_STAGE="$STAGE"
           -e DDD_CHAIN_STATE="$RUNS_DIR/CHAIN_STATE.json"
           -e DDD_OPTIMIZATION_ALGORITHM="${{ needs.entrada.outputs.optimization_algorithm }}"
-          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
+          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/operacion/procedimiento.sh
           2>&1 | tee ".ddd-logs/M06_P30.log"
       - name: P26 verificar que el M06 es el plan ganador
         if: ${{ env.STAGE == 'M06' && needs.entrada.outputs.motor == 'motor2' && steps.p30.outputs.rehacer_m06 == 'true' }}

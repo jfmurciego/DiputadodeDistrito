@@ -29,8 +29,8 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3b_workflows"
 HUELLAS = {
     "p10-fuentes": "a540e54a9f814e41d21fafe27997063e689f5dd66373db98601e38e0fabe3c74",
-    "p20-distritos": "145d5aeb9477df17d1f2955a34266a465128d59daeede2947e7e31cce05a48ea",
-    "p30-resultados-electorales": "2ae19e9ac403c942cb1820448f32e2336b1fdf11958711ad6c02b392f3444a59",
+    "p20-distritos": "0f891f9b5bb367a7147d34d96a61c818d82af50ce4b9f0c55766d153217e5524",
+    "p30-resultados-electorales": "ff7c1dea8d50f6e4d4ad2ca8ff22e8e776e500b12aaa301c597c5fe4fb7ae314",
 }
 VERSION_CONGELADA = {"p10-fuentes": "1.0.8", "p20-distritos": "1.0.2", "p30-resultados-electorales": "1.0.5"}  # las de main (puesta al día 29-11)
 # Pares que el grafo deja en paralelo pero las condiciones excluyen: pre_m04_diagnostic solo corre con

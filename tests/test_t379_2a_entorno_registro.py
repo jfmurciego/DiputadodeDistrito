@@ -25,8 +25,8 @@ FIX = ROOT / "tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
     "auto-merge": ("1.3.2", "893d08a77c02ad5fedd30c68d6c2b934567d0f3f21f383dc6f768d312f8228b1"),
     "p10-fuentes": ("1.0.1", "7140bb4c99deb250d062d87bfedc8a90994a125dd24ca337b90e9c60f15a14f4"),
-    "p20-distritos": ("1.0.1", "0d40de1f95927e386b05ddb83747a6b1304e5c1daf25823fa966ba866da6c71f"),
-    "p30-resultados-electorales": ("1.0.3", "f4b62342affa5d3a5a0478b187a3ac693e74ad3a9cefe4377eaac249c06405b1"),
+    "p20-distritos": ("1.0.1", "2bccf96fe5a383e2d62fbe56084dc499fe49f63f92a632ded09253695c6b6db9"),
+    "p30-resultados-electorales": ("1.0.3", "a96802328fc7eb5cf9a0cc989ac0097f7b877067822b60ce13797d607f9947bb"),
     "p40-publicacion": ("1.5.0", "14114f87ec24fab53b616df34aa034ba5bdfc089437c0c6cd66eb75cda744ed5"),
     "p70-archivo": ("1.1.5", "ac0133866b1c6b43ca9b1c74ce011f8692c559bc2084267e689936cf0f781c52"),
     "p90-automatico": ("1.4.0", "185f35a3cdc98591ebc260d7a9b30edcf02e6a1a526ccb497bb69e008b09249d"),

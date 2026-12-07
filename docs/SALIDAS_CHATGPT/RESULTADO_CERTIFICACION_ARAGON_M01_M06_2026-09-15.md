@@ -15,7 +15,7 @@ No se ha ejecutado ni promovido **Aragón-10** ni **Aragón-50**.
 ## 2. HEAD y runs relevantes
 
 - HEAD de partida indicado al abrir esta intervención: `ea6b305640af34f700e1954315f66314b1219035`.
-- Primer intento de certificación: run `34959925108`, sobre `d4d6da38b07ee5a668c533a4b8501d6ad6a116c1`, **FAIL antes de M01** por `permission denied` al ejecutar `/app/procedimiento.sh` dentro del contenedor. Este run no aporta conclusión territorial.
+- Primer intento de certificación: run `34959925108`, sobre `d4d6da38b07ee5a668c533a4b8501d6ad6a116c1`, **FAIL antes de M01** por `permission denied` al ejecutar `/app/operacion/procedimiento.sh` dentro del contenedor. Este run no aporta conclusión territorial.
 - Corrección del arranque del workflow: commit `9846b0e29b7de10878b7b947d9529a029883758e`; CI `Pruebas DDD — R015` run `34960497443`, `SUCCESS`.
 - HEAD ejecutado por la certificación válida: `5e151b38e686daa9c1c552741be6f0e638d599c6`.
 - Run territorial canónico: `34960965537`, `SUCCESS`.

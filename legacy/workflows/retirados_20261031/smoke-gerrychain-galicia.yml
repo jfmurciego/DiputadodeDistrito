@@ -99,7 +99,7 @@ jobs:
             -e DDD_TO_STAGE=M06 \
             -e DDD_CHECKPOINT_MANIFEST=/app/.ddd-smoke/PRODUCTOS.json \
             -e DDD_CHECKPOINT_CACHE_DIR="/app/$CACHE_DIR" \
-            --entrypoint /bin/bash ddd-smoke:${GITHUB_SHA} /app/procedimiento.sh
+            --entrypoint /bin/bash ddd-smoke:${GITHUB_SHA} /app/operacion/procedimiento.sh
 
       - name: Verificar wiring y contrato de salida M05
         shell: bash
