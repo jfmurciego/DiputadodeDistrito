@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ModularChainIntegrationTests(unittest.TestCase):
     def fixture(self, raw: str) -> tuple[Path, Path, Path]:
         root = Path(raw)
+        (root / "operacion").mkdir()
         shutil.copy2(ROOT / "operacion/procedimiento.sh", root / "operacion/procedimiento.sh")
         (root / "modulos").mkdir()
         (root / "herramientas").mkdir()

@@ -96,7 +96,7 @@ class Calculos(unittest.TestCase):
 
     def test_costes_desde_libro(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "pruebas/evals").mkdir()
+            (Path(d) / "pruebas/evals").mkdir(parents=True)
             (Path(d) / "pruebas/evals/LIBRO_DE_COSTES.md").write_text(
                 "- 2026-11-07 · revisor · PR #425: 92.390 tokens.\n- 2026-11-07 · forense · sin cifra\n"
                 "| Fecha | Agente | Modelo | Etiqueta | Casos | Aciertos | % | Tokens | A la primera |\n|---|---|---|---|---|---|---|---|---|\n"

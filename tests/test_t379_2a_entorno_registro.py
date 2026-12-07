@@ -27,7 +27,7 @@ HUELLAS = {
     "p10-fuentes": ("1.0.1", "7140bb4c99deb250d062d87bfedc8a90994a125dd24ca337b90e9c60f15a14f4"),
     "p20-distritos": ("1.0.1", "0d40de1f95927e386b05ddb83747a6b1304e5c1daf25823fa966ba866da6c71f"),
     "p30-resultados-electorales": ("1.0.3", "f4b62342affa5d3a5a0478b187a3ac693e74ad3a9cefe4377eaac249c06405b1"),
-    "p40-publicacion": ("1.5.0", "6e958c5b0545b8e793d96c9b198d62a8519474ed23fda20358e4d66de782ad92"),
+    "p40-publicacion": ("1.5.0", "14114f87ec24fab53b616df34aa034ba5bdfc089437c0c6cd66eb75cda744ed5"),
     "p70-archivo": ("1.1.5", "ac0133866b1c6b43ca9b1c74ce011f8692c559bc2084267e689936cf0f781c52"),
     "p90-automatico": ("1.4.0", "185f35a3cdc98591ebc260d7a9b30edcf02e6a1a526ccb497bb69e008b09249d"),
 }

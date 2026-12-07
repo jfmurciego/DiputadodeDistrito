@@ -32,7 +32,7 @@ FIX = ROOT / "tests" / "fixtures" / "t372_workflows"
 SHAS = {
     "desplegar-visor-publico_3.6.0.yml": "2fc437f9fd91cc1eedff2e12fa4326ef525c638e727cab1d21128704595f9ae7",
     "cadena-publicacion_1.1.0.yml": "e790d97be0e65fb9966b8d6cc6910a9fb2c815830900ea492e87cac5370c0ca2",
-    "reutilizable-publicar-sitio_3.17.0.yml": "dc27560e366704e1f45aa13cc9ae5af85ba0e815c59fc4bb6597a4a5fa3fb6bd",
+    "reutilizable-publicar-sitio_3.17.0.yml": "e52f91f9e16d5f4a0297ff2564ea7febd841179b70b187d1b90499dddd3555cc",
 }
 # Las únicas sustituciones permitidas en el cuerpo del publicador: sus entradas pasan a salidas del job `preparar` (o del propio `inputs` del workflow_call).
 SUSTITUCIONES = [

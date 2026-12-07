@@ -14,7 +14,7 @@
 # CAMBIOS 2.9.4 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # ANTERIOR: legacy/procedimiento.sh/procedimiento_v2.9.3_20261112.sh
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; cd "$ROOT"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 PARAMS="${DDD_PARAMS:-territorios/aut02/config/aut02_2025.yaml}"
 MODO="${DDD_MODO:-completo}"
 RUN_ID="${DDD_RUN_ID:-${GITHUB_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)}}"

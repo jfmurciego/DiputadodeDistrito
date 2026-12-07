@@ -43,7 +43,7 @@ class PrepararPortadaV2Tests(unittest.TestCase):
         preparar_portada(self.site)
         v1 = (self.site / "v1" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<base href="../">', v1)
-        for relative in ['styles.css', 'app.js', 'escenarios.js', 'web/dashboard/']:
+        for relative in ['styles.css', 'app.js', 'escenarios.js', 'dashboard/']:  # mudanza:sitio
             self.assertIn(relative, v1)
             for site_root in [
                 "https://diputadodedistrito.es/",

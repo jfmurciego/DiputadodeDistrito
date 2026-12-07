@@ -32,9 +32,6 @@ class Mudanza(unittest.TestCase):
             self.assertTrue((RAIZ / e["destino"]).exists() or e["destino"].endswith("/"), e["destino"])
 
     def test_no_queda_ruta_vieja(self):
-        # Solo en un árbol con git (la imagen de CI no lo trae).
-        if not (RAIZ / ".git").exists():
-            self.skipTest("sin .git")
         self.assertEqual(mudanza.rutas_viejas(), [])
 
     def test_reescritura(self):

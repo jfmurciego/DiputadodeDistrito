@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p90-automatico.yml"
 ZEROS = "0" * 40
 # Un test lee la web si cita «web/visor/v4», la compone por partes (ROOT / "web/visor" / "v4") o recorre web/visor/ (rglob, glob, walk).
-LEE_LA_WEB = re.compile(r"""web/visor/v4|["']visor["']\s*/\s*["']v4["']|["']visor["'][^\n]*\b(rglob|walk|glob)\b|\b(rglob|walk)\b[^\n]*["']visor["']""")
+LEE_LA_WEB = re.compile(r"""web/visor/v4|["'](?:web/)?visor["']\s*/\s*["']v4["']|["'](?:web/)?visor["'][^\n]*\b(rglob|walk|glob)\b|\b(rglob|walk)\b[^\n]*["'](?:web/)?visor["']""")
 
 
 def cargar():

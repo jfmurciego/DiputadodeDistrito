@@ -9,7 +9,7 @@
 # ANTERIOR: ninguno — contrato nuevo.
 schema_version: 1.0.0
 evidence:
-  r023: datos/resultados/diagnosticos/gh-34688393979/RESUMEN_R023.json
+  r023: resultados/diagnosticos/gh-34688393979/RESUMEN_R023.json
 policies:
   land_connected:
     required_global_components: 1

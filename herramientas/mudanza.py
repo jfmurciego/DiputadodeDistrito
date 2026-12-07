@@ -48,7 +48,11 @@ def _git(*args: str) -> str:
 
 
 def ficheros_versionados() -> list[str]:
-    return [f for f in _git("ls-files").split("\n") if f]
+    """Ficheros versionados; sin `.git` (imagen de CI), todo el árbol salvo caches y `.git`."""
+    if (RAIZ / ".git").exists():
+        return [f for f in _git("ls-files").split("\n") if f]
+    return sorted(p.relative_to(RAIZ).as_posix() for p in RAIZ.rglob("*")
+                  if p.is_file() and ".git" not in p.parts and "__pycache__" not in p.parts)
 
 
 def _coincide(rel: str, patrones: list[str]) -> bool:
@@ -108,7 +112,7 @@ def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
         return True
     m = re.search(r"([\w.${}-]*)$", texto[max(0, ini - 40):ini - 1])
     previo = (m.group(1) if m else "").strip("${}")
-    return previo in raices or previo == ""
+    return previo in raices  # una barra inicial (`"/visor/..."`) es URL absoluta del sitio, no ruta del repositorio
 
 
 _RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2""")
@@ -130,11 +134,19 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             return m.group(0)  # nombre suelto de carpeta: prosa o identificador; solo los literales de código
         if not _predecesor_ok(texto, m.start("n"), raices):
             return m.group(0)
+        ini_l = texto.rfind("\n", 0, m.start("n")) + 1
+        fin_l = texto.find("\n", m.end("n"))
+        if "mudanza:sitio" in texto[ini_l: fin_l if fin_l >= 0 else len(texto)]:
+            return m.group(0)  # línea marcada: ruta del sitio publicado, no del repositorio
         cuenta[n] += 1
         return orig[n] + m.group("s")
 
     res = rx.sub(sub, texto)
-    if rel.endswith(".py") and alt:
+    # lista de rutas de `git add` de P40: `datos_abiertos` suelto entre dos rutas (nombre de carpeta sin barra)
+    res, k = re.subn(r"(datos/resultados )datos_abiertos( datos/composicion)", r"\1datos/abiertos\2", res)
+    if k:
+        cuenta["datos_abiertos (lista de rutas)"] += k
+    if rel.endswith((".py", ".js", ".mjs", ".cjs")) and alt:
         def lit_barra(m: re.Match) -> str:
             cuenta[m.group("n")] += 1
             return m.group(1) + m.group(2) + orig[m.group("n")] + m.group(2)
@@ -260,7 +272,7 @@ def refijar_fixtures(mapa: dict) -> int:
     orig = origenes(mapa, ficheros_versionados())
     cambios: dict[str, str] = {}
     for f in ficheros_versionados():
-        if not (f.startswith("tests/fixtures/") and f.endswith((".yml", ".yaml"))):
+        if not (f.startswith("tests/fixtures/") and f.endswith((".yml", ".yaml"))) or "/raiz_congelada" in f:
             continue
         t = _leer(RAIZ / f)
         if t is None:
@@ -279,8 +291,34 @@ def refijar_fixtures(mapa: dict) -> int:
     return len(cambios)
 
 
+def overlay_raiz_congelada(base: str = "origin/main") -> int:
+    """Ficheros de las zonas de estado que la mudanza reescribe y que la raíz congelada de aee8215e espera con su sha256 viejo:
+    se guarda su versión anterior en el overlay del fixture (solo si casa con el manifiesto)."""
+    import hashlib
+    fix = RAIZ / "tests/fixtures/raiz_congelada_aee8215e"
+    manifiesto = json.loads((fix / "MANIFEST.json").read_text(encoding="utf-8"))
+    files = manifiesto.get("files", manifiesto)
+    n = 0
+    for rel, sha in files.items():
+        if not isinstance(sha, str) or not (RAIZ / rel).is_file():
+            continue
+        if hashlib.sha256((RAIZ / rel).read_bytes()).hexdigest() == sha or (fix / "overlay" / rel).is_file():
+            continue
+        try:
+            viejo = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=RAIZ)
+        except subprocess.CalledProcessError:
+            continue
+        if hashlib.sha256(viejo).hexdigest() == sha:
+            (fix / "overlay" / rel).parent.mkdir(parents=True, exist_ok=True)
+            (fix / "overlay" / rel).write_bytes(viejo)
+            n += 1
+    return n
+
+
 def cmd_refijar(_args) -> int:
     print(f"fixtures de workflows refijados: {refijar_fixtures(cargar_mapa())}")
+    if (RAIZ / ".git").exists():
+        print(f"overlay de la raíz congelada ampliado: {overlay_raiz_congelada()}")
     return 0
 
 

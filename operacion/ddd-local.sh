@@ -12,7 +12,7 @@
 # ANTERIOR: legacy/ddd-local.sh/ddd-local_v1.0.0_20261112.sh
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 IMAGE="${DDD_LOCAL_IMAGE:-ddd-local:1.0}"
 
