@@ -111,7 +111,13 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   {
     echo "## Control D-198 de las tablas de población (diagnóstico)"
     echo "### Entorno"
-    python3 -E -c "import sys,shapely,geopandas,pyproj,pyogrio;print('Python',sys.version.split()[0],'| shapely',shapely.__version__,'GEOS',shapely.geos_version_string,'| geopandas',geopandas.__version__,'| pyproj',pyproj.__version__,'PROJ',pyproj.proj_version_str,'| pyogrio',pyogrio.__version__,'GDAL',pyogrio.__gdal_version_string__)" 2>/dev/null || echo "versiones de shapely/geopandas/pyproj/pyogrio no disponibles"
+    # Un script en el temporal (no `-c`): con `-c` el directorio actual, la carpeta de datos, entraría en sys.path
+    cat > "$CTRL/versiones.py" <<'PY'
+import sys, shapely, geopandas, pyproj, pyogrio
+print('Python', sys.version.split()[0], '| shapely', shapely.__version__, 'GEOS', shapely.geos_version_string, '| geopandas', geopandas.__version__,
+      '| pyproj', pyproj.__version__, 'PROJ', pyproj.proj_version_str, '| pyogrio', pyogrio.__version__, 'GDAL', pyogrio.__gdal_version_string__)
+PY
+    python3 -E "$CTRL/versiones.py" 2>/dev/null || echo "versiones de shapely/geopandas/pyproj/pyogrio no disponibles"
     python3 -I - "$CTRL/shas.tsv" "$CTRL/tablas/informe_provincias.csv" "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv" <<'PY' || echo "diagnóstico no disponible"
 import csv, sys
 shas, nuevo, viejo = sys.argv[1:4]

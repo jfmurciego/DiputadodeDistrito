@@ -5,6 +5,7 @@ población simulada que escribe cinco tablas (una puede salir distinta). Con tab
 distinta: exit 1, aviso D-198 y NINGUNA tabla ni informe en la carpeta destino (ni restos temporales).
 """
 import hashlib
+import re
 import json
 import os
 import shutil
@@ -42,7 +43,7 @@ else:  # nuevo informe: Barcelona APARTADA en 2019-11, Madrid cambia de poblaci�
     (d / "informe_provincias.csv").write_text(
         "elección,provincia,secciones,población,estado,motivo\\n"
         "2019-11,08,3613,5700000,APARTADA,0801001001: sin sucesora única (empate)\\n"
-        "2019-11,28,4417,6700000,ok,\\n2019-11,22,300,220000,ok,\\n", encoding="utf-8")
+        "2019-11,28,4417," + os.environ.get("STUB_INFORME_POB", "6700000") + ",ok,\\n2019-11,22,300,220000,ok,\\n", encoding="utf-8")
 """ % (EPOCAS,)
 
 
@@ -109,49 +110,77 @@ class Arbol(unittest.TestCase):
         return r, destino
 
 class DiagnosticoD198(Arbol):
-    """1.3.5: el control compara las CINCO tablas y vuelca el diagnóstico al resumen del job; el D-198 no cambia."""
+    """1.3.5: el control compara las CINCO tablas y vuelca el diagnóstico al resumen del job; el D-198 no cambia. Se parsea el resumen (estructuras)."""
 
     def correr_con_resumen(self, altera=None, extra=None):
         resumen = self.raiz / "resumen.md"
         resumen.write_text("", encoding="utf-8")
         r, d = self.correr(altera=altera, extra={"GITHUB_STEP_SUMMARY": str(resumen), **(extra or {})})
-        return r, d, resumen.read_text(encoding="utf-8")
+        return r, d, parsear(resumen.read_text(encoding="utf-8"))
 
     def test_dos_tablas_distintas_se_nombran_las_dos_y_el_resumen_trae_el_diagnostico(self):
         r, d, md = self.correr_con_resumen(altera="2016-06,2019-11")
-        self.assertEqual(r.returncode, 1)
-        for e in ("2016-06", "2019-11"):  # no se detiene en la primera
-            self.assertIn(f"ERROR control D-198: poblacion_seccion_{e}.csv", r.stderr)
-        self.assertEqual(sorted(p.name for p in d.glob("poblacion_seccion_*.csv")), [])  # nada se deja
-        self.assertEqual(list(self.tmp.iterdir()), [])
-        self.assertIn("poblacion_seccion_2016-06.csv: DISTINTA", md)
-        self.assertIn("poblacion_seccion_2019-11.csv: DISTINTA", md)
-        self.assertIn("poblacion_seccion_2015-12.csv: IGUAL", md)
-        self.assertIn("- 2019-11 prov 08: 3613 secc, 5700000 hab | T-364: 3613 secc, 5622654 hab, estado ok | motivo: 0801001001: sin sucesora única (empate)", md)
-        self.assertIn("- 2019-11 prov 28: 6700000 vs 6641046 hab (+58954), 4417 vs 4417 secc", md)  # mayor diferencia entre las ok
-        self.assertIn("### Entorno", md)
+        self.assertEqual((r.returncode, [l.split()[3] for l in r.stderr.splitlines() if l.startswith("ERROR control D-198")]),
+                         (1, ["poblacion_seccion_2016-06.csv", "poblacion_seccion_2019-11.csv"]))  # no se detiene en la primera
+        self.assertEqual((sorted(p.name for p in d.glob("poblacion_seccion_*.csv")), list(self.tmp.iterdir())), ([], []))  # nada se deja
+        self.assertEqual({f: v[0] for f, v in md["tablas"].items()},
+                         {f"poblacion_seccion_{e}.csv": ("DISTINTA" if e in ("2016-06", "2019-11") else "IGUAL") for e in EPOCAS})
+        self.assertEqual(md["apartadas"], [("2019-11", "08", "3613 secc, 5700000 hab", "3613 secc, 5622654 hab, estado ok", "0801001001: sin sucesora única (empate)")])
+        self.assertEqual(md["mayores"], [("2019-11", "28", "6700000 vs 6641046 hab (+58954), 4417 vs 4417 secc"),
+                                         ("2019-11", "22", "220000 vs 220000 hab (+0), 300 vs 300 secc")])  # por diferencia absoluta
+        self.assertEqual(md["secciones"][:2], ["Control D-198 de las tablas de población (diagnóstico)", "Entorno"])
 
     def test_tambien_si_pasa_deja_las_versiones_y_las_cinco_tablas_iguales(self):
         r, d, md = self.correr_con_resumen()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(md.count(": IGUAL"), 5)
-        self.assertNotIn("DISTINTA", md)
-        self.assertIn("### Entorno", md)
+        self.assertEqual([v[0] for v in md["tablas"].values()], ["IGUAL"] * 5)
+        self.assertEqual(md["secciones"][1], "Entorno")
         self.assertEqual(sorted(p.name for p in d.glob("poblacion_seccion_*.csv")), [f"poblacion_seccion_{e}.csv" for e in EPOCAS])
 
-    def test_un_informe_ilegible_no_cambia_el_resultado(self):
-        r, d, md = self.correr_con_resumen(extra={"STUB_INFORME_ROTO": "1"})
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("informe de provincias no legible", md)
-        r, d, md = self.correr_con_resumen(altera="2019-04", extra={"STUB_INFORME_ROTO": "1"})
-        self.assertEqual(r.returncode, 1)  # el D-198 sigue parando
-        self.assertIn("poblacion_seccion_2019-04.csv: DISTINTA", md)
+    def test_un_diagnostico_que_falla_de_verdad_no_cambia_el_resultado(self):
+        """Informe nuevo ilegible; informe de T-364 ausente; población no entera: pasa o para exactamente como sin diagnóstico."""
+        viejo = self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv"
+        casos = (("informe nuevo ilegible", {"STUB_INFORME_ROTO": "1"}, None, False),
+                 ("informe de T-364 ausente", {}, "ausente", False),
+                 ("población no entera", {"STUB_INFORME_POB": "muchos"}, None, True))
+        for nombre, extra, quitar, sin_diagnostico in casos:
+            for altera, rc in ((None, 0), ("2019-04", 1)):
+                with self.subTest(caso=nombre, altera=altera):
+                    shutil.rmtree(self.raiz / "fuentes", ignore_errors=True)
+                    contenido = viejo.read_text(encoding="utf-8") if viejo.exists() else None
+                    if quitar:
+                        viejo.unlink()
+                    try:
+                        r, d, md = self.correr_con_resumen(altera=altera, extra=extra)
+                    finally:
+                        if contenido is not None:
+                            viejo.write_text(contenido, encoding="utf-8")
+                    self.assertEqual(r.returncode, rc, r.stderr)
+                    self.assertEqual((md["secciones"].count("Entorno"), md["no_disponible"]), (1, sin_diagnostico))  # el volcado empezó; solo la población rota lo aborta
 
     def test_sin_resumen_de_actions_no_escribe_nada_fuera_del_temporal(self):
         r, d = self.correr(altera="2019-11")
-        self.assertEqual(r.returncode, 1)
-        self.assertEqual(sorted(p.name for p in self.raiz.parent.iterdir()), ["bin", "r2", "raiz", "tmp", "usuario"])
-        self.assertEqual(list(d.glob("*.md")), [])
+        self.assertEqual((r.returncode, sorted(p.name for p in self.raiz.parent.iterdir()), list(d.glob("*.md"))),
+                         (1, ["bin", "r2", "raiz", "tmp", "usuario"], []))
+
+    def test_el_diagnostico_no_mete_la_carpeta_de_datos_en_el_camino_de_busqueda(self):
+        """Módulos plantados en la carpeta de datos (que es el cwd) con el nombre de los que importa el diagnóstico: no se ejecutan (marca PLANTADO)."""
+        datos = self.raiz / "fuentes"
+        datos.mkdir(exist_ok=True)
+        for m in ("shapely", "geopandas", "pyproj", "pyogrio"):
+            (datos / f"{m}.py").write_text("open('PLANTADO', 'w').close()\nraise SystemExit(99)\n", encoding="utf-8")
+        r, d, md = self.correr_con_resumen()
+        self.assertEqual((r.returncode, (datos / "PLANTADO").exists()), (0, False), r.stderr)
+
+
+def parsear(md: str) -> dict:
+    """Resumen del job → estructuras: secciones (títulos), tablas {fichero: (estado, real, esperado)}, apartadas [(elección, prov, nueva, T-364, motivo)], mayores."""
+    t = {"secciones": re.findall(r"(?m)^#+ (.+)$", md), "no_disponible": "diagnóstico no disponible" in md}
+    t["tablas"] = {m[0]: (m[1], m[2], m[3]) for m in re.findall(r"(?m)^- (poblacion_seccion_\S+): (IGUAL|DISTINTA) (\w{8}) / (\w{8})$", md)}
+    t["apartadas"] = [m for m in re.findall(r"(?m)^- (\S+) prov (\d\d): (.+?) \| T-364: (.+?) \| motivo: (.*)$", md)]
+    ap = {(m[0], m[1]) for m in t["apartadas"]}
+    t["mayores"] = [m for m in re.findall(r"(?m)^- (\d{4}-\d\d) prov (\d\d): (\d+ vs \d+ hab .+)$", md) if (m[0], m[1]) not in ap]
+    return t
 
 
 class ControlT364(Arbol):
