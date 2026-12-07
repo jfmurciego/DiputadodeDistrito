@@ -2,27 +2,30 @@
 """Paquete para el Registro de la Propiedad Intelectual de Deslinde: ZIP, copia identificativa en PDF y manifiesto.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 2.0.1
-CAMBIOS: 2.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
+VERSIÓN: 2.0.2
 NOMBRE DE VERSIÓN: Paquete PI de Deslinde · paquete independiente, PDF y manifiesto
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `motor/paquetes/deslinde/**`, la definición
-  formal `docs/ARQUITECTURA/DESLINDE_1_0.md` y SOLO los estudios que esa definición cita (antes: `motor/ddd_motor2/`, los
+CAMBIOS: 2.0.2 (T-754 + T-750b2): une las dos 2.0.1: la de T-754 (motor/: `motor/paquetes/deslinde/`, ROOT en parents[2], imports
+  resueltos también bajo motor/) y la de T-750b2; los estudios se buscan además en `motor/docs/ESTUDIOS/` (N08 y T64 pasan allí en la fase 2).
+  2.0.1 (T-750b2): los estudios que cita `DESLINDE_1_0.md` se buscan en `archivo/docs/ESTUDIOS/` y en `docs/ESTUDIOS/` (N08 y T64 siguen ahí hasta la fase 2).
+  2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `motor/paquetes/deslinde/**`, la definición
+  formal `documentacion/ARQUITECTURA/DESLINDE_1_0.md` y SOLO los estudios que esa definición cita (antes: `motor/ddd_motor2/`, los
   módulos 05/06 y todo `docs/ESTUDIOS/`). Nuevos: COPIA_IDENTIFICATIVA.pdf (portada, descripción en lenguaje llano,
   índice con sha256 y código fuente impreso; `--extremos N` deja solo las N primeras y N últimas páginas de código),
-  NOTA_AUTORIA.pdf (desde `docs/registro_pi/NOTA_AUTORIA.md`) y MANIFIESTO.txt (sha256 del ZIP y de los PDF). El autor es
+  NOTA_AUTORIA.pdf (desde `documentacion/registro_pi/NOTA_AUTORIA.md`) y MANIFIESTO.txt (sha256 del ZIP y de los PDF). El autor es
   `--autor` (por defecto el marcador «[AUTOR]»: ningún dato personal se versiona). PDF sin dependencias (escritor
   propio, Courier, WinAnsi) y determinista. 1.0.1 — (T-257) entra motor/paquetes/deslinde/**. 1.0.0 — fichero nuevo (T-281).
 MOTIVO: D-196: el repositorio sigue público y Deslinde se protege con licencia propietaria y registro de la propiedad
   intelectual; el registro pide una copia identificativa del programa y la declaración de la autoría humana.
-ANTERIOR (2.0.0): legacy/herramientas/preparar_paquete_pi_v1.0.1_20261123.py
+ANTERIOR: legacy/herramientas/preparar_paquete_pi_v2.0.1_t750b2_20261207.py
+ANTERIOR (2.0.1 T-754): legacy/herramientas/preparar_paquete_pi_v2.0.1_t754_20261207.py
+ANTERIOR (2.0.0): legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
 QUÉ HACE: lee SOLO del objeto git del commit (no del árbol de trabajo):
   - motor/paquetes/deslinde/** (el programa) y el cierre de imports `ddd_core` si lo hubiera (AST, transitivo);
-  - docs/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`
+  - documentacion/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`
     que coinciden con una entrada `docs/ESTUDIOS/Tnnn_*` (carpeta o fichero);
-  - docs/registro_pi/DESCRIPCION.md y NOTA_AUTORIA.md (textos del PDF; no entran en el ZIP).
+  - documentacion/registro_pi/DESCRIPCION.md y NOTA_AUTORIA.md (textos del PDF; no entran en el ZIP).
   Excluye por ruta CLAUDE.md, .claude/, secretos y cachés; FALLA (código 2) ante tokens, claves privadas o correos.
   Escribe en la salida (por defecto documentacion/propiedad_intelectual/, ignorada por git salvo su README): paquete_deslinde.zip
   (orden por ruta, fecha 1980-01-01, 0644, sin compresión), COPIA_IDENTIFICATIVA.pdf, NOTA_AUTORIA.pdf, MANIFEST.json
@@ -51,11 +54,12 @@ ROOT = Path(__file__).resolve().parents[2]
 NOMBRE_ZIP = "paquete_deslinde.zip"
 NOMBRE_PDF = "COPIA_IDENTIFICATIVA.pdf"
 NOMBRE_NOTA = "NOTA_AUTORIA.pdf"
-DOC_DESLINDE = "docs/ARQUITECTURA/DESLINDE_1_0.md"
-DOC_DESCRIPCION = "docs/registro_pi/DESCRIPCION.md"
-DOC_NOTA = "docs/registro_pi/NOTA_AUTORIA.md"
+DOC_DESLINDE = "documentacion/ARQUITECTURA/DESLINDE_1_0.md"
+DOC_DESCRIPCION = "documentacion/registro_pi/DESCRIPCION.md"
+DOC_NOTA = "documentacion/registro_pi/NOTA_AUTORIA.md"
 PREFIJO_PAQUETE = "motor/paquetes/deslinde/"
 PREFIJO_ESTUDIOS = "docs/ESTUDIOS/"
+PREFIJOS_ESTUDIOS = ("archivo/docs/ESTUDIOS/", "docs/ESTUDIOS/", "motor/docs/ESTUDIOS/")  # T-754: N08 y T64 en motor/docs/ESTUDIOS/; T-750b2: los estudios pasan a `archivo/docs/ESTUDIOS/` (N08 y T64 siguen en `docs/ESTUDIOS/` hasta la fase 2)
 INIT_PAQUETE = "motor/paquetes/deslinde/src/deslinde/__init__.py"
 PAQUETES_SEGUIDOS = ("ddd_core",)
 FECHA_ZIP = (1980, 1, 1, 0, 0, 0)
@@ -169,11 +173,19 @@ def _imports(arbol: Arbol, ruta: str) -> tuple[set[str], set[str]]:
 
 
 
+def _entrada_estudio(ruta: str) -> str | None:
+    """Entrada (carpeta o fichero) de `archivo/docs/ESTUDIOS/` o `docs/ESTUDIOS/` a la que pertenece `ruta`."""
+    for pref in PREFIJOS_ESTUDIOS:
+        if ruta.startswith(pref):
+            return ruta[len(pref):].split("/", 1)[0]
+    return None
+
+
 def estudios_citados(arbol: Arbol) -> dict[str, list[str]]:
     """{entrada de docs/ESTUDIOS/ (carpeta o fichero): referencias que la citan} según DESLINDE_1_0.md."""
     texto = arbol.leer(DOC_DESLINDE).decode("utf-8", "replace")
     numeros = sorted({int(n) for n in RE_REF_ESTUDIO.findall(texto)})
-    entradas = {r[len(PREFIJO_ESTUDIOS):].split("/", 1)[0] for r in arbol.blobs if r.startswith(PREFIJO_ESTUDIOS)}
+    entradas = {e for e in (_entrada_estudio(r) for r in arbol.blobs) if e}
     citados: dict[str, list[str]] = {}
     for e in sorted(entradas):
         m = re.match(r"T(\d+)(?:[_.]|$)", e)
@@ -187,10 +199,10 @@ def seleccionar(arbol: Arbol, excluir: list[str]) -> dict:
         if doc not in arbol.blobs:
             raise PaqueteError(f"falta {doc} en el commit")
     estudios = estudios_citados(arbol)
-    prefijos = tuple([PREFIJO_PAQUETE] + [f"{PREFIJO_ESTUDIOS}{e}" for e in estudios])
+    prefijos = tuple([PREFIJO_PAQUETE] + [f"{pref}{e}" for pref in PREFIJOS_ESTUDIOS for e in estudios])
     base = {r for r in arbol.blobs if r.startswith(prefijos)} | {DOC_DESLINDE}
     base = {r for r in base if r.startswith(PREFIJO_PAQUETE) or r == DOC_DESLINDE
-            or r[len(PREFIJO_ESTUDIOS):].split("/", 1)[0] in estudios}
+            or _entrada_estudio(r) in estudios}
     pendientes = sorted(r for r in base if r.endswith(".py") and r.startswith(PREFIJO_PAQUETE))
     vistos, externos = set(pendientes), set()
     while pendientes:
@@ -430,16 +442,16 @@ def nota_autoria(arbol: Arbol, autor: str, fecha: str) -> bytes:
 
 README = """# Paquete para el Registro de la Propiedad Intelectual de Deslinde
 
-Generado por `herramientas/preparar_paquete_pi.py` {gen} desde el commit `{sha}` ({fecha} UTC).
+Generado por `motor/herramientas/preparar_paquete_pi.py` {gen} desde el commit `{sha}` ({fecha} UTC).
 Deslinde {version} (definición formal {vdef}). {n} ficheros ({bytes} bytes) en `{zip}`.
 
-- `{zip}`: `paquetes/deslinde/`, `{doc}` y los estudios que cita ({estudios}).
+- `{zip}`: `motor/paquetes/deslinde/`, `{doc}` y los estudios que cita ({estudios}).
 - `{pdf}`: portada, descripción, índice con sha256 y código fuente ({paginas} páginas; {omitidas}).
 - `{nota}`: lo que definió y decidió el autor (declaración de autoría humana).
 - `MANIFIESTO.txt` y `SHA256SUMS`: huellas; `MANIFEST.json`: tamaño y sha256 de cada fichero del ZIP.
 
 Verificar: `sha256sum -c SHA256SUMS`. Reproducir (mismos bytes):
-`python herramientas/preparar_paquete_pi.py --commit {sha} --autor "<autor>" --fecha {fecha_portada}{ext}{excl}`
+`python motor/herramientas/preparar_paquete_pi.py --commit {sha} --autor "<autor>" --fecha {fecha_portada}{ext}{excl}`
 """
 
 
@@ -462,7 +474,7 @@ def generar(raiz: Path, commit: str, salida: Path, excluir: list[str], con_zip: 
            ((NOMBRE_ZIP, datos_zip), (NOMBRE_PDF, datos_pdf), (NOMBRE_NOTA, datos_nota))}
     manifiesto = {
         "esquema": "ddd.paquete_pi.v2",
-        "generador": {"herramienta": "herramientas/preparar_paquete_pi.py", "version": VERSION},
+        "generador": {"herramienta": "motor/herramientas/preparar_paquete_pi.py", "version": VERSION},
         "commit": arbol.sha,
         "fecha_utc": arbol.fecha_utc(),
         "fecha_portada": fecha,
@@ -492,7 +504,7 @@ def generar(raiz: Path, commit: str, salida: Path, excluir: list[str], con_zip: 
         "MANIFIESTO · Deslinde 1.0 · Registro de la Propiedad Intelectual\n\n"
         f"Autor: {autor}\nFecha: {fecha}\nVersión del código: {version}\nCommit: {arbol.sha}\n"
         f"Fecha del commit (UTC): {arbol.fecha_utc()}\n"
-        f"Generador: herramientas/preparar_paquete_pi.py {VERSION}\n\n"
+        f"Generador: motor/herramientas/preparar_paquete_pi.py {VERSION}\n\n"
         "sha256 de cada entregable (formato sha256sum):\n"
         + "".join(f"{sha[n]}  {n}\n" for n in orden), encoding="utf-8")
     if con_zip:

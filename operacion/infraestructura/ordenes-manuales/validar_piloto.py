@@ -1,5 +1,6 @@
-"""DDD validators 1.1.0, 2026-10-10; offline evidence only, candidate.
-Origin: existing handoff/consumer and prepared package validators. No predecessor.
+"""DDD validators 1.1.1, 2026-12-07; offline evidence only, candidate.
+CAMBIOS 1.1.1 (T-750b2): la evidencia F04 vive en archivo/docs/AUDITORIAS; el recibo que cita la matriz (docs/...) se resuelve allí.
+Origin: existing handoff/consumer and prepared package validators. Predecessor: legacy/operacion/infraestructura/ordenes-manuales/validar_piloto_v1.1.0_20261010.py.
 Never runs territorial stages or scripts supplied by the executor.
 """
 import argparse
@@ -110,7 +111,7 @@ def f04(repo):
     from herramientas.seleccionar_paquete_fuentes import validate_prepared_package
     from herramientas.compatibilidad_poblacion_seccionado import validate_compatibility_package
     from herramientas.identidad_fuentes_legislatura import territorial_identity
-    root=repo/'docs/AUDITORIAS/F04_F10_20261009'
+    root=repo/'archivo/docs/AUDITORIAS/F04_F10_20261009'
     matrix=read(root/'matriz-19-v3.json')['rows']
     require(len(matrix)==19 and len({r['territory_id'] for r in matrix})==19, 'Matriz sin 19 territorios únicos')
     require({r['codauto'] for r in matrix}=={f'{n:02}' for n in range(1,20)}, 'Matriz sin CODAUTO completo')
@@ -129,7 +130,7 @@ def f04(repo):
         package_hash=sha((package/'prepared_sources.zip').read_bytes())
         identity=territorial_identity(territory_id=territory,edition='2025',population_year=2025,section_year=2025,
                                      package_sha256=package_hash,compatibility_identity_sha256=report['compatibility_identity_sha256'])
-        receipt=read(repo/row['receipt'])
+        receipt=read(repo/('archivo/'+row['receipt'] if row['receipt'].startswith('docs/') else row['receipt']))  # T-750b2: la matriz cita docs/
         require(row['package_sha256']==package_hash and row['territorial_identity_sha256']==identity['territorial_identity_sha256'], 'Matriz contradice bytes')
         require(all(receipt[k]==v for k,v in identity.items()),'Receipt contradice identidad')
         checked.append({'territory':territory,'package_sha256':package_hash,'report_sha256':report_hash,'status':'PASS'})

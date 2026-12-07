@@ -18,7 +18,7 @@ EVIDENCE = ROOT / "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026"
 
 
 def inputs(cpro):
-    preflight = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
+    preflight = ROOT / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
     product = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     contract_path = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
     unit_path = product / "unidades" / f"{cpro}.json.gz"

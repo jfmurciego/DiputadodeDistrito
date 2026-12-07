@@ -1,6 +1,6 @@
 """T-216: P30 del motor 2 en la cadena de producción, detrás del interruptor `motor: m05|motor2` (motor2 por defecto desde T-234).
 
-Solo stdlib + PyYAML (la competición real se prueba en local; ver docs/registro/*t216*)."""
+Solo stdlib + PyYAML (la competición real se prueba en local; ver documentacion/registro/*t216*)."""
 from __future__ import annotations
 
 import hashlib

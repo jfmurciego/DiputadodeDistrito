@@ -40,8 +40,8 @@ QUÉ HACE: lee tres ficheros locales (CSV 30832, ZIP de indicadores del Censo 20
   3) Informe por provincia: secciones, población, % de población ESTIMADA (interpolada + más cercana, ya ajustada), MARCA si > 1 % o
      si alguna sección queda sin_dato, municipios ajustados y desajuste medio (|oficial − suma antes del ajuste| / oficial).
 USO: python -I motor/herramientas/poblacion_seccion_historica.py --atlas 30832.csv --censo indicadores_seccion_censal_csv.zip \\
-       --oficial 29005.csv --seccionados <dir con seccionado_AAAA.zip> --sumas docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt \\
-       docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt --salida <directorio>
+       --oficial 29005.csv --seccionados <dir con seccionado_AAAA.zip> --sumas archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt \\
+       archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt --salida <directorio>
   Escribe poblacion_seccion_<elección>.csv (interfaz para T-365: sección,población,origen,ajustada,años_fuente),
   informe_provincias.csv e informe_municipios.csv. Con --estricto y algún aviso de municipio: sale con 2 y NO escribe las tablas.
 Determinista: sin reloj, orden por elección y sección, saltos de línea «\\n».

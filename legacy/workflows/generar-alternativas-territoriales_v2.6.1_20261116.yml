@@ -138,7 +138,7 @@ jobs:
                 echo 'El lote de 50 exige confirmación expresa de coste.' >&2
                 exit 21
               }
-              certification=docs/SALIDAS_CHATGPT/EVIDENCIAS/aragon_10_certificacion_run_35035474687.json
+              certification=archivo/docs/SALIDAS_CHATGPT/EVIDENCIAS/aragon_10_certificacion_run_35035474687.json
               python - "$certification" <<'PY'
           import json
           import sys

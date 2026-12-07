@@ -30,7 +30,7 @@ if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-75
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-EVIDENCE = ROOT / "docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020"
+EVIDENCE = ROOT / "archivo/docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020"
 ARAGON_RAW = EVIDENCE / "originales/aragon"
 CYL_RAW = EVIDENCE / "originales/castilla_y_leon"
 

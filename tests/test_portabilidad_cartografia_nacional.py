@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from herramientas.inventariar_cartografia_historica import incorporate
 ROOT=Path(__file__).resolve().parents[1]
-FOLDER=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008'
+FOLDER=ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008'
 class WithoutFlags:
     def __init__(self,wrapped):self.wrapped=wrapped
     def __getattr__(self,name):

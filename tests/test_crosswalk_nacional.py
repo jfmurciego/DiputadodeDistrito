@@ -42,7 +42,7 @@ class CrosswalkTests(unittest.TestCase):
             self.assertFalse(output.exists())
     # foto: 2026-12-05 estudio N07 inmutable (docs/ESTUDIOS); la edición 2025 es la de su propia evidencia
     def test_real_artifact(self):
-        folder=ROOT/'docs/ESTUDIOS/N07_20261011/result'
+        folder=ROOT/'archivo/docs/ESTUDIOS/N07_20261011/result'
         evidence=json.loads((folder/'evidence.json').read_text())
         payload=(folder/'crosswalk.csv').read_bytes()
         self.assertEqual(hashlib.sha256(payload).hexdigest(),evidence['crosswalk_sha256'])

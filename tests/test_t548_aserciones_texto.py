@@ -1,7 +1,7 @@
 """T-548 (D1 lote 2): las aserciones «este literal está en este texto» no pueden crecer en proporción.
 
 Criterio de T-548 (informe T-509, apartado 4): aserciones de texto < 10 % (el 30-11 eran el 18,6 %). Bajar de golpe
-exige reescribir unas 1.600 aserciones (el inventario `docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md` las
+exige reescribir unas 1.600 aserciones (el inventario `archivo/docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md` las
 reparte: 25 ficheros suman el 29 %); este test impide que el porcentaje suba y se baja `LIMITE_PORCENTAJE` a mano cada
 vez que un lote de reescrituras lo permite. No lo subas: si un test nuevo necesita un literal, comprueba además
 comportamiento. Cuenta los `tests/test_*.py` y `tests/_test_*.py` descubiertos (`tests/legacy/` no se ejecuta).

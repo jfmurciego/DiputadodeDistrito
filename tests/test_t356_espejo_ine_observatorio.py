@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IDX = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 PS1 = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="utf-8")
-# Literales independientes: sha256 de T-85 (docs/ESTUDIOS/T306_HISTORICO/INVENTARIO.md §3) y huella T-89 de una pieza del Observatorio.
+# Literales independientes: sha256 de T-85 (archivo/docs/ESTUDIOS/T306_HISTORICO/INVENTARIO.md §3) y huella T-89 de una pieza del Observatorio.
 SHA_INE = {2012: "772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c4a", 2015: "50dda58ed4afb57c7f1f38e6b6b8150768efaa225bfc3a523b9c210a2a218c03",
            2016: "3410af763bfe58d1b0f9c0d0038cbdd6417e0f3f6d0fce6a3e70bef64c84b3e1", 2019: "656119dadadb57ef3fa9d20a8ba33399fe606e553c9fef3fc338786e52fae967",
            2020: "07544bb49256e9e9f290b6f459a0a833e69c97900eb840c3f5bbe863914ede6e", 2024: "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"}

@@ -5,7 +5,7 @@ description: Rol de implementador de DDD. Úsala cuando el chat tenga asignada u
 
 # Implementador
 
-1. Lee `CLAUDE.md`, la tarea en `docs/PLAN.md` y las reglas de `.claude/rules/` que cubren los ficheros a tocar.
+1. Lee `CLAUDE.md`, la tarea en `documentacion/PLAN.md` y las reglas de `.claude/rules/` que cubren los ficheros a tocar.
 2. Rama desde `origin/main`. Si vas a tocar ficheros compartidos (workflows, política, catálogo, `motor/herramientas/`,
    `motor/modulos/`, `motor/ddd_core/`), avisa al Coordinador (que pide el turno al planificador) y espera.
 3. Gobernanza: cada fichero versionado sube VERSIÓN y deja copia en `legacy/` con ANTERIOR. No renombres
@@ -17,8 +17,8 @@ description: Rol de implementador de DDD. Úsala cuando el chat tenga asignada u
    en segundo plano si tocas el núcleo.
 6. Antes de empujar: sin marcas de conflicto (`python motor/herramientas/comprobar_guardian_main.py todo`) y
    `python -m unittest tests.test_r015_invariantes.GovernanceHeaders` y `tests.test_t220_renombrado` (tumbó 4 PR el 26-11).
-7. Registro: añade tu entrada en `docs/registro/AAAA-MM-DD_<rama>.md`, sin número (lo pone el job de `main`;
-   formato en `docs/registro/README.md`); no edites `docs/REGISTRO_DE_CAMBIOS.md`. Una PR por causa, con causa,
+7. Registro: añade tu entrada en `documentacion/registro/AAAA-MM-DD_<rama>.md`, sin número (lo pone el job de `main`;
+   formato en `documentacion/registro/README.md`); no edites `documentacion/REGISTRO_DE_CAMBIOS.md`. Una PR por causa, con causa,
    cambio, pruebas y riesgos.
 8. Al abrir PR: una línea de cierre al Coordinador «T-xx · estado · qué · PR #n@sha7 · efectos: <efecto>=<estado> · siguiente · bloqueo · ref de autorización» (estado `REVISIÓN`; efecto de fusión `PREPARADO`/`ESPERA_APROBACIÓN`); las dudas, también a él
    (`send_message` del MCP `claude-code-remote`). Si hace falta una 00, pídela al Coordinador; no la lances.
@@ -37,4 +37,4 @@ Límite: como mucho dos ciclos de reparación por causa; después, informa con l
 Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno, `get_session` sin id; si
 `external_metadata.context_usage.used_tokens` ≥ 70 % de `autocompact_state.threshold`, abre el relevo (D-160).
 Si llegas al umbral: cierra con la línea al Coordinador (PR abierta, estado y pendientes); el Coordinador te releva y la PR
-con su entrada de `docs/registro/` es el traspaso. No crees sucesora por tu cuenta.
+con su entrada de `documentacion/registro/` es el traspaso. No crees sucesora por tu cuenta.

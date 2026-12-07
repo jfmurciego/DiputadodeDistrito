@@ -22,7 +22,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BUNDLE=ROOT/'operacion/infraestructura/ordenes-manuales'
 sys.path.insert(0,str(BUNDLE))
 import ddd_auto as auto
-REAL=Path(os.environ.get('DDD_AUTO_SIM_REAL_REPO', ROOT if (ROOT/'docs/AUDITORIAS/F04_F10_20261009').exists() else ROOT.parent/'DDD-fuentes-oficiales'))
+REAL=Path(os.environ.get('DDD_AUTO_SIM_REAL_REPO', ROOT if (ROOT/'archivo/docs/AUDITORIAS/F04_F10_20261009').exists() else ROOT.parent/'DDD-fuentes-oficiales'))
 GIS=Path('/usr/local/Caskroom/miniforge/base/envs/ddd/bin/python3')
 
 

@@ -18,7 +18,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # Estado congelado en aee8215e: los recuentos y receipts exactos no dependen de las ejecuciones
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
-MANIFEST = ROOT / "docs/AUDITORIAS/F10_RECIBOS_2025_20261012/VERIFICACION.json"
+MANIFEST = ROOT / "archivo/docs/AUDITORIAS/F10_RECIBOS_2025_20261012/VERIFICACION.json"
 CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
 
 

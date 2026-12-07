@@ -28,8 +28,8 @@ HUELLAS = {
     "p20-distritos": ("1.0.1", "813b45fe00501a606dff9f6bf64547bf27f9f22dca546f6967a78f316e247482"),
     "p30-resultados-electorales": ("1.0.3", "7c3bffbce7ef737712e90cfb214c885339bc6ccce6af59dd576df68373b697bd"),
     "p40-publicacion": ("1.5.0", "645733621a503317cd36ec5ded26706119278140ee6d11d0f68e0aa6f490693f"),
-    "p70-archivo": ("1.1.5", "abd3c2bd2e498b61031e309266f8d378e1ec9ffa1d102ca45b5af0e6a8feea53"),
-    "p90-automatico": ("1.4.0", "644d89e017b32755d3fd703d245388669d402e64d55208f8b1b79753a80125d3"),
+    "p70-archivo": ("1.1.5", "baf383083b79cab93349a85cb35e645c71b176b176d50d8e79f6ac5266f3f5ff"),
+    "p90-automatico": ("1.4.0", "39d5edd44c3713d04df9ede06d5f1e802f7d8429e1ad1068e40a2a6e9b563c2e"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {

@@ -17,7 +17,7 @@ QUÉ HACE: `generar` lee (sin red) los votos por partido y distrito del run M08 
   el ZIP por mesa no trae; nunca exceso) y que el ganador de 2023 sea el de datos/resultados/<nac>.csv.
   El ganador debe coincidir por nombre; sus votos pueden diferir (aviso si >10 %: secciones del ZIP sin M06 repartidas, T-103/T-104).
   Numeración de distritos: 1..K, como la ficha pública (el run interno va 0..K-1).
-SALIDA: docs/ESTUDIOS/T476/votos/ (fuera de datos/abiertos/: la P40 actual no la borra ni la publica).
+SALIDA: archivo/docs/ESTUDIOS/T476/votos/ (fuera de datos/abiertos/: la P40 actual no la borra ni la publica).
 USO: python motor/herramientas/datos_abiertos_votos.py generar | python motor/herramientas/datos_abiertos_votos.py --comprobar
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ import doble_vuelta as dv  # noqa: E402
 import fuente_nazioenbehatokia as fn  # noqa: E402
 from ddd_core import territorio_ids as tid  # noqa: E402
 
-SALIDA = ROOT / "docs" / "ESTUDIOS" / "T476" / "votos"
+SALIDA = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
 BLOQUES_CSV = ROOT / "motor/configuracion" / "bloques_partidos_2026-11-25.csv"
 ALIAS_CSV = ROOT / "motor/configuracion" / "alias_partidos_generales.csv"
 ALIAS_BOE_CSV = ROOT / "motor/configuracion" / "alias_siglas_boe_espejo.csv"

@@ -46,8 +46,10 @@ legacy/workflows/*
 !legacy/workflows/retirados_20261031/
 
 # Registro histórico, auditorías cerradas, salidas de chat, lotes sin cita y fixtures congelados.
-docs/REGISTRO_DE_CAMBIOS.md
+documentacion/REGISTRO_DE_CAMBIOS.md
 docs/AUDITORIAS/
-docs/auditorias/
+archivo/docs/AUDITORIAS/
+archivo/docs/auditorias/
 docs/SALIDAS_CHATGPT/
+archivo/docs/SALIDAS_CHATGPT/
 tests/fixtures/

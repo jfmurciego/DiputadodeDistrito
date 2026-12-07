@@ -61,7 +61,7 @@ def make_geojson(candidate, root, output, *, execution_id, candidate_file_sha256
     provenance=artifact_provenance(execution_id,candidate_file_sha256)
     groups=candidate["districts"]
     cpro=candidate["cpro"]
-    preflight=root/"docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"/f"PREFLIGHT_CPRO{cpro}"
+    preflight=root/"archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"/f"PREFLIGHT_CPRO{cpro}"
     product=raiz_motor(root)/"docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     unit_path=product/"unidades"/f"{cpro}.json.gz"
     contract_path=raiz_motor(root)/"territorios/congreso/contrato_congreso_2026.json"

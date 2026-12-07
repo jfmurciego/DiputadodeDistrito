@@ -1,7 +1,7 @@
 """Version: 1.0.14; name: full execution planning tests; date: 2026-12-04.
 CAMBIOS 1.0.14: T-598b: la evidencia de optimización de la cadena se baja de R2 con `producto_r2.py bajar` (nombre y run en `env`). Nada más cambia.
 CAMBIOS 1.0.13: T-721: la bajada de la evidencia de optimización va por `herramientas.descargar_artefacto` (nombre y run en `env`). Nada más cambia.
-CAMBIOS 1.0.12: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+CAMBIOS 1.0.12: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
 Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena incluye `conservar` tras la puerta 02.
   1.0.10: T-591a-3c (D-251): se retiran las aserciones sobre la 00 con gemelo en P00NuevaTests,

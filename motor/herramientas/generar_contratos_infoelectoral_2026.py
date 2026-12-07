@@ -20,7 +20,7 @@ QUÉ HACE: lee `mesas` (09), `candidaturas_mesa` (10) y `candidaturas` (03) del 
   `homologacion_candidaturas_2026.exigir_siglas_zip` por provincia (fail-closed). `--escribir` añade los 52 bloques al
   YAML (sube VERSIÓN y deja copia en legacy/) solo si todo lo anterior pasó.
 FORMATO PROVISIONAL (D-118): la disposición de columnas del ZIP 2026 se supone igual a la de 2023. Si no encaja, falla
-  cerrado con el motivo (nunca se rellena ni se adivina) y se para: ver `docs/NOCHE_29-11_HOJA_OPERADOR.md`.
+  cerrado con el motivo (nunca se rellena ni se adivina) y se para: ver `archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md`.
 NO HACE: descargar nada (el ZIP lo baja el propietario), publicar, lanzar workflows ni tocar el motor.
 Uso:
   python motor/herramientas/generar_contratos_infoelectoral_2026.py generar --zip Z --source-url URL [--escribir]

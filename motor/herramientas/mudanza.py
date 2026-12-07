@@ -3,11 +3,15 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-754 paso 2): `huellas --ref` y `base` comparan por NOMBRE LÓGICO (cada fichero de huella de la rama destino
+CAMBIOS: 1.3.0 (T-754 + T-750b2): une las dos 1.2.0 que salieron de la 1.1.0. De T-750b2 (docs/ → documentacion/ y archivo/docs/):
+  `ajuste_profundidad` (scripts que suben a la raíz con `parents[k]`/`dirname`/`..` suben una más al pasar a `archivo/docs/`), cadenas
+  `ROOT / "docs" / …` reescritas trozo a trozo, `RAIZ` entre las raíces conocidas, `.py`/`.sh` de docs con rutas reescritas,
+  `nombres_no_en` y `reemplazos_workflows` del mapa y las rutas con `.` también en forma de regex. De T-754 (motor/): todo lo de su 1.2.0.
+  1.2.0 (T-750b2): ver ANTERIOR. 1.2.0 (T-754 paso 2): `huellas --ref` y `base` comparan por NOMBRE LÓGICO (cada fichero de huella de la rama destino
   se busca en su ruta movida según `mover`): la mudanza del motor a motor/ no cuenta como cambio de huella y cualquier cambio de
   contenido, sí. Con el motor en motor/, la reescritura añade motor/ al PYTHONPATH de cada workflow (y de sus `docker run`) y del
   Dockerfile (`_pythonpath_motor`, idempotente), y `RAIZ` pasa a parents[2] (la herramienta vive en motor/herramientas).
@@ -25,7 +29,9 @@ CAMBIOS: 1.2.0 (T-754 paso 2): `huellas --ref` y `base` comparan por NOMBRE LÓG
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.1.0_20261207.py
+ANTERIOR: legacy/herramientas/mudanza_v1.2.0_t750b2_20261207.py
+ANTERIOR (1.2.0 T-754): legacy/herramientas/mudanza_v1.2.0_t754_20261207.py
+ANTERIOR (1.1.0): legacy/herramientas/mudanza_v1.1.0_20261207.py
 USO:
   python herramientas/mudanza.py seco [--informe FICHERO]   informe de lo que cambiaría; no escribe nada
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
@@ -105,6 +111,8 @@ def origenes(mapa: dict, ficheros: list[str]) -> dict[str, str]:
                     res[f] = d + f if d.endswith("/") else d
         else:
             res[o] = d
+            if "." in o:  # la misma ruta dentro de una regex (`docs/REGISTRO_DE_CAMBIOS\.md`)
+                res[o.replace(".", "\\.")] = d.replace(".", "\\.")
     return res
 
 
@@ -115,7 +123,7 @@ def _regex(orig: dict[str, str]) -> re.Pattern:
 
 
 def _es_fichero_raiz(n: str, orig: dict) -> bool:
-    return "." in n or n[:1].isupper()  # ddd-local.sh, requirements*.lock, Dockerfile…
+    return "." in n or n[:1].isupper() or n.startswith("docs/")  # ddd-local.sh, requirements*.lock, Dockerfile…; una ruta completa de docs/ no es prosa
 
 
 _RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|rel|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
@@ -149,6 +157,8 @@ def _marcada(m: re.Match) -> bool:
 def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[str, Counter]:
     """Texto con las rutas viejas sustituidas por las nuevas y el recuento por origen."""
     cuenta: Counter = Counter()
+    # p. ej. `resultados/` en un script de estudio es la carpeta del propio estudio, no la de la raíz
+    orig = {k: v for k, v in orig.items() if not _coincide(rel, mapa.get("nombres_no_en", {}).get(k, []))}
     raices = mapa["raices_conocidas"]
     rx = _regex(orig)
     solo = mapa.get("solo_hijos", {})
@@ -206,6 +216,10 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
     if rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/"):
+        for r in mapa.get("reemplazos_workflows", []):  # filtros de rutas con regex que la reescritura por prefijos no alcanza (docs/ ya no es una sola carpeta)
+            if r["buscar"] in res:
+                res = res.replace(r["buscar"], r["por"])
+                cuenta["reemplazo: " + r["buscar"][:30]] += 1
         # RUTAS_ROBOT de P90: la carpeta local `publicado/` (no la clave de R2) pasa a `datos/publicado/`
         res, k = re.subn(r"(\|)(?<!datos/)publicado/\.\+\\\.json", r"\1datos/publicado/.+\\.json", res)
         if k:
@@ -221,6 +235,24 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             cuenta["Dockerfile (-f / file:)"] += k + k2
     if any(e["destino"].startswith("motor/") for e in mapa["mover"]):  # T-754: los paquetes del motor viven en motor/
         res = _pythonpath_motor(res, rel, cuenta)
+    if rel.endswith(".py") and any(k.startswith("docs/") for k in orig):
+        docs_map = {k: v for k, v in orig.items() if k.startswith("docs/")}
+
+        def cadena_docs(m: re.Match) -> str:
+            """`ROOT / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` → `ROOT / "archivo" / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` (el prefijo más largo del mapa)."""
+            if _marcada(m):
+                return m.group(0)
+            partes = ["docs"] + re.findall(r"""["']([^"'/\n]+)["']""", m.group("cadena"))
+            for n in range(len(partes), 1, -1):
+                clave = "/".join(partes[:n])
+                if clave in docs_map:
+                    cuenta["docs (cadena de literales)"] += 1
+                    resto = "".join(f' / "{x}"' for x in partes[n:])
+                    destino = " / ".join(f'"{x}"' for x in docs_map[clave].split("/"))  # trozo a trozo: sigue siendo una ruta compuesta
+                    return f'{m.group(1)}{destino}{resto}'
+            return m.group(0)
+
+        res = re.sub(r"""(?<![\"'])(?<![\"']\s)(/\s*)["']docs["'](?P<cadena>(?:\s*/\s*["'][^"'/\n]+["'])+)""", cadena_docs, res)
     if rel.endswith(".py"):
         for viejo, nuevo in mapa.get("modulos_python", {}).items():
             res, k = re.subn(r"(?m)^(\s*(?:from|import)\s+)" + re.escape(viejo) + r"(?=[\s.])", lambda m: m.group(1) + nuevo, res)
@@ -270,6 +302,21 @@ def profundidad_extra(origen: str, destino: str) -> int:
     return destino.count("/") - origen.count("/")
 
 
+def ajuste_profundidad(texto: str, origen: str, destino: str) -> str:
+    """Un script que sube N carpetas desde su sitio hasta la raíz sube una más si el destino es una carpeta más profunda
+    (`docs/X/s.py` → `archivo/docs/X/s.py`): solo se tocan las formas que llegan a la RAÍZ (`__file__...parents[k-1]`,
+    `OUT.parents[k-2]` con OUT = carpeta del script, `dirname "$0"/../..`, `join(dirname(__file__), "..", ...)`)."""
+    extra = profundidad_extra(origen, destino)
+    if extra <= 0 or not origen.endswith((".py", ".sh")):
+        return texto
+    k = origen.count("/") + 1
+    res = re.sub(r"(__file__[^\n]*?\.parents\[)" + str(k - 1) + r"\]", lambda m: f"{m.group(1)}{k - 1 + extra}]", texto)
+    res = re.sub(r"\b((?:OUT|HERE|AQUI)\.parents\[)" + str(k - 2) + r"\]", lambda m: f"{m.group(1)}{k - 2 + extra}]", res)
+    res = re.sub(r'(dirname "\$0"\)/)((?:\.\./){' + str(k - 2) + r'}\.\.)', lambda m: m.group(1) + m.group(2) + "/.." * extra, res)
+    res = re.sub(r'(os\.path\.dirname\(__file__\)(?:\))?, )((?:"\.\.", ){' + str(k - 2) + r'}"\.\.")', lambda m: m.group(1) + m.group(2) + ', ".."' * extra, res)
+    return res
+
+
 def _exento(rel: str, mapa: dict) -> bool:
     return _coincide(rel, mapa["no_reescribir"]) and not _coincide(rel, mapa.get("no_reescribir_excepto", []))
 
@@ -300,6 +347,9 @@ def planificar(mapa: dict, trabajo: Path = RAIZ) -> dict:
     for f in ficheros:
         rel_nuevo = nuevo_de.get(f, f)
         if _exento(f, mapa) or _sitio(rel_nuevo, mapa):
+            t = _leer(trabajo / f) if f in nuevo_de else None
+            if t is not None and (nt := ajuste_profundidad(t, f, rel_nuevo)) != t:
+                cambios[f] = (nt, Counter({"profundidad": 1}))
             continue
         t = _leer(trabajo / f)
         if t is None:
@@ -410,6 +460,8 @@ def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: di
     if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith("tests/fixtures/") and ruta_nueva.endswith((".yml", ".yaml")):
         return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
     texto = viejo if _exento(ruta_vieja, mapa) else reescribir(viejo, ruta_nueva, mapa, orig)[0]
+    if _exento(ruta_vieja, mapa):
+        return ajuste_profundidad(texto, ruta_vieja, ruta_nueva)
     if ruta_vieja != ruta_nueva and ruta_nueva.endswith(".py"):
         extra = profundidad_extra(ruta_vieja, ruta_nueva)
         texto = re.sub(r"\.parents\[(\d+)\]", lambda m: f".parents[{int(m.group(1)) + extra}]", texto)
@@ -543,7 +595,7 @@ def cmd_base(args) -> int:
     pares_cambiados = [(o, movido.get(o, o)) for o, b in sorted(viejo_arbol.items())
                        if movido.get(o, o) in nuevo_arbol and nuevo_arbol[movido.get(o, o)] != b]
     for viejo, nuevo in pares_cambiados:
-        if nuevo.startswith(("herramientas/mudanza", "motor/herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
+        if nuevo.startswith(("herramientas/mudanza", "motor/herramientas/mudanza", "tests/test_mudanza", "docs/registro/", "documentacion/registro/")):
             continue
         if _coincide(nuevo, mapa.get("generados", [])):
             continue  # salida regenerada por jobs/robots: no se fija por sha256 ni entra en la lista

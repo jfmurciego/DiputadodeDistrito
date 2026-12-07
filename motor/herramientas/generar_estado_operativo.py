@@ -3,7 +3,7 @@
 
 VERSIÓN: 2.4.1 · FECHA: 2026-12-06 · ESTADO: candidato
 CAMBIOS: 2.4.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-CAMBIOS: 2.4.0: T-751 (D-293), el README ya no lleva estado: `update_readme` no hace nada si el README no tiene marcadores (el estado vive en docs/ESTADO.md y el dashboard).
+CAMBIOS: 2.4.0: T-751 (D-293), el README ya no lleva estado: `update_readme` no hace nada si el README no tiene marcadores (el estado vive en documentacion/ESTADO.md y el dashboard).
   2.3.6: T-125, `latest_validated` ignora los territorios `congreso350_*` (mapa 350, D-18/D-19: nunca se publican); la 05 sin
   run explícito ya no promueve el último run de un gemelo 350 (`elegir_latest`).
   2.3.5: T-11, un fallo solo en la 05 (o en pasos posteriores sin fase) no cuenta como «parada» si la

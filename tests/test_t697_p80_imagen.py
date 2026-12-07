@@ -26,14 +26,14 @@ SHA = "0123456789abcdef0123456789abcdef01234567"
 IMAGEN = f"ddd-production:{SHA}"
 # Valores esperados derivados de las fuentes, no copiados (T-728).
 PY_IMAGEN = re.search(r"(?m)^FROM\s+python:(\d+\.\d+\.\d+)", (ROOT / "operacion/Dockerfile").read_text(encoding="utf-8")).group(1)
-LB = json.loads((ROOT / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json").read_text(encoding="utf-8"))
+LB = json.loads((ROOT / "archivo/docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json").read_text(encoding="utf-8"))
 PINES = {k.lower(): v for k, v in re.findall(r"(?im)^([A-Za-z0-9_.-]+)==(\S+)", (ROOT / "operacion/requirements.lock").read_text(encoding="utf-8"))}
 _mayor, _menor, _parche = PY_IMAGEN.split(".")
 OTRO_PY = f"{_mayor}.{int(_menor) + 2}.{_parche}"  # otro menor (el desajuste de T-697: el runner usaba otro Python que la imagen)
 OTRO_PARCHE = f"{_mayor}.{_menor}.{int(_parche) + 5}"
 VER = lambda nombre: PINES[nombre.lower()]  # noqa: E731  entorno que cumple el lock
 JOBS_MOTOR = ("bateria", "competicion", "aceptacion", "linea_base")
-MOTOR = re.compile(r"motor/modulos/0[1-5]|ddd_motor2|deslinde|procedimiento\.sh|gerrychain|"
+MOTOR = re.compile(r"motor/modulos/0[1-5]|ddd_motor2|deslinde|operacion/procedimiento\.sh|gerrychain|"
                    r"bateria_motor\.py\s+(entradas|motor|competir|huella|indicadores|aceptacion|matriz)")
 # Pasos de OTROS workflows que llaman al motor fuera de la imagen: hallazgo documentado en la tabla B, no corregido aquí (T-697).
 FUERA_CONOCIDOS = {
@@ -391,13 +391,13 @@ class TablaYBarrido(unittest.TestCase):
         self.assertEqual([x for x in self.barrido() if x[0] == "p80-verificacion-motor.yml"], [])
 
     def test_los_pasos_fuera_de_la_imagen_de_otros_workflows_estan_en_la_tabla(self):
-        tabla = (ROOT / "docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md").read_text(encoding="utf-8")
+        tabla = (ROOT / "archivo/docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md").read_text(encoding="utf-8")
         for wf, paso, _job in self.barrido():
             self.assertIn((wf, paso), FUERA_CONOCIDOS, f"paso nuevo que ejecuta el motor fuera de la imagen: {wf} · {paso}")
             self.assertIn(paso.split(";")[0], tabla, paso)
 
     def test_la_tabla_lista_todos_los_pasos_de_motor_de_p80(self):
-        tabla = (ROOT / "docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md").read_text(encoding="utf-8")
+        tabla = (ROOT / "archivo/docs/ESTUDIOS/T697_P80_IMAGEN/TABLA_MOTOR_FUERA_DE_IMAGEN.md").read_text(encoding="utf-8")
         for job in JOBS_MOTOR:
             for s in P80["jobs"][job]["steps"]:
                 if "p80_en_imagen.sh ejecutar" in s.get("run", ""):

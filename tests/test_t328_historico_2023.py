@@ -38,7 +38,7 @@ class Tablas(unittest.TestCase):
         self.assertEqual(prov["01"]["secciones_hist_sin_2023"], 1)
 
     def test_fuentes_coinciden_con_la_auditoria_t85(self):
-        informe = json.loads((ROOT / "docs/AUDITORIAS/T85_EQUIVALENCIA_SECCIONADOS/informe.json").read_text("utf-8"))
+        informe = json.loads((ROOT / "archivo/docs/AUDITORIAS/T85_EQUIVALENCIA_SECCIONADOS/informe.json").read_text("utf-8"))
         for anio, (_, sha) in h.TABLA_FUENTES.items():
             self.assertEqual(informe["fuentes"]["historicos"][anio]["sha256"], sha)
 

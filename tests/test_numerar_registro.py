@@ -36,7 +36,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self._tmp.name)
-        (self.raiz / "docs/registro").mkdir(parents=True)
+        (self.raiz / "documentacion/registro").mkdir(parents=True)
         (self.raiz / "legacy/docs").mkdir(parents=True)
         (self.raiz / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
         (self.raiz / "legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md").write_text(PREVIA, encoding="utf-8")
@@ -55,7 +55,7 @@ class Base(unittest.TestCase):
         return subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.raiz, capture_output=True, text=True).stdout.strip()
 
     def frag(self, nombre, texto):
-        (self.raiz / "docs/registro" / nombre).write_text(texto, encoding="utf-8")
+        (self.raiz / "documentacion/registro" / nombre).write_text(texto, encoding="utf-8")
 
 
 class Numeracion(Base):
@@ -65,8 +65,8 @@ class Numeracion(Base):
         self.frag("README.md", "# Cómo escribir una entrada\n")
         sha = self.git_commit()
         hechos = nr.numerar(self.raiz, "2026-11-09")
-        self.assertEqual(hechos, [("1.0.106", "docs/registro/2026-11-07_claude-t47-b.md"),
-                                  ("1.0.107", "docs/registro/2026-11-08_claude-t48-ci.md")])
+        self.assertEqual(hechos, [("1.0.106", "documentacion/registro/2026-11-07_claude-t47-b.md"),
+                                  ("1.0.107", "documentacion/registro/2026-11-08_claude-t48-ci.md")])
         texto = (self.raiz / nr.REGISTRO).read_text(encoding="utf-8")
         self.assertIn("Versión: 1.0.107", texto)
         self.assertIn("Alcance: T-48 — Revisor en CI", texto)
@@ -158,7 +158,7 @@ class AnteriorGit(Base):
     def test_clon_superficial_pide_el_sha_a_origin_y_pasa(self):
         origen = self.raiz / "origen"
         origen.mkdir()
-        (origen / "docs").mkdir()
+        (origen / "documentacion").mkdir()
         (origen / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
         def git(cwd, *a):
             return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,

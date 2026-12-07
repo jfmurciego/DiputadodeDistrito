@@ -3,7 +3,7 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.2_20261130.py
 CAMBIOS 1.0.3 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
-CAMBIOS 1.0.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+CAMBIOS 1.0.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 CAMBIOS: 1.0.1 (T-573 PR-3): `test_llamada_de_la_00` deshace en la 00 la entrada nueva `territorial_product_artifact_digest`
 (`tests._t573`), igual que en P30. 1.0.0: fichero nuevo.
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t376_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella

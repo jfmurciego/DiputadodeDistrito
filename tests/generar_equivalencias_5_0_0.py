@@ -9,12 +9,12 @@
 # FECHA: 2026-11-12
 # CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # ANTERIOR: legacy/tests/generar_equivalencias_5_0_0_v1.1.4_20261117.py
-"""T-198: genera docs/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md (viejo -> nuevo) de la tabla maestra.
+"""T-198: genera documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md (viejo -> nuevo) de la tabla maestra.
 
 Reproducible: `python tests/generar_equivalencias_5_0_0.py` reescribe el documento;
 `--comprobar` falla si el fichero difiere de lo generado. Ids de territorio: de
 motor/configuracion/notacion_territorial.csv y del catalogo; fases, flujos y productos: de las
-tablas literales de abajo (copia de docs/ARQUITECTURA/CORTE_5_0_0.md, §a-c).
+tablas literales de abajo (copia de documentacion/ARQUITECTURA/CORTE_5_0_0.md, §a-c).
 """
 import csv
 import sys
@@ -25,7 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TABLA = ROOT / "motor/configuracion" / "notacion_territorial.csv"
 CATALOGO = ROOT / "motor/configuracion" / "catalogo_territorios_espana_2025.yaml"
-SALIDA = ROOT / "docs" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
+SALIDA = ROOT / "documentacion" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
 
 FASES = [  # (viejo, nuevo)
     ("M01 `01_preparar_base_territorial.py`", "P21 población y secciones + P22 geometría"),
@@ -96,7 +96,7 @@ def generar():
         "",
         "GENERADO por `python tests/generar_equivalencias_5_0_0.py`; no editar a mano (lo comprueba",
         "`tests/test_corte_5_0_0_equivalencias.py`). Fuente de los ids: `motor/configuracion/notacion_territorial.csv` y el",
-        "catálogo; el resto, `docs/ARQUITECTURA/CORTE_5_0_0.md` §a-c. Ids nuevos en minúsculas (DECISIÓN 5, pendiente).",
+        "catálogo; el resto, `documentacion/ARQUITECTURA/CORTE_5_0_0.md` §a-c. Ids nuevos en minúsculas (DECISIÓN 5, pendiente).",
         "",
         "Nota: el test de entorno `produccion` (`tests/test_corte_5_0_0_equivalencias.py`) cubre solo la 05 y la 06.",
         "",

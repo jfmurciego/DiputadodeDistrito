@@ -22,7 +22,7 @@ QUÉ HACE: para cada `topology_bridges` de los contratos `motor/territorios/*/co
   4. Si el contrato declara además una acreditación administrativa (`topology_accreditation.administrative_components`,
      ligada al paquete fuente de su edición) con un código ausente de la edición, el puente que la usa NO es
      equivalente a retirarlo: queda «sin correspondencia» y el contrato se aparta con su motivo; no se reescribe.
-  5. Clase según el inventario de T-667 (docs/ESTUDIOS/T667_INVENTARIO_PARCHES/INVENTARIO.md): hecho geográfico real o
+  5. Clase según el inventario de T-667 (archivo/docs/ESTUDIOS/T667_INVENTARIO_PARCHES/INVENTARIO.md): hecho geográfico real o
      parche que absorberá T-666c.
 LÍMITE: la tabla de equivalencia relaciona el seccionado 2023 con el de 2026; que la sección destino conserve su forma
   en 2025 no lo prueba esta herramienta, solo que existe en la edición 2025 y en el mismo municipio (y, con
@@ -49,7 +49,7 @@ from herramientas.espejo_ine_ogc import ediciones  # noqa: E402  (lectura compar
 MANIFIESTO_ESPEJO = ROOT / "motor/orchestracion/espejo_ine_ogc_secciones.json"
 TABLA_CSV = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
 TABLA_JSON = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.json"
-SALIDA = ROOT / "docs/ESTUDIOS/T703_PUENTES_2025"
+SALIDA = ROOT / "archivo/docs/ESTUDIOS/T703_PUENTES_2025"
 TIPOS_VALIDOS = ("1:1", "contenida")
 
 # Clase de T-667 por tipo de arista: (id del inventario, clase T-667, naturaleza, motivo)

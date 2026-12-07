@@ -8,7 +8,7 @@ from shapely.geometry import shape
 from shapely.ops import transform
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261017/INE_WFS_VALENCIA_2023_TRES_CUSEC.geojson"
+DATA=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017/INE_WFS_VALENCIA_2023_TRES_CUSEC.geojson"
 EXPECTED={"4617201001","4619401008","4619401013"}
 
 class ValenciaWFS2023Diagnostic(unittest.TestCase):

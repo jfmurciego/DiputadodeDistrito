@@ -5,7 +5,7 @@ from pathlib import Path
 from herramientas.auditar_universo_valencia_2023 import EXPECTED_SHA256, parse_population_value
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/universo_2023.json"
+REPORT = ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/universo_2023.json"
 
 
 class ValenciaUniverseEvidenceTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class ValenciaUniverseEvidenceTests(unittest.TestCase):
                 parse_population_value(malformed)
 
     def test_blank_rows_are_outside_2023_target_and_classified_by_municipality(self):
-        crosswalk = ROOT / "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/46_cusec_sin_observacion.csv"
+        crosswalk = ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/46_cusec_sin_observacion.csv"
         with crosswalk.open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(46, len(rows))
@@ -55,7 +55,7 @@ class ValenciaUniverseEvidenceTests(unittest.TestCase):
         self.assertEqual(11, sum(row["geometria_2025_SECCIONADO"] == "NO" for row in rows))
 
     def test_nineteen_consumers_keep_source_electoral_and_production_gates_separate(self):
-        path = ROOT / "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/matriz_19_consumidores.json"
+        path = ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/matriz_19_consumidores.json"
         matrix = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(19, len(matrix["rows"]))
         self.assertEqual(14, sum(row["source_accreditation"] == "PASS_HISTORICAL_RECEIPT" for row in matrix["rows"]))

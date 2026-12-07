@@ -15,7 +15,7 @@ from herramientas.reparto_art162 import dhondt, repartir
 R = Path(__file__).resolve().parents[1]
 C = R / "motor/configuracion"
 POB25, POB22 = (C / f"poblacion_oficial_provincias_{f}-01-01.csv" for f in ("2025", "2022"))
-POB65034 = R / "docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json"
+POB65034 = R / "archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json"
 CSV26 = C / "escanos_oficiales_congreso_2026.csv"
 RES23 = C / "resultados_oficiales_congreso_2023.csv"
 

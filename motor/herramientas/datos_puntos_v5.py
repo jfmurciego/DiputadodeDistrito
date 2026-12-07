@@ -7,7 +7,7 @@ VERSIÓN: 1.0.1 · FECHA: 2026-11-25 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: T-500, el visor V5 pinta los 350 escaños por provincia y el % de voto sobre votos a candidaturas; ese dato sale solo de ficheros con huella.
-ANTERIOR: ninguna (fichero nuevo; parte de docs/ESTUDIOS/T499_v5/extraer_datos_v5.py)
+ANTERIOR: ninguna (fichero nuevo; parte de archivo/docs/ESTUDIOS/T499_v5/extraer_datos_v5.py)
 QUÉ HACE: lee el XML de BOE-A-2023-18907 tras comprobar su sha256 contra motor/configuracion/resultados_oficiales_congreso_2023.json, suma por
   circunscripción los votos a candidaturas de los cuadros II y III (el cuadro I, votos válidos, es una imagen en el XML: no se usa), los
   junta con los escaños y votos de motor/configuracion/resultados_oficiales_congreso_2023.csv (huella también comprobada) y escribe

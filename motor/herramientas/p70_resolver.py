@@ -31,8 +31,8 @@ sys.path.insert(0, str(ROOT / "motor"))
 CATALOGO = "orchestracion/catalogo_procedencia.json"
 REGISTRO = "configuracion/registro_electoral.yaml"
 VISOR = "orchestracion/publicaciones_visor.json"
-LISTA_PODA = "docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
-SHA_PODA = "docs/ESTUDIOS/T145_PODA_R2/SHA256_APROBADO.txt"
+LISTA_PODA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
+SHA_PODA = "archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_APROBADO.txt"
 _MES = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 _TERR = re.compile(r"^[a-z0-9_]+$")
 

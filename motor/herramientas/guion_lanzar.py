@@ -21,7 +21,7 @@ CAMBIOS: 1.1.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira; `--workflow
 CAMBIOS: 1.0.0: fichero nuevo (la revisión de la #1097 se corrige antes de fusionar: `--ahora` vetado con `--enviar`; la frase de una ficha con fases debe nombrar la fase y acota el alcance; lista blanca de estados vigentes; booleanos y `required` validados, `cadena_electoral` y `lanzado_por_eleccion` en false salvo petición explícita).
 MOTIVO: las comprobaciones previas de `lanzar-00` y `lanzar-campana` (ficha vigente, territorio dentro de la ficha, frase del
   propietario) las hace una máquina y no la prosa (informe T-509, apartado 4, fila T-516).
-QUÉ HACE: lee `docs/autorizaciones/AAAA-MM-DD_<campaña>.md`, comprueba y compone el `gh api -X POST …/dispatches`.
+QUÉ HACE: lee `documentacion/autorizaciones/AAAA-MM-DD_<campaña>.md`, comprueba y compone el `gh api -X POST …/dispatches`.
   Por defecto SOLO LO IMPRIME. Con `--enviar` lo ejecuta (lo usa el Operador, nadie más).
   Salidas: 0 imprime (o envía) · 2 ficha caducada, cerrada o petición fuera de su alcance · 3 falta la frase del propietario
   · 64 uso incorrecto. Orden de comprobación: caducidad y estado → alcance → frase.

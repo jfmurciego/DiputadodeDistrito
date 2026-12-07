@@ -208,7 +208,7 @@ def escribir_json(filas: list[dict], reglas_p: Path, csv_p: Path, destino: Path,
         if (root / ruta).exists():
             interior_f[e] = {"ruta": ruta, "sha256": sha256(root / ruta)}
     doc = {"schema": SCHEMA, "version": VERSION, "fecha": FECHA, "estado": "APLICADA_D20",
-           "uso": "Resuelta por D-20 (docs/PLAN.md); la aplicación a la rotación (T-84) es otra tarea.",
+           "uso": "Resuelta por D-20 (documentacion/PLAN.md); la aplicación a la rotación (T-84) es otra tarea.",
            "niveles_certeza": reglas["niveles"],
            "fuentes": {"observatorio": {"manifiesto": MANIFIESTO, "sha256_manifiesto": sha256(root / MANIFIESTO),
                                         "url": fn.BASE, "campos": "s (siglas), f (familia)"},

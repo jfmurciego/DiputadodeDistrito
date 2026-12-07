@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tablero de tareas generado desde las fichas de `docs/tareas/` (T-514, D-217).
+"""Tablero de tareas generado desde las fichas de `archivo/docs/tareas/` (T-514, D-217).
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
@@ -9,8 +9,8 @@ ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: el plan pesa ~210 KB y mezcla qué, estado y criterio; criterio de T-514 (informe T-509, apartado 4): plan y tablero
   al día sin leer 190 KB; la CI falla si el tablero versionado difiere del generado y un test falla si una tarea abierta no
   tiene ficha con criterio. El recorte del plan es del Planificador; aquí solo la ficha, el tablero y las comprobaciones.
-QUÉ HACE: lee `docs/tareas/T-*.md` (líneas `clave: valor` hasta la primera línea en blanco; el resto es texto libre) y
-  escribe o comprueba `docs/TABLERO.md`. Solo biblioteca estándar, sin red, salida determinista.
+QUÉ HACE: lee `archivo/docs/tareas/T-*.md` (líneas `clave: valor` hasta la primera línea en blanco; el resto es texto libre) y
+  escribe o comprueba `archivo/docs/TABLERO.md`. Solo biblioteca estándar, sin red, salida determinista.
 Ficha: `id`, `estado`, `responsable`, `criterio` (obligatorio si la tarea está abierta) y, opcionales, `bloque`, `refs`.
 Uso: python motor/herramientas/generar_tablero.py --escribir | --comprobar
 Salida: 0 si todo cuadra; 1 con una línea «::error» por problema; 2 en uso erróneo.
@@ -24,8 +24,8 @@ from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-FICHAS = RAIZ / "docs" / "tareas"
-TABLERO = RAIZ / "docs" / "TABLERO.md"
+FICHAS = RAIZ / "archivo" / "docs" / "tareas"
+TABLERO = RAIZ / "archivo" / "docs" / "TABLERO.md"
 ESTADOS_ABIERTOS = ("PENDIENTE", "EN_CURSO", "REVISION", "RETENIDA", "ESPERA_PROPIETARIO", "ESPERA_CRITERIO")
 ESTADOS_CERRADOS = ("HECHA", "CERRADA")
 ESTADOS = ESTADOS_ABIERTOS + ESTADOS_CERRADOS
@@ -76,7 +76,7 @@ def tablero(fichas: list[tuple[Path, dict[str, str]]]) -> str:
     fs = sorted((f for _, f in fichas), key=lambda f: _clave_orden(f.get("id", "")))
     cuenta = Counter(f.get("estado", "?") for f in fs)
     out = ["# Tablero de tareas", "",
-           "Generado por `herramientas/generar_tablero.py` desde `docs/tareas/` (T-514). No se edita a mano: cambia la ficha y "
+           "Generado por `herramientas/generar_tablero.py` desde `archivo/docs/tareas/` (T-514). No se edita a mano: cambia la ficha y "
            "ejecuta `python herramientas/generar_tablero.py --escribir`.", "",
            "Resumen: " + " · ".join(f"{e} {cuenta[e]}" for e in ESTADOS if cuenta[e]) + f" · total {len(fs)}", "",
            "## Abiertas", "", "| Tarea | Estado | Responsable | Criterio | Refs |", "|---|---|---|---|---|"]

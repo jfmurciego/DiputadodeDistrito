@@ -6,8 +6,8 @@ VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS 1.1.0 (T-513, D-217): límites de chat. Una fila nueva con `tokens` > 200.000 o `linaje` > 6 es un error (`--comprobar`,
   `--resumen`, `--anotar`); `tokens` y `linaje` deben ser enteros ≥ 0; `--anotar` admite `--tokens` y `--linaje`; el resumen por
   semana da el porcentaje de coordinación y avisa si no baja del 15 %. Las filas históricas no tienen límites.
-CAMBIOS 1.0.0 (T-512, D-217): fichero nuevo. `docs/costes/libro.jsonl` con las 97 partidas del 14 al 28-11 (862,13 USD)
-  copiadas a mano en ESTADO.md, TRASPASO_*, docs/traspasos/ y docs/registro/, importadas como `origen=historico`
+CAMBIOS 1.0.0 (T-512, D-217): fichero nuevo. `documentacion/costes/libro.jsonl` con las 97 partidas del 14 al 28-11 (862,13 USD)
+  copiadas a mano en ESTADO.md, TRASPASO_*, archivo/docs/traspasos/ y documentacion/registro/, importadas como `origen=historico`
   (sin id de sesión; cada fila lleva `fuente` fichero:línea) y el guion `--resumen`, `--comprobar`, `--anotar`.
 ANTERIOR: legacy/herramientas/libro_costes_v1.0.0_20261128.py
 QUÉ HACE: solo biblioteca estándar, sin red ni modelo. Filas JSON, una por línea:
@@ -32,7 +32,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-LIBRO = RAIZ / "docs" / "costes" / "libro.jsonl"
+LIBRO = RAIZ / "documentacion" / "costes" / "libro.jsonl"
 ROLES = ("implementador", "coordinador", "planificador", "operador", "auditoria", "revisor", "motor")
 _SESION = re.compile(r"^session_[A-Za-z0-9]+$")
 # T-513 (D-217, informe T-509 apartado 4): un chat de rol no pasa de 200.000 tokens usados ni de linaje 6, y la

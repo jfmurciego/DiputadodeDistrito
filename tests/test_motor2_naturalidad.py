@@ -137,7 +137,7 @@ class Laboratorio(unittest.TestCase):
         """Sin islas ni puentes, la versión vigente reproduce la huella de 1.1.0 (#656) en León (unos 2 min)."""
         import tempfile
         from ddd_motor2.naturalidad_competicion import main
-        ref = json.loads((ROOT / "docs/ESTUDIOS/T172_naturalidad/resultados/congreso_leon/RESULTADO.json")
+        ref = json.loads((ROOT / "archivo/docs/ESTUDIOS/T172_naturalidad/resultados/congreso_leon/RESULTADO.json")
                          .read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(main(["--seccionado-dir", os.environ["DDD_SECCIONADO_DIR"], "--out", d, "--pasos", "300",

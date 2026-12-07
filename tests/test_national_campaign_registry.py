@@ -11,7 +11,7 @@ from herramientas.rutas_logicas import raiz_motor, ruta
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CAMPAIGN = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
+CAMPAIGN = ROOT / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
 
 
 def test_registry_ids_states_dependencies_and_dag_are_valid():

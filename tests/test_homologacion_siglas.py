@@ -103,7 +103,7 @@ class TablaVersionada(unittest.TestCase):
         self.assertEqual(una("201911", "51", "MDyC")["partido_homologado"], "MDyC")
 
     def test_d20_decisiones_del_propietario(self):
-        """Valores literales de D-20 (docs/PLAN.md, 08-11)."""
+        """Valores literales de D-20 (documentacion/PLAN.md, 08-11)."""
         def h(e, s):
             x = {f["partido_homologado"] for f in self.filas if f["eleccion"] == e and f["sigla_fuente"] == s}
             self.assertEqual(len(x), 1, (e, s))

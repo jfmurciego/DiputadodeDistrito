@@ -55,7 +55,7 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 ROOT = Path(__file__).resolve().parents[2]
-REPARTO = Path("docs/ESTUDIOS/N06_DECISION_K_20261012/resultados/reparto_ddd_52.csv")
+REPARTO = Path("archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/resultados/reparto_ddd_52.csv")
 ELECTION_DATE = "2023-07-23"
 ELECTION_PREFIX = "02202307"
 INSULAR = {"07", "35", "38"}

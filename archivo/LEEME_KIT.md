@@ -14,7 +14,7 @@ Todos los ficheros están probados contra el repositorio en `a2a15b3`.
 | `.github/workflows/p50-publicacion-academica.yml` | sustituye a publicar-version-mapa.yml (T-370) | Mapa → manifiesto → atestación firmada → Release → DOI |
 | `CITATION.cff` | raíz | Botón «Cite this repository» y metadatos para Zenodo |
 | `.zenodo.json` | raíz | Metadatos de Zenodo (prevalece sobre CITATION.cff) |
-| `docs/PREINSCRIPCION_OSF.md` | igual | Plantilla OSF con los parámetros reales de Aragón |
+| `documentacion/PREINSCRIPCION_OSF.md` | igual | Plantilla OSF con los parámetros reales de Aragón |
 
 ## Resultados de las pruebas
 
@@ -55,7 +55,7 @@ Portar `geometric_contiguity` desde `m05_gerrychain_engine.py`; restaurar `regio
 
 ### Día 6 — preinscribir
 
-Rellenar los huecos de `docs/PREINSCRIPCION_OSF.md` y registrarlo en osf.io → *Registries → OSF Preregistration*. **Nada del procedimiento puede cambiar después.**
+Rellenar los huecos de `documentacion/PREINSCRIPCION_OSF.md` y registrarlo en osf.io → *Registries → OSF Preregistration*. **Nada del procedimiento puede cambiar después.**
 
 ### Día 7 — primera versión con DOI
 

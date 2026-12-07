@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
 ANTERIOR: legacy/tests/test_t78_rol_herramientas_v1.0.0_20261130.py
-CAMBIOS: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar docs/PLAN.md solo el planificador.
+CAMBIOS: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar documentacion/PLAN.md solo el planificador.
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ LANZAR = (
     "gh api -X POST repos/o/r/dispatches -f event_type=x",
 )
 SIN_ROL_DE_OPERADOR = (None, "planificador", "coordinador", "implementador", "solo-lectura")
-PLAN = "docs/PLAN.md"
+PLAN = "documentacion/PLAN.md"
 
 
 class LimitesDeRol(unittest.TestCase):
@@ -129,26 +129,26 @@ class LimitesDeRol(unittest.TestCase):
                     self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 0, comando)
 
     def test_sin_rol_de_planificador_no_edita_el_plan(self):
-        rutas = (PLAN, "./" + PLAN, str(ROOT / PLAN), "docs/../docs/PLAN.md")
+        rutas = (PLAN, "./" + PLAN, str(ROOT / PLAN), "docs/../documentacion/PLAN.md")
         for rol in (None, "operador", "coordinador", "implementador", "solo-lectura"):
             for tool in ("Edit", "MultiEdit", "Write", "NotebookEdit"):
                 for ruta in rutas:
                     with self.subTest(rol=rol, tool=tool, ruta=ruta):
                         self.assertEqual(_hook(tool, env_rol=rol, ruta=ruta).returncode, 2)
-            for comando in ("sed -i s/a/b/ docs/PLAN.md", "echo x >> docs/PLAN.md", "cat a | tee docs/PLAN.md",
-                            "git checkout origin/main -- docs/PLAN.md"):
+            for comando in ("sed -i s/a/b/ documentacion/PLAN.md", "echo x >> documentacion/PLAN.md", "cat a | tee documentacion/PLAN.md",
+                            "git checkout origin/main -- documentacion/PLAN.md"):
                 with self.subTest(rol=rol, comando=comando):
                     self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 2, comando)
 
     def test_planificador_edita_el_plan_y_todos_leen_y_editan_lo_demas(self):
         for tool in ("Edit", "MultiEdit", "Write"):
             self.assertEqual(_hook(tool, env_rol="planificador", ruta=PLAN).returncode, 0, tool)
-        self.assertEqual(_hook("Bash", env_rol="planificador", comando="sed -i s/a/b/ docs/PLAN.md").returncode, 0)
+        self.assertEqual(_hook("Bash", env_rol="planificador", comando="sed -i s/a/b/ documentacion/PLAN.md").returncode, 0)
         for rol in (None, "operador", "planificador", "solo-lectura"):
-            for comando in ("grep T-518 docs/PLAN.md", "cat docs/PLAN.md | head -5", "sed -n 1,5p docs/PLAN.md"):
+            for comando in ("grep T-518 documentacion/PLAN.md", "cat documentacion/PLAN.md | head -5", "sed -n 1,5p documentacion/PLAN.md"):
                 with self.subTest(rol=rol, comando=comando):
                     self.assertEqual(_hook("Bash", env_rol=rol, comando=comando).returncode, 0, comando)
-        for ruta in ("docs/PLAN_antiguo.md", "docs/registro/PLAN.md.txt", "motor/herramientas/x.py"):
+        for ruta in ("docs/PLAN_antiguo.md", "documentacion/registro/PLAN.md.txt", "motor/herramientas/x.py"):
             for rol in (None, "planificador"):
                 with self.subTest(rol=rol, ruta=ruta):
                     self.assertEqual(_hook("Edit", env_rol=rol, ruta=ruta).returncode, 0, ruta)

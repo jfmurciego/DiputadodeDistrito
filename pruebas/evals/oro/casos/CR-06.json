@@ -13,7 +13,7 @@
       41480150601
     ],
     "pr_introductora": null,
-    "referencia": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
+    "referencia": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
   },
   "entrada": {
     "modo": "sintoma_run",
@@ -36,7 +36,7 @@
     "max_lineas": 5
   },
   "procedencia": {
-    "fuente": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
+    "fuente": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
     "verificado": "#407 fusionada, squash f732d8193d sobre 42eefcb0b7 (gh api pulls/<n>, 07-11); runs citados en el cuerpo de la PR",
     "fecha": "2026-11-07"
   }

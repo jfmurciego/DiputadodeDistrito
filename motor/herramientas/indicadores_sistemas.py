@@ -8,14 +8,14 @@ VERSIÓN: 1.0.1 · FECHA: 2026-11-28 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/herramientas/indicadores_sistemas_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo. No toca el motor, el contrato ni la publicación: lee tablas ya versionadas y escribe en docs/ESTUDIOS/T478/.
+CAMBIOS: 1.0.0: fichero nuevo. No toca el motor, el contrato ni la publicación: lee tablas ya versionadas y escribe en archivo/docs/ESTUDIOS/T478/.
 MOTIVO: D-214 (propietario, 26-11): solo los indicadores del paquete H de la auditoría (no es la ficha por mapa, T-470).
 QUÉ HACE: fórmulas puras (gallagher, loosemore_hanby, numero_efectivo, prima_ganador, votos_sin_representacion), escaños reales
   del BOE pasados a partido homologado (`escanos_reales`) y un generador que escribe CSV con sha256 de cada fuente.
   Mapas: 2023 «publicado» (datos/abiertos/INDEX.json → datos/resultados/MANIFEST.json) o «historico» (datos/resultados/historico/,
   reagregado sobre mapas M06 anteriores: en 2023 difiere del publicado en 42 de 52 provincias). Doble vuelta: `doble_vuelta.resolver`.
   Votos del sistema real = suma de los distritos por provincia (sin CERA); escaños = BOE (con CERA).
-USO: python motor/herramientas/indicadores_sistemas.py --salida docs/ESTUDIOS/T478
+USO: python motor/herramientas/indicadores_sistemas.py --salida archivo/docs/ESTUDIOS/T478
 """
 from __future__ import annotations
 
@@ -288,7 +288,7 @@ def generar(salida) -> None:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--salida", default=str(ROOT / "docs/ESTUDIOS/T478"))
+    ap.add_argument("--salida", default=str(ROOT / "archivo/docs/ESTUDIOS/T478"))
     generar(ap.parse_args().salida)
 
 

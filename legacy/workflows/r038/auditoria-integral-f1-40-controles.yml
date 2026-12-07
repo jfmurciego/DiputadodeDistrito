@@ -120,7 +120,7 @@ jobs:
           for n,p in enumerate([r/"motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/VALIDACION.json",r/"motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/VALIDACION.json",r/"motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/VALIDACION.json"],35):ck(n,"validación "+str(n),lambda p=p:p.exists())
           ck(38,"36 workflows legacy",lambda:len(list((r/"legacy/workflows").glob("*.yml")))>=36)
           ck(39,"13 workflows activos",lambda:len(list((r/".github/workflows").glob("*.yml")))>=13)
-          ck(40,"punto de reenganche",lambda:(r/"docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md").exists())
+          ck(40,"punto de reenganche",lambda:(r/"archivo/docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md").exists())
           pathlib.Path("salida/trazabilidad/CONTROLES.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
           PY
       - uses: actions/upload-artifact@v6

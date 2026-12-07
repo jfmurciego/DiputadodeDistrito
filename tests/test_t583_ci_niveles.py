@@ -38,7 +38,7 @@ def bash(bloque, env, cwd=None):
 class Clasificador(unittest.TestCase):
     """Ejecuta el paso real de `cambios` en un repositorio temporal con un `tests/` mínimo."""
 
-    LECTOR = 'TEXTO = (ROOT / "docs/PLAN.md").read_text()\n'
+    LECTOR = 'TEXTO = (ROOT / "documentacion/PLAN.md").read_text()\n'
 
     def clasificar(self, evento, ficheros, *, actor="persona", base="HEAD~1", lectores=True, repartidor=True, env_extra=None):
         paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")
@@ -53,7 +53,7 @@ class Clasificador(unittest.TestCase):
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
             (repo / "tests" / "test_codigo.py").write_text("import herramientas\n")
-            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "docs" / "PLAN.md"\n' if lectores else "v = 1\n")
+            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "documentacion" / "PLAN.md"\n' if lectores else "v = 1\n")
             (repo / "tests" / "_ayudante.py").write_text('R = ROOT / ".claude" / "rules"\n' if lectores else "u = 1\n")
             (repo / "tests" / "test_usa_ayudante.py").write_text("from tests import _ayudante\n")
             (repo / "tests" / "test_t220_renombrado.py").write_text("z = 1\n")
@@ -71,7 +71,7 @@ class Clasificador(unittest.TestCase):
 
     def test_pr_solo_de_documentacion_nivel_1_con_lectores_y_barridos(self):
         for ficheros in (["docs/ESTUDIOS/a.md"], ["CLAUDE.md"], [".claude/rules/workflows.md", ".claude/skills/x/SKILL.md"],
-                         ["legacy/docs/a.md", "docs/registro/2026-11-30_x.md"], ["docs/datos.json"]):
+                         ["legacy/docs/a.md", "documentacion/registro/2026-11-30_x.md"], ["docs/datos.json"]):
             with self.subTest(ficheros=ficheros):
                 o = self.clasificar("pull_request", ficheros)
                 self.assertEqual((o["documentacion"], o["robot"], o["web"]), ("true", "false", "false"))
@@ -92,10 +92,9 @@ class Clasificador(unittest.TestCase):
             "workflow": ("pull_request", ["docs/a.md", ".github/workflows/p90-automatico.yml"]),
             "legacy no md": ("pull_request", ["legacy/docs/a.py"]),
             "README": ("pull_request", ["README.md"]),
-            "documentación pública": ("pull_request", ["documentacion/documentacion_publica/a.md"]),
             "visor": ("pull_request", ["web/visor/v3/v3.js"]),
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
-            "script en docs": ("push", ["docs/registro/x.sh"]),
+            "script en docs": ("push", ["documentacion/registro/x.sh"]),
             "js en docs": ("pull_request", ["docs/a.js"]),
             "push de código": ("push", ["docs/a.md", "motor/modulos/x.py"]),
         }
@@ -125,22 +124,23 @@ class Clasificador(unittest.TestCase):
     def test_push_solo_de_documentacion_solo_guardian_opcion_m(self):
         for actor in ("persona", "ddd-registro[bot]"):
             with self.subTest(actor=actor):
-                o = self.clasificar("push", ["docs/PLAN.md", "CLAUDE.md"], actor=actor)
+                o = self.clasificar("push", ["documentacion/PLAN.md", "CLAUDE.md"], actor=actor)
                 self.assertEqual((o["documentacion"], o["robot"], o["doc_grupo_1"]), ("true", "true", ""))
 
     def test_push_de_robot_del_registro_sigue_igual(self):
-        o = self.clasificar("push", ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md"], actor="ddd-registro[bot]")
+        o = self.clasificar("push", ["documentacion/registro/x.md", "documentacion/REGISTRO_DE_CAMBIOS.md"], actor="ddd-registro[bot]")
         self.assertEqual((o["robot"], o["documentacion"]), ("true", "false"))  # estado_vivo corre como antes
 
 
 def lee_la_documentacion(ruta):
-    """Detector independiente del `grep` del workflow (AST): alguna cadena es «docs», empieza por «docs/», cita «/docs/»,
-    «CLAUDE.md» o «.claude», también como trozo de una ruta compuesta (ROOT / "docs" / …) o de un f-string."""
+    """Detector independiente del `grep` del workflow (AST): alguna cadena es «docs» o «documentacion», empieza por «docs/»,
+    «documentacion/» o «archivo/docs/», cita «/docs/», «CLAUDE.md» o «.claude», también como trozo de una ruta compuesta
+    (ROOT / "docs" / …) o de un f-string. T-750b2: la documentación vive en documentacion/ y archivo/docs/."""
     import ast
     for n in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
         if isinstance(n, ast.Constant) and isinstance(n.value, str):
             v = n.value
-            if v == "docs" or v.startswith("docs/") or "/docs/" in v or "CLAUDE.md" in v or v == ".claude" or ".claude/" in v:
+            if v in ("docs", "documentacion") or v.startswith(("docs/", "documentacion/", "archivo/docs/")) or "/docs/" in v or "CLAUDE.md" in v or v == ".claude" or ".claude/" in v:
                 return True
     return False
 
@@ -191,8 +191,8 @@ class ControlLectores(Clasificador):
 
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
-            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
-                               ('"CLAUDE.md"', True), ('"documentacion/documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
+            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),  # mudanza:sitio
+                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):  # mudanza:sitio
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)
 

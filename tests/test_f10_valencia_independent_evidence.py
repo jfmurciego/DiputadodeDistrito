@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/evidencia_2023.json"
+EVIDENCE = ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/evidencia_2023.json"
 
 
 class ValenciaIndependentEvidenceTests(unittest.TestCase):

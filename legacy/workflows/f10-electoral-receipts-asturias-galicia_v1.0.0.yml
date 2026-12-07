@@ -15,7 +15,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/f10-electoral-receipts-asturias-galicia.yml'
-      - 'docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/**'
+      - 'archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/**'
       - 'motor/territorios/principado_de_asturias/config/**'
       - 'motor/territorios/galicia/config/**'
       - 'motor/configuracion/catalogo_preparacion.yaml'
@@ -52,7 +52,7 @@ jobs:
           PARAMS: ${{ matrix.params }}
         run: |
           set -euo pipefail
-          package="docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/$TERRITORY_ID"
+          package="archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/$TERRITORY_ID"
           python motor/herramientas/validar_paquete_electoral.py \
             --package "$package" --params "$PARAMS" \
             --territory-id "$TERRITORY_ID" --edition 2025 --root-dir . \
@@ -69,7 +69,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ddd-electoral-package-${{ matrix.territory_id }}-2025-${{ github.run_id }}
-          path: docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/${{ matrix.territory_id }}/
+          path: archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/${{ matrix.territory_id }}/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90

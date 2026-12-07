@@ -1,6 +1,6 @@
 """T-585 PR 2 (D-235): `legacy/workflows/` no vuelve a crecer por encima del límite de la regla de poda.
 
-Regla (docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/DISENO.md, §B5): se conserva la copia a la que apunta ANTERIOR en cada
+Regla (archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/DISENO.md, §B5): se conserva la copia a la que apunta ANTERIOR en cada
 workflow vigente, la citada por tests, fixtures, herramientas, skills, reglas o docs, y la última versión de cada
 workflow retirado. El resto se borra (sigue en la historia de git). Tras la poda T-705 quedan 219 ficheros; el límite
 deja seis de margen para las subidas de versión en curso.

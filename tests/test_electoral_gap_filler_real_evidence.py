@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "docs/evidencia/rescate_huecos_electorales_2026-10-02"
+EVIDENCE = ROOT / "documentacion/evidencia/rescate_huecos_electorales_2026-10-02"
 
 
 class ElectoralGapFillerRealEvidenceTests(unittest.TestCase):

@@ -198,7 +198,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json)$'
+          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json)$'
         run: |
           set -uo pipefail
           propio='^\.github/workflows/pruebas-plataforma\.yml$'
@@ -219,7 +219,7 @@ jobs:
           }
           escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|datos/(composicion|resultados)/MANIFEST\.json)$'
           escribe resultados '^(motor/orchestracion/publicaciones_visor\.json|motor/datos/composicion/MANIFEST\.json)$'
-          escribe numeracion '^docs/registro/'
+          escribe numeracion '^documentacion/registro/'
           # Push de un robot que solo registra datos o numera el registro: basta la comprobación de integridad (guardian).
           # Cualquier ruta fuera de la lista (código, tests, workflows, configuración) o un actor que no sea [bot]: suite completa.
           robot=false
@@ -571,8 +571,8 @@ jobs:
               echo "Sin entradas pendientes."; exit 0
             fi
             python motor/herramientas/comprobar_guardian_main.py registro
-            git add docs/REGISTRO_DE_CAMBIOS.md legacy/docs
-            git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de docs/registro"
+            git add documentacion/REGISTRO_DE_CAMBIOS.md legacy/docs
+            git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de documentacion/registro"
             if git push origin HEAD:main; then exit 0; fi
             echo "::warning::push rechazado (intento $intento); main avanzó, se renumera."
             sleep $((intento * 5))

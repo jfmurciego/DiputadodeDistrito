@@ -16,7 +16,7 @@ CAMBIOS: 1.6.0 (T-692): `SinFilasBloques(ValueError)`: la tabla no tiene filas d
   candidatura (la coalición en dv_A/dv_B) y sus votos de primera vuelta; `resolver` no cambia. 1.0.0: fichero nuevo. No toca el ganador actual (`primero`): es un paso aparte que lee la tabla de votos por partido y
   distrito de P31 (`district_id, party, votes`) y la tabla de bloques de `motor/configuracion/`.
 MOTIVO: D-167 (propietario, 17-11): escenario adicional de doble vuelta con coaliciones por bloque; diseño en
-  docs/ESTUDIOS/T409_DOBLE_VUELTA/DISENO.md.
+  archivo/docs/ESTUDIOS/T409_DOBLE_VUELTA/DISENO.md.
 QUÉ HACE: por distrito y escenario (dv_base sin coaliciones; dv_A los tres bloques coaligados; dv_B solo Izquierdas y Derecha nacional):
   >50 % de los votos a candidaturas gana en primera vuelta; si no, segunda entre las dos más votadas y cada candidatura
   eliminada transfiere TODOS sus votos al finalista de su bloque (con dos finalistas del mismo bloque, al más votado en la

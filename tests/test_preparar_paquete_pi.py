@@ -27,7 +27,7 @@ FICHEROS = {
     "motor/ddd_core/y.py": "Y = 3\n",
     "motor/ddd_core/no_usado.py": "Z = 4\n",
     "motor/ddd_motor2/viejo.py": "V = 1\n",
-    "docs/ARQUITECTURA/DESLINDE_1_0.md": ("<!--\nVERSIÓN: 9.9.9\n-->\n# Deslinde\nTablas en `docs/ESTUDIOS/T64_*/c.csv`;"
+    "documentacion/ARQUITECTURA/DESLINDE_1_0.md": ("<!--\nVERSIÓN: 9.9.9\n-->\n# Deslinde\nTablas en `docs/ESTUDIOS/T64_*/c.csv`;"
                                          " estudio T-179 y T196; AUT17 no es un estudio.\n"),
     "docs/ARQUITECTURA/OTRO.md": "fuera\n",
     "docs/ESTUDIOS/T64_comarcas/c.csv": "a,b\n",
@@ -38,14 +38,14 @@ FICHEROS = {
     "docs/ESTUDIOS/T196_bateria.md": "batería\n",
     "docs/ESTUDIOS/T17_otro/no.md": "no citado\n",
     "docs/ESTUDIOS/e1/informe.md": "no citado\n",
-    "docs/registro_pi/DESCRIPCION.md": "<!--\nVERSIÓN: 1.0.0\n-->\n# Descripción\nAutor: [AUTOR].\n",
-    "docs/registro_pi/NOTA_AUTORIA.md": "<!--\nVERSIÓN: 1.0.0\n-->\n# Nota\nAutor: [AUTOR]. Fecha: [FECHA]. D-68.\n",
+    "documentacion/registro_pi/DESCRIPCION.md": "<!--\nVERSIÓN: 1.0.0\n-->\n# Descripción\nAutor: [AUTOR].\n",
+    "documentacion/registro_pi/NOTA_AUTORIA.md": "<!--\nVERSIÓN: 1.0.0\n-->\n# Nota\nAutor: [AUTOR]. Fecha: [FECHA]. D-68.\n",
     "CLAUDE.md": "memoria\n",
     ".claude/rules/r.md": "regla\n",
 }
-ESPERADOS = [  # T-754: orden de ruta; el motor va en motor/ (tras docs/)
-    "docs/ARQUITECTURA/DESLINDE_1_0.md", "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
-    "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv",
+ESPERADOS = [  # T-754: orden de ruta; el motor va en motor/ (tras docs/ y documentacion/)
+    "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
+    "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv", "documentacion/ARQUITECTURA/DESLINDE_1_0.md",
     "motor/ddd_core/__init__.py", "motor/ddd_core/x.py", "motor/ddd_core/y.py",
     "motor/paquetes/deslinde/README.md", "motor/paquetes/deslinde/pyproject.toml",
     "motor/paquetes/deslinde/src/deslinde/__init__.py", "motor/paquetes/deslinde/src/deslinde/a.py",

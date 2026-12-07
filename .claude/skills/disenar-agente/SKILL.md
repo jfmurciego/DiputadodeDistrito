@@ -5,7 +5,7 @@ description: Diseña o revisa un agente, subagente o skill de DDD con el criteri
 
 # Diseñar un agente
 
-Destilado del metaagente v1.0 (`docs/ARQUITECTURA/referencias/META_AGENTE_ARQUITECTO_CONSTRUCTOR_v1.0.md`,
+Destilado del metaagente v1.0 (`documentacion/ARQUITECTURA/referencias/META_AGENTE_ARQUITECTO_CONSTRUCTOR_v1.0.md`,
 secciones 7, 9, 25, 29E y 30) y de FRAMEWORK §6-§8. No cargarlo entero.
 
 1. ¿Hace falta? Mecánico → CI/hook/script. Procedimiento que el chat necesita → skill. Trabajo acotado de solo

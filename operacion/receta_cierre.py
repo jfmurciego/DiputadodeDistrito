@@ -38,7 +38,7 @@ software={'python':sys.version,'platform':platform.platform(),
           'proj_data_selection':'explicit_argument' if args.proj_data is not None else 'wheel_bundled'}
 (out/'software.json').write_text(json.dumps(software,sort_keys=True,indent=2)+'\n')
 print(json.dumps(software,sort_keys=True))
-folder=root/'docs/ESTUDIOS/cartografia_nacional_20261008'
+folder=root/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008'
 inventory=json.loads((folder/'inventario.json').read_text()); found=[]
 for index,record in enumerate(inventory['files']):
  raw=gzip.decompress((folder/record['archived_path']).read_bytes())
@@ -55,9 +55,9 @@ with section.open('wb') as sink:
   with part.open('rb') as source:
    while chunk:=source.read(1024*1024):sink.write(chunk)
 print(incorporate(report,out/'inventory',section,SECTIONING_2025_BASELINE_SHA256))
-model=load_analytical_input(root/'docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json','modelo.json')
+model=load_analytical_input(root/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json','modelo.json')
 counts=json.loads((out/'inventory/recuentos_historicos.json').read_text())
 (out/'evaluacion.json').write_text(json.dumps(evaluate(model,counts),sort_keys=True,indent=2))
-reference=load_analytical_input(root/'docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json','fuente_poblacion.json')
+reference=load_analytical_input(root/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json','fuente_poblacion.json')
 (out/'poblacion.json').write_text(json.dumps(population_diagnostic(json.loads((out/'inventory/atributos_historicos.json').read_text()),reference),sort_keys=True,indent=2))
 print('PASS C3: inputs verified, search reconstructed, inventory and analysis reproduced in clean directory')

@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 import unittest
 
-ROOT=Path(__file__).resolve().parents[1] / "docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+ROOT=Path(__file__).resolve().parents[1] / "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 def read(name):
     return json.loads((ROOT/name).read_text(encoding="utf-8"))
 def sha(value):

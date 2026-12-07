@@ -81,7 +81,7 @@ class Composicion(unittest.TestCase):
         self.assertEqual(len(r["documentos"][0]["sha256"]), 64)
 
 
-D121 = ["03", "04", "11", "12", "14", "18", "21", "23", "29", "38", "41", "46", "52"]  # literal del texto de D-121 (docs/PLAN.md), no leído del fichero
+D121 = ["03", "04", "11", "12", "14", "18", "21", "23", "29", "38", "41", "46", "52"]  # literal del texto de D-121 (documentacion/PLAN.md), no leído del fichero
 
 
 class DecisionPropietario(unittest.TestCase):
@@ -92,7 +92,7 @@ class DecisionPropietario(unittest.TestCase):
         (raiz / ab.DECISION).write_text(json.dumps(dec), encoding="utf-8")
         return raiz
 
-    DEC = {"id": "D-121", "fecha": "2026-11-15", "fuente": "docs/PLAN.md, D-121", "sha256_texto": "c" * 64, "eleccion": "201512",
+    DEC = {"id": "D-121", "fecha": "2026-11-15", "fuente": "documentacion/PLAN.md, D-121", "sha256_texto": "c" * 64, "eleccion": "201512",
            "sigla_boe": "COALICIÓN «ZZ POPULAR»", "sigla_espejo": "AA-BB", "provincias": ["02"]}
 
     def test_solo_acredita_las_provincias_de_la_decision(self):

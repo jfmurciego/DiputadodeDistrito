@@ -31,7 +31,7 @@ CUSEC = ("5002501003","2221301003","2408904017","2408906020",
 def known_f10_targets() -> tuple[str,...]:
     """Include every added/removed INE Andalusian 2025/26 identity, no inferred match."""
     path=(Path(__file__).resolve().parents[2]/
-        "docs/AUDITORIAS/CIERRE_FUENTES_20261017/IDENTIDADES_INE_2025_2026_F10.json")
+        "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017/IDENTIDADES_INE_2025_2026_F10.json")
     data=json.loads(path.read_text(encoding="utf-8"))
     codes=set(CUSEC)
     provinces=data["andaluces"]["provinces"]
@@ -44,7 +44,7 @@ def known_f10_targets() -> tuple[str,...]:
         raise ValueError("ANDALUCIA_REMOVED_EDITION_CHANGED")
     # Persistent code + materially modified boundary is not a harmless identity match.
     # Count only the CSV of material changes already confirmed by the 17 municipal WFS pairs.
-    risk=Path(__file__).resolve().parents[2]/"docs/AUDITORIAS/CIERRE_FUENTES_20261019/ANDALUCIA_41_CUSEC_MISMO_CODIGO_LIMITES_CAMBIADOS_VOTOS_2026.csv"
+    risk=Path(__file__).resolve().parents[2]/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261019/ANDALUCIA_41_CUSEC_MISMO_CODIGO_LIMITES_CAMBIADOS_VOTOS_2026.csv"
     import csv
     with risk.open(newline="",encoding="utf-8") as stream:
         impacted=list(csv.DictReader(stream,delimiter=";"))

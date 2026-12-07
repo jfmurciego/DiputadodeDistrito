@@ -6,8 +6,8 @@
 # NOMBRE DE VERSIÓN: Numeración automática del registro de cambios
 # FECHA: 2026-11-08
 # ESTADO: candidato
-# QUÉ HACE: al fusionar en main una PR con entradas nuevas en docs/registro/, les asigna el número consecutivo,
-#   regenera la cabecera y el índice de docs/REGISTRO_DE_CAMBIOS.md (con copia en legacy/docs/) y lo empuja con la
+# QUÉ HACE: al fusionar en main una PR con entradas nuevas en documentacion/registro/, les asigna el número consecutivo,
+#   regenera la cabecera y el índice de documentacion/REGISTRO_DE_CAMBIOS.md (con copia en legacy/docs/) y lo empuja con la
 #   app de registro. Sin botón manual.
 # CAMBIOS: versión inicial (T-46).
 # MOTIVO: el número pedido a mano hacía chocar todas las PR abiertas (#429-#436).
@@ -17,7 +17,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/registro/**'
+      - 'documentacion/registro/**'
 permissions:
   contents: write
 concurrency:
@@ -68,8 +68,8 @@ jobs:
               echo "Sin entradas pendientes."; exit 0
             fi
             python motor/herramientas/comprobar_guardian_main.py registro
-            git add docs/REGISTRO_DE_CAMBIOS.md legacy/docs
-            git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de docs/registro"
+            git add documentacion/REGISTRO_DE_CAMBIOS.md legacy/docs
+            git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de documentacion/registro"
             if git push origin HEAD:main; then exit 0; fi
             echo "::warning::push rechazado (intento $intento); main avanzó, se renumera."
             sleep $((intento * 5))

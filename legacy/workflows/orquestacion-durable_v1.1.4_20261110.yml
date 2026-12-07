@@ -139,14 +139,14 @@ jobs:
         run: |
           set -euo pipefail
           changed=0
-          for item in "$STATE_PATH:ESTADO_TAREAS_ACTUALIZADO.json" "motor/orchestracion/estado_operativo_g10.json:ESTADO_OPERATIVO_G10.json" "docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md:ESTADO_OPERATIVO_G10.md"; do
+          for item in "$STATE_PATH:ESTADO_TAREAS_ACTUALIZADO.json" "motor/orchestracion/estado_operativo_g10.json:ESTADO_OPERATIVO_G10.json" "archivo/docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md:ESTADO_OPERATIVO_G10.md"; do
             target="${item%%:*}"; source="${item#*:}"
             if ! cmp -s "$target" "$source"; then cp "$source" "$target"; changed=1; fi
           done
           if [ "$changed" -eq 0 ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$STATE_PATH" motor/orchestracion/estado_operativo_g10.json docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md
+          git add "$STATE_PATH" motor/orchestracion/estado_operativo_g10.json archivo/docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md
           git commit -m "orquestacion: registrar estado e informe $GITHUB_RUN_ID"
           git pull --rebase origin main
           git push origin HEAD:main

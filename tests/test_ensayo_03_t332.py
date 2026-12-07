@@ -76,7 +76,7 @@ class ContratosDeEnsayo(unittest.TestCase):
             self.assertIn("ENSAYO", row["publisher"])
 
     def test_sha256_de_ensayo_es_la_del_manifest_sin_pendientes(self):
-        # T-391: contrato <-> MANIFEST sin red. El contraste contra el release es del Operador (docs/registro/2026-11-16_t391-sha-ensayo.md).
+        # T-391: contrato <-> MANIFEST sin red. El contraste contra el release es del Operador (documentacion/registro/2026-11-16_t391-sha-ensayo.md).
         man = json.loads((ROOT / "motor/configuracion/ensayo_congreso_2026-11-29_MANIFEST.json").read_text(encoding="utf-8"))
         raw = yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8"))
         por_id = {f["election_id_ensayo"]: f["sha256"] for f in man["files"].values()}

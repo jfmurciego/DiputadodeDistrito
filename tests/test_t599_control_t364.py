@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"
+SCRIPT = ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"
 EPOCAS = ["2011-11", "2015-12", "2016-06", "2019-04", "2019-11"]
 CONTENIDO = {"seccionado_2020.zip": b"s20", "seccionado_2015.zip": b"s15", "seccionado_2016.zip": b"s16", "seccionado_2019.zip": b"s19",
              "30832.csv": b"atlas", "indicadores_seccion_censal_csv.zip": b"censo", "29005.csv": b"padron", "22.json": b"votos"}
@@ -61,7 +61,7 @@ class Arbol(unittest.TestCase):
         self.addCleanup(self._t.cleanup)
         t = Path(self._t.name)
         self.raiz, self.r2, self.tmp = t / "raiz", t / "r2", t / "tmp"
-        for d in ("docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA", "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020", "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA",
+        for d in ("archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA", "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020", "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA",
                   "motor/configuracion/historico_epoca", "motor/herramientas", "motor/orchestracion"):
             (self.raiz / d).mkdir(parents=True)
         self.r2.mkdir()
@@ -70,15 +70,15 @@ class Arbol(unittest.TestCase):
         Path(sitio).mkdir(parents=True)
         (Path(sitio) / "modulo_de_usuario.py").write_text("", encoding="utf-8")
         self.tmp.mkdir()
-        shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
+        shutil.copy(SCRIPT, self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         (self.raiz / "motor/herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
         (self.raiz / "motor/herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLAS, encoding="utf-8")
         (self.raiz / "motor/orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"]), "bytes": len(CONTENIDO["29005.csv"]),
                                                                                                 "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"}}}), encoding="utf-8")
-        (self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv").write_text(
+        (self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv").write_text(
             "elección,provincia,secciones,población,estado,motivo\n2019-11,08,3613,5622654,ok,\n2019-11,28,4417,6641046,ok,\n2019-11,22,300,220000,ok,\n", encoding="utf-8")
         sumas = "".join(f"{_sha(CONTENIDO[f'seccionado_{y}.zip'])}  1  https://x/seccionado_{y}.zip\n" for y in (2015, 2016, 2019, 2020))
-        (self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
+        (self.raiz / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
         for n, b in CONTENIDO.items():
             (self.r2 / n).write_bytes(b)
         (self.r2 / "nazioenbehatokia/data").mkdir(parents=True)  # 1.3.2: los votos van primero a R2 (clave nazioenbehatokia/<ruta>)
@@ -105,7 +105,7 @@ class Arbol(unittest.TestCase):
         destino.mkdir(exist_ok=True)
         # 1.3.4: `-E` no es `-I`: un módulo plantado en la carpeta de datos (que además es el cwd) NO debe ejecutarse; solo el del sitio del usuario
         (destino / "modulo_de_usuario.py").write_text("raise SystemExit(99)\n", encoding="utf-8")
-        r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
+        r = subprocess.run(["bash", str(self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
                            capture_output=True, text=True, env=env, cwd=destino)
         return r, destino
 
@@ -139,7 +139,7 @@ class DiagnosticoD198(Arbol):
 
     def test_un_diagnostico_que_falla_de_verdad_no_cambia_el_resultado(self):
         """Informe nuevo ilegible; informe de T-364 ausente; población no entera: pasa o para exactamente como sin diagnóstico."""
-        viejo = self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv"
+        viejo = self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv"
         casos = (("informe nuevo ilegible", {"STUB_INFORME_ROTO": "1"}, None, False),
                  ("informe de T-364 ausente", {}, "ausente", False),
                  ("población no entera", {"STUB_INFORME_POB": "muchos"}, None, True))
@@ -221,10 +221,10 @@ class ConHerramientaReal(Arbol):
     def setUp(self):
         super().setUp()
         shutil.copy(ROOT / "motor/herramientas/poblacion_seccion_historica.py", self.raiz / "motor/herramientas/poblacion_seccion_historica.py")
-        shutil.copy(ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
-                    self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt")
+        shutil.copy(ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
+                    self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt")
         extra = "".join(f"{_sha(CONTENIDO[n])}  1  https://x/{n}\n" for n in ("30832.csv", "indicadores_seccion_censal_csv.zip"))
-        f = self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
+        f = self.raiz / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
         f.write_text(f.read_text(encoding="utf-8") + extra, encoding="utf-8")
 
     def test_no_para_por_la_huella_antigua_del_29005_y_llega_a_leer_los_insumos(self):
@@ -242,8 +242,8 @@ class ConHerramientaReal(Arbol):
             shutil.copy(self.r2 / n, d / n)
         r = subprocess.run(["python3", "-I", str(self.raiz / "motor/herramientas/poblacion_seccion_historica.py"), "--atlas", str(d / "30832.csv"),
                             "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"), "--seccionados", str(d),
-                            "--sumas", str(self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
-                            str(self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", str(d / "o")],
+                            "--sumas", str(self.raiz / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
+                            str(self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", str(d / "o")],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 1)
         self.assertIn("29005.csv: sha256 distinto", r.stderr)

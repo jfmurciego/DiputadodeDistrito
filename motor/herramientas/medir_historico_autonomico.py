@@ -100,7 +100,7 @@ def resumen(filas: list[dict]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--salida", default=str(ROOT / "docs/ESTUDIOS/T176_HISTORICO_AUTONOMICO"))
+    ap.add_argument("--salida", default=str(ROOT / "archivo/docs/ESTUDIOS/T176_HISTORICO_AUTONOMICO"))
     a = ap.parse_args()
     filas = medir()
     d = Path(a.salida)

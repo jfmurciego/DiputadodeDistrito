@@ -4,7 +4,7 @@ sin cambiar comandos, permisos, entornos ni concurrencia.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t368_p70_equivalencia_v1.0.1_20261204.py
 CAMBIOS 1.0.2: T-598b (P70 1.4.0): se deshacen los pasos que leen de R2 y el `secrets: inherit` de `validar_m08` (tests/_t598b.py).
-CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t368_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una copia
 o cambia su huella el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso o un entorno
 cambiados se detectan.
@@ -26,7 +26,7 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t368_workflows"
 HUELLAS = {
     "mant": ("mantenimiento-programado_1.1.0.yml", "cdcf53c0e675e734352f91962eeb599669f342917d42d6c406e7a9a23dad2fae"),
-    "podar": ("podar-r2_1.0.1.yml", "6f5e1e1dec37d7481cfaa3f1e78f2467cab339b1b5300ca0863ff9efe4260095"),
+    "podar": ("podar-r2_1.0.1.yml", "4a819887e2354cb18e71c0759d0458dcd3b4d4ec59f0206775c695d2ce5a94fb"),
     "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "70a4f2138c79167273e0828f58507edbcebcdd49eb8a00abbab72b56e8208fbd"),
 }
 A_TODO, A_P10 = "P71 Archivar todo lo vivo", "P71 Archivar paquete de fuentes de un territorio"

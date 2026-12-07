@@ -12,8 +12,8 @@ from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-B=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261019"
-E=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+B=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261019"
+E=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 R=B/"ANDALUCIA_INE_TRAM_3_PERIODOS_86_CUSEC.json"
 
 def readcsv(path):

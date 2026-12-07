@@ -6,13 +6,13 @@ Fecha: 2026-12-07
 Anterior: legacy/visor/v2/README_v1.0.0_20261108.md
 Alcance: visor/v2/ (T-109, D-24)
 Estado: candidato
-Cambios/motivo: fichero nuevo; implementa la especificación docs/ARQUITECTURA/visor_v2/
+Cambios/motivo: fichero nuevo; implementa la especificación documentacion/ARQUITECTURA/visor_v2/
 Anterior: ninguna (fichero nuevo)
 -->
 
 # Visor v2 · vista previa privada
 
-Implementa `docs/ARQUITECTURA/visor_v2/LEEME.md`. **No está enlazado ni publicado**: la v1 (`web/visor/`, `web/visor/nacional/`) sigue igual
+Implementa `documentacion/ARQUITECTURA/visor_v2/LEEME.md`. **No está enlazado ni publicado**: la v1 (`web/visor/`, `web/visor/nacional/`) sigue igual
 hasta que el propietario apruebe esta versión.
 
 ## Verla (Mac, zsh), desde la raíz del repositorio en la rama de la PR

@@ -171,14 +171,14 @@ class JobPublicarWeb(unittest.TestCase):
             return dict(l.split("=", 1) for l in out.read_text().splitlines() if "=" in l)
 
     def test_publicar_web_solo_en_push_solo_de_la_web(self):
-        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
+        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "documentacion/registro/2026-11-23_x.md"]):
             c = self.clasificar("push", ficheros)
             self.assertEqual((c["publicar_web"], c["web"]), ("true", "false"), ficheros)  # en main, batería completa igualmente
         for nombre, (evento, ficheros) in {
             "PR solo web": ("pull_request", ["web/visor/v4/index.html"]),
             "web + código": ("push", ["web/visor/v4/index.html", "motor/herramientas/x.py"]),
             "web + workflow": ("push", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
-            "solo registro": ("push", ["docs/registro/2026-11-23_x.md"]),
+            "solo registro": ("push", ["documentacion/registro/2026-11-23_x.md"]),
             "visor v3": ("push", ["web/visor/v3/v3.js"]),
         }.items():
             with self.subTest(nombre):
@@ -232,7 +232,7 @@ class JobPublicarWeb(unittest.TestCase):
         filtro = _re.search(r"compare/\$GITHUB_SHA\.\.\.main\" --jq '([^']+)'", paso).group(1)
         casos = {
             "igual a main": ({"ahead_by": 0, "files": []}, "0"),
-            "robot posterior": ({"ahead_by": 1, "files": [{"filename": "docs/REGISTRO_DE_CAMBIOS.md"}]}, "0"),
+            "robot posterior": ({"ahead_by": 1, "files": [{"filename": "documentacion/REGISTRO_DE_CAMBIOS.md"}]}, "0"),
             "V4 posterior": ({"ahead_by": 2, "files": [{"filename": "web/visor/v4/index.html"}, {"filename": "docs/x.md"}]}, "1"),
             "300 ficheros sin V4 en la lista": ({"ahead_by": 40, "files": [{"filename": f"datos/{i}.json"} for i in range(300)]}, "muchos"),
         }

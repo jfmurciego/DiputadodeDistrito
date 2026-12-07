@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "registry_role": "technical_preview_distribution",
   "status_semantics": "PASS certifies geometry and packaging only; it does not mean politically publicable.",
-  "publication_policy": "docs/POLITICA_PUBLICABILIDAD.md",
+  "publication_policy": "documentacion/POLITICA_PUBLICABILIDAD.md",
   "products": [
     {
       "id": "aragon",

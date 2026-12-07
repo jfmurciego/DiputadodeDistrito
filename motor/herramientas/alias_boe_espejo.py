@@ -33,7 +33,7 @@ QUÉ HACE: `generar` lee los CSV oficiales del BOE (motor/configuracion/resultad
       entero entre separadores, nunca un tramo suelto). El texto del BOE no va entero: `extraer` descarga los documentos (ids localizados barriendo
       el sumario), verifica y deja el extracto de los rótulos con el sha256 de cada original; `generar` y `comprobar` leen el extracto.
       Si el espejo integra solo parte de los partidos del rótulo, la fila lo dice en `prueba` (los votos validan, no prueban).
-  (4) DECISION_PROPIETARIO (D-121, 2026-11-15): equivalencia de FAMILIA POLÍTICA declarada por el propietario (docs/PLAN.md, D-121), no deducida de votos
+  (4) DECISION_PROPIETARIO (D-121, 2026-11-15): equivalencia de FAMILIA POLÍTICA declarada por el propietario (documentacion/PLAN.md, D-121), no deducida de votos
       ni acreditada por el BOE, solo para las provincias, sigla del BOE y sigla del espejo del fichero motor/configuracion/decisiones_propietario/D-121.json
       (13 filas de 2015-12). Va después de las demás pruebas; `fuerza=DECISION_PROPIETARIO` y `fuente_boe` = «decisión del propietario D-121, 2026-11-15»
       la distinguen a simple vista de las filas con BOE. `comprobar` exige que existan exactamente esas filas.

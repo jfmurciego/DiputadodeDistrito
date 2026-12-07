@@ -1,8 +1,8 @@
 """T-548 (D1): todo fichero de código tiene una cita viva (workflow, otro código o configuración) o un motivo escrito.
 
-La lista de motivos es `docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv`. Una cita es el nombre del fichero
+La lista de motivos es `archivo/docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv`. Una cita es el nombre del fichero
 (sin `.py`) como palabra completa en otro fichero versionado; un nombre construido en ejecución no se detecta, por eso
-el motivo existe. El método es el del inventario (`docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md`, apartado 4).
+el motivo existe. El método es el del inventario (`archivo/docs/ESTUDIOS/T-548_TESTS_Y_CODIGO_SIN_USO_2026-11-30.md`, apartado 4).
 Lee el árbol versionado con git: sin git (imagen de la suite) se salta.
 """
 import csv
@@ -12,8 +12,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MOTIVOS = ROOT / "docs" / "ESTUDIOS" / "T-548_inventario" / "codigo_sin_cita_motivos.csv"
-FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", ".claude/", "motor/paquetes/", "web/visor/", "lanzadores/")
+MOTIVOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T-548_inventario" / "codigo_sin_cita_motivos.csv"
+FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", "archivo/docs/", ".claude/", "motor/paquetes/", "web/visor/", "lanzadores/")
 FIXTURES = ("fixtures/", "/fixtures")
 CONFIG = (".yml", ".yaml", ".json", ".sh", ".toml", ".cfg", ".ini", ".ps1", ".txt")
 DECISIONES = {"manual", "candidato_retirada"}
@@ -37,7 +37,7 @@ def _es_citador(p):
         return False  # estado vivo que regeneran las campañas; un test que lo abre entra en la repetición de T-696
     if p.startswith((".github/",)):
         return True
-    if p.startswith(("tests/", "legacy/", "docs/")) or any(f in p for f in FIXTURES):
+    if p.startswith(("tests/", "legacy/", "docs/", "archivo/docs/")) or any(f in p for f in FIXTURES):
         return False
     return p.endswith(".py") or p.endswith(CONFIG) or Path(p).name.startswith("operacion/Dockerfile")
 
