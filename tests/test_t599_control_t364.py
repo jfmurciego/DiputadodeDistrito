@@ -64,6 +64,8 @@ class Arbol(unittest.TestCase):
         (self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
         for n, b in CONTENIDO.items():
             (self.r2 / n).write_bytes(b)
+        (self.r2 / "nazioenbehatokia/data").mkdir(parents=True)  # 1.3.2: los votos van primero a R2 (clave nazioenbehatokia/<ruta>)
+        (self.r2 / "nazioenbehatokia/data/22.json").write_bytes(CONTENIDO["22.json"])
         for e in EPOCAS:
             c = {"seccionado": {"origen_url": "https://x/seccionado_2020.zip", "fichero": "seccionado_2020.zip", "sha256": _sha(CONTENIDO["seccionado_2020.zip"])},
                  "provincias": {"22": {"votos": {"ruta": "data/22.json", "sha256": _sha(CONTENIDO["22.json"])}}},
