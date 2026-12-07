@@ -7,7 +7,7 @@ VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Poda de R2 con lista aprobada
 FECHA: 2026-11-23
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-443, D-188/D-198, paso 6 del §c de docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md): (a) protección del árbol nuevo: ninguna fila
+CAMBIOS: 1.2.0 (T-443, D-188/D-198, paso 6 del §c de archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md): (a) protección del árbol nuevo: ninguna fila
   de la lista puede ser de `fuentes/`, `interno/` o `mapas/` (`CLAVE_PROTEGIDA`), ni de `arc-e/` salvo `arc-e/paquetes-p10/<package_sha256>.zip`. (b) Esas
   filas de paquete P10 solo se borran si CADA paquete citado (por territorio y edición de `configuracion/catalogo_preparacion.yaml`: el
   `generation_state` de su contrato, o la evidencia del catálogo si el contrato no lo trae) tiene su copia por edición `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` comprobada por sha256
@@ -20,7 +20,7 @@ CAMBIOS: 1.2.0 (T-443, D-188/D-198, paso 6 del §c de docs/ESTUDIOS/T435_ESTRUCT
 CAMBIOS: 1.1.0 (T-304): la protección de M01/M02/M03/M03U pasa de ``bateria/entradas/<t>/`` (retirada en T-303) al paquete P10 de la fuente del
   territorio, ``arc-e/paquetes-p10/<package_sha256>.zip`` (package_sha256 del contrato), que debe existir en R2 con sha256. Lista y reglas de borrado no cambian.
 CAMBIOS: 1.0.0: fichero nuevo (T-145; la copia ha de ser del mismo territorio).
-MOTIVO: R2 tiene 28 GB frente a 10 GB gratuitos; el propietario aprobó la lista docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv
+MOTIVO: R2 tiene 28 GB frente a 10 GB gratuitos; el propietario aprobó la lista archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv
   (234 claves). El borrado en R2 es irreversible: esta herramienta no borra nada fuera de esa lista.
 ANTERIOR: legacy/herramientas/podar_r2_v1.1.0_20261123.py
 QUÉ HACE: lee la lista (el sha256 del fichero debe ser el fijado en la entrada), y por cada fila comprueba (1) que la clave es un
@@ -50,7 +50,7 @@ sys.path.insert(0, str(ROOT / "herramientas"))
 import archivar_artefactos_r2 as ar  # noqa: E402
 import rutas_r2  # noqa: E402
 
-LISTA = "docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
+LISTA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
 _ESTADO = re.compile(r"^[a-z0-9_]+/\d+/ddd-state-\d+-(M0\d[A-Z]?)\.zip$")
 _P10 = re.compile(r"^arc-e/paquetes-p10/([0-9a-f]{64})\.zip$")
 _ETAPAS_BATERIA = {"M01", "M02", "M03", "M03U"}

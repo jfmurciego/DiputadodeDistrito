@@ -16,7 +16,7 @@ ANTERIOR: ninguna (fichero nuevo)
 
 Salida determinista (orden por id canónico y rama; sin fechas de generación). No consulta Actions: lo que solo existe como
 artefacto se marca «no verificable desde el repo» con el comando de comprobación.
-Uso: python -m herramientas.inventario_ids_no_canonicos --out docs/diagnostico/inventario_ids_no_canonicos
+Uso: python -m herramientas.inventario_ids_no_canonicos --out documentacion/diagnostico/inventario_ids_no_canonicos
 """
 from __future__ import annotations
 

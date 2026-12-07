@@ -130,7 +130,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
     def test_corrupt_hash_wrong_identity_time_and_contradictory_dossier_fail_closed(self):
         canonical = next(x for x in self.projection["territories"] if x["territory_id"] == "extremadura")
         receipt = json.loads((ROOT / canonical["territorial_receipt_path"]).read_text())
-        dossier_row = json.loads((ROOT / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
+        dossier_row = json.loads((ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
         dossier_row = next(x for x in dossier_row if x["territory_id"] == "extremadura")
         args = dict(territory_id="extremadura", receipt_path=canonical["territorial_receipt_path"],
                     receipt_sha256=canonical["territorial_receipt_sha256"], dossier_row=dossier_row)
@@ -155,7 +155,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
     def test_reregistration_is_accepted_only_if_newer_and_same_years(self):
         canonical = next(x for x in self.projection["territories"] if x["territory_id"] == "extremadura")
         receipt = json.loads((ROOT / canonical["territorial_receipt_path"]).read_text())
-        dossier_row = json.loads((ROOT / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
+        dossier_row = json.loads((ROOT / "archivo/docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
         dossier_row = next(x for x in dossier_row if x["territory_id"] == "extremadura")
         # Mismo paquete reutilizado por un run posterior: run, artefacto y receipt nuevos.
         rereg = copy.deepcopy(receipt)

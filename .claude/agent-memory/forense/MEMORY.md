@@ -1,6 +1,6 @@
 # Memoria del forense — catálogo de causas raíz
 
-Fuente: `docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` §9 y `CLAUDE.md`. Una fila por causa cerrada, con id
+Fuente: `documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` §9 y `CLAUDE.md`. Una fila por causa cerrada, con id
 estable (`causa_id` de la salida). Causa nueva: añádela aquí en la PR del arreglo, con su PR y run.
 
 ## Población, exenciones y política

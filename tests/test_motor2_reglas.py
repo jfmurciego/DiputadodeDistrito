@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """T-160 · núcleo de reglas del motor 2: un test por divergencia del inventario
-(docs/ESTUDIOS/T137_NUCLEO_REGLAS/INVENTARIO_DIVERGENCIAS.md) y por cada decisión de criterio parametrizada.
+(archivo/docs/ESTUDIOS/T137_NUCLEO_REGLAS/INVENTARIO_DIVERGENCIAS.md) y por cada decisión de criterio parametrizada.
 Planes sintéticos; valores esperados literales. Solo stdlib."""
 from __future__ import annotations
 

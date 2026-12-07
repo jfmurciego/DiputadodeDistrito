@@ -1,6 +1,6 @@
 {
   "schema": "ddd-fuentes-r2/1.0",
-  "nota": "Índice versionado de ARC-E (T-298/T-303). `fuentes`: huellas medidas de las fuentes oficiales que consume P10 (INE y Interior); la batería ya no las usa ni va a ine.es. Los paquetes P10 por territorio van en arc-e/paquetes-p10/<package_sha256>.zip (package_sha256 del contrato; ver docs/GUIA_FUENTES_R2.md); el job archivar_p10 deja su ARCHIVO_PAQUETES_P10.json. La poda no borra nada bajo arc-e/. T-356: `seccionado_<año>.zip` (2010-2026) y `nazioenbehatokia/<ruta>` (625 piezas del Observatorio, huellas de orchestracion/fuente_nazioenbehatokia.json) con `estado` «pendiente de subir» hasta que herramientas/espejo_ine_observatorio_r2.ps1 los suba; sha256 null = aún sin medir (fail-closed: no se usa). D-126: tabla INE 30832 y Censo 2011 por seccion (grupo `padron`, 2 piezas; el script pasa de 642 a 644).",
+  "nota": "Índice versionado de ARC-E (T-298/T-303). `fuentes`: huellas medidas de las fuentes oficiales que consume P10 (INE y Interior); la batería ya no las usa ni va a ine.es. Los paquetes P10 por territorio van en arc-e/paquetes-p10/<package_sha256>.zip (package_sha256 del contrato; ver documentacion/GUIA_FUENTES_R2.md); el job archivar_p10 deja su ARCHIVO_PAQUETES_P10.json. La poda no borra nada bajo arc-e/. T-356: `seccionado_<año>.zip` (2010-2026) y `nazioenbehatokia/<ruta>` (625 piezas del Observatorio, huellas de orchestracion/fuente_nazioenbehatokia.json) con `estado` «pendiente de subir» hasta que herramientas/espejo_ine_observatorio_r2.ps1 los suba; sha256 null = aún sin medir (fail-closed: no se usa). D-126: tabla INE 30832 y Censo 2011 por seccion (grupo `padron`, 2 piezas; el script pasa de 642 a 644).",
   "fuentes": {
     "seccionado_2010.zip": {
       "clave": null,
@@ -139,7 +139,7 @@
       "sha256": "03e1b38b8ad6c48157783b34a7d7a52ae1af1ee25c6b7e95e1c9dbfffbac1bcd",
       "bytes": 64354891,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2021.zip",
-      "estado": "en R2 (listado del Operador, P70 P74, run 46858707193, 02-12-2026); sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json y bytes de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
+      "estado": "en R2 (listado del Operador, P70 P74, run 46858707193, 02-12-2026); sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json y bytes de archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
@@ -151,7 +151,7 @@
       "sha256": "0545f25c60a146fc4d6c15b53f9de03dcc91a5894305f802ce5d8464c60e8e28",
       "bytes": 64698953,
       "origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2022.zip",
-      "estado": "en R2 (listado del Operador, P70 P74, run 46858707193, 02-12-2026); sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json y bytes de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
+      "estado": "en R2 (listado del Operador, P70 P74, run 46858707193, 02-12-2026); sha256 del contrato configuracion/historico_epoca/contrato_2011_11.json y bytes de archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
       "licencia": {
         "estado": "acreditada",
         "texto": "CC BY 4.0",
@@ -340,7 +340,7 @@
       "sha256": "d0151e0cc126695933bc30a922c803ab09af03fdfb622238b22f769c7a883acc",
       "bytes": 64103930,
       "origen_url": "https://www.ine.es/censos2011_datos/cartografia_censo2011_nacional.zip",
-      "estado": "T-664: sha256 y bytes medidos por T-357 (docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/INFORME.md) y exigidos por contrato_2011_11.json (donante 2011); el script los verifica al bajar; pendiente de subir a R2 (propietario, docs/ESTUDIOS/T599a_FUENTES_HISTORICO_R2/INVENTARIO_Y_GUIA.md)",
+      "estado": "T-664: sha256 y bytes medidos por T-357 (archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/INFORME.md) y exigidos por contrato_2011_11.json (donante 2011); el script los verifica al bajar; pendiente de subir a R2 (propietario, archivo/docs/ESTUDIOS/T599a_FUENTES_HISTORICO_R2/INVENTARIO_Y_GUIA.md)",
       "licencia": {
         "estado": "sin acreditar",
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
@@ -7230,7 +7230,7 @@
       "licencia": {
         "estado": "acreditada",
         "texto": "Reutilización citando la fuente: «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (aviso legal del INE)",
-        "fuente": "docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md"
+        "fuente": "archivo/docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md"
       }
     }
   }

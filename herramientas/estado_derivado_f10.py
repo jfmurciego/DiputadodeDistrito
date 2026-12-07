@@ -279,7 +279,7 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
 
     catalog_path = root / "configuracion/catalogo_preparacion.yaml"
     prep_path = root / "configuracion/preparacion_legislatura_vigente.yaml"
-    matrix_path = root / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json"
+    matrix_path = root / "archivo/docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json"
     if not all(path.is_file() for path in (catalog_path, prep_path, matrix_path)):
         raise ValueError("Faltan catálogo, preparación vigente o matriz de seguimiento F10")
 

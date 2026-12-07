@@ -15,7 +15,7 @@ from herramientas.inspeccionar_variaciones_callejero_f10 import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "docs/AUDITORIAS/F10_CROSSWALK_INE_20261020/originales"
+RAW = ROOT / "archivo/docs/AUDITORIAS/F10_CROSSWALK_INE_20261020/originales"
 TARGETS = (
     "5002501003", "2221301003", "2408904017", "2408906020",
     "3702301002", "4217302016", "4701001012", "3412004006",

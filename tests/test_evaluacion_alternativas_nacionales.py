@@ -33,7 +33,7 @@ class AlternativeMetrics(unittest.TestCase):
             with self.assertRaises(ValueError):provincial_metrics([{'province_code':'01','population':population,'k_assigned':seats}],100)
 
     def model(self):
-        return json.loads((ROOT/'docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
+        return json.loads((ROOT/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
 
     def test_original_model_is_read_not_rewritten(self):
         model=self.model();before=copy.deepcopy(model)
@@ -49,7 +49,7 @@ class AlternativeMetrics(unittest.TestCase):
             model=self.model();mutate(model)
             with self.assertRaises(ValueError):validate_model(model)
 
-    # foto: 2026-12-05 modelo nacional 2025 inmutable (docs/ESTUDIOS/modelo_nacional_2025_120000); 53 y 20 son tamaños de su rejilla
+    # foto: 2026-12-05 modelo nacional 2025 inmutable (archivo/docs/ESTUDIOS/modelo_nacional_2025_120000); 53 y 20 son tamaños de su rejilla
     def test_sensitivity_count_determinism_and_integer_allocation(self):
         model=self.model();first=sensitivity(model);second=sensitivity(model)
         self.assertEqual(first,second)
@@ -66,7 +66,7 @@ class AlternativeMetrics(unittest.TestCase):
         self.assertEqual(result['alternatives'][0]['against_undated_historical_allocation']['k_delta'],383-52)
 
     def test_population_difference_does_not_assert_demographic_growth(self):
-        reference=json.loads((ROOT/'docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json').read_text())
+        reference=json.loads((ROOT/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json').read_text())
         historical={'historical_population_edition':None,'province_population_reported_decimal':{r['province_code']:str(r['population']) for r in reference['rows']}}
         result=population_diagnostic(historical,reference)
         self.assertIsNone(result['historical_population_edition'])

@@ -1,5 +1,5 @@
 {
- "_nota": "T-728: casos preexistentes que el guardián encontró el 2026-12-04 y no eran triviales. Cada entrada lleva la tarea que la corrige y una caducidad; la lista solo puede encoger (tamaño máximo fijo en el test: no se añade ninguna sin quitar otra). Un test nuevo usa fixture o la marca «# foto: AAAA-MM-DD motivo». Tabla en docs/registro/2026-12-04_t728-guardian-tests-vivos.md. Clave: fichero + función + conjunto exacto de literales.",
+ "_nota": "T-728: casos preexistentes que el guardián encontró el 2026-12-04 y no eran triviales. Cada entrada lleva la tarea que la corrige y una caducidad; la lista solo puede encoger (tamaño máximo fijo en el test: no se añade ninguna sin quitar otra). Un test nuevo usa fixture o la marca «# foto: AAAA-MM-DD motivo». Tabla en documentacion/registro/2026-12-04_t728-guardian-tests-vivos.md. Clave: fichero + función + conjunto exacto de literales.",
  "pendientes": [
   {
    "fichero": "test_national_campaign_registry.py",

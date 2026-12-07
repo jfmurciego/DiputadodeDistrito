@@ -65,7 +65,7 @@ def materialize(source, output):
     import shapely
     from shapely.validation import explain_validity
     reference = sectioning_reference(source, SECTIONING_2025_BASELINE_SHA256)
-    protected = json.loads((ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008/referencia_seccionado_2025.json').read_text())
+    protected = json.loads((ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008/referencia_seccionado_2025.json').read_text())
     if reference['province_counts'] != protected['province_counts'] or reference['unit_count'] != protected['unit_count']:
         raise ValueError('BASELINE_COUNTS_MISMATCH')
     with zipfile.ZipFile(source) as archive:

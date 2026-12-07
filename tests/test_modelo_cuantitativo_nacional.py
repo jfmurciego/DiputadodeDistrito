@@ -152,7 +152,7 @@ class AssignmentComparison(unittest.TestCase):
 
 
 class PreservedNationalResults(unittest.TestCase):
-    folder = Path(__file__).resolve().parents[1] / 'docs/ESTUDIOS/modelo_nacional_2025_120000'
+    folder = Path(__file__).resolve().parents[1] / 'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000'
 
     def test_official_snapshot_reproduces_model_and_csv(self):
         source = json.loads((self.folder / 'fuente_poblacion.json').read_text())

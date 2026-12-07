@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-CAMPAIGN = Path(__file__).resolve().parents[1] / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
+CAMPAIGN = Path(__file__).resolve().parents[1] / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
 
 class OfficialCNIGInquiryTests(unittest.TestCase):
     def test_confirmed_form_submission_does_not_unlock_source_or_production(self):

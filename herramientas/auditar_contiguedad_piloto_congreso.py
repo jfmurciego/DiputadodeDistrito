@@ -162,7 +162,7 @@ def audit(candidate_path: Path, root: Path, output: Path):
     contract_path = root / "territorios/congreso/contrato_congreso_2026.json"
     contract = json.loads(contract_path.read_text())
     expected_zip_sha = contract["sources"]["geometry"]["sha256"]
-    preflight = root / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
+    preflight = root / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
     product_dir = root / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     unit_path = product_dir / "unidades" / f"{cpro}.json.gz"
     bound = evaluate_unit(preflight_path=preflight / "PREFLIGHT.json",

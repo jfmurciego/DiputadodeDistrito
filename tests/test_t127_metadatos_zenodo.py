@@ -35,7 +35,7 @@ class MetadatosZenodo(unittest.TestCase):
         concepto, version = "10.5281/zenodo.24448721", "10.5281/zenodo.24093968"
         cff = (R / "CITATION.cff").read_text(encoding="utf-8")
         readme = (R / "README.md").read_text(encoding="utf-8")
-        guia = (R / "docs/PUBLICACION_ZENODO.md").read_text(encoding="utf-8")
+        guia = (R / "documentacion/PUBLICACION_ZENODO.md").read_text(encoding="utf-8")
         for doi in (concepto, version):
             self.assertIn(f'value: "{doi}"', cff)
             self.assertIn(doi, readme)
@@ -45,7 +45,7 @@ class MetadatosZenodo(unittest.TestCase):
     def test_version_readme_y_paper(self):
         readme = (R / "README.md").read_text(encoding="utf-8")
         self.assertRegex(readme, r"\*\*README rev\. \d+\.\d+\.\d+-r\d+\*\*")
-        paper = (R / "docs/ARTICULO_JOSS/paper.md").read_text(encoding="utf-8")
+        paper = (R / "documentacion/ARTICULO_JOSS/paper.md").read_text(encoding="utf-8")
         self.assertIn("name: Jesus Murciego", paper)
         self.assertIn('name: "Independent researcher"', paper)
         self.assertNotIn("PENDIENTE", paper.split("# Summary")[0])

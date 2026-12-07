@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: pruebas de la doble vuelta con coaliciones (T-409, D-167) sobre casos sintéticos
 VERSIÓN: 1.2.0 · FECHA: 2026-11-19 · ESTADO: candidato
 ANTERIOR: legacy/tests/test_t409_doble_vuelta_v1.1.0_20261119.py
-FUNCIÓN: valores esperados calculados a mano (docs/ESTUDIOS/T409_DOBLE_VUELTA/DISENO.md §7), no recalculados con el código.
+FUNCIÓN: valores esperados calculados a mano (archivo/docs/ESTUDIOS/T409_DOBLE_VUELTA/DISENO.md §7), no recalculados con el código.
 """
 import csv
 import json

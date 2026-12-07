@@ -26,7 +26,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # Estado congelado en aee8215e: los recuentos y receipts exactos no dependen de las ejecuciones
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
-EVIDENCE = ROOT / 'docs/AUDITORIAS/F04_F10_20261009'
+EVIDENCE = ROOT / 'archivo/docs/AUDITORIAS/F04_F10_20261009'
 TERRITORIES = ('andalucia', 'comunidad_valenciana', 'extremadura', 'aragon', 'castilla_y_leon')
 
 # Sólo para demostrar la regresión con el contenido exacto de la base preservada.
@@ -47,7 +47,7 @@ class F10ReceiptContractTests(unittest.TestCase):
         )
         receipt = json.loads((ROOT / receipt_rel).read_text(encoding='utf-8'))
         registry = json.loads(
-            (ROOT / 'docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
+            (ROOT / 'archivo/docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
             .read_text(encoding='utf-8')
         )
         entry = next(row for row in registry['rows'] if row['territory_id'] == 'extremadura')

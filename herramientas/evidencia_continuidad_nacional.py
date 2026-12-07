@@ -18,7 +18,7 @@ from shapely.validation import explain_validity
 
 
 def diagnose(output):
-    folder=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008'
+    folder=ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008'
     descriptor=json.loads((folder/'descriptor_historico_map.json').read_text())
     path=folder/'inputs/a2c8f630bd84_map.geojson.gz'
     raw=gzip.decompress(path.read_bytes())
@@ -46,7 +46,7 @@ def diagnose(output):
                    'original_sha256':hashlib.sha256(raw).hexdigest(),
                    'treatment':'Preserve original; reject as admissible geometry. Repair/replacement requires accredited source.',
                    'repair_performed':False,'inventory_errors':inventory['errors']}}
-    model=read_json_verified(ROOT/'docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json','c183f71e7a433eaaff77456d82a13f8afbc3f1fd2ec08e73ca3fce371d7d7ee4')
+    model=read_json_verified(ROOT/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json','c183f71e7a433eaaff77456d82a13f8afbc3f1fd2ec08e73ca3fce371d7d7ee4')
     counts=json.loads((folder/'recuentos_historicos.json').read_text())
     alternatives=evaluate(model,counts)
     report['N05']={'status':'PASS_DIAGNOSTIC','alternatives':alternatives}

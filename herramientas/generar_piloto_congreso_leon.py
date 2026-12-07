@@ -56,7 +56,7 @@ def write_json(path: Path, value):
 
 
 def _load_bound_inputs(root: Path, cpro: str):
-    preflight = root / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
+    preflight = root / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013" / f"PREFLIGHT_CPRO{cpro}"
     product = root / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
     contract_path = root / "territorios/congreso/contrato_congreso_2026.json"
     unit_path = product / "unidades" / f"{cpro}.json.gz"

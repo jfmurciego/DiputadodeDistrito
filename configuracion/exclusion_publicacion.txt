@@ -11,8 +11,9 @@
 # T-281 deja las entradas de propiedad intelectual (D-92); T-273 completará el resto.
 documentacion/propiedad_intelectual/
 ddd_motor2/
-docs/ARQUITECTURA/DESLINDE_1_0.md
+documentacion/ARQUITECTURA/DESLINDE_1_0.md
 docs/ESTUDIOS/
+archivo/docs/ESTUDIOS/
 legacy/docs/ARQUITECTURA/DESLINDE_1_0_*
 CLAUDE.md
 .claude/

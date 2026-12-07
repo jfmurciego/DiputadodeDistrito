@@ -140,14 +140,14 @@ class ClasificacionRobot(unittest.TestCase):
 
     def test_pr_solo_de_la_web_usa_el_atajo_y_lo_demas_no(self):
         # T-430 3b (D-194, P6): solo PR, solo ficheros de la web y al menos uno de web/visor/v4/
-        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
+        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "documentacion/registro/2026-11-23_x.md"]):
             self.assertEqual(self.clasificar("pull_request", "persona", ficheros)["web"], "true", ficheros)
         for nombre, (evento, ficheros) in {
             "push a main": ("push", ["web/visor/v4/index.html"]),
             "web + código": ("pull_request", ["web/visor/v4/index.html", "herramientas/x.py"]),
             "web + otro test": ("pull_request", ["web/visor/v4/index.html", "tests/test_otro.py"]),
             "web + workflow": ("pull_request", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
-            "solo registro": ("pull_request", ["docs/registro/2026-11-23_x.md"]),
+            "solo registro": ("pull_request", ["documentacion/registro/2026-11-23_x.md"]),
             "solo tests de la V4": ("pull_request", ["tests/test_visor_v4_base.py"]),
             "visor v3": ("pull_request", ["web/visor/v3/v3.js"]),
         }.items():
@@ -193,7 +193,7 @@ class ClasificacionRobot(unittest.TestCase):
             self.assertEqual(r.returncode, rc, (suite, es_web, web, robot, r.stdout))
 
     def test_robot_con_rutas_de_datos_o_registro_solo_guardian(self):
-        for ficheros in (["orchestracion/archivo_r2.json"], ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md", "legacy/docs/a.md"],
+        for ficheros in (["orchestracion/archivo_r2.json"], ["documentacion/registro/x.md", "documentacion/REGISTRO_DE_CAMBIOS.md", "legacy/docs/a.md"],
                          ["datos/resultados/a.json"], ["territorios/murcia/evidencia/ejecuciones_completas/1.json"]):
             with self.subTest(ficheros=ficheros):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", ficheros)["robot"], "true")
@@ -220,7 +220,7 @@ class ClasificacionRobot(unittest.TestCase):
 
     def test_ficheros_de_codigo_dentro_de_rutas_de_datos_son_suite_completa(self):
         for f in ("datos/x.py", "orchestracion/a.js", "orchestracion/campanas/c.yaml", "datos/publicado/dashboard/index.html",
-                  "legacy/docs/a.py", "docs/registro/x.sh", "configuracion/catalogo_preparacion.yaml", "territorios/x/evidencia/run.py"):
+                  "legacy/docs/a.py", "documentacion/registro/x.sh", "configuracion/catalogo_preparacion.yaml", "territorios/x/evidencia/run.py"):
             with self.subTest(fichero=f):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", [f])["robot"], "false")
 
@@ -236,9 +236,9 @@ class ClasificacionRobot(unittest.TestCase):
             self.assertEqual(r[escritor], "true")  # lógica de escribe() con EVENTO=push y files=todo
 
     def test_escritores_solo_en_push_con_sus_rutas(self):
-        r = self.clasificar("push", "jfmurciego", ["docs/registro/a.md"])
+        r = self.clasificar("push", "jfmurciego", ["documentacion/registro/a.md"])
         self.assertEqual((r["numeracion"], r["catalogo"], r["resultados"]), ("true", "false", "false"))
-        r = self.clasificar("pull_request", "jfmurciego", ["docs/registro/a.md"])
+        r = self.clasificar("pull_request", "jfmurciego", ["documentacion/registro/a.md"])
         self.assertEqual((r["numeracion"], r["catalogo"], r["resultados"]), ("false", "false", "false"))
 
 

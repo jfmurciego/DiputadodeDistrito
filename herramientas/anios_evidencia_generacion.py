@@ -16,7 +16,7 @@ QUÉ HACE: compara los años (población, seccionado) de la evidencia del catál
   GENERATION_EVIDENCE_YEAR_MISMATCH con los dos pares. En el workflow sale como `::warning::` y no bloquea.
 NO HACE: acreditar con la evidencia de 2025. Eso exige que la P20 de la cadena reciba la evidencia pre-M04 que produce
   el job de acreditación en el ensayo (hoy no se le pasa `generation_preflight_artifact_name`) y que el plan pida esa
-  acreditación cuando los años no coinciden (T-632 b, acotado en docs/registro/2026-12-01_t632-p27-puerta-2025.md).
+  acreditación cuando los años no coinciden (T-632 b, acotado en documentacion/registro/2026-12-01_t632-p27-puerta-2025.md).
 SALIDAS: 0 siempre en modo aviso (imprime JSON); con `--estricto`, 3 si hay desajuste (la puerta sale con 3). Cualquier
   otro fallo de la propia comprobación (YAML ilegible) solo avisa en la puerta.
 PENDIENTE: tests/test_t632_p27_puerta_2025.py::EvidenciaDelAnioDelProducto (expectedFailure, datos sintéticos) rompe el

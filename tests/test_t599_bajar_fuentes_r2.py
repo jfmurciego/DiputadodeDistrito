@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"
+SCRIPT = ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"
 
 
 def _sha(b: bytes) -> str:
@@ -69,10 +69,10 @@ class BajarFuentes(unittest.TestCase):
         self._t = tempfile.TemporaryDirectory()
         self.addCleanup(self._t.cleanup)
         self.raiz = Path(self._t.name) / "raiz"
-        (self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA").mkdir(parents=True)
+        (self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA").mkdir(parents=True)
         (self.raiz / "configuracion/historico_epoca").mkdir(parents=True)
         (self.raiz / "herramientas").mkdir()
-        shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
+        shutil.copy(SCRIPT, self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         contrato = {
             "seccionado": {"origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2020.zip", "fichero": "seccionado_2020.zip",
                            "sha256": _sha(CONTENIDO["seccionado_2020.zip"])},
@@ -107,7 +107,7 @@ class BajarFuentes(unittest.TestCase):
     def correr(self, **extra_env):
         env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_LOG": str(self.log), "STUB_R2_DIR": str(self.r2),
                "STUB_WEB_DIR": str(self.web), "PYTHONUSERBASE": str(self.base_usuario), **extra_env}
-        r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(self.raiz / "fuentes")],
+        r = subprocess.run(["bash", str(self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(self.raiz / "fuentes")],
                            capture_output=True, text=True, env=env)
         return r, self.log.read_text(encoding="utf-8").splitlines()
 

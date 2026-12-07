@@ -1,6 +1,6 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.1.2
-# CAMBIOS 1.1.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+# CAMBIOS 1.1.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 # CAMBIOS 1.1.1 (T-377, D-138): «P30 Distritos — P33 Alternativas» (06) se retira: ya no hay referencias por nombre a ella ni su entorno `produccion`.
 # CAMBIOS 1.1.0: T-215 (paso 4 del corte), nombres v5: la 05 es «P50 Publicación» y la 06 «P30 Distritos — P33 Alternativas»
 #   (siguen exigiendo `produccion`); el forense dispara con «P00 Campaña» (D-61/D-78), sin tolerancia al nombre viejo.
@@ -67,7 +67,7 @@ class ReferenciasPorNombre(unittest.TestCase):
 
 class Equivalencias(unittest.TestCase):
     def test_documento_generado_al_dia(self):
-        doc = ROOT / "docs" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
+        doc = ROOT / "documentacion" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
         self.assertEqual(doc.read_text(encoding="utf-8"), gen.generar(), "ejecuta tests/generar_equivalencias_5_0_0.py")
 
     def test_recuentos_y_sufijo_350(self):

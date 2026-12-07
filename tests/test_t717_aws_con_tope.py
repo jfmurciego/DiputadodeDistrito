@@ -298,7 +298,7 @@ class CierreRepetible(BaseCierre):
 
 
 class AuditoriaDeLlamadas(unittest.TestCase):
-    """Regla 2 (02-12): el mismo patrón se corrige en todas partes. Tabla de la PR en docs/registro; aquí, que no vuelva."""
+    """Regla 2 (02-12): el mismo patrón se corrige en todas partes. Tabla de la PR en documentacion/registro; aquí, que no vuelva."""
     CADENA_PY = ["campana_estado", "espejo_fuente_oficial", "fuente_r2", "imagenes_distritos", "localizar_artefacto_durable",
                  "archivo_origen", "producto_ci_r2", "archivar_artefactos_r2"]
     CADENA_YAML = ["p00-campana", "p00-cadena", "p10-fuentes", "p20-distritos"]

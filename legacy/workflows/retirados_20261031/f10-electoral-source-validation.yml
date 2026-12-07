@@ -16,7 +16,7 @@ on:
       - 'territorios/aragon/inputs/aragon_2026_cortes_secciones_partidos.csv'
       - 'territorios/castilla_y_leon/config/elecciones/castilla_y_leon_cortes_2026.json'
       - 'territorios/castilla_y_leon/inputs/cyl_2026_secciones_partidos.csv'
-      - 'docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/**'
+      - 'archivo/docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/**'
       - 'tests/test_f10_electoral_three_territories.py'
       - 'tests/test_cyl_electoral_2026.py'
 
@@ -42,4 +42,4 @@ jobs:
           tests.test_cyl_electoral_2026
           tests.test_adquisicion_electoral_especial -v
       - name: Check whitespace errors
-        run: git diff --check -- . ':!docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/originales/**'
+        run: git diff --check -- . ':!archivo/docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/originales/**'

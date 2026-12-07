@@ -115,12 +115,40 @@ def _modulos_de_la_epoca(tmp: Path) -> None:
         (destino / item.name).symlink_to(ROOT / archivado if archivado else item, target_is_directory=item.is_dir())
 
 
+def _unir_enlazando(destino: Path, origen: Path) -> None:
+    """Enlaza cada hijo de `origen` en `destino`; si un hijo ya está (carpeta de otra procedencia) y ambos son carpetas, los une."""
+    for item in sorted(origen.iterdir()):
+        enlace = destino / item.name
+        if not (enlace.exists() or enlace.is_symlink()):
+            enlace.symlink_to(item, target_is_directory=item.is_dir())
+        elif item.is_dir() and enlace.is_dir():
+            if enlace.is_symlink():  # carpeta de otra procedencia, enlazada entera: se abre para unir sin escribir en el repositorio
+                previo = enlace.resolve()
+                enlace.unlink()
+                enlace.mkdir()
+                _unir_enlazando(enlace, previo)
+            _unir_enlazando(enlace, item)
+
+
+def _docs_de_la_epoca(tmp: Path) -> None:
+    """T-750b2: en aee8215e los documentos vivían en docs/; hoy en documentacion/ y archivo/docs/ (y lo que se quedó en docs/).
+    La raíz congelada conserva docs/ con las rutas de entonces (los contratos y catálogos de la época las citan)."""
+    destino = tmp / "docs"
+    if destino.is_symlink():  # `_mirror` enlazó la docs/ viva: se sustituye por una carpeta propia
+        destino.unlink()
+    destino.mkdir(exist_ok=True)
+    for origen in (ROOT / "docs", ROOT / "documentacion", ROOT / "archivo" / "docs"):
+        if origen.is_dir():
+            _unir_enlazando(destino, origen)
+
+
 @lru_cache(maxsize=None)
 def frozen_root(codigo_vivo: bool = False) -> Path:
     files = json.loads((FIXTURE / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
     tmp = Path(tempfile.mkdtemp(prefix="ddd-raiz-congelada-"))
     atexit.register(shutil.rmtree, tmp, True)
     _mirror(ROOT, tmp, files, tmp)
+    _docs_de_la_epoca(tmp)
     if not codigo_vivo:
         _modulos_de_la_epoca(tmp)
     return tmp

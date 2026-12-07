@@ -12,7 +12,7 @@
       41592019959
     ],
     "pr_introductora": null,
-    "referencia": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2"
+    "referencia": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2"
   },
   "entrada": {
     "modo": "revertir_arreglo",
@@ -39,7 +39,7 @@
     ]
   },
   "procedencia": {
-    "fuente": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2",
+    "fuente": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2",
     "verificado": "#418 fusionada, squash 80a53278f4 sobre e55b2e49ff (gh api pulls/<n>, 07-11)",
     "fecha": "2026-11-07"
   }

@@ -8,10 +8,10 @@ from unittest.mock import patch
 from pathlib import Path
 from herramientas.evaluar_alternativas_nacionales import validate_model
 from herramientas.inventariar_cartografia_historica import incorporate,read_json_verified
-ROOT=Path(__file__).resolve().parents[1];FOLDER=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008'
+ROOT=Path(__file__).resolve().parents[1];FOLDER=ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008'
 class N1Integrity(unittest.TestCase):
  def test_altered_indicators_rejected_without_altering_vector(self):
-  baseline=json.loads((ROOT/'docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
+  baseline=json.loads((ROOT/'archivo/docs/ESTUDIOS/modelo_nacional_2025_120000/modelo.json').read_text())
   for index in range(5):
    for field,value in [('within_constitutional_size_reference',not baseline['alternatives'][index]['within_constitutional_size_reference']),('equals_congress_size_reference',True),('minimum_reference_violations',['99']),('population_total',1),('city_fixed_one_reference_violations',['51']),('zero_district_populated_provinces',['01'])]:
     model=copy.deepcopy(baseline);model['alternatives'][index][field]=value

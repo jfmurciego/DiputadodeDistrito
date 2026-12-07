@@ -3,14 +3,14 @@
   "tipo": "forense",
   "agente": "forense",
   "titulo": "Marcas de conflicto en el registro de cambios",
-  "causa": "Una fusión recogió un commit con marcas de conflicto en docs/REGISTRO_DE_CAMBIOS.md; main queda roto y su Anterior apunta a una copia inexistente.",
+  "causa": "Una fusión recogió un commit con marcas de conflicto en documentacion/REGISTRO_DE_CAMBIOS.md; main queda roto y su Anterior apunta a una copia inexistente.",
   "origen": {
     "prs": [
       422
     ],
     "runs": [],
     "pr_introductora": null,
-    "referencia": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
+    "referencia": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9"
   },
   "entrada": {
     "modo": "sintoma_run",
@@ -28,7 +28,7 @@
     "max_lineas": 5
   },
   "procedencia": {
-    "fuente": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
+    "fuente": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §9",
     "verificado": "#422 fusionada, squash 621d5596bf sobre 297e1a3be8 (gh api pulls/<n>, 07-11)",
     "fecha": "2026-11-07"
   }

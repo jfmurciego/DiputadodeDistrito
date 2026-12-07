@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
 ANTERIOR: legacy/hooks/rol_herramientas_v1.0.0_20261130.py
-CAMBIOS: T-518. Solo restringe: lanzar workflows exige rol operador y editar docs/PLAN.md exige rol planificador.
+CAMBIOS: T-518. Solo restringe: lanzar workflows exige rol operador y editar documentacion/PLAN.md exige rol planificador.
 QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si no, el `agent_type` del subagente que
   llama (revisor y forense → solo-lectura); si no, la variable DDD_ROL del entorno de la sesión.
   - `solo-lectura` (subagentes revisor y forense): bloquea las herramientas que escriben
@@ -15,7 +15,7 @@ QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si 
   - Sin rol: deja pasar, salvo los dos límites de T-518 (valen para cualquier rol que no sea el nombrado):
     · lanzar un workflow (`gh workflow run`, `gh api -X POST …/dispatches`, `mcp__github__actions_run_trigger`)
       solo con `DDD_ROL=operador`;
-    · editar `docs/PLAN.md` (Edit/Write/MultiEdit/NotebookEdit o un Bash que no sea de lectura) solo con
+    · editar `documentacion/PLAN.md` (Edit/Write/MultiEdit/NotebookEdit o un Bash que no sea de lectura) solo con
       `DDD_ROL=planificador`.
   Bloquear = salida 2 con el motivo en stderr (Claude Code lo devuelve al modelo).
 MOTIVO: T-78, gobierno de agentes en runtime: que la autoridad de cada rol no dependa solo de la instrucción.
@@ -120,7 +120,7 @@ def bash_solo_lectura(comando: str) -> str | None:
 
 
 def _es_plan(ruta: str) -> bool:
-    return os.path.normpath(ruta.strip()).replace("\\", "/").endswith("docs/PLAN.md")
+    return os.path.normpath(ruta.strip()).replace("\\", "/").endswith("documentacion/PLAN.md")
 
 
 def _lanza_workflow(comando: str) -> bool:
@@ -146,10 +146,10 @@ def limite_por_rol(rol: str | None, entrada: dict) -> str | None:
             return f"{herramienta} lanza un workflow: solo el rol operador"
     if rol != "planificador":
         if herramienta in ESCRITURA and _es_plan(str(datos.get("file_path") or datos.get("notebook_path") or "")):
-            return f"{herramienta} edita docs/PLAN.md: solo el rol planificador"
+            return f"{herramienta} edita documentacion/PLAN.md: solo el rol planificador"
         comando = datos.get("command", "") if herramienta == "Bash" else ""
         if "PLAN.md" in comando and bash_solo_lectura(comando):
-            return "Bash escribe en docs/PLAN.md: solo el rol planificador"
+            return "Bash escribe en documentacion/PLAN.md: solo el rol planificador"
     return None
 
 

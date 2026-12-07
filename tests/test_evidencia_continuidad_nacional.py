@@ -9,7 +9,7 @@ from herramientas.evidencia_continuidad_nacional import diagnose, ROOT
 
 class ContinuityTests(unittest.TestCase):
     def test_real_diagnosis_preserves_source(self):
-        source=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008/inputs/a2c8f630bd84_map.geojson.gz'
+        source=ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008/inputs/a2c8f630bd84_map.geojson.gz'
         before=source.read_bytes()
         with tempfile.TemporaryDirectory() as directory:
             report=diagnose(Path(directory)/'evidence')

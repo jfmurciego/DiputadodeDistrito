@@ -2,7 +2,7 @@
 # NOTICE · portada de la V4
 
 **Autoría de la portada.** Diseño y maquetación de la portada (HTML, CSS, JavaScript y composición): Vanesa, entregados al propietario del proyecto, que los publica con su permiso
-(decisión del propietario, 19-11-2026; `docs/ESTUDIOS/T415_V4_PORTADA/PROCEDENCIA.md`). DDD ha adaptado los enlaces (Explorar abre `mapa/`, el mapa de la V4) y el texto; el resto se conserva.
+(decisión del propietario, 19-11-2026; `archivo/docs/ESTUDIOS/T415_V4_PORTADA/PROCEDENCIA.md`). DDD ha adaptado los enlaces (Explorar abre `mapa/`, el mapa de la V4) y el texto; el resto se conserva.
 
 **Ilustraciones** (`assets/congreso.webp`, `assets/mapa_espana.webp`, `assets/logotipo_espana.webp`). Son ilustraciones generadas con una herramienta de inteligencia artificial,
 aportadas y elegidas por Vanesa. Se publican con la autorización expresa recogida en el proyecto; el propietario asume su uso (D-173/D-174). No se declara licencia abierta ni cesión general,

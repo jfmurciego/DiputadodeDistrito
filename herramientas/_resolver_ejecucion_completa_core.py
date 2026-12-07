@@ -16,7 +16,7 @@ CAMBIOS 1.0.6 (T-666c): `_pre_m04_implementation_binding` añade `deslinde_entra
   Compatibilidad CON CADUCIDAD (opción A del Planificador): una evidencia hecha con M01 7.2.0 y M02 7.4.0 (blobs
   exactos T666C_*), sin la clave nueva, sigue valiendo mientras entradas.py sea el de Deslinde 1.5-1.7
   (T666C_ENTRADAS_BLOB_SHA1, tolerancia de P31 sin activar): M01 7.3.0 y M02 7.5.0 dan el mismo GeoJSON y el mismo
-  JSONL byte a byte (tests/test_t666c_entradas_m01_m02.py, EquivalenciaM01M02; docs/ESTUDIOS/T666C_DESLINDE_M01_M02).
+  JSONL byte a byte (tests/test_t666c_entradas_m01_m02.py, EquivalenciaM01M02; archivo/docs/ESTUDIOS/T666C_DESLINDE_M01_M02).
   Se retira en la PR que active P31.
 MOTIVO 1.0.6: sin la clave, activar P31 cambiaría M02 sin que la evidencia pre-M04 lo detectase; sin la
   compatibilidad, 34 preparaciones válidas se rehacían sin que cambiase ningún byte de su base.

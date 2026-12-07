@@ -13,7 +13,7 @@
       41324108794
     ],
     "pr_introductora": null,
-    "referencia": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2"
+    "referencia": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2"
   },
   "entrada": {
     "modo": "diff_original",
@@ -42,7 +42,7 @@
     ]
   },
   "procedencia": {
-    "fuente": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2",
+    "fuente": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md §7.2",
     "verificado": "#381 fusionada, squash 0ce37c7f7f sobre 78cb29d391; #386 fusionada, squash f0444e2d77 sobre ecff95c715 (gh api pulls/<n>, 07-11)",
     "fecha": "2026-11-07"
   }

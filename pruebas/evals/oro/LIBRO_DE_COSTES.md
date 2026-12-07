@@ -23,7 +23,7 @@ forense ≥ 10 de las 12 causas del §9 en ≤ 5 líneas.
   `datos/resultados/forense_v1_20261107.json`.
 - 2026-11-07 · revisor · PR #425 (segunda petición del planificador): el HEAD seguía en `2d1b9f42`, así que vale la
   revisión anterior (PASS_WITH_EXCEPTIONS, 92.390 tokens) y no se repite (0 tokens). Hallazgos menores: entrada de
-  registro añadida en `docs/registro/`; el de las cifras no reproducibles ya lo declara la auditoría (corte fijado al SHA
+  registro añadida en `documentacion/registro/`; el de las cifras no reproducibles ya lo declara la auditoría (corte fijado al SHA
   base, 70 assets por metadatos). El HEAD nuevo solo añade el merge de `main`, esta entrada y esta nota.
 - 2026-11-07 · forense · T-58 (Álava, run 41346917857): hecho en línea por el implementador, sin subagente; ~25 llamadas de herramienta, tokens no medidos. Resultado: artefacto local (entrada equivocada + pip sin fijar), producto publicado correcto.
 
