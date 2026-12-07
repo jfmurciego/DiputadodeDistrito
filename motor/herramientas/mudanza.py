@@ -662,7 +662,9 @@ def blobs_distintos(ref: str = "origin/main", arbol: str = "HEAD", base: Path = 
     bajo motor/ fuera de NUEVOS_EN_MOTOR. Así no se cuela en la mudanza ningún dato ni código del motor cambiado."""
     mapa = cargar_mapa()
     datos = json.loads(base.read_text(encoding="utf-8"))
-    permitidos = set(datos.get("ficheros", {})) | set(datos.get("adaptados", {})) | set(mapa.get("no_mecanicos", []))
+    permitidos = set(datos.get("ficheros", {})) | set(datos.get("adaptados", {})) | set(mapa.get("no_mecanicos", [])) | {
+        f"motor/herramientas/{n}" for n in ("mudanza.py", "mudanza_mapa.json", "mudanza_base.json", "mudanza_ficheros_reescritos.txt",
+                                           "rutas_logicas.py")}  # la propia mudanza (fuera de su base a propósito)
     viejo, actual = _arbol(ref), _arbol(arbol)
     movido = dict(movimientos(mapa, list(viejo)))
     malas, esperados = [], set()
