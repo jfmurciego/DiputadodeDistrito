@@ -31,8 +31,8 @@ def _write_contract(root: Path) -> None:
 def _catalog(root: Path, *, digest: str, with_evidence: bool) -> Path:
     evidence = {}
     if with_evidence:
-        edir = root / "evidence"
-        edir.mkdir()
+        edir = root / "motor/evidence"  # T-754: las rutas de evidencia del catálogo son relativas a motor/
+        edir.mkdir(parents=True)
         (edir / "territorial.json").write_text(json.dumps({"run_id": 101, "artifact_name": "m06", "artifact_sha256": digest, "decision": "PASS"}), encoding="utf-8")
         (edir / "source.json").write_text(json.dumps({"run_id": 102, "artifact_name": "electoral-source", "artifact_sha256": digest}), encoding="utf-8")
         (edir / "electoral.json").write_text(json.dumps({"run_id": 103, "artifact_name": "m08", "artifact_sha256": digest}), encoding="utf-8")
@@ -41,8 +41,8 @@ def _catalog(root: Path, *, digest: str, with_evidence: bool) -> Path:
     catalog.write_text(yaml.safe_dump({
         "schema": "ddd-preparation-catalog/1.1", "default_edition": "2025",
         "territories": [{"territory_id": "demo", "name": "Demo", "editions": {"2025": {
-            "territory_declared": True, "preparation_status": "READY", "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-            "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml", "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+            "territory_declared": True, "preparation_status": "READY", "contract_path": "territorios/demo/config/demo_2025.yaml",
+            "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml", "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
             "territorial_contract_complete": True, "production_authorization": "AUTHORIZED", "last_valid_checkpoint": {"run_id": 101 if with_evidence else 10, "stage": "M06"},
             "territorial_sources_prepared": True, "territorial_product_available": True, "electoral_source_prepared": True, "electoral_product_available": True,
             "territorial_certification": "PASS_WITH_GOVERNED_EXCEPTIONS" if with_evidence else "PASS",
