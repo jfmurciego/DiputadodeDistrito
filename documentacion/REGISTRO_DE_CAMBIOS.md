@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.988
+Versión: 1.0.989
 Fecha: 2026-12-07
-Alcance: T-750b2 — `docs/` a `documentacion/` y `archivo/docs/` (D-295, mapa de T-752)
+Alcance: T-599 — bajar_fuentes.sh 1.3.6: faltaban los seccionados donantes de geometría (2012, 2021, 2022)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-07_claude-t750b2-docs.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:eadc436053807ee0ea460886bb961b2e79b2a0e6
+Cambios/motivo: entrada documentacion/registro/2026-12-07_t599-donantes-seccionado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:e91e209226634d69c6f9fcec17aa8063e0d40a49
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:eadc436053807ee0ea460886bb961b2e79b2a0e6
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.989 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.6: faltaban los seccionados donantes de geometría (2012, 2021, 2022)](registro/2026-12-07_t599-donantes-seccionado.md)
 - 1.0.988 · [2026-12-07 — T-750b2 — `docs/` a `documentacion/` y `archivo/docs/` (D-295, mapa de T-752)](registro/2026-12-07_claude-t750b2-docs.md)
 - 1.0.987 · [2026-12-07 — T-750b — Fase 1b (D-295): `fuentes/` y `publicado/` a `datos/`](registro/2026-12-07_claude-t750b-fase-1b.md)
 - 1.0.986 · [2026-12-07 — T-754 — Huellas por nombre lógico (D-295, paso 1: sin mover nada)](registro/2026-12-07_t754-huellas-nombre-logico.md)
