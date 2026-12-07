@@ -1,4 +1,4 @@
-"""Versión 1.1.4; 2026-12-03; reproducción aislada y read-only de evidencias N08.
+"""Versión 1.2.0; 2026-12-07; reproducción aislada y read-only de evidencias N08.
 
 Nombre: verificador read-only de la evidencia nacional y Cáceres.
 Alcance: verificar 74/74 y 26/26, y reproducir la matriz de cierre sin escribir
@@ -12,8 +12,12 @@ Cambios/motivo: ejecuta el verificador histórico en un root temporal aislado,
                 1.1.2: monta también el M06 v7.2.2 archivado (la exención de suelo por municipio cambia el activo).
                 1.1.3 (T-297): monta también el M03 v7.5.0 archivado (Deslinde 1.1 lleva M03 a 7.6.0, shared_border_m).
                 1.1.4 (T-666c): monta también el M01 v7.2.0 archivado (M01 7.3.0 reconcilia códigos con Deslinde).
+                1.2.0 (T-754, D-295): el árbol temporal se monta con los NOMBRES LÓGICOS (las rutas de
+                siempre, que el verificador histórico lee) y cada origen se busca en su ruta física
+                (herramientas/rutas_logicas.py). Con el mapa identidad, idéntico a 1.1.4; tras mover
+                carpetas (D-293) el expediente se sigue reproduciendo sin tocar el verificador histórico.
 Origen: nuevo; no sustituye ni modifica el verificador histórico.
-Anterior: legacy/herramientas/verificar_evidencia_n08_readonly_v1.1.3_20261203.py
+Anterior: legacy/herramientas/verificar_evidencia_n08_readonly_v1.1.4_20261207.py
 """
 from __future__ import annotations
 
@@ -26,6 +30,12 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+try:
+    from herramientas.rutas_logicas import ruta as _ruta
+except ModuleNotFoundError:  # ejecutado como guion: sin el paquete en sys.path
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from herramientas.rutas_logicas import ruta as _ruta
 
 HISTORICAL_REL = Path("docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/verificar_evidencia.py")
 OUTPUT_NAMES = ("MATRIZ_FACTIBILIDAD_52.csv", "VERIFICACION.json", "MANIFEST.json")
@@ -49,7 +59,7 @@ def _sha256(path: Path) -> str:
 
 
 def _link_source(root: Path, temporary_root: Path, relative: Path) -> None:
-    source = root / relative
+    source = _ruta(root, relative.as_posix())  # origen físico; destino con el nombre lógico
     if not source.exists():
         raise EvidenceMismatch(f"MISSING_INPUT:{relative.as_posix()}")
     destination = temporary_root / relative
@@ -92,12 +102,12 @@ def verify(root: Path | str) -> dict[str, Any]:
             _link_source(root, temp_root, rel)
 
         # Igual que el M02: el expediente de Cáceres acredita el motor M04 v7.6.4.
-        historical_m04 = root / "legacy/ddd_core/m04_seed_engine_v7.6.4.py"
+        historical_m04 = _ruta(root, "legacy/ddd_core/m04_seed_engine_v7.6.4.py")
         if not historical_m04.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M04_SNAPSHOT")
         temp_core = temp_root / "ddd_core"
         temp_core.mkdir(parents=True, exist_ok=True)
-        for item in (root / "ddd_core").iterdir():
+        for item in _ruta(root, "ddd_core").iterdir():
             target = historical_m04 if item.name == "m04_seed_engine.py" else item
             (temp_core / item.name).symlink_to(target, target_is_directory=target.is_dir())
 
@@ -105,19 +115,19 @@ def verify(root: Path | str) -> dict[str, Any]:
         # existía al crear el expediente. El código activo puede evolucionar;
         # en la copia aislada se monta el snapshot exacto archivado para que
         # esta comprobación siga validando evidencia histórica, no el HEAD.
-        source_modules = root / "modulos"
+        source_modules = _ruta(root, "modulos")
         temp_modules = temp_root / "modulos"
         temp_modules.mkdir(parents=True, exist_ok=True)
-        historical_m02 = root / "legacy/modulo02/02_construir_adyacencias_v7.3.2.py"
+        historical_m02 = _ruta(root, "legacy/modulo02/02_construir_adyacencias_v7.3.2.py")
         if not historical_m02.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M02_SNAPSHOT")
-        historical_m06 = root / "legacy/modulo06/06_consolidar_distritos_v7.2.2.py"
+        historical_m06 = _ruta(root, "legacy/modulo06/06_consolidar_distritos_v7.2.2.py")
         if not historical_m06.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M06_SNAPSHOT")
-        historical_m03 = root / "legacy/modulo03/03_construir_grafo_v7.5.0.py"
+        historical_m03 = _ruta(root, "legacy/modulo03/03_construir_grafo_v7.5.0.py")
         if not historical_m03.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M03_SNAPSHOT")
-        historical_m01 = root / "legacy/modulo01/01_preparar_base_territorial_v7.2.0.py"
+        historical_m01 = _ruta(root, "legacy/modulo01/01_preparar_base_territorial_v7.2.0.py")
         if not historical_m01.is_file():
             raise EvidenceMismatch("MISSING_HISTORICAL_M01_SNAPSHOT")
         historical_modules = {"01_preparar_base_territorial.py": historical_m01,

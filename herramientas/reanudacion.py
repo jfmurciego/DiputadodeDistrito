@@ -3,12 +3,17 @@
 """Reanudar por clave y huella (T-541a, D-262): qué etapas M01-M06 de un territorio se pueden saltar.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Reanudación por clave y huella
-FECHA: 2026-12-02
+VERSIÓN: 1.1.0
+NOMBRE DE VERSIÓN: Reanudación por clave y huella · nombres lógicos
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-CAMBIOS: 1.0.0: fichero nuevo.
+ANTERIOR: legacy/herramientas/reanudacion_v1.0.0_20261207.py
+CAMBIOS: 1.1.0 (T-754): las rutas del índice (código de cada etapa, contrato, `operacion/requirements.lock`) son NOMBRES
+  LÓGICOS (herramientas/rutas_logicas.py; hoy = la ruta de siempre) y cada fichero se lee en su ruta física; `@motor2`
+  sale de huella_checkpoint_motor.huella_motor2 (misma fórmula que ddd_motor2.produccion.huella_motor, por nombre
+  lógico). Con el mapa identidad, claves y huellas son byte a byte las de 1.0.0 (tests/test_t754_huellas_nombre_logico.py).
+  1.0.0: fichero nuevo.
+MOTIVO 1.1.0: T-754 / D-295: mover carpetas (D-293) no debe cambiar ninguna clave de reanudación.
 MOTIVO: D-217 / T-509 (apartado 4, T-541): «no hay que acordarse de qué modo usar». Criterio: relanzar sin cambios ejecuta
   0 etapas; cambiar un byte de M02 invalida M02 en adelante y no M01.
 DISEÑO:
@@ -51,6 +56,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from herramientas.huella_checkpoint_m05 import engine_files  # noqa: E402
+from herramientas.rutas_logicas import glob_logico, ruta  # noqa: E402
 
 ESQUEMA = "ddd.reanudacion/1.0"
 RAIZ = "ci-productos/reanudacion"
@@ -102,14 +108,14 @@ def ruta_contrato(territorio: str, edicion: str) -> str:
 
 def huella_contrato(root: Path, territorio: str, edicion: str) -> str:
     rel = ruta_contrato(territorio, edicion)
-    return identidad({rel: _sha_fichero(Path(root) / rel)})
+    return identidad({rel: _sha_fichero(ruta(root, rel))})
 
 
 def ficheros_etapa(root: Path, etapa: str) -> tuple[str, ...]:
     root = Path(root)
     fs = set(engine_files(root, ETAPAS[etapa]))
     for patron in DINAMICOS.get(etapa, ()):
-        fs.update(p.relative_to(root).as_posix() for p in root.glob(patron) if p.is_file())
+        fs.update(glob_logico(root, patron))
     return tuple(sorted(fs))
 
 
@@ -118,10 +124,10 @@ def _canon(data) -> bytes:
 
 
 def huella_entorno(root: Path) -> str:
-    ruta = Path(root) / ENTORNO
-    if not ruta.is_file():
+    fichero = ruta(root, ENTORNO)
+    if not fichero.is_file():
         raise ValueError(f"REANUDACION_SIN_ENTORNO: falta {ENTORNO}")
-    return _sha_fichero(ruta)
+    return _sha_fichero(fichero)
 
 
 def parametros_completos(parametros: dict | None) -> dict[str, dict[str, str]]:
@@ -153,14 +159,14 @@ def parametros_completos(parametros: dict | None) -> dict[str, dict[str, str]]:
 
 
 def huella_motor2(root: Path, territorio: str) -> str:
-    from ddd_motor2.produccion import huella_motor
-    return huella_motor(root=Path(root), territorio=territorio)["fingerprint"]
+    from herramientas.huella_checkpoint_motor import huella_motor2 as _h  # noqa: PLC0415
+    return _h(Path(root), territorio=territorio)["fingerprint"]
 
 
 def huella_etapa(root: Path, etapa: str, contrato: str, previa: str, *, parametros: dict | None = None,
                  fuentes: str = "", entorno: str = "", territorio: str = "") -> str:
     root = Path(root)
-    lineas = {rel: _sha_fichero(root / rel) for rel in ficheros_etapa(root, etapa)}
+    lineas = {rel: _sha_fichero(ruta(root, rel)) for rel in ficheros_etapa(root, etapa)}
     lineas["@contrato"] = contrato
     lineas["@previa"] = previa
     lineas["@parametros"] = hashlib.sha256(_canon(parametros or {})).hexdigest()

@@ -119,7 +119,6 @@ herramientas/preparar_busca_distrito.py
 herramientas/preparar_paquete_pi.py
 herramientas/procesar_f10_resultados_aragon_cyl.py
 herramientas/reagregacion_historico.py
-herramientas/reanudacion.py
 herramientas/ver_visor_v2_local.py
 herramientas/vigilancia_fuentes.py
 herramientas/web_fusion_r2.py

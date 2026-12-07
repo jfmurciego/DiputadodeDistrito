@@ -64,6 +64,7 @@
   "test_t638_ci_main_preflight",
   "test_t712_p12_sin_datos_oficiales",
   "test_t717_aws_con_tope",
+  "test_t754_huellas_nombre_logico",
   "test_territorial_only_selector",
   "test_valencia_m02_native_crs"
  ],
@@ -1316,6 +1317,7 @@
   "test_t748_comparar_particion_p30": "6f845d12d733e74c281509795cd9322b92dac3212d097fd8b95ed99468cf3436",
   "test_t749_buscar_campana": "cd45495bf733d77abe3c77e4e02ff9d64877fd4a898e91f67fa20a5660073561",
   "test_t751_readme_sin_estado": "816eb94bf80fbe93fb4850704ae0c40b3496bb1632c3cd2665feb324a5b5d743",
+  "test_t754_huellas_nombre_logico": "80c10986fcdff833a92f6ce24d9ff43ee6e27e4d0a108c521d35c0a53f3caca3",
   "test_t78_rol_herramientas": "78e84a83b6771c292c459dccda4ba5cfdbbefc54c5e90b9a1445b069b581b65c",
   "test_t83a_historico_m07": "662d83701ca765ac2a59bb34be543fe7248bbe4552ada1f29a85d642bc1cf3c7",
   "test_t91_receipt_tras_archivo": "7b17d97716c38fc986af91b180f0b832a18cbe3faa22adc22ce8a373baa1a0ba",

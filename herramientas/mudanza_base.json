@@ -200,9 +200,9 @@
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/51.json.gz": "16fb951cf5bb3553e2ce38bfda95212006cd4e4daabfcd46e983beb880495120",
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/52.json.gz": "00940668086499d50c1ddc716cf9571bdb5dcb1dc0630e65f352bf6ce9e72178",
   "docs/ESTUDIOS/T64_comarcas_partidos/comarcas_agrarias.csv": "2f4123267a6390670efe9b60b4b6d5c3509a7ef15a122e983693cf294a6317e3",
-  "herramientas/huella_checkpoint_m05.py": "a141d080280966331362758500ab8594ed9f8f2b4566253c7851da16b91a26ca",
-  "herramientas/huella_checkpoint_motor.py": "693d44bf90d931d8b7ca94bba2fa6523672875d2fb582b87a6e0d6b2d15f7c0b",
-  "herramientas/verificar_evidencia_n08_readonly.py": "c81e9b2978bec3e85f94abd806d52356416f6465704302cfea4ee4ef72636cef",
+  "herramientas/huella_checkpoint_m05.py": "5b96da5b262fce147e3caa87073952841728821c754a727c2fa4b5b04b97f609",
+  "herramientas/huella_checkpoint_motor.py": "d82cb4f781687b05bee023a6cee209deb7e114a6930c447c688e03e294341ff0",
+  "herramientas/verificar_evidencia_n08_readonly.py": "67c0a8c262c75a0a3d58b4a5457a642dcb9b9d7a4912d99e2dd706cb640de88d",
   "modulos/01_preparar_base_territorial.py": "cd6474ec7150bc6980928ee5d790c2cd420eef6555c6a6fde61c78eb27b33308",
   "modulos/02_construir_adyacencias.py": "c92862ed71708b9320635da019b3a238f4d0ab3ca85f1c1bf0a1bbdded597257",
   "modulos/03_construir_grafo.py": "a39c9c70c0ba037ed18009e22118fa472aaa9059d426b85a0e398263f7cee10b",
@@ -731,10 +731,6 @@
   "herramientas/reagregacion_historico.py": {
    "origen": "herramientas/reagregacion_historico.py",
    "sha256": "6cc77bf1f67cde2a79553b3d43427fca0ad41ab7db900e3810df637d7a5e7f73"
-  },
-  "herramientas/reanudacion.py": {
-   "origen": "herramientas/reanudacion.py",
-   "sha256": "5cfce0214f3e2bb3d8b3a868732a51f71c6b559017bf2dc9a2dd1f62770bf430"
   },
   "herramientas/ver_visor_v2_local.py": {
    "origen": "herramientas/ver_visor_v2_local.py",
