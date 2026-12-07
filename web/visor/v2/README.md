@@ -17,7 +17,7 @@ hasta que el propietario apruebe esta versión.
 ```
 python3 -m http.server 8000
 ```
-y abrir `http://localhost:8000/visor/v2/` (con `?edit=1` aparece «Editar textos»). Alternativa, un solo fichero que se abre con doble clic:
+y abrir `http://localhost:8000/web/visor/v2/` (con `?edit=1` aparece «Editar textos»; con este servidor los textos de `web/textos.md` no se cargan: `python herramientas/ver_visor_v2_local.py` sirve `/visor/v2/` con ellos). Alternativa, un solo fichero que se abre con doble clic:
 `python3 web/visor/v2/construir_vista_previa.py ~/Desktop/visor_v2.html` (necesita internet para MapLibre).
 
 ## Datos
