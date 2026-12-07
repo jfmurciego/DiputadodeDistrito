@@ -4,15 +4,15 @@
   "territory_id": "nac33",
   "territory_name": "Congreso Asturias",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000033,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac33-2025-47056274691",
-    "artifact_sha256": "663ce25c249831cfe73e1b6bf3df98252e9e69fcbe1214ed688980c95dd862b2",
+    "run_id": 46990000033,
+    "artifact_name": "ddd-source-package-nac33-2025-46990000033",
+    "artifact_sha256": "da0a7136015e2fe1041744a4f760923a71481d163590439d331ba35b869fe54d",
     "package_sha256": "52f6dfb4dd919a22064cb79a885233bb0f58f6b73b0db4fbd39c71014bf010ad",
     "compatibility_identity_sha256": "e2eab33c334b5792ecf4e0d4d416b4670f2bfc646b1944cc696ec451de805cef",
     "territorial_identity_sha256": "f3d8eaa05a22b6c379bf21c67f0b12da16dade7e5590a03d993530e053f0c6ed",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "0d5adfa99d69f75d7365f981f6ace3adc7ded144",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000033-M03U",
   "artifact_sha256": "eaf66fd50c1ad69e33308ae986cab8c89a683ece3b3d2ef00052a01f903ff1d8",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000033-M03",
     "artifact_sha256": "36cf552716edcf80743b1d0b5972219856c3d9c2ddc36ebc2efa465e7f6847d6",
     "edges": 2282,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac33/.cache/ddd/preparacion/{run_name}/nac33_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000033",
     "job_artifact_sha256": "70780ae4c02b7ddaff781e769731003d69cc7361081e4f05f8969b41f540ea10",
     "resolved_output_geojson": "territorios/nac33/.cache/ddd/preparacion/nac33_2025/nac33_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

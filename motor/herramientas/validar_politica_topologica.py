@@ -15,6 +15,11 @@ ANTERIOR: legacy/herramientas/validar_politica_topologica_v1.0.0_20261112.py
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from typing import Any
 import yaml
 import sys as _sys_t220  # noqa: E402
@@ -35,8 +40,8 @@ def validate(policy_path: str|Path, root: str|Path|None=None)->dict[str,Any]:
     if land.get("automatic_nearest_bridge")!="forbidden": errors.append("los puentes automáticos deben estar prohibidos")
     if islands.get("inter_component_edges")!="forbidden" or islands.get("district_cross_component") is not False: errors.append("un archipiélago no puede simular contigüidad entre componentes")
     if islands.get("component_apportionment")!="required_before_m04": errors.append("el reparto por componente debe preceder a M04")
-    partition_registry = project / str(islands.get("component_partition_registry") or "")
-    generation_policy = project / str(islands.get("component_generation_policy") or "")
+    partition_registry = raiz_motor(project) / str(islands.get("component_partition_registry") or "")
+    generation_policy = raiz_motor(project) / str(islands.get("component_generation_policy") or "")
     if not partition_registry.is_file(): errors.append("falta registro de particiones insulares")
     if not generation_policy.is_file(): errors.append("falta política de generación insular")
     records=data.get("territories") or []; ids=[x.get("territory_id") for x in records if isinstance(x,dict)]

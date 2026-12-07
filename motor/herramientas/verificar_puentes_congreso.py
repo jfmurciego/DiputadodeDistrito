@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     sections = sections_from_zip(a.zip) if a.zip else sections_from_geojson(a.sections_geojson)
     contracts = a.params or [p for t in territorio_ids.ids_nuevos("NAC")
-                              if (p := a.raiz_motor(root_dir) / "territorios" / carpeta_de(a.root_dir, t) / "config" / f"{t}_2025.yaml").exists()]
+                              if (p := raiz_motor(a.root_dir) / "territorios" / carpeta_de(raiz_motor(a.root_dir), t) / "config" / f"{t}_2025.yaml").exists()]
     reports = [check_contract(p, sections) for p in contracts]
     summary = {"schema": "ddd.bridge-fingerprint/1.0", "sections": len(sections),
                "status": "PASS" if all(r["status"] == "PASS" for r in reports) else "BLOCK", "contracts": reports}

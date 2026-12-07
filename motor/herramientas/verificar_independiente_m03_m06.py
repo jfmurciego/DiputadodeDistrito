@@ -8,6 +8,11 @@ import csv
 import json
 from collections import defaultdict, deque
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 VERSION = "1.0.0"
@@ -101,7 +106,7 @@ def verify(root, spec):
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--config",type=Path,required=True);parser.add_argument("--output",type=Path,required=True);args=parser.parse_args()
-    root=Path(__file__).resolve().parents[2];payload=json.loads(args.config.read_text(encoding="utf-8"));results=[verify(root,spec) for spec in payload["territories"]]
+    root=raiz_motor(Path(__file__).resolve().parents[2]);payload=json.loads(args.config.read_text(encoding="utf-8"));results=[verify(root,spec) for spec in payload["territories"]]
     report={"schema_version":"1.0.0","tool_version":VERSION,"audit_finding":"C-06","independence":"stdlib_only_no_imports_from_modulos_ddd_core_or_existing_validator","territories":results,"decision":"PASS" if all(not row["verification_errors"] for row in results) else "FAIL"}
     args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");print(json.dumps(report,ensure_ascii=False,indent=2))
     if report["decision"] != "PASS": raise SystemExit(1)

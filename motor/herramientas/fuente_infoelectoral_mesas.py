@@ -187,7 +187,7 @@ def _validar_equivalencias_seccion(eq: dict | None, root_dir: Path) -> list[str]
         return []
     fallos = []
     try:
-        tabla = (root_dir / str(eq["tabla"]["ruta"])).resolve()
+        tabla = (raiz_motor(root_dir) / str(eq["tabla"]["ruta"])).resolve()
         tabla.relative_to(root_dir.resolve())
         if _sha256(tabla) != str(eq["tabla"]["sha256"]).lower():
             return ["la tabla de equivalencias no tiene el sha256 del contrato"]

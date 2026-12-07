@@ -108,7 +108,7 @@ def main(argv=None) -> int:
     if not all(partes):
         raise SystemExit("algún log no tiene el paso de tests («Grupo K/N:» … «Ran N tests»): no se escribe nada")
     fuente = (f"run {a.run} (P90 Automático, {len(textos)} jobs suite)" if a.run else "logs locales") + \
-        ": segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (motor/herramientas/tiempos_ci.py)"
+        ": segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (herramientas/tiempos_ci.py)"
     modulos = sumar(partes)
     a.salida.write_text(json.dumps({"_fuente": fuente, "modulos": modulos}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(modulos)} módulos, {round(sum(modulos.values()))} s en total → {a.salida}")

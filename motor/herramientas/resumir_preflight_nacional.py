@@ -77,9 +77,9 @@ Grafo físico raw: STRtree para candidatos que intersectan; frontera común medi
 
 Sensibilidad separada: umbrales de frontera 0/1/10/50m examinan fragilidad de contactos cortos. Grillas 0,01/0,1/1m examinan efectos de precisión desde centímetros a metros; no son política aprobada. Registran aristas nuevas NO ACREDITADAS, perdidas y secciones colapsadas. Ningún resultado redondeado se utiliza en el grafo original. La sensibilidad cuenta componentes seccionales; no acredita que el redondeo preserve partes de tierra. Vacíos encerrados se miden, sin llamar a todo hueco error o inventar un límite de dominio.
 
-Comando constructor: `python motor/herramientas/preflight_topologico_nacional.py --parts-dir <partes protegidas existentes> --output <directorio nuevo>`.
-Comando auditor independiente: `python motor/herramientas/verificar_topologia_nacional.py --parts-dir <partes> --product <producto> --output <acta.json>`.
-Informes/alternativas: `python motor/herramientas/resumir_preflight_nacional.py`.
+Comando constructor: `python herramientas/preflight_topologico_nacional.py --parts-dir <partes protegidas existentes> --output <directorio nuevo>`.
+Comando auditor independiente: `python herramientas/verificar_topologia_nacional.py --parts-dir <partes> --product <producto> --output <acta.json>`.
+Informes/alternativas: `python herramientas/resumir_preflight_nacional.py`.
 
 Cada ámbito es checkpoint determinista ligado a hashes de fuente, código y software. --resume es explícito, rechaza checkpoints incompatibles y no es un reintento automático. Gzip mtime=0 y JSON canónico. Entorno productor: {json.dumps(manifest['software'],ensure_ascii=False)}. La reproducibilidad byte a byte requiere este entorno; CI comprueba integridad y contratos sobre artefactos y fixtures, sin reconstruir fuentes ni simular certificación territorial.
 ''')

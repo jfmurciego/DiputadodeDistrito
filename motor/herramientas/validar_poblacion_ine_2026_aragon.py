@@ -8,6 +8,11 @@ import io
 import json
 import time
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -24,7 +29,7 @@ EXPECTED_SECTIONS = 1463
 TARGET_CUSEC = "5002501003"
 OLD_ONLY_EXPECTED = "2221301003"
 BASELINE_2025 = Path(
-    "motor/territorios/aut02/resultados/ejecuciones/"
+    "territorios/aut02/resultados/ejecuciones/"
     "gh-34599224954-1/M01/secciones.csv"
 )
 
@@ -269,7 +274,7 @@ def load_sectioning_2026() -> tuple[dict, set[str], dict[str, int], list[str]]:
 
 
 def load_baseline_2025(root: Path) -> set[str]:
-    path = root / BASELINE_2025
+    path = raiz_motor(root) / BASELINE_2025
     if not path.is_file():
         return set()
     text = path.read_text(encoding="utf-8-sig")
@@ -373,7 +378,7 @@ def main() -> int:
         "sectioning_collection": "WMS_INE_SECCIONES_G01:SU.VectorStatisticalUnit",
         "sectioning_identity": (
             "Colección vigente acreditada en el repo como Secciones_2026 mediante "
-            "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+            "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
         ),
         "metadata": metadata,
         "population_2026": {

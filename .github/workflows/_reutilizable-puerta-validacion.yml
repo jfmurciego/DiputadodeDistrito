@@ -228,7 +228,7 @@ jobs:
           fi
           params="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path // empty')"
           params_args=()
-          [[ -n "$params" ]] && params_args=(--params "$params" --root-dir .)
+          [[ -n "$params" ]] && params_args=(--params "motor/$params" --root-dir .)
           rc=0
           python -m herramientas.validar_puerta_ejecucion --phase "$PHASE" --artifact-root .ddd-gate/artifact             "${audit_args[@]}" "${params_args[@]}" --territory-id "$TERRITORY_ID" --edition "$EDITION"             --run-id "$resolved_run_id" --artifact-name "$ARTIFACT_NAME" --artifact-digest "$digest"             --expected-digest "$EXPECTED_DIGEST" --artifact-namespace "$ARTIFACT_NAMESPACE" --output .ddd-gate/puerta.json || rc=$?
           echo "decision=$(jq -r .decision .ddd-gate/puerta.json)" >> "$GITHUB_OUTPUT"

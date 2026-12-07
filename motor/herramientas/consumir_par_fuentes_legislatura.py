@@ -393,7 +393,7 @@ def validate_effective_territorial_package(
     receipt_path = (
         territorial_receipt_path
         if territorial_receipt_path.is_absolute()
-        else root / territorial_receipt_path
+        else raiz_motor(root) / territorial_receipt_path
     )
     receipt = _json(receipt_path, label="receipt territorial")
     if receipt.get("schema") != "ddd.territorial-source-receipt/1.0":

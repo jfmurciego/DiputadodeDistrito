@@ -248,7 +248,7 @@ jobs:
           echo "Paquete P10 vigente de $TERRITORIOS en el catálogo: run $RUN_P10"
           rm -rf "$RUNNER_TEMP/paquete"; mkdir -p "$RUNNER_TEMP/paquete"
           # T-598b (D-256): el paquete de un run posterior está en R2 con la identidad de su recibo; el de uno anterior, en Actions (envoltorio de T-721).
-          recibo="$(find territorios -path "*/evidencia/fuentes_territoriales/*/$RUN_P10/receipt.json" -type f | sort | sed -n 1p)"
+          recibo="$(find motor/territorios -path "*/evidencia/fuentes_territoriales/*/$RUN_P10/receipt.json" -type f | sort | sed -n 1p)"
           NOMBRE_P10="$(jq -r '.artifact_name // empty' "${recibo:-/dev/null}")"; IDENTIDAD_P10="$(jq -r '.artifact_sha256 // empty' "${recibo:-/dev/null}")"
           [[ "$NOMBRE_P10" == ddd-source-package-* && "$IDENTIDAD_P10" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Sin recibo del paquete P10 del run $RUN_P10 (nombre e identidad)"; exit 1; }
           GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$RUN_P10" --nombre "$NOMBRE_P10" --identidad "$IDENTIDAD_P10" \
@@ -975,7 +975,7 @@ jobs:
             if [[ "$salida" == *"no recuperados: -"* ]]; then break; fi
           done
           if [[ "$salida" != *"no recuperados: -"* ]]; then echo "::warning::${salida}"; fi
-          git add -A datos/composicion
+          git add -A motor/datos/composicion
           if ! git diff --cached --quiet; then
             git commit -m "datos: composición sección→distrito del M06 publicado"
             for intento in 1 2 3; do
@@ -1190,7 +1190,7 @@ jobs:
           if [[ -s salida_p75/INFORME.json ]]; then
             python3 - salida_p75/INFORME.json >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import hashlib,json,sys
-          sys.path.insert(0,"herramientas")
+          sys.path.insert(0,"motor/herramientas")
           from p75_doble_vuelta_r2 import clave_informe
           r=json.load(open(sys.argv[1]))
           print(f"### P75 · doble vuelta desde R2 · {r['eleccion']} · {r['ok']}/{r['total']} OK\n")

@@ -1,0 +1,18 @@
+{
+  "schema": "ddd.territorial-source-receipt/1.0",
+  "kind": "territorial_source",
+  "territory_id": "nac02",
+  "edition": "2025",
+  "population_year": 2025,
+  "section_year": 2025,
+  "run_id": 46990000002,
+  "artifact_name": "ddd-source-package-nac02-2025-46990000002",
+  "artifact_sha256": "76c3b8e03259f5750ac2935db63fec952d7f792365b356d7d6301b78e895a1bf",
+  "package_sha256": "c2297e59338106cd94d5d5e18dfb61f570eb83fd1974c0fb518fabb510350ef5",
+  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "source_declaration": "territorios/nac02/evidencia/fuentes_territoriales/2025/ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2/46990000002/fuentes_oficiales.yaml",
+  "territorial_identity_sha256": "ee78ff5ce0476331418d2854ab5fffa8cf45c1749480bbbfc2ed3681343fffc2",
+  "compatibility_report_member": "compatibilidad_poblacion_seccionado.json",
+  "compatibility_report_sha256": "df063f168257b27daeed4733e542d0a16b7df465467c946385f236e4949d5ef3",
+  "compatibility_identity_sha256": "53e194efe7885f343997c6dd0b02a1f4dd5141a861f5c8d59e13dbe404005f5c"
+}

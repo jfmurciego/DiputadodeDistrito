@@ -41,7 +41,7 @@ def verify(store: Path) -> dict:
         'date': datetime.now(timezone.utc).isoformat(), 'scope': 'local, sin promoción',
         'status': 'PASS' if before == after and results and
             all(r['status'] == 'PASS' for r in results) else 'FAIL',
-        'origin': 'motor/herramientas/almacen_fuentes_local.py', 'predecessor': None,
+        'origin': 'herramientas/almacen_fuentes_local.py', 'predecessor': None,
         'changes': 'nueva evidencia', 'reason': 'proceso limpio sin adquisición',
         'manifest_sha256': sha256(manifest_path), 'network_connections': 'FORBIDDEN',
         'originals_unchanged': before == after, 'rows': results}

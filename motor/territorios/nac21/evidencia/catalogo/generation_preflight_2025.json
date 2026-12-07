@@ -4,15 +4,15 @@
   "territory_id": "nac21",
   "territory_name": "Congreso Huelva",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000021,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac21-2025-47056274691",
-    "artifact_sha256": "e69cc793884ebd2975f8e088374e4ef9d0c1bcc43ab583ca1767c5d252873232",
+    "run_id": 46990000021,
+    "artifact_name": "ddd-source-package-nac21-2025-46990000021",
+    "artifact_sha256": "2433b1b76aba45f9b9a590b0693c99f04cdeddfbaf21952738fd298aaaad0dd9",
     "package_sha256": "bd1dfda137b5b7762d06da64029b30cc4384a52670bb3a70ada09d3b9c627b2a",
     "compatibility_identity_sha256": "331956f3bdc8d25c48617dbb094c1bfdf4d91796ade727190cf59c4e86b5c5ec",
     "territorial_identity_sha256": "9f6a85717720b6814172ce2e9e0cfb2d3fd419d7cfef5d14dc4f56077539d5b8",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "1aa654e5992e860046db81bf38766f4f82aa38da",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000021-M03U",
   "artifact_sha256": "ee3314e7032a39c96dbc2ecc44b94fe10bd7ae5645bded2fa8c430333352b652",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -50,7 +50,7 @@
     "working_crs": "EPSG:25830"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000021-M03",
     "artifact_sha256": "f18483d7e47026575168813c59afdf4b7427740f5530fb82b18ee1c03d47e0f5",
     "edges": 1021,
     "global_components": 1,
@@ -72,7 +72,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000021",
     "job_artifact_sha256": "61a249ec035c2c788b25143025f409bd91161a613487487546b1a9e15f6bac39",
     "resolved_output_geojson": "territorios/nac21/.cache/ddd/preparacion/nac21_2025/nac21_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

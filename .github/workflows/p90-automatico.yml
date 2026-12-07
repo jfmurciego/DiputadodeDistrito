@@ -232,7 +232,7 @@ jobs:
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
+          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|docs/registro/[^/]+\.md|docs/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/datos/.+\.(json|csv|md))$'
           RUTAS_ROBOT_CON_PRUEBAS: '^motor/territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
         run: |
           set -uo pipefail
@@ -254,7 +254,7 @@ jobs:
           escribe() { # nombre regex
             if [[ "$EVENTO" == "push" ]] && { [[ "$files" == "todo" ]] || grep -qE "$2" <<<"$files"; }; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
           }
-          escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|datos/(composicion|resultados)/MANIFEST\.json)$'
+          escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|(motor/datos/composicion|datos/resultados)/MANIFEST\.json)$'
           escribe resultados '^(motor/orchestracion/publicaciones_visor\.json|motor/datos/composicion/MANIFEST\.json)$'
           escribe numeracion '^docs/registro/'
           # Push de un robot que solo registra datos o numera el registro: basta la comprobación de integridad (guardian).
@@ -282,7 +282,7 @@ jobs:
                 rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
           import json, re, sys
           from pathlib import Path
-          sys.path.insert(0, "herramientas")
+          sys.path.insert(0, "motor/herramientas")
           from repartir_tests import pesos_de, repartir
           leen = [Path(a) for a in sys.argv[1:]]
           mods = {p.stem for p in leen if p.name.startswith("test_")}
@@ -523,7 +523,7 @@ jobs:
 
           root = Path('.')
           configs = []
-          for path in sorted((root / 'territorios').glob('*/config/*_2025.yaml')):
+          for path in sorted((root / 'motor' / 'territorios').glob('*/config/*_2025.yaml')):
               data = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
               meta = data.get('meta') or {}
               if meta.get('contract_level') != 'production_m01_m06':
@@ -1254,13 +1254,14 @@ jobs:
           R2_WEB_BUCKET: ${{ vars.R2_WEB_BUCKET }}
           R2_SITIO_BUCKET: ${{ vars.R2_SITIO_BUCKET }}
           DATOS_WEB_ACTUAL: ${{ vars.DATOS_WEB_ACTUAL }}
+          PYTHONPATH: ${{ github.workspace }}/_main/motor
         run: |
           set -euo pipefail
           if [[ -z "${R2_PRUEBAS_BUCKET:-}" ]]; then echo "Sin R2_PRUEBAS_BUCKET: sin vista de pruebas."; exit 0; fi
           ficheros="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')"
           if ! grep -q '^web/visor/v4/' <<<"$ficheros"; then echo "La PR no toca web/visor/v4/: sin vista de pruebas."; exit 0; fi
-          python3 _main/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web
-          python3 _main/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama "$RAMA"
+          python3 _main/motor/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web
+          python3 _main/motor/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama "$RAMA"
 
   limpiar_pruebas:
     # T-430 paso 3a: en cada push a main, borra las vistas de pruebas de ramas sin PR abierta (sin calendario ni vigilante).

@@ -184,6 +184,7 @@ jobs:
           fi
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
+          [[ -z "$params" ]] || params="motor/$params"
           test -n "$params" && test -f "$params"
           # T-694: en campaña la P00 reparte sus territorios en el MISMO run: los artefactos M07/M08 llevan el territorio.
           if [[ -n "${CAMPANA:-}" ]]; then
@@ -522,14 +523,15 @@ jobs:
         run: |
           set -euo pipefail
           readarray -t dirs < <(python - "$PARAMS" "$RUN_ID" <<'PY'
-          import sys,yaml
+          import os,sys,yaml
           from pathlib import Path
           cfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8")) or {}
           io=cfg.get("io") or {}
           vals={"run_name":(cfg.get("meta") or {}).get("run_name",Path(sys.argv[1]).stem),
                 "run_id":sys.argv[2],"year":(cfg.get("meta") or {}).get("year","")}
-          print(str(((io.get("cache") or {}).get("dir") or ".cache/ddd/preparacion/{run_name}")).format(**vals))
-          print(str(((io.get("runs") or {}).get("dir") or "ejecuciones/{run_id}")).format(**vals))
+          pr=(io.get("project_root") or {}).get("path"); base=Path(sys.argv[1]).parent/str(pr) if pr else Path(".")
+          print(os.path.normpath(base/str(((io.get("cache") or {}).get("dir") or ".cache/ddd/preparacion/{run_name}")).format(**vals)))
+          print(os.path.normpath(base/str(((io.get("runs") or {}).get("dir") or "ejecuciones/{run_id}")).format(**vals)))
           PY
           )
           CACHE_DIR="${dirs[0]}"; RUNS_DIR="${dirs[1]}"
@@ -713,9 +715,9 @@ jobs:
           vals={"run_name":(cfg.get("meta") or {}).get("run_name",""),"run_id":internal_run,"year":(cfg.get("meta") or {}).get("year","")}
           def fmt(v): return str(v).format(**vals) if v else None
           reconciliation_path=fmt(m07.get("out_reconciliation_report"))
-          if not reconciliation_path or not Path(reconciliation_path).is_file():
+          if not reconciliation_path or not Path("motor", reconciliation_path).is_file():
               raise SystemExit("Falta informe M07 de reconciliación electoral")
-          reconciliation=json.loads(Path(reconciliation_path).read_text(encoding="utf-8"))
+          reconciliation=json.loads(Path("motor", reconciliation_path).read_text(encoding="utf-8"))
           accounting_keys=(
               "population_total",
               "source_votes",
@@ -807,6 +809,7 @@ jobs:
         shell: bash
         working-directory: persistidor
         env:
+          PYTHONPATH: ${{ github.workspace }}/persistidor/motor
           CAMPANA: ${{ inputs.campana }}
           GITHUB_TOKEN: ${{ github.token }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -839,6 +842,7 @@ jobs:
         shell: bash
         working-directory: persistidor
         env:
+          PYTHONPATH: ${{ github.workspace }}/persistidor/motor
           PRODUCT_DIGEST: ${{ steps.upload_product.outputs.identidad }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

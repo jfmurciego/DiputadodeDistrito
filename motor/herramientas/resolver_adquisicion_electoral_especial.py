@@ -4,6 +4,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 import sys
 
 import yaml
@@ -13,7 +18,7 @@ KINDS = {"official_api_snapshot"}
 
 
 def load_registry(root_dir: Path) -> dict:
-    path = Path(root_dir) / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml"
+    path = raiz_motor(Path(root_dir)) / "configuracion" / "adquisiciones_electorales_especiales.yaml"
     if not path.is_file():
         raise ValueError(f"Registro de adquisiciones electorales especiales ausente: {path}")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

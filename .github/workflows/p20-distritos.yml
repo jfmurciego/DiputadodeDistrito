@@ -330,6 +330,7 @@ jobs:
           row="$(python motor/herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
+          [[ -z "$params" ]] || params="motor/$params"
           [[ -n "$params" && -f "$(vista_de "$params")" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
           route="$(python motor/herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
           {
@@ -651,7 +652,7 @@ jobs:
           else:
               evidence_path = ((state.get("evidence") or {}).get("generation_preflight"))
               if evidence_path:
-                  evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))
+                  evidence = json.loads(ruta_en_vista(root, vista, "motor/" + evidence_path).read_text(encoding="utf-8"))
               # T-686: sin artefacto explícito la fuente es la del catálogo; se compara con el paquete del run, no consigo misma.
               from herramientas.puerta_paquete_p20 import motivo_paquete
               motivo = motivo_paquete(preparation_evidence, run_id=env.get("SOURCE_PACKAGE_RUN_ID", ""),
@@ -662,7 +663,7 @@ jobs:
           contract_path = state.get("contract_path")
           gate = generation_enablement(
               root_dir=root,
-              contract_path=str(ruta_en_vista(root, vista, contract_path).resolve()) if contract_path else contract_path,
+              contract_path=str(ruta_en_vista(root, vista, "motor/" + contract_path).resolve()) if contract_path else contract_path,
               territory_id=territory_id,
               certified_product_ready=bool(state.get("territorial_product_available")),
               first_generation_evidence=evidence,
@@ -703,7 +704,7 @@ jobs:
           set -euo pipefail
           # La declaración efectiva es la que acredita el catálogo; config/ es solo el valor por omisión.
           SOURCE_DECLARATION="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.territorial_source_declaration // empty')"
-          SOURCE_DECLARATION="${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
+          SOURCE_DECLARATION="motor/${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           export SOURCE_DECLARATION
           # T-625: validate_candidate <run> <artefacto> <digest esperado> <emitir 1|0> devuelve 0 (válido), 52 (los bytes del ZIP
           # no casan con el digest esperado o, sin él, con el que GitHub registró: fallo cerrado, sin probar otro candidato) o 1.
@@ -1089,7 +1090,7 @@ jobs:
           PY
           )"
           declaration="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$edition" | jq -r '.territorial_source_declaration // empty')"
-          declaration="${declaration:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
+          declaration="motor/${declaration:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           test -f "$declaration" || { echo "::error::No existe declaración de fuentes: $declaration"; exit 40; }
           echo "SOURCE_DECLARATION=$declaration" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -1823,7 +1824,7 @@ jobs:
           for key in ('output_geojson','output_report'):
               raw=p.get(key)
               if raw:
-                  src=Path(str(raw).format(**vals))
+                  src=Path("motor", str(raw).format(**vals))
                   if src.is_file(): shutil.copy2(src,out/src.name)
           PY
       - name: Empaquetar salida M03U
@@ -1989,7 +1990,7 @@ jobs:
           # La base mutable de escritura se refresca después, sin reinterpretar el run.
           python -m herramientas.materializar_evidencia_pre_m04 \
             --root-dir . --territory-id "$TERRITORY_ID" --edition "$edition" \
-            --run-id "$GITHUB_RUN_ID" --contract-path "$PARAMS" \
+            --run-id "$GITHUB_RUN_ID" --contract-path "${PARAMS#motor/}" \
             --m03-state-dir .ddd-pre-m04-m03 \
             --partition-job .ddd-pre-m04-partition/job.json \
             --m03-artifact-sha256 "$m03_digest" \
@@ -2003,7 +2004,7 @@ jobs:
 
           enabled_source_ref="$(python -m herramientas.persistir_evidencia_pre_m04_operacional \
             --root-dir . --territory-id "$TERRITORY_ID" --edition "$edition" \
-            --run-id "$GITHUB_RUN_ID" --contract-path "$PARAMS" \
+            --run-id "$GITHUB_RUN_ID" --contract-path "${PARAMS#motor/}" \
             --candidate-evidence "$candidate_path" --source-commit "$SOURCE_REF" \
             --target-branch "$GITHUB_REF_NAME" --max-attempts 10 \
             --result-json "$persistence_result" \
@@ -2232,7 +2233,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          evaluation_ref="$(python -m herramientas.persistir_evidencia_pre_m04_operacional             --root-dir .             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --run-id "$GITHUB_RUN_ID"             --contract-path "$PARAMS"             --candidate-evidence .ddd-generation-evaluation.json             --source-commit "$SOURCE_COMMIT"             --target-branch "$GITHUB_REF_NAME"             --max-attempts 10             --result-json .ddd-generation-evaluation-persistence.json)"
+          evaluation_ref="$(python -m herramientas.persistir_evidencia_pre_m04_operacional             --root-dir .             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --run-id "$GITHUB_RUN_ID"             --contract-path "${PARAMS#motor/}"             --candidate-evidence .ddd-generation-evaluation.json             --source-commit "$SOURCE_COMMIT"             --target-branch "$GITHUB_REF_NAME"             --max-attempts 10             --result-json .ddd-generation-evaluation-persistence.json)"
           [[ "$evaluation_ref" =~ ^[0-9a-f]{40}$ ]] || {
             echo "::error::La evaluación no habilitante no quedó persistida."
             exit 61
@@ -2398,6 +2399,7 @@ jobs:
           print(str(path).format(year=year, run_name=run_name, run_id=run_id))
           PY
           )"
+          sections="${sections:+motor/$sections}"
           test -n "$sections" || { echo '::error::M06 no declara out_geojson en el contrato territorial.'; exit 23; }
           test -f "$sections" || { echo "::error::No existe M06 materializado en la ruta contractual: $sections"; exit 23; }
           expected="$(python - "$PARAMS" <<'PY'

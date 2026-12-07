@@ -4,15 +4,15 @@
   "territory_id": "nac12",
   "territory_name": "Congreso Castellón",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000012,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac12-2025-47056274691",
-    "artifact_sha256": "4b22aae3f14ecd110b5712affb44a2a561988dcdbbfe9682460ae3dc68f41aee",
+    "run_id": 46990000012,
+    "artifact_name": "ddd-source-package-nac12-2025-46990000012",
+    "artifact_sha256": "0b6474c7f1c4300686cfeb790272ca033c1173dbe48bd290506045c838811b64",
     "package_sha256": "09dd330d4eb6d34add7fc86b1414f369a71bd43c4a584b67bfb3329eab7a25da",
     "compatibility_identity_sha256": "216a58d48c53a45e7e31a4c5563f8ccb601f35ebb008912e48269e1a25940794",
     "territorial_identity_sha256": "d41f8379ff05525f8022644f9c86a07e2bc9154e3183e9f5c13d37bbe90f49b2",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "38bd33f7308c665de1be8968ba0b812c127cdc94",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000012-M03U",
   "artifact_sha256": "459c98f3219d99cc43eb48b4535619c68946a71a82a4c1957f6a8c952e73e14f",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000012-M03",
     "artifact_sha256": "29d07eb4085342cfc39c46368474c26ed8f5f9d91c5c1e35dd055c7e44d5a975",
     "edges": 1193,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac12/.cache/ddd/preparacion/{run_name}/nac12_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000012",
     "job_artifact_sha256": "890055ffe69bd7d5f47f47ec37ecc5c015ff646c7ca6a2510c2e272220d28f86",
     "resolved_output_geojson": "territorios/nac12/.cache/ddd/preparacion/nac12_2025/nac12_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

@@ -37,8 +37,8 @@ PY="$(command -v python3)"
 gh auth status > /dev/null 2>&1 || fallo "gh no tiene sesión: ejecuta 'gh auth login'"
 mkdir -p "$TRABAJO/codigo/herramientas" || fallo "no puedo crear $TRABAJO"
 
-gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/herramientas/espejo_unico.py?ref=main" > "$TRABAJO/codigo/herramientas/espejo_unico.py" || fallo "no pude traer herramientas/espejo_unico.py de main"
+gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/motor/herramientas/espejo_unico.py?ref=main" > "$TRABAJO/codigo/herramientas/espejo_unico.py" || fallo "no pude traer motor/herramientas/espejo_unico.py de main"
 [ "$(shasum -a 256 "$TRABAJO/codigo/herramientas/espejo_unico.py" | cut -d' ' -f1)" = "$UNICO_SHA256" ] \
-  || fallo "UNICO_CAMBIADO: herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo"
+  || fallo "UNICO_CAMBIADO: motor/herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo"
 
 exec "$PY" -I "$TRABAJO/codigo/herramientas/espejo_unico.py" --fuera-del-repositorio --trabajo "$TRABAJO" "$@"

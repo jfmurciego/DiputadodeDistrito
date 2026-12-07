@@ -424,7 +424,7 @@ class Guiones(unittest.TestCase):
         (stub / "gh").write_text(f"""#!/bin/sh
 case "$*" in
   "auth status"*) exit 0 ;;
-  *contents/herramientas/espejo_unico.py*) cat "{unico}"; exit 0 ;;
+  *contents/motor/herramientas/espejo_unico.py*) cat "{unico}"; exit 0 ;;
   *contents/*) f="$(printf '%s' "$*" | sed 's/.*contents\\/\\([^?]*\\)?ref=main.*/\\1/')"; cat "{ROOT}/$f"; exit 0 ;;
   *releases/tags/*) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
 esac

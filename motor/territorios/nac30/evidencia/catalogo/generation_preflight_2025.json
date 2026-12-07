@@ -4,15 +4,15 @@
   "territory_id": "nac30",
   "territory_name": "Congreso Murcia",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000030,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac30-2025-47056274691",
-    "artifact_sha256": "e5db36976174c2086b754134706f658cb14d232a5c21708425535aee868b93a0",
+    "run_id": 46990000030,
+    "artifact_name": "ddd-source-package-nac30-2025-46990000030",
+    "artifact_sha256": "be72e72a8efcf698d476b0e66b5a5d01573f9f368500ec71df8472af0f8bac1a",
     "package_sha256": "007f3d30f2835b68d1c438027c5ceb140cc078832ba5e7f59d7babc18cd59564",
     "compatibility_identity_sha256": "5f892e3b89152a043d7fdc985c6bfb62f11b2a37df741841daba04cd6c447ddf",
     "territorial_identity_sha256": "174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "5213076a98d0e76ef75a219407cd3f9d969723ae",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000030-M03U",
   "artifact_sha256": "03bd6e5b66a4b9f3d5bc60f0b805a9de77b31056f8eaf123d49fb7de1e4bf1f3",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -56,7 +56,7 @@
     "working_crs": "EPSG:25830"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000030-M03",
     "artifact_sha256": "a6e684faf69bb236ac9ec576e02d41d664099803c56e356854275fd10d630fae",
     "edges": 3423,
     "global_components": 1,
@@ -78,7 +78,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac30/.cache/ddd/preparacion/{run_name}/nac30_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000030",
     "job_artifact_sha256": "b9d03b271d9b2d67df0fa5b1c222853da771a12b6c8bbc0eba3e9d2f757f59b8",
     "resolved_output_geojson": "territorios/nac30/.cache/ddd/preparacion/nac30_2025/nac30_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

@@ -52,15 +52,16 @@ PY
 )"
 [[ -n "$RUN_NAME" ]] || { echo "[FATAL] run_name vacío" >&2; exit 20; }
 CONTRACT_DIRS_TEXT="$(python - "$PARAMS" "$RUN_ID" <<'PY'
-import sys,yaml
+import os,sys,yaml
 from pathlib import Path
 cfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8")) or {}
 io=cfg.get("io") or {}
 cache=((io.get("cache") or {}).get("dir") or ".cache/ddd/preparacion/{run_name}")
 runs=((io.get("runs") or {}).get("dir") or "ejecuciones/{run_id}")
 values={"run_name":(cfg.get("meta") or {}).get("run_name", Path(sys.argv[1]).stem),"run_id":sys.argv[2],"year":(cfg.get("meta") or {}).get("year","")}
-print(str(cache).format(**values))
-print(str(runs).format(**values))
+pr=(io.get("project_root") or {}).get("path"); base=Path(sys.argv[1]).parent/str(pr) if pr else Path(".")
+print(os.path.normpath(base/str(cache).format(**values)))
+print(os.path.normpath(base/str(runs).format(**values)))
 PY
 )"
 CACHE_DIR_FROM_CONTRACT="${CONTRACT_DIRS_TEXT%%$'\n'*}"

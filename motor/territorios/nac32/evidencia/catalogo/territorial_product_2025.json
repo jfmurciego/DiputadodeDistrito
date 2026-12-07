@@ -4,11 +4,11 @@
   "territory_id": "nac32",
   "territory_name": "Congreso Orense",
   "edition": "2025",
-  "run_id": 47056274691,
-  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac32",
+  "run_id": 46990000032,
+  "artifact_name": "ddd-state-46990000032-M06-campaign-46990000032-1--01--nac32",
   "artifact_sha256": "7ce080d31824622d5ff79df3940afead5d3f3aa9ddedb6c915319ebb27a3f361",
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac32/evidencia/generaciones_m06/47056274691.json"
+  "producer_manifest_path": "territorios/nac32/evidencia/generaciones_m06/46990000032.json"
 }

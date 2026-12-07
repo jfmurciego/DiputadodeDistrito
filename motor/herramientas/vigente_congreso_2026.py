@@ -119,7 +119,7 @@ def _cabecera_preparacion(texto: str, legacy_rel: str, solo_filas: bool = False)
     texto = re.sub(
         r"^# ANTERIOR: .*$",
         f"# CAMBIOS {nueva} (T-568, D-225 opción A): las 52 provincias del Congreso pasan a la elección del 29-11-2026\n"
-        "#   (election_id, election_date y fuente electoral) con motor/herramientas/vigente_congreso_2026.py"
+        "#   (election_id, election_date y fuente electoral) con herramientas/vigente_congreso_2026.py"
         + (" --solo-filas (sin contratos 2026).\n" if solo_filas else "; lo territorial no cambia.\n")
         +
         f"# ANTERIOR: {legacy_rel}",

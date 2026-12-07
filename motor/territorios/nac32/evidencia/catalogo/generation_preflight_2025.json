@@ -4,15 +4,15 @@
   "territory_id": "nac32",
   "territory_name": "Congreso Orense",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000032,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac32-2025-47056274691",
-    "artifact_sha256": "5ba1638d4b80d2e1c458d41b8c38c95fd478b0942d8b12d2f136c06dc65a9b55",
+    "run_id": 46990000032,
+    "artifact_name": "ddd-source-package-nac32-2025-46990000032",
+    "artifact_sha256": "d93d1c666c8fb80854b14b998d868f47598358ffece4c510126414396c06c34a",
     "package_sha256": "f733e68fc96d2380a44f3c22defd8dfdc69c4e4c4051d04a3d3fd49e83597c83",
     "compatibility_identity_sha256": "7f08a101c2e4c42d17aab87abdfe73e6df72b9b22dca4f8db9ab0399f1436bb1",
     "territorial_identity_sha256": "dea4566134c519b1f7a9ebbfbf504dc1f78e5ba02b4e29892078ee6a8a568011",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "0f065b95748fdc426c51d8067f09d44507646629",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000032-M03U",
   "artifact_sha256": "fa645856ff213aac12f4e5b5311bd153817bc33331758f1cb9cd65f5ce8accd8",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000032-M03",
     "artifact_sha256": "9b570dfa24d4f667ff94a1bb2f1a07d9cad083e9d286f050a6882a5b6895d762",
     "edges": 695,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac32/.cache/ddd/preparacion/{run_name}/nac32_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000032",
     "job_artifact_sha256": "96b385e673ff1814b7e760e4bab9beb51002f965ce17112a94922201f38e30a0",
     "resolved_output_geojson": "territorios/nac32/.cache/ddd/preparacion/nac32_2025/nac32_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

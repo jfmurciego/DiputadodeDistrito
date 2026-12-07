@@ -4,15 +4,15 @@
   "territory_id": "nac23",
   "territory_name": "Congreso Jaén",
   "edition": "2025",
-  "run_id": 47056274691,
+  "run_id": 46990000023,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47056274691,
-    "artifact_name": "ddd-source-package-nac23-2025-47056274691",
-    "artifact_sha256": "935a72a0c7a3eca148f6a658057b51dd38d3c39824a105c92f57f5fe768c3fa2",
+    "run_id": 46990000023,
+    "artifact_name": "ddd-source-package-nac23-2025-46990000023",
+    "artifact_sha256": "2209a19e7ca6b96e67aae59bb44498db253ab6cc723162a114d5e98d07243227",
     "package_sha256": "68203fcc0c1b3cc951bd72bbe6f5b57b4ac278192029211638fe5b82431455b3",
     "compatibility_identity_sha256": "f352ddbfe5cb7b9c2683714c6c53aec46116bad21cb094fc24278a49fd665bd2",
     "territorial_identity_sha256": "612264a1614152c82b622fbf1f5d1f683f680ab5b68b7fa77611fb7b0bcb997e",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "0cf71d2f541790052feb78f3cc3d3c9d5d3716c7",
-  "artifact_name": "ddd-state-47056274691-M03U",
+  "artifact_name": "ddd-state-46990000023-M03U",
   "artifact_sha256": "b9a5f91835cc4406cd8360f01d7ce2425d208d394c3339786e5f24a9014f2555",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47056274691-M03",
+    "artifact_name": "ddd-state-46990000023-M03",
     "artifact_sha256": "7d8352c83d4343bd290c85ac4157b4890fd7f070c832275a9bfbde2d587df27f",
     "edges": 1272,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac23/.cache/ddd/preparacion/{run_name}/nac23_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47056274691",
+    "job_artifact_name": "ddd-internal-units-46990000023",
     "job_artifact_sha256": "bd21a10accc6e45aa169e938cf386e2b47fcc45eed0caeedc06c93c5b33cc3b3",
     "resolved_output_geojson": "territorios/nac23/.cache/ddd/preparacion/nac23_2025/nac23_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

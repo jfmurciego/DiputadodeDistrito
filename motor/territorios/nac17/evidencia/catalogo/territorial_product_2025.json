@@ -4,11 +4,11 @@
   "territory_id": "nac17",
   "territory_name": "Congreso Gerona",
   "edition": "2025",
-  "run_id": 47056274691,
-  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac17",
+  "run_id": 46990000017,
+  "artifact_name": "ddd-state-46990000017-M06-campaign-46990000017-1--01--nac17",
   "artifact_sha256": "618a871e667a8a9a28730c989e669421b3b7216befb27d854b1c8981d5f82fce",
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac17/evidencia/generaciones_m06/47056274691.json"
+  "producer_manifest_path": "territorios/nac17/evidencia/generaciones_m06/46990000017.json"
 }

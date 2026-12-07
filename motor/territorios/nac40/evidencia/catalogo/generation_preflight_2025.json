@@ -4,15 +4,15 @@
   "territory_id": "nac40",
   "territory_name": "Congreso Segovia",
   "edition": "2025",
-  "run_id": 47096278205,
+  "run_id": 46990000040,
   "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47096278205,
-    "artifact_name": "ddd-source-package-nac40-2025-47096278205",
-    "artifact_sha256": "8c124b555c79bf56df82b937387f422b1f22f6e5f4498e85886935caca5e2c15",
+    "run_id": 46990000040,
+    "artifact_name": "ddd-source-package-nac40-2025-46990000040",
+    "artifact_sha256": "ad1f02533d4740bf5460222bde570e99c45bf874b95e2aed9a992cd2e0391be8",
     "package_sha256": "91c80e1fcb11e46dd504d082146a53e2db7b7c8e436cf26447b6a5ef438649c2",
     "compatibility_identity_sha256": "9dde59dc9287843eeca0fe41f8ac5138efa6768f8c81abb42d44877a6b644856",
     "territorial_identity_sha256": "ddd30e26a63d74ebd3d7f401fe68411d65207703688cc047efa4a9da99052c7d",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "d9d9c12247e14d4a2b97ba0c071ca20f613da661",
-  "artifact_name": "ddd-state-47096278205-M03U",
+  "artifact_name": "ddd-state-46990000040-M03U",
   "artifact_sha256": "19ca87dd60c9dbf07e9fb5d73d12056c14b3e773e00785d01ac315b89c5713d7",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47096278205-M03",
+    "artifact_name": "ddd-state-46990000040-M03",
     "artifact_sha256": "c768b72fbec299e2e1ad5c7eac689502c3eca056c99bde31a888194cb5ff77e0",
     "edges": 745,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac40/.cache/ddd/preparacion/{run_name}/nac40_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47096278205",
+    "job_artifact_name": "ddd-internal-units-46990000040",
     "job_artifact_sha256": "51ffc755d9e93821ff5278dac711bd55b9799b1df9588e3a50cce0a5cd9e6fed",
     "resolved_output_geojson": "territorios/nac40/.cache/ddd/preparacion/nac40_2025/nac40_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

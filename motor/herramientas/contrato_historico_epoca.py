@@ -1002,7 +1002,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
         raise ErrorContrato(f"TERRITORIO_FUERA_DEL_CONTRATO {territorio}")
     p = c["provincias"][cpro]
     _exigir_lista(p, territorio, eleccion)
-    base_path = root / p["contrato_base"]["ruta"]
+    base_path = raiz_motor(root) / p["contrato_base"]["ruta"]
     if sha256(base_path) != p["contrato_base"]["sha256"]:
         raise ErrorContrato(f"CONTRATO_BASE_HUELLA_DISTINTA {base_path}")
     secc = _fuente(fuentes, c["seccionado"]["fichero"], c["seccionado"]["sha256"])

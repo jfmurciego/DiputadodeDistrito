@@ -38,13 +38,13 @@ $carpeta = Join-Path $Trabajo 'codigo\herramientas'
 New-Item -ItemType Directory -Force -Path $carpeta | Out-Null
 $unico = Join-Path $carpeta 'espejo_unico.py'
 $ErrorActionPreference = 'Continue'
-$b64 = (& gh api "repos/$REPO/contents/herramientas/espejo_unico.py?ref=main" --jq '.content' 2>&1) -join ''
+$b64 = (& gh api "repos/$REPO/contents/motor/herramientas/espejo_unico.py?ref=main" --jq '.content' 2>&1) -join ''
 $traido = $LASTEXITCODE
 $ErrorActionPreference = 'Stop'
-if ($traido -ne 0) { Fallo "no pude traer herramientas/espejo_unico.py de main: $b64" }
+if ($traido -ne 0) { Fallo "no pude traer motor/herramientas/espejo_unico.py de main: $b64" }
 [IO.File]::WriteAllBytes($unico, [Convert]::FromBase64String($b64))
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $unico).Hash.ToLower()
-if ($hash -ne $UNICO_SHA256) { Fallo "UNICO_CAMBIADO: herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo" }
+if ($hash -ne $UNICO_SHA256) { Fallo "UNICO_CAMBIADO: motor/herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo" }
 
 $args2 = @('-I', $unico, '--fuera-del-repositorio', '--trabajo', $Trabajo)
 if ($EnSeco) { $args2 += '--en-seco' }

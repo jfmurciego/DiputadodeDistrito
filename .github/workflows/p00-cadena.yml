@@ -190,7 +190,7 @@ jobs:
             echo "edition=$edicion"
             echo "population_year=$(jq -r .population_year_selected <<<"$fila")"
             echo "section_year=$(jq -r .section_year_selected <<<"$fila")"
-            echo "contract_path=$(jq -r '.contract_path // empty' "$plan")"
+            echo "contract_path=$(jq -r '.contract_path // empty | "motor/" + .' "$plan")"
             echo "acreditar=$(jq -r '.pre_m04_accreditation_planned == true' "$plan")"
             echo "reutilizar=$reutilizar"
             echo "modo_p20=$modo_p20"
@@ -331,7 +331,7 @@ jobs:
           cand = ((json.loads(pathlib.Path(".ddd-pair-plan.json").read_text(encoding="utf-8")).get("plans") or [{}])[0]
                   .get("territorial_candidate") or {})
           propios = []
-          for r in pathlib.Path("territorios", tid, "evidencia", "fuentes_territoriales").glob("*/*/*/receipt.json"):
+          for r in pathlib.Path("motor", "territorios", tid, "evidencia", "fuentes_territoriales").glob("*/*/*/receipt.json"):
               d = json.loads(r.read_text(encoding="utf-8"))
               if d.get("kind") == "territorial_source" and str(d.get("run_id")) == run and d.get("artifact_name") == nombre:
                   propios.append(d)
@@ -414,7 +414,7 @@ jobs:
           receipt="$(jq -r '.receipt_path' .ddd-prepared-source-pair.json)"
           pair_sha="$(jq -r '.pair_sha256' .ddd-prepared-source-pair.json)"
           promotion_sha="$(jq -r '.promotion_sha' .ddd-prepared-source-pair.json)"
-          test -s "$receipt"
+          test -s "motor/$receipt"
           [[ "$promotion_sha" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$promotion_sha" ]] || {
             echo "::error::El par preparado no quedó en un commit verificable del ensayo."
             exit 66

@@ -634,8 +634,10 @@ def persist_pair(
         root_dir=root,
         target_branch=target_branch,
         paths=(
-            "motor/configuracion/catalogo_preparacion.yaml",
-            f"motor/territorios/{territory_id}/evidencia/pares_fuentes",
+            *((raiz_motor(root) / r).relative_to(root).as_posix() for r in (  # T-754: git, relativo a la raíz del repo
+                "configuracion/catalogo_preparacion.yaml",
+                f"territorios/{territory_id}/evidencia/pares_fuentes",
+            )),
         ),
         commit_message=f"chore: registrar par preparado de {territory_id}",
         apply=apply,

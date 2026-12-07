@@ -22,6 +22,11 @@ import json
 import re
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 DECISIONES_VALIDAS = {"PASS", "PASS_WITH_EXCEPTIONS"}
 
@@ -50,7 +55,7 @@ def resolver(root: Path, run_id: str, territorio: str | None = None) -> dict:
         reasons.append("PRODUCTION_RUN_ID_NO_NUMERICO")
         return out
     carpeta = territorio if territorio and re.fullmatch(r"[a-z0-9_]+", territorio) else "*"
-    registros = sorted(root.glob(f"motor/territorios/{carpeta}/evidencia/ejecuciones_completas/{run_id}.json"))
+    registros = sorted(raiz_motor(root).glob(f"territorios/{carpeta}/evidencia/ejecuciones_completas/{run_id}.json"))
     if not registros:
         reasons.append("REGISTRO_00_AUSENTE")
         return out
