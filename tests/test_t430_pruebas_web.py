@@ -56,6 +56,24 @@ class PruebasWeb(unittest.TestCase):
                 self.assertFalse((destino / "interno.html").exists(), base)
                 self.assertTrue((destino / "v2/vendor/x.js").is_file(), base)
 
+    def test_montar_con_ambas_disposiciones_gana_web_visor(self):
+        """T-750a: si conviven `web/visor/v4` y `visor/v4` (con contenido distinto), se monta el de `web/visor`."""
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            for base, marca in (("web/visor", "NUEVO"), ("visor", "VIEJO")):
+                v4 = raiz / base / "v4"
+                v4.mkdir(parents=True)
+                (v4 / "index.html").write_text(f"<html><head></head><body>{marca}</body></html>", encoding="utf-8")
+                (v4 / "NO_PUBLICAR.txt").write_text("", encoding="utf-8")
+            for sub in ("vendor", "galeria"):
+                (raiz / "visor" / "v2" / sub).mkdir(parents=True)
+                (raiz / "visor" / "v2" / sub / "x.js").write_text("1", encoding="utf-8")
+            destino = Path(d) / "m"
+            p.montar(destino, raiz=raiz)
+            html = (destino / "index.html").read_text(encoding="utf-8")
+            self.assertIn("NUEVO", html)
+            self.assertNotIn("VIEJO", html)
+
     def test_montar_v4_real_sin_buscadores_ni_paginas_internas(self):
         with tempfile.TemporaryDirectory() as d:
             dst = Path(d) / "m"
