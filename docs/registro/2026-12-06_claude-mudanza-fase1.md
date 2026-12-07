@@ -23,12 +23,13 @@ Sin reescribir (historial/huellas): `legacy/` (salvo `legacy/workflows`), `docs/
 `orchestracion/catalogo_procedencia.json` cambia sus `ruta` internas (las rutas reales de los ficheros movidos); el visor v3 lee `ruta` solo de
 `datos/INDEX.json`, que no cambia.
 
-Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador): los ficheros cuyo contenido solo cambia por rutas reescritas
-mecánicamente (o que solo cambian de ruta) no suben VERSIÓN ni llevan copia en `legacy/`. La lista exacta (417 ficheros, los que `mudanza.py` reproduce
-byte a byte desde `origin/main`) está en `herramientas/mudanza_ficheros_reescritos.txt` y `tests/test_mudanza.py` comprueba que existen, que no hay
-duplicados ni ficheros no mecánicos (`no_mecanicos` del mapa). Lo demás sigue la regla normal: `operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5 y
-`operacion/ddd-local.sh` 1.0.2 suben VERSIÓN con copia en `legacy/` y ANTERIOR. Quedan en `no_mecanicos` (pendientes de que el Planificador amplíe la
-excepción o de subirles VERSIÓN) los tests editados a mano para la mudanza (carpetas intermedias, rutas del sitio, regex de ortools, raíz congelada),
-los tests de equivalencia con sus sha256 refijados, los fixtures de workflows refijados, los catálogos regenerados y `visor/v2/README.md`.
+Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador, 09:57Z): solo los ficheros con cambio mecánico de ruta no suben VERSIÓN ni
+llevan copia en `legacy/`. La lista exacta (449 ficheros: los que `mudanza.py` reproduce byte a byte desde `origin/main`, más las copias congeladas de
+workflows de `tests/fixtures` que reescribe `mudanza.py refijar`) está en `herramientas/mudanza_ficheros_reescritos.txt`; `tests/test_mudanza.py` comprueba que
+existen, que no hay duplicados y que ninguno está en `no_mecanicos` del mapa. Todo lo demás sigue la regla normal y sube VERSIÓN con copia en `legacy/` y ANTERIOR:
+`operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5, `operacion/ddd-local.sh` 1.0.2, `.github/dependabot.yml` 1.1.1, `visor/v2/README.md` 1.0.1,
+`docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md` 1.0.1 y los 13 tests con cabecera versionada tocados a mano o con sha256 refijados
+(datos_abiertos, preparar_portada_v2, t113, t297, t369, t370, t372, t375, t376, t377, t510, t541a, t556). Los tests sin cabecera versionada, los
+catálogos regenerados (`tests/catalogo_vivo_modulos.json`, `tests/tiempos_ci.json`, fixture de `catalogo_procedencia`) y los datos reescritos no llevan VERSIÓN.
 
 Pruebas: la suite completa sin fallos nuevos frente a `origin/main`. Se fusiona en un solo squash, revertible entero.

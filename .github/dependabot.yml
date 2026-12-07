@@ -1,9 +1,10 @@
 # Mantiene actualizados los SHA fijados de las acciones y las dependencias pip.
-# VERSIÓN: 1.1.0 · FECHA: 2026-10-29
+# VERSIÓN: 1.1.1 · FECHA: 2026-12-07
+# CAMBIOS 1.1.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 # CAMBIOS: sólo propone parches (semver-patch); se ignoran las versiones menores y mayores.
 # MOTIVO: la #293 (checkout 4→7, upload-artifact 4→7, setup-python 5→7 en 34 workflows) llegó con
 #   la CI en rojo y sin gobernanza; esos saltos se harán en PR propia validada con una ejecución completa.
-# ANTERIOR: legacy/github/dependabot_pre_parches_20261029.yml
+# ANTERIOR: legacy/github/dependabot_v1.1.0_20261029.yml
 version: 2
 updates:
   - package-ecosystem: github-actions

@@ -1,7 +1,9 @@
 <!--
 Nombre: Visor v2 (vista previa privada)
-Versión: 1.0.0
-Fecha: 2026-11-08
+Versión: 1.0.1
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
+Fecha: 2026-12-07
+Anterior: legacy/visor/v2/README_v1.0.0_20261108.md
 Alcance: visor/v2/ (T-109, D-24)
 Estado: candidato
 Cambios/motivo: fichero nuevo; implementa la especificación docs/ARQUITECTURA/visor_v2/

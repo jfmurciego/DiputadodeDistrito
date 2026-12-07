@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-370 (D-133, paso 4): P50 Publicación académica sustituye a `publicar-version-mapa.yml` sin cambiar paquete, SHA256SUMS, atestación ni entorno.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t370_p50_equivalencia_v1.0.0_20261116.py (fichero nuevo)
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 La equivalencia se calcula contra una COPIA CONGELADA (`tests/fixtures/t370_workflows/`, con sha256; en CI no hay `legacy/`). Si falta o cambia su
 huella el test FALLA (no se salta). Controles negativos: un permiso, entorno, acción, comando o `needs` cambiados se detectan.
 """

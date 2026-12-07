@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.3 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.2_20261204.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.3_20261204.py
+CAMBIOS 2.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 2.0.3: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
 CAMBIOS 2.0.2: T-712: tercera diferencia permitida de P12: el paso «Identificar adaptador» ya no manda a /dev/null la salida de sus resolvers y escribe su causa (`neutralizar_p12` la deshace).
 CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).

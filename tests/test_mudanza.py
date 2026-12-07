@@ -73,7 +73,7 @@ class Mudanza(unittest.TestCase):
         for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
             self.assertNotIn(f, lista)
         for f in lista:  # nada exento puede estar bajo lo que no se reescribe (huellas, historial)
-            self.assertFalse(mudanza._exento(f, mapa) and not f.startswith("legacy/workflows/"), f)
+            self.assertFalse(mudanza._exento(f, mapa) and not f.startswith(("legacy/workflows/", "tests/fixtures/")), f)  # los fixtures de workflows los reescribe `refijar`
 
     def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
         import re
