@@ -66,7 +66,7 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 686,
+  "productos": 688,
   "errores": 0,
   "avisos": 120
  },
@@ -1912,7 +1912,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43754082828",
-     "vigente": true,
+     "vigente": false,
      "sha256": "939157f5fe6088cf298adccf6caef4aa672b111ad03785bf1d5a9f0d813ffd6c",
      "copia_git": {
       "blob_sha": "6dd97984c0056af71703c59f44038147a01ffe7e",
@@ -1931,12 +1931,32 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M06",
+     "id": "m06-aut17-47713023418",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47713023418",
+     "vigente": true,
+     "sha256": "87b5aa9d5a22e6c7d9dce76d443af068c4395c0401d7b5b62f36050abd1975a5",
+     "copia_git": {
+      "blob_sha": "eb12d141de390699c056e6834b40440cf2573c0f",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/la-rioja/ultimo/minimo-m08.zip",
+       "sha256": "543d302ef862629b43b5cb63161a79be259bf672ec00cca92b349d8bf8e40551"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "M08",
      "id": "m08-aut17-43754082828",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43754082828",
-     "vigente": true,
+     "vigente": false,
      "sha256": "b7c0d978cfa562a718bd867e476cc34ad55d10bd054518e686ef17babb73fadf",
      "copia_git": {
       "blob_sha": "3db9bd87755d60c32d0aca25a03229534b537737",
@@ -1955,20 +1975,40 @@
      "publicacion": "PUBLICABLE"
     },
     {
+     "producto": "M08",
+     "id": "m08-aut17-47713023418",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "47713023418",
+     "vigente": true,
+     "sha256": "ce2225eca40951d7ddbfa07842a6124e5ed021778b907fc81bd91da5c151f244",
+     "copia_git": {
+      "blob_sha": "9ad6b39d96e9a55fd977b1ff2ca84593060454c4",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/la-rioja/ultimo/minimo-m08.zip",
+       "sha256": "543d302ef862629b43b5cb63161a79be259bf672ec00cca92b349d8bf8e40551"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
      "producto": "resultados",
      "id": "resultados-aut17",
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
-     "run_id": "43754082828",
+     "run_id": "47713023418",
      "vigente": true,
-     "sha256": "78ba85ef2e571c1d71d71e70e2b23551f6ff33621f399007d2b916af536701b8",
+     "sha256": "c03acd22a0d872e597686c7abf3e33015990a4f1ab872d69e03790ad432b1d7e",
      "copia_git": {
       "blob_sha": null,
       "ruta": "datos/resultados/aut17.csv"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
-     "origen_sha256": "b7c0d978cfa562a718bd867e476cc34ad55d10bd054518e686ef17babb73fadf"
+     "origen_sha256": "ce2225eca40951d7ddbfa07842a6124e5ed021778b907fc81bd91da5c151f244"
     }
    ]
   },
