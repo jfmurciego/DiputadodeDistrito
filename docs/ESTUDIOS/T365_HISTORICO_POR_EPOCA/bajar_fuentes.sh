@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.4 · FECHA: 2026-12-07 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.3_20261207.sh
+# VERSIÓN: 1.3.5 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.4_20261207.sh
+# CAMBIOS: 1.3.5: T-599 (ensayo 47796315674: el control D-198 paró en 2016-06 sin decir por qué; 2019-11 también difería y 14 provincias pasaron a APARTADAS): el control compara las CINCO tablas (no se detiene en la primera) y, SIEMPRE (también si pasa), vuelca al resumen del job y a stderr el diagnóstico: versiones del entorno (Python, shapely+GEOS, geopandas, pyproj, pyogrio), tabla por tabla sha real/esperado, las filas APARTADA del informe de provincias con su `motivo`, y para cada una el nº de secciones y la población (nueva y la de T-364) y las 5 provincias-elección con mayor diferencia de población respecto a T-364. Solo lee del temporal; nada se deja fuera; el D-198 sigue igual (exit 1, no copia nada). Un fallo del diagnóstico nunca cambia el resultado.
 # CAMBIOS: 1.3.4: T-599 (ensayo 47773874520: ModuleNotFoundError shapely con requirements.lock ya instalado): en el runner pip instala en el sitio del usuario («Defaulting to user installation») y `python3 -I` lo ignora; las dos llamadas a poblacion_seccion_historica.py (necesita geopandas/shapely) pasan de `-I` a `-E` (sigue ignorando PYTHON*, conserva el sitio del usuario). fuente_r2.py sigue con `-I` (sin dependencias). El resto, idéntico.
 # CAMBIOS: 1.3.3: T-599 (ensayo 47727356252, D-198): 29005.csv solo sale de R2 (clave 29005_82ec11d6a428.csv del índice, sha256 del índice); sin objeto o sin credenciales (rc 3) PARA con aviso (exit 1) y NUNCA prueba el INE vivo (el runner no valida su certificado: falló en TLS). Sube la pieza P76 desde el release fuente-ine-padron-29005.
 # CAMBIOS: 1.3.2: T-599 (ensayo 47720959235, D-198): los votos del Observatorio (nazioenbehatokia/<ruta>) se toman PRIMERO de R2 con la huella del índice (patrón 1mun00/T-448); el sitio vivo sirvió otro contenido en nac22 (e3af4dab… != 0e144f90…) y solo queda como alternativa si R2 no tiene el objeto o faltan credenciales (rc 3), siempre con sha256 fail-closed.
@@ -97,13 +98,56 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   python3 -E "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
     "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" "$CTRL/sumas_29005.txt" --salida "$CTRL/tablas"
+  : > "$CTRL/shas.tsv"; DISTINTAS=0
   for cj in "$RAIZ"/configuracion/historico_epoca/contrato_20*.json; do
     [[ "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['origen'])" "$cj")" == T-364* ]] || continue
     fich="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['fichero'])" "$cj")"
     esp="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['sha256'])" "$cj")"
     real="$(sha256sum "$CTRL/tablas/$fich" 2>/dev/null | cut -d' ' -f1 || true)"
-    [[ "$real" == "$esp" ]] || { echo "ERROR control D-198: $fich da ${real:-ausente}, el contrato (T-364) $esp. PARAR e informar al Coordinador (decide el propietario); no se deja ningún resultado" >&2; exit 1; }
+    printf '%s\t%s\t%s\n' "$fich" "${real:-ausente}" "$esp" >> "$CTRL/shas.tsv"
+    [[ "$real" == "$esp" ]] || { DISTINTAS=$((DISTINTAS + 1)); echo "ERROR control D-198: $fich da ${real:-ausente}, el contrato (T-364) $esp. PARAR e informar al Coordinador (decide el propietario); no se deja ningún resultado" >&2; }
   done
+  # 1.3.5: diagnóstico (solo lectura del temporal; si falla no cambia el resultado). Entorno + las cinco tablas + APARTADAS con su motivo + mayores diferencias con T-364.
+  {
+    echo "## Control D-198 de las tablas de población (diagnóstico)"
+    echo "### Entorno"
+    python3 -E -c "import sys,shapely,geopandas,pyproj,pyogrio;print('Python',sys.version.split()[0],'| shapely',shapely.__version__,'GEOS',shapely.geos_version_string,'| geopandas',geopandas.__version__,'| pyproj',pyproj.__version__,'PROJ',pyproj.proj_version_str,'| pyogrio',pyogrio.__version__,'GDAL',pyogrio.__gdal_version_string__)" 2>/dev/null || echo "versiones de shapely/geopandas/pyproj/pyogrio no disponibles"
+    python3 -I - "$CTRL/shas.tsv" "$CTRL/tablas/informe_provincias.csv" "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv" <<'PY' || echo "diagnóstico no disponible"
+import csv, sys
+shas, nuevo, viejo = sys.argv[1:4]
+print("### Tablas (sha256 real / esperado por el contrato)")
+for l in open(shas, encoding="utf-8"):
+    f, r, e = l.rstrip("\n").split("\t")
+    print(f"- {f}: {'IGUAL' if r == e else 'DISTINTA'} {r[:8]} / {e[:8]}")
+def leer(p):
+    return {(r["elección"], r["provincia"]): r for r in csv.DictReader(open(p, encoding="utf-8"))}
+try:
+    N, V = leer(nuevo), leer(viejo)
+    if not N or not all("estado" in r for r in N.values()):
+        raise ValueError("vacío o sin columnas")
+except Exception as ex:  # informe ilegible (p. ej. simulado): se dice y se sigue
+    print("informe de provincias no legible:", type(ex).__name__); sys.exit(0)
+ent = lambda x: int(x or 0)
+print("### Provincias APARTADAS en esta ejecución (secciones y población: nueva | T-364)")
+for k in sorted(N):
+    r = N[k]
+    if r.get("estado") != "APARTADA":
+        continue
+    v = V.get(k, {})
+    print(f"- {k[0]} prov {k[1]}: {r['secciones']} secc, {r['población']} hab | T-364: {v.get('secciones', '?')} secc, {v.get('población', '?')} hab, estado {v.get('estado', '?')} | motivo: {(r.get('motivo') or '')[:400]}")
+dif = []
+for k, r in N.items():
+    v = V.get(k)
+    if v and r.get("estado") == "ok" and v.get("estado") == "ok":
+        dif.append((abs(ent(r["población"]) - ent(v["población"])), k, ent(r["población"]), ent(v["población"]), ent(r["secciones"]), ent(v["secciones"])))
+print("### 5 provincias-elección con mayor diferencia de población frente a T-364 (ok en ambas)")
+for d, k, pn, pv, sn, sv in sorted(dif, reverse=True)[:5]:
+    print(f"- {k[0]} prov {k[1]}: {pn} vs {pv} hab ({pn - pv:+d}), {sn} vs {sv} secc")
+if not any(d for d, *_ in dif):
+    print("- ninguna diferencia de población en las provincias ok")
+PY
+  } 2>&1 | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}" >&2 || true
+  [[ "$DISTINTAS" == 0 ]] || exit 1
   cp -p "$CTRL"/tablas/* "$D"/
   rm -rf "${CTRL:?}"; trap - EXIT
 elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then

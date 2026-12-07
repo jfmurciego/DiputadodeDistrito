@@ -34,9 +34,15 @@ from pathlib import Path
 a = sys.argv
 d = Path(a[a.index("--salida") + 1])
 for e in %r:
-    texto = "tabla " + e + (" ALTERADA" if os.environ.get("STUB_ALTERA") == e else "")
+    texto = "tabla " + e + (" ALTERADA" if e in os.environ.get("STUB_ALTERA", "").split(",") else "")
     (d / f"poblacion_seccion_{e}.csv").write_text(texto, encoding="utf-8")
-(d / "informe_provincias.csv").write_text("informe", encoding="utf-8")
+if os.environ.get("STUB_INFORME_ROTO"):
+    (d / "informe_provincias.csv").write_text("informe", encoding="utf-8")
+else:  # nuevo informe: Barcelona APARTADA en 2019-11, Madrid cambia de población, Huesca igual
+    (d / "informe_provincias.csv").write_text(
+        "elección,provincia,secciones,población,estado,motivo\\n"
+        "2019-11,08,3613,5700000,APARTADA,0801001001: sin sucesora única (empate)\\n"
+        "2019-11,28,4417,6700000,ok,\\n2019-11,22,300,220000,ok,\\n", encoding="utf-8")
 """ % (EPOCAS,)
 
 
@@ -68,6 +74,8 @@ class Arbol(unittest.TestCase):
         (self.raiz / "herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLAS, encoding="utf-8")
         (self.raiz / "orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"]), "bytes": len(CONTENIDO["29005.csv"]),
                                                                                                 "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"}}}), encoding="utf-8")
+        (self.raiz / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv").write_text(
+            "elección,provincia,secciones,población,estado,motivo\n2019-11,08,3613,5622654,ok,\n2019-11,28,4417,6641046,ok,\n2019-11,22,300,220000,ok,\n", encoding="utf-8")
         sumas = "".join(f"{_sha(CONTENIDO[f'seccionado_{y}.zip'])}  1  https://x/seccionado_{y}.zip\n" for y in (2015, 2016, 2019, 2020))
         (self.raiz / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
         for n, b in CONTENIDO.items():
@@ -87,10 +95,11 @@ class Arbol(unittest.TestCase):
                                         'printf votos > "$out"; printf 200\n', encoding="utf-8")
         (self.bin / "curl").chmod(0o755)
 
-    def correr(self, altera=None):
+    def correr(self, altera=None, extra=None):
         env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_R2_DIR": str(self.r2), "TMPDIR": str(self.tmp), "STUB_CURL_LOG": str(self.raiz / "curl.log"), "PYTHONUSERBASE": str(self.raiz.parent / "usuario")}
         if altera:
             env["STUB_ALTERA"] = altera
+        env.update(extra or {})
         destino = self.raiz / "fuentes"
         destino.mkdir(exist_ok=True)
         # 1.3.4: `-E` no es `-I`: un módulo plantado en la carpeta de datos (que además es el cwd) NO debe ejecutarse; solo el del sitio del usuario
@@ -98,6 +107,52 @@ class Arbol(unittest.TestCase):
         r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
                            capture_output=True, text=True, env=env, cwd=destino)
         return r, destino
+
+class DiagnosticoD198(Arbol):
+    """1.3.5: el control compara las CINCO tablas y vuelca el diagnóstico al resumen del job; el D-198 no cambia."""
+
+    def correr_con_resumen(self, altera=None, extra=None):
+        resumen = self.raiz / "resumen.md"
+        resumen.write_text("", encoding="utf-8")
+        r, d = self.correr(altera=altera, extra={"GITHUB_STEP_SUMMARY": str(resumen), **(extra or {})})
+        return r, d, resumen.read_text(encoding="utf-8")
+
+    def test_dos_tablas_distintas_se_nombran_las_dos_y_el_resumen_trae_el_diagnostico(self):
+        r, d, md = self.correr_con_resumen(altera="2016-06,2019-11")
+        self.assertEqual(r.returncode, 1)
+        for e in ("2016-06", "2019-11"):  # no se detiene en la primera
+            self.assertIn(f"ERROR control D-198: poblacion_seccion_{e}.csv", r.stderr)
+        self.assertEqual(sorted(p.name for p in d.glob("poblacion_seccion_*.csv")), [])  # nada se deja
+        self.assertEqual(list(self.tmp.iterdir()), [])
+        self.assertIn("poblacion_seccion_2016-06.csv: DISTINTA", md)
+        self.assertIn("poblacion_seccion_2019-11.csv: DISTINTA", md)
+        self.assertIn("poblacion_seccion_2015-12.csv: IGUAL", md)
+        self.assertIn("- 2019-11 prov 08: 3613 secc, 5700000 hab | T-364: 3613 secc, 5622654 hab, estado ok | motivo: 0801001001: sin sucesora única (empate)", md)
+        self.assertIn("- 2019-11 prov 28: 6700000 vs 6641046 hab (+58954), 4417 vs 4417 secc", md)  # mayor diferencia entre las ok
+        self.assertIn("### Entorno", md)
+
+    def test_tambien_si_pasa_deja_las_versiones_y_las_cinco_tablas_iguales(self):
+        r, d, md = self.correr_con_resumen()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(md.count(": IGUAL"), 5)
+        self.assertNotIn("DISTINTA", md)
+        self.assertIn("### Entorno", md)
+        self.assertEqual(sorted(p.name for p in d.glob("poblacion_seccion_*.csv")), [f"poblacion_seccion_{e}.csv" for e in EPOCAS])
+
+    def test_un_informe_ilegible_no_cambia_el_resultado(self):
+        r, d, md = self.correr_con_resumen(extra={"STUB_INFORME_ROTO": "1"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("informe de provincias no legible", md)
+        r, d, md = self.correr_con_resumen(altera="2019-04", extra={"STUB_INFORME_ROTO": "1"})
+        self.assertEqual(r.returncode, 1)  # el D-198 sigue parando
+        self.assertIn("poblacion_seccion_2019-04.csv: DISTINTA", md)
+
+    def test_sin_resumen_de_actions_no_escribe_nada_fuera_del_temporal(self):
+        r, d = self.correr(altera="2019-11")
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(sorted(p.name for p in self.raiz.parent.iterdir()), ["bin", "r2", "raiz", "tmp", "usuario"])
+        self.assertEqual(list(d.glob("*.md")), [])
+
 
 class ControlT364(Arbol):
     def test_tablas_iguales_a_las_de_t364_pasan_y_quedan_en_destino(self):
