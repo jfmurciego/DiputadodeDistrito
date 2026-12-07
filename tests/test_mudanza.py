@@ -2,13 +2,15 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Prueba de la mudanza
-FECHA: 2026-12-06
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: fichero nuevo.
+CAMBIOS: 1.0.1: la excepción R015 no es un candado (un fichero de la lista cambiado después deja de estar exento y lo juzga la regla normal) y el control de huellas contra
+  un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
+  1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/tests/test_mudanza_v1.0.0_20261206.py
 """
 import importlib.util
 import json
@@ -63,10 +65,9 @@ class Mudanza(unittest.TestCase):
         self.assertNotIn("/tmp/site-candidate/web/", p40)
 
     def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
-        """R015 acotada (T-750): cada fichero eximido es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git` y el commit base,
-        se recalcula; en la imagen de CI, sin `.git`, solo se comprueba el sha256 registrado en este PR: un cambio posterior lo hace fallar, pero no
-        se recalcula la reescritura) y ninguno es un cambio no mecánico declarado. Los ficheros de `no_mecanicos` no se comprueban por máquina:
-        siguen la regla normal (VERSIÓN + `legacy/`) y los vigila la revisión."""
+        """R015 acotada (T-750): un fichero que sigue registrado con su sha256 es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git`
+        y el commit base se recalcula) y ninguno es un cambio no mecánico declarado. La excepción NO es un candado: un fichero cambiado o borrado después
+        deja de estar exento y lo juzga la regla normal (VERSIÓN + `legacy/`, test_r015 y t545). Los de `no_mecanicos` siguen esa regla normal."""
         mapa = mudanza.cargar_mapa()
         self.assertEqual(mudanza.comprobar_lista(), [])
         lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
@@ -93,10 +94,10 @@ class Mudanza(unittest.TestCase):
             sha = hashlib.sha256(mecanico.encode()).hexdigest()
             base.write_text(json.dumps({"commit_base": "0" * 40, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
             self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
-            (raiz / "a.sh").write_text(mecanico + "echo cambiado despues\n", encoding="utf-8")  # cambiado después de la mudanza
-            self.assertTrue(any("cambiado después" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
-            (raiz / "a.sh").unlink()
-            self.assertTrue(any("no existe" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "a.sh").write_text(mecanico + "echo cambiado despues\n", encoding="utf-8")  # cambiado después: deja de estar exento, no es fallo de este test
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").unlink()  # borrado después (p. ej. una PR posterior): tampoco
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
             (raiz / "b.sh").write_text("nuevo\n", encoding="utf-8")  # fichero añadido a la lista sin registrar su base
             lista.write_text("a.sh\nb.sh\n", encoding="utf-8")
             self.assertTrue(any("no coinciden" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
@@ -134,14 +135,15 @@ class Mudanza(unittest.TestCase):
             fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
             self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
 
-    def test_las_huellas_m04_m05_motor2_y_n08_no_cambian(self):
-        """D-293 fase 1: nada de lo que entra en las huellas (M04, M05, motor2, N08) ni en `ddd_core`, `modulos`, `ddd_motor2`, `ddd_ensemble`
-        y el paquete Deslinde cambia respecto a la base (contenido y ruta); `mudanza.py base` se niega a generar la base si cambia."""
+    def test_la_base_fija_las_huellas(self):
+        """D-293 fase 1: la base fija las huellas (M04, M05, motor2, N08, `ddd_core`, `modulos`, `ddd_motor2`, `ddd_ensemble`, paquete Deslinde);
+        `mudanza.py base` se niega a generarla si la mudanza cambia alguna y `mudanza.py huellas --ref` compara el árbol con la rama destino."""
         base = json.loads((RAIZ / "herramientas/mudanza_base.json").read_text(encoding="utf-8"))
         for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
                          "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
             self.assertIn(esperado, base["huellas"])
-        self.assertEqual(mudanza.comprobar_huellas(), [])
+        # El sha fijo NO se exige sobre el árbol vivo (bloquearía todo cambio legítimo posterior del motor, T-754/fase 2): la PR de mudanza ejecuta
+        # `python herramientas/mudanza.py huellas --ref origin/main`, que compara el árbol con la rama destino.
 
     def test_control_negativo_de_las_huellas(self):
         import hashlib
