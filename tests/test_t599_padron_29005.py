@@ -1,6 +1,6 @@
-# VERSIÓN: 1.0.2
-# CAMBIOS: 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
-# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.1_20261206.py
+# VERSIÓN: 1.0.3
+# CAMBIOS: 1.0.3: T-599 (ensayo 47727356252): subir_fuentes_r2 1.3.1 toma el 29005 de su release aunque no tenga MANIFIESTO.json (el real solo trae el asset) y comprueba la huella del índice; +2 pruebas. 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
+# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.2_20261207.py
 """T-599 PR2d: `29005.csv` (padrón municipal del INE) en `orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
 Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
@@ -61,12 +61,12 @@ class IndiceYGrupo(unittest.TestCase):
         self.assertEqual(S.tag_de("cartografia_censo2011_nacional.zip"), "fuente-ine-censo2011-2011")
         self.assertEqual(S.RELEASE_TAG, "fuente-ine-censo2011-2011")
 
-    def test_cabecera_1_3_0_con_copia_anterior(self):
+    def test_cabecera_1_3_1_con_copia_anterior(self):
         txt = (ROOT / "herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
-        self.assertIn("VERSIÓN: 1.3.0", txt)
-        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py", txt)
+        self.assertIn("VERSIÓN: 1.3.1", txt)
+        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
         if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
-            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.2.0_20261206.py").is_file())
+            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py").is_file())
 
 
 class Releases:
@@ -128,6 +128,19 @@ class P76Padron(unittest.TestCase):
         inf = self.correr(Releases({TAG: ({"29005.csv": CONT + b"x"}, self.man())}))
         self.assertEqual(inf.codigo, 3)
         self.assertEqual(self.r2.puestos, [])
+
+    def test_release_sin_manifiesto_se_toma_igual_y_no_va_al_ine(self):
+        """El release real solo tiene el asset 29005.csv (sin MANIFIESTO.json): antes P76 iba al INE y fallaba en TLS."""
+        inf = self.correr(Releases({TAG: ({"29005.csv": CONT}, None)}))
+        self.assertEqual((inf.codigo, inf.cuenta("subida")), (0, 1))
+        self.assertEqual(self.ine.pedidas, [])
+        self.assertEqual(self.r2.objetos["arc-e/fuentes/ine/29005_prueba.csv"], (len(CONT), sha(CONT)))
+
+    def test_release_sin_manifiesto_con_otro_contenido_no_sube_ni_va_al_ine(self):
+        inf = self.correr(Releases({TAG: ({"29005.csv": CONT + b"x"}, None)}))
+        self.assertEqual(inf.codigo, 3)
+        self.assertEqual((self.r2.puestos, self.ine.pedidas), ([], []))
+        self.assertIn("D-198", inf.resultados[0].detalle)
 
     def test_sin_release_vuelve_al_ine_como_antes(self):
         inf = self.correr(Releases({}))
