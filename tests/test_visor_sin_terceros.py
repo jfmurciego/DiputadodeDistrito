@@ -65,7 +65,7 @@ class SinTerceros(unittest.TestCase):
 
     def test_vendor_dentro_de_v2_que_el_sitio_copia_entero(self):
         wf = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertIn("cp -R web/visor/v2/. /tmp/site-candidate/v2/", wf)
+        self.assertIn("cp -R visor/v2/. /tmp/site-candidate/v2/", wf)
         for p in _publicados({".html"}):
             for ref in re.findall(r'(?:src|href)="([^"]*vendor/maplibre-gl/5\.7\.0/[^"]+)"', p.read_text(encoding="utf-8")):
                 base = p.parent  # T-428: web/visor/v4/ se publica en la raíz del sitio (junto a v2/), no en /v4/

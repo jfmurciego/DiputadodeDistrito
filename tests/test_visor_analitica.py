@@ -9,7 +9,7 @@ import re, unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-CON = ["web/visor/index.html", "web/visor/v2/index.html", "web/visor/v3/index.html"]
+CON = ["web/visor/index.html", "visor/v2/index.html", "web/visor/v3/index.html"]
 SIN = ["web/visor/nacional/index.html"]
 SCRIPT = re.compile(r"(?s)<script>(.*?)</script>")
 PROHIBIDO = re.compile(r"cookie|localStorage|sessionStorage|credentials|fetch\(|XMLHttpRequest|cloudflareinsights", re.I)
@@ -58,7 +58,7 @@ class Contador(unittest.TestCase):
         nota = "El mapa de fondo lo sirve OpenStreetMap, que ve la dirección IP de quien lo consulta."
         for p in ("web/visor/nacional/index.html", "web/visor/congreso/index.html"):
             self.assertIn(nota, (RAIZ / p).read_text(encoding="utf-8"), p)
-        for p in ("web/visor/v2/index.html", "web/visor/v3/index.html", "web/textos.md"):
+        for p in ("visor/v2/index.html", "web/visor/v3/index.html", "web/textos.md"):
             self.assertNotIn("OpenStreetMap", (RAIZ / p).read_text(encoding="utf-8"), p)
 
     def test_rutas_servidas_estan_en_la_lista_blanca(self):

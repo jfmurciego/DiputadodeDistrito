@@ -69,7 +69,7 @@ Pendiente: contrastar el extracto con un paquete real aut11 r4 antes de la P50. 
 ## T-325 (#820@d44c371)
 1. Commons/Wikipedia dan 429 (Retry-After ~30 s) desde IP compartida: batch y esperar. wikidata.org y thumb.wikimedia.org bloqueados; upload.wikimedia.org sí (/thumb/<ruta>/960px-<nombre>).
 2. pageimages de es.wikipedia da banderas y prop=images sale alfabético: usar generator=search en Commons + extmetadata, filtro por título y hoja de contactos.
-3. El workflow de publicación copia web/visor/v2/ entero y de v3 solo 4 ficheros: recursos nuevos en web/visor/v2/.
+3. El workflow de publicación copia visor/v2/ entero y de v3 solo 4 ficheros: recursos nuevos en visor/v2/.
 4. CC BY/BY-SA exigen indicar cambios: guardar `cambios` por imagen, mostrarlos en el pie, créditos y NOTICE; LICENSE solo con decisión del propietario.
 5. Tests JS no corren en la CI de unittest (sin Node).
 6. `git checkout <fichero>` tras una mutación de prueba pierde la edición sin commitear.

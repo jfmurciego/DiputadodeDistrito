@@ -61,7 +61,8 @@ def _coincide(rel: str, patrones: list[str]) -> bool:
 
 
 def movimientos(mapa: dict, ficheros: list[str]) -> list[tuple[str, str]]:
-    """Pares (origen, destino) de ficheros versionados, expandiendo carpetas y globs de raíz."""
+    """Pares (origen, destino) de ficheros versionados, expandiendo carpetas y globs de raíz (menos `no_mover`)."""
+    ficheros = [f for f in ficheros if not _coincide(f, mapa.get("no_mover", []))]
     pares = []
     for e in mapa["mover"]:
         o, d = e["origen"], e["destino"]
@@ -115,8 +116,8 @@ def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
     return previo in raices  # una barra inicial (`"/visor/..."`) es URL absoluta del sitio, no ruta del repositorio
 
 
-_RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2""")
-_RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2""")
+_RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
+_RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
 _RE_YAML_RUTA = re.compile(r"""(?m)^(?P<p>\s*(?:-\s+)?(?:working-directory|directory|context|file|path|cwd)\s*:\s*["']?)(?P<n>{alt})(?P<s>["']?\s*(?:#.*)?)$""")
 
 
@@ -141,6 +142,9 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             return m.group(0)  # nombre suelto de carpeta: prosa o identificador; solo los literales de código
         if not _predecesor_ok(texto, m.start("n"), raices):
             return m.group(0)
+        if con_barra and any(texto.startswith(q, m.start("n")) and not re.match(r"\w", texto[m.start("n") + len(q): m.start("n") + len(q) + 1] or " ")
+                             for q in mapa.get("no_mover_prefijos", [])):
+            return m.group(0)  # p. ej. `visor/v2`: se queda en la raíz hasta la fase 2
         ini_l = texto.rfind("\n", 0, m.start("n")) + 1
         fin_l = texto.find("\n", m.end("n"))
         if "mudanza:sitio" in texto[ini_l: fin_l if fin_l >= 0 else len(texto)]:
@@ -361,7 +365,8 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
     mapa = mapa or cargar_mapa()
     ficheros = ficheros_versionados()
     orig = origenes(mapa, ficheros)
-    pendientes = [o for o in orig if (RAIZ / o).exists()]
+    quedan = [f for f in ficheros if not _coincide(f, mapa.get("no_mover", []))]
+    pendientes = [o for o in orig if any(f == o or f.startswith(o + "/") for f in quedan)]
     res = [f"existe todavía {o}" for o in pendientes]
     for f in ficheros:
         if _exento(f, mapa) or _sitio(f, mapa):

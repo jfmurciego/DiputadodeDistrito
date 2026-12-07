@@ -28,7 +28,7 @@ Variante «Congreso 350» (`congreso350_*`, 49 ids, `pilot_code` Rnn): no tiene 
 
 ## Capa visible (paso 3): propuesta de alcance
 Etiqueta «AUT01 · Andalucía» / «NAC01 · Álava» tomada de la tabla maestra por id interno (lookup, alias = id actual, sin tocar claves). Ficheros afectados, a coordinar con sus dueños:
-Gestor (`gestor_campana_nacional.py`, `gestor-campanas.yml` — resúmenes), dashboard (`generar_estado_operativo.py`), `web/visor/v2` y `web/visor/nacional`, `datos_abiertos` (fichas e `INDEX.json`, regenerable) y documentación/`docs/ESTADO.md`.
+Gestor (`gestor_campana_nacional.py`, `gestor-campanas.yml` — resúmenes), dashboard (`generar_estado_operativo.py`), `visor/v2` y `web/visor/nacional`, `datos_abiertos` (fichas e `INDEX.json`, regenerable) y documentación/`docs/ESTADO.md`.
 El workflow del Gestor y la 00 no se tocan en esta tarea.
 
 ## Paso 4 (no ejecutado): migración de ids internos

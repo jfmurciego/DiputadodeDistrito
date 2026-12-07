@@ -240,7 +240,7 @@ jobs:
           node --check web/visor/app.js
           node --check web/visor/escenarios.js
           node --check web/visor/nacional/nacional.js
-          node --check web/visor/v2/v2.js
+          node --check visor/v2/v2.js
           test -f publicado/dashboard/index.html
           test -f publicado/dashboard/app.js
           test -f publicado/dashboard/styles.css
@@ -560,7 +560,7 @@ jobs:
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
           python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
-          cp -R web/visor/v2/. /tmp/site-candidate/v2/
+          cp -R visor/v2/. /tmp/site-candidate/v2/
           cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
           rm -f /tmp/site-candidate/v2/README.md /tmp/site-candidate/v2/construir_vista_previa.py
           cp web/textos.md /tmp/site-candidate/v2/textos.md

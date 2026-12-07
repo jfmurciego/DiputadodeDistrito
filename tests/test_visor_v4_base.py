@@ -194,7 +194,7 @@ class PortadaV4(unittest.TestCase):
         self.assertNotIn("Publicaciones y datos", texto)
         for t in ("Qué cambia", "Tu distrito", "La doble vuelta", "Qué no es", "Para saber más"):
             self.assertIn(t, titulos)
-        # 350 escaños y 407 distritos: suma de «escanos» y «k407» de web/visor/v2/datos/provincias.json (Huesca: 3 → 2)
+        # 350 escaños y 407 distritos: suma de «escanos» y «k407» de visor/v2/datos/provincias.json (Huesca: 3 → 2)
         prov = json.loads((V4.parent / "v2/datos/provincias.json").read_text(encoding="utf-8"))["features"]
         self.assertEqual((sum(f["properties"]["escanos"] for f in prov), sum(f["properties"]["k407"] for f in prov)), (350, 407))
         hu = next(f["properties"] for f in prov if f["properties"]["nombre"] == "Huesca")

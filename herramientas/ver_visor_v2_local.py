@@ -5,8 +5,8 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-11-09 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ HACE: reconstruye el seccionado INE 2025 de inputs/partes (sha256 verificado), genera web/visor/v2/datos/secciones/ y
-  web/visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/visor/v2/ (Ctrl+C para parar).
+QUÉ HACE: reconstruye el seccionado INE 2025 de inputs/partes (sha256 verificado), genera visor/v2/datos/secciones/ y
+  visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/visor/v2/ (Ctrl+C para parar).
   Funciona igual en Windows PowerShell, macOS y Linux. Necesita internet (MapLibre) y geopandas (`pip install geopandas`).
 Uso (desde la raíz del repositorio): python herramientas/ver_visor_v2_local.py [--puerto 8000] [--sin-servidor]
 """
@@ -45,21 +45,15 @@ def main(argv=None) -> int:
     import generar_rotacion_visor as gr
     import generar_secciones_visor as gs
     zp = reconstruir(RAIZ / "inputs" / "reconstruido")
-    gs.generar(zp, RAIZ / "web/visor" / "v2" / "datos" / "secciones", RAIZ / "datos" / "composicion",
+    gs.generar(zp, RAIZ / "visor" / "v2" / "datos" / "secciones", RAIZ / "datos" / "composicion",
                indice=RAIZ / "datos/abiertos" / "INDEX.json")
-    gr.generar(RAIZ / "web/visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "datos" / "composicion")
+    gr.generar(RAIZ / "visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "datos" / "composicion")
     if a.sin_servidor:
         return 0
     url = f"http://localhost:{a.puerto}/visor/v2/"
     print(f"Abre {url} (elige una provincia, pulsa «Secciones» y acerca el mapa). Ctrl+C para parar.")
     webbrowser.open(url)
-    class Manejador(http.server.SimpleHTTPRequestHandler):
-        def translate_path(self, path):  # T-750: el visor vive en web/visor; la URL de siempre (/visor/v2/) se conserva
-            if path.startswith("/visor/"):
-                path = "/web" + path
-            return super().translate_path(path)
-
-    h = functools.partial(Manejador, directory=str(RAIZ))
+    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(RAIZ))
     http.server.ThreadingHTTPServer(("127.0.0.1", a.puerto), h).serve_forever()
     return 0
 

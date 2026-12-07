@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Genera un único HTML autónomo del visor v2 (vista previa privada, T-109). VERSIÓN 1.0.0.
-Uso: python web/visor/v2/construir_vista_previa.py [salida.html]   (por defecto visor_v2_vista_previa.html)
+Uso: python visor/v2/construir_vista_previa.py [salida.html]   (por defecto visor_v2_vista_previa.html)
 Incrusta CSS, JS, geometría y web/textos.md; MapLibre (vendor local, T-310) también se incrusta: sin internet salvo teselas."""
 import pathlib, re, sys
-R = pathlib.Path(__file__).resolve().parents[3]
-V = R / "web/visor" / "v2"
+R = pathlib.Path(__file__).resolve().parents[2]
+V = R / "visor" / "v2"
 leer = lambda p: p.read_text(encoding="utf-8")
 h = leer(V / "index.html")
 h = h.replace('<link href="v2.css" rel="stylesheet">', "<style>" + leer(V / "v2.css") + "</style>")

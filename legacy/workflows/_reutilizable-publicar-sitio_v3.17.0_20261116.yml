@@ -52,7 +52,7 @@
 # CAMBIOS 3.9.0: T-119, capa opcional de secciones censales del v2 (/v2/datos/secciones/): reconstruye el seccionado INE 2025 de
 #   inputs/partes (sha256 verificado) y lo une con datos/composicion con herramientas/generar_secciones_visor.py. Si falta la
 #   fuente o el paso falla, avisa y el sitio sale sin la capa (el v2 sigue igual); nada se versiona.
-# CAMBIOS 3.8.0: T-116, el sitio incluye /v2/ (web/visor/v2/ más web/textos.md, con data-textos reescrito a ruta local) en paralelo
+# CAMBIOS 3.8.0: T-116, el sitio incluye /v2/ (visor/v2/ más web/textos.md, con data-textos reescrito a ruta local) en paralelo
 #   con v1, que no cambia; v2.js se valida con node --check.
 # CAMBIOS 3.7.0: T-114, datos/resultados y datos/abiertos/ se regeneran desde el registro candidato antes de materializar
 #   /datos/ y se persisten en el mismo commit que el registro: un M06/M08 nuevo ya no deja INDEX.json desfasado
@@ -180,7 +180,7 @@ jobs:
           node --check web/visor/app.js
           node --check web/visor/escenarios.js
           node --check web/visor/nacional/nacional.js
-          node --check web/visor/v2/v2.js
+          node --check visor/v2/v2.js
           test -f publicado/dashboard/index.html
           test -f publicado/dashboard/app.js
           test -f publicado/dashboard/styles.css
@@ -500,7 +500,7 @@ jobs:
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
           python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
-          cp -R web/visor/v2/. /tmp/site-candidate/v2/
+          cp -R visor/v2/. /tmp/site-candidate/v2/
           cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
           rm -f /tmp/site-candidate/v2/README.md /tmp/site-candidate/v2/construir_vista_previa.py
           cp web/textos.md /tmp/site-candidate/v2/textos.md

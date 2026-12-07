@@ -8,9 +8,9 @@ __pycache__/
 andalucia-section-locator.csv
 siel-andalucia-2026.zip
 .ddd-electoral-package/
-web/visor/v2/datos/secciones/
-web/visor/v2/datos/rotacion.json
-web/visor/v2/datos/territorial.json
+visor/v2/datos/secciones/
+visor/v2/datos/rotacion.json
+visor/v2/datos/territorial.json
 inputs/reconstruido/
 capturas_t119/
 

@@ -2,7 +2,7 @@
 Nombre: Visor v2 (vista previa privada)
 Versión: 1.0.0
 Fecha: 2026-11-08
-Alcance: web/visor/v2/ (T-109, D-24)
+Alcance: visor/v2/ (T-109, D-24)
 Estado: candidato
 Cambios/motivo: fichero nuevo; implementa la especificación docs/ARQUITECTURA/visor_v2/
 Anterior: ninguna (fichero nuevo)
@@ -17,8 +17,8 @@ hasta que el propietario apruebe esta versión.
 ```
 python3 -m http.server 8000
 ```
-y abrir `http://localhost:8000/web/visor/v2/` (con `?edit=1` aparece «Editar textos»; con este servidor los textos de `web/textos.md` no se cargan: `python herramientas/ver_visor_v2_local.py` sirve `/visor/v2/` con ellos). Alternativa, un solo fichero que se abre con doble clic:
-`python3 web/visor/v2/construir_vista_previa.py ~/Desktop/visor_v2.html` (necesita internet para MapLibre).
+y abrir `http://localhost:8000/visor/v2/` (con `?edit=1` aparece «Editar textos»). `visor/v2/` se queda en la raíz y se agrupará en `web/` en la fase 2 (lo usa `ddd_ensemble`). Alternativa, un solo fichero que se abre con doble clic:
+`python3 visor/v2/construir_vista_previa.py ~/Desktop/visor_v2.html` (necesita internet para MapLibre).
 
 ## Datos
 - `datos/provincias.json` y `datos/comunidades.json`: geometría INE (CC BY 4.0, espejo del Observatorio) de la maqueta, con dos
@@ -33,7 +33,7 @@ y abrir `http://localhost:8000/web/visor/v2/` (con `?edit=1` aparece «Editar te
 Chip «Secciones»: se activa solo si la publicación trae `datos/secciones/INDEX.json`; elige una provincia y colorea cada sección por su
 distrito (ficha: sección, municipio, población, distrito). La generan `herramientas/generar_secciones_visor.py` y el job de publicación
 (seccionado INE 2025 de `inputs/partes`, sha256 verificado, unido a `datos/composicion/congreso_*.csv`); no se versiona. En local:
-`python3 herramientas/generar_secciones_visor.py --seccionado inputs/seccionado_2025.zip --salida web/visor/v2/datos/secciones`.
+`python3 herramientas/generar_secciones_visor.py --seccionado inputs/seccionado_2025.zip --salida visor/v2/datos/secciones`.
 Algunas secciones de la composición no existen en el seccionado 2025 y salen sin geometría (`sin_geometria` en el INDEX).
 
 ## Vista Territorial y selector (T-119 PR-C)

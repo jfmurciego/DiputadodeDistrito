@@ -28,7 +28,9 @@ class Mudanza(unittest.TestCase):
             if "*" in e["origen"]:
                 self.assertEqual([p.name for p in RAIZ.glob(e["origen"])], [], e["origen"])
             else:
-                self.assertFalse((RAIZ / e["origen"]).exists(), f"sigue en la raíz: {e['origen']}")
+                quedan = [p for p in (RAIZ / e["origen"]).rglob("*") if p.is_file() and not mudanza._coincide(p.relative_to(RAIZ).as_posix(), mapa.get("no_mover", []))] \
+                    if (RAIZ / e["origen"]).is_dir() else ([RAIZ / e["origen"]] if (RAIZ / e["origen"]).exists() else [])
+                self.assertEqual(quedan, [], f"sigue en la raíz: {e['origen']}")
             self.assertTrue((RAIZ / e["destino"]).exists() or e["destino"].endswith("/"), e["destino"])
 
     def test_no_queda_ruta_vieja(self):

@@ -33,7 +33,7 @@ SHAS = {
     "produccion-distritos_8.3.0.yml": "975c319475975bbd2132153322d98662bc3ff9fc03ad1dbf569681399a65959a",
     "reutilizable-generacion-territorial_1.6.0.yml": "3977a3145d96e122e86e8b18aef47a73a4a262f152bdd4d886cf62bcd4b270cd",
     "generar-alternativas-territoriales_2.6.2.yml": "e44f2593bb5caf45d97f148db2e8fc7445ed46108f6bad5d24b8e5cc69916f98",
-    "p40-publicacion_1.0.0.yml": "fc02a042b848acd0c5c4f99123e0d6e62e2d0dbe2f5a4aa9bd9faac41a476aee",
+    "p40-publicacion_1.0.0.yml": "f33b1b3b9d68f818711df3c206375035ba6490cf4a83b8b88b3718033fc6e8cb",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",

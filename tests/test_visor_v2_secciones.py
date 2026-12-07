@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v2_secciones_v1.0.0_20261112.py
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 Los valores esperados son literales del fixture (no se recalculan con el código bajo prueba).
-El navegador necesita playwright; MapLibre sale del vendor local (web/visor/v2/vendor).
+El navegador necesita playwright; MapLibre sale del vendor local (visor/v2/vendor).
 """
 import functools
 import http.server
@@ -111,7 +111,7 @@ class NavegadorSecciones(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
         cls.v2 = Path(cls.tmp) / "v2"
-        shutil.copytree(RAIZ / "web/visor" / "v2", cls.v2, ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
+        shutil.copytree(RAIZ / "visor" / "v2", cls.v2, ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
         shutil.copy(RAIZ / "web" / "textos.md", cls.v2 / "textos.md")
         d = cls.v2 / "datos" / "secciones"; d.mkdir()
         (d / "INDEX.json").write_text(json.dumps({"provincias": {"01": {"secciones": 2}}}), "utf-8")
