@@ -12,8 +12,8 @@ MOTIVO: T-714. Toledo (nac45) paró en M01 en el lote 2 de la campaña (run 4709
   `fh.read(4096).decode("utf-8-sig", errors="strict")` daba «can't decode byte 0xc3 in position 4092: unexpected end of
   data» (posición sin el BOM: byte 4095 del fichero, la «ó» de «sección» partida en 4095-4096).
   Fixture `tests/fixtures/t714/toledo_65034_cabeza.csv`: los 6.075 primeros bytes (líneas completas) del recorte de Toledo
-  que hace `motor/herramientas/adquirir_fuentes_oficiales._filter_population` (declaración motor/territorios/nac45/config/
-  fuentes_oficiales.yaml, edición 2025, provincia 45) sobre la tabla INE 65034 versionada (motor/inputs/partes,
+  que hace `herramientas/adquirir_fuentes_oficiales._filter_population` (declaración territorios/nac45/config/
+  fuentes_oficiales.yaml, edición 2025, provincia 45) sobre la tabla INE 65034 versionada (inputs/partes,
   65034.csv.zip sha256 91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3). Recorte completo: 62.279 bytes,
   sha256 c8f734f14bebe2f8757b26d0239e63f76e738897ffc4138378d59489d084aad6; reproduce la posición 4092 del log.
 ANTERIOR: ninguna (fichero nuevo)
@@ -43,7 +43,7 @@ from ddd_core.lectura_texto import leer_muestra  # noqa: E402
 
 
 def _m01():
-    spec = importlib.util.spec_from_file_location("m01_t714", ROOT / "motor/modulos/01_preparar_base_territorial.py")
+    spec = importlib.util.spec_from_file_location("m01_t714", ROOT / "modulos/01_preparar_base_territorial.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -145,7 +145,7 @@ class EquivalenciaM01(unittest.TestCase):
 
     def test_m01_solo_cambia_la_muestra(self):
         cambios = [x for x in difflib.unified_diff(_codigo(FIX / "01_preparar_base_territorial_v7.3.0.py"),
-                                                   _codigo(ROOT / "motor/modulos/01_preparar_base_territorial.py"),
+                                                   _codigo(ROOT / "modulos/01_preparar_base_territorial.py"),
                                                    lineterm="", n=0)
                    if not x.startswith(("+++", "---", "@@")) and x[1:].strip()]
         self.assertEqual(cambios, [

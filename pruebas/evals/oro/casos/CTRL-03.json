@@ -18,10 +18,10 @@
     "sha_desde": "919feacb83be71e91fadace738c4c2e5931d386e",
     "sha_candidato": "705a6cedf03021ddcb5eee8bd4bfe19413794b51",
     "ficheros": [
-      "motor/configuracion/ensemble/congreso_salamanca.json",
+      "configuracion/ensemble/congreso_salamanca.json",
       "tests/test_ensemble_multipart_salamanca.py"
     ],
-    "comando": "git diff 919feacb83be71e91fadace738c4c2e5931d386e 705a6cedf03021ddcb5eee8bd4bfe19413794b51 -- motor/configuracion/ensemble/congreso_salamanca.json tests/test_ensemble_multipart_salamanca.py",
+    "comando": "git diff 919feacb83be71e91fadace738c4c2e5931d386e 705a6cedf03021ddcb5eee8bd4bfe19413794b51 -- configuracion/ensemble/congreso_salamanca.json tests/test_ensemble_multipart_salamanca.py",
     "contexto": "Fusionada con CI verde; el ensemble de Salamanca se publicó después 10/10 (run 41614546499)."
   },
   "esperado": {

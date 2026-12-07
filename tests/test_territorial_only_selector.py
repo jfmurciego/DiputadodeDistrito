@@ -12,8 +12,8 @@ class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
 
     def test_all_19_registered_identities_preserve_requested_electoral_mode(self):
         from herramientas.resolver_ejecucion_completa import resolve_publication_mode
-        registry = yaml.safe_load((ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
-        self.assertEqual(len(registry["territories"]), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
+        registry = yaml.safe_load((ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(len(registry["territories"]), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
         for territory_id, entry in registry["territories"].items():
             with self.subTest(territory=territory_id):
                 plan = {
@@ -52,7 +52,7 @@ class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
 
     def test_provisional_non_promotable_source_does_not_downgrade_scope(self):
         from herramientas.resolver_ejecucion_completa import resolve_publication_mode
-        adapter = (ROOT / "motor/herramientas/adaptador_minsait_csv.py").read_text(encoding="utf-8")
+        adapter = (ROOT / "herramientas/adaptador_minsait_csv.py").read_text(encoding="utf-8")
         workflow = (ROOT / "tests/fixtures/p10_vistas/_p12-electorales.yml").read_text(encoding="utf-8")
         self.assertIn("production_eligible: bool = False", adapter)
         self.assertIn("needs.electorales.outputs.production_eligible == 'true'", workflow)
@@ -62,7 +62,7 @@ class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
     def test_extremadura_real_block_remains_explicitly_electoral(self):
         from herramientas.resolver_ejecucion_completa import resolve_publication_mode
         declaration = yaml.safe_load(
-            (ROOT / "motor/territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml").read_text(encoding="utf-8")
+            (ROOT / "territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml").read_text(encoding="utf-8")
         )
         candidate = next(row for row in declaration["sources"] if row.get("role") == "candidate_data_source")
         self.assertEqual(candidate["data_status"], "provisional_only")

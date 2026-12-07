@@ -42,7 +42,7 @@ params_path() {
   if [[ "$value" == *.yaml || "$value" == */* ]]; then
     printf '%s\n' "$value"
   else
-    printf 'motor/territorios/%s/config/%s_2025.yaml\n' "$value" "$value"
+    printf 'territorios/%s/config/%s_2025.yaml\n' "$value" "$value"
   fi
 }
 
@@ -69,7 +69,7 @@ case "$command_name" in
     tmp_dir="$(mktemp -d)"
     trap 'rm -rf "$tmp_dir"' EXIT
     docker run --rm -v "$ROOT:/app" -v "$tmp_dir:/ddd-out" -w /app \
-      --entrypoint python "$IMAGE" motor/herramientas/resolver_ejecucion_territorial.py \
+      --entrypoint python "$IMAGE" herramientas/resolver_ejecucion_territorial.py \
       --params "$params" --run-id local-admission --output /ddd-out/decision.json
     cat "$tmp_dir/decision.json"
     echo

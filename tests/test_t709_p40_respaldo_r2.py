@@ -36,7 +36,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 from tests import _t709  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
@@ -49,7 +49,7 @@ def _paquete(contiguedad: bool = True, params: bool = True) -> bytes:
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
         z.writestr("estado/aut18_m08_distritos_resultados.geojson.zip", b"geo")
-        z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "motor/territorios/aut18/config/aut18_2025.yaml"}' if params
+        z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "territorios/aut18/config/aut18_2025.yaml"}' if params
                    else '{"territory_id": "aut18"}')
         z.writestr("estado/manifest.json", "{}")
         z.writestr("estado/aut18_m06_composicion_distritos.csv", "CUSEC_KEY,district_id,section_pop\n")  # M08 acumulativo: lleva el M06 (`incluye_m06_run`)
@@ -84,16 +84,16 @@ class _Entorno:
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py",
                   "descargar_artefacto.py", "localizar_artefacto_durable.py"):  # T-598b: la rama «completa» baja por el envoltorio de T-721
-            shutil.copy(ROOT / "motor/herramientas" / f, t / "motor/herramientas" / f)
+            shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
         self.paquete = paquete or _paquete()
         sha = hashlib.sha256(self.paquete).hexdigest()
         arts = {}
         for run in en_r2:
             arts[f"aut18/{run}/ddd-minimo-{run}-M08.zip"] = {"run_id": run, "artefacto": f"ddd-minimo-{run}-M08", "sha256": sha,
                                                               "territorio": "aut18" if run == AUT18 else "aut19"}
-        (t / "motor/orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
+        (t / "orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
         for run, terr in ((AUT18, "aut18"), (AUT19, "aut19")):
-            d = t / "motor/territorios" / terr / "evidencia" / "ejecuciones_completas"
+            d = t / "territorios" / terr / "evidencia" / "ejecuciones_completas"
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{run}.json").write_text("{}", encoding="utf-8")
         (t / "paquete.zip").write_bytes(self.paquete)
@@ -284,7 +284,7 @@ class UnaSolaLista(unittest.TestCase):
         import re
         out: set[str] = set()
         for fichero, funciones in cls.LECTORES:
-            src = (fuentes or {}).get(fichero) or (ROOT / "motor/herramientas" / fichero).read_text(encoding="utf-8")
+            src = (fuentes or {}).get(fichero) or (ROOT / "herramientas" / fichero).read_text(encoding="utf-8")
             for f in funciones:
                 cuerpo = cls._funcion(src, f)
                 out |= set(re.findall(r"_?first\(\s*(?:production_root|root),\s*\"([^\"]+)\"", cuerpo))
@@ -311,7 +311,7 @@ class UnaSolaLista(unittest.TestCase):
         self.assertEqual(self._norm(self.en_lista(self._paso())), self._norm(leidos))
 
     def test_un_lector_que_lee_un_fichero_nuevo_rompe_la_igualdad(self):  # mutación sobre el código del lector
-        fuente = (ROOT / "motor/herramientas" / "registro_publicaciones_visor.py").read_text(encoding="utf-8")
+        fuente = (ROOT / "herramientas" / "registro_publicaciones_visor.py").read_text(encoding="utf-8")
         mutada = fuente.replace('    metadata = production_metadata(production_root)\n',
                                 '    metadata = production_metadata(production_root)\n    extra = first(production_root, "nuevo_fichero.json")\n', 1)
         self.assertNotEqual(mutada, fuente)
@@ -325,13 +325,13 @@ class UnaSolaLista(unittest.TestCase):
         self.assertNotEqual(self._norm(self.en_lista(paso)), self._norm(self.leidos()))
 
     def test_composicion_queda_fuera_con_su_propio_fallo(self):
-        src = (ROOT / "motor/herramientas" / "composicion_m06.py").read_text(encoding="utf-8")
+        src = (ROOT / "herramientas" / "composicion_m06.py").read_text(encoding="utf-8")
         self.assertIn('d.get("kind") == "canonical_m06"', src)  # solo los descriptores del M06 que se publica
         self.assertIn("COMPOSICION_NO_RECUPERADA", src)
         self.assertIn("return 44 if r[\"no_recuperados\"] else 0", src)  # el paso «Validar descriptores» rechaza el lote con el territorio
 
     def test_el_helper_de_r2_no_tiene_lista_propia(self):
-        src = (ROOT / "motor/herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
+        src = (ROOT / "herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
         for nombre in ("production_status.json", "decision.json", "contiguedad", "manifest.json", "composicion"):
             self.assertNotIn(nombre, src.split('"""', 2)[2], nombre)  # fuera de la cabecera
 
@@ -339,7 +339,7 @@ class UnaSolaLista(unittest.TestCase):
 class Cabeceras(unittest.TestCase):
     def test_el_workflow_nombra_el_helper_y_el_codigo_de_parada(self):
         t = WF.read_text(encoding="utf-8")
-        self.assertIn("motor/herramientas/p40_respaldo_r2.py", t)
+        self.assertIn("herramientas/p40_respaldo_r2.py", t)
         self.assertIn("P40_PRODUCTO_CADUCADO", t)
         self.assertRegex(t, r"# VERSIÓN: 1\.1[2-9]\.")  # T-677: 1.12.0 o posterior
 

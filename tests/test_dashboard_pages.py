@@ -25,7 +25,7 @@ class DashboardPages(unittest.TestCase):
         self.assertEqual(payload["schema"],"ddd-estado-operativo/2.2")
         galicia=next(r for r in payload["territories"] if r["territory_id"]=="aut12")
 
-        catalog=yaml.safe_load((ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog=yaml.safe_load((ROOT/"configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         row=next(r for r in catalog["territories"] if r["territory_id"]=="aut12")
         state=row["editions"]["2025"]
 
@@ -56,7 +56,7 @@ class DashboardPages(unittest.TestCase):
         def m08_del_m06_vigente():
             if str(electoral["run_id"])==str(territorial["run_id"]):
                 return True
-            path=ROOT/f"motor/territorios/aut12/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
+            path=ROOT/f"territorios/aut12/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
             if not path.is_file():
                 return False
             fases={str(p.get("name",""))[:2]:p for p in json.loads(path.read_text(encoding="utf-8")).get("phases") or []}

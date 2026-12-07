@@ -55,7 +55,7 @@ def ejecutar(territorio: str, eleccion: str, fecha: str, ensayo: str = "false") 
 
 
 def provincias_pendientes() -> list[tuple[str, str, str]]:
-    filas = yaml.safe_load((ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))["territories"]
+    filas = yaml.safe_load((ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))["territories"]
     return [(t, r["election_id"], str(r["election_date"])) for t, r in filas.items()
             if str(r.get("datos_oficiales", "")).upper() == "PENDIENTES"]
 
@@ -128,8 +128,8 @@ def _raiz_mixta(tmp: Path, con_datos: tuple[str, ...]) -> None:
     for p in ROOT.iterdir():
         if not p.name.startswith(".") and p.name != "configuracion":
             (tmp / p.name).symlink_to(p)
-    shutil.copytree(ROOT / "motor/configuracion", tmp / "motor/configuracion")
-    reg = tmp / "motor/configuracion/registro_electoral.yaml"
+    shutil.copytree(ROOT / "configuracion", tmp / "configuracion")
+    reg = tmp / "configuracion/registro_electoral.yaml"
     datos = yaml.safe_load(reg.read_text(encoding="utf-8"))
     for t in con_datos:
         fila = datos["territories"][t]
@@ -182,8 +182,8 @@ class P00ComprobacionPrevia(unittest.TestCase):
             for p in ROOT.iterdir():
                 if not p.name.startswith(".") and p.name != "configuracion":
                     (tmp / p.name).symlink_to(p)
-            shutil.copytree(ROOT / "motor/configuracion", tmp / "motor/configuracion")
-            reg = tmp / "motor/configuracion/registro_electoral.yaml"
+            shutil.copytree(ROOT / "configuracion", tmp / "configuracion")
+            reg = tmp / "configuracion/registro_electoral.yaml"
             datos = yaml.safe_load(reg.read_text(encoding="utf-8"))
             datos["territories"]["nac22"].update(election_id="congreso_huesca_2023-07-23", election_date="2023-07-23")
             datos["territories"]["nac22"].pop("datos_oficiales", None)

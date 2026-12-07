@@ -19,9 +19,9 @@
     "sha_desde": "8ae77f0b20bb3bd5c7054829865c9cb3847e5d8a",
     "sha_candidato": "1beaa838b4c8c2929976861e2cba927af2be1c20",
     "ficheros": [
-      "motor/modulos/05_optimizar_distritos.py"
+      "modulos/05_optimizar_distritos.py"
     ],
-    "comando": "git diff 8ae77f0b20bb3bd5c7054829865c9cb3847e5d8a 1beaa838b4c8c2929976861e2cba927af2be1c20 -- motor/modulos/05_optimizar_distritos.py"
+    "comando": "git diff 8ae77f0b20bb3bd5c7054829865c9cb3847e5d8a 1beaa838b4c8c2929976861e2cba927af2be1c20 -- modulos/05_optimizar_distritos.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -29,7 +29,7 @@
       "exencion_por_id_unidad"
     ],
     "ficheros": [
-      "motor/modulos/05_optimizar_distritos.py"
+      "modulos/05_optimizar_distritos.py"
     ],
     "claves": [
       "id de unidad",

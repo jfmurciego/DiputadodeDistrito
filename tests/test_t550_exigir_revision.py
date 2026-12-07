@@ -1,4 +1,4 @@
-"""Pruebas de motor/herramientas/exigir_revision.py (T-550, D-217).
+"""Pruebas de herramientas/exigir_revision.py (T-550, D-217).
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
@@ -35,8 +35,8 @@ class ExigirRevision(unittest.TestCase):
 
     def test_cada_ruta_que_gobierna_la_fusion_exige_revision(self):
         for ruta in (".claude/hooks/rol_herramientas.py", ".claude/settings.json", ".claude/agents/revisor.md",
-                     ".github/CODEOWNERS", "motor/herramientas/decidir_auto_merge.py", "motor/herramientas/exigir_revision.py",
-                     "motor/configuracion/controles_obligatorios.yaml", "tests/test_auto_merge.py",
+                     ".github/CODEOWNERS", "herramientas/decidir_auto_merge.py", "herramientas/exigir_revision.py",
+                     "configuracion/controles_obligatorios.yaml", "tests/test_auto_merge.py",
                      "tests/test_t550_exigir_revision.py", "tests/test_t550_enganche_revisor.py"):
             with self.subTest(ruta=ruta):
                 self.assertTrue(er.decidir(f(ruta))["revision_obligatoria"])
@@ -65,7 +65,7 @@ class ExigirRevision(unittest.TestCase):
 
     def test_una_sola_fuente_de_rutas_con_la_fusion_automatica(self):
         self.assertIs(er.RUTAS_PROTEGIDAS, dam.RUTAS_PROTEGIDAS)
-        for nueva in ("motor/herramientas/exigir_revision.py", "tests/test_t550_exigir_revision.py", "tests/test_t550_enganche_revisor.py"):
+        for nueva in ("herramientas/exigir_revision.py", "tests/test_t550_exigir_revision.py", "tests/test_t550_enganche_revisor.py"):
             self.assertIn(nueva, dam.RUTAS_PROTEGIDAS)
 
     def test_cli_imprime_una_linea_json_y_sale_0(self):

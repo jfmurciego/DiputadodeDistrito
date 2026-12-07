@@ -17,7 +17,7 @@ from herramientas.validar_paquete_electoral import validate_package
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-electorales.yml"
-REGISTRY = ROOT / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml"
+REGISTRY = ROOT / "configuracion" / "adquisiciones_electorales_especiales.yaml"
 
 SECTIONS_SHA = "6ef7fd1efb04ea3623b401b6fd73c1ed3895005384306c75b5953a97ddafa70e"
 CERA_SHA = "1a8de1e3e43623f677f5142fc300d70692837b30ffc5aa65e57ece3f6e7e9e7c"
@@ -28,7 +28,7 @@ class OfficialSnapshotEntrypointTests(unittest.TestCase):
         proc = subprocess.run(
             [
                 sys.executable,
-                "motor/herramientas/preparar_snapshot_electoral_oficial.py",
+                "herramientas/preparar_snapshot_electoral_oficial.py",
                 "--help",
             ],
             cwd=ROOT,
@@ -173,8 +173,8 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_siel_provider_requires_exact_validated_snapshot_and_marks_package_eligible(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
-            (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
+            (root / "configuracion").mkdir()
+            (root / "configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
@@ -237,8 +237,8 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_siel_prepare_fails_if_embedded_contract_is_invalid(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
-            (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
+            (root / "configuracion").mkdir()
+            (root / "configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
@@ -294,8 +294,8 @@ class OfficialSnapshotExecutorTests(unittest.TestCase):
     def test_snapshot_hash_drift_blocks_before_adapter(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir()
-            (root / "motor/configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
+            (root / "configuracion").mkdir()
+            (root / "configuracion" / "adquisiciones_electorales_especiales.yaml").write_text(
                 REGISTRY.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )

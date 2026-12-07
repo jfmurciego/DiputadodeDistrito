@@ -38,7 +38,7 @@ from herramientas._resolver_ejecucion_completa_core import _hard_partition_spec
 ROOT = Path(__file__).resolve().parents[1]
 VIGENTE = ROOT / ".github/workflows/p20-distritos.yml"
 V1013 = ROOT / "legacy/workflows/p20-distritos_v1.0.13_20261204.yml"
-LOOKUP = "motor/configuracion/particiones_insulares_2025.json"
+LOOKUP = "configuracion/particiones_insulares_2025.json"
 CAMPANA = "47259703909"
 PAQUETE_P11 = "c" * 64
 PASO = "Contrato registrado en la campaña (T-726)"
@@ -50,7 +50,7 @@ CAMPOS = ("lookup", "lookup_sha256", "inventory_id", "source_identity", "partiti
 
 
 def _contrato_rel(t: str) -> str:
-    return f"motor/territorios/{t}/config/{t}_2025.yaml"
+    return f"territorios/{t}/config/{t}_2025.yaml"
 
 
 def _paquete(texto: str) -> str:
@@ -120,9 +120,9 @@ class EnsayoDeLaCadena(unittest.TestCase):
         repo = td / nombre
         (repo / _contrato_rel(t)).parent.mkdir(parents=True)
         shutil.copy2(ROOT / _contrato_rel(t), repo / _contrato_rel(t))
-        (repo / "motor/configuracion").mkdir()
+        (repo / "configuracion").mkdir()
         shutil.copy2(ROOT / LOOKUP, repo / LOOKUP)
-        (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
+        (repo / "herramientas").symlink_to(ROOT / "herramientas")
         _git(repo, "init", "-q")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", "SOURCE_REF")

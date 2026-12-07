@@ -10,7 +10,7 @@ from unittest.mock import patch
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE_PATH = ROOT / "motor/modulos" / "05_optimizar_distritos.py"
+MODULE_PATH = ROOT / "modulos" / "05_optimizar_distritos.py"
 
 spec = importlib.util.spec_from_file_location("ddd_m05_wrapper_auto_repair", MODULE_PATH)
 m05 = importlib.util.module_from_spec(spec)

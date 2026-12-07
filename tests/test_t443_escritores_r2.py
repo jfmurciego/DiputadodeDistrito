@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from herramientas import bateria_motor as b  # noqa: E402
 
-PS1_GALICIA = (ROOT / "motor/herramientas/espejo_galicia_r2.ps1").read_text(encoding="utf-8")
-PS1_INE = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="ascii")
+PS1_GALICIA = (ROOT / "herramientas/espejo_galicia_r2.ps1").read_text(encoding="utf-8")
+PS1_INE = (ROOT / "herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="ascii")
 
 
 class ArchivarP10(unittest.TestCase):
@@ -155,7 +155,7 @@ class ArchivoOrigen(unittest.TestCase):
         from herramientas import archivo_origen as ao
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/orchestracion").mkdir()
+            (root / "orchestracion").mkdir()
             from herramientas import rutas_r2
             k = rutas_r2.ruta_estado("aut06", "ddd-audit-1")
             r2 = {k: {"sha256": "f" * 64, "run": "41037133399", "bytes": 1}}

@@ -12,9 +12,9 @@ from herramientas.catalogo_preparacion import validate_repository
 
 class CatalogOperationalPromotionTests(unittest.TestCase):
     def fixture(self, root: Path):
-        (root / "motor/configuracion").mkdir()
-        (root / "motor/territorios/demo/config/elecciones").mkdir(parents=True)
-        (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
+        (root / "configuracion").mkdir()
+        (root / "territorios/demo/config/elecciones").mkdir(parents=True)
+        (root / "configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({
             "schema": "ddd-preparation-catalog/1.1",
             "default_edition": "2025",
             "territories": [{
@@ -23,8 +23,8 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 "editions": {"2025": {
                     "territory_declared": True,
                     "preparation_status": "READY",
-                    "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                    "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                    "contract_path": "territorios/demo/config/demo_2025.yaml",
+                    "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                     "electoral_source_declaration": None,
                     "territorial_sources_prepared": True,
                     "territorial_contract_complete": True,
@@ -37,7 +37,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 }},
             }],
         }, sort_keys=False), encoding="utf-8")
-        decl = root / "motor/territorios/demo/config/elecciones/demo.yaml"
+        decl = root / "territorios/demo/config/elecciones/demo.yaml"
         decl.write_text(yaml.safe_dump({
             "schema": "ddd-election-official-source-declaration/1.0",
             "territory_id": "demo",
@@ -62,7 +62,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 declaration=str(decl.relative_to(root)), election_id="demo_2025", source_commit="2" * 40,
             )
             self.assertTrue(second["incorporation_enabled"])
-            catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
             self.assertTrue(state["territorial_product_available"])
             self.assertTrue(state["electoral_source_prepared"])
@@ -76,10 +76,10 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             self.fixture(root)
-            catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
+            catalog_path = root / "configuracion/catalogo_preparacion.yaml"
             catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
             catalog["territories"][0]["editions"]["2025"]["evidence"] = {
-                "territorial_product_source_lineage": "motor/territorios/demo/evidencia/linaje_producto_territorial/90.json",
+                "territorial_product_source_lineage": "territorios/demo/evidencia/linaje_producto_territorial/90.json",
             }
             catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
             promote(
@@ -115,7 +115,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 declaration=str(decl.relative_to(root)), election_id="demo_2025", source_commit="2" * 40,
             )
             self.assertFalse(result["incorporation_enabled"])
-            catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
             self.assertTrue(state["electoral_source_prepared"])
             self.assertFalse(state["territorial_product_available"])
@@ -136,7 +136,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 decision="PASS_WITH_EXCEPTIONS", source_commit="1" * 40,
             )
             self.assertTrue(result["incorporation_enabled"])
-            catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
             self.assertTrue(state["electoral_source_prepared"])
             self.assertTrue(state["territorial_product_available"])
@@ -146,8 +146,8 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             self.fixture(root)
-            params = root / "motor/territorios/demo/config/demo_2025.yaml"
-            contract = root / "motor/territorios/demo/config/elecciones/materialized.json"
+            params = root / "territorios/demo/config/demo_2025.yaml"
+            contract = root / "territorios/demo/config/elecciones/materialized.json"
             contract.write_text(json.dumps({
                 "territory_id": "demo",
                 "election_id": "demo_2025",
@@ -156,11 +156,11 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
             params.write_text(yaml.safe_dump({
                 "modulos": {
                     "modulo_07_agregar_resultados_electorales": {
-                        "election_contract": "motor/territorios/demo/config/elecciones/materialized.json",
+                        "election_contract": "territorios/demo/config/elecciones/materialized.json",
                     }
                 }
             }, sort_keys=False), encoding="utf-8")
-            (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
+            (root / "configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
                 "edition": "2025",
                 "territories": {
@@ -177,12 +177,12 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 artifact_sha256="b" * 64, declaration=None,
                 election_id="demo_2025", source_commit="2" * 40,
             )
-            catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
             receipt = json.loads((root / state["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
             self.assertEqual(
                 receipt["election_contract"],
-                "motor/territorios/demo/config/elecciones/materialized.json",
+                "territorios/demo/config/elecciones/materialized.json",
             )
             self.assertIn("election_contract_sha256", receipt)
             self.assertNotIn("election_registry", receipt)
@@ -191,19 +191,19 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             self.fixture(root)
-            (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+            (root / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
                 yaml.safe_dump({
                     "territories": [{"territory_id": "demo", "name": "Demo"}],
                 }, sort_keys=False),
                 encoding="utf-8",
             )
-            (root / "motor/territorios/demo/config/fuentes_oficiales.yaml").write_text(
+            (root / "territorios/demo/config/fuentes_oficiales.yaml").write_text(
                 yaml.safe_dump({
                     "territory": {"id": "demo", "edition": "2025"},
                 }, sort_keys=False),
                 encoding="utf-8",
             )
-            (root / "motor/territorios/demo/config/demo_2025.yaml").write_text(
+            (root / "territorios/demo/config/demo_2025.yaml").write_text(
                 yaml.safe_dump({
                     "meta": {
                         "territory_id": "demo",
@@ -215,7 +215,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 }, sort_keys=False),
                 encoding="utf-8",
             )
-            (root / "motor/configuracion/registro_electoral.yaml").write_text(
+            (root / "configuracion/registro_electoral.yaml").write_text(
                 yaml.safe_dump({
                     "schema": "ddd-election-registry/1.0",
                     "edition": "2025",
@@ -243,7 +243,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
             )
             self.assertEqual(
                 validate_repository(
-                    root / "motor/configuracion/catalogo_preparacion.yaml",
+                    root / "configuracion/catalogo_preparacion.yaml",
                     root,
                 ),
                 [],
@@ -258,7 +258,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 run_id=200, artifact_name="ddd-state-200-M08", artifact_sha256="c" * 64,
                 source_commit="3" * 40,
             )
-            catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
             self.assertTrue(state["electoral_product_available"])
             self.assertEqual(state["last_valid_checkpoint"], {"run_id": 200, "stage": "M08"})

@@ -135,7 +135,7 @@ class CapaDobleVuelta(unittest.TestCase):
         self.assertIn('data-value="proporcional" aria-pressed="true"', h)
         self.assertIn('<script defer src="puntos.js"></script>', h)
         self.assertNotIn("Simulación sin valor oficial.", h)
-        self.assertIn('dv:"datos/"', js)  # lo que deja motor/herramientas/publicar_doble_vuelta.py en v4/mapa/datos/ (P40)
+        self.assertIn('dv:"datos/"', js)  # lo que deja herramientas/publicar_doble_vuelta.py en v4/mapa/datos/ (P40)
         self.assertIn("crypto", js)
         self.assertIn("subtle.digest", js)  # verifica el sha256 antes de mostrar nada
         for s in ('src="dv.js"', 'src="explorar.js"', 'href="../tokens-bloques.css"', 'href="../styles.css"'):
@@ -156,8 +156,8 @@ class CapaDobleVuelta(unittest.TestCase):
     def test_ejemplos_coinciden_con_la_herramienta(self):
         with tempfile.TemporaryDirectory() as d:
             sal, det = Path(d) / "r.csv", Path(d) / "d.csv"
-            subprocess.run([sys.executable, str(RAIZ / "motor/herramientas/doble_vuelta.py"), "--votos", str(MAPA / "ejemplo/votos.csv"),
-                            "--bloques", str(RAIZ / "motor/configuracion/bloques_partidos_2026-11-25.csv"), "--eleccion", "2023-07",
+            subprocess.run([sys.executable, str(RAIZ / "herramientas/doble_vuelta.py"), "--votos", str(MAPA / "ejemplo/votos.csv"),
+                            "--bloques", str(RAIZ / "configuracion/bloques_partidos_2026-11-25.csv"), "--eleccion", "2023-07",
                             "--salida", str(sal), "--detalle", str(det)], check=True, capture_output=True)
             self.assertEqual(sal.read_bytes(), (MAPA / "ejemplo/resultados_doble_vuelta.csv").read_bytes())
             self.assertEqual(det.read_bytes(), (MAPA / "ejemplo/detalle.csv").read_bytes())

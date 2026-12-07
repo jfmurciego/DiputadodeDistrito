@@ -22,7 +22,7 @@ if [[ -n "$ns" ]]; then
   for p in "ddd-audit-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-decision-$run-$ns" "ddd-state-$run-M06-$ns" "ddd-state-$run-M08-$ns"; do
     pats+=(--pattern "$p")
   done
-  t="$(terr_de "$item")"; man="motor/territorios/$t/evidencia/ejecuciones_completas/$run.json"
+  t="$(terr_de "$item")"; man="territorios/$t/evidencia/ejecuciones_completas/$run.json"
   [[ -f "$man" ]] || { echo "sin manifiesto de la campaña $man" > ".ddd-publication/descargas/$k.fallo"; exit 1; }
   if ! gh run download "$run" "${pats[@]}" --dir "$root"; then
     echo "el run $run no se pudo descargar para $ns" > ".ddd-publication/descargas/$k.fallo"; exit 1
@@ -45,16 +45,16 @@ root="$(raiz_run "$item")"; inicio="$(date +%s)"; modo=selectiva''',
      '''  if [[ ! -f ".ddd-publication/descargas/$run.ok" ]]; then
     if [[ -f ".ddd-publication/descargas/$run.fallo" ]]; then fallos+=("$(cat ".ddd-publication/descargas/$run.fallo")"); else'''),
     ('''  # shellcheck disable=SC2046
-  python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --production-root "$(raiz_run "$run")" \\
+  python herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --production-root "$(raiz_run "$run")" \\
     --phase source --output "$(evidencia_run "$run")" --strict-request $(territorio_args "$run") || fallos+=("$run")''',
-     '''  python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --production-root "$(raiz_run "$run")" \\
+     '''  python herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --production-root "$(raiz_run "$run")" \\
     --phase source --output "$(evidencia_run "$run")" --strict-request || fallos+=("$run")'''),
     ('''out="/tmp/product-descriptors-$(clave "$run").json"''', '''out="/tmp/product-descriptors-$run.json"'''),
     ('''--run-id "$(run_de "$run")"             --output "$out"''', '''--run-id "$run"             --output "$out"'''),
     ('''    # shellcheck disable=SC2046
-    python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --registry /tmp/site-candidate/data/viewer-results.json \\
+    python herramientas/evaluar_publicacion_visor.py --requested-run-id "$(run_de "$run")" --registry /tmp/site-candidate/data/viewer-results.json \\
       --phase prepared --output "$(evidencia_run "$run")" --production-root "$(raiz_run "$run")" --strict-request $(territorio_args "$run")''',
-     '''    python motor/herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --registry /tmp/site-candidate/data/viewer-results.json \\
+     '''    python herramientas/evaluar_publicacion_visor.py --requested-run-id "$run" --registry /tmp/site-candidate/data/viewer-results.json \\
       --phase prepared --output "$(evidencia_run "$run")" --production-root "$(raiz_run "$run")" --strict-request'''),
     ('''args=(--requested-run-id "$(run_de "$run")" --registry''', '''args=(--requested-run-id "$run" --registry'''),
     ('''

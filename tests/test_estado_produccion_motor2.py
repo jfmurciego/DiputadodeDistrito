@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "motor/herramientas/estado_produccion.py"
+SCRIPT = ROOT / "herramientas/estado_produccion.py"
 WORKFLOW = ROOT / ".github/workflows/p20-distritos.yml"
 
 # Informe M05 canónico: 0 fuera de tolerancia (lo que se certificaba antes con motor2).
@@ -152,7 +152,7 @@ class Motor2Certificacion(unittest.TestCase):
 
     def test_workflow_pasa_motor_y_runs_dir(self):
         texto = WORKFLOW.read_text(encoding="utf-8")
-        bloque = texto[texto.index("python motor/herramientas/estado_produccion.py"):]
+        bloque = texto[texto.index("python herramientas/estado_produccion.py"):]
         bloque = bloque[:bloque.index("--output .ddd-audit/production_status.json")]
         self.assertIn('--motor "${{ needs.entrada.outputs.motor }}" --runs-dir "$RUNS_DIR"', bloque)
 

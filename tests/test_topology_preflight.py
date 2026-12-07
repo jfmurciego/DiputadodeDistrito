@@ -23,7 +23,7 @@ from herramientas._resolver_ejecucion_completa_core import _contract_generation_
 from herramientas.preflight_topologico import _validate_unit_ids, main as preflight_topologico_main
 
 
-_M02_SPEC = importlib.util.spec_from_file_location("ddd_m02", Path(__file__).resolve().parents[1] / "motor/modulos" / "02_construir_adyacencias.py")
+_M02_SPEC = importlib.util.spec_from_file_location("ddd_m02", Path(__file__).resolve().parents[1] / "modulos" / "02_construir_adyacencias.py")
 _M02 = importlib.util.module_from_spec(_M02_SPEC)
 _M02_SPEC.loader.exec_module(_M02)
 _relation_ok = _M02._relation_ok
@@ -295,7 +295,7 @@ class TopologyPreflightSyntheticCases(unittest.TestCase):
         self.assertIn("section_year", stale["reason"])
 
     def test_19_real_catalonia_accreditation_survives_config_loader_verbatim(self):
-        cfg = load_params_yaml(str(ROOT / "motor/territorios/aut09/config/aut09_2025.yaml"))
+        cfg = load_params_yaml(str(ROOT / "territorios/aut09/config/aut09_2025.yaml"))
         accreditation = cfg["validation"]["topology_accreditation"]
         self.assertEqual("ddd.topology-accreditation.v1", accreditation["schema"])
         declaration = accreditation["administrative_components"][0]
@@ -407,7 +407,7 @@ class TopologyPreflightSyntheticCases(unittest.TestCase):
         )
 
     def test_24_real_tremp_evidence_is_normative_and_passes_exact_membership(self):
-        cfg = load_params_yaml(str(ROOT / "motor/territorios/aut09/config/aut09_2025.yaml"))
+        cfg = load_params_yaml(str(ROOT / "territorios/aut09/config/aut09_2025.yaml"))
         declaration = cfg["validation"]["topology_accreditation"]["administrative_components"][0]
         tremp = ["2523401001", "2523401002", "2523402001", "2523402002", "2523403001"]
         units = {
@@ -491,7 +491,7 @@ class M02ContractInputCases(unittest.TestCase):
                 self._write_two_section_geojson(source)
 
                 cfg = yaml.safe_load(
-                    (ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(
+                    (ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(
                         encoding="utf-8"
                     )
                 )

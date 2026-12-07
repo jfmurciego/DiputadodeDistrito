@@ -22,8 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "presupuesto_ventana"
-HERRAMIENTA = ROOT / "motor/herramientas" / "presupuesto_ventana.py"
-CONFIG = ROOT / "motor/configuracion" / "presupuesto_ventana.json"
+HERRAMIENTA = ROOT / "herramientas" / "presupuesto_ventana.py"
+CONFIG = ROOT / "configuracion" / "presupuesto_ventana.json"
 
 
 def ejecutar(plan: Path, config: Path | None = None) -> subprocess.CompletedProcess:
@@ -138,7 +138,7 @@ class SkillsSinHerenciaDelModelo(unittest.TestCase):
     def test_las_tres_skills_de_relevo_citan_la_tabla(self):
         for nombre in ("planificador", "coordinador", "operador"):
             t = (ROOT / ".claude" / "skills" / nombre / "SKILL.md").read_text(encoding="utf-8")
-            self.assertIn("motor/configuracion/presupuesto_ventana.json", t, nombre)
+            self.assertIn("configuracion/presupuesto_ventana.json", t, nombre)
 
 
 if __name__ == "__main__":

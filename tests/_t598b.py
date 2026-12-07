@@ -94,12 +94,12 @@ def deshacer(nombre, doc):
 
 
 # ---- R2 simulado para los tests que ejecutan pasos reales (una CLI `aws` falsa; un directorio hace de bucket) ----
-HERR = ROOT / "motor/herramientas" / "producto_r2.py"
+HERR = ROOT / "herramientas" / "producto_r2.py"
 
 
 def con_ruta_absoluta(run: str) -> str:
     """El bloque `run` con la herramienta por ruta absoluta (los tests lo ejecutan fuera del repositorio)."""
-    return run.replace("motor/herramientas/producto_r2.py", str(HERR))
+    return run.replace("herramientas/producto_r2.py", str(HERR))
 
 
 def r2_simulado(d: Path) -> dict:
@@ -136,7 +136,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
   desde_r2() {  # $1 nombre → código de producto_r2.py bajar
     local ident r=0
     ident="$(jq -r --arg a "$1" '[.phases[]? | select(.artifact == $a) | .artifact_digest // empty][0] // empty' "$man")"
-    GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
+    GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run" --nombre "$1" --identidad "$ident" \
       --destino "$root/$1" >/dev/null || r=$?
     return "$r"
   }
@@ -155,7 +155,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
     done
   elif [[ "$rc_m06" == 44 ]]; then
     for n in "ddd-audit-$run-$ns" "ddd-decision-$run-$ns" "ddd-audit-electoral-$run-$ns" "ddd-state-$run-M08-$ns"; do
-      erc=0; GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
+      erc=0; GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --run "$run" --nombre "$n" >/dev/null || erc=$?
       case "$erc" in
         44) ;;  # no está: lo esperado en una campaña anterior a T-598b
         0) echo "$n está en R2 pero el M06 no: campaña incoherente ($ns)" > ".ddd-publication/descargas/$k.fallo"; exit 1 ;;
@@ -168,7 +168,7 @@ P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (iden
       # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
       # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
       rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-      python motor/herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+      python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
       cat ".ddd-publication/descargas/$k.r2"
       if (( respaldo_rc == 44 )); then
         # Ni en R2 (producto ni mínimo) ni en Actions: se rehace con la P00 (Planificador, 04-12).
@@ -186,7 +186,7 @@ P40_VIEJO = r'''  modo_campana=campana
     # T-733: el M06 de la campaña caducó en Actions: el mínimo de R2 (ddd-minimo-<run>-M06-<ns>: sha256 del índice, MANIFEST_MINIMO y
     # digest del manifiesto en git) con la misma lista_completa; solo el mapa. Si no cuadra, PARADA P40_PRODUCTO_CADUCADO.
     rm -rf "$root"; mkdir -p "$root"; respaldo_rc=0
-    python motor/herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
+    python herramientas/p40_respaldo_r2.py "$run" "$root" --campana "$ns" > ".ddd-publication/descargas/$k.r2" 2>&1 || respaldo_rc=$?
     cat ".ddd-publication/descargas/$k.r2"
     if (( respaldo_rc == 44 )); then
       sed -n 's/^.*::error::\(P40_PRODUCTO_CADUCADO\)/\1/p' ".ddd-publication/descargas/$k.r2" | sed -n 1p > ".ddd-publication/descargas/$k.fallo"; exit 1

@@ -55,15 +55,15 @@ def f03(packet):
             hand = importlib.import_module('herramientas.handoff_evidencia_pre_m04')
             consumer = importlib.import_module('herramientas._resolver_ejecucion_completa_core')
             import yaml
-            persisted = root/f'motor/territorios/{territory}/evidencia/catalogo/generation_preflight_2025.json'
+            persisted = root/f'territorios/{territory}/evidencia/catalogo/generation_preflight_2025.json'
             evidence = read(persisted)
             args = dict(persisted_evidence=persisted, handoff=case_root/'handoff.json',
                         metadata=case_root/'handoff-metadata.json', territory_id=territory,
                         edition='2025', run_id=run, source_commit=evidence['source_commit'])
             hand.verify_handoff(**args)
-            prep = next(r for r in yaml.safe_load((root/'motor/configuracion/catalogo_preparacion.yaml').read_text())['territories']
+            prep = next(r for r in yaml.safe_load((root/'configuracion/catalogo_preparacion.yaml').read_text())['territories']
                         if r['territory_id']==territory)['editions']['2025']['preparation_evidence']
-            consumer_args = dict(root_dir=root, contract_path=f'motor/territorios/{territory}/config/{territory}_2025.yaml',
+            consumer_args = dict(root_dir=root, contract_path=f'territorios/{territory}/config/{territory}_2025.yaml',
                                  territory_id=territory, preparation_evidence=prep, require_source=True,
                                  certified_product_ready=False, source_acquisition_planned=False,
                                  pre_m04_accreditation_planned=False, source_recalculation_planned=False)

@@ -13,8 +13,8 @@ from ddd_core.congreso_readiness import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
-PRODUCT = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
+CONTRACT = ROOT / "territorios/congreso/contrato_congreso_2026.json"
+PRODUCT = ROOT / "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto"
 
 
 class CongressThreeGatesTests(unittest.TestCase):

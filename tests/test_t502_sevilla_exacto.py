@@ -14,7 +14,7 @@ MOTIVO: el piloto del banco (T-466, #1025) demostró con CP-SAT (optimo_d8.py, 5
   las cadenas, que no bajan de 8.
 Necesita las entradas de la batería
   de Sevilla (no están en git): DDD_BATERIA_OUT=<carpeta> con <carpeta>/entradas/nac41, generadas con
-  `python motor/herramientas/bateria_motor.py entradas --desde-fuente --seccionado shapefile --out <carpeta> nac41`.
+  `python herramientas/bateria_motor.py entradas --desde-fuente --seccionado shapefile --out <carpeta> nac41`.
 Valor esperado: literal del estudio, no recalculado: óptimo D8 de Sevilla en el espacio del canónico =
   fuera 0, demarcaciones partidas 6 (docs/ESTUDIOS/T465_BANCO_PILOTO/resultados/exacto/nac41.json, etapas OPTIMAL).
 """

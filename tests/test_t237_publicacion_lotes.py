@@ -28,7 +28,7 @@ from herramientas import registro_publicaciones_visor as rpv  # noqa: E402
 
 PUBLISHER = ROOT / ".github/workflows/p40-publicacion.yml"
 P50 = ROOT / ".github/workflows/p40-publicacion.yml"
-TOOL = ROOT / "motor/herramientas/registro_publicaciones_visor.py"
+TOOL = ROOT / "herramientas/registro_publicaciones_visor.py"
 
 
 def _steps():
@@ -119,7 +119,7 @@ class _Entorno(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
-        (self.tmp / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
+        (self.tmp / "herramientas").symlink_to(ROOT / "herramientas")
         (self.tmp / ".ddd-publication").mkdir()
         self.bin = self.tmp / "bin"
         self.bin.mkdir()
@@ -278,7 +278,7 @@ fi
         r = self._paso("Acreditar identidad de la ejecución descargada", "101")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.llamadas.read_text(encoding="utf-8").split("\n")[-2],
-                         f"motor/herramientas/evaluar_publicacion_visor.py --requested-run-id 101 --production-root {self.prod} "
+                         f"herramientas/evaluar_publicacion_visor.py --requested-run-id 101 --production-root {self.prod} "
                          "--phase source --output .ddd-publication/publicacion_visor.json --strict-request")
 
 

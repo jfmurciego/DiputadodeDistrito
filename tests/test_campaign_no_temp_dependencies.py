@@ -3,13 +3,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVE_CONGRESS_CONSUMERS = (
-    "motor/ddd_core/congreso_contract.py",
-    "motor/ddd_core/congreso_preflight_adapter.py",
-    "motor/herramientas/preflight_caceres_n08.py",
-    "motor/herramientas/preflight_topologico_nacional.py",
-    "motor/herramientas/verificar_topologia_nacional.py",
-    "motor/herramientas/verificar_evidencia_n08_readonly.py",
-    "motor/herramientas/registrar_anomalias_n08.py",
+    "ddd_core/congreso_contract.py",
+    "ddd_core/congreso_preflight_adapter.py",
+    "herramientas/preflight_caceres_n08.py",
+    "herramientas/preflight_topologico_nacional.py",
+    "herramientas/verificar_topologia_nacional.py",
+    "herramientas/verificar_evidencia_n08_readonly.py",
+    "herramientas/registrar_anomalias_n08.py",
 )
 
 

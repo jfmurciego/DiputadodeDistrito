@@ -149,21 +149,21 @@ Recuento: ESPERA_PROPIETARIO 12, VIVA 63, DUDOSA 8, OBSOLETA 16, HECHA_SIN_ANOTA
 | T-104 | Entrada de registro 1.0.192/1.0.193 | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-109 | Entrada de registro 1.0.208 (visor v2) | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-110 | Entrada de registro 1.0.204 | Anotar HECHA (tabla antigua sin columna de estado) |
-| T-112 | Entrada de registro 1.0.205 y motor/configuracion/candidaturas_congreso_2026.csv | Anotar HECHA (tabla antigua sin columna de estado) |
+| T-112 | Entrada de registro 1.0.205 y configuracion/candidaturas_congreso_2026.csv | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-113 | Entrada de registro 1.0.206 | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-114 | Entrada de registro 1.0.202 | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-115 | Entrada de registro 1.0.211 (M05 7.4.4) | Anotar HECHA (tabla antigua sin columna de estado) |
 | T-203 | Catálogo por elección fusionado (#748, relevo 14-11); ESTADO.md lo da hecha | Anotar HECHA |
 | T-205 | ESTADO.md fila «hecha» (tareas del motor 10-11) | Anotar HECHA en PLAN |
 | T-206 | Texto D-69 fusionado (#753, relevo 14-11 en ESTADO.md) | Anotar HECHA |
-| T-208 | Registro: motor/ddd_motor2/produccion.py usa competir_publico «de la batería T-208» | Anotar HECHA |
+| T-208 | Registro: ddd_motor2/produccion.py usa competir_publico «de la batería T-208» | Anotar HECHA |
 | T-211 | ESTADO.md fila «hecha» (tareas del motor 10-11) | Anotar HECHA en PLAN |
 | T-214 | ESTADO.md fila «hecha» (tareas del motor 10-11); pasos 1-2 y 4 del corte fusionados | Anotar HECHA en PLAN |
 | T-215 | ESTADO.md fila «hecha» (tareas del motor 10-11); pasos 1-2 y 4 del corte fusionados | Anotar HECHA en PLAN |
 | T-216 | ESTADO.md fila «hecha» (tareas del motor 10-11); pasos 1-2 y 4 del corte fusionados | Anotar HECHA en PLAN |
 | T-217 | ESTADO.md fila «hecha» (tareas del motor 10-11) | Anotar HECHA en PLAN |
 | T-218 | ESTADO.md fila «hecha» (tareas del motor 10-11) | Anotar HECHA en PLAN |
-| T-220 | motor/territorios/ ya con ids nuevos (aut01…); relevo 14-11: renombrado T-220 (#747) | Anotar HECHA |
+| T-220 | territorios/ ya con ids nuevos (aut01…); relevo 14-11: renombrado T-220 (#747) | Anotar HECHA |
 | T-235 | ESTADO.md: exención K=1 Las Palmas (#736) y esquema excepción D-66 (#733 fusionada 12-11) | Anotar HECHA |
 | T-246 | ESTADO.md: comprobación previa del paquete (#728) y puerta 503 (#726) | Anotar HECHA |
 | T-248 | #732 fusionada el 12-11 (README 5.0.0-r0) | Anotar HECHA; el README final va con el corte (T-288) |
@@ -197,7 +197,7 @@ Recuento: ESPERA_PROPIETARIO 12, VIVA 63, DUDOSA 8, OBSOLETA 16, HECHA_SIN_ANOTA
 | T-405 | Commit a210d89ac (#893) | Anotar HECHA |
 | T-41 | Entradas de registro 2026-11-07 (1.0.108, 1.0.110, 1.0.111, 1.0.113, T-46) | Anotar HECHA |
 | T-429 | Commit 1545900bf (#949) | Anotar HECHA |
-| T-45 | motor/configuracion/resultados_oficiales_congreso_2023.csv (BOE-A-2023-18907) en main | Anotar HECHA |
+| T-45 | configuracion/resultados_oficiales_congreso_2023.csv (BOE-A-2023-18907) en main | Anotar HECHA |
 | T-46 | Entradas de registro 2026-11-07 (1.0.108, 1.0.110, 1.0.111, 1.0.113, T-46) | Anotar HECHA |
 | T-47 | Entradas de registro 2026-11-07 (1.0.108, 1.0.110, 1.0.111, 1.0.113, T-46) | Anotar HECHA |
 | T-476 | Commit 732350309 (#1045 fusionada 29-11 10:13, sin publicar) | Anotar HECHA |

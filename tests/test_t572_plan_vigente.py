@@ -20,7 +20,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT))
 import legislatura_vigente as lv  # noqa: E402
 from tests.test_t568_vigente_2026 import a_2026, raiz_2023  # noqa: E402

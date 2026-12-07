@@ -13,7 +13,7 @@ DIR = Path(__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_I
 PS1 = (DIR / "espejo_windows.ps1").read_text(encoding="utf-8")
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
 CODIGO = re.sub(r"(?m)(^|\s)#[^\n]*", "", re.sub(r"(?s)<#.*?#>", "", PS1))  # sin la cabecera ni los comentarios
-INDICE = json.loads((Path(__file__).resolve().parents[1] / "motor/orchestracion" / "espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
+INDICE = json.loads((Path(__file__).resolve().parents[1] / "orchestracion" / "espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
 
 
 def constante_ps(nombre):

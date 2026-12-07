@@ -18,7 +18,7 @@ from herramientas.preparar_fuente_electoral import merge_delimited_sources
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
     "m07_polling_aggregate_records",
-    ROOT / "motor/modulos/07_agregar_resultados_electorales.py",
+    ROOT / "modulos/07_agregar_resultados_electorales.py",
 )
 M07 = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None

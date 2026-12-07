@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("m04_entry", ROOT / "motor/modulos/04_generar_semillas.py")
+spec = importlib.util.spec_from_file_location("m04_entry", ROOT / "modulos/04_generar_semillas.py")
 m04 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m04)
 

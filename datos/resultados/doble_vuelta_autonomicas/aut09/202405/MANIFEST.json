@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "motor/datos/composicion/runs/aut09_43748279920.csv",
+ "composicion_ruta": "datos/composicion/runs/aut09_43748279920.csv",
  "comunidad": "aut09",
  "cuadre": {
   "aproximado_en_distrito": true,
@@ -36,7 +36,7 @@
   "calendario": "f6c1176ad69fd865dff3ba284c475b2080f47aa69b2761ea5ba8ab64f04a4cc8",
   "composicion": "511f82e6b9a8ad4c9f274ee3bac1befc0748e6f88d4e9bfd5e5d4d23599b065f",
   "declaracion": {
-   "ruta": "motor/territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml",
+   "ruta": "territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml",
    "sha256": "0e7df54dc539d91364acce4f2111943fa348dfde5e65ca3530a92b35d9b43872"
   },
   "espejo": {

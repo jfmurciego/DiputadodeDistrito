@@ -11,7 +11,7 @@ MOTIVO: D-236 (T-594) pasó la declaración de fuentes de las 52 provincias a 20
   identificando el paquete de 2023. `p10_desde_r2` comparaba lo pedido con la declaración, restauraba el paquete de 2023 de R2 y salía con
   P10_PAQUETE_R2_CORRUPTO (53) (Tarragona, run 46624635943). Debe avisar y preparar la fuente oficial de 2025.
 ANTERIOR: ninguna (fichero nuevo)
-QUÉ PRUEBA: con contratos simulados (sin leer ni escribir `motor/territorios/`): paquete del contrato de 2023 y petición de 2025 → `desde_r2=false`
+QUÉ PRUEBA: con contratos simulados (sin leer ni escribir `territorios/`): paquete del contrato de 2023 y petición de 2025 → `desde_r2=false`
   sin tocar R2; paquete del contrato de 2025 → sí se intenta R2; contrato sin años → los de la declaración. Y, sobre las 52 provincias reales,
   que la declaración pide 2025 y que P10 nunca sale con 53 por un paquete de otra referencia. Los dos primeros y el último fallan en `main`.
 """

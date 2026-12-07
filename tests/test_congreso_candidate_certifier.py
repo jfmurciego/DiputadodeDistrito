@@ -19,7 +19,7 @@ from ddd_core.congreso_candidate_certifier import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT_PATH = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
+CONTRACT_PATH = ROOT / "territorios/congreso/contrato_congreso_2026.json"
 
 
 def _fixture(*, populations=None):

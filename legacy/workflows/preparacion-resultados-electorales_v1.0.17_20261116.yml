@@ -2,19 +2,19 @@
 # FICHERO: preparacion-resultados-electorales.yml
 # VERSIÓN: 1.0.17
 # CAMBIOS 1.0.17: T-332: entrada `eleccion` («vigente» por defecto; «ensayo 2026-11-29»). El ensayo elige la elección de 2026-11-29 de la circunscripción
-#   SOLO en esa ejecución (motor/herramientas/resolver_ensayo_electoral.py; elecciones_vigentes.yaml no cambia), exige el adaptador minsait_provisional con
+#   SOLO en esa ejecución (herramientas/resolver_ensayo_electoral.py; elecciones_vigentes.yaml no cambia), exige el adaptador minsait_provisional con
 #   contrato `rehearsal`, fuerza persist_state=false, no reutiliza paquetes registrados y sube el artefacto como ensayo (production_eligible=false:
 #   nunca se registra); un ensayo válido termina en verde con electoral_outcome=ENSAYO_OK (el terminal exige source_class=rehearsal en el manifiesto).
 #   Con «vigente» el flujo no cambia.
 # CAMBIOS 1.0.16: T-354: el paso «Preparar paquete electoral» (el generic de Galicia lo usa) recibe las credenciales de R2 para leer primero el espejo de las fuentes de mesas
-#   (arc-e/fuentes/xunta/, sha256 del índice motor/orchestracion/fuentes_r2.json); sin objeto o sin credenciales sigue la URL oficial. Misma huella.
+#   (arc-e/fuentes/xunta/, sha256 del índice orchestracion/fuentes_r2.json); sin objeto o sin credenciales sigue la URL oficial. Misma huella.
 # CAMBIOS 1.0.15: T-349: el paquete electoral registrado se reutiliza solo con el id canónico EXACTO (sin alias): si el nombre del artefacto o
 #   el territory_id del manifiesto difieren, se rechaza y se prepara de nuevo; el resumen dice PREPARÓ o REUTILIZÓ y con qué id, y falla si reutiliza uno no canónico.
-# CAMBIOS 1.0.14: T-299: el ZIP por mesa de Infoelectoral se lee primero de R2 (ARC-E, arc-e/fuentes/interior/, sha256 del índice motor/orchestracion/fuentes_r2.json);
+# CAMBIOS 1.0.14: T-299: el ZIP por mesa de Infoelectoral se lee primero de R2 (ARC-E, arc-e/fuentes/interior/, sha256 del índice orchestracion/fuentes_r2.json);
 #   si no está, URL oficial y, después, el release espejo como respaldo; el ZIP verificado se sube a R2 si falta. La huella del contrato se exige igual.
-# CAMBIOS 1.0.13: T-291 (D-65): con la elección de motor/configuracion/elecciones_generales_2026.yaml y la edición 2025 (mapas
+# CAMBIOS 1.0.13: T-291 (D-65): con la elección de configuracion/elecciones_generales_2026.yaml y la edición 2025 (mapas
 #   vigentes, seccionado 2023), el adaptador común (infoelectoral_mesas y minsait_provisional) declara en el contrato la tabla
-#   motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv (--section-equivalence). Cualquier otra elección no cambia.
+#   configuracion/equivalencia_seccionado_ine_2026_a_2023.csv (--section-equivalence). Cualquier otra elección no cambia.
 # CAMBIOS 1.0.12: T-215 (corte 5.0.0, paso 4), nombre visible v5 «P10 Fuentes — P12 Electorales» (antes 03 Preparación de Resultados Electorales).
 # CAMBIOS 1.0.11: T-102: selector con los 49 territorios «Congreso 350 <provincia>» (K = escaños reales de 2023).
 # NOMBRE DE VERSIÓN: Cola durable de operaciones
@@ -27,10 +27,10 @@
 #   owner_production_exception validada (Extremadura 2025).
 # CAMBIOS 1.0.3: opción del territorio piloto «Congreso Huesca».
 # CAMBIOS 1.0.4: ruta infoelectoral_mesas (ZIP oficial por mesa del Ministerio del Interior, contrato en
-#   motor/configuracion/contratos_infoelectoral.yaml) para el piloto Congreso Huesca.
+#   configuracion/contratos_infoelectoral.yaml) para el piloto Congreso Huesca.
 # CAMBIOS 1.0.5: Interior rechaza a los runners de GitHub (curl 22); si falla la URL oficial, descarga el
 #   mismo ZIP del release espejo declarado en el contrato. La huella SHA-256 se exige igual en ambos casos.
-# CAMBIOS 1.0.6: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.0.6: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.0.7: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.0.8: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.0.9: T-10, paso «Credencial de registro» antes de registrar en main: con los secretos
@@ -103,15 +103,15 @@ jobs:
         env: {TERRITORY: '${{ inputs.territory_id }}', EDITION: '${{ inputs.data_edition }}', PERSIST_INPUT: '${{ toJSON(inputs.persist_state) }}', ELECCION: '${{ inputs.eleccion }}'}
         run: |
           set -euo pipefail
-          persist_json="$(python motor/herramientas/evaluar_persistencia_preparacion.py resolve --requested "$PERSIST_INPUT")"
+          persist_json="$(python herramientas/evaluar_persistencia_preparacion.py resolve --requested "$PERSIST_INPUT")"
           persist="$(jq -r '.persist_state|tostring' <<<"$persist_json")"
-          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
-          current="$(python motor/herramientas/resolver_eleccion_vigente.py --for-preparation --root-dir . --territory "$TERRITORY" --edition "$EDITION")"
+          python herramientas/catalogo_preparacion.py --root-dir . validate
+          current="$(python herramientas/resolver_eleccion_vigente.py --for-preparation --root-dir . --territory "$TERRITORY" --edition "$EDITION")"
           edition="$(jq -r .territorial_edition <<<"$current")"; [[ "$edition" == "$EDITION" ]] || exit 41
-          row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$edition")"
+          row="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$edition")"
           ensayo=false; election_id="$(jq -r .election_id <<<"$current")"; election_date="$(jq -r .election_date <<<"$current")"
           if [[ "$ELECCION" == "ensayo 2026-11-29" ]]; then
-            rehearsal="$(python motor/herramientas/resolver_ensayo_electoral.py --root-dir . --territory-id "$(jq -r .territory_id <<<"$current")")"
+            rehearsal="$(python herramientas/resolver_ensayo_electoral.py --root-dir . --territory-id "$(jq -r .territory_id <<<"$current")")"
             ensayo=true; election_id="$(jq -r .election_id <<<"$rehearsal")"; election_date="$(jq -r .election_date <<<"$rehearsal")"
             persist=false
           elif [[ -n "$ELECCION" && "$ELECCION" != "vigente" ]]; then
@@ -121,7 +121,7 @@ jobs:
           echo "territory_id=$(jq -r .territory_id <<<"$current")" >> "$GITHUB_OUTPUT"
           echo "codauto=$(jq -r .codauto <<<"$current")" >> "$GITHUB_OUTPUT"
           echo "edition=$edition" >> "$GITHUB_OUTPUT"; echo "election_id=$election_id" >> "$GITHUB_OUTPUT"; echo "election_date=$election_date" >> "$GITHUB_OUTPUT"
-          preflight="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY" --edition "$EDITION")"
+          preflight="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY" --edition "$EDITION")"
           echo "contract_path=$(jq -r '.contract_path // empty' <<<"$row")" >> "$GITHUB_OUTPUT"; echo "electoral_declaration=$(jq -r .declaration <<<"$current")" >> "$GITHUB_OUTPUT"
           # El ensayo nunca reutiliza un paquete registrado (es de otra elección).
           [[ "$ensayo" == true ]] && preflight='{}'
@@ -163,7 +163,7 @@ jobs:
           set -euo pipefail
           adapter=generic
           set +e
-          python motor/herramientas/resolver_adquisicion_electoral_especial.py \
+          python herramientas/resolver_adquisicion_electoral_especial.py \
             --root-dir . \
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
@@ -184,7 +184,7 @@ jobs:
             adapter=eleccionesdb
           else
             set +e
-            python motor/herramientas/fuente_infoelectoral_mesas.py resolve \
+            python herramientas/fuente_infoelectoral_mesas.py resolve \
               --root-dir . \
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
@@ -200,7 +200,7 @@ jobs:
           fi
           if [[ "$adapter" != "official_snapshot" && "$adapter" != "eleccionesdb" && "$adapter" != "infoelectoral_mesas" ]]; then
             set +e
-            python motor/herramientas/resolver_contrato_minsait_provisional.py \
+            python herramientas/resolver_contrato_minsait_provisional.py \
               --root-dir . \
               --election-id "$ELECTION_ID" \
               --territory-id "$TERRITORY_ID" \
@@ -223,7 +223,7 @@ jobs:
         run: |
           set -euo pipefail
           workers="$(jq -r '.provider_config.workers // 16' .ddd-special-acquisition.json)"
-          python motor/herramientas/preparar_snapshot_electoral_oficial.py \
+          python herramientas/preparar_snapshot_electoral_oficial.py \
             --root-dir . \
             --election-id "$ELECTION_ID" \
             --territory-id "$TERRITORY_ID" \
@@ -295,7 +295,7 @@ jobs:
           source_sha256="$(jq -r .source_sha256 .ddd-infoelectoral-contract.json)"
           # T-299: primero R2 (ARC-E, sha256 del índice); 3 = no está (o sin credenciales) y se sigue con la URL oficial y el espejo.
           nombre_zip="$(basename "$source_url")"
-          rc_r2=0; python motor/herramientas/fuente_r2.py bajar "$nombre_zip" infoelectoral-mesas.zip || rc_r2=$?
+          rc_r2=0; python herramientas/fuente_r2.py bajar "$nombre_zip" infoelectoral-mesas.zip || rc_r2=$?
           [[ "$rc_r2" == 0 || "$rc_r2" == 3 ]] || exit "$rc_r2"
           # El servidor de Infoelectoral corta peticiones sin cabecera de navegador.
           if [[ "$rc_r2" != 0 ]] && ! curl --fail --location --retry 2 --connect-timeout 15 --max-time 300 \
@@ -319,9 +319,9 @@ jobs:
             exit 53
           }
           if [[ "$rc_r2" != 0 && -n "${R2_BUCKET:-}" && -n "${AWS_ACCESS_KEY_ID:-}" ]]; then
-            python motor/herramientas/fuente_r2.py subir "$nombre_zip" infoelectoral-mesas.zip || echo "::warning::T-299: no se pudo subir el ZIP a R2"
+            python herramientas/fuente_r2.py subir "$nombre_zip" infoelectoral-mesas.zip || echo "::warning::T-299: no se pudo subir el ZIP a R2"
           fi
-          python motor/herramientas/fuente_infoelectoral_mesas.py convert \
+          python herramientas/fuente_infoelectoral_mesas.py convert \
             --root-dir . --election-id "$ELECTION_ID" --territory-id "$TERRITORY_ID" \
             --election-date "$ELECTION_DATE" --zip infoelectoral-mesas.zip \
             --csv infoelectoral-mesas.csv --output .ddd-infoelectoral-conversion.json
@@ -339,9 +339,9 @@ jobs:
           adapter="${{ steps.mode.outputs.adapter }}"
           # T-291 (D-65): la noche de las generales 2026 va sobre los mapas vigentes (edición 2025, seccionado 2023).
           equivalence_args=()
-          general_2026="$(python -c 'import yaml; print(yaml.safe_load(open("motor/configuracion/elecciones_generales_2026.yaml", encoding="utf-8"))["election_date"])')"
+          general_2026="$(python -c 'import yaml; print(yaml.safe_load(open("configuracion/elecciones_generales_2026.yaml", encoding="utf-8"))["election_date"])')"
           if [[ "$ELECTION_DATE" == "$general_2026" && "$EDITION" == "2025" ]]; then
-            equivalence_args=(--section-equivalence motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv)
+            equivalence_args=(--section-equivalence configuracion/equivalencia_seccionado_ine_2026_a_2023.csv)
           fi
           if [[ "$adapter" == "official_snapshot" ]]; then
             if [[ -n "${{ steps.previous.outputs.run_id }}" ]]; then
@@ -358,7 +358,7 @@ jobs:
               cp -a .ddd-electoral-previous .ddd-electoral-package
             else
               retrieved_at="$(jq -r .retrieved_at snapshot/ddd-eleccionesdb-snapshot.json)"
-              python motor/herramientas/adaptador_eleccionesdb.py --sqlite snapshot/ddd-eleccionesdb-snapshot.sqlite --election-id "$ELECTION_ID" --out .ddd-electoral-package --snapshot-sha256 "$ELECCIONESDB_SNAPSHOT_SHA256" --edition "$EDITION" --retrieved-at "$retrieved_at"
+              python herramientas/adaptador_eleccionesdb.py --sqlite snapshot/ddd-eleccionesdb-snapshot.sqlite --election-id "$ELECTION_ID" --out .ddd-electoral-package --snapshot-sha256 "$ELECCIONESDB_SNAPSHOT_SHA256" --edition "$EDITION" --retrieved-at "$retrieved_at"
             fi
           elif [[ "$adapter" == "infoelectoral_mesas" ]]; then
             if [[ -n "${{ steps.previous.outputs.run_id }}" ]]; then
@@ -366,7 +366,7 @@ jobs:
             else
               test -s .ddd-infoelectoral-conversion.json
               c=.ddd-infoelectoral-contract.json
-              python motor/herramientas/adaptador_minsait_csv.py \
+              python herramientas/adaptador_minsait_csv.py \
                 --source infoelectoral-mesas.csv \
                 --out .ddd-electoral-package \
                 --territory-id "$TERRITORY_ID" \
@@ -417,7 +417,7 @@ jobs:
               if [[ "$(jq -r '.rehearsal|tostring' .ddd-minsait-contract.json)" == true ]]; then
                 eligible_args=(--source-class rehearsal --adapter-label minsait_provisional/ensayo/1.0)
               fi
-              python motor/herramientas/adaptador_minsait_csv.py \
+              python herramientas/adaptador_minsait_csv.py \
                 --source minsait-provisional.csv \
                 --out .ddd-electoral-package \
                 --territory-id "$TERRITORY_ID" \
@@ -473,7 +473,7 @@ jobs:
             }
             mkdir -p .ddd-electoral-package/evidence
             validation=.ddd-electoral-package/evidence/validacion_preparacion.json
-            python motor/herramientas/validar_paquete_electoral.py \
+            python herramientas/validar_paquete_electoral.py \
               --package .ddd-electoral-package \
               --params "$PARAMS" \
               --territory-id "$TERRITORY_ID" \
@@ -636,14 +636,14 @@ jobs:
           args=(--kind electoral_source --territory-id "$TERRITORY_ID" --edition "$EDITION" --run-id "$GITHUB_RUN_ID" --artifact-name "$artifact_name" --artifact-sha256 "$ARTIFACT_DIGEST" --election-id "$ELECTION_ID" --source-commit "$GITHUB_SHA")
           [[ "$ADAPTER" == "generic" && -n "$DECLARATION" ]] && args+=(--declaration "$DECLARATION")
           args+=(--persist --target-branch "$TARGET_BRANCH" --max-attempts 4)
-          python motor/herramientas/promover_catalogo_operacional.py "${args[@]}" > .ddd-electoral-promotion.json
-          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python herramientas/promover_catalogo_operacional.py "${args[@]}" > .ddd-electoral-promotion.json
+          python herramientas/catalogo_preparacion.py --root-dir . validate
           promotion_sha="$(jq -r '.promotion_sha // empty' .ddd-electoral-promotion.json)"
           [[ "$promotion_sha" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$promotion_sha" ]] || {
             echo "::error::La preparación electoral no quedó en un commit durable verificable."
             exit 49
           }
-          durable="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY_ID" --edition "$EDITION")"
+          durable="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind electoral --territory "$TERRITORY_ID" --edition "$EDITION")"
           [[ "$(jq -r .run_id <<<"$durable")" == "$GITHUB_RUN_ID" && "$(jq -r .artifact_name <<<"$durable")" == "$artifact_name" && "$(jq -r .artifact_sha256 <<<"$durable")" == "${ARTIFACT_DIGEST#sha256:}" ]] || exit 50
 
   resultado:
@@ -668,4 +668,4 @@ jobs:
             echo "Fuente electoral no apta: terminal válido sin promoción ni registro."
             exit 0
           fi
-          python motor/herramientas/evaluar_persistencia_preparacion.py terminal             --preparation-result "$PREPARATION_RESULT"             --registration-result "$REGISTRATION_RESULT"             --persist-state "$PERSIST_STATE"
+          python herramientas/evaluar_persistencia_preparacion.py terminal             --preparation-result "$PREPARATION_RESULT"             --registration-result "$REGISTRATION_RESULT"             --persist-state "$PERSIST_STATE"

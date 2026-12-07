@@ -30,7 +30,7 @@ on:
       ensemble_stage: {required: false, type: string, default: synthetic}
       ensemble_promotion_confirmed: {required: false, type: boolean, default: false}
       ensemble_republish_source_run_id: {required: false, type: string, default: ''}
-      orchestration_plan_path: {required: false, type: string, default: 'motor/orchestracion/plan_lote_g10_smoke.json'}
+      orchestration_plan_path: {required: false, type: string, default: 'orchestracion/plan_lote_g10_smoke.json'}
 
 permissions:
   contents: write
@@ -105,7 +105,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/generar_informe_ejecucion.py \
+          python herramientas/generar_informe_ejecucion.py \
             --evidence-root .ddd-execution-evidence/artifacts \
             --context .ddd-execution-evidence/contexto_ejecucion.json \
             --out-dir .ddd-execution-report
@@ -176,15 +176,15 @@ jobs:
           test -n "$artifact" || { echo "::error::No existe $artifact_name."; exit 48; }
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           test -n "$digest" || { echo "::error::Artefacto sin digest: $artifact_name"; exit 48; }
-          python motor/herramientas/promover_catalogo_operacional.py \
+          python herramientas/promover_catalogo_operacional.py \
             --kind "$kind" --territory-id "$TERRITORY_ID" --edition "$edition" \
             --run-id "$GITHUB_RUN_ID" --artifact-name "$artifact_name" --artifact-sha256 "$digest" \
             --source-commit "$GITHUB_SHA" "${extra[@]}"
-          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python herramientas/catalogo_preparacion.py --root-dir . validate
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add motor/configuracion/catalogo_preparacion.yaml \
-            "motor/territorios/$TERRITORY_ID/evidencia/catalogo/${kind}_$edition.json"
+          git add configuracion/catalogo_preparacion.yaml \
+            "territorios/$TERRITORY_ID/evidencia/catalogo/${kind}_$edition.json"
           git diff --cached --quiet && exit 0
           git commit -m "chore: registrar $kind de $TERRITORY_ID"
           target_branch="$GITHUB_REF_NAME"

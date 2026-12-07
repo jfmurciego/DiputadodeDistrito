@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import zenodo_deposito as z  # noqa: E402
 
 TOKEN = "TOKEN-FALSO-DE-PRUEBA-123"
@@ -453,14 +453,14 @@ class Herramienta(Base):
         self.assertEqual([x["territory_id"] for x in json.loads(out.read_text())], ["aut01", "aut02"])
 
     def test_cli_help_y_error_a_stderr(self):
-        h = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "zenodo_deposito.py"), "--help"], capture_output=True, text=True)
+        h = subprocess.run([sys.executable, str(ROOT / "herramientas" / "zenodo_deposito.py"), "--help"], capture_output=True, text=True)
         self.assertEqual(h.returncode, 0)
-        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "zenodo_deposito.py"), "depositar", "--destino", "prueba",
+        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "zenodo_deposito.py"), "depositar", "--destino", "prueba",
                             "--version", "1.0.0", "--tag", "mapas-v1.0.0", "--repo", "o/r", "--ficheros", "/no/existe"],
                            capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
         self.assertEqual((p.returncode, p.stdout), (1, ""))
         self.assertIn("ZENODO_SIN_TOKEN", p.stderr)
-        h2 = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "zenodo_deposito.py"), "depositar", "--help"], capture_output=True, text=True)
+        h2 = subprocess.run([sys.executable, str(ROOT / "herramientas" / "zenodo_deposito.py"), "depositar", "--help"], capture_output=True, text=True)
         self.assertIn("--permitir-concepto-nuevo", h2.stdout)
 
     def test_destinos_y_url_reales(self):

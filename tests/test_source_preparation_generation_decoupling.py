@@ -27,8 +27,8 @@ WF = ROOT / ".github" / "workflows"
 
 
 def _write_minimal_prepared_source(root: Path) -> Path:
-    (root / "motor/configuracion").mkdir(parents=True, exist_ok=True)
-    contract = root / "motor/territorios/demo/config/demo_2025.yaml"
+    (root / "configuracion").mkdir(parents=True, exist_ok=True)
+    contract = root / "territorios/demo/config/demo_2025.yaml"
     contract.parent.mkdir(parents=True, exist_ok=True)
     contract.write_text(
         yaml.safe_dump(
@@ -59,7 +59,7 @@ def _write_minimal_prepared_source(root: Path) -> Path:
         ),
         encoding="utf-8",
     )
-    (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
+    (root / "configuracion/catalogo_preparacion.yaml").write_text(
         yaml.safe_dump(
             {
                 "schema": "ddd-preparation-catalog/1.1",
@@ -72,8 +72,8 @@ def _write_minimal_prepared_source(root: Path) -> Path:
                             "2025": {
                                 "territory_declared": True,
                                 "preparation_status": "READY",
-                                "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                                "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                                "contract_path": "territorios/demo/config/demo_2025.yaml",
+                                "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                                 "electoral_source_declaration": None,
                                 "territorial_sources_prepared": True,
                                 "territorial_contract_complete": True,
@@ -103,7 +103,7 @@ def _write_minimal_prepared_source(root: Path) -> Path:
         ),
         encoding="utf-8",
     )
-    (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+    (root / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
         "territories:\n  - {territory_id: demo, name: Demo, status: source_prepared_pending_pre_m04}\n",
         encoding="utf-8",
     )
@@ -147,12 +147,12 @@ class GenerationEvaluationStateTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     evidence_path=rel,
-                    contract_path="motor/territorios/demo/config/demo_2025.yaml",
+                    contract_path="territorios/demo/config/demo_2025.yaml",
                     evidence=evaluation,
                 )
 
                 catalog = yaml.safe_load(
-                    (root / "motor/configuracion/catalogo_preparacion.yaml").read_text(
+                    (root / "configuracion/catalogo_preparacion.yaml").read_text(
                         encoding="utf-8"
                     )
                 )
@@ -168,7 +168,7 @@ class GenerationEvaluationStateTests(unittest.TestCase):
                     "source_prepared_pending_pre_m04",
                 )
                 master = (
-                    root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+                    root / "configuracion/catalogo_territorios_espana_2025.yaml"
                 ).read_text(encoding="utf-8")
                 self.assertIn("status: source_prepared_pending_pre_m04", master)
                 self.assertNotIn("status: generation_ready", master)
@@ -176,8 +176,8 @@ class GenerationEvaluationStateTests(unittest.TestCase):
     def test_package_accreditation_stops_before_catalog_mutation_when_source_validation_fails(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/configuracion").mkdir(parents=True)
-            (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
+            (root / "configuracion").mkdir(parents=True)
+            (root / "configuracion/catalogo_preparacion.yaml").write_text(
                 yaml.safe_dump(
                     {
                         "territories": [
@@ -281,9 +281,9 @@ class WorkflowDecouplingTests(unittest.TestCase):
             self.assertNotIn("git pull --rebase", body)
 
         for module in (
-            ROOT / "motor/herramientas/promover_catalogo_tras_preparacion.py",
-            ROOT / "motor/herramientas/promover_catalogo_operacional.py",
-            ROOT / "motor/herramientas/registrar_par_fuentes_legislatura.py",
+            ROOT / "herramientas/promover_catalogo_tras_preparacion.py",
+            ROOT / "herramientas/promover_catalogo_operacional.py",
+            ROOT / "herramientas/registrar_par_fuentes_legislatura.py",
         ):
             self.assertIn(
                 "persist_rederived_tree",
@@ -294,7 +294,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
     def test_current_prepared_sources_keep_generation_enablement_independent(self):
         ROOT = frozen_root()  # caso real congelado en aee8215e
         catalog = yaml.safe_load(
-            (ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(
+            (ROOT / "configuracion/catalogo_preparacion.yaml").read_text(
                 encoding="utf-8"
             )
         )

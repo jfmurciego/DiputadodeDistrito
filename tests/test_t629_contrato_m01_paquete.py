@@ -7,7 +7,7 @@ CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado a
   (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
   de reproducir la incoherencia. Lo que se comprueba no cambia.
 MOTIVO: run 46695828840, job 142861387643 (nac43, campaña): «Fuentes aprobadas no llegaron a rutas M01:
-  motor/inputs/seccionado_2023.zip». El contrato de `main` sigue en 2023 y el paquete es de 2025.
+  inputs/seccionado_2023.zip». El contrato de `main` sigue en 2023 y el paquete es de 2025.
 Todo en directorios temporales; el contrato real de nac43 solo se lee.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ import yaml
 from tests.test_materializacion_contratos_nacionales import population_package, temp_root
 
 ROOT = Path(__file__).resolve().parents[1]
-REL = "motor/territorios/nac43/config/nac43_2025.yaml"
+REL = "territorios/nac43/config/nac43_2025.yaml"
 CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
 
 
@@ -32,7 +32,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         params.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(CONTRATO_2023, params)
         # Lo que P21 instala desde ddd-official-inputs con la declaración de 2025.
-        for rel in ("motor/inputs/seccionado_2025.zip", "motor/inputs/65034.csv.zip"):
+        for rel in ("inputs/seccionado_2025.zip", "inputs/65034.csv.zip"):
             (root / rel).write_bytes(b"x")
         package = population_package(root, [("4300101001", 830_000)], population_year=2025, section_year=2025)
         return root, params, package
@@ -42,11 +42,11 @@ class ContratoM01DesdePaquete(unittest.TestCase):
 
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
             root, params, package = self._raiz(td)
-            self.assertEqual(rutas_m01_faltantes(root, params), ["motor/inputs/seccionado_2023.zip"])
+            self.assertEqual(rutas_m01_faltantes(root, params), ["inputs/seccionado_2023.zip"])
             self.assertEqual(main(["--root-dir", str(root), "--params", REL, "--package", str(package),
                                    "--comprobar-rutas"]), 0)
             cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
             self.assertEqual(cfg["io"]["input"]["population_cip"]["filters"]["year_value"], 2025)
             self.assertEqual((cfg["meta"]["source_population_year"], cfg["meta"]["source_section_year"]), (2025, 2025))
             self.assertEqual(rutas_m01_faltantes(root, params), [])
@@ -66,8 +66,8 @@ class ContratoM01DesdePaquete(unittest.TestCase):
 
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
             root, _params, package = self._raiz(td)
-            (root / "motor/inputs/seccionado_2025.zip").unlink()
-            with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: motor/inputs/seccionado_2025.zip"):
+            (root / "inputs/seccionado_2025.zip").unlink()
+            with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip"):
                 main(["--root-dir", str(root), "--params", REL, "--package", str(package), "--comprobar-rutas"])
 
     def test_paquete_de_otro_territorio_o_edicion_se_para(self):
@@ -106,7 +106,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
                     ruta.write_text(json.dumps(m), encoding="utf-8")
                     self.assertIn(alinear(root, Path(REL), package)["decision"], ("REMATERIALIZADO", "SIN_CAMBIOS"))
             cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
 
 
 DOCKER_FALSO = """#!/usr/bin/env bash
@@ -162,7 +162,7 @@ class PasoDelWorkflow(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("REMATERIALIZADO", r.stdout)
             cfg = yaml.safe_load((root / REL).read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
 
     def test_m01_sin_fuentes_falla(self):
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
@@ -170,7 +170,7 @@ class PasoDelWorkflow(unittest.TestCase):
             (root / ".ddd-sources/materialized/inputs/seccionado_2025.zip").unlink()
             r = self._run(root, "M01")
             self.assertNotEqual(r.returncode, 0)
-            self.assertIn("Fuentes aprobadas no llegaron a rutas M01: motor/inputs/seccionado_2025.zip", r.stderr)
+            self.assertIn("Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip", r.stderr)
 
     def test_otra_etapa_alinea_sin_comprobar_rutas(self):
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
@@ -178,7 +178,7 @@ class PasoDelWorkflow(unittest.TestCase):
             r = self._run(root, "M04")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("REMATERIALIZADO", r.stdout)
-            self.assertFalse((root / "motor/inputs/seccionado_2025.zip").exists())
+            self.assertFalse((root / "inputs/seccionado_2025.zip").exists())
 
 
 if __name__ == "__main__":

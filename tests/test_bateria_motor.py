@@ -1,4 +1,4 @@
-"""T-132: batería del motor (motor/herramientas/bateria_motor.py)."""
+"""T-132: batería del motor (herramientas/bateria_motor.py)."""
 import csv
 import json
 import shutil
@@ -41,21 +41,21 @@ class BateriaMotor(unittest.TestCase):
                 self.assertTrue(p.is_file(), v)
 
     def test_comparacion_con_publicado_ignora_etiquetas(self):
-        # T-247: raíz sintética; antes leía motor/datos/composicion/congreso_huesca.csv vivo, pero la función compara con
+        # T-247: raíz sintética; antes leía datos/composicion/congreso_huesca.csv vivo, pero la función compara con
         # la composición del run canonical_m06 del visor (runs/<t>_<run>.csv), que la campaña cambia sin tocar código.
         from unittest import mock
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "motor/orchestracion").mkdir()
-            (root / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
+            (root / "orchestracion").mkdir()
+            (root / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
                 {"kind": "canonical_m06", "territory_id": "congreso_demo", "run_id": "7"},
                 {"kind": "canonical_m06", "territory_id": "congreso_demo", "run_id": "9"}]}), encoding="utf-8")
-            (root / "motor/datos/composicion/runs").mkdir(parents=True)
+            (root / "datos/composicion/runs").mkdir(parents=True)
             cab = "seccion,distrito,poblacion\n"
-            (root / "motor/datos/composicion/runs/congreso_demo_9.csv").write_text(
+            (root / "datos/composicion/runs/congreso_demo_9.csv").write_text(
                 cab + "s1,0,10\ns2,0,10\ns3,1,10\ns4,1,10\n", encoding="utf-8")
             # La canónica (de otro run) tiene otra partición: no debe usarse si existe la del run publicado.
-            (root / "motor/datos/composicion/congreso_demo.csv").write_text(
+            (root / "datos/composicion/congreso_demo.csv").write_text(
                 cab + "s1,0,10\ns3,0,10\ns2,1,10\ns4,1,10\n", encoding="utf-8")
             comp = root / "c.csv"
             with mock.patch.object(b, "ROOT", root):
@@ -76,10 +76,10 @@ class BateriaMotor(unittest.TestCase):
         nac = {n: {"sha256": "0" * 64} for n in ["65034_totales.csv.zip"] + [f"seccionado_{a}.zip" for a in anios]}
 
         def declaracion(root, **anos_decl):
-            cfg_dir = root / "motor/territorios" / "aut10" / "config"
+            cfg_dir = root / "territorios" / "aut10" / "config"
             cfg_dir.mkdir(parents=True)
             d = {"territory": {"id": "aut10", "edition": 2025, **anos_decl},
-                 "source_bindings": {"poblacion_por_sexo_y_edad": {}, "secciones_censales": {"materialized_path": "motor/inputs/x.zip"}}}
+                 "source_bindings": {"poblacion_por_sexo_y_edad": {}, "secciones_censales": {"materialized_path": "inputs/x.zip"}}}
             (cfg_dir / "fuentes_oficiales.yaml").write_text(yaml.safe_dump(d), encoding="utf-8")
 
         def generar(root, anio_contrato, modo):
@@ -95,7 +95,7 @@ class BateriaMotor(unittest.TestCase):
                     declaracion(Path(td))
                     d = generar(Path(td), anio, modo)
                 self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (anio, anio))
-                self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], f"motor/inputs/seccionado_{anio}.zip")
+                self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], f"inputs/seccionado_{anio}.zip")
                 self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
                 resultados[(anio, modo)] = d
         # control negativo: otro año en el contrato da otros años y otra ruta (fallaría si se usase un año fijo)
@@ -551,7 +551,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
             h = hashlib.sha256((out / "vigente.csv").read_bytes()).hexdigest()
             self.assertEqual(self._con_bloque_vigente(out, "aut13", {"estado": "VALIDO", "sha256_origen": h})["estado"], "OK")
             r = self._con_bloque_vigente(out, "aut13", {"estado": "VALIDO", "sha256_origen": "f" * 64,
-                                                          "origen": "motor/datos/composicion/madrid.csv"})
+                                                          "origen": "datos/composicion/madrid.csv"})
             self.assertEqual(r["estado"], "NO_EVALUABLE")  # otro vigente en la competición: nunca se compara en silencio
             self.assertIn("vigente distinto del publicado", r["motivo"])
             self.assertEqual((self._aceptar(out, "aut13")["rc"], self._aceptar(out, "aut13")["vigente_sin"]), (1, ["aut13"]))
@@ -641,7 +641,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
         self.assertLess(i_dep, i_comp)  # falla en ~1 min, antes de gastar minutos de competición
         txt = pasos[i_dep]["run"]
         if "p80_cadenas.sh" in txt:  # T-697 (P80 1.3.0): el paso corre dentro de la imagen y su contenido está en el script
-            txt = (ROOT / "motor/herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
+            txt = (ROOT / "herramientas/p80_cadenas.sh").read_text(encoding="utf-8")
         self.assertIn("operacion/requirements-ensemble.lock", txt)
         for imp in ("import networkx", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                     "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree",
@@ -649,7 +649,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
                     "--no-deps", "pip freeze --all", "comm -23", 'pins("operacion/requirements.lock")'):
             self.assertIn(imp, txt)
         # lo que Ponderado importa de gerrychain (fuente) está en la comprobación
-        src = (ROOT / "motor/paquetes/deslinde/src/deslinde/ponderado.py").read_text(encoding="utf-8")  # T-257: Deslinde
+        src = (ROOT / "paquetes/deslinde/src/deslinde/ponderado.py").read_text(encoding="utf-8")  # T-257: Deslinde
         for linea in ("from gerrychain.tree.spanning_tree import _ordered_edge_ids", "from gerrychain import Graph, MarkovChain, Partition, updaters",
                       "from gerrychain.proposals import recom", "from gerrychain.tree import bipartition_tree"):
             self.assertIn(linea, src)

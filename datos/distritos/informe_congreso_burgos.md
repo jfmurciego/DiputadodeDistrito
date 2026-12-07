@@ -1,6 +1,6 @@
 # Nombres y comunidades de interés — congreso_burgos
 
-Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
+Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
 
 - Distritos: 3 (nombres únicos: 3)
 - Reglas: CAPITAL_PARTIDO 2, MUNICIPIO 1
@@ -8,10 +8,10 @@ Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0.
 
 ## C13 partidos judiciales partidos
 
-Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `motor/configuracion/partidos_judiciales.csv`.
+Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `configuracion/partidos_judiciales.csv`.
 - Partidos tocados por la provincia: 7
 - Partidos partidos entre distritos: 1
-- Cobertura: 100.0% de los municipios, 100.0% de la población (sin partido: 0, listados en `motor/configuracion/partidos_judiciales_no_conciliados.csv`).
+- Cobertura: 100.0% de los municipios, 100.0% de la población (sin partido: 0, listados en `configuracion/partidos_judiciales_no_conciliados.csv`).
 
 | Partido partido | Distritos |
 |---|---|

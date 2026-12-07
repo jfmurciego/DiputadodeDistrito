@@ -43,11 +43,11 @@ motores por esta actualización documental.
 
 ## Componentes GerryChain
 
-- `motor/ddd_core/m05_gerrychain_engine.py`: adaptador y motor alternativo.
-- `motor/ddd_ensemble/`: planificación, métricas, Pareto, reanudación y galería.
-- `motor/configuracion/ensemble/aragon.json`: contrato del primer piloto.
+- `ddd_core/m05_gerrychain_engine.py`: adaptador y motor alternativo.
+- `ddd_ensemble/`: planificación, métricas, Pareto, reanudación y galería.
+- `configuracion/ensemble/aragon.json`: contrato del primer piloto.
 - `operacion/requirements-ensemble.lock`: entorno aislado.
-- `motor/inputs/COMARCAS.csv`: relación municipal-comarcal fijada por SHA-256.
+- `inputs/COMARCAS.csv`: relación municipal-comarcal fijada por SHA-256.
 
 ## Archivado en esta limpieza
 

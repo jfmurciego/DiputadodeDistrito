@@ -23,9 +23,9 @@ jobs:
         run: |
           set +e
           mkdir -p lote/aragon .cache/ddd/preparacion ejecuciones/lote-aragon-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
-          bash motor/inputs/partes/reconstruir_fuentes.sh
+          bash inputs/partes/reconstruir_fuentes.sh
           docker build --pull -t ddd-lote-aragon:$GITHUB_SHA .
-          docker run --rm -e PARAMS=motor/territorios/aragon/config/aragon_2025.yaml -e DDD_RUN_ID=lote-aragon-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/.cache/ddd:/app/.cache/ddd" -v "$PWD/ejecuciones:/app/ejecuciones" --entrypoint bash ddd-lote-aragon:$GITHUB_SHA -lc 'set -e; for n in 01_preparar_base_territorial 02_construir_adyacencias 03_construir_grafo 04_generar_semillas 05_optimizar_distritos 06_consolidar_distritos; do python motor/modulos/$n.py --params "$PARAMS"; done'
+          docker run --rm -e PARAMS=territorios/aragon/config/aragon_2025.yaml -e DDD_RUN_ID=lote-aragon-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/.cache/ddd:/app/.cache/ddd" -v "$PWD/ejecuciones:/app/ejecuciones" --entrypoint bash ddd-lote-aragon:$GITHUB_SHA -lc 'set -e; for n in 01_preparar_base_territorial 02_construir_adyacencias 03_construir_grafo 04_generar_semillas 05_optimizar_distritos 06_consolidar_distritos; do python modulos/$n.py --params "$PARAMS"; done'
           rc=$?
           if [ "$rc" -eq 0 ]; then
             python3 - <<'PY'
@@ -51,14 +51,14 @@ jobs:
         run: |
           set +e
           mkdir -p lote/castilla_y_leon
-          bash motor/inputs/partes/reconstruir_fuentes.sh
+          bash inputs/partes/reconstruir_fuentes.sh
           docker build --pull -t ddd-lote-cyl:$GITHUB_SHA .
-          docker run --rm -e PARAMS=motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/territorios/castilla_y_leon:/app/motor/territorios/castilla_y_leon" --entrypoint bash ddd-lote-cyl:$GITHUB_SHA -lc 'set -e; for n in 01_preparar_base_territorial 02_construir_adyacencias 03_construir_grafo 04_generar_semillas 05_optimizar_distritos 06_consolidar_distritos; do python motor/modulos/$n.py --params "$PARAMS"; done'
+          docker run --rm -e PARAMS=territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/territorios/castilla_y_leon:/app/territorios/castilla_y_leon" --entrypoint bash ddd-lote-cyl:$GITHUB_SHA -lc 'set -e; for n in 01_preparar_base_territorial 02_construir_adyacencias 03_construir_grafo 04_generar_semillas 05_optimizar_distritos 06_consolidar_distritos; do python modulos/$n.py --params "$PARAMS"; done'
           rc=$?
           if [ "$rc" -eq 0 ]; then
             python3 - <<'PY'
           import pathlib,zipfile
-          b=pathlib.Path("motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025");o=pathlib.Path("lote/castilla_y_leon")
+          b=pathlib.Path("territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025");o=pathlib.Path("lote/castilla_y_leon")
           for s,t in [("castilla_y_leon_2025_m06_distritos.geojson.zip","castilla_y_leon_distritos.geojson"),("castilla_y_leon_2025_m06_secciones.geojson.zip","castilla_y_leon_secciones.geojson")]:
             with zipfile.ZipFile(b/s) as z:o.joinpath(t).write_bytes(z.read(next(x for x in z.namelist() if x.endswith(".geojson"))))
           PY
@@ -82,14 +82,14 @@ jobs:
           python3 - <<'PY'
           import csv,json,pathlib,statistics
           r=pathlib.Path(".");out={"findings":[],"contracts":{},"compactness":{},"margins":{}}
-          for k,p in [("aragon",r/"motor/territorios/aragon/config/aragon_2025.yaml"),("castilla_y_leon",r/"motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"),("extremadura",r/"motor/territorios/extremadura/config/extremadura_2025.yaml")]:
+          for k,p in [("aragon",r/"territorios/aragon/config/aragon_2025.yaml"),("castilla_y_leon",r/"territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"),("extremadura",r/"territorios/extremadura/config/extremadura_2025.yaml")]:
             lines=p.read_text(encoding="utf-8").splitlines()
             out["contracts"][k]={x.strip().split(":",1)[0]:x.strip().split(":",1)[1].strip() for x in lines if x.strip().startswith(("population_floor_ratio:","population_cap_ratio:","target_tolerance_ratio:","municipality_atomicity_limit_ratio:"))}
-          a=r/"datos/resultados/ejecuciones";b=r/"motor/territorios/aragon/resultados/ejecuciones"
+          a=r/"datos/resultados/ejecuciones";b=r/"territorios/aragon/resultados/ejecuciones"
           if a.exists() and b.exists():
             common={p.relative_to(a) for p in a.rglob("*") if p.is_file()} & {p.relative_to(b) for p in b.rglob("*") if p.is_file()}
             out["findings"].append({"id":"duplicate_root_aragon_evidence","files":len(common),"equal":sum((a/p).read_bytes()==(b/p).read_bytes() for p in common)})
-          for k,p,pop,n,cap in [("aragon",r/"motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",1364621,67,1.75),("castilla_y_leon",r/"motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",2401221,82,1.75),("extremadura",r/"motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",1053345,65,1.50)]:
+          for k,p,pop,n,cap in [("aragon",r/"territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",1364621,67,1.75),("castilla_y_leon",r/"territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",2401221,82,1.75),("extremadura",r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",1053345,65,1.50)]:
             rows=list(csv.DictReader(p.open(encoding="utf-8")));q=[float(x["polsby_popper"]) for x in rows];d=[float(x["district_pop"]) for x in rows]
             out["compactness"][k]={"median":statistics.median(q),"minimum":min(q),"below_0_15":sum(x<.15 for x in q)}
             out["margins"][k]={"hard_cap":pop/n*cap,"max_district_pop":max(d),"margin_to_cap":pop/n*cap-max(d)}

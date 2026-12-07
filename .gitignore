@@ -11,10 +11,10 @@ siel-andalucia-2026.zip
 visor/v2/datos/secciones/
 visor/v2/datos/rotacion.json
 visor/v2/datos/territorial.json
-motor/inputs/reconstruido/
+inputs/reconstruido/
 capturas_t119/
 
 # T-281: paquete de propiedad intelectual (ZIP y PDF se generan fuera de git; solo se versiona el README)
 documentacion/propiedad_intelectual/*
 !documentacion/propiedad_intelectual/README.md
-motor/territorios/*/config/*_h20[0-9][0-9]_[0-9][0-9].yaml
+territorios/*/config/*_h20[0-9][0-9]_[0-9][0-9].yaml

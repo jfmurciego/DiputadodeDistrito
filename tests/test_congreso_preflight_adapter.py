@@ -21,14 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def module(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / 'motor/modulos' / name)
+    spec = importlib.util.spec_from_file_location(name, ROOT / 'modulos' / name)
     result = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(result)
     return result
 
 
 def sample():
-    c = json.loads((ROOT / 'motor/territorios/congreso/contrato_congreso_2026.json').read_text())
+    c = json.loads((ROOT / 'territorios/congreso/contrato_congreso_2026.json').read_text())
     binding = {kind: {key: c['sources'][kind][key] for key in ('edition', 'sha256')}
                for kind in ('geometry', 'population')}
     nodes = [{'id': ident, 'CPRO': '39', 'CUMUN': '39001', 'pop': pop,
@@ -46,7 +46,7 @@ def validate(sample):
 class CongressPreflightAdapterTests(unittest.TestCase):
     def test_source_binding_matches_accredited_manifest(self):
         contract, _, _, binding = sample()
-        manifest = json.loads((ROOT / 'motor/territorios/congreso/fuentes/ine_2025_2025/manifest.json').read_text())
+        manifest = json.loads((ROOT / 'territorios/congreso/fuentes/ine_2025_2025/manifest.json').read_text())
         self.assertEqual(manifest['edition'], 2025)
         for kind in ('geometry', 'population'):
             self.assertEqual(binding[kind]['edition'], manifest['edition'])

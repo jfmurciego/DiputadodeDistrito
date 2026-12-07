@@ -8,7 +8,7 @@ CAMBIOS: (b) 2019-11 oficial: total 350 y dos provincias contrastadas con el BOE
 ANTERIOR: legacy/tests/test_generar_hemiciclo_v1.0.0_20261107.py
 FUNCIÓN: dos provincias sintéticas (Soria y Teruel): D'Hondt con barrera, agrupación de partidos, un escaño por distrito,
   (b) «sin fuente» y provincias que faltan calculadas de los datos. Con DDD_MESA_ZIP (ZIP por mesa) contrasta las 52 circunscripciones,
-  escaño a escaño, con el oficial del BOE (motor/configuracion/resultados_oficiales_congreso_2023.csv).
+  escaño a escaño, con el oficial del BOE (configuracion/resultados_oficiales_congreso_2023.csv).
 """
 import os
 import sys
@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import generar_hemiciclo as g  # noqa: E402
 
 # Soria: 2 escaños; A 500, B 300, C 20 (bajo el 3 %) → A1 B1. Teruel: 3 escaños; A 500, B 400, C 100 → A2 B1.

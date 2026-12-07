@@ -70,7 +70,7 @@ class ClasificacionWebNavegador(unittest.TestCase):
                 self.assertEqual(self._salida(files), "web_navegador=true")
 
     def test_no_corre_sin_nada_de_la_web(self):
-        for files in ("motor/herramientas/x.py\ndocs/x.md", "tests/test_otro.py", "", "web/visor/v3/v3.js", ".github/workflows/p10-fuentes.yml"):
+        for files in ("herramientas/x.py\ndocs/x.md", "tests/test_otro.py", "", "web/visor/v3/v3.js", ".github/workflows/p10-fuentes.yml"):
             with self.subTest(files):
                 self.assertEqual(self._salida(files), "web_navegador=false")
 

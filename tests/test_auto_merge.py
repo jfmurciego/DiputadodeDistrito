@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 
 import decidir_auto_merge as dam  # noqa: E402
 
@@ -83,8 +83,8 @@ class CasoPR458(unittest.TestCase):
         ok = checks({"status": "completed", "conclusion": "success"})
         self.assertEqual(dam.decidir(pr(changed_files=1), ok, SHA, REPO, ficheros=[{"filename": "docs/x.md"}])["decision"], "FUSIONAR")
         for f in ({"filename": ".github/workflows/p90-automatico.yml"}, {"filename": ".claude/hooks/guardia_git.py"},
-                  {"filename": ".claude/settings.json"}, {"filename": "motor/herramientas/decidir_auto_merge.py"},
-                  {"filename": "motor/configuracion/controles_obligatorios.yaml"},
+                  {"filename": ".claude/settings.json"}, {"filename": "herramientas/decidir_auto_merge.py"},
+                  {"filename": "configuracion/controles_obligatorios.yaml"},
                   {"filename": "docs/x.yml", "previous_filename": ".github/workflows/p40-publicacion.yml"}):
             self.assertEqual(dam.decidir(pr(changed_files=1), ok, SHA, REPO, ficheros=[f])["decision"], "NO", f)
         self.assertEqual(dam.decidir(pr(changed_files=3), ok, SHA, REPO, ficheros=[{"filename": "docs/x.md"}])["decision"], "NO")
@@ -157,7 +157,7 @@ class Workflow(unittest.TestCase):
     def test_decide_por_el_check_run_del_sha_antes_de_fusionar(self):
         s = self.script
         self.assertIn("commits/$SHA/check-runs?check_name=pruebas", s)
-        self.assertIn("motor/herramientas/decidir_auto_merge.py", s)
+        self.assertIn("herramientas/decidir_auto_merge.py", s)
         self.assertLess(s.index("decidir_auto_merge.py"), s.index("/merge"))
         self.assertNotIn("gh pr merge", s)  # T-505: REST con título y cuerpo explícitos
         self.assertIn('-X PUT "repos/$GITHUB_REPOSITORY/pulls/$pr/merge"', s)

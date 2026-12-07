@@ -11,7 +11,7 @@ QUÉ HACE (sin red ni claves):
      de la P00) saca cada `producto_r2.py subir|conservar` y calcula su clave con las expresiones reales (evaluador de
      `tests/test_t690_ensayo_campana.py`) para los N territorios de `ddd_core.territorio_ids.ids_nuevos()` en la misma run.
      Ninguna clave se repite entre territorios ni dentro de uno; las claves fijas que alcanza la cadena son solo las previstas.
-  2. Una run con los N: la herramienta real (`motor/herramientas/producto_r2.py`, en proceso) sube cada producto del camino de
+  2. Una run con los N: la herramienta real (`herramientas/producto_r2.py`, en proceso) sube cada producto del camino de
      éxito, conserva el M06 y la auditoría de cada territorio en `arc-p/m06/` y P40 los baja con la identidad del manifiesto.
      El transporte de R2 es un bucket en disco con el formato de la `aws` de prueba de `test_t598b_producto_r2` (solo cambia
      la CLI por una función: mismas órdenes, mismos códigos). Cuenta objetos, bytes de índice y llamadas a R2 por operación.

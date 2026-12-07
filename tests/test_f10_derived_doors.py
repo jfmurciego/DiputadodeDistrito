@@ -30,7 +30,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
 SNAPSHOTS = json.loads((ROOT / "tests/fixtures/f10_auto/snapshots.json").read_text())
-PLAN_OVERLAY = json.loads((ROOT / "motor/configuracion/puertas_f10.v1.json").read_text())
+PLAN_OVERLAY = json.loads((ROOT / "configuracion/puertas_f10.v1.json").read_text())
 AUTHORIZATIONS = {
     "local_read_only": ["investigation", "diagnostics", "local_tests", "independent_review", "preserve_evidence"]
 }
@@ -109,7 +109,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
     # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); evidencia con run_id y sha256 fijos
     def test_valencia_2023_geometry_evidence_records_full_m02_contract(self):
         evidence = next(
-            ROOT.glob("motor/territorios/comunidad_valenciana/evidencia/fuentes_territoriales/2025/94f094a23493448d9ee38f1b51fe6f73dd0f29b6b7a4410eae8bb5a170c38d62/39315133646/evidencia_geometrica.json")
+            ROOT.glob("territorios/comunidad_valenciana/evidencia/fuentes_territoriales/2025/94f094a23493448d9ee38f1b51fe6f73dd0f29b6b7a4410eae8bb5a170c38d62/39315133646/evidencia_geometrica.json")
         )
         data = json.loads(evidence.read_text(encoding="utf-8"))
         m02 = data["m02"]
@@ -161,7 +161,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
         rereg = copy.deepcopy(receipt)
         rereg["run_id"] = int(receipt["run_id"]) + 1
         rereg["artifact_sha256"] = "1" * 64
-        args = dict(territory_id="extremadura", receipt_path="motor/territorios/extremadura/otro/receipt.json",
+        args = dict(territory_id="extremadura", receipt_path="territorios/extremadura/otro/receipt.json",
                     receipt_sha256="2" * 64, dossier_row=dossier_row)
         check_territorial_evidence(rereg, **args)
         older = copy.deepcopy(rereg); older["run_id"] = int(receipt["run_id"]) - 1
@@ -197,7 +197,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
         self.assertTrue(all(row["does_not_require_global_f10_closed"] for row in PLAN_OVERLAY["activities"]))
         registered = [row for row in PLAN_OVERLAY["activities"] if row["task_spec_registered"]]
         self.assertEqual(4, len(registered))
-        self.assertTrue(all(row["task_spec_path"].startswith("motor/configuracion/f10_auto_tareas.json#")
+        self.assertTrue(all(row["task_spec_path"].startswith("configuracion/f10_auto_tareas.json#")
                             for row in registered))
         self.assertEqual(64, len({row["task_spec_sha256"] for row in registered}.pop()))
         self.assertFalse(PLAN_OVERLAY["activities"][-1]["task_spec_registered"])
@@ -215,7 +215,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
         self.assertEqual("READY_LOCAL", work["aragon"]["state"])
 
     def test_card_without_complete_validator_coverage_is_not_selectable(self):
-        registry = json.loads((ROOT / "motor/configuracion/f10_auto_tareas.json").read_text())
+        registry = json.loads((ROOT / "configuracion/f10_auto_tareas.json").read_text())
         registry["cards"][0]["spec"]["validators"][0]["covers"] = [0]
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
             card_path = Path(directory) / "broken-card.json"

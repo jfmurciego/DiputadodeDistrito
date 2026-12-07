@@ -16,7 +16,7 @@ Mantiene el estado en ficheros, no en el chat. Mínimo consumo; respuestas corta
 3. Registro: ya no se numera a mano; cada PR deja su entrada en `docs/registro/` y el job «Numeración del Registro»
    la numera al fusionar. Los cierres «T-xx · estado · qué · PR #n@sha7 · efectos: <efecto>=<estado> · siguiente · bloqueo · ref de autorización» llegan al Coordinador, que te escala solo lo que
    necesita decisión. Planifica por olas; cada ola, chat nuevo que lee `PLAN.md` y `docs/ESTADO.md`.
-4. Ficheros compartidos (workflows, política, catálogo, `motor/herramientas/`, `motor/modulos/`, `motor/ddd_core/`): como mucho dos
+4. Ficheros compartidos (workflows, política, catálogo, `herramientas/`, `modulos/`, `ddd_core/`): como mucho dos
    escritores; da turno exclusivo y anótalo en el plan.
 5. Lanzamientos: los pide el implementador al Coordinador, que los pasa al planificador y este al chat operador (único que lanza). Las órdenes de
    lanzar, fusionar o publicar las confirma el propietario en el chat que ejecuta, no por mensaje entre sesiones.
@@ -48,7 +48,7 @@ Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno
 `external_metadata.context_usage.used_tokens` ≥ 70 % de `autocompact_state.threshold`, abre el relevo (D-160).
 1. Lecciones con `/cierre-sesion`.
 2. `docs/TRASPASO_PLANIFICADOR_AAAA-MM-DD.md`: estado, sesiones vivas con sus ids, pendientes y encargos; PR de solo docs.
-3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `motor/configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `planificador` y lee el traspaso y los ids.
+3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `planificador` y lee el traspaso y los ids.
 4. Avisa con `send_message` a los otros dos roles (Coordinador y Operador), no a ti.
 5. La sucesora confirma que ha leído y archiva a la predecesora.
 Límite de linaje: `create_session` tiene tope de profundidad (hoy 8); la profundidad es `lineage.depth` de `get_session` («lineage depth 6, limit 8»). En profundidad 7 o más NO crees sucesora: deja el

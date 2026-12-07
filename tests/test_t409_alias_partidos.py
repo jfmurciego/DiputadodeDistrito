@@ -18,12 +18,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import alias_partidos_generales as ap  # noqa: E402
 import doble_vuelta as dv  # noqa: E402
 
-ALIAS = ROOT / "motor/configuracion/alias_partidos_generales.csv"
-BLOQUES = ROOT / "motor/configuracion/bloques_partidos_2026-11-25.csv"
+ALIAS = ROOT / "configuracion/alias_partidos_generales.csv"
+BLOQUES = ROOT / "configuracion/bloques_partidos_2026-11-25.csv"
 
 
 def tabla():
@@ -53,10 +53,10 @@ class TablaVersionada(unittest.TestCase):
         self.assertEqual(falta, [])
 
     def test_cobertura_total_salvo_el_resto_declarado(self):
-        r = json.loads((ROOT / "motor/configuracion/alias_partidos_generales.json").read_text(encoding="utf-8"))
+        r = json.loads((ROOT / "configuracion/alias_partidos_generales.json").read_text(encoding="utf-8"))
         self.assertEqual([(c["eleccion"], c["id_fuente"], c["candidatos"]) for c in r["conflictos"]],
                          [("201111", "LA IZQUIERDA PLURAL", ["CHA-IU", "IU"])])
-        pend = list(csv.DictReader(open(ROOT / "motor/configuracion/alias_partidos_generales_pendientes.csv", encoding="utf-8", newline="")))
+        pend = list(csv.DictReader(open(ROOT / "configuracion/alias_partidos_generales_pendientes.csv", encoding="utf-8", newline="")))
         self.assertEqual([(p["eleccion"], p["id_fuente"]) for p in pend], [("201111", "LA IZQUIERDA PLURAL")])
         for k, c in r["cobertura_votos"].items():
             if k != "201111/BOE":

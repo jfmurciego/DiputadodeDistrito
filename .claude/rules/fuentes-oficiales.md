@@ -1,11 +1,11 @@
 ---
 paths:
-  - "motor/herramientas/adquirir_fuentes_oficiales.py"
-  - "motor/herramientas/espejo_*.py"
-  - "motor/herramientas/subir_fuentes_r2.py"
-  - "motor/herramientas/reagregacion_autonomicas.py"
-  - "motor/orchestracion/espejo_*.json"
-  - "motor/orchestracion/fuentes_r2.json"
+  - "herramientas/adquirir_fuentes_oficiales.py"
+  - "herramientas/espejo_*.py"
+  - "herramientas/subir_fuentes_r2.py"
+  - "herramientas/reagregacion_autonomicas.py"
+  - "orchestracion/espejo_*.json"
+  - "orchestracion/fuentes_r2.json"
   - "docs/ESTUDIOS/T683_*/**"
   - "docs/ESTUDIOS/T691_*/**"
 ---

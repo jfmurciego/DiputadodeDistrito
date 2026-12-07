@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("estado", ROOT / "motor/herramientas/generar_estado_operativo.py")
+spec = importlib.util.spec_from_file_location("estado", ROOT / "herramientas/generar_estado_operativo.py")
 estado = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(estado)
 
@@ -42,8 +42,8 @@ class ParadaSoloPublicacion(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             self.assertEqual(estado._published_territories(root), set())
-            (root / "motor/orchestracion").mkdir()
-            (root / "motor/orchestracion/publicaciones_visor.json").write_text(
+            (root / "orchestracion").mkdir()
+            (root / "orchestracion/publicaciones_visor.json").write_text(
                 json.dumps({"products": [{"territory_id": "nac27"}, {"id": "sin-territorio"}]}),
                 encoding="utf-8",
             )

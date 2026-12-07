@@ -121,7 +121,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
             self.assertIn(module, steps[verify_index]["run"])
 
         validator = (
-            ROOT / "motor/herramientas" / "validar_puerta_ejecucion.py"
+            ROOT / "herramientas" / "validar_puerta_ejecucion.py"
         ).read_text(encoding="utf-8")
         self.assertIn(
             "from herramientas.seleccionar_paquete_fuentes import validate_prepared_package",

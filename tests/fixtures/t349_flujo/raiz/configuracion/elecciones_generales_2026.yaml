@@ -13,7 +13,7 @@ fuente:
   boe: BOE-A-2026-20742
   url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-20742
   sha256_xml: 5e1ae58f61d1031e085a1e60d1cccd86dd28d72639dd4d2b0ffded9ae5cb565e
-  escanos_csv: motor/configuracion/escanos_oficiales_congreso_2026.csv
+  escanos_csv: configuracion/escanos_oficiales_congreso_2026.csv
 total_escanos: 350
 circunscripciones:
 - {territory_id: nac01, codigo: '01', election_id: congreso_alava_2026-11-29, escanos_2026: 4, escanos_2023: 4}

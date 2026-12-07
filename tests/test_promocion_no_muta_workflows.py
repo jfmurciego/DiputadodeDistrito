@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class PromotionMustNotMutateWorkflowTests(unittest.TestCase):
     def test_promoters_do_not_reference_workflow_files_as_mutation_targets(self):
         paths = [
-            ROOT / "motor/herramientas/promover_catalogo_operacional.py",
-            ROOT / "motor/herramientas/promover_catalogo_tras_preparacion.py",
+            ROOT / "herramientas/promover_catalogo_operacional.py",
+            ROOT / "herramientas/promover_catalogo_tras_preparacion.py",
             ROOT / "tests/fixtures/p10_vistas/_p12-electorales.yml",
             ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml",
         ]

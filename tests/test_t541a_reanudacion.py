@@ -22,17 +22,17 @@ FUENTE_NAC43 = "f36561673844a23192795d1f39b836286a20191131c12bec2a18412c3901ea42
 
 def _arbol(base: Path) -> Path:
     """Árbol mínimo: seis módulos, un ddd_core compartido por M04 y M05, y el contrato de `tx` 2026."""
-    (base / "motor/modulos").mkdir()
-    (base / "motor/ddd_core").mkdir()
-    (base / "motor/ddd_core" / "comun.py").write_text("X = 1\n", encoding="utf-8")
+    (base / "modulos").mkdir()
+    (base / "ddd_core").mkdir()
+    (base / "ddd_core" / "comun.py").write_text("X = 1\n", encoding="utf-8")
     for etapa, rel in R.ETAPAS.items():
         cuerpo = f"# {etapa}\n" + ("from ddd_core import comun\n" if etapa in ("M04", "M05") else "")
         (base / rel).write_text(cuerpo, encoding="utf-8")
-    (base / "motor/territorios" / "tx" / "config").mkdir(parents=True)
-    (base / "motor/ddd_core" / "m05_gerrychain_engine.py").write_text("G = 1\n", encoding="utf-8")
+    (base / "territorios" / "tx" / "config").mkdir(parents=True)
+    (base / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 1\n", encoding="utf-8")
     (base / "operacion").mkdir()
     (base / "operacion/requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
-    (base / "motor/territorios" / "tx" / "config" / "tx_2026.yaml").write_text(
+    (base / "territorios" / "tx" / "config" / "tx_2026.yaml").write_text(
         "meta: {territory_id: tx}\nsource: {package_sha256: " + FUENTE_A + "}\n", encoding="utf-8")
     return base
 
@@ -85,7 +85,7 @@ class Reanudacion(unittest.TestCase):
     def test_cambio_en_ddd_core_de_m04_no_toca_m01_m03(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        (self.root / "motor/ddd_core" / "comun.py").write_text("X = 2\n", encoding="utf-8")
+        (self.root / "ddd_core" / "comun.py").write_text("X = 2\n", encoding="utf-8")
         p = self._plan(almacen)
         self.assertEqual(_acciones(p), ["saltar"] * 3 + ["ejecutar"] * 3)
 
@@ -99,7 +99,7 @@ class Reanudacion(unittest.TestCase):
     def test_cambiar_el_contrato_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        with (self.root / "motor/territorios/tx/config/tx_2026.yaml").open("a", encoding="utf-8") as f:
+        with (self.root / "territorios/tx/config/tx_2026.yaml").open("a", encoding="utf-8") as f:
             f.write("# x\n")
         self.assertEqual(_acciones(self._plan(almacen)), ["ejecutar"] * 6)
 
@@ -110,7 +110,7 @@ class Reanudacion(unittest.TestCase):
         self.assertEqual(_acciones(self._plan(almacen, fuentes=FUENTE_B)), ["ejecutar"] * 6)
 
     def test_sin_fuentes_falla_y_no_cae_al_contrato(self):
-        for malas in ("", None, "motor/inputs/seccionado_2025.zip"):
+        for malas in ("", None, "inputs/seccionado_2025.zip"):
             with self.assertRaises(ValueError, msg=repr(malas)):
                 self._plan(R.AlmacenMemoria(), fuentes=malas)
         with self.assertRaises(TypeError):
@@ -150,11 +150,11 @@ class Reanudacion(unittest.TestCase):
                 self._plan(R.AlmacenMemoria(), parametros=malos)
 
     def test_motor2_codigo_y_datos_repiten_m05_y_m06(self):
-        (self.root / "motor/ddd_motor2").mkdir()
-        (self.root / "motor/ddd_motor2" / "gen.py").write_text("A = 1\n", encoding="utf-8")
+        (self.root / "ddd_motor2").mkdir()
+        (self.root / "ddd_motor2" / "gen.py").write_text("A = 1\n", encoding="utf-8")
         (self.root / "datos" / "composicion").mkdir(parents=True)
         (self.root / "datos" / "composicion" / "tx.csv").write_text("s,d\n1,0\n", encoding="utf-8")
-        for cambio in (lambda: (self.root / "motor/ddd_motor2" / "gen.py").write_text("A = 2\n", encoding="utf-8"),
+        for cambio in (lambda: (self.root / "ddd_motor2" / "gen.py").write_text("A = 2\n", encoding="utf-8"),
                        lambda: (self.root / "datos" / "composicion" / "tx.csv").write_text("s,d\n1,1\n", encoding="utf-8")):
             almacen = R.AlmacenMemoria()
             self._hacer_todo(almacen)
@@ -179,7 +179,7 @@ class Reanudacion(unittest.TestCase):
     def test_gerrychain_dinamico_repite_m05_y_m06(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        (self.root / "motor/ddd_core" / "m05_gerrychain_engine.py").write_text("G = 2\n", encoding="utf-8")
+        (self.root / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 2\n", encoding="utf-8")
         self.assertEqual(_acciones(self._plan(almacen)), ["saltar"] * 4 + ["ejecutar"] * 2)
 
     def test_cambiar_requirements_lock_lo_repite_todo(self):

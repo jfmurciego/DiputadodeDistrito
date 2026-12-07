@@ -13,12 +13,12 @@ archivado: cambiar M02/M03 cambia lo que se calcula. La batería nunca va a ine.
   en la clave vieja. Toda entrada de índice (`fuentes_r2.json`, `archivo_r2.json`, `almacen_m06_r2.json`, el fijado de la doble vuelta) puede llevar
   `clave_anterior` (en la doble vuelta, `informe_clave_anterior` y `clave_r2_anterior`) junto a la clave nueva: se prueba solo si falta el objeto
   nuevo; un sha256 distinto falla cerrado. Se quita al borrar lo viejo (D-178).
-- Índice versionado: `motor/orchestracion/fuentes_r2.json` (huellas medidas de las fuentes INE que consume P10 y la de Interior). El job de
+- Índice versionado: `orchestracion/fuentes_r2.json` (huellas medidas de las fuentes INE que consume P10 y la de Interior). El job de
   archivado deja `ARCHIVO_PAQUETES_P10.json` (clave, sha256 del zip, bytes, `package_sha256`, run de origen, fecha) como artefacto.
 - La poda (`podar_r2.py`) solo borra claves `ddd-state-*` de su lista aprobada: nada bajo `arc-e/`.
 
 Comprobar un objeto: (1) panel de Cloudflare R2 → bucket → `arc-e/paquetes-p10/`: debe existir `<package_sha256>.zip` del territorio
-(su `package_sha256` está en `motor/territorios/<id>/config/<id>_2025.yaml`). (2) Descárgalo y, en PowerShell,
+(su `package_sha256` está en `territorios/<id>/config/<id>_2025.yaml`). (2) Descárgalo y, en PowerShell,
 `Get-FileHash -Algorithm SHA256 .\<fichero>.zip` y compáralo con el `sha256_zip` de `ARCHIVO_PAQUETES_P10.json`; dentro, el bundle
 (`prepared_sources.zip`) debe dar el `package_sha256` del contrato.
 

@@ -4,7 +4,7 @@
 **Objetivo:** eliminar el bootstrap manual/Git LFS de las dos fuentes territoriales grandes.
 
 ## Decisión
-Las fuentes públicas del INE no se trocean ni se almacenan como binarios grandes en GitHub. El workflow las materializa cuando M01-M03 necesitan reconstruirse. La adquisición queda encapsulada en `motor/herramientas/adquirir_fuentes_ine.py`.
+Las fuentes públicas del INE no se trocean ni se almacenan como binarios grandes en GitHub. El workflow las materializa cuando M01-M03 necesitan reconstruirse. La adquisición queda encapsulada en `herramientas/adquirir_fuentes_ine.py`.
 
 ## Fuentes
 - Población: tabla INE 65034, CSV oficial.

@@ -16,7 +16,7 @@ from ddd_core import m04_seed_engine as canonical
 from ddd_core.config import hard_limits
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRYPOINT_PATH = ROOT / "motor/modulos" / "04_generar_semillas.py"
+ENTRYPOINT_PATH = ROOT / "modulos" / "04_generar_semillas.py"
 
 spec = importlib.util.spec_from_file_location("ddd_m04_entrypoint_default_regression", ENTRYPOINT_PATH)
 entrypoint = importlib.util.module_from_spec(spec)
@@ -26,16 +26,16 @@ spec.loader.exec_module(entrypoint)
 
 CASES = {
     "aut02": {
-        "params": ROOT / "motor/territorios/aut02/config/aut02_2025.yaml",
-        "graph": ROOT / "motor/territorios/aut02/resultados/ejecuciones/gh-34599224954-1/M03/grafo.json",
-        "composition": ROOT / "motor/territorios/aut02/resultados/ejecuciones/gh-34599224954-1/M06/composicion_distritos.csv",
+        "params": ROOT / "territorios/aut02/config/aut02_2025.yaml",
+        "graph": ROOT / "territorios/aut02/resultados/ejecuciones/gh-34599224954-1/M03/grafo.json",
+        "composition": ROOT / "territorios/aut02/resultados/ejecuciones/gh-34599224954-1/M06/composicion_distritos.csv",
         "k": 67,
         "province_districts": {"22": 11, "44": 7, "50": 49},
     },
     "aut07": {
-        "params": ROOT / "motor/territorios/aut07/config/aut07_2025.yaml",
-        "graph": ROOT / "motor/territorios/aut07/resultados/ejecuciones/gh-34701897922-1/M03/grafo.json",
-        "composition": ROOT / "motor/territorios/aut07/resultados/ejecuciones/gh-34701897922-1/M06/composicion_distritos.csv",
+        "params": ROOT / "territorios/aut07/config/aut07_2025.yaml",
+        "graph": ROOT / "territorios/aut07/resultados/ejecuciones/gh-34701897922-1/M03/grafo.json",
+        "composition": ROOT / "territorios/aut07/resultados/ejecuciones/gh-34701897922-1/M06/composicion_distritos.csv",
         "k": 82,
         "province_districts": {
             "05": 6, "09": 12, "24": 15, "34": 6, "37": 11,

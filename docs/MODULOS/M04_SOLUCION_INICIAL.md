@@ -47,12 +47,12 @@ El número de piezas de un municipio dividido se decidía solo con su población
 En 7.6.7 el alivio de residuos (módulo 1.1.0) admite además una cadena de dos saltos: si ningún municipio del distrito sobre el techo linda con un residual, pasa uno a un distrito vecino sin residual y desde allí traslada otro al residual, que cede el exceso a sus núcleos. Caso (T-44, Málaga con Fuengirola exenta de suelo): Benalmádena pasa con Alhaurín de la Torre y Torremolinos al residual de Málaga.
 
 ## Exención de techo de una partición atómica (entrada 7.6.8)
-El preflight de población usa el techo efectivo de cada partición con `motor/ddd_core/population_cap_exemptions.py`, la misma regla que M05, M06, el validador y motor2. Solo una partición de `validation.population_cap_exempt_partitions` con K=1 y decisión del propietario queda sin techo: su distrito es la partición entera. Sin la clave nada cambia (composiciones idénticas bit a bit en Huesca, La Rioja, Congreso La Rioja, Santa Cruz de Tenerife y Las Palmas 2025). Caso (T-235, D-83): Lanzarote y La Graciosa (35-G01) con el padrón 2025, 166.878 hab. = 1,424 de la media frente al techo 1,40.
+El preflight de población usa el techo efectivo de cada partición con `ddd_core/population_cap_exemptions.py`, la misma regla que M05, M06, el validador y motor2. Solo una partición de `validation.population_cap_exempt_partitions` con K=1 y decisión del propietario queda sin techo: su distrito es la partición entera. Sin la clave nada cambia (composiciones idénticas bit a bit en Huesca, La Rioja, Congreso La Rioja, Santa Cruz de Tenerife y Las Palmas 2025). Caso (T-235, D-83): Lanzarote y La Graciosa (35-G01) con el padrón 2025, 166.878 hab. = 1,424 de la media frente al techo 1,40.
 
 ## Formación global de Deslinde 1.4 (entrada 7.7.0, T-666)
 Si la formación por etapas se para, o su salida no cumple el núcleo de reglas de Deslinde y la optimización canónica
 (sondeada sobre una copia temporal) tampoco la repara, entra la formación global exacta de Deslinde 1.4
-(`motor/paquetes/deslinde/src/deslinde/formacion.py`, adaptador `motor/ddd_core/m04_formacion_global.py`). Decide a la vez cuántos
+(`paquetes/deslinde/src/deslinde/formacion.py`, adaptador `ddd_core/m04_formacion_global.py`). Decide a la vez cuántos
 distritos propios tiene cada municipio partido, su único trozo mixto y la agrupación de los municipios enteros, con
 las reglas de hoy (K y cuota, suelo y techo, exenciones declaradas, atomicidad, disciplina municipal, contigüidad).
 Escribe el mismo formato (`U<i>` cerrados, `R` mixto, `M` enteros) o para con `FORMACION_GLOBAL_CERTIFICADO` y un
@@ -61,7 +61,7 @@ certificado de infactibilidad (`*_m04_certificado_infactibilidad.json`). Agotar 
 
 ## Entradas con código (entrada 7.8.0, Deslinde 1.5, T-666b)
 Antes de cualquier formación, M04 valida la geometría M01 y el grafo M03 (con los enlaces declarados) con
-`motor/paquetes/deslinde/src/deslinde/entradas.py`. Cada defecto para con su código, nunca se rellena:
+`paquetes/deslinde/src/deslinde/entradas.py`. Cada defecto para con su código, nunca se rellena:
 `ENTRADA_POBLACION_FALTA` (sección sin nodo o nodo sin población entera ≥ 0), `ENTRADA_SIN_GEOMETRIA` (nodo sin
 sección o geometría nula o vacía) y `ENTRADA_MUNICIPIO_NO_CONEXO` (un municipio en varios trozos que ningún enlace
 declarado une). Las provincias que hoy pasan no tienen ningún defecto: su salida no cambia.
@@ -69,7 +69,7 @@ declarado une). Las provincias que hoy pasan no tienen ningún defecto: su salid
 ## Islas en la formación global (Deslinde 1.6, adaptador 1.2.0, T-666b)
 La formación global admite las exenciones por partición (suelo: todos los distritos de la partición; techo: solo con
 un distrito, D-83). Una partición de un distrito es la partición entera, o un certificado aritmético de su clase. El
-informe lleva `componentes` (`motor/paquetes/deslinde/src/deslinde/componentes.py`): componentes físicos (grafo con los enlaces
+informe lleva `componentes` (`paquetes/deslinde/src/deslinde/componentes.py`): componentes físicos (grafo con los enlaces
 declarados), reparto exacto de K entre ellos (menor desviación máxima; Hamilton como desempate) frente al declarado, y
 los certificados de clase: «isla menor que un distrito», «isla entre suelo y techo» (peldaño ①: n distritos exentos de
 suelo) e «isla indivisible mayor que el techo» (peldaño ②: un distrito exento de techo, solo si ① no la puede partir),
@@ -99,7 +99,7 @@ el certificado y los peldaños usados.
 ## Plan con escalera como salida de M04 (adaptador 1.4.0, T-687)
 Si la escalera llega a un plan que cumple el núcleo con sus relajaciones y solo usa los peldaños ②, ③ o ④, ese plan
 **es la salida de M04**. El certificado se escribe junto a ella (`*_m04_certificado_escalera.json`,
-`motor/ddd_core/escalera_d268.py`), ligado al plan (sha256 de los pares sección → distrito), con la clase, el peldaño y las
+`ddd_core/escalera_d268.py`), ligado al plan (sha256 de los pares sección → distrito), con la clase, el peldaño y las
 unidades del núcleo. M05, M06 y el validador aceptan esas relajaciones con él, y solo en sus municipios:
 - ②: el distrito del municipio, sin techo y sin R-MUN-MIN;
 - ③: el municipio se puede partir (R-MUN-MAX);

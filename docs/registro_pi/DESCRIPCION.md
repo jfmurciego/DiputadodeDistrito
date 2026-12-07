@@ -6,7 +6,7 @@ FECHA: 2026-11-23
 ESTADO: candidato
 CAMBIOS: 1.0.0 — fichero nuevo (T-281).
 MOTIVO: D-196: la copia identificativa del Registro de la Propiedad Intelectual lleva una descripción del programa en
-  lenguaje llano. La imprime `motor/herramientas/preparar_paquete_pi.py` tras la portada (sin esta cabecera).
+  lenguaje llano. La imprime `herramientas/preparar_paquete_pi.py` tras la portada (sin esta cabecera).
 ANTERIOR: ninguna (fichero nuevo)
 -->
 # Descripción del programa

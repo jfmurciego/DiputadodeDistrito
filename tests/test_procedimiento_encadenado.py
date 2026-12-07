@@ -21,12 +21,12 @@ class ModularChainIntegrationTests(unittest.TestCase):
         root = Path(raw)
         (root / "operacion").mkdir()
         shutil.copy2(ROOT / "operacion/procedimiento.sh", root / "operacion/procedimiento.sh")
-        (root / "motor/modulos").mkdir()
-        (root / "motor/herramientas").mkdir()
-        shutil.copy2(ROOT / "motor/herramientas/validar_fuentes_reanudacion.py", root / "motor/herramientas/validar_fuentes_reanudacion.py")
-        shutil.copy2(ROOT / "motor/herramientas/politica_reutilizacion_fuentes.py", root / "motor/herramientas/politica_reutilizacion_fuentes.py")
+        (root / "modulos").mkdir()
+        (root / "herramientas").mkdir()
+        shutil.copy2(ROOT / "herramientas/validar_fuentes_reanudacion.py", root / "herramientas/validar_fuentes_reanudacion.py")
+        shutil.copy2(ROOT / "herramientas/politica_reutilizacion_fuentes.py", root / "herramientas/politica_reutilizacion_fuentes.py")
         for stage in range(1, 9):
-            script = root / "motor/modulos" / {
+            script = root / "modulos" / {
                 1: "01_preparar_base_territorial.py",
                 2: "02_construir_adyacencias.py",
                 3: "03_construir_grafo.py",
@@ -41,12 +41,12 @@ class ModularChainIntegrationTests(unittest.TestCase):
                 "p=argparse.ArgumentParser(); p.add_argument('--params'); p.parse_args()\n",
                 encoding="utf-8",
             )
-        (root / "motor/herramientas/registrar_ejecucion.py").write_text(
+        (root / "herramientas/registrar_ejecucion.py").write_text(
             "import argparse\n"
             "p=argparse.ArgumentParser(); p.add_argument('--params'); p.add_argument('--phase'); p.add_argument('--run-id'); p.parse_args()\n",
             encoding="utf-8",
         )
-        (root / "motor/herramientas/validar_ejecucion.py").write_text(
+        (root / "herramientas/validar_ejecucion.py").write_text(
             "import argparse\n"
             "p=argparse.ArgumentParser(); p.add_argument('--params'); p.add_argument('--run-id'); p.parse_args()\n",
             encoding="utf-8",
@@ -60,7 +60,7 @@ class ModularChainIntegrationTests(unittest.TestCase):
             },
         }), encoding="utf-8")
 
-        declaration = root / "motor/territorios/synthetic/config/fuentes_oficiales.yaml"
+        declaration = root / "territorios/synthetic/config/fuentes_oficiales.yaml"
         declaration.parent.mkdir(parents=True)
         declaration.write_text(yaml.safe_dump({
             "territory": {"id": "synthetic", "edition": 2025},

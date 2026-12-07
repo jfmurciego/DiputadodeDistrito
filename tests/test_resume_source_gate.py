@@ -11,8 +11,8 @@ from herramientas.validar_fuentes_reanudacion import validate_resume_sources
 
 class ResumeSourceGateTests(unittest.TestCase):
     def prepare(self, root: Path, *, payload: bytes = b"id,value\n1,x\n", edition: int = 2025, records: int = 1):
-        (root / "motor/territorios/demo/config").mkdir(parents=True)
-        (root / "motor/territorios/demo/config/fuentes_oficiales.yaml").write_text(
+        (root / "territorios/demo/config").mkdir(parents=True)
+        (root / "territorios/demo/config/fuentes_oficiales.yaml").write_text(
             "territory:\n  id: demo\n  edition: 2025\ncoverage_checks:\n  expected_sections: 1\n",
             encoding="utf-8",
         )
@@ -72,10 +72,10 @@ class ResumeSourceGateTests(unittest.TestCase):
 
     def test_procedure_wires_gate_before_restarted_modules(self):
         text = Path("operacion/procedimiento.sh").read_text(encoding="utf-8")
-        gate = "python motor/herramientas/validar_fuentes_reanudacion.py"
+        gate = "python herramientas/validar_fuentes_reanudacion.py"
         self.assertIn(gate, text)
-        self.assertLess(text.index(gate), text.index('python motor/herramientas/registrar_ejecucion.py --params "$PARAMS" --phase start'))
-        helper = Path("motor/herramientas/validar_fuentes_reanudacion.py").read_text(encoding="utf-8")
+        self.assertLess(text.index(gate), text.index('python herramientas/registrar_ejecucion.py --params "$PARAMS" --phase start'))
+        helper = Path("herramientas/validar_fuentes_reanudacion.py").read_text(encoding="utf-8")
         self.assertNotIn("adquirir_fuentes_oficiales", helper)
         self.assertIn("official_available=False", helper)
 

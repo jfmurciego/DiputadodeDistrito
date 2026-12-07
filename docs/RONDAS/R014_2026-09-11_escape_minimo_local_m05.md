@@ -3,8 +3,8 @@
 **Fecha:** 2026-09-11  
 **Estado:** candidato pendiente de ratificación por GitHub Actions  
 **Módulo afectado:** M05  
-**Código:** `motor/modulos/05_optimizar_distritos.py` v7.3.0  
-**Configuración:** `motor/configuracion/aragon_2025.yaml` v7.5.0  
+**Código:** `modulos/05_optimizar_distritos.py` v7.3.0  
+**Configuración:** `configuracion/aragon_2025.yaml` v7.5.0  
 **Auditoría de origen:** `docs/AUDITORIAS/AUDITORIA_M05_RUN7_2026-09-11.md`
 
 ## 1. Problema que resuelve

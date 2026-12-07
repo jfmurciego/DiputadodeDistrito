@@ -32,7 +32,7 @@ from herramientas.seleccionar_paquete_fuentes import validate_prepared_package
 from herramientas.validar_puerta_ejecucion import validate_gate
 
 ROOT = Path(__file__).resolve().parents[1]
-M01_PATH = ROOT / "motor/modulos/01_preparar_base_territorial.py"
+M01_PATH = ROOT / "modulos/01_preparar_base_territorial.py"
 spec = importlib.util.spec_from_file_location("m01_strict_boundaries", M01_PATH)
 m01 = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
@@ -108,7 +108,7 @@ def _write_evidence(
             {
                 "source_id": "population",
                 "role": "population",
-                "path": "motor/inputs/population.zip",
+                "path": "inputs/population.zip",
                 "bytes": len(pop_payload),
                 "sha256": hashlib.sha256(pop_payload).hexdigest(),
                 "edition": 2025,
@@ -116,7 +116,7 @@ def _write_evidence(
             {
                 "source_id": "sections",
                 "role": "target_sectioning",
-                "path": "motor/inputs/sections.zip",
+                "path": "inputs/sections.zip",
                 "bytes": len(sec_payload),
                 "sha256": hashlib.sha256(sec_payload).hexdigest(),
                 "edition": 2025,

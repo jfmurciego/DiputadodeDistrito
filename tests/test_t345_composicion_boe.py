@@ -21,7 +21,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import alias_boe_espejo as ab  # noqa: E402
 
 FX = ROOT / "tests/fixtures/t345_composicion"
@@ -119,10 +119,10 @@ class DecisionPropietario(unittest.TestCase):
     def test_comprobar_rechaza_filas_de_decision_fuera_de_la_lista(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            for rel in ("motor/orchestracion/fuente_nazioenbehatokia.json", ab.DECISION, ab.ACREDITADOS):
+            for rel in ("orchestracion/fuente_nazioenbehatokia.json", ab.DECISION, ab.ACREDITADOS):
                 (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / rel, raiz / rel)
-            for rel in list((ROOT / "motor/configuracion").glob("resultados_oficiales_congreso_*")) + list((ROOT / ab.COMPOS).glob("*.json")):
+            for rel in list((ROOT / "configuracion").glob("resultados_oficiales_congreso_*")) + list((ROOT / ab.COMPOS).glob("*.json")):
                 dest = raiz / rel.relative_to(ROOT)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(rel, dest)
@@ -136,7 +136,7 @@ class DecisionPropietario(unittest.TestCase):
 
 class TablaVersionada(unittest.TestCase):
     """La tabla viva solo se revalida con `comprobar` (estado vivo por diseño, como en T-343); los recuentos y la validación por votos
-    leen copias congeladas de las filas COMPOSICION_BOE y de los no acreditados (fixtures), no `motor/configuracion/`."""
+    leen copias congeladas de las filas COMPOSICION_BOE y de los no acreditados (fixtures), no `configuracion/`."""
 
     def leer(self, nombre):
         with (FX / nombre).open(encoding="utf-8", newline="") as fh:

@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 import catalogo_procedencia_publico as pub  # noqa: E402
 from tests.test_catalogo_procedencia import H, escribir, repo_sintetico  # noqa: E402
@@ -26,10 +26,10 @@ def _hist(kind, run, sha, **extra):
 
 
 def con_historico(raiz: Path, runs=("1001",), **extra):
-    registro = json.loads((raiz / "motor/orchestracion/publicaciones_visor.json").read_text(encoding="utf-8"))
+    registro = json.loads((raiz / "orchestracion/publicaciones_visor.json").read_text(encoding="utf-8"))
     for run in runs:
         registro["products"] += [_hist("historico_m06", run, "e6" * 32, **extra), _hist("historico_m08", run, "e8" * 32, **extra)]
-    escribir(raiz, "motor/orchestracion/publicaciones_visor.json", registro)
+    escribir(raiz, "orchestracion/publicaciones_visor.json", registro)
 
 
 class Privado(unittest.TestCase):
@@ -94,7 +94,7 @@ class Publico(unittest.TestCase):
         casos = {
             "semáforo rojo": _p(semaforo="rojo"),
             "semáforo ausente": {k: v for k, v in _p().items() if k != "semaforo"},
-            "aviso con ruta interna": _p(semaforo="ambar", aviso_epoca="ver motor/territorios/nac22/x"),
+            "aviso con ruta interna": _p(semaforo="ambar", aviso_epoca="ver territorios/nac22/x"),
             "datos de época sin K": _p(datos_epoca={"seccionado": "2020", "padron": "2020"}),
             "año de seccionado raro": _p(datos_epoca={"seccionado": "mañana", "padron": "2020", "k_oficial": 3}),
             "producto desconocido": _p(producto="historico_m09"),

@@ -11,11 +11,11 @@ on:
     paths:
       - '.github/workflows/f10-electoral-source-validation.yml'
       - 'operacion/requirements-f10-electoral.lock'
-      - 'motor/herramientas/procesar_f10_resultados_aragon_cyl.py'
-      - 'motor/territorios/aragon/config/elecciones/aragon_cortes_2026.json'
-      - 'motor/territorios/aragon/inputs/aragon_2026_cortes_secciones_partidos.csv'
-      - 'motor/territorios/castilla_y_leon/config/elecciones/castilla_y_leon_cortes_2026.json'
-      - 'motor/territorios/castilla_y_leon/inputs/cyl_2026_secciones_partidos.csv'
+      - 'herramientas/procesar_f10_resultados_aragon_cyl.py'
+      - 'territorios/aragon/config/elecciones/aragon_cortes_2026.json'
+      - 'territorios/aragon/inputs/aragon_2026_cortes_secciones_partidos.csv'
+      - 'territorios/castilla_y_leon/config/elecciones/castilla_y_leon_cortes_2026.json'
+      - 'territorios/castilla_y_leon/inputs/cyl_2026_secciones_partidos.csv'
       - 'docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/**'
       - 'tests/test_f10_electoral_three_territories.py'
       - 'tests/test_cyl_electoral_2026.py'
@@ -34,7 +34,7 @@ jobs:
       - name: Install optional XLS parser
         run: python -m pip install -r operacion/requirements-f10-electoral.lock
       - name: Rebuild normalized sources and candidate packages
-        run: PYTHONPATH=. python motor/herramientas/procesar_f10_resultados_aragon_cyl.py
+        run: PYTHONPATH=. python herramientas/procesar_f10_resultados_aragon_cyl.py
       - name: Run focused regressions
         run: >-
           python -m unittest

@@ -21,7 +21,7 @@ import unittest
 from pathlib import Path
 
 ROOT = REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "motor/herramientas"))
+sys.path.insert(0, str(ROOT / "herramientas"))
 import gestor_campanas_2 as g  # noqa: E402
 import historico_campana as hc  # noqa: E402
 from ddd_core.territorio_ids import es_nacional, mismo_territorio  # noqa: E402  (T-220)
@@ -47,9 +47,9 @@ def raiz_congelada(m06: list[str], tmp: Path) -> Path:
         if e.name != "INDEX.json":
             (tmp / "datos/abiertos" / e.name).symlink_to(e)
     (tmp / "datos/abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
-    (tmp / "motor/datos/composicion").mkdir()
+    (tmp / "datos/composicion").mkdir()
     for t in m06:
-        (tmp / f"motor/datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
+        (tmp / f"datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
     return tmp
 
 
@@ -67,7 +67,7 @@ class Plan(unittest.TestCase):
         # Invariante: un territorio fuera de datos/abiertos/INDEX.json no entra en el plan aunque tenga composición.
         with tempfile.TemporaryDirectory() as td:
             root = raiz_congelada([t for t in M06_PUBLICADOS if not mismo_territorio(t, "nac22")], Path(td))
-            (root / "motor/datos/composicion/congreso_huesca.csv").write_text("x\n", encoding="utf-8")
+            (root / "datos/composicion/congreso_huesca.csv").write_text("x\n", encoding="utf-8")
             h = hc.plan(H["eleccion"], [{"territory_id": "nac22", "codigo": "22"},
                                         {"territory_id": "nac44", "codigo": "44"}], False, root)
             self.assertEqual(h["include"], [{"territorio": "nac44", "provincia": "44"}])
@@ -117,7 +117,7 @@ class Plan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "plan.json"
             p.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
-            r = subprocess.run([sys.executable, "motor/herramientas/gestor_campanas_2.py", "lanzar", "--plan", str(p)],
+            r = subprocess.run([sys.executable, "herramientas/gestor_campanas_2.py", "lanzar", "--plan", str(p)],
                                cwd=REPO, capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)  # T-591a-3c: `lanzar` retirado; argparse rechaza la acción (antes: «jobs «histórico»»)
         self.assertIn("invalid choice: 'lanzar'", r.stderr)
@@ -131,7 +131,7 @@ class Fuentes(unittest.TestCase):
                 self.assertEqual(e["fuentes"]["historicos"], hc.HISTORICOS)
 
     def test_reagregacion_rechaza_eleccion_desconocida(self):
-        r = subprocess.run([sys.executable, "motor/herramientas/reagregacion_historico.py", "--espejo", ".", "--historicos",
+        r = subprocess.run([sys.executable, "herramientas/reagregacion_historico.py", "--espejo", ".", "--historicos",
                             ".", "--seccionado", "x", "--padron", "x", "--territorio", "nac22",
                             "--provincia", "22", "--distritos", "x", "--elecciones", "209901"],
                            cwd=ROOT, capture_output=True, text=True)

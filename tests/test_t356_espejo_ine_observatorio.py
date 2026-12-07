@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IDX = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
-PS1 = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="utf-8")
+IDX = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+PS1 = (ROOT / "herramientas/espejo_ine_observatorio_r2.ps1").read_text(encoding="utf-8")
 # Literales independientes: sha256 de T-85 (docs/ESTUDIOS/T306_HISTORICO/INVENTARIO.md §3) y huella T-89 de una pieza del Observatorio.
 SHA_INE = {2012: "772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c4a", 2015: "50dda58ed4afb57c7f1f38e6b6b8150768efaa225bfc3a523b9c210a2a218c03",
            2016: "3410af763bfe58d1b0f9c0d0038cbdd6417e0f3f6d0fce6a3e70bef64c84b3e1", 2019: "656119dadadb57ef3fa9d20a8ba33399fe606e553c9fef3fc338786e52fae967",
@@ -33,7 +33,7 @@ class Indice(unittest.TestCase):
             self.assertIsNone(IDX[k]["clave"])
 
     def test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto(self):
-        man = json.loads((ROOT / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))["ficheros"]
+        man = json.loads((ROOT / "orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))["ficheros"]
         obs = {k: v for k, v in IDX.items() if k.startswith("nazioenbehatokia/")}
         self.assertEqual(len(obs), 625)
         self.assertEqual(obs["nazioenbehatokia/data/201111/sekzioa/01.json"]["sha256"], "d4cd5dfba24c516bb1223bc6516ee795c5ffdb295bd9d82349f22dc5b36e9e28")
@@ -100,7 +100,7 @@ class Script(unittest.TestCase):
 
     def test_solo_ascii(self):
         # PowerShell 5.1 lee un .ps1 sin BOM como ANSI: cualquier byte > 127 sale roto
-        datos = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_bytes()
+        datos = (ROOT / "herramientas/espejo_ine_observatorio_r2.ps1").read_bytes()
         self.assertEqual([i for i, b in enumerate(datos) if b > 127][:5], [])
 
     def test_indice_de_la_rama_documentado_y_error_claro(self):
@@ -236,7 +236,7 @@ class Script(unittest.TestCase):
     def test_cabecera_y_sin_ids_viejos(self):
         self.assertIn("VERSION 1.2.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
         self.assertIn("ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
-        self.assertNotRegex(PS1, r"motor/territorios/(?!aut|nac)[a-z_]+/")
+        self.assertNotRegex(PS1, r"territorios/(?!aut|nac)[a-z_]+/")
 
 
 if __name__ == "__main__":

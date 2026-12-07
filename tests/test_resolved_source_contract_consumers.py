@@ -16,7 +16,7 @@ from herramientas.materializar_contrato_generacion import _apply_source_contract
 from herramientas.preparar_unidades_internas import build_command
 
 ROOT = Path(__file__).resolve().parents[1]
-M01_PATH = ROOT / "motor/modulos/01_preparar_base_territorial.py"
+M01_PATH = ROOT / "modulos/01_preparar_base_territorial.py"
 
 
 def load_m01():
@@ -46,9 +46,9 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
                     "schema": "ddd.resolved-source-binding/1.0",
                     "source_id": "demo-pop",
                     "role": "population",
-                    "path": "motor/inputs/weird_population.pkg",
+                    "path": "inputs/weird_population.pkg",
                     "artifact": {
-                        "path": "motor/inputs/weird_population.pkg",
+                        "path": "inputs/weird_population.pkg",
                         "sha256": "b" * 64,
                         "bytes": 10,
                     },
@@ -74,9 +74,9 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
                     "schema": "ddd.resolved-source-binding/1.0",
                     "source_id": "demo-geo",
                     "role": "target_sectioning",
-                    "path": "motor/inputs/boundaries.bundle",
+                    "path": "inputs/boundaries.bundle",
                     "artifact": {
-                        "path": "motor/inputs/boundaries.bundle",
+                        "path": "inputs/boundaries.bundle",
                         "sha256": "c" * 64,
                         "bytes": 10,
                     },
@@ -104,13 +104,13 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
             {
                 "source_id": "demo-pop",
                 "role": "population",
-                "path": "motor/inputs/weird_population.pkg",
+                "path": "inputs/weird_population.pkg",
                 "sha256": "b" * 64,
             },
             {
                 "source_id": "demo-geo",
                 "role": "target_sectioning",
-                "path": "motor/inputs/boundaries.bundle",
+                "path": "inputs/boundaries.bundle",
                 "sha256": "c" * 64,
             },
         ]
@@ -165,14 +165,14 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
             source_inputs=self.source_inputs(),
             resolved_contract=self.resolved_contract(),
         )
-        self.assertEqual(cfg["io"]["input"]["population_cip"]["paths"], ["motor/inputs/weird_population.pkg"])
+        self.assertEqual(cfg["io"]["input"]["population_cip"]["paths"], ["inputs/weird_population.pkg"])
         self.assertEqual(cfg["io"]["input"]["population_cip"]["section_key_col"], "voting_zone_code")
         self.assertEqual(cfg["io"]["input"]["population_cip"]["pop_col"], "inhabitants_xyz")
         self.assertEqual(cfg["io"]["input"]["population_cip"]["container"], "zip")
         self.assertEqual(cfg["io"]["input"]["population_cip"]["materialized_format"], "csv")
         self.assertEqual(cfg["io"]["input"]["population_cip"]["archive_member"], "population.dat")
         self.assertEqual(cfg["io"]["input"]["population_cip"]["encoding"], "utf-8")
-        self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/boundaries.bundle")
+        self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/boundaries.bundle")
         self.assertEqual(cfg["io"]["input"]["seccionado"]["container"], "zip")
         self.assertEqual(cfg["io"]["input"]["seccionado"]["materialized_format"], "shapefile")
         self.assertEqual(cfg["io"]["input"]["seccionado"]["section_key_col"], "ZONA_ID")
@@ -218,7 +218,7 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
                 "generation_enabled": True,
                 "package_sha256": "1" * 64,
                 "compatibility_identity_sha256": "2" * 64,
-                "source_inputs": [{"path": "motor/inputs/old", "sha256": "3" * 64}],
+                "source_inputs": [{"path": "inputs/old", "sha256": "3" * 64}],
                 "pre_m04_run_id": 777,
                 "pre_m04_source_commit": "4" * 40,
                 "pre_m04_artifact_sha256": "5" * 64,
@@ -258,14 +258,14 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
     def test_runtime_admin_bindings_keep_production_contract_coherent(self):
         source = (
             ROOT
-            / "motor/territorios/aut03/config/aut03_2025.yaml"
+            / "territorios/aut03/config/aut03_2025.yaml"
         )
         cfg = yaml.safe_load(source.read_text(encoding="utf-8"))
         resolved = copy.deepcopy(self.resolved_contract())
 
         population = resolved["sources"]["population"]
-        population["path"] = "motor/inputs/65034.csv.zip"
-        population["artifact"]["path"] = "motor/inputs/65034.csv.zip"
+        population["path"] = "inputs/65034.csv.zip"
+        population["artifact"]["path"] = "inputs/65034.csv.zip"
         population["archive_member"] = "65034.csv"
         population["fields"] = {
             "section_id": "Secciones",
@@ -281,8 +281,8 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
         }
 
         sectioning = resolved["sources"]["sectioning"]
-        sectioning["path"] = "motor/inputs/seccionado_2023.zip"
-        sectioning["artifact"]["path"] = "motor/inputs/seccionado_2023.zip"
+        sectioning["path"] = "inputs/seccionado_2023.zip"
+        sectioning["artifact"]["path"] = "inputs/seccionado_2023.zip"
         sectioning["fields"]["section_id"] = "CUSEC"
 
         resolved["temporal"] = {
@@ -300,13 +300,13 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
             {
                 "source_id": "demo-pop",
                 "role": "population",
-                "path": "motor/inputs/65034.csv.zip",
+                "path": "inputs/65034.csv.zip",
                 "sha256": "b" * 64,
             },
             {
                 "source_id": "demo-geo",
                 "role": "target_sectioning",
-                "path": "motor/inputs/seccionado_2023.zip",
+                "path": "inputs/seccionado_2023.zip",
                 "sha256": "c" * 64,
             },
         ]
@@ -372,7 +372,7 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            inputs = root / "motor/inputs"
+            inputs = root / "inputs"
             inputs.mkdir(parents=True)
 
             population_path = inputs / "population.pkg"
@@ -412,8 +412,8 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
 
             resolved = copy.deepcopy(self.resolved_contract())
             population = resolved["sources"]["population"]
-            population["path"] = "motor/inputs/population.pkg"
-            population["artifact"]["path"] = "motor/inputs/population.pkg"
+            population["path"] = "inputs/population.pkg"
+            population["artifact"]["path"] = "inputs/population.pkg"
             population["archive_member"] = "real_data.dat"
             population["encoding"] = "latin-1"
             population["delimiter"] = "|"
@@ -431,8 +431,8 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
             }
 
             sectioning = resolved["sources"]["sectioning"]
-            sectioning["path"] = "motor/inputs/boundaries.bundle"
-            sectioning["artifact"]["path"] = "motor/inputs/boundaries.bundle"
+            sectioning["path"] = "inputs/boundaries.bundle"
+            sectioning["artifact"]["path"] = "inputs/boundaries.bundle"
             sectioning["container"] = "zip"
             sectioning["materialized_format"] = "shapefile"
             sectioning["archive_member"] = "sections.shp"
@@ -443,13 +443,13 @@ class ResolvedSourceContractConsumerTests(unittest.TestCase):
                 {
                     "source_id": "demo-pop",
                     "role": "population",
-                    "path": "motor/inputs/population.pkg",
+                    "path": "inputs/population.pkg",
                     "sha256": "b" * 64,
                 },
                 {
                     "source_id": "demo-geo",
                     "role": "target_sectioning",
-                    "path": "motor/inputs/boundaries.bundle",
+                    "path": "inputs/boundaries.bundle",
                     "sha256": "c" * 64,
                 },
             ]

@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ProductiveCheckpointSelectorTests(unittest.TestCase):
     def prepare_root(self, root: Path, *, target_required: bool = False):
-        (root / "motor/territorios/demo/config").mkdir(parents=True)
-        (root / "motor/territorios/demo/config/fuentes_oficiales.yaml").write_text(
+        (root / "territorios/demo/config").mkdir(parents=True)
+        (root / "territorios/demo/config/fuentes_oficiales.yaml").write_text(
             "territory:\n  id: demo\n  edition: 2025\ncoverage_checks:\n  expected_sections: 1\n",
             encoding="utf-8",
         )
         # T-108: la huella M05 es el cierre de imports desde el punto de entrada; el sintético los declara.
-        imports="".join(f"import ddd_core.{Path(r).stem}\n" for r in ENGINE_FILES if r.startswith("motor/ddd_core/"))
+        imports="".join(f"import ddd_core.{Path(r).stem}\n" for r in ENGINE_FILES if r.startswith("ddd_core/"))
         for rel in ENGINE_FILES:
             path=root / rel; path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(f"# synthetic {rel}\n"+(imports if rel==ENGINE_FILES[0] else ""),encoding="utf-8")
@@ -256,7 +256,7 @@ class ProductiveCheckpointSelectorTests(unittest.TestCase):
             inventory["sha256"]["cache/castilla_y_leon_2025_m04_semillas.geojson.zip"],
             "3791a1c5aee011b1972cfb13f0193929b3421a13b3d354bad67f7d638e777da4",
         )
-        params=ROOT / "motor/territorios" / "aut07" / "config" / "aut07_2025.yaml"
+        params=ROOT / "territorios" / "aut07" / "config" / "aut07_2025.yaml"
         cfg=__import__("yaml").safe_load(params.read_text(encoding="utf-8")) or {}
         required=[]
         for module_name,module_cfg in (cfg.get("modulos") or {}).items():

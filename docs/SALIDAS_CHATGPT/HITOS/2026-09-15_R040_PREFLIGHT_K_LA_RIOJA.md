@@ -26,4 +26,4 @@ Se adopta el perfil común R036 `0.80 / 1.75 / 0.12` sin excepción. R022/R023 a
 
 ## Falsabilidad
 
-Este cambio sólo prepara el contrato `production_m01_m06`. No ejecuta M01–M06 ni autoriza R040. Cuando exista autorización expresa, La Rioja deberá recorrer la cadena común sin modificar `.github/workflows/`, `motor/modulos/` ni `ddd_core`. Si falla, el fallo se registra como hallazgo de R040; no se introduce código específico para convertirlo en PASS.
+Este cambio sólo prepara el contrato `production_m01_m06`. No ejecuta M01–M06 ni autoriza R040. Cuando exista autorización expresa, La Rioja deberá recorrer la cadena común sin modificar `.github/workflows/`, `modulos/` ni `ddd_core`. Si falla, el fallo se registra como hallazgo de R040; no se introduce código específico para convertirlo en PASS.

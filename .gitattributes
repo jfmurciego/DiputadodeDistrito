@@ -4,8 +4,8 @@
 # Motivo: conservar hashes del paquete; tratar CSV preservados con CRLF como bytes de evidencia, sin normalización.
 # Anterior: legacy/gitattributes_v1.1.0_20261013.
 
-motor/inputs/seccionado_2025.zip filter=lfs diff=lfs merge=lfs -text
-motor/inputs/65034.csv.zip filter=lfs diff=lfs merge=lfs -text
+inputs/seccionado_2025.zip filter=lfs diff=lfs merge=lfs -text
+inputs/65034.csv.zip filter=lfs diff=lfs merge=lfs -text
 
 # Byte-locked Cáceres historical snapshots preserve original EOF whitespace.
 legacy/n08_caceres_20261012/* whitespace=-blank-at-eof

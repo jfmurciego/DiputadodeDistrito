@@ -6,7 +6,7 @@ CAMBIOS 1.0.0: fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: criterio de T-552 aprobado por el propietario: las llaves de R2 no llegan a quien no las necesita y las PR no las ven.
   El test recorre los workflows sin tocarlos y hace dos cosas: (1) la lista de jobs con llaves
-  (`motor/configuracion/llaves_r2_jobs.tsv`) solo puede encoger: un job nuevo con llaves falla hasta que el propietario lo apruebe
+  (`configuracion/llaves_r2_jobs.tsv`) solo puede encoger: un job nuevo con llaves falla hasta que el propietario lo apruebe
   en esa lista; (2) en los workflows que se disparan con `pull_request`, un job con llaves de R2 (salvo las del bucket de
   pruebas, `R2_PRUEBAS_*`) debe declarar entorno o excluir el evento `pull_request` en su `if`; las excepciones actuales
   están nombradas aquí con su motivo y no pueden crecer.
@@ -23,7 +23,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
-LISTA = ROOT / "motor/configuracion" / "llaves_r2_jobs.tsv"
+LISTA = ROOT / "configuracion" / "llaves_r2_jobs.tsv"
 # Llaves de verdad: R2_* salvo el identificador de cuenta, y AWS_*. `vars.*` no son secretos.
 LLAVE = re.compile(r"secrets\.((?:R2_(?!ACCOUNT_ID)|AWS_)[A-Z0-9_]+)")
 PRUEBAS = "R2_PRUEBAS_"
@@ -91,9 +91,9 @@ class LlavesDeR2(unittest.TestCase):
         reales = set(_jobs_con_llaves())
         nuevos = sorted(reales - _lista())
         self.assertEqual(nuevos, [], "job nuevo que nombra llaves de R2 (o hereda secretos): no se añade a "
-                                     "motor/configuracion/llaves_r2_jobs.tsv sin aprobación del propietario")
+                                     "configuracion/llaves_r2_jobs.tsv sin aprobación del propietario")
         quitados = sorted(_lista() - reales)
-        self.assertEqual(quitados, [], "ya no leen llaves: quita su fila de motor/configuracion/llaves_r2_jobs.tsv (la lista solo encoge)")
+        self.assertEqual(quitados, [], "ya no leen llaves: quita su fila de configuracion/llaves_r2_jobs.tsv (la lista solo encoge)")
 
     def test_en_los_workflows_con_pull_request_las_llaves_van_con_entorno_o_sin_pr(self):
         sin_control = set()

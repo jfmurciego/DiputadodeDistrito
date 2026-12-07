@@ -153,14 +153,14 @@ class F10PreparacionAisladaTests(unittest.TestCase):
             root_dir=ROOT, territory='extremadura', edition='2025')
         self.assertEqual(38091144559, independent_receipt['run_id'])
         extremadura = next(item for item in
-                           yaml.safe_load((ROOT / 'motor/configuracion/catalogo_preparacion.yaml').read_text())['territories']
+                           yaml.safe_load((ROOT / 'configuracion/catalogo_preparacion.yaml').read_text())['territories']
                            if item['territory_id'] == 'extremadura')['editions']['2025']
         self.assertEqual(40656175842, extremadura['preparation_evidence']['run_id'])
         self.assertEqual(40656175842, extremadura['last_valid_checkpoint']['run_id'])
         self.assertFalse(extremadura['independent_source_evidence']['promoted'])
 
         receipt_rel = (
-            'motor/territorios/extremadura/evidencia/fuentes_territoriales/2025/'
+            'territorios/extremadura/evidencia/fuentes_territoriales/2025/'
             '70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/'
             '38091144559/receipt.json'
         )

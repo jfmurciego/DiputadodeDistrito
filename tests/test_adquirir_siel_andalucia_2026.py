@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "motor/herramientas/adquirir_siel_andalucia_2026.py"
+MODULE = ROOT / "herramientas/adquirir_siel_andalucia_2026.py"
 
 
 def load_module():

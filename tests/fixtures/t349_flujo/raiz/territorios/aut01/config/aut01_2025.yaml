@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: motor/inputs/seccionado_2025.zip
+      path: inputs/seccionado_2025.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -26,7 +26,7 @@ io:
       archive_member: ''
     population_cip:
       paths:
-      - motor/inputs/65034.csv.zip
+      - inputs/65034.csv.zip
       sep: ;
       section_key_col: Secciones
       pop_col: Total
@@ -44,9 +44,9 @@ io:
       archive_member: 65034.csv
       encoding: utf-8-sig
   cache:
-    dir: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}
+    dir: territorios/aut01/.cache/ddd/preparacion/{run_name}
   runs:
-    dir: motor/territorios/aut01/resultados/ejecuciones/{run_id}
+    dir: territorios/aut01/resultados/ejecuciones/{run_id}
 territory_contract:
   unit_id_role: census_section
   admin_level_1_role: province
@@ -111,12 +111,12 @@ modulos:
     - '29'
     - '41'
     drop_missing_population: false
-    out_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
-    out_report: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_informe.json
+    out_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
+    out_report: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_informe.json
   modulo_02_construir_adyacencias:
-    in_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
+    in_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
-    out_edges_jsonl: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m02_adyacencias.jsonl
+    out_edges_jsonl: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m02_adyacencias.jsonl
     predicate: contact
     working_crs: EPSG:3035
     min_shared_border_m: 1.0
@@ -141,15 +141,15 @@ modulos:
         del mismo municipio más próximo auditado (~1658 m).
       source: AND-02 auditoría geométrica reproducible
   modulo_03_construir_grafo:
-    in_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
-    in_edges_jsonl: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m02_adyacencias.jsonl
+    in_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
+    in_edges_jsonl: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m02_adyacencias.jsonl
     id_field: CUSEC_KEY
     pop_field: POP_2025
-    out_graph_json: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
-    out_report: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_informe.json
+    out_graph_json: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
+    out_report: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_informe.json
   modulo_04_generar_semillas:
-    in_graph_json: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
-    in_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
+    in_graph_json: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
+    in_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2025
     province_field: CPRO
@@ -160,8 +160,8 @@ modulos:
     municipality_atomicity_limit_ratio: 1.25
     preserve_province_residual_feasibility: true
     seed: 12345
-    out_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_semillas.geojson.zip
-    out_report: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_informe.json
+    out_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_semillas.geojson.zip
+    out_report: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_informe.json
   modulo_05_optimizar_distritos:
     population_repair:
       enabled: true
@@ -169,8 +169,8 @@ modulos:
       seed: 0
       max_candidates: 5000000
       max_seconds: 1800.0
-    in_graph_json: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
-    in_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_semillas.geojson.zip
+    in_graph_json: territorios/aut01/.cache/ddd/preparacion/{run_name}/{run_name}_m03_grafo.json
+    in_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m04_semillas.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2025
     district_field: district_id
@@ -186,10 +186,10 @@ modulos:
     anneal_temp_start: 0.02
     anneal_temp_end: 0.0005
     swap_polish_max: 0
-    out_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_distritos_optimizados.geojson.zip
-    out_report: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_informe.json
+    out_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_distritos_optimizados.geojson.zip
+    out_report: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_informe.json
   modulo_06_consolidar_distritos:
-    in_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_distritos_optimizados.geojson.zip
+    in_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m05_distritos_optimizados.geojson.zip
     id_field: CUSEC_KEY
     district_field: district_id
     pop_field: POP_2025
@@ -201,11 +201,11 @@ modulos:
     metric_crs: EPSG:3035
     expected_districts: 109
     strict_expected_k: true
-    out_summary_csv: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_resumen_distritos.csv
-    out_catalog_csv: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_catalogo_distritos.csv
-    out_composition_csv: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_composicion_distritos.csv
-    out_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_secciones.geojson.zip
-    out_district_geojson: motor/territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_distritos.geojson.zip
+    out_summary_csv: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_resumen_distritos.csv
+    out_catalog_csv: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_catalogo_distritos.csv
+    out_composition_csv: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_composicion_distritos.csv
+    out_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_secciones.geojson.zip
+    out_district_geojson: territorios/aut01/.cache/ddd/preparacion/{run_name}/aut01_2025_m06_distritos.geojson.zip
 validation:
   expected_province_codes: *id001
   expected_sections_geometry: 6029
@@ -301,7 +301,7 @@ resolved_source_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: motor/inputs/65034.csv.zip
+      path: inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -323,14 +323,14 @@ resolved_source_contract:
         age_total_values:
         - Todas las edades
       artifact:
-        path: motor/inputs/65034.csv.zip
+        path: inputs/65034.csv.zip
         sha256: 0333c1f5d99a3737eaa6c775fc12c2ab32ce3659a2806b9a5e9b2689dad1a996
         bytes: 68174
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: motor/inputs/seccionado_2025.zip
+      path: inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson
@@ -342,7 +342,7 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: motor/inputs/seccionado_2025.zip
+        path: inputs/seccionado_2025.zip
         sha256: 11e034f6e8d816813c7e7ec40b98f7a208309a142b2c62d8d9ebaaf10d8be249
         bytes: 11050249
   runtime:
@@ -365,7 +365,7 @@ generation_state:
   package_sha256: 2cfec239eb9b6cf57083b985504e76fd3055f8425989c2aa1589f060afe0aa37
   compatibility_identity_sha256: 4d75bcab25a4bba27656fcf6184e510ab61718c222e213befa04fd8ec96cbc02
   source_inputs:
-  - path: motor/inputs/65034.csv.zip
+  - path: inputs/65034.csv.zip
     sha256: 0333c1f5d99a3737eaa6c775fc12c2ab32ce3659a2806b9a5e9b2689dad1a996
     role: population
     source_id: poblacion_por_sexo_y_edad
@@ -373,7 +373,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: motor/inputs/65034.csv.zip
+      path: inputs/65034.csv.zip
       effective_year: 2025
       source_kind: static_csv
       source_format: csv
@@ -394,7 +394,7 @@ generation_state:
         - Total
         age_total_values:
         - Todas las edades
-  - path: motor/inputs/seccionado_2025.zip
+  - path: inputs/seccionado_2025.zip
     sha256: 11e034f6e8d816813c7e7ec40b98f7a208309a142b2c62d8d9ebaaf10d8be249
     role: target_sectioning
     source_id: secciones_censales
@@ -402,7 +402,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: motor/inputs/seccionado_2025.zip
+      path: inputs/seccionado_2025.zip
       effective_year: 2025
       source_kind: ogc_features
       source_format: geojson

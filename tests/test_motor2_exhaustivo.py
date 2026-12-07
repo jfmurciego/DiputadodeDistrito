@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T-175 · enumeración exacta para territorios pequeños con la regla de calidad (motor/ddd_motor2/exhaustivo.py).
+"""T-175 · enumeración exacta para territorios pequeños con la regla de calidad (ddd_motor2/exhaustivo.py).
 
 VERSIÓN: 1.0.0
 ANTERIOR: ninguna (fichero nuevo)

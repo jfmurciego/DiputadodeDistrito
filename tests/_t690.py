@@ -11,13 +11,13 @@ import copy
 SUSTITUCIONES = (
     ('"${source_args[@]}" --source-commit "$SOURCE_REF" --output', '"${source_args[@]}" --output'),
     ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
-     'code_commit="$(python3 motor/herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"\n', ""),
+     'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"\n', ""),
     ("# En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).\n"
      '[[ -z "${CAMPANA:-}" || "$code_commit" == "$GITHUB_SHA" ]] || {\n'
      '  echo "::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo."\n'
      "  exit 58\n}\n", ""),
     ("# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\n"
-     'code_commit="$(python3 motor/herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"\n', ""),
+     'code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$GITHUB_SHA")"\n', ""),
     ('"$capability" "$reason" "$code_commit" <<\'PY\'', '"$capability" "$reason" <<\'PY\''),
     ('"$contract_path" "$code_commit" <<\'PY\'', '"$contract_path" <<\'PY\''),
     ("territory,edition,run_id,status,stage,capability,reason,code_commit=sys.argv[1:]",

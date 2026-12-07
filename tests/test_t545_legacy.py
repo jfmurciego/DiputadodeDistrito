@@ -78,7 +78,7 @@ class LegacyLigero(unittest.TestCase):
     def test_citas_vivas_a_legacy_apuntan_a_ficheros_existentes(self):
         """Cabeceras (ANTERIOR, Previous, Predecesor, CAMBIOS) de todo fichero vivo y rutas literales en código y tests."""
         presentes = set(_ls("legacy"))
-        codigo = ("tests/", "motor/herramientas/", "motor/modulos/", "motor/ddd_core/", "motor/ddd_motor2/", ".github/", "motor/configuracion/", "orquestacion/")
+        codigo = ("tests/", "herramientas/", "modulos/", "ddd_core/", "ddd_motor2/", ".github/", "configuracion/", "orquestacion/")
         malas = []
         for f in _ls():
             if f.startswith(SALTAR):

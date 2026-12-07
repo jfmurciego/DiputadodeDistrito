@@ -32,7 +32,7 @@ jobs:
       - name: Calcular clave de preparación M01-M03
         id: prep-key
         shell: bash
-        run: echo "key=$(python motor/herramientas/calcular_clave_preparacion.py --params motor/configuracion/aragon_2025.yaml)" >> "$GITHUB_OUTPUT"
+        run: echo "key=$(python herramientas/calcular_clave_preparacion.py --params configuracion/aragon_2025.yaml)" >> "$GITHUB_OUTPUT"
       - name: Restaurar preparación territorial
         id: cache-base
         uses: actions/cache@v4
@@ -44,8 +44,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git lfs pull --include="motor/inputs/seccionado_2025.zip,motor/inputs/65034.csv.zip" --exclude=""
-          grep -E 'seccionado_2025.zip|65034.csv.zip' motor/inputs/MANIFEST.sha256 | sha256sum -c -
+          git lfs pull --include="inputs/seccionado_2025.zip,inputs/65034.csv.zip" --exclude=""
+          grep -E 'seccionado_2025.zip|65034.csv.zip' inputs/MANIFEST.sha256 | sha256sum -c -
       - name: Construir entorno para preparación
         if: ${{ inputs.modo == 'completo' || steps.cache-base.outputs.cache-hit != 'true' }}
         run: docker build --pull -t ddd-prep:${{ github.sha }} .
@@ -57,9 +57,9 @@ jobs:
           rm -rf .cache/ddd/preparacion/aragon_2025
           mkdir -p .cache/ddd/preparacion
           docker run --rm --entrypoint bash \
-            -e DDD_PARAMS="motor/configuracion/aragon_2025.yaml" \
+            -e DDD_PARAMS="configuracion/aragon_2025.yaml" \
             -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/.cache/ddd:/app/.cache/ddd" \
-            ddd-prep:${GITHUB_SHA} -lc 'python motor/modulos/01_preparar_base_territorial.py --params "$DDD_PARAMS" && python motor/modulos/02_construir_adyacencias.py --params "$DDD_PARAMS" && python motor/modulos/03_construir_grafo.py --params "$DDD_PARAMS"'
+            ddd-prep:${GITHUB_SHA} -lc 'python modulos/01_preparar_base_territorial.py --params "$DDD_PARAMS" && python modulos/02_construir_adyacencias.py --params "$DDD_PARAMS" && python modulos/03_construir_grafo.py --params "$DDD_PARAMS"'
       - name: Comprobar preparación disponible
         run: test -f .cache/ddd/preparacion/aragon_2025/aragon_2025_m03_grafo.json
 
@@ -83,8 +83,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f motor/inputs/rtve_aragon_2026_secciones.json || { echo 'Falta motor/inputs/rtve_aragon_2026_secciones.json'; exit 20; }
-          grep 'rtve_aragon_2026_secciones.json' motor/inputs/MANIFEST.sha256 | sha256sum -c -
+          test -f inputs/rtve_aragon_2026_secciones.json || { echo 'Falta inputs/rtve_aragon_2026_secciones.json'; exit 20; }
+          grep 'rtve_aragon_2026_secciones.json' inputs/MANIFEST.sha256 | sha256sum -c -
       - name: Construir entorno reproducible
         run: docker build --pull -t ddd:${{ github.sha }} .
       - name: Ejecutar M04-M08 y puerta de calidad
@@ -94,7 +94,7 @@ jobs:
           mkdir -p "ejecuciones/$DDD_RUN_ID" .cache/ddd/preparacion
           docker run --rm \
             -e GITHUB_SHA="$GITHUB_SHA" -e GITHUB_RUN_ID="$GITHUB_RUN_ID" -e DDD_RUN_ID="$DDD_RUN_ID" \
-            -e DDD_MODO="iterativo" -e DDD_PARAMS="motor/configuracion/aragon_2025.yaml" \
+            -e DDD_MODO="iterativo" -e DDD_PARAMS="configuracion/aragon_2025.yaml" \
             -v "$PWD/inputs:/app/inputs:ro" -v "$PWD/ejecuciones:/app/ejecuciones" -v "$PWD/.cache/ddd:/app/.cache/ddd" \
             ddd:${GITHUB_SHA}
       - name: Guardar ejecución y trazabilidad

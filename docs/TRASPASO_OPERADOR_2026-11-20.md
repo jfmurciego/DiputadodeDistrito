@@ -40,7 +40,7 @@ El Operador saliente es session_01KQDtFqw1LBgGn6nCuxP8Yx; el relevo lo pidió el
 | 16-11 00:56 | P40 «Solo el sitio», real (D-134) | 43983546261 | success |
 | 19-11 15:15 | P70 «P74 Listar» (sin duplicados) | 44541851289 | success. Bucket ddd-research-archive: 16,466 GB (164,7 % de 10 GB); arc-e 12,9 GB / 791 objetos; arc-p 1,1 GB; ~148 carpetas sueltas de la nomenclatura antigua |
 | 19-11 16:36 | P70 «P75 Doble vuelta desde R2», 52 nac 2023-07 | 44556621000 | success, 52/52 OK, 0,0 % sin casar |
-| 19-11 18:17 | P75, relanzada una vez para fijar la huella | 44575597009 | success, 52/52. INFORME `doble_vuelta/2023-07/44575597009-1/INFORME.json`, sha256 `c127f66b…711c` (fijado en `motor/configuracion/doble_vuelta_publicada.json`) |
+| 19-11 18:17 | P75, relanzada una vez para fijar la huella | 44575597009 | success, 52/52. INFORME `doble_vuelta/2023-07/44575597009-1/INFORME.json`, sha256 `c127f66b…711c` (fijado en `configuracion/doble_vuelta_publicada.json`) |
 | 19-11 21:28 | Prueba de humo de P00 en aut11 desde t379-p00-campana | 44609048607 | failure: Puerta 02→03 `NOMBRE_ARTEFACTO_NO_COINCIDE_CON_RUN` (issue #931) |
 | 19-11 22:04 | P40 V4 | 44615106125 | failure: `ID_FUERA_DE_RANGO: nac02` (arreglado en T-422, #937) |
 | 19-11 22:05 | Repetición de la prueba de humo de P00 en aut11 (t379@9f723b3e) | 44615209522 | **success**, cadena completa con P30 y cierre en la rama de validación (issue #936; el informe dice «gasto semanal: sin dato min») |

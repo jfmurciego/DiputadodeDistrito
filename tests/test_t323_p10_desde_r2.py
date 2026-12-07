@@ -16,7 +16,7 @@ import yaml
 from herramientas import p10_desde_r2 as p
 
 ROOT = Path(__file__).resolve().parents[1]
-# Valores independientes de la huella oficial medida el 2026-11-14 (ver motor/orchestracion/fuentes_r2.json).
+# Valores independientes de la huella oficial medida el 2026-11-14 (ver orchestracion/fuentes_r2.json).
 BYTES_2025 = 60298555
 HEAD_IGUAL = {"content-length": str(BYTES_2025), "last-modified": "Tue, 04 Nov 2025 10:00:00 GMT"}
 # Padrón sintético (formato del INE: ';', CRLF). El extracto esperado es un literal escrito a mano: BOM, delimitador original, "\n", solo Total/Todas las
@@ -254,7 +254,7 @@ class P10DesdeR2(unittest.TestCase):
     def test_indice_real_cubre_las_fuentes_ine(self):
         nombres, faltan = p.fuentes_necesarias("2025", "2025")
         self.assertEqual((nombres, faltan), (["seccionado_2025.zip", "65034.csv.zip"], []))
-        real = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+        real = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
         # Valor independiente: sha256 del miembro 65034.csv de la copia (zip 91d3ff9a…), medido el 2026-11-15.
         self.assertEqual(real["65034.csv.zip"]["contenido_sha256"], "1938833dea5c4ac1e722e0038c1ed2295c1efa446b930a560e4afd6eb8c18c2a")
 

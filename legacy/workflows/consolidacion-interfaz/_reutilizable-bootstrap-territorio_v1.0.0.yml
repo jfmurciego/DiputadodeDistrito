@@ -26,22 +26,22 @@ jobs:
       - name: Fuentes y entorno
         run: |
           set -euo pipefail
-          bash motor/inputs/partes/reconstruir_fuentes.sh
+          bash inputs/partes/reconstruir_fuentes.sh
           docker build --pull -t ddd-bootstrap:${GITHUB_SHA} .
       - name: Generar contrato observable
         run: |
           set -euo pipefail
-          mkdir -p "motor/territorios/$TID/config"
-          python motor/herramientas/generar_config_bootstrap.py --territory "$TID" --out "motor/territorios/$TID/config/.generated_bootstrap_2025.yaml"
+          mkdir -p "territorios/$TID/config"
+          python herramientas/generar_config_bootstrap.py --territory "$TID" --out "territorios/$TID/config/.generated_bootstrap_2025.yaml"
       - name: Ejecutar M01-M03
         run: |
           set -euo pipefail
-          CFG="motor/territorios/$TID/config/.generated_bootstrap_2025.yaml"
+          CFG="territorios/$TID/config/.generated_bootstrap_2025.yaml"
           docker run --rm -v "$PWD:/app" --entrypoint bash ddd-bootstrap:${GITHUB_SHA} -lc "
-            python motor/modulos/01_preparar_base_territorial.py --params '$CFG'
-            python motor/modulos/02_construir_adyacencias.py --params '$CFG'
-            python motor/modulos/03_construir_grafo.py --params '$CFG'"
-          sudo chown -R "$(id -u):$(id -g)" "motor/territorios/$TID/.cache/ddd"
+            python modulos/01_preparar_base_territorial.py --params '$CFG'
+            python modulos/02_construir_adyacencias.py --params '$CFG'
+            python modulos/03_construir_grafo.py --params '$CFG'"
+          sudo chown -R "$(id -u):$(id -g)" "territorios/$TID/.cache/ddd"
       - name: Resumen ligero
         run: |
           set -euo pipefail
@@ -59,14 +59,14 @@ jobs:
         with:
           name: bootstrap-${{ inputs.territory_id }}-summary-${{ github.run_id }}
           path: |
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_BOOTSTRAP.json
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m01_informe.json
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_informe.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/RESUMEN_BOOTSTRAP.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m01_informe.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_informe.json
       - name: Publicar artefactos pesados
         uses: actions/upload-artifact@v6
         with:
           name: bootstrap-${{ inputs.territory_id }}-heavy-${{ github.run_id }}
           path: |
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m02_adyacencias.jsonl
-            motor/territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_grafo.json
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*.geojson.zip
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m02_adyacencias.jsonl
+            territorios/${{ inputs.territory_id }}/.cache/ddd/preparacion/${{ inputs.territory_id }}_2025/*_m03_grafo.json
