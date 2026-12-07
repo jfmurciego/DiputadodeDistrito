@@ -1669,10 +1669,6 @@
    "origen": "tests/test_visor_nacional.py",
    "sha256": "375af4032f3af67b34fe38bc880c208f0ef1c087501a9404bca24748eb51e249"
   },
-  "tests/test_visor_sin_terceros.py": {
-   "origen": "tests/test_visor_sin_terceros.py",
-   "sha256": "74ef8cf4ed2aa5312dd310ed50736085926de707e1fec54df7c3854d57148151"
-  },
   "tests/test_visor_v2_botones.py": {
    "origen": "tests/test_visor_v2_botones.py",
    "sha256": "0f36a62edc497011849080865b15e5dead8b11574c430a01f6fb3f05fc701beb"
@@ -1701,10 +1697,6 @@
    "origen": "tests/test_visor_v4_compartir.py",
    "sha256": "601a9768562bd15d313b186ef0ea85cc613e7f8798718cf6fbd5ed245e225111"
   },
-  "tests/test_visor_v4_datos_caidos.js": {
-   "origen": "tests/test_visor_v4_datos_caidos.js",
-   "sha256": "6b4dd2fc1c9c293173a255e2f0715dee6138671b84b93ad37a62092e56ea3c6c"
-  },
   "tests/test_visor_v4_datos_caidos_sitio_r2.py": {
    "origen": "tests/test_visor_v4_datos_caidos_sitio_r2.py",
    "sha256": "aa093707c6cad599003c0bde01d67917720455ac067b7ffb9aee879b4428a078"
@@ -1725,10 +1717,6 @@
    "origen": "tests/test_visor_v4_doi.py",
    "sha256": "7a2cbe909883d67ac0234d739387145966fc717beecccce1be1c9583db1ced6a"
   },
-  "tests/test_visor_v4_epoca.js": {
-   "origen": "tests/test_visor_v4_epoca.js",
-   "sha256": "8503b5d06633798f1a8ee03b6c21814234bf88be4995a1b29814f95cdd048506"
-  },
   "tests/test_visor_v4_epoca.py": {
    "origen": "tests/test_visor_v4_epoca.py",
    "sha256": "a18b2df46d257674a541fbcadfa0306a5abaa5a800a529d9499a35a56679e465"
@@ -1748,14 +1736,6 @@
   "tests/test_visor_v4_fotos.py": {
    "origen": "tests/test_visor_v4_fotos.py",
    "sha256": "c98d5772f2508d346b794fcb6ac722b8d17d078b9edb58a696bc88cee0d955c2"
-  },
-  "tests/test_visor_v4_fuente_no_oficial.js": {
-   "origen": "tests/test_visor_v4_fuente_no_oficial.js",
-   "sha256": "8c3872fa21a6be0a4da1568920e647047eff4c80596bb89a88a9184f882dcaef"
-  },
-  "tests/test_visor_v4_historico.js": {
-   "origen": "tests/test_visor_v4_historico.js",
-   "sha256": "32115f22494dd9794aca0a75d4477748a1dbcbc13e908922c7ecbd65fccabd5f"
   },
   "tests/test_visor_v4_historico.py": {
    "origen": "tests/test_visor_v4_historico.py",

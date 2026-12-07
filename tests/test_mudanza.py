@@ -64,7 +64,9 @@ class Mudanza(unittest.TestCase):
 
     def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
         """R015 acotada (T-750): cada fichero eximido es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git` y el commit base,
-        se recalcula; sin ellos, el sha256 registrado hace fallar cualquier cambio posterior) y ninguno es un cambio no mecánico declarado."""
+        se recalcula; en la imagen de CI, sin `.git`, solo se comprueba el sha256 registrado en este PR: un cambio posterior lo hace fallar, pero no
+        se recalcula la reescritura) y ninguno es un cambio no mecánico declarado. Los ficheros de `no_mecanicos` no se comprueban por máquina:
+        siguen la regla normal (VERSIÓN + `legacy/`) y los vigila la revisión."""
         mapa = mudanza.cargar_mapa()
         self.assertEqual(mudanza.comprobar_lista(), [])
         lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
@@ -82,7 +84,6 @@ class Mudanza(unittest.TestCase):
         viejo = "python visor/v4/x.py\n"
         mecanico = mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig)
         self.assertEqual(mecanico, "python web/visor/v4/x.py\n")
-        self.assertNotEqual(mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig), viejo + "echo nuevo\n")
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)
             (raiz / "a.sh").write_text(mecanico, encoding="utf-8")
@@ -99,6 +100,39 @@ class Mudanza(unittest.TestCase):
             (raiz / "b.sh").write_text("nuevo\n", encoding="utf-8")  # fichero añadido a la lista sin registrar su base
             lista.write_text("a.sh\nb.sh\n", encoding="utf-8")
             self.assertTrue(any("no coinciden" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+
+    def test_control_negativo_recalculando_contra_el_commit_base(self):
+        """Rama «con .git y commit base»: un eximido cuyo cambio NO es solo de rutas falla aunque su sha256 esté registrado."""
+        import hashlib
+        import shutil
+        import subprocess
+        import tempfile
+        if not shutil.which("git"):
+            self.skipTest("sin git")  # skip declarado: sin el binario no se puede montar el repositorio de prueba
+        mapa = mudanza.cargar_mapa()
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            git = lambda *a: subprocess.check_output(["git", "-c", "user.email=t@t.invalid", "-c", "user.name=t", *a], cwd=raiz, text=True).strip()
+            git("init", "-q")
+            (raiz / "a.sh").write_text("python visor/v4/x.py\n", encoding="utf-8")
+            git("add", "a.sh")
+            git("commit", "-qm", "base")
+            commit = git("rev-parse", "HEAD")
+            lista = raiz / "lista.txt"
+            base = raiz / "base.json"
+            lista.write_text("a.sh\n", encoding="utf-8")
+
+            def registrar():
+                sha = hashlib.sha256((raiz / "a.sh").read_bytes()).hexdigest()
+                base.write_text(json.dumps({"commit_base": commit, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+
+            (raiz / "a.sh").write_text("python web/visor/v4/x.py\n", encoding="utf-8")  # solo rutas
+            registrar()
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text("python web/visor/v4/x.py\necho no mecanico\n", encoding="utf-8")  # cambio real, sha registrado
+            registrar()
+            fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
+            self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
 
     def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
         import re

@@ -166,7 +166,9 @@
     "herramientas/mudanza_mapa.json",
     "tests/test_mudanza.py",
     "ddd_ensemble/**",
-    "herramientas/pruebas_web_r2.py"
+    "herramientas/pruebas_web_r2.py",
+    "herramientas/mudanza_base.json",
+    "herramientas/mudanza_ficheros_reescritos.txt"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -239,7 +241,12 @@
     "tests/test_t510_p40_r2_publicacion.py",
     "tests/test_t541a_reanudacion.py",
     "tests/test_t556_p90_entorno_publicacion.py",
+    "tests/test_visor_sin_terceros.py",
     "tests/test_visor_v4_base.py",
+    "tests/test_visor_v4_datos_caidos.js",
+    "tests/test_visor_v4_epoca.js",
+    "tests/test_visor_v4_fuente_no_oficial.js",
+    "tests/test_visor_v4_historico.js",
     "tests/tiempos_ci.json",
     "visor/v2/README.md"
   ]

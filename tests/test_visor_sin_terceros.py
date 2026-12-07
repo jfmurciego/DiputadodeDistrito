@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VISOR = ROOT / "web/visor"
-VENDOR = VISOR / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
+VENDOR = ROOT / "visor" / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
 EXT = re.compile(r"^(https?:)?//", re.I)
 EXT_ANY = re.compile(r"https?://[^\"'`\s)\\\\<>]+")
 # Lista blanca de recursos estáticos: vacía. Los <a> de navegación no cuentan.
@@ -71,7 +71,10 @@ class SinTerceros(unittest.TestCase):
                 base = p.parent  # T-428: web/visor/v4/ se publica en la raíz del sitio (junto a v2/), no en /v4/
                 if (VISOR / "v4") in p.parents or p.parent == VISOR / "v4":
                     base = VISOR / p.parent.relative_to(VISOR / "v4")
-                self.assertTrue((base / ref).resolve().is_file(), (p, ref))
+                destino = (base / ref).resolve()
+                if not destino.is_file() and destino.is_relative_to((VISOR / "v2").resolve()):  # visor/v2 se queda en la raíz (T-750): el sitio los junta
+                    destino = ROOT / "visor" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (visor/v2 se queda en la raíz)
+                self.assertTrue(destino.is_file(), (p, ref))
 
     def test_ningun_visor_usa_unpkg(self):
         for p in list(_publicados({".html", ".js", ".css"})) + [ROOT / "ddd_ensemble" / "gallery.py"]:

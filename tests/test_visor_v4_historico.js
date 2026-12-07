@@ -42,7 +42,7 @@ function servidor(tmp) {
       const f = prov.features.find(x => x.properties.cod === m[1].slice(3));
       return envia(res, JSON.stringify(franjas(f.geometry, idx.territorios[m[1]].n_distritos)), TIPOS[".geojson"]);
     }
-    const base = u.startsWith("/v2/") ? path.join(RAIZ, "web/visor") : path.join(RAIZ, "web/visor/v4");
+    const base = u.startsWith("/v2/") ? path.join(RAIZ, "visor") : path.join(RAIZ, "web/visor/v4"); // mudanza:sitio (visor/v2 se queda en la raíz)
     let p = path.join(base, u.startsWith("/v2/") ? u : u);
     if (p.endsWith(path.sep)) p += "index.html";
     if (!p.startsWith(base) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }

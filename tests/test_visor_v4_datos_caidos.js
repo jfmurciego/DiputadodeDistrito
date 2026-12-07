@@ -28,7 +28,7 @@ function servidor() {
     const u = decodeURIComponent(req.url.split("?")[0]);
     if (u === "/mapa/datos.json") return envia(res, JSON.stringify({ actual: ACTUAL }), TIPOS[".json"]);
     if (u === "/datos/INDEX.json") return envia(res, fs.readFileSync(path.join(RAIZ, "datos/abiertos/INDEX.json")), TIPOS[".json"]);
-    const base = u.startsWith("/v2/") ? path.join(RAIZ, "web/visor") : path.join(RAIZ, "web/visor/v4");
+    const base = u.startsWith("/v2/") ? path.join(RAIZ, "visor") : path.join(RAIZ, "web/visor/v4"); // mudanza:sitio (visor/v2 se queda en la raíz)
     let p = path.join(base, u);
     if (p.endsWith(path.sep)) p += "index.html";
     if (!p.startsWith(base) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
