@@ -1,6 +1,7 @@
 """T-586: un manifiesto de la 00 sin `election_date` es de la elección por defecto (2023-07-23), nunca de la vigente.
 
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 Caso exacto: Huesca (nac22), clave ES-NAC-22-20261129, 00 antigua sin fecha (run 43783149315).
 Valores literales: vigente 2026-11-29 (BOE-A-2026-20742) y 2023-07-23.

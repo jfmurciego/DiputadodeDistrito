@@ -3,7 +3,8 @@
 """Carga de la equivalencia de secciones del ZIP de Interior por fecha de elección (T-200, generaliza T-101).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-10 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-10 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: ``cargar(fecha)`` devuelve seccion_zip → [{seccion_m06, tipo, peso_area, frac_m06}] desde
   motor/configuracion/equivalencia_secciones_congreso_<AAAAMMDD>.csv (con su JSON hermano y sha256). Para 2023-07-23 usa la

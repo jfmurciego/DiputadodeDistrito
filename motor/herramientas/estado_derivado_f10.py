@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-# Versión: 1.1.5; nombre: Puertas derivadas F10; fecha: 2026-10-30.
+# Versión: 1.1.6; nombre: Puertas derivadas F10; fecha: 2026-10-30.
+# Cambios: 1.1.6 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# Anterior: legacy/herramientas/estado_derivado_f10_v1.1.5_20261207.py
 # Cambios 1.1.5: F10 cubre las 19 autonómicas; los territorios piloto quedan fuera del universo.
 # Alcance: validar fichas READ_ONLY y evidencias de actividades F10.
 # Estado: candidato. Cambios/motivo: un receipt territorial posterior hereda el cierre F10 si
 # conserva los años de población y seccionado; la re-descarga INE del mismo año desde el principio
 # trae otra huella de paquete y dejaba la adquisición en BLOCKED sin cambiar de fuente.
-# Anterior: legacy/herramientas/estado_derivado_f10_pre_pilotos_20261030.py.
+# Anterior (1.1.5): legacy/herramientas/estado_derivado_f10_pre_pilotos_20261030.py.
 """Read-only F10 door projection from current receipts and canonical consumers.
 
 The closure dossier is cross-checked as a tracking record; it never grants PASS.

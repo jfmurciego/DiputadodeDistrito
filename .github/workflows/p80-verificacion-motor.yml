@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
-# VERSIÓN: 1.4.0
-# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml
+# VERSIÓN: 1.5.0
+# CAMBIOS: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» y job `huellas_motor` (condición c, solo lectura: volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.4.0_20261207.yml
+# ANTERIOR (1.4.0): legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml
 # CAMBIOS 1.4.0: T-748 (D-289): opción nueva del botón `alcance` = «comparar con el publicado» y job `comparar_p30` (solo lectura, contents: read,
 #   sin imagen ni motor): `territorios` lleva pares territorio:run (p. ej. aut02:47557396352,aut07:47557396352). Por cada par baja de R2 el
 #   estado M06 del run con la identidad de su evidencia versionada (`comparar_particion_p30.py --producto`, `producto_r2.py bajar --identidad`)
@@ -18,7 +20,7 @@
 #   («motor vigente»), los permisos, la concurrencia y los otros tres jobs, idénticos.
 # CAMBIOS 1.0.1: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: los cuatro jobs con `contents: read`. Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P80 Verificación del motor
-# FECHA: 2026-12-03
+# FECHA: 2026-12-07
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada de la verificación del motor (D-129 a D-132, migración paso 3). Solo manual, sin programación. Botón:
 #   `alcance` = «motor vigente» (por defecto: jobs plan + competicion + aceptacion; función D8 y 10 cadenas FIJADAS en el código, PYTHONHASHSEED=0)

@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test de la CI por niveles (T-583, D-232; diseño T-547) en «P90 Automático» 1.6.0
-VERSIÓN: 1.0.0
-FECHA: 2026-11-30
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: una PR solo de documentación pasa el nivel 1 (los módulos que leen la documentación, en 2 grupos) y un push a `main`
   solo de documentación pasa solo el guardián (opción M). El riesgo grave es un clasificador que deje pasar código por el

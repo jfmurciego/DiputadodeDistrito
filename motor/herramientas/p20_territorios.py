@@ -3,9 +3,10 @@
 """Territorio del botón de P20 Distritos (T-377, D-139, D-148): del código al nombre del catálogo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Territorios de P20 Distritos
-FECHA: 2026-11-16
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: fichero nuevo (T-377).
 ANTERIOR: ninguna (fichero nuevo)

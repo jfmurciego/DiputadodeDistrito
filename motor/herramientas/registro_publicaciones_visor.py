@@ -5,7 +5,8 @@ Los artefactos de Actions sólo pueden actuar como fuente transitoria de una
 promoción. El registro definitivo acepta únicamente activos persistentes con
 ubicación inmutable e integridad SHA-256 verificable.
 
-VERSIÓN: 1.10.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.10.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.10.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.10.0 (T-599 PR 3a, diseño T-395 §3): kinds propios `historico_m06` y `historico_m08` (mapas por época, D-125/D-154), dentro de
   PRODUCT_KINDS y FUERA de CANONICAL_KINDS (aislamiento: un consumidor que no conoce el kind lo ignora y una publicación histórica no
   sustituye a la vigente por tener `run_id` mayor). Rama propia de `_validate_entry` (sin `canonical`; `historico_id` válido y coherente con

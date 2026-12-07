@@ -1,6 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.2.0
+# VERSIÓN: 1.2.1
+# CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.2.0: T-737: un tipo de botón nuevo, «Snapshot de EleccionesDB y subir a R2» (`territorio` = eleccionesdb), y el job aislado
 #   `p15_snapshot` (solo desde main, sin campaña): productor del snapshot que el P12 lee de `ci-productos/fijos/ddd-eleccionesdb-snapshot`
 #   (sin él, ni R2 ni Actions lo tenían y la P00 de aut18/aut19 salió con 51). Baja el export upstream (hmeleiro/eleccionesdb-etl,

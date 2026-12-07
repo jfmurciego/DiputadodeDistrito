@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_bloqueos_m05.py
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Diagnóstico de bloqueos M05 — ejecución directa
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 FUNCIÓN: explicar por qué los distritos fuera de tolerancia no pueden mejorar mediante movimientos unitarios M05.
 ENTRADAS: grafo M03, GeoJSON M05, configuración territorial.
 SALIDAS: JSON con outliers, unidades, municipios, candidatos fronterizos y motivos de rechazo.

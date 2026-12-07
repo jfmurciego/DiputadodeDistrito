@@ -1,6 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: reutilizable interno — puerta de validación
-# VERSIÓN: 1.6.0
+# VERSIÓN: 1.6.1
+# CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.6.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -37,7 +38,7 @@
 # CAMBIOS 1.2.2: T-149, solo el nombre visible («Interno · Puerta de validación de fase») para quitar el «_» de la lista de Actions (excepción temporal workflow_call).
 # CAMBIOS 1.2.1: T-106, solo el nombre visible (prefijo «_Interno — ») para ordenar la lista de Actions.
 # QUÉ HACE: acredita identidad, digest y aptitud semántica del artefacto que alimentará la siguiente fase.
-# FECHA: 2026-11-11
+# FECHA: 2026-12-07
 # CAMBIOS: si el artefacto acreditado caducó en Actions, lo toma de su release draft almacen-m06-* con el mismo SHA-256.
 # MOTIVO: los M06 certificados dejaban de poder reutilizarse a los 14 días aunque sus bytes estuvieran conservados.
 # ANTERIOR: _reutilizable-puerta-validacion_v1.1.0.yml (copia podada en T-598b; en la historia de git)

@@ -2,9 +2,10 @@
 """Regenera `tests/tiempos_ci.json` con los segundos por módulo de una batería de «P90 Automático» (T-583, reparto D-8).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Tiempos de la suite desde el log
-FECHA: 2026-11-30
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.

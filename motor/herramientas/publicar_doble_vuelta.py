@@ -3,7 +3,8 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.9.1 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.9.2 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.9.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/herramientas/publicar_doble_vuelta_v1.9.0_20261206.py
 CAMBIOS: 1.9.1 (T-742c): un fijado `autonomicas` con `intermedio: true` (informe parcial, p. ej. 17/19) NO se publica ni se promueve: `publicar_aut` y `_promover_ambito` fallan con `PIN_INTERMEDIO` antes de leer R2. Sirve para fijar el sha256 vivo (y no bloquear al P75) sin que una P40 lo publique.
   1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.

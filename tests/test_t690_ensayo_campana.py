@@ -1,7 +1,9 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
-VERSIÓN: 1.2.0
-FECHA: 2026-12-04
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.2.0_20261207.py
+FECHA: 2026-12-07
 ANTERIOR (1.1.1): legacy/tests/test_t690_ensayo_campana_v1.1.1_20261204.py
 CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`motor/herramientas/producto_r2.py`), no a Actions. El escenario trae una
   `aws` de prueba sobre una carpeta (bucket); cada artefacto simulado se sube también a R2 (el primero de cada nombre, como el

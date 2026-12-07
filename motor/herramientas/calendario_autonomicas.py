@@ -3,7 +3,8 @@
 """Calendario de elecciones autonómicas por comunidad (T-121, paso 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.0 (T-676): Ceuta (aut18) y Melilla (aut19) entran con su elección vigente de 2023-05 (la Asamblea se elige el día de las locales: Estatutos, LO 1/1995 y LO 2/1995, arts. 7 y 8.3, texto del BOE en datos/fuentes/estatutos_asambleas/); proveedor: Ministerio del Interior, fichero por mesa (datos/fuentes/infoelectoral_asambleas_2023/). Sustituye a `SIN_PARLAMENTO`. Su `fuente_sha256` es la del texto del BOE ; la del ZIP de Interior.
 CAMBIOS 1.1.0 (T-449, decisión del propietario 24-11): `SUSTITUCIONES` fija, para una elección concreta, el proveedor y la URL de
   resultados cuando la que da el Observatorio ya no sirve: aut08 2023 (el xlsx de datosabiertos.castillalamancha.es da 301 a /system/404)

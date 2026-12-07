@@ -1,7 +1,8 @@
 """T-703: los puentes de los contratos nac*_2025 solo usan códigos que existen en la edición del contrato.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 """
 import hashlib

@@ -1,9 +1,10 @@
 """Planificador de ejecución 00 con separación entre M06 y M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.2
+VERSIÓN: 1.1.3
+CAMBIOS: 1.1.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Paquete territorial registrado con id canónico exacto
-FECHA: 2026-11-15
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: resuelve continuidad con evidencia durable de productos.
 CAMBIOS: descarta M08 con linaje territorial incompatible y conserva reutilización M06.

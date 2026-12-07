@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_swaps_1x2_m05.py
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Diagnóstico 1↔2 con paquete conexo y ancla de frontera
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica soluciones.
 FUNCIÓN: buscar intercambios compuestos mínimos entre distritos vecinos después de agotar movimientos
 unitarios y swaps 1×1. Prueba una unidad por dos unidades conectas del vecino y el caso simétrico, exigiendo

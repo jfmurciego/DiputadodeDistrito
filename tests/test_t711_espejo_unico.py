@@ -1,4 +1,5 @@
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS: 1.0.0: fichero nuevo (T-711): espejo único con un índice falso (faltan unas piezas y otras no; una huella no coincide), ensayo en seco con los índices reales y el guion del Mac ejecutado con `gh` falso.
 # ANTERIOR: ninguna (fichero nuevo)
 """T-711: motor/herramientas/espejo_unico.py y los guiones de docs/ESTUDIOS/T711_ESPEJO_UNICO.

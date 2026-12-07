@@ -1,6 +1,8 @@
-# VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · CAMBIOS: T-230b, idempotencia del registro del par ante campos derivados.
+# VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · CAMBIOS: T-230b, idempotencia del registro del par ante campos derivados.
+# CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/tests/test_t230b_par_idempotente_v1.0.1_20261207.py
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/tests/test_t230b_par_idempotente_v1.0.0_20261112.py
+# ANTERIOR (1.0.1): legacy/tests/test_t230b_par_idempotente_v1.0.0_20261112.py
 from __future__ import annotations
 
 import json

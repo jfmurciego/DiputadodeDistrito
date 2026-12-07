@@ -3,7 +3,8 @@
 """Linaje M06/M08 de un territorio publicado (T-249).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/herramientas/linaje_m06_m08_v1.0.0_20261112.py
 QUÉ HACE: publicar un territorio es registrar el PAR: canonical_m06 (00 territorial) y canonical_m08 (00 electoral de la

@@ -1,6 +1,7 @@
 """T-86: legislatura vigente (71 territorios con fuente) y plan/lanzamiento del Gestor de Campañas.
 
-VERSIÓN: 1.2.5 · FECHA: 2026-12-01
+VERSIÓN: 1.2.6 · FECHA: 2026-12-01
+CAMBIOS: 1.2.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.4: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 CAMBIOS 1.2.3: T-586, la vigente del Congreso es la elección del 29-11-2026; el plan del Gestor se prueba sobre la vigente
   de 2023 congelada (tests/fixtures/t568_2023), cuyos estados y runs son conocidos.

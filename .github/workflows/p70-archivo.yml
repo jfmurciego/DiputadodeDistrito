@@ -1,6 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.6.1
+# VERSIÓN: 1.6.2
+# CAMBIOS: 1.6.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p70-archivo_v1.6.0_20261206.yml
 # CAMBIOS 1.6.1: T-747b (revisor de #1416): en el job `reagregar_votos_aut` el paso de la herramienta ya no corta el job con su código de salida (lo guarda en `steps.reagregar.outputs.rc`): lo que cuadró y se instaló se REGISTRA en main aunque otro par falle, y un paso final (`!cancelled()`) propaga el rojo. Antes, con un par en fallo, el paso de registro no corría y lo instalado se perdía. El resto, idéntico.
 # ANTERIOR (1.6.0): legacy/workflows/p70-archivo_v1.5.0_20261206.yml
@@ -35,7 +36,7 @@
 # CAMBIOS 1.1.1: T-418 (D-178): P75 imprime en el log y en el resumen `INFORME_CLAVE=` e `INFORME_SHA256=` (y el sha256 y la clave de cada ZIP): es lo que se fija en
 #   motor/configuracion/doble_vuelta_publicada.json para publicar la doble vuelta en P40. El resto, idéntico.
 # NOMBRE DE VERSIÓN: P70 Archivo
-# FECHA: 2026-12-05
+# FECHA: 2026-12-07
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada del archivo en R2 (D-131, D-132). Botón: acción = P71 archivar todo lo vivo | P71 archivar el paquete
 #   de fuentes de un territorio | P72 recuperar producto electoral | P72 recuperar composición M06 | P73 podar | P74 listar;

@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_relevos_bundles_outliers_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Auditor de relevos asimétricos 1↔2 para outliers
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: buscar cadenas simultáneas B→A→D en las que exactamente una pata mueve una unidad DDD y la otra
 un paquete conexo de dos unidades DDD. Se prueban las dos familias mínimas: B(1)→A + A(2)→D y

@@ -1791,3 +1791,9 @@ b6c3195cae8b27536a43a1a02d50f988bdb417f8314489172bb84a46137fa56c	7194	legacy/wor
 aa807c7b16e29f38c678ab1a43e12c049d4166627bc3b2b1128d5023a96a1dd2	1404	legacy/workflows/notificar-finalizacion-orquestacion_v1.3.2_20261110.yml
 # T-599: copia de legacy/workflows/ de un workflow retirado que ningun fichero citaba, retirada para dejar sitio a la copia de p00-campana 1.5.2. Recuperar: git show 455efb108682a77c33c682df8f9ec3d3649b6424:<ruta>.
 c0fc02952fa24fb6ac0a16659cdfc61f21a62c6fc8c1c89119d15beaa5b360eb	6607	legacy/workflows/g10-operar-lote_v1.0.2.yml
+# T-754: copias de legacy/workflows/ que ningun fichero citaba (ni vivo ni otra copia), retiradas para dejar sitio a las de p00-cadena, p20-distritos, p30-resultados-electorales, p80-verificacion-motor y p90-automatico. Recuperar: git show 898a715a55cb7ff60b96f2bc3d1cdd62500fc986:<ruta>.
+ac9281dd87f7160d9f0b47a8713a1263a562bf3dc915493105ba8a3ed6be452d	2272	legacy/workflows/r2-test_v0.0.0_20261108.yml
+ae67b60f19cb92d8e4958db35bd5af1d635195a6360c665e952d02188215239f	1264	legacy/workflows/pruebas-ddd_v1.1.0.yml
+c31032061b0f38b64e0efdeb9d6712735055ca335a827d3ced5235dbe126e35a	2646	legacy/workflows/r016-aplicar_v1.0.2.yml
+4e2e82d775d3535f46b2bd77ee2ef7014e8fd418c5e7867ec19e3bd2b53b383e	6754	legacy/workflows/preparar-territorio_v1.2.0.yml
+25cf8b22b3ef27e790dc14e543f3389e29ebf075f2eff91b6b072e2e295863f9	8386	legacy/workflows/lote-autonomo-f1-auditoria-geojson_v1.1.0.yml

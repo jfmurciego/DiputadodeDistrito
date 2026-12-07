@@ -1,7 +1,8 @@
 """Entorno de pruebas de la web: una carpeta por rama en el bucket de pruebas de R2 y su limpieza (T-430, D-193/D-194, paso 3a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-07 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-12-07 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/herramientas/pruebas_web_r2_v1.0.1_20261207.py
 CAMBIOS: 1.1.0 (T-750a): `montar` acepta el visor en `web/visor/` (mudanza de la raíz, T-750) y en `visor/` (árbol anterior): busca `web/visor` primero
   y `visor` si no existe (`v2/` se busca en `visor/v2` y después en `web/visor/v2`), porque en el job el script es el de `main` y la PR de la mudanza trae el árbol nuevo.

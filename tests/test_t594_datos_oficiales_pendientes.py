@@ -1,7 +1,8 @@
 """T-594 — elección de 2026 registrada con «datos oficiales pendientes»: tres cerrojos, plan en seco y tolerancia.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 ANTERIOR: legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
 QUÉ PRUEBA (D-237, diseño de T-593): el Gestor solo ofrece rehacer los mapas, sin publicar; la carga de resultados se

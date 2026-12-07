@@ -3,9 +3,10 @@
 """Certificador exacto (T-136): programación entera con contigüidad para una circunscripción.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
+CAMBIOS: 1.4.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Certificador exacto · enumeración con la regla de calidad
-FECHA: 2026-11-10
+FECHA: 2026-12-07
 ESTADO: candidato (diagnóstico; no genera productos ni toca el motor)
 CAMBIOS: 1.4.0 — enumeración: cada plan enumerado se ordena con la regla de calidad vigente (motor/ddd_motor2/calidad.py, la de la
   competición; la huella de desempate es la de la partición en SECCIONES, comparable entre ficheros aunque cambie la

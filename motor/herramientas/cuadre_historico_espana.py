@@ -3,7 +3,8 @@
 """Cuadre del histórico reagregado de España (T-110) con Infoelectoral y con el espejo del Observatorio.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: T-110 (orden del propietario): cuadrar la salida de `reagregacion_historico.py --lote` en las 52 provincias.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.

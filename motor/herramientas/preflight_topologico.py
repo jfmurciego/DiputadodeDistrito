@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Preflight topológico territorial genérico
-VERSIÓN: 1.1.1
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Preflight topológico fail-closed para identidad de unidades
-FECHA: 2026-10-13
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: inspecciona el producto M01 existente y el contrato, mide contactos físicos, aplica la política declarada de pasarelas y emite un informe READY / NEEDS_POLICY / BLOCKED. No ejecuta M01-M03.
 CAMBIOS: bloquea identificadores de unidad vacíos o duplicados tras normalización textual antes de medir topología.

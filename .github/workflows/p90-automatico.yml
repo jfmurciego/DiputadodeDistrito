@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.9.0
+# VERSIÓN: 1.10.0
+# CAMBIOS: 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/workflows/p90-automatico_v1.9.0_20261207.yml
 # CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
 #   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con motor/herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
 #   ausente, ilegible o de 3.000 ficheros = obligatoria) y da `listo` si hay etiqueta u obligación; sin `CLAUDE_CODE_OAUTH_TOKEN` o desde un fork, con

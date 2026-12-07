@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_movimientos_topologicos_m04.py
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Probe de movimientos topológicos M04 — fallback GeoJSON crudo
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: enumerar movimientos de una unidad DDD entre distritos vecinos que preservan provincia, suelo/techo
 y contigüidad, y medir si reducen la fragilidad topológica global. Separa mejoras estrictas que no empeoran

@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Comprobador de exenciones de suelo gobernadas
-VERSIÓN: 1.1.0
-FECHA: 2026-11-12
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ESTADO: vigente — T-49
 QUÉ HACE: toda exención de suelo (municipal o de partición) de los contratos y toda `structural_floor_exemptions` de la
           política debe llevar decided_at (AAAA-MM-DD), decided_by (propietario), reason y evidence. Sale 1 si falta alguna.

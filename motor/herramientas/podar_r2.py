@@ -3,9 +3,10 @@
 """Poda de R2 con lista aprobada (T-145): verifica cada clave y su copia, y solo entonces borra.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Poda de R2 con lista aprobada
-FECHA: 2026-11-23
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.2.0 (T-443, D-188/D-198, paso 6 del §c de docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md): (a) protección del árbol nuevo: ninguna fila
   de la lista puede ser de `fuentes/`, `interno/` o `mapas/` (`CLAVE_PROTEGIDA`), ni de `arc-e/` salvo `arc-e/paquetes-p10/<package_sha256>.zip`. (b) Esas

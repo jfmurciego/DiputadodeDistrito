@@ -3,7 +3,8 @@
 """Votos por partido y distrito en git (T-67).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.6.1 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.6.0 (T-567): la composición se busca por el id del registro (nacNN), por su ``alias_de`` y por el id legacy
   (prefijo antiguo): motor/datos/composicion/MANIFEST.json sigue con ids legacy y antes ningún territorio casaba (0 hechos). Si hay
   composición y ninguna casa con el registro, ``generar`` falla (SinTerritorios) sin tocar nada. Se retira el borrado de

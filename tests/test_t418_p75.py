@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 Doble vuelta desde R2 (T-418) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/tests/test_t418_p75_v1.0.1_20261205.py
 CAMBIOS: 1.1.0 (T-742): guardia del fijado (`pin_atrasado`, `P75_PIN_ATRASADO`): P75 no sube nada si el informe vivo en R2 no es el que fija el repo; el fixture de fusión la desactiva (`pin_de_clave` → None).
   1.0.1 (T-682b): el fixture de fusión usa SIN_PAQUETE_EN_R2 como fallo de infraestructura (SIN_CSV_M07 es apartada desde T-682 y sustituye a la OK anterior, con `antes_ok`); se prueba también la apartada.

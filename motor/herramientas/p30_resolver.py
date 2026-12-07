@@ -3,9 +3,10 @@
 """Resolutor de P30 Resultados electorales (T-376, D-137): del botón o de la llamada de la 00 a la matriz de territorios.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutor de P30 Resultados electorales
-FECHA: 2026-11-16
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: fichero nuevo (T-376).
 ANTERIOR: ninguna (fichero nuevo)

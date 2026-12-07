@@ -3,7 +3,8 @@
 """Versión pública (lista blanca) del catálogo de procedencia (T-361).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.1.0 (T-599 PR 5a, diseño T-395 C4): admite los productos `historico_m06`/`historico_m08` (mapas por época) y, solo en ellos, `semaforo` (verde o
   ámbar), `aviso_epoca` (texto sin rutas internas) y `datos_epoca` (año de seccionado y de padrón y K oficial); sin `run_id` ni `historico_id`. Sin esos
   productos, la salida es idéntica a 1.0.1. Antes, el primer producto histórico habría hecho fallar cerrado el sitio entero.

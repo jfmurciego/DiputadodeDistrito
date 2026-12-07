@@ -3,9 +3,10 @@
 """Espejo en un release del repositorio de las fuentes del INE que cortan la conexión: secciones OGC (una por provincia) y padrón 65034.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.3.1
+CAMBIOS: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Espejo del INE por ediciones de seccionado y tabla de cobertura (T-683c)
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.3.0 (T-683c): el índice (schema 1.3) declara además de la edición 2025 las `ediciones_adicionales` (una por release `fuente-ine-ogc-secciones-<edición>`, las 52 provincias, sin padrón); `añadir-edicion` crea la de una edición nueva (todo `sha256: null` = pendiente) y se niega a pisar una ya declarada; `indexar` y `traer` eligen la edición por el `edicion` del MANIFIESTO (o `--edicion`); `cobertura` genera desde `motor/orchestracion/catalogo_procedencia.json` la tabla territorio → edición → provincias → presente en el índice (`--escribir` la deja en docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md, `--exigir-subido` falla mientras haya piezas sin huella) y `ediciones_de_guion` da las ediciones y provincias que deben llevar los guiones. Un hueco (territorio sin edición o provincia sin pieza) es un error.
   1.2.0: UNA función compartida, `huella_normalizada(datos)`: sha256 del JSON canónico (claves ordenadas, números tal como vienen en el texto, sin espacios) SIN la clave de primer nivel `timeStamp`; es la huella con la que se compara cualquier descarga VIVA del OGC con el espejo (adquisición/P10, T-689), porque el INE

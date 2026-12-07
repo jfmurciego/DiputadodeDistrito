@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del archivo en origen (T-72)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-07 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_archivo_origen_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 FUNCIÓN: subida simulada a R2 con sha256 y anotación en el manifiesto (y fallo claro); composición del run validada
   contra su GeoJSON M06 (y rechazo si no cuadra); votos por partido del run M08; check rojo/verde de los M06 publicados
   sin copia en R2 ni composición, y el check real sobre el repositorio con la lista de excepciones de T-71.

@@ -1,8 +1,10 @@
 """T-712 — P00 (comprobación previa) y P12 «Identificar adaptador de adquisición»: una elección sin datos oficiales da un estado explícito.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t712_p12_sin_datos_oficiales_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS (criterio 6): «Solo comprobar» con «Mapa y resultados» y 2026-11-29 da rojo ELECCION_SIN_DATOS_OFICIALES con la lista
   de territorios (paso real «Semáforo por territorio» de p00-campana.yml bajo `bash -eo pipefail`; solo se sustituye el almacén
   r2 por uno en directorio); con «Solo el mapa», sin esa causa; con una elección de 2023 sin la marca, sin esa causa.

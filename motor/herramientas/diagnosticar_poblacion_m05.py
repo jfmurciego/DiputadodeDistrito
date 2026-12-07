@@ -2,7 +2,8 @@
 """Diagnóstico de distritos fuera de límites de población tras un fallo de M04/M05.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-10-29 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-10-29 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 QUÉ HACE: localiza la última salida de M05 (o, si no existe, de M04) en la caché del territorio,
   calcula la población de cada distrito frente al suelo y el techo del contrato y emite, para cada
   distrito que los incumple, su componente (provincia o isla), población, ratio y municipios.

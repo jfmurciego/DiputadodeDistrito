@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# VERSIÓN: 1.2.0
+# VERSIÓN: 1.2.1
+# CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # NOMBRE DE VERSIÓN: paquete territorial de otra referencia temporal = no reutilizable (T-600)
-# FECHA: 2026-12-01
+# FECHA: 2026-12-07
 # CAMBIOS 1.2.0 (T-600, D-236): los años de un paquete territorial registrado son los suyos (preparation_evidence del catálogo
 #   o, si faltan, su recibo), no los de la declaración vigente. Si no coinciden con los que pide la declaración (2023 frente a
 #   2025 en las 52 provincias del Congreso), registered=false y rejected_reason=REFERENCIA_TEMPORAL_DISTINTA, con los años del

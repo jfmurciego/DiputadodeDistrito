@@ -3,7 +3,8 @@
 """Histórico de generales 2011-2023 por la cadena M07/M08 sobre los distritos vigentes (T-83, paso A).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-10 y D-12 del propietario: los resultados históricos pasan por el mismo agregado electoral que 2023
   (M07/M08); la puerta 04 queda solo para publicar.

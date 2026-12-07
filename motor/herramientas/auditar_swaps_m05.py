@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_swaps_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Diagnóstico de swaps 1×1 M05
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 FUNCIÓN: buscar intercambios de una unidad por una unidad entre distritos vecinos, preservando restricciones duras y midiendo la función objetivo canónica.
 MOTIVO: cuando ningún movimiento unitario mejora un outlier, comprobar si el mínimo local se cruza con un operador compuesto mínimo antes de modificar M05.
 ANTERIOR: ninguno — herramienta nueva.

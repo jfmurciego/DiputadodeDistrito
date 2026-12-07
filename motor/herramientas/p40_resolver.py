@@ -3,9 +3,10 @@
 """Resolutor de P40 Publicación (T-372, D-134): de los códigos de territorio a los runs de la 00 que se publican.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutor de P40 Publicación
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.1.0 (T-379 3c-ii, opción A del Planificador del 20-11): cada territorio busca SOLO su registro del run
   (`resolver(root, run, territorio)`); en una campaña de P00 todos los territorios comparten run y su M08 lleva el espacio

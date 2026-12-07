@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Resolutor universal de ejecución territorial
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolución con autorización explícita
-FECHA: 2026-09-15
+FECHA: 2026-12-07
 ESTADO: vigente — R038
 QUÉ HACE: transforma un YAML admitido en una decisión neutral e incluye su autorización independiente de producción.
 CAMBIOS: propaga production_authorization y production_authorized al workflow modular.

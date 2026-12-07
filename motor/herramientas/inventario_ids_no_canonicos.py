@@ -4,9 +4,10 @@
 
 PROYECTO: Diputado de Distrito
 FICHERO: inventario_ids_no_canonicos.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Inventario de ids no canónicos por rama de reutilización
-FECHA: 2026-11-15
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: recorre el catálogo, los registros, motor/orchestracion/ y motor/territorios/*/evidencia y lista, por territorio y rama de
   reutilización, el objeto registrado (id, run/artefacto, fecha) y el resultado esperado según el código de esta rama.

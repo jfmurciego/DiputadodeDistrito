@@ -1,8 +1,9 @@
 """
 PRUEBAS: Contrato electoral común R039
-VERSIÓN: 1.0.4
+VERSIÓN: 1.0.5
+CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Verificación coherente y normalización de district_id
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: vigente — R039
 CAMBIOS: añade regresión para IDs de distrito leídos por pandas como float entero (1.0) frente a IDs geométricos textuales ("1").
 MOTIVO: impedir que una representación de tipo convierta una cobertura electoral completa en un falso faltante 67/67.

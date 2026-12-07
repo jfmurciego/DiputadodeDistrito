@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# VERSIÓN: 1.1.0
-# FECHA: 2026-11-21
+# VERSIÓN: 1.1.1
+# CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# FECHA: 2026-12-07
 # ESTADO: candidato
 # CAMBIOS 1.1.0 (T-379 3c-ii): `resolver(root, run, territorio)` acepta el territorio y solo busca su registro: en una campaña de
 #   P00 todos los territorios comparten run (sin territorio, igual que la 1.0.0: dos registros del run → REGISTRO_00_DUPLICADO).

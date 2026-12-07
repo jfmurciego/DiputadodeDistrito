@@ -3,7 +3,8 @@
 """Resultados electorales ligeros por territorio, versionados en git (T-53).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.6.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.6.0 (T-599 PR 3b, diseño T-395 C15): `generar(..., kind="historico_m08")` y `--kind historico`: resultados ligeros de una elección
   histórica desde los `historico_m08` del registro, con salida propia datos/resultados/epoca/<AAAA-MM>/ (nunca pisa lo vigente); una elección sin
   entradas falla cerrado (RESULTADOS_SIN_ENTRADAS). Sin `--kind`, idéntico a 1.5.0.

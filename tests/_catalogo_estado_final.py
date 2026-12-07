@@ -1,7 +1,9 @@
 """T-696: construye una copia de la raíz con las 52 circunscripciones del Congreso en estado final.
 
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02
-ANTERIOR: — (nuevo; test auxiliar, sin copia en legacy/)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/_catalogo_estado_final_v1.0.0_20261207.py
+ANTERIOR (1.0.0): — (nuevo; test auxiliar, sin copia en legacy/)
 CAMBIOS 1.0.0: simula lo que escribe una P10 con paquete nuevo y un cierre de P00 (57d95a62): catálogo (run, sha,
 receipt, checkpoint M06, generation_enabled), receipt, producto territorial y su manifiesto M06, evaluación
 pre-generación (ENABLED) y catálogo de procedencia regenerado. Los ficheros se enlazan (hardlink) y se reescriben

@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Generador de configuración bootstrap territorial
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Bootstrap M01-M03 observable
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: vigente — R022
 QUÉ HACE: genera un YAML efímero M01-M03 para un territorio del catálogo nacional, con auditorías topológicas activas y enforcement desactivado.
 POR QUÉ ES SEPARADA: el catálogo planifica territorios; esta herramienta transforma esa declaración en un contrato ejecutable sin duplicar YAML ni lógica en Actions.

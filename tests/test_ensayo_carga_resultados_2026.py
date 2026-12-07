@@ -1,8 +1,10 @@
 """Ensayo en CI de la ruta de carga de los resultados del 29-11-2026 (tema 3 de docs/ESTADO.md), con un ZIP sintético.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_ensayo_carga_resultados_2026_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ PRUEBA: cuando Interior publique, el propietario suelta `02202611_MESA.zip` en el release
   `fuente-infoelectoral-02202611` y la carga sigue estos pasos (docs/NOCHE_29-11_HOJA_OPERADOR.md B-D). Aquí se ensayan
   con un ZIP sintético de las 52 provincias, byte a byte reproducible (fecha fija en cada ZipInfo, sin compresión) y con

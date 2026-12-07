@@ -3,7 +3,8 @@
 """Generador de los 52 contratos Infoelectoral de las generales del 29-11-2026 (T-564, T-90 paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-594): `verificar` resuelve el contrato sintético sin consultar el registro electoral (no es una carga).
 ANTERIOR (1.0.0): legacy/herramientas/generar_contratos_infoelectoral_2026_v1.0.0_20261130.py
 ANTERIOR: ninguna (fichero nuevo)

@@ -3,7 +3,8 @@
 """Histórico AUTONÓMICO en el Gestor 2.0: plan y paso A (M07/M08) por comunidad y elección, con puerta (T-133).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.0.3 · FECHA: 2026-11-12 · ESTADO: candidato
+CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.1 (T-134): el plan (`elecciones`, `requisitos`, `plan`) solo usa la biblioteca estándar: el job «Legislatura
   vigente» del Gestor solo instala PyYAML y fallaba con `No module named 'shapely'` (run 42705439861) al importar este
   módulo. `reagregacion_autonomicas` (shapely, geopandas) se importa de forma perezosa solo en `ejecutar`.

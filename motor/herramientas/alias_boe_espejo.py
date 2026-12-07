@@ -3,7 +3,8 @@
 """Mapa espejo→sigla BOE por elección y provincia, SOLO para el contraste de la puerta del histórico (T-343).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/herramientas/alias_boe_espejo_v1.1.0_20261115.py
 CAMBIOS: 1.2.0 (T-345, D-121): regla DECISION_PROPIETARIO, solo las 13 provincias de motor/configuracion/decisiones_propietario/D-121.json (equivalencia de familia declarada por el propietario, aparte de las filas con BOE). 1.1.0 (T-345, D-120): regla COMPOSICION_BOE (la composición de la coalición se toma del BOE de candidaturas proclamadas, con ficha y sha256 en
   motor/configuracion/fuentes_coaliciones_boe/) y orden `extraer`. 1.0.0: fichero nuevo (revisión de #813: unicidad de la sigla del espejo, columna `fuerza`).

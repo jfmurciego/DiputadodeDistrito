@@ -3,7 +3,8 @@
 """Equivalencia de las secciones del seccionado INE 2026 con el seccionado INE 2023 de los mapas vigentes (T-291).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-14 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-65 (propietario): la noche electoral del 29-11-2026 va sobre los mapas vigentes (padrón y seccionado 2023)
   y lleva los resultados 2026 a ellos por equivalencia de secciones. La tabla 2026→2025 (T-225) es para la

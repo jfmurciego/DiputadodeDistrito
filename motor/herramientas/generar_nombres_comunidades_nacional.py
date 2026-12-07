@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Nombres de distrito (C12) y comarcas partidas (C13) de los distritos nacionales.
 
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/generar_nombres_comunidades_nacional_v1.2.0_20261207.py
 NOMBRE DE VERSIÓN: Nombres por capital de partido judicial
-FECHA: 2026-11-26
+FECHA: 2026-12-07
 ESTADO: activo T-64
 CAMBIOS 1.1.1 (T-201): `descargar` toma el M06 de la elección por defecto (2023-07-23), no el run_id mayor entre elecciones.
 CAMBIOS: C13 usa también los partidos judiciales (motor/configuracion/partidos_judiciales.csv, Ley 38/1988) en toda España; los nombres de distrito no cambian.
 MOTIVO: un nombre legible y estable por distrito nacional y la medida de comarcas partidas.
 CAMBIOS 1.1.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.2.0 (T-461, diseño T458 §3.2 v1.4.1): regla de nombre nueva (abajo); sin «y entorno» ni nombre de comarca; columna estado_capital.
-ANTERIOR: legacy/herramientas/generar_nombres_comunidades_nacional_v1.1.2_20261112.py
+ANTERIOR (1.2.0): legacy/herramientas/generar_nombres_comunidades_nacional_v1.1.2_20261112.py
 
 Reglas de nombre (toponimia solo en español, tabla datos/distritos/toponimos_es.csv):
   1. distrito de un único municipio: «<municipio>».

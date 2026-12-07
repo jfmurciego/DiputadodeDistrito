@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-634, el registro de P26 en campaña no confunde el commit de ensayo con un cambio de código.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado» (48). El paso
   «Registro en ensayo (campaña)» confirma las capturas re-aplicadas encima del commit autorizado.
 Ejecuta seguidos, bajo `bash -eo pipefail`, los bloques `run` REALES del job `registrar` de p20-distritos: el ensayo (con

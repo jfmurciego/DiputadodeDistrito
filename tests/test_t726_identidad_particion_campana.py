@@ -1,7 +1,8 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-726, en campaña la partición física de P24 se sella y se acredita con el mismo contrato.
-VERSIÓN: 1.0.1
-FECHA: 2026-12-04
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: legacy/tests/test_t726_identidad_particion_campana_v1.0.0_20261204.py
 CAMBIOS 1.0.1 (T-727): el test de datos reales ya no fija el `package_sha256` vivo de nac35 (b8af7854…): el cierre
   de Las Palmas (b787fcca) lo cambió y puso main en rojo. Ahora se compara con el paquete del propio contrato.

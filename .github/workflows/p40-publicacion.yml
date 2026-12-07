@@ -1,6 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.15.0
+# VERSIÓN: 1.15.1
+# CAMBIOS: 1.15.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con

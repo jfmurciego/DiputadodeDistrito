@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0
-# FECHA: 2026-11-14
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# FECHA: 2026-12-07
 # CAMBIOS 1.0.0 (T-332): resuelve la elección del ENSAYO de las generales 2026-11-29 para una entrada de la 03 sin tocar la
 #   elección vigente (motor/configuracion/elecciones_vigentes.yaml, congelada por r3). Solo da identidad (election_id y fecha) y
 #   exige un contrato `rehearsal` de ensayo en contratos_minsait_provisionales.yaml; nunca promociona ni persiste.

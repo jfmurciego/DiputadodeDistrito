@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """T-257 (D-88) · paquete independiente Deslinde (motor/paquetes/deslinde): fuente única, aislamiento y equivalencia.
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 (a) ddd_motor2.<módulo movido> ES deslinde.<módulo> (mismo objeto) y no queda copia en motor/ddd_motor2/;
 (b) el paquete no importa ddd_core, ddd_motor2 ni herramientas (salvo la lectura de contrato del repo, en diferido) y

@@ -3,9 +3,10 @@
 """Batería del motor (T-132): entradas reproducibles desde fuente, M04-M06 en local y matriz territorio × regla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0
+VERSIÓN: 1.6.1
+CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Batería del motor
-FECHA: 2026-12-01
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.6.0 (T-609, D-236): antes de bajar el paquete P10 registrado, `entradas` pregunta al comprobador de T-600
   (`campana_estado.causa_paquete_territorial`, el mismo preflight que P10/P00) si es de la referencia temporal del territorio.

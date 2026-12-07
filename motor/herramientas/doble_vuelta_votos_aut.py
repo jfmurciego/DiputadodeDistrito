@@ -3,7 +3,8 @@
 """Votos por distrito de una autonómica vigente para la doble vuelta (P75), desde los adaptadores de T-426.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.3.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.3.0 (T-736): `cuadre.excepcion_cera` {condiciones, referencia}: excepción documentada del propietario solo para condiciones D-274 de EVIDENCIA del CERA (`no_negativo`, `participacion_menor_que_mesas`, `exclusion_documentada`); `hasta_2_por_ciento` no se exceptúa y no hay umbral por territorio (D-268). La condición sigue falsa en `cera.condiciones` y el uso queda en `cera.excepcion`; una excepción sin referencia o con otra condición es error. Sin excepción, el mismo hueco sigue rechazando.
 CAMBIOS 1.2.0 (T-699b, D-266): `manifest_comunidad` con esquema cerrado de `fuera_de_distritos` (CERA/ausentes, `otros_votos`, y `votos_a_candidaturas` solo como referencia que debe cuadrar; cualquier otra clave es un error) y un único cálculo de `ok`: D-17 (0,5 %) sobre lo geolocalizable frente al total oficial SIN CERA, y el CERA, oficial o derivado, con las cuatro condiciones de D-274 (no negativo, ≤ 2 % del total oficial, participación menor que la de las mesas, exclusión documentada con sha256); sin esa evidencia, o sin total oficial independiente con fuente y sha256 verificados contra el fichero, la comunidad queda apartada con su motivo. `otros_votos` cuenta para D-17 (solo el CERA queda exento) hasta decisión del propietario.
 CAMBIOS 1.1.0 (T-645): `ok` sigue cuadre_autonomico (defecto y pérdida ≤ TOPE_D17); `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.

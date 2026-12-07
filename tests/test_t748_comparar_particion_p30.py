@@ -1,10 +1,12 @@
 """T-748: comparación de particiones del P30 con el publicado, sin etiqueta de distrito (datos sintéticos).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-05
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t748_comparar_particion_p30_v1.0.0_20261207.py
+FECHA: 2026-12-07
 CAMBIOS: test nuevo (T-748).
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 """
 from __future__ import annotations
 

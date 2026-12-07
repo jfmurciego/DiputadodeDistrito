@@ -3,8 +3,10 @@
 """Tabla de alias id de fuente → partido homologado de las generales 2011-2023, derivada de los ficheros de homologación (T-409).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-19 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-19 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/alias_partidos_generales_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: los ids de partido de P31 (`<run>_m07_resultados_partido.csv`) son siglas de la fuente («PP-EU», «PSE-EE (PSOE)», «SUMAR», «C's»), no
   las siglas homologadas de `motor/configuracion/bloques_partidos_*.csv`: sin este paso entre el 16 % y el 54 % de los votos no casaban y se

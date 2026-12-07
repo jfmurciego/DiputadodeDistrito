@@ -3,9 +3,10 @@
 """Estado de campaña de P00 (T-379 PR 1): comprobación previa, recuento de apartados, parada, resultado, cierre e informe.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.0
+VERSIÓN: 1.7.1
+CAMBIOS: 1.7.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Estado de campaña P00
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.7.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro, presupuesto total por llamada y reintentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702). Cada llamada deja una traza en stderr (`R2 <op> <clave> rc=<n> <s>s`, o FALLO) para distinguir un cuelgue de un cierre lento.
 ANTERIOR (1.6.0): legacy/herramientas/campana_estado_v1.6.0_20261203.py

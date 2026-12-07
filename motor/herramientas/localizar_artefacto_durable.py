@@ -2,9 +2,10 @@
 """Localiza un artefacto acreditado en GitHub Actions o, si caducó, en su release draft.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
+CAMBIOS: 1.4.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Localización durable de artefactos acreditados (R2 primero)
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: dado run, nombre y SHA-256 acreditados, devuelve el artefacto vivo de Actions o su
 copia en la release draft `almacen-m06-<territorio>-<run>` (asset `<nombre>-<id>.zip`), y

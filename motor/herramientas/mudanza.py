@@ -452,7 +452,7 @@ _NORMALIZAR = [
     (re.compile(r"\bparents=True,\s*"), ""),
     (re.compile(r"\(parents=True\)"), "()"),
 ]
-_LINEA_FUERA = re.compile(r"^\s*(from herramientas\.rutas_logicas import raiz_motor\b.*|\W*(VERSIÓN|Versión|VERSION|FECHA|Fecha)\b.*|.*D-295.*)$")
+_LINEA_FUERA = re.compile(r"^\s*(from (herramientas\.)?rutas_logicas import raiz_motor\b.*|.*_t754\b.*|\W*(VERSIÓN|Versión|VERSION|FECHA|Fecha)\b.*|.*D-295.*|)$")
 
 
 def normalizar_adaptacion(texto: str) -> list[str]:

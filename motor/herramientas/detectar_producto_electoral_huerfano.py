@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # NOMBRE DE VERSIÓN: id canónico exacto (T-349)
-# FECHA: 2026-11-15
+# FECHA: 2026-12-07
 # CAMBIOS 1.0.1 (T-349, D-102): solo registra recibos desde manifiestos de run con el territory_id canónico exacto.
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
 # ANTERIOR: legacy/herramientas/detectar_producto_electoral_huerfano_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)

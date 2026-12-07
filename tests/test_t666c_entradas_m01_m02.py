@@ -3,16 +3,18 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-666c — ENTRADA_CODIGO_CAMBIADO en M01 y ENTRADA_HUECO (P31) en M02
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t666c_entradas_m01_m02_v1.1.0_20261207.py
 NOMBRE DE VERSIÓN: Entradas de Deslinde conectadas a M01 y M02
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-714) — la equivalencia de M01 compara 7.2.0 con la copia congelada de 7.3.0
   (tests/fixtures/t714); de 7.3.0 a 7.3.1 la fija tests/test_t714_muestra_poblacion.py.
   1.0.0 — fichero nuevo.
 MOTIVO: T-666c (D-266 punto 1, D-275). Los valores esperados salen de la tabla oficial del INE (fila literal del CSV
   con sha256) o de geometrías sintéticas con distancias fijadas a mano, nunca recalculados como el código.
-ANTERIOR: legacy/tests/test_t666c_entradas_m01_m02_v1.0.0.py
+ANTERIOR (1.1.0): legacy/tests/test_t666c_entradas_m01_m02_v1.0.0.py
 """
 from __future__ import annotations
 

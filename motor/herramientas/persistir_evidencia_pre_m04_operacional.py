@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
 # HERRAMIENTA: persistencia concurrente de la evaluación pre-M04
-# VERSIÓN: 1.0.2
-# FECHA: 2026-12-02
+# VERSIÓN: 1.0.3
+# CAMBIOS: 1.0.3 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.2_20261207.py
+# FECHA: 2026-12-07
 # CAMBIOS 1.0.2 (T-690): el checkout inicial vale si es el source_commit o el único commit del «Registro en ensayo» de
 #   una campaña encima de él (motor/herramientas/checkout_inmovil.py, T-634: asunto del ensayo y solo rutas de registro).
 #   Cualquier otro HEAD sigue saliendo con PRE_M04_SOURCE_CHECKOUT_MISMATCH.
 # MOTIVO 1.0.2: run 46930295861 (nac08): en campaña HEAD es el commit local del ensayo, nunca SOURCE_REF.
-# ANTERIOR: legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.1_20261202.py
+# ANTERIOR (1.0.2): legacy/herramientas/persistir_evidencia_pre_m04_operacional_v1.0.1_20261202.py
 # CAMBIOS 1.0.1 (T-612): la comprobación de registro durable ya no exige el `status` del catálogo territorial maestro
 #   (la preparación dejó de escribirlo: es dato de referencia); bastan catálogo de preparación, contrato y evidencia.
 # MOTIVO: run 46637207433 (nac43), CAPTURA_RUTA_NO_ROBOT sobre el maestro (D-147).

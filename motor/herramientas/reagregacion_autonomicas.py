@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.1 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.5.2 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.5.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.1 (T-747d): `homologacion()` normaliza la comunidad de cada fila de la tabla de siglas al id nuevo (`ddd_core.territorio_ids.resolver_id`: acepta `castilla_y_leon` o `aut07`): la tabla de T-121 usa los nombres viejos y `procesar` busca con `aut07`, así que NINGUNA sigla casaba y toda elección salía «sin homologar» (siglas_sin_homologar.json, P77 47662933638). (2, D-198) con `DDD_OBS_SOLO_CACHE=1` (lo pone `reagregar_votos_aut.py`) `bajar` NO descarga del Observatorio: un fichero que no esté ya en la copia fijada es `OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA`. Sin la variable, igual que antes.
 CAMBIOS: 1.5.0 (T-689b): el seccionado histórico del INE (`seccionado_<año>.zip`, bajado o en caché) se comprueba contra el sha256 de `motor/orchestracion/fuentes_r2.json`; sin huella medida (null) o distinta = SECCIONADO_SIN_HUELLA / SECCIONADO_HUELLA_DISTINTA y para. Los ficheros del Observatorio no cambian (fuente secundaria, sha256 en el MANIFEST).
 CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: una comunidad cuyo MANIFEST en el DESTINO (`<salida>/<aut>/`) ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`. La guarda está en `procesar` (la función que escribe: vale llamándola directamente o con cualquier `--salida`, también con otra ruta que apunte a la vigente) y, antes de descargar nada, en `main` con `--mapa-vigente`.

@@ -2,9 +2,10 @@
 """Serializa y verifica linaje durable de un M06 emitido por el workflow 02.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Manifiesto durable M06 independiente · P30 del motor 2
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: enlaza contrato, ejecución, inputs, M05, certificación M06 y referencias de artefactos.
 CAMBIOS: 1.1.0 (T-216): si el estado M06 trae p30_motor2/P30.json (modo `motor: motor2`), el manifiesto añade

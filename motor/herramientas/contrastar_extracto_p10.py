@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """T-323b: contraste local y de solo lectura del extracto del padrón de un paquete P10 con el de un CSV nacional (sin red).
 
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 
 Uso (lo ejecuta quien tenga R2: Operador/propietario):

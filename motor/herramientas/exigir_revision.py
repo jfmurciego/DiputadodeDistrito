@@ -2,7 +2,8 @@
 """Decide si una PR exige revisión independiente por tocar rutas protegidas (T-550, D-217).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.0 (T-550): fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: criterio de T-550 aprobado por el propietario el 05-12 («Apruebo los criterios de T-550, T-552 y T-554 con las dos

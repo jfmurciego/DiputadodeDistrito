@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del inventario de fuentes del histórico (T-81)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-07 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: raíz sintética con valores escritos a mano; comprueba sha256, cobertura, Infoelectoral solo en 2023-07 y contraste.
 """

@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_fragilidad_topologica.py
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Auditor global de fragilidad topológica — fallback GeoJSON crudo
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: medir, para todos los distritos de una solución M04/M05, puntos de articulación a nivel de unidad
 DDD y la población de los lóbulos que dependen de cada articulación. Produce una firma topológica comparable.

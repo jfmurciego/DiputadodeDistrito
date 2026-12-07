@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Validador de política topológica
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Admisión topológica previa a M04
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: vigente — R037
 QUÉ HACE: contrasta el registro topológico con R023 y rechaza admisiones o puentes insuficientemente documentados.
 MOTIVO: convertir anomalías observadas y archipiélagos en decisiones reproducibles sin ejecutar módulos territoriales.

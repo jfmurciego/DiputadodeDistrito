@@ -1,8 +1,9 @@
 """T-660: la vigilancia de fuentes para con código propio si el paquete nuevo del INE cambia sin declarar.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ PRUEBA: `motor/herramientas/vigilancia_fuentes.py` por su interfaz pública (`vigilar`, `main`) con paquetes que tienen la
   estructura exacta que escribe `motor/herramientas/adquirir_fuentes_oficiales.py`: `inventario_fuentes.json` con las fuentes

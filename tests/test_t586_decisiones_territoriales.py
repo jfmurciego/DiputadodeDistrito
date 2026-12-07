@@ -1,7 +1,8 @@
 """T-586 — provincias del Congreso con población y seccionado INE 2025 fijados por la decisión registrada (vía b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ PRUEBA: la comprobación de años lee las decisiones registradas (sin territorios en el código); las 52 filas validan
   con 2025/2025 y la elección de 2026; el plan «desde el principio» de Soria, Cádiz y Madrid no se bloquea; cada

@@ -2,7 +2,8 @@
 """Fuente oficial Infoelectoral por mesa (Ministerio del Interior) para la 03.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.4.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.4.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.4.0 (T-745): lectura del CSV oficial de resultados por mesa del Gobierno de La Rioja (`formato: csv_detalle_votos_mesa_larioja`, Parlamento
   2023): `resolve` pide un contrato propio (año, provincia, totales sin CERA, reparto oficial por partido y el municipio del CERA) y `convert` lee el CSV
   (ISO-8859-1, «;»), se queda con el año del contrato, aparta la pseudo-sección del CERA (código de municipio fuera del INE, como el 999 de Interior;

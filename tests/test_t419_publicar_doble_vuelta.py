@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta (R2 → sitio, V4) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.0.0 · FECHA: 2026-11-19 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-19 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: valores esperados a mano (un distrito de 100 votos: PP 30, Sumar 28, PSOE 22, VOX 15, XX 5); controles negativos: sha256 del informe distinto,
   clave ausente, sha256 del ZIP distinto, id de distrito fuera de rango, informe incompleto, primero incoherente, escenario desconocido; sin fijado = no-op.

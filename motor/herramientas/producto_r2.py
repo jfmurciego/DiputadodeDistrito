@@ -3,9 +3,10 @@
 """Producto territorial en R2 con identidad canónica (T-598b, D-256): P10, P20, P30 y la cadena de P00 sin artefactos de Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Producto territorial en R2
-FECHA: 2026-12-05
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: legacy/herramientas/producto_r2_v1.0.0_20261202.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y `CONSERVAR_COPIA_DISTINTA` nombra el campo que difiere (identidad / ContentLength). 1.0.0: fichero nuevo.

@@ -2,7 +2,9 @@
 """Legislatura vigente: configuración y plan por ámbito (el lanzamiento es «Comprobar y lanzar» de P00 Campaña).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.8.0 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.8.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.8.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/legislatura_vigente_v1.8.0_20261207.py
 CAMBIOS 1.8.0: T-591a-3c: la 00 (`ejecucion-completa-proyecto.yml`) se retira y con ella `lanzar`, que solo ejecutaba el Gestor
   (retirado en T-591a-2): su sustituto es «Comprobar y lanzar» de P00 Campaña. Fuera `Territorio`, `run_campaign`, el
   relevo, `dispatch`, `registro_00` y la consulta de 00 en curso (`running_00`): `plan` ya no busca ejecuciones de la 00
@@ -50,7 +52,7 @@ CAMBIOS 1.1.0: T-102, ámbito «congreso 350» (49 gemelos `congreso350_*`, K = 
   «legislatura completa» y «nacional» no los incluyen salvo que se pidan por territory_id (relevo `continuar`).
   Los gemelos nunca publican (D-18): 00 con publish_result=false y sin 05; «COMPLETO_SIN_PUBLICAR» → `nada`.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/legislatura_vigente_v1.3.1_20261116.py
+ANTERIOR (1.8.0): legacy/herramientas/legislatura_vigente_v1.3.1_20261116.py
 QUÉ HACE: T-86.
   - `generar` escribe `motor/configuracion/legislatura_vigente.yaml` desde los ficheros con fuente del repo
     (registro electoral, preparación de la legislatura y escaños oficiales del BOE), con su sha256; nada de memoria.

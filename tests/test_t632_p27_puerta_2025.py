@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-632, P27 audita con el contrato alineado y la puerta de generación avisa de evidencia de otro año.
-VERSIÓN: 1.0.1
-FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t632_p27_puerta_2025_v1.0.1_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.1): legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
   (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
   de reproducir la incoherencia. Lo que se comprueba no cambia.

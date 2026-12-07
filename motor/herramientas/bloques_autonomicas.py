@@ -3,7 +3,8 @@
 """Tabla APROBADA de bloques y alias de la doble vuelta para las elecciones autonómicas vigentes (T-421, D-167, D-168, D-170).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.5.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.0 (T-692): aut18 (Ceuta) y aut19 (Melilla) entran en VIGENTES con sus votos oficiales de 2023-05 (T-676, datos/resultados/doble_vuelta_autonomicas/<aut>/202305/); sus candidaturas llevan bloque por las mismas reglas (siglas ya aprobadas conservan el suyo; PODEMOS → Izquierdas como familia Podemos–Sumar; CS sin bloque como Cs; locales sin bloque). La P75 no los encontraba («Sin filas de la elección 2023-05»).
   1.4.0 (T-460, propietario 25-11): PAT = «Derecha nacional» (antes «Patriotas»); lee la tabla nacional motor/configuracion/bloques_partidos_2026-11-25.csv y escribe motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv; ningún partido cambia de bloque.
   1.3.0 (T-449, D-183, propietario 24-11): aut08 (Castilla-La Mancha) entra con sus votos por distrito de

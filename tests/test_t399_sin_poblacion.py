@@ -2,7 +2,8 @@
 """T-399 (D-126/D-128): secciones del seccionado sin población en la tabla → rellenadas con el Atlas del año más cercano y ajuste municipal.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.3.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/tests/test_t399_sin_poblacion_v1.2.0_20261123.py
 CAMBIOS: 1.3.0: T-448 (D-200): Barcelona (08) LISTA: 0804703001 recibe los 270 hab. del Censo de 0804702003 (contenida al 100 %); Las Palmas (35):
   3501603042 recibe los 730 de 3501602060 en lugar del relleno (1.681); D-201 (b): sin ajuste al total municipal, declarado (67 y 951). 1.2.0: T-448 (D-197): Ceuta (51, un diputado) exenta del 1 % y LISTA; clase ExencionRelleno con controles negativos. 1.1.0: T-400 (D-185): total municipal del Censo 2011: residuo para la única sección sin dato de un municipio (36059: 0) y 36 pasa a LISTA. 1.0.0: fichero nuevo.

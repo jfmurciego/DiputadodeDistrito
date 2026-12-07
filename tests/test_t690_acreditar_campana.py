@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690, la acreditación P24 de la P20 en modo campaña (ruta «acreditar» de la P00) liga la evidencia al
   commit del código (SOURCE_REF) y no al commit local del «Registro en ensayo».
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t690_acreditar_campana_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS 1.0.0: fichero nuevo.
 MOTIVO: run 46930295861 (nac08), job 143646195905, exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide». El
   primer paso del job (`campana_registro.py ensayo`) re-aplica las capturas de la campaña y deja HEAD en un commit local

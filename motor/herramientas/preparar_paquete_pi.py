@@ -2,9 +2,11 @@
 """Paquete para el Registro de la Propiedad Intelectual de Deslinde: ZIP, copia identificativa en PDF y manifiesto.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 2.0.0
+VERSIÓN: 2.0.1
+CAMBIOS: 2.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
 NOMBRE DE VERSIÓN: Paquete PI de Deslinde · paquete independiente, PDF y manifiesto
-FECHA: 2026-11-23
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `motor/paquetes/deslinde/**`, la definición
   formal `docs/ARQUITECTURA/DESLINDE_1_0.md` y SOLO los estudios que esa definición cita (antes: `motor/ddd_motor2/`, los
@@ -15,7 +17,7 @@ CAMBIOS: 2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `m
   propio, Courier, WinAnsi) y determinista. 1.0.1 — (T-257) entra motor/paquetes/deslinde/**. 1.0.0 — fichero nuevo (T-281).
 MOTIVO: D-196: el repositorio sigue público y Deslinde se protege con licencia propietaria y registro de la propiedad
   intelectual; el registro pide una copia identificativa del programa y la declaración de la autoría humana.
-ANTERIOR: legacy/herramientas/preparar_paquete_pi_v1.0.1_20261123.py
+ANTERIOR (2.0.0): legacy/herramientas/preparar_paquete_pi_v1.0.1_20261123.py
 QUÉ HACE: lee SOLO del objeto git del commit (no del árbol de trabajo):
   - motor/paquetes/deslinde/** (el programa) y el cierre de imports `ddd_core` si lo hubiera (AST, transitivo);
   - docs/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`

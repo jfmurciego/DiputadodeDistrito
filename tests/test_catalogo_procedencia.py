@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del catálogo de procedencia (T-74)
-VERSIÓN: 1.4.1 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.4.2 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.4.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.4.1 (T-530): el índice sintético de R2 usa la clave nueva `interno/…` con `ddd-minimo-<run>-M06` (ya no `ddd-state-`); fixture regenerado.
   1.4.0 (T-326): en PR (DDD_EN_PR=1) el catálogo versionado se compara con generar() sobre una raíz congelada
   (tests/fixtures/catalogo_procedencia, sha256 en MANIFEST.json); la comparación con el fichero vivo sigue en main, la nocturna y el job «Estado vivo».

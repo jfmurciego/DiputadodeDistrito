@@ -3,9 +3,10 @@
 """Espejo de solo lectura en R2 de una fuente oficial que solo se alcanza desde un runner de Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.1
+VERSIÓN: 1.3.2
+CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Espejo de fuente oficial (D-183, D-188)
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.3.1 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.3.0 (T-449, decisión del propietario 24-11: la copia de la Wayback del xlsx de 2023 es la fuente de aut08, NO oficial, y va a R2 fuera

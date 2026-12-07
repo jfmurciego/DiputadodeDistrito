@@ -3,11 +3,13 @@
 """Registro de P10-P30 en ensayo dentro de una campaña de P00 y re-aplicación en el cierre (T-379 PR 3b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
+CAMBIOS: 1.4.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/campana_registro_v1.4.0_20261207.py
 NOMBRE DE VERSIÓN: Registro de campaña P00
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/campana_registro_v1.3.0_20261204.py
+ANTERIOR (1.4.0): legacy/herramientas/campana_registro_v1.3.0_20261204.py
 CAMBIOS 1.4.0 (T-726): orden y función `superponer`: re-aplica en el árbol, sin git, las capturas del territorio de
   orden menor que `--antes`. `ensayo` la usa para el mismo cálculo (una sola función), y P20 la llama en M01-M03 y en
   «Preparar unidades internas» con el mismo `--antes 20` que la acreditación pre-M04.

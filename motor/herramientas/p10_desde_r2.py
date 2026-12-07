@@ -3,9 +3,10 @@
 """P10 desde la copia de R2 con aviso de cambios del INE (T-323, D-112).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0
+VERSIÓN: 1.5.1
+CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: P10 lee de R2 y consulta el INE sin descargar
-FECHA: 2026-12-01
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.5.0: (T-610) los años con los que se compara lo pedido son los del PAQUETE que identifica el contrato de generación
   (`resolved_source_contract` de `<t>_2025.yaml`, el que da `package_sha256`), no los de la declaración `fuentes_oficiales.yaml`. D-236 (T-594) pasó la

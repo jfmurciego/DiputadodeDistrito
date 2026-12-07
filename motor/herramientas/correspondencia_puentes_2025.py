@@ -2,7 +2,8 @@
 """Correspondencia reproducible de los puentes de M02 con el seccionado de la edición 2025 (T-703).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo (todos los contratos `_2025`: nac*, aut* y congreso350_*).
 MOTIVO: la 00 47056274691 (nac25) cayó en P22 con CODIGO_SECCION_CAMBIADO: el contrato conservaba un puente con una
   sección anterior a la edición 2025. Los códigos nuevos no se eligen a mano: salen de esta correspondencia.

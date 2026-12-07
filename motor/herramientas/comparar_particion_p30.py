@@ -2,9 +2,11 @@
 """Compara, sin etiqueta de distrito, la partición de los candidatos del P30 de un run con la del mapa publicado.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/comparar_particion_p30_v1.0.0_20261207.py
 NOMBRE DE VERSIÓN: Comparación de particiones P30 frente al publicado
-FECHA: 2026-12-05
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: lee el estado M06 ya extraído de un run (`producto_r2.py bajar` lo deja en un directorio) y localiza la
   competición del P30 (un JSON con `candidatos`, cada uno con `id`, y su carpeta `<id>/` con la composición
@@ -19,7 +21,7 @@ CAMBIOS: herramienta nueva (T-748).
 MOTIVO: la P00 47557396352 (aut02, aut07, aut12) cambió huella_resultado y el mapa (gana «pulido», T-562). Antes de
   publicar hay que saber si el candidato ponderado es el mismo mapa que el publicado (solo cambia el pulido) o no; la
   composición de los candidatos solo está en el estado M06 de R2, que la sesión cloud no descarga.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 Uso: python3 motor/herramientas/comparar_particion_p30.py --territorio aut02 --estado DIR [--publicado CSV]
   [--candidatos ponderado,ganador,vigente] [--json SALIDA.jsonl] [--resumen SALIDA.md]
   python3 motor/herramientas/comparar_particion_p30.py --territorio aut02 --producto RUN   (imprime «nombre sha256» del estado M06

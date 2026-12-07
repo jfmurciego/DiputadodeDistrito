@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-# Versión: 1.0.1; nombre: Validador determinista de tareas F10; fecha: 2026-10-13.
+# Versión: 1.0.2; nombre: Validador determinista de tareas F10; fecha: 2026-10-13.
+# Cambios: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# Anterior: legacy/herramientas/validar_f10_auto_task_v1.0.1_20261207.py
 # Alcance: verificar evidencias locales fijadas y entregas estructuradas READ_ONLY.
 # Estado: candidato. Cambios/motivo: exigir que la entrega nombre el bloqueo exacto
 # esperado por contrato y validar las cuatro fichas F10 ejecutables.
-# Anterior: legacy/herramientas/validar_f10_auto_task_v1.0.0_20261013.py.
+# Anterior (1.0.1): legacy/herramientas/validar_f10_auto_task_v1.0.0_20261013.py.
 """Deterministic, offline evidence validator for executable F10 research cards."""
 from __future__ import annotations
 

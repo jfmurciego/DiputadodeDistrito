@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Clave de preparación territorial
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Caché selectiva M01-M03 — Gobernanza R015
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 QUÉ HACE: calcula una huella SHA-256 solo de fuentes, configuración y código que pueden cambiar M01-M03.
 POR QUÉ EXISTE: cambiar M04/M05 o parámetros electorales no debe invalidar una preparación territorial costosa e idéntica.
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.

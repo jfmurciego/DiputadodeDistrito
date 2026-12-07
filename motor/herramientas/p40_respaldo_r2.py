@@ -3,9 +3,10 @@
 """Respaldo de R2 para la descarga de P40 Publicación cuando el run vigente ya caducó en Actions (T-709).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: legacy/herramientas/p40_respaldo_r2_v1.0.0_20261204.py
 CAMBIOS 1.1.0: T-733: `--campana <espacio>` para la descarga de una campaña (`<run>:<espacio>`): si el `ddd-state-<run>-M06-<espacio>` caducó

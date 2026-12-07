@@ -3,9 +3,10 @@
 """Productor del snapshot de EleccionesDB que lee el P12 desde R2 (T-737, regresión de T-598b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Regenerar el snapshot de EleccionesDB
-FECHA: 2026-12-05
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.

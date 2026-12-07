@@ -3,8 +3,10 @@
 """Ver el visor v2 en local con las secciones censales y la rotación, sin publicar (T-119).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-09 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-09 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/ver_visor_v2_local_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ HACE: reconstruye el seccionado INE 2025 de motor/inputs/partes (sha256 verificado), genera visor/v2/datos/secciones/ y
   visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/visor/v2/ (Ctrl+C para parar).
   Funciona igual en Windows PowerShell, macOS y Linux. Necesita internet (MapLibre) y geopandas (`pip install geopandas`).

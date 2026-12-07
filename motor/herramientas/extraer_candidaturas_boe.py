@@ -3,7 +3,8 @@
 """Extrae del BOE las candidaturas proclamadas al Congreso (generales 2026) a CSV con fuente y sha256 (T-112).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-08 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-08 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: lee el XML del BOE (verifica su sha256 declarado), recorre una Junta Electoral Provincial por bloque
   «CONGRESO DE LOS DIPUTADOS», y escribe una fila por candidatura (provincia, orden, denominación, siglas, nº de

@@ -3,7 +3,8 @@
 """Homologación de siglas de las candidaturas proclamadas de las generales 2026 (T-112, extiende T-97).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-10 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-11-10 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.1.0 (T-200): ``resolver_zip`` / ``siglas_sin_regla`` / ``exigir_siglas_zip``: homologan las siglas del ZIP
   de Interior (no las del BOE) con las reglas 2026, la tabla ``interior`` de reglas_generales.json y las candidaturas
   BOE de la provincia; toda sigla sin regla ni candidatura es SIN_REGLA y la comprobación falla (fail-closed). Nada

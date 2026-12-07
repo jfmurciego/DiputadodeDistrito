@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_articulaciones_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Diagnóstico de articulaciones y lóbulos movibles M05
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 FUNCIÓN: explicar la estructura topológica de los distritos fuera de tolerancia a nivel de unidad DDD.
 ENTRADAS: grafo M03, GeoJSON resultante de M05 y configuración territorial.
 SALIDAS: JSON con unidades articuladoras, componentes/lóbulos que aparecen al retirarlas, población,

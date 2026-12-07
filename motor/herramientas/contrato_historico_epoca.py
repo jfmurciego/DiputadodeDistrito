@@ -3,8 +3,10 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
+VERSIÓN: 1.6.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/contrato_historico_epoca_v1.6.0_20261207.py
+ANTERIOR (1.6.0): legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
 CAMBIOS: 1.6.0: T-448 (D-200, propietario, 23-11): una sección con población sin geometría en el seccionado del año cuya sucesora NO tiene
   fila en la tabla ya no se excluye si su geometría (del donante) cae al 100 % dentro de la sucesora (≥ CONTENCION_SUCESORA de su área),
   con el centroide dentro y en el mismo municipio: se ASIGNA a la sucesora, que recibe esa población como `reasignada` (cuenta como

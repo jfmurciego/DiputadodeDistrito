@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0
-# FECHA: 2026-11-14
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# FECHA: 2026-12-07
 # CAMBIOS 1.0.0 (T-333): genera los datos de ENSAYO por mesa de las generales 2026-11-29 (nac22 Huesca, nac42 Soria, nac52 Melilla)
 #   a partir del ZIP oficial Infoelectoral 2023 por mesa (sha256 fijado en contratos_infoelectoral.yaml). Son datos de 2023
 #   REETIQUETADOS como ENSAYO (columna `ensayo` en cada fila y nombre `ensayo_…`): NO son resultados de 2026 ni datos oficiales.

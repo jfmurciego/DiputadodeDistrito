@@ -3,7 +3,8 @@
 """Equivalencia de las secciones del seccionado INE 2026 con el seccionado INE 2025 de los mapas del Congreso (T-225).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-11 · ESTADO: candidato (preparación; ningún consumidor la carga todavía)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-11 · ESTADO: candidato (preparación; ningún consumidor la carga todavía)
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-80 (propietario, vía Planificador): los mapas 2025/2025 del Congreso son los de la legislatura de la elección
   general del 29-11-2026; sus resultados llegarán por sección electoral 2026 y habrá que llevarlos a las secciones 2025.

@@ -3,9 +3,10 @@
 """Resolutor de P50 Publicación académica (T-370, D-133): territorios, M06 del visor y versión automática.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutor de P50 Publicación académica
-FECHA: 2026-11-20
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-434): `retomar --tags F --mapas MAPAS.json` da el plan de la última Release ya creada (misma versión y
   territorios de su MAPAS.json), sin versión nueva, para repetir solo el depósito de Zenodo; el plan lleva `modo`.

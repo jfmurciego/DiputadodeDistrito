@@ -1,8 +1,10 @@
 """T-550 (D-287; excepción a T-293): el revisor de PR de `p90-automatico.yml` 1.9.0 es obligatorio en las PR que tocan rutas protegidas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t550_enganche_revisor_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 Qué vigila (sobre el YAML real, sin red): (1) el paso de `revisor_comprobar` se ejecuta de verdad con un `gh` simulado y la herramienta real
 `motor/herramientas/exigir_revision.py`, bajo `bash -eo pipefail`: obligatoria con o sin etiqueta, falla cerrado si la API falla, sin token o en un fork
 con obligación no se omite en silencio; (2) `veredicto` corre y falla cerrado cuando la revisión es obligatoria; (3) controles negativos.

@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: pruebas de fuentes oficiales y preparación territorial
-VERSIÓN: 1.2.2
+VERSIÓN: 1.2.3
+CAMBIOS: 1.2.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Inmutabilidad nacional y aislamiento territorial
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: candidato
 FUNCIÓN: demostrar que las copias oficiales nacionales son inmutables y los recortes territoriales quedan aislados y consumibles.
 CAMBIOS: añade regresiones origen/destino, huellas nacionales, preparación consecutiva Aragón-Extremadura y consumo desde ddd-official-inputs.

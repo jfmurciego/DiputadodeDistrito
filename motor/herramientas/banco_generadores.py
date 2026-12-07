@@ -3,9 +3,10 @@
 """Banco de generadores (T-132 A): canónico, GerryChain de producción y GerryChain con semilla por árboles.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Banco de generadores con competidor
-FECHA: 2026-11-10
+FECHA: 2026-12-07
 ESTADO: candidato (banco de pruebas; no es ruta de producción)
 CAMBIOS: 1.1.1: conserva el informe de competición (COMPETICION.json/md) del competidor, que T-163 deja junto a la salida
   M05 (caché del contrato) o en ejecuciones/<run>/competicion, y anota ganador y huella en RESULTADO.json.

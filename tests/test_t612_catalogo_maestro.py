@@ -1,7 +1,8 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-612, la preparación no escribe el catálogo territorial maestro y el 56 no tapa un fallo de registro.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: run 46637207433 (nac43, campaña): CAPTURA_RUTA_NO_ROBOT sobre motor/configuracion/catalogo_territorios_espana_2025.yaml
   (la preparación cambiaba su `status`) y, en cascada, código 56 en «Verificar resultado durable de preparación».

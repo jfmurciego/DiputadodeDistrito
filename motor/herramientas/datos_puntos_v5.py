@@ -3,7 +3,8 @@
 """Datos de la situación actual del Congreso 2023 (un punto por diputado) para el Explorar de la V4 (T-500, diseño T-499 1.0.1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-25 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-25 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: T-500, el visor V5 pinta los 350 escaños por provincia y el % de voto sobre votos a candidaturas; ese dato sale solo de ficheros con huella.
 ANTERIOR: ninguna (fichero nuevo; parte de docs/ESTUDIOS/T499_v5/extraer_datos_v5.py)

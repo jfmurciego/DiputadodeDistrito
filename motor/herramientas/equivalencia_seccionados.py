@@ -3,7 +3,8 @@
 """Equivalencia de los seccionados INE históricos (2012-2024) con el seccionado vigente 2025 (T-85).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-07 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: decisiones D-9, D-10 y D-11 del propietario: las 6 generales 2011-2023 se pasan a los distritos vigentes, lo que
   exige llevar los votos de cada sección histórica a las secciones del seccionado vigente.

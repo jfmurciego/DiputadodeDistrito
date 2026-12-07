@@ -2,7 +2,8 @@
 """Alta del producto paralelo «Congreso 350»: un territorio por provincia con K = escaños reales de 2023.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.5 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.6 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.0.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.5 (T-591a-3a): `ejecucion-completa-proyecto.yml` y `preparacion-legislatura-vigente.yml` salen de WORKFLOWS: se retiran (T-591a-3) y la P00 nueva (`p00-campana.yml`) recibe códigos, sin selector de territorios.
 ANTERIOR (1.0.4): legacy/herramientas/generar_provincias_congreso_350_v1.0.4_20261117.py
 CAMBIOS 1.0.4 (T-377, D-139): `produccion-distritos.yml` sale de WORKFLOWS: P20 Distritos (`p20-distritos.yml`) no tiene selector de territorios (códigos).

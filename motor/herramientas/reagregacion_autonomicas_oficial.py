@@ -3,7 +3,8 @@
 """Reagregación de una autonómica vigente desde su fuente OFICIAL por mesa (T-651, D-259): Galicia (Xunta).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: T-651 (D-259). Los votos por sección de aut12 salían del Observatorio (`rol: secundaria`) aunque la declaración

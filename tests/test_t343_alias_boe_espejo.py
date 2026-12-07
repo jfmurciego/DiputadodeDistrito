@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del mapa espejo→sigla BOE acreditado con ficheros y su uso en la puerta del histórico (T-343)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: fixtures congelados (tests/fixtures/t343_alias, sin estado vivo): el generador acredita por etiqueta y por familia y lista lo no
   acreditado; la puerta compara la sigla del BOE con la suma de las siglas del alias; sin alias, con sha256 de espejo distinto o sin

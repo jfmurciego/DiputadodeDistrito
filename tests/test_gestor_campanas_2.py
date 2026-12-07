@@ -1,6 +1,7 @@
 """T-105: Gestor de Campañas 2.0 (D-22), entradas en español → plan en seco; lo no disponible falla al planificar.
 
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12
+VERSIÓN: 1.0.2 · FECHA: 2026-11-12
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/tests/test_gestor_campanas_2_v1.0.0_20261112.py
 Valores esperados de fuentes independientes: provincias por comunidad del INE (Aragón 22, 44, 50) y los 49 gemelos

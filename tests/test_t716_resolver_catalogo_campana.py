@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-716, «Resolver territorio, edición y recorrido necesario» (P20, ruta «generar») lee el catálogo de la campaña.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-03
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t716_resolver_catalogo_campana_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: ensayo de cadena de T-715. El paso leía el catálogo de main (`resolve --mode generation`, que exige generación
   habilitada o producto previo): un territorio sin producto previo y no habilitado en main (pendiente o sin preparar)
   paraba con «No existe opción generation única» antes de llegar a la puerta de T-698, que sí lee el estado de la campaña.

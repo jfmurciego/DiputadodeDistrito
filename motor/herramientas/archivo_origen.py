@@ -3,9 +3,11 @@
 """Archivo en origen: el propio run guarda en R2 su M06/M08 y en git la composición y los votos por partido (T-72).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.9
+VERSIÓN: 1.0.10
+CAMBIOS: 1.0.10 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/archivo_origen_v1.0.9_20261207.py
 NOMBRE DE VERSIÓN: Archivo en origen
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.0.8 (T-717): `r2_borrador` usa `aws_r2.ejecutar` (timeouts y reintentos acotados). El resto, idéntico.
 CAMBIOS: 1.0.4 (T-119): si el run archivado es el del M06 vigente (motor/orchestracion/publicaciones_visor.json) y no existe
@@ -31,7 +33,7 @@ CAMBIOS 1.0.6 (T-443, D-198): `r2` archiva con el árbol nuevo del archivista 1.
   `run` de R2) y localiza su entrada por el id del artefacto, no por la clave (fija por territorio): si un run mayor ya está en `ultimo/` y este
   no es el publicado, falla con ARCHIVO_R2_SUPERADO en vez de devolver la entrada de otro run.
 CAMBIOS 1.0.5 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/archivo_origen_v1.0.8_20261204.py
+ANTERIOR (1.0.9): legacy/herramientas/archivo_origen_v1.0.8_20261204.py
 QUÉ HACE: cinco subcomandos (r2, composicion, canonica, partidos, comprobar).
   r2          sube a R2 el paquete mínimo (``ddd-minimo-<run>-M06``/M08: GeoJSON distritales, CSV/JSON de M06-M08,
               VALIDACION, manifiestos y ``--extra``; motor/herramientas/archivar_artefactos_r2.empaquetar_minimo) del

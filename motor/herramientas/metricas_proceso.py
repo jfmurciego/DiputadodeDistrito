@@ -2,9 +2,11 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.4
+VERSIÓN: 1.2.5
+CAMBIOS: 1.2.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/metricas_proceso_v1.2.4_20261207.py
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
-FECHA: 2026-12-02
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.2.3: T-633 (D-243): «00 a la primera» se mide con las ejecuciones de p00-campana.yml («P00 Campaña»), no con la 00 borrada
   (ejecucion-completa-proyecto.yml). Filtro extraído a `runs_de_00`. El resto, idéntico.
@@ -26,7 +28,7 @@ CAMBIOS 1.1.1: T-215 (corte 5.0.0, paso 4), el run-name de la 00 empieza por «P
 CAMBIOS: runs por ventanas de fechas (bisecta si una ventana llega al tope de 1.000), reintentos con espera en la API,
   minutos de Actions = suma de la duración real de los jobs (caché por run), no el reloj del run (T-161).
 MOTIVO: T-155 (#615): con una sola consulta topada a 1.000 daba 5.920 min frente a 46.284 reales (27-10 → 10-11).
-ANTERIOR: legacy/herramientas/metricas_proceso_v1.2.0_20261201.py
+ANTERIOR (1.2.4): legacy/herramientas/metricas_proceso_v1.2.0_20261201.py
 CAMBIOS 1.2.1: T-596 (D-239), el run de CI pasa a llamarse «PAUT Automáticos» (mismo p90-automatico.yml); se aceptan los tres nombres.
 ANTERIOR (1.2.0): legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
 QUÉ HACE: con la API REST de GitHub (stdlib; token de GH_TOKEN/GITHUB_TOKEN, o `gh api` si no hay) y los ficheros del

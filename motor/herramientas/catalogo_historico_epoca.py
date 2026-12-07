@@ -3,9 +3,10 @@
 """Filas del histórico por época en el catálogo de preparación (T-599 PR 1; diseño T-393 §3-§5, D-150/D-152).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Filas `<t>_hAAAA_MM` del catálogo de preparación, generadas de los contratos por elección
-FECHA: 2026-12-05
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: legacy/herramientas/catalogo_historico_epoca_v1.0.0_20261205.py
 CAMBIOS: 1.1.0 (decisión del Planificador, 05-12): `production_authorization` de cada fila = el `meta.production_authorization` del contrato vigente de su

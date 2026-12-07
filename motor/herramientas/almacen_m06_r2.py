@@ -2,9 +2,10 @@
 """Archiva en R2 (ARC-P) los assets de las releases draft ``almacen-m06-*`` y mantiene su índice versionado.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
+CAMBIOS: 1.2.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Archivo en R2 del almacén M06
-FECHA: 2026-12-01
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: ``archivar`` baja cada asset ``<artefacto>-<id>.zip`` de las releases ``almacen-m06-*``, comprueba su
   SHA-256 contra el digest que registra GitHub, lo sube a ``arc-p/m06/<asset>_<sha12>.zip`` (idempotente: no

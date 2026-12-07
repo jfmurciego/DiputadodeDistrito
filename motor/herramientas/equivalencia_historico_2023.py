@@ -3,7 +3,8 @@
 """Equivalencia de las secciones de los seccionados INE históricos (2012-2020) con el seccionado INE 2023 (T-328).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-14 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-105 (propietario): el histórico desde 2011 va sobre el mapa destino 2023 (como D-65) con la regla de M07 7.4.0:
   la sección partida va ENTERA al distrito con mayor población, sin repartir votos. Una tabla por seccionado histórico.

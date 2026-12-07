@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Consumo de fuentes acreditadas de la legislatura.
 
-Versión: 1.3.0; nombre: Registros con id canónico exacto; fecha: 2026-11-15.
+Versión: 1.3.1; nombre: Registros con id canónico exacto; fecha: 2026-11-15.
+Cambios: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 Cambios 1.3.0 (T-349, D-102): receipt territorial, par y recibo del M06 con id canónico exacto; la huella o el linaje
          sellados con el id viejo se reconocen (SOLO_LECTURA_RECONCILIACION) pero nunca habilitan reuso ni consumo
          (TERRITORIAL_ID_NO_CANONICO, PRODUCT_ID_NO_CANONICO). Predecesor: legacy/herramientas/consumir_par_fuentes_legislatura_v1.2.0_20261115.py.

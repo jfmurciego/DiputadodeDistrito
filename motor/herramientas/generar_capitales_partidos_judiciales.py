@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Capital de cada partido judicial, extraída de las leyes autonómicas de capitalidad (BOE).
 
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Capitales de partido judicial
-FECHA: 2026-11-26
+FECHA: 2026-12-07
 ESTADO: activo T-461
 MOTIVO: Ley 38/1988 art. 4.4: la capitalidad la fijan las leyes de cada comunidad; partidos_judiciales.csv no la trae.
 ANTERIOR: ninguno (herramienta nueva)

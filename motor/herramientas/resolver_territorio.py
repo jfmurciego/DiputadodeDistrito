@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # NOMBRE DE VERSIÓN: CLI del resolutor único de ids de territorio (T-214)
-# FECHA: 2026-11-10
+# FECHA: 2026-12-07
 # ESTADO: vigente — T-214
 # QUÉ HACE: `python motor/herramientas/resolver_territorio.py <id>...` imprime id nuevo, id viejo y etiqueta visible. La lógica
 #   vive en motor/ddd_core/territorio_ids.py (T-170 §2: un solo resolutor); este fichero solo la reexporta.

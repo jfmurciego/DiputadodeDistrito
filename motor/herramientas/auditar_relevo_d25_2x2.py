@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_relevo_d25_2x2.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Probe dirigido 2→2 para cerrar el distrito 25
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: sobre el estado m50+M05 fija el tramo A→D identificado por EXT-18: distrito 38 cede las unidades
 DDD 192 y 58 al distrito deficitario 25. Enumera exclusivamente paquetes conexos de dos unidades desde cada

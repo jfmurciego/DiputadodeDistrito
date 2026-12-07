@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Materializador de evidencia pre-M04
-VERSIÓN: 1.0.4
+VERSIÓN: 1.0.5
+CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Acreditación fuente-vinculada con contadores verificables
-FECHA: 2026-12-02
+FECHA: 2026-12-07
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: materializa evidencia durable para la puerta pre-M04.
 CAMBIOS: conserva contadores municipales y solo normaliza a cero los subcontadores ausentes cuando M03 acredita exactamente cero desconexiones.

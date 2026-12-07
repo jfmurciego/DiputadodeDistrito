@@ -1,8 +1,9 @@
 """PROYECTO: Diputado de Distrito
 HERRAMIENTA: Core del resolver de ejecución completa
-VERSIÓN: 1.0.7
+VERSIÓN: 1.0.8
+CAMBIOS: 1.0.8 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Compatibilidad de la evidencia pre-M04 con M01 7.3.1 (muestra sin cortar caracteres)
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato de integración; pendiente de CI y revisión.
 QUÉ HACE: aplica las puertas de compatibilidad y generación territorial.
 CAMBIOS 1.0.7 (T-714): el blob de M01 7.3.0 (T714_M01_V730_BLOB_SHA1) también se acepta, con la misma caducidad

@@ -3,7 +3,8 @@
 """Histórico de generales en el Gestor 2.0: plan y ejecución del paso A por provincia y elección (T-113).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.5.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.5.0 (T-343): el contraste con el BOE acepta el mapa espejo→sigla BOE acreditado con ficheros
   (motor/configuracion/alias_siglas_boe_espejo.csv, generado por motor/herramientas/alias_boe_espejo.py con sha256 del espejo, del documento y del CSV
   del BOE): una sigla del BOE sin sigla igual en el espejo se compara con la SUMA de las siglas del espejo del alias, solo si el sha256 del

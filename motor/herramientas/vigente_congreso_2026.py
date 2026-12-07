@@ -2,7 +2,8 @@
 """Vigente del Congreso → elección general del 29-11-2026 (T-568, D-225 opción A).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.1.0 (T-586, vía b): opción `--solo-filas`: escribe las 104 filas y la legislatura vigente sin exigir los
   contratos 2026 (la parte electoral sigue sin poder prepararse hasta que existan); `--escribir` sigue fallando sin ellos.
   T-594: `--solo-filas` marca las 52 filas del registro con `datos_oficiales: PENDIENTES`; `--escribir` (con contratos) la quita

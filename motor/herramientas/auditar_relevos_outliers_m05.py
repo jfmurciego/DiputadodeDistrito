@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_relevos_outliers_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Auditor de relevos B→A→D para outliers deficitarios
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: buscar cadenas simultáneas de dos transferencias unitarias entre tres distritos de la misma provincia:
 B cede una unidad a A y A cede otra unidad a D (outlier deficitario). Evalúa exclusivamente el estado final,

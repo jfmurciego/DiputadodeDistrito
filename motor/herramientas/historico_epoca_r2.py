@@ -3,9 +3,10 @@
 """Producto de un mapa por época en R2: empaquetado, MANIFEST con identidad, semáforo y medidas del ensayo (T-599 PR 2; diseño T-395 §4, D-256).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Producto histórico por época en R2
-FECHA: 2026-12-05
+FECHA: 2026-12-07
 ESTADO: candidato (ensayo: no publica)
 ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.0.0_20261205.py
 CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias declaradas del catálogo lateral y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo (T-599 PR 2a; revisor de #1399: subir con captura real, head-object que distingue «no existe», clave recompuesta y AwsFallo con mensaje de Actions).

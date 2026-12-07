@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.6.0
+VERSIÓN: 1.6.1
+CAMBIOS: 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.6.0_20261207.py
 NOMBRE DE VERSIÓN: Ninguna página del INE entra sin huella (T-689b)
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
 CAMBIOS 1.6.0 (T-689b): en la adquisición real (sin fetcher inyectado), tras juntar todas las páginas OGC de una provincia, el conjunto se compara con `sha256_normalizado` de esa provincia en el índice del espejo (cualquiera de sus ediciones; `huella_conjunto`, con la canonización de `espejo_ine_ogc`). Distinta = `OGC_CONJUNTO_HUELLA_DISTINTA`; provincia sin pieza o sin `sha256_normalizado` = `OGC_PROVINCIA_SIN_ESPEJO` (antes iba al INE sin huella). `fetch_con_espejo` ya no compara la respuesta viva cruda de una pieza con `sha256_normalizado` (una página suelta no es la provincia): lo hace el conjunto. Las URL con huella cruda o `contenido_sha256` (padrón) siguen verificadas por pieza. Una edición sin espejo da rojo en la ruta viva. Sin otro cambio.
@@ -21,7 +23,7 @@ CAMBIOS: conserva bytes, huella y procedencia poblacional antes de filtrar, incl
 MOTIVO: permitir reproducir los déficits de cobertura sin repetir descargas ni sustituir evidencias.
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.4.3 (T-307): el territory_id que se escribe en inventario, procedencia y resolved_source_contract es siempre el id canónico resuelto (aut02), aunque la declaración del paquete P10 lleve el legacy (aragon); un id fuera de la tabla maestra se conserva.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_oficiales_v1.5.2_20261204.py
+ANTERIOR (1.6.0): legacy/herramientas/adquirir_fuentes_oficiales_v1.5.2_20261204.py
 """
 from __future__ import annotations
 

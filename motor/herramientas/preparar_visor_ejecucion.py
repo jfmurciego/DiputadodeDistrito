@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prepara el registro verificable y los GeoJSON que consume el visor DDD.
 
-VERSIÓN: 1.7.0
+VERSIÓN: 1.7.1
+CAMBIOS: 1.7.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.7.0 (T-599 PR 3b, diseño T-395 C12): los productos `historico_m06`/`historico_m08` (mapas por época) se materializan en
   data/results/epoca/<AAAA-MM>/<territorio>/<run>/m0X.geojson, ruta propia que nunca pisa la vigente, y se ordenan tras todo lo demás.
   Los kinds vigentes, sin cambio.

@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la poda de R2 (T-145)
-VERSIÓN: 1.1.0 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo; 1.1.0, T-443: árbol nuevo protegido y paquetes P10 de arc-e/ con su copia por edición)
 FUNCIÓN: la poda verifica antes de borrar, no borra nada ante un desajuste, simula por defecto y se detiene al primer error.
 """

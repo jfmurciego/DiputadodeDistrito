@@ -3,7 +3,8 @@
 """Equivalencia de las secciones del ZIP por mesa del Congreso 2023 ausentes del seccionado del M06 (T-101, D-17).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-08 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-08 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-17 del propietario: el archivista (motor/herramientas/archivo_origen.py partidos) tolera desajustes pequeños de
   código de sección entre el ZIP de Interior (secciones del censo electoral de julio de 2023) y el M06 de Congreso

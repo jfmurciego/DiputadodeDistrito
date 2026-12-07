@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Validador de admisión territorial
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Puerta production-ready M01-M06
-FECHA: 2026-09-13
+FECHA: 2026-12-07
 ESTADO: vigente — R034
 QUÉ HACE: emite el informe ADMITTED/REJECTED de un contrato sin ejecutar cálculo territorial.
 MOTIVO: permitir a G10 y CI detener contratos incompletos antes de abrir la línea de producción.

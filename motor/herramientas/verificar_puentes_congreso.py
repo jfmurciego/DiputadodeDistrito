@@ -2,7 +2,8 @@
 """Huella de puentes topológicos antes de M02 (T-09).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 QUÉ HACE: comprueba los `topology_bridges` de M02 de cada contrato contra el inventario de secciones que
   consumirá M02 y clasifica cada puente:
     VALIDO · CAMPOS_INCOMPLETOS · EXTREMOS_IGUALES · MUNICIPIO_INEXISTENTE · CODIGO_SECCION_CAMBIADO

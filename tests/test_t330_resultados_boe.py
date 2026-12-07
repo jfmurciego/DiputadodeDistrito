@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de los CSV oficiales de resultados 2011, 2015, 2016 y 2019-04 desde el BOE (T-330)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-14 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: cada convocatoria tiene 52 circunscripciones y 350 escaños; los escaños por partido de cada circunscripción suman los
   suyos; la suma de cada partido coincide con la fila «Total estatal» del BOE (guardada en el JSON) y el sha256 del CSV, con el de

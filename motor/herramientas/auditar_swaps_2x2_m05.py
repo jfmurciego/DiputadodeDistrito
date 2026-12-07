@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_swaps_2x2_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Diagnóstico de intercambios 2↔2 M05
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica soluciones.
 FUNCIÓN: buscar intercambios de dos unidades conexas por dos unidades conexas entre distritos vecinos después
 de agotar movimientos simples, swaps 1×1 y 1↔2/2↔1. Cada paquete debe ser conexo y estar anclado a la

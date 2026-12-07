@@ -3,9 +3,10 @@
 """Fuentes oficiales permanentes en R2 (ARC-E): bajar y subir con verificación de sha256.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.2.2
+CAMBIOS: 1.2.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Fuentes de ARC-E en R2
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.2.1 (T-717): `_cp` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.2.0 (T-443, D-188): transición al árbol nuevo de R2. Una entrada de índice puede llevar `clave_anterior` (la ruta vieja) junto a

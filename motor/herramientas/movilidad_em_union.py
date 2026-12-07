@@ -3,7 +3,8 @@
 """Movilidad INE (EM-1, telefonía móvil): conversión a CSV, unión flujos↔áreas y estadísticas por provincia (T-139, paso 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.2.2 · FECHA: 2026-11-12 · ESTADO: candidato
+CAMBIOS: 1.2.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/herramientas/movilidad_em_union_v1.2.0_20261112.py
 QUÉ HACE: (1) `convertir`: xlsx del INE -> CSV en `motor/datos/movilidad/` + MANIFEST con sha256 de origen y de salida;

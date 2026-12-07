@@ -2,7 +2,8 @@
 """Tablero de tareas generado desde las fichas de `docs/tareas/` (T-514, D-217).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.0 (T-514): fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: el plan pesa ~210 KB y mezcla qué, estado y criterio; criterio de T-514 (informe T-509, apartado 4): plan y tablero

@@ -3,7 +3,8 @@
 """Inventario de fuentes por elección y provincia del histórico de generales 2011-2023 (T-81).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-07 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: sin red, junta el manifiesto del espejo nazioenbehatokia (T-89), el contrato de Infoelectoral 2023-07 y las
   oficiales locales (2023-07, 2019-11) en motor/orchestracion/inventario_fuentes_historico.json: por elección y provincia,

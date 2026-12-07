@@ -2,9 +2,10 @@
 """Medición de fallos repetidos de las ejecuciones (T-491, «A la primera»).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Fallos repetidos por causa, territorio y run
-FECHA: 2026-12-02
+FECHA: 2026-12-07
 ESTADO: candidato
 MOTIVO: T-491 (D-214, bloque K de la auditoría): medir cuántos runs de la 00 y de P10-P40 fallan, por qué y cuántas
   veces se repite la misma causa en un territorio, para decidir dónde poner la comprobación previa.

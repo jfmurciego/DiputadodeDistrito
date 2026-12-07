@@ -2,9 +2,10 @@
 """Alinea el contrato de generación del runner con el paquete de fuentes que P21 va a consumir.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Contrato M01 desde el paquete de fuentes
-FECHA: 2026-12-01
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: T-629. Tarragona cayó cinco veces en P21 (run 46695828840, job 142861387643) con «Fuentes aprobadas no

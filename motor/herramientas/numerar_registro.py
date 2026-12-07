@@ -2,9 +2,10 @@
 """Numeración automática del registro de cambios (T-46).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Registro por fragmentos
-FECHA: 2026-12-02
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-545) ya no copia el registro a legacy/docs (35 MB por semana); la cabecera cita el predecesor como git:<sha>.
   1.0.0: versión inicial.

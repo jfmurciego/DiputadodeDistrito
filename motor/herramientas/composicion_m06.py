@@ -3,7 +3,8 @@
 """Composición sección→distrito del M06 publicado, ligera y versionada en git (T-67).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-11-14 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.0 (T-301): modo `--descriptores` (lo usa la P50): por cada descriptor canonical_m06 del run descargado, extrae la
   composición sección→distrito de sus artefactos, la valida contra el M06 que se va a publicar y la escribe en
   motor/datos/composicion/runs/<id>_<run>.csv (el que lee ddd_motor2.vigente) con su sha256 en motor/datos/composicion/MANIFEST_RUNS.json.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.5 · FECHA: 2026-12-07 · ESTADO: candidato
+# VERSIÓN: 1.3.6 · FECHA: 2026-12-07 · ESTADO: candidato
+# CAMBIOS: 1.3.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: legacy/bajar_fuentes_t365_v1.3.4_20261207.sh
 # CAMBIOS: 1.3.5: T-599 (ensayo 47796315674: el control D-198 paró en 2016-06 sin decir por qué; 2019-11 también difería y 14 provincias pasaron a APARTADAS): el control compara las CINCO tablas (no se detiene en la primera) y, SIEMPRE (también si pasa), vuelca al resumen del job y a stderr el diagnóstico: versiones del entorno (Python, shapely+GEOS, geopandas, pyproj, pyogrio), tabla por tabla sha real/esperado, las filas APARTADA del informe de provincias con su `motivo`, y para cada una el nº de secciones y la población (nueva y la de T-364) y las 5 provincias-elección con mayor diferencia de población respecto a T-364. Solo lee del temporal; nada se deja fuera; el D-198 sigue igual (exit 1, no copia nada). Un fallo del diagnóstico nunca cambia el resultado.
 # CAMBIOS: 1.3.4: T-599 (ensayo 47773874520: ModuleNotFoundError shapely con requirements.lock ya instalado): en el runner pip instala en el sitio del usuario («Defaulting to user installation») y `python3 -I` lo ignora; las dos llamadas a poblacion_seccion_historica.py (necesita geopandas/shapely) pasan de `-I` a `-E` (sigue ignorando PYTHON*, conserva el sitio del usuario). fuente_r2.py sigue con `-I` (sin dependencias). El resto, idéntico.

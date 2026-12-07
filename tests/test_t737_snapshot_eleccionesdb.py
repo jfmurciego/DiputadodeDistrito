@@ -1,8 +1,9 @@
 """T-737 (regresión de T-598b): el snapshot de EleccionesDB que lee el P12 desde R2 tiene productor, y todo producto «fijo» leído de R2 también.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-05
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: la P00 de aut18 y aut19 (run 47507292269) salió con 51 en P12: sin el snapshot en R2 ni en Actions y sin ningún paso que lo subiera.

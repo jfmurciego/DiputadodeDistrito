@@ -4,8 +4,9 @@
 PROYECTO: Diputado de Distrito
 NOMBRE DE VERSIÓN: Gobernanza R015
 HERRAMIENTA: Generar outputs auditables por módulo
-VERSIÓN: 1.0.1
-FECHA: 2026-09-11
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 FUNCIÓN: materializar, para una ejecución, tablas completas y manifiestos por módulo a partir de los productos canónicos M01-M08.
 ENTRADAS: caché territorial M01-M03, outputs M04-M08 y configuración.
 SALIDAS: ejecuciones/<run_id>/auditoria/M01..M08 con CSV/JSON/JSONL completos y referencias SHA-256 a los GeoJSON pesados.

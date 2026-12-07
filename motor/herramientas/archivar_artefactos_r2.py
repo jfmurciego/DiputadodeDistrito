@@ -2,9 +2,10 @@
 """Archivista: copia a Cloudflare R2 los artefactos de Actions referenciados antes de que caduquen.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.2
+VERSIÓN: 1.2.3
+CAMBIOS: 1.2.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Archivista R2 solo de productos finales
-FECHA: 2026-12-03
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: lee el catálogo operativo (motor/orchestracion/estado_operativo.json) y motor/orchestracion/publicaciones_visor.json,
   obtiene los runs y artefactos «ddd-state-<run>-M0x», «ddd-audit-<run>…» (y paquetes fuente) que referencian,

@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: auditar_inyecciones_outliers_m05.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Auditor de paquetes entrantes hacia outliers M05
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: diagnóstico; no modifica asignaciones.
 FUNCIÓN: para cada distrito fuera de tolerancia por déficit, enumerar paquetes conexos de 1 a N unidades DDD
 procedentes de un único distrito vecino de la misma provincia que puedan transferirse completos al outlier,

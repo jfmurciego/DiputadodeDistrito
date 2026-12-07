@@ -3,9 +3,10 @@
 """Rutas del árbol nuevo de R2 (D-188, D-190): un solo sitio donde se componen las claves que se escriben.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Módulo de rutas de R2
-FECHA: 2026-11-23
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-443, D-198): en `interno/` la vigente es «publicado + último»: `ruta_estado(…, hueco=)` con `publicado/` (el run de
   motor/orchestracion/publicaciones_visor.json) y `ultimo/` (el más reciente); la doble vuelta de trabajo va a `interno/doble-vuelta/…`

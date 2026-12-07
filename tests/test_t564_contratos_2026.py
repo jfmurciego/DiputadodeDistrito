@@ -1,7 +1,8 @@
 """T-564: generador de los 52 contratos Infoelectoral 2026 (T-90 pasos 3-4), probado sin lanzar nada.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ PRUEBA: (1) con un ZIP sintético de prefijo 02202611 (cifras escritas a mano en el test), el generador da contratos que
   la 03 acepta (resolve + convert), los escribe con VERSIÓN y legacy, y falla cerrado ante un formato que no encaja;

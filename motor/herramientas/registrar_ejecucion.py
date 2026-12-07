@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: Registro de ejecución
-VERSIÓN: 1.1.1
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Manifiesto inmutable por ejecución — Gobernanza R015
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 QUÉ HACE: registra commit, configuración, módulos, entradas y salidas dentro de ejecuciones/<run_id>/MANIFIESTO_EJECUCION.json.
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.

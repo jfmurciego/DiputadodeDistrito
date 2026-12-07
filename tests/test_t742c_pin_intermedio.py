@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: un fijado de autonómicas marcado `intermedio` no se publica (T-742c)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: P40 (publicar y promover) rechaza con PIN_INTERMEDIO un fijado `autonomicas.intermedio`; el P75 sigue leyéndolo para su guarda T-742 (PIN_ATRASADO).
 """

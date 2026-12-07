@@ -2,7 +2,8 @@
 """Alta de las provincias del Congreso como territorios del flujo 00, con Huesca como plantilla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.6 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.2.7 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.2.7 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.6 (T-591a-3a): `ejecucion-completa-proyecto.yml` y `preparacion-legislatura-vigente.yml` salen de WORKFLOWS: se retiran (T-591a-3) y la P00 nueva (`p00-campana.yml`) recibe códigos, sin selector de territorios.
 ANTERIOR (1.2.5): legacy/herramientas/generar_provincias_congreso_v1.2.5_20261117.py
 CAMBIOS 1.2.5 (T-377, D-139): `produccion-distritos.yml` sale de WORKFLOWS: P20 Distritos (`p20-distritos.yml`) no tiene selector de territorios (códigos).

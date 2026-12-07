@@ -3,9 +3,10 @@
 """Resolutores de P70 Archivo (T-368, D-131/D-132): el botón pide solo territorio y elección; el código resuelve lo técnico.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutores de P70 Archivo
-FECHA: 2026-11-16
+FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.0.0: fichero nuevo (T-368).
 QUÉ HACE: `paquete-p10 <territorio>` imprime el run de P10 cuyo paquete de fuentes es el vigente en el catálogo de procedencia;

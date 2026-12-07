@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
 # FICHERO: motor/herramientas/p80_linea_base.py
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: ninguna (fichero nuevo, T-697)
-# FECHA: 2026-12-03
+# FECHA: 2026-12-07
 # ESTADO: candidato
 # NOTA: sin unzip ni bc (la imagen no los trae): el sha256 se calcula con zipfile; un fichero vacío da P80_HUELLA_VACIA y una herramienta ausente P80_HERRAMIENTA_AUSENTE.
 # QUÉ HACE: criterio 2 de T-697 (D-284): P80 MIDE las huellas de nac06 y nac36 en la imagen de producción y las compara con LINEA_BASE.json

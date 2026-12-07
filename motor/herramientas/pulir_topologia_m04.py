@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 HERRAMIENTA: pulir_topologia_m04.py
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE: Pulido topológico protegido de M04
-FECHA: 2026-09-11
+FECHA: 2026-12-07
 ESTADO: experimental; no forma parte del motor productivo.
 FUNCIÓN: aplicar iterativamente movimientos unitarios de frontera que reduzcen estrictamente la fragilidad
 topológica de una solución M04, preservando provincia, contigüidad y restricciones poblacionales duras.

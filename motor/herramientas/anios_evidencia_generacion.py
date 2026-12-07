@@ -2,9 +2,10 @@
 """Detecta que la evidencia que habilita la generación no es del año del producto que se va a generar.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Años de la evidencia de generación
-FECHA: 2026-12-01
+FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: T-632 (b). La puerta de generación de P20 («Validar puerta efectiva antes de Formación inicial») acredita con

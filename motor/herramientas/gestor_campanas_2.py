@@ -2,7 +2,8 @@
 """Gestor de Campañas 2.0 (T-105, D-22): seis entradas en español → plan en seco o campaña sin chats.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.5.1 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.0 (T-591a-3c): se retira `lanzar` (solo lo usaba el Gestor, retirado en T-591a-2; el lanzamiento es «Comprobar y
   lanzar» de P00 Campaña) y la consulta de 00 en curso: `plan` (el «Plan del histórico» de la P00) queda idéntico.
 ANTERIOR (1.4.0): legacy/herramientas/gestor_campanas_2_v1.4.0_20261116.py

@@ -2,16 +2,18 @@
 """Promueve evidencia operacional sin perder el enlace productor M06.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.4
+VERSIÓN: 1.1.5
+CAMBIOS: 1.1.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/promover_catalogo_operacional_v1.1.4_20261207.py
 NOMBRE DE VERSIÓN: Cargador de ids de territorio con módulo registrado
-FECHA: 2026-11-15
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: registra recibos operativos y rederiva su persistencia desde el HEAD destino.
 CAMBIOS: al registrar territorial_product retira territorial_product_source_lineage si pertenece a otro run.
 MOTIVO: Aragón registró el M06 40656036271 conservando el linaje del producto 36321736287, y la reutilización geométrica atribuía el producto nuevo a la fuente antigua.
 CAMBIOS 1.1.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.1.4 (T-338): _territorio_ids_t220 registra el módulo en sys.modules antes de exec_module (el dataclass fallaba con AttributeError en proceso limpio).
-ANTERIOR: legacy/herramientas/promover_catalogo_operacional_v1.1.3_20261115.py
+ANTERIOR (1.1.4): legacy/herramientas/promover_catalogo_operacional_v1.1.3_20261115.py
 """
 from __future__ import annotations
 

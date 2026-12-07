@@ -1,9 +1,10 @@
 """Resolver de activos durables M06/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
+CAMBIOS: 1.4.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: recibo electoral de otra elección = no reutilizable
-FECHA: 2026-11-29
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ HACE: valida activos territoriales/electorales y sus manifiestos de productor.
 CAMBIOS 1.4.0: T-568 (D-225 opción A): un recibo electoral cuyo election_id es otro que el del registro (2023 con el registro en
