@@ -189,8 +189,8 @@ class ControlLectores(Clasificador):
 
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
-            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
-                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
+            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),  # mudanza:sitio
+                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):  # mudanza:sitio
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)
 
