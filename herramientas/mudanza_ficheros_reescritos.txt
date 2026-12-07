@@ -352,7 +352,6 @@ tests/test_r015_invariantes.py
 tests/test_reanudacion_m08_huerfano.py
 tests/test_reparto_art162.py
 tests/test_t127_metadatos_zenodo.py
-tests/test_t297_deslinde_1_1.py
 tests/test_t328_historico_2023.py
 tests/test_t345_composicion_boe.py
 tests/test_t349_electoral_id_canonico.py

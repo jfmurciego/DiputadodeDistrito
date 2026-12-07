@@ -1664,10 +1664,6 @@
    "origen": "tests/test_t127_metadatos_zenodo.py",
    "sha256": "2382dc8d8931889fb8229da88d5cbed59e361c305f3342adcd05c1e447e6bebf"
   },
-  "tests/test_t297_deslinde_1_1.py": {
-   "origen": "tests/test_t297_deslinde_1_1.py",
-   "sha256": "8a356b5dfeec43e1e26fa18a723271ef0e1fe7d3fbd420aeafbafbc213f5218a"
-  },
   "tests/test_t328_historico_2023.py": {
    "origen": "tests/test_t328_historico_2023.py",
    "sha256": "1bf2e916f81ef54e424de2cc6b16346648cdd42b9c27052d298417054230054d"
