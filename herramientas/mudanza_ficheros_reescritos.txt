@@ -28,9 +28,6 @@ configuracion/exclusion_publicacion.txt
 configuracion/historico_epoca/topologia_administrativa.json
 configuracion/nombres_distrito.json
 configuracion/politica_topologia_territorial_2025.yaml
-datos/resultados/cierres_f1/gh-34714263877-1/README.md
-datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json
-datos/resultados/fase1/NOMBRES_DISTRITO_INFORME.json
 docs/ARQUITECTURA/ADR-001-enfoque.md
 docs/ARQUITECTURA/CORTE_5_0_0.md
 docs/ARQUITECTURA/DESLINDE_1_0.md
@@ -296,13 +293,7 @@ operacion/receta_cierre.py
 operacion/requirements-banco-motor.lock
 operacion/requirements-exacto.lock
 operacion/requirements-gerrychain-m05.lock
-orchestracion/catalogo_procedencia.json
 orchestracion/mapa_almacenamiento.yaml
-orchestracion/metricas_proceso.json
-orchestracion/plan_lote_g10_fase1_cierre.json
-orchestracion/plan_lote_g10_smoke.json
-orchestracion/productos_publicos.json
-orchestracion/publicaciones_visor.json
 paquetes/deslinde/requirements-deslinde.lock
 paquetes/deslinde/src/deslinde/exacto.py
 paquetes/deslinde/src/deslinde/formacion.py

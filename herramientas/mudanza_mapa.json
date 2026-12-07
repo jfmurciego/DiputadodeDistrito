@@ -211,12 +211,11 @@
   ],
   "no_mecanicos": [
     ".github/dependabot.yml",
-    "datos/resultados/fase1/ESTADO_FACTUAL.json",
     "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
     "tests/_t697.py",
-    "tests/catalogo_vivo_modulos.json",
     "tests/fixtures/catalogo_procedencia/MANIFEST.json",
     "tests/fixtures/catalogo_procedencia/orchestracion/catalogo_procedencia.json",
+    "tests/skips_declarados.json",
     "tests/test_ahorro_ci_pruebas.py",
     "tests/test_datos_abiertos.py",
     "tests/test_hemiciclo_sitio.py",
@@ -247,7 +246,13 @@
     "tests/test_visor_v4_epoca.js",
     "tests/test_visor_v4_fuente_no_oficial.js",
     "tests/test_visor_v4_historico.js",
-    "tests/tiempos_ci.json",
     "visor/v2/README.md"
+  ],
+  "generados": [
+    "orchestracion/*.json",
+    "datos/**",
+    "publicado/**",
+    "tests/catalogo_vivo_modulos.json",
+    "tests/tiempos_ci.json"
   ]
 }

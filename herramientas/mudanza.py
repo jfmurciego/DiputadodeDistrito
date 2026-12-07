@@ -396,6 +396,8 @@ def cmd_base(args) -> int:
         viejo, nuevo = (c[1], c[1]) if c[0] == "M" else (c[1], c[2])
         if nuevo.startswith(("herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
             continue
+        if _coincide(nuevo, mapa.get("generados", [])):
+            continue  # salida regenerada por jobs/robots: no se fija por sha256 ni entra en la lista
         try:
             texto = subprocess.check_output(["git", "show", f"{commit}:{viejo}"], cwd=RAIZ).decode("utf-8")
             actual = (RAIZ / nuevo).read_text(encoding="utf-8")

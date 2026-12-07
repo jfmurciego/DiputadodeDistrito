@@ -121,18 +121,6 @@
    "origen": "configuracion/politica_topologia_territorial_2025.yaml",
    "sha256": "468af98e7e6ef4dbb6d493cf79e58b765689092940451678af13555c4831b78c"
   },
-  "datos/resultados/cierres_f1/gh-34714263877-1/README.md": {
-   "origen": "resultados/cierres_f1/gh-34714263877-1/README.md",
-   "sha256": "fc7966dd6ccd98acae189371199996a34e2ecfa87de6e573e2e4a954f33156dc"
-  },
-  "datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json": {
-   "origen": "resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json",
-   "sha256": "ffed39f8a2fad49f3571392322787970d2189858de11d6fe945fccc990f251c8"
-  },
-  "datos/resultados/fase1/NOMBRES_DISTRITO_INFORME.json": {
-   "origen": "resultados/fase1/NOMBRES_DISTRITO_INFORME.json",
-   "sha256": "77a900aec83d736aec30615dab73ab9512fabb47ba83070dff89bce189cc466d"
-  },
   "docs/ARQUITECTURA/ADR-001-enfoque.md": {
    "origen": "docs/ARQUITECTURA/ADR-001-enfoque.md",
    "sha256": "b1827d371873518f49249102d8a19ab764813d028c0687a37353e8e4c642a575"
@@ -1193,33 +1181,9 @@
    "origen": "requirements-gerrychain-m05.lock",
    "sha256": "bb779dd8c43e3cb840fc5c1d5e1473ba784d6742628cfb910fb6f2e76ddd4e06"
   },
-  "orchestracion/catalogo_procedencia.json": {
-   "origen": "orchestracion/catalogo_procedencia.json",
-   "sha256": "b4b405b339e1f1cb1e2a3c6612ce6d20faf3a5dd857c8e4262e82b45840ce909"
-  },
   "orchestracion/mapa_almacenamiento.yaml": {
    "origen": "orchestracion/mapa_almacenamiento.yaml",
    "sha256": "fde0dc584524b7afcd475db302017b9a613ec67fbc1c457c7967eecad9d8037d"
-  },
-  "orchestracion/metricas_proceso.json": {
-   "origen": "orchestracion/metricas_proceso.json",
-   "sha256": "b836e53a456183355028a1050b198703210c2e6dd060f1886e80d2fbd4467a1c"
-  },
-  "orchestracion/plan_lote_g10_fase1_cierre.json": {
-   "origen": "orchestracion/plan_lote_g10_fase1_cierre.json",
-   "sha256": "da1363101b4b381b943da84aebf2ad71b9f2260429c0243eaf1cc43d7c48f175"
-  },
-  "orchestracion/plan_lote_g10_smoke.json": {
-   "origen": "orchestracion/plan_lote_g10_smoke.json",
-   "sha256": "78fac48b83828585e6529c9e2318053051fff3cd9983b2825eab119c95bab964"
-  },
-  "orchestracion/productos_publicos.json": {
-   "origen": "orchestracion/productos_publicos.json",
-   "sha256": "95cbbea1471538bb6784564f321c8c726c11797ac632003826faa29ae267604f"
-  },
-  "orchestracion/publicaciones_visor.json": {
-   "origen": "orchestracion/publicaciones_visor.json",
-   "sha256": "b83d0722f89a362f9501cdde4a0b24fe671cc4035b44a4a0d9e0e1903724b601"
   },
   "paquetes/deslinde/requirements-deslinde.lock": {
    "origen": "paquetes/deslinde/requirements-deslinde.lock",

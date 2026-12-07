@@ -50,7 +50,7 @@ class Mudanza(unittest.TestCase):
             '<a href="dashboard/">': '<a href="dashboard/">',
             'fetch("/visor/x.json")': 'fetch("/visor/x.json")',  # URL absoluta del sitio
             "https://x.invalid/visor/v4/": "https://x.invalid/visor/v4/",
-            "ruta marcada visor/v4/app.js  # mudanza:sitio": "ruta marcada visor/v4/app.js  # mudanza:sitio",
+            "ruta marcada visor/" + "v4/app.js  # mudanza:sitio": "ruta marcada visor/" + "v4/app.js  # mudanza:sitio",
         }
         for entrada, esperado in casos.items():
             self.assertEqual(mudanza.reescribir(entrada, "x.py", mapa, orig)[0], esperado)
@@ -81,9 +81,9 @@ class Mudanza(unittest.TestCase):
         import tempfile
         mapa = mudanza.cargar_mapa()
         orig = {"visor": "web/visor"}
-        viejo = "python visor/v4/x.py\n"
+        viejo = "python visor/" + "v4/x.py\n"
         mecanico = mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig)
-        self.assertEqual(mecanico, "python web/visor/v4/x.py\n")
+        self.assertEqual(mecanico, "python " + "web/visor" + "/v4/x.py\n")
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)
             (raiz / "a.sh").write_text(mecanico, encoding="utf-8")
@@ -114,7 +114,7 @@ class Mudanza(unittest.TestCase):
             raiz = Path(d)
             git = lambda *a: subprocess.check_output(["git", "-c", "user.email=t@t.invalid", "-c", "user.name=t", *a], cwd=raiz, text=True).strip()
             git("init", "-q")
-            (raiz / "a.sh").write_text("python visor/v4/x.py\n", encoding="utf-8")
+            (raiz / "a.sh").write_text("python visor/" + "v4/x.py\n", encoding="utf-8")
             git("add", "a.sh")
             git("commit", "-qm", "base")
             commit = git("rev-parse", "HEAD")
@@ -126,10 +126,10 @@ class Mudanza(unittest.TestCase):
                 sha = hashlib.sha256((raiz / "a.sh").read_bytes()).hexdigest()
                 base.write_text(json.dumps({"commit_base": commit, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
 
-            (raiz / "a.sh").write_text("python web/visor/v4/x.py\n", encoding="utf-8")  # solo rutas
+            (raiz / "a.sh").write_text("python " + "web/visor" + "/v4/x.py\n", encoding="utf-8")  # solo rutas
             registrar()
             self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
-            (raiz / "a.sh").write_text("python web/visor/v4/x.py\necho no mecanico\n", encoding="utf-8")  # cambio real, sha registrado
+            (raiz / "a.sh").write_text("python web/visor" + "/v4/x.py\necho no mecanico\n", encoding="utf-8")  # cambio real, sha registrado
             registrar()
             fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
             self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
@@ -138,7 +138,7 @@ class Mudanza(unittest.TestCase):
         import re
         p90 = (RAIZ / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
         regex = re.search(r"productos='([^']+)'", p90).group(1)
-        for ruta in ("visor/v2/index.html", "web/visor/v4/app.js", "datos/resultados/finales/x.json"):
+        for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
             self.assertRegex(ruta, regex)
 
     def test_se_quedan_documentados(self):

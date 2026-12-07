@@ -24,11 +24,11 @@ Sin reescribir (historial/huellas): `legacy/` (salvo `legacy/workflows`), `docs/
 `datos/INDEX.json`, que no cambia.
 
 Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador, 09:57Z): solo los ficheros con cambio mecánico de ruta no suben VERSIÓN ni
-llevan copia en `legacy/`. La lista exacta (444 ficheros) está en `herramientas/mudanza_ficheros_reescritos.txt` y `herramientas/mudanza_base.json` guarda, por
+llevan copia en `legacy/`. La lista exacta (435 ficheros) está en `herramientas/mudanza_ficheros_reescritos.txt` y `herramientas/mudanza_base.json` guarda, por
 fichero, su ruta y contenido base y el sha256 resultante (commit base `origin/main` del momento). `mudanza.py base` la genera: solo entra un fichero cuyo contenido es
 EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (reescritura de rutas, `parents[]` y, en fixtures de workflows, `refijar`). `tests/test_mudanza.py` la
-hace cumplir: con `.git` y el commit base recalcula cada fichero y lo compara; sin ellos (imagen de CI) solo se comprueba el sha256 registrado en esta PR (un cambio posterior falla, pero no se recalcula la reescritura; los 39
-`no_mecanicos` no se comprueban por máquina), y un control negativo prueba que un eximido con cambio no mecánico, uno cambiado después o uno no registrado hacen fallar. Todo lo demás sigue la regla normal
+hace cumplir: con `.git` y el commit base recalcula cada fichero y lo compara; sin ellos (imagen de CI) solo se comprueba el sha256 registrado en esta PR (un cambio posterior falla, pero no se recalcula la reescritura; los 37
+`no_mecanicos` no se comprueban por máquina), y un control negativo prueba que un eximido con cambio no mecánico, uno cambiado después o uno no registrado hacen fallar. Las SALIDAS REGENERADAS por jobs y robots (`generados` del mapa: `orchestracion/*.json` —incluido `catalogo_procedencia.json`, que cambia con el estado de las 52—, `datos/**`, `publicado/**`, `tests/catalogo_vivo_modulos.json`, `tests/tiempos_ci.json`) no se fijan por sha256 ni entran en la lista: su reescritura de rutas se regenera con su propia herramienta. Todo lo demás sigue la regla normal
 y sube VERSIÓN con copia en `legacy/` y ANTERIOR: `operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5, `operacion/ddd-local.sh` 1.0.2,
 `.github/dependabot.yml` 1.1.1, `visor/v2/README.md` 1.0.1, `docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md` 1.0.1 y los 13 tests con cabecera versionada tocados
 a mano o con sha256 refijados (datos_abiertos, preparar_portada_v2, t113, t297, t369, t370, t372, t375, t376, t377, t510, t541a, t556). Sin cabecera versionada
