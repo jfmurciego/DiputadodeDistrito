@@ -1,12 +1,13 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.0
+# VERSIÓN: 1.3.1
 # NOMBRE DE VERSIÓN: Procedimiento modular con entorno GerryChain aislado y OR-Tools
-# FECHA: 2026-11-14
+# FECHA: 2026-12-07
 # ESTADO: candidato
-# CAMBIOS: 1.3.0 (T-297, Deslinde 1.1) — instala ortools y sus dependencias (operacion/requirements-exacto.lock, con hashes)
+# CAMBIOS: 1.3.1 (T-750, D-293): este fichero y los `requirements*.lock` pasan a `operacion/`: los COPY toman `operacion/requirements*.lock`, los RUN, el ENTRYPOINT y el chmod usan `/app/operacion/…` (el contexto de build sigue siendo la raíz: `file: operacion/Dockerfile`).
+#   1.3.0 (T-297, Deslinde 1.1) — instala ortools y sus dependencias (operacion/requirements-exacto.lock, con hashes)
 #   SIN dependencias en el entorno principal, para el candidato exacto de la competición: la CI juzga lo mismo que la
 #   batería y el P30 (sin ortools, el exacto daría SIN_ORTOOLS y otra huella). El resto del entorno no cambia.
-# ANTERIOR: legacy/Dockerfile_v1.2.0
+# ANTERIOR: legacy/Dockerfile_v1.3.0
 FROM python:3.11.13-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app

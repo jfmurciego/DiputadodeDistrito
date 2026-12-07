@@ -173,6 +173,11 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
 
         res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", alt), lit_barra, res)
         res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", alt), lit_path, res)
+    if rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/"):
+        # `visor/v2/` se queda en la raíz y se publica: el filtro de productos públicos debe seguir viéndolo
+        res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res)
+        if k:
+            cuenta["filtro productos (+visor/v2/)"] += k
     if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig:
         res, k = re.subn(r"(?m)^(\s*)context: \.\n(?!\s*file:)", lambda m: f"{m.group(1)}context: .\n{m.group(1)}file: {orig['Dockerfile']}\n", res)
         res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)

@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: operación local
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.2
 # NOMBRE DE VERSIÓN: Lanzador local reproducible
-# FECHA: 2026-11-12
+# FECHA: 2026-12-07
 # ESTADO: candidato
 # QUÉ HACE: comprueba, construye, admite, prueba o ejecuta DDD mediante el Docker fijado del repositorio.
 # CAMBIOS: primera versión.
 # MOTIVO: permitir una operación local en macOS sin instalar ni modificar Python ni dependencias geoespaciales.
+# CAMBIOS 1.0.2 (T-750, D-293): el script vive en `operacion/`; la raíz del repositorio es `$(dirname …)/..`.
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/ddd-local.sh/ddd-local_v1.0.0_20261112.sh
+# ANTERIOR: legacy/ddd-local.sh/ddd-local_v1.0.1_20261207.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -24,11 +24,11 @@ Sin reescribir (historial/huellas): `legacy/` (salvo `legacy/workflows`), `docs/
 `datos/INDEX.json`, que no cambia.
 
 Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador): los ficheros cuyo contenido solo cambia por rutas reescritas
-mecánicamente (o que solo cambian de ruta) no suben VERSIÓN ni llevan copia en `legacy/`. La lista exacta (487 ficheros) está en
-`herramientas/mudanza_ficheros_reescritos.txt`; cualquier otro cambio de contenido sigue la regla normal. Cambios NO mecánicos hechos a mano en la
-mudanza: `operacion/Dockerfile` (`/app/operacion/…`), la raíz de `operacion/procedimiento.sh`, `operacion/ddd-local.sh` y `operacion/scripts/instalar-ddd-auto.sh`
-(`dirname/..`), `herramientas/ver_visor_v2_local.py` y los tests que crean carpetas intermedias (`mkdir(parents=True)`), el regex de ortools de
-`tests/test_t297_deslinde_1_1.py`, `tests/test_t113_gestor_historico.py`, `tests/test_hemiciclo_sitio.py`, el catálogo vivo y el fixture
-`tests/fixtures/catalogo_procedencia` (movido a `datos/abiertos`, con su salida regenerada y su manifiesto).
+mecánicamente (o que solo cambian de ruta) no suben VERSIÓN ni llevan copia en `legacy/`. La lista exacta (417 ficheros, los que `mudanza.py` reproduce
+byte a byte desde `origin/main`) está en `herramientas/mudanza_ficheros_reescritos.txt` y `tests/test_mudanza.py` comprueba que existen, que no hay
+duplicados ni ficheros no mecánicos (`no_mecanicos` del mapa). Lo demás sigue la regla normal: `operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5 y
+`operacion/ddd-local.sh` 1.0.2 suben VERSIÓN con copia en `legacy/` y ANTERIOR. Quedan en `no_mecanicos` (pendientes de que el Planificador amplíe la
+excepción o de subirles VERSIÓN) los tests editados a mano para la mudanza (carpetas intermedias, rutas del sitio, regex de ortools, raíz congelada),
+los tests de equivalencia con sus sha256 refijados, los fixtures de workflows refijados, los catálogos regenerados y `visor/v2/README.md`.
 
 Pruebas: la suite completa sin fallos nuevos frente a `origin/main`. Se fusiona en un solo squash, revertible entero.
