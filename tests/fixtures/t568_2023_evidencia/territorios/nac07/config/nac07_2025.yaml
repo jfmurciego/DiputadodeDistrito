@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: inputs/seccionado_2023.zip
+      path: motor/inputs/seccionado_2023.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -26,7 +26,7 @@ io:
       archive_member: ''
     population_cip:
       paths:
-      - inputs/65034.csv.zip
+      - motor/inputs/65034.csv.zip
       sep: ;
       section_key_col: Secciones
       pop_col: Total
@@ -44,9 +44,9 @@ io:
       archive_member: 65034.csv
       encoding: utf-8-sig
   cache:
-    dir: territorios/nac07/.cache/ddd/preparacion/{run_name}
+    dir: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}
   runs:
-    dir: territorios/nac07/resultados/ejecuciones/{run_id}
+    dir: motor/territorios/nac07/resultados/ejecuciones/{run_id}
 territory_contract:
   unit_id_role: census_section
   admin_level_1_role: province
@@ -91,12 +91,12 @@ modulos:
   modulo_01_preparar_base_territorial:
     province_codes: *id001
     drop_missing_population: false
-    out_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
-    out_report: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_informe.json
+    out_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
+    out_report: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_informe.json
   modulo_02_construir_adyacencias:
-    in_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
+    in_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
-    out_edges_jsonl: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m02_adyacencias.jsonl
+    out_edges_jsonl: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m02_adyacencias.jsonl
     predicate: contact
     working_crs: EPSG:3035
     min_shared_border_m: 1.0
@@ -112,19 +112,19 @@ modulos:
       edge_type: maritime_group
       reason: Formentera e Ibiza en un mismo distrito del Congreso; decisión del propietario
         31-10-2026
-      source: configuracion/particiones_insulares_2025.json#nac07
+      source: motor/configuracion/particiones_insulares_2025.json#nac07
     bridge_admin_level_1_field: CPRO
     bridge_admin_level_2_field: CUMUN
   modulo_03_construir_grafo:
-    in_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
-    in_edges_jsonl: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m02_adyacencias.jsonl
+    in_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
+    in_edges_jsonl: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m02_adyacencias.jsonl
     id_field: CUSEC_KEY
     pop_field: POP_2023
-    out_graph_json: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
-    out_report: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_informe.json
+    out_graph_json: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
+    out_report: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_informe.json
   modulo_04_generar_semillas:
-    in_graph_json: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
-    in_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_particiones.geojson.zip
+    in_graph_json: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
+    in_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_particiones.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2023
     province_field: DDD_PARTITION
@@ -135,10 +135,10 @@ modulos:
     municipality_atomicity_limit_ratio: 1.15
     preserve_province_residual_feasibility: true
     seed: 12345
-    out_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_semillas.geojson.zip
-    out_report: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_informe.json
-    source_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
-    hard_partition_lookup: configuracion/particiones_insulares_2025.json
+    out_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_semillas.geojson.zip
+    out_report: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_informe.json
+    source_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m01_secciones_poblacion.geojson.zip
+    hard_partition_lookup: motor/configuracion/particiones_insulares_2025.json
     hard_partition_territory_id: nac07
   modulo_05_optimizar_distritos:
     population_repair:
@@ -148,8 +148,8 @@ modulos:
       max_candidates: 500000
       max_seconds: 300
       seed: 0
-    in_graph_json: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
-    in_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_semillas.geojson.zip
+    in_graph_json: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m03_grafo.json
+    in_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m04_semillas.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2023
     district_field: district_id
@@ -165,10 +165,10 @@ modulos:
     anneal_temp_start: 0.02
     anneal_temp_end: 0.0005
     swap_polish_max: 0
-    out_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_distritos_optimizados.geojson.zip
-    out_report: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_informe.json
+    out_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_distritos_optimizados.geojson.zip
+    out_report: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_informe.json
   modulo_06_consolidar_distritos:
-    in_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_distritos_optimizados.geojson.zip
+    in_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m05_distritos_optimizados.geojson.zip
     id_field: CUSEC_KEY
     district_field: district_id
     pop_field: POP_2023
@@ -180,11 +180,11 @@ modulos:
     metric_crs: EPSG:3035
     expected_districts: 10
     strict_expected_k: true
-    out_summary_csv: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_resumen_distritos.csv
-    out_catalog_csv: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_catalogo_distritos.csv
-    out_composition_csv: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_composicion_distritos.csv
-    out_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_secciones.geojson.zip
-    out_district_geojson: territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_distritos.geojson.zip
+    out_summary_csv: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_resumen_distritos.csv
+    out_catalog_csv: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_catalogo_distritos.csv
+    out_composition_csv: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_composicion_distritos.csv
+    out_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_secciones.geojson.zip
+    out_district_geojson: motor/territorios/nac07/.cache/ddd/preparacion/{run_name}/nac07_2025_m06_distritos.geojson.zip
 validation:
   expected_province_codes: *id001
   require_unique_section_id: true
@@ -225,15 +225,15 @@ validation:
       decided_at: '2026-10-31'
       decided_by: propietario
       reason: Menorca forma un distrito propio con 0,82 de la media provincial.
-      evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac07.structural_floor_exemptions;
-        configuracion/particiones_insulares_2025.json#nac07
+      evidence: motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac07.structural_floor_exemptions;
+        motor/configuracion/particiones_insulares_2025.json#nac07
     07-G01:
       decided_at: '2026-10-31'
       decided_by: propietario
       reason: Ibiza y Formentera reciben 2 distritos (0,70 de la media) en lugar de
         1 (1,41).
-      evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac07.structural_floor_exemptions;
-        configuracion/particiones_insulares_2025.json#nac07
+      evidence: motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac07.structural_floor_exemptions;
+        motor/configuracion/particiones_insulares_2025.json#nac07
   partition_apportionment_audit:
     07-C01:
       population: 940332
@@ -263,7 +263,7 @@ validation:
       floor_exception_required: true
       floor_exception_governed: true
   hard_partition_mode: physical_components
-  hard_partition_lookup: configuracion/particiones_insulares_2025.json
+  hard_partition_lookup: motor/configuracion/particiones_insulares_2025.json
   source_baseline:
     schema: ddd.source-baseline/1.0
     edition: '2025'
@@ -288,7 +288,7 @@ resolved_source_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2023
       source_kind: static_csv
       source_format: csv
@@ -310,14 +310,14 @@ resolved_source_contract:
         age_total_values:
         - Todas las edades
       artifact:
-        path: inputs/65034.csv.zip
+        path: motor/inputs/65034.csv.zip
         sha256: fb105c27f3145280b4982de04638bf9b3205c3629c3a4edc1f91c17daf55f92b
         bytes: 7651
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
+      path: motor/inputs/seccionado_2023.zip
       effective_year: 2023
       source_kind: ogc_features
       source_format: geojson
@@ -329,7 +329,7 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: inputs/seccionado_2023.zip
+        path: motor/inputs/seccionado_2023.zip
         sha256: 66467438165a647fae84c30e906cb289bac7b3193f44280fcd1f85c0b3ba7c90
         bytes: 3454671
   runtime:
@@ -351,7 +351,7 @@ generation_state:
   package_sha256: 94eade196e28f4b6dcb1eced068ac1e88e65dc9028d3ec276e39668c23087492
   compatibility_identity_sha256: 0f5201822d2da0b22c1d2e827bc0c3322b1ed24e685b608c1aab295c60332f27
   source_inputs:
-  - path: inputs/65034.csv.zip
+  - path: motor/inputs/65034.csv.zip
     sha256: fb105c27f3145280b4982de04638bf9b3205c3629c3a4edc1f91c17daf55f92b
     role: population
     source_id: poblacion_por_sexo_y_edad
@@ -359,7 +359,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: inputs/65034.csv.zip
+      path: motor/inputs/65034.csv.zip
       effective_year: 2023
       source_kind: static_csv
       source_format: csv
@@ -380,7 +380,7 @@ generation_state:
         - Total
         age_total_values:
         - Todas las edades
-  - path: inputs/seccionado_2023.zip
+  - path: motor/inputs/seccionado_2023.zip
     sha256: 66467438165a647fae84c30e906cb289bac7b3193f44280fcd1f85c0b3ba7c90
     role: target_sectioning
     source_id: secciones_censales
@@ -388,7 +388,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: inputs/seccionado_2023.zip
+      path: motor/inputs/seccionado_2023.zip
       effective_year: 2023
       source_kind: ogc_features
       source_format: geojson

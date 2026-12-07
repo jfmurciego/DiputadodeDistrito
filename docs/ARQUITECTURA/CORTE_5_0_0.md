@@ -8,13 +8,13 @@ Fuentes (todas en el repositorio; datos nunca de memoria):
   `claude/plan-d58` (D-58, D-59, D-60, aún sin fusionar en `main`).
 - Lista de Actions: `docs/ESTUDIOS/T149_LISTA_ACTIONS/INVENTARIO.md` y `.github/workflows/*.yml` de `main` (`7a9bb0c`).
 - Ids: `docs/ESTUDIOS/T170_MIGRACION_IDS/PLAN_MIGRACION_IDS_AUT_NAC.md`, `docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md`,
-  `configuracion/notacion_territorial.csv` (sha256 `13299081…21ee`, 71 filas) y
-  `configuracion/catalogo_territorios_espana_2025.yaml` (sha256 `841a670c…b378`).
-- Productos: `orchestracion/publicaciones_visor.json` (197 productos: 103 `canonical_m06`, 92 `canonical_m08`, 2 `static`;
-  más `ensembles`) y `orchestracion/archivo_r2.json` (624 objetos: 246 `ddd-state`, 172 `ddd-minimo`, 104 `ddd-audit`,
+  `motor/configuracion/notacion_territorial.csv` (sha256 `13299081…21ee`, 71 filas) y
+  `motor/configuracion/catalogo_territorios_espana_2025.yaml` (sha256 `841a670c…b378`).
+- Productos: `motor/orchestracion/publicaciones_visor.json` (197 productos: 103 `canonical_m06`, 92 `canonical_m08`, 2 `static`;
+  más `ensembles`) y `motor/orchestracion/archivo_r2.json` (624 objetos: 246 `ddd-state`, 172 `ddd-minimo`, 104 `ddd-audit`,
   102 `ddd-audit-electoral`).
 - Fases anteriores: `docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` §2 (borrador previo, sustituido por D-47).
-- Motor nuevo: `ddd_motor2/` (competición, semilla pública `ddd_motor2/semilla.py`, reglas, naturalidad).
+- Motor nuevo: `motor/ddd_motor2/` (competición, semilla pública `motor/ddd_motor2/semilla.py`, reglas, naturalidad).
 
 Este documento usa los códigos antiguos (Mxx, números de workflow) solo para la tabla de equivalencias y las referencias
 técnicas. Lo que se cuente al propietario se dice en la notación nueva.
@@ -111,7 +111,7 @@ qué es, en español, sin códigos de módulo).
 
 `<id5>` = id de territorio v5 (anexo A).
 
-Claves de R2 (hoy `r2://ddd-research-archive/<id>/<run>/<artefacto>-<run>.zip`, `orchestracion/archivo_r2.json`):
+Claves de R2 (hoy `r2://ddd-research-archive/<id>/<run>/<artefacto>-<run>.zip`, `motor/orchestracion/archivo_r2.json`):
 
 | Hoy (artefacto) | v5 | Clase |
 |---|---|---|
@@ -125,7 +125,7 @@ El cubo (`ddd-research-archive`) no cambia. Las claves viejas se conservan hasta
 
 ### Tabla de equivalencias viejo ↔ nuevo
 
-**Módulos** (los ficheros `modulos/0X_*` no se renombran, `.claude/rules/gobernanza.md`; ver §d):
+**Módulos** (los ficheros `motor/modulos/0X_*` no se renombran, `.claude/rules/gobernanza.md`; ver §d):
 
 | Viejo | Nuevo |
 |---|---|
@@ -134,8 +134,8 @@ El cubo (`ddd-research-archive`) no cambia. Las claves viejas se conservan hasta
 | M03 `03_construir_grafo.py` | P23 grafo de vecindad (grafo) |
 | M04 `04_generar_semillas.py` | P32 generación — proveedor del punto de partida (D-48) |
 | M05 `05_optimizar_distritos.py` | P32 generación (competidor «canónico») |
-| — `ddd_motor2/competicion.py`, GerryChain | P32 generación (competidor) + P33 elección |
-| — `ddd_motor2/reglas/` (núcleo único, D-44) | P31 unidades y reglas |
+| — `motor/ddd_motor2/competicion.py`, GerryChain | P32 generación (competidor) + P33 elección |
+| — `motor/ddd_motor2/reglas/` (núcleo único, D-44) | P31 unidades y reglas |
 | M06 `06_consolidar_distritos.py` | P34 certificación → producto «Mapa certificado» |
 | — (pilar «estabilidad», D-32) | P35 estabilidad |
 | M07 `07_agregar_resultados_electorales.py` | P41 votos a secciones + P42 agregación |
@@ -170,9 +170,9 @@ minúsculas.
 - M05 pasa a ser **un competidor** de P32 (el canónico); deja de ser el motor que decide.
 - M06 se divide: consolidación (P32/P34) y certificado (P34, certificador ligero). Su producto es el «Mapa certificado».
 - M07-M08 son P40 sin cambios de lógica.
-- Las versiones de `ddd_core/m04_seed_engine_v7*.py` y demás copias activas no se borran en el corte (son entrada de
+- Las versiones de `motor/ddd_core/m04_seed_engine_v7*.py` y demás copias activas no se borran en el corte (son entrada de
   huellas e historia); su retirada es una tarea posterior.
-- **DECISIÓN DEL PROPIETARIO 6 — semilla y territorio.** `ddd_motor2/semilla.py` mete en la semilla el identificador
+- **DECISIÓN DEL PROPIETARIO 6 — semilla y territorio.** `motor/ddd_motor2/semilla.py` mete en la semilla el identificador
   del territorio (`…|<territorio>|<i>`). Si se le pasa el id interno, el id viejo y el nuevo dan **semillas distintas** y
   la prueba «mismo mapa bit a bit» (D-60) falla por construcción. Recomendación: la semilla usa el **código de la tabla
   maestra** (`AUT01`, `NAC01`, `NAC01-350`), obtenido del resolutor único con cualquiera de los dos ids. Consecuencia:
@@ -194,7 +194,7 @@ minúsculas.
 | Paso | Qué | Capa T-170 | Reversible |
 |---|---|---|---|
 | 0 | Congelar: etiqueta `pre-5.0.0`; inventario `(clave, sha256)` de R2, copia del registro del visor, de `INDEX.json` y del catálogo de procedencia | — | Sí |
-| 1 | Catálogo con `id_legacy` y `notacion`; resolutor único `resolver_id`; carpetas `territorios/` con `git mv` | 1 | Sí |
+| 1 | Catálogo con `id_legacy` y `notacion`; resolutor único `resolver_id`; carpetas `motor/territorios/` con `git mv` | 1 | Sí |
 | 2 | Contratos y políticas leen ambos ids y escriben el nuevo; semilla por código (DECISIÓN 6) | 2 | Sí |
 | 3 | Motor nuevo como P30 (relevo); huella nueva | — | Sí, antes del paso 6 |
 | 4 | **Workflows v5 en una sola PR atómica**: ficheros nuevos, viejos a `legacy/`, y a la vez todo lo que depende de nombres (riesgo f4); requiere revisión independiente y autorización expresa para fusión automática y forense | 3 | Sí, antes del paso 6 |
@@ -244,15 +244,15 @@ minúsculas.
 
 | # | Riesgo | Evidencia | Mitigación |
 |---|---|---|---|
-| 1 | **Huellas** | La huella M05 es el cierre de imports del motor (`.claude/rules/huellas.md`); el id entra en el contrato; N08 fija hashes de ficheros activos | Se asume la invalidación (el corte regenera todo, T-170 §3); no renombrar `modulos/0X_*`; montar copias archivadas para N08; fuentes oficiales con sha256 intactas (comprobar antes y después) |
+| 1 | **Huellas** | La huella M05 es el cierre de imports del motor (`.claude/rules/huellas.md`); el id entra en el contrato; N08 fija hashes de ficheros activos | Se asume la invalidación (el corte regenera todo, T-170 §3); no renombrar `motor/modulos/0X_*`; montar copias archivadas para N08; fuentes oficiales con sha256 intactas (comprobar antes y después) |
 | 2 | **Puntos de control** | Checkpoints de 14 días; «Reutilizar» restaura el último registrado aunque cambie el contrato | Regenerar desde fuente; ARC-C no se migra; par electoral `TERRITORIAL_READY_PAIR_INCOMPATIBLE` hasta repreparar |
 | 3 | **Registro de solo adición** | `publicaciones_visor.json`, 197 productos; el registro rechaza `congreso350_*` (T-125, #574) | Solo añadir con `alias_de`; el rechazo de 350 debe cubrir también `nacNN-350` (si no, se colaría la variante) |
-| 4 | **Dependencias por nombre** | `auto-merge.yml`: `workflow_run` de «Pruebas de la Plataforma»; `forense-00.yml`: de «00 Ejecución Completa del Proyecto»; `herramientas/legislatura_vigente.py` (`TITLE_00`) y `herramientas/metricas_proceso.py` (`RUN_NAME`) por el nombre de la 00; **los entornos de `desplegar-visor-publico.yml` y `generar-alternativas-territoriales.yml` se activan con `github.workflow == '05 Publicación del Visor'` / `'06 Escenarios y Ensembles'`**: renombrar sin tocarlos quita en silencio la aprobación de `produccion`; 70 ficheros de `tests/` citan `.github/workflows/` | Todo en la PR atómica del paso 4; test nuevo que falle si un `github.workflow ==` o un `workflows: [...]` nombra un flujo inexistente. Ver DECISIÓN 3 |
+| 4 | **Dependencias por nombre** | `auto-merge.yml`: `workflow_run` de «Pruebas de la Plataforma»; `forense-00.yml`: de «00 Ejecución Completa del Proyecto»; `motor/herramientas/legislatura_vigente.py` (`TITLE_00`) y `motor/herramientas/metricas_proceso.py` (`RUN_NAME`) por el nombre de la 00; **los entornos de `desplegar-visor-publico.yml` y `generar-alternativas-territoriales.yml` se activan con `github.workflow == '05 Publicación del Visor'` / `'06 Escenarios y Ensembles'`**: renombrar sin tocarlos quita en silencio la aprobación de `produccion`; 70 ficheros de `tests/` citan `.github/workflows/` | Todo en la PR atómica del paso 4; test nuevo que falle si un `github.workflow ==` o un `workflows: [...]` nombra un flujo inexistente. Ver DECISIÓN 3 |
 | 5 | **Checks requeridos** | El ruleset `proteger-main` exige `veredicto` (D-55); la fusión automática espera `pruebas` | No renombrar los jobs `veredicto` ni `pruebas` ni sus workflows |
 | 6 | **Entornos protegidos** | `produccion` (00, 05, 06, Gestor, Activación por Elección, Poda), `publicacion` (P60), `github-pages` (publicador) | No renombrar entornos (sus secretos y revisores van con el nombre); un entorno solo va en jobs, no en acciones compuestas (T-149 §2) |
 | 7 | **Secretos** | App REGISTRO, R2, `CLAUDE_CODE_OAUTH_TOKEN` | Mismos nombres; cada job pide solo los suyos (no ampliar permisos al fusionar flujos) |
 | 8 | **Concurrencia** | Grupos `ddd-full-prod-…`, `ddd-territorial-prod-…`, `ddd-electoral-prod-…`, `ddd-territorial-engine-…`, `ddd-ensemble-…`, `ddd-pages-prod`, `archivar-artefactos-r2` | Corte con ventana congelada (un run viejo y uno nuevo con grupos distintos correrían a la vez); conservar los grupos o renombrarlos solo en esa ventana |
-| 9 | Semilla dependiente del id | `ddd_motor2/semilla.py` | DECISIÓN 6 |
+| 9 | Semilla dependiente del id | `motor/ddd_motor2/semilla.py` | DECISIÓN 6 |
 | 10 | Colisiones AUT/NAC | 9 territorios duplicados (T-170 §7, D-60) | Resolutor por id exacto; `madrid` nunca resuelve a `nac28` |
 | 11 | Enlaces externos y DOI | `datos/abiertos/`, DOI 24093967/24093968 (`docs/ESTADO.md`) | Rutas viejas como puente un ciclo; el DOI publicado no se toca |
 | 12 | Cadenas automáticas del bot | La 00 encadena legislatura y otra 00 «Reutilizar» como `github-actions[bot]` (`CLAUDE.md`) | En el paso 4, las cadenas de P00 llaman a los ficheros nuevos; identificar runs por territorio |
@@ -275,7 +275,7 @@ uno completo sin lecturas por id viejo, medido por el contador del resolutor, T-
 - Los 197 productos ya registrados y sus ids `m06-…`/`m08-…` (solo adición).
 - Las fuentes oficiales y sus sha256 (Interior `fuente-infoelectoral-02202307`, BOE-A-2023-18907, INE `datos/fuentes/ine_codigos_territoriales_2026-11-10/`).
 - Umbrales, K, suelo, techo y atomicidad (decisión aparte del propietario).
-- Ficheros `modulos/0X_*` (huellas, N08, tests R015/R016) y `pilot_code` (`C01`…`C52`, `Rnn`).
+- Ficheros `motor/modulos/0X_*` (huellas, N08, tests R015/R016) y `pilot_code` (`C01`…`C52`, `Rnn`).
 - Nombres de «Pruebas de la Plataforma», «Revisor de PR», jobs `pruebas` y `veredicto`, entornos y secretos.
 - El cubo de R2 y las claves viejas hasta el paso 11.
 - El DOI publicado.
@@ -304,8 +304,8 @@ el corte (D-56).
 
 ## Anexo A — Ids de territorio viejo ↔ nuevo
 
-Generado de `configuracion/notacion_territorial.csv` (columnas `codigo`, `nombre_es`, `id_interno`) y, para la variante
-de 350, de `parent_territory_id` en `configuracion/catalogo_territorios_espana_2025.yaml`. Id nuevo en minúsculas
+Generado de `motor/configuracion/notacion_territorial.csv` (columnas `codigo`, `nombre_es`, `id_interno`) y, para la variante
+de 350, de `parent_territory_id` en `motor/configuracion/catalogo_territorios_espana_2025.yaml`. Id nuevo en minúsculas
 (DECISIÓN 5).
 
 | Código | Nombre | id viejo | id nuevo (propuesto) |

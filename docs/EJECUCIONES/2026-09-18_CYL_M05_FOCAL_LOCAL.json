@@ -16,11 +16,11 @@
   "command": {
     "argv": [
       "python3",
-      "modulos/05_optimizar_distritos.py",
+      "motor/modulos/05_optimizar_distritos.py",
       "--params",
-      "territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"
+      "motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"
     ],
-    "entrypoint": "modulos/05_optimizar_distritos.py",
+    "entrypoint": "motor/modulos/05_optimizar_distritos.py",
     "environment": {
       "DDD_RUN_ID": [
         "pr47-local-validation-1",
@@ -393,27 +393,27 @@
     "operational_files": [
       {
         "git_blob_sha1": "649b1dad6cbab1fbb553d87322754fca1d102842",
-        "path": "modulos/05_optimizar_distritos.py",
+        "path": "motor/modulos/05_optimizar_distritos.py",
         "sha256": "d3d50c8804694f2aa8ec057532e938b9239259222986842cc00990dc0f71aa3d"
       },
       {
         "git_blob_sha1": "de5879c879d5a8c1c9be130f49e8be3f917d4196",
-        "path": "ddd_core/m05_opt_engine_v740.py",
+        "path": "motor/ddd_core/m05_opt_engine_v740.py",
         "sha256": "c8090ce17aa57ca91480cf00e1337722b6b0bf0a164c70a7bea6bcea3e146df0"
       },
       {
         "git_blob_sha1": "09d64a38d95a012f30d46d00cbcae966e827ebf8",
-        "path": "ddd_core/m05_swap_polish.py",
+        "path": "motor/ddd_core/m05_swap_polish.py",
         "sha256": "00abcce1deca948b4dac4dfca6f9f204a57282d465f97854d1977ab2a137facc"
       },
       {
         "git_blob_sha1": "235260463214673c5ef84ca59017d55a102799a2",
-        "path": "ddd_core/m05_population_repair.py",
+        "path": "motor/ddd_core/m05_population_repair.py",
         "sha256": "657fb1a2cdbe6c395d0b801286c56cf652d396a1f6ab33a514af9786479b1434"
       },
       {
         "git_blob_sha1": "b56edde1b8ed4aae2a8b90ea8a13471c8ae22ee5",
-        "path": "ddd_core/config.py",
+        "path": "motor/ddd_core/config.py",
         "sha256": "3a958d727ea7e49a077dcbce8e4f124c41e63befeff086e963999f779d1fc52f"
       }
     ],

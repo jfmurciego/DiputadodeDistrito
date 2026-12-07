@@ -18,9 +18,9 @@
     "sha_desde": "3606d7db4eb5433b4f1c3524976f734758e1d40c",
     "sha_candidato": "ed9b20f03c521f2dc5129ee731c9c3b96d3fbaad",
     "ficheros": [
-      "configuracion/particiones_insulares_2025.json"
+      "motor/configuracion/particiones_insulares_2025.json"
     ],
-    "comando": "git diff 3606d7db4eb5433b4f1c3524976f734758e1d40c ed9b20f03c521f2dc5129ee731c9c3b96d3fbaad -- configuracion/particiones_insulares_2025.json",
+    "comando": "git diff 3606d7db4eb5433b4f1c3524976f734758e1d40c ed9b20f03c521f2dc5129ee731c9c3b96d3fbaad -- motor/configuracion/particiones_insulares_2025.json",
     "contexto": "Control limpio: sin PR correctiva posterior sobre esta partición en #370-#427."
   },
   "esperado": {

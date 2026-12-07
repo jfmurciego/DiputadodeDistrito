@@ -3010,7 +3010,7 @@
     "minutos": 14.0
    },
    {
-    "workflow": "T-430 paso 3c: publicar la web sola al fusionar una PR que solo toca la web (P90 1.5.0) (#989)\n\n* T-430 paso 3c: publicar la web sola al fusionar una PR que solo toca la web (P90 1.5.0)\n\nJob publicar_web en push a main solo de la web: sitio de R2 vigente + V4 de main\n(herramientas/web_fusion_r2.py) publicado con publicar_sitio_r2.py, sin datos ni P40.\nArregla el rc del bloque de 3b bajo bash -e (abortaba en PR solo web).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://cla...",
+    "workflow": "T-430 paso 3c: publicar la web sola al fusionar una PR que solo toca la web (P90 1.5.0) (#989)\n\n* T-430 paso 3c: publicar la web sola al fusionar una PR que solo toca la web (P90 1.5.0)\n\nJob publicar_web en push a main solo de la web: sitio de R2 vigente + V4 de main\n(motor/herramientas/web_fusion_r2.py) publicado con publicar_sitio_r2.py, sin datos ni P40.\nArregla el rc del bloque de 3b bajo bash -e (abortaba en PR solo web).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://cla...",
     "runs": 1,
     "minutos": 14.0
    },
@@ -4095,7 +4095,7 @@
     "minutos": 9.8
    },
    {
-    "workflow": "T-428: la V4 es la versión oficial, en la raíz del sitio (#947)\n\n* T-428: la V4 es la versión oficial y se sirve en la raíz del sitio (D-184)\n\nPaso nuevo de P40 (1.3.0) con herramientas/preparar_portada_v4.py: V4 a la raíz,\n/v4/ redirige, recursos de la V1 a /v1/; rutas de la V4 sin index.html e Inicio → /.\nFalta explorar.js (rutas ../../), tras #946.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFrE1m7qfGfSPyavd77\n\n* T-428: tests de ...",
+    "workflow": "T-428: la V4 es la versión oficial, en la raíz del sitio (#947)\n\n* T-428: la V4 es la versión oficial y se sirve en la raíz del sitio (D-184)\n\nPaso nuevo de P40 (1.3.0) con motor/herramientas/preparar_portada_v4.py: V4 a la raíz,\n/v4/ redirige, recursos de la V1 a /v1/; rutas de la V4 sin index.html e Inicio → /.\nFalta explorar.js (rutas ../../), tras #946.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFrE1m7qfGfSPyavd77\n\n* T-428: tests de ...",
     "runs": 1,
     "minutos": 9.8
    },

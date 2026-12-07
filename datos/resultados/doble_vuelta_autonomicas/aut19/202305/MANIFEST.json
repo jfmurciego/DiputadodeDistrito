@@ -1,6 +1,6 @@
 {
  "aproximado_en_distrito": false,
- "composicion_ruta": "datos/composicion/runs/aut19_47598808416.csv",
+ "composicion_ruta": "motor/datos/composicion/runs/aut19_47598808416.csv",
  "composicion_sha256": "ff0230560101719270ddf9368eb284d552ee0343f444ddab2751182bcd889560",
  "cuadre": {
   "cera_derivado": {

@@ -42,7 +42,7 @@ SYNTHETIC_EXPECTED_SECTIONS = {
 
 
 def declaration(territory: str) -> dict:
-    return yaml.safe_load(ruta_existente(ROOT, f"territorios/{territory}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))  # T-220
+    return yaml.safe_load(ruta_existente(ROOT, f"motor/territorios/{territory}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))  # T-220
 
 
 def sha256(path: Path) -> str:
@@ -559,7 +559,7 @@ class OfficialSourcesTests(unittest.TestCase):
             dec = {
                 "territory": {"id": "x", "business_name": "X", "edition": 2025, "territorial_codes": [{"code": "06", "business_name": "Badajoz"}]},
                 "required_sources": ["poblacion_por_sexo_y_edad"],
-                "source_bindings": {"poblacion_por_sexo_y_edad": {"materialized_path": "inputs/out.zip", "archive_member": "65034.csv", "snapshot": {"path": str(snapshot), "expected_sha256": "0" * 64, "official_origin_url": CATALOG["sources"]["poblacion_por_sexo_y_edad"]["url"], "edition": 2025, "acquired_at": "2026-09-17"}}},
+                "source_bindings": {"poblacion_por_sexo_y_edad": {"materialized_path": "motor/inputs/out.zip", "archive_member": "65034.csv", "snapshot": {"path": str(snapshot), "expected_sha256": "0" * 64, "official_origin_url": CATALOG["sources"]["poblacion_por_sexo_y_edad"]["url"], "edition": 2025, "acquired_at": "2026-09-17"}}},
                 "population_validation": {"required_columns": ["Periodo", "Sexo", "Edad", "Secciones", "Total"]},
                 "environment_policy": {"production": ["verified_snapshot"]},
                 "default_mode": {"production": "verified_snapshot"},
@@ -641,7 +641,7 @@ class OfficialSourcesTests(unittest.TestCase):
             dec = {
                 "territory": {"id": "x", "business_name": "X", "edition": 2025, "territorial_codes": [{"code": "06", "business_name": "Badajoz"}]},
                 "required_sources": ["poblacion_por_sexo_y_edad"],
-                "source_bindings": {"poblacion_por_sexo_y_edad": {"materialized_path": "inputs/65034.csv.zip", "archive_member": "65034.csv", "snapshot": {"path": str(destination), "expected_sha256": sha256(destination), "official_origin_url": CATALOG["sources"]["poblacion_por_sexo_y_edad"]["url"], "edition": 2025, "acquired_at": "2026-09-17"}}},
+                "source_bindings": {"poblacion_por_sexo_y_edad": {"materialized_path": "motor/inputs/65034.csv.zip", "archive_member": "65034.csv", "snapshot": {"path": str(destination), "expected_sha256": sha256(destination), "official_origin_url": CATALOG["sources"]["poblacion_por_sexo_y_edad"]["url"], "edition": 2025, "acquired_at": "2026-09-17"}}},
                 "population_validation": {"required_columns": ["Periodo", "Sexo", "Edad", "Secciones", "Total"]},
                 "environment_policy": {"production": ["verified_snapshot"]},
                 "default_mode": {"production": "verified_snapshot"},
@@ -664,7 +664,7 @@ class OfficialSourcesTests(unittest.TestCase):
         (evidence / "decision_preparacion.json").write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
         (evidence / "informe_preparacion.md").write_text(readable_report(decision), encoding="utf-8")
 
-        spec = importlib.util.spec_from_file_location("ddd_m01_test", ROOT / "modulos/01_preparar_base_territorial.py")
+        spec = importlib.util.spec_from_file_location("ddd_m01_test", ROOT / "motor/modulos/01_preparar_base_territorial.py")
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
         spec.loader.exec_module(module)
@@ -674,8 +674,8 @@ class OfficialSourcesTests(unittest.TestCase):
         cip = module.load_cip([str(population_path)], "Secciones", "Total", 2025, "auto", {"year_col": "Periodo", "sexo_col": "Sexo", "edad_col": "Edad", "sexo_total_values": ["Total"], "edad_total_values": ["Todas las edades"], "year_value": 2025}, ["06", "10"])
         self.assertEqual(len(gdf), 964)
         self.assertEqual(len(cip), 964)
-        self.assertFalse((root / "inputs" / "65034.csv.zip").exists())
-        self.assertFalse((root / "inputs" / "seccionado_2025.zip").exists())
+        self.assertFalse((root / "motor/inputs" / "65034.csv.zip").exists())
+        self.assertFalse((root / "motor/inputs" / "seccionado_2025.zip").exists())
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'herramientas/validar_poblacion_ine_2026_aragon.py'
+      - 'motor/herramientas/validar_poblacion_ine_2026_aragon.py'
       - '.github/workflows/validar-poblacion-ine-2026-aragon.yml'
 
 permissions:

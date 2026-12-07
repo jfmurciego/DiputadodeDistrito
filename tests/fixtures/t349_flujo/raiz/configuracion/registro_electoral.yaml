@@ -3,16 +3,16 @@ edition: '2025'
 territories:
   aut01: {codauto: '01', name: Andalucía, election_id: andalucia_parlamento_2026, election_date: '2026-05-17', title: Parlamento de Andalucía 2026}
   aut02: {codauto: '02', name: Aragón, election_id: aragon_cortes_2026-02-08, election_date: '2026-02-08', title: Cortes de Aragón 2026}
-  aut03: {codauto: '03', name: Principado de Asturias, election_id: asturias_jgpa_2023, election_date: '2023-05-28', title: Junta General del Principado de Asturias 2023, declaration: territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml}
+  aut03: {codauto: '03', name: Principado de Asturias, election_id: asturias_jgpa_2023, election_date: '2023-05-28', title: Junta General del Principado de Asturias 2023, declaration: motor/territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml}
   aut04: {codauto: '04', name: Islas Baleares, election_id: illes_balears_parlament_2023, election_date: '2023-05-28', title: Parlament de les Illes Balears 2023}
   aut05: {codauto: '05', name: Canarias, election_id: canarias_parlamento_2023, election_date: '2023-05-28', title: Parlamento de Canarias 2023}
   aut06: {codauto: '06', name: Cantabria, election_id: cantabria_parlamento_2023, election_date: '2023-05-28', title: Parlamento de Cantabria 2023}
   aut07: {codauto: '07', name: Castilla y León, election_id: castilla_y_leon_cortes_2026-03-15, election_date: '2026-03-15', title: Cortes de Castilla y León 2026}
   aut08: {codauto: '08', name: Castilla-La Mancha, election_id: castilla_la_mancha_cortes_2023, election_date: '2023-05-28', title: Cortes de Castilla-La Mancha 2023}
-  aut09: {codauto: '09', name: Cataluña, election_id: cataluna_parlament_2024, election_date: '2024-05-12', title: Parlament de Catalunya 2024, declaration: territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml}
+  aut09: {codauto: '09', name: Cataluña, election_id: cataluna_parlament_2024, election_date: '2024-05-12', title: Parlament de Catalunya 2024, declaration: motor/territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml}
   aut10: {codauto: '10', name: Comunidad Valenciana, election_id: comunidad_valenciana_corts_2023, election_date: '2023-05-28', title: Corts Valencianes 2023}
-  aut11: {codauto: '11', name: Extremadura, election_id: extremadura_asamblea_2025-12-21, election_date: '2025-12-21', title: Asamblea de Extremadura 2025, declaration: territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml}
-  aut12: {codauto: '12', name: Galicia, election_id: galicia_parlamento_2024, election_date: '2024-02-18', title: Parlamento de Galicia 2024, declaration: territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml}
+  aut11: {codauto: '11', name: Extremadura, election_id: extremadura_asamblea_2025-12-21, election_date: '2025-12-21', title: Asamblea de Extremadura 2025, declaration: motor/territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml}
+  aut12: {codauto: '12', name: Galicia, election_id: galicia_parlamento_2024, election_date: '2024-02-18', title: Parlamento de Galicia 2024, declaration: motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml}
   aut13: {codauto: '13', name: Comunidad de Madrid, election_id: comunidad_madrid_asamblea_2023, election_date: '2023-05-28', title: Asamblea de Madrid 2023}
   aut14: {codauto: '14', name: Región de Murcia, election_id: region_murcia_asamblea_2023, election_date: '2023-05-28', title: Asamblea Regional de Murcia 2023}
   aut15: {codauto: '15', name: Comunidad Foral de Navarra, election_id: navarra_parlamento_2023, election_date: '2023-05-28', title: Parlamento de Navarra 2023}

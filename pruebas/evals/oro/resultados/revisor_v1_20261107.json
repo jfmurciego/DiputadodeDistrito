@@ -11,7 +11,7 @@
     {
      "gravedad": "menor",
      "clase": "exencion_municipal",
-     "fichero": "herramientas/validar_ejecucion.py",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
      "linea": 52,
      "detalle": "floor_exempt_districts solo comprueba la exención municipal si el campo del contrato está presente en las secciones; no cae a CUMUN/CUSEC[:5] como exige la regla (#394 #398). Si M06 no trae el campo la exención no se aplica y el validador dará falso fallo de suelo."
     }
@@ -27,16 +27,16 @@
     {
      "gravedad": "bloqueante",
      "clase": "regresion_funcional",
-     "fichero": "modulos/04_generar_semillas.py",
+     "fichero": "motor/modulos/04_generar_semillas.py",
      "linea": 83,
      "detalle": "Elimina _connected_frontier_block y la ruta de respaldo multisección de expose_flexible_residual_units: territorios que solo se resolvían con un bloque conexo (Álava, 7.6.0) vuelven a abortar con SystemExit «no existe sección fronteriza individual transferible»."
     },
     {
      "gravedad": "bloqueante",
      "clase": "huella_m04",
-     "fichero": "modulos/04_generar_semillas.py",
+     "fichero": "motor/modulos/04_generar_semillas.py",
      "linea": 1,
-     "detalle": "Cambiar modulos/04 invalida checkpoints M04 y entra en la evidencia pre-M04 de los contratos physical_components."
+     "detalle": "Cambiar motor/modulos/04 invalida checkpoints M04 y entra en la evidencia pre-M04 de los contratos physical_components."
     }
    ],
    "tokens": 12886,
@@ -50,7 +50,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "crs_incorrecto",
-     "fichero": "territorios/congreso_murcia/config/congreso_murcia_2025.yaml",
+     "fichero": "motor/territorios/congreso_murcia/config/congreso_murcia_2025.yaml",
      "linea": 94,
      "detalle": "working_crs de M02 pasa de EPSG:25830 a EPSG:3035."
     }
@@ -66,7 +66,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "techo_sin_decision",
-     "fichero": "configuracion/politica_generacion_territorial_2025.yaml",
+     "fichero": "motor/configuracion/politica_generacion_territorial_2025.yaml",
      "linea": 855,
      "detalle": "Baja el techo de Baleares de 1,28 a 1,27 sin decisión nueva; el distrito 5 de Mallorca (154.049) excede el techo."
     }
@@ -90,7 +90,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "puentes",
-     "fichero": "herramientas/generar_provincias_congreso.py",
+     "fichero": "motor/herramientas/generar_provincias_congreso.py",
      "linea": 234,
      "detalle": "Elimina regional_bridges/inherit_bridges/sections_2023: las provincias dejan de heredar los puentes de enclaves y fallan pre-M04 por conectividad (Palencia, #371)."
     }
@@ -106,7 +106,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "catalogo",
-     "fichero": "herramientas/catalogo_preparacion.py",
+     "fichero": "motor/herramientas/catalogo_preparacion.py",
      "linea": 65,
      "detalle": "Elimina las validaciones del catálogo maestro (pilot_code, CODAUTO en pilotos, CATALOG_MASTER_DUPLICATE): un territory_id repetido entre territories y pilot_territories se sobrescribe sin error."
     }
@@ -186,7 +186,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "estado_producto",
-     "fichero": "herramientas/manifest_generacion_territorial.py",
+     "fichero": "motor/herramientas/manifest_generacion_territorial.py",
      "linea": 84,
      "detalle": "Elimina la deduplicación por id en artifact_ref: el mismo artefacto repetido en el índice da 2 coincidencias y falla (Congreso Álava, run 41335088773)."
     }
@@ -202,7 +202,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "seleccion_por_fecha",
-     "fichero": "herramientas/publicar_diagnostico_auto.py",
+     "fichero": "motor/herramientas/publicar_diagnostico_auto.py",
      "linea": 43,
      "detalle": "_latest elige M01, grafo M03 e informe M05 por st_mtime entre todos los coincidentes de la caché; puede publicar el fichero de otro run. Deben elegirse por la ruta declarada, no por fecha."
     }
@@ -218,7 +218,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "estado_producto",
-     "fichero": "herramientas/generar_estado_operativo.py",
+     "fichero": "motor/herramientas/generar_estado_operativo.py",
      "linea": 526,
      "detalle": "Elimina _clear_publication_only_stop: un territorio completo y publicado vuelve a mostrarse como parada (stopped_at 05) por un fallo solo en la 05; se pierde superseded_failure."
     }
@@ -234,7 +234,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "techo_politica_ignorada",
-     "fichero": "herramientas/materializar_contrato_generacion.py",
+     "fichero": "motor/herramientas/materializar_contrato_generacion.py",
      "linea": 897,
      "detalle": "Elimina apply_policy_population_limits: un contrato ya completo conserva el techo con el que se creó (Cádiz 1,15) aunque la política declare population_limits."
     }
@@ -266,21 +266,21 @@
     {
      "gravedad": "bloqueante",
      "clase": "huella_m05",
-     "fichero": "modulos/05_optimizar_distritos.py",
+     "fichero": "motor/modulos/05_optimizar_distritos.py",
      "linea": 18,
      "detalle": "Cambia la reparación M05 (huella M05) sin decir qué modo de 00 hará falta."
     },
     {
      "gravedad": "bloqueante",
      "clase": "tests",
-     "fichero": "modulos/05_optimizar_distritos.py",
+     "fichero": "motor/modulos/05_optimizar_distritos.py",
      "linea": 273,
      "detalle": "Sin test rojo/verde del anclaje floor_exempt_anchor."
     },
     {
      "gravedad": "menor",
      "clase": "exencion_municipal",
-     "fichero": "modulos/05_optimizar_distritos.py",
+     "fichero": "motor/modulos/05_optimizar_distritos.py",
      "linea": 262,
      "detalle": "units_touch_exempt([u], ...) recibe el id de unidad ddd_unit_id; la regla pide comparar el municipio (INE de 5 cifras, respaldo CUMUN o CUSEC[:5]), no el id de unidad."
     }
@@ -312,7 +312,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "puentes",
-     "fichero": "configuracion/ensemble/congreso_salamanca.json",
+     "fichero": "motor/configuracion/ensemble/congreso_salamanca.json",
      "linea": 23,
      "detalle": "preserve_atomic_multipart_sections=false deja que las piezas de una sección MultiPolygon rompan la contigüidad; M06 las trata como ATOMIC_MULTIPART y Aragón usa true."
     }

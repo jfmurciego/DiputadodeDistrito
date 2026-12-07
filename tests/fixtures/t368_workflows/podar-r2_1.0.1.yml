@@ -8,7 +8,7 @@
 # QUÉ HACE: borra de R2 las claves de docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv (lista aprobada por el propietario, con su sha256
 #   fijado en la entrada) tras verificar cada clave y la copia que conserva su contenido. Por defecto simula (ejecutar=false) e imprime el
 #   informe completo; con ejecutar=true, en el entorno protegido «produccion», borra solo si todo se verifica y registra en main el informe
-#   (docs/ESTUDIOS/T145_PODA_R2/informes/) y orchestracion/archivo_r2.json. Comparte concurrencia con el archivista (un solo escritor).
+#   (docs/ESTUDIOS/T145_PODA_R2/informes/) y motor/orchestracion/archivo_r2.json. Comparte concurrencia con el archivista (un solo escritor).
 # CAMBIOS: 1.0.0: fichero nuevo (T-145). Entorno «produccion» siempre con ejecutar=true; informe y manifiesto también como artefacto.
 # MOTIVO: R2 supera los 10 GB gratuitos (28 GB); la lista (234 claves, 26,085 GB) fue aprobada por el propietario el 10-11.
 # ANTERIOR: legacy/workflows/podar-r2_v1.0.0_20261110.yml
@@ -35,6 +35,9 @@ concurrency:
   group: archivar-artefactos-r2
   cancel-in-progress: false
   queue: max
+
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
 
 jobs:
   podar:
@@ -91,7 +94,7 @@ jobs:
           [[ "$EJECUTAR" != "true" ]] || args+=(--ejecutar)
           echo "INFORME=$informe" >> "$GITHUB_ENV"
           set +e
-          python3 herramientas/podar_r2.py "${args[@]}" | tee poda.log
+          python3 motor/herramientas/podar_r2.py "${args[@]}" | tee poda.log
           rc=${PIPESTATUS[0]}
           set -e
           [[ ! -f "$informe" ]] || { echo '```json'; cat "$informe"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -103,7 +106,7 @@ jobs:
           name: poda-r2-informe-${{ github.run_id }}
           path: |
             docs/ESTUDIOS/T145_PODA_R2/informes/
-            orchestracion/archivo_r2.json
+            motor/orchestracion/archivo_r2.json
           if-no-files-found: warn
           retention-days: 90
       - name: Registrar informe y manifiesto en main
@@ -114,7 +117,7 @@ jobs:
           [[ -f "${INFORME:-}" ]] || { echo "Sin informe que registrar."; exit 0; }
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add "$INFORME" orchestracion/archivo_r2.json
+          git add "$INFORME" motor/orchestracion/archivo_r2.json
           git commit -m "chore(archivo): poda de R2 con lista aprobada (T-145)"
           for i in 1 2 3 4; do
             git fetch origin main

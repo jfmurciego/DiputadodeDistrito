@@ -25,6 +25,9 @@ concurrency:
   group: ddd-forense-${{ github.event.workflow_run.id }}
   cancel-in-progress: false
   queue: max
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   comprobar:
     if: github.event.workflow_run.conclusion == 'failure'

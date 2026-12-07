@@ -38,7 +38,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from tests import _t733  # noqa: E402
 from tests import _t598b  # noqa: E402  T-598b
 import archivar_artefactos_r2 as arc  # noqa: E402
@@ -97,7 +97,7 @@ class _Entorno:
         for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "cfg", "fuente"):
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py"):
-            shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
+            shutil.copy(ROOT / "motor/herramientas" / f, t / "motor/herramientas" / f)
         (t / "cfg" / "nac08.yaml").write_text("meta: {territory_id: nac08, territory: Barcelona}\nvalidation: {expected_districts: 2}\n", encoding="utf-8")
         _arbol(t / "fuente")
         estado_zip = _zip_dir(t / "fuente" / "estado", t / "estado.zip")
@@ -121,8 +121,8 @@ class _Entorno:
                 "artefacto": f"ddd-minimo-{RUN}-M06-{NS}", "artefacto_origen": ORIGEN, "run_id": RUN, "territorio": T,
                 "sha256": sha_indice or _sha(datos), "sha256_estado_original": sha_estado,
                 "url": "r2://cubo/interno/estados/nacionales/barcelona/ultimo/minimo-m06.zip"}
-        (t / "orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
-        d = t / "territorios" / T / "evidencia" / "ejecuciones_completas"
+        (t / "motor/orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
+        d = t / "motor/territorios" / T / "evidencia" / "ejecuciones_completas"
         d.mkdir(parents=True)
         (d / f"{RUN}.json").write_text(json.dumps({"territory_id": T, "phases": [
             {"artifact": ORIGEN, "artifact_digest": f"sha256:{digest_git or sha_estado}"}]}), encoding="utf-8")
@@ -184,7 +184,7 @@ cp "{t}/minimo.zip" "$4"
 
     def describir(self) -> list[dict]:
         out = self.tmp / "desc.json"
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "registro_publicaciones_visor.py"), "describe-production",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "registro_publicaciones_visor.py"), "describe-production",
                             "--production-root", str(self.tmp / "production"), "--run-id", RUN, "--output", str(out)],
                            cwd=self.tmp, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
         if p.returncode != 0:
@@ -225,7 +225,7 @@ class Aceptacion(unittest.TestCase):
                          Path(con_actions[0]["local_source"]).relative_to(e.tmp / "production").as_posix())
         # el manifiesto viene de git, como con Actions
         man = e2.tmp / "production" / f"ddd-full-run-manifest-{RUN}-{NS}" / "manifest.json"
-        self.assertEqual(man.read_bytes(), (e2.tmp / "territorios" / T / "evidencia" / "ejecuciones_completas" / f"{RUN}.json").read_bytes())
+        self.assertEqual(man.read_bytes(), (e2.tmp / "motor/territorios" / T / "evidencia" / "ejecuciones_completas" / f"{RUN}.json").read_bytes())
 
     def test_con_el_texto_anterior_el_caducado_se_rechaza_sin_mirar_r2(self):
         e = _Entorno(self)

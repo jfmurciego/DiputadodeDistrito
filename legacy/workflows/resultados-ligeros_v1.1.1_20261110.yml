@@ -6,10 +6,10 @@
 # NOMBRE DE VERSIÓN: Resultados ligeros en git
 # FECHA: 2026-11-08
 # ESTADO: candidato
-# QUÉ HACE: cuando cambia orchestracion/publicaciones_visor.json en main, regenera datos/resultados/ (CSV por territorio y
-#   MANIFEST.json) con herramientas/resultados_ligeros.py y lo empuja con la app de registro. Si ningún canonical_m08
+# QUÉ HACE: cuando cambia motor/orchestracion/publicaciones_visor.json en main, regenera datos/resultados/ (CSV por territorio y
+#   MANIFEST.json) con motor/herramientas/resultados_ligeros.py y lo empuja con la app de registro. Si ningún canonical_m08
 #   cambió, la herramienta no modifica nada y no hay commit.
-# CAMBIOS: 1.1.0: también regenera los votos por partido (resultados_partidos.py) y se dispara al cambiar datos/composicion/MANIFEST.json (T-67). 1.0.0: versión inicial (T-53).
+# CAMBIOS: 1.1.0: también regenera los votos por partido (resultados_partidos.py) y se dispara al cambiar motor/datos/composicion/MANIFEST.json (T-67). 1.0.0: versión inicial (T-53).
 # MOTIVO: los análisis no deben descargar los ZIP M08.
 # ANTERIOR: legacy/workflows/resultados-ligeros_v1.0.0_20261107.yml
 name: _Interno — Resultados ligeros
@@ -17,8 +17,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'orchestracion/publicaciones_visor.json'
-      - 'datos/composicion/MANIFEST.json'
+      - 'motor/orchestracion/publicaciones_visor.json'
+      - 'motor/datos/composicion/MANIFEST.json'
 permissions:
   contents: write
 concurrency:
@@ -61,8 +61,8 @@ jobs:
         run: |
           set -euo pipefail
           python -c 'import yaml' 2>/dev/null || pip install --break-system-packages pyyaml
-          python herramientas/resultados_ligeros.py
-          python herramientas/resultados_partidos.py
+          python motor/herramientas/resultados_ligeros.py
+          python motor/herramientas/resultados_partidos.py
           git config user.name "ddd-registro[bot]"
           git config user.email "ddd-registro[bot]@users.noreply.github.com"
           git add -A datos/resultados

@@ -76,7 +76,7 @@ jobs:
     if: ${{ inputs.operation == 'admitir_contrato' }}
     uses: ./.github/workflows/producir-territorio-por-contrato.yml
     with:
-      params: territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
+      params: motor/territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
       mode: admit_only
       from_stage: TERRITORY_PREPARATION
       to_stage: TERRITORIAL_CERTIFICATION
@@ -85,7 +85,7 @@ jobs:
     if: ${{ inputs.operation == 'verificar_contrato' }}
     uses: ./.github/workflows/producir-territorio-por-contrato.yml
     with:
-      params: territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
+      params: motor/territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
       mode: verify_only
       from_stage: TERRITORY_PREPARATION
       to_stage: PUBLIC_PRODUCT_PUBLICATION
@@ -106,7 +106,7 @@ jobs:
     if: ${{ inputs.operation == 'certificar_territorio_m01_m06' }}
     uses: ./.github/workflows/producir-territorio-por-contrato.yml
     with:
-      params: territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
+      params: motor/territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
       mode: execute
       from_stage: TERRITORY_PREPARATION
       to_stage: TERRITORIAL_CERTIFICATION
@@ -116,7 +116,7 @@ jobs:
     if: ${{ inputs.operation == 'producir_resultado_m01_m08' }}
     uses: ./.github/workflows/producir-territorio-por-contrato.yml
     with:
-      params: territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
+      params: motor/territorios/${{ inputs.territory_id }}/config/${{ inputs.territory_id }}_2025.yaml
       mode: execute
       from_stage: TERRITORY_PREPARATION
       to_stage: PUBLIC_PRODUCT_PUBLICATION

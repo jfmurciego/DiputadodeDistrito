@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 try:
     import pandas as pd
@@ -33,7 +33,7 @@ CLAVE, TERR = "201111", "nac01"  # Álava (T-220: id nuevo; el viejo solo vía i
 
 def composicion():
     from ddd_core.territorio_ids import fichero_por_id
-    with open(fichero_por_id(ROOT / "datos/composicion", "{}.csv", TERR), encoding="utf-8", newline="") as f:
+    with open(fichero_por_id(ROOT / "motor/datos/composicion", "{}.csv", TERR), encoding="utf-8", newline="") as f:
         return {r["seccion"]: (r["distrito"], int(r["poblacion"])) for r in csv.DictReader(f)}
 
 
@@ -60,12 +60,12 @@ class PasoAMapa2023(unittest.TestCase):
             self.assertEqual(part, {"0105901008": 14, "0105902023": 7, "0100101001": 7})  # 08 y 09 → 0105901008
             con = json.loads((carpeta / "contrato.json").read_text(encoding="utf-8"))
             rec = con["section_reconciliation"]["equivalence_table"]
-            self.assertEqual(rec["path"], "configuracion/equivalencia_seccionado_ine_2012_a_2023.csv")
+            self.assertEqual(rec["path"], "motor/configuracion/equivalencia_seccionado_ine_2012_a_2023.csv")
             self.assertEqual(rec["sha256"], hc.sha256(hc.tabla_2023(CLAVE)))
             self.assertEqual((rec["source_column"], rec["target_column"]), ("seccion_2012", "seccion_2023"))
 
     def test_la_regla_coincide_con_m07(self):
-        spec = importlib.util.spec_from_file_location("m07", ROOT / "modulos/07_agregar_resultados_electorales.py")
+        spec = importlib.util.spec_from_file_location("m07", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
         m07 = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m07)
         comp = composicion()

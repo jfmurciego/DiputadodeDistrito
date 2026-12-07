@@ -13,4 +13,4 @@ La reconciliación contra la composición M06 certificada `gh-34599224954-1` y l
 
 El módulo pasa de 66 líneas con una sentencia de 2.180 caracteres a 222 líneas estructuradas; su línea más larga tiene 97 caracteres. No cambia M01–M06 ni la geometría distrital.
 
-El commit `113c04c` supera la suite general `34760389448` y la puerta contractual `34760389449`. Los workflows de regresión M06 de Aragón y Castilla y León también se activaron automáticamente por la ruta común `ddd_core/**` y finalizaron SUCCESS (`34760389453`, `34760389444`); fueron ejecuciones incidentales, no una necesidad del Paquete A, y no modificaron productos en `main`.
+El commit `113c04c` supera la suite general `34760389448` y la puerta contractual `34760389449`. Los workflows de regresión M06 de Aragón y Castilla y León también se activaron automáticamente por la ruta común `motor/ddd_core/**` y finalizaron SUCCESS (`34760389453`, `34760389444`); fueron ejecuciones incidentales, no una necesidad del Paquete A, y no modificaron productos en `main`.

@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import historico_campana as hc  # noqa: E402
 
 FX = ROOT / "tests/fixtures/t342_puerta"
@@ -59,8 +59,8 @@ class Puerta(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as t:
             raiz, salida = Path(t) / "raiz", Path(t) / "salida"
-            (raiz / "configuracion").mkdir(parents=True)
-            (raiz / "configuracion/resultados_oficiales_congreso_2011_11.csv").write_text(
+            (raiz / "motor/configuracion").mkdir(parents=True)
+            (raiz / "motor/configuracion/resultados_oficiales_congreso_2011_11.csv").write_text(
                 "codigo,provincia,escanos_circunscripcion,partido,votos,escanos\n"
                 f"{prov},X,4,AAA,600000,2\n{prov},X,4,BBB,400000,2\n", encoding="utf-8")
             (salida / "201111/nac99").mkdir(parents=True)

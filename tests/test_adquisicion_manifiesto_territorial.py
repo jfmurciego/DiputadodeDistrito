@@ -20,7 +20,7 @@ class TerritorialAcquisitionManifestTests(unittest.TestCase):
             "sources": [{
                 "source_id": "poblacion_por_sexo_y_edad",
                 "availability": "AVAILABLE",
-                "path": "inputs/population.zip",
+                "path": "motor/inputs/population.zip",
                 "bytes": len(payload),
                 "sha256": "not-used-by-this-unit-test",
                 "urls": ["https://official.example/65034"],

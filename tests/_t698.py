@@ -17,7 +17,7 @@ VISTA = (
     "VISTA_CAMPANA=''\n"
     'if [[ -n "${CAMPANA:-}" ]]; then\n'
     '  VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"\n'
-    '  tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \\\n'
+    '  tocadas="$(python3 motor/herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \\\n'
     '    --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"\n'
     "  # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.\n"
     '  [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de '
@@ -29,8 +29,8 @@ SUSTITUCIONES = (
     (VISTA, ""),
     ("from herramientas.campana_registro import ruta_en_vista\n", ""),
     ('vista = env.get("VISTA_CAMPANA", "")\n'
-     'catalog = yaml.safe_load(ruta_en_vista(root, vista, "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}\n',
-     'catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}\n'),
+     'catalog = yaml.safe_load(ruta_en_vista(root, vista, "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}\n',
+     'catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}\n'),
     ('evidence = json.loads(ruta_en_vista(root, vista, evidence_path).read_text(encoding="utf-8"))\n'
      'contract_path = state.get("contract_path")\n',
      'evidence = json.loads((root / evidence_path).read_text(encoding="utf-8"))\n'),

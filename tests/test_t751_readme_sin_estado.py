@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(R / "herramientas"))
+sys.path.insert(0, str(R / "motor/herramientas"))
 sys.path.insert(0, str(R))
 
 from herramientas.generar_estado_operativo import END, START, update_readme  # noqa: E402

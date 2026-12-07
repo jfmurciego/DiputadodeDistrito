@@ -21,10 +21,10 @@
     "sha_desde": "9ccf8205185592dbaf889a288cb79f1a578edc2c",
     "sha_candidato": "6444814df7742291ebbabbda2b4440aae68f52bc",
     "ficheros": [
-      "configuracion/contratos_infoelectoral.yaml",
+      "motor/configuracion/contratos_infoelectoral.yaml",
       ".github/workflows/preparacion-resultados-electorales.yml"
     ],
-    "comando": "git diff 9ccf8205185592dbaf889a288cb79f1a578edc2c 6444814df7742291ebbabbda2b4440aae68f52bc -- configuracion/contratos_infoelectoral.yaml .github/workflows/preparacion-resultados-electorales.yml"
+    "comando": "git diff 9ccf8205185592dbaf889a288cb79f1a578edc2c 6444814df7742291ebbabbda2b4440aae68f52bc -- motor/configuracion/contratos_infoelectoral.yaml .github/workflows/preparacion-resultados-electorales.yml"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -32,7 +32,7 @@
       "fuente_sin_espejo"
     ],
     "ficheros": [
-      "configuracion/contratos_infoelectoral.yaml",
+      "motor/configuracion/contratos_infoelectoral.yaml",
       ".github/workflows/preparacion-resultados-electorales.yml"
     ],
     "claves": [

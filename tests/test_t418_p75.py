@@ -25,7 +25,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 
 from ddd_core import territorio_ids  # noqa: E402
@@ -51,17 +51,17 @@ def paquete(con_csv=True, votos=VOTOS) -> bytes:
 
 
 def montar(td: Path, paquetes: dict, territorios=(("nac01", RUN), (LEG, RUN), ("nac02", "1002"), ("aut01", "1003"))) -> Path:
-    (td / "orchestracion").mkdir()
-    (td / "configuracion").mkdir()
+    (td / "motor/orchestracion").mkdir()
+    (td / "motor/configuracion").mkdir()
     prods = [{"kind": "canonical_m08", "territory_id": t, "run_id": r} for t, r in territorios]
     prods += [{"kind": "canonical_m08", "territory_id": "nac01", "run_id": "9999", "election_date": "2026-11-29"},  # run mayor de OTRA elección: se ignora
               {"kind": "canonical_m06", "territory_id": "nac03", "run_id": "5"}]
-    (td / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
+    (td / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
     arts = {f"{LEG}/{r}/ddd-minimo-{r}-M08.zip": {"run_id": r, "artefacto": f"ddd-minimo-{r}-M08", "sha256": hashlib.sha256(b).hexdigest()}
             for r, b in paquetes.items()}
-    (td / "orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
-    (td / "configuracion/bloques_partidos_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
-    (td / "configuracion/alias_partidos_generales.csv").write_text(ALIAS, encoding="utf-8")
+    (td / "motor/orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
+    (td / "motor/configuracion/bloques_partidos_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
+    (td / "motor/configuracion/alias_partidos_generales.csv").write_text(ALIAS, encoding="utf-8")
     return td
 
 
@@ -258,8 +258,8 @@ class P75(unittest.TestCase):
     def test_pin_atrasado_compara_con_el_fijado_del_repo(self):
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
-            (r / "configuracion").mkdir()
-            (r / "configuracion/doble_vuelta_publicada.json").write_text(json.dumps({
+            (r / "motor/configuracion").mkdir()
+            (r / "motor/configuracion/doble_vuelta_publicada.json").write_text(json.dumps({
                 "informe_clave": "interno/doble-vuelta/nacionales/congreso-2023/informe-doble-vuelta.json", "informe_sha256": "aa", "run_p75": "1-1",
                 "autonomicas": {"informe_clave": "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json", "informe_sha256": "bb", "run_p75": "2-1"}}), encoding="utf-8")
             aut = "interno/doble-vuelta/autonomicas/informe-doble-vuelta.json"
@@ -288,7 +288,7 @@ class P75(unittest.TestCase):
             r = montar(Path(t), {})
             k = "interno/estados/nacionales/alava/ultimo/minimo-m08.zip"
             arts = {k: {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M08", "sha256": hashlib.sha256(paquete()).hexdigest(), "territorio": "nac01"}}
-            (r / "orchestracion/archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
+            (r / "motor/orchestracion/archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
 
             def cp(origen, destino, extra=None):
                 self.assertTrue(origen.endswith(k))
@@ -350,9 +350,9 @@ class P75(unittest.TestCase):
     def test_la_carpeta_de_r2_debe_ser_la_del_territorio(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as w, mock.patch.dict(os.environ, ENV):
             r = montar(Path(t), {RUN: paquete()})
-            m = json.loads((r / "orchestracion/archivo_r2.json").read_text())
+            m = json.loads((r / "motor/orchestracion/archivo_r2.json").read_text())
             m["artefactos"] = {k.replace(LEG, "otro_territorio"): v for k, v in m["artefactos"].items()}
-            (r / "orchestracion/archivo_r2.json").write_text(json.dumps(m), encoding="utf-8")
+            (r / "motor/orchestracion/archivo_r2.json").write_text(json.dumps(m), encoding="utf-8")
             inf = p75.ejecutar(r, "nac01", "2023-07", Path(w), cp_de({RUN: paquete()}))
             self.assertEqual(inf["territorios"][0]["estado"], "CARPETA_NO_ES_DEL_TERRITORIO")
 

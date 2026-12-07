@@ -7,7 +7,7 @@ from ddd_core.congreso_contract import validate_congress_identity, production_bl
 
 class Migration(unittest.TestCase):
     def setUp(self):
-        self.c=json.loads(Path('territorios/congreso/contrato_congreso_2026.json').read_text())
+        self.c=json.loads(Path('motor/territorios/congreso/contrato_congreso_2026.json').read_text())
     def test_canonical_and_legacy_equivalence(self):
         c=copy.deepcopy(self.c)
         c['circumscriptions']=c.pop('origin_units')

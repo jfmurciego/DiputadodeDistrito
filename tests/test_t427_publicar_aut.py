@@ -22,12 +22,12 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import publicar_doble_vuelta as pdv  # noqa: E402
 from test_t419_publicar_doble_vuelta import Montaje, detalle, resultados, sha, zip_de, zips_buenos  # noqa: E402
 
 # id del visor de aut01 desde la tabla maestra (fuente independiente del publicador; T-220: sin literales viejos)
-LEG = next(l.strip().split(",")[-1] for l in (ROOT / "configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
+LEG = next(l.strip().split(",")[-1] for l in (ROOT / "motor/configuracion/notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
            if l.startswith("AUT01,"))
 CLAVE = f"{LEG}/3001/ddd-doble-vuelta-3001-p75-88-1.zip"
 ZA = zip_de(resultados(ids=(0, 1, 2)), detalle(ids=(0, 1, 2)))

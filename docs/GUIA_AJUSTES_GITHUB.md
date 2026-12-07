@@ -83,7 +83,7 @@ Todo se hace en la web de GitHub y Cloudflare. «Ahora» no necesita código; «
    `Zenodo` (`confirmar`: Release, Sigstore y depósito). Simular y el destino `prueba` no esperan nada. La P40 suelta NO pasa
    por esta puerta: va con la ficha D-52, como la de campaña (D-290; D-127). **No guardes secretos en `irreversible`**:
    el job es una puerta vacía; los tokens se quedan en `registro`, `publicacion` y `produccion`.
-9. Los jobs con llaves de R2 están listados en `configuracion/llaves_r2_jobs.tsv` (69 hoy; solo puede encoger): un job
+9. Los jobs con llaves de R2 están listados en `motor/configuracion/llaves_r2_jobs.tsv` (69 hoy; solo puede encoger): un job
    nuevo con llaves falla el test `test_t552_llaves_r2` hasta que lo apruebes.
 
 **Tras el enganche de T-550 en `p90-automatico.yml`**

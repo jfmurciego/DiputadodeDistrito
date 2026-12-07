@@ -36,7 +36,7 @@ class ResolverCadenaPublicacionTests(unittest.TestCase):
         self.assertEqual(resolver(ROOT, "1")["reasons"], ["REGISTRO_00_AUSENTE"])
         self.assertEqual(resolver(ROOT, "abc")["reasons"], ["PRODUCTION_RUN_ID_NO_NUMERICO"])
         with tempfile.TemporaryDirectory() as tmp:
-            d = Path(tmp) / "territorios/x/evidencia/ejecuciones_completas"
+            d = Path(tmp) / "motor/territorios/x/evidencia/ejecuciones_completas"
             d.mkdir(parents=True)
             (d / "7.json").write_text(json.dumps({"territory_id": "x", "status": "SUCCESS", "phases": [
                 {"name": "02 · G", "validation_decision": "VALIDADO", "phase_decision": "PASS", "run_id": 7, "artifact": "a"},

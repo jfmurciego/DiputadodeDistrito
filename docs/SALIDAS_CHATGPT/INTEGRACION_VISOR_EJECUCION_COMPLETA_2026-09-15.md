@@ -39,7 +39,7 @@ Esta conclusión no revoca la certificación previa de población, universo, cuo
 - `web/visor/index.html`: añade selector de resultado.
 - `web/visor/app.js`: versión 1.3.0; consume `data/viewer-results.json`, permite cambiar M06/M08/ensembles y muestra el estado geométrico.
 - `web/visor/styles.css`: adapta la cabecera y distingue visualmente estados PASS/BLOCK.
-- `herramientas/preparar_visor_ejecucion.py`: construye el registro unificado y copia/descomprime únicamente los artefactos seleccionados.
+- `motor/herramientas/preparar_visor_ejecucion.py`: construye el registro unificado y copia/descomprime únicamente los artefactos seleccionados.
 - `legacy/visor/app_v1.2.0.js`: preservación del visor anterior.
 
 ## Despliegue manual inmediato
@@ -64,7 +64,7 @@ El workflow recupera el artefacto, incorpora la auditoría geométrica registrad
 Después de cualquier ejecución que haya materializado M06:
 
 1. conserva el resultado de la cadena aunque haya un fallo posterior;
-2. ejecuta `herramientas/auditar_componentes_geometricos.py` sobre las secciones M06;
+2. ejecuta `motor/herramientas/auditar_componentes_geometricos.py` sobre las secciones M06;
 3. guarda `*_m06_contiguedad_geometrica.json` dentro del artefacto;
 4. la conclusión final falla si la cadena M01–M08 falla o si la puerta geométrica bloquea;
 5. `actions/upload-artifact` se ejecuta siempre, de modo que el mapa queda disponible para diagnóstico y visor incluso si no puede promocionarse.

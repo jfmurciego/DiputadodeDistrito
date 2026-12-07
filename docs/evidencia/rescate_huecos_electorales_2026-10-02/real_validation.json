@@ -321,8 +321,8 @@
     },
     "official_siel_route": {
       "status": "IMPLEMENTED_NOT_EXECUTED_IN_THIS_RESCUE",
-      "acquisition": "herramientas/adquirir_siel_andalucia_2026.py",
-      "adapter": "herramientas/adaptador_siel_andalucia_2026.py",
+      "acquisition": "motor/herramientas/adquirir_siel_andalucia_2026.py",
+      "adapter": "motor/herramientas/adaptador_siel_andalucia_2026.py",
       "manual": "docs/auditorias/SIEL_ANDALUCIA_2026_MANUAL.md",
       "election_key": 202605,
       "expected_sections": 6044,

@@ -117,14 +117,14 @@ class WorkflowGateTests(unittest.TestCase):
 
 
     def test_aragon_contract_is_authorized_with_governed_exceptions(self):
-        config = yaml.safe_load((ROOT / "territorios/aut02/config/aut02_2025.yaml").read_text(encoding="utf-8"))
+        config = yaml.safe_load((ROOT / "motor/territorios/aut02/config/aut02_2025.yaml").read_text(encoding="utf-8"))
         self.assertEqual(config["meta"]["contract_level"], "production_m01_m06")
         # 01 materializa el contrato del M06 40656036271; el estado manual m08_validated_* no se conserva.
         self.assertIn(config["meta"]["status"], ESTADOS_PREPARADO)
         self.assertEqual(config["meta"]["production_authorization"], "AUTHORIZED")
 
     def test_production_emits_status_manifest_in_artifact(self):
-        builder = (ROOT / "herramientas/estado_produccion.py").read_text(encoding="utf-8")
+        builder = (ROOT / "motor/herramientas/estado_produccion.py").read_text(encoding="utf-8")
         self.assertIn('"schema": "ddd.production-status/1.3"', builder)
         self.assertIn('"territorial_certification_status": decision', builder)
         self.assertIn('TARGET_MET = "TARGET_MET"', builder)

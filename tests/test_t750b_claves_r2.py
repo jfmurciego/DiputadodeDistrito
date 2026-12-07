@@ -20,7 +20,7 @@ from herramientas import podar_r2, rutas_r2, subir_fuentes_r2
 
 RAIZ = Path(__file__).resolve().parents[1]
 RAICES_R2 = ("fuentes/", "mapas/", "interno/", "arc-e/", "arc-p/", "web/actual/", "publicado/")
-# Punteros LOCALES (rutas del repositorio, no claves) que empiezan por `fuentes/` en `orchestracion/*.json` antes de la mudanza.
+# Punteros LOCALES (rutas del repositorio, no claves) que empiezan por `fuentes/` en `motor/orchestracion/*.json` antes de la mudanza.
 LOCALES = {"fuentes/observatorio_autonomicas/iturriak.html", "fuentes/catalogo_oficial.yaml"}  # mudanza:sitio (punteros locales ANTIGUOS: ya no son claves ni rutas)
 
 
@@ -76,14 +76,14 @@ class ClavesR2(unittest.TestCase):
             self.assertNotIn("datos/publicado", clave)
 
     def test_ningun_inventario_de_r2_lleva_la_carpeta_local_en_una_clave(self):
-        """Invariante (sin fotos de ficheros vivos, T-728): en los inventarios de R2 de `orchestracion/`, ningún valor bajo una clave de R2
+        """Invariante (sin fotos de ficheros vivos, T-728): en los inventarios de R2 de `motor/orchestracion/`, ningún valor bajo una clave de R2
         (`clave`, `clave_r2`, `key`, `r2_key`, `prefijo`, `prefijos_r2`) empieza por `datos/`: las claves nunca llevan la carpeta local."""
         res = []
-        for f in sorted((RAIZ / "orchestracion").glob("*.json")):
+        for f in sorted((RAIZ / "motor/orchestracion").glob("*.json")):
             _claves_con_datos(json.loads(f.read_text(encoding="utf-8")), res)
         self.assertEqual(res, [])
         solo_claves = []
-        for f in sorted((RAIZ / "orchestracion").glob("*.json")):
+        for f in sorted((RAIZ / "motor/orchestracion").glob("*.json")):
             _cadenas(json.loads(f.read_text(encoding="utf-8")), solo_claves)
         self.assertTrue(solo_claves, "sin claves de R2 en los inventarios: ¿se movió algo?")
 

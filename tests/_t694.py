@@ -13,7 +13,7 @@ GUARDA_P20 = (
     "# T-694: en campaña la P00 reparte sus territorios en el MISMO run; cada artefacto del motor lleva el espacio del\n"
     "# territorio («acreditar»: ranura 00; «generar»: 01). Sin él cada territorio baja el de otro (run 46961719612).\n"
     'if [[ -n "${IN_CAMPANA:-}" ]]; then\n'
-    "  tid=''; [[ \"$params\" =~ ^territorios/([a-z0-9_]+)/ ]] && tid=\"${BASH_REMATCH[1]}\"\n"
+    "  tid=''; [[ \"$params\" =~ ^motor/territorios/([a-z0-9_]+)/ ]] && tid=\"${BASH_REMATCH[1]}\"\n"
     "  ns_ok=false\n"
     '  if [[ -n "$tid" && "$IN_ARTIFACT_NAMESPACE" =~ ^campaign-([0-9]+)-[1-9][0-9]*--[0-9]{2}--([a-z0-9_]+)$ ]]; then\n'
     '    [[ "${BASH_REMATCH[1]}" == "$GITHUB_RUN_ID" && "${BASH_REMATCH[2]}" == "$tid" ]] && ns_ok=true\n'

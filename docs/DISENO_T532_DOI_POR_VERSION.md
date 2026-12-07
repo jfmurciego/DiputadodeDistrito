@@ -10,7 +10,7 @@ Que cada versión publicada de los mapas pueda citarse con un DOI propio e inmut
 Sirve para que un estudio cite «la versión que usé» y se pueda comprobar que no ha cambiado.
 
 ## Qué hay hoy
-- P50 (job `zenodo`, `herramientas/zenodo_deposito.py`) ya deposita una **nueva versión de la serie** por cada paquete firmado
+- P50 (job `zenodo`, `motor/herramientas/zenodo_deposito.py`) ya deposita una **nueva versión de la serie** por cada paquete firmado
   `ddd-<territorio>-v<versión>.tar.gz`, y Zenodo asigna a cada una un DOI de versión (`doi`) además del de concepto (`conceptdoi`);
   el informe del depósito los devuelve (`zenodo_deposito.py:346`).
 - Lo que **no** hay: (1) una tabla versión publicada → DOI de versión que lea la web; (2) la versión publicada en el visor (P40,
@@ -18,7 +18,7 @@ Sirve para que un estudio cite «la versión que usé» y se pueda comprobar que
   sin DOI propio (los datos oficiales no son nuestros: no se les puede dar DOI nuestro, solo citarlos y fijar su huella).
 
 ## Cómo se haría (tres piezas pequeñas, en este orden)
-1. **Registro versión → DOI.** P50, tras depositar con éxito, escribe `configuracion/doi_versiones.json`
+1. **Registro versión → DOI.** P50, tras depositar con éxito, escribe `motor/configuracion/doi_versiones.json`
    (`{territorio, version, doi, concepto, fecha, sha256 del paquete}`) con un commit del bot. Solo se añade, nunca se reescribe.
 2. **Cita en la web.** El pie de cada mapa y `docs/citar.html` leen ese JSON y muestran «Cita esta versión: doi:…»; si la versión no
    tiene DOI aún, no muestran nada (no se inventa). `CITATION.cff` sigue con el DOI de la serie.

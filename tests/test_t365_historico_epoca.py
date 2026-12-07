@@ -22,7 +22,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import contrato_historico_epoca as che  # noqa: E402
 
 ELECCIONES = ("2011-11", "2015-12", "2016-06", "2019-04", "2019-11")
@@ -83,16 +83,16 @@ def _contrato_sintetico(tabla_sha: str, base_sha: str, secc_sha: str, votos_sha:
     return {"eleccion": "2019-11", "fecha": "2019-11-10", "clave_espejo": "201911",
             "seccionado": {"anio": 2020, "fichero": "seccionado_2020.zip", "sha256": secc_sha},
             "poblacion": {"fichero": "tabla.csv", "sha256": tabla_sha, "anio_referencia": 2020},
-            "escanos": {"csv": "configuracion/x.csv", "sha256": "e" * 64, "boe": "BOE-A-2019-18147"},
+            "escanos": {"csv": "motor/configuracion/x.csv", "sha256": "e" * 64, "boe": "BOE-A-2019-18147"},
             "provincias": {"22": {"territorio": "nac22", "K": 3, "estado": "LISTA", "k_source": "norma", "k_rationale": "D-125: K BOE",
-                                  "contrato_base": {"ruta": "territorios/nac22/config/nac22_2025.yaml", "sha256": base_sha},
+                                  "contrato_base": {"ruta": "motor/territorios/nac22/config/nac22_2025.yaml", "sha256": base_sha},
                                   "votos": {"ruta": "data/201911/sekzioa/22.json", "sha256": votos_sha},
                                   "poblacion": {"secciones": 2, "total": 30}}}}
 
 
 BASE = {"meta": {"territory_id": "nac22", "run_name": "nac22_2025", "year": 2025, "source_population_year": 2023,
                  "source_section_year": 2023},
-        "io": {"input": {"seccionado": {"path": "inputs/seccionado_2023.zip"}, "population_cip": {"paths": ["inputs/65034.csv.zip"]}}},
+        "io": {"input": {"seccionado": {"path": "motor/inputs/seccionado_2023.zip"}, "population_cip": {"paths": ["motor/inputs/65034.csv.zip"]}}},
         "territory_contract": {"k_districts": 2, "k_source": "formula"},
         "modulos": {"modulo_02_construir_adyacencias": {"topology_bridges": []},
                     "modulo_04_generar_semillas": {"k_districts": 2, "pop_field": "POP_2023",
@@ -157,9 +157,9 @@ class Materializar(unittest.TestCase):
     def _arbol(self, d: Path, secciones_geo: set):
         import yaml
         root, fuentes = d / "root", d / "fuentes"
-        (root / "territorios/nac22/config").mkdir(parents=True)
+        (root / "motor/territorios/nac22/config").mkdir(parents=True)
         fuentes.mkdir()
-        base = root / "territorios/nac22/config/nac22_2025.yaml"
+        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         (fuentes / "tabla.csv").write_text("elección,sección,población,origen,año_fuente_relleno\n"
@@ -201,7 +201,7 @@ class Materializar(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             geo = {"2200101001", "2200101002"}
             root, fuentes, cpath, parche = self._arbol(Path(d), geo)
-            base = root / "territorios/nac22/config/nac22_2025.yaml"
+            base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
             cfg = yaml.safe_load(base.read_text(encoding="utf-8"))
             for v, falla in ((2200101002, False), ("2200101099", True)):  # entero sin cero inicial (zfill) y extremo inexistente
                 cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"] = [{"u": "2200101001", "v": v}]
@@ -310,9 +310,9 @@ class MaterializarZipReal(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             root, fuentes = d / "root", d / "fuentes"
-            (root / "territorios/nac22/config").mkdir(parents=True)
+            (root / "motor/territorios/nac22/config").mkdir(parents=True)
             fuentes.mkdir()
-            base = root / "territorios/nac22/config/nac22_2025.yaml"
+            base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
             base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
             ok, bow = NormalizacionGeometria.OK, NormalizacionGeometria.BOW
             g = gpd.GeoDataFrame({"CUSEC": ["2200101001", "2200101002", "2300101001"]},
@@ -351,7 +351,7 @@ class PuentesDeEpoca(unittest.TestCase):
     GEO = {"3502401001", "3502401005"}
 
     def _c(self):
-        return json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        return json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
 
     def test_extremo_ausente_declarado_omite_el_puente(self):
         out = che._puentes_de_epoca(ROOT, self._c(), "2011-11", "35", self.BASE, self.GEO, None)
@@ -379,7 +379,7 @@ class RepartoParticiones(unittest.TestCase):
     (sha256 45aa3552…) y el lookup de particiones; cuotas esperadas escritas a mano (Hamilton por componentes, ≥ 1 por partición)."""
 
     def _pob(self, territorio, por_particion):
-        d = json.loads((ROOT / "configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"][territorio]
+        d = json.loads((ROOT / "motor/configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"][territorio]
         pob = {}
         for comp, n in por_particion.items():
             mun = next(m for m, c in d["municipality_to_partition"].items() if c == comp)
@@ -388,7 +388,7 @@ class RepartoParticiones(unittest.TestCase):
 
     def _base(self, territorio):
         import yaml
-        return yaml.safe_load((ROOT / f"territorios/{territorio}/config/{territorio}_2025.yaml").read_text(encoding="utf-8"))
+        return yaml.safe_load((ROOT / f"motor/territorios/{territorio}/config/{territorio}_2025.yaml").read_text(encoding="utf-8"))
 
     def test_las_palmas_2011_seis_uno_uno_y_fuerteventura_exenta(self):
         pob = self._pob("nac35", {"35-C01": 846485, "35-C02": 102810, "35-G01": 137980})
@@ -407,7 +407,7 @@ class RepartoParticiones(unittest.TestCase):
             che._reparto_particiones(ROOT, self._base("nac38"), "nac38", 7, pob)  # sin elección: no hay declaración que valga
 
     def _c2011(self):
-        return json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        return json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
 
     def test_santa_cruz_2011_con_la_exencion_declarada(self):
         pob = self._pob("nac38", {"38-C01": 877740, "38-G01": 115718})
@@ -440,8 +440,8 @@ class TotalMunicipalCenso(unittest.TestCase):
                 che.leer_total_municipal(f, ROOT)
 
     def test_declaracion_atada_al_contrato(self):
-        decl = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
-        c = json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        decl = json.loads((ROOT / "motor/configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
         self.assertEqual(len(decl["fuente"]["sha256"]), 64)
         self.assertEqual(c["poblacion"]["total_municipal_oficial"]["sha256"], decl["fuente"]["sha256"])
         self.assertEqual(c["poblacion"]["total_municipal_oficial"]["referencia"], "1-nov-2011")
@@ -455,10 +455,10 @@ class TopologiaAdministrativa(unittest.TestCase):
     FP = ["1403001001", "1403001002", "1403001003", "1403001004", "1403001005", "1403002002", "1403002001"]
 
     def _decl(self):
-        return json.loads((ROOT / "configuracion/historico_epoca/topologia_administrativa.json").read_text(encoding="utf-8"))["elecciones"]["2011-11"]
+        return json.loads((ROOT / "motor/configuracion/historico_epoca/topologia_administrativa.json").read_text(encoding="utf-8"))["elecciones"]["2011-11"]
 
     def test_atada_al_seccionado_del_contrato(self):
-        c = json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
         self.assertEqual(self._decl()["seccionado_sha256"], c["seccionado"]["sha256"])
 
     def test_la_validacion_del_motor_acepta_dos_componentes_6_y_1(self):
@@ -480,7 +480,7 @@ class TopologiaAdministrativa(unittest.TestCase):
         return mock.patch.object(che, "_leer_seccionado", return_value=pd.DataFrame({"CUSEC": self.FP, "CUMUN": mun}))
 
     def test_materializar_la_emite_y_falla_si_no_cubre_el_municipio(self):
-        c = json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
         with self._con_seccionado(["14030"] * 7):
             decl = che._topologia_declarada(ROOT, c, "2011-11", "14", Path("x"))
         self.assertEqual([d["admin_scope"] for d in decl], ["municipality:14030"])
@@ -490,7 +490,7 @@ class TopologiaAdministrativa(unittest.TestCase):
         self.assertIn("TOPOLOGIA_NO_CUBRE_EL_MUNICIPIO", str(cm.exception))
 
     def test_otro_seccionado_falla_y_sin_declaracion_es_vacio(self):
-        c = json.loads((ROOT / "configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
         c["seccionado"]["sha256"] = "0" * 64
         with self.assertRaises(SystemExit) as cm:
             che._topologia_declarada(ROOT, c, "2011-11", "14", Path("x"))
@@ -515,12 +515,12 @@ class AdmisionPorEleccion(unittest.TestCase):
 
     def _contrato(self, mutar=None, nombre="nac22_h2019_11.yaml"):
         import yaml
-        base = yaml.safe_load((ROOT / "territorios/nac22/config/nac22_2025.yaml").read_text(encoding="utf-8"))
+        base = yaml.safe_load((ROOT / "motor/territorios/nac22/config/nac22_2025.yaml").read_text(encoding="utf-8"))
         cpath = che.ruta_contrato("2019-11")
         c = json.loads(cpath.read_text(encoding="utf-8"))
         cfg = che.contrato_provincia(base, c, "22", "2019-11", "s.zip", "p.csv", {"seccionado": "c" * 64, "poblacion": "f" * 64},
                                      _sha(cpath))
-        cfg["io"]["project_root"]["path"] = str(ROOT)  # contrato en un temporal: no se escribe en territorios/
+        cfg["io"]["project_root"]["path"] = str(ROOT)  # contrato en un temporal: no se escribe en motor/territorios/
         if mutar:
             mutar(cfg)
         d = tempfile.TemporaryDirectory()
@@ -563,8 +563,8 @@ class AdmisionPorEleccion(unittest.TestCase):
         import ddd_core.territory_contract as tc
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "configuracion/historico_epoca").mkdir(parents=True)
-            cpath = root / "configuracion/historico_epoca/contrato_2019_11.json"
+            (root / "motor/configuracion/historico_epoca").mkdir(parents=True)
+            cpath = root / "motor/configuracion/historico_epoca/contrato_2019_11.json"
             cpath.write_text(json.dumps({"provincias": {"01": {"territorio": "nac01", "K": 4}}}), encoding="utf-8")
             sha = _sha(cpath)
 
@@ -582,7 +582,7 @@ class AdmisionPorEleccion(unittest.TestCase):
 
     def test_vigentes_iguales_sin_la_rama_nueva(self):
         import ddd_core.territory_contract as tc
-        contratos = sorted((ROOT / "territorios").glob("*/config/*_20[0-9][0-9].yaml"))
+        contratos = sorted((ROOT / "motor/territorios").glob("*/config/*_20[0-9][0-9].yaml"))
         self.assertGreater(len(contratos), 100)
         for f in contratos:
             a = tc.validate_production_contract(f)
@@ -632,21 +632,21 @@ class FlujoElectoral(unittest.TestCase):
             ruta = fuentes / "nazioenbehatokia/data/201911/sekzioa/22.json"
             ruta.parent.mkdir(parents=True)
             ruta.write_text(json.dumps(espejo), encoding="utf-8")
-            (root / "configuracion/historico_epoca").mkdir(parents=True)
-            (root / "configuracion/resultados_oficiales_congreso_2019_11.csv").write_text(
+            (root / "motor/configuracion/historico_epoca").mkdir(parents=True)
+            (root / "motor/configuracion/resultados_oficiales_congreso_2019_11.csv").write_text(
                 "codigo,provincia,escanos_circunscripcion,partido,votos,escanos\n22,Huesca,2,A,125,2\n22,Huesca,2,B,42,0\n",
                 encoding="utf-8")
             c = {"eleccion": "2019-11", "fecha": "2019-11-10", "clave_espejo": "201911",
                  "provincias": {"22": {"territorio": "nac22", "K": 2, "estado": "LISTA",
                                        "votos": {"ruta": "data/201911/sekzioa/22.json", "sha256": _sha(ruta)}}}}
             che.ruta_contrato("2019-11", root).write_text(json.dumps(c), encoding="utf-8")
-            (root / "territorios/nac22/config").mkdir(parents=True)
+            (root / "motor/territorios/nac22/config").mkdir(parents=True)
             params = {"meta": {"run_name": "nac22_h2019_11"}, "io": {"project_root": {"path": str(root)}},
                       "modulos": {"modulo_06_consolidar_distritos": {
                           "out_geojson": str(m06d / "secciones.geojson"), "out_district_geojson": str(m06d / "distritos.geojson"),
                           "out_composition_csv": str(m06d / "composicion.csv"), "id_field": "CUSEC_KEY",
                           "district_field": "district_id", "pop_field": "POP_2020"}}}
-            (root / "territorios/nac22/config/nac22_h2019_11.yaml").write_text(yaml.safe_dump(params), encoding="utf-8")
+            (root / "motor/territorios/nac22/config/nac22_h2019_11.yaml").write_text(yaml.safe_dump(params), encoding="utf-8")
             salida = d / "salida"
             self.assertEqual(che.electoral("2019-11", "nac22", fuentes, salida, root), 0)
             pu = json.loads((salida / "PUERTA_nac22_2019_11.json").read_text(encoding="utf-8"))
@@ -687,7 +687,7 @@ class TablaT364b(unittest.TestCase):
 
     def test_anterior_se_valida_por_forma(self):  # control negativo: ruta mal formada o de otra elección falla
         self.assertTrue(self._anterior_valido("legacy/contrato_historico_epoca_2019_11_v1.2.0_20261117.json", "2019-11"))
-        for mala in ("", "ninguna (fichero nuevo)", "configuracion/historico_epoca/contrato_2019_11.json",
+        for mala in ("", "ninguna (fichero nuevo)", "motor/configuracion/historico_epoca/contrato_2019_11.json",
                      "legacy/contrato_historico_epoca_2019_04_v1.2.0_20261117.json",
                      "legacy/contrato_historico_epoca_2019_11_v1.0.0_20261116.json"):
             self.assertFalse(self._anterior_valido(mala, "2019-11"), mala)
@@ -736,8 +736,8 @@ class TablaT364b(unittest.TestCase):
     def _materializar(self, d: Path, tabla: Path, sha_contrato: str, estado: str = "LISTA"):
         import yaml
         root, fuentes = Path(d) / "root", tabla.parent
-        (root / "territorios/nac22/config").mkdir(parents=True)
-        base = root / "territorios/nac22/config/nac22_2025.yaml"
+        (root / "motor/territorios/nac22/config").mkdir(parents=True)
+        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         c = _contrato_sintetico(sha_contrato, _sha(base), _sha(fuentes / "seccionado_2020.zip"), "d" * 64)
@@ -776,16 +776,16 @@ class EspejoTotalMunicipal(unittest.TestCase):
     SHA = "ad95479c07ce4ae37ed03732025d7039b1338f43ead181bb2c450fcac64f8267"  # medido el 20-11 y el 23-11 (www.ine.es, 200)
 
     def test_declaracion_indice_y_script_coinciden(self):
-        d = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        d = json.loads((ROOT / "motor/configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
         esp, f = d["espejo"], d["fuente"]
         self.assertEqual((f["sha256"], f["bytes"]), (self.SHA, 105319154))
         self.assertEqual((esp["tipo"], esp["sha256"], esp["bytes"], esp["clave"]), ("r2", f["sha256"], f["bytes"], "fuentes/ine/2011/1mun00.csv"))
-        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
+        idx = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
         self.assertEqual((idx["sha256"], idx["bytes"], idx["origen_url"], idx["clave"]), (f["sha256"], f["bytes"], f["url"], esp["clave"]))
         self.assertNotIn("respaldo", idx)  # D-202: sin Release
         sh = (ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh").read_text(encoding="utf-8")
         self.assertNotIn("releases", sh)
-        self.assertIn('herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
+        self.assertIn('motor/herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
         self.assertIn("d['fuente']['sha256']", sh)
 
     def test_script_cae_al_ine_sin_r2(self):
@@ -793,7 +793,7 @@ class EspejoTotalMunicipal(unittest.TestCase):
         import subprocess
         with tempfile.TemporaryDirectory() as d:
             env = {k: v for k, v in os.environ.items() if not k.startswith("R2_")}
-            r = subprocess.run([sys.executable, "-I", str(ROOT / "herramientas/fuente_r2.py"), "bajar", "1mun00.csv", str(Path(d) / "x")],
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "motor/herramientas/fuente_r2.py"), "bajar", "1mun00.csv", str(Path(d) / "x")],
                                env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 3, r.stderr)
 

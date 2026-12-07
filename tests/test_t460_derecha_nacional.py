@@ -7,13 +7,13 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import bloques_autonomicas as ba  # noqa: E402
 import doble_vuelta as dv  # noqa: E402
 import doble_vuelta_cobertura as cob  # noqa: E402
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 
-CONF = ROOT / "configuracion"
+CONF = ROOT / "motor/configuracion"
 PAREJAS = (("bloques_partidos_2026-11-17.csv", "bloques_partidos_2026-11-25.csv"),
            ("bloques_partidos_autonomicas_2026-11-19.csv", "bloques_partidos_autonomicas_2026-11-25.csv"))
 
@@ -87,15 +87,15 @@ class AmbitoDeLaTabla(unittest.TestCase):
 
     def test_p30_elige_la_nacional_por_nombre(self):
         wf = (ROOT / ".github/workflows/p30-resultados-electorales.yml").read_text(encoding="utf-8")
-        self.assertIn("ls configuracion/bloques_partidos_2*.csv", wf)
-        self.assertNotIn("ls configuracion/bloques_partidos_*.csv", wf)
+        self.assertIn("ls motor/configuracion/bloques_partidos_2*.csv", wf)
+        self.assertNotIn("ls motor/configuracion/bloques_partidos_*.csv", wf)
 
     def test_la_vigente_nacional_cambia_con_una_fecha_nueva_pero_nunca_a_la_autonomica(self):
         import shutil, tempfile
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "configuracion").mkdir()
+            (Path(d) / "motor/configuracion").mkdir()
             for n in ("bloques_partidos_2026-11-25.csv", "bloques_partidos_autonomicas_2027-01-01.csv"):
-                shutil.copy(CONF / n.replace("2027-01-01", "2026-11-25"), Path(d) / "configuracion" / n)
+                shutil.copy(CONF / n.replace("2027-01-01", "2026-11-25"), Path(d) / "motor/configuracion" / n)
             self.assertEqual(p75.bloques_vigente(Path(d)).name, "bloques_partidos_2026-11-25.csv")
 
 

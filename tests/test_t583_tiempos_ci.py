@@ -9,7 +9,7 @@ ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: con `tests/tiempos_ci.json` viejo (07-11) la mitad de los ficheros pesaba la mediana y los 5 grupos de `suite` iban
   desequilibrados (max/min 2,8). Falla si hay nombres inexistentes (solo la PR que borra o renombra un test); si más del 5 %
-  de los ficheros de test no tiene tiempo, solo avisa (warning y «::warning::» en el log, sin poner en rojo PR ajenas). Se regenera con `python herramientas/tiempos_ci.py --run <id de la última nocturna en verde>`.
+  de los ficheros de test no tiene tiempo, solo avisa (warning y «::warning::» en el log, sin poner en rojo PR ajenas). Se regenera con `python motor/herramientas/tiempos_ci.py --run <id de la última nocturna en verde>`.
 """
 import json
 import sys
@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import tiempos_ci  # noqa: E402
 
 TOPE_SIN_TIEMPO = 0.05
@@ -45,7 +45,7 @@ def cobertura(modulos, ficheros):
 def aviso_sin_tiempo(sin_tiempo, total):
     if len(sin_tiempo) > TOPE_SIN_TIEMPO * total:
         return (f"{len(sin_tiempo)} de {total} ficheros de test sin tiempo en tests/tiempos_ci.json (> 5 %): "
-                "regenera con python herramientas/tiempos_ci.py --run <última nocturna en verde>")
+                "regenera con python motor/herramientas/tiempos_ci.py --run <última nocturna en verde>")
     return None
 
 
@@ -64,10 +64,10 @@ class Lector(unittest.TestCase):
 class Cobertura(unittest.TestCase):
     def test_tiempos_al_dia(self):
         d = json.loads((ROOT / "tests" / "tiempos_ci.json").read_text(encoding="utf-8"))
-        self.assertIn("herramientas/tiempos_ci.py", d["_fuente"])
+        self.assertIn("motor/herramientas/tiempos_ci.py", d["_fuente"])
         ficheros = [p.stem for p in (ROOT / "tests").glob("test_*.py")]
         sin_tiempo, inexistentes = cobertura(d["modulos"], ficheros)
-        self.assertEqual(inexistentes, [], "nombres de tests/tiempos_ci.json sin fichero: regenera con herramientas/tiempos_ci.py")
+        self.assertEqual(inexistentes, [], "nombres de tests/tiempos_ci.json sin fichero: regenera con motor/herramientas/tiempos_ci.py")
         aviso = aviso_sin_tiempo(sin_tiempo, len(ficheros))
         if aviso:  # aviso, no fallo: un test nuevo sin tiempo no es culpa de la PR que lo encuentra
             warnings.warn(aviso)

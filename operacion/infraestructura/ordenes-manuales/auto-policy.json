@@ -24,7 +24,7 @@
       "validate_existing": true,
       "allowed_change_prefixes": [
         "docs/AUDITORIAS/",
-        "herramientas/",
+        "motor/herramientas/",
         "tests/"
       ],
       "validators": [
@@ -57,7 +57,7 @@
       "validate_existing": true,
       "allowed_change_prefixes": [
         "docs/AUDITORIAS/",
-        "herramientas/",
+        "motor/herramientas/",
         "tests/"
       ],
       "validators": [

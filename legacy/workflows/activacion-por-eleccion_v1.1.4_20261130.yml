@@ -8,7 +8,7 @@
 # NOMBRE DE VERSIÓN: Activación, 03 y 00 por elección entera
 # FECHA: 2026-11-30
 # ESTADO: candidato
-# QUÉ HACE: resuelve una clave de elección (herramientas/clave_eleccion.py) en sus territorios y lanza, para
+# QUÉ HACE: resuelve una clave de elección (motor/herramientas/clave_eleccion.py) en sus territorios y lanza, para
 #   todos ellos, una fase: activación del par (prepare_one), 03 o 00. «plan» es la simulación en seco.
 #   Clave: ES-NAC-20230723 (elección entera), ES-NAC-22-20230723 o ES-NAC-HU-20230723 (una provincia),
 #   ES-AUT-02-20260208 (Aragón) o ES-AUT-20230528 (autonómicas de esa fecha).
@@ -84,14 +84,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/clave_eleccion.py validar
+          python motor/herramientas/clave_eleccion.py validar
           phase="$FASE"; extra=()
           case "$FASE" in
             plan) phase=completa; extra=(--input "execution_mode=$EXECUTION_MODE") ;;
             completa) extra=(--input "execution_mode=$EXECUTION_MODE") ;;
             electoral) extra=(--input "reutilizar_si_ya_preparada=$REUTILIZAR") ;;
           esac
-          python herramientas/clave_eleccion.py plan --clave "$ELECCION" --fase "$phase" --solo "$SOLO" "${extra[@]}" > plan.json
+          python motor/herramientas/clave_eleccion.py plan --clave "$ELECCION" --fase "$phase" --solo "$SOLO" "${extra[@]}" > plan.json
           {
             echo "### $(jq -r .election plan.json) · $FASE · $(jq -r .count plan.json) territorios"
             echo "| Clave | Territorio | Workflow |"; echo "|---|---|---|"

@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 try:
     import historico_campana as hc
@@ -40,7 +40,7 @@ class Seguimiento(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             z = Path(t) / "s.zip"
             z.write_bytes(b"x")
-            comp = ROOT / "datos/composicion/MANIFEST.json"
+            comp = ROOT / "motor/datos/composicion/MANIFEST.json"
             informe = {"201111": {"m07": "PASS", "tabla": "b" * 64}, "201512": {"m07": "PASS", "tabla": None}}
             e = hm.entrada_manifiesto({"sha256_origen": "c" * 64, "run_id": "1"}, comp, z, "2023", {}, informe)
         self.assertNotIn("seccionado_2025", e)
@@ -53,8 +53,8 @@ class Seguimiento(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             salida, raiz = Path(t) / "salida", Path(t) / "raiz"
             (salida / "201111" / "nac01").mkdir(parents=True)
-            (raiz / "configuracion").mkdir(parents=True)
-            (raiz / "configuracion/resultados_oficiales_congreso_2011_11.csv").write_text(
+            (raiz / "motor/configuracion").mkdir(parents=True)
+            (raiz / "motor/configuracion/resultados_oficiales_congreso_2011_11.csv").write_text(
                 "codigo,provincia,escanos_circunscripcion,partido,votos,escanos\n01,X,4,AAA,600000,2\n01,X,4,BBB,400000,2\n", encoding="utf-8")
             esp = Path(t) / "espejo.json"
             esp.write_text(json.dumps({"s": ["AAA", "BBB"], "r": {"0100100001": [1500000, 1000000, 980000, [[0, 590000], [1, 390000]]]}}),
@@ -73,8 +73,8 @@ class Seguimiento(unittest.TestCase):
                          json.loads(origen.with_suffix(".json").read_text("utf-8"))["csv"]["sha256"])
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "configuracion").mkdir()
-            tabla = raiz / "configuracion" / origen.name
+            (raiz / "motor/configuracion").mkdir()
+            tabla = raiz / "motor/configuracion" / origen.name
             shutil.copy(origen, tabla)
             shutil.copy(origen.with_suffix(".json"), tabla.with_suffix(".json"))
             tabla.write_text(tabla.read_text("utf-8") + "0,0,1:1,1,1\n", encoding="utf-8")  # solo coincide consigo misma

@@ -8,8 +8,8 @@ CAMBIOS 1.0.2 (T-678): el job `registrar_doi` y el paso «Guardar informe y suma
 CAMBIOS 1.0.1 (T-632): `_arbol` fija la fecha del commit de cada árbol temporal (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE). Los dos
   árboles se comparan miembro a miembro y el hash del commit entra en LINAJE.json: si los commits caían en segundos
   distintos, el hash cambiaba y el test fallaba por reloj (#1184 tras fusionar main). La comparación no cambia.
-Hecho de partida (run 44748912809, main@622bc97f): la 1.1.0 empaquetaba con `for d in paquetes/*/`, que recoge el directorio
-versionado `paquetes/deslinde` (código del motor) y lo subió a la Release mapas-v1.0.0 como ddd-deslinde-v1.0.0.tar.gz, sin
+Hecho de partida (run 44748912809, main@622bc97f): la 1.1.0 empaquetaba con `for d in motor/paquetes/*/`, que recoge el directorio
+versionado `motor/paquetes/deslinde` (código del motor) y lo subió a la Release mapas-v1.0.0 como ddd-deslinde-v1.0.0.tar.gz, sin
 LINAJE.json; el job `zenodo` falló con ZENODO_SIN_LINAJE. Los pasos de shell se EJECUTAN aquí (no se buscan cadenas): la copia
 congelada de la 1.1.0 (`tests/fixtures/t434_workflows/`, con sha256) reproduce el fallo y la 1.2.0 no.
 """
@@ -31,14 +31,14 @@ import yaml
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import p50_resolver as res  # noqa: E402
 import zenodo_deposito as z  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p50-publicacion-academica.yml"
 FIX = ROOT / "tests" / "fixtures" / "t434_workflows" / "p50-publicacion-academica_1.1.0.yml"
-SHA_FIX = "4d5ae8374e18b6b459234f86604fce2da1b3dc1c1e295987e6399fcc9bd8d1b0"
+SHA_FIX = "897f789ccfd8b05a1025553118eed2a065a7a1ef849f7901cc708471348cd9b2"
 RETOMAR = "Retomar el depósito en Zenodo de la última versión"
 NUEVA = "Publicar una versión nueva"
 H = {t: hashlib.sha256(t.encode()).hexdigest() for t in ("aut01", "aut02", "nac42")}
@@ -111,13 +111,13 @@ class Congelado(unittest.TestCase):
 
 # ---------------------------------------------------------------- (1) el paquete de Deslinde no entra
 class PasosDePublicar(Congelado):
-    """Ejecuta «Añadir contexto de linaje», «Manifiesto» y «Empaquetar» de cada versión sobre un árbol con `paquetes/deslinde`."""
+    """Ejecuta «Añadir contexto de linaje», «Manifiesto» y «Empaquetar» de cada versión sobre un árbol con `motor/paquetes/deslinde`."""
 
     def _arbol(self, d: Path, ts):
         for n in ("territorios", "configuracion", "CITATION.cff"):
             (d / n).symlink_to(ROOT / n)
-        (d / "paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
-        (d / "paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
+        (d / "motor/paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
+        (d / "motor/paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
         plan = {"modo": "nueva", "version": "9.9.0", "tag": "mapas-v9.9.0", "mapa": {t: H.get(t, "0" * 64) for t in ts},
                 "territorios": [{"territory_id": t, "run_id": "1", "blob_sha": "a" * 40, "sha256": H.get(t, "0" * 64)} for t in ts]}
         (d / "plan.json").write_text(json.dumps(plan))
@@ -160,8 +160,8 @@ class PasosDePublicar(Congelado):
             da, db = Path(a), Path(b)
             self._arbol(da, ts)
             self._arbol(db, ts)
-            # la 1.1.0 trabaja en `paquetes/` del árbol: el M06 se deja allí, como hacía su paso de descarga
-            viejo = self._publicar(self.viejo, da, Path(ta), str(da / "paquetes"))
+            # la 1.1.0 trabaja en `motor/paquetes/` del árbol: el M06 se deja allí, como hacía su paso de descarga
+            viejo = self._publicar(self.viejo, da, Path(ta), str(da / "motor/paquetes"))
             nuevo = self._publicar(self.nuevo, db, Path(tb), "$RUNNER_TEMP/p50/paquetes")
             self.assertIn("ddd-deslinde-v9.9.0.tar.gz", viejo)  # el fallo de mapas-v1.0.0, reproducido
             self.assertEqual(nuevo, [f"ddd-{t}-v9.9.0.tar.gz" for t in ts])
@@ -169,7 +169,7 @@ class PasosDePublicar(Congelado):
             # equivalencia: cada paquete de territorio tiene el mismo contenido (salvo la hora de published_at)
             for n in nuevo:
                 self.assertEqual(self._miembros(da / "salida" / n), self._miembros(db / "salida" / n), n)
-            self.assertFalse((db / "paquetes" / "deslinde" / "SHA256SUMS").exists())  # el código del repo no se toca
+            self.assertFalse((db / "motor/paquetes" / "deslinde" / "SHA256SUMS").exists())  # el código del repo no se toca
             # y el lote de la 1.2.0 pasa el `preparar` del depósito
             self.assertEqual(len(z.preparar(db / "salida", "9.9.0", db / "zen")), len(ts))
 
@@ -205,7 +205,7 @@ class PasosDePublicar(Congelado):
     def test_ningun_paso_usa_el_directorio_paquetes_del_repo(self):
         for s in self.nuevo["jobs"]["publicar"]["steps"]:
             run = s.get("run", "")
-            self.assertNotRegex(run, r'(?<![/\w])paquetes/', s.get("name"))
+            self.assertNotRegex(run, r'(?<![/\w])motor/paquetes/', s.get("name"))
 
 
 class Preparar(unittest.TestCase):
@@ -268,7 +268,7 @@ class Preparar(unittest.TestCase):
 
     def test_cli(self):
         lote = lote_release(self.d / "lote")
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "zenodo_deposito.py"), "preparar", "--lote", str(lote),
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "zenodo_deposito.py"), "preparar", "--lote", str(lote),
                             "--version", "1.0.0", "--salida", str(self.d / "zen")], capture_output=True, text=True)
         self.assertEqual((p.returncode, p.stdout), (0, ""), p.stderr)
         self.assertIn("excluido del depósito: ddd-deslinde", p.stderr)
@@ -300,7 +300,7 @@ class Retomar(Congelado):
         """Ejecuta el paso «Resolver» con un `gh` simulado que sirve la Release mapas-v1.0.0 y su MAPAS.json."""
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            (d / "herramientas").symlink_to(ROOT / "herramientas")
+            (d / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
             for n in ("orchestracion", "ddd_core"):
                 (d / n).symlink_to(ROOT / n)
             (d / "MAPAS_srv.json").write_text(json.dumps(mapas_previo))
@@ -507,7 +507,7 @@ class EquivalenciaResto(Congelado):
     def test_pasos_cambiados_conservan_lo_esencial(self):
         pv, pn = self.v["jobs"]["publicar"], self.n["jobs"]["publicar"]
         for nombre in ("Crear Release", "Descargar M06 del visor (sha256 verificado)"):
-            self.assertEqual(paso(pv, nombre)["run"].replace('"paquetes/$T', '"$RUNNER_TEMP/p50/paquetes/$T'),
+            self.assertEqual(paso(pv, nombre)["run"].replace('"motor/paquetes/$T', '"$RUNNER_TEMP/p50/paquetes/$T'),
                              paso(pn, nombre)["run"], nombre)
             self.assertEqual(paso(pv, nombre).get("env"), paso(pn, nombre).get("env"))
         lv, ln = paso(pv, "Añadir contexto de linaje")["run"], paso(pn, "Añadir contexto de linaje")["run"]
@@ -515,8 +515,8 @@ class EquivalenciaResto(Congelado):
         self.assertEqual(py(lv), py(ln))  # mismo LINAJE.json
         r = paso(self.n["jobs"]["resolver"], "Resolver")["run"]
         rv = paso(self.v["jobs"]["resolver"], "Resolver")["run"]
-        self.assertIn('python3 herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json', r)
-        self.assertEqual(rv[:rv.index("python3 herramientas/p50_resolver.py plan")],
+        self.assertIn('python3 motor/herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json', r)
+        self.assertEqual(rv[:rv.index("python3 motor/herramientas/p50_resolver.py plan")],
                          r[:r.index('if [[ "$ACCION"')])  # tags, última versión y MAPAS previo: igual
 
     def test_bash_n_y_sin_tildes_en_las_claves(self):

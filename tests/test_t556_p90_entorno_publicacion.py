@@ -23,7 +23,7 @@ from tests._uses_sin_version import cargar
 ROOT = Path(__file__).resolve().parents[1]
 P90 = ROOT / ".github" / "workflows" / "p90-automatico.yml"
 ANTERIOR = ROOT / "tests" / "fixtures" / "t556_workflows" / "p90-automatico_1.5.5.yml"  # copia de legacy/: la imagen de la CI no lo lleva
-SHA_ANTERIOR = "f5bc7a5a8eb16a259c7488e73aed74d5e7774decb12237c1cf7097e6bb4914a1"
+SHA_ANTERIOR = "7e41300d48efc740adf705dc04a1f6c3ae386ba6fafaad39134a29e02a7d5094"
 CLAVES_WEB = re.compile(r"\bR2_(SITIO|WEB)_")
 
 

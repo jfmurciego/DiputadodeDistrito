@@ -64,9 +64,9 @@ Comunes a todos los chats, salvo que se diga otra cosa:
 
 | Ficha | Auto-merge | Guardián | Archivista | Numeración |
 |---|---|---|---|---|
-| Fichero | `auto-merge.yml` 1.3.x + `herramientas/decidir_auto_merge.py` | job `guardian` de `p90-automatico.yml` (antes `pruebas-plataforma.yml`) + `herramientas/comprobar_guardian_main.py` | P71 de `p70-archivo.yml` (antes `archivar-artefactos-r2.yml`) | job `numeracion` de `p90-automatico.yml` (antes `numerar-registro.yml`) |
+| Fichero | `auto-merge.yml` 1.3.x + `motor/herramientas/decidir_auto_merge.py` | job `guardian` de `p90-automatico.yml` (antes `pruebas-plataforma.yml`) + `motor/herramientas/comprobar_guardian_main.py` | P71 de `p70-archivo.yml` (antes `archivar-artefactos-r2.yml`) | job `numeracion` de `p90-automatico.yml` (antes `numerar-registro.yml`) |
 | Disparo | `workflow_run` de la CI | `push` y `pull_request` | cron diario 05:17 UTC y manual | `push` a `main` |
-| Hace | Squash si `pruebas` del SHA y de esa suite está en success; fuera borradores y `no-automerge` | Marcas de conflicto, numeración del registro, R015 | Copia a R2 lo referenciado antes de 14 días; `orchestracion/archivo_r2.json` | Numera `docs/registro/` en `REGISTRO_DE_CAMBIOS.md` |
+| Hace | Squash si `pruebas` del SHA y de esa suite está en success; fuera borradores y `no-automerge` | Marcas de conflicto, numeración del registro, R015 | Copia a R2 lo referenciado antes de 14 días; `motor/orchestracion/archivo_r2.json` | Numera `docs/registro/` en `REGISTRO_DE_CAMBIOS.md` |
 | Autoridad | Fusiona con la app de registro (exenta del ruleset) | Bloquea vía check `pruebas` | Escribe en `main` y R2 | Escribe en `main` |
 | Recursos | 10 min | 10 min | 120 min | 10 min |
 | Recuperación | Pendiente/failure: no hace nada | — | Reintentos exponenciales ante 5xx y 429 (T-47b, tras run 42393003447) | **ND** |

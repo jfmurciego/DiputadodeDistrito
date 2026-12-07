@@ -1,8 +1,8 @@
 """Oráculo del reparto art. 162 y D'Hondt (T-129). Los valores esperados son oficiales y de fuente independiente:
-- escaños 2026: anexo del RD 806/2026 (BOE-A-2026-20742) en configuracion/escanos_oficiales_congreso_2026.csv;
-- escaños y votos 2023: BOE-A-2023-18907 en configuracion/resultados_oficiales_congreso_2023.csv;
+- escaños 2026: anexo del RD 806/2026 (BOE-A-2026-20742) en motor/configuracion/escanos_oficiales_congreso_2026.csv;
+- escaños y votos 2023: BOE-A-2023-18907 en motor/configuracion/resultados_oficiales_congreso_2023.csv;
 - población: RD 1117/2025 (BOE-A-2025-25362, 1-1-2025) y RD 1037/2022 (BOE-A-2022-21724, 1-1-2022), transcritos en
-  configuracion/poblacion_oficial_provincias_*.csv con el sha256 del XML del BOE en la cabecera."""
+  motor/configuracion/poblacion_oficial_provincias_*.csv con el sha256 del XML del BOE en la cabecera."""
 import csv
 import hashlib
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 from herramientas.reparto_art162 import dhondt, repartir
 
 R = Path(__file__).resolve().parents[1]
-C = R / "configuracion"
+C = R / "motor/configuracion"
 POB25, POB22 = (C / f"poblacion_oficial_provincias_{f}-01-01.csv" for f in ("2025", "2022"))
 POB65034 = R / "docs/ESTUDIOS/modelo_nacional_2025_120000/fuente_poblacion.json"
 CSV26 = C / "escanos_oficiales_congreso_2026.csv"

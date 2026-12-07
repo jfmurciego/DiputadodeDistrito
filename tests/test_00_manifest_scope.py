@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-WRITER = ROOT / "herramientas/escribir_manifest_ejecucion_completa.py"
+WRITER = ROOT / "motor/herramientas/escribir_manifest_ejecucion_completa.py"
 
 
 def write_manifest(*, publication_mode: str, territorial_source_validation: str,
@@ -134,7 +134,7 @@ class FullRunManifestScopeTests(unittest.TestCase):
         historical = json.loads(
             (
                 ROOT
-                / "territorios/aut11/evidencia/ejecuciones_completas/36472516474.json"
+                / "motor/territorios/aut11/evidencia/ejecuciones_completas/36472516474.json"
             ).read_text(encoding="utf-8")
         )
         self.assertEqual(historical["status"], "FAILED")

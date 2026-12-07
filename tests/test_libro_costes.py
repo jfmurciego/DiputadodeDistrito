@@ -1,4 +1,4 @@
-"""Pruebas de herramientas/libro_costes.py (T-512, D-217).
+"""Pruebas de motor/herramientas/libro_costes.py (T-512, D-217).
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-11-28 · ESTADO: candidato

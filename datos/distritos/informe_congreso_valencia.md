@@ -1,6 +1,6 @@
 # Nombres y comunidades de interés — congreso_valencia
 
-Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
+Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
 
 - Distritos: 23 (nombres únicos: 23)
 - Reglas: CAPITAL_PARTIDO 15, MAS_POBLADO 2, MUNICIPIO 6
@@ -8,10 +8,10 @@ Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin d
 
 ## C13 partidos judiciales partidos
 
-Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `configuracion/partidos_judiciales.csv`.
+Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `motor/configuracion/partidos_judiciales.csv`.
 - Partidos tocados por la provincia: 17
 - Partidos partidos entre distritos: 16
-- Cobertura: 98.9% de los municipios, 99.5% de la población (sin partido: 3, listados en `configuracion/partidos_judiciales_no_conciliados.csv`).
+- Cobertura: 98.9% de los municipios, 99.5% de la población (sin partido: 3, listados en `motor/configuracion/partidos_judiciales_no_conciliados.csv`).
 
 | Partido partido | Distritos |
 |---|---|

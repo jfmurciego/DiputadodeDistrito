@@ -5,9 +5,9 @@
 **Estado:** cerrado — recomputación independiente  
 **Anterior:** ninguno — documento nuevo
 
-El verificador `herramientas/verificar_independiente_m03_m06.py` usa solo la
+El verificador `motor/herramientas/verificar_independiente_m03_m06.py` usa solo la
 biblioteca estándar. No importa módulos del productor, `ddd_core` ni
-`herramientas/validar_ejecucion.py`. Desde el grafo M03 y la composición M06
+`motor/herramientas/validar_ejecucion.py`. Desde el grafo M03 y la composición M06
 recomputa por BFS universo, población, K, provincia, contigüidad, límites y
 disciplina municipal.
 

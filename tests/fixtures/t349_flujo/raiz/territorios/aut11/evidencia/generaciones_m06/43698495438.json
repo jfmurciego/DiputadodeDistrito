@@ -54,7 +54,7 @@
   },
   "contract": {
     "path": "territorios/aut11/config/aut11_2025.yaml",
-    "sha256": "726ecc48d401ad7266376c89be6de2bbf7d95a37681f560532f879ad60e5cb1f"
+    "sha256": "204288eac550d96dceec09b082b30cd76a268cc797c5ecce9d42f007a7349ef8"
   },
   "execution": {
     "candidate_count": 0,

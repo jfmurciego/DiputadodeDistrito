@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
 // ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT03 Asturias, AUT08 Castilla-La Mancha
-const TABLA = fs.readFileSync(path.join(ROOT, "configuracion/notacion_territorial.csv"), "utf8").split("\n");
+const TABLA = fs.readFileSync(path.join(ROOT, "motor/configuracion/notacion_territorial.csv"), "utf8").split("\n");
 const leg = c => TABLA.find(l => l.startsWith(c + ",")).trim().split(",").at(-1);
 const AND = leg("AUT01"), AST = leg("AUT03"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
 const hex = "a".repeat(64);

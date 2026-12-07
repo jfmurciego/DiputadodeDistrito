@@ -5,9 +5,9 @@ editions:
   '2025':
     territory_declared: true
     preparation_status: READY
-    contract_path: territorios/extremadura/config/extremadura_2025.yaml
-    territorial_source_declaration: territorios/extremadura/config/fuentes_oficiales.yaml
-    electoral_source_declaration: territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml
+    contract_path: motor/territorios/extremadura/config/extremadura_2025.yaml
+    territorial_source_declaration: motor/territorios/extremadura/config/fuentes_oficiales.yaml
+    electoral_source_declaration: motor/territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml
     territorial_sources_prepared: true
     territorial_contract_complete: true
     territorial_product_available: true
@@ -26,7 +26,7 @@ editions:
     independent_source_evidence:
       status: AUTHENTIC_EVIDENCE_ONLY_HISTORICAL_PRODUCT_LINEAGE_PRESERVED
       promoted: false
-      receipt_path: territorios/extremadura/evidencia/fuentes_territoriales/2025/70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/38091144559/receipt.json
+      receipt_path: motor/territorios/extremadura/evidencia/fuentes_territoriales/2025/70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/38091144559/receipt.json
       run_id: 38091144559
       artifact_name: ddd-source-package-extremadura-2025-38091144559
       artifact_sha256: b4241708cbc7eb1fcf3dd7b6298152392731975106bbddaf6d8ae03bc3fcd8dc
@@ -39,4 +39,4 @@ editions:
       compatibility_report_sha256: a45c3ff9833d9898c56f177180731fd07b52e6dadeb3d3e937a510eaa1664346
       compatibility_identity_sha256: cccf94fe04269dc88a5b187bd99ab90c68010619f9b1e6c25319f4b4820d1959
     evidence:
-      territorial_product: territorios/extremadura/evidencia/catalogo/territorial_product_2025.json
+      territorial_product: motor/territorios/extremadura/evidencia/catalogo/territorial_product_2025.json

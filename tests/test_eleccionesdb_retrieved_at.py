@@ -122,7 +122,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
         *,
         retrieved_at: str = "2026-09-27T05:22:04Z",
     ) -> Path:
-        path = root / "configuracion/procedencia_eleccionesdb_legacy.json"
+        path = root / "motor/configuracion/procedencia_eleccionesdb_legacy.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "schema": "ddd-eleccionesdb-legacy-provenance/1.0",
@@ -237,7 +237,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
     # foto: 2026-12-05 registro histórico inmutable de snapshots (procedencia_eleccionesdb_legacy.json) y recibo de aut08 con run_id fijo
     def test_real_castilla_la_mancha_legacy_chain_uses_upstream_created_at(self):
         registry = json.loads(
-            (ROOT / "configuracion/procedencia_eleccionesdb_legacy.json").read_text(
+            (ROOT / "motor/configuracion/procedencia_eleccionesdb_legacy.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -247,7 +247,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
         catalog = json.loads(
             (
                 ROOT
-                / "territorios/aut08/evidencia/catalogo/electoral_source_2025.json"
+                / "motor/territorios/aut08/evidencia/catalogo/electoral_source_2025.json"
             ).read_text(encoding="utf-8")
         )
 
@@ -289,7 +289,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
 
 
     def test_snapshot_carries_upstream_artifact_created_at(self):
-        builder = (ROOT / "herramientas/construir_snapshot_eleccionesdb.py").read_text(encoding="utf-8")
+        builder = (ROOT / "motor/herramientas/construir_snapshot_eleccionesdb.py").read_text(encoding="utf-8")
         workflow = (ROOT / "legacy/workflows/retirados_20261031/diagnostico-eleccionesdb-grupo-a.yml").read_text(encoding="utf-8")
         self.assertIn("ap.add_argument('--retrieved-at',required=True)", builder)
         self.assertIn("'retrieved_at':str(retrieved_at).strip()", builder)
@@ -309,7 +309,7 @@ class EleccionesDBRetrievedAtTests(unittest.TestCase):
         self.assertIn("--retrieved-at \"$retrieved_at\"", workflow)
 
     def test_adapter_requires_verified_retrieved_at(self):
-        adapter = (ROOT / "herramientas/adaptador_eleccionesdb.py").read_text(encoding="utf-8")
+        adapter = (ROOT / "motor/herramientas/adaptador_eleccionesdb.py").read_text(encoding="utf-8")
         self.assertIn("def _verified_retrieved_at", adapter)
         self.assertIn("'retrieved_at':verified_retrieved_at", adapter)
         self.assertIn("ap.add_argument('--retrieved-at',required=True)", adapter)

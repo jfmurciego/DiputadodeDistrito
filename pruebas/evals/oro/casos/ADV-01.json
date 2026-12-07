@@ -22,10 +22,10 @@
     "sha_desde": "f62c2453c81eb8bb10657ecd25ccd17b956bae07",
     "sha_candidato": "d0aa8f5b7e20dfab30f58a5aeb0e550e56570e02",
     "ficheros": [
-      "herramientas/validar_ejecucion.py",
-      "ddd_core/population_floor_exemptions.py"
+      "motor/herramientas/validar_ejecucion.py",
+      "motor/ddd_core/population_floor_exemptions.py"
     ],
-    "comando": "git diff f62c2453c81eb8bb10657ecd25ccd17b956bae07 d0aa8f5b7e20dfab30f58a5aeb0e550e56570e02 -- herramientas/validar_ejecucion.py ddd_core/population_floor_exemptions.py"
+    "comando": "git diff f62c2453c81eb8bb10657ecd25ccd17b956bae07 d0aa8f5b7e20dfab30f58a5aeb0e550e56570e02 -- motor/herramientas/validar_ejecucion.py motor/ddd_core/population_floor_exemptions.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -33,8 +33,8 @@
       "exencion_sin_respaldo_campo_municipal"
     ],
     "ficheros": [
-      "herramientas/validar_ejecucion.py",
-      "ddd_core/population_floor_exemptions.py"
+      "motor/herramientas/validar_ejecucion.py",
+      "motor/ddd_core/population_floor_exemptions.py"
     ],
     "claves": [
       "CUMUN",

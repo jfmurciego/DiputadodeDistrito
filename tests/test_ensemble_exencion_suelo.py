@@ -75,7 +75,7 @@ class ExencionSueloEnsembleTests(unittest.TestCase):
         self.assertEqual(list(report["configuration"]["contract"]["population_floor_exempt_municipalities"]), [EXENTO])
         self.assertGreater(report["telemetry"]["unique_states"], 1)
 
-    # T-377 (D-141 d): la comprobación de la configuración de configuracion/ensemble/ se retira con ella (a legacy/).
+    # T-377 (D-141 d): la comprobación de la configuración de motor/configuracion/ensemble/ se retira con ella (a legacy/).
 
 
 if __name__ == "__main__":

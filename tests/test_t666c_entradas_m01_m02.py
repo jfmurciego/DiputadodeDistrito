@@ -30,10 +30,10 @@ def _modulo(nombre: str, ruta: str):
     return mod
 
 
-M01 = _modulo("m01_t666c", "modulos/01_preparar_base_territorial.py")
-M02 = _modulo("m02_t666c", "modulos/02_construir_adyacencias.py")
+M01 = _modulo("m01_t666c", "motor/modulos/01_preparar_base_territorial.py")
+M02 = _modulo("m02_t666c", "motor/modulos/02_construir_adyacencias.py")
 TABLA_2023 = {
-    "json": "configuracion/equivalencia_seccionado_ine_2026_a_2023.json",
+    "json": "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.json",
     "columna_origen": "seccion_2023",
     "columna_destino": "seccion_2026",
 }
@@ -42,7 +42,7 @@ TABLA_2023 = {
 class ReconciliarCodigosM01(unittest.TestCase):
     def test_aut09_tremp_se_renombra_con_la_fila_1a1_del_ine(self):
         # aut09 declara 2523403001 (Tremp, Lérida; paquete fuente 2024). El seccionado 2025/2026 la llama 2523401002:
-        # fila «2523401002,2523403001,1:1» de configuracion/equivalencia_seccionado_ine_2026_a_2023.csv (T-703).
+        # fila «2523401002,2523403001,1:1» de motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv (T-703).
         poblacion = {"2523403001", "2523401001"}
         geometria = {"2523401002", "2523401001"}
         self.assertEqual(M01.reconciliar_codigos_m01(poblacion, geometria, TABLA_2023), {"2523403001": "2523401002"})
@@ -163,7 +163,7 @@ class EquivalenciaM01M02(unittest.TestCase):
     def test_m02_solo_anade_huecos_vacios_con_p31_sin_activar(self):
         import hashlib
         from deslinde import entradas as E
-        cambios = _cambios(self.FIX / "02_construir_adyacencias_v7.4.0.py", ROOT / "modulos/02_construir_adyacencias.py")
+        cambios = _cambios(self.FIX / "02_construir_adyacencias_v7.4.0.py", ROOT / "motor/modulos/02_construir_adyacencias.py")
         self.assertEqual([x for x in cambios if x.startswith("-")], [
             "-    n, ng, nb = write_edges_jsonl(geometric, bridges, out_edges, longitudes)",
             '-        f"[Módulo 2] OK v7.4.0 edges={n} geometric={ng} bridges={nb} "',
