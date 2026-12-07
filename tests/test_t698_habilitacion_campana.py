@@ -246,7 +246,7 @@ class EscenarioLote(Escenario):
         shutil.copytree(self.artefactos / preflight, co / ".ddd-generation-preflight")
         from tests.test_t690_ensayo_campana import paso
         bloque = run if run is not None else paso("p20-distritos.yml", "resolver_interfaz", PUERTA)
-        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
+        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))),
                        RUNNER_TEMP=str(self.temp(f"puerta-{t}")), GITHUB_OUTPUT=str(self.base / f"out-puerta-{t}"),
                        ALMACEN=f"dir:{self.almacen}", CAMPANA=campana, TERRITORY_ID=t, EDITION=EDICION,
                        GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight, SOURCE_PACKAGE_RUN_ID=RUN,
@@ -266,10 +266,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _puerta_anterior() -> str:
     """El bloque `run:` de la puerta en la 1.0.11 (main del run 47049380663), por la equivalencia de T-698."""
-    doc = _t698.deshacer("p20-distritos", _t686.deshacer("p20-distritos", yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8"))))
+    from tests import _t754  # T-754: sin las adaptaciones posteriores a la mudanza (la primera capa)
+    doc = _t698.deshacer("p20-distritos", _t686.deshacer("p20-distritos", _t754.deshacer(yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8")))))
     paso = next(s for s in doc["jobs"]["resolver_interfaz"]["steps"] if s.get("name") == PUERTA)
     assert "VISTA_CAMPANA" not in paso["run"] and "campana" not in str(paso.get("env"))
-    return paso["run"]
+    viejo = 'json.loads((root / evidence_path).read_text(encoding="utf-8"))'
+    assert paso["run"].count(viejo) == 1
+    # T-754: la evidencia del catálogo es relativa a motor/; la 1.0.11 se ejecuta aquí en el árbol con motor/.
+    return paso["run"].replace(viejo, 'json.loads((root / "motor" / evidence_path).read_text(encoding="utf-8"))')
 
 
 MENSAJE_REAL = {  # P00 47049380663

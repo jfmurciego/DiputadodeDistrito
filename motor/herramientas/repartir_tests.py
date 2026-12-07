@@ -2,19 +2,22 @@
 """Reparte la suite unittest en grupos equilibrados por tiempo y ejecuta uno (T-50).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Suite en paralelo
-FECHA: 2026-11-07
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: versión inicial.
+CAMBIOS: 1.1.0 (T-754, D-295, opción A del Planificador): `EXCLUIDOS_DESCUBRIMIENTO` (fichero → motivo) no entra en el
+  descubrimiento directo: `tests/test_preflight_caceres_n08.py` (huella N08, idéntico a main) lee la disposición plana y lo
+  ejecuta `tests/test_t754_caceres_montado.py` en un árbol plano montado. El descubrimiento va fichero a fichero (mismo
+  cargador, mismo orden); el resto, idéntico. 1.0.0: versión inicial.
 MOTIVO: el job `pruebas` tardaba ~13-15 min porque la suite (2.168 tests, ~660 s) corría en un solo proceso.
 QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s tests -p 'test_*.py'` (mismo cargador,
   mismo directorio), toma cada fichero descubierto como unidad, lo pesa con `tests/tiempos_ci.json` (los que no
   están pesan la mediana) y reparte las unidades entre N grupos con el algoritmo LPT (la más pesada al grupo menos
   cargado; empates por nombre e índice). El reparto es determinista: todos los grupos calculan la misma partición
   y cada unidad cae en uno solo. Ejecuta el grupo pedido con salida -v y sale 1 si falla algún test o import.
-NO HACE: quitar ni filtrar tests; un fallo de import (_FailedTest) se ejecuta como cualquier otra unidad.
-ANTERIOR: ninguna (fichero nuevo)
+NO HACE: quitar ni filtrar tests (salvo EXCLUIDOS_DESCUBRIMIENTO, ejecutados por su envoltorio); un fallo de import (_FailedTest) se ejecuta como cualquier otra unidad.
+ANTERIOR: legacy/herramientas/repartir_tests_v1.0.0_20261107.py
 
 Uso: python motor/herramientas/repartir_tests.py --grupos N --grupo K   (K de 1 a N)
      python motor/herramientas/repartir_tests.py --grupos N --listar      (partición y carga estimada, sin ejecutar)
@@ -31,6 +34,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TIEMPOS = ROOT / "tests" / "tiempos_ci.json"
+# T-754: ficheros que la suite no descubre directamente; cada uno lo ejecuta su envoltorio (que falla si no puede).
+EXCLUIDOS_DESCUBRIMIENTO = {
+    "test_preflight_caceres_n08.py": "huella N08 (idéntico a main); lo ejecuta tests/test_t754_caceres_montado.py en un árbol plano",
+}
+
+
+def ficheros_descubiertos(tests: Path = ROOT / "tests") -> list[str]:
+    """Ficheros `test_*.py` que entran en la suite (orden del cargador), sin EXCLUIDOS_DESCUBRIMIENTO."""
+    return sorted(p.name for p in tests.glob("test_*.py") if p.name not in EXCLUIDOS_DESCUBRIMIENTO)
 
 
 def repartir(pesos: dict[str, float], grupos: int) -> list[list[str]]:
@@ -62,9 +74,9 @@ def unidades() -> dict[str, unittest.TestSuite]:
     os.chdir(ROOT)
     if str(ROOT / "motor") not in sys.path:
         sys.path.insert(0, str(ROOT / "motor"))
-    suite = unittest.defaultTestLoader.discover(start_dir="tests", pattern="test_*.py")
+    hijos = [h for f in ficheros_descubiertos() for h in unittest.defaultTestLoader.discover(start_dir="tests", pattern=f)]
     salida: dict[str, unittest.TestSuite] = {}
-    for i, hijo in enumerate(suite):
+    for i, hijo in enumerate(hijos):
         if hijo.countTestCases() == 0:
             continue
         tid = _primer_id(hijo) or f"vacio.{i}"

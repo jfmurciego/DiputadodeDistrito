@@ -10,7 +10,9 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     tests_dir = root / "tests"
     failures = []
-    for path in sorted(tests_dir.glob("test_*.py")):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from repartir_tests import EXCLUIDOS_DESCUBRIMIENTO  # T-754: los ejecuta su envoltorio
+    for path in sorted(p for p in tests_dir.glob("test_*.py") if p.name not in EXCLUIDOS_DESCUBRIMIENTO):
         suite = unittest.defaultTestLoader.discover(
             start_dir=str(tests_dir),
             pattern=path.name,

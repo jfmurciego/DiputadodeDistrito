@@ -29,6 +29,7 @@ USO:
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
   python herramientas/mudanza.py verificar                   sale con 1 si queda una ruta vieja (lo usa tests/test_mudanza.py)
   python herramientas/mudanza.py huellas [--ref REF]         sale con 1 si cambia un fichero de huella respecto a REF (por defecto origin/main)
+  python herramientas/mudanza.py blobs [--ref REF] [--arbol HEAD|:]  sale con 1 si un fichero movido a motor/ cambia de blob (salvo herramientas de la lista)
 MAPA: herramientas/mudanza_mapa.json. Una referencia a un origen se reescribe solo si va seguida de `/` (ruta), o es un
   fichero de raíz con nombre propio, o es un literal de código (`ROOT / "visor"`, `Path("visor")`, `join(.., "visor")`) o una
   clave de YAML de ruta. Una ruta precedida de otra carpeta (`docs/x/visor/`) o de una URL no se toca. No se reescriben
@@ -638,6 +639,49 @@ def huellas_distintas(ref: str = "origin/main") -> list[str]:
     return malas
 
 
+NUEVOS_EN_MOTOR = {"motor/herramientas/comparar_huellas_motor.py"}  # T-754: ficheros nuevos del paso 2 (los demás, movidos)
+
+
+def _arbol(ref: str) -> dict[str, str]:
+    """ruta → blob de los ficheros de `ref` (un commit) o del índice (`ref` = ":")."""
+    if ref == ":":
+        return {l.split("\t", 1)[1]: l.split()[1] for l in _git("ls-files", "-s").splitlines() if "\t" in l}
+    return {l.split("\t", 1)[1]: l.split()[2] for l in _git("ls-tree", "-r", ref).splitlines() if "\t" in l}
+
+
+def blobs_distintos(ref: str = "origin/main", arbol: str = "HEAD", base: Path = BASE) -> list[str]:
+    """T-754 (Planificador, 07-12): todo fichero de `ref` que la mudanza lleva a motor/ conserva su blob en `arbol`, salvo las
+    herramientas de la lista (motor/herramientas/ en `ficheros`, `adaptados` o `no_mecanicos`); nada se añade ni se pierde
+    bajo motor/ fuera de NUEVOS_EN_MOTOR. Así no se cuela en la mudanza ningún dato ni código del motor cambiado."""
+    mapa = cargar_mapa()
+    datos = json.loads(base.read_text(encoding="utf-8"))
+    permitidos = set(datos.get("ficheros", {})) | set(datos.get("adaptados", {})) | set(mapa.get("no_mecanicos", []))
+    viejo, actual = _arbol(ref), _arbol(arbol)
+    movido = dict(movimientos(mapa, list(viejo)))
+    malas, esperados = [], set()
+    for o, blob in sorted(viejo.items()):
+        d = movido.get(o, o)
+        if not d.startswith("motor/"):
+            continue
+        esperados.add(d)
+        if d not in actual:
+            malas.append(f"blob: {o} no está en {d}")
+        elif actual[d] != blob and not (d.startswith("motor/herramientas/") and d in permitidos):
+            malas.append(f"blob: {d} difiere de {ref}:{o} y no es una herramienta de la lista")
+    for d in sorted(set(actual) - esperados):
+        if d.startswith("motor/") and d not in NUEVOS_EN_MOTOR:
+            malas.append(f"blob: {d} es nuevo bajo motor/ y no está en NUEVOS_EN_MOTOR")
+    return malas
+
+
+def cmd_blobs(args) -> int:
+    malas = blobs_distintos(args.ref, args.arbol)
+    for m in malas[:200]:
+        print(m)
+    print(f"BLOBS_MOTOR distintos={len(malas)}")
+    return 1 if malas else 0
+
+
 def cmd_huellas(args) -> int:
     malas = huellas_distintas(args.ref)
     for m in malas:
@@ -668,6 +712,10 @@ def main() -> int:
     h.add_argument("--ref", default="origin/main")
     h.set_defaults(f=cmd_huellas)
     sp.add_parser("verificar").set_defaults(f=cmd_verificar)
+    bl = sp.add_parser("blobs")
+    bl.add_argument("--ref", default="origin/main")
+    bl.add_argument("--arbol", default="HEAD", help="commit a comprobar, o «:» para el índice")
+    bl.set_defaults(f=cmd_blobs)
     ap.add_argument("--mapa", type=Path, help="mapa alternativo (ajuste sobre un árbol ya mudado)")
     a = ap.parse_args()
     if a.mapa:
