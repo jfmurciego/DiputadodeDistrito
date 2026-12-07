@@ -165,7 +165,9 @@
     "herramientas/mudanza.py",
     "herramientas/mudanza_mapa.json",
     "tests/test_mudanza.py",
-    "ddd_ensemble/**"
+    "ddd_ensemble/**",
+    "herramientas/pruebas_web_r2.py",
+    "tests/test_t430_pruebas_web.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",

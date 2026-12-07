@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.980
+Versión: 1.0.981
 Fecha: 2026-12-07
-Alcance: T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)
+Alcance: T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-07_t599-ensayo-en-seco.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:701fb023cb7e3f4babffdbdc48da2a622a1076f5
+Cambios/motivo: entrada docs/registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b4a79e3a1a0422f4e22dc0ab672534c71d981b08
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:701fb023cb7e3f4babffdbdc48da2a622a1076f5
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.981 · [2026-12-07 — T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`](registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md)
 - 1.0.980 · [2026-12-07 — T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)](registro/2026-12-07_t599-ensayo-en-seco.md)
 - 1.0.979 · [2026-12-06 — T-000 — Operador: tablas «Ejecutado» de las fichas de autorización](registro/2026-12-06_operador-ejecutado-fichas.md)
 - 1.0.978 · [2026-12-07 — T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)](registro/2026-12-07_t747f-homologacion-aut17.md)
