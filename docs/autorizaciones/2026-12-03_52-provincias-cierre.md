@@ -34,6 +34,9 @@ ANTERIOR: 1.0.0 (506aaf2a, #1296)
 | 04-12 | congreso | P10 hoja de contactos (sin subir) | 47295472442, 47303590132, 47305563754, 47309249162, 47318680764, 47322369735 | 284/295 con imagen en 47322369735; cierre aceptado por el Planificador (11 «sin imagen») | — | reanudaciones por T-731 y T-734; 47330987895 cancelado |
 | 04-12 | aut18, aut19 | P00 «Desde el principio», «Mapa y resultados» | 47367120519 | FALLO CAPTURA_RUTA_NO_ROBOT (D-147), arreglado por T-735 | — | intento gastado |
 | 05-12 | aut18, aut19 | P00 «Desde el principio», «Mapa y resultados» | 47507292269 | en curso | — | — |
+| 06-12 | aut18, aut19 | P00 «Desde el principio», «Mapa y resultados» (con #1384) | 47598808416 | verde | — | intento nuevo tras el arreglo |
+| 06-12 | aut18, aut19 | P80 «comparar con el publicado» | 47604020908 | coinciden con lo publicado (0 distritos/secciones distintas, 0 población movida) | — | — |
+| 06-12 | aut18, aut19 | P40 real | 47604168866 | verde; Ceuta y Melilla publicadas | — | — |
 
 ## Cierre
 Estado: `EN_CURSO`. Último uso: —.

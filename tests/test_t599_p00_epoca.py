@@ -64,7 +64,11 @@ class Ensayo(unittest.TestCase):
             cadena = pasos["Distritos de su época (ensayo) - fuentes, cadena y producto"]
             subida = pasos["Distritos de su época (ensayo) - subir el producto a R2"]
             self.assertEqual(cadena["if"], "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}")
-            self.assertEqual(subida["if"], "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}")  # T-552: sin llaves de R2 en la prueba de humo
+            # T-552: sin llaves de R2 en la prueba de humo; p00 1.5.3: el ensayo en seco (solo corre `historico_prueba`) no escribe en R2
+            esperado = "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}"
+            if job == "historico_prueba":
+                esperado = "${{ env.EPOCA == 'true' && github.event_name != 'pull_request' && inputs.modo != 'Ensayo en seco de la época' }}"
+            self.assertEqual(subida["if"], esperado)
             self.assertEqual(set(subida["env"]), {"AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION", "R2_ACCOUNT_ID", "R2_BUCKET"})
             run = cadena["run"]
             for esperado in ("bajar_fuentes.sh", "contrato_historico_epoca.py cadena", "historico_epoca_r2.py desde-cadena", '--run "$GITHUB_RUN_ID"'):
