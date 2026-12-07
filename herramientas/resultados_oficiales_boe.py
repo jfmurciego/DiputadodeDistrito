@@ -3,12 +3,12 @@
 """CSV oficial de resultados por circunscripción de las generales 2011, 2015, 2016 y 2019-04 desde el BOE (T-330).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato
-CAMBIOS: 1.0.0: fichero nuevo.
+VERSIÓN: 1.1.0 · FECHA: 2026-12-06 · ESTADO: candidato
+ANTERIOR: legacy/herramientas/resultados_oficiales_boe_v1.0.0_20261114.py
+CAMBIOS: 1.1.0 (T-753): convocatoria 2026-11 y cuadre de los escaños por circunscripción con la asignación del RD 806/2026. 1.0.0: fichero nuevo.
 MOTIVO: contraste oficial local de las elecciones que no lo tenían (T-306 §1): mismo formato que
   configuracion/resultados_oficiales_congreso_2019_11.csv y _2023.csv (cuadro II del BOE: candidaturas con escaño en el total
   estatal, con sus votos en cada circunscripción, también donde no obtuvieron escaño).
-ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: lee el documento del BOE (XML de https://www.boe.es/diario_boe/xml.php?id=<id>; para 2016-06, cuyas tablas son imágenes en el XML,
   el PDF con capa de texto) tras comprobar su sha256 contra configuracion/identificadores_boe_resultados_congreso.json, extrae el
   cuadro II y escribe configuracion/resultados_oficiales_congreso_<AAAA_MM>.csv (codigo, provincia, escanos_circunscripcion,
@@ -32,7 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IDENTIFICADORES = ROOT / "configuracion/identificadores_boe_resultados_congreso.json"
-ELECCIONES = {"2011-11": "2011_11", "2015-12": "2015_12", "2016-06": "2016_06", "2019-04": "2019_04", "2019-11": "2019_11"}
+ELECCIONES = {"2011-11": "2011_11", "2015-12": "2015_12", "2016-06": "2016_06", "2019-04": "2019_04", "2019-11": "2019_11",
+              "2026-11": "2026"}  # 2026: CSV sin sufijo de mes, como el de 2023
 # (código INE, nombre en español) en el orden en que el BOE lista las circunscripciones (igual en todas las convocatorias);
 # derivado del cuadro II de BOE-A-2019-18147 emparejando cada fila con configuracion/resultados_oficiales_congreso_2019_11.csv.
 ORDEN = [("02", "Albacete"), ("03", "Alicante"), ("04", "Almería"), ("01", "Álava"), ("33", "Asturias"), ("05", "Ávila"),
@@ -149,6 +150,26 @@ def comprobar(d: dict) -> list[str]:
     return err
 
 
+ASIGNACION_2026 = ROOT / "configuracion/escanos_oficiales_congreso_2026.csv"
+
+
+def asignacion_2026() -> dict:
+    """{código INE: escaños} de la convocatoria (RD 806/2026, BOE-A-2026-20742); 52 circunscripciones, 350 escaños."""
+    with open(ASIGNACION_2026, encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    return {r["codigo"]: int(r["escanos_2026"]) for r in filas}
+
+
+def cuadrar_asignacion(filas: list[list], asignacion: dict) -> list[str]:
+    """Errores si los escaños por circunscripción de las filas del CSV no son los de la convocatoria."""
+    err = []
+    esc = {str(f[0]): int(f[2]) for f in filas}
+    if set(esc) != set(asignacion):
+        err.append(f"circunscripciones distintas de la convocatoria: {sorted(set(esc) ^ set(asignacion))}")
+    err += [f"{c}: {esc[c]} escaños, la convocatoria asigna {a}" for c, a in asignacion.items() if c in esc and esc[c] != a]
+    return err
+
+
 def filas_csv(d: dict) -> list[list]:
     """Orden de los CSV de T-86: por tabla del cuadro II, luego circunscripción (orden del BOE) y columna."""
     filas = []
@@ -199,6 +220,11 @@ def main(argv=None) -> int:
     if err:
         print("PARADA: " + "; ".join(err), file=sys.stderr)
         return 3
+    if a.eleccion == "2026-11":
+        err = cuadrar_asignacion(filas_csv(d), asignacion_2026())
+        if err:
+            print("PARADA: " + "; ".join(err), file=sys.stderr)
+            return 3
     cuerpo = csv_bytes(filas_csv(d))
     print(a.eleccion, len(filas_csv(d)), "filas", sha256(cuerpo))
     if a.eleccion == "2019-11":
