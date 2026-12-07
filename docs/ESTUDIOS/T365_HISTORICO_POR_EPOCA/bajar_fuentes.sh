@@ -25,13 +25,13 @@
 set -euo pipefail
 E="${1:?elección AAAA-MM}"; CPRO="${2:?provincia 2 cifras}"; D="${3:?carpeta destino}"
 RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"
-C="$RAIZ/configuracion/historico_epoca/contrato_${E/-/_}.json"
+C="$RAIZ/motor/configuracion/historico_epoca/contrato_${E/-/_}.json"
 mkdir -p "$D"
 leer() { python3 -c "import json,sys;c=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$C" "$1"; }
 bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2] [solo_r2: sin R2 PARA, no se prueba el INE]
   if [[ -f "$2" ]] && [[ "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]]; then echo "ya está: $2"; return; fi
   if [[ -n "${4:-}" ]]; then
-    rc=0; python3 -I "$RAIZ/herramientas/fuente_r2.py" bajar "$4" "$2" || rc=$?
+    rc=0; python3 -I "$RAIZ/motor/herramientas/fuente_r2.py" bajar "$4" "$2" || rc=$?
     if [[ "$rc" == 0 ]]; then
       got=$(sha256sum "$2" | cut -d' ' -f1)
       [[ "$got" == "$3" ]] || { echo "ERROR sha256 $2 (R2): $got != $3" >&2; exit 1; }
@@ -60,11 +60,11 @@ bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv "$D/30832.csv" "$(
 bajar https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip "$D/indicadores_seccion_censal_csv.zip" \
   "$(leer "c['poblacion']['fuentes']['indicadores_seccion_censal_csv.zip']")" indicadores_seccion_censal_csv.zip
 if [[ "$E" == "2011-11" ]]; then
-  TM="$RAIZ/configuracion/historico_epoca/total_municipal_censo_2011.json"
+  TM="$RAIZ/motor/configuracion/historico_epoca/total_municipal_censo_2011.json"
   tm() { python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$TM" "$1"; }
   F1="$D/$(tm "d['fuente']['fichero']")"; SHA1="$(tm "d['fuente']['sha256']")"; B1="$(tm "d['fuente']['bytes']")"
   if ! [[ -f "$F1" && "$(sha256sum "$F1" | cut -d' ' -f1)" == "$SHA1" ]]; then
-    rc=0; python3 -I "$RAIZ/herramientas/fuente_r2.py" bajar "$(tm "d['fuente']['fichero']")" "$F1" || rc=$?
+    rc=0; python3 -I "$RAIZ/motor/herramientas/fuente_r2.py" bajar "$(tm "d['fuente']['fichero']")" "$F1" || rc=$?
     if [[ "$rc" == 0 ]]; then
       echo "OK $F1 (R2 $(tm "d['espejo']['clave']"))"
     elif [[ "$rc" == 3 ]]; then
@@ -80,7 +80,7 @@ fi
 TABLA="$D/$(leer "c['poblacion']['fichero']")"
 if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # T-364 (D-128, #840): padrón municipal 29005 y los seccionados de 2015, 2016, 2019 y 2020 (huellas de T-357/T-364)
-  SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/orchestracion/fuentes_r2.json")"
+  SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/motor/orchestracion/fuentes_r2.json")"
   bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv solo_r2
   mkdir -p "$D/seccionados"
   for y in 2015 2016 2019 2020; do
@@ -93,9 +93,9 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   trap 'rm -rf "${CTRL:?}"' EXIT
   # La herramienta verifica 29005.csv contra las sumas (la última manda): las de T-364 fijan la tabla ANTIGUA; se añade una línea con la huella ACTUAL del índice,
   # sin tocar el histórico de T-364. Sin esto la herramienta para con «sha256 distinto» antes de generar y el control nunca llega a comparar las cinco tablas.
-  python3 -c "import json,sys;f=json.load(open(sys.argv[1]))['fuentes']['29005.csv'];print(f['sha256']+'  '+str(f['bytes'])+'  '+f['origen_url'])" "$RAIZ/orchestracion/fuentes_r2.json" > "$CTRL/sumas_29005.txt"
+  python3 -c "import json,sys;f=json.load(open(sys.argv[1]))['fuentes']['29005.csv'];print(f['sha256']+'  '+str(f['bytes'])+'  '+f['origen_url'])" "$RAIZ/motor/orchestracion/fuentes_r2.json" > "$CTRL/sumas_29005.txt"
   mkdir "$CTRL/tablas"
-  python3 -E "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
+  python3 -E "$RAIZ/motor/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
     "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" "$CTRL/sumas_29005.txt" --salida "$CTRL/tablas"
   : > "$CTRL/shas.tsv"; DISTINTAS=0
@@ -157,7 +157,7 @@ PY
   cp -p "$CTRL"/tablas/* "$D"/
   rm -rf "${CTRL:?}"; trap - EXIT
 elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then
-  python3 -E "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
+  python3 -E "$RAIZ/motor/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" --tabla "$TABLA" --informe "$D/informe_provincias.csv"
 fi
 got=$(sha256sum "$TABLA" | cut -d' ' -f1)

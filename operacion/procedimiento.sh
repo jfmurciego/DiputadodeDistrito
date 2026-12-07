@@ -16,7 +16,9 @@
 # ANTERIOR: legacy/procedimiento.sh/procedimiento_v2.9.4_20261207.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
+export PYTHONPATH="$ROOT/motor${PYTHONPATH:+:$PYTHONPATH}"  # T-754: los paquetes del motor (herramientas, ddd_core) viven en motor/
 PARAMS="${DDD_PARAMS:-territorios/aut02/config/aut02_2025.yaml}"
+[[ -f "$PARAMS" || ! -f "motor/$PARAMS" ]] || PARAMS="motor/$PARAMS"  # T-754: el catálogo guarda la ruta del contrato relativa a motor/
 MODO="${DDD_MODO:-completo}"
 RUN_ID="${DDD_RUN_ID:-${GITHUB_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)}}"
 FROM_STAGE="${DDD_FROM_STAGE:-TERRITORY_PREPARATION}"

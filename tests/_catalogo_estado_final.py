@@ -64,7 +64,8 @@ def _json(ruta: Path) -> dict:
 
 def aplicar_estado_final(raiz: Path) -> list[str]:
     """Pone nac01..nac52 preparadas (paquete nuevo) y cerradas (mapa M06 nuevo). Devuelve los ids tocados."""
-    cp = raiz / "motor/configuracion/catalogo_preparacion.yaml"
+    m = raiz / "motor" if (raiz / "motor").is_dir() else raiz  # T-754: las rutas del catálogo son relativas a motor/
+    cp = m / "configuracion/catalogo_preparacion.yaml"
     cat = yaml.safe_load(cp.read_text(encoding="utf-8"))
     tocados = []
     for t in cat["territories"]:
@@ -80,15 +81,15 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
         old_sha, new_sha = prep["artifact_sha256"], hashlib.sha256(f"{tid}-paquete".encode()).hexdigest()
         pares = [(old, new), (old_sha, new_sha)]
         rp = prep.get("receipt_path")
-        if rp and (raiz / rp).exists():
-            _sustituir_dir((raiz / rp).parent, Path(str((raiz / rp).parent).replace(old, new)), pares)
+        if rp and (m / rp).exists():
+            _sustituir_dir((m / rp).parent, Path(str((m / rp).parent).replace(old, new)), pares)
             prep["receipt_path"] = rp.replace(old, new)
         prep["run_id"] = int(new) if isinstance(prep["run_id"], int) else new
         prep["artifact_sha256"] = new_sha
         if prep.get("artifact_name"):
             prep["artifact_name"] = prep["artifact_name"].replace(old, new)
         # contrato territorial (nac08_2025.yaml en 57d95a62): estado, habilitación y pre-M04
-        cr = raiz / ed["contract_path"]
+        cr = m / ed["contract_path"]
         c = yaml.safe_load(cr.read_text(encoding="utf-8"))
         c["meta"]["status"] = "generation_ready"
         c["territory_contract"]["status"] = "generation_ready"
@@ -99,11 +100,11 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
         # producto territorial + manifiesto M06 (lo que escribe el cierre de la P00)
         ev = ed.setdefault("evidence", {})
         prod_rel = ev.get("territorial_product")
-        if prod_rel and (raiz / prod_rel).exists():
-            prod = _json(raiz / prod_rel)
+        if prod_rel and (m / prod_rel).exists():
+            prod = _json(m / prod_rel)
             viejo_m06 = str(prod["run_id"])
-            man_old = raiz / prod["producer_manifest_path"]
-            man_new_rel = f"motor/territorios/{tid}/evidencia/generaciones_m06/{new}.json"
+            man_old = m / prod["producer_manifest_path"]
+            man_new_rel = f"territorios/{tid}/evidencia/generaciones_m06/{new}.json"
             s = man_old.read_text(encoding="utf-8").replace(viejo_m06, new).replace(old, new).replace(old_sha, new_sha)
             man = json.loads(s)
             if isinstance(man.get("inputs"), dict) and isinstance(man["inputs"].get("source_package_artifact"), dict):
@@ -115,13 +116,13 @@ def aplicar_estado_final(raiz: Path) -> list[str]:
                 cuerpo = {k: v for k, v in man.items() if k != "manifest_sha256"}
                 man["manifest_sha256"] = hashlib.sha256(json.dumps(
                     cuerpo, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
-            _escribir(raiz / man_new_rel, json.dumps(man, indent=2, ensure_ascii=False) + "\n")
+            _escribir(m / man_new_rel, json.dumps(man, indent=2, ensure_ascii=False) + "\n")
             prod.update(run_id=int(new), artifact_name=man["artifacts"]["m06"]["artifact_name"],
                         artifact_sha256=man["artifacts"]["m06"]["artifact_sha256"],
                         producer_manifest_path=man_new_rel)
-            _escribir(raiz / prod_rel, json.dumps(prod, indent=2, ensure_ascii=False) + "\n")
-        pf_rel = ev.setdefault("generation_preflight", f"motor/territorios/{tid}/evidencia/catalogo/generation_preflight_2025.json")
-        pf_path = raiz / pf_rel
+            _escribir(m / prod_rel, json.dumps(prod, indent=2, ensure_ascii=False) + "\n")
+        pf_rel = ev.setdefault("generation_preflight", f"territorios/{tid}/evidencia/catalogo/generation_preflight_2025.json")
+        pf_path = m / pf_rel
         if pf_path.exists():
             pf = json.loads(pf_path.read_text(encoding="utf-8").replace(old, new).replace(old_sha, new_sha))
         else:
