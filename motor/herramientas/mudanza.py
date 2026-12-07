@@ -536,11 +536,13 @@ def cmd_base(args) -> int:
     ficheros: dict[str, dict] = {}
     no_mec = set()
     adaptados: dict[str, dict] = {}
-    for linea in _git("-c", "diff.renameLimit=50000", "diff", "--name-status", "-M", commit, "HEAD").split("\n"):  # T-754: sin tope de renombrados
-        c = linea.split("\t")
-        if len(c) < 2 or c[0] in ("A", "D") or c[0] == "R100":
-            continue
-        viejo, nuevo = (c[1], c[1]) if c[0] == "M" else (c[1], c[2])
+    # T-754: pares por el mapa de la mudanza (nombre lógico), no por la detección de renombrados de git: un fichero idéntico
+    # copiado a legacy/ se llevaba el emparejamiento y la herramienta movida y adaptada salía como «añadida».
+    viejo_arbol, nuevo_arbol = _arbol(commit), _arbol("HEAD")
+    movido = dict(movimientos(mapa, list(viejo_arbol)))
+    pares_cambiados = [(o, movido.get(o, o)) for o, b in sorted(viejo_arbol.items())
+                       if movido.get(o, o) in nuevo_arbol and nuevo_arbol[movido.get(o, o)] != b]
+    for viejo, nuevo in pares_cambiados:
         if nuevo.startswith(("herramientas/mudanza", "motor/herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
             continue
         if _coincide(nuevo, mapa.get("generados", [])):
