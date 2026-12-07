@@ -32,6 +32,9 @@ permissions:
 concurrency:
   group: ddd-auto-merge-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   fusionar:
     if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.path == '.github/workflows/pruebas-plataforma.yml' }}

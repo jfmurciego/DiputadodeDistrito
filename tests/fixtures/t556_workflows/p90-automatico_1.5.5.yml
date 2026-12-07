@@ -87,6 +87,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   cambios:
     permissions: {contents: read}
@@ -1095,7 +1098,7 @@ jobs:
         env:
           ANTES: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: ${{ github.workspace }}
+          PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_SITIO_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SITIO_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto

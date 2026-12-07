@@ -97,6 +97,9 @@ permissions:
   contents: read
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   # ---- P71 archivar
   archivar_r2:

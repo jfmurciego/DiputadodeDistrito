@@ -50,6 +50,9 @@ permissions:
 concurrency:
   group: ddd-pruebas-${{ github.event.pull_request.number || github.sha }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   guardian:
     needs: cambios

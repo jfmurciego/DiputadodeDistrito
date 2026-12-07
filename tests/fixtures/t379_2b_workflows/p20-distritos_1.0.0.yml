@@ -87,6 +87,9 @@ permissions:
 # `ddd-territorial-prod-<id canónico>-<edición>`, con el `territory_id` que `resolve` saca del contrato (aut12 llegue el código del botón o el nombre de
 # la 00) y la edición 2025 si no se pasa. Así P10 (P11) y P20 del mismo territorio se excluyen, vengan del botón o de la 00. Es por job: dos ejecuciones
 # pueden alternar jobs; el registro en main (los tres sin grupo) lo re-deriva y reintenta motor/herramientas/registrar_en_main.py (T-360), como antes.
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   interfaz:
     name: P20 Territorio y modo

@@ -53,6 +53,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   archivar_r2:
     if: ${{ github.event.schedule == '17 5 * * *' || inputs.tarea == 'archivar_r2' }}

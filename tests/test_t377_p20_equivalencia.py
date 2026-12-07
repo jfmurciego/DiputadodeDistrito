@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t377_workflows"
 SHAS = {
-    "produccion-distritos_8.3.0.yml": "d7ead670a55704cc56eeb332aee8dbbe79f17946acb6d0c951f99ec42876f76b",
-    "reutilizable-generacion-territorial_1.6.0.yml": "efcdd563fb25b9fc9118d25867f4b63ca18a551ad494397738376ae459801cbf",
-    "generar-alternativas-territoriales_2.6.2.yml": "b1abe314fe0ed90e2d98ed366538cf2404ae0a62b2534405b0ba647f93b19def",
-    "p40-publicacion_1.0.0.yml": "3db9d7420ae33b783c941d967a4225adb48743ca17f55d9688610d7c9fe4651f",
+    "produccion-distritos_8.3.0.yml": "e9b4c386681fc426a3681286dad92d97e4503fba780a06a38116ff9dbb2e9f02",
+    "reutilizable-generacion-territorial_1.6.0.yml": "ba0a465c4b985fe2811eeb32cd2ef15b7aa175a10836301d2b974f5dc696272d",
+    "generar-alternativas-territoriales_2.6.2.yml": "4c17e18960eb679dee82206213b18a007e437b30f96e5d7f387d6196f48ebfe8",
+    "p40-publicacion_1.0.0.yml": "bbb24785522edde308af8dd50f7dc6bf5183b3b5444c4a33d633bf3591608a30",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",

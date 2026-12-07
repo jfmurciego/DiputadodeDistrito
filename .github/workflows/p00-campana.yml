@@ -157,6 +157,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   comprobar:
     name: Comprobación previa

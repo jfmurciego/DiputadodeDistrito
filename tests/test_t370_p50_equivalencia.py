@@ -22,7 +22,7 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t370_workflows" / "publicar-version-mapa_1.1.2.yml"
-SHA = "1bd85f93ff1c69de9276789cdbc94903dd8e3b3500c6423a43b151cb921e1d27"
+SHA = "2c936c52793f6685e363c5d84df2d56558a6d5808677b915615bf24448208f89"
 TAR = "tar --sort=name --mtime='1980-01-01 00:00Z' --owner=0 --group=0 --numeric-owner"
 FIND = "find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS"
 

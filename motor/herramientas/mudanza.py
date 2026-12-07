@@ -10,6 +10,8 @@ ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754 paso 2): `huellas --ref` compara por NOMBRE LÓGICO: cada fichero de huella de la rama destino se busca
   en el árbol en su ruta movida según el mapa (`mover`), no en la de la rama destino; así la mudanza del motor a motor/ no
   cuenta como cambio de huella y cualquier cambio de contenido, sí. Igual en `base` (se niega si la mudanza cambia una huella).
+  Con el motor en motor/, la reescritura añade motor/ al PYTHONPATH de cada workflow (y de sus `docker run`) y del Dockerfile
+  (`_pythonpath_motor`), y `RAIZ` pasa a parents[2] (la herramienta vive ahora en motor/herramientas).
   1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
   normal (VERSIÓN + legacy: test_r015/t545), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
   incoherentes. El control de huellas contra la base pasa a `mudanza.py huellas [--ref REF]` (compara el árbol con la rama destino; lo corren las PR de mudanza), porque el sha fijo
@@ -191,6 +193,8 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)
         if k + k2:
             cuenta["Dockerfile (-f / file:)"] += k + k2
+    if any(e["destino"].startswith("motor/") for e in mapa["mover"]):  # T-754: los paquetes del motor viven en motor/
+        res = _pythonpath_motor(res, rel, cuenta)
     if rel.endswith(".py"):
         for viejo, nuevo in mapa.get("modulos_python", {}).items():
             res, k = re.subn(r"(?m)^(\s*(?:from|import)\s+)" + re.escape(viejo) + r"(?=[\s.])", lambda m: m.group(1) + nuevo, res)
@@ -206,6 +210,34 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
 
         res = re.sub(_RE_YAML_RUTA.pattern.replace("{alt}", alt), yaml_ruta, res)
     return res, cuenta
+
+
+_PP_WS = "PYTHONPATH: ${{ github.workspace }}"
+
+
+def _pythonpath_motor(res: str, rel: str, cuenta: Counter) -> str:
+    """T-754: con ddd_core, ddd_motor2 y herramientas dentro de motor/, todo proceso de Python necesita motor/ en sys.path.
+    Workflows: PYTHONPATH de workflow (`env:` de primer nivel) = <workspace>/motor; los PYTHONPATH de job o paso que eran
+    el workspace lo anteponen; `docker run -e PYTHONPATH=/app/x` antepone /app/motor. Dockerfile: ENV PYTHONPATH=/app/motor.
+    Idempotente."""
+    if (rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/")) and rel.endswith((".yml", ".yaml")) \
+            and re.search(r"(?m)^jobs:", res):
+        if not re.search(r"(?m)^  PYTHONPATH: \$\{\{ github\.workspace \}\}/motor$", res):
+            if re.search(r"(?m)^env:\n", res):
+                res = re.sub(r"(?m)^env:\n", "env:\n  " + _PP_WS + "/motor\n", res, count=1)
+            else:
+                res = re.sub(r"(?m)^jobs:", "env:\n  " + _PP_WS + "/motor\n\njobs:", res, count=1)
+            cuenta["PYTHONPATH (workflow)"] += 1
+        res, k = re.subn(r"(?m)^(\s+)PYTHONPATH: \$\{\{ github\.workspace \}\}$",
+                         lambda m: m.group(1) + _PP_WS + "/motor:${{ github.workspace }}", res)
+        res, k2 = re.subn(r"-e PYTHONPATH=/app/(?!motor)", "-e PYTHONPATH=/app/motor:/app/", res)
+        if k + k2:
+            cuenta["PYTHONPATH (job/docker)"] += k + k2
+    if rel == "operacion/Dockerfile" and "PYTHONPATH=/app/motor" not in res:
+        res, k = re.subn(r"(?m)^(ENV PYTHONDONTWRITEBYTECODE=1[^\n]*)$", r"\1 PYTHONPATH=/app/motor", res, count=1)
+        if k:
+            cuenta["PYTHONPATH (Dockerfile)"] += k
+    return res
 
 
 def profundidad_extra(origen: str, destino: str) -> int:

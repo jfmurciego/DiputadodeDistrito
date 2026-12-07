@@ -55,6 +55,9 @@ permissions:
   contents: write
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   incorporar:
     name: Incorporar resultados electorales

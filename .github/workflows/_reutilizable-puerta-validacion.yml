@@ -75,6 +75,9 @@ permissions:
   contents: read
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   validar:
     name: Puerta de validación

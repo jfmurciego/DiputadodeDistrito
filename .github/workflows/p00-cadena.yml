@@ -109,6 +109,9 @@ permissions:
   contents: read
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   plan:
     name: Plan y empezar P10

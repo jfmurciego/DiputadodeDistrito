@@ -39,8 +39,8 @@ import generar_vistas_p10 as vistas  # noqa: E402
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t375_workflows"
 SHAS = {
-    "preparacion-fuentes_1.4.14.yml": "fb9316b3a9c807831c8b1975cdd748763f8086e0f5050f37eb3f214e1f96fb33",
-    "preparacion-resultados-electorales_1.0.17.yml": "497ee0b1053fd8916005bef2ad0af961a8e677b2a3eb01134107aa28b0cbd9ca",
+    "preparacion-fuentes_1.4.14.yml": "2080c5c005e7857e5059e0226187692127e82a491ab68f88382db8b18c55b407",
+    "preparacion-resultados-electorales_1.0.17.yml": "dff19b051c6dae239ba467f62d90a11c41d3581d928676d8f284b9a00e3a9c1d",
 }
 # Diferencias de comandos permitidas dentro de los jobs (todo lo demás, idéntico paso a paso). Con la sangría que deja el YAML al leer `run: |`.
 P11_VIEJO = '            [[ "$REUSE_INPUT" == false ]]'

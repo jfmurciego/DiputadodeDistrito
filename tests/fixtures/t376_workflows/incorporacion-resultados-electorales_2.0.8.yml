@@ -175,6 +175,9 @@ concurrency:
   group: ddd-electoral-prod-${{ inputs.territory_id }}
   cancel-in-progress: false
   queue: max
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   preparar:
     name: Preparar incorporación electoral

@@ -204,6 +204,9 @@ permissions:
   actions: read
   issues: write
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver_interfaz:
     name: Preparar contrato y reanudación

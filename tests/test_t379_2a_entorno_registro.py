@@ -23,13 +23,13 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
-    "auto-merge": ("1.3.2", "146e755156dda4579c9b84e01b427675d9e8bdf485d0994f274d651105a03288"),
-    "p10-fuentes": ("1.0.1", "89965bb8f473751a7ea288ee3ddaddd7f0fdbc5777d75f2a7780db2e00ec73b0"),
-    "p20-distritos": ("1.0.1", "087c9d922eb7addb4326f859fdafc9d3c1de248315ccbf89e8f6027fa585637e"),
-    "p30-resultados-electorales": ("1.0.3", "08e87f73fc1d5720a9fe3cc3aea36ffbf8efaad3aab0f10aa93ef9deeeacddae"),
-    "p40-publicacion": ("1.5.0", "961c9bed3a925e46999c2311ba94d1655ecbe460c8441ced7712a774e6256cbd"),
-    "p70-archivo": ("1.1.5", "5c4cc215bd282e576f795d59dd859f25ee4d7ea7f82150b90148dbcbfa944309"),
-    "p90-automatico": ("1.4.0", "f19e2f12d42169fd08b16f9035e34e6cac802306de4b06feb60b1b8d915210dc"),
+    "auto-merge": ("1.3.2", "a3de4bbdffc7d7e482a21967746e7f9d412eb681042e5b5c5435b6e9343a37f8"),
+    "p10-fuentes": ("1.0.1", "f88b708b070ded1796ec64de2ff235f4620ba1714016e57ce10bd9a4c24564bf"),
+    "p20-distritos": ("1.0.1", "813b45fe00501a606dff9f6bf64547bf27f9f22dca546f6967a78f316e247482"),
+    "p30-resultados-electorales": ("1.0.3", "7c3bffbce7ef737712e90cfb214c885339bc6ccce6af59dd576df68373b697bd"),
+    "p40-publicacion": ("1.5.0", "9e014134aec133bb08a1de8e7d2b8dfd81fbd971cb672c4c3902026f95551c4d"),
+    "p70-archivo": ("1.1.5", "abd3c2bd2e498b61031e309266f8d378e1ec9ffa1d102ca45b5af0e6a8feea53"),
+    "p90-automatico": ("1.4.0", "6e02dc5d5f60559576dcd06cc308bf4eee3044f46de4327292a6ac56ee0581be"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {

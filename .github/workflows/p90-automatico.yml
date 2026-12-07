@@ -189,6 +189,9 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action) && format('ddd-pr-{0}-ci', github.event.pull_request.number) || format('ddd-run-{0}', github.run_id) }}
   cancel-in-progress: true
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   cambios:
     permissions: {contents: read}
@@ -718,7 +721,7 @@ jobs:
           read -r -a modulos <<<"$MODULOS"
           if (( ${#modulos[@]} == 0 )); then echo "::error::Grupo sin módulos: falla cerrado."; exit 1; fi
           echo "${#modulos[@]} módulos: $MODULOS"
-          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=1 -e PYTHONPATH=/app/tests --entrypoint python \
+          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=1 -e PYTHONPATH=/app/motor:/app/tests --entrypoint python \
             "ddd-tests:${GITHUB_SHA}" -m unittest -v "${modulos[@]}" 2>&1 | tee ci-documentacion.log
 
   catalogo:
@@ -1318,7 +1321,7 @@ jobs:
         env:
           ANTES: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: ${{ github.workspace }}
+          PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_SITIO_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SITIO_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto

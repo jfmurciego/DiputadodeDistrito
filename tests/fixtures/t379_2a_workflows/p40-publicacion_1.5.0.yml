@@ -74,6 +74,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver qué se publica
@@ -208,7 +211,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PRODUCTION_RUN_ID: ${{ needs.preparar.outputs.production_run_id || '' }}
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
       PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

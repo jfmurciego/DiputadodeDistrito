@@ -66,6 +66,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   preparar_publicacion:
     name: Preparar promoción web

@@ -121,6 +121,9 @@ concurrency:
   group: ddd-pages-prod
   cancel-in-progress: false
   queue: max
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   publicar:
     environment:
@@ -135,7 +138,7 @@ jobs:
       ENSEMBLE_RELEASE_TAG: ${{ inputs.ensemble_release_tag || '' }}
       ENSEMBLE_SHA256: ${{ inputs.ensemble_sha256 || '' }}
       TARGET_PAGE: ${{ inputs.target_page || 'Visor territorial' }}
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
       PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

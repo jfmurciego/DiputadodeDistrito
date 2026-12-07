@@ -38,6 +38,9 @@ concurrency:
   cancel-in-progress: false
   queue: max
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver run origen y comprobar artefactos

@@ -60,6 +60,9 @@ permissions:
   contents: read  # T-379 2b (D-163): el push a main va con el token de la app de registro, no con GITHUB_TOKEN
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver el territorio

@@ -28,9 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3b_workflows"
 HUELLAS = {
-    "p10-fuentes": "254c9e24be6ac35a20f5cd6598e74e74edc4ae150bddee8b72b0015acb476e15",
-    "p20-distritos": "6840665568720e299463dee1bd55463323d092b0feef3bab155bb7f985cf2d64",
-    "p30-resultados-electorales": "204a8c28fca17faf7479079a5a98ebb159e66b45817180d1af30ed3b23e01796",
+    "p10-fuentes": "473252dc4b3bd270d276480bcdc91a42eaa4a030ef87a1035c9bd52acdef6dd6",
+    "p20-distritos": "d1dfb5686ab9ae271c0aa59fe334039f1b2edc43db07cde93f0075f1de111605",
+    "p30-resultados-electorales": "405c5b47f382ffdd12f07294eb7a5dcd7a58d7fa203ae66e3563961799c05018",
 }
 VERSION_CONGELADA = {"p10-fuentes": "1.0.8", "p20-distritos": "1.0.2", "p30-resultados-electorales": "1.0.5"}  # las de main (puesta al día 29-11)
 # Pares que el grafo deja en paralelo pero las condiciones excluyen: pre_m04_diagnostic solo corre con

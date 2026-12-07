@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t376_workflows"
 SHAS = {
-    "incorporacion-resultados-electorales_2.0.8.yml": "dcb1ea09f95dfab9f03fe80663e627489e6ec4ca3201f42382b82bf41d254384",
-    "reutilizable-incorporacion-electoral_1.3.0.yml": "8fa04bee6ed84c3473191149250fd57025e0bab746ee865bc453ff96d0148cdc",
+    "incorporacion-resultados-electorales_2.0.8.yml": "dcfaaff2ebf0e1d8388933c8b8a4ceee356663ed715d791433996fe496d81caf",
+    "reutilizable-incorporacion-electoral_1.3.0.yml": "c12b0a5da175be10eadc39fa62c0d306ab18d3312fadad179f62bc14a71fe22e",
 }
 # Únicas sustituciones permitidas: las entradas de los dos workflows viejos pasan a salidas del resolutor, a salidas de pasos o al contexto fijado.
 SUST_PREPARAR = [

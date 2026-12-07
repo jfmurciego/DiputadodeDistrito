@@ -25,6 +25,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   macos:
     name: Guiones en macOS (BSD)

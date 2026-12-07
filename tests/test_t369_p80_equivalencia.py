@@ -18,7 +18,7 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t369_workflows" / "bateria-motor_1.3.1.yml"
-SHA = "d912fe81943abd461aa9defcd1b9ec905f8b8bc5ebc50bccffe28a431710a5ac"
+SHA = "8d4b0374dfbb031181c8e164281f05f20f1845e918d03f763cd6b41469e540ce"
 JOBS = ("bateria", "plan", "competicion", "aceptacion")
 FIJOS = {"VERSIONES": "7.4.4", "CADENAS": "10", "FUNCION": "D8"}  # valores que dejan de ser entradas del botón
 

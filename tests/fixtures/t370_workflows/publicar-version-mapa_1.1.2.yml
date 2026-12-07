@@ -36,6 +36,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   publicar:
     runs-on: ubuntu-latest

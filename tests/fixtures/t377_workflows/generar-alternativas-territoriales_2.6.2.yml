@@ -48,6 +48,9 @@ concurrency:
   group: ddd-ensemble-${{ inputs.territory_id }}
   cancel-in-progress: false
   queue: max
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   synthetic:
     if: ${{ inputs.republish_source_run_id == '' }}

@@ -101,6 +101,9 @@ concurrency:
   cancel-in-progress: false
   queue: max
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   archivar_p10:
     name: Archivar paquete P10 en R2 (ARC-E)

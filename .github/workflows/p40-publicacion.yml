@@ -159,6 +159,9 @@ permissions:  # T-677 (T-554): por defecto, lectura; cada job declara lo que nec
   contents: read
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver qué se publica
@@ -346,7 +349,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PRODUCTION_RUN_ID: ${{ needs.preparar.outputs.production_run_id || '' }}
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
       PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
       RETENCION_VERSIONES_WEB_DIAS: 14  # T-535 / D-232 / D-233: días que se guardan en R2 las versiones de la web (alcance de «Volver a la anterior»); ÚNICO sitio del número
     steps:
@@ -1151,7 +1154,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -69,6 +69,7 @@ concurrency:
 permissions: {contents: write, actions: read}
 
 env:
+  PYTHONPATH: ${{ github.workspace }}/motor
   ELECCIONESDB_SNAPSHOT_SHA256: 668f8eeefe0c19f427367ee2b44f0050c30b93d39f7300fad3d6f381966d91fc
 
 jobs:

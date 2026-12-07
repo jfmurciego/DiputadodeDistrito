@@ -295,7 +295,7 @@ class TerminalDelEnsayo(unittest.TestCase):
 
 
 FIXTURE_MAIN = ROOT / "tests" / "fixtures" / "preparacion_resultados_electorales_main_1.0.16.yml"
-FIXTURE_MAIN_SHA256 = "7cf596e6d65d077a0777e59c1f6b6534622c49a8235fd21aed04697e9f6c35eb"
+FIXTURE_MAIN_SHA256 = "451641edacc75f912ae2eb605cee0583061477b681fdaf040949c8a7482a70f9"
 BLOQUE_MINSAIT = """    # T-332: el ensayo se etiqueta como tal en el paquete y nunca es elegible.
     if [[ "$(jq -r '.rehearsal|tostring' .ddd-minsait-contract.json)" == true ]]; then
       eligible_args=(--source-class rehearsal --adapter-label minsait_provisional/ensayo/1.0)

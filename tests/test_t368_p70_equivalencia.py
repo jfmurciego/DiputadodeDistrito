@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t368_workflows"
 HUELLAS = {
-    "mant": ("mantenimiento-programado_1.1.0.yml", "ade973cc3ae59b9b6bb2e7e6aca3d8fe9fcef54162ebcf898f6e88ffb24a8555"),
-    "podar": ("podar-r2_1.0.1.yml", "27983d150ef2f62cef3b6b18d33e4f78b1714376dc4258cab56a35fbc732fd76"),
-    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "baa2b0cbd438087ce85e4ec8ae2dcea984897b8e39b3e098aa09ab6af576992c"),
+    "mant": ("mantenimiento-programado_1.1.0.yml", "cdcf53c0e675e734352f91962eeb599669f342917d42d6c406e7a9a23dad2fae"),
+    "podar": ("podar-r2_1.0.1.yml", "6f5e1e1dec37d7481cfaa3f1e78f2467cab339b1b5300ca0863ff9efe4260095"),
+    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "70a4f2138c79167273e0828f58507edbcebcdd49eb8a00abbab72b56e8208fbd"),
 }
 A_TODO, A_P10 = "P71 Archivar todo lo vivo", "P71 Archivar paquete de fuentes de un territorio"
 A_PROD, A_COMP = "P72 Recuperar producto electoral", "P72 Recuperar composición M06"

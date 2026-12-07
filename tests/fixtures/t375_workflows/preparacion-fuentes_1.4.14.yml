@@ -183,6 +183,9 @@ permissions:
   contents: write
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver preparación desde catálogo

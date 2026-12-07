@@ -58,6 +58,9 @@ concurrency:
   cancel-in-progress: false
   queue: max
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   bateria:
     permissions: {contents: read}

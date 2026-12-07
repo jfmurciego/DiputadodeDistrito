@@ -103,6 +103,9 @@ concurrency:
   group: ddd-territorial-engine-${{ inputs.params }}
   cancel-in-progress: false
   queue: max
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolve:
     name: Resolver contrato y tramo

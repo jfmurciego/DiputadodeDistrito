@@ -31,9 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t372_workflows"
 SHAS = {
-    "desplegar-visor-publico_3.6.0.yml": "aa59aec301571cf667d16125a65428f8525d19a99152b6d22b290b5f92bcb11a",
-    "cadena-publicacion_1.1.0.yml": "f991d31b708b3c549f945d80fbc5af21363a0c26d4c3a50951ce78ebffb2b50a",
-    "reutilizable-publicar-sitio_3.17.0.yml": "c0f5df8cbc2ca2bdb7a13ce91030f4d8c145416965bfd610afa549e83d0d96dd",
+    "desplegar-visor-publico_3.6.0.yml": "0d947f4980c6bda373f6bd8aad13ea8de4a053c2e4af5f6d9b42e46aa647dc91",
+    "cadena-publicacion_1.1.0.yml": "ba2e556b2d851b38365896cfaf89c7f4585c831580b6701f0d6f6fc2695d531d",
+    "reutilizable-publicar-sitio_3.17.0.yml": "54561b0e02a9c5f122bb5a2b3d8d944e9371e38887d0e657273672bdfe17d5c5",
 }
 # Las únicas sustituciones permitidas en el cuerpo del publicador: sus entradas pasan a salidas del job `preparar` (o del propio `inputs` del workflow_call).
 SUSTITUCIONES = [

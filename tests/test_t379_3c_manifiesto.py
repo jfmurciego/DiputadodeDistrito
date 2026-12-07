@@ -20,8 +20,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_3c_workflows"  # copias de la 1.0.0 (legacy/ no entra en la imagen de CI)
-SHA_FIX = {"p00-cadena_1.0.0.yml": "5ac156f78fd8bdd95266d1da719a39198ce4421734f6520a12e765c855aab1a6",
-           "p00-campana_1.0.0.yml": "c68652d2f18b9de4a7c9c7e6d8640df4eba82c3600b27340931c89ddefc09ff6"}
+SHA_FIX = {"p00-cadena_1.0.0.yml": "96073110aa2051a21ef08451eb6d58014633826dc0e94911324bd5ef80e33967",
+           "p00-campana_1.0.0.yml": "4da89acf12cab46ecb95d694c738ea585ee2342c3166b85e92bb299520947cb5"}
 
 
 def fijo(nombre):
