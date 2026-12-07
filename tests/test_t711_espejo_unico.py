@@ -23,7 +23,7 @@ from herramientas import espejo_ine_ogc as esp  # noqa: E402
 from herramientas import espejo_unico as U  # noqa: E402
 from herramientas import subir_fuentes_r2 as S  # noqa: E402
 
-DIR = ROOT / "docs/ESTUDIOS/T711_ESPEJO_UNICO"
+DIR = ROOT / "docs" / "ESTUDIOS" / "T711_ESPEJO_UNICO"
 MAC = DIR / "espejo_mac.sh"
 WIN = DIR / "espejo_windows.ps1"
 

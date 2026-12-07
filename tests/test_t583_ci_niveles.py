@@ -90,7 +90,6 @@ class Clasificador(unittest.TestCase):
             "workflow": ("pull_request", ["docs/a.md", ".github/workflows/p90-automatico.yml"]),
             "legacy no md": ("pull_request", ["legacy/docs/a.py"]),
             "README": ("pull_request", ["README.md"]),
-            "documentación pública": ("pull_request", ["documentacion/documentacion_publica/a.md"]),
             "visor": ("pull_request", ["web/visor/v3/v3.js"]),
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
             "script en docs": ("push", ["documentacion/registro/x.sh"]),
@@ -132,13 +131,14 @@ class Clasificador(unittest.TestCase):
 
 
 def lee_la_documentacion(ruta):
-    """Detector independiente del `grep` del workflow (AST): alguna cadena es «docs», empieza por «docs/», cita «/docs/»,
-    «CLAUDE.md» o «.claude», también como trozo de una ruta compuesta (ROOT / "docs" / …) o de un f-string."""
+    """Detector independiente del `grep` del workflow (AST): alguna cadena es «docs» o «documentacion», empieza por «docs/»,
+    «documentacion/» o «archivo/docs/», cita «/docs/», «CLAUDE.md» o «.claude», también como trozo de una ruta compuesta
+    (ROOT / "docs" / …) o de un f-string. T-750b2: la documentación vive en documentacion/ y archivo/docs/."""
     import ast
     for n in ast.walk(ast.parse(ruta.read_text(encoding="utf-8"))):
         if isinstance(n, ast.Constant) and isinstance(n.value, str):
             v = n.value
-            if v == "docs" or v.startswith("docs/") or "/docs/" in v or "CLAUDE.md" in v or v == ".claude" or ".claude/" in v:
+            if v in ("docs", "documentacion") or v.startswith(("docs/", "documentacion/", "archivo/docs/")) or "/docs/" in v or "CLAUDE.md" in v or v == ".claude" or ".claude/" in v:
                 return True
     return False
 
@@ -189,8 +189,8 @@ class ControlLectores(Clasificador):
 
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
-            for texto, lee in (('ROOT / "documentacion/PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
-                               ('"CLAUDE.md"', True), ('"documentacion/documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
+            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion/PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
+                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)
 

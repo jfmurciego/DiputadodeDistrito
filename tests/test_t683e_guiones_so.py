@@ -15,9 +15,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MAC_683 = ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE" / "espejo_mac.sh"
-MAC_691 = ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011" / "espejo_mac.sh"
-PS_683 = ROOT / "docs/ESTUDIOS/T683_ESPEJO_INE" / "espejo_windows.ps1"
+MAC_683 = ROOT / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "espejo_mac.sh"
+MAC_691 = ROOT / "docs" / "ESTUDIOS" / "T691_ESPEJO_CENSO2011" / "espejo_mac.sh"
+PS_683 = ROOT / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "espejo_windows.ps1"
 TAM_REAL = 12_080_421  # bytes de los ficheros reales del propietario (CPRO=01, 2023)
 
 

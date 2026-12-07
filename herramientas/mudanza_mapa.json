@@ -1700,10 +1700,6 @@
     {
       "buscar": "LECTORES_DOC: 'docs/|[\"'']docs[\"'']|",
       "por": "LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|[\"'']docs[\"'']|[\"'']documentacion[\"'']|"
-    },
-    {
-      "buscar": "marca espejo_so '^(docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|",
-      "por": "marca espejo_so '^((docs|archivo/docs)/ESTUDIOS/(.+/)?espejo_mac\\.sh|(docs|archivo/docs)/ESTUDIOS/(.+/)?espejo_windows\\.ps1|"
     }
   ]
 }

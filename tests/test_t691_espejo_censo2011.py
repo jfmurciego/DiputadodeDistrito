@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "herramientas"))
 import subir_fuentes_r2 as S  # noqa: E402
 from tests.test_t670_subir_fuentes_r2 import CONT_A, CONT_B, CONT_C, R2Falso, Descargas, URL_A, URL_B, URL_C, indice, sha  # noqa: E402
 
-DIR = ROOT / "docs/ESTUDIOS/T691_ESPEJO_CENSO2011"
+DIR = ROOT / "docs" / "ESTUDIOS" / "T691_ESPEJO_CENSO2011"
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
 PS1 = (DIR / "espejo_windows.ps1").read_text(encoding="utf-8")
 CODIGO_PS = re.sub(r"(?m)(^|\s)#[^\n]*", "", re.sub(r"(?s)<#.*?#>", "", PS1))

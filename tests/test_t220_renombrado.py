@@ -27,7 +27,7 @@ SHA_TABLA = "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee"  
 # config/elecciones: contratos electorales con sha256 anclado en evidencias electorales (no cambian de contenido).
 # Rutas donde un id viejo es histórico o trazabilidad (se leen vía ddd_core.territorio_ids.resolver_id).
 EXENTOS = (
-    "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
+    "legacy/", "docs/", "documentacion/", "archivo/docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
     "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "datos/fuentes/observatorio_autonomicas/",
     "web/dashboard/", "operacion/infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
     "configuracion/notacion_territorial.csv", "configuracion/equivalencias_territorios.csv",

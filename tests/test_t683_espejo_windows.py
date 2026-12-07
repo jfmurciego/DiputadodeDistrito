@@ -9,7 +9,7 @@ from pathlib import Path
 
 from herramientas import espejo_ine_ogc as esp
 
-DIR = Path(__file__).resolve().parents[1] / "docs/ESTUDIOS/T683_ESPEJO_INE"
+DIR = Path(__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE"
 PS1 = (DIR / "espejo_windows.ps1").read_text(encoding="utf-8")
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
 CODIGO = re.sub(r"(?m)(^|\s)#[^\n]*", "", re.sub(r"(?s)<#.*?#>", "", PS1))  # sin la cabecera ni los comentarios

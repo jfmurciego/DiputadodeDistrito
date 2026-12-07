@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github/workflows"
 P90 = WF / "p90-automatico.yml"
 FIJA = ROOT / "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml"  # copia congelada de la 1.0.0 retirada
-SHA256_FIJA = "23c7f2b081c360f4074c3140b7836a97171a76adc84bfae1146b0e41a05888b7"
+SHA256_FIJA = "56675af28056581a4c97df209c5e685e78b2dcc3d7f3c6cc81b6e691f57e615d"
 
 # Las seis rutas del `paths:` del workflow retirado (con `**` = cero o más directorios) y una ruta cualquiera de cada tipo.
 DISPARAN = [

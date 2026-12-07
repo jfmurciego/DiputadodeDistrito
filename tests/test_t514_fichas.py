@@ -20,7 +20,7 @@ from pathlib import Path
 from herramientas import generar_tablero as gt
 
 RAIZ = Path(__file__).resolve().parents[1]
-PLAN = RAIZ / "docs" / ("PL" + "AN.md")  # solo se lee
+PLAN = RAIZ / "documentacion" / ("PL" + "AN.md")  # solo se lee
 BASE = RAIZ / "archivo/docs/tareas" / "SIN_FICHA.txt"
 ABIERTA = re.compile(r"^(PENDIENTE|EN_CURSO|EN CURSO|RETENIDA|REVISIÓN)\b")
 
