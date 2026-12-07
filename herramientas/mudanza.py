@@ -3,18 +3,23 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
-FECHA: 2026-12-06
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: fichero nuevo.
+CAMBIOS: 1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
+  normal (VERSIÓN + legacy: test_r015/t545), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
+  incoherentes. El control de huellas contra la base pasa a `mudanza.py huellas [--ref REF]` (compara el árbol con la rama destino; lo corren las PR de mudanza), porque el sha fijo
+  bloquearía cualquier cambio legítimo posterior del motor (T-754, fase 2).
+  1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/mudanza_v1.0.0_20261206.py
 USO:
   python herramientas/mudanza.py seco [--informe FICHERO]   informe de lo que cambiaría; no escribe nada
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
   python herramientas/mudanza.py verificar                   sale con 1 si queda una ruta vieja (lo usa tests/test_mudanza.py)
+  python herramientas/mudanza.py huellas [--ref REF]         sale con 1 si cambia un fichero de huella respecto a REF (por defecto origin/main)
 MAPA: herramientas/mudanza_mapa.json. Una referencia a un origen se reescribe solo si va seguida de `/` (ruta), o es un
   fichero de raíz con nombre propio, o es un literal de código (`ROOT / "visor"`, `Path("visor")`, `join(.., "visor")`) o una
   clave de YAML de ruta. Una ruta precedida de otra carpeta (`docs/x/visor/`) o de una URL no se toca. No se reescriben
@@ -352,7 +357,9 @@ def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: di
 
 def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, mapa: dict | None = None) -> list[str]:
     """Fallos de la excepción de gobernanza R015: un fichero eximido debe ser EXACTAMENTE lo que la mudanza reproduce desde su versión base.
-    Sin `.git` o sin el commit base solo se comprueba el sha256 registrado (cambiado o añadido después = fallo)."""
+    La excepción NO es un candado (T-750): un fichero cambiado (o borrado) después de la mudanza deja de estar exento y lo juzga la regla normal de
+    gobernanza; solo falla un fichero que sigue registrado con su sha256 y no es reproducible desde su versión base (con `.git` y el commit base), o
+    una lista incoherente con la base."""
     import hashlib
     mapa = mapa or cargar_mapa()
     datos = json.loads(base.read_text(encoding="utf-8"))
@@ -365,14 +372,8 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
                                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
     for ruta, info in sorted(datos["ficheros"].items()):
         f = raiz / ruta
-        if not f.is_file():
-            if ruta.startswith("legacy/") and not (raiz / ".git").exists():
-                continue  # la imagen de CI no lleva `legacy/` (.dockerignore): se comprueba con el checkout completo
-            fallos.append(f"{ruta}: no existe")
-            continue
-        if hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
-            fallos.append(f"{ruta}: cambiado después de la mudanza (no es mecánico)")
-            continue
+        if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+            continue  # borrado o cambiado después de la mudanza: ya no está exento, lo juzga la regla normal (VERSIÓN + legacy)
         if con_git:
             viejo = subprocess.check_output(["git", "show", f"{datos['commit_base']}:{info['origen']}"], cwd=raiz).decode("utf-8")
             if reproduce(viejo, info["origen"], ruta, mapa, orig) != f.read_text(encoding="utf-8"):
@@ -497,8 +498,30 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
     return res
 
 
+def huellas_distintas(ref: str = "origin/main") -> list[str]:
+    """Ficheros de huella (patrones `huellas` del mapa) cuyo contenido o ruta difiere entre el árbol de trabajo y `ref` (la rama destino)."""
+    import hashlib
+    mapa = cargar_mapa()
+    en_ref = _ficheros_de_huella(ref, mapa["huellas"])
+    malas = []
+    for ruta, sha in sorted(en_ref.items()):
+        f = RAIZ / ruta
+        if not f.is_file():
+            malas.append(f"huella: {ruta} ya no está en su ruta")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != sha:
+            malas.append(f"huella: {ruta} cambia respecto a {ref}")
+    return malas
+
+
+def cmd_huellas(args) -> int:
+    malas = huellas_distintas(args.ref)
+    for m in malas:
+        print(m)
+    return 1 if malas else 0
+
+
 def cmd_verificar(_args) -> int:
-    malas = rutas_viejas() + comprobar_lista() + comprobar_huellas()
+    malas = rutas_viejas() + comprobar_lista()
     for m in malas:
         print(m)
     return 1 if malas else 0
@@ -516,6 +539,9 @@ def main() -> int:
     b.add_argument("--ref", default="origin/main")
     b.set_defaults(f=cmd_base)
     sp.add_parser("refijar").set_defaults(f=cmd_refijar)
+    h = sp.add_parser("huellas")
+    h.add_argument("--ref", default="origin/main")
+    h.set_defaults(f=cmd_huellas)
     sp.add_parser("verificar").set_defaults(f=cmd_verificar)
     ap.add_argument("--mapa", type=Path, help="mapa alternativo (ajuste sobre un árbol ya mudado)")
     a = ap.parse_args()
