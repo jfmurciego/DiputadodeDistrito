@@ -25,7 +25,7 @@ def test_reproduces_n08_evidence_without_mutating_versioned_outputs():
     )
     before = {path: path.read_bytes() for path in paths}
 
-    result = verify(ROOT)
+    result = verify(ROOT / "motor")  # raíz del motor: resuelve los nombres lógicos con rutas_logicas
 
     assert result["status"] == "PASS"
     assert result["read_only"] is True

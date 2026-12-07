@@ -45,11 +45,11 @@ class MaestroSoloLectura(unittest.TestCase):
                         status=status, stage="TEST", reason="T-612",
                     )
                 rel = "territorios/demo/evidencia/catalogo/generation_preflight_2025.json"
-                (root / rel).parent.mkdir(parents=True, exist_ok=True)
-                (root / rel).write_text(json.dumps(evaluation) + "\n", encoding="utf-8")
+                (root / "motor" / rel).parent.mkdir(parents=True, exist_ok=True)  # T-754: rel es relativa a motor/
+                (root / "motor" / rel).write_text(json.dumps(evaluation) + "\n", encoding="utf-8")
                 register_evidence_path(
                     root_dir=root, territory_id="demo", edition="2025", evidence_path=rel,
-                    contract_path="motor/territorios/demo/config/demo_2025.yaml", evidence=evaluation,
+                    contract_path="territorios/demo/config/demo_2025.yaml", evidence=evaluation,
                 )
                 self.assertEqual(master.read_text(encoding="utf-8"), MASTER_TXT)
                 catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))

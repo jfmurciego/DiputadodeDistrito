@@ -8,26 +8,27 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MOTOR = ROOT / "motor"  # T-754: CAND y CAND_JSON son relativas a motor/
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import homologacion_candidaturas_2026 as h  # noqa: E402
 
 
-def _csv(ruta):
-    with (ROOT / ruta).open(encoding="utf-8", newline="") as fh:
+def _csv(ruta, base=ROOT):
+    with (base / ruta).open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(l for l in fh if not l.startswith("#")))
 
 
 class Candidaturas2026(unittest.TestCase):
     def test_cada_candidatura_proclamada_llena_los_escanos_del_rd(self):
-        esc = {r["codigo"]: int(r["escanos_2026"]) for r in _csv("motor/configuracion/escanos_oficiales_congreso_2026.csv")}
-        c = _csv(h.CAND)
+        esc = {r["codigo"]: int(r["escanos_2026"]) for r in _csv("configuracion/escanos_oficiales_congreso_2026.csv", MOTOR)}
+        c = _csv(h.CAND, MOTOR)
         self.assertEqual({r["codigo"] for r in c}, set(esc))  # 52 circunscripciones
         for r in c:
             if r["proclamada"] == "SI":
                 self.assertEqual(int(r["candidatos"]), esc[r["codigo"]], (r["provincia"], r["siglas"]))
 
     def test_cifras_del_boe(self):
-        c = _csv(h.CAND)
+        c = _csv(h.CAND, MOTOR)
         self.assertEqual(len(c), 551)
         self.assertEqual(sum(r["proclamada"] == "NO" for r in c), 21)
         self.assertEqual(sum(r["siglas"] == "VOX" for r in c), 51)  # BOE: 51 listas de VOX
@@ -35,8 +36,8 @@ class Candidaturas2026(unittest.TestCase):
 
     def test_sha256_del_csv(self):
         import json
-        meta = json.loads((ROOT / h.CAND_JSON).read_text(encoding="utf-8"))
-        self.assertEqual(meta["sha256_csv"], hashlib.sha256((ROOT / h.CAND).read_bytes()).hexdigest())
+        meta = json.loads((MOTOR / h.CAND_JSON).read_text(encoding="utf-8"))
+        self.assertEqual(meta["sha256_csv"], hashlib.sha256((MOTOR / h.CAND).read_bytes()).hexdigest())
 
 
 class Homologacion2026(unittest.TestCase):

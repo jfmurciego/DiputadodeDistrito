@@ -163,16 +163,16 @@ territories:
     def test_electoral_source_can_be_promoted_from_materialized_contract_without_declaration(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"motor/configuracion").mkdir(parents=True)
-            (root/"motor/territorios/demo/config/elecciones").mkdir(parents=True)
-            (root/"motor/territorios/demo/evidencia/catalogo").mkdir(parents=True)
-            election_contract=root/"motor/territorios/demo/config/elecciones/demo_2026.json"
+            (root/"configuracion").mkdir()
+            (root/"territorios/demo/config/elecciones").mkdir(parents=True)
+            (root/"territorios/demo/evidencia/catalogo").mkdir(parents=True)
+            election_contract=root/"territorios/demo/config/elecciones/demo_2026.json"
             election_contract.write_text(json.dumps({
                 "schema_family":"ddd-election","schema_version":"1.0.0",
                 "territory_id":"demo","election_id":"demo_2026","election_date":"2026-02-08",
                 "sources":[{"path":"inputs/results.json","sha256":"0"*64}],
             }),encoding="utf-8")
-            params=root/"motor/territorios/demo/config/demo_2025.yaml"
+            params=root/"territorios/demo/config/demo_2025.yaml"
             params.write_text(yaml.safe_dump({
                 "meta":{"territory_id":"demo","year":2025,"contract_level":"production_m01_m06","production_authorization":"AUTHORIZED"},
                 "modulos":{"modulo_07_agregar_resultados_electorales":{
@@ -195,7 +195,7 @@ territories:
                     }}
                 }]
             }
-            (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(
+            (root/"configuracion/catalogo_preparacion.yaml").write_text(
                 yaml.safe_dump(catalog,sort_keys=False),encoding="utf-8"
             )
             result=promote(
@@ -204,10 +204,10 @@ territories:
                 artifact_sha256="1"*64,declaration=None,election_id="demo_2026",source_commit="abc",
             )
             self.assertTrue(result["incorporation_enabled"] is False)
-            promoted_catalog=yaml.safe_load((root/"motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+            promoted_catalog=yaml.safe_load((root/"configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             promoted_state=promoted_catalog["territories"][0]["editions"]["2025"]
             receipt_path=root/promoted_state["evidence"]["electoral_source"]
-            self.assertIn("motor/territorios/demo/evidencia/fuentes_electorales/2025/", receipt_path.as_posix())
+            self.assertIn("territorios/demo/evidencia/fuentes_electorales/2025/", receipt_path.as_posix())
             receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertIsNone(receipt["declaration"])
             self.assertEqual(receipt["election_contract"],"territorios/demo/config/elecciones/demo_2026.json")

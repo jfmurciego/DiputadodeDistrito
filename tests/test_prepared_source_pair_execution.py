@@ -414,7 +414,7 @@ class GeometricReuseTests(unittest.TestCase):
             return data
 
         for territory_id, (receipt_rel, product_run) in cases.items():
-            receipt = json.loads(ruta_existente(root / "motor", receipt_rel).read_text(encoding="utf-8"))  # T-220: raíz de aee8215e
+            receipt = json.loads(ruta_existente(root, receipt_rel).read_text(encoding="utf-8"))  # T-220: raíz de aee8215e
             current = receipt["territorial_identity_sha256"]
             with self.subTest(territory=territory_id, source="id_viejo"):
                 # Con el recibo del M06 tal cual estaba (id viejo) la reconciliación del linaje NO habilita el reuso.

@@ -26,21 +26,21 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
                 (ev/f"{kind}_2025.json").write_text(json.dumps(payload),encoding="utf-8")
             catalog={"schema":"ddd-preparation-catalog/1.1","territories":[{
                 "territory_id":"demo","name":"Demo","editions":{"2025":{
-                    "contract_path":"motor/territorios/demo/config/demo.yaml",
+                    "contract_path":"territorios/demo/config/demo.yaml",
                     "territorial_sources_prepared":True,"electoral_source_prepared":True,
                     "territorial_product_available":True,"electoral_product_available":True,
                     "territorial_certification":"PASS","production_authorization":"AUTHORIZED",
                     "preparation_evidence":{"run_id":122,"artifact_name":"ddd-source-package-demo-2025-122","artifact_sha256":digest},
                     "evidence":{
-                        "territorial_product":"motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json",
-                        "electoral_source":"motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json",
-                        "electoral_product":"motor/territorios/demo/evidencia/catalogo/electoral_product_2025.json",
+                        "territorial_product":"territorios/demo/evidencia/catalogo/territorial_product_2025.json",
+                        "electoral_source":"territorios/demo/evidencia/catalogo/electoral_source_2025.json",
+                        "electoral_product":"territorios/demo/evidencia/catalogo/electoral_product_2025.json",
                     },
                     "last_valid_checkpoint":{"run_id":123,"stage":"M08"},
                 }}
             },{
                 "territory_id":"candidate","name":"Candidate","editions":{"2025":{
-                    "contract_path":"motor/territorios/candidate/config/candidate.yaml",
+                    "contract_path":"territorios/candidate/config/candidate.yaml",
                     "territorial_sources_prepared":False,"electoral_source_prepared":False,
                     "territorial_product_available":False,"electoral_product_available":False,
                     "territorial_certification":"PREFLIGHT","production_authorization":"PREFLIGHT",
@@ -59,7 +59,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td); (root/"motor/configuracion").mkdir(parents=True)
             catalog={"territories":[{"territory_id":"demo","name":"Demo","editions":{"2025":{
-                "contract_path":"motor/territorios/demo/config/demo.yaml",
+                "contract_path":"territorios/demo/config/demo.yaml",
                 "territorial_sources_prepared":True,"territorial_product_available":True,
                 "electoral_source_prepared":True,"electoral_product_available":True,
                 "territorial_certification":"PASS","production_authorization":"AUTHORIZED",

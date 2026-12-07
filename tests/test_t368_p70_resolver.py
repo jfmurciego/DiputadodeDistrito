@@ -23,8 +23,8 @@ class Resolutores(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.d)
-        (self.d / "motor/orchestracion").mkdir(parents=True)
-        (self.d / "motor/configuracion").mkdir(parents=True)
+        (self.d / "orchestracion").mkdir()
+        (self.d / "configuracion").mkdir()
 
     def catalogo(self, filas):
         (self.d / pr.CATALOGO).write_text(json.dumps({"territorios": filas}), encoding="utf-8")
@@ -51,7 +51,7 @@ class Resolutores(unittest.TestCase):
 
     def test_edicion_caso_feliz_y_respaldo_id_legacy(self):
         (self.d / pr.REGISTRO).write_text("territories:\n  aut01: {election_date: '2026-05-17'}\n", encoding="utf-8")
-        cat = self.d / "motor/territorios" / "aut01" / "evidencia" / "catalogo"
+        cat = self.d / "territorios" / "aut01" / "evidencia" / "catalogo"
         cat.mkdir(parents=True)
         (cat / "electoral_product_2025.json").write_text("{}", encoding="utf-8")
         import ddd_core.territorio_ids as ti

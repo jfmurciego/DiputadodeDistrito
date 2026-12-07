@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import alias_boe_espejo as ab  # noqa: E402
 
+MOTOR = ROOT / "motor"  # T-754: las constantes de ab son relativas a motor/
 FX = ROOT / "tests/fixtures/t345_composicion"
 ELEC = {"201512": "2015_12"}
 PROCLAMADAS = {"201111": "BOE-A-2011-16745", "201512": "BOE-A-2015-12734"}  # ids localizados en el sumario del día de publicación
@@ -109,7 +110,7 @@ class DecisionPropietario(unittest.TestCase):
 
     def test_tabla_versionada_tiene_exactamente_las_13_filas_de_d121(self):
         self.assertEqual(ab.comprobar(), [])
-        with (ROOT / ab.ACREDITADOS).open(encoding="utf-8", newline="") as fh:
+        with (MOTOR / ab.ACREDITADOS).open(encoding="utf-8", newline="") as fh:
             filas = [r for r in csv.DictReader(fh) if r["fuerza"] == "DECISION_PROPIETARIO"]
         self.assertEqual(sorted(f["provincia"] for f in filas), D121)
         self.assertEqual({(f["eleccion"], f["sigla_boe"], f["siglas_espejo"], f["fuente_boe"]) for f in filas},
@@ -119,11 +120,11 @@ class DecisionPropietario(unittest.TestCase):
     def test_comprobar_rechaza_filas_de_decision_fuera_de_la_lista(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            for rel in ("motor/orchestracion/fuente_nazioenbehatokia.json", ab.DECISION, ab.ACREDITADOS):
+            for rel in ("orchestracion/fuente_nazioenbehatokia.json", ab.DECISION, ab.ACREDITADOS):
                 (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(ROOT / rel, raiz / rel)
-            for rel in list((ROOT / "motor/configuracion").glob("resultados_oficiales_congreso_*")) + list((ROOT / ab.COMPOS).glob("*.json")):
-                dest = raiz / rel.relative_to(ROOT)
+                shutil.copy(MOTOR / rel, raiz / rel)
+            for rel in list((MOTOR / "configuracion").glob("resultados_oficiales_congreso_*")) + list((MOTOR / ab.COMPOS).glob("*.json")):
+                dest = raiz / rel.relative_to(MOTOR)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(rel, dest)
             self.assertEqual(ab.comprobar(raiz), [])

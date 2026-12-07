@@ -149,7 +149,7 @@ class GuionP80(unittest.TestCase):
         # territorio sintético: evidencia y publicado en una raíz temporal que replica las rutas que lee la herramienta
         self.raiz = self.tmp / "raiz"
         (self.raiz / "motor/herramientas").mkdir(parents=True)
-        for f in ("comparar_particion_p30.py", "p80_comparar_p30.sh"):
+        for f in ("comparar_particion_p30.py", "p80_comparar_p30.sh", "rutas_logicas.py"):  # T-754: la herramienta importa rutas_logicas
             (self.raiz / "motor/herramientas" / f).write_bytes((ROOT / "motor/herramientas" / f).read_bytes())
         ev = self.raiz / "motor/territorios" / "aut99" / "evidencia" / "generaciones_m06"
         ev.mkdir(parents=True)

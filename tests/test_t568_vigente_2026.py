@@ -85,7 +85,8 @@ def a_2026(r: Path) -> None:
     """Solo las 104 filas (sin contratos): el estado que el preflight y la 00 ven con la vigente en 2026."""
     f = v.universo(r)
     for rel, fn in ((v.REGISTRO, v.transformar_registro), (v.PREPARACION, v.transformar_preparacion)):
-        (r / rel).write_text(fn((r / rel).read_text(encoding="utf-8"), f)[0], encoding="utf-8")
+        m = r / "motor"  # T-754: constantes de la herramienta relativas a motor/
+        (m / rel).write_text(fn((m / rel).read_text(encoding="utf-8"), f)[0], encoding="utf-8")
 
 
 def preflight(r: Path, tid: str) -> tuple[int, dict]:
@@ -166,17 +167,17 @@ class Generador(unittest.TestCase):
             r = raiz_2023(Path(td))
             ajenos = [r / "motor/orchestracion/publicaciones_visor.json", r / "datos/abiertos/INDEX.json"]
             huellas = [hashlib.sha256(p.read_bytes()).hexdigest() for p in ajenos]
-            reg0 = (r / v.REGISTRO).read_bytes()
+            reg0 = (r / "motor" / v.REGISTRO).read_bytes()
             self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 3)  # sin contratos 2026: nada cambia
-            self.assertEqual((r / v.REGISTRO).read_bytes(), reg0)
-            with (r / v.CONTRATOS).open("a", encoding="utf-8") as fh:  # T-564 --escribir dejaría estos bloques
+            self.assertEqual((r / "motor" / v.REGISTRO).read_bytes(), reg0)
+            with (r / "motor" / v.CONTRATOS).open("a", encoding="utf-8") as fh:  # T-564 --escribir dejaría estos bloques
                 fh.writelines(f"  {x['election_id']}:\n    territory_id: {t}\n" for t, x in v.universo(r).items())
             self.assertEqual(v.main(["--escribir", "--root-dir", str(r)]), 0)
-            cfg = yaml.safe_load((r / v.VIGENTE).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((r / "motor" / v.VIGENTE).read_text(encoding="utf-8"))
             self.assertEqual(cfg["nacional"]["fechas"], ["2026-11-29"])
             nac22 = next(t for t in cfg["territorios"] if t["territory_id"] == "nac22")
             self.assertEqual((nac22["election_id"], nac22["fecha"]), ("congreso_huesca_2026-11-29", "2026-11-29"))
-            cabecera = (r / v.PREPARACION).read_text(encoding="utf-8").splitlines()[:25]
+            cabecera = (r / "motor" / v.PREPARACION).read_text(encoding="utf-8").splitlines()[:25]
             self.assertTrue(cabecera[0].startswith("# VERSIÓN: 1.2.0"))
             anterior = next(x for x in cabecera if x.startswith("# ANTERIOR: ")).removeprefix("# ANTERIOR: ")
             self.assertTrue((r / anterior).is_file())

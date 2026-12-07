@@ -133,7 +133,7 @@ class MaterializarConRelleno(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            pob = root / cfg["io"]["input"]["population_cip"]["paths"][0]
+            pob = root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]
             self.assertEqual(pob.read_text(encoding="utf-8").splitlines()[1:],
                              ["2020,2200101001,100,dato", "2020,2200101002,200,dato", "2020,2200101003,90,rellenada_año_cercano"])
 
@@ -150,7 +150,7 @@ class MaterializarConRelleno(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            filas = (root / cfg["io"]["input"]["population_cip"]["paths"][0]).read_text(encoding="utf-8").splitlines()[1:]
+            filas = (root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]).read_text(encoding="utf-8").splitlines()[1:]
             self.assertEqual(filas, ["2020,2200101001,100,dato", "2020,2200101002,120,repartida_madre", "2020,2200101003,80,repartida_hija"])
             self.assertEqual(120 + 80, 200)  # el total de la madre (200) se conserva
             # control negativo: si la tabla ya no trae esa población en la madre, falla cerrado

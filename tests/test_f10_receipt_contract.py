@@ -45,7 +45,7 @@ class F10ReceiptContractTests(unittest.TestCase):
             '70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/'
             '38091144559/receipt.json'
         )
-        receipt = json.loads((ROOT / 'motor' / receipt_rel).read_text(encoding='utf-8'))  # T-754: la ruta del registro es relativa a motor/
+        receipt = json.loads((ROOT / receipt_rel).read_text(encoding='utf-8'))
         registry = json.loads(
             (ROOT / 'docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
             .read_text(encoding='utf-8')
@@ -87,7 +87,7 @@ class F10ReceiptContractTests(unittest.TestCase):
 
         plan = build_plan(
             territory='Extremadura', edition='2025', execution_mode='reuse',
-            catalog=ROOT / 'motor/configuracion/catalogo_preparacion.yaml', root_dir=ROOT,
+            catalog=ROOT / 'configuracion/catalogo_preparacion.yaml', root_dir=ROOT,
             optimization_algorithm='Canónico', force_selected_algorithm=True,
         )
         self.assertFalse(plan['run_prepare_territorial'])
@@ -113,7 +113,7 @@ class F10ReceiptContractTests(unittest.TestCase):
             'AUTHENTIC_EVIDENCE_ONLY_HISTORICAL_PRODUCT_LINEAGE_PRESERVED',
             row['independent_source_evidence']['status'])
         self.assertFalse(row['independent_source_evidence']['promoted'])
-        product = json.loads((ROOT / 'motor/territorios/extremadura/evidencia/catalogo/territorial_product_2025.json').read_text())
+        product = json.loads((ROOT / 'territorios/extremadura/evidencia/catalogo/territorial_product_2025.json').read_text())
         self.assertEqual(40656175842, product['run_id'])
 
     def test_retagging_and_borrowing_historical_run_cannot_accredit_candidate(self):

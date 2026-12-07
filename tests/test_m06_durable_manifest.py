@@ -93,7 +93,7 @@ class DurableM06ManifestTests(unittest.TestCase):
                 "artifact_name": ref["artifact_name"], "artifact_sha256": ref["artifact_sha256"],
                 "decision": "PASS", "stage": "M06",
                 "source_commit": payload["identity"]["checkout_sha"],
-                "producer_manifest_path": "motor/territorios/demo/evidencia/generaciones_m06/100.json"}
+                "producer_manifest_path": "territorios/demo/evidencia/generaciones_m06/100.json"}
 
     def source(self):
         return {"run_id": 90, "artifact_name": "ddd-source-package-demo-2025-90",
@@ -104,7 +104,7 @@ class DurableM06ManifestTests(unittest.TestCase):
         payload = self.build()
         self.assertEqual(payload["schema"], "ddd.territorial-generation-manifest/1.0")
         self.assertEqual(payload["identity"]["workflow_run_id"], 100)
-        path = self.root / "motor/territorios/demo/evidencia/generaciones_m06/100.json"
+        path = self.root / "territorios/demo/evidencia/generaciones_m06/100.json"
         self.assertTrue(write_idempotent(path, payload))
         self.assertFalse(write_idempotent(path, payload))
 
@@ -117,7 +117,7 @@ class DurableM06ManifestTests(unittest.TestCase):
             json.dumps({"territory_id": "demo", "edition": "2025", "sha256": package_sha}),
             encoding="utf-8",
         )
-        catalog = self.root / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = self.root / "configuracion/catalogo_preparacion.yaml"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(yaml.safe_dump({"territories": [
             {"territory_id": "demo", "editions": {"2025": {
@@ -157,9 +157,9 @@ class DurableM06ManifestTests(unittest.TestCase):
 
     def test_promotion_links_the_exact_verified_manifest(self):
         payload = self.build()
-        manifest_path = self.root / "motor/territorios/demo/evidencia/generaciones_m06/100.json"
+        manifest_path = self.root / "territorios/demo/evidencia/generaciones_m06/100.json"
         write_idempotent(manifest_path, payload)
-        catalog = self.root / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = self.root / "configuracion/catalogo_preparacion.yaml"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(yaml.safe_dump({"territories": [{"territory_id": "demo", "name": "Demo",
             "editions": {"2025": {"contract_path": "contratos/demo.yaml", "evidence": {}}}}]}), encoding="utf-8")
@@ -167,16 +167,16 @@ class DurableM06ManifestTests(unittest.TestCase):
         promote(root_dir=self.root, kind="territorial_product", territory_id="demo", edition="2025",
                 run_id=100, artifact_name=ref["artifact_name"], artifact_sha256=ref["artifact_sha256"],
                 decision="PASS", source_commit=payload["identity"]["checkout_sha"],
-                producer_manifest_path="motor/territorios/demo/evidencia/generaciones_m06/100.json")
-        receipt = json.loads((self.root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json").read_text())
-        self.assertEqual(receipt["producer_manifest_path"], "motor/territorios/demo/evidencia/generaciones_m06/100.json")
+                producer_manifest_path="territorios/demo/evidencia/generaciones_m06/100.json")
+        receipt = json.loads((self.root / "territorios/demo/evidencia/catalogo/territorial_product_2025.json").read_text())
+        self.assertEqual(receipt["producer_manifest_path"], "territorios/demo/evidencia/generaciones_m06/100.json")
         self.assertEqual(receipt["source_commit"], payload["identity"]["checkout_sha"])
 
     def test_promotion_rejects_missing_and_mismatching_commit(self):
         payload = self.build()
         manifest_rel = "territorios/demo/evidencia/generaciones_m06/100.json"
         write_idempotent(self.root / manifest_rel, payload)
-        catalog = self.root / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = self.root / "configuracion/catalogo_preparacion.yaml"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(yaml.safe_dump({"territories": [{"territory_id": "demo", "name": "Demo",
             "editions": {"2025": {"contract_path": "contratos/demo.yaml", "evidence": {}}}}]}),
@@ -191,7 +191,7 @@ class DurableM06ManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "source_commit.*checkout_sha"):
             promote(**params, source_commit="c" * 40)
         self.assertFalse(
-            (self.root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json").exists()
+            (self.root / "territorios/demo/evidencia/catalogo/territorial_product_2025.json").exists()
         )
 
     def test_valid_receipt_source_commit_matches_checkout(self):
@@ -346,13 +346,13 @@ class DurableM06ManifestTests(unittest.TestCase):
 
     def test_old_m08_lineage_is_rejected_without_blocking_valid_m06(self):
         payload = self.build()
-        m06_manifest = self.root / "motor/territorios/demo/evidencia/generaciones_m06/100.json"
+        m06_manifest = self.root / "territorios/demo/evidencia/generaciones_m06/100.json"
         write_idempotent(m06_manifest, payload)
-        m06_receipt_path = self.root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json"
+        m06_receipt_path = self.root / "territorios/demo/evidencia/catalogo/territorial_product_2025.json"
         m06_receipt = self.receipt(payload)
         write_json(m06_receipt_path, m06_receipt)
 
-        m08_receipt_path = self.root / "motor/territorios/demo/evidencia/catalogo/electoral_product_2025.json"
+        m08_receipt_path = self.root / "territorios/demo/evidencia/catalogo/electoral_product_2025.json"
         write_json(m08_receipt_path, {
             "schema": "ddd.catalog-evidence/1.0", "kind": "electoral_product",
             "territory_id": "demo", "edition": "2025", "run_id": 200,
@@ -371,8 +371,8 @@ class DurableM06ManifestTests(unittest.TestCase):
                     "artifact_digest": "c" * 64, "executed": True, "result": "success",
                     "validation_decision": "VALIDADO"},
                ]}
-        write_json(self.root / "motor/territorios/demo/evidencia/ejecuciones_completas/200.json", m08)
-        electoral_source_path = self.root / "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+        write_json(self.root / "territorios/demo/evidencia/ejecuciones_completas/200.json", m08)
+        electoral_source_path = self.root / "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
         write_json(electoral_source_path, {
             "schema": "ddd.catalog-evidence/1.0", "kind": "electoral_source",
             "territory_id": "demo", "edition": "2025", "run_id": 91,
@@ -384,7 +384,7 @@ class DurableM06ManifestTests(unittest.TestCase):
             "artifact": "ddd-electoral-package-demo-92", "artifact_digest": "f" * 64,
             "executed": True, "result": "success", "validation_decision": "VALIDADO",
         })
-        write_json(self.root / "motor/territorios/demo/evidencia/ejecuciones_completas/200.json", m08)
+        write_json(self.root / "territorios/demo/evidencia/ejecuciones_completas/200.json", m08)
         result = validate_durable_assets(
             root_dir=self.root,
             state={"contract_path": "contratos/demo.yaml", "evidence": {
@@ -422,9 +422,9 @@ class DurableM06ManifestTests(unittest.TestCase):
 
     def test_standalone_m06_rejects_source_package_from_another_run(self):
         payload = self.build()
-        manifest_path = self.root / "motor/territorios/demo/evidencia/generaciones_m06/100.json"
+        manifest_path = self.root / "territorios/demo/evidencia/generaciones_m06/100.json"
         write_idempotent(manifest_path, payload)
-        receipt_path = self.root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json"
+        receipt_path = self.root / "territorios/demo/evidencia/catalogo/territorial_product_2025.json"
         write_json(receipt_path, self.receipt(payload))
         common = {"contract_path": "contratos/demo.yaml", "evidence": {
             "territorial_product": receipt_path.relative_to(self.root).as_posix()},

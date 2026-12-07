@@ -76,7 +76,7 @@ class AmbitoDeLaTabla(unittest.TestCase):
         self.assertNotIn("comunidad", filas(nac.name)[0])
         self.assertIn("autonomicas", p75.BLOQUES_AUT.name)
         self.assertIn("comunidad", filas(p75.BLOQUES_AUT.name)[0])
-        self.assertTrue((ROOT / p75.BLOQUES_AUT).is_file())
+        self.assertTrue((ROOT / "motor" / p75.BLOQUES_AUT).is_file())  # T-754: relativa a motor/
 
     def test_ninguna_tabla_nueva_se_cruza_con_el_otro_ambito(self):
         # una tabla nacional no casa filas por comunidad y la autonómica no tiene filas 2023-07 (generales)

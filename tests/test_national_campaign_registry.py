@@ -7,6 +7,8 @@ import csv
 import json
 from pathlib import Path
 
+from herramientas.rutas_logicas import raiz_motor, ruta
+
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMPAIGN = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
@@ -157,7 +159,8 @@ def test_active_implementation_paths_are_real_and_match_task_scope():
     by_id = {task["id"]: task for task in registry["tasks"]}
     for task_id in ("NAT-B-002", "NAT-I-001"):
         assert by_id[task_id]["files_affected"]
-        assert all((ROOT / rel).is_file() for rel in by_id[task_id]["files_affected"])
+        # Nombres lógicos (relativos a motor/; tests/ fuera): se resuelven con el mapa de rutas lógicas (T-754).
+        assert all(ruta(raiz_motor(ROOT), rel).is_file() for rel in by_id[task_id]["files_affected"])
 
 
 # Bridge function-style regressions into the repository's unittest CI.

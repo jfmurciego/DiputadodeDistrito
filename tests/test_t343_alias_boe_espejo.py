@@ -65,7 +65,7 @@ class PuertaConAlias(unittest.TestCase):
             ok, _ = generado()
             if editar:
                 editar(ok)
-            with (raiz / hc.ALIAS_CSV).open("w", encoding="utf-8", newline="") as fh:
+            with (raiz / "motor" / hc.ALIAS_CSV).open("w", encoding="utf-8", newline="") as fh:
                 w = csv.writer(fh, lineterminator="\n")
                 w.writerow(ab.CAB)
                 w.writerows(ok)
@@ -122,10 +122,10 @@ class PuertaConAlias(unittest.TestCase):
             doc["r"]["0200100001"][3] = [[0, 295000], [1, 195000], [2, 2500]]
             esp.write_text(json.dumps(doc), encoding="utf-8")
             import hashlib
-            with (raiz / hc.ALIAS_CSV).open(encoding="utf-8") as fh:
+            with (raiz / "motor" / hc.ALIAS_CSV).open(encoding="utf-8") as fh:
                 fila = next(f for f in csv.reader(fh) if f[1] == "02")
-            texto = (raiz / hc.ALIAS_CSV).read_text(encoding="utf-8").replace(fila[6], hashlib.sha256(esp.read_bytes()).hexdigest())
-            (raiz / hc.ALIAS_CSV).write_text(texto, encoding="utf-8")
+            texto = (raiz / "motor" / hc.ALIAS_CSV).read_text(encoding="utf-8").replace(fila[6], hashlib.sha256(esp.read_bytes()).hexdigest())
+            (raiz / "motor" / hc.ALIAS_CSV).write_text(texto, encoding="utf-8")
             c = hc.contraste_boe("201911", "02", esp, raiz)
             self.assertEqual((c["ok"], c["motivo"]), (False, "DEFECTO_SOBRE_TOLERANCIA"))  # ZZZ: 2.500 frente a 25.000 = 90 %
 

@@ -33,6 +33,7 @@ NEW = {"available": True, "geometric_reuse_compatible": True, "reason": "SOURCE_
 class RegistroParIdempotente(unittest.TestCase):
     def _run(self, stored: dict | None, rebuilt: dict, *, verify_only: bool = False):
         tmp = Path(tempfile.mkdtemp())
+        (tmp / "motor").mkdir()  # árbol temporal con motor/: la herramienta resuelve los datos bajo tmp/motor
         path = (
             tmp / "motor/territorios" / rebuilt["territory_id"] / "evidencia/pares_fuentes"
             / rebuilt["edition"] / f"{rebuilt['pair_sha256']}.json"

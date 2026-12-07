@@ -16,6 +16,7 @@ assert spec and spec.loader
 spec.loader.exec_module(adapter)
 
 TABLA = "motor/configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"
+TABLA_DATO = "configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"  # valor del contrato: relativo a motor/
 
 
 def _build(root: Path, **extra) -> dict:
@@ -39,7 +40,7 @@ class AdaptadorEquivalencia(unittest.TestCase):
             contract = _build(Path(td), section_equivalence=Path(TABLA))
         record = contract["section_reconciliation"]["equivalence_table"]
         self.assertEqual(record, {
-            "path": TABLA,
+            "path": TABLA_DATO,
             "sha256": hashlib.sha256((ROOT / TABLA).read_bytes()).hexdigest(),
             "source_column": "seccion_2026",
             "target_column": "seccion_2025",
@@ -52,7 +53,7 @@ class AdaptadorEquivalencia(unittest.TestCase):
             _build(Path(td), section_equivalence=Path(TABLA))
             contract, _ = load_election_contract(Path(td) / "package/contract/election_contract.json",
                                                  project_root=Path(td) / "package")
-        self.assertEqual(contract["section_reconciliation"]["equivalence_table"]["path"], TABLA)
+        self.assertEqual(contract["section_reconciliation"]["equivalence_table"]["path"], TABLA_DATO)
 
     def test_sin_argumento_el_contrato_no_cambia(self):
         with tempfile.TemporaryDirectory() as td:

@@ -25,6 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import legislatura_vigente as lv  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 
 WF = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: antes gestor-campanas.yml
 
@@ -36,7 +37,7 @@ class Configuracion(unittest.TestCase):
     def test_coincide_con_las_fuentes(self):
         self.assertEqual((ROOT / lv.CONFIG).read_text(encoding="utf-8"), lv.dump_config(lv.build_config(ROOT)))
         for path, sha in self.cfg["fuentes"].items():
-            self.assertEqual(lv._sha(ROOT / path), sha, path)
+            self.assertEqual(lv._sha(raiz_motor(ROOT) / path), sha, path)
 
     def test_71_territorios_52_nacionales_19_autonomicas(self):
         rows = [r for r in self.cfg["territorios"] if r["ambito"] != lv.VARIANT]
@@ -48,9 +49,9 @@ class Configuracion(unittest.TestCase):
                          [f"{i:02d}" for i in range(1, 20)])
 
     def test_fechas_y_claves_de_los_ficheros_con_fuente(self):
-        registry = yaml.safe_load((ROOT / lv.REGISTRY).read_text(encoding="utf-8"))["territories"]
+        registry = yaml.safe_load((raiz_motor(ROOT) / lv.REGISTRY).read_text(encoding="utf-8"))["territories"]
         prep = {t["territory_id"]: t for t in
-                yaml.safe_load((ROOT / lv.PREPARATION).read_text(encoding="utf-8"))["territories"]}
+                yaml.safe_load((raiz_motor(ROOT) / lv.PREPARATION).read_text(encoding="utf-8"))["territories"]}
         for r in self.cfg["territorios"]:
             self.assertEqual(r["fecha"], str(registry[r["territory_id"]]["election_date"]), r["territory_id"])
             self.assertEqual(r["fecha"], str(prep[r["territory_id"]]["election_date"]), r["territory_id"])

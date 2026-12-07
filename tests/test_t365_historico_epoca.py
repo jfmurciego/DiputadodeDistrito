@@ -36,8 +36,8 @@ class ContratosVersionados(unittest.TestCase):
     """Los cinco contratos versionados son coherentes con los ficheros acreditados que no cambian con la producción."""
 
     def test_k_y_huellas_de_cada_eleccion(self):
-        fr2 = json.loads((ROOT / che.FUENTES_R2).read_text(encoding="utf-8"))["fuentes"]
-        espejo = json.loads((ROOT / che.ESPEJO).read_text(encoding="utf-8"))["ficheros"]
+        fr2 = json.loads((ROOT / "motor" / che.FUENTES_R2).read_text(encoding="utf-8"))["fuentes"]
+        espejo = json.loads((ROOT / "motor" / che.ESPEJO).read_text(encoding="utf-8"))["ficheros"]
         for e in ELECCIONES:
             with self.subTest(eleccion=e):
                 c = json.loads(che.ruta_contrato(e).read_text(encoding="utf-8"))
@@ -184,7 +184,7 @@ class Materializar(unittest.TestCase):
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
             self.assertEqual(out.name, "nac22_h2019_11.yaml")
             self.assertEqual(cfg["territory_contract"]["k_districts"], 3)
-            pob = root / cfg["io"]["input"]["population_cip"]["paths"][0]
+            pob = root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]
             self.assertEqual(pob.read_text(encoding="utf-8").splitlines()[1:], ["2020,2200101001,10,dato", "2020,2200101002,20,dato"])
             self.assertEqual({x["role"] for x in cfg["generation_state"]["source_inputs"]}, {"population", "target_sectioning"})
 
@@ -330,7 +330,7 @@ class MaterializarZipReal(unittest.TestCase):
             out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
             geo = cfg["meta"]["historico_epoca"]["geometria"]
-            zip_n = root / next(x["path"] for x in cfg["generation_state"]["source_inputs"] if x["role"] == "target_sectioning")
+            zip_n = root / "motor" / next(x["path"] for x in cfg["generation_state"]["source_inputs"] if x["role"] == "target_sectioning")
             sha_n = next(x["sha256"] for x in cfg["generation_state"]["source_inputs"] if x["role"] == "target_sectioning")
             self.assertEqual(_sha(zip_n), sha_n)  # la huella de source_inputs es la del zip normalizado, no la del crudo
             self.assertEqual((geo["normalizado_sha256"], geo["origen_sha256"]), (sha_n, c["seccionado"]["sha256"]))

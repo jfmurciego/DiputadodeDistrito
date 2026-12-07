@@ -113,7 +113,7 @@ class VigentePorEleccion(unittest.TestCase):
         # nombres: descargar() usa el registro real del repo; se comprueba con un RAIZ temporal y gh simulado
         raiz = self.d / "raiz"
         (raiz / "motor/orchestracion").mkdir(parents=True)
-        (raiz / gn.REGISTRO).write_text(mixto.read_text())
+        (raiz / "motor" / gn.REGISTRO).write_text(mixto.read_text())
         pedidos = []
 
         def falso(cmd, **k):

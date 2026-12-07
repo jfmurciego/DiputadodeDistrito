@@ -77,7 +77,7 @@ def montar(td: Path, paq: bytes, votos=True, run_manifiesto=RUN, comp_extra="") 
         c.mkdir(parents=True)
         (c / "aut01_partidos.csv").write_text(VOTOS, encoding="utf-8")
         (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut01", "run_m08": run_manifiesto,
-                                                     "composicion_ruta": f"motor/datos/composicion/runs/aut01_{RUN}.csv",
+                                                     "composicion_ruta": f"datos/composicion/runs/aut01_{RUN}.csv",
                                                      "fuentes": {"composicion": sha(COMP.encode())},
                                                      "cuadre": {"ok": True, "aproximado_en_distrito": False, "nivel": "seccion"}}), encoding="utf-8")
     return td
@@ -103,7 +103,7 @@ class P75Aut(unittest.TestCase):
     def test_aut_ok_con_la_tabla_de_su_comunidad(self):
         inf, f, zips = self.correr()
         self.assertEqual(inf["eleccion"], "autonomicas")
-        self.assertEqual(inf["entradas"]["bloques"]["ruta"], "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
+        self.assertEqual(inf["entradas"]["bloques"]["ruta"], "configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
         a = f["aut01"]
         self.assertEqual((a["estado"], a["eleccion"], a["sin_casar_pct"], a["sin_bloque_pct"]), ("OK", "2026-05", 0.0, 2.5))  # XX: 5 de 200
         z = zipfile.ZipFile(io.BytesIO(zips["aut01"]))

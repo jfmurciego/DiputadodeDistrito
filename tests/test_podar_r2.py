@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import podar_r2 as pr  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 
 CAB = ["clave", "territorio", "run_id", "etapa", "tamano_bytes", "sha256", "motivo", "copia_que_conserva", "copia_clave", "copia_sha256"]
 K1, K2, TOP = "x/1/ddd-state-1-M01.zip", "x/1/ddd-state-1-M07.zip", "x/1/ddd-state-1-M08.zip"
@@ -111,7 +112,7 @@ class Principal(Base):
         (self.td / "docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         (self.td / pr.LISTA).write_bytes(self.lista.read_bytes())
         (self.td / "motor/orchestracion").mkdir(parents=True)
-        (self.td / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
+        (raiz_motor(self.td) / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
         self.r2[TOP] = "otro"
         sha = hashlib.sha256(self.lista.read_bytes()).hexdigest()
         env = {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}
@@ -221,7 +222,7 @@ class ArbolNuevo(unittest.TestCase):
         td = Path(tempfile.mkdtemp())
         (td / "motor/configuracion").mkdir(parents=True)
         import yaml
-        (td / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
+        (raiz_motor(td) / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
         return td
 
     def test_edicion_sin_sha_o_catalogo_vacio_falla_cerrado(self):
@@ -240,7 +241,7 @@ class ArbolNuevo(unittest.TestCase):
             w.writerow(CAB)
             w.writerow([P10_B, "", "", "P10", 5, "zb", "m", "", "", ""])
         (td / "motor/orchestracion").mkdir(parents=True)
-        (td / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
+        (raiz_motor(td) / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
         borradas = []
         with mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}), mock.patch.object(
                 pr, "clientes_r2", return_value=({P10_B: "zb"}.get, lambda t: True, borradas.append, lambda k: None)):

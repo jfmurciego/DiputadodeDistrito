@@ -534,7 +534,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             package = population_package(root, [("1112501001", 1_245_000)], population_year=2023, section_year=2023)
             first = materialize(root, "nac11", "2025", package, population_year="2023", section_year="2023")
             self.assertNotEqual(first.get("partition_mode"), "existing_contract")
-            path = root / first["contract_path"]
+            path = raiz_motor(root) / first["contract_path"]
             cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
             for section in (cfg["territory_contract"], cfg["validation"]):
                 section["population_cap_ratio"] = 1.15
@@ -719,7 +719,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             )
             result = materialize(root, "aut03", "2025", package, population_year="2025", section_year="2025")
             self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04")
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["validation"]["province_districts"], {"33": 45})
         finally:
             td.cleanup()
@@ -746,7 +746,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                         population_year=str(population_year),
                         section_year=str(section_year),
                     )
-                    contract_path = root / result["contract_path"]
+                    contract_path = raiz_motor(root) / result["contract_path"]
                     cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
                     self.assertEqual(
                         cfg["io"]["input"]["seccionado"]["path"],
@@ -807,7 +807,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 population_year="2023",
                 section_year="2023",
             )
-            contract_path = root / result["contract_path"]
+            contract_path = raiz_motor(root) / result["contract_path"]
             cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
             cfg["generation_state"]["source_inputs"][0]["sha256"] = "bad"
             contract_path.write_text(
@@ -834,7 +834,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             result = materialize(root, "aut03", "2025", package, population_year="2025", section_year="2025")
             self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04")
             self.assertEqual(result["k"], 45)
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["meta"]["contract_level"], "production_m01_m06")
             self.assertEqual(cfg["meta"]["production_authorization"], "AUTHORIZED")
             self.assertEqual(cfg["validation"]["province_districts"], {"33":45})
@@ -865,7 +865,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 result = materialize(root, territory_id, "2025", package, population_year="2025", section_year="2025")
                 self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04", territory_id)
                 self.assertEqual(result["k"], int(entry["k"]), territory_id)
-                cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+                cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
                 self.assertEqual(cfg["meta"]["production_authorization"], "AUTHORIZED", territory_id)
                 self.assertEqual(sum(cfg["validation"]["province_districts"].values()), int(entry["k"]), territory_id)
             finally:
@@ -876,7 +876,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         from tests._raiz_congelada import frozen_root
         ROOT = frozen_root()
         catalog = yaml.safe_load(
-            (ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+            (ROOT/"configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
         )
         rows = {row["territory_id"]: row for row in catalog["territories"]}
         expected = {
@@ -919,7 +919,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 territory=territory_id,
                 edition="2025",
                 execution_mode="reuse",
-                catalog=ROOT/"motor/configuracion/catalogo_preparacion.yaml",
+                catalog=ROOT/"configuracion/catalogo_preparacion.yaml",
                 root_dir=ROOT,
             )
             # Regla: si el recibo pre-M04 vigente acredita el contrato y el blob M02 no se reacredita;
@@ -944,7 +944,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         from tests._raiz_congelada import frozen_root
         ROOT = frozen_root()
         catalog = yaml.safe_load(
-            (ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+            (ROOT/"configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
         )
         rows = {row["territory_id"]: row for row in catalog["territories"]}
         for territory_id in ("illes_balears", "canarias"):
@@ -1376,7 +1376,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             self.assertEqual(["35-C02","35-C04","38-C01","38-C02","38-C04"], result["population_floor_exempt_partitions"])
             self.assertTrue(all(x["floor_exception_governed"] for x in result["partition_apportionment_audit"].values()))
             self.assertIn("38-C04", result["population_floor_exempt_partitions"])
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["validation"]["hard_partition_mode"], "physical_components")
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["bridge_admin_level_1_field"], "CPRO")
@@ -1410,7 +1410,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             self.assertEqual(["07-C02", "07-C03", "07-C04"], result["population_floor_exempt_partitions"])
             self.assertTrue(result["partition_apportionment_audit"]["07-C02"]["floor_exception_required"])
             self.assertTrue(all(x["floor_exception_governed"] for x in result["partition_apportionment_audit"].values()))
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["modulos"]["modulo_04_generar_semillas"]["province_field"], "DDD_PARTITION")
             self.assertEqual(cfg["validation"]["hard_partition_mode"], "physical_components")
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["bridge_admin_level_1_field"], "CPRO")

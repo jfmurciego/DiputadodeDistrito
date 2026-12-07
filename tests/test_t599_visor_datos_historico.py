@@ -116,7 +116,7 @@ class ResultadosLigerosHistorico(unittest.TestCase):
         salida = self.tmp / "epoca" / "2019-11"
         man = rl.generar(salida, self.registro, m08_dir=self.m08, eleccion="2019-11-10", kind="historico_m08")
         self.assertEqual(man["territorios"]["nac22"]["run_id"], "9999")
-        self.assertEqual(man["origen"], "motor/orchestracion/publicaciones_visor.json (historico_m08)")
+        self.assertEqual(man["origen"], "orchestracion/publicaciones_visor.json (historico_m08)")
         filas = (salida / "nac22.csv").read_text(encoding="utf-8").splitlines()
         self.assertEqual(filas[0], "distrito,poblacion,votos_totales,ganador,votos_ganador,porcentaje_ganador")
         self.assertEqual(filas[1], "1,1000,500,PSOE,300,60.0000")
@@ -126,7 +126,7 @@ class ResultadosLigerosHistorico(unittest.TestCase):
         salida = self.tmp / "vigente"
         man = rl.generar(salida, self.registro, m08_dir=self.m08)  # elección por defecto, kind canónico
         self.assertEqual(man["territorios"]["nac22"]["run_id"], "500")
-        self.assertEqual(man["origen"], "motor/orchestracion/publicaciones_visor.json (canonical_m08)")
+        self.assertEqual(man["origen"], "orchestracion/publicaciones_visor.json (canonical_m08)")
 
     def test_eleccion_historica_sin_entradas_falla_cerrado(self):
         with self.assertRaisesRegex(ValueError, "RESULTADOS_SIN_ENTRADAS"):

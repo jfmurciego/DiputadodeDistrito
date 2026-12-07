@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 from ddd_core.territorio_ids import id_legacy  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 
 H = "a" * 64
 
@@ -125,7 +126,7 @@ def raiz_congelada(tmp: Path) -> Path:
 class CatalogoVersionado(unittest.TestCase):
     def _comprobar(self, raiz: Path):
         cat = cp.generar(raiz)
-        versionado = (raiz / cp.SALIDA).read_text(encoding="utf-8")
+        versionado = (raiz_motor(raiz) / cp.SALIDA).read_text(encoding="utf-8")
         self.assertEqual(versionado, cp.serializar(cat),
                          "Regenera con: python motor/herramientas/catalogo_procedencia.py")
         self.assertEqual(cat["resumen"]["errores"], 0, cp.informe(cat))
@@ -173,7 +174,7 @@ class ProcedenciaPorEleccion(unittest.TestCase):
 
 class MotorYResultadosOficiales(unittest.TestCase):
     def test_motor_y_fuente_de_resultados(self):
-        cat = json.loads((ROOT / cp.SALIDA).read_text(encoding="utf-8"))
+        cat = json.loads((raiz_motor(ROOT) / cp.SALIDA).read_text(encoding="utf-8"))
         version = re.search(r'^version\s*=\s*"([^"]+)"',
                             (ROOT / "motor/paquetes/deslinde/pyproject.toml").read_text(encoding="utf-8"), re.M).group(1)
         self.assertEqual(cat["motor"], {"nombre": "Deslinde", "version": version})

@@ -705,7 +705,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
     def test_historical_real_targets_require_reaccreditation_before_generation(self):
         ROOT = frozen_root()  # caso real congelado en aee8215e
-        catalog = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = ROOT / "configuracion/catalogo_preparacion.yaml"
         for territory_id in REAL_TARGETS:
             with self.subTest(territory=territory_id):
                 state, contract_path, _ = self._state_and_contract(territory_id)
@@ -744,7 +744,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
     def test_00_reuse_plan_reaccredits_historical_real_targets(self):
         ROOT = frozen_root()  # caso real congelado en aee8215e
-        catalog = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = ROOT / "configuracion/catalogo_preparacion.yaml"
         for territory_id in REAL_TARGETS:
             with self.subTest(territory=territory_id):
                 plan = build_plan(
@@ -1089,7 +1089,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         # Caso histórico congelado en aee8215e: los archipiélagos generaron después su M06.
         from tests._raiz_congelada import frozen_root
         ROOT = frozen_root()
-        catalog = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = ROOT / "configuracion/catalogo_preparacion.yaml"
 
         reuse = build_plan(
             territory="illes_balears",
@@ -1308,7 +1308,7 @@ class AccreditedMunicipalDiscontinuityGateTests(unittest.TestCase):
         ROOT = frozen_root()  # caso real congelado en aee8215e
         from herramientas._resolver_ejecucion_completa_core import _accredited_municipal_disconnections_match
 
-        contract_path = ROOT / "motor/territorios/cataluna/config/cataluna_2025.yaml"
+        contract_path = ROOT / "territorios/cataluna/config/cataluna_2025.yaml"  # raíz congelada plana
         cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
         declarations = cfg["validation"]["topology_accreditation"]["administrative_components"]
         self.assertEqual(["municipality:25234"], [row["admin_scope"] for row in declarations])

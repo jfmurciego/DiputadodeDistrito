@@ -189,7 +189,7 @@ class MaterializarConSinSeccionado(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            pob = root / cfg["io"]["input"]["population_cip"]["paths"][0]
+            pob = root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]  # valor relativo a motor/
             self.assertEqual(pob.read_text(encoding="utf-8").splitlines()[1:],
                              ["2020,2200101001,17,dato", "2020,2200101002,20,dato"])
 

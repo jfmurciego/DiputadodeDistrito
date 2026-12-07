@@ -30,6 +30,7 @@ from herramientas.persistir_producto_electoral_operacional import (
     recovery_context_fingerprint,
 )
 from herramientas.resolver_ejecucion_completa import build_plan
+from herramientas.rutas_logicas import raiz_motor
 from tests.test_registro_producto_electoral_concurrencia import (
     SOURCE_COMMIT,
     clone,
@@ -624,7 +625,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
                 territory=territory_name,
                 edition="2025",
                 execution_mode="reuse",
-                catalog=ROOT / "motor/configuracion/catalogo_preparacion.yaml",
+                catalog=raiz_motor(ROOT) / "configuracion/catalogo_preparacion.yaml",
                 root_dir=ROOT,
                 optimization_algorithm="Canónico",
                 force_selected_algorithm=True,
@@ -649,7 +650,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
                     territory=territory_name,
                     edition="2025",
                     execution_mode="reuse",
-                    catalog=ROOT / "motor/configuracion/catalogo_preparacion.yaml",
+                    catalog=raiz_motor(ROOT) / "configuracion/catalogo_preparacion.yaml",
                     root_dir=ROOT,
                     optimization_algorithm="Canónico",
                     force_selected_algorithm=True,
@@ -800,7 +801,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         plan = build_plan(territory="Ceuta", edition="2025", execution_mode="reuse",
-                          catalog=ROOT / "motor/configuracion/catalogo_preparacion.yaml", root_dir=ROOT,
+                          catalog=ROOT / "configuracion/catalogo_preparacion.yaml", root_dir=ROOT,
                           optimization_algorithm="Canónico", force_selected_algorithm=True)
         self.assertTrue(plan["run_prepare_territorial"])
 
@@ -818,7 +819,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
             territory="Ceuta",
             edition="2025",
             execution_mode="reuse",
-            catalog=ROOT / "motor/configuracion/catalogo_preparacion.yaml",
+            catalog=ROOT / "configuracion/catalogo_preparacion.yaml",
             root_dir=ROOT,
             optimization_algorithm="Canónico",
             force_selected_algorithm=True,
@@ -926,7 +927,7 @@ class FullRunRecoveryContractTests(unittest.TestCase):
                 "--electoral-recovery-digest", M08_DIGEST,
                 "--electoral-recovery-source-commit", CANDIDATE_SHA,
                 "--electoral-recovery-origin-manifest",
-                f"motor/territorios/{TERRITORY}/evidencia/ejecuciones_completas/{CANDIDATE_RUN}.json",
+                f"territorios/{TERRITORY}/evidencia/ejecuciones_completas/{CANDIDATE_RUN}.json",
                 "--electoral-recovery-registration-status", "REGISTERED",
                 "--electoral-recovery-receipt-accredited", str(receipt_ok).lower(),
                 "--electoral-recovery-catalog-accredited", str(catalog_ok).lower(),

@@ -24,10 +24,11 @@ import licencias_fuentes as lf  # noqa: E402
 
 
 def raiz_con_entradas(tmp: Path) -> Path:
+    (tmp / "motor").mkdir()  # T-754: árbol como el del repositorio (lo del motor bajo motor/)
     for rel in cp.ENTRADAS.values():
-        destino = tmp / rel
+        destino = cp._fisica(tmp, rel)
         destino.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / rel, destino)
+        shutil.copy(cp._fisica(ROOT, rel), destino)
     return tmp
 
 
@@ -39,7 +40,7 @@ class CatalogoVeraz(unittest.TestCase):
     def test_quitar_la_copia_del_indice_hace_avisar(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = raiz_con_entradas(Path(d))
-            ruta = raiz / cp.ENTRADAS["r2"]
+            ruta = cp._fisica(raiz, cp.ENTRADAS["r2"])
             idx = json.loads(ruta.read_text(encoding="utf-8"))
             # aut01 es «andalucia» en la ruta vieja: se quitan las copias de las dos rutas
             claves = [k for k, v in idx["artefactos"].items() if v["territorio"] in ("aut01", "andalucia")]
@@ -82,7 +83,7 @@ class LicenciasFuentes(unittest.TestCase):
     def test_comprobar_falla_si_la_frase_ya_no_consta(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)
-            for rel in (lf.INDICE, lf.TABLA, lf.CONTRATOS):
+            for rel in (lf.INDICE, lf.TABLA, "motor/" + lf.CONTRATOS):  # T-754: CONTRATOS es relativa a motor/
                 (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / rel, raiz / rel)
             (raiz / lf.TABLA).write_text("sin licencias", encoding="utf-8")

@@ -43,11 +43,11 @@ class Congreso350Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.twins = {p["territory_id"]: p for p in g350.provinces(ROOT)}
         cls.pilots = {p["territory_id"]: p for p in load_pilot_territories()}
-        cls.csv_sha = hashlib.sha256((ROOT / g350.SEATS).read_bytes()).hexdigest()
+        cls.csv_sha = hashlib.sha256((ROOT / "motor" / g350.SEATS).read_bytes()).hexdigest()
 
     def test_k_is_the_official_2023_seat_count(self):
         seats = {}
-        with (ROOT / g350.SEATS).open(encoding="utf-8") as fh:
+        with (ROOT / "motor" / g350.SEATS).open(encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
                 seats[row["codigo"]] = int(row["escanos_circunscripcion"])
         self.assertEqual(350, sum(seats.values()))

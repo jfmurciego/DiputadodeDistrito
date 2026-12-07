@@ -37,7 +37,7 @@ class BloquesAutonomicas(unittest.TestCase):
         self.assertEqual(self.fila("aut09", "F.N.C.")["bloque_propuesto"], "")
 
     def test_alias_por_comunidad(self):
-        a = ROOT / ba.SAL_ALIAS
+        a = ROOT / "motor" / ba.SAL_ALIAS
         self.assertEqual(dv.cargar_alias(a, "2026-05", "aut01")["PSOE-A"], "PSOE")
         self.assertEqual(dv.cargar_alias(a, "2023-05", "aut15")["PSN-PSOE"], "PSOE")
 
@@ -57,20 +57,20 @@ class BloquesAutonomicas(unittest.TestCase):
                     rows = list(csv.DictReader(fi))
                     w.writerows([r["distrito"], r["partido"], r["votos"]] for r in rows)
                 self.assertEqual(sum(int(r["votos"]) for r in rows if r["partido"] == ide), literal)
-                dv.generar(p31, ROOT / ba.SAL_BLOQUES, ele, Path(t) / "o.csv", Path(t) / "m.json", None, ROOT / ba.SAL_ALIAS, aut)
+                dv.generar(p31, ROOT / "motor" / ba.SAL_BLOQUES, ele, Path(t) / "o.csv", Path(t) / "m.json", None, ROOT / "motor" / ba.SAL_ALIAS, aut)
                 import json
                 self.assertEqual(json.loads((Path(t) / "m.json").read_text())["sin_casar"]["votos"], 0)
 
     def test_alias_por_comunidad_exige_comunidad(self):
         with self.assertRaises(ValueError):
-            dv.cargar_alias(ROOT / ba.SAL_ALIAS, "2026-05")
+            dv.cargar_alias(ROOT / "motor" / ba.SAL_ALIAS, "2026-05")
 
     def test_comunidad_sin_alias_falla(self):
         with self.assertRaises(ValueError):
-            dv.generar("x", ROOT / ba.SAL_BLOQUES, "2026-05", "y", comunidad="aut01")
+            dv.generar("x", ROOT / "motor" / ba.SAL_BLOQUES, "2026-05", "y", comunidad="aut01")
 
     def test_la_tabla_escrita_coincide(self):
-        with (ROOT / ba.SAL_BLOQUES).open(encoding="utf-8", newline="") as fh:
+        with (ROOT / "motor" / ba.SAL_BLOQUES).open(encoding="utf-8", newline="") as fh:
             self.assertEqual(len(list(csv.DictReader(fh))), len(self.bloques))
 
 

@@ -40,6 +40,7 @@ from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 from herramientas import generar_contratos_infoelectoral_2026 as g  # noqa: E402
 from herramientas import homologacion_candidaturas_2026 as hc  # noqa: E402
 from herramientas import vigente_congreso_2026 as v  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 from herramientas.resolver_eleccion_vigente import datos_oficiales_pendientes, errores_ruta_03  # noqa: E402
 
 URL = "https://ejemplo.invalid/02202611_MESA.zip"  # no es de Interior: la URL oficial la da el propietario
@@ -74,7 +75,7 @@ def _l10(prov, ccaa, muni, sec, mesa, code, votos) -> str:
 
 
 def circunscripciones() -> list[dict]:
-    return yaml.safe_load((ROOT / g.UNIVERSO).read_text(encoding="utf-8"))["circunscripciones"]
+    return yaml.safe_load((raiz_motor(ROOT) / g.UNIVERSO).read_text(encoding="utf-8"))["circunscripciones"]
 
 
 def zip_sintetico(destino: Path, *, sin: set[str] = frozenset(), prefijo_miembros: str = "022611", voto_extra: int = 0,
@@ -131,7 +132,7 @@ def raiz_temporal(td: Path) -> Path:
 
 
 def filas_registro(raiz: Path) -> list[tuple]:
-    reg = yaml.safe_load((raiz / v.REGISTRO).read_text(encoding="utf-8"))["territories"]
+    reg = yaml.safe_load((raiz_motor(raiz) / v.REGISTRO).read_text(encoding="utf-8"))["territories"]
     return [(tid, e["election_id"], "registered_identity_pending_source", datos_oficiales_pendientes(e))
             for tid, e in reg.items() if tid.startswith("nac")]
 
@@ -171,13 +172,13 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
     def test_pasos_1_a_3_contratos_marca_y_carga_de_las_52(self):
         raiz, z = self.raiz, self.zip
         # Paso 1: generar + escribir (CLI, como en la hoja del Operador); la CI no baja nada ni toca el repositorio.
-        antes = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+        antes = (raiz_motor(raiz) / g.CONTRATOS).read_text(encoding="utf-8")
         buf = io.StringIO()
         from contextlib import redirect_stdout
         with redirect_stdout(buf):
             self.assertEqual(g.main(["generar", "--zip", str(z), "--source-url", URL, "--root-dir", str(raiz), "--escribir"]), 0)
         self.assertIn("52 contratos válidos", buf.getvalue())
-        despues = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+        despues = (raiz_motor(raiz) / g.CONTRATOS).read_text(encoding="utf-8")
         self.assertIn("# VERSIÓN: 1.3.0 · FECHA: 2026-11-29", despues)
         self.assertEqual(next((raiz / "legacy/configuracion").glob("contratos_infoelectoral_v*.yaml")).read_text(encoding="utf-8"), antes)
         contratos = yaml.safe_load(despues)["contracts"]
@@ -194,7 +195,7 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
         self.assertEqual(len([e for e in errores if e[1].endswith("_2026-11-29")]), 52)
         # Paso 3: quitar las marcas (vigente_congreso_2026 --escribir) y cargar.
         self.assertEqual(v.main(["--escribir", "--root-dir", str(raiz)]), 0)
-        self.assertNotIn("PENDIENTES", (raiz / v.REGISTRO).read_text(encoding="utf-8"))
+        self.assertNotIn("PENDIENTES", (raiz_motor(raiz) / v.REGISTRO).read_text(encoding="utf-8"))
         self.assertEqual(errores_ruta_03(filas_registro(raiz), set(contratos)), [])
         # La 03 por línea de órdenes (como P12) en una provincia, y en proceso las 52 con los totales de la especificación.
         csv_soria = raiz / "soria.csv"
@@ -215,10 +216,10 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
             self.assertEqual(len(filas_csv), 3, c["codigo"])  # mesa A: 2 candidaturas; mesa U: 1
             self.assertEqual({f["codigo_provincia"] for f in filas_csv}, {c["codigo"]})
         # No pisa: una segunda escritura falla y deja el fichero como está.
-        antes2 = (raiz / g.CONTRATOS).read_bytes()
+        antes2 = (raiz_motor(raiz) / g.CONTRATOS).read_bytes()
         with self.assertRaises(ValueError):
             g.escribir(g.contratos(z, source_url=URL, root=raiz), raiz)
-        self.assertEqual((raiz / g.CONTRATOS).read_bytes(), antes2)
+        self.assertEqual((raiz_motor(raiz) / g.CONTRATOS).read_bytes(), antes2)
 
 
 class FallosQueParanSinEscribir(unittest.TestCase):
@@ -229,11 +230,11 @@ class FallosQueParanSinEscribir(unittest.TestCase):
 
     def _generar(self, z: Path, url: str = URL) -> int:
         raiz = raiz_temporal(self.td / "x")
-        antes = (raiz / g.CONTRATOS).read_bytes()
+        antes = (raiz_motor(raiz) / g.CONTRATOS).read_bytes()
         from contextlib import redirect_stdout
         with redirect_stdout(io.StringIO()):
             rc = g.main(["generar", "--zip", str(z), "--source-url", url, "--root-dir", str(raiz), "--escribir"])
-        self.assertEqual((raiz / g.CONTRATOS).read_bytes(), antes, "no debe escribir tras un fallo")
+        self.assertEqual((raiz_motor(raiz) / g.CONTRATOS).read_bytes(), antes, "no debe escribir tras un fallo")
         self.assertEqual(list((raiz / "legacy").rglob("*.yaml")), [])
         return rc
 

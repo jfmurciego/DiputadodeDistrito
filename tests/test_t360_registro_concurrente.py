@@ -403,9 +403,9 @@ class FallaCerradoYSalidas(unittest.TestCase):
         from herramientas import persistir_producto_electoral_operacional as pe
 
         def promover(*, root_dir, territory_id, edition, **_):
-            for rel in (pe.CATALOG, pe._receipt_path(territory_id, edition)):
-                (root_dir / rel).parent.mkdir(parents=True, exist_ok=True)
-                (root_dir / rel).write_text("{}\n", encoding="utf-8")
+            for ruta in (root_dir / pe.CATALOG, pe.raiz_motor(root_dir) / pe._receipt_path(territory_id, edition)):
+                ruta.parent.mkdir(parents=True, exist_ok=True)
+                ruta.write_text("{}\n", encoding="utf-8")
         with self._catalogo_roto(), \
                 mock.patch.object(pe, "promote", promover), \
                 mock.patch.object(pe, "validate_repository", lambda **_: None), \

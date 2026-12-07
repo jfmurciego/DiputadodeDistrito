@@ -78,7 +78,7 @@ class Paso03Equivalencia(unittest.TestCase):
                             "--publisher", "Minsait", *args], cwd=ROOT, check=True, capture_output=True, text=True)
             contrato = json.loads((out / "contract/election_contract.json").read_text(encoding="utf-8"))
         self.assertEqual(contrato["section_reconciliation"]["equivalence_table"]["path"],
-                         "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
+                         "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
 
 
 if __name__ == "__main__":
