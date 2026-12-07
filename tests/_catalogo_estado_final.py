@@ -65,6 +65,8 @@ def _json(ruta: Path) -> dict:
 def aplicar_estado_final(raiz: Path) -> list[str]:
     """Pone nac01..nac52 preparadas (paquete nuevo) y cerradas (mapa M06 nuevo). Devuelve los ids tocados."""
     m = raiz / "motor" if (raiz / "motor").is_dir() else raiz  # T-754: las rutas del catálogo son relativas a motor/
+    if Path(raiz).resolve().is_relative_to(ROOT.resolve()):  # T-754: nunca sobre el repositorio vivo (escribe datos de prueba)
+        raise ValueError(f"aplicar_estado_final sobre el repositorio: {raiz}")
     cp = m / "configuracion/catalogo_preparacion.yaml"
     cat = yaml.safe_load(cp.read_text(encoding="utf-8"))
     tocados = []
