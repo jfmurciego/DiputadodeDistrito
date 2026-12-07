@@ -32,7 +32,7 @@ class DashboardPages(unittest.TestCase):
         def receipt(kind):
             rel=(state.get("evidence") or {}).get(kind)
             self.assertTrue(rel)
-            data=json.loads((ROOT/rel).read_text(encoding="utf-8"))
+            data=json.loads((ROOT/"motor"/rel).read_text(encoding="utf-8"))
             self.assertTrue(mismo_territorio(data["territory_id"],"aut12"))  # T-220: evidencia con el id viejo
             self.assertEqual(str(data["edition"]),"2025")
             self.assertRegex(str(data["artifact_sha256"]).removeprefix("sha256:"),r"^[0-9a-f]{64}$")

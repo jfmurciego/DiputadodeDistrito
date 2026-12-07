@@ -48,7 +48,7 @@ territories:
 
 def _prov(cod, nac, estado, k, sin_seccionado=()):
     return {"territorio": nac, "provincia": f"P{cod}", "K": k, "estado": estado,
-            "contrato_base": {"ruta": f"motor/territorios/{nac}/config/{nac}_2025.yaml", "sha256": "0" * 64},
+            "contrato_base": {"ruta": f"territorios/{nac}/config/{nac}_2025.yaml", "sha256": "0" * 64},
             "poblacion": {"secciones_sin_seccionado": list(sin_seccionado)}}
 
 
@@ -89,9 +89,9 @@ class Filas(Base):
         ok = f["nac01_h2019_11"]
         self.assertEqual((ok["territory_declared"], ok["preparation_status"], ok["territorial_contract_complete"]),
                          (True, "READY_INITIAL", True))
-        self.assertEqual(ok["contract_path"], "motor/territorios/nac01/config/nac01_h2019_11.yaml")
-        self.assertEqual(ok["territorial_source_declaration"], "motor/configuracion/historico_epoca/contrato_2019_11.json")
-        self.assertEqual(ok["historico_epoca"], {"eleccion": "2019-11", "contrato": "motor/configuracion/historico_epoca/contrato_2019_11.json",
+        self.assertEqual(ok["contract_path"], "territorios/nac01/config/nac01_h2019_11.yaml")
+        self.assertEqual(ok["territorial_source_declaration"], "configuracion/historico_epoca/contrato_2019_11.json")
+        self.assertEqual(ok["historico_epoca"], {"eleccion": "2019-11", "contrato": "configuracion/historico_epoca/contrato_2019_11.json",
                                                  "contrato_sha256": self.sha(), "estado": "LISTA", "K": 4})
 
     def test_bloqueada_o_sin_seccionado_no_se_declara(self):

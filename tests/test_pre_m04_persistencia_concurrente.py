@@ -37,8 +37,8 @@ def _state(tid: str, *, with_product: bool = False) -> dict:
     state = {
         "territory_declared": True,
         "preparation_status": "READY",
-        "contract_path": f"motor/territorios/{tid}/config/{tid}_2025.yaml",
-        "territorial_source_declaration": f"motor/territorios/{tid}/config/fuentes.yaml",
+        "contract_path": f"territorios/{tid}/config/{tid}_2025.yaml",
+        "territorial_source_declaration": f"territorios/{tid}/config/fuentes.yaml",
         "electoral_source_declaration": None,
         "territorial_sources_prepared": True,
         "territorial_contract_complete": True,
@@ -55,10 +55,10 @@ def _state(tid: str, *, with_product: bool = False) -> dict:
     if with_product:
         state["evidence"] = {
             "territorial_product": (
-                f"motor/territorios/{tid}/evidencia/catalogo/territorial_product_2025.json"
+                f"territorios/{tid}/evidencia/catalogo/territorial_product_2025.json"
             ),
             "territorial_product_source_lineage": (
-                f"motor/territorios/{tid}/evidencia/catalogo/"
+                f"territorios/{tid}/evidencia/catalogo/"
                 "territorial_product_source_lineage_2025.json"
             ),
         }
@@ -246,7 +246,7 @@ def persist(
         territory_id=tid,
         edition="2025",
         run_id=run_id,
-        contract_path=f"motor/territorios/{tid}/config/{tid}_2025.yaml",
+        contract_path=f"territorios/{tid}/config/{tid}_2025.yaml",
         candidate_evidence=candidate_path,
         source_commit=source_sha,
         target_branch="main",
@@ -332,10 +332,10 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
                 encoding="utf-8",
             )
             evidence_rel = (
-                "motor/territorios/alpha/evidencia/catalogo/"
+                "territorios/alpha/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
-            evidence_path = checkout / evidence_rel
+            evidence_path = checkout / "motor" / evidence_rel
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text(
                 json.dumps(candidate_payload, ensure_ascii=False, indent=2) + "\n",
@@ -346,7 +346,7 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
                 territory_id="alpha",
                 edition="2025",
                 evidence_path=evidence_rel,
-                contract_path="motor/territorios/alpha/config/alpha_2025.yaml",
+                contract_path="territorios/alpha/config/alpha_2025.yaml",
                 evidence=candidate_payload,
             )
 
@@ -405,7 +405,7 @@ esac
 
             github_output = base / "github-output.txt"
             env = os.environ.copy()
-            env.pop("PYTHONPATH", None)
+            env["PYTHONPATH"] = str(checkout / "motor")  # T-754: el workflow fija PYTHONPATH=<workspace>/motor
             env.update(
                 {
                     "PATH": str(shim_dir) + os.pathsep + env.get("PATH", ""),
@@ -415,7 +415,7 @@ esac
                     "TERRITORY_ID": "alpha",
                     "EDITION": "2025",
                     "RUN_ID": str(run_id),
-                    "CONTRACT_PATH": "motor/territorios/alpha/config/alpha_2025.yaml",
+                    "CONTRACT_PATH": "territorios/alpha/config/alpha_2025.yaml",
                     "SOURCE_COMMIT": fake_source_sha,
                     "TARGET_BRANCH": "main",
                     "GITHUB_OUTPUT": str(github_output),
@@ -804,11 +804,11 @@ class PreM04SemanticPersistenceTests(unittest.TestCase):
             self.assertEqual(alpha["last_valid_checkpoint"], {"run_id": 7, "stage": "M06"})
             self.assertEqual(
                 alpha["evidence"]["territorial_product"],
-                "motor/territorios/alpha/evidencia/catalogo/territorial_product_2025.json",
+                "territorios/alpha/evidencia/catalogo/territorial_product_2025.json",
             )
             self.assertEqual(
                 alpha["evidence"]["territorial_product_source_lineage"],
-                "motor/territorios/alpha/evidencia/catalogo/territorial_product_source_lineage_2025.json",
+                "territorios/alpha/evidencia/catalogo/territorial_product_source_lineage_2025.json",
             )
             self.assertTrue(
                 (
@@ -896,8 +896,8 @@ class PreM04PilotPersistenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "YAML inválido"):
                 register_evidence_path(
                     root_dir=root, territory_id="alpha", edition="2025",
-                    evidence_path="motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json",
-                    contract_path="motor/territorios/alpha/config/alpha_2025.yaml",
+                    evidence_path="territorios/alpha/evidencia/catalogo/generation_preflight_2025.json",
+                    contract_path="territorios/alpha/config/alpha_2025.yaml",
                     evidence={"evaluation_status": "PENDING"},
                 )
 

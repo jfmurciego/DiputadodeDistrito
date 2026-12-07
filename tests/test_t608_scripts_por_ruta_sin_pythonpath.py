@@ -26,7 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 PAQUETES = {"herramientas", "ddd_core", "ddd_ensemble", "modulos"}
-POR_RUTA = re.compile(r"\bpython3?\s+(?:-[A-Za-z]+\s+)*((?:herramientas|orchestracion)/[A-Za-z0-9_]+\.py)\b")
+POR_RUTA = re.compile(r"\bpython3?\s+(?:-[A-Za-z]+\s+)*((?:motor/)?(?:herramientas|orchestracion)/[A-Za-z0-9_]+\.py)\b")  # T-754: motor/
 
 
 def _entorno_limpio() -> dict:

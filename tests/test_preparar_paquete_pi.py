@@ -43,10 +43,10 @@ FICHEROS = {
     "CLAUDE.md": "memoria\n",
     ".claude/rules/r.md": "regla\n",
 }
-ESPERADOS = [
-    "motor/ddd_core/__init__.py", "motor/ddd_core/x.py", "motor/ddd_core/y.py",
+ESPERADOS = [  # T-754: orden de ruta; el motor va en motor/ (tras docs/)
     "docs/ARQUITECTURA/DESLINDE_1_0.md", "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
     "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv",
+    "motor/ddd_core/__init__.py", "motor/ddd_core/x.py", "motor/ddd_core/y.py",
     "motor/paquetes/deslinde/README.md", "motor/paquetes/deslinde/pyproject.toml",
     "motor/paquetes/deslinde/src/deslinde/__init__.py", "motor/paquetes/deslinde/src/deslinde/a.py",
     "motor/paquetes/deslinde/src/deslinde/b.py",

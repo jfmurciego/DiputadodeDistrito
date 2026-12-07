@@ -56,14 +56,14 @@ class R039ElectoralContract(unittest.TestCase):
                 "out_sections_enriched_geojson",
             },
         )
-        contract_path = ROOT / m07["election_contract"]
+        contract_path = ROOT / "motor" / m07["election_contract"]
         declared = json.loads(contract_path.read_text(encoding="utf-8"))
         source_record = declared["sources"][0]
-        source_path = ROOT / source_record["path"]
+        source_path = ROOT / "motor" / source_record["path"]
         if source_path.is_file():
             contract, parties = load_election_contract(
                 contract_path,
-                project_root=ROOT,
+                project_root=ROOT / "motor",
                 expected_territory_id="aut02",
             )
             frames = [
@@ -80,7 +80,7 @@ class R039ElectoralContract(unittest.TestCase):
                 manifest,
             )
             dictionary_record = declared["party_dictionary"]
-            dictionary_path = ROOT / ti.ruta_nueva(dictionary_record["path"])  # el contrato (sha256 anclado) conserva la ruta vieja
+            dictionary_path = ROOT / "motor" / ti.ruta_nueva(dictionary_record["path"])  # el contrato (sha256 anclado) conserva la ruta vieja
             self.assertEqual(
                 hashlib.sha256(dictionary_path.read_bytes()).hexdigest(),
                 dictionary_record["sha256"],

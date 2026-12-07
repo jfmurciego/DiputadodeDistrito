@@ -157,7 +157,7 @@ def promote(
         if producer_ref:
             product_receipt["producer_manifest_path"] = producer_ref
         rel = _write_receipt(receipt, product_receipt)
-        state["territorial_product_available"] = True; state["territorial_certification"] = "PASS" if decision == "PASS" else "PASS_WITH_GOVERNED_EXCEPTIONS"; state["last_valid_checkpoint"] = {"run_id": int(run_id), "stage": "M06"}; evidence["territorial_product"] = str(Path(rel).relative_to(root))
+        state["territorial_product_available"] = True; state["territorial_certification"] = "PASS" if decision == "PASS" else "PASS_WITH_GOVERNED_EXCEPTIONS"; state["last_valid_checkpoint"] = {"run_id": int(run_id), "stage": "M06"}; evidence["territorial_product"] = str(Path(rel).relative_to(raiz_motor(root)))
         # El linaje producto→fuente describe un producto concreto; no se hereda al M06 nuevo.
         lineage = str(evidence.get("territorial_product_source_lineage") or "")
         if lineage and Path(lineage).stem != str(int(run_id)):
@@ -184,7 +184,7 @@ def promote(
             contract_raw = state.get("contract_path")
             election_contract_raw = None
             if contract_raw:
-                params_path = root / str(contract_raw)
+                params_path = raiz_motor(root) / str(contract_raw)
                 if not params_path.is_file():
                     raise ValueError(f"Contrato territorial inexistente: {contract_raw}")
                 params = _load_yaml(params_path)
@@ -248,10 +248,10 @@ def promote(
         receipt.write_text(rendered, encoding="utf-8")
         rel = receipt.as_posix()
         state["electoral_source_prepared"] = True
-        evidence["electoral_source"] = str(Path(rel).relative_to(root))
+        evidence["electoral_source"] = str(Path(rel).relative_to(raiz_motor(root)))
 
     elif kind == "electoral_product":
-        receipt = _receipt_path(root, territory_id, kind, edition); rel = _write_receipt(receipt, {**common, "stage": "M08"}); state["electoral_product_available"] = True; evidence["electoral_product"] = str(Path(rel).relative_to(root)); state["last_valid_checkpoint"] = {"run_id": int(run_id), "stage": "M08"}
+        receipt = _receipt_path(root, territory_id, kind, edition); rel = _write_receipt(receipt, {**common, "stage": "M08"}); state["electoral_product_available"] = True; evidence["electoral_product"] = str(Path(rel).relative_to(raiz_motor(root))); state["last_valid_checkpoint"] = {"run_id": int(run_id), "stage": "M08"}
     else: raise ValueError(f"Tipo de promoción desconocido: {kind}")
 
     _save_yaml(catalog_path, catalog)

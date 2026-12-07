@@ -89,7 +89,7 @@ class PublicarComposicion(unittest.TestCase):
         self.assertFalse((self.salida / "runs" / "aut01_555.csv").exists())
 
     def test_el_vigente_lee_la_composicion_escrita_con_id_nuevo_o_viejo(self):
-        reg = self.tmp / "motor/orchestracion"
+        reg = self.tmp / "orchestracion"  # raíz del motor plana (vigente.py recibe la raíz del motor)
         reg.mkdir()
         (reg / "publicaciones_visor.json").write_text(json.dumps({"products": [
             {"kind": "canonical_m06", "territory_id": ti.id_legacy("aut01"), "run_id": "555"}]}), encoding="utf-8")

@@ -26,9 +26,9 @@ PROPIO = Path(__file__).name
 
 # Ficheros vivos (sobre el texto unido de las constantes de cadena de la función, con «/» entre ellas).
 VIVO = re.compile(
-    r"motor/territorios/[^\s'\"]*(?:config|evidencia)"
-    r"|motor/configuracion/catalogo_[A-Za-z0-9_]*\.ya?ml|\bcatalogo_[A-Za-z0-9_]*\.ya?ml"
-    r"|motor/orchestracion/[^\s'\"]*\.json"
+    r"territorios/[^\s'\"]*(?:config|evidencia)"  # T-754: sin ancla, también casa con motor/territorios/… y con el valor de datos
+    r"|configuracion/catalogo_[A-Za-z0-9_]*\.ya?ml|\bcatalogo_[A-Za-z0-9_]*\.ya?ml"
+    r"|orchestracion/[^\s'\"]*\.json"
     r"|datos/composicion"
     r"|docs/ESTUDIOS"
 )

@@ -20,7 +20,7 @@ import sys
 import webbrowser
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parents[2]  # T-754: raíz del repositorio (la herramienta vive en motor/herramientas)
 sys.path.insert(0, str(RAIZ / "motor/herramientas"))
 ZIP_SHA = "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4"
 
@@ -45,9 +45,9 @@ def main(argv=None) -> int:
     import generar_rotacion_visor as gr
     import generar_secciones_visor as gs
     zp = reconstruir(RAIZ / "motor/inputs" / "reconstruido")
-    gs.generar(zp, RAIZ / "visor" / "v2" / "datos" / "secciones", RAIZ / "datos" / "composicion",
+    gs.generar(zp, RAIZ / "visor" / "v2" / "datos" / "secciones", RAIZ / "motor/datos" / "composicion",
                indice=RAIZ / "datos/abiertos" / "INDEX.json")
-    gr.generar(RAIZ / "visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "datos" / "composicion")
+    gr.generar(RAIZ / "visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "motor/datos" / "composicion")
     if a.sin_servidor:
         return 0
     url = f"http://localhost:{a.puerto}/visor/v2/"

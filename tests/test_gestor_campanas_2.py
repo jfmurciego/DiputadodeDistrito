@@ -172,7 +172,7 @@ class PlanSoloConPyYAML(unittest.TestCase):
     """T-134 (run 42705439861): el job «Legislatura vigente» solo instala PyYAML; planificar no puede importar shapely."""
     BLOQUEO = ("import sys\nfor m in ('shapely', 'geopandas', 'pandas', 'numpy', 'pyproj', 'networkx', 'gerrychain'):\n"
                "    sys.modules[m] = None\nsys.argv = ['gestor_campanas_2.py'] + sys.argv[1:]\n"
-               "sys.path.insert(0, 'herramientas')\nimport gestor_campanas_2 as g\nraise SystemExit(g.main())\n")
+               "sys.path.insert(0, 'motor/herramientas')\nimport gestor_campanas_2 as g\nraise SystemExit(g.main())\n")
 
     def plan(self, *args):
         return subprocess.run([sys.executable, "-c", self.BLOQUEO, "plan", "--sin-api", *args], cwd=ROOT,

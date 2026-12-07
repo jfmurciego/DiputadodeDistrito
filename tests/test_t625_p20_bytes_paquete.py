@@ -182,7 +182,7 @@ class P20BytesPaquete(unittest.TestCase):
             log_docker = cwd / "docker.log"
             env = {**os.environ,
                    "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
-                   "PYTHONPATH": str(ROOT), "GITHUB_REPOSITORY": "dueno/repo", "GH_TOKEN": "x", "GITHUB_SHA": "x",
+                   "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)]), "GITHUB_REPOSITORY": "dueno/repo", "GH_TOKEN": "x", "GITHUB_SHA": "x",
                    "TERRITORY_ID": "aut17", "SOURCE_DECLARATION": "declaracion.yaml",
                    "SOURCE_PACKAGE_RUN_ID": RUN_ID, "SOURCE_PACKAGE_ARTIFACT_NAME": NAME,
                    "SOURCE_PACKAGE_ARTIFACT_SHA256": digest, "FAKE_DOCKER_LOG": str(log_docker),

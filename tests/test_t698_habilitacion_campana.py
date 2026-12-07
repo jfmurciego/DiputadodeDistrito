@@ -56,7 +56,7 @@ ESTADOS = ("habilitado_anterior", "pendiente", "sin_preparar")
 
 
 def contrato_de(t: str) -> str:
-    return f"motor/territorios/{t}/config/{t}_2025.yaml"
+    return f"territorios/{t}/config/{t}_2025.yaml"  # valor de datos (relativo a motor/); en el árbol: MOTOR / contrato_de(t)
 
 
 def _sustituir(obj, t: str):
@@ -87,7 +87,7 @@ def fila_fresca(t: str) -> dict:
         "territory_id": t, "name": t.upper(),
         "editions": {"2025": {
             "territory_declared": True, "preparation_status": "READY",
-            "territorial_source_declaration": f"motor/territorios/{t}/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": f"territorios/{t}/config/fuentes_oficiales.yaml",
             "electoral_source_declaration": None, "territorial_sources_prepared": True,
             "contract_path": contrato_de(t), "territorial_contract_complete": True,
             "production_authorization": "AUTHORIZED", "territorial_product_available": False,
@@ -119,7 +119,7 @@ def fila_en_main(t: str, estado: str) -> dict:
 
 
 def evidencia_de(t: str) -> str:
-    return f"motor/territorios/{t}/evidencia/catalogo/generation_preflight_2025.json"
+    return f"territorios/{t}/evidencia/catalogo/generation_preflight_2025.json"
 
 
 def evidencia_en_main(t: str, estado: str) -> dict:
@@ -154,11 +154,11 @@ class EscenarioLote(Escenario):
         for t, estado in self.territorios.items():
             c = contrato_en_main(t, estado)
             if c is not None:
-                (seed / contrato_de(t)).parent.mkdir(parents=True, exist_ok=True)
-                (seed / contrato_de(t)).write_text(_yaml(c), encoding="utf-8")
+                (seed / "motor" / contrato_de(t)).parent.mkdir(parents=True, exist_ok=True)
+                (seed / "motor" / contrato_de(t)).write_text(_yaml(c), encoding="utf-8")
             if c is not None and estado != "al_dia":
-                (seed / evidencia_de(t)).parent.mkdir(parents=True, exist_ok=True)
-                (seed / evidencia_de(t)).write_text(json.dumps(evidencia_en_main(t, estado), indent=2) + "\n",
+                (seed / "motor" / evidencia_de(t)).parent.mkdir(parents=True, exist_ok=True)
+                (seed / "motor" / evidencia_de(t)).write_text(json.dumps(evidencia_en_main(t, estado), indent=2) + "\n",
                                                     encoding="utf-8")
             (seed / f"motor/territorios/{t}/config").mkdir(parents=True, exist_ok=True)
             (seed / f"motor/territorios/{t}/config/fuentes_oficiales.yaml").write_text(
@@ -187,10 +187,10 @@ class EscenarioLote(Escenario):
         nuevo = _yaml(contrato_fresco(t))
         viejo = contrato_en_main(t, estado)
         if viejo is None:
-            entradas.append({"ruta": contrato_de(t), "tipo": "nuevo",
+            entradas.append({"ruta": "motor/" + contrato_de(t), "tipo": "nuevo",
                              "contenido": base64.b64encode(nuevo.encode()).decode()})
         else:
-            entradas.append({"ruta": contrato_de(t), "tipo": "texto", "base": _yaml(viejo), "nuevo": nuevo})
+            entradas.append({"ruta": "motor/" + contrato_de(t), "tipo": "texto", "base": _yaml(viejo), "nuevo": nuevo})
         filas = [fila_fresca(x) if x == t else fila_en_main(x, s) for x, s in self.territorios.items()]
         entradas.append({"ruta": CATALOGO, "tipo": "texto", "base": self.catalogo_main,
                          "nuevo": _yaml(self._catalogo(filas))})
@@ -299,7 +299,7 @@ class TresTerritoriosEnLaMismaP00(unittest.TestCase):
                 self.assertEqual(git(co, "status", "--porcelain", "--untracked-files=no"), "", t)
                 self.assertEqual(git(co, "rev-parse", "HEAD"), e.source_ref, t)
                 en_main = contrato_en_main(t, estado)
-                ruta = co / contrato_de(t)
+                ruta = co / "motor" / contrato_de(t)
                 if en_main is None:
                     self.assertFalse(ruta.exists(), t)
                 else:

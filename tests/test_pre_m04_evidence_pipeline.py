@@ -47,7 +47,7 @@ FROM_START_PRE_M04_TARGETS = {
 
 
 def contract(*, partitioned: bool) -> dict:
-    base = "motor/territorios/demo/.cache/ddd/preparacion/{run_name}"
+    base = "territorios/demo/.cache/ddd/preparacion/{run_name}"
     m01_out = f"{base}/demo_2025_m01.geojson.zip"
     m03_graph = f"{base}/demo_2025_m03.json"
     m04_in = f"{base}/demo_2025_m03u.geojson.zip" if partitioned else m01_out
@@ -164,10 +164,10 @@ def write_fixture(root: Path, *, partitioned: bool):
                         "2025": {
                             "territory_declared": True,
                             "preparation_status": "READY",
-                            "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                            "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                             "electoral_source_declaration": None,
                             "territorial_sources_prepared": True,
-                            "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
+                            "contract_path": "territorios/demo/config/demo_2025.yaml",
                             "territorial_contract_complete": True,
                             "production_authorization": "AUTHORIZED",
                             "territorial_product_available": False,
@@ -215,7 +215,7 @@ def write_fixture(root: Path, *, partitioned: bool):
             "schema": "ddd.internal-units-job/1.0",
             "status": "PREPARED",
             "strategy": "connected_internal_units",
-            "output_geojson": "motor/territorios/demo/.cache/ddd/preparacion/demo_2025/demo_2025_m03u.geojson.zip",
+            "output_geojson": "territorios/demo/.cache/ddd/preparacion/demo_2025/demo_2025_m03u.geojson.zip",
         }
     else:
         job_data = {
@@ -253,7 +253,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
                 territory_id="demo",
                 edition="2025",
                 run_id=123,
-                contract_path="motor/territorios/demo/config/demo_2025.yaml",
+                contract_path="territorios/demo/config/demo_2025.yaml",
                 m03_state_dir=m03,
                 partition_job=job,
                 m03_artifact_sha256=SHA_C,
@@ -265,7 +265,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
     def gate(self, root: Path, evidence):
         return generation_enablement(
             root_dir=root,
-            contract_path="motor/territorios/demo/config/demo_2025.yaml",
+            contract_path="territorios/demo/config/demo_2025.yaml",
             territory_id="demo",
             certified_product_ready=False,
             first_generation_evidence=evidence,
@@ -330,7 +330,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     run_id=124,
-                    contract_path=str(contract_path.relative_to(root)),
+                    contract_path=str(contract_path.relative_to(root / "motor")),
                     m03_state_dir=m03,
                     partition_job=job,
                     m03_artifact_sha256=SHA_C,
@@ -343,7 +343,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             self.assertEqual(evidence["source"]["artifact_name"], prepared["artifact_name"])
             gate = generation_enablement(
                 root_dir=root,
-                contract_path=str(contract_path.relative_to(root)),
+                contract_path=str(contract_path.relative_to(root / "motor")),
                 territory_id="demo",
                 first_generation_evidence=evidence,
                 preparation_evidence=prepared,
@@ -656,7 +656,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         state = (row.get("editions") or {}).get("2025") or {}
         contract_path = state.get("contract_path")
         self.assertTrue(contract_path, territory_id)
-        contract = yaml.safe_load((ROOT / contract_path).read_text(encoding="utf-8")) or {}
+        contract = yaml.safe_load((ROOT / "motor" / contract_path).read_text(encoding="utf-8")) or {}
         return state, contract_path, contract
 
     def _build_real_evidence(self, territory_id: str):
@@ -712,7 +712,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                 prep = state.get("preparation_evidence") or {}
                 # T-220: la raíz congelada conserva la carpeta y el contrato con el id de entonces.
                 viejo = id_legacy(territory_id)
-                contract_path = f"motor/territorios/{viejo}/config/{viejo}_2025.yaml"
+                contract_path = f"territorios/{viejo}/config/{viejo}_2025.yaml"
                 gate = generation_enablement(
                     root_dir=ROOT,
                     contract_path=contract_path,
@@ -795,7 +795,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     run_id=123,
-                    contract_path=str(contract_path.relative_to(root)),
+                    contract_path=str(contract_path.relative_to(root / "motor")),
                     m03_state_dir=m03,
                     partition_job=job,
                     m03_artifact_sha256=SHA_C,
@@ -811,10 +811,10 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
             # Simula exactamente el caso Melilla: la evidencia existe y está
             # ligada a la fuente correcta, pero M01 cambió desde que se emitió.
             evidence_rel = (
-                "motor/territorios/demo/evidencia/catalogo/"
+                "territorios/demo/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text(
                 json.dumps(evidence, indent=2),
@@ -855,7 +855,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
             direct = generation_enablement(
                 root_dir=root,
-                contract_path=str(contract_path.relative_to(root)),
+                contract_path=str(contract_path.relative_to(root / "motor")),
                 territory_id="demo",
                 certified_product_ready=False,
                 first_generation_evidence=stale,
@@ -899,10 +899,10 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
             write_fixture(root, partitioned=False)
 
             evidence_rel = (
-                "motor/territorios/demo/evidencia/catalogo/"
+                "territorios/demo/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text("{not-json", encoding="utf-8")
 
@@ -939,7 +939,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
     def test_00_reuse_reaccredits_valid_source_when_pre_m04_is_missing(self):
         root = raiz_previo_r3(canonico=True)  # T-322: aut19 previo a r3; T-349: con ids canónicos (la fuente con id viejo ya no se reutiliza)
-        source_catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
+        source_catalog = root / "configuracion/catalogo_preparacion.yaml"  # raíz congelada plana
         data = yaml.safe_load(source_catalog.read_text(encoding="utf-8")) or {}
         row = next(
             item for item in data["territories"]

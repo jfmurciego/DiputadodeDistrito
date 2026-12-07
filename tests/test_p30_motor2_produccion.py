@@ -46,14 +46,14 @@ class HuellaModoM05Identica(Base):
 class HuellaModoMotor2(Base):
     def setUp(self):
         super().setUp()
-        f = self.root / "motor/ddd_motor2" / "competicion.py"
+        f = self.root / "ddd_motor2" / "competicion.py"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text("v1\n", encoding="utf-8")
         self.m2 = motor.build_fingerprint(params=self.params, root_dir=self.root, motor="motor2")
 
     def test_capa_motor2(self):
         self.assertEqual(self.m2["motor"], "motor2")
-        self.assertIn("motor/ddd_motor2/competicion.py", self.m2["motor2"]["engine_files"])
+        self.assertIn("ddd_motor2/competicion.py", self.m2["motor2"]["engine_files"])
         self.assertEqual((self.m2["motor2"]["funcion"], self.m2["motor2"]["cadenas"]), ("D8", 10))
         self.assertNotEqual(self.m2["fingerprint"], self.antigua["fingerprint"])
         self.assertEqual(self.m2["m04"], self.antigua["m04"])
@@ -71,7 +71,7 @@ class HuellaModoMotor2(Base):
             self.assertEqual(motor.comparar(self.m2, self.antigua, etapa)["status"], motor.MATCH)
 
     def test_cambiar_el_motor2_invalida_el_m06(self):
-        (self.root / "motor/ddd_motor2" / "competicion.py").write_text("v2\n", encoding="utf-8")
+        (self.root / "ddd_motor2" / "competicion.py").write_text("v2\n", encoding="utf-8")
         nueva = motor.build_fingerprint(params=self.params, root_dir=self.root, motor="motor2")
         self.assertEqual(motor.comparar(self.m2, nueva, 6)["status"], motor.MISMATCH)
 
@@ -324,8 +324,8 @@ class MismaCompeticionQueLaBateria(unittest.TestCase):
 
     def test_el_vigente_entra_en_la_huella_motor2(self):
         files = p30.huella_motor()["engine_files"]
-        self.assertIn("motor/datos/composicion/la_rioja.csv", files)
-        self.assertIn("motor/datos/composicion/congreso_la_rioja.csv", files)
+        self.assertIn("datos/composicion/la_rioja.csv", files)
+        self.assertIn("datos/composicion/congreso_la_rioja.csv", files)
 
     def test_competir_sin_pythonhashseed_0_falla_cerrado(self):
         for valor in (None, "1", "random"):

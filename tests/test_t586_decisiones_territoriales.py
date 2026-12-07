@@ -62,7 +62,7 @@ class Configuracion(unittest.TestCase):
         for tid in NAC:
             f = yaml.safe_load((ROOT / f"motor/territorios/{tid}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))
             self.assertEqual((f["territory"]["population_year"], f["territory"]["section_year"]), (2025, 2025), tid)
-            self.assertIn("motor/inputs/seccionado_2025.zip", yaml.safe_dump(f), tid)
+            self.assertIn("inputs/seccionado_2025.zip", yaml.safe_dump(f), tid)
 
     def test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto(self):
         """El catálogo y la adquisición usan `<id>_<edición>.yaml` con la edición del proyecto ('2025'); la
@@ -72,8 +72,8 @@ class Configuracion(unittest.TestCase):
         cat = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         rutas = {t["territory_id"]: t["editions"]["2025"]["contract_path"] for t in cat["territories"]
                  if t["territory_id"] in NAC}
-        self.assertEqual(rutas, {tid: f"motor/territorios/{tid}/config/{tid}_2025.yaml" for tid in NAC})
-        self.assertEqual(plan(ROOT, "nac42")["contract_path"], "motor/territorios/nac42/config/nac42_2025.yaml")
+        self.assertEqual(rutas, {tid: f"territorios/{tid}/config/{tid}_2025.yaml" for tid in NAC})
+        self.assertEqual(plan(ROOT, "nac42")["contract_path"], "territorios/nac42/config/nac42_2025.yaml")
 
 
 class PlanEnSeco(unittest.TestCase):

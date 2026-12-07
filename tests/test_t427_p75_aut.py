@@ -58,7 +58,7 @@ def paquete(ids=("0", "1")) -> bytes:
 
 
 def montar(td: Path, paq: bytes, votos=True, run_manifiesto=RUN, comp_extra="") -> Path:
-    for d in ("orchestracion", "configuracion", "motor/datos/composicion/runs"):
+    for d in ("motor/orchestracion", "motor/configuracion", "motor/datos/composicion/runs"):
         (td / d).mkdir(parents=True)
     leg = territorio_ids.id_legacy("aut01")
     prods = [{"kind": "canonical_m08", "territory_id": t, "run_id": r} for t, r in ((leg, RUN), ("aut02", "2002"), ("aut18", "2018"), ("nac01", "1"))]

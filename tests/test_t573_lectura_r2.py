@@ -110,6 +110,7 @@ class Base(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp)
         self.bin, self.work = self.tmp / "bin", self.tmp / "work"
         self.bin.mkdir(); self.work.mkdir()
+        (self.work / "motor").mkdir(exist_ok=True)
         (self.work / "motor/herramientas").symlink_to(Path(__file__).resolve().parents[1] / "motor/herramientas")  # T-721
         (self.bin / "gh").write_text(FAKE_GH)
         (self.bin / "fake_python.py").write_text(FAKE_PYTHON)
@@ -121,7 +122,7 @@ class Base(unittest.TestCase):
         self.env = {"PATH": f"{self.bin}:{Path(sys.executable).parent}:/usr/bin:/bin", "TMPDIR": str(self.tmp), "FAKE_LOG": str(self.log),
                     "FAKE_RUN": RUN, "FAKE_PY": str(self.bin / "python"), "FAKE_MATERIALIZE": "materializar",
                     "GITHUB_OUTPUT": str(self.out), "GITHUB_REPOSITORY": "o/r", "TERRITORY_ID": "nac51",
-                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a", "PYTHONPATH": str(Path(__file__).resolve().parents[1])}
+                    "R2_BUCKET": "b", "R2_ACCOUNT_ID": "a", "PYTHONPATH": os.pathsep.join([str(Path(__file__).resolve().parents[1] / "motor"), str(Path(__file__).resolve().parents[1])])}
 
     def _bash(self, script: str, **extra) -> subprocess.CompletedProcess:
         env = dict(self.env, **extra)

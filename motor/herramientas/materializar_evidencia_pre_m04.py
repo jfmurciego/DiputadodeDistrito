@@ -395,7 +395,7 @@ def _assert_evaluation_source_matches_contract(
 def _disable_contract_after_generation_evaluation(
     *, root_dir: Path, contract_path: str, evidence: dict
 ) -> None:
-    path = root_dir / contract_path
+    path = raiz_motor(root_dir) / contract_path
     contract = _yaml(path)
     _assert_evaluation_source_matches_contract(contract=contract, evidence=evidence)
     contract.setdefault("meta", {})["status"] = "source_prepared_pending_pre_m04"
@@ -413,7 +413,7 @@ def _disable_contract_after_generation_evaluation(
 def _enable_contract_after_pre_m04(
     *, root_dir: Path, contract_path: str, evidence: dict
 ) -> None:
-    path = root_dir / contract_path
+    path = raiz_motor(root_dir) / contract_path
     contract = _yaml(path)
     _assert_evaluation_source_matches_contract(contract=contract, evidence=evidence)
     state = contract.setdefault("generation_state", {})

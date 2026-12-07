@@ -127,7 +127,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seccionado", type=Path, required=True)
     ap.add_argument("--salida", type=Path, required=True)
     ap.add_argument("--composicion", type=Path, default=RAIZ / "datos" / "composicion")
-    ap.add_argument("--indice", type=Path, default=RAIZ / "datos/abiertos" / "INDEX.json", help="INDEX.json del M06 publicado (elige el run de cada provincia)")
+    ap.add_argument("--indice", type=Path, default=RAIZ.parent / "datos/abiertos" / "INDEX.json", help="INDEX.json del M06 publicado (elige el run de cada provincia)")
     ap.add_argument("--tolerancia", type=float, default=0.0001)
     a = ap.parse_args(argv)
     return generar(a.seccionado, a.salida, a.composicion, a.tolerancia, a.indice)

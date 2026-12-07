@@ -61,8 +61,8 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/aut01/config/aut01_2025.yaml",
-                        "territorial_source_declaration": "motor/territorios/aut01/config/fuentes_oficiales.yaml",
+                        "contract_path": "territorios/aut01/config/aut01_2025.yaml",
+                        "territorial_source_declaration": "territorios/aut01/config/fuentes_oficiales.yaml",
                         "electoral_source_declaration": None,
                         "territorial_sources_prepared": True,
                         "territorial_contract_complete": True,
@@ -108,7 +108,7 @@ class AndaluciaProvisionalWorkflowIntegrationTests(unittest.TestCase):
             self.assertFalse(result["incorporation_enabled"])
             registered = preflight(root, "electoral", "Andalucía", "2025")
             self.assertTrue(registered["registered"])
-            receipt = json.loads((root / registered["evidence_path"]).read_text(encoding="utf-8"))
+            receipt = json.loads((root / "motor" / registered["evidence_path"]).read_text(encoding="utf-8"))
             self.assertEqual(receipt["election_id"], "andalucia_parlamento_2026")
             self.assertEqual(receipt["election_date"], "2026-05-17")
             self.assertIsNone(receipt["declaration"])

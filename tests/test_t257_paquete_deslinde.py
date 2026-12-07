@@ -47,8 +47,8 @@ CERRADAS = {"soria": ("U0", "U1")}
 CFG = {"validation": {"expected_districts": 2, "population_floor_ratio": 0.8, "population_cap_ratio": 1.2,
                       "target_tolerance_ratio": 0.1, "require_single_province_per_district": True,
                       "require_municipality_discipline": True},
-       "generation_state": {"source_inputs": [{"path": "motor/inputs/65034.csv.zip", "sha256": "a" * 64, "role": "population"},
-                                              {"path": "motor/inputs/seccionado_2025.zip", "sha256": "b" * 64,
+       "generation_state": {"source_inputs": [{"path": "inputs/65034.csv.zip", "sha256": "a" * 64, "role": "population"},
+                                              {"path": "inputs/seccionado_2025.zip", "sha256": "b" * 64,
                                                "role": "target_sectioning"}]}}
 
 def unidades(t):
@@ -126,8 +126,8 @@ class FuenteUnica(unittest.TestCase):
     def test_la_huella_motor2_incluye_el_paquete(self):
         from ddd_motor2.produccion import huella_motor
         files = huella_motor()["engine_files"]
-        self.assertIn("motor/paquetes/deslinde/src/deslinde/competicion.py", files)
-        self.assertIn("motor/paquetes/deslinde/src/deslinde/reglas/evaluar.py", files)
+        self.assertIn("paquetes/deslinde/src/deslinde/competicion.py", files)
+        self.assertIn("paquetes/deslinde/src/deslinde/reglas/evaluar.py", files)
 
 
 class Aislamiento(unittest.TestCase):

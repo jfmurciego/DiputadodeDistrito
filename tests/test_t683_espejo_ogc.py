@@ -190,7 +190,7 @@ class IndiceReal(unittest.TestCase):
         self.assertLessEqual(modulos, set(sys.stdlib_module_names))
 
 
-SCRIPT = Path(esp.__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "espejo_mac.sh"
+SCRIPT = Path(esp.__file__).resolve().parents[2] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "espejo_mac.sh"
 
 CURL = r"""#!/bin/sh
 E="$STUB_ESTADO"
@@ -791,7 +791,7 @@ class TraerEIndexar(unittest.TestCase):
 
 class Ediciones(unittest.TestCase):
     """T-683c: todas las ediciones de seccionado que usa algún territorio están en el espejo, sin huecos."""
-    TABLA = Path(esp.__file__).resolve().parents[1] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
+    TABLA = Path(esp.__file__).resolve().parents[2] / "docs" / "ESTUDIOS" / "T683_ESPEJO_INE" / "TABLA_TERRITORIO_EDICION.md"
 
     @classmethod
     def setUpClass(cls):
@@ -814,7 +814,7 @@ class Ediciones(unittest.TestCase):
     def _catalogo_con_edicion(self, anio):
         td = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(td, ignore_errors=True))
-        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "motor/orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
+        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
         for ficha in cat["territorios"].values():
             ficha["fuente_territorial"]["section_year"] = anio
         (td / "c.json").write_text(json.dumps(cat), encoding="utf-8")
@@ -839,7 +839,7 @@ class Ediciones(unittest.TestCase):
         from ddd_core import territorio_ids as ti
         td = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(td, ignore_errors=True))
-        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "motor/orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
+        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
         for tid, ficha in cat["territorios"].items():
             ficha["fuente_territorial"]["section_year"] = anios[ti.resolver_id(tid)]
         (td / "c.json").write_text(json.dumps(cat), encoding="utf-8")
@@ -914,7 +914,7 @@ class Ediciones(unittest.TestCase):
     def test_edicion_contradictoria_entre_el_id_viejo_y_el_nuevo_para(self):
         td = Path(tempfile.mkdtemp())
         self.addCleanup(lambda: __import__("shutil").rmtree(td, ignore_errors=True))
-        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "motor/orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
+        cat = json.loads((Path(esp.__file__).resolve().parents[1] / "orchestracion" / "catalogo_procedencia.json").read_text(encoding="utf-8"))
         from ddd_core import territorio_ids as ti
         viejo = ti.id_legacy("aut08")  # el id viejo y el nuevo de un mismo territorio deben dar la misma edición
         cat["territorios"][viejo]["fuente_territorial"]["section_year"] = 2099

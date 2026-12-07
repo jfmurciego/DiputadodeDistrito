@@ -41,7 +41,7 @@ class OleadaCC1Foundations(unittest.TestCase):
         payload=build(ROOT,"2025")
         aragon=next(x for x in payload["territories"] if x["territory_id"]=="aut02")
         coi=aragon["community_interest"]
-        self.assertEqual(coi["source"],"motor/inputs/COMARCAS.csv")
+        self.assertEqual(coi["source"],"inputs/COMARCAS.csv")
         self.assertEqual(coi["source_sha256"],"ac750499cc180c1241465a42b089044cd3095850b078113bc900b1a33538899a")
         self.assertAlmostEqual(coi["search_weight"],0.30)
         self.assertEqual(coi["semantics"],"SOFT_OBJECTIVE")
@@ -52,7 +52,7 @@ class OleadaCC1Foundations(unittest.TestCase):
         if source.is_file():
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),expected)
         manifest=(ROOT/"motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
-        self.assertIn(f"{expected}  motor/inputs/COMARCAS.csv",manifest)
+        self.assertIn(f"{expected}  inputs/COMARCAS.csv",manifest)
 
     def test_read_model_has_lineage_and_publications(self):
         payload=build(ROOT,"2025")
@@ -80,7 +80,7 @@ territories:
   name: Demo
   editions:
     '2025':
-      contract_path: motor/territorios/demo/config/demo_2025.yaml
+      contract_path: territorios/demo/config/demo_2025.yaml
       territorial_sources_prepared: false
       territorial_product_available: false
       electoral_source_prepared: false

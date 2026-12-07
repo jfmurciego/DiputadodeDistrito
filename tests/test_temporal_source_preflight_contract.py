@@ -130,9 +130,9 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_current_matrix_has_19_codauto_ordered_temporal_combinations(self):
         # T-594: la matriz viva lleva las 52 provincias del Congreso con 2025/2025 (D-236); la de 2023, congelada en
         # tests/fixtures/t568_2023, se comprueba con los mismos literales de antes.
-        frozen = MATRIX.parents[1] / "tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml"
+        frozen = ROOT / "tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml"
         for path, nac_pair, n_2025 in ((frozen, (2023, 2023), 4), (MATRIX, (2025, 2025), 56)):
-            with self.subTest(matrix=str(path.relative_to(MATRIX.parents[1]))):
+            with self.subTest(matrix=str(path.relative_to(ROOT))):
                 self._check_matrix(path, nac_pair, n_2025)
 
     def _check_matrix(self, path, nac_pair, n_2025):
@@ -183,8 +183,8 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
                     },
                     "io": {
                         "input": {
-                            "seccionado": {"path": "motor/inputs/seccionado_{section_year}.zip"},
-                            "population_cip": {"paths": ["motor/inputs/poblacion_{population_year}.zip"]},
+                            "seccionado": {"path": "inputs/seccionado_{section_year}.zip"},
+                            "population_cip": {"paths": ["inputs/poblacion_{population_year}.zip"]},
                         }
                     },
                 }),

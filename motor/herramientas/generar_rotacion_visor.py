@@ -61,7 +61,7 @@ def generar(salida: Path, rotacion: Path, composicion: Path) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--salida", type=Path, required=True)
-    ap.add_argument("--rotacion", type=Path, default=RAIZ / "datos" / "resultados" / "historico" / "rotacion")
+    ap.add_argument("--rotacion", type=Path, default=RAIZ.parent / "datos" / "resultados" / "historico" / "rotacion")  # T-754: RAIZ es motor/
     ap.add_argument("--composicion", type=Path, default=RAIZ / "datos" / "composicion")
     a = ap.parse_args(argv)
     return generar(a.salida, a.rotacion, a.composicion)

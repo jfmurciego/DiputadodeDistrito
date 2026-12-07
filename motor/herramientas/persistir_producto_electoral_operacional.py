@@ -231,7 +231,7 @@ def _catalog_registration_matches(
     evidence = state.get("evidence") or {}
     checkpoint = state.get("last_valid_checkpoint") or {}
     try:
-        expected_receipt = str(receipt.relative_to(root))
+        expected_receipt = str(receipt.relative_to(raiz_motor(root)))
     except ValueError:
         return False
     return (

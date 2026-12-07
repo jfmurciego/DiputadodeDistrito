@@ -32,7 +32,8 @@ HELP_RC_DISTINTO_DE_0 = {
 TIMEOUT_S = 180
 # Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (motor/herramientas/, módulos, núcleo): con
 # argparse se prueba su --help; sin él, solo se carga sin ejecutar el main (runpy con run_name distinto de __main__).
-DIRS_EXTRA = ("herramientas", "ddd_core", "ddd_ensemble", "ddd_motor2", "modulos", "orchestracion", "infraestructura", "scripts")
+DIRS_EXTRA = ("motor/herramientas", "motor/ddd_core", "motor/ddd_ensemble", "motor/ddd_motor2", "motor/modulos", "motor/orchestracion",
+              "infraestructura", "scripts")
 GUARDA_MAIN = re.compile(r"if\s+__name__\s*==\s*['\"]__main__['\"]")
 ARGPARSE = re.compile(r"argparse|parse_args")
 CARGA_SIN_MAIN = "import runpy,sys; runpy.run_path(sys.argv[1], run_name='ddd_smoke_t339')"
@@ -40,8 +41,8 @@ CARGA_SIN_MAIN = "import runpy,sys; runpy.run_path(sys.argv[1], run_name='ddd_sm
 
 def _es_del_repo(modulo):
     top = modulo.split(".")[0]
-    return (ROOT / top).is_dir() or (ROOT / f"{top}.py").is_file() or any(
-        (ROOT / d / f"{top}.py").is_file() for d in ("herramientas", "ddd_core", "modulos"))
+    return (ROOT / top).is_dir() or (ROOT / "motor" / top).is_dir() or (ROOT / f"{top}.py").is_file() or any(
+        (ROOT / "motor" / d / f"{top}.py").is_file() for d in ("herramientas", "ddd_core", "modulos"))
 
 
 def entrypoints():
@@ -53,7 +54,7 @@ def entrypoints():
             if modulo:
                 if modulo in EXCLUIDOS:
                     continue
-                fichero = modulo.replace(".", "/") + ".py"
+                fichero = "motor/" + modulo.replace(".", "/") + ".py"  # T-754: -m con PYTHONPATH=<raíz>/motor
                 args = ["-m", modulo]
             else:
                 fichero, args = ruta, [ruta]
@@ -81,7 +82,7 @@ def _entorno(fuentes):
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSTARTUP")}
     # Como el workflow: solo se añade PYTHONPATH si TODAS las fuentes que lo invocan lo fijan.
     if all("PYTHONPATH" in f.read_text(encoding="utf-8", errors="replace") for f in fuentes):
-        env["PYTHONPATH"] = str(ROOT)
+        env["PYTHONPATH"] = str(ROOT / "motor")  # T-754: los workflows fijan PYTHONPATH=<workspace>/motor
     return env
 
 
@@ -111,10 +112,10 @@ def _probar(item):
 def _probar_extra(item):
     fichero, modo = item
     env = {k: v for k, v in os.environ.items() if k != "PYTHONSTARTUP"}
-    env["PYTHONPATH"] = str(ROOT)
+    env["PYTHONPATH"] = str(ROOT / "motor")
     # Dentro de un paquete (con __init__.py) los imports relativos exigen -m / import_module.
     paquete = (ROOT / fichero).with_name("__init__.py").is_file()
-    modulo = fichero[:-3].replace("/", ".")
+    modulo = fichero[:-3].removeprefix("motor/").replace("/", ".")
     if modo == "help":
         cmd = [sys.executable, "-m", modulo, "--help"] if paquete else [sys.executable, fichero, "--help"]
     elif paquete:

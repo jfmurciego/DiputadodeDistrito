@@ -92,7 +92,7 @@ def id_del_contrato(territorio_ui: str) -> str:
     contrato = cp.resolve("generation", territorio_ui, "2025", ROOT / cp.CATALOG)["contract_path"]
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "d.json"
-        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "resolver_ejecucion_territorial.py"), "--params", contrato,
+        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "resolver_ejecucion_territorial.py"), "--params", str(ROOT / "motor" / contrato),
                             "--run-id", "t377", "--output", str(out)], cwd=ROOT, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         return json.loads(out.read_text(encoding="utf-8"))["territory_id"]

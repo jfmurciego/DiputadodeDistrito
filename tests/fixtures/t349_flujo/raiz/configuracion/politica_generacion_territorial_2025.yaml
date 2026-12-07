@@ -10,7 +10,7 @@
 #   1.4.0: structural_floor_exemptions por territorio; Menorca (07-C02) exenta del suelo.
 #   1.3.0: Melilla baja a suelo 0,50 y tolerancia 0,50 (con 0,70 la M04 no encuentra partición conexa).
 #   1.2.0: admite population_limits por territorio.
-# CAMBIOS 1.7.0: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.7.0: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.7.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.7.2: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.7.3: techo 116 % en Congreso Cádiz y 127 % en Congreso Baleares (decisión del propietario, 01-11-2026).
@@ -136,7 +136,7 @@ territories:
       population_floor_ratio: 0.50
       target_tolerance_ratio: 0.50
       decided_at: "2026-10-28"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.aut19.population_limits; población INE 65034 (2023), 44 secciones, 85.493 habitantes"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.aut19.population_limits; población INE 65034 (2023), 44 secciones, 85.493 habitantes"
       rationale: "Territorio excepcional (decisión del propietario, 28-10-2026): 44 secciones indivisibles para K=25 obligan a al menos 6 distritos de una sola sección; con población 2023 la 6.ª mayor es el 72,8 % del objetivo, por lo que con el suelo nacional del 80 % no existe partición. En la M04 (run 40773487000) el suelo del 70 % tampoco admite partición conexa exacta (NO_EXACT_CONNECTED_HARD_PARTITION); el propietario fija el suelo en el 50 % (28-10-2026)."
   nac22:
     k: 2
@@ -149,7 +149,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-30"
-      evidence: "motor/territorios/congreso/contrato_congreso_2026.json (K=407, decisión N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv (Huesca: 1 componente, 0 solapes); referencia temporal 2023 contemporánea de la elección general de 2023"
+      evidence: "territorios/congreso/contrato_congreso_2026.json (K=407, decisión N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv (Huesca: 1 componente, 0 solapes); referencia temporal 2023 contemporánea de la elección general de 2023"
       rationale: "Reglas del Congreso aprobadas por el propietario: suelo 85 %, techo 115 %, y un municipio que cabe bajo el techo no se divide. Piloto autorizado el 30-10-2026."
   nac01:
     k: 3
@@ -162,7 +162,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac02:
@@ -176,7 +176,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac03:
@@ -190,7 +190,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac04:
@@ -204,7 +204,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac05:
@@ -218,7 +218,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac06:
@@ -232,7 +232,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac08:
@@ -246,7 +246,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac09:
@@ -260,7 +260,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac10:
@@ -274,7 +274,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac11:
@@ -302,7 +302,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac13:
@@ -316,7 +316,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac14:
@@ -330,7 +330,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac15:
@@ -344,7 +344,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac16:
@@ -358,7 +358,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac17:
@@ -372,7 +372,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac18:
@@ -386,7 +386,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac19:
@@ -400,7 +400,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac20:
@@ -414,7 +414,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac21:
@@ -428,7 +428,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac23:
@@ -442,7 +442,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac24:
@@ -456,7 +456,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac25:
@@ -470,7 +470,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac26:
@@ -484,7 +484,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac27:
@@ -498,7 +498,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac28:
@@ -512,7 +512,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac29:
@@ -526,7 +526,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac30:
@@ -540,7 +540,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac31:
@@ -554,7 +554,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac32:
@@ -568,7 +568,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac33:
@@ -582,7 +582,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac34:
@@ -596,7 +596,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac36:
@@ -610,7 +610,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac37:
@@ -624,7 +624,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac39:
@@ -638,7 +638,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac40:
@@ -652,7 +652,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac41:
@@ -666,7 +666,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac42:
@@ -680,7 +680,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac43:
@@ -694,7 +694,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac44:
@@ -708,7 +708,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac45:
@@ -722,7 +722,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac46:
@@ -736,7 +736,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac47:
@@ -750,7 +750,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac48:
@@ -764,7 +764,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac49:
@@ -778,7 +778,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac50:
@@ -792,7 +792,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac51:
@@ -806,7 +806,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac52:
@@ -820,7 +820,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac38:
@@ -834,7 +834,7 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   nac07:
@@ -845,11 +845,11 @@ territories:
     structural_floor_exemptions:
       07-C02:
         decided_at: "2026-10-31"
-        evidence: "motor/configuracion/particiones_insulares_2025.json#nac07"
+        evidence: "configuracion/particiones_insulares_2025.json#nac07"
         rationale: "Menorca forma un distrito propio con 0,82 de la media provincial; decisión del propietario 31-10-2026."
       07-G01:
         decided_at: "2026-10-31"
-        evidence: "motor/configuracion/particiones_insulares_2025.json#nac07"
+        evidence: "configuracion/particiones_insulares_2025.json#nac07"
         rationale: "Ibiza y Formentera reciben 2 distritos (0,70 de la media) en lugar de 1 (1,41); decisión del propietario 31-10-2026."
     rationale: "Congreso: K=10 es la cuota de Baleares (CPRO 07) en N06-OWNER-20261012-K, con K_i igual al mayor entre 1 y la parte entera de (P_i + 60.000) entre 120.000, y K2025 = 407."
     population_limits:
@@ -873,14 +873,14 @@ territories:
       target_tolerance_ratio: 0.40
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Decisión del propietario 31-10-2026: Lanzarote y La Graciosa forman un solo distrito (1,38 de la media), así que el techo provincial sube a 1,40; suelo 85 % y municipios indivisibles bajo el techo como en el resto."
 
   congreso350_alava:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -892,14 +892,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_albacete:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -911,14 +911,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_alicante:
     k: 12
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -930,14 +930,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_almeria:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -949,14 +949,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_avila:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -968,14 +968,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_badajoz:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -987,14 +987,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_barcelona:
     k: 32
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1006,14 +1006,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_burgos:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1025,14 +1025,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_caceres:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1044,14 +1044,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_cadiz:
     k: 9
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1070,7 +1070,7 @@ territories:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1082,14 +1082,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_ciudad_real:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1101,14 +1101,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_cordoba:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1120,14 +1120,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_la_coruna:
     k: 8
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1139,14 +1139,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_cuenca:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1158,14 +1158,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_gerona:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1177,14 +1177,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_granada:
     k: 7
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1196,14 +1196,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_guadalajara:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1215,14 +1215,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_guipuzcoa:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1234,14 +1234,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_huelva:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1253,14 +1253,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_huesca:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1272,14 +1272,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-30"
-      evidence: "motor/territorios/congreso/contrato_congreso_2026.json (K=407, decisión N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv (Huesca: 1 componente, 0 solapes); referencia temporal 2023 contemporánea de la elección general de 2023"
+      evidence: "territorios/congreso/contrato_congreso_2026.json (K=407, decisión N08-OWNER-20261013-7RULES: límites ±15 % e indivisibilidad municipal bajo el techo); docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/MATRIZ_FACTIBILIDAD_52.csv (Huesca: 1 componente, 0 solapes); referencia temporal 2023 contemporánea de la elección general de 2023"
       rationale: "Reglas del Congreso aprobadas por el propietario: suelo 85 %, techo 115 %, y un municipio que cabe bajo el techo no se divide. Piloto autorizado el 30-10-2026."
 
   congreso350_jaen:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1291,14 +1291,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_leon:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1310,14 +1310,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_lerida:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1329,14 +1329,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_la_rioja:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1348,14 +1348,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_lugo:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1367,14 +1367,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_madrid:
     k: 37
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1386,14 +1386,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_malaga:
     k: 11
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1405,14 +1405,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_murcia:
     k: 10
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1424,14 +1424,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_navarra:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1443,14 +1443,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_orense:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1462,14 +1462,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_asturias:
     k: 7
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1481,14 +1481,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_palencia:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1500,14 +1500,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_pontevedra:
     k: 7
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1519,14 +1519,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_salamanca:
     k: 4
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1538,14 +1538,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_cantabria:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1557,14 +1557,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_segovia:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1576,14 +1576,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_sevilla:
     k: 12
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1595,14 +1595,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_soria:
     k: 2
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1614,14 +1614,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_tarragona:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1633,14 +1633,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_teruel:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1652,14 +1652,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_toledo:
     k: 6
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1671,14 +1671,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_valencia:
     k: 16
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1690,14 +1690,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_valladolid:
     k: 5
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1709,14 +1709,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_vizcaya:
     k: 8
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1728,14 +1728,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_zamora:
     k: 3
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1747,14 +1747,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_zaragoza:
     k: 7
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1766,14 +1766,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_ceuta:
     k: 1
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1785,14 +1785,14 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
   congreso350_melilla:
     k: 1
     k_source: norma
     k_reference_scope: legal_apportionment_2023
-    k_reference_source: "BOE-A-2023-18907; motor/configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
+    k_reference_source: "BOE-A-2023-18907; configuracion/resultados_oficiales_congreso_2023.csv sha256=c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b"
     apportionment_source: boe_congreso_2023
     legal_apportionment_reused: true
     legal_context: "Escaños por circunscripción de las generales del 23-07-2023 (D-19)."
@@ -1804,11 +1804,11 @@ territories:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 
 archipelago:
-  partition_lookup: motor/configuracion/particiones_insulares_2025.json
+  partition_lookup: configuracion/particiones_insulares_2025.json
   apportionment: hamilton_min_one_floor_feasible
   apportionment_authority: ddd_design_policy
   legal_apportionment_reused: false

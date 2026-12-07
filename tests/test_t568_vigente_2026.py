@@ -42,8 +42,11 @@ def raiz_temporal(td: Path) -> Path:
     (r / "motor/configuracion").mkdir(parents=True)
     (r / "legacy").mkdir()
     for p in ROOT.iterdir():
-        if p.name not in {"configuracion", "legacy", ".git"}:
+        if p.name not in {"motor", "legacy", ".git"}:
             os.symlink(p, r / p.name)
+    for p in (ROOT / "motor").iterdir():  # T-754: motor/ es un directorio real; dentro, todo enlazado salvo configuracion/
+        if p.name != "configuracion":
+            os.symlink(p, r / "motor" / p.name)
     for p in (ROOT / "motor/configuracion").iterdir():
         (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "motor/configuracion" / p.name)
     return r
@@ -74,7 +77,7 @@ def raiz_2023(td: Path) -> Path:
         (r / "motor/configuracion" / p.name).unlink()
         shutil.copyfile(p, r / "motor/configuracion" / p.name)
     (r / "motor/territorios").unlink()
-    _superponer(ROOT / "motor/territorios", r / "motor/territorios", FIX_2023_EVIDENCIA / "motor/territorios")
+    _superponer(ROOT / "motor/territorios", r / "motor/territorios", FIX_2023_EVIDENCIA / "territorios")
     return r
 
 
@@ -123,8 +126,8 @@ class RaizCongelada(unittest.TestCase):
                        for v in ((st or {}).get("evidence") or {}).values() if v and "/evidencia/catalogo/" in v}
             self.assertEqual(len(citadas), 222)
             for rel in citadas:  # ninguna es un enlace a la evidencia viva
-                self.assertFalse((r / rel).is_symlink(), rel)
-                self.assertEqual((r / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes(), rel)
+                self.assertFalse((r / "motor" / rel).is_symlink(), rel)
+                self.assertEqual((r / "motor" / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes(), rel)
 
     def test_un_cierre_simulado_en_la_evidencia_viva_no_la_cambia(self):
         with tempfile.TemporaryDirectory() as td:
@@ -133,7 +136,7 @@ class RaizCongelada(unittest.TestCase):
             (vivo / Path(rel).parent).mkdir(parents=True)
             (vivo / rel).write_text('{"source": {"artifact_sha256": "cierre"}}', encoding="utf-8")
             dst = Path(td) / "r"
-            _superponer(vivo / "motor/territorios", dst / "motor/territorios", FIX_2023_EVIDENCIA / "motor/territorios")
+            _superponer(vivo / "territorios", dst / "territorios", FIX_2023_EVIDENCIA / "territorios")
             self.assertEqual((dst / rel).read_bytes(), (FIX_2023_EVIDENCIA / rel).read_bytes())
 
 
@@ -216,15 +219,16 @@ class PreflightYPlan(unittest.TestCase):
             r = raiz_2023(Path(td))
             a_2026(r)
             cat_rel = "configuracion/catalogo_preparacion.yaml"
-            (r / cat_rel).unlink()
+            m = r / "motor"  # T-754: las rutas de los datos son relativas a motor/
+            (m / cat_rel).unlink()
             cat = yaml.safe_load((FIX_2023 / "catalogo_preparacion.yaml").read_text(encoding="utf-8"))  # T-594: catálogo de 2023
             ed = next(t for t in cat["territories"] if t["territory_id"] == "nac01")["editions"]["2025"]
-            recibo = json.loads((ROOT / ed["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
+            recibo = json.loads((ROOT / "motor" / ed["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
             recibo["election_id"] = ""
-            (r / "neg").mkdir()
-            (r / "neg/receipt.json").write_text(json.dumps(recibo), encoding="utf-8")
+            (m / "neg").mkdir()
+            (m / "neg/receipt.json").write_text(json.dumps(recibo), encoding="utf-8")
             ed["evidence"]["electoral_source"] = "neg/receipt.json"
-            (r / cat_rel).write_text(yaml.safe_dump(cat, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            (m / cat_rel).write_text(yaml.safe_dump(cat, allow_unicode=True, sort_keys=False), encoding="utf-8")
             rc, out = preflight(r, "nac01")
             self.assertEqual(rc, 2, out)
             self.assertIn("registro electoral obsoleto", out["error"])

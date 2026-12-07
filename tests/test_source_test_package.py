@@ -129,7 +129,7 @@ class SourceTestPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             config = root / "motor/configuracion"
-            config.mkdir()
+            config.mkdir(parents=True)
             matrix = yaml.safe_load(
                 (ROOT / "motor/configuracion/preparacion_legislatura_vigente.yaml").read_text(
                     encoding="utf-8"

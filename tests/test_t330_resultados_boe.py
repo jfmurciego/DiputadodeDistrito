@@ -74,7 +74,7 @@ class Convocatorias(unittest.TestCase):
             clave = e.replace("_", "-")
             self.assertEqual(meta["boe"], ident[clave]["boe"])
             self.assertEqual(meta["sha256_xml"], ident[clave]["sha256_xml"])
-            self.assertEqual(ident[clave]["csv_resultados"], f"motor/configuracion/resultados_oficiales_congreso_{e}.csv")
+            self.assertEqual(ident[clave]["csv_resultados"], f"configuracion/resultados_oficiales_congreso_{e}.csv")
             self.assertEqual({r["provincia"] for r in filas} & {"Girona", "Lleida", "Bizkaia", "Gipuzkoa", "Ourense"}, set())
         self.assertIn("sha256_pdf", ident["2016-06"])
         self.assertEqual(leer("2016_06")[2]["sha256_pdf"], ident["2016-06"]["sha256_pdf"])

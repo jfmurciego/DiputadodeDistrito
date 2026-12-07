@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
 
 FIX = raiz()
-CONFIG = FIX / "motor/territorios/aut12/config/aut12_2025.yaml"
-CONTRACT = FIX / "motor/territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
+CONFIG = FIX / "territorios/aut12/config/aut12_2025.yaml"
+CONTRACT = FIX / "territorios/aut12/config/elecciones/galicia_parlamento_2024.json"
 
 
 def load_m07():
@@ -76,7 +76,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         provenance = adapter["structural_provenance"]
         self.assertEqual(  # T-220: el contrato (sha256 anclado) conserva la ruta con el id viejo; se lee con el resolutor
             ruta_nueva(provenance["path"]),
-            "motor/territorios/aut12/config/elecciones/galicia_parlamento_2024.structural_provenance.json",
+            "territorios/aut12/config/elecciones/galicia_parlamento_2024.structural_provenance.json",
         )
         self.assertEqual(
             provenance["sha256"],

@@ -291,7 +291,7 @@ class AtomicOutputTests(unittest.TestCase):
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as raw:
             root=Path(raw); module.ROOT=root
-            contract_dir=root/"motor/territorios"/"aut13"/"config"; contract_dir.mkdir(parents=True)
+            contract_dir=root/"territorios"/"aut13"/"config"; contract_dir.mkdir(parents=True)
             (contract_dir/"aut13.yaml").write_text(yaml.safe_dump({"meta":{"run_name":"aut13_2025"}}))
             graph=root/"graph.json"; graph.write_text("{}")
             output_dir=root/"durable"; output_dir.mkdir()
@@ -356,7 +356,7 @@ class AtomicOutputTests(unittest.TestCase):
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as raw:
             root=Path(raw); module.ROOT=root
-            contract_dir=root/"motor/territorios"/"aut13"/"config"; contract_dir.mkdir(parents=True)
+            contract_dir=root/"territorios"/"aut13"/"config"; contract_dir.mkdir(parents=True)
             (contract_dir/"aut13.yaml").write_text(yaml.safe_dump({"meta":{"run_name":"aut13_2025"}}))
             graph=root/"graph.json"; graph.write_text("{}")
             cfg={"meta":{"territory_id":"aut13","run_name":"aut13_2025"},"modulos":{

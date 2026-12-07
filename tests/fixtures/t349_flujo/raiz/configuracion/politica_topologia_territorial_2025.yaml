@@ -24,8 +24,8 @@ policies:
     district_cross_component: false
     component_apportionment: required_before_m04
     small_component_exception: one_contiguous_district_floor_exception
-    component_partition_registry: motor/configuracion/particiones_insulares_2025.json
-    component_generation_policy: motor/configuracion/politica_generacion_territorial_2025.yaml
+    component_partition_registry: configuracion/particiones_insulares_2025.json
+    component_generation_policy: configuracion/politica_generacion_territorial_2025.yaml
     default_decision: ADMITTED_COMPONENT_PARTITIONS
 territories:
   - {territory_id: aut06, mode: land_connected, evidence: r023, isolated: 1, admin_level_1_disconnected: 1, admin_level_2_disconnected: 0, decision: BLOCKED_PENDING_REVIEW}

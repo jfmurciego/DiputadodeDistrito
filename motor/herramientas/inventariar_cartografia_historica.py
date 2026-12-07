@@ -92,7 +92,7 @@ def incorporate(search_report, output, section_zip=None, section_hash=None):
     for path in paths:
         if getattr(path.stat(), 'st_flags', 0) & 0x40000000:
             raise ValueError("CLOUD_PLACEHOLDER_NOT_PHYSICAL")
-    output.mkdir(parents=True,exist_ok=False);(output/"motor/inputs").mkdir()
+    output.mkdir(parents=True,exist_ok=False);(output/"inputs").mkdir()
     records=[];maps={};books=[];stored={}
     for path in paths:
         raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()

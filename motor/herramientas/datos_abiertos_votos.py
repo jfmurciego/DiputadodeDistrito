@@ -112,7 +112,7 @@ def mapa(p) -> dict[str, str]:
 
 def mismo_mapa(nac: str, v: dict) -> bool:
     """El mapa de secciones→distrito del histórico (motor/datos/composicion/<id>.csv) es idéntico al vigente."""
-    hist = ROOT / "datos" / "composicion" / f"{tid.id_legacy(nac)}.csv"
+    hist = ROOT / "motor" / "datos" / "composicion" / f"{tid.id_legacy(nac)}.csv"
     return hist.exists() and mapa(hist) == mapa(ROOT / v["composicion"])
 
 

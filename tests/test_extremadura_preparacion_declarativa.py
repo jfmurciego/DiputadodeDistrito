@@ -129,7 +129,7 @@ class ExtremaduraDeclarativeReadiness(unittest.TestCase):
         self.assertFalse(block["rtve_allowed_as_substitute"])
         self.assertEqual(block["press_repository"]["access"], "credentials_required")
         self.assertFalse((ROOT / "motor/territorios/aut11/config/elecciones/extremadura_asamblea_2025.json").exists())
-        self.assertEqual(self.params["meta"]["electoral_sources_declaration"], "motor/territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml")
+        self.assertEqual(self.params["meta"]["electoral_sources_declaration"], "territorios/aut11/config/elecciones/fuentes_oficiales_2025.yaml")
         self.assertEqual(self.election_sources["minimum_resolution"], "section")
         forbidden = " ".join(str(x).lower() for x in self.election_sources["forbidden_substitutes"])
         self.assertIn("rtve", forbidden)

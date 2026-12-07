@@ -36,8 +36,15 @@ M06_PUBLICADOS = json.loads((REPO / "tests/fixtures/t247_m06_publicados_52.json"
 def raiz_congelada(m06: list[str], tmp: Path) -> Path:
     """Raíz enlazada al repositorio con el estado que lee el plan fijado: INDEX con ``m06`` y su composición."""
     for e in REPO.iterdir():
-        if e.name not in {".git", "datos"}:
+        if e.name not in {".git", "datos", "motor"}:
             (tmp / e.name).symlink_to(e)
+    (tmp / "motor/datos").mkdir(parents=True)  # T-754: la composición vive en motor/datos
+    for e in (REPO / "motor").iterdir():
+        if e.name != "datos":
+            (tmp / "motor" / e.name).symlink_to(e)
+    for e in (REPO / "motor/datos").iterdir():
+        if e.name != "composicion":
+            (tmp / "motor/datos" / e.name).symlink_to(e)
     (tmp / "datos").mkdir()
     for e in (REPO / "datos").iterdir():
         if e.name not in {"composicion", "abiertos"}:
@@ -47,7 +54,7 @@ def raiz_congelada(m06: list[str], tmp: Path) -> Path:
         if e.name != "INDEX.json":
             (tmp / "datos/abiertos" / e.name).symlink_to(e)
     (tmp / "datos/abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
-    (tmp / "motor/datos/composicion").mkdir(parents=True)
+    (tmp / "motor/datos/composicion").mkdir()
     for t in m06:
         (tmp / f"motor/datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
     return tmp

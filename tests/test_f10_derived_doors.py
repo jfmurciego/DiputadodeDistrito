@@ -129,7 +129,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
 
     def test_corrupt_hash_wrong_identity_time_and_contradictory_dossier_fail_closed(self):
         canonical = next(x for x in self.projection["territories"] if x["territory_id"] == "extremadura")
-        receipt = json.loads((ROOT / canonical["territorial_receipt_path"]).read_text())
+        receipt = json.loads((ROOT / "motor" / canonical["territorial_receipt_path"]).read_text())
         dossier_row = json.loads((ROOT / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
         dossier_row = next(x for x in dossier_row if x["territory_id"] == "extremadura")
         args = dict(territory_id="extremadura", receipt_path=canonical["territorial_receipt_path"],
@@ -154,14 +154,14 @@ class F10DerivedDoorsTests(unittest.TestCase):
 
     def test_reregistration_is_accepted_only_if_newer_and_same_years(self):
         canonical = next(x for x in self.projection["territories"] if x["territory_id"] == "extremadura")
-        receipt = json.loads((ROOT / canonical["territorial_receipt_path"]).read_text())
+        receipt = json.loads((ROOT / "motor" / canonical["territorial_receipt_path"]).read_text())
         dossier_row = json.loads((ROOT / "docs/AUDITORIAS/F10_CIERRE_TERRITORIAL_20261012/matriz_nacional_19.json").read_text())["rows"]
         dossier_row = next(x for x in dossier_row if x["territory_id"] == "extremadura")
         # Mismo paquete reutilizado por un run posterior: run, artefacto y receipt nuevos.
         rereg = copy.deepcopy(receipt)
         rereg["run_id"] = int(receipt["run_id"]) + 1
         rereg["artifact_sha256"] = "1" * 64
-        args = dict(territory_id="extremadura", receipt_path="motor/territorios/extremadura/otro/receipt.json",
+        args = dict(territory_id="extremadura", receipt_path="territorios/extremadura/otro/receipt.json",
                     receipt_sha256="2" * 64, dossier_row=dossier_row)
         check_territorial_evidence(rereg, **args)
         older = copy.deepcopy(rereg); older["run_id"] = int(receipt["run_id"]) - 1
@@ -197,7 +197,7 @@ class F10DerivedDoorsTests(unittest.TestCase):
         self.assertTrue(all(row["does_not_require_global_f10_closed"] for row in PLAN_OVERLAY["activities"]))
         registered = [row for row in PLAN_OVERLAY["activities"] if row["task_spec_registered"]]
         self.assertEqual(4, len(registered))
-        self.assertTrue(all(row["task_spec_path"].startswith("motor/configuracion/f10_auto_tareas.json#")
+        self.assertTrue(all(row["task_spec_path"].startswith("configuracion/f10_auto_tareas.json#")
                             for row in registered))
         self.assertEqual(64, len({row["task_spec_sha256"] for row in registered}.pop()))
         self.assertFalse(PLAN_OVERLAY["activities"][-1]["task_spec_registered"])
@@ -217,12 +217,12 @@ class F10DerivedDoorsTests(unittest.TestCase):
     def test_card_without_complete_validator_coverage_is_not_selectable(self):
         registry = json.loads((ROOT / "motor/configuracion/f10_auto_tareas.json").read_text())
         registry["cards"][0]["spec"]["validators"][0]["covers"] = [0]
-        with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / "motor") as directory:
             card_path = Path(directory) / "broken-card.json"
             content = json.dumps(registry, ensure_ascii=False).encode()
             card_path.write_bytes(content)
             activities = copy.deepcopy(PLAN_OVERLAY["activities"])
-            activities[0]["task_spec_path"] = f"{card_path.relative_to(ROOT).as_posix()}#F10-AND-CROSSWALK-2025-2026"
+            activities[0]["task_spec_path"] = f"{card_path.relative_to(ROOT / "motor").as_posix()}#F10-AND-CROSSWALK-2025-2026"
             activities[0]["task_spec_sha256"] = hashlib.sha256(content).hexdigest()
             checked = _validate_activity_cards(ROOT, activities)
             self.assertIn("ficha excede alcance", checked[0]["task_spec_error"])

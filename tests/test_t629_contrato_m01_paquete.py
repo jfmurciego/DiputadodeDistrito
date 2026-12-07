@@ -22,7 +22,7 @@ from tests.test_materializacion_contratos_nacionales import population_package, 
 
 ROOT = Path(__file__).resolve().parents[1]
 REL = "motor/territorios/nac43/config/nac43_2025.yaml"
-CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL.removeprefix("motor/")  # fixture plana  # T-637: previo al cierre de nac43
 
 
 class ContratoM01DesdePaquete(unittest.TestCase):
@@ -42,11 +42,11 @@ class ContratoM01DesdePaquete(unittest.TestCase):
 
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
             root, params, package = self._raiz(td)
-            self.assertEqual(rutas_m01_faltantes(root, params), ["motor/inputs/seccionado_2023.zip"])
+            self.assertEqual(rutas_m01_faltantes(root, params), ["inputs/seccionado_2023.zip"])
             self.assertEqual(main(["--root-dir", str(root), "--params", REL, "--package", str(package),
                                    "--comprobar-rutas"]), 0)
             cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
             self.assertEqual(cfg["io"]["input"]["population_cip"]["filters"]["year_value"], 2025)
             self.assertEqual((cfg["meta"]["source_population_year"], cfg["meta"]["source_section_year"]), (2025, 2025))
             self.assertEqual(rutas_m01_faltantes(root, params), [])
@@ -67,7 +67,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
             root, _params, package = self._raiz(td)
             (root / "motor/inputs/seccionado_2025.zip").unlink()
-            with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: motor/inputs/seccionado_2025.zip"):
+            with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip"):
                 main(["--root-dir", str(root), "--params", REL, "--package", str(package), "--comprobar-rutas"])
 
     def test_paquete_de_otro_territorio_o_edicion_se_para(self):
@@ -106,7 +106,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
                     ruta.write_text(json.dumps(m), encoding="utf-8")
                     self.assertIn(alinear(root, Path(REL), package)["decision"], ("REMATERIALIZADO", "SIN_CAMBIOS"))
             cfg = yaml.safe_load(params.read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
 
 
 DOCKER_FALSO = """#!/usr/bin/env bash
@@ -139,7 +139,7 @@ class PasoDelWorkflow(unittest.TestCase):
         for f in bin_dir.iterdir():
             f.chmod(0o755)
         env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", PARAMS=REL, STAGE=stage, GITHUB_SHA="x",
-                   PYTHONPATH=str(ROOT))
+                   PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=root, env=env,
                               capture_output=True, text=True)
 
@@ -162,7 +162,7 @@ class PasoDelWorkflow(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("REMATERIALIZADO", r.stdout)
             cfg = yaml.safe_load((root / REL).read_text(encoding="utf-8"))
-            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "motor/inputs/seccionado_2025.zip")
+            self.assertEqual(cfg["io"]["input"]["seccionado"]["path"], "inputs/seccionado_2025.zip")
 
     def test_m01_sin_fuentes_falla(self):
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
@@ -170,7 +170,7 @@ class PasoDelWorkflow(unittest.TestCase):
             (root / ".ddd-sources/materialized/inputs/seccionado_2025.zip").unlink()
             r = self._run(root, "M01")
             self.assertNotEqual(r.returncode, 0)
-            self.assertIn("Fuentes aprobadas no llegaron a rutas M01: motor/inputs/seccionado_2025.zip", r.stderr)
+            self.assertIn("Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip", r.stderr)
 
     def test_otra_etapa_alinea_sin_comprobar_rutas(self):
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:

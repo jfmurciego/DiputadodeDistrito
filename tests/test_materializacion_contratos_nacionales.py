@@ -34,6 +34,7 @@ from herramientas.materializar_contrato_generacion import (
 from herramientas.resolver_ejecucion_completa import build_plan, generation_enablement
 from herramientas.preparar_particiones_fisicas_m04 import prepare as prepare_physical_m04_input
 from tests.test_pre_m04_evidence_pipeline import write_fixture
+from herramientas.rutas_logicas import raiz_motor
 from herramientas._resolver_ejecucion_completa_core import (
     _bridge_signature,
     _contract_generation_binding,
@@ -191,7 +192,7 @@ def _synthetic_physical_fixture(
             "compatibility_identity_sha256": compatibility_sha,
             "source_inputs": [
                 {
-                    "path": "motor/inputs/seccionado_2023.zip",
+                    "path": "inputs/seccionado_2023.zip",
                     "sha256": sectioning_sha,
                     "role": "target_sectioning",
                     "source_id": "secciones_censales",
@@ -226,7 +227,7 @@ def population_package(
         zf.writestr("65034.csv", payload.getvalue().encode("utf-8-sig"))
 
     master = yaml.safe_load(
-        (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
+        (raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
     )
     territory_id = master["territories"][0]["territory_id"]
 
@@ -331,7 +332,7 @@ def population_package(
         source_id="synthetic_sectioning",
         source_year=section_year,
         audit=target_audit,
-        derived_path=f"motor/inputs/seccionado_{section_year}.zip",
+        derived_path=f"inputs/seccionado_{section_year}.zip",
         derived_file=section_zip,
     )
 
@@ -339,14 +340,14 @@ def population_package(
         {
             "role": "population",
             "source_id": "synthetic_population",
-            "path": "motor/inputs/65034.csv.zip",
+            "path": "inputs/65034.csv.zip",
             "bytes": (materialized / "65034.csv.zip").stat().st_size,
             "sha256": sha(materialized / "65034.csv.zip"),
         },
         {
             "role": "target_sectioning",
             "source_id": "synthetic_sectioning",
-            "path": f"motor/inputs/seccionado_{section_year}.zip",
+            "path": f"inputs/seccionado_{section_year}.zip",
             "bytes": section_zip.stat().st_size,
             "sha256": sha(section_zip),
             "content_checks": {
@@ -360,13 +361,13 @@ def population_package(
             source_id="synthetic_population_sectioning_origin",
             source_year=population_year,
             audit=origin_audit,
-            derived_path=f"motor/inputs/seccionado_{population_year}.zip",
+            derived_path=f"inputs/seccionado_{population_year}.zip",
             derived_file=origin_section_zip,
         )
         sources.append({
             "role": "population_sectioning_origin",
             "source_id": "synthetic_population_sectioning_origin",
-            "path": f"motor/inputs/seccionado_{population_year}.zip",
+            "path": f"inputs/seccionado_{population_year}.zip",
             "bytes": origin_section_zip.stat().st_size,
             "sha256": sha(origin_section_zip),
             "content_checks": {
@@ -491,7 +492,7 @@ def rewrite_prepared_bundle(package: Path, mutator) -> None:
 def temp_root(territory_id: str, name: str, provinces: list[str]) -> tempfile.TemporaryDirectory:
     td = tempfile.TemporaryDirectory()
     root = Path(td.name)
-    (root / "motor/configuracion").mkdir(parents=True)
+    (root / "motor/configuracion").mkdir(parents=True)  # T-754: árbol temporal entero bajo motor/
     (root / "motor/inputs").mkdir(parents=True)
     shutil.copy2(POLICY, root / "motor/configuracion/politica_generacion_territorial_2025.yaml")
     shutil.copy2(PARTITIONS, root / "motor/configuracion/particiones_insulares_2025.json")
@@ -501,8 +502,8 @@ def temp_root(territory_id: str, name: str, provinces: list[str]) -> tempfile.Te
         encoding="utf-8",
     )
     (root / "motor/inputs/MANIFEST.sha256").write_text(
-        "0"*64 + "  motor/inputs/seccionado_2025.zip\n" +
-        "1"*64 + "  motor/inputs/65034.csv.zip\n",
+        "0"*64 + "  inputs/seccionado_2025.zip\n" +
+        "1"*64 + "  inputs/65034.csv.zip\n",
         encoding="utf-8",
     )
     return td
@@ -749,14 +750,14 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                     cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
                     self.assertEqual(
                         cfg["io"]["input"]["seccionado"]["path"],
-                        f"motor/inputs/seccionado_{section_year}.zip",
+                        f"inputs/seccionado_{section_year}.zip",
                     )
                     source_inputs = cfg["generation_state"]["source_inputs"]
                     by_path = {row["path"]: row for row in source_inputs}
-                    self.assertIn("motor/inputs/65034.csv.zip", by_path)
-                    self.assertIn(f"motor/inputs/seccionado_{section_year}.zip", by_path)
+                    self.assertIn("inputs/65034.csv.zip", by_path)
+                    self.assertIn(f"inputs/seccionado_{section_year}.zip", by_path)
                     self.assertRegex(
-                        by_path[f"motor/inputs/seccionado_{section_year}.zip"]["sha256"],
+                        by_path[f"inputs/seccionado_{section_year}.zip"]["sha256"],
                         r"^[0-9a-f]{64}$",
                     )
                     admitted = validate_production_contract(
@@ -1039,7 +1040,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             (ROOT/"motor/territorios/aut04/config/aut04_2025.yaml").read_text(encoding="utf-8")
         )
         missing = copy.deepcopy(contract)
-        missing["validation"]["hard_partition_lookup"] = "motor/configuracion/no-existe.json"
+        missing["validation"]["hard_partition_lookup"] = "configuracion/no-existe.json"
         with self.assertRaisesRegex(ValueError, "lookup"):
             _hard_partition_spec(missing, ROOT)
 
@@ -1056,9 +1057,9 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
     def test_physical_preparer_materializes_verifiable_m04_input_without_running_seed_engine(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root/"motor/modulos").mkdir(parents=True)
-            (root/"motor/configuracion").mkdir(parents=True)
-            (root/"motor/modulos/04_generar_semillas.py").symlink_to(
+            (root/"modulos").mkdir()
+            (root/"configuracion").mkdir()
+            (root/"modulos/04_generar_semillas.py").symlink_to(
                 ROOT/"motor/modulos/04_generar_semillas.py"
             )
 
@@ -1074,7 +1075,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             with zipfile.ZipFile(source, "w", zipfile.ZIP_DEFLATED) as zf:
                 zf.writestr("source.geojson", json.dumps(geojson))
 
-            lookup = root/"motor/configuracion/particiones.json"
+            lookup = root/"configuracion/particiones.json"
             target = root/"m03_particiones.geojson.zip"
             params = root/"demo.yaml"
             contract = _synthetic_physical_fixture(
@@ -1245,7 +1246,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             write_fixture(root, partitioned=False)
-            catalog = root/"motor/configuracion/catalogo_preparacion.yaml"
+            catalog = raiz_motor(root)/"configuracion/catalogo_preparacion.yaml"  # T-754: write_fixture decide la disposición
             payload = yaml.safe_load(catalog.read_text(encoding="utf-8")) or {}
             state = payload["territories"][0]["editions"]["2025"]
             state["generation_enabled"] = True

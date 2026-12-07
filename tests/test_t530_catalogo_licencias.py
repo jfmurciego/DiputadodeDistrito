@@ -62,7 +62,8 @@ class LicenciasFuentes(unittest.TestCase):
         for nombre, f in self.FUENTES.items():
             lic = f["licencia"]
             if lic["estado"] == "acreditada":
-                self.assertTrue(lic["texto"] and (ROOT / lic["fuente"]).exists(), nombre)
+                # T-754: la fuente es del motor (relativa a motor/) o de fuera (docs/, datos/fuentes)
+                self.assertTrue(lic["texto"] and ((ROOT / "motor" / lic["fuente"]).exists() or (ROOT / lic["fuente"]).exists()), nombre)
             else:
                 self.assertEqual(lic["estado"], "sin acreditar", nombre)
                 self.assertNotIn("texto", lic, nombre)

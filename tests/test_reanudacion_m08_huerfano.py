@@ -704,7 +704,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         # se rechaza sin fabricar pareja. Vale para cualquier ejecución futura.
         # T-322: raíz congelada (aut08 previo a r3, sha256 en MANIFEST.json); un P10 nuevo no la toca.
         root = raiz_previo_r3(canonico=True)
-        evidence_root = root / "motor/territorios" / "aut08" / "evidencia"
+        evidence_root = root / "territorios" / "aut08" / "evidencia"  # raíz congelada plana
         territorial = json.loads(
             (evidence_root / "catalogo" / "territorial_product_2025.json").read_text(encoding="utf-8")
         )
@@ -731,7 +731,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
 
         plan = build_plan(
             territory="Castilla-La Mancha", edition="2025", execution_mode="reuse",
-            catalog=root / "motor/configuracion/catalogo_preparacion.yaml", root_dir=root,
+            catalog=root / "configuracion/catalogo_preparacion.yaml", root_dir=root,
         )
         self.assertEqual(plan["existing"]["territorial_product"]["run_id"], current_run)
         self.assertEqual(plan["existing"]["electoral_product"]["run_id"], electoral["run_id"])
@@ -754,7 +754,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "DURABLE_LINEAGE_INCOMPATIBLE"):
             build_plan(
                 territory="Castilla-La Mancha", edition="2025", execution_mode="reuse",
-                catalog=root / "motor/configuracion/catalogo_preparacion.yaml", root_dir=root,
+                catalog=root / "configuracion/catalogo_preparacion.yaml", root_dir=root,
             )
 
     def test_baleares_36573474139_territorial_failure_never_becomes_m08_candidate(self):

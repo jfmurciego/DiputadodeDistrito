@@ -678,6 +678,7 @@ class CierreSinSilencios(unittest.TestCase):
                 self.assertNotIn("sigue", r.stdout)
         # sin ddd_core importable (otro directorio): también para
         env = dict(self.env, TERRITORIO_FICHA="nac08", TERRITORY_ID="nac43", CODIGOS=json.dumps({"ddd-decision": 0}))
+        env.pop("PYTHONPATH", None)  # T-754: con PYTHONPATH=<raíz>/motor ddd_core se importaría desde cualquier directorio
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", guion], env=env, cwd=self.tmp, capture_output=True, text=True)
         self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
 
@@ -853,7 +854,7 @@ fi
     def _paso(self, **extra):
         run = next(p["run"] for p in _doc("p10-fuentes")["jobs"]["p12_electorales"]["steps"]
                    if p.get("name") == "Recuperar snapshot EleccionesDB durable y verificar huella")
-        env = dict(os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, PATH=self.path, PYTHONPATH=str(ROOT),  # T-721: envoltorio
+        env = dict(os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, PATH=self.path, PYTHONPATH=str(ROOT / "motor"),  # T-721: envoltorio
                    ELECCIONESDB_SNAPSHOT_SHA256=self.sha, GITHUB_REPOSITORY="o/r", GITHUB_OUTPUT=os.devnull)
         env.update(extra)
         return subprocess.run(["bash", "-eo", "pipefail", "-c", self._t.con_ruta_absoluta(run)], cwd=self.trabajo, env=env,
@@ -1004,7 +1005,7 @@ class P70LeeDeR2(unittest.TestCase):
         self.env = dict(os.environ, PATH=f"{b}:{os.environ['PATH']}", FAKE_BUCKET=str(self.bucket), AWS_ACCESS_KEY_ID="k",
                         AWS_SECRET_ACCESS_KEY="s", R2_ACCOUNT_ID="a", R2_BUCKET="b", GITHUB_RUN_ID="1", GITHUB_OUTPUT=str(self.salida),
                         GH_ACTIONS=str(self.actions), LLAMADAS=str(self.llamadas), GITHUB_REPOSITORY="o/r", GH_TOKEN="x",
-                        RUNNER_TEMP=str(self.tmp / "rt"), PYTHONPATH=str(ROOT))
+                        RUNNER_TEMP=str(self.tmp / "rt"), PYTHONPATH=str(ROOT / "motor"))
         self.env.pop("GITHUB_STEP_SUMMARY", None)
 
     def _producto(self, nombre, ficheros):

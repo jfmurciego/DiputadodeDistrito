@@ -335,7 +335,7 @@ class CampaignManagerTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/aut03/config/contract.yaml",
+                        "contract_path": "territorios/aut03/config/contract.yaml",
                         "territorial_source_declaration": "sources.yaml",
                         "electoral_source_declaration": None,
                         "territorial_contract_complete": True,
@@ -509,7 +509,7 @@ class CampaignManagerTests(unittest.TestCase):
 
     def test_first_generation_preflight_is_structural_and_cannot_fallback_to_declaration(self):
         base = raiz_previo_r3(canonico=True)  # T-322: aut12 previo a r3; T-349: ids canónicos (la evidencia con id viejo no habilita)
-        catalog = yaml.safe_load((base / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog = yaml.safe_load((base / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))  # raíz congelada plana
         rows = {row["territory_id"]: row["editions"]["2025"] for row in catalog["territories"]}
         row = rows["aut12"]
         evidence = json.loads(

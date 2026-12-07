@@ -193,6 +193,7 @@ class Bloques(unittest.TestCase):
             g(orig, "commit", "-qm", "base")
             work = td / "work"
             g(td, "clone", "-q", "--depth", "1", f"file://{orig}", str(work))
+            (work / "motor").mkdir()
             (work / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
             (work / "motor/ddd_core").symlink_to(ROOT / "motor/ddd_core")
             (work / ".github").symlink_to(ROOT / ".github")

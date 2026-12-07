@@ -135,7 +135,7 @@ class SelectorCLIyP10(unittest.TestCase):
             build_package(cwd / ".ddd-source-package", territory=territory, **kw)
             out, summ = cwd / "out.txt", cwd / "summary.md"
             out.touch(); summ.touch()
-            env = dict(os.environ, PYTHONPATH=str(ROOT), TERRITORY_ID=CANON, EDITION="2025", POPULATION_YEAR="2025",
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))), TERRITORY_ID=CANON, EDITION="2025", POPULATION_YEAR="2025",
                        SECTION_YEAR="2025", REGISTERED_RUN_ID="42720735134",
                        REGISTERED_ARTIFACT_NAME=f"ddd-source-package-{VIEJO}-2025-42720735134",
                        GITHUB_OUTPUT=str(out), GITHUB_STEP_SUMMARY=str(summ))
@@ -158,7 +158,7 @@ class SelectorCLIyP10(unittest.TestCase):
             build_package(cwd / ".ddd-source-package", territory=VIEJO)
             out, summ = cwd / "out.txt", cwd / "summary.md"
             out.touch(); summ.touch()
-            env = dict(os.environ, PYTHONPATH=str(ROOT), TERRITORY_ID=CANON, EDITION="2025", POPULATION_YEAR="2025",
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))), TERRITORY_ID=CANON, EDITION="2025", POPULATION_YEAR="2025",
                        SECTION_YEAR="2025", REGISTERED_RUN_ID="1", REGISTERED_ARTIFACT_NAME="x",
                        GITHUB_OUTPUT=str(out), GITHUB_STEP_SUMMARY=str(summ))
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", self._cola_del_paso()], cwd=cwd, env=env,

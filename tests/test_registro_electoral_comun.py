@@ -144,7 +144,7 @@ class TestRegistroElectoralComun(unittest.TestCase):
                     "territorial_edition":"2025",
                     "election_id":"eleccion_gobernada",
                     "election_date":"2025-01-01",
-                    "declaration":"motor/territorios/prueba/config/elecciones/prueba.yaml",
+                    "declaration":"territorios/prueba/config/elecciones/prueba.yaml",
                 }]
             },sort_keys=False),encoding="utf-8")
             with self.assertRaisesRegex(SystemExit,"election_id de declaración vigente no coincide"):

@@ -171,6 +171,7 @@ class Guiones(unittest.TestCase):
             p = self.bin / nombre
             p.write_text(cuerpo)
             p.chmod(p.stat().st_mode | stat.S_IEXEC)
+        (self.t / "motor").mkdir()
         (self.t / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         self.jobs = cargar("p90-automatico.yml")["jobs"]
 

@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 import yaml
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGO = "motor/configuracion/catalogo_preparacion_historico.yaml"
@@ -56,7 +57,7 @@ def _nombres_maestro(root: Path) -> dict[str, str]:
 
 def _autorizacion(root: Path, p: dict, rel: str) -> str:
     """`meta.production_authorization` del contrato vigente de la provincia (el contrato base que declara el contrato por elección)."""
-    ruta = root / str((p.get("contrato_base") or {}).get("ruta") or "")
+    ruta = raiz_motor(root) / str((p.get("contrato_base") or {}).get("ruta") or "")
     if not ruta.is_file():
         raise ValueError(f"{rel}: contrato base de {p['territorio']} inexistente: {ruta}")
     meta = (yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("meta") or {}

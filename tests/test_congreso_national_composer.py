@@ -52,7 +52,7 @@ def _product_bundle(root: Path, composer, code: str, rows):
         "artifact": {"name": "assignments.json",
                      "sha256": hashlib.sha256(artifact_bytes).hexdigest(),
                      "bytes": len(artifact_bytes)},
-        "producer": {"tool_path": "motor/modulos/06_consolidar_distritos.py",
+        "producer": {"tool_path": "modulos/06_consolidar_distritos.py",
                      "tool_sha256": "f" * 64, "commit_sha": "1" * 40,
                      "run_id": "synthetic-fixture-run"},
     }

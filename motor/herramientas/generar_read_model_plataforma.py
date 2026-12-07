@@ -62,7 +62,7 @@ def _territory_policy(root: Path, state: dict) -> dict:
     rel = state.get("contract_path")
     if not rel:
         return {}
-    return _yaml(root / str(rel))
+    return _yaml(raiz_motor(root) / str(rel))
 
 
 def _community_interest(root: Path, tid: str, state: dict, candidate: dict) -> dict:

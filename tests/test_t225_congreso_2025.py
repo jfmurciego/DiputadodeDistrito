@@ -61,7 +61,7 @@ class Contratos2026(unittest.TestCase):
                 c = _c(t, "2025")
                 anios = (c["meta"]["source_population_year"], c["meta"]["source_section_year"])
                 self.assertIn(anios, {(2023, 2023), (2025, 2025)})  # pendiente de regenerar, o regenerado (D-236)
-                self.assertEqual(c["io"]["input"]["seccionado"]["path"], f"motor/inputs/seccionado_{anios[1]}.zip")
+                self.assertEqual(c["io"]["input"]["seccionado"]["path"], f"inputs/seccionado_{anios[1]}.zip")
                 self.assertEqual(c["io"]["input"]["population_cip"]["filters"]["year_value"], anios[0])
                 pe = prep[t]
                 self.assertEqual((pe.get("population_year"), pe.get("section_year")), anios)
@@ -108,7 +108,7 @@ class Equivalencia2026(unittest.TestCase):
         self.assertEqual(hashlib.sha256(TABLA.read_bytes()).hexdigest(), meta["csv"]["sha256"])
         # el seccionado 2025 es el del par nacional versionado (motor/inputs/MANIFEST.sha256), no uno cualquiera
         manifiesto = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
-        self.assertIn(f'{meta["fuentes"]["seccionado_2025"]["sha256"]}  motor/inputs/seccionado_2025.zip', manifiesto)
+        self.assertIn(f'{meta["fuentes"]["seccionado_2025"]["sha256"]}  inputs/seccionado_2025.zip', manifiesto)
         self.assertEqual(meta["fuentes"]["seccionado_2026"]["sha256"],
                          "3132a7ea07eaf6183b59f66bfbbf7d379662e9cf2759284358e88cedcc035ed2")
         self.assertEqual(len(meta["provincias"]), 52)

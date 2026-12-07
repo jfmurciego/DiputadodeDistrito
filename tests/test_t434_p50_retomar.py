@@ -8,8 +8,8 @@ CAMBIOS 1.0.2 (T-678): el job `registrar_doi` y el paso «Guardar informe y suma
 CAMBIOS 1.0.1 (T-632): `_arbol` fija la fecha del commit de cada árbol temporal (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE). Los dos
   árboles se comparan miembro a miembro y el hash del commit entra en LINAJE.json: si los commits caían en segundos
   distintos, el hash cambiaba y el test fallaba por reloj (#1184 tras fusionar main). La comparación no cambia.
-Hecho de partida (run 44748912809, main@622bc97f): la 1.1.0 empaquetaba con `for d in motor/paquetes/*/`, que recoge el directorio
-versionado `motor/paquetes/deslinde` (código del motor) y lo subió a la Release mapas-v1.0.0 como ddd-deslinde-v1.0.0.tar.gz, sin
+Hecho de partida (run 44748912809, main@622bc97f): la 1.1.0 empaquetaba con `for d in paquetes/*/`, que recoge el directorio
+versionado `paquetes/deslinde` (código del motor) y lo subió a la Release mapas-v1.0.0 como ddd-deslinde-v1.0.0.tar.gz, sin
 LINAJE.json; el job `zenodo` falló con ZENODO_SIN_LINAJE. Los pasos de shell se EJECUTAN aquí (no se buscan cadenas): la copia
 congelada de la 1.1.0 (`tests/fixtures/t434_workflows/`, con sha256) reproduce el fallo y la 1.2.0 no.
 """
@@ -38,7 +38,7 @@ import zenodo_deposito as z  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p50-publicacion-academica.yml"
 FIX = ROOT / "tests" / "fixtures" / "t434_workflows" / "p50-publicacion-academica_1.1.0.yml"
-SHA_FIX = "897f789ccfd8b05a1025553118eed2a065a7a1ef849f7901cc708471348cd9b2"
+SHA_FIX = "4d5ae8374e18b6b459234f86604fce2da1b3dc1c1e295987e6399fcc9bd8d1b0"
 RETOMAR = "Retomar el depósito en Zenodo de la última versión"
 NUEVA = "Publicar una versión nueva"
 H = {t: hashlib.sha256(t.encode()).hexdigest() for t in ("aut01", "aut02", "nac42")}
@@ -113,11 +113,15 @@ class Congelado(unittest.TestCase):
 class PasosDePublicar(Congelado):
     """Ejecuta «Añadir contexto de linaje», «Manifiesto» y «Empaquetar» de cada versión sobre un árbol con `motor/paquetes/deslinde`."""
 
-    def _arbol(self, d: Path, ts):
-        for n in ("territorios", "configuracion", "CITATION.cff"):
-            (d / n).symlink_to(ROOT / n)
-        (d / "motor/paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
-        (d / "motor/paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
+    def _arbol(self, d: Path, ts, *, plano: bool = False):
+        # T-754: la 1.1.0 congelada corre sobre el árbol plano de su época; la vigente, con el motor en motor/
+        m = d if plano else d / "motor"
+        m.mkdir(exist_ok=True)
+        for n in ("territorios", "configuracion"):
+            (m / n).symlink_to(ROOT / "motor" / n)
+        (d / "CITATION.cff").symlink_to(ROOT / "CITATION.cff")
+        (m / "paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
+        (m / "paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
         plan = {"modo": "nueva", "version": "9.9.0", "tag": "mapas-v9.9.0", "mapa": {t: H.get(t, "0" * 64) for t in ts},
                 "territorios": [{"territory_id": t, "run_id": "1", "blob_sha": "a" * 40, "sha256": H.get(t, "0" * 64)} for t in ts]}
         (d / "plan.json").write_text(json.dumps(plan))
@@ -158,10 +162,10 @@ class PasosDePublicar(Congelado):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, \
                 tempfile.TemporaryDirectory() as ta, tempfile.TemporaryDirectory() as tb:
             da, db = Path(a), Path(b)
-            self._arbol(da, ts)
+            self._arbol(da, ts, plano=True)
             self._arbol(db, ts)
-            # la 1.1.0 trabaja en `motor/paquetes/` del árbol: el M06 se deja allí, como hacía su paso de descarga
-            viejo = self._publicar(self.viejo, da, Path(ta), str(da / "motor/paquetes"))
+            # la 1.1.0 trabaja en `paquetes/` del árbol: el M06 se deja allí, como hacía su paso de descarga
+            viejo = self._publicar(self.viejo, da, Path(ta), str(da / "paquetes"))
             nuevo = self._publicar(self.nuevo, db, Path(tb), "$RUNNER_TEMP/p50/paquetes")
             self.assertIn("ddd-deslinde-v9.9.0.tar.gz", viejo)  # el fallo de mapas-v1.0.0, reproducido
             self.assertEqual(nuevo, [f"ddd-{t}-v9.9.0.tar.gz" for t in ts])
@@ -300,9 +304,9 @@ class Retomar(Congelado):
         """Ejecuta el paso «Resolver» con un `gh` simulado que sirve la Release mapas-v1.0.0 y su MAPAS.json."""
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            (d / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
-            for n in ("orchestracion", "ddd_core"):
-                (d / n).symlink_to(ROOT / n)
+            (d / "motor").mkdir()
+            for n in ("herramientas", "orchestracion", "ddd_core"):
+                (d / "motor" / n).symlink_to(ROOT / "motor" / n)
             (d / "MAPAS_srv.json").write_text(json.dumps(mapas_previo))
             bin_ = d / "bin"
             bin_.mkdir()
@@ -363,7 +367,8 @@ class Retomar(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             srv = lote_release(d / "srv")
-            for n in ("herramientas", "docs"):
+            for n in ("motor/herramientas", "docs"):
+                (d / n).parent.mkdir(parents=True, exist_ok=True)
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()
@@ -427,7 +432,8 @@ class PruebaSinRelease(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             lote_release(d / "lote", con_deslinde=False)
-            for n in ("herramientas", "docs"):
+            for n in ("motor/herramientas", "docs"):
+                (d / n).parent.mkdir(parents=True, exist_ok=True)
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()
@@ -452,11 +458,17 @@ NUEVOS = {("publicar", "Guardar el lote de prueba (sin Release)"), ("zenodo", "L
 JOBS_NUEVOS = {"registrar_doi"}  # T-678
 
 
+def _a_motor(texto: str) -> str:
+    """T-754: la copia congelada (árbol plano) con las rutas del motor movidas a motor/, para compararla con la vigente."""
+    return re.sub(r"(^|[^A-Za-z0-9_/.$-])(herramientas|territorios|configuracion|orchestracion|modulos|ddd_core|paquetes|inputs)/",
+                  r"\1motor/\2/", texto, flags=re.M)
+
+
 class EquivalenciaResto(Congelado):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.v = cargar_sin_version(FIX.read_text(encoding="utf-8"))
+        cls.v = cargar_sin_version(_a_motor(FIX.read_text(encoding="utf-8")))
         cls.n = cargar_sin_version(WF.read_text(encoding="utf-8"))
 
     def test_cabecera_de_workflow_igual(self):

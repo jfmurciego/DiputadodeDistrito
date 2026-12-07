@@ -255,8 +255,9 @@ class PasoResolver(Congelado):
         paso_r = paso(self.p["jobs"]["resolver"], "Resolver y comprobar")
         salida, resumen = root / "out.txt", root / "sum.md"
         salida.write_text(""), resumen.write_text("")
-        for k in ("herramientas", "ddd_core", "configuracion"):
+        for k in ("motor/herramientas", "motor/ddd_core", "motor/configuracion"):
             if not (root / k).exists():
+                (root / k).parent.mkdir(parents=True, exist_ok=True)
                 (root / k).symlink_to(ROOT / k)
         e = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(salida), "GITHUB_STEP_SUMMARY": str(resumen),
              "GITHUB_REPOSITORY": "o/r", "GH_TOKEN": "x", "QUE": "", "TERRITORIOS": "", "SIMULAR": "", "RUN_IDS": ""}

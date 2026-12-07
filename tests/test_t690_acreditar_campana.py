@@ -48,7 +48,7 @@ def git(root: Path, *args: str) -> str:
 
 
 def _python(root: Path, *args: str) -> subprocess.CompletedProcess:
-    env = dict(os.environ, PYTHONPATH=str(ROOT))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
     return subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True, env=env)
 
 
@@ -112,7 +112,7 @@ def _vincular(base: Path, runner: Path, source_ref: str, m03: Path, job: Path) -
     tmp.mkdir(exist_ok=True)
     cand, handoff, meta, res = (tmp / n for n in ("candidate.json", "evidence.json", "handoff.json", "persist.json"))
     comun = ["--root-dir", ".", "--territory-id", "demo", "--edition", "2025", "--run-id", "123"]
-    contrato = ["--contract-path", "motor/territorios/demo/config/demo_2025.yaml"]
+    contrato = ["--contract-path", "territorios/demo/config/demo_2025.yaml"]
     pasos = {}
     pasos["materializar"] = _python(
         runner, "-m", "herramientas.materializar_evidencia_pre_m04", *comun, *contrato,
@@ -200,7 +200,7 @@ class AcreditarEnCampanaTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "PRE_M04_SOURCE_CHECKOUT_MISMATCH"):
                 persist_pre_m04_evidence(
                     root_dir=runner, territory_id="demo", edition="2025", run_id=123,
-                    contract_path="motor/territorios/demo/config/demo_2025.yaml", candidate_evidence=cand,
+                    contract_path="territorios/demo/config/demo_2025.yaml", candidate_evidence=cand,
                     source_commit=source_ref)
 
 
@@ -217,7 +217,7 @@ class DiagnosticoUsaCommitDeCodigoTests(unittest.TestCase):
         (runner / "motor/herramientas").mkdir(parents=True, exist_ok=True)
         for f in ("checkout_inmovil.py", "campana_estado.py"):
             shutil.copy(ROOT / "motor/herramientas" / f, runner / "motor/herramientas" / f)
-        env = dict(os.environ, SOURCE_REF=source_ref, PYTHONPATH=str(ROOT))
+        env = dict(os.environ, SOURCE_REF=source_ref, PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", self._linea() + '\necho "$code_commit"'],
                               cwd=runner, capture_output=True, text=True, env=env)
 

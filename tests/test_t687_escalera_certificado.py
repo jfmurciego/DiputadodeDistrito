@@ -109,7 +109,7 @@ class Territorio:
 
     def correr(self, guion):
         return subprocess.run([sys.executable, str(ROOT / guion), "--params", str(self.params), "--run-id",
-                               f"t687-{id(self)}"] if guion.startswith("herramientas") else
+                               f"t687-{id(self)}"] if guion.startswith("motor/herramientas") else
                               [sys.executable, str(ROOT / guion), "--params", str(self.params)],
                               cwd=str(ROOT), capture_output=True, text=True, timeout=300,
                               env={**__import__("os").environ, "PYTHONHASHSEED": "0"})

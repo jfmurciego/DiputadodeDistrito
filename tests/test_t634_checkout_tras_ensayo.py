@@ -50,6 +50,7 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         repo = td / "repo"
         (repo / ".github/workflows").mkdir(parents=True)
         shutil.copy2(ROOT / ".github/workflows/p90-automatico.yml", repo / ".github/workflows/p90-automatico.yml")
+        (repo / "motor").mkdir()
         (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         (repo / "motor/configuracion").mkdir(parents=True)
         (repo / "motor/configuracion/catalogo_preparacion.yaml").write_text("territories: []\n", encoding="utf-8")
@@ -68,7 +69,7 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         env = dict(os.environ, CAMPANA=CAMPANA, CAMPANA_TERRITORIO="nac43", ALMACEN=f"dir:{td / 'almacen'}",
                    RUNNER_TEMP=str(td / "tmp"), GITHUB_REF_NAME="main", GITHUB_OUTPUT=str(td / "out.txt"),
                    GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t",
-                   PYTHONPATH=str(ROOT))
+                   PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
         (td / "tmp").mkdir()
         return repo, esperado, env
 

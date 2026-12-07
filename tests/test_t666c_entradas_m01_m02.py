@@ -33,7 +33,7 @@ def _modulo(nombre: str, ruta: str):
 M01 = _modulo("m01_t666c", "motor/modulos/01_preparar_base_territorial.py")
 M02 = _modulo("m02_t666c", "motor/modulos/02_construir_adyacencias.py")
 TABLA_2023 = {
-    "json": "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.json",
+    "json": "configuracion/equivalencia_seccionado_ine_2026_a_2023.json",  # dato del contrato: relativo a motor/
     "columna_origen": "seccion_2023",
     "columna_destino": "seccion_2026",
 }

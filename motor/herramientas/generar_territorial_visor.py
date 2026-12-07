@@ -76,7 +76,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--datos", type=Path, required=True)
     ap.add_argument("--salida", type=Path, required=True)
-    ap.add_argument("--distritos", type=Path, default=RAIZ / "datos" / "distritos")
+    ap.add_argument("--distritos", type=Path, default=RAIZ.parent / "datos" / "distritos")
     a = ap.parse_args(argv)
     return generar(a.datos, a.salida, a.distritos)
 

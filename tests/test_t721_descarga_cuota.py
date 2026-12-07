@@ -229,7 +229,7 @@ class EnsayoCadena(unittest.TestCase):
             self._gh_falso(td, fallos)
             run = "123456"
             env = {k: str(v) for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_"))}
-            env.update({"PATH": f"{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r", "PYTHONPATH": str(self.RAIZ),
+            env.update({"PATH": f"{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r", "PYTHONPATH": os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]),
                         "DDD_DESCARGA_ESPERAS_S": "0,0,0", "ART_RUN_ID": run, "ART_NAME": f"ddd-source-package-{territorio}-2025-{run}",
                         "ART_DIR": f"{td}/destino"})
             p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=self.RAIZ, env=env, capture_output=True, text=True)
@@ -253,7 +253,7 @@ class EnsayoCadena(unittest.TestCase):
             env = {k: str(v) for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_"))}
             env.update({k: v for k, v in r2.items() if k != "PATH_R2"})
             env.update({"PATH": f"{r2['PATH_R2']}:{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r",
-                        "PYTHONPATH": str(self.RAIZ), "PRODUCTO": nombre, "RUN_PRODUCTO": run, "PRODUCTO_DESTINO": f"{td}/destino",
+                        "PYTHONPATH": os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]), "PRODUCTO": nombre, "RUN_PRODUCTO": run, "PRODUCTO_DESTINO": f"{td}/destino",
                         "GITHUB_OUTPUT": os.devnull})
             p = subprocess.run(["bash", "-eo", "pipefail", "-c", _t598b.con_ruta_absoluta(paso["run"])], cwd=td, env=env,
                                capture_output=True, text=True)
@@ -343,7 +343,7 @@ class PresupuestoPorJob(unittest.TestCase):
             gh.write_text('#!/bin/bash\necho x >> "$LOG"\necho "HTTP 503: Egress is over the account limit" >&2\nexit 1\n', encoding="utf-8")
             gh.chmod(0o755)
             env = {k: v for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_", "RUNNER_TEMP"))}
-            env.update(PATH=f"{td}:{env['PATH']}", LOG=f"{td}/log", PYTHONPATH=str(self.RAIZ), DDD_DESCARGA_ESPERAS_S=esperas,
+            env.update(PATH=f"{td}:{env['PATH']}", LOG=f"{td}/log", PYTHONPATH=os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]), DDD_DESCARGA_ESPERAS_S=esperas,
                        DDD_DESCARGA_JOB_S=job_s, DDD_DESCARGA_ESTADO=str(estado))
             Path(f"{td}/log").write_text("")
             p = subprocess.run([sys.executable, "-m", "herramientas.descargar_artefacto", "--repo", "o/r", "--run-id", "1", "--name", "n",

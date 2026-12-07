@@ -253,6 +253,7 @@ class Entorno(unittest.TestCase):
         self.bin = escribir_gh_falso(self.dir)
         self.trabajo = self.dir / "trabajo"
         self.trabajo.mkdir()
+        (self.trabajo / "motor").mkdir()
         (self.trabajo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         self.env = {**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "FAKE_GH_DIR": str(self.api),
                     "GITHUB_REPOSITORY": "o/r", "GITHUB_SHA": SHA, "GH_TOKEN": "x"}

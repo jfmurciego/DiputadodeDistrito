@@ -23,8 +23,8 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
                 "editions": {"2025": {
                     "territory_declared": True,
                     "preparation_status": "READY",
-                    "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                    "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                    "contract_path": "territorios/demo/config/demo_2025.yaml",
+                    "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                     "electoral_source_declaration": None,
                     "territorial_sources_prepared": True,
                     "territorial_contract_complete": True,
@@ -79,7 +79,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
             catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
             catalog["territories"][0]["editions"]["2025"]["evidence"] = {
-                "territorial_product_source_lineage": "motor/territorios/demo/evidencia/linaje_producto_territorial/90.json",
+                "territorial_product_source_lineage": "territorios/demo/evidencia/linaje_producto_territorial/90.json",
             }
             catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
             promote(
@@ -156,7 +156,7 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
             params.write_text(yaml.safe_dump({
                 "modulos": {
                     "modulo_07_agregar_resultados_electorales": {
-                        "election_contract": "motor/territorios/demo/config/elecciones/materialized.json",
+                        "election_contract": "territorios/demo/config/elecciones/materialized.json",
                     }
                 }
             }, sort_keys=False), encoding="utf-8")
@@ -179,10 +179,10 @@ class CatalogOperationalPromotionTests(unittest.TestCase):
             )
             catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
             state = catalog["territories"][0]["editions"]["2025"]
-            receipt = json.loads((root / state["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
+            receipt = json.loads((root / "motor" / state["evidence"]["electoral_source"]).read_text(encoding="utf-8"))
             self.assertEqual(
                 receipt["election_contract"],
-                "motor/territorios/demo/config/elecciones/materialized.json",
+                "territorios/demo/config/elecciones/materialized.json",
             )
             self.assertIn("election_contract_sha256", receipt)
             self.assertNotIn("election_registry", receipt)

@@ -72,8 +72,8 @@ def _write_minimal_prepared_source(root: Path) -> Path:
                             "2025": {
                                 "territory_declared": True,
                                 "preparation_status": "READY",
-                                "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                                "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                                "contract_path": "territorios/demo/config/demo_2025.yaml",
+                                "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                                 "electoral_source_declaration": None,
                                 "territorial_sources_prepared": True,
                                 "territorial_contract_complete": True,
@@ -147,7 +147,7 @@ class GenerationEvaluationStateTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     evidence_path=rel,
-                    contract_path="motor/territorios/demo/config/demo_2025.yaml",
+                    contract_path="territorios/demo/config/demo_2025.yaml",
                     evidence=evaluation,
                 )
 
@@ -294,7 +294,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
     def test_current_prepared_sources_keep_generation_enablement_independent(self):
         ROOT = frozen_root()  # caso real congelado en aee8215e
         catalog = yaml.safe_load(
-            (ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(
+            (ROOT / "configuracion/catalogo_preparacion.yaml").read_text(
                 encoding="utf-8"
             )
         )

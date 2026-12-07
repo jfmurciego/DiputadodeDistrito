@@ -120,8 +120,11 @@ def raiz_temporal(td: Path) -> Path:
     (r / "motor/configuracion").mkdir(parents=True)
     (r / "legacy").mkdir()
     for p in ROOT.iterdir():
-        if p.name not in {"configuracion", "legacy", ".git"}:
+        if p.name not in {"motor", "legacy", ".git"}:
             os.symlink(p, r / p.name)
+    for p in (ROOT / "motor").iterdir():
+        if p.name != "configuracion":
+            os.symlink(p, r / "motor" / p.name)
     for p in (ROOT / "motor/configuracion").iterdir():
         (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "motor/configuracion" / p.name)
     return r

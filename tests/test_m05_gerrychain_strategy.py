@@ -103,13 +103,13 @@ class ContractTests(unittest.TestCase):
                 "meta": {"year": 2025, "run_name": "x_2025"},
                 "io": {"project_root": {"path": "../../.."}},
                 "modulos": {
-                    "modulo_03_construir_grafo": {"out_graph_json": "motor/territorios/x/.cache/g.json"},
-                    "modulo_04_generar_semillas": {"out_geojson": "motor/territorios/x/.cache/m04.zip"},
+                    "modulo_03_construir_grafo": {"out_graph_json": "territorios/x/.cache/g.json"},
+                    "modulo_04_generar_semillas": {"out_geojson": "territorios/x/.cache/m04.zip"},
                     "modulo_05_optimizar_distritos": {
-                        "in_graph_json": "motor/territorios/x/.cache/g.json",
-                        "in_geojson": "motor/territorios/x/.cache/m04.zip",
-                        "out_geojson": "motor/territorios/x/.cache/m05.zip",
-                        "out_report": "motor/territorios/x/.cache/m05.json",
+                        "in_graph_json": "territorios/x/.cache/g.json",
+                        "in_geojson": "territorios/x/.cache/m04.zip",
+                        "out_geojson": "territorios/x/.cache/m05.zip",
+                        "out_report": "territorios/x/.cache/m05.json",
                     },
                 },
             }

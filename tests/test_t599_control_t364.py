@@ -62,7 +62,7 @@ class Arbol(unittest.TestCase):
         t = Path(self._t.name)
         self.raiz, self.r2, self.tmp = t / "raiz", t / "r2", t / "tmp"
         for d in ("docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA", "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020", "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA",
-                  "motor/configuracion/historico_epoca", "herramientas", "orchestracion"):
+                  "motor/configuracion/historico_epoca", "motor/herramientas", "motor/orchestracion"):
             (self.raiz / d).mkdir(parents=True)
         self.r2.mkdir()
         sitio = subprocess.run(["python3", "-c", "import site;print(site.getusersitepackages())"], capture_output=True, text=True,

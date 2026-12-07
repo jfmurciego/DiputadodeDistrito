@@ -205,10 +205,11 @@ class Escenario:
         co = self.base / nombre
         git(self.base, "clone", "-q", str(self.github), str(co))
         git(co, "checkout", "-q", "--detach", self.source_ref)
+        (co / "motor").mkdir(exist_ok=True)
         for d in ("herramientas", "ddd_core"):
-            os.symlink(ROOT / d, co / d)
+            os.symlink(ROOT / "motor" / d, co / "motor" / d)
         with (co / ".git/info/exclude").open("a", encoding="utf-8") as f:
-            f.write("/herramientas\n/ddd_core\n/.ddd-*\n")
+            f.write("/motor/herramientas\n/motor/ddd_core\n/.ddd-*\n")
         return co
 
     def ejecutar(self, co: Path, workflow: str, job: str, nombre: str, env: dict,
@@ -219,7 +220,7 @@ class Escenario:
         temp = self.base / f"runner_temp-{job}"
         temp.mkdir(exist_ok=True)
         entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}",
-                       PYTHONPATH=str(ROOT), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
+                       PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
                        GITHUB_REF_NAME="main", GITHUB_REPOSITORY="propietario/ddd", GITHUB_RUN_ATTEMPT="1",
                        GITHUB_SHA=self.source_ref, GH_FALSO_DIR=str(self.artefactos), GH_TOKEN="x",
                        ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID,

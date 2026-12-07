@@ -30,7 +30,7 @@ PRODUCTS = (
 
 def catalogued_product(row):
     evidence = row["editions"]["2025"]["evidence"]["territorial_product"]
-    return json.loads((ROOT / evidence).read_text(encoding="utf-8"))
+    return json.loads((ROOT / "motor" / evidence).read_text(encoding="utf-8"))
 
 
 class M06ProductReuseIntegrationTests(unittest.TestCase):

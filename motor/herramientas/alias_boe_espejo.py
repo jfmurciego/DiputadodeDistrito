@@ -63,14 +63,14 @@ import fuente_nazioenbehatokia as fnb  # noqa: E402
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ELECCIONES = {"201111": "2011_11", "201512": "2015_12", "201606": "2016_06", "201904": "2019_04", "201911": "2019_11", "202307": "2023"}
-ACREDITADOS = "motor/configuracion/alias_siglas_boe_espejo.csv"
-NO_ACREDITADOS = "motor/configuracion/alias_siglas_boe_espejo_no_acreditados.csv"
-MANIFIESTO = "motor/orchestracion/fuente_nazioenbehatokia.json"
+ACREDITADOS = "configuracion/alias_siglas_boe_espejo.csv"
+NO_ACREDITADOS = "configuracion/alias_siglas_boe_espejo_no_acreditados.csv"
+MANIFIESTO = "orchestracion/fuente_nazioenbehatokia.json"
 CAB = ["eleccion", "provincia", "sigla_boe", "siglas_espejo", "regla", "prueba", "sha256_espejo", "fuente_boe", "sha256_documento_boe",
        "sha256_csv_boe", "validacion_votos", "aviso", "fuerza"]
 CAB_NO = ["eleccion", "provincia", "sigla_boe", "motivo"]
-COMPOS = "motor/configuracion/fuentes_coaliciones_boe"
-DECISION = "motor/configuracion/decisiones_propietario/D-121.json"
+COMPOS = "configuracion/fuentes_coaliciones_boe"
+DECISION = "configuracion/decisiones_propietario/D-121.json"
 # BOE de candidaturas proclamadas (y correcciones) de cada elección, localizados barriendo el sumario (API datosabiertos, fecha de publicación).
 FUENTES_COMPOSICION = {
     "201111": {"proclamadas": ("BOE-A-2011-16745", "2011-10-25"), "correcciones": [("BOE-A-2011-16922", "2011-10-27"), ("BOE-A-2011-17013", "2011-10-28")]},
@@ -216,7 +216,7 @@ def extraer_composicion(k: str, raiz: Path = ROOT, descargar=_descargar, fecha: 
 
 
 def _decision(raiz: Path) -> dict | None:
-    f = raiz / DECISION
+    f = raiz_motor(raiz) / DECISION
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
@@ -235,7 +235,7 @@ def decision_propietario(dec: dict | None, k: str, c: str, b: str, D: dict, ps: 
 
 
 def _composicion(raiz: Path, k: str) -> dict | None:
-    f = raiz / COMPOS / f"candidaturas_proclamadas_{k}.json"
+    f = raiz_motor(raiz) / COMPOS / f"candidaturas_proclamadas_{k}.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
 
 
@@ -306,7 +306,7 @@ def composicion_boe(comp: dict | None, c: str, b: str, D: dict, ps: dict) -> tup
 
 
 def generar(espejo: Path, raiz: Path = ROOT, manifiesto: dict | None = None, elecciones: dict | None = None) -> tuple[list, list]:
-    manifiesto = manifiesto or json.loads((raiz / MANIFIESTO).read_text(encoding="utf-8"))
+    manifiesto = manifiesto or json.loads((raiz_motor(raiz) / MANIFIESTO).read_text(encoding="utf-8"))
     ok, no = [], []
     pendientes: list = []
     for k, rel in (elecciones or ELECCIONES).items():
@@ -391,8 +391,8 @@ def _escribir(ruta: Path, cab: list, filas: list) -> None:
 def comprobar(raiz: Path = ROOT) -> list:
     """Errores de la tabla versionada (sin red)."""
     err = []
-    man = json.loads((raiz / MANIFIESTO).read_text(encoding="utf-8"))["ficheros"]
-    with (raiz / ACREDITADOS).open(encoding="utf-8", newline="") as fh:
+    man = json.loads((raiz_motor(raiz) / MANIFIESTO).read_text(encoding="utf-8"))["ficheros"]
+    with (raiz_motor(raiz) / ACREDITADOS).open(encoding="utf-8", newline="") as fh:
         rd = csv.reader(fh)
         cab, filas = next(rd), list(rd)
     if cab != CAB:
@@ -455,7 +455,7 @@ def main(argv=None) -> int:
         import datetime
         for k in FUENTES_COMPOSICION:
             doc = extraer_composicion(k, fecha=datetime.date.today().isoformat())
-            ruta = a.salida / COMPOS / f"candidaturas_proclamadas_{k}.json"
+            ruta = raiz_motor(a.salida) / COMPOS / f"candidaturas_proclamadas_{k}.json"
             ruta.parent.mkdir(parents=True, exist_ok=True)
             ruta.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print(k, len(doc["provincias"]), "provincias,", len(doc["correcciones_aplicadas"]), "correcciones aplicadas")
@@ -467,8 +467,8 @@ def main(argv=None) -> int:
     if not a.espejo:
         ap.error("generar necesita --espejo")
     ok, no = generar(a.espejo)
-    _escribir(a.salida / ACREDITADOS, CAB, ok)
-    _escribir(a.salida / NO_ACREDITADOS, CAB_NO, no)
+    _escribir(raiz_motor(a.salida) / ACREDITADOS, CAB, ok)
+    _escribir(raiz_motor(a.salida) / NO_ACREDITADOS, CAB_NO, no)
     print(f"acreditados {len(ok)}; no acreditados {len(no)}")
     return 0
 

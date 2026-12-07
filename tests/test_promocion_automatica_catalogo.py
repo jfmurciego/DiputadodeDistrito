@@ -106,7 +106,7 @@ class AutomaticCatalogPromotionTests(unittest.TestCase):
         start, end = _catalog_state_bounds(lines, "aut12", "2025")
         block = lines[start:end]
         self.assertTrue(any(line.strip() == "preparation_status: READY" for line in block))
-        self.assertTrue(any(line.strip() == "contract_path: motor/territorios/aut12/config/aut12_2025.yaml" for line in block))
+        self.assertTrue(any(line.strip() == "contract_path: territorios/aut12/config/aut12_2025.yaml" for line in block))
 
     def test_preparation_evidence_is_inserted_after_complete_checkpoint_block(self):
         with tempfile.TemporaryDirectory() as td:
@@ -120,8 +120,8 @@ territories:
     '2025':
       territory_declared: true
       preparation_status: READY
-      contract_path: motor/territorios/demo/config/demo_2025.yaml
-      territorial_source_declaration: motor/territorios/demo/config/fuentes_oficiales.yaml
+      contract_path: territorios/demo/config/demo_2025.yaml
+      territorial_source_declaration: territorios/demo/config/fuentes_oficiales.yaml
       electoral_source_declaration: null
       territorial_sources_prepared: true
       territorial_contract_complete: true
@@ -140,13 +140,13 @@ territories:
                 path,
                 territory_id="demo",
                 edition="2025",
-                source_declaration="motor/territorios/demo/config/fuentes_oficiales.yaml",
+                source_declaration="territorios/demo/config/fuentes_oficiales.yaml",
                 contract_complete=True,
                 run_id=222,
                 artifact_name="ddd-source-package-demo-2025-222",
                 artifact_sha256="a" * 64,
                 package_sha256="b" * 64,
-                contract_path="motor/territorios/demo/config/demo_2025.yaml",
+                contract_path="territorios/demo/config/demo_2025.yaml",
             )
             state = yaml.safe_load(path.read_text(encoding="utf-8"))["territories"][0]["editions"]["2025"]
             self.assertEqual(state["last_valid_checkpoint"], {"run_id": 111, "stage": "M06"})
@@ -170,13 +170,13 @@ territories:
             election_contract.write_text(json.dumps({
                 "schema_family":"ddd-election","schema_version":"1.0.0",
                 "territory_id":"demo","election_id":"demo_2026","election_date":"2026-02-08",
-                "sources":[{"path":"motor/inputs/results.json","sha256":"0"*64}],
+                "sources":[{"path":"inputs/results.json","sha256":"0"*64}],
             }),encoding="utf-8")
             params=root/"motor/territorios/demo/config/demo_2025.yaml"
             params.write_text(yaml.safe_dump({
                 "meta":{"territory_id":"demo","year":2025,"contract_level":"production_m01_m06","production_authorization":"AUTHORIZED"},
                 "modulos":{"modulo_07_agregar_resultados_electorales":{
-                    "election_contract":"motor/territorios/demo/config/elecciones/demo_2026.json"
+                    "election_contract":"territorios/demo/config/elecciones/demo_2026.json"
                 }},
             },sort_keys=False),encoding="utf-8")
             catalog={
@@ -185,8 +185,8 @@ territories:
                     "territory_id":"demo","name":"Demo",
                     "editions":{"2025":{
                         "territory_declared":True,"preparation_status":"READY",
-                        "contract_path":"motor/territorios/demo/config/demo_2025.yaml",
-                        "territorial_source_declaration":"motor/territorios/demo/config/fuentes.yaml",
+                        "contract_path":"territorios/demo/config/demo_2025.yaml",
+                        "territorial_source_declaration":"territorios/demo/config/fuentes.yaml",
                         "electoral_source_declaration":None,
                         "territorial_sources_prepared":True,"territorial_contract_complete":True,
                         "territorial_product_available":False,"electoral_source_prepared":False,
@@ -210,7 +210,7 @@ territories:
             self.assertIn("motor/territorios/demo/evidencia/fuentes_electorales/2025/", receipt_path.as_posix())
             receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertIsNone(receipt["declaration"])
-            self.assertEqual(receipt["election_contract"],"motor/territorios/demo/config/elecciones/demo_2026.json")
+            self.assertEqual(receipt["election_contract"],"territorios/demo/config/elecciones/demo_2026.json")
             self.assertEqual(receipt["election_id"],"demo_2026")
             self.assertEqual(
                 receipt["election_contract_sha256"],

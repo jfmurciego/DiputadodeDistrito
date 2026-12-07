@@ -103,7 +103,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     "territorial_sources_prepared": True,
                     "electoral_source_prepared": True,
                     "evidence": {
-                        "electoral_source": "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+                        "electoral_source": "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
                     },
                 },
             )
@@ -131,7 +131,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                 "territorial_sources_prepared": True,
                 "electoral_source_prepared": True,
                 "evidence": {
-                    "electoral_source": "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+                    "electoral_source": "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
                 },
             })
             (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
@@ -166,7 +166,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                 "territorial_sources_prepared": True,
                 "electoral_source_prepared": True,
                 "evidence": {
-                    "electoral_source": "motor/territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
+                    "electoral_source": "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
                 },
             })
             (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
@@ -201,7 +201,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                 "territorial_sources_prepared": True,
                 "electoral_source_prepared": True,
                 "evidence": {
-                    "electoral_source": "motor/territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
+                    "electoral_source": "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
                 },
             })
             (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
@@ -227,7 +227,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     "territorial_sources_prepared": True,
                     "electoral_source_prepared": True,
                     "evidence": {
-                        "electoral_source": "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+                        "electoral_source": "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
                     },
                 },
             )

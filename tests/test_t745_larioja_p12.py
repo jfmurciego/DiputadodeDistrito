@@ -98,7 +98,7 @@ def _contrato_sintetico(datos: bytes, ord_=ORD, cera=CERA) -> dict:
     c["source_sha256"], c["source_bytes"] = _sha(datos), len(datos)
     cus = sorted({"26%03d%02d%03d" % (m, d, sec) for m, d, sec, _me, _v in ord_})
     c["secciones_ordinarias"] = {"n": len(cus), "sha256": _sha("".join(x + "\n" for x in cus).encode())}
-    c["equivalencias_seccion"] = {"tabla": {"ruta": "motor/configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
+    c["equivalencias_seccion"] = {"tabla": {"ruta": "configuracion/equivalencia_secciones_congreso_2023.csv", "sha256": _sha(TABLA_SINTETICA.encode())},
                                   "secciones": dict(REMAP)}
     c["expected"] = {"ccaa": "17", "sections": len({(m, d, s) for m, d, s, _me, _v in ord_ if (m, d, s) != (89, 2, 40)}), "polling_stations": len(ord_),
                      "parties": len(ordinarias), "candidate_votes": sum(ordinarias.values())}
@@ -424,9 +424,9 @@ class PasoRealDeLaP12(unittest.TestCase):
             raiz, bin_ = Path(tmp) / "raiz", Path(tmp) / "bin"
             raiz.mkdir()
             bin_.mkdir()
-            for d in ("herramientas", "orchestracion"):
-                os.symlink(ROOT / d, raiz / d)
             (raiz / "motor/configuracion").mkdir(parents=True)
+            for d in ("herramientas", "orchestracion"):
+                os.symlink(ROOT / "motor" / d, raiz / "motor" / d)
             cfg = {"schema": "ddd-infoelectoral-contracts/1.0", "contracts": {EID: {k: v for k, v in contrato.items() if k != "election_id"}}}
             (raiz / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (raiz / "motor/configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
@@ -435,7 +435,7 @@ class PasoRealDeLaP12(unittest.TestCase):
             curl = bin_ / "curl"
             curl.write_text('#!/bin/bash\nwhile [ $# -gt 0 ]; do case "$1" in -o) o="$2"; shift;; esac; shift; done\ncp "%s" "$o"\n' % (Path(tmp) / "servido.csv"))
             curl.chmod(curl.stat().st_mode | stat.S_IEXEC)
-            env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "PYTHONPATH": str(ROOT), "ELECTION_ID": EID, "TERRITORY_ID": AUT,
+            env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)]), "ELECTION_ID": EID, "TERRITORY_ID": AUT,
                    "ELECTION_DATE": "2023-05-28", "GITHUB_REPOSITORY": "o/r"}
             for k in ("R2_BUCKET", "R2_ACCOUNT_ID", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
                 env.pop(k, None)

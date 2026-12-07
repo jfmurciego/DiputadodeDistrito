@@ -11,7 +11,7 @@ CAMBIOS: 1.6.0 (T-599 PR 5a, diseño T-395 C4): los productos `historico_m06`/`h
   (territorio, kind, elección) como el resto. Lo vigente no cambia (el test lo compara con y sin el par histórico).
   ANTERIOR (1.5.1): legacy/herramientas/catalogo_procedencia_v1.5.1_20261129.py
 CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) en el índice, en la ruta vieja y en la nueva `interno/…` (antes buscaba `ddd-state-<run>`, que ya no se sube: 284 avisos falsos); el M06 cuenta la copia del M08 del mismo run (acumulativo). SIN_COPIA_R2 vuelve a avisar solo si falta de verdad.
-  1.5.0 (T-300): «motor» (Deslinde y su versión, de motor/paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
+  1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
   1.4.1 (T-203): _nuevo captura solo IdTerritorioDesconocido; «eleccion_declarada» distingue election_date del registro de la elección por defecto.
   1.4.0 (T-203): cada producto lleva «eleccion» (election_date, por defecto 2023-07-23); la fuente (catalogo_preparacion, ids nuevos aut/nac tras T-220) se busca
   por id nuevo o viejo (resolver_id), antes las 71 fuentes salían vacías; ids de salida sin cambio.
@@ -24,14 +24,14 @@ CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) e
 MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junta por territorio y producto sin migrar
   a sus escritores.
 ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
-QUÉ HACE: lee (solo lectura) motor/orchestracion/publicaciones_visor.json, motor/orchestracion/archivo_r2.json,
-  datos/abiertos/INDEX.json, motor/orchestracion/productos_publicos.json, datos/fuentes/catalogo_oficial.yaml,
-  motor/configuracion/catalogo_preparacion.yaml, motor/configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
-  datos/resultados, y escribe motor/orchestracion/catalogo_procedencia.json: por territorio, la fuente (paquete territorial y
+QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
+  datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, datos/fuentes/catalogo_oficial.yaml,
+  configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
+  datos/resultados, y escribe orchestracion/catalogo_procedencia.json: por territorio, la fuente (paquete territorial y
   recibo electoral) y cada producto (M06, M08, estático, ensemble, composición, resultados, datos abiertos) con sha256,
   run, blob git, copias R2, publicación y DOI. Las incoherencias se listan en el propio catálogo; no se arreglan.
   Nivel ERROR: producto publicado sin sha256 o sin copia (git, release o R2). Nivel AVISO: el resto.
-Uso: python motor/herramientas/catalogo_procedencia.py [--comprobar] [--informe] [--raiz DIR]
+Uso: python herramientas/catalogo_procedencia.py [--comprobar] [--informe] [--raiz DIR]
   --comprobar: sale con 1 si el catálogo versionado no coincide con el regenerado o hay incoherencias ERROR.
 """
 from __future__ import annotations
@@ -50,29 +50,38 @@ if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
 from herramientas.eleccion_por_defecto import ELECCION_POR_DEFECTO  # noqa: E402
 from ddd_core.territorio_ids import IdTerritorioDesconocido, resolver_id  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
-SALIDA = "motor/orchestracion/catalogo_procedencia.json"
+SALIDA = "orchestracion/catalogo_procedencia.json"
 SCHEMA = "ddd.catalogo-procedencia/1.0"
 ENTRADAS = {
-    "visor": "motor/orchestracion/publicaciones_visor.json",
-    "r2": "motor/orchestracion/archivo_r2.json",
+    "visor": "orchestracion/publicaciones_visor.json",
+    "r2": "orchestracion/archivo_r2.json",
     "datos_abiertos": "datos/abiertos/INDEX.json",
-    "productos_publicos": "motor/orchestracion/productos_publicos.json",
+    "productos_publicos": "orchestracion/productos_publicos.json",
     "fuentes_oficiales": "datos/fuentes/catalogo_oficial.yaml",
-    "preparacion": "motor/configuracion/catalogo_preparacion.yaml",
-    "publicaciones": "motor/configuracion/publicaciones.yaml",
-    "composicion": "motor/datos/composicion/MANIFEST.json",
+    "preparacion": "configuracion/catalogo_preparacion.yaml",
+    "publicaciones": "configuracion/publicaciones.yaml",
+    "composicion": "datos/composicion/MANIFEST.json",
     "resultados": "datos/resultados/MANIFEST.json",
-    "fuente_secundaria": "motor/orchestracion/fuente_nazioenbehatokia.json",
-    "contratos_electorales": "motor/configuracion/contratos_infoelectoral.yaml",
-    "motor": "motor/paquetes/deslinde/pyproject.toml",
+    "fuente_secundaria": "orchestracion/fuente_nazioenbehatokia.json",
+    "contratos_electorales": "configuracion/contratos_infoelectoral.yaml",
+    "motor": "paquetes/deslinde/pyproject.toml",
 }
 PUBLICADO = {"PUBLICABLE"}
 _SHA_EN_RUTA = re.compile(r"/([0-9a-f]{64})/")
 
 
+_DEL_MOTOR = ("orchestracion/", "configuracion/", "paquetes/", "datos/composicion/")  # T-754: viven en motor/; el resto, en la raíz
+
+
+def _fisica(raiz: Path, rel: str) -> Path:
+    """Ruta física de rel (nombre del catálogo, relativo a la raíz de main) bajo la raíz del repositorio raiz."""
+    return (raiz_motor(raiz) if rel.startswith(_DEL_MOTOR) else raiz) / rel
+
+
 def _leer(raiz: Path, rel: str):
-    ruta = raiz / rel
+    ruta = _fisica(raiz, rel)
     if not ruta.exists():
         return None
     texto = ruta.read_text(encoding="utf-8")
@@ -227,7 +236,7 @@ def generar(raiz: Path = ROOT) -> dict:
     for tid, c in sorted(((d["composicion"] or {}).get("territorios") or {}).items()):
         ter(tid)["productos"].append({
             "producto": "composicion", "id": f"composicion-{tid}", "eleccion": _eleccion(c), "eleccion_declarada": _declarada(c), "run_id": str(c.get("run_id")), "vigente": True,
-            "sha256": c.get("sha256_csv"), "copia_git": {"blob_sha": None, "ruta": f"motor/datos/composicion/{tid}.csv"},
+            "sha256": c.get("sha256_csv"), "copia_git": {"blob_sha": None, "ruta": f"datos/composicion/{tid}.csv"},
             "copias_r2": [], "publicacion": "DATOS_ABIERTOS", "origen_sha256": c.get("sha256_m06"),
         })
         if c.get("sha256_m06") not in sha_m06.get((tid, _eleccion(c)), set()):
@@ -277,7 +286,7 @@ def generar(raiz: Path = ROOT) -> dict:
             if not (p.get("copia_git") or p.get("copia_release") or p.get("copias_r2")):
                 inco("ERROR", tid, p["producto"], "SIN_COPIA", p["id"])
             if p["producto"] in ("M06", "M08") and p["vigente"] and not p["copias_r2"]:
-                inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: sin copia en R2 (índice motor/orchestracion/archivo_r2.json)")
+                inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: sin copia en R2 (índice orchestracion/archivo_r2.json)")
         if any(p["publicacion"] in PUBLICADO for p in t["productos"]) and not t["fuente_territorial"]:
             inco("AVISO", tid, "fuente", "SIN_CAPITAL_TERRITORIAL", "sin preparation_evidence en catalogo_preparacion")
         if any(p["producto"] == "M08" and p["publicacion"] in PUBLICADO for p in t["productos"]) \
@@ -321,7 +330,7 @@ def generar(raiz: Path = ROOT) -> dict:
     niveles = [i["nivel"] for i in incoherencias]
     return {
         "schema": SCHEMA,
-        "generado_por": "motor/herramientas/catalogo_procedencia.py",
+        "generado_por": "herramientas/catalogo_procedencia.py",
         "entradas": dict(sorted(ENTRADAS.items())),
         "motor": motor,
         "fuentes_oficiales": oficiales,
@@ -361,13 +370,13 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     cat = generar(a.raiz)
     texto = serializar(cat)
-    destino = a.raiz / SALIDA
+    destino = _fisica(a.raiz, SALIDA)
     if a.informe:
         print(informe(cat))
     if a.comprobar:
         fallos = []
         if not destino.exists() or destino.read_text(encoding="utf-8") != texto:
-            fallos.append(f"{SALIDA} no coincide con el regenerado: python motor/herramientas/catalogo_procedencia.py")
+            fallos.append(f"{SALIDA} no coincide con el regenerado: python herramientas/catalogo_procedencia.py")
         if cat["resumen"]["errores"]:
             fallos.append(f"{cat['resumen']['errores']} productos publicados sin sha256 o sin copia")
         for f in fallos:

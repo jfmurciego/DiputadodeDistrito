@@ -42,7 +42,7 @@ class ContratosVersionados(unittest.TestCase):
             with self.subTest(eleccion=e):
                 c = json.loads(che.ruta_contrato(e).read_text(encoding="utf-8"))
                 self.assertEqual((c["schema"], c["eleccion"], c["clave_espejo"]), (che.SCHEMA, e, che.ELECCIONES[e]))
-                csv_boe = ROOT / c["escanos"]["csv"]
+                csv_boe = ROOT / "motor" / c["escanos"]["csv"]
                 self.assertEqual(_sha(csv_boe), c["escanos"]["sha256"])
                 boe = che.escanos_boe(csv_boe)
                 self.assertEqual(sorted(c["provincias"]), sorted(boe))
@@ -83,16 +83,16 @@ def _contrato_sintetico(tabla_sha: str, base_sha: str, secc_sha: str, votos_sha:
     return {"eleccion": "2019-11", "fecha": "2019-11-10", "clave_espejo": "201911",
             "seccionado": {"anio": 2020, "fichero": "seccionado_2020.zip", "sha256": secc_sha},
             "poblacion": {"fichero": "tabla.csv", "sha256": tabla_sha, "anio_referencia": 2020},
-            "escanos": {"csv": "motor/configuracion/x.csv", "sha256": "e" * 64, "boe": "BOE-A-2019-18147"},
+            "escanos": {"csv": "configuracion/x.csv", "sha256": "e" * 64, "boe": "BOE-A-2019-18147"},
             "provincias": {"22": {"territorio": "nac22", "K": 3, "estado": "LISTA", "k_source": "norma", "k_rationale": "D-125: K BOE",
-                                  "contrato_base": {"ruta": "motor/territorios/nac22/config/nac22_2025.yaml", "sha256": base_sha},
+                                  "contrato_base": {"ruta": "territorios/nac22/config/nac22_2025.yaml", "sha256": base_sha},
                                   "votos": {"ruta": "data/201911/sekzioa/22.json", "sha256": votos_sha},
                                   "poblacion": {"secciones": 2, "total": 30}}}}
 
 
 BASE = {"meta": {"territory_id": "nac22", "run_name": "nac22_2025", "year": 2025, "source_population_year": 2023,
                  "source_section_year": 2023},
-        "io": {"input": {"seccionado": {"path": "motor/inputs/seccionado_2023.zip"}, "population_cip": {"paths": ["motor/inputs/65034.csv.zip"]}}},
+        "io": {"input": {"seccionado": {"path": "inputs/seccionado_2023.zip"}, "population_cip": {"paths": ["inputs/65034.csv.zip"]}}},
         "territory_contract": {"k_districts": 2, "k_source": "formula"},
         "modulos": {"modulo_02_construir_adyacencias": {"topology_bridges": []},
                     "modulo_04_generar_semillas": {"k_districts": 2, "pop_field": "POP_2023",
@@ -520,7 +520,7 @@ class AdmisionPorEleccion(unittest.TestCase):
         c = json.loads(cpath.read_text(encoding="utf-8"))
         cfg = che.contrato_provincia(base, c, "22", "2019-11", "s.zip", "p.csv", {"seccionado": "c" * 64, "poblacion": "f" * 64},
                                      _sha(cpath))
-        cfg["io"]["project_root"]["path"] = str(ROOT)  # contrato en un temporal: no se escribe en motor/territorios/
+        cfg["io"]["project_root"]["path"] = str(ROOT / "motor")  # contrato en un temporal: no se escribe en motor/territorios/
         if mutar:
             mutar(cfg)
         d = tempfile.TemporaryDirectory()
@@ -563,8 +563,8 @@ class AdmisionPorEleccion(unittest.TestCase):
         import ddd_core.territory_contract as tc
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "motor/configuracion/historico_epoca").mkdir(parents=True)
-            cpath = root / "motor/configuracion/historico_epoca/contrato_2019_11.json"
+            (root / "configuracion/historico_epoca").mkdir(parents=True)  # root: raíz del motor (plana)
+            cpath = root / "configuracion/historico_epoca/contrato_2019_11.json"
             cpath.write_text(json.dumps({"provincias": {"01": {"territorio": "nac01", "K": 4}}}), encoding="utf-8")
             sha = _sha(cpath)
 
@@ -785,7 +785,7 @@ class EspejoTotalMunicipal(unittest.TestCase):
         self.assertNotIn("respaldo", idx)  # D-202: sin Release
         sh = (ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh").read_text(encoding="utf-8")
         self.assertNotIn("releases", sh)
-        self.assertIn('motor/herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
+        self.assertIn('herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
         self.assertIn("d['fuente']['sha256']", sh)
 
     def test_script_cae_al_ine_sin_r2(self):

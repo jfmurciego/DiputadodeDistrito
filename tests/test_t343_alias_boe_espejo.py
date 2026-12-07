@@ -60,7 +60,7 @@ class Generador(unittest.TestCase):
 class PuertaConAlias(unittest.TestCase):
     def raiz(self, t, filas=True, editar=None):
         raiz = Path(t) / "raiz"
-        shutil.copytree(FX / "raiz", raiz)
+        shutil.copytree(FX / "raiz", raiz / "motor")  # T-754: fixture plana = raíz del motor
         if filas:
             ok, _ = generado()
             if editar:
@@ -132,7 +132,7 @@ class PuertaConAlias(unittest.TestCase):
     def test_una_sigla_del_espejo_no_acredita_a_dos_del_boe(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t) / "raiz"
-            shutil.copytree(FX / "raiz", raiz)
+            shutil.copytree(FX / "raiz", raiz / "motor")  # T-754: fixture plana = raíz del motor
             esp = Path(t) / "espejo"
             shutil.copytree(FX / "espejo", esp)
             # el BOE de la provincia 01 pasa a tener dos coaliciones de las que «ZZZ-COALICI» es prefijo de ambas (prefijo ambiguo)

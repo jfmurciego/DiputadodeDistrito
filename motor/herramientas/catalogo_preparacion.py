@@ -350,7 +350,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                     if not ed_raw:
                         registry_raw=str(receipt.get("election_registry") or "")
                         if registry_raw:
-                            if registry_raw!="motor/configuracion/registro_electoral.yaml":
+                            if registry_raw!="configuracion/registro_electoral.yaml":
                                 errors.append(f"{tid}/{edition}: registro electoral de evidencia no autorizado: {registry_raw}")
                             else:
                                 registry_path=ruta_existente(raiz_motor(root),registry_raw)

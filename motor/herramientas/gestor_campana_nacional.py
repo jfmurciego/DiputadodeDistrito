@@ -16,6 +16,7 @@ from typing import Any
 import yaml
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, resolver_id, IdTerritorioDesconocido, IdReservado  # noqa: E402  (T-220: id viejo o nuevo)
@@ -28,17 +29,17 @@ try:
 except ModuleNotFoundError:
     from resolver_ejecucion_completa import generation_ready_contract, build_plan
 
-MASTER=Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
-CATALOG=Path("motor/configuracion/catalogo_preparacion.yaml")
+MASTER=Path("configuracion/catalogo_territorios_espana_2025.yaml")
+CATALOG=Path("configuracion/catalogo_preparacion.yaml")
 CONFIRMATION="EXECUTE_CAMPAIGN_CONFIRMED"
 CAMPAIGNS={"Autonómica 2025":"AUT","Nacional 2023":"NAC"}
 MAX_TERRITORIES=52
 
 def _provinces(root:Path)->list[dict[str,Any]]:
-    return [r for r in load_pilot_territories(root/MASTER) if r.get("scope")=="congreso"]
+    return [r for r in load_pilot_territories(raiz_motor(root)/MASTER) if r.get("scope")=="congreso"]
 
 def _known(root:Path)->list[dict[str,Any]]:
-    return load_master(root/MASTER)+_provinces(root)
+    return load_master(raiz_motor(root)/MASTER)+_provinces(root)
 
 def _code(row:dict[str,Any])->str:
     return str(row.get("autonomous_community_code_ine") or row.get("pilot_code") or "")
@@ -205,7 +206,7 @@ def validate_campaign_child(*,manifest:dict[str,Any],plan:dict[str,Any],root:Pat
                 raise ValueError(f"CAMPAIGN_MANIFEST_MISMATCH: prepared.{key}")
 
 def _catalog_index(root:Path)->dict[str,dict[str,Any]]:
-    data=_yaml(root/CATALOG)
+    data=_yaml(raiz_motor(root)/CATALOG)
     return {str(r["territory_id"]):r for r in data.get("territories") or []}
 
 def _norm(text:str)->str:
@@ -218,7 +219,7 @@ def parse_selection(raw:str,root:Path=Path("."),campaign:str="Autonómica 2025")
     Nacional: número INE de provincia (22), matrícula en español (HU) o nombre (Huesca)."""
     scope=CAMPAIGNS.get(campaign)
     if scope is None: raise ValueError(f"Campaña desconocida: {campaign}")
-    rows=load_master(root/MASTER) if scope=="AUT" else _provinces(root)
+    rows=load_master(raiz_motor(root)/MASTER) if scope=="AUT" else _provinces(root)
     items=[x.strip() for x in str(raw or "").split(",") if x.strip()]
     if not items: raise ValueError("Indica territorios: todos, números (03,06) o nombres (Cantabria, Galicia)")
     if len(items)==1 and _norm(items[0])=="todos":
@@ -260,7 +261,7 @@ def canonical_selection(selected:list[str],root:Path=Path("."))->list[dict[str,A
     return rows
 
 def _expected_k(root:Path,contract_path:str)->int:
-    c=_yaml(root/contract_path)
+    c=_yaml(raiz_motor(root)/contract_path)
     validation=c.get("validation") or {}
     if validation.get("expected_districts") is not None: return int(validation["expected_districts"])
     modules=c.get("modulos") or {}
@@ -301,7 +302,7 @@ def campaign_execution_plan(*,root:Path,territory_id:str,edition:str,strategy:st
     """Planificación pura: misma continuidad y estrategia que el caller común."""
     return build_plan(
         territory=territory_id,edition=edition,execution_mode="reuse",
-        catalog=root/CATALOG,root_dir=root,optimization_algorithm=strategy,
+        catalog=raiz_motor(root)/CATALOG,root_dir=root,optimization_algorithm=strategy,
         force_selected_algorithm=False,explicit_territorial_source={},
     )
 

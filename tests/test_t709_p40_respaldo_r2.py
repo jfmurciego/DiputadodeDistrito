@@ -22,6 +22,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import os
 import shutil
 import stat
@@ -72,6 +73,12 @@ def _heredoc(run: str, destino: str) -> str:
     return run[ini:run.index("\nSH\n", ini) + 1]
 
 
+def _a_motor(texto: str) -> str:
+    """T-754: un texto congelado (árbol plano) con las rutas del motor movidas a motor/, para compararlo con el vigente."""
+    return re.sub(r"(^|[^A-Za-z0-9_/.$-])(herramientas|territorios|configuracion|orchestracion|modulos|ddd_core|paquetes|inputs)/",
+                  r"\1motor/\2/", texto, flags=re.M)
+
+
 class _Entorno:
     """Directorio de trabajo simulado: copia del helper, `gh` y `aws` falsos, manifiesto de R2 y lote."""
 
@@ -80,7 +87,7 @@ class _Entorno:
         self.tmp = Path(tempfile.mkdtemp())
         test.addCleanup(shutil.rmtree, self.tmp, True)
         t = self.tmp
-        for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "territorios"):
+        for sub in ("motor/herramientas", "motor/orchestracion", ".ddd-publication", "bin", "motor/territorios"):
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py",
                   "descargar_artefacto.py", "localizar_artefacto_durable.py"):  # T-598b: la rama «completa» baja por el envoltorio de T-721
@@ -349,7 +356,7 @@ class Cabeceras(unittest.TestCase):
         self.assertEqual(hashlib.sha256(antes.encode()).hexdigest(), "6ac18b98be0f3222d99c890c622bbf0ffb150e84ef3dc8146586d97ea4f61984")
         ahora = _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
         self.assertNotEqual(ahora, antes)  # control negativo: el paso actual no es el viejo
-        self.assertEqual(_t709.texto(ahora), antes)
+        self.assertEqual(_t709.texto(ahora), _a_motor(antes))  # T-754: la 1.11.1 con las rutas del motor en motor/
         self.assertEqual(_t709.texto(antes), antes)  # idempotente
 
 

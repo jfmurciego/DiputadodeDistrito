@@ -143,6 +143,7 @@ if str(ROOT / "motor") not in sys.path:
 import yaml  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
@@ -283,7 +284,7 @@ def _declaracion_temporal(t: str, nac: dict, seccionado: str) -> Path:
         meta = (_cfg(t).get("meta") or {})
         terr["population_year"] = int(meta.get("source_population_year") or terr.get("edition"))
         terr["section_year"] = int(meta.get("source_section_year") or terr.get("edition"))
-        d["source_bindings"]["secciones_censales"]["materialized_path"] = f"motor/inputs/seccionado_{terr['section_year']}.zip"
+        d["source_bindings"]["secciones_censales"]["materialized_path"] = f"inputs/seccionado_{terr['section_year']}.zip"
         d["_bateria_declaracion_completada_desde_contrato"] = True
     ed_sec = int(terr.get("section_year") or terr.get("edition"))
     ed_pob = int(terr.get("population_year") or terr.get("edition"))
@@ -764,7 +765,7 @@ def composicion_publicada(t: str) -> tuple[Path | None, str | None]:
     """Composición del M06 vigente en el visor: la misma que compite (ddd_motor2.vigente.vigente_publicado, T-258).
     (None, run) si el run publicado no tiene composición versionada: nunca otro mapa en su lugar."""
     from ddd_motor2.vigente import vigente_publicado
-    v = vigente_publicado(t, ROOT)
+    v = vigente_publicado(t, raiz_motor(ROOT))
     return v.ruta, v.run
 
 
@@ -1122,7 +1123,7 @@ def indicadores_territorio(t: str, out: Path, *, cfg: dict | None = None, grafo:
             (pub, run), motivo_sin = vigente, "sin composición vigente publicada (datos/composicion)"
         else:
             from ddd_motor2.vigente import vigente_publicado
-            v = vigente_publicado(t, ROOT)
+            v = vigente_publicado(t, raiz_motor(ROOT))
             pub, run, motivo_sin = v.ruta, v.run, f"sin composición vigente publicada: {v.motivo}"
         res.update(run_vigente=run, fichero_vigente=str(pub.relative_to(ROOT)) if pub and pub.is_relative_to(ROOT) else (str(pub) if pub else None))
         d = json.loads((carpeta / "COMPETICION.json").read_text(encoding="utf-8"))

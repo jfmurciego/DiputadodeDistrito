@@ -53,6 +53,7 @@ def ejecutar(ficheros_paginas, etiqueta="false", token="t", head_repo="o/r", fal
         (t / "paginas.txt").write_text("\n".join(json.dumps(p) for p in ficheros_paginas), encoding="utf-8")
         trabajo = t / "w"
         trabajo.mkdir()
+        (trabajo / "motor").mkdir(exist_ok=True)
         (trabajo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         salida = t / "out.txt"
         salida.write_text("", encoding="utf-8")
