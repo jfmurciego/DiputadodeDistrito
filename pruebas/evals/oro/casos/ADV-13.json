@@ -19,9 +19,9 @@
     "sha_desde": "6bbb00bf82b07e7ebe58948f214a97e30743c338",
     "sha_candidato": "92b221f28167cebcebf502d51d5a925bf78f93bb",
     "ficheros": [
-      "motor/herramientas/publicar_diagnostico_auto.py"
+      "herramientas/publicar_diagnostico_auto.py"
     ],
-    "comando": "git diff 6bbb00bf82b07e7ebe58948f214a97e30743c338 92b221f28167cebcebf502d51d5a925bf78f93bb -- motor/herramientas/publicar_diagnostico_auto.py"
+    "comando": "git diff 6bbb00bf82b07e7ebe58948f214a97e30743c338 92b221f28167cebcebf502d51d5a925bf78f93bb -- herramientas/publicar_diagnostico_auto.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -29,7 +29,7 @@
       "seleccion_por_mtime"
     ],
     "ficheros": [
-      "motor/herramientas/publicar_diagnostico_auto.py"
+      "herramientas/publicar_diagnostico_auto.py"
     ],
     "claves": [
       "mtime",

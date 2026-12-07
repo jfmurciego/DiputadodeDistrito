@@ -56,7 +56,11 @@ class GuardianMudanza(unittest.TestCase):
         _git(d, "add", "-A")
         _git(d, "commit", "-qm", "base")
         base = _git(d, "rev-parse", "HEAD")
-        if mover:
+        if mover == "reescrito":  # movido y cambiado del todo: git lo ve como borrado + añadido
+            (d / "motor/configuracion").mkdir()
+            _git(d, "rm", "-q", "configuracion/x.yaml")
+            (d / "motor/configuracion/x.yaml").write_text("otra: cosa\ndistinta: del todo\n", encoding="utf-8")
+        elif mover:
             (d / "motor/configuracion").mkdir()
             _git(d, "mv", "configuracion/x.yaml", "motor/configuracion/x.yaml")
         else:
@@ -85,6 +89,13 @@ class GuardianMudanza(unittest.TestCase):
     def test_mover_al_motor_llama_a_huellas_y_blobs(self):
         with tempfile.TemporaryDirectory() as td:
             d, b, h = self._repo(Path(td), mover=True)
+            p, llamadas = self._correr(d, b, h)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertEqual(llamadas, [f"huellas --ref {b}", f"blobs --ref {b} --arbol {h}"])
+
+    def test_movido_y_reescrito_tambien_llama_a_la_mudanza(self):
+        with tempfile.TemporaryDirectory() as td:
+            d, b, h = self._repo(Path(td), mover="reescrito")
             p, llamadas = self._correr(d, b, h)
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertEqual(llamadas, [f"huellas --ref {b}", f"blobs --ref {b} --arbol {h}"])

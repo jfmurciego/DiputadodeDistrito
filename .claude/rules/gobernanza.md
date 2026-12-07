@@ -23,3 +23,7 @@ paths:
 - No cambiar suelo, techo, K ni atomicidad sin decisión del propietario.
 - Textos públicos (T-463, 26-11): `test_visor_v4_base::test_metodologia_en_lenguaje_llano` veta jerga («repositorio») en metodo.md. Cambiar un DOI exige el mismo valor en CITATION.cff, README y docs/PUBLICACION_ZENODO.md (cabecera versionada y legacy; `test_t127_metadatos_zenodo`). Suites largas (T-460): comparar por nombre de test contra un worktree de origin/main, no por recuento.
 - Al subir la versión de un test, comprobar que existe la copia en legacy/ de la anterior (faltaba `test_visor_v4_mapa` 2.2.0, T-506).
+- Excepción D-295 (Planificador, 07-12; T-754): un fichero cuyo único cambio es resolver rutas de datos contra `motor/`
+  (`raiz_motor`, `motor/` puesto o quitado, el bloque `sys.path` `_t754`) sube VERSIÓN por guion con el CAMBIOS «D-295: rutas de
+  datos resueltas contra motor/ (raiz_motor)» y SIN copia en legacy/. Va en `adaptados` de `motor/herramientas/mudanza_base.json`
+  y `mudanza.py verificar` comprueba que su diff se reduce a eso; si no, regla normal (VERSIÓN + legacy).

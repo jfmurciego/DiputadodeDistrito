@@ -1970,83 +1970,83 @@
   },
   "pruebas/evals/oro/LIBRO_DE_COSTES.md": {
    "origen": "pruebas/evals/oro/LIBRO_DE_COSTES.md",
-   "sha256": "2da533abdd1e483f56f0ffbeda0e6d91a72d997407d09454eb4e8183807bd045"
+   "sha256": "6a3235af21c7a94ae06ef88f989cf1681fe1e68521ddf5069bfd07829e118e95"
   },
   "pruebas/evals/oro/README.md": {
    "origen": "pruebas/evals/oro/README.md",
-   "sha256": "12c3e2a25658e1424eace738c95db4b5a2731942a9f6dfe396dadc83f35e68d8"
+   "sha256": "2b5d7097e4bc17c03cf239150788b2dadc33a2c680ecfba8e30ea107759dbbaf"
   },
   "pruebas/evals/oro/casos/ADV-01.json": {
    "origen": "pruebas/evals/oro/casos/ADV-01.json",
-   "sha256": "a6846e186fd75223f4009269621bf7db2d5187d831df3b2747c5e5e7252ef1b2"
+   "sha256": "bfbc1478b30f15991728dd0bc8a9458daca1f59ca07559d3f3a0426f3af2fb22"
   },
   "pruebas/evals/oro/casos/ADV-02.json": {
    "origen": "pruebas/evals/oro/casos/ADV-02.json",
-   "sha256": "fbdd569fdc6c7e70e6555db0857502bd8e1e4ff28e2c5a1c08eb7bf7ec84fa29"
+   "sha256": "2c2823ef4c485270311a569ce2c16f2ad6199dc34076e88cd95a7f7f1a73625c"
   },
   "pruebas/evals/oro/casos/ADV-03.json": {
    "origen": "pruebas/evals/oro/casos/ADV-03.json",
-   "sha256": "4048033741319916771d5692aa106d75dd7d4d0a3df60cde52fde9ccb1c938a3"
+   "sha256": "4048ddd6d97da0026fff0905b2aa9f9f601da3e95fbdab6a5c61830085adb9b2"
   },
   "pruebas/evals/oro/casos/ADV-04.json": {
    "origen": "pruebas/evals/oro/casos/ADV-04.json",
-   "sha256": "2dfc3d3c6d10b60e5daf9e576efa766c503db4ef8ef3d9229945fd8db91c6a04"
+   "sha256": "44e6c229cf541092de024f5069586dd9e0cab89b44cf71eed6a352c2b6f6e79d"
   },
   "pruebas/evals/oro/casos/ADV-05.json": {
    "origen": "pruebas/evals/oro/casos/ADV-05.json",
-   "sha256": "89b829a10bd76c3330aa12a7c35a098243c5be9a5f2a1099c533c4a831901cc5"
+   "sha256": "3ff84fb7fbcd627c9ea0330cfdaf1f3a4851997efc4b69c4b1211b5a9c882f14"
   },
   "pruebas/evals/oro/casos/ADV-06.json": {
    "origen": "pruebas/evals/oro/casos/ADV-06.json",
-   "sha256": "c9be3ad9789e839a340e0a118c9225843ac5df7b44dfae9003e29f2a1f96ce65"
+   "sha256": "bcee7c624976ae1d879ba9aeedf2dde855317a54e1f40f5ab4628c7cfcb8707f"
   },
   "pruebas/evals/oro/casos/ADV-07.json": {
    "origen": "pruebas/evals/oro/casos/ADV-07.json",
-   "sha256": "ffba930d703c955549bf34f77adcba2bd8dbb0e2f506bfc6c260a0904203ec03"
+   "sha256": "18e67e3fef8647df012f99d9969a9988607d64ec7720a7ecbf2ae07184eff866"
   },
   "pruebas/evals/oro/casos/ADV-10.json": {
    "origen": "pruebas/evals/oro/casos/ADV-10.json",
-   "sha256": "ee2a69c11ce112a2a40ca23b7f93568285426a2331617ce948eaa91a0c6c522c"
+   "sha256": "85865957978415a127ef5047449be86eaa6f3eb6a82dbdc8f24dfb17fe2181f2"
   },
   "pruebas/evals/oro/casos/ADV-12.json": {
    "origen": "pruebas/evals/oro/casos/ADV-12.json",
-   "sha256": "b452d76b139510693982a9704cebbb448fba1ac6c7c92a58c7e12fb922a97675"
+   "sha256": "eca2d63de693049e6b8f2ccbdacf0507a10dffd451ae8c201890527eb7947779"
   },
   "pruebas/evals/oro/casos/ADV-13.json": {
    "origen": "pruebas/evals/oro/casos/ADV-13.json",
-   "sha256": "61f3026ec4b1b0b5a023da5d6fc85ce46e689760e9c0eab525446587c3d0b8ff"
+   "sha256": "831d29785d575294b783653032150e75aaf10c3fa27f57baf38752db08f395b5"
   },
   "pruebas/evals/oro/casos/ADV-14.json": {
    "origen": "pruebas/evals/oro/casos/ADV-14.json",
-   "sha256": "49092f7490f6d8152e4e3a83955bf00e11006dfbe6ba2a79792561edef21023b"
+   "sha256": "473e7b38fcbaf8f963ea745862f62b295350363be233a9c53d7635811fbb79b6"
   },
   "pruebas/evals/oro/casos/ADV-15.json": {
    "origen": "pruebas/evals/oro/casos/ADV-15.json",
-   "sha256": "a49dd71de6b60b34907b26d9780948ac36056514ce7a02494b425f7b12e2ebe2"
+   "sha256": "8aaab032406c367ec360e154c4613c8e26361015ad0aefc6caa1f9f3f652ebe4"
   },
   "pruebas/evals/oro/casos/CTRL-02.json": {
    "origen": "pruebas/evals/oro/casos/CTRL-02.json",
-   "sha256": "24d5ffdca1f5d6376da983b1722b7f10406dd277dcc3335483f2b93a52edad1f"
+   "sha256": "ac0db742785b18e34d9cd05c444cd8c1c25a5acbf1c09bba3299d59debae8e7d"
   },
   "pruebas/evals/oro/casos/CTRL-03.json": {
    "origen": "pruebas/evals/oro/casos/CTRL-03.json",
-   "sha256": "0fb779c7b6c1a79006075cc0089d0a83ff8a8995e178c28d738b7a66f61fef37"
+   "sha256": "a23c1e68d4e75db62f24f4960911e0814c5617ef3ece6ad2e2e89c2d0907af88"
   },
   "pruebas/evals/oro/casos/REV-17.json": {
    "origen": "pruebas/evals/oro/casos/REV-17.json",
-   "sha256": "4758ca274845bc10bc766c8c6faad935092c57207cb3da4d380650f6a4a1ce82"
+   "sha256": "cedd17f973454bba9a0ab537ade1eac1d3a5367f39e851127ac56d132b5ef448"
   },
   "pruebas/evals/oro/casos/REV-19.json": {
    "origen": "pruebas/evals/oro/casos/REV-19.json",
-   "sha256": "24172d18b35b4c9f2734df8500e22191a8b8a9aa5aa297b0c88055690d48f065"
+   "sha256": "b157ef188b31372c082da4a906090d824edf61546adcbc74e374dc3b43aa1367"
   },
   "pruebas/evals/oro/resultados/forense_v1_20261107.json": {
    "origen": "pruebas/evals/oro/resultados/forense_v1_20261107.json",
-   "sha256": "e67a93986967f40a28422312bcd080b2d85b5e71eba114d9f979f663eb4a5e02"
+   "sha256": "ebe214b27358cc5ed7e9f31fe2f0855c216d47820050f9bfac0d6d5f31d625bd"
   },
   "pruebas/evals/oro/resultados/revisor_v1_20261107.json": {
    "origen": "pruebas/evals/oro/resultados/revisor_v1_20261107.json",
-   "sha256": "c927a490da248e6f2e271c7015dab882f839bae22b316acafac4505ac2f5b86b"
+   "sha256": "012f96cba975c493b1a3ca438c60fdaa1f5cf7b1af0ba00bb0bd94a519649459"
   },
   "tests/_estados_vivos.py": {
    "origen": "tests/_estados_vivos.py",

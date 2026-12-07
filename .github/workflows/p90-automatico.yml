@@ -422,7 +422,10 @@ jobs:
         run: |
           # Solo si la PR mueve ficheros a motor/ o toca el mapa de la mudanza o el de rutas lógicas (fetch del paso anterior).
           cambios="$(git diff --name-status -M "$BASE_SHA" "$HEAD_SHA")"
-          if grep -qE '^R[0-9]*[[:space:]].*[[:space:]]motor/|[[:space:]]motor/herramientas/(mudanza_mapa\.json|rutas_logicas\.py)$' <<<"$cambios"; then
+          # Un movido con más de un 50 % cambiado sale como borrado + añadido: X borrado y motor/X añadido también cuenta.
+          movidos="$(comm -12 <(git diff --name-only --no-renames --diff-filter=D "$BASE_SHA" "$HEAD_SHA" | sed 's#^#motor/#' | sort) \
+            <(git diff --name-only --no-renames --diff-filter=A "$BASE_SHA" "$HEAD_SHA" | sort))"
+          if [[ -n "$movidos" ]] || grep -qE '^R[0-9]*[[:space:]].*[[:space:]]motor/|[[:space:]]motor/herramientas/(mudanza_mapa\.json|rutas_logicas\.py)$' <<<"$cambios"; then
             python motor/herramientas/mudanza.py huellas --ref "$BASE_SHA"
             python motor/herramientas/mudanza.py blobs --ref "$BASE_SHA" --arbol "$HEAD_SHA"
           else

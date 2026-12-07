@@ -20,9 +20,9 @@
     "sha_desde": "0296136e2fcfdbb469d93e3d48990ba79f9d29dd",
     "sha_candidato": "23ab67d20871b59527ce8f2ff49f34ddc3f31b61",
     "ficheros": [
-      "motor/territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
+      "territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
     ],
-    "comando": "git diff 0296136e2fcfdbb469d93e3d48990ba79f9d29dd 23ab67d20871b59527ce8f2ff49f34ddc3f31b61 -- motor/territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
+    "comando": "git diff 0296136e2fcfdbb469d93e3d48990ba79f9d29dd 23ab67d20871b59527ce8f2ff49f34ddc3f31b61 -- territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -30,7 +30,7 @@
       "crs_incorrecto"
     ],
     "ficheros": [
-      "motor/territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
+      "territorios/congreso_murcia/config/congreso_murcia_2025.yaml"
     ],
     "claves": [
       "3035",
